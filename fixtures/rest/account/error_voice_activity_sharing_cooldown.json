@@ -1,0 +1,11 @@
+{
+  "code": "INVALID_FORM_BODY",
+  "message": "Invalid form body.",
+  "errors": [
+    {
+      "path": "share_voice_activity",
+      "code": "VOICE_ACTIVITY_SHARING_ON_COOLDOWN",
+      "message": "You can only update your voice activity sharing default once every 24 hours. Please try again in 3600 seconds."
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "code": "INVALID_FORM_BODY",
+  "message": "Input Validation Error",
+  "errors": [
+    {
+      "path": "email",
+      "message": "Email is already in use.",
+      "code": "EMAIL_ALREADY_IN_USE"
+    },
+    {
+      "path": "password",
+      "message": "Your password is too common. Please choose a less predictable password.",
+      "code": "PASSWORD_IS_TOO_COMMON"
+    }
+  ]
+}

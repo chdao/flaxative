@@ -1,0 +1,4 @@
+# Read aloud's French account (read aloud plan Task 14): the daily-use scenario with the user's
+# synced `locale` set to French, so speech uses the French system voice (spec §6.1, Q4).
+extends = "dailyuse"
+locale = "fr"

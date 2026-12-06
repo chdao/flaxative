@@ -1,0 +1,51 @@
+FFmpeg in Flaxative
+===================
+
+This program uses FFmpeg {{version}} (https://ffmpeg.org) under the GNU LGPL version 2.1 or
+later. The full licence text is in COPYING.LGPLv2.1 next to this file.
+
+The FFmpeg libraries (avcodec, avformat, avutil, avfilter, swscale, swresample, and
+avdevice with no device compiled in) are shipped as separate shared libraries, built from the
+unmodified FFmpeg source tarball below with this configuration (build revision r{{revision}};
+avutil_license() of the build: "{{license}}"):
+
+  {{configure}}
+
+After the build, tools/ffmpeg/build.sh strips the libraries' symbol tables (strip
+--strip-unneeded) and, on Linux, sets each library's RUNPATH to $ORIGIN with patchelf so that
+it finds its siblings in the same directory. The code is not changed.
+
+Source code
+-----------
+
+The exact source the libraries were built from, kept next to the built archives:
+
+  FFmpeg {{version}}
+    {{source_url}}
+    (upstream: {{upstream_source_url}})
+    SHA-256 {{source_sha256}}
+
+  dav1d {{dav1d_version}} (BSD 2-clause, linked into libavcodec; licence in ../dav1d/COPYING)
+    {{dav1d_source_url}}
+    SHA-256 {{dav1d_source_sha256}}
+
+  nv-codec-headers {{nvh_version}} (MIT, headers only, for NVIDIA decoding)
+    {{nvh_source_url}}
+    SHA-256 {{nvh_source_sha256}}
+
+The build recipe (tools/ffmpeg/build.sh, configure-flags.txt and ffmpeg.lock) is in the
+Flaxative repository: https://git.forked.io/charles/fluxer-native
+
+Replacing the libraries
+-----------------------
+
+You may replace these libraries with your own build of FFmpeg {{version}} (the same major
+library versions), for example built with tools/ffmpeg/build.sh after changing its flags:
+
+  Linux (AppImage): extract the image (./Flaxative-*.AppImage --appimage-extract), replace
+    the files in squashfs-root/usr/lib/flaxative/ (keep their names: libavcodec.so.62, ...),
+    then run squashfs-root/AppRun, or repack the directory with appimagetool.
+
+  Windows (installer): replace the DLLs next to flaxative.exe in the install folder,
+    %LocalAppData%/Flaxative/current/ (avcodec-62.dll, ...). An update of Flaxative
+    installs its own copies again.

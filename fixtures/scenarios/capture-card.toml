@@ -1,0 +1,55 @@
+# The capture-card scenario of `fluxer-devserver` (`fluxer --devserver capture-card`): the
+# camera scenario's guild and members, plus the devices of a machine with a capture card
+# (Capture card spec §9, plan Task 7). No LiveKit server, no camera, no capture card and no
+# sound card: the client's fake cameras and virtual sound devices stand for them.
+#
+# Everything of `camera.toml` (READY `camera_ready.json`, the messages, the `[voice]` endpoint)
+# is kept; its steps are replaced by the ones below.
+#
+# The devices (read by `apps/fluxer` when it runs this scenario with its own fakes; a test that
+# brings its own fakes plugs the same ones):
+#   - video: "USB Video", a USB 3 capture card (NV12 up to 1080p60, MJPEG 4K30 and 4K60), and
+#     "Integrated Camera", a webcam. The card's id is the udev `by-id` name of a USB card;
+#   - sound: the card's own input, stereo, 440 Hz on the left and 880 Hz on the right (a game
+#     the test can tell apart per channel), whose PipeWire name carries the same USB serial so
+#     that pairing finds it (spec §5.1), and a USB microphone.
+#
+# The watcher: hedy is in Hangout (READY) and starts watching the signed-in user's stream on
+# request (`hedy-watches-charlie`), once charlie streams there.
+
+extends = "camera"
+
+[[voice.video_device]]
+id = "/dev/v4l/by-id/usb-Fake_USB_Video_0001-video-index0"
+name = "USB Video"
+modes = "capture_card_usb3"
+
+[[voice.video_device]]
+id = "fake:integrated"
+name = "Integrated Camera"
+modes = "webcam"
+
+# `tones`: [left, right], each [frequency in Hz, peak 0–1].
+[[voice.audio_input]]
+id = "pipewire:alsa_input.usb-Fake_USB_Video_0001-02.analog-stereo"
+name = "Digital Audio Interface (USB Video)"
+tones = [[440.0, 0.5], [880.0, 0.5]]
+
+[[voice.audio_input]]
+id = "pipewire:alsa_input.usb-Fake_Microphone_0002-00.mono-fallback"
+name = "USB Microphone"
+
+# Scripted steps, all on request (`DevServer::voice_script().trigger(name)`).
+
+# hedy watches the signed-in user's stream: his stream key joins her `viewer_stream_keys`.
+[[voice.step]]
+name = "hedy-watches-charlie"
+kind = "viewer_join"
+user_id = "1554240000000000006"
+streamer_id = "1554240000000000001"
+
+[[voice.step]]
+name = "hedy-stops-watching"
+kind = "viewer_leave"
+user_id = "1554240000000000006"
+streamer_id = "1554240000000000001"

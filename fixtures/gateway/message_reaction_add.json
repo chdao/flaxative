@@ -1,0 +1,14 @@
+{
+  "op": 0,
+  "d": {
+    "channel_id": "1554246065299914752",
+    "message_id": "1554250000000000004",
+    "emoji": {
+      "name": "👍🏽"
+    },
+    "user_id": "1554240000000000002",
+    "session_id": "4f1c2a9be0d34c7f"
+  },
+  "s": 11,
+  "t": "MESSAGE_REACTION_ADD"
+}

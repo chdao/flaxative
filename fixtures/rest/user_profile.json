@@ -1,0 +1,65 @@
+{
+  "user": {
+    "id": "1554240000000000002",
+    "username": "ada",
+    "discriminator": "0000",
+    "global_name": "Ada L.",
+    "avatar": "2b7c9e1f0a3d4c56",
+    "avatar_color": 15548997,
+    "flags": 0
+  },
+  "user_profile": {
+    "bio": "Writes the **gateway** code. Ask me about `zstd`.",
+    "pronouns": "she/her",
+    "banner": "9e4d2c7a1b3f5068",
+    "banner_color": 15548997,
+    "accent_color": null
+  },
+  "guild_member": {
+    "user": {
+      "id": "1554240000000000002",
+      "username": "ada",
+      "discriminator": "0000",
+      "global_name": "Ada L.",
+      "avatar": "2b7c9e1f0a3d4c56",
+      "avatar_color": 15548997,
+      "flags": 0
+    },
+    "nick": "ada",
+    "avatar": null,
+    "banner": "4f1e8a2d6c3b7095",
+    "accent_color": null,
+    "roles": [],
+    "joined_at": "2026-10-02T18:04:11.000Z",
+    "mute": false,
+    "deaf": false,
+    "communication_disabled_until": null
+  },
+  "guild_member_profile": {
+    "bio": "Gateway and reconnects in this community.",
+    "pronouns": null,
+    "banner": "4f1e8a2d6c3b7095",
+    "accent_color": null
+  },
+  "profile_badges": [
+    {
+      "key": "bug_hunter",
+      "kind": "bug_hunter",
+      "label": "Bug Hunter",
+      "asset": "0123456789abcdef",
+      "asset_url": null,
+      "aspect_ratio": null,
+      "caption": null,
+      "href": null
+    }
+  ],
+  "operator_pass_since": null,
+  "mutual_guilds": [
+    {
+      "id": "1554245914976059392",
+      "nick": "ada"
+    }
+  ],
+  "connected_accounts": [],
+  "timezone_offset": null
+}

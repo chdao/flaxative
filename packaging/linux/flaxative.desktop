@@ -1,0 +1,26 @@
+[Desktop Entry]
+Type=Application
+Version=1.5
+Name=Flaxative
+GenericName=Instant Messenger
+Comment=Instant messaging and VoIP
+Exec=flaxative %U
+Icon=flaxative
+StartupWMClass=flaxative
+Categories=Network;InstantMessaging;Chat;
+Keywords=chat;im;messaging;messenger;voip;voice;video;call;
+MimeType=x-scheme-handler/flaxative;
+StartupNotify=true
+SingleMainWindow=true
+Terminal=false
+X-GNOME-UsesNotifications=true
+X-KDE-Wayland-Interfaces=org_kde_plasma_window_management,zkde_screencast_unstable_v1
+Actions=open-settings;new-dm;
+
+[Desktop Action open-settings]
+Name=Open settings
+Exec=flaxative --task open-settings
+
+[Desktop Action new-dm]
+Name=New direct message
+Exec=flaxative --task new-dm

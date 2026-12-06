@@ -1,0 +1,23 @@
+{
+  "user": {
+    "id": "1554240000000000001",
+    "username": "charlie",
+    "discriminator": "0000",
+    "global_name": "Charlie",
+    "avatar": "a_6d0f3b1e2c4a5978",
+    "avatar_color": 5793266,
+    "flags": 0
+  },
+  "user_profile": {
+    "bio": "Runs the *Forked* instance.",
+    "pronouns": "he/him",
+    "banner": "a_3c8e1f7d2b9a4650",
+    "banner_color": 5793266,
+    "accent_color": 5793266
+  },
+  "profile_badges": [],
+  "operator_pass_since": null,
+  "hidden_profile_badge_count": 0,
+  "connected_accounts": [],
+  "timezone_offset": null
+}

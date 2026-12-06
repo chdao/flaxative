@@ -1,0 +1,7 @@
+# The `activity` scenario on a server without game activity: the same people, games and steps
+# in the fixtures, but the server ignores `activities` on input, publishes none (no presence
+# object has the key) and advertises no flag, neither in discovery nor in READY.
+extends = "activity"
+
+[activity]
+presence_activities = false

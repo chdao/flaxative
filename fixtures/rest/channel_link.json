@@ -1,0 +1,14 @@
+{
+  "id": "1569950000000000003",
+  "type": 998,
+  "guild_id": "1533494601170563073",
+  "name": "docs",
+  "position": 6,
+  "permission_overwrites": [],
+  "parent_id": "1533494601300586498",
+  "url": "https://example.org/handbook/getting-started",
+  "nsfw": false,
+  "nsfw_override": null,
+  "content_warning_level": 0,
+  "content_warning_text": null
+}

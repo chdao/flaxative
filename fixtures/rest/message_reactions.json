@@ -1,0 +1,57 @@
+{
+  "id": "1569900000000000003",
+  "channel_id": "1533494601355112451",
+  "author": {
+    "id": "1533492756723935786",
+    "username": "charles",
+    "discriminator": "0001",
+    "global_name": "Charles",
+    "avatar": "a5a5a5a5f00df00df00df00da5a5a5a5",
+    "avatar_color": 4886754,
+    "flags": 0
+  },
+  "type": 0,
+  "flags": 0,
+  "content": "Reactions: unicode, ZWJ sequence and two custom emoji.",
+  "timestamp": "2026-11-12T09:32:02.118Z",
+  "edited_timestamp": null,
+  "pinned": false,
+  "mention_everyone": false,
+  "tts": false,
+  "mentions": [],
+  "mention_roles": [],
+  "embeds": [],
+  "attachments": [],
+  "stickers": [],
+  "reactions": [
+    {
+      "emoji": {
+        "name": "🎉"
+      },
+      "count": 3,
+      "me": true
+    },
+    {
+      "emoji": {
+        "name": "👩‍💻"
+      },
+      "count": 1
+    },
+    {
+      "emoji": {
+        "id": "1555000000000000201",
+        "name": "fluxer"
+      },
+      "count": 2,
+      "me": true
+    },
+    {
+      "emoji": {
+        "id": "1555000000000000202",
+        "name": "party_parrot",
+        "animated": true
+      },
+      "count": 5
+    }
+  ]
+}

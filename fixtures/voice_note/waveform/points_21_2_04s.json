@@ -1,0 +1,13 @@
+{
+	"input": {
+		"kind": "lcg",
+		"len": 97920,
+		"seed": 7
+	},
+	"sample_rate": 48000,
+	"start_s": 0,
+	"end_s": 2.04,
+	"points": 21,
+	"waveform": "UXOMobTG1ePy/75rhZuvwc/f7vvi",
+	"duration": 2
+}

@@ -1,0 +1,11 @@
+# Registration on an instance where people sign in with a username (#1351): the form's
+# username is required and unique, so it says whether the one typed is free
+# (`GET /auth/username-availability`: the demo user's and the scenario's users' names are
+# taken), and with a display name typed and no username it suggests one
+# (`POST /auth/username-suggestions`).
+#
+#   cargo run -p fluxer -- --devserver --scenario registration_usernames
+extends = "registration"
+
+[recovery]
+account_identity = "username"

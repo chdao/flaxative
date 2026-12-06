@@ -1,0 +1,11 @@
+{
+  "code": "INVALID_FORM_BODY",
+  "message": "Input Validation Error",
+  "errors": [
+    {
+      "path": "username",
+      "message": "This username is already taken.",
+      "code": "USERNAME_ALREADY_TAKEN"
+    }
+  ]
+}

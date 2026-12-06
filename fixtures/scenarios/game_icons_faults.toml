@@ -1,0 +1,18 @@
+# Game icons, the faults (game icons client plan Task 4, spec §8): the `game_icons` scenario
+# with READY from `gateway/ready_game_icons_faults.json`, whose members wear the icons a
+# client must refuse or wait for:
+#   ada    1000004  big.webp       a 32×32 WebP padded past 128 KiB (cut off while streaming)
+#   grace  1000005  wide.webp      48×32, not square
+#   hedy   1000006  not-webp.webp  a PNG served as `image/webp`
+#   linus  1000003  race.webp      404 until 2 s after its first request
+#   relay  1000008  (no file)      a redirect off the media host, to `localhost` on the same
+#                                  port: a client that followed it would ask for
+#                                  `game-icons/steam/off-host.webp` there
+extends = "game_icons"
+ready = "ready_game_icons_faults.json"
+
+# Only the second guild: `game_icons`'s three-second update would put ada's good icon back.
+[[event]]
+after_ms = 300
+t = "GUILD_CREATE"
+fixture = "guild_create.json"

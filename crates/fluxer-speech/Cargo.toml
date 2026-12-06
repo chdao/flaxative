@@ -1,0 +1,25 @@
+[package]
+name = "fluxer-speech"
+description = "Speech for Flaxative's read aloud: eSpeak NG (phonemes and the system voice), the Kokoro text pipeline and session, the natural voice's assets"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+fancy-regex.workspace = true
+ort.workspace = true
+thiserror.workspace = true
+url.workspace = true
+
+[dev-dependencies]
+proptest.workspace = true
+tempfile.workspace = true
+url.workspace = true
+serde_json.workspace = true
+
+# The Windows system voice (read aloud Task 9): WinRT's SpeechSynthesizer.
+[target.'cfg(windows)'.dependencies]
+windows.workspace = true

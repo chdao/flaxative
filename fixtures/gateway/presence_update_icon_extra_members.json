@@ -1,0 +1,36 @@
+{
+  "op": 0,
+  "d": {
+    "user": {
+      "id": "1554240000000000006",
+      "username": "hedy",
+      "discriminator": "0000",
+      "global_name": "Hedy",
+      "avatar": null,
+      "avatar_color": 15418782,
+      "bot": false,
+      "system": false,
+      "flags": 0
+    },
+    "status": "online",
+    "mobile": false,
+    "afk": false,
+    "custom_status": null,
+    "activities": [
+      {
+        "type": 0,
+        "name": "Example Extras",
+        "icon": {
+          "source": "steam",
+          "hash": "0123456789abcdef",
+          "url": "https://evil.example/a.webp",
+          "size": 4096
+        },
+        "icon_url": "https://evil.example/b.webp"
+      }
+    ],
+    "guild_id": "1554245914976059392"
+  },
+  "s": 10,
+  "t": "PRESENCE_UPDATE"
+}

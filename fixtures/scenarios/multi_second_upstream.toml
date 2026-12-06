@@ -1,0 +1,7 @@
+# The second world of `multi_soundboard`: `multi_second` as an upstream Fluxer server (#1407).
+# Its discovery document has no `features.soundboard` and every soundboard route answers 404
+# with `NOT_FOUND`, as any unknown route does. Entrance sounds are upstream's and stay.
+extends = "multi_second"
+
+[voice]
+soundboard = "missing"

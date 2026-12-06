@@ -1,0 +1,13 @@
+{
+  "code": "SUDO_MODE_REQUIRED",
+  "message": "Sudo mode is required.",
+  "has_mfa": false,
+  "methods": {
+    "totp": false,
+    "webauthn": false,
+    "backup_codes": false,
+    "email_code": false,
+    "password": true,
+    "sso_reauth": false
+  }
+}

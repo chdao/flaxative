@@ -1,0 +1,18 @@
+{
+  "op": 0,
+  "d": {
+    "channel_id": "1554245927860961280",
+    "guild_id": "1554245914976059392",
+    "user_id": "1554240000000000002",
+    "sound_id": "1554260000000000101",
+    "source_guild_id": "1554245914976059392",
+    "sound_volume": 0.8,
+    "emoji_id": null,
+    "emoji_name": "📯",
+    "url": "https://media.fluxer.test/soundboard-sounds/1554245914976059392/9f2c4e6a8b0d1f3a5c7e9b1d3f5a7c9e.mp3",
+    "duration_ms": 1840,
+    "content_type": "audio/mpeg"
+  },
+  "s": 24,
+  "t": "VOICE_CHANNEL_EFFECT_SEND"
+}

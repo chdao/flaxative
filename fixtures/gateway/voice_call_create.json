@@ -1,0 +1,22 @@
+{
+  "op": 0,
+  "d": {
+    "channel_id": "1554250000000000001",
+    "message_id": "1554260000000000001",
+    "region": "default",
+    "ringing": ["1554240000000000001"],
+    "voice_states": [
+      {
+        "user_id": "1554240000000000002",
+        "channel_id": "1554250000000000001",
+        "session_id": "3f6c1d0e5b7a4c2e9d8f0a1b2c3d4e5f",
+        "self_mute": false,
+        "self_deaf": false,
+        "self_video": false,
+        "self_stream": false
+      }
+    ]
+  },
+  "s": 16,
+  "t": "CALL_CREATE"
+}

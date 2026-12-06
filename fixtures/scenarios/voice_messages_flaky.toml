@@ -1,0 +1,8 @@
+# Voice messages over presigned uploads behind an edge that keeps failing for a while: the
+# first four presigned `PUT`s (all the attempts the client makes of one upload,
+# `upload_rt::PART_ATTEMPTS`) and the first four multipart sends are refused with a 503, the
+# next ones go through: the voice message fails once and "Try again" sends it.
+extends = "voice_messages_presigned"
+
+[textchat]
+upload_failures = 4

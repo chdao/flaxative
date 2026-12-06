@@ -1,0 +1,18 @@
+# Member cosmetics in a long member list (member cosmetics plan, Task 18; Review Focus 5): the
+# `activity` scenario with "Forked" grown to 1,000 members (`member0001`, …; every third one
+# online) and 200 instance banners ("Banner 001", …; every twentieth animated), each worn by one
+# of the first 200 generated members. Nobody else wears anything.
+extends = "activity"
+
+[cosmetics]
+advertised = true
+catalogue = "cosmetics/scenario/catalogue_fonts_only.json"
+
+[cosmetics.font_files]
+"1560000000000000201" = "fonts/cosmetics-sans.ttf"
+"1560000000000000202" = "fonts/cosmetics-serif.otf"
+
+[cosmetics.generate]
+guild_id = "1554245914976059392"
+members = 1000
+banners = 200

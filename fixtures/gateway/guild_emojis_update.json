@@ -1,0 +1,22 @@
+{
+  "op": 0,
+  "d": {
+    "emojis": [
+      {
+        "id": "1539982384693272577",
+        "name": "blobwave",
+        "animated": false,
+        "nsfw": false
+      },
+      {
+        "id": "1539982384693272578",
+        "name": "partyparrot",
+        "animated": true,
+        "nsfw": false
+      }
+    ],
+    "guild_id": "1533494601170563073"
+  },
+  "s": 40,
+  "t": "GUILD_EMOJIS_UPDATE"
+}

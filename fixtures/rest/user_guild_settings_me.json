@@ -1,0 +1,24 @@
+{
+  "guild_id": null,
+  "message_notifications": 0,
+  "muted": false,
+  "mute_config": null,
+  "mobile_push": true,
+  "suppress_everyone": false,
+  "suppress_roles": false,
+  "hide_muted_channels": false,
+  "channel_overrides": {
+    "1554250000000000010": {
+      "collapsed": false,
+      "message_notifications": 3,
+      "muted": true,
+      "mute_config": {
+        "end_time": "2026-11-15T18:00:00.000Z",
+        "selected_time_window": 86400000
+      },
+      "unread_badges": null
+    }
+  },
+  "unread_badges": null,
+  "version": 2
+}

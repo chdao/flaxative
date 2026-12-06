@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 300" width="360" height="300" font-family="sans-serif" font-size="12">
+  <title>Avatar and icon: the square picture and the circle that is shown</title>
+  <rect x="0" y="0" width="360" height="300" fill="#ffffff"/>
+  <g transform="translate(30,20)">
+    <rect width="240" height="240" fill="#c9d6e3" stroke="#111" stroke-width="2"/>
+    <circle cx="120" cy="120" r="120" fill="#7fb3d5"/>
+    <circle cx="205" cy="205" r="22" fill="#23a55a" stroke="#fff" stroke-width="6"/>
+    <text x="120" y="124" text-anchor="middle" fill="#111">shown</text>
+    <text x="14" y="18" fill="#111">corners hidden</text>
+  </g>
+  <text x="30" y="285" fill="#111">The status dot covers the lower right of an avatar.</text>
+</svg>

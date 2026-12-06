@@ -1,0 +1,56 @@
+{
+  "op": 0,
+  "d": {
+    "channels": [
+      {
+        "id": "1554245923565993985",
+        "guild_id": "1554245914976059392",
+        "name": "rules",
+        "topic": null,
+        "type": 0,
+        "position": 1,
+        "parent_id": "1554245919271026688",
+        "permission_overwrites": [],
+        "nsfw": false,
+        "rate_limit_per_user": 0,
+        "last_message_id": null
+      },
+      {
+        "id": "1554245923565993984",
+        "guild_id": "1554245914976059392",
+        "name": "general-chat",
+        "topic": "Renamed",
+        "type": 0,
+        "position": 2,
+        "parent_id": "1554245919271026688",
+        "permission_overwrites": [
+          {
+            "id": "1554245914976059392",
+            "type": 0,
+            "allow": "0",
+            "deny": "2048"
+          }
+        ],
+        "nsfw": false,
+        "rate_limit_per_user": 0,
+        "last_message_id": "1554250000000000002"
+      },
+      {
+        "id": "1554245923565993990",
+        "guild_id": "1554245914976059392",
+        "name": "Lounge",
+        "type": 2,
+        "position": 3,
+        "parent_id": null,
+        "bitrate": 64000,
+        "user_limit": 0,
+        "voice_connection_limit": 5,
+        "rtc_region": "montreal",
+        "permission_overwrites": [],
+        "nsfw": false
+      }
+    ]
+  },
+  "s": 21,
+  "t": "CHANNEL_UPDATE_BULK"
+}

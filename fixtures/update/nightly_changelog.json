@@ -1,0 +1,65 @@
+{
+  "schema": 1,
+  "channel": "nightly",
+  "version": "2026.1113.412",
+  "commit": "5817ae6c0d4b2f9a1e3c7d8b6a5f4e3d2c1b0a99",
+  "branch": "textchat",
+  "published_at": "2026-11-13T18:02:11Z",
+  "notes_url": "https://git.forked.io/charles/fluxer-native/releases/tag/native-2026.1113.412",
+  "minimum_version": null,
+  "assets": {
+    "linux-x86_64": {
+      "name": "Fluxer-Native-2026.1113.412-linux-x86_64.AppImage",
+      "url": "https://git.forked.io/charles/fluxer-native/releases/download/native-2026.1113.412/Fluxer-Native-2026.1113.412-linux-x86_64.AppImage",
+      "sha256": "5a0d1c9e3b7f2a4c6e8d0b1f3a5c7e9d2b4f6a8c0e1d3b5f7a9c2e4d6b8f0a13",
+      "size": 187654321,
+      "kind": "appimage"
+    },
+    "windows-x86_64": {
+      "name": "Flaxative-2026.1113.412-win-x64-Setup.exe",
+      "url": "https://git.forked.io/charles/fluxer-native/releases/download/native-2026.1113.412/Flaxative-2026.1113.412-win-x64-Setup.exe",
+      "sha256": "c3e5a7b9d1f2e4c6a8b0d2f4e6a8c0b2d4f6e8a0c2b4d6f8e0a2c4b6d8f0e2a4",
+      "size": 98765432,
+      "kind": "velopack",
+      "velopack": {
+        "version": "2026.1113.412",
+        "package": {
+          "name": "Flaxative-2026.1113.412-full.nupkg",
+          "sha256": "9b8a7c6d5e4f3a2b1c0d9e8f7a6b5c4d3e2f1a0b9c8d7e6f5a4b3c2d1e0f9a8b",
+          "size": 97654321
+        }
+      }
+    }
+  },
+  "changelog": [
+    {
+      "version": "2026.1113.412",
+      "entries": [
+        {
+          "kind": "highlight",
+          "text": "Community banners per community",
+          "issue": 1541
+        },
+        {
+          "kind": "fix",
+          "text": "Voice moves keep the connection",
+          "issue": 1540
+        },
+        {
+          "kind": "other",
+          "text": "A new tray icon"
+        }
+      ]
+    },
+    {
+      "version": "2026.1112.400",
+      "entries": [
+        {
+          "kind": "fix",
+          "text": "Mixed-direction text renders",
+          "issue": 1363
+        }
+      ]
+    }
+  ]
+}

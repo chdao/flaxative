@@ -1,0 +1,53 @@
+[
+  {
+    "id": "8812",
+    "slug": "cat-wave",
+    "provider": "klipy",
+    "title": "Cat Wave",
+    "url": "https://klipy.com/gifs/cat-wave",
+    "src": "https://static.klipy.com/cat-wave.mp4",
+    "proxy_src": "https://media.example.invalid/external/8812/cat-wave.mp4",
+    "width": 498,
+    "height": 280,
+    "media": {
+      "mp4": {
+        "src": "https://static.klipy.com/cat-wave.mp4",
+        "proxy_src": "https://media.example.invalid/external/8812/cat-wave.mp4",
+        "width": 498,
+        "height": 280
+      },
+      "tinywebp": {
+        "src": "https://static.klipy.com/cat-wave-tiny.webp",
+        "proxy_src": "https://media.example.invalid/external/8812/cat-wave-tiny.webp",
+        "width": 220,
+        "height": 124
+      }
+    },
+    "placeholder": "mAgKBQB3eHiAeIeAeHiAeHiAeA=="
+  },
+  {
+    "id": "8815",
+    "slug": "cat-jump",
+    "provider": "klipy",
+    "title": "Cat Jump",
+    "url": "https://klipy.com/gifs/cat-jump",
+    "src": "https://static.klipy.com/cat-jump.mp4",
+    "proxy_src": "https://media.example.invalid/external/8815/cat-jump.mp4",
+    "width": 498,
+    "height": 280,
+    "media": {
+      "mp4": {
+        "src": "https://static.klipy.com/cat-jump.mp4",
+        "proxy_src": "https://media.example.invalid/external/8815/cat-jump.mp4",
+        "width": 498,
+        "height": 280
+      },
+      "tinywebp": {
+        "src": "https://static.klipy.com/cat-jump-tiny.webp",
+        "proxy_src": "https://media.example.invalid/external/8815/cat-jump-tiny.webp",
+        "width": 220,
+        "height": 124
+      }
+    }
+  }
+]

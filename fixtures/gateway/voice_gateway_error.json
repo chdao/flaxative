@@ -1,0 +1,7 @@
+{
+  "op": 12,
+  "d": {
+    "code": "VOICE_E2EE_REQUIRED",
+    "message": "This voice channel is end-to-end encrypted and requires a client with E2EE support"
+  }
+}

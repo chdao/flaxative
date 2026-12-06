@@ -1,0 +1,13 @@
+{
+  "op": 0,
+  "d": {
+    "token": "fixture.livekit.jwt",
+    "endpoint": "wss://fluxer.example/livekit",
+    "guild_id": "1554245914976059392",
+    "channel_id": "1554245927860961280",
+    "connection_id": "amber-kestrel",
+    "e2ee_key": "fixture-shared-key"
+  },
+  "s": 14,
+  "t": "VOICE_SERVER_UPDATE"
+}

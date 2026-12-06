@@ -1,0 +1,15 @@
+# Vendored byte for byte from the fork, never edited here (lesson h of the game icons build).
+# Source: charles/fluxer, packages/constants/fixtures/personal_nameplates/
+# Fork commit: 12cb6bc223d9c636b5b8f990979cf00224e8b94e (the fork's main, 2026-12-03, after PR 29
+# merged as 79ed866db and PR 35; #1520): every file compared with `cmp` against that commit's
+# blob, all identical to what was vendored before. Re-vendor with `git show <commit>:<path> > <file>` for each file,
+# `cmp` it against the fork's blob, and rewrite the hashes below (`sha256sum`).
+# `crates/fluxer-proto/tests/personal_nameplates.rs` (`fixtures_match_source`) checks that
+# every file of this directory but SOURCE is listed here and that its SHA-256 matches.
+69e729128270c280c0b47375310839d38a538d33e3734b78a119e4850641cadb  README.md
+b1123c26b0a7688841138dd3ecf2738776a25cba3ab5df573e836d75fe456d73  everywhere_answer.json
+3943f4e5a78776946928f97e8054abaebf80643fd7babf04bb75a3baba60b5b4  guild_with_nameplate_flags.json
+1ab9cffdf88437f984e7827a75364dd85c5a97824146910edeb5416b784d3e38  member_with_personal.json
+752d578c8f61d271c5c3f801bc849ba3fe4edf3d5e44e1911e1d5e9918ae60d4  my_guild_cosmetics.json
+d19dfea4e5bfdaaac741d19cd7e58d103009443a20779f0ae5e46ef08d219c57  my_nameplates.json
+5b60055dd55045ed43c58913467adf8ba6542d2418e77e934f85406b08830e03  storage_key.txt

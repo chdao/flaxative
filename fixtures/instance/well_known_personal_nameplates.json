@@ -1,0 +1,85 @@
+{
+  "api_code_version": 1,
+  "endpoints": {
+    "api": "https://fluxer.forked.io/api",
+    "api_client": "https://fluxer.forked.io/api",
+    "api_public": "https://fluxer.forked.io/api",
+    "gateway": "wss://fluxer.forked.io/gateway",
+    "media": "https://fluxer.forked.io/media",
+    "static_cdn": "https://fluxer.forked.io",
+    "marketing": "https://fluxer.forked.io/marketing",
+    "admin": "https://fluxer.forked.io/admin",
+    "invite": "https://fluxer.forked.io/invite",
+    "gift": "https://fluxer.forked.io/gift",
+    "webapp": "https://fluxer.forked.io"
+  },
+  "captcha": {
+    "provider": "none"
+  },
+  "features": {
+    "voice_enabled": true,
+    "stripe_enabled": false,
+    "self_hosted": true,
+    "presigned_attachment_uploads": false,
+    "emails_enabled": false,
+    "presence_activities": true,
+    "member_cosmetics": true,
+    "personal_nameplates": true
+  },
+  "gif": {
+    "provider": "klipy",
+    "display_name": "Klipy",
+    "attribution_required": false
+  },
+  "sso": {
+    "enabled": false,
+    "enforced": false,
+    "display_name": null,
+    "button_label": null,
+    "redirect_uri": "https://fluxer.forked.io/sso/callback"
+  },
+  "registration": {
+    "mode": "open",
+    "admin_registration_urls_enabled": true
+  },
+  "community": {
+    "single_community": false,
+    "single_community_guild_id": null,
+    "direct_messages_disabled": false
+  },
+  "services": {
+    "gif_enabled": false,
+    "youtube_enabled": true,
+    "bluesky_enabled": false
+  },
+  "limits": {
+    "version": 2,
+    "traitDefinitions": [
+      "premium"
+    ],
+    "rules": [
+      {
+        "id": "default",
+        "overrides": {
+          "max_guild_emojis": 250
+        }
+      }
+    ],
+    "defaultsHash": "fixture-defaults-hash"
+  },
+  "push": {
+    "public_vapid_key": null
+  },
+  "app_public": {
+    "branding": {
+      "product_name": "Fluxer",
+      "theme_color": "#4a90e2"
+    },
+    "setup": {
+      "configured": true
+    },
+    "registration": {
+      "collect_date_of_birth": false
+    }
+  }
+}

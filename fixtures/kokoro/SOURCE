@@ -1,0 +1,14 @@
+phonemes.json: the fork's Kokoro text pipeline over the inputs of the read aloud spec §11.1, for
+en-us and en-gb (normalised text, phonemes, chunks, token ids).
+
+Written by tools/kokoro-fixtures/generate.mjs (Node 22, --experimental-strip-types) from
+- KokoroTtsPhonemes.ts of the fork (~/src/fluxer-soundboard, main, file last changed in
+  838631e63d1c91460c3c1967c998ab67f10cdad5), copied with its two imports inlined;
+- phonemizer 1.2.1 (fluxer_app/node_modules/phonemizer), whose eSpeak NG data is
+  byte-identical to eSpeak NG master 890071ff30231883d761e4d59edabd6d69faf159 =
+  tools/espeak-ng/espeak-ng.lock (spike §4.1).
+
+SHA-256
+  phonemes.json        9744423fbd13294077efcbaf8188b73521ffe7a6800017b22830587f8b925d52
+  KokoroTtsPhonemes.ts 97f48240b222bda1bbc74e99c43a750e8776a771c4ad3ac3bf84d499e17d6f82
+  generate.mjs         d5d17ce54475ea2b1a18d15041b5ef6727295483e21a44fa21eae0d7d51cf3c0

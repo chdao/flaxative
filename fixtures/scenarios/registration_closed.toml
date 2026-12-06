@@ -1,0 +1,12 @@
+# Registration (#1349): public registration is closed (`registration.mode = "closed"`); the
+# form gives way to the original's notice, and a form sent anyway is answered 403
+# `REGISTRATION_CLOSED`, unless it carries an admin registration link code.
+extends = "basic"
+
+[registration]
+mode = "closed"
+# The code of an admin's registration link (#1550): a form that carries it as
+# `registration_url_code` is let through and signed in; any other code is answered 400
+# `REGISTRATION_URL_INVALID`. Open it with
+# `--url 'fluxer://register?registration_url=devserver-admin-link'`.
+registration_url_codes = ["devserver-admin-link"]

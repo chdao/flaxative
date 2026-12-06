@@ -1,0 +1,16 @@
+{
+  "guild": {
+    "id": "1569950000000000900",
+    "name": "Fluxer HQ",
+    "icon": "4b2a9c0d1e7f3a5b6c8d9e0f1a2b3c4d",
+    "banner": null,
+    "description": "News and releases from the Fluxer team.",
+    "features": [
+      "VERIFIED",
+      "DISCOVERABLE"
+    ],
+    "approximate_member_count": 1820,
+    "approximate_presence_count": 312,
+    "discoverable": true
+  }
+}

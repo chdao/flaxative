@@ -1,0 +1,20 @@
+{
+  "user": {
+    "id": "1533771692336222210",
+    "username": "maya",
+    "discriminator": "4821",
+    "global_name": null,
+    "avatar": null,
+    "avatar_color": null,
+    "flags": 0
+  },
+  "nick": "Maya (she/her)",
+  "roles": [
+    "1533504967690694662"
+  ],
+  "joined_at": "2026-08-03T09:44:51.208Z",
+  "mute": false,
+  "deaf": false,
+  "communication_disabled_until": "2026-11-12T00:00:00.000Z",
+  "profile_flags": 0
+}

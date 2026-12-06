@@ -1,0 +1,30 @@
+{
+  "items": [
+    {
+      "sound_id": "1554260000000000101",
+      "guild_id": "1554245914976059392",
+      "name": "airhorn",
+      "volume": 0.8,
+      "emoji_id": null,
+      "emoji_name": "📯",
+      "user_id": "1554240000000000002",
+      "available": true,
+      "duration_ms": 1840,
+      "content_type": "audio/mpeg",
+      "url": "https://media.fluxer.test/soundboard-sounds/1554245914976059392/9f2c4e6a8b0d1f3a5c7e9b1d3f5a7c9e.mp3"
+    },
+    {
+      "sound_id": "1554260000000000102",
+      "guild_id": "1554245914976059392",
+      "name": "sad trombone",
+      "volume": 1.0,
+      "emoji_id": "1554250000000000777",
+      "emoji_name": null,
+      "user_id": "1554240000000000001",
+      "available": false,
+      "duration_ms": 4210,
+      "content_type": "audio/ogg",
+      "url": "https://media.fluxer.test/soundboard-sounds/1554245914976059392/0a1b2c3d4e5f60718293a4b5c6d7e8f9.ogg"
+    }
+  ]
+}

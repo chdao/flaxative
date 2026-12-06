@@ -1,0 +1,13 @@
+{
+  "token": "flx_FIXTUREfixtureFIXTUREfixtureOTHER",
+  "user_id": "1554290000000000001",
+  "user": {
+    "id": "1554290000000000001",
+    "username": "otto",
+    "discriminator": "0000",
+    "global_name": "Otto",
+    "avatar": null,
+    "avatar_color": 3066993,
+    "flags": 0
+  }
+}

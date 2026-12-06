@@ -1,0 +1,11 @@
+{
+  "code": "INVALID_FORM_BODY",
+  "message": "Input Validation Error",
+  "errors": [
+    {
+      "path": "token",
+      "message": "Invalid or expired password reset token.",
+      "code": "INVALID_OR_EXPIRED_RESET_TOKEN"
+    }
+  ]
+}

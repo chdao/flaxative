@@ -1,0 +1,9 @@
+# Game icons on a server without them (game icons client plan Task 9, Charles's capability
+# rule): `game_icons`'s READY and presences, icons included, from a server that does not
+# advertise `game_icons` (an upstream Fluxer, or the fork with the feature off). It drops
+# op 3's `steam_app_id`, has no lookup route (404) and no file under `game-icons/` (404). A
+# client must send no id, ask for nothing and draw every row as it did before game icons.
+extends = "game_icons"
+
+[activity]
+game_icons = false

@@ -1,0 +1,12 @@
+[
+  {
+    "communication_disabled_until": "2026-11-15T13:00:00.000Z",
+    "timeout_reason": "Flooding #general"
+  },
+  {
+    "communication_disabled_until": "2026-11-15T12:01:00.000Z"
+  },
+  {
+    "communication_disabled_until": null
+  }
+]

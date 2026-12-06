@@ -1,0 +1,13 @@
+{
+	"input": {
+		"kind": "lcg",
+		"len": 1228800,
+		"seed": 11
+	},
+	"sample_rate": 48000,
+	"start_s": 0,
+	"end_s": 25.6,
+	"points": 256,
+	"waveform": "UHKLoLPF1OTx/lByjKCzxdTh8f5QcYygtMPU4/H+UHKLobTE1OLx/VFyjKG0xtXj8f5RcouhtMTU4/D+UHGMorPF1OPx/lFxi6CzxdXj8P5RcYygtMXV5PH+UHKLoLTF1OPx/VBxi6GzxdPj8v1QcYugs8XU5PL+UXKLobPF1OPx/lByi6C0xNTj8P1QcYugs8XT4/L8UHKMobTF0+Pw/lBxi6C0xNTl8v5QcougtMXU4/H+UHKLobTG1OLx/1ByjKC0xdPi8f5QcoqgtMTU4vD+UHKMoLTE1OHx/VByi6C0xdXj8P1QcYuhtMTV4/L/UXGLobPF1uPy/FBxi6C0xA==",
+	"duration": 26
+}

@@ -1,0 +1,29 @@
+{
+  "code": "w33kend",
+  "type": 1,
+  "channel": {
+    "id": "1554246065299914760",
+    "name": "Weekend plans",
+    "type": 3,
+    "recipients": [
+      {
+        "username": "charlie"
+      },
+      {
+        "username": "ada"
+      }
+    ]
+  },
+  "inviter": {
+    "id": "1554240000000000001",
+    "username": "charlie",
+    "discriminator": "0000",
+    "global_name": "Charlie",
+    "avatar": "a_6d0f3b1e2c4a5978",
+    "avatar_color": 5793266,
+    "flags": 0
+  },
+  "member_count": 3,
+  "expires_at": null,
+  "temporary": false
+}

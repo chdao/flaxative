@@ -1,0 +1,7 @@
+# Game icons across accounts (game icons client plan Task 9): the `game_icons` world and,
+# beside it on `localhost`, `game_icons_upstream` (the same members and icons from a server
+# without the capability), for two accounts in one client.
+extends = "game_icons"
+
+[worlds]
+second = "game_icons_upstream"

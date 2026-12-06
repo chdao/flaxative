@@ -1,0 +1,3 @@
+# Clippy runs with `--all-targets -D warnings` in `cargo xtask ci`.
+msrv = "1.98"
+too-many-arguments-threshold = 8

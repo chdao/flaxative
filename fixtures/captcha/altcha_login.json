@@ -1,0 +1,31 @@
+{
+  "_comment": "ALTCHA v2 vector made by the fork's own AltchaProvider (fluxer_api/pkgs/captcha/src/providers/AltchaProvider.ts, altcha-lib 2.5.0) with cost 1000, max_counter 100 and a clock in 2099, so it never expires. `solution` is what altcha-lib's solveChallenge found. `token_with_time_12_5` and `token_without_time` are the web client's encoding (fluxer_app/src/features/auth/altcha/AltchaSolver.ts) of that solution with `time: 12.5` and without `time`; the provider's verify accepted the first.",
+  "secrets": {
+    "hmac_signature_secret": "fixture-signature-secret",
+    "hmac_key_signature_secret": "fixture-key-signature-secret"
+  },
+  "error_body": {
+    "code": "CAPTCHA_REQUIRED",
+    "message": "Captcha required.",
+    "captcha_provider": "altcha",
+    "altcha_challenge": {
+      "parameters": {
+        "algorithm": "PBKDF2/SHA-256",
+        "cost": 1000,
+        "expiresAt": 4070909400,
+        "keyLength": 32,
+        "keyPrefix": "3ca696811d141899526e4f360a09ec94",
+        "keySignature": "71df6f93d2884499c5f89d2a63c4a862f85aa2873422f1cb2dc5bbd0935aa728",
+        "nonce": "d660d2ed61b86e86cffcbe4708cdff17",
+        "salt": "ad6bdaed929eb47224bb21d0fc3e233b"
+      },
+      "signature": "b5cfd6757ba6dc045ebe12fbc1c28eb1f746058c5dd84ffb9f884edc4242c789"
+    }
+  },
+  "solution": {
+    "counter": 70,
+    "derivedKey": "3ca696811d141899526e4f360a09ec94be1d16cc8c01cb5a4ea1cadc1afd8d69"
+  },
+  "token_with_time_12_5": "eyJjaGFsbGVuZ2UiOnsicGFyYW1ldGVycyI6eyJhbGdvcml0aG0iOiJQQktERjIvU0hBLTI1NiIsImNvc3QiOjEwMDAsImV4cGlyZXNBdCI6NDA3MDkwOTQwMCwia2V5TGVuZ3RoIjozMiwia2V5UHJlZml4IjoiM2NhNjk2ODExZDE0MTg5OTUyNmU0ZjM2MGEwOWVjOTQiLCJrZXlTaWduYXR1cmUiOiI3MWRmNmY5M2QyODg0NDk5YzVmODlkMmE2M2M0YTg2MmY4NWFhMjg3MzQyMmYxY2IyZGM1YmJkMDkzNWFhNzI4Iiwibm9uY2UiOiJkNjYwZDJlZDYxYjg2ZTg2Y2ZmY2JlNDcwOGNkZmYxNyIsInNhbHQiOiJhZDZiZGFlZDkyOWViNDcyMjRiYjIxZDBmYzNlMjMzYiJ9LCJzaWduYXR1cmUiOiJiNWNmZDY3NTdiYTZkYzA0NWViZTEyZmJjMWMyOGViMWY3NDYwNThjNWRkODRmZmI5Zjg4NGVkYzQyNDJjNzg5In0sInNvbHV0aW9uIjp7ImNvdW50ZXIiOjcwLCJkZXJpdmVkS2V5IjoiM2NhNjk2ODExZDE0MTg5OTUyNmU0ZjM2MGEwOWVjOTRiZTFkMTZjYzhjMDFjYjVhNGVhMWNhZGMxYWZkOGQ2OSIsInRpbWUiOjEyLjV9fQ==",
+  "token_without_time": "eyJjaGFsbGVuZ2UiOnsicGFyYW1ldGVycyI6eyJhbGdvcml0aG0iOiJQQktERjIvU0hBLTI1NiIsImNvc3QiOjEwMDAsImV4cGlyZXNBdCI6NDA3MDkwOTQwMCwia2V5TGVuZ3RoIjozMiwia2V5UHJlZml4IjoiM2NhNjk2ODExZDE0MTg5OTUyNmU0ZjM2MGEwOWVjOTQiLCJrZXlTaWduYXR1cmUiOiI3MWRmNmY5M2QyODg0NDk5YzVmODlkMmE2M2M0YTg2MmY4NWFhMjg3MzQyMmYxY2IyZGM1YmJkMDkzNWFhNzI4Iiwibm9uY2UiOiJkNjYwZDJlZDYxYjg2ZTg2Y2ZmY2JlNDcwOGNkZmYxNyIsInNhbHQiOiJhZDZiZGFlZDkyOWViNDcyMjRiYjIxZDBmYzNlMjMzYiJ9LCJzaWduYXR1cmUiOiJiNWNmZDY3NTdiYTZkYzA0NWViZTEyZmJjMWMyOGViMWY3NDYwNThjNWRkODRmZmI5Zjg4NGVkYzQyNDJjNzg5In0sInNvbHV0aW9uIjp7ImNvdW50ZXIiOjcwLCJkZXJpdmVkS2V5IjoiM2NhNjk2ODExZDE0MTg5OTUyNmU0ZjM2MGEwOWVjOTRiZTFkMTZjYzhjMDFjYjVhNGVhMWNhZGMxYWZkOGQ2OSJ9fQ=="
+}

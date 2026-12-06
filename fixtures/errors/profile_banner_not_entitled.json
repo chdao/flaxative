@@ -1,0 +1,11 @@
+{
+  "code": "INVALID_FORM_BODY",
+  "message": "Input Validation Error",
+  "errors": [
+    {
+      "path": "banner",
+      "message": "Banners require Premium.",
+      "code": "BANNERS_REQUIRE_PREMIUM"
+    }
+  ]
+}

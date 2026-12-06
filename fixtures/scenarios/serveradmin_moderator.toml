@@ -1,0 +1,8 @@
+# `serveradmin.toml` with the user as a moderator (Server administration spec §9): "Forked" is
+# owned by ada, and the user holds Moderators (KICK_MEMBERS, BAN_MEMBERS, MODERATE_MEMBERS,
+# MANAGE_ROLES, MANAGE_CHANNELS, MANAGE_NICKNAMES; not MANAGE_GUILD), under grace's Admins, so
+# the hierarchy locks show: Admins and Moderators cannot be edited, Helpers and Members can, and
+# nothing the user lacks can be granted. `fluxer --devserver serveradmin_moderator`.
+
+extends = "serveradmin"
+ready = "serveradmin_moderator_ready.json"

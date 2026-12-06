@@ -1,0 +1,884 @@
+{
+  "guild_id": "1554245914976059392",
+  "users": [
+    {
+      "id": "1554240000000000101",
+      "username": "brambleBot",
+      "discriminator": "0000",
+      "global_name": "Bramble",
+      "avatar": null,
+      "avatar_color": 3447003,
+      "bot": true,
+      "system": false,
+      "flags": 0
+    },
+    {
+      "id": "1554240000000000102",
+      "username": "rowdy",
+      "discriminator": "0037",
+      "global_name": null,
+      "avatar": null,
+      "avatar_color": 15548997,
+      "bot": false,
+      "system": false,
+      "flags": 0
+    },
+    {
+      "id": "1554240000000000103",
+      "username": "quill",
+      "discriminator": "0074",
+      "global_name": null,
+      "avatar": null,
+      "avatar_color": 5763719,
+      "bot": false,
+      "system": false,
+      "flags": 0
+    },
+    {
+      "id": "1554240000000000104",
+      "username": "juniper",
+      "discriminator": "0111",
+      "global_name": "Juniper",
+      "avatar": null,
+      "avatar_color": 16705372,
+      "bot": false,
+      "system": false,
+      "flags": 0
+    },
+    {
+      "id": "1554240000000000105",
+      "username": "otto",
+      "discriminator": "0148",
+      "global_name": null,
+      "avatar": null,
+      "avatar_color": 3447003,
+      "bot": false,
+      "system": false,
+      "flags": 0
+    },
+    {
+      "id": "1554240000000000106",
+      "username": "pixel",
+      "discriminator": "0185",
+      "global_name": null,
+      "avatar": null,
+      "avatar_color": 15548997,
+      "bot": false,
+      "system": false,
+      "flags": 0
+    },
+    {
+      "id": "1554240000000000107",
+      "username": "sable",
+      "discriminator": "0222",
+      "global_name": "Sable",
+      "avatar": null,
+      "avatar_color": 5763719,
+      "bot": false,
+      "system": false,
+      "flags": 0
+    },
+    {
+      "id": "1554240000000000108",
+      "username": "tamsin",
+      "discriminator": "0259",
+      "global_name": null,
+      "avatar": null,
+      "avatar_color": 16705372,
+      "bot": false,
+      "system": false,
+      "flags": 0
+    },
+    {
+      "id": "1554240000000000109",
+      "username": "umber",
+      "discriminator": "0296",
+      "global_name": null,
+      "avatar": null,
+      "avatar_color": 3447003,
+      "bot": false,
+      "system": false,
+      "flags": 0
+    },
+    {
+      "id": "1554240000000000110",
+      "username": "vesper",
+      "discriminator": "0333",
+      "global_name": "Vesper",
+      "avatar": null,
+      "avatar_color": 15548997,
+      "bot": false,
+      "system": false,
+      "flags": 0
+    },
+    {
+      "id": "1554240000000000111",
+      "username": "wren",
+      "discriminator": "0370",
+      "global_name": null,
+      "avatar": null,
+      "avatar_color": 5763719,
+      "bot": false,
+      "system": false,
+      "flags": 0
+    },
+    {
+      "id": "1554240000000000112",
+      "username": "xavi",
+      "discriminator": "0407",
+      "global_name": null,
+      "avatar": null,
+      "avatar_color": 16705372,
+      "bot": false,
+      "system": false,
+      "flags": 0
+    },
+    {
+      "id": "1554240000000000113",
+      "username": "yara",
+      "discriminator": "0444",
+      "global_name": "Yara",
+      "avatar": null,
+      "avatar_color": 3447003,
+      "bot": false,
+      "system": false,
+      "flags": 0
+    },
+    {
+      "id": "1554240000000000114",
+      "username": "zephyr",
+      "discriminator": "0481",
+      "global_name": null,
+      "avatar": null,
+      "avatar_color": 15548997,
+      "bot": false,
+      "system": false,
+      "flags": 0
+    },
+    {
+      "id": "1554240000000000115",
+      "username": "alder",
+      "discriminator": "0518",
+      "global_name": null,
+      "avatar": null,
+      "avatar_color": 5763719,
+      "bot": false,
+      "system": false,
+      "flags": 0
+    },
+    {
+      "id": "1554240000000000116",
+      "username": "birch",
+      "discriminator": "0555",
+      "global_name": "Birch",
+      "avatar": null,
+      "avatar_color": 16705372,
+      "bot": false,
+      "system": false,
+      "flags": 0
+    },
+    {
+      "id": "1554240000000000117",
+      "username": "cedar",
+      "discriminator": "0592",
+      "global_name": null,
+      "avatar": null,
+      "avatar_color": 3447003,
+      "bot": false,
+      "system": false,
+      "flags": 0
+    },
+    {
+      "id": "1554240000000000118",
+      "username": "dahlia",
+      "discriminator": "0629",
+      "global_name": null,
+      "avatar": null,
+      "avatar_color": 15548997,
+      "bot": false,
+      "system": false,
+      "flags": 0
+    },
+    {
+      "id": "1554240000000000119",
+      "username": "ember",
+      "discriminator": "0666",
+      "global_name": "Ember",
+      "avatar": null,
+      "avatar_color": 5763719,
+      "bot": false,
+      "system": false,
+      "flags": 0
+    },
+    {
+      "id": "1554240000000000120",
+      "username": "fennel",
+      "discriminator": "0703",
+      "global_name": null,
+      "avatar": null,
+      "avatar_color": 16705372,
+      "bot": false,
+      "system": false,
+      "flags": 0
+    },
+    {
+      "id": "1554240000000000121",
+      "username": "garnet",
+      "discriminator": "0740",
+      "global_name": null,
+      "avatar": null,
+      "avatar_color": 3447003,
+      "bot": false,
+      "system": false,
+      "flags": 0
+    },
+    {
+      "id": "1554240000000000122",
+      "username": "hazel",
+      "discriminator": "0777",
+      "global_name": "Hazel",
+      "avatar": null,
+      "avatar_color": 15548997,
+      "bot": false,
+      "system": false,
+      "flags": 0
+    },
+    {
+      "id": "1554240000000000123",
+      "username": "iris",
+      "discriminator": "0814",
+      "global_name": null,
+      "avatar": null,
+      "avatar_color": 5763719,
+      "bot": false,
+      "system": false,
+      "flags": 0
+    },
+    {
+      "id": "1554240000000000124",
+      "username": "jasper",
+      "discriminator": "0851",
+      "global_name": null,
+      "avatar": null,
+      "avatar_color": 16705372,
+      "bot": false,
+      "system": false,
+      "flags": 0
+    },
+    {
+      "id": "1554240000000000125",
+      "username": "kestrel",
+      "discriminator": "0888",
+      "global_name": "Kestrel",
+      "avatar": null,
+      "avatar_color": 3447003,
+      "bot": false,
+      "system": false,
+      "flags": 0
+    },
+    {
+      "id": "1554240000000000126",
+      "username": "lark",
+      "discriminator": "0925",
+      "global_name": null,
+      "avatar": null,
+      "avatar_color": 15548997,
+      "bot": false,
+      "system": false,
+      "flags": 0
+    },
+    {
+      "id": "1554240000000000127",
+      "username": "maple",
+      "discriminator": "0962",
+      "global_name": null,
+      "avatar": null,
+      "avatar_color": 5763719,
+      "bot": false,
+      "system": false,
+      "flags": 0
+    },
+    {
+      "id": "1554240000000000128",
+      "username": "nettle",
+      "discriminator": "0999",
+      "global_name": "Nettle",
+      "avatar": null,
+      "avatar_color": 16705372,
+      "bot": false,
+      "system": false,
+      "flags": 0
+    },
+    {
+      "id": "1554240000000000129",
+      "username": "onyx",
+      "discriminator": "1036",
+      "global_name": null,
+      "avatar": null,
+      "avatar_color": 3447003,
+      "bot": false,
+      "system": false,
+      "flags": 0
+    },
+    {
+      "id": "1554240000000000130",
+      "username": "poppy",
+      "discriminator": "1073",
+      "global_name": null,
+      "avatar": null,
+      "avatar_color": 15548997,
+      "bot": false,
+      "system": false,
+      "flags": 0
+    },
+    {
+      "id": "1554240000000000131",
+      "username": "quartz",
+      "discriminator": "1110",
+      "global_name": "Quartz",
+      "avatar": null,
+      "avatar_color": 5763719,
+      "bot": false,
+      "system": false,
+      "flags": 0
+    },
+    {
+      "id": "1554240000000000132",
+      "username": "rowan",
+      "discriminator": "1147",
+      "global_name": null,
+      "avatar": null,
+      "avatar_color": 16705372,
+      "bot": false,
+      "system": false,
+      "flags": 0
+    },
+    {
+      "id": "1554240000000000133",
+      "username": "sorrel",
+      "discriminator": "1184",
+      "global_name": null,
+      "avatar": null,
+      "avatar_color": 3447003,
+      "bot": false,
+      "system": false,
+      "flags": 0
+    },
+    {
+      "id": "1554240000000000134",
+      "username": "thistle",
+      "discriminator": "1221",
+      "global_name": "Thistle",
+      "avatar": null,
+      "avatar_color": 15548997,
+      "bot": false,
+      "system": false,
+      "flags": 0
+    }
+  ],
+  "members": [
+    {
+      "user": {
+        "id": "1554240000000000101"
+      },
+      "nick": null,
+      "avatar": null,
+      "roles": [
+        "1554245932155928590"
+      ],
+      "joined_at": "2026-10-01T00:00:00.000Z",
+      "mute": false,
+      "deaf": false
+    },
+    {
+      "user": {
+        "id": "1554240000000000102"
+      },
+      "nick": null,
+      "avatar": null,
+      "roles": [],
+      "joined_at": "2026-10-02T05:13:00.000Z",
+      "mute": false,
+      "deaf": false
+    },
+    {
+      "user": {
+        "id": "1554240000000000103"
+      },
+      "nick": null,
+      "avatar": null,
+      "roles": [],
+      "joined_at": "2026-10-03T10:26:00.000Z",
+      "mute": false,
+      "deaf": false
+    },
+    {
+      "user": {
+        "id": "1554240000000000104"
+      },
+      "nick": "~juniper",
+      "avatar": null,
+      "roles": [],
+      "joined_at": "2026-10-04T15:39:00.000Z",
+      "mute": false,
+      "deaf": false
+    },
+    {
+      "user": {
+        "id": "1554240000000000105"
+      },
+      "nick": null,
+      "avatar": null,
+      "roles": [
+        "1554245932155928590"
+      ],
+      "joined_at": "2026-10-05T20:52:00.000Z",
+      "mute": false,
+      "deaf": false
+    },
+    {
+      "user": {
+        "id": "1554240000000000106"
+      },
+      "nick": null,
+      "avatar": null,
+      "roles": [
+        "1554245932155928580"
+      ],
+      "joined_at": "2026-10-06T01:05:00.000Z",
+      "mute": false,
+      "deaf": false
+    },
+    {
+      "user": {
+        "id": "1554240000000000107"
+      },
+      "nick": null,
+      "avatar": null,
+      "roles": [],
+      "joined_at": "2026-10-07T06:18:00.000Z",
+      "mute": false,
+      "deaf": false
+    },
+    {
+      "user": {
+        "id": "1554240000000000108"
+      },
+      "nick": null,
+      "avatar": null,
+      "roles": [],
+      "joined_at": "2026-10-08T11:31:00.000Z",
+      "mute": false,
+      "deaf": false
+    },
+    {
+      "user": {
+        "id": "1554240000000000109"
+      },
+      "nick": null,
+      "avatar": null,
+      "roles": [
+        "1554245932155928590"
+      ],
+      "joined_at": "2026-10-09T16:44:00.000Z",
+      "mute": false,
+      "deaf": false
+    },
+    {
+      "user": {
+        "id": "1554240000000000110"
+      },
+      "nick": null,
+      "avatar": null,
+      "roles": [],
+      "joined_at": "2026-10-10T21:57:00.000Z",
+      "mute": false,
+      "deaf": false
+    },
+    {
+      "user": {
+        "id": "1554240000000000111"
+      },
+      "nick": "~wren",
+      "avatar": null,
+      "roles": [],
+      "joined_at": "2026-10-11T02:10:00.000Z",
+      "mute": false,
+      "deaf": false
+    },
+    {
+      "user": {
+        "id": "1554240000000000112"
+      },
+      "nick": null,
+      "avatar": null,
+      "roles": [],
+      "joined_at": "2026-10-12T07:23:00.000Z",
+      "mute": false,
+      "deaf": false
+    },
+    {
+      "user": {
+        "id": "1554240000000000113"
+      },
+      "nick": null,
+      "avatar": null,
+      "roles": [
+        "1554245932155928590"
+      ],
+      "joined_at": "2026-10-13T12:36:00.000Z",
+      "mute": false,
+      "deaf": false
+    },
+    {
+      "user": {
+        "id": "1554240000000000114"
+      },
+      "nick": null,
+      "avatar": null,
+      "roles": [],
+      "joined_at": "2026-10-14T17:49:00.000Z",
+      "mute": false,
+      "deaf": false
+    },
+    {
+      "user": {
+        "id": "1554240000000000115"
+      },
+      "nick": null,
+      "avatar": null,
+      "roles": [],
+      "joined_at": "2026-10-15T22:02:00.000Z",
+      "mute": false,
+      "deaf": false
+    },
+    {
+      "user": {
+        "id": "1554240000000000116"
+      },
+      "nick": null,
+      "avatar": null,
+      "roles": [],
+      "joined_at": "2026-10-16T03:15:00.000Z",
+      "mute": false,
+      "deaf": false
+    },
+    {
+      "user": {
+        "id": "1554240000000000117"
+      },
+      "nick": null,
+      "avatar": null,
+      "roles": [
+        "1554245932155928590"
+      ],
+      "joined_at": "2026-10-17T08:28:00.000Z",
+      "mute": false,
+      "deaf": false
+    },
+    {
+      "user": {
+        "id": "1554240000000000118"
+      },
+      "nick": "~dahlia",
+      "avatar": null,
+      "roles": [
+        "1554245932155928580"
+      ],
+      "joined_at": "2026-10-18T13:41:00.000Z",
+      "mute": false,
+      "deaf": false
+    },
+    {
+      "user": {
+        "id": "1554240000000000119"
+      },
+      "nick": null,
+      "avatar": null,
+      "roles": [],
+      "joined_at": "2026-10-19T18:54:00.000Z",
+      "mute": false,
+      "deaf": false
+    },
+    {
+      "user": {
+        "id": "1554240000000000120"
+      },
+      "nick": null,
+      "avatar": null,
+      "roles": [],
+      "joined_at": "2026-10-20T23:07:00.000Z",
+      "mute": false,
+      "deaf": false
+    },
+    {
+      "user": {
+        "id": "1554240000000000121"
+      },
+      "nick": null,
+      "avatar": null,
+      "roles": [
+        "1554245932155928590"
+      ],
+      "joined_at": "2026-10-21T04:20:00.000Z",
+      "mute": false,
+      "deaf": false
+    },
+    {
+      "user": {
+        "id": "1554240000000000122"
+      },
+      "nick": null,
+      "avatar": null,
+      "roles": [],
+      "joined_at": "2026-10-22T09:33:00.000Z",
+      "mute": false,
+      "deaf": false
+    },
+    {
+      "user": {
+        "id": "1554240000000000123"
+      },
+      "nick": null,
+      "avatar": null,
+      "roles": [],
+      "joined_at": "2026-10-23T14:46:00.000Z",
+      "mute": false,
+      "deaf": false
+    },
+    {
+      "user": {
+        "id": "1554240000000000124"
+      },
+      "nick": null,
+      "avatar": null,
+      "roles": [],
+      "joined_at": "2026-10-24T19:59:00.000Z",
+      "mute": false,
+      "deaf": false
+    },
+    {
+      "user": {
+        "id": "1554240000000000125"
+      },
+      "nick": "~kestrel",
+      "avatar": null,
+      "roles": [
+        "1554245932155928590"
+      ],
+      "joined_at": "2026-10-25T00:12:00.000Z",
+      "mute": false,
+      "deaf": false
+    },
+    {
+      "user": {
+        "id": "1554240000000000126"
+      },
+      "nick": null,
+      "avatar": null,
+      "roles": [],
+      "joined_at": "2026-10-26T05:25:00.000Z",
+      "mute": false,
+      "deaf": false
+    },
+    {
+      "user": {
+        "id": "1554240000000000127"
+      },
+      "nick": null,
+      "avatar": null,
+      "roles": [],
+      "joined_at": "2026-10-27T10:38:00.000Z",
+      "mute": false,
+      "deaf": false
+    },
+    {
+      "user": {
+        "id": "1554240000000000128"
+      },
+      "nick": null,
+      "avatar": null,
+      "roles": [],
+      "joined_at": "2026-10-28T15:51:00.000Z",
+      "mute": false,
+      "deaf": false
+    },
+    {
+      "user": {
+        "id": "1554240000000000129"
+      },
+      "nick": null,
+      "avatar": null,
+      "roles": [
+        "1554245932155928590"
+      ],
+      "joined_at": "2026-10-01T20:04:00.000Z",
+      "mute": false,
+      "deaf": false
+    },
+    {
+      "user": {
+        "id": "1554240000000000130"
+      },
+      "nick": null,
+      "avatar": null,
+      "roles": [],
+      "joined_at": "2026-10-02T01:17:00.000Z",
+      "mute": false,
+      "deaf": false
+    },
+    {
+      "user": {
+        "id": "1554240000000000131"
+      },
+      "nick": null,
+      "avatar": null,
+      "roles": [],
+      "joined_at": "2026-10-03T06:30:00.000Z",
+      "mute": false,
+      "deaf": false
+    },
+    {
+      "user": {
+        "id": "1554240000000000132"
+      },
+      "nick": "~rowan",
+      "avatar": null,
+      "roles": [],
+      "joined_at": "2026-10-04T11:43:00.000Z",
+      "mute": false,
+      "deaf": false
+    },
+    {
+      "user": {
+        "id": "1554240000000000133"
+      },
+      "nick": null,
+      "avatar": null,
+      "roles": [
+        "1554245932155928590"
+      ],
+      "joined_at": "2026-10-05T16:56:00.000Z",
+      "mute": false,
+      "deaf": false
+    },
+    {
+      "user": {
+        "id": "1554240000000000134"
+      },
+      "nick": null,
+      "avatar": null,
+      "roles": [],
+      "joined_at": "2026-10-06T21:09:00.000Z",
+      "mute": false,
+      "deaf": false
+    }
+  ],
+  "supplemental": {
+    "1554240000000000101": {
+      "join_source_type": 3,
+      "source_invite_code": null,
+      "inviter_id": "1554240000000000001"
+    },
+    "1554240000000000102": {
+      "join_source_type": 6,
+      "source_invite_code": null,
+      "inviter_id": null
+    },
+    "1554240000000000103": {
+      "join_source_type": 1,
+      "source_invite_code": "forked",
+      "inviter_id": "1554240000000000002"
+    },
+    "1554240000000000105": {
+      "join_source_type": 1,
+      "source_invite_code": "forked",
+      "inviter_id": "1554240000000000002"
+    },
+    "1554240000000000107": {
+      "join_source_type": 1,
+      "source_invite_code": "forked",
+      "inviter_id": "1554240000000000002"
+    },
+    "1554240000000000109": {
+      "join_source_type": 1,
+      "source_invite_code": "forked",
+      "inviter_id": "1554240000000000002"
+    },
+    "1554240000000000111": {
+      "join_source_type": 1,
+      "source_invite_code": "forked",
+      "inviter_id": "1554240000000000002"
+    },
+    "1554240000000000112": {
+      "join_source_type": 6,
+      "source_invite_code": null,
+      "inviter_id": null
+    },
+    "1554240000000000113": {
+      "join_source_type": 1,
+      "source_invite_code": "forked",
+      "inviter_id": "1554240000000000002"
+    },
+    "1554240000000000115": {
+      "join_source_type": 1,
+      "source_invite_code": "forked",
+      "inviter_id": "1554240000000000002"
+    },
+    "1554240000000000117": {
+      "join_source_type": 1,
+      "source_invite_code": "forked",
+      "inviter_id": "1554240000000000002"
+    },
+    "1554240000000000119": {
+      "join_source_type": 1,
+      "source_invite_code": "forked",
+      "inviter_id": "1554240000000000002"
+    },
+    "1554240000000000121": {
+      "join_source_type": 1,
+      "source_invite_code": "forked",
+      "inviter_id": "1554240000000000002"
+    },
+    "1554240000000000122": {
+      "join_source_type": 6,
+      "source_invite_code": null,
+      "inviter_id": null
+    },
+    "1554240000000000123": {
+      "join_source_type": 1,
+      "source_invite_code": "forked",
+      "inviter_id": "1554240000000000002"
+    },
+    "1554240000000000125": {
+      "join_source_type": 1,
+      "source_invite_code": "forked",
+      "inviter_id": "1554240000000000002"
+    },
+    "1554240000000000127": {
+      "join_source_type": 1,
+      "source_invite_code": "forked",
+      "inviter_id": "1554240000000000002"
+    },
+    "1554240000000000129": {
+      "join_source_type": 1,
+      "source_invite_code": "forked",
+      "inviter_id": "1554240000000000002"
+    },
+    "1554240000000000131": {
+      "join_source_type": 1,
+      "source_invite_code": "forked",
+      "inviter_id": "1554240000000000002"
+    },
+    "1554240000000000132": {
+      "join_source_type": 6,
+      "source_invite_code": null,
+      "inviter_id": null
+    },
+    "1554240000000000133": {
+      "join_source_type": 1,
+      "source_invite_code": "forked",
+      "inviter_id": "1554240000000000002"
+    }
+  }
+}

@@ -1,0 +1,29 @@
+eSpeak NG in Flaxative
+======================
+
+This program uses eSpeak NG {{version}} (https://github.com/espeak-ng/espeak-ng), commit
+{{commit}}, under the GNU General Public License version 3 or later (GPL-3.0-or-later). The
+full licence text is in COPYING next to this file. Its data files (espeak-ng-data/) are
+under the same licence.
+
+eSpeak NG is shipped as a separate shared library (libespeak-ng.so.1 on Linux,
+libespeak-ng.dll on Windows) with its compiled data.
+Flaxative uses it to turn text into phonemes for its natural voice and as the system voice on
+Linux. Linking it makes the program as a whole GPL-3.0-or-later, which is compatible with the
+AGPL-3.0-or-later the rest of Flaxative is under.
+
+The library was built (build revision r{{revision}}) from the unmodified source below by
+tools/espeak-ng/build.sh, configured with --without-pcaudiolib --without-sonic --without-klatt
+--without-speechplayer --without-async --without-mbrola: the Linux library natively on
+Ubuntu 22.04, the Windows DLL cross-built with mingw-w64. The build strips the library's
+symbol table. The code is not changed.
+
+Source code
+-----------
+
+The exact source the library was built from, kept next to the built archives:
+
+  eSpeak NG {{version}}
+    {{source_url}}
+    (upstream: {{upstream_source_url}})
+    SHA-256 {{source_sha256}}

@@ -1,0 +1,76 @@
+# The daily-use scenario of `fluxer-devserver` (`fluxer --devserver dailyuse`; Daily use spec §9):
+# the text chat scenario, plus what the daily-use features need.
+#
+# READY comes from `gateway/dailyuse_ready.json`, the text chat READY with:
+#   - `user_guild_settings`: in "Forked", #releases muted, the category "Quiet corner" muted
+#     until two minutes after the server starts (`[[dailyuse.expiring_mute]]`), the category
+#     "Archive" collapsed, #gallery on "Only mentions"; in DMs (`guild_id: null`), the group DM
+#     "Weekend plans" muted;
+#   - relationships of all four types: ada, grace and linus friends, mallory blocked, hedy an
+#     incoming request, nova (`nova#0042`) an outgoing one;
+#   - the voice channel "Small room" (`user_limit = 2`) with grace and linus in it;
+#   - #announcements, where members may not send (from the text chat scenario).
+# `dailyuse/history.json` adds to #general three invite links (`forked`, valid; `oldparty`,
+# unknown; `w33kend`, a group DM), a message of linus mentioning the user (for "Mark unread")
+# and messages from mallory, who is blocked.
+# Invites (`[[dailyuse.invite]]`): `forked` (#general of Forked, which the user is in), the group
+# DM `w33kend`, and `lounge`, which joins "Lounge" (`dailyuse/lounge_guild.json`, not in READY);
+# `oldparty` is unknown. The user moderates voice in Forked (the Moderators role has
+# MUTE_MEMBERS, DEAFEN_MEMBERS and MOVE_MEMBERS). Grace's profile (`dailyuse/profile_grace.json`)
+# has badges, mutual friends and guilds, a timezone and connections; the user's notes start as
+# `rest/user_notes.json`; `dailyuse/report_flow.json` is the message report flow.
+# `dailyuse/big_guild.json` adds "Big", 300 members, not selected: while a session has not
+# subscribed to it with op 14 `active: true`, it gets no message of Big but a
+# `PASSIVE_UPDATES` every `passive_interval_ms`, after a member of Big has posted.
+
+extends = "textchat"
+ready = "dailyuse_ready.json"
+
+# A list replaces the text chat scenario's, so its #general history is repeated here.
+[[messages]]
+channel_id = "1554245923565993984" # #general of "Forked"
+count = 60
+last_id = "1554250000000000001"
+
+[[messages]]
+channel_id = "1554245923565994000" # Big: #lobby
+count = 30
+last_id = "1554250000000000201"
+
+[[messages]]
+channel_id = "1554245923565994001" # Big: #chatter
+count = 30
+last_id = "1554250000000000301"
+
+[dailyuse]
+history = "dailyuse/history.json"
+guilds = ["dailyuse/big_guild.json"]
+# The real gateway's passive sync interval (`guild_passive_sync.erl`).
+passive_interval_ms = 30000
+# true: `POST /read-states/ack` is a 404, as on an instance without it
+# (`dailyuse_legacy_ack.toml`).
+legacy_ack = false
+profiles = ["dailyuse/profile_grace.json"]
+notes = "rest/user_notes.json"
+report_flow = "dailyuse/report_flow.json"
+
+[[dailyuse.expiring_mute]]
+guild_id = "1554245914976059392"      # Forked
+channel_id = "1554245919271026689"    # the category "Quiet corner"
+after_ms = 120000
+
+[[dailyuse.invite]]
+code = "forked"
+channel_id = "1554245923565993984" # #general of Forked
+inviter_id = "1554240000000000002" # ada
+
+[[dailyuse.invite]]
+code = "w33kend"
+channel_id = "1554246065299914760" # the group DM "Weekend plans"
+inviter_id = "1554240000000000002"
+
+[[dailyuse.invite]]
+code = "lounge"
+channel_id = "1554245923565994010" # #welcome of Lounge
+inviter_id = "1554240000000000002"
+guild = "dailyuse/lounge_guild.json"

@@ -1,0 +1,22 @@
+{
+  "op": 0,
+  "d": {
+    "id": "1554240000000000006",
+    "type": 3,
+    "user": {
+      "id": "1554240000000000006",
+      "username": "hedy",
+      "discriminator": "0000",
+      "global_name": "Hedy",
+      "avatar": null,
+      "avatar_color": 15418782,
+      "flags": 0
+    },
+    "since": "2026-11-11T14:06:00.000Z",
+    "nickname": null,
+    "share_voice_activity": true,
+    "friend_shares_voice_activity": true
+  },
+  "s": 9,
+  "t": "RELATIONSHIP_ADD"
+}

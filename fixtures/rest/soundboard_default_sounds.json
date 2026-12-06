@@ -1,0 +1,15 @@
+[
+  {
+    "sound_id": "1",
+    "guild_id": null,
+    "name": "quack",
+    "volume": 1.0,
+    "emoji_id": null,
+    "emoji_name": "🦆",
+    "user_id": null,
+    "available": true,
+    "duration_ms": 620,
+    "content_type": null,
+    "url": null
+  }
+]

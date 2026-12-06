@@ -1,0 +1,8 @@
+# Member cosmetics on a server without them (member cosmetics plan, Task 18): the `cosmetics`
+# scenario on upstream Fluxer. No `member_cosmetics` in the discovery document or READY, every
+# cosmetics route and media path answers 404 `NOT_FOUND` as any unknown route, and no member
+# carries the `cosmetics` key. The same members (orla and Zoé too) are there.
+extends = "cosmetics"
+
+[cosmetics]
+advertised = false

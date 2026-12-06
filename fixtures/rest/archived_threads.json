@@ -1,0 +1,28 @@
+{
+  "threads": [
+    {
+      "id": "1569950000000000401",
+      "type": 10,
+      "guild_id": "1533494601170563073",
+      "parent_id": "1569950000000000004",
+      "owner_id": "1533492756723935786",
+      "name": "1.4 feedback",
+      "last_message_id": "1569950000000000410",
+      "last_pin_timestamp": null,
+      "rate_limit_per_user": 0,
+      "flags": 0,
+      "thread_metadata": {
+        "archived": true,
+        "auto_archive_duration": 1440,
+        "archive_timestamp": "2026-11-11T16:20:00.000Z",
+        "locked": true,
+        "create_timestamp": "2026-11-10T16:20:00.000Z"
+      },
+      "message_count": 7,
+      "total_message_sent": 8,
+      "member_count": 4
+    }
+  ],
+  "members": [],
+  "has_more": false
+}

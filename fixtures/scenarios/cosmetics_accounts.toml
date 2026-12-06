@@ -1,0 +1,31 @@
+# Member cosmetics across accounts (member cosmetics plan, Task 34): the `cosmetics` scenario
+# with a second login on the same world and, beside it, the same world on upstream Fluxer.
+#
+# - `demo2` / `demo` signs in as "dora" (the `multi` scenario's second persona; her id is
+#   grace's here), a member of "Forked": she sees what `demo` wears there.
+# - `DevWorlds::spawn` also starts `cosmetics_unsupported` on `localhost`: a server without
+#   member cosmetics, for an account beside the first in one client.
+# - The steps are played only by name (`cosmetics_script().trigger(name)`): "lanterns" adds a
+#   banner to "Second Guild", "paper_boats" one to "Forked", each with its
+#   `GUILD_NAMEPLATES_UPDATE`.
+extends = "cosmetics"
+
+[worlds]
+second = "cosmetics_unsupported"
+
+[[persona]]
+login = "demo2"
+login_ok = "rest/login_ok_demo2.json"
+ready = "rest/ready_demo2.json"
+
+[[cosmetics.step]]
+name = "lanterns"
+kind = "nameplates_update"
+guild_id = "1554245914976059393"
+add = "cosmetics/scenario/step_lanterns.json"
+
+[[cosmetics.step]]
+name = "paper_boats"
+kind = "nameplates_update"
+guild_id = "1554245914976059392"
+add = "cosmetics/scenario/step_paper_boats.json"

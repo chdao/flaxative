@@ -1,0 +1,185 @@
+installation_id = "00000000-0000-4000-8000-000000000001"
+sidebar_width = 300
+notifications_enabled = true
+next_account_key = 2
+front = 1
+
+[window]
+w = 1280
+h = 800
+maximized = false
+
+[status_api]
+enabled = false
+token = "io-baseline-status-token-made-up"
+
+[voice]
+self_mute = true
+self_deaf = false
+
+[voice.settings]
+auto_gain_control = true
+call_layout = "focus"
+camera_resolution = "medium"
+device_audio_monitor = false
+disable_pip_popout_screen_share = false
+disable_stream_previews = false
+echo_cancellation = true
+experimental_e2ee = false
+hide_stream_preview = false
+input_device = "default"
+input_volume = 100
+linux_audio_capture_device_select = false
+linux_audio_capture_granular_select = false
+linux_audio_capture_ignore_devices = true
+linux_audio_capture_ignore_input_media = true
+linux_audio_capture_ignore_virtual = false
+linux_audio_capture_only_default_speakers = true
+linux_audio_capture_only_speakers = true
+mirror_camera = true
+mute_stream_audio = false
+output_device = "default"
+output_volume = 80
+pause_own_screen_share_preview_on_unfocus = true
+pip_corner = "bottom-right"
+preferred_screen_share_codec = "auto"
+preferred_video_codec = "auto"
+prioritize_speaking_participants = false
+processing_mode = "voice"
+ptt_release_delay_ms = 20
+screen_share_audio_source_mode = "system"
+screen_share_av1 = true
+screen_share_content_hint = "text"
+screen_share_encoder_mode = "auto"
+screen_share_hevc_opt_in = false
+screen_share_scalability_mode = "auto"
+screenshare_resolution = "medium"
+share_app_audio = true
+share_desktop_audio = true
+share_device_audio = true
+show_connection_avatar_stack = true
+show_connection_id = true
+show_connection_volume_controls = false
+show_my_own_camera = true
+show_my_own_screen_share = true
+show_non_video_participants = true
+skip_hide_own_camera_confirm = false
+soundboard_sounds_enabled = true
+soundboard_volume = 100
+streaming_mode = "screenshare"
+transmit_mode = "voice_activity"
+vad_auto_sensitivity = true
+vad_threshold = 50
+video_device = "default"
+video_frame_rate = 30
+window_share_audio_source_mode = "shared_window"
+
+[media]
+volume = 1.0
+muted = false
+audio_rate = 1.0
+voice_message_rate = 1.0
+
+[update]
+automatic = true
+
+[chat]
+hide_blocked_messages = false
+hide_crosspost_nudge = false
+
+[chat.settings]
+auto_send_gifs = true
+autocomplete_custom_emojis = true
+autocomplete_default_emojis = true
+autocomplete_memes = true
+autocomplete_stickers = true
+convert_emoticons = false
+keep_attachments_on_empty_edit = false
+message_double_click_actions = false
+save_gif_favorites_as_saved_media = false
+scroll_to_bottom_on_send = true
+show_attachment_expiry_indicator = true
+show_emoji_button = true
+show_gif_button = true
+show_gif_indicator = true
+show_media_delete_button = true
+show_media_download_button = true
+show_media_favorite_button = true
+show_memes_button = true
+show_message_action_bar = true
+show_message_action_bar_only_more = false
+show_message_action_bar_quick_reactions = true
+show_message_action_bar_shift_expand = true
+show_send_button = false
+show_stickers_button = true
+show_suppress_embeds_button = true
+skip_mark_all_read_confirmation = false
+
+[shell]
+autostart = false
+close_to_tray = true
+dark_taskbar_badge = false
+direct_input = false
+input_hook = "auto"
+minimize_to_tray = false
+portal_consent = "unset"
+remember_window_state = true
+show_tray_icon = true
+start_minimized = false
+status_api_control = false
+tray_icon_colored = true
+unread_badge = true
+
+[keybinds]
+
+[notifications.sounds]
+
+[overlay]
+corner = "top_left"
+enabled = false
+in_captures = false
+join_leave_notes = true
+list = "everyone"
+media_marks = true
+opacity = 85
+output = ""
+show_self = true
+show_when = "unfocused"
+size = "medium"
+
+[games]
+added = []
+detect = false
+hidden = []
+notice_seen = false
+quick_share = true
+quick_share_profile = "gaming"
+share = true
+show_elapsed = true
+
+[appearance]
+local_theme = "dark"
+theme_sync = true
+zoom = 100
+
+[accessibility]
+keep_animated_emoji_under_reduced_motion = false
+keep_gif_auto_play_under_reduced_motion = false
+keep_sticker_animation_under_reduced_motion = false
+reduced_motion = false
+sync_reduced_motion = true
+
+[streamer]
+auto_enable = false
+disable_notifications = true
+disable_sounds = true
+enabled = false
+hide_invite_links = true
+hide_personal_information = true
+
+[[accounts]]
+avatar = "a_6d0f3b1e2c4a5978"
+instance_url = "http://127.0.0.1:<port>/"
+key = 1
+user_id = "1554240000000000001"
+username = "charlie"

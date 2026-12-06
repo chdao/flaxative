@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "channel": "nightly",
+  "version": "2026.1113.412",
+  "commit": "5817ae6c0d4b2f9a1e3c7d8b6a5f4e3d2c1b0a99",
+  "branch": "textchat",
+  "published_at": "2026-11-13T18:02:11Z",
+  "notes_url": "https://git.forked.io/charles/fluxer-native/releases/tag/native-2026.1113.412",
+  "minimum_version": null,
+  "assets": {
+    "linux-x86_64": {
+      "name": "Flaxative-2026.1113.412-linux-x86_64.AppImage",
+      "url": "https://git.forked.io/charles/fluxer-native/releases/download/native-2026.1113.412/Flaxative-2026.1113.412-linux-x86_64.AppImage",
+      "sha256": "5a0d1c9e3b7f2a4c6e8d0b1f3a5c7e9d2b4f6a8c0e1d3b5f7a9c2e4d6b8f0a13",
+      "size": 187654321,
+      "kind": "appimage"
+    },
+    "windows-x86_64": {
+      "name": "Flaxative-2026.1113.412-win-x64-Setup.exe",
+      "url": "https://git.forked.io/charles/fluxer-native/releases/download/native-2026.1113.412/Flaxative-2026.1113.412-win-x64-Setup.exe",
+      "sha256": "c3e5a7b9d1f2e4c6a8b0d2f4e6a8c0b2d4f6e8a0c2b4d6f8e0a2c4b6d8f0e2a4",
+      "size": 98765432,
+      "kind": "velopack",
+      "velopack": {
+        "version": "2026.1113.412",
+        "feed": "releases.nightly.json",
+        "package": {
+          "name": "Flaxative-2026.1113.412-nightly-full.nupkg",
+          "sha256": "8739c76e681f900923b900c9df0ef75cf421d39cabb54650c4b9ad19b6a76d85",
+          "size": 22
+        }
+      }
+    }
+  }
+}

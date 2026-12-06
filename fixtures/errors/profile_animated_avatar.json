@@ -1,0 +1,11 @@
+{
+  "code": "INVALID_FORM_BODY",
+  "message": "Input Validation Error",
+  "errors": [
+    {
+      "path": "avatar",
+      "message": "Animated avatars require Premium.",
+      "code": "ANIMATED_AVATARS_REQUIRE_PREMIUM"
+    }
+  ]
+}

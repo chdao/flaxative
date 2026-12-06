@@ -1,0 +1,54 @@
+# "Voice connection confirmation" (#1539): the voice scenario with the signed-in user (charlie)
+# already in voice on other devices, so that joining asks first
+# (`fluxer --devserver voice_devices`).
+#
+# Right after READY (the timeline's first steps) charlie is in
+#   Hangout: on a phone (`charlie-phone`), besides ada, grace and hedy;
+#   Gaming:  on a laptop and a tablet (`charlie-laptop`, `charlie-tablet`), besides linus.
+# Clicking Hangout asks with "from 1 other device", Gaming with "from 2 other devices".
+# "Switch to this device" ends those connections (op 4 with no channel and their connection
+# ids; the server ends a connection of the user's whichever session holds it) and joins.
+#
+# On request (`DevServer::voice_script().trigger(name)`): `phone-leaves` (the phone hangs up
+# while the question is open) and `phone-returns`.
+
+extends = "voice"
+
+# Replaces the voice scenario's steps: nobody speaks or plays sounds by themselves here.
+[[voice.step]]
+name = "phone-joins"
+after_ms = 0
+kind = "join"
+user_id = "1554240000000000001"
+channel_id = "1554245927860961280" # Hangout
+connection_id = "charlie-phone"
+
+[[voice.step]]
+name = "laptop-joins"
+after_ms = 0
+kind = "join"
+user_id = "1554240000000000001"
+channel_id = "1554245927860961282" # Gaming
+connection_id = "charlie-laptop"
+
+[[voice.step]]
+name = "tablet-joins"
+after_ms = 0
+kind = "join"
+user_id = "1554240000000000001"
+channel_id = "1554245927860961282" # Gaming
+connection_id = "charlie-tablet"
+self_mute = true
+
+[[voice.step]]
+name = "phone-leaves"
+kind = "leave"
+user_id = "1554240000000000001"
+connection_id = "charlie-phone"
+
+[[voice.step]]
+name = "phone-returns"
+kind = "join"
+user_id = "1554240000000000001"
+channel_id = "1554245927860961280" # Hangout
+connection_id = "charlie-phone"

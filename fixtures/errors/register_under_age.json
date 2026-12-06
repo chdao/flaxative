@@ -1,0 +1,11 @@
+{
+  "code": "INVALID_FORM_BODY",
+  "message": "Input Validation Error",
+  "errors": [
+    {
+      "path": "date_of_birth",
+      "message": "You must be at least 13 years old to create an account.",
+      "code": "MUST_BE_MINIMUM_AGE"
+    }
+  ]
+}

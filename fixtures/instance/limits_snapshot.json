@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "traitDefinitions": ["premium"],
+  "rules": [
+    {"id": "default", "limits": {"max_screen_share_bitrate": 6000000}},
+    {
+      "id": "premium",
+      "filters": {"traits": ["Premium"]},
+      "limits": {"feature_higher_video_quality": 1, "max_screen_share_bitrate": 15000000}
+    },
+    {
+      "id": "premium-boosted",
+      "filters": {"traits": ["premium"], "guildFeatures": ["BOOSTED"]},
+      "limits": {"max_screen_share_bitrate": 9000000}
+    }
+  ]
+}

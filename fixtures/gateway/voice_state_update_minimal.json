@@ -1,0 +1,9 @@
+{
+  "op": 0,
+  "d": {
+    "user_id": "1554240000000000003",
+    "connection_id": "quiet-otter"
+  },
+  "s": 13,
+  "t": "VOICE_STATE_UPDATE"
+}

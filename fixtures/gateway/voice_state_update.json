@@ -1,0 +1,43 @@
+{
+  "op": 0,
+  "d": {
+    "guild_id": "1554245914976059392",
+    "channel_id": "1554245927860961280",
+    "user_id": "1554240000000000002",
+    "connection_id": "amber-kestrel",
+    "session_id": "3f6c1d0e5b7a4c2e9d8f0a1b2c3d4e5f",
+    "is_mobile": false,
+    "mute": false,
+    "deaf": false,
+    "self_mute": true,
+    "self_deaf": false,
+    "self_video": false,
+    "self_stream": true,
+    "viewer_stream_keys": ["1554245914976059392:1554245927860961280:quiet-otter"],
+    "suppress": false,
+    "e2ee_capable": false,
+    "p2p": false,
+    "version": 3,
+    "member": {
+      "user": {
+        "id": "1554240000000000002",
+        "username": "ada",
+        "discriminator": "0000",
+        "global_name": "Ada L.",
+        "avatar": null,
+        "avatar_color": 15548997,
+        "bot": false,
+        "system": false,
+        "flags": 0
+      },
+      "nick": "ada",
+      "avatar": null,
+      "roles": [],
+      "joined_at": "2026-10-02T18:04:11.000Z",
+      "mute": false,
+      "deaf": false
+    }
+  },
+  "s": 12,
+  "t": "VOICE_STATE_UPDATE"
+}

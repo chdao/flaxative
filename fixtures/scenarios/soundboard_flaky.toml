@@ -1,0 +1,8 @@
+# The fork server (soundboard routes served, nothing advertised) while its edge proxy
+# answers 502 (#1407): the first three `GET /soundboard-default-sounds`, every try of the
+# client's probe at READY, fail, so the client does not know yet; the next one succeeds.
+extends = "voice"
+
+[voice]
+soundboard = "unadvertised"
+default_sounds_failures = 3

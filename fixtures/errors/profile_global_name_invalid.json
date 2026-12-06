@@ -1,0 +1,11 @@
+{
+  "code": "INVALID_FORM_BODY",
+  "message": "Input Validation Error",
+  "errors": [
+    {
+      "path": "global_name",
+      "message": "Global name must be between 1 and 32 characters.",
+      "code": "GLOBAL_NAME_LENGTH_INVALID"
+    }
+  ]
+}

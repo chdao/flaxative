@@ -1,0 +1,42 @@
+# The ONNX Runtime Flaxative ships for the natural voice (read aloud plan Task 4): the one
+# place its version and checksums live.
+#
+# Mirrored, not rebuilt: the upstream is Microsoft's official CPU build as published on
+# nuget.org (`Microsoft.ML.OnnxRuntime`; github.com/microsoft/onnxruntime answered 404 on
+# 2026-12-04, spike §1). tools/onnxruntime/repack.sh keeps only the library, LICENSE and
+# ThirdPartyNotices.txt per target, and .forgejo/workflows/onnxruntime.yaml attaches the
+# archives to the release `onnxruntime-<version>-r<revision>`; a person commits the printed
+# `[artifacts.*]` checksums here. CI and packaging fetch from Forgejo only.
+#
+# The Windows archive also carries the Visual C++ runtime DLLs `onnxruntime.dll` imports
+# (`[vc_runtime]`, Charles 2026-12-04): Microsoft's app-local redistribution, taken unchanged
+# from the official Visual C++ 2015-2022 Redistributable pinned below, each DLL checked against
+# its SHA-256 here, and shipped next to `flaxative.exe`.
+revision = 2
+
+[onnxruntime]
+version = "1.32.0"
+
+[upstream]
+url = "https://api.nuget.org/v3-flatcontainer/microsoft.ml.onnxruntime/1.32.0/microsoft.ml.onnxruntime.1.32.0.nupkg"
+sha256 = "a9150bc2992cbbb6722070da9910e1ffa989a8bfc67bdd5bb8e745ca755641db"
+
+[vc_runtime]
+version = "14.44.35211.0"
+url = "https://download.visualstudio.microsoft.com/download/pr/e9604e21-4b79-4096-a4b3-1b63d4b55b4d/CC0FF0EB1DC3F5188AE6300FAEF32BF5BEEBA4BDD6E8E445A9184072096B713B/VC_redist.x64.exe"
+sha256 = "cc0ff0eb1dc3f5188ae6300faef32bf5beeba4bdd6e8e445a9184072096b713b"
+
+# Exactly the DLLs onnxruntime.dll imports (and they import only each other and Windows).
+[vc_runtime.dlls]
+"msvcp140.dll" = "0f885b509a685d2bbfa652fed26b5fb31d88fbdab0a978c641d1c7b8aa460aa9"
+"msvcp140_1.dll" = "bfad5aef4c63a669e3c140655cdfdf395b6c979b400a447bd5dcb65ed8826c3d"
+"vcruntime140.dll" = "d5e4d9a3e835fa679450145d6a7d94e36573a509317111904d9b3712c30d9066"
+"vcruntime140_1.dll" = "1f2d41c4aa5db0bc33ebf7b66d72943a817d7ce6cbe880502a9403823633093f"
+
+[artifacts.linux-x86_64]
+url = "https://git.forked.io/charles/fluxer-native/releases/download/onnxruntime-1.32.0-r2/onnxruntime-1.32.0-r2-linux-x86_64.tar.gz"
+sha256 = "e09d54f936bcaae2f0bf5c55964708ecc0fe0b00f2be9fe9458483e8794df17e"
+
+[artifacts.win-x64]
+url = "https://git.forked.io/charles/fluxer-native/releases/download/onnxruntime-1.32.0-r2/onnxruntime-1.32.0-r2-win-x64.tar.gz"
+sha256 = "58b43a2f7ef0b3a908e9db4dc5464970dd6c2d8d9cdd0abe63ac0c537b962ad0"

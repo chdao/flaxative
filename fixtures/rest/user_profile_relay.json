@@ -1,0 +1,23 @@
+{
+  "user": {
+    "id": "1554240000000000003",
+    "username": "relay",
+    "discriminator": "0000",
+    "global_name": null,
+    "avatar": null,
+    "avatar_color": 3447003,
+    "bot": true,
+    "flags": 0
+  },
+  "user_profile": {
+    "bio": null,
+    "pronouns": null,
+    "banner": null,
+    "banner_color": 3066993,
+    "accent_color": 3066993
+  },
+  "profile_badges": [],
+  "operator_pass_since": null,
+  "connected_accounts": [],
+  "timezone_offset": null
+}

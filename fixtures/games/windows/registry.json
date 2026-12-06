@@ -1,0 +1,26 @@
+{
+  "registry": {
+    "steam_path": "C:/Steam",
+    "running_app_id": 4242420,
+    "apps": { "4242420": { "running": 1 } }
+  },
+  "processes": [
+    { "pid": 1000, "ppid": 900, "exe": "explorer.exe" },
+    { "pid": 1200, "ppid": 1000, "exe": "steam.exe" },
+    { "pid": 1300, "ppid": 1200, "exe": "steamwebhelper.exe" },
+    { "pid": 1301, "ppid": 1300, "exe": "steamwebhelper.exe" },
+    { "pid": 1400, "ppid": 1200, "exe": "ExampleQuest.exe" },
+    { "pid": 1401, "ppid": 1400, "exe": "UnityCrashHandler64.exe" },
+    { "pid": 1500, "ppid": 1000, "exe": "examplebrowser.exe" }
+  ],
+  "image_paths": {},
+  "files": {
+    "C:/Steam/steamapps/libraryfolders.vdf": "\"libraryfolders\"\n{\n\t\"0\"\n\t{\n\t\t\"path\"\t\t\"C:\\\\Steam\"\n\t\t\"apps\"\n\t\t{\n\t\t\t\"4242420\"\t\t\"1234567\"\n\t\t}\n\t}\n}\n",
+    "C:/Steam/steamapps/appmanifest_4242420.acf": "\"AppState\"\n{\n\t\"appid\"\t\t\"4242420\"\n\t\"name\"\t\t\"Example Quest\"\n\t\"StateFlags\"\t\t\"4\"\n\t\"installdir\"\t\t\"Example Quest\"\n}\n"
+  },
+  "expected": {
+    "games": [
+      { "app_id": 4242420, "name": "Example Quest", "source": "registry", "pids": [1400] }
+    ]
+  }
+}

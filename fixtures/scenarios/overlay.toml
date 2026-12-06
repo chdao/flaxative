@@ -1,0 +1,164 @@
+# The overlay scenario of `fluxer-devserver` (`fluxer --devserver overlay`): a crowded voice
+# channel for the in-game voice overlay (Overlay spec §8; plan Task 12), an empty one, a DM for a
+# call, and the scripted steps the overlay's acceptance test drives. No LiveKit server: the
+# client's fake room follows the steps (see the crate README). Every name is made up and nobody
+# has an avatar.
+#
+# READY comes from `gateway/overlay_ready.json`, the camera scenario's "Forked" guild with:
+#   - Hangout: 13 members, so that with the signed-in user (charlie) the overlay has more than
+#     its 10 rows:
+#       ada (camera on), grace (streaming: her own key in her viewer keys), hedy (deafened),
+#       Juniper and Kestrel (muted), Marlowe (server-muted), Odette, Quill, Rosalind, Zephyr,
+#       "Bartholomew Featherstonehaugh-Winterbottom the Third" (a long name),
+#       "نور الهدى" (a right-to-left name) and "Pixel 🎮" (a name with an emoji);
+#   - Gaming: empty (it denies STREAM to @everyone, as in the camera scenario);
+#   - the DM with ada, for a call.
+# The signed-in user is in no channel; linus and relay are members in no channel.
+
+ready = "overlay_ready.json"
+
+[[messages]]
+channel_id = "1554245923565993984" # #general of "Forked"
+count = 40
+last_id = "1554250000000000001"
+
+[[event]]
+after_ms = 300
+t = "GUILD_CREATE"
+fixture = "guild_create.json"
+
+[voice]
+endpoint = "fake://room"
+token = "dev"
+
+# Scripted steps, all on request (`DevServer::voice_script().trigger(name)`), so that the
+# acceptance test decides when each happens. Overlay kinds: `together` (several steps played
+# at once) and `media_connection` (the signed-in user's media connection drops or returns);
+# see the crate README.
+
+# A member starts and stops speaking (ada sorts among the first rows).
+[[voice.step]]
+name = "ada-speaks"
+kind = "speak"
+user_id = "1554240000000000002"
+
+[[voice.step]]
+name = "ada-stops"
+kind = "speak"
+user_id = "1554240000000000002"
+speaking = false
+
+# A member beyond the tenth row speaks (Zephyr sorts after every other Latin name).
+[[voice.step]]
+name = "zephyr-speaks"
+kind = "speak"
+user_id = "1554240000000001010"
+
+[[voice.step]]
+name = "zephyr-stops"
+kind = "speak"
+user_id = "1554240000000001010"
+speaking = false
+
+# One joins Hangout, then leaves it.
+[[voice.step]]
+name = "linus-joins"
+kind = "join"
+user_id = "1554240000000000005"
+channel_id = "1554245927860961280" # Hangout
+connection_id = "calm-lynx"
+
+[[voice.step]]
+name = "linus-leaves"
+kind = "leave"
+user_id = "1554240000000000005"
+
+# Six change at once (more than five: no join or leave notes): six members without marks leave
+# together, then come back together on the same connections.
+[[voice.step]]
+name = "six-leave"
+kind = "together"
+
+[[voice.step.steps]]
+kind = "leave"
+user_id = "1554240000000001001"
+
+[[voice.step.steps]]
+kind = "leave"
+user_id = "1554240000000001002"
+
+[[voice.step.steps]]
+kind = "leave"
+user_id = "1554240000000001003"
+
+[[voice.step.steps]]
+kind = "leave"
+user_id = "1554240000000001007"
+
+[[voice.step.steps]]
+kind = "leave"
+user_id = "1554240000000001008"
+
+[[voice.step.steps]]
+kind = "leave"
+user_id = "1554240000000001009"
+
+[[voice.step]]
+name = "six-return"
+kind = "together"
+
+[[voice.step.steps]]
+kind = "join"
+user_id = "1554240000000001001"
+channel_id = "1554245927860961280"
+connection_id = "long-heron"
+
+[[voice.step.steps]]
+kind = "join"
+user_id = "1554240000000001002"
+channel_id = "1554245927860961280"
+connection_id = "quiet-ibis"
+
+[[voice.step.steps]]
+kind = "join"
+user_id = "1554240000000001003"
+channel_id = "1554245927860961280"
+connection_id = "bright-newt"
+
+[[voice.step.steps]]
+kind = "join"
+user_id = "1554240000000001007"
+channel_id = "1554245927860961280"
+connection_id = "late-crane"
+
+[[voice.step.steps]]
+kind = "join"
+user_id = "1554240000000001008"
+channel_id = "1554245927860961280"
+connection_id = "warm-otter"
+
+[[voice.step.steps]]
+kind = "join"
+user_id = "1554240000000001009"
+channel_id = "1554245927860961280"
+connection_id = "tidy-wren"
+
+# The signed-in user's media connection drops (the client shows "Reconnecting…"), then comes
+# back. Nothing is sent on the gateway: only subscribers (the fake room) see these. Both need
+# the signed-in user in voice.
+[[voice.step]]
+name = "connection-drops"
+kind = "media_connection"
+connected = false
+
+[[voice.step]]
+name = "connection-returns"
+kind = "media_connection"
+connected = true
+
+# ada calls the signed-in user in their DM: a DM call.
+[[voice.step]]
+name = "ada-calls"
+kind = "call_create"
+channel_id = "1554246065299914752" # the DM with ada
+user_id = "1554240000000000002"

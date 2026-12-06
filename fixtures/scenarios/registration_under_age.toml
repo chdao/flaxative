@@ -1,0 +1,8 @@
+# Registration (#1352): an instance that collects the date of birth refuses every form as
+# under its minimum age (`errors/register_under_age.json`, `MUST_BE_MINIMUM_AGE` on
+# `date_of_birth`), which blocks registration on the machine for a day.
+extends = "basic"
+
+[registration]
+collect_date_of_birth = true
+refuse = "errors/register_under_age.json"

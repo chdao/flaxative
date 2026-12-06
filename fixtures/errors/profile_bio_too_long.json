@@ -1,0 +1,11 @@
+{
+  "code": "INVALID_FORM_BODY",
+  "message": "Input Validation Error",
+  "errors": [
+    {
+      "path": "bio",
+      "message": "Text must not exceed 320 characters.",
+      "code": "CONTENT_EXCEEDS_MAX_LENGTH"
+    }
+  ]
+}

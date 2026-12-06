@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 230" width="700" height="230" font-family="sans-serif" font-size="12">
+  <title>Name banner, 640 by 128: what a member row covers and dims</title>
+  <defs>
+    <linearGradient id="art" x1="0" x2="1">
+      <stop offset="0" stop-color="#3b2a7a"/><stop offset="0.6" stop-color="#c24f8f"/><stop offset="1" stop-color="#ffb347"/>
+    </linearGradient>
+    <linearGradient id="dim" x1="0" x2="1">
+      <stop offset="0" stop-color="#2b2d31" stop-opacity="0.72"/>
+      <stop offset="0.35" stop-color="#2b2d31" stop-opacity="0.36"/>
+      <stop offset="0.70" stop-color="#2b2d31" stop-opacity="0"/>
+      <stop offset="1" stop-color="#2b2d31" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect x="0" y="0" width="700" height="230" fill="#ffffff"/>
+  <g transform="translate(30,30)">
+    <rect width="640" height="128" fill="url(#art)"/>
+    <rect width="640" height="128" fill="url(#dim)"/>
+    <!-- cut on a one-line row (top and bottom 12 px) -->
+    <rect width="640" height="12" fill="#000" fill-opacity="0.45"/>
+    <rect y="116" width="640" height="12" fill="#000" fill-opacity="0.45"/>
+    <!-- cut on a three-line row (left 73 px) -->
+    <rect width="73" height="128" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="6 4"/>
+    <!-- avatar and name as drawn over it -->
+    <circle cx="62" cy="64" r="41" fill="#e3e5e8" stroke="#111" stroke-width="2"/>
+    <text x="62" y="68" text-anchor="middle" fill="#111">avatar</text>
+    <rect x="129" y="38" width="240" height="52" fill="#2b2d31" fill-opacity="0.55" rx="6"/>
+    <text x="139" y="70" fill="#fff" font-size="26" font-weight="bold">Name  [TAG]</text>
+    <line x1="448" y1="-8" x2="448" y2="136" stroke="#111" stroke-width="2" stroke-dasharray="4 3"/>
+  </g>
+  <g fill="#111">
+    <text x="30" y="20">0</text>
+    <text x="478" y="20" text-anchor="middle">x = 448 (70 %)</text>
+    <text x="670" y="20" text-anchor="end">640</text>
+    <text x="30" y="178">dimmed towards the left; text and its soft shade on top</text>
+    <text x="670" y="178" text-anchor="end">full strength</text>
+    <text x="30" y="198">dark bands: cut off on a one-line row (top and bottom 12 px)</text>
+    <text x="30" y="216">dashed box: cut off on a row with a status and a game (left 73 px)</text>
+  </g>
+</svg>

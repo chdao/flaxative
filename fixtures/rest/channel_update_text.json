@@ -1,0 +1,6 @@
+{
+  "name": "announcements",
+  "topic": "News from the team",
+  "rate_limit_per_user": 30,
+  "type": 5
+}

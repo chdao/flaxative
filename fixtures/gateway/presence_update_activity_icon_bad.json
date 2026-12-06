@@ -1,0 +1,127 @@
+{
+  "_comment": "Activity entries whose icon must each read as no icon (game icons plan Task 1, garbage_icons_read_as_none). Each entry is read on its own, as the first of a presence's activities.",
+  "entries": [
+    {
+      "type": 0,
+      "name": "Example Quest",
+      "started_at": 1795285800000,
+      "icon": "3f9c0a7d12e4b8a6"
+    },
+    {
+      "type": 0,
+      "name": "Example Quest",
+      "started_at": 1795285800000,
+      "icon": [
+        "steam",
+        "3f9c0a7d12e4b8a6"
+      ]
+    },
+    {
+      "type": 0,
+      "name": "Example Quest",
+      "started_at": 1795285800000,
+      "icon": {}
+    },
+    {
+      "type": 0,
+      "name": "Example Quest",
+      "started_at": 1795285800000,
+      "icon": {
+        "source": "steam",
+        "hash": "3f9c0a7d12e4b8a"
+      }
+    },
+    {
+      "type": 0,
+      "name": "Example Quest",
+      "started_at": 1795285800000,
+      "icon": {
+        "source": "steam",
+        "hash": "3f9c0a7d12e4b8a6f"
+      }
+    },
+    {
+      "type": 0,
+      "name": "Example Quest",
+      "started_at": 1795285800000,
+      "icon": {
+        "source": "steam",
+        "hash": "3F9C0A7D12E4B8A6"
+      }
+    },
+    {
+      "type": 0,
+      "name": "Example Quest",
+      "started_at": 1795285800000,
+      "icon": {
+        "source": "steam",
+        "hash": "../../x"
+      }
+    },
+    {
+      "type": 0,
+      "name": "Example Quest",
+      "started_at": 1795285800000,
+      "icon": {
+        "source": "steam",
+        "hash": "3f9c0a7d12e4b8a6.webp"
+      }
+    },
+    {
+      "type": 0,
+      "name": "Example Quest",
+      "started_at": 1795285800000,
+      "icon": {
+        "source": "steam",
+        "hash": "https://evil.example/a"
+      }
+    },
+    {
+      "type": 0,
+      "name": "Example Quest",
+      "started_at": 1795285800000,
+      "icon": 42
+    },
+    {
+      "type": 0,
+      "name": "Example Quest",
+      "started_at": 1795285800000,
+      "icon": {
+        "source": "steam",
+        "hash": null
+      }
+    },
+    {
+      "type": 0,
+      "name": "Example Quest",
+      "started_at": 1795285800000,
+      "icon": {
+        "source": "steam",
+        "hash": 1234567890123456
+      }
+    },
+    {
+      "type": 0,
+      "name": "Example Quest",
+      "started_at": 1795285800000,
+      "icon": {
+        "hash": "3f9c0a7d12e4b8a6"
+      }
+    },
+    {
+      "type": 0,
+      "name": "Example Quest",
+      "started_at": 1795285800000,
+      "icon": {
+        "source": null,
+        "hash": "3f9c0a7d12e4b8a6"
+      }
+    },
+    {
+      "type": 0,
+      "name": "Example Quest",
+      "started_at": 1795285800000,
+      "icon": null
+    }
+  ]
+}

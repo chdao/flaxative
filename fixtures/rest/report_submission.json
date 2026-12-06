@@ -1,0 +1,19 @@
+{
+  "channel_id": "1533494601355112451",
+  "message_id": "1569823346768498692",
+  "revision_hash": "4be1c09a7f3d2e65",
+  "locale": "en-US",
+  "steps": [
+    {
+      "screen_id": "root_message",
+      "option_id": "private_info"
+    },
+    {
+      "screen_id": "private_info",
+      "item_ids": [
+        "email",
+        "address"
+      ]
+    }
+  ]
+}

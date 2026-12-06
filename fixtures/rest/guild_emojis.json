@@ -1,0 +1,32 @@
+[
+  {
+    "id": "1539982384693272577",
+    "name": "blobwave",
+    "animated": false,
+    "nsfw": false,
+    "user": {
+      "id": "1533492756723935786",
+      "username": "charles",
+      "discriminator": "0001",
+      "global_name": "Charles",
+      "avatar": "a5a5a5a5f00df00df00df00da5a5a5a5",
+      "avatar_color": 4886754,
+      "flags": 0
+    }
+  },
+  {
+    "id": "1539982384693272578",
+    "name": "partyparrot",
+    "animated": true,
+    "nsfw": false,
+    "user": {
+      "id": "1533492756723935786",
+      "username": "charles",
+      "discriminator": "0001",
+      "global_name": "Charles",
+      "avatar": "a5a5a5a5f00df00df00df00da5a5a5a5",
+      "avatar_color": 4886754,
+      "flags": 0
+    }
+  }
+]

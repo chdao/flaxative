@@ -1,0 +1,171 @@
+# The voice scenario of `fluxer-devserver` (`fluxer --devserver voice`): everything the voice
+# UI and the screenshot tests need, with no LiveKit server.
+#
+# READY comes from `gateway/voice_ready.json`: the "Forked" guild has two voice channels and
+# four members already in voice:
+#   Hangout: ada (talking), grace (muted), hedy (deafened)
+#   Gaming:  linus, on two devices (desktop, and a muted phone)
+# The signed-in user (charlie) is in no channel. Joining one (op 4) is answered with a
+# VOICE_STATE_UPDATE and a VOICE_SERVER_UPDATE for the fake endpoint below.
+
+# READY fixture, a file in `fixtures/gateway` (default: `ready.json`).
+ready = "voice_ready.json"
+
+[[messages]]
+channel_id = "1554245923565993984" # #general of "Forked"
+count = 40
+last_id = "1554250000000000001"
+
+[[event]]
+after_ms = 300
+t = "GUILD_CREATE"
+fixture = "guild_create.json"
+
+[voice]
+# What VOICE_SERVER_UPDATE says. Nothing listens there: the client's fake room takes it.
+endpoint = "fake://room"
+token = "dev"
+# The instance lets users upload entrance sounds (`feature_voice_entrance_sounds` = 1 in the
+# discovery document's limits; the server's default is 0).
+entrance_sounds_enabled = true
+
+# Soundboard sounds. `file` is a clip in `fixtures/media`, served at `/media/<file>`; a sound
+# with a `guild_id` belongs to that guild's soundboard, one without is a default sound.
+[[voice.sound]]
+sound_id = "1554260000000000101"
+guild_id = "1554245914976059392"
+name = "airhorn"
+volume = 0.8
+emoji_name = "📯"
+user_id = "1554240000000000002"
+file = "blip.wav"
+duration_ms = 150
+
+[[voice.sound]]
+sound_id = "1554260000000000102"
+guild_id = "1554245914976059392"
+name = "fanfare"
+emoji_id = "1554250000000000777"
+user_id = "1554240000000000001"
+file = "tada.wav"
+duration_ms = 300
+
+# The second guild ("Second Guild" of `gateway/guild_create.json`, with an icon, created 300 ms
+# after READY): ada's sound, playable with "Use External Sounds".
+[[voice.sound]]
+sound_id = "1554260000000000103"
+guild_id = "1554245914976059393"
+name = "rimshot"
+emoji_name = "🥁"
+user_id = "1554240000000000002"
+file = "blip.wav"
+duration_ms = 150
+
+[[voice.sound]]
+sound_id = "1"
+name = "quack"
+emoji_name = "🦆"
+file = "blip.wav"
+duration_ms = 150
+
+# The signed-in user's entrance sounds (`GET /users/@me/entrance-sounds`). `scopes` are the
+# selections that point at the sound: "global" or "guild:<id>".
+[[voice.entrance_sound]]
+id = "1554261000000000201"
+name = "ta-da"
+hash = "5d41402abc4b2a76b9719d911017c592"
+file = "tada.wav"
+duration_ms = 300
+scopes = ["global", "guild:1554245914976059392"]
+
+[[voice.entrance_sound]]
+id = "1554261000000000202"
+name = "knock"
+hash = "7d793037a0760186"
+file = "blip.wav"
+duration_ms = 150
+scopes = ["dms"]
+
+# Scripted steps. One with `after_ms` plays that long after READY; every step with a `name`
+# can also be played from a test with `DevServer::voice_script().trigger(name)`. `kind` is one
+# of speak, mute, join, leave, effect_send, entrance_sound, call_create (see the crate README
+# for their members).
+
+# ada talks for a while ...
+[[voice.step]]
+name = "ada-speaks"
+after_ms = 800
+kind = "speak"
+user_id = "1554240000000000002"
+
+[[voice.step]]
+name = "ada-stops"
+after_ms = 2600
+kind = "speak"
+user_id = "1554240000000000002"
+speaking = false
+
+# ... grace unmutes to answer ...
+[[voice.step]]
+name = "grace-unmutes"
+after_ms = 3000
+kind = "mute"
+user_id = "1554240000000000004"
+self_mute = false
+
+[[voice.step]]
+name = "grace-speaks"
+after_ms = 3400
+kind = "speak"
+user_id = "1554240000000000004"
+
+# ... and ada plays the airhorn over her.
+[[voice.step]]
+name = "airhorn"
+after_ms = 4200
+kind = "effect_send"
+user_id = "1554240000000000002"
+sound_id = "1554260000000000101"
+
+[[voice.step]]
+name = "grace-stops"
+after_ms = 4600
+kind = "speak"
+user_id = "1554240000000000004"
+speaking = false
+
+# Played only on request.
+[[voice.step]]
+name = "grace-mutes"
+kind = "mute"
+user_id = "1554240000000000004"
+
+[[voice.step]]
+name = "relay-joins"
+kind = "join"
+user_id = "1554240000000000003"
+channel_id = "1554245927860961280" # Hangout
+connection_id = "quiet-otter"
+
+[[voice.step]]
+name = "relay-entrance"
+kind = "entrance_sound"
+user_id = "1554240000000000003"
+sound_id = "1554261000000000201"
+
+[[voice.step]]
+name = "relay-leaves"
+kind = "leave"
+user_id = "1554240000000000003"
+
+[[voice.step]]
+name = "linus-phone-leaves"
+kind = "leave"
+user_id = "1554240000000000005"
+connection_id = "dusty-wren"
+
+[[voice.step]]
+name = "ada-calls"
+kind = "call_create"
+channel_id = "1554246065299914752" # the DM with ada
+user_id = "1554240000000000002"

@@ -1,0 +1,50 @@
+{
+  "op": 0,
+  "d": {
+    "id": "1554250000000000101",
+    "channel_id": "1554245923565993984",
+    "author": {
+      "id": "1554240000000000004",
+      "username": "grace",
+      "discriminator": "0000",
+      "global_name": "Grace H.",
+      "avatar": null,
+      "avatar_color": 5763719,
+      "flags": 0
+    },
+    "type": 0,
+    "flags": 0,
+    "content": "<@1554240000000000001> are you coming to Hangout?",
+    "timestamp": "2026-11-11T14:05:00.000Z",
+    "edited_timestamp": null,
+    "pinned": false,
+    "mention_everyone": false,
+    "tts": false,
+    "mentions": [
+      {
+        "id": "1554240000000000001",
+        "username": "charlie",
+        "discriminator": "0000",
+        "global_name": "Charlie",
+        "avatar": null,
+        "avatar_color": 5793266,
+        "flags": 0
+      }
+    ],
+    "mention_roles": [],
+    "embeds": [],
+    "attachments": [],
+    "reactions": [],
+    "guild_id": "1554245914976059392",
+    "member": {
+      "nick": null,
+      "avatar": null,
+      "roles": [],
+      "joined_at": "2026-10-02T18:04:11.000Z",
+      "mute": false,
+      "deaf": false
+    }
+  },
+  "s": 7,
+  "t": "MESSAGE_CREATE"
+}

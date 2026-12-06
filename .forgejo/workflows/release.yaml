@@ -1,0 +1,1145 @@
+# Forgejo Actions: build the release packages and publish them as the Forgejo release
+# native-<version> (Foundation spec §8). Started by hand:
+#
+#   tools/fj.sh POST /repos/charles/fluxer-native/actions/workflows/release.yaml/dispatches \
+#     '{"ref":"main","inputs":{"version":"2026.1111.0"}}'
+#
+# or "Run workflow" on the Actions page. Dispatch it on a commit whose CI is green; this
+# workflow builds and packages, it does not run the test suite again, except the packaging
+# test (xtask/tests/package.rs): CI's per-push run skips its tests that need a package (they
+# built a whole release package, the slowest part of CI's test step), so each build job here
+# runs them against the package it has just built, before anything is published.
+#
+#   prepare  checks the version, creates the release as a *draft* (no tag yet, invisible to
+#            readers) and hands its id to the other jobs.
+#   linux    `cargo xtask package --target linux`   -> uploads the AppImage to the draft.
+#   linux-clean  downloads that AppImage from the draft into a bare ubuntu:24.04 that has
+#            only the package's declared runtime dependencies (libasound2, libpipewire-0.3-0,
+#            libglib2.0-0, libva2, libva-drm2: LINUX_DECLARED in xtask/src/package/libs.rs)
+#            and starts it.
+#   windows  `cargo xtask package --target windows` -> the Velopack installer (needs the .NET 8
+#            SDK, bootstrapped like the fork's workflow; xtask installs the pinned `vpk`).
+#            Smoke test: a silent install into a temp folder on the runner (Windows Server
+#            Core, a smaller Windows than any desktop), `flaxative.exe --debug-info` from the
+#            install folder, a silent uninstall. Uploads the Setup.exe, Velopack's full
+#            .nupkg and releases.nightly.json to the draft.
+#
+# Both build jobs package the pinned LGPL FFmpeg (tools/ffmpeg/ffmpeg.lock), fetched
+# prebuilt with `cargo xtask ffmpeg fetch` (no compiler work; .forgejo/workflows/ffmpeg.yaml
+# builds the archives).
+#   publish  only when all of them succeeded: writes SHA256SUMS from the checksums xtask
+#            computed on each build machine, builds the update manifest latest.json from the
+#            asset fragments xtask wrote next to each package (tools/release/manifest.jq),
+#            with the changelog of CHANGELOG.md (tools/release/changelog.jq and
+#            changelog-history.sh, which reads the earlier native-* tags' CHANGELOG.md; this
+#            version's lines also go into the release body under "What's new"),
+#            uploads both and publishes the draft, which creates the tag native-<version> on
+#            the dispatched commit. For a CI-started run it then moves the nightly update feed
+#            (tools/release/feed-swap.sh) and the rolling `nightly` release.
+#
+# Update channels (auto-update spec §3.1, §3.3, decision 1): every build is packaged with
+# `--channel nightly`, its default channel (baked into the binary with the version, and
+# Velopack's channel of the Windows installer). A CI-started run (branch input set, `main`
+# included, prerelease or not) moves the `nightly` feed of the fixed release `update-feed`:
+# nightly.json (this run's latest.json), releases.nightly.json and its .nupkg. A hand-dispatched
+# run moves no feed. Nothing in this workflow or ci.yaml writes the stable feed: stable is
+# promoted by hand, with .forgejo/workflows/promote-stable.yaml (its header says how to dispatch
+# it, tools/release/README.md how to roll back), from an existing native-<version> release, which
+# is never rebuilt for it.
+#
+# Version numbers: CI dispatches YYYY.MMDD.<CI run number>; the feeds only move forward
+# (feed-swap.sh compares YYYY, MMDD and N as numbers). A hand dispatch that should be offered
+# to nightly users must pick N above the day's CI run numbers, or no feed would take it anyway.
+#
+# What makes the packages start on a clean machine (Voice plan, Task 25): `cargo xtask
+# package` reads the libraries the binary needs at load time from the file itself and fails
+# on any that is not on every system (xtask/README.md, "package"); the two jobs above then
+# start the result where nothing else is installed.
+#
+# A failed run therefore leaves at most a draft; the next run for the same version removes
+# it and starts over. A published release is never touched: bump N instead.
+#
+# Build cache (#27): the linux job mounts the same two named docker volumes as ci.yaml's Linux
+# job (its header: CARGO_HOME and RUSTUP_HOME under /cache/cargo, the target dirs under
+# /cache/target), with its own target dir, /cache/target/release-build, so that a release
+# build never waits on cargo's lock of CI's dir. The release build (`cargo build --release
+# --locked -p fluxer --no-default-features`, thin LTO, one codegen unit) is the one CI's
+# packaging test (xtask/tests/package.rs) also runs, so its release/ artifacts could in
+# principle be shared, apart from the app crate, which bakes the version and channel in; but
+# a shared dir would make a CI and a release job wait on each other for the whole build, and
+# CI's debug artifacts (`cargo test --workspace`, other features, line tables) are of no use
+# here. What is shared is CARGO_HOME and RUSTUP_HOME: the toolchain, the registry and git
+# checkouts.
+# Without the runner's `valid_volumes` entry the job builds cold, as before.
+#
+# Runner quirks are those of ci.yaml (no external actions, manual checkout, URLs built from
+# GITHUB_SERVER_URL, logs published as ci-log-<run>-release-<job> prereleases on failure
+# because this Forgejo has no job-log API). The API token is the job's own GITHUB_TOKEN
+# secret; it is passed to curl through the environment and never printed.
+
+name: release
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Release version YYYY.MMDD.N, e.g. 2026.1111.0 (the tag becomes native-<version>)"
+        required: true
+        type: string
+      prerelease:
+        description: "\"true\" for a prerelease (CI's builds of an integration branch); \"false\" for a release"
+        required: false
+        default: "false"
+        type: string
+      branch:
+        description: "The branch the build comes from (shown in a prerelease's name)"
+        required: false
+        default: ""
+        type: string
+
+env:
+  RUST_TOOLCHAIN: "1.98.1"
+  CARGO_TERM_COLOR: never
+  VERSION: ${{ github.event.inputs.version }}
+  PRERELEASE: ${{ github.event.inputs.prerelease }}
+  BRANCH: ${{ github.event.inputs.branch }}
+
+jobs:
+  prepare:
+    name: Create draft release
+    runs-on: fluxer-linux
+    container:
+      image: ubuntu:22.04
+    timeout-minutes: 10
+    env:
+      DEBIAN_FRONTEND: noninteractive
+    outputs:
+      release_id: ${{ steps.draft.outputs.release_id }}
+    steps:
+      - name: Install curl and jq
+        run: |
+          # Ubuntu's archive stalled in runs 404 and 405 (it accepted connections and sent
+          # nothing), and the mirror used instead was out of step in runs 414 and 415 (404 for a
+          # package its own index listed). So: the archive when it really delivers its index
+          # within 20 s, else the mirror if that answers; downloads retried with a time limit.
+          echo 'Acquire::Retries "5"; Acquire::http::Timeout "20";' > /etc/apt/apt.conf.d/80-retries
+          apt_probe() { timeout 20 bash -c 'exec 3<>/dev/tcp/'"$1"'/80 && printf "GET /ubuntu/dists/jammy/InRelease HTTP/1.0\r\nHost: '"$1"'\r\n\r\n" >&3 && cat <&3 | grep -q "END PGP SIGNATURE"' 2>/dev/null; }
+          if ! apt_probe archive.ubuntu.com && apt_probe mirrors.mit.edu; then
+            echo "apt: archive.ubuntu.com does not deliver; using mirrors.mit.edu"
+            sed -i -E 's#http://(archive|security)\.ubuntu\.com/ubuntu/?#http://mirrors.mit.edu/ubuntu/#g' \
+              /etc/apt/sources.list /etc/apt/sources.list.d/ubuntu.sources 2>/dev/null || true
+          fi
+          apt-get update -qq
+          apt-get install -y -qq --no-install-recommends ca-certificates curl jq >/dev/null
+
+      - name: Create the draft
+        id: draft
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -eu
+          # Also what makes $VERSION safe to splice into file names and command lines below.
+          if ! printf '%s' "$VERSION" | grep -Eqx '[0-9]{4}\.[0-9]{4}\.[0-9]+'; then
+            echo "version must be YYYY.MMDD.N (e.g. 2026.1111.0), got: $VERSION"
+            exit 1
+          fi
+          API="${GITHUB_SERVER_URL%/}/api/v1/repos/${GITHUB_REPOSITORY}"
+          TAG="native-$VERSION"
+          for kind in releases/tags tags; do
+            code=$(curl -s -o /dev/null -w '%{http_code}' -H "Authorization: token $GITHUB_TOKEN" "$API/$kind/$TAG")
+            if [ "$code" != 404 ]; then
+              echo "$TAG already exists ($kind: HTTP $code); releases are not replaced, bump N"
+              exit 1
+            fi
+          done
+          # Drafts a failed earlier run for this version left behind.
+          curl -fsS -H "Authorization: token $GITHUB_TOKEN" "$API/releases?draft=true&limit=50" \
+            | jq -r --arg tag "$TAG" '.[] | select(.draft and .tag_name == $tag) | .id' \
+            | while read -r stale; do
+                curl -fsS -X DELETE -H "Authorization: token $GITHUB_TOKEN" "$API/releases/$stale"
+                echo "removed stale draft $stale"
+              done
+          case "$PRERELEASE" in true|false|'') ;; *) echo "prerelease must be true or false, got: $PRERELEASE"; exit 1 ;; esac
+          if ! printf '%s' "$BRANCH" | grep -Eqx '[A-Za-z0-9._/-]{0,64}'; then echo "bad branch name: $BRANCH"; exit 1; fi
+          payload=$(jq -n --arg tag "$TAG" --arg sha "$GITHUB_SHA" --arg version "$VERSION" --arg pre "${PRERELEASE:-false}" --arg branch "$BRANCH" '{
+            tag_name: $tag,
+            target_commitish: $sha,
+            name: ("Flaxative " + $version + (if $pre == "true" and $branch != "" then " (" + $branch + ")" else "" end)),
+            body: ("Flaxative " + $version + ", built from " + $sha + " (formerly Fluxer Native).\n\nLinux: `Flaxative-" + $version + "-linux-x86_64.AppImage` (x86_64, glibc 2.35 or newer, PipeWire 0.3.53 or newer: Ubuntu 24.04+, Debian 12+, Fedora 36+, Arch; needs ALSA, PipeWire, GLib and libva: `libasound2t64 libpipewire-0.3-0t64 libglib2.0-0t64 libva2 libva-drm2` on Ubuntu 24.04+, `libasound2 libpipewire-0.3-0 libglib2.0-0 libva2 libva-drm2` on Debian 12, `alsa-lib pipewire-libs glib2 libva` on Fedora, `alsa-lib libpipewire glib2 libva` on Arch; screen sharing on Wayland also needs xdg-desktop-portal with a backend for the desktop). Windows: `Flaxative-" + $version + "-win-x64-Setup.exe` (installer: per-user, no administrator rights, Start-menu and Desktop shortcuts, uninstall from Installed apps; the `.nupkg` and `releases.nightly.json` are its update files). Both include FFmpeg under the LGPL v2.1+ (licence, notice and source links in the package). Checksums: `SHA256SUMS`."),
+            draft: true,
+            prerelease: ($pre == "true")
+          }')
+          release_id=$(curl -fsS -X POST -H "Authorization: token $GITHUB_TOKEN" -H 'Content-Type: application/json' \
+            -d "$payload" "$API/releases" | jq -r '.id')
+          case "$release_id" in
+            ''|*[!0-9]*) echo "the release was not created"; exit 1 ;;
+          esac
+          echo "release_id=$release_id" >> "$GITHUB_OUTPUT"
+          echo "draft release $release_id for $TAG at $GITHUB_SHA"
+
+  linux:
+    name: Linux AppImage (x86_64)
+    needs: prepare
+    runs-on: fluxer-linux
+    container:
+      # glibc 2.35: the AppImage runs on Ubuntu 22.04 and anything newer. The CI image of
+      # ci.yaml (tools/ci/image/Dockerfile: ubuntu:22.04 with tools/ci/linux-packages.sh, a
+      # superset of what this job installs) when the repository variable FLUXER_CI_IMAGE names
+      # it (#1532); otherwise the bare ubuntu:22.04 and the install below.
+      image: ${{ vars.FLUXER_CI_IMAGE || 'ubuntu:22.04' }}
+      # The build cache (header; the volumes of ci.yaml's Linux job). The two volume names are
+      # in xtask/tests/package.rs's ALLOWED_OLD (`no_old_product_name_in_shipped_files`).
+      volumes:
+        - fluxer-native-cargo:/cache/cargo
+        - fluxer-native-target:/cache/target
+    timeout-minutes: 90
+    env:
+      DEBIAN_FRONTEND: noninteractive
+      RELEASE_ID: ${{ needs.prepare.outputs.release_id }}
+      BUILD_LOG: /tmp/release-linux.log
+      CARGO_HOME: /cache/cargo/home
+      RUSTUP_HOME: /cache/cargo/rustup
+      CARGO_TARGET_DIR: /cache/target/release-build
+      # The target dir now persists: no incremental artifacts (xtask's own dev build), as in
+      # ci.yaml.
+      CARGO_INCREMENTAL: "0"
+      # Disk guard (see "Prune the build cache" and ci.yaml): a cold release build writes
+      # ~3 GB (Screen share 30), CI's ~16 GB may be building beside it. Below DISK_FLOOR_GB
+      # free after pruning, the job fails at once instead of dying mid-build.
+      MIN_FREE_GB: "30"
+      MAX_TARGET_GB: "25"
+      DISK_FLOOR_GB: "25"
+      # The LiveKit SDK's webrtc-sys needs clang >= 21 for its C++ glue (see ci.yaml).
+      CLANG_VERSION: "21"
+      # NVENC headers (see "Install system packages").
+      CUDA_VERSION: "12-9"
+      CUDA_HOME: /usr/local/cuda-12.9
+      CXX: clang++-21
+    outputs:
+      sums: ${{ steps.upload.outputs.sums }}
+      # The asset fragment (one line of JSON) of the AppImage, for latest.json.
+      asset: ${{ steps.upload.outputs.asset }}
+    steps:
+      # The build needs what ci.yaml's Linux job installs, minus the test-only lavapipe;
+      # `file` is for appimagetool; libglib2.0-dev and clang 21 for the LiveKit SDK; libva-dev
+      # so that the package has the VAAPI H264 encoder (libva itself is loaded lazily: the
+      # package runs without it, see linux-clean); the CUDA headers below so that it has NVENC
+      # too (README.md, "Hardware video encoding"). `clang-21` brings `libclang1-21` for the
+      # `pipewire` crate's bindgen.
+      - name: Install system packages
+        run: |
+          # The CI image has them: "Check the CI image" below compares it with this commit's
+          # tools/ci/linux-packages.sh once the source is checked out.
+          if [ -f /etc/fluxer-ci-image ]; then
+            echo "image: CI image ($(cat /etc/fluxer-ci-image)); nothing to install" | tee -a "$BUILD_LOG"
+            exit 0
+          fi
+          # Ubuntu's archive stalled in runs 404 and 405 (it accepted connections and sent
+          # nothing), and the mirror used instead was out of step in runs 414 and 415 (404 for a
+          # package its own index listed). So: the archive when it really delivers its index
+          # within 20 s, else the mirror if that answers; downloads retried with a time limit.
+          echo 'Acquire::Retries "5"; Acquire::http::Timeout "20";' > /etc/apt/apt.conf.d/80-retries
+          apt_probe() { timeout 20 bash -c 'exec 3<>/dev/tcp/'"$1"'/80 && printf "GET /ubuntu/dists/jammy/InRelease HTTP/1.0\r\nHost: '"$1"'\r\n\r\n" >&3 && cat <&3 | grep -q "END PGP SIGNATURE"' 2>/dev/null; }
+          if ! apt_probe archive.ubuntu.com && apt_probe mirrors.mit.edu; then
+            echo "apt: archive.ubuntu.com does not deliver; using mirrors.mit.edu"
+            sed -i -E 's#http://(archive|security)\.ubuntu\.com/ubuntu/?#http://mirrors.mit.edu/ubuntu/#g' \
+              /etc/apt/sources.list /etc/apt/sources.list.d/ubuntu.sources 2>/dev/null || true
+          fi
+          apt-get update -qq
+          apt-get install -y -qq --no-install-recommends \
+            ca-certificates build-essential pkg-config curl git file \
+            libssl-dev libdbus-1-dev libwayland-dev libxkbcommon-dev \
+            libvulkan-dev libasound2-dev libpipewire-0.3-dev \
+            libfontconfig1-dev libglib2.0-dev libva-dev >/dev/null
+          # webrtc-sys compiles its VAAPI H264 encoder only when pkg-config finds libva.
+          pkg-config --exists libva libva-drm || { echo "libva not found by pkg-config" | tee -a "$BUILD_LOG"; exit 1; }
+          curl -fsSL https://apt.llvm.org/llvm-snapshot.gpg.key -o /etc/apt/trusted.gpg.d/apt.llvm.org.asc
+          echo "deb https://apt.llvm.org/jammy/ llvm-toolchain-jammy-${CLANG_VERSION} main" > /etc/apt/sources.list.d/llvm.list
+          # The pipewire crate (0.8 to 0.10 alike) does not compile against 22.04's own PipeWire
+          # 0.3.48 headers (spa_video_info_raw.flags, spa_meta_first, ...): take the 1.0 headers
+          # from the PipeWire upstream PPA. The binary still links libpipewire-0.3.so.0 and runs on
+          # 22.04's 0.3.48; release.yaml's linux-clean job checks that on a bare 22.04.
+          apt-get install -y -qq --no-install-recommends software-properties-common gnupg >/dev/null
+          add-apt-repository -y ppa:pipewire-debian/pipewire-upstream >/dev/null
+          apt-get update -qq
+          # The PPA archive on Launchpad answers 503 for minutes at a time (runs 386 and 388
+          # failed on it, and one earlier in the week): try for ten minutes before giving up.
+          ok=0
+          for attempt in 1 2 3 4 5 6 7 8 9 10; do
+            if apt-get install -y -qq --no-install-recommends -o Acquire::Retries=3 "clang-${CLANG_VERSION}" libpipewire-0.3-dev >/dev/null; then ok=1; break; fi
+            echo "apt: attempt $attempt failed (Launchpad PPA?); retrying in 60 s"
+            sleep 60
+            apt-get update -qq >/dev/null || true
+          done
+          [ "$ok" = 1 ] || { echo "apt: clang/libpipewire could not be installed after 10 attempts"; exit 1; }
+          echo "libpipewire-0.3 headers $(pkg-config --modversion libpipewire-0.3)" | tee -a "$BUILD_LOG"
+          # NVENC: webrtc-sys compiles LiveKit's NVIDIA encoders only when $CUDA_HOME/include/cuda.h
+          # exists; libcuda and the NVENC library are dlopened at run time, so the binary still runs
+          # without an NVIDIA driver. cuda.h comes from NVIDIA's apt repository (cuda-cudart-dev, 26 MB
+          # installed; the toolkit itself is not needed).
+          curl -fsSL --retry 8 --retry-delay 5 --retry-all-errors --connect-timeout 20 https://developer.download.nvidia.com/compute/cuda/repos/ubuntu2204/x86_64/cuda-keyring_1.1-1_all.deb -o /tmp/cuda-keyring.deb
+          dpkg -i /tmp/cuda-keyring.deb >>"$BUILD_LOG" 2>&1
+          apt-get update -qq >>"$BUILD_LOG" 2>&1
+          apt-get install -y -qq --no-install-recommends "cuda-cudart-dev-${CUDA_VERSION}" >>"$BUILD_LOG" 2>&1
+          test -f "$CUDA_HOME/include/cuda.h" || { echo "cuda.h not found under $CUDA_HOME" | tee -a "$BUILD_LOG"; exit 1; }
+          echo "cuda.h: $CUDA_HOME/include/cuda.h" | tee -a "$BUILD_LOG"
+          { git --version && curl --version | head -1 && "$CXX" --version | head -1; } | tee -a "$BUILD_LOG"
+
+      # The cache volumes or, without the runner's valid_volumes entry, plain directories
+      # (ci.yaml's "Prepare the build cache").
+      - name: Prepare the build cache
+        run: |
+          mkdir -p "$CARGO_HOME/bin" "$RUSTUP_HOME" /cache/target
+          echo "$CARGO_HOME/bin" >> "$GITHUB_PATH"
+          for dir in /cache/cargo /cache/target; do
+            if mountpoint -q "$dir"; then state="volume"; else state="NOT mounted (not in the runner's valid_volumes): cold build"; fi
+            echo "cache: $dir $state" | tee -a "$BUILD_LOG"
+          done
+
+      - name: Checkout source
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          {
+            git config --global --add safe.directory '*'
+            git init .
+            AUTH_URL=$(printf '%s/%s.git' "${GITHUB_SERVER_URL%/}" "$GITHUB_REPOSITORY" | sed "s#://#://oauth2:${GITHUB_TOKEN}@#")
+            git fetch --depth 1 "$AUTH_URL" "$GITHUB_SHA"
+            git checkout --force FETCH_HEAD
+          } 2>&1 | sed "s#${GITHUB_TOKEN}#***#g" | tee -a "$BUILD_LOG"
+
+      # As in ci.yaml: skipped when the volume has the pinned toolchain; the shared lock
+      # serialises installs with a concurrent CI job (rustup does not lock).
+      # In the CI image, nothing was installed above: its packages must be the ones this commit's
+      # tools/ci/linux-packages.sh installs, or the script runs again to top them up (as in
+      # ci.yaml's "Install system packages"). A stale image costs time, never correctness.
+      - name: Check the CI image
+        if: ${{ vars.FLUXER_CI_IMAGE != '' }}
+        run: |
+          want="$(sha256sum tools/ci/linux-packages.sh | cut -d' ' -f1) clang=${CLANG_VERSION} cuda=${CUDA_VERSION}"
+          have=$(cat /etc/fluxer-ci-image 2>/dev/null || true)
+          if [ -z "$have" ]; then
+            echo "packages: bare image, installed above" | tee -a "$BUILD_LOG"
+          elif [ "$have" = "$want" ]; then
+            echo "packages: from the CI image ($have)" | tee -a "$BUILD_LOG"
+          else
+            echo "packages: topping up (image has '$have', this commit wants '$want')" | tee -a "$BUILD_LOG"
+            VK_ICD_FILENAMES=/usr/share/vulkan/icd.d/lvp_icd.x86_64.json bash tools/ci/linux-packages.sh
+          fi
+
+      - name: Install Rust
+        run: |
+          set -o pipefail
+          exec 9>/cache/cargo/.install.lock
+          flock 9
+          if command -v rustup >/dev/null 2>&1 && rustup run "$RUST_TOOLCHAIN" rustc --version >/dev/null 2>&1; then
+            echo "rust: $RUST_TOOLCHAIN from the cache" | tee -a "$BUILD_LOG"
+          else
+            if ! command -v rustup >/dev/null 2>&1; then
+              curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs \
+                | sh -s -- -y --no-modify-path --default-toolchain none --profile minimal >/dev/null
+            fi
+            # A toolchain half-installed by a killed run: remove it and install again.
+            if ! rustup toolchain install "$RUST_TOOLCHAIN" --profile minimal >/dev/null; then
+              rustup toolchain uninstall "$RUST_TOOLCHAIN" >/dev/null 2>&1 || true
+              rustup toolchain install "$RUST_TOOLCHAIN" --profile minimal >/dev/null
+            fi
+            rustup default "$RUST_TOOLCHAIN" >/dev/null
+            echo "rust: $RUST_TOOLCHAIN installed" | tee -a "$BUILD_LOG"
+          fi
+          { rustc --version && cargo --version; } | tee -a "$BUILD_LOG"
+
+      # Content-tied file times (#1532; ci.yaml's "Build the file-time stamper" says how and
+      # why). Run inside the lock at the start of every step that runs cargo.
+      - name: Build the file-time stamper
+        run: |
+          set -o pipefail
+          rustc --edition 2021 -O tools/ci/stable_mtimes.rs -o /tmp/stable-mtimes 2>&1 | tee -a "$BUILD_LOG"
+          echo "STAMPS=$CARGO_TARGET_DIR/ci-mtimes.stamps" >> "$GITHUB_ENV"
+          # The commit apps/fluxer/build.rs bakes in, as it would read it from git. Without it the
+          # build script reruns only when the checkout's .git/HEAD looks newer than its last run,
+          # and with unchanged sources keeping their times a binary could keep an older commit.
+          echo "FLUXER_GIT_SHA=$(git rev-parse --short=12 HEAD)" >> "$GITHUB_ENV"
+
+      # ci.yaml's disk guard, for this job's own target dir only (never CI's, the registry or
+      # the toolchain). /cache/target/release-build.lock is held around every step that writes
+      # CARGO_TARGET_DIR, so that a concurrent release run waits instead of losing its dir.
+      # If the volume still has less than DISK_FLOOR_GB free after that, the step fails here
+      # rather than start a build that would run out of disk halfway.
+      - name: Prune the build cache
+        run: |
+          exec 9>/cache/target/release-build.lock
+          flock -n 9 || { echo "cache: another release job is building in $CARGO_TARGET_DIR; waiting" | tee -a "$BUILD_LOG"; flock 9; }
+          free_gb() { df -P -BG /cache/target | awk 'NR == 2 { sub("G", "", $4); print $4 }'; }
+          size_gb() { if [ -d "$CARGO_TARGET_DIR" ]; then du -s -BG "$CARGO_TARGET_DIR" | awk '{ sub("G", "", $1); print $1 }'; else echo 0; fi; }
+          df -h /cache/target | tee -a "$BUILD_LOG"
+          free=$(free_gb); size=$(size_gb)
+          echo "disk: /cache/target has $free GB free (minimum $MIN_FREE_GB); $CARGO_TARGET_DIR is $size GB (cap $MAX_TARGET_GB)" | tee -a "$BUILD_LOG"
+          if [ "$free" -lt "$MIN_FREE_GB" ] || [ "$size" -gt "$MAX_TARGET_GB" ]; then
+            rm -rf "$CARGO_TARGET_DIR"
+            echo "disk: removed $CARGO_TARGET_DIR; /cache/target has $(free_gb) GB free after cleanup" | tee -a "$BUILD_LOG"
+          fi
+          if [ -d "$CARGO_TARGET_DIR/debug" ] || [ -d "$CARGO_TARGET_DIR/release" ]; then kind=warm; else kind=cold; fi
+          echo "CI_BUILD_KIND=$kind" >> "$GITHUB_ENV"
+          echo "disk: $kind build" | tee -a "$BUILD_LOG"
+          free=$(free_gb)
+          if [ "$free" -lt "$DISK_FLOOR_GB" ]; then
+            echo "runner low on disk: $free GB free, need $DISK_FLOOR_GB" | tee -a "$BUILD_LOG"
+            exit 1
+          fi
+          mkdir -p "$CARGO_TARGET_DIR"
+
+      # Download (and verify) the pinned FFmpeg here, so that a failed download is not
+      # mistaken for a failed build; `cargo xtask package` then finds it in the target dir.
+      - name: Fetch FFmpeg
+        run: |
+          set -o pipefail
+          exec 9>/cache/target/release-build.lock
+          flock 9
+          /tmp/stable-mtimes "$PWD" "$STAMPS" 2>&1 | tee -a "$BUILD_LOG"
+          cargo xtask ffmpeg fetch --target linux 2>&1 | tee -a "$BUILD_LOG"
+
+      - name: cargo xtask package
+        run: |
+          set -o pipefail
+          exec 9>/cache/target/release-build.lock
+          flock -n 9 || { echo "cache: another release job is building in $CARGO_TARGET_DIR; waiting" | tee -a "$BUILD_LOG"; flock 9; }
+          /tmp/stable-mtimes "$PWD" "$STAMPS" 2>&1 | tee -a "$BUILD_LOG"
+          # The progress report goes to /tmp/package-report.txt too, for the packaging test.
+          cargo xtask package --target linux --version "$VERSION" --channel nightly 2>&1 | tee -a "$BUILD_LOG" | tee /tmp/package-report.txt
+
+      # No FUSE in the container, so the runtime extracts itself; `--debug-info` exits before
+      # any window. The build machine has every -dev package: `linux-clean` repeats this
+      # where it has not.
+      - name: Smoke test the AppImage
+        run: |
+          set -o pipefail
+          "dist/Flaxative-${VERSION}-linux-x86_64.AppImage" --appimage-extract-and-run --debug-info 2>&1 | tee /tmp/debug-info.txt | tee -a "$BUILD_LOG"
+          # The guard against a stale build (#1532): the packaged app reports this commit.
+          grep -q "git ${GITHUB_SHA:0:12})" /tmp/debug-info.txt || { echo "the packaged app is not from ${GITHUB_SHA}" | tee -a "$BUILD_LOG"; exit 1; }
+
+      # xtask/tests/package.rs against this package (FLUXER_PACKAGE_TEST_*; CI's per-push run
+      # skips the tests that need one): the AppImage unpacks and holds the desktop entry, icon
+      # and binary and nothing of the old name, `--help`, `--debug-info` (with the baked
+      # version and channel and the screen-share section) and `--check-noise-suppression` run
+      # from the binary and from AppRun, the bundled FFmpeg with RUNPATH=$ORIGIN and the
+      # binary's RUNPATH, the licences and notice, SHA256SUMS and the asset fragment. The test
+      # binary is a small debug build of xtask.
+      - name: Check the package (xtask/tests/package.rs)
+        run: |
+          set -o pipefail
+          exec 9>/cache/target/release-build.lock
+          flock 9
+          /tmp/stable-mtimes "$PWD" "$STAMPS" 2>&1 | tee -a "$BUILD_LOG"
+          FLUXER_PACKAGE_TEST_DIST="$PWD/dist" FLUXER_PACKAGE_TEST_REPORT=/tmp/package-report.txt FLUXER_PACKAGE_TEST_VERSION="$VERSION" \
+            cargo test --locked -p xtask --test package 2>&1 | tee -a "$BUILD_LOG"
+
+      - name: Upload to the draft release
+        id: upload
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -eu
+          API="${GITHUB_SERVER_URL%/}/api/v1/repos/${GITHUB_REPOSITORY}"
+          NAME="Flaxative-${VERSION}-linux-x86_64.AppImage"
+          sums=$(grep -F "  $NAME" dist/SHA256SUMS)
+          # The fragment xtask wrote next to the package, as one line.
+          asset=$(tr -d '\r\n' < "dist/$NAME.asset.json")
+          curl -fsS -X POST -H "Authorization: token $GITHUB_TOKEN" -F "attachment=@dist/$NAME" \
+            "$API/releases/$RELEASE_ID/assets?name=$NAME" >/dev/null
+          echo "sums=$sums" >> "$GITHUB_OUTPUT"
+          echo "asset=$asset" >> "$GITHUB_OUTPUT"
+          echo "uploaded: $sums" | tee -a "$BUILD_LOG"
+          echo "asset: $asset" | tee -a "$BUILD_LOG"
+
+      # The figures MIN_FREE_GB and MAX_TARGET_GB are set from, in the log (also on success).
+      - name: Report disk use
+        if: ${{ always() }}
+        run: |
+          echo "disk: run ${GITHUB_RUN_NUMBER}, ${GITHUB_SHA}, ${CI_BUILD_KIND:-unknown} build" | tee -a "$BUILD_LOG"
+          for dir in "$CARGO_TARGET_DIR" "$CARGO_TARGET_DIR/debug" "$CARGO_TARGET_DIR/release" "$CARGO_TARGET_DIR/ffmpeg" \
+                     /cache/target "$CARGO_HOME" "$CARGO_HOME/registry" "$CARGO_HOME/git" "$RUSTUP_HOME"; do
+            if [ -d "$dir" ]; then echo "disk: $dir is $(du -sh "$dir" 2>/dev/null | cut -f1)"; else echo "disk: $dir absent"; fi
+          done | tee -a "$BUILD_LOG"
+          df -h /cache/target /cache/cargo | tee -a "$BUILD_LOG"
+          exit 0
+
+      - name: Publish log on failure
+        if: ${{ failure() }}
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          API="${GITHUB_SERVER_URL%/}/api/v1/repos/${GITHUB_REPOSITORY}"
+          TAG="ci-log-${GITHUB_RUN_NUMBER}-release-linux"
+          rid=$(curl -s -X POST -H "Authorization: token $GITHUB_TOKEN" -H 'Content-Type: application/json' \
+            -d "{\"tag_name\":\"$TAG\",\"name\":\"$TAG\",\"draft\":true,\"body\":\"Release build log for run ${GITHUB_RUN_NUMBER} (linux), ${GITHUB_SHA}.\"}" \
+            "$API/releases" | sed -n 's/.*"id": *\([0-9][0-9]*\).*/\1/p' | head -1)
+          touch "$BUILD_LOG"
+          curl -s -X POST -H "Authorization: token $GITHUB_TOKEN" -F "attachment=@$BUILD_LOG" \
+            "$API/releases/$rid/assets?name=release-linux.log" >/dev/null && echo "log published: $TAG"
+
+  linux-clean:
+    name: Start the AppImage on a clean Ubuntu 24.04
+    needs: [prepare, linux]
+    runs-on: fluxer-linux
+    container:
+      # A bare image: no compiler, no -dev package, no Vulkan, no display, no D-Bus, no
+      # PipeWire daemon, no portal, no VAAPI driver. The only packages added are the AppImage's
+      # declared runtime dependencies (and what the download needs): ALSA, PipeWire's client
+      # library, GLib and libva (FFmpeg's, bundled in the image, link it). The oldest supported system: the client needs PipeWire 0.3.53 or newer
+      # (cpal's PipeWire host, Text chat 51), so stock Ubuntu 22.04 (0.3.48) is not supported
+      # since 2026-11-13 (Charles); Ubuntu 24.04 ships 1.0. The build itself still runs on 22.04
+      # for the glibc 2.35 baseline.
+      image: ubuntu:24.04
+    timeout-minutes: 15
+    env:
+      DEBIAN_FRONTEND: noninteractive
+      RELEASE_ID: ${{ needs.prepare.outputs.release_id }}
+      LINUX_SUMS: ${{ needs.linux.outputs.sums }}
+      BUILD_LOG: /tmp/release-linux-clean.log
+    steps:
+      - name: Install the declared runtime dependencies
+        run: |
+          # Ubuntu's archive stalled in runs 404 and 405 (it accepted connections and sent
+          # nothing), and the mirror used instead was out of step in runs 414 and 415 (404 for a
+          # package its own index listed). So: the archive when it really delivers its index
+          # within 20 s, else the mirror if that answers; downloads retried with a time limit.
+          echo 'Acquire::Retries "5"; Acquire::http::Timeout "20";' > /etc/apt/apt.conf.d/80-retries
+          apt_probe() { timeout 20 bash -c 'exec 3<>/dev/tcp/'"$1"'/80 && printf "GET /ubuntu/dists/jammy/InRelease HTTP/1.0\r\nHost: '"$1"'\r\n\r\n" >&3 && cat <&3 | grep -q "END PGP SIGNATURE"' 2>/dev/null; }
+          if ! apt_probe archive.ubuntu.com && apt_probe mirrors.mit.edu; then
+            echo "apt: archive.ubuntu.com does not deliver; using mirrors.mit.edu"
+            sed -i -E 's#http://(archive|security)\.ubuntu\.com/ubuntu/?#http://mirrors.mit.edu/ubuntu/#g' \
+              /etc/apt/sources.list /etc/apt/sources.list.d/ubuntu.sources 2>/dev/null || true
+          fi
+          apt-get update -qq
+          apt-get install -y -qq --no-install-recommends ca-certificates curl jq libasound2t64 libpipewire-0.3-0t64 libglib2.0-0t64 libva2 libva-drm2 >>"$BUILD_LOG" 2>&1 || { tail -30 "$BUILD_LOG"; exit 1; }
+
+      - name: Download the AppImage from the draft
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -eu -o pipefail
+          API="${GITHUB_SERVER_URL%/}/api/v1/repos/${GITHUB_REPOSITORY}"
+          NAME="Flaxative-${VERSION}-linux-x86_64.AppImage"
+          # A draft has no tag, so its assets are served under /attachments/<uuid> (the
+          # `browser_download_url`), a web route that takes the same token header.
+          url=$(curl -fsS -H "Authorization: token $GITHUB_TOKEN" "$API/releases/$RELEASE_ID" \
+            | jq -r --arg name "$NAME" '[.assets[] | select(.name == $name) | .uuid] | first // empty')
+          [ -n "$url" ] || { echo "the draft release lacks $NAME"; exit 1; }
+          # Same path on the runner's own server URL (the public one may not be reachable).
+          # A draft has no tag yet: its browser_download_url (under releases/download/<tag>/) is a
+          # 404 for this job (run 258). The attachment itself is served at /attachments/<uuid>.
+          url="${GITHUB_SERVER_URL%/}/attachments/${url}"
+          echo "downloading $NAME from $url" | tee -a "$BUILD_LOG"
+          curl -fsSL -H "Authorization: token $GITHUB_TOKEN" -o "$NAME" "$url" 2>&1 | tee -a "$BUILD_LOG"
+          printf '%s\n' "$LINUX_SUMS" | sha256sum --check 2>&1 | tee -a "$BUILD_LOG"
+          chmod +x "$NAME"
+
+      - name: Start it
+        run: |
+          set -eu -o pipefail
+          NAME="Flaxative-${VERSION}-linux-x86_64.AppImage"
+          ./"$NAME" --appimage-extract-and-run --debug-info 2>&1 | tee debug-info.txt | tee -a "$BUILD_LOG"
+          grep -q '^flaxative ' debug-info.txt
+          # The screen-share section: capture backends (unavailable here, reported, not fatal)
+          # and the codecs this build encodes and decodes.
+          for label in 'screen capture' 'stream audio' 'encode' 'decode'; do
+            grep -q "^$label: " debug-info.txt || { echo "--debug-info lacks '$label:'"; exit 1; }
+          done
+
+      - name: Publish log on failure
+        if: ${{ failure() }}
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          # Attached to this release's own draft (the job that built the AppImage uploads there
+          # too); a separate log release did not receive the file (run 256).
+          { echo "--- environment"; id; echo "HOME=$HOME"; echo "XDG_RUNTIME_DIR=${XDG_RUNTIME_DIR:-}"; echo "PWD=$PWD"; df -h /tmp . | tail -2; ls -la; } >> "$BUILD_LOG" 2>&1
+          touch "$BUILD_LOG"
+          API="${GITHUB_SERVER_URL%/}/api/v1/repos/${GITHUB_REPOSITORY}"
+          curl -s -X POST -H "Authorization: token $GITHUB_TOKEN" -F "attachment=@$BUILD_LOG" \
+            "$API/releases/$RELEASE_ID/assets?name=linux-clean-${GITHUB_RUN_NUMBER}.log" -o /tmp/upload.out -w 'upload HTTP %{http_code}\n'
+          cat /tmp/upload.out | head -c 300; echo
+
+  windows:
+    name: Windows installer (x64)
+    needs: prepare
+    runs-on: windows
+    timeout-minutes: 90
+    env:
+      # ci.yaml's target dir: the release profile built by its packaging test is reused.
+      # R:, as ci.yaml: C: fills up (run 240 ran out of disk there).
+      CARGO_TARGET_DIR: R:\fcargo\fluxer-native
+      CARGO_INCREMENTAL: "0"
+      # Free space on R: below which CI's debug dir (in the same target dir) is dropped before
+      # the package build, as the Linux job's guard: run 623 started after a warm CI run had
+      # left 3.9 GB free and died extracting WebRTC. The next CI run then builds cold.
+      MIN_FREE_GB: "30"
+      RELEASE_ID: ${{ needs.prepare.outputs.release_id }}
+      BUILD_LOG: ${{ github.workspace }}\release-windows.log
+    outputs:
+      sums: ${{ steps.upload.outputs.sums }}
+      # The asset fragment of the installer, with its `velopack` object, for latest.json.
+      asset: ${{ steps.upload.outputs.asset }}
+    steps:
+      - name: Bootstrap toolchain (git, rust, .NET)
+        shell: powershell
+        run: |
+          function Log { process { Add-Content -Encoding utf8 $env:BUILD_LOG $_; Write-Host $_ } }
+          $ErrorActionPreference = 'Stop'
+          $tools = Join-Path $env:GITHUB_WORKSPACE '_tools'
+          New-Item -ItemType Directory -Force -Path $tools | Out-Null
+          Add-Content -Encoding utf8 $env:BUILD_LOG "bootstrap: start (workspace $env:GITHUB_WORKSPACE, user $env:USERNAME, PS $($PSVersionTable.PSVersion))"
+          # vpk's scratch space; a failed pack leaves it behind (as the fork's workflow prunes it).
+          Remove-Item -Recurse -Force 'C:\WINDOWS\SystemTemp\Velopack' -ErrorAction SilentlyContinue
+          try {
+            if (-not (Get-Command git -ErrorAction SilentlyContinue)) {
+              Invoke-WebRequest -Uri 'https://github.com/git-for-windows/git/releases/download/v2.47.1.windows.1/MinGit-2.47.1-64-bit.zip' -OutFile "$tools\mingit.zip"
+              Expand-Archive "$tools\mingit.zip" -DestinationPath "$tools\mingit"
+              Add-Content $env:GITHUB_PATH "$tools\mingit\cmd"
+            }
+            Add-Content -Encoding utf8 $env:BUILD_LOG 'bootstrap: git OK'
+
+            $cargo = Get-Command cargo -ErrorAction SilentlyContinue
+            if ($cargo) {
+              $cargoBin = Split-Path $cargo.Source -Parent
+              cmd /c "rustup toolchain install $env:RUST_TOOLCHAIN --profile minimal 2>&1" | Select-Object -Last 2 | Log
+              cmd /c "rustup default $env:RUST_TOOLCHAIN 2>&1" | Select-Object -Last 1 | Log
+            } else {
+              $cargoBin = "$env:USERPROFILE\.cargo\bin"
+              Invoke-WebRequest -Uri 'https://static.rust-lang.org/rustup/dist/x86_64-pc-windows-msvc/rustup-init.exe' -OutFile "$tools\rustup-init.exe"
+              cmd /c "`"$tools\rustup-init.exe`" -y --default-toolchain $env:RUST_TOOLCHAIN --profile minimal 2>&1" | Select-Object -Last 3 | Log
+              Add-Content $env:GITHUB_PATH $cargoBin
+            }
+            cmd /c "`"$cargoBin\cargo.exe`" --version 2>&1" | Log
+            Add-Content -Encoding utf8 $env:BUILD_LOG "bootstrap: rust OK ($cargoBin)"
+
+            # The .NET 8 SDK runs Velopack's `vpk` (xtask installs the pinned version itself).
+            # .NET apphosts such as vpk.exe find the runtime through DOTNET_ROOT, not PATH.
+            $dotnet = Get-Command dotnet -ErrorAction SilentlyContinue
+            if ($dotnet) {
+              $dotnetRoot = Split-Path $dotnet.Source -Parent
+            } else {
+              # Beside the target dirs, not in the job's workspace (a new directory for every
+              # job): the SDK was downloaded (285 MB) and unpacked on every run, 33 s on
+              # win-runner and 105-118 s on win-runner-02 (#1532). An install that does not
+              # list an 8.0 SDK (one a killed run left half unpacked) is removed and redone.
+              $dotnetRoot = Join-Path (Split-Path -Qualifier $env:CARGO_TARGET_DIR) '\fcargo\dotnet-8'
+              $sdks = if (Test-Path "$dotnetRoot\dotnet.exe") { cmd /c "`"$dotnetRoot\dotnet.exe`" --list-sdks 2>&1" | Out-String } else { '' }
+              if ($sdks -notmatch '(?m)^8\.0\.') {
+                if (Test-Path $dotnetRoot) { cmd /c "rmdir /s /q `"$dotnetRoot`" 2>&1" | Log }
+                Invoke-WebRequest -Uri 'https://dot.net/v1/dotnet-install.ps1' -OutFile "$tools\dotnet-install.ps1"
+                & "$tools\dotnet-install.ps1" -Channel 8.0 -InstallDir $dotnetRoot | Select-Object -Last 2 | Log
+              } else {
+                "bootstrap: .NET SDK from $dotnetRoot" | Log
+              }
+              Add-Content $env:GITHUB_PATH $dotnetRoot
+            }
+            Add-Content $env:GITHUB_ENV "DOTNET_ROOT=$dotnetRoot"
+            Add-Content $env:GITHUB_ENV "DOTNET_CLI_TELEMETRY_OPTOUT=1"
+            cmd /c "`"$dotnetRoot\dotnet.exe`" --version 2>&1" | Log
+            if ($LASTEXITCODE -ne 0) { throw "dotnet is not runnable" }
+            Add-Content -Encoding utf8 $env:BUILD_LOG "bootstrap: .NET OK ($dotnetRoot)"
+          } catch {
+            Add-Content -Encoding utf8 $env:BUILD_LOG "bootstrap failed: $($_.Exception.Message)"
+            throw
+          }
+
+      - name: Checkout source
+        shell: powershell
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          function Log { process { Add-Content -Encoding utf8 $env:BUILD_LOG $_; Write-Host $_ } }
+          $ErrorActionPreference = 'Stop'
+          $authUrl = "$($env:GITHUB_SERVER_URL.TrimEnd('/'))/$($env:GITHUB_REPOSITORY).git" -replace '://', "://oauth2:$($env:GITHUB_TOKEN)@"
+          # git writes progress to stderr; run via cmd so PowerShell's
+          # ErrorActionPreference=Stop does not turn that into a failure.
+          cmd /c "git init . 2>&1" | Log
+          cmd /c "git config core.autocrlf false 2>&1" | Log
+          cmd /c "git fetch --depth 1 `"$authUrl`" $env:GITHUB_SHA 2>&1" | ForEach-Object { $_ -replace [regex]::Escape($env:GITHUB_TOKEN), '***' } | Log
+          if ($LASTEXITCODE -ne 0) { throw "git fetch failed" }
+          cmd /c "git checkout --force FETCH_HEAD 2>&1" | Log
+          if ($LASTEXITCODE -ne 0) { throw "git checkout failed" }
+
+      - name: Fetch FFmpeg
+        shell: powershell
+        run: |
+          function Log { process { Add-Content -Encoding utf8 $env:BUILD_LOG $_; Write-Host $_ } }
+          New-Item -ItemType Directory -Force -Path $env:CARGO_TARGET_DIR | Out-Null
+          # The build lock, the fixed source path and the file-time stamper (#1532): read
+          # tools\ci\windows-build.ps1 (ci.yaml's Windows job uses the same).
+          . tools\ci\windows-build.ps1
+          Enter-BuildLock
+          Enter-StableSource
+          Invoke-Stamper
+          cmd /c "cargo run -q -p xtask --target-dir %CARGO_TARGET_DIR%-xtask -- ffmpeg fetch --target windows > %TEMP%\xtask-ffmpeg.log 2>&1"
+          $rc = $LASTEXITCODE
+          Get-Content "$env:TEMP\xtask-ffmpeg.log" -ErrorAction SilentlyContinue | Log
+          if ($rc -ne 0) { throw "cargo xtask ffmpeg fetch failed (rc=$rc)" }
+
+      # With the MediaFoundation H.264 encoder (#229): xtask builds Windows releases with
+      # `--features fluxer-voice/mf-encoder` (off since #888: it hung the client on real machines).
+      - name: cargo xtask package
+        shell: powershell
+        run: |
+          function Log { process { Add-Content -Encoding utf8 $env:BUILD_LOG $_; Write-Host $_ } }
+          if ($env:VERSION -notmatch '^[0-9]{4}\.[0-9]{4}\.[0-9]+$') { throw "bad version: $env:VERSION" }
+          New-Item -ItemType Directory -Force -Path $env:CARGO_TARGET_DIR | Out-Null
+          # The build lock, the fixed source path and the file-time stamper (#1532): read
+          # tools\ci\windows-build.ps1 (ci.yaml's Windows job uses the same).
+          . tools\ci\windows-build.ps1
+          Enter-BuildLock
+          # The disk guard (MIN_FREE_GB above), inside the lock: no CI job is using debug\ now.
+          $drive = (Split-Path -Qualifier $env:CARGO_TARGET_DIR).TrimEnd(':')
+          $freeGb = [math]::Round((Get-PSDrive $drive).Free / 1GB, 1)
+          "disk: ${drive}: has $freeGb GB free (minimum $env:MIN_FREE_GB)" | Log
+          $debugDir = Join-Path $env:CARGO_TARGET_DIR 'debug'
+          if ($freeGb -lt [double]$env:MIN_FREE_GB -and (Test-Path $debugDir)) {
+            cmd /c "rmdir /s /q `"$debugDir`" 2>&1" | Log
+            "disk: removed $debugDir; ${drive}: has $([math]::Round((Get-PSDrive $drive).Free / 1GB, 1)) GB free" | Log
+          }
+          Enter-StableSource
+          Invoke-Stamper
+          # cmd-level redirection and xtask's own target dir: see ci.yaml.
+          cmd /c "cargo run -q -p xtask --target-dir %CARGO_TARGET_DIR%-xtask -- package --target windows --version %VERSION% --channel nightly > %TEMP%\xtask-package.log 2>&1"
+          $rc = $LASTEXITCODE
+          $lines = Get-Content "$env:TEMP\xtask-package.log" -ErrorAction SilentlyContinue
+          # What cargo had to compile (the log below shows only its end): the figure #1532 cuts.
+          $compiled = @($lines | Select-String -Pattern '^\s+Compiling (\S+)' | ForEach-Object { $_.Matches[0].Groups[1].Value })
+          "cargo: $($compiled.Count) crates compiled: $($compiled -join ', ')" | Log
+          $take = if ($rc -eq 0) { 40 } else { 400 }
+          $lines | Select-Object -Last $take | Log
+          if ($rc -ne 0) { throw "cargo xtask package failed (rc=$rc)" }
+
+      # xtask/tests/package.rs against this package (FLUXER_PACKAGE_TEST_*; CI's per-push run
+      # skips the tests that need one): the installer, full package and feed file in dist\,
+      # no portable zip, the app folder's exe, FFmpeg DLLs and licences, `--debug-info` (baked
+      # version and channel, screen-share section) and `--check-noise-suppression` from the
+      # app folder, the GUI subsystem, DLLs without a MinGW runtime, SHA256SUMS and the asset
+      # fragment with its velopack object. The report is the package step's log.
+      - name: Check the package (xtask/tests/package.rs)
+        shell: powershell
+        run: |
+          function Log { process { Add-Content -Encoding utf8 $env:BUILD_LOG $_; Write-Host $_ } }
+          $env:FLUXER_PACKAGE_TEST_DIST = (Resolve-Path 'dist').Path
+          $env:FLUXER_PACKAGE_TEST_REPORT = "$env:TEMP\xtask-package.log"
+          $env:FLUXER_PACKAGE_TEST_VERSION = $env:VERSION
+          # The build lock, the fixed source path and the file-time stamper (#1532): read
+          # tools\ci\windows-build.ps1 (ci.yaml's Windows job uses the same).
+          . tools\ci\windows-build.ps1
+          Enter-BuildLock
+          Enter-StableSource
+          Invoke-Stamper
+          cmd /c "cargo test --locked -p xtask --test package > %TEMP%\xtask-package-test.log 2>&1"
+          $rc = $LASTEXITCODE
+          $lines = Get-Content "$env:TEMP\xtask-package-test.log" -ErrorAction SilentlyContinue
+          $take = if ($rc -eq 0) { 60 } else { 400 }
+          $lines | Select-Object -Last $take | Log
+          if ($rc -ne 0) { throw "the packaging test failed (rc=$rc)" }
+
+      # The installer works on a clean Windows: `Setup.exe --silent` installs per user into a
+      # temp folder (`--installto`, so the runner's profile stays clean); then `--debug-info`
+      # from the install folder is checked, next to the installed FFmpeg DLLs, and Velopack's
+      # own `Update.exe --uninstall --silent` removes it again.
+      # Setup.exe starts the installed app when it is done, and that app (a window) never
+      # exits by itself. `Start-Process -Wait` waits for the whole process tree on Windows
+      # PowerShell 5.1, so it hung here for hours (release runs 271, 280, 281): wait for the
+      # installer process alone, with a deadline, then stop any Flaxative it started.
+      - name: Smoke test the installer
+        shell: powershell
+        timeout-minutes: 15
+        run: |
+          function Log { process { Add-Content -Encoding utf8 $env:BUILD_LOG $_; Write-Host $_ } }
+          $ErrorActionPreference = 'Stop'
+          $setup = Resolve-Path "dist\Flaxative-$($env:VERSION)-win-x64-Setup.exe"
+          $root = Join-Path $env:TEMP "flaxative-install-$($env:GITHUB_RUN_NUMBER)"
+          Remove-Item -Recurse -Force $root -ErrorAction SilentlyContinue
+          # Waits for that process only (not its children) and returns its exit code.
+          function Wait-Only($proc, $what) {
+            if (-not $proc.WaitForExit(600000)) {
+              Stop-Process -Id $proc.Id -Force -ErrorAction SilentlyContinue
+              throw "$what did not exit within 10 minutes"
+            }
+            $proc.WaitForExit()
+            return $proc.ExitCode
+          }
+          $p = Start-Process -FilePath $setup -ArgumentList @('--silent', '--installto', "`"$root`"") -PassThru
+          $setupRc = Wait-Only $p 'Setup.exe --silent'
+          "setup exit code: $setupRc" | Log
+          Start-Sleep -Seconds 5
+          Get-Process flaxative -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue
+          if ($setupRc -ne 0) { throw "Setup.exe --silent failed (rc=$setupRc)" }
+          Get-ChildItem -Recurse $root -ErrorAction SilentlyContinue | Select-Object -First 40 | ForEach-Object { "installed: $($_.FullName)" } | Log
+          $exe = Join-Path $root 'current\flaxative.exe'
+          if (-not (Test-Path $exe)) { throw "the installer left no $exe" }
+          # The exe is a GUI program (#657): started directly with its output piped, waited
+          # for with a deadline (cmd and PowerShell may not wait for a GUI program by
+          # themselves). Its report must arrive through the pipes.
+          $psi = New-Object System.Diagnostics.ProcessStartInfo
+          $psi.FileName = $exe
+          $psi.Arguments = '--debug-info'
+          $psi.UseShellExecute = $false
+          $psi.RedirectStandardOutput = $true
+          $psi.RedirectStandardError = $true
+          $d = [System.Diagnostics.Process]::Start($psi)
+          $stderr = $d.StandardError.ReadToEndAsync()
+          $report = $d.StandardOutput.ReadToEnd()
+          if (-not $d.WaitForExit(120000)) {
+            Stop-Process -Id $d.Id -Force -ErrorAction SilentlyContinue
+            throw "$exe --debug-info did not exit within 2 minutes"
+          }
+          $rc = $d.ExitCode
+          $report, $stderr.Result | Log
+          if ($rc -ne 0) { throw "$exe --debug-info failed (rc=$rc)" }
+          if ($report -notmatch '(?m)^flaxative ') { throw "$exe --debug-info printed no report" }
+          # The guard against a stale build (#1532): the installed app reports this commit.
+          if ($report -notmatch [regex]::Escape("git $(($env:GITHUB_SHA).Substring(0, 12)))")) { throw "the installed app is not from $env:GITHUB_SHA" }
+          Get-Process flaxative -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue
+          # What the installer registered (#544, #614): the shortcuts with their target and
+          # AppUserModelID, the uninstall entry, the URL schemes. A shortcut whose AUMID is not
+          # Forked.Flaxative fails the run; a missing one is only reported (the runner's
+          # account on Server Core may have no Desktop folder). Run through cmd so its output
+          # on stderr does not trip ErrorActionPreference.
+          cmd /c "powershell -NoProfile -ExecutionPolicy Bypass -File packaging\windows\check-install.ps1 -InstallRoot `"$root`" 2>&1" | Log
+          if ($LASTEXITCODE -ne 0) { throw "packaging\windows\check-install.ps1 failed (rc=$LASTEXITCODE)" }
+          $update = Join-Path $root 'Update.exe'
+          $u = Start-Process -FilePath $update -ArgumentList @('--uninstall', '--silent') -PassThru
+          $uninstallRc = Wait-Only $u 'Update.exe --uninstall --silent'
+          "uninstall exit code: $uninstallRc" | Log
+          if ($uninstallRc -ne 0) { throw "Update.exe --uninstall --silent failed (rc=$uninstallRc)" }
+          if (Test-Path $exe) { throw "the uninstall left $exe" }
+          Remove-Item -Recurse -Force $root -ErrorAction SilentlyContinue
+
+      - name: Upload to the draft release
+        id: upload
+        shell: powershell
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          function Log { process { Add-Content -Encoding utf8 $env:BUILD_LOG $_; Write-Host $_ } }
+          $ErrorActionPreference = 'Stop'
+          $api = "$($env:GITHUB_SERVER_URL.TrimEnd('/'))/api/v1/repos/$($env:GITHUB_REPOSITORY)"
+          $name = "Flaxative-$($env:VERSION)-win-x64-Setup.exe"
+          $sums = Get-Content 'dist\SHA256SUMS' | Where-Object { $_.EndsWith("  $name") } | Select-Object -First 1
+          if (-not $sums) { throw "dist\SHA256SUMS has no line for $name" }
+          # Velopack's files under the names Velopack gave them: the feed file, and the full
+          # package it lists (xtask checked that exactly one Full package is listed).
+          $feed = 'releases.nightly.json'
+          $nupkg = @((Get-Content "dist\$feed" -Raw | ConvertFrom-Json).Assets | Where-Object { $_.Type -eq 'Full' })
+          if ($nupkg.Count -ne 1) { throw "dist\$feed must list exactly one Full package" }
+          $nupkg = $nupkg[0].FileName
+          if ($nupkg -notmatch '^[A-Za-z0-9._+-]+\.nupkg$') { throw "unexpected package name: $nupkg" }
+          $hdr = "Authorization: token $($env:GITHUB_TOKEN)"
+          foreach ($file in @($name, $nupkg, $feed)) {
+            curl.exe -sS --fail -o NUL -X POST -H $hdr -F "attachment=@dist\$file" "$api/releases/$($env:RELEASE_ID)/assets?name=$file"
+            if ($LASTEXITCODE -ne 0) { throw "upload of $file failed (curl rc=$LASTEXITCODE)" }
+            "uploaded: $file" | Log
+          }
+          $asset = (Get-Content -Raw "dist\$name.asset.json").Trim()
+          if (-not $asset.StartsWith('{')) { throw "dist\$name.asset.json is not a fragment" }
+          Add-Content $env:GITHUB_OUTPUT "sums=$sums"
+          Add-Content $env:GITHUB_OUTPUT "asset=$asset"
+          "uploaded: $sums" | Log
+          "asset: $asset" | Log
+
+      - name: Publish log on failure
+        if: ${{ failure() }}
+        shell: powershell
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          $api = "$($env:GITHUB_SERVER_URL.TrimEnd('/'))/api/v1/repos/$($env:GITHUB_REPOSITORY)"
+          $tag = "ci-log-$($env:GITHUB_RUN_NUMBER)-release-windows"
+          $hdr = "Authorization: token $($env:GITHUB_TOKEN)"
+          $payload = @{ tag_name = $tag; name = $tag; prerelease = $true; body = "Release build log for run $($env:GITHUB_RUN_NUMBER) (windows), $($env:GITHUB_SHA)." } | ConvertTo-Json
+          [IO.File]::WriteAllText("$env:TEMP\log-rel.json", $payload, [Text.UTF8Encoding]::new($false))
+          $rid = ([regex]::Match((curl.exe -s -X POST -H $hdr -H "Content-Type: application/json" --data-binary "@$env:TEMP\log-rel.json" "$api/releases" | Out-String), '"id": *(\d+)')).Groups[1].Value
+          if (-not (Test-Path $env:BUILD_LOG)) { New-Item -ItemType File -Path $env:BUILD_LOG | Out-Null }
+          curl.exe -s -X POST -H $hdr -F "attachment=@$($env:BUILD_LOG)" "$api/releases/$rid/assets?name=release-windows.log" | Out-Null
+          Write-Host "log published: $tag"
+
+  publish:
+    name: Publish release
+    needs: [prepare, linux, linux-clean, windows]
+    runs-on: fluxer-linux
+    container:
+      image: ubuntu:22.04
+    timeout-minutes: 10
+    defaults:
+      run:
+        shell: bash
+    env:
+      DEBIAN_FRONTEND: noninteractive
+      # Every step below appends its output here; on failure it becomes the release
+      # ci-log-<run>-release-publish (this Forgejo has no job-log API).
+      BUILD_LOG: /tmp/release-publish.log
+      RELEASE_ID: ${{ needs.prepare.outputs.release_id }}
+      LINUX_SUMS: ${{ needs.linux.outputs.sums }}
+      WINDOWS_SUMS: ${{ needs.windows.outputs.sums }}
+      LINUX_ASSET: ${{ needs.linux.outputs.asset }}
+      WINDOWS_ASSET: ${{ needs.windows.outputs.asset }}
+    steps:
+      - name: Install curl, git and jq
+        run: |
+          exec > >(tee -a "$BUILD_LOG") 2>&1
+          # Ubuntu's archive stalled in runs 404 and 405 (it accepted connections and sent
+          # nothing), and the mirror used instead was out of step in runs 414 and 415 (404 for a
+          # package its own index listed). So: the archive when it really delivers its index
+          # within 20 s, else the mirror if that answers; downloads retried with a time limit.
+          echo 'Acquire::Retries "5"; Acquire::http::Timeout "20";' > /etc/apt/apt.conf.d/80-retries
+          apt_probe() { timeout 20 bash -c 'exec 3<>/dev/tcp/'"$1"'/80 && printf "GET /ubuntu/dists/jammy/InRelease HTTP/1.0\r\nHost: '"$1"'\r\n\r\n" >&3 && cat <&3 | grep -q "END PGP SIGNATURE"' 2>/dev/null; }
+          if ! apt_probe archive.ubuntu.com && apt_probe mirrors.mit.edu; then
+            echo "apt: archive.ubuntu.com does not deliver; using mirrors.mit.edu"
+            sed -i -E 's#http://(archive|security)\.ubuntu\.com/ubuntu/?#http://mirrors.mit.edu/ubuntu/#g' \
+              /etc/apt/sources.list /etc/apt/sources.list.d/ubuntu.sources 2>/dev/null || true
+          fi
+          apt-get update -qq
+          apt-get install -y -qq --no-install-recommends ca-certificates curl git jq >/dev/null
+
+      # What the build jobs handed over (public data: names, sizes and hashes), so a failed
+      # publish says which input was missing or wrong.
+      - name: Show the build jobs' outputs
+        run: |
+          exec > >(tee -a "$BUILD_LOG") 2>&1
+          echo "release id: '$RELEASE_ID'"
+          echo "linux sums: '$LINUX_SUMS'"
+          echo "windows sums: '$WINDOWS_SUMS'"
+          echo "linux asset: '$LINUX_ASSET'"
+          echo "windows asset: '$WINDOWS_ASSET'"
+          for name in RELEASE_ID LINUX_SUMS WINDOWS_SUMS LINUX_ASSET WINDOWS_ASSET; do
+            [ -n "${!name}" ] || { echo "$name is empty: a build job set no output"; exit 1; }
+          done
+
+      # tools/release/ (manifest.jq, feed-swap.sh) of the dispatched commit.
+      - name: Checkout source
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          exec > >(tee -a "$BUILD_LOG") 2>&1
+          {
+            git config --global --add safe.directory '*'
+            git init .
+            AUTH_URL=$(printf '%s/%s.git' "${GITHUB_SERVER_URL%/}" "$GITHUB_REPOSITORY" | sed "s#://#://oauth2:${GITHUB_TOKEN}@#")
+            git fetch --depth 1 "$AUTH_URL" "$GITHUB_SHA"
+            git checkout --force FETCH_HEAD
+          } 2>&1 | sed "s#${GITHUB_TOKEN}#***#g"
+
+      # The update manifest of this release (auto-update spec §3.2), attached to the draft as
+      # latest.json: names, sizes, hashes and kinds come from the fragments xtask wrote on each
+      # build machine, the URLs point at native-<version>. The server is the public one the
+      # repository reports (its html_url), which the clients reach; GITHUB_SERVER_URL may be
+      # the runner's internal address.
+      - name: Build latest.json (the update manifest)
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          exec > >(tee -a "$BUILD_LOG") 2>&1
+          set -eu
+          API="${GITHUB_SERVER_URL%/}/api/v1/repos/${GITHUB_REPOSITORY}"
+          # Each fragment's hash is the one in that machine's SHA256SUMS line.
+          for pair in "$LINUX_ASSET|$LINUX_SUMS" "$WINDOWS_ASSET|$WINDOWS_SUMS"; do
+            asset="${pair%%|*}"; sums="${pair#*|}"
+            line=$(printf '%s' "$asset" | jq -r '"\(.sha256)  \(.name)"')
+            [ "$line" = "$(printf '%s' "$sums" | tr -d '\r')" ] || { echo "fragment and SHA256SUMS disagree: '$line' vs '$sums'"; exit 1; }
+          done
+          html=$(curl -fsS -H "Authorization: token $GITHUB_TOKEN" "$API" | jq -r '.html_url // empty')
+          server="${html%/"$GITHUB_REPOSITORY"}"
+          if [ -z "$html" ] || [ "$server" = "$html" ]; then server="${GITHUB_SERVER_URL%/}"; fi
+          # The changelog (CHANGELOG.md's header, tools/release/changelog.jq): this commit's
+          # CHANGELOG.md, each unreleased line keeping the version of the oldest release tag
+          # whose CHANGELOG.md already has it (tools/release/changelog-history.sh reads the tags).
+          # The history script never fails the step: when it could not read everything (exit 3,
+          # a warning), lines it could not date count as this version's in this manifest only,
+          # and the release body gets no "What's new" (it would stay wrong for good).
+          history_complete=1
+          tools/release/changelog-history.sh "$VERSION" CHANGELOG.md > history.json || history_complete=0
+          jq -e 'type == "array"' history.json >/dev/null 2>&1 || { echo '[]' > history.json; history_complete=0; }
+          echo "changelog history: $(jq -r 'map(.version) | join(", ")' history.json)"
+          jq -n -f tools/release/changelog.jq --rawfile md CHANGELOG.md --arg version "$VERSION" \
+            --slurpfile history history.json > changelog.out.json
+          jq -c '.changelog' changelog.out.json > changelog.json
+          jq -r '.notes' changelog.out.json > notes.md
+          # Written compact. The client reads at most 256 KiB: keep latest.json under 200 000
+          # bytes by leaving out the oldest changelog versions; without any it must fit.
+          while :; do
+            jq -c -n -f tools/release/manifest.jq \
+              --argjson linux "$LINUX_ASSET" --argjson windows "$WINDOWS_ASSET" \
+              --arg version "$VERSION" --arg channel nightly --arg commit "$GITHUB_SHA" \
+              --arg branch "$BRANCH" --arg server "$server" --arg repo "$GITHUB_REPOSITORY" \
+              --arg now "$(date -u +%Y-%m-%dT%H:%M:%SZ)" --slurpfile changelog changelog.json > latest.json
+            size=$(wc -c < latest.json)
+            [ "$size" -ge 200000 ] || break
+            if [ "$(jq 'length' changelog.json)" -eq 0 ]; then
+              echo "latest.json is $size bytes even without a changelog; the client reads at most 256 KiB"
+              exit 1
+            fi
+            echo "latest.json is $size bytes; leaving out the oldest changelog version"
+            jq -c '.[:-1]' changelog.json > changelog.next && mv changelog.next changelog.json
+          done
+          cat latest.json
+          curl -fsS -X POST -H "Authorization: token $GITHUB_TOKEN" -F "attachment=@latest.json" \
+            "$API/releases/$RELEASE_ID/assets?name=latest.json" >/dev/null
+          # This version's lines go on the release page, under "What's new". Only text: a
+          # failure here is a warning, never a reason to hold the nightly back.
+          if [ "$history_complete" != 1 ]; then
+            echo "warning: the changelog history is incomplete; the release body gets no \"What's new\""
+          elif grep -q . notes.md; then
+            # The body is read into a file first: a failed read never becomes an empty body.
+            if curl -fsS --retry 3 --retry-all-errors -H "Authorization: token $GITHUB_TOKEN" \
+                -o release.json "$API/releases/$RELEASE_ID" &&
+              jq -e 'type == "object"' release.json >/dev/null &&
+              jq --rawfile notes notes.md '{body: ((.body // "") + "\n\n" + $notes)}' release.json > body.json &&
+              curl -fsS --retry 3 --retry-all-errors -X PATCH -H "Authorization: token $GITHUB_TOKEN" \
+                -H 'Content-Type: application/json' --data-binary @body.json "$API/releases/$RELEASE_ID" >/dev/null; then
+              cat notes.md
+            else
+              echo "warning: the release body could not get its \"What's new\"; publishing without it"
+            fi
+          fi
+
+      - name: Add SHA256SUMS and publish
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          exec > >(tee -a "$BUILD_LOG") 2>&1
+          set -eu
+          API="${GITHUB_SERVER_URL%/}/api/v1/repos/${GITHUB_REPOSITORY}"
+          LINUX_NAME="Flaxative-${VERSION}-linux-x86_64.AppImage"
+          WINDOWS_NAME="Flaxative-${VERSION}-win-x64-Setup.exe"
+
+          # One `<sha256>  <name>` line per package, exactly as xtask wrote it on the build
+          # machine (`sha256sum --check SHA256SUMS` format).
+          printf '%s\n%s\n' "$LINUX_SUMS" "$WINDOWS_SUMS" | tr -d '\r' > SHA256SUMS
+          for name in "$LINUX_NAME" "$WINDOWS_NAME"; do
+            line=$(grep -F "  $name" SHA256SUMS || true)
+            if [ "${line#*  }" != "$name" ] || ! printf '%s' "${line%%  *}" | grep -Eqx '[0-9a-f]{64}'; then
+              echo "no valid checksum for $name: '$line'"
+              exit 1
+            fi
+          done
+          [ "$(wc -l < SHA256SUMS)" -eq 2 ] || { echo "unexpected SHA256SUMS:"; cat SHA256SUMS; exit 1; }
+
+          # Both packages are attached to the draft and are not empty.
+          assets=$(curl -fsS -H "Authorization: token $GITHUB_TOKEN" "$API/releases/$RELEASE_ID")
+          for name in "$LINUX_NAME" "$WINDOWS_NAME"; do
+            size=$(printf '%s' "$assets" | jq -r --arg name "$name" '[.assets[] | select(.name == $name) | .size] | first // 0')
+            [ "$size" -gt 0 ] || { echo "the draft release lacks $name"; exit 1; }
+            echo "$name: $size bytes"
+          done
+
+          curl -fsS -X POST -H "Authorization: token $GITHUB_TOKEN" -F "attachment=@SHA256SUMS" \
+            "$API/releases/$RELEASE_ID/assets?name=SHA256SUMS" >/dev/null
+          cat SHA256SUMS
+
+          # Publishing the draft is what creates the tag.
+          url=$(curl -fsS -X PATCH -H "Authorization: token $GITHUB_TOKEN" -H 'Content-Type: application/json' \
+            -d '{"draft": false}' "$API/releases/$RELEASE_ID" | jq -r '.html_url')
+          echo "published: $url"
+
+      # The nightly update feed (auto-update spec §3.3): CI-started runs only, `main` included;
+      # a hand-dispatched run moves no feed, and nothing here moves the stable one. Velopack's
+      # feed file and the full package it lists come from this release (the Windows job
+      # attached them); their names are read from the feed file, never spelled out here.
+      # feed-swap.sh checks them against latest.json, uploads the package before the feed file,
+      # leaves a feed that already serves a newer version alone and prunes old packages.
+      - name: Move the nightly update feed
+        if: ${{ env.BRANCH != '' }}
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          exec > >(tee -a "$BUILD_LOG") 2>&1
+          set -eu
+          API="${GITHUB_SERVER_URL%/}/api/v1/repos/${GITHUB_REPOSITORY}"
+          # The token goes into a header file curl reads, never onto a command line (as in
+          # feed-swap.sh).
+          AUTH_FILE=$(mktemp)
+          trap 'rm -f "$AUTH_FILE"' EXIT
+          (umask 077 && printf 'Authorization: token %s\n' "$GITHUB_TOKEN" >"$AUTH_FILE")
+          mkdir -p velopack
+          release=$(curl -fsS -H "@$AUTH_FILE" "$API/releases/$RELEASE_ID")
+          fetch() {
+            uuid=$(printf '%s' "$release" | jq -r --arg name "$1" '[.assets[] | select(.name == $name) | .uuid] | first // empty')
+            [ -n "$uuid" ] || { echo "the release lacks $1"; exit 1; }
+            curl -fsSL -H "@$AUTH_FILE" -o "velopack/$1" "${GITHUB_SERVER_URL%/}/attachments/$uuid"
+          }
+          fetch releases.nightly.json
+          package=$(jq -r '[.Assets[] | select(.Type == "Full") | .FileName] | if length == 1 then .[0] else empty end' velopack/releases.nightly.json)
+          printf '%s' "$package" | grep -Eqx '[A-Za-z0-9_+-][A-Za-z0-9._+-]*\.nupkg' || { echo "releases.nightly.json does not list one plain Full package"; exit 1; }
+          fetch "$package"
+          bash tools/release/feed-swap.sh nightly latest.json --velopack velopack/releases.nightly.json velopack
+
+      # The rolling release `nightly`: the newest build CI published, under fixed names, so one
+      # link always downloads the current client (Charles, 2026-11-12):
+      #   https://git.forked.io/charles/fluxer-native/releases/tag/nightly
+      #   …/releases/download/nightly/Flaxative-linux-x86_64.AppImage
+      #   …/releases/download/nightly/Flaxative-win-x64-Setup.exe (the Velopack installer)
+      # Only builds CI started (they carry the branch input) move it; a hand-dispatched release
+      # does not. The old `nightly` is removed and recreated on this commit, so the links are
+      # unavailable for the minute the upload takes. Since the client was renamed to Flaxative
+      # (Text chat 62) the assets carry the new name; removing the old release also removes
+      # the assets of the old name once, so the old links stop working instead of serving a
+      # stale build. The release body says so.
+      - name: Move the nightly release to this build
+        if: ${{ env.BRANCH != '' }}
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          exec > >(tee -a "$BUILD_LOG") 2>&1
+          set -eu
+          API="${GITHUB_SERVER_URL%/}/api/v1/repos/${GITHUB_REPOSITORY}"
+          AUTH="Authorization: token $GITHUB_TOKEN"
+          LINUX_NAME="Flaxative-${VERSION}-linux-x86_64.AppImage"
+          WINDOWS_NAME="Flaxative-${VERSION}-win-x64-Setup.exe"
+          LINUX_STABLE="Flaxative-linux-x86_64.AppImage"
+          WINDOWS_STABLE="Flaxative-win-x64-Setup.exe"
+
+          release=$(curl -fsS -H "$AUTH" "$API/releases/$RELEASE_ID")
+          versioned_url=$(printf '%s' "$release" | jq -r '.html_url')
+          for pair in "$LINUX_NAME:$LINUX_STABLE" "$WINDOWS_NAME:$WINDOWS_STABLE"; do
+            name="${pair%%:*}"; stable="${pair#*:}"
+            url=$(printf '%s' "$release" | jq -r --arg name "$name" '[.assets[] | select(.name == $name) | .browser_download_url] | first // empty')
+            [ -n "$url" ] || { echo "the release lacks $name"; exit 1; }
+            curl -fsSL -H "$AUTH" -o "$stable" "$url"
+          done
+          sha256sum "$LINUX_STABLE" "$WINDOWS_STABLE" > SHA256SUMS.nightly
+          # This build's update manifest, for humans (clients read the update-feed release).
+          [ -f latest.json ] || { echo "latest.json is missing"; exit 1; }
+
+          old=$(curl -s -H "$AUTH" "$API/releases/tags/nightly" | jq -r '.id // empty')
+          if [ -n "$old" ]; then
+            curl -fsS -X DELETE -H "$AUTH" "$API/releases/$old"
+          fi
+          curl -s -o /dev/null -X DELETE -H "$AUTH" "$API/tags/nightly" || true
+
+          payload=$(jq -n --arg sha "$GITHUB_SHA" --arg version "$VERSION" --arg branch "$BRANCH" --arg url "$versioned_url" '{
+            tag_name: "nightly",
+            target_commitish: $sha,
+            name: ("Flaxative nightly (" + $version + ", " + $branch + ")"),
+            body: ("The newest build of Flaxative, the native Fluxer client, that passed CI, from branch `" + $branch + "` at " + $sha + " (also published as " + $url + ").\n\nThe client was renamed from Fluxer Native to Flaxative: the downloads are now `Flaxative-…`, and the links of the old name no longer work. Your settings and login move over by themselves on the first start.\n\nLinux: `Flaxative-linux-x86_64.AppImage` (x86_64, glibc 2.35 or newer, PipeWire 0.3.53 or newer; needs ALSA, PipeWire, GLib and libva). Windows: `Flaxative-win-x64-Setup.exe` (installer: per-user, no administrator rights, Start-menu and Desktop shortcuts). Both include FFmpeg under the LGPL v2.1+. Checksums: `SHA256SUMS`.\n\nThis is a development build: it changes with every green push and may break."),
+            draft: false,
+            prerelease: true
+          }')
+          id=$(curl -fsS -X POST -H "$AUTH" -H 'Content-Type: application/json' -d "$payload" "$API/releases" | jq -r '.id')
+          case "$id" in ''|*[!0-9]*) echo "the nightly release was not created"; exit 1 ;; esac
+          for file in "$LINUX_STABLE" "$WINDOWS_STABLE"; do
+            curl -fsS -X POST -H "$AUTH" -F "attachment=@$file" "$API/releases/$id/assets?name=$file" >/dev/null
+          done
+          curl -fsS -X POST -H "$AUTH" -F "attachment=@SHA256SUMS.nightly" "$API/releases/$id/assets?name=SHA256SUMS" >/dev/null
+          curl -fsS -X POST -H "$AUTH" -F "attachment=@latest.json" "$API/releases/$id/assets?name=latest.json" >/dev/null
+          cat SHA256SUMS.nightly
+          echo "nightly now points at $VERSION ($GITHUB_SHA)"
+
+      - name: Publish log on failure
+        if: ${{ failure() }}
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          API="${GITHUB_SERVER_URL%/}/api/v1/repos/${GITHUB_REPOSITORY}"
+          TAG="ci-log-${GITHUB_RUN_NUMBER}-release-publish"
+          touch "$BUILD_LOG"
+          rid=$(jq -n --arg tag "$TAG" --arg body "Release publish log for run ${GITHUB_RUN_NUMBER}, ${GITHUB_SHA}." \
+            '{tag_name: $tag, name: $tag, body: $body, draft: true, prerelease: true}' \
+            | curl -fsS -X POST -H "Authorization: token $GITHUB_TOKEN" -H 'Content-Type: application/json' -d @- "$API/releases" | jq -r '.id')
+          curl -fsS -X POST -H "Authorization: token $GITHUB_TOKEN" -F "attachment=@$BUILD_LOG" \
+            "$API/releases/$rid/assets?name=release-publish.log" >/dev/null && echo "log published: $TAG"

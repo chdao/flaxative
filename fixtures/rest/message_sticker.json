@@ -1,0 +1,32 @@
+{
+  "id": "1569900000000000002",
+  "channel_id": "1533494601355112451",
+  "author": {
+    "id": "1533771692336222210",
+    "username": "maya",
+    "discriminator": "4821",
+    "global_name": null,
+    "avatar": null,
+    "avatar_color": null,
+    "flags": 0
+  },
+  "type": 0,
+  "flags": 0,
+  "content": "",
+  "timestamp": "2026-11-12T09:31:40.560Z",
+  "edited_timestamp": null,
+  "pinned": false,
+  "mention_everyone": false,
+  "tts": false,
+  "mentions": [],
+  "mention_roles": [],
+  "embeds": [],
+  "attachments": [],
+  "stickers": [
+    {
+      "id": "1555000000000000101",
+      "name": "wave",
+      "animated": true
+    }
+  ]
+}

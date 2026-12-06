@@ -1,0 +1,12 @@
+{
+  "limit": 25,
+  "offset": 25,
+  "sort_by": "joinedAt",
+  "sort_order": "desc",
+  "query": "ada",
+  "role_ids": [
+    "1533504967690694662"
+  ],
+  "joined_at_gte": 1763078400,
+  "joined_at_lte": 1763164800
+}

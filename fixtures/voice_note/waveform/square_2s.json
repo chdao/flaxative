@@ -1,0 +1,14 @@
+{
+	"input": {
+		"kind": "square",
+		"len": 96000,
+		"period": 48,
+		"amp": 16384
+	},
+	"sample_rate": 48000,
+	"start_s": 0,
+	"end_s": 2,
+	"points": 20,
+	"waveform": "//////////////////////////8=",
+	"duration": 2
+}

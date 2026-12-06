@@ -1,0 +1,9 @@
+# The settings file the I/O baseline starts from (apps/fluxer/tests/io_baseline.rs): a fresh
+# install's, with a fixed installation id and status API token (made up), so that what the
+# client writes is the same at every run.
+instance_url = "https://fluxer.forked.io/"
+installation_id = "00000000-0000-4000-8000-000000000001"
+
+[status_api]
+enabled = false
+token = "io-baseline-status-token-made-up"

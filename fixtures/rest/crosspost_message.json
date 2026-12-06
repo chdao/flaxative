@@ -1,0 +1,34 @@
+{
+  "id": "1569950000000000701",
+  "channel_id": "1533494601355112451",
+  "author": {
+    "id": "1569950000000000801",
+    "username": "Fluxer HQ #releases",
+    "discriminator": "0000",
+    "global_name": null,
+    "avatar": "9c1d2e3f4a5b6c7d8e9f0a1b2c3d4e5f",
+    "avatar_color": null,
+    "bot": true,
+    "flags": 0
+  },
+  "webhook_id": "1569950000000000801",
+  "type": 0,
+  "flags": 2,
+  "content": "Fluxer 1.4 is out: forums, media channels and announcement channels.",
+  "timestamp": "2026-11-12T13:00:05.000Z",
+  "edited_timestamp": null,
+  "pinned": false,
+  "mention_everyone": false,
+  "tts": false,
+  "mentions": [],
+  "mention_roles": [],
+  "embeds": [],
+  "attachments": [],
+  "stickers": [],
+  "message_reference": {
+    "channel_id": "1569950000000000901",
+    "message_id": "1569950000000000902",
+    "guild_id": "1569950000000000900",
+    "type": 0
+  }
+}

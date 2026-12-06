@@ -1,0 +1,61 @@
+{
+  "guild_id": "1533494601170563073",
+  "members": [
+    {
+      "id": "1533494601170563073:1554240000000000001",
+      "guild_id": "1533494601170563073",
+      "user_id": "1554240000000000001",
+      "username": "charlie",
+      "discriminator": "0000",
+      "global_name": "Charlie",
+      "nickname": null,
+      "role_ids": [
+        "1533504967690694662"
+      ],
+      "joined_at": 1762000000,
+      "supplemental": {
+        "join_source_type": 0,
+        "source_invite_code": null,
+        "inviter_id": null
+      },
+      "is_bot": false
+    },
+    {
+      "id": "1533494601170563073:1554240000000000002",
+      "guild_id": "1533494601170563073",
+      "user_id": "1554240000000000002",
+      "username": "ada",
+      "discriminator": "0042",
+      "global_name": null,
+      "nickname": "Ada L.",
+      "role_ids": [],
+      "joined_at": 1763100000,
+      "supplemental": {
+        "join_source_type": 1,
+        "source_invite_code": "Xk3mQ9aB",
+        "inviter_id": "1554240000000000001"
+      },
+      "is_bot": false
+    },
+    {
+      "id": "1533494601170563073:1554240000000000006",
+      "guild_id": "1533494601170563073",
+      "user_id": "1554240000000000006",
+      "username": "helper",
+      "discriminator": "0001",
+      "global_name": null,
+      "nickname": null,
+      "role_ids": [],
+      "joined_at": 1763150000,
+      "supplemental": {
+        "join_source_type": null,
+        "source_invite_code": null,
+        "inviter_id": null
+      },
+      "is_bot": true
+    }
+  ],
+  "page_result_count": 3,
+  "total_result_count": 28,
+  "indexing": false
+}

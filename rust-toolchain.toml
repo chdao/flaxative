@@ -1,0 +1,6 @@
+# Pinned to the fork's CI toolchain (edition 2024). rustfmt and clippy are
+# listed so a minimal-profile rustup (CI) installs them on first use.
+[toolchain]
+channel = "1.98.1"
+components = ["rustfmt", "clippy"]
+profile = "minimal"

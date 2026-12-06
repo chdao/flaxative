@@ -1,0 +1,7 @@
+# Registration (#1349): every form is refused with field errors
+# (`errors/register_invalid.json`: the e-mail address is in use, the password too common),
+# which the form shows under those fields.
+extends = "basic"
+
+[registration]
+refuse = "errors/register_invalid.json"

@@ -1,0 +1,5 @@
+registry.json, ancestry.json, steam_only.json: made from documentation, not recorded
+(game activity Task 2, 2026-11-21). The registry values RunningAppID and Apps\<id>\Running have
+no documentation at all (spec section 17); the process table follows CreateToolhelp32Snapshot /
+PROCESSENTRY32W (Microsoft Learn); image_paths are written by hand (the probe opens no process).
+Replace with the owner's `game_probe --fixture` output and delete this file.

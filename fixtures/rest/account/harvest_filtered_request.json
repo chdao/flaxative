@@ -1,0 +1,12 @@
+{
+  "scope": "selected",
+  "include_dms": false,
+  "include_dms_closed": false,
+  "include_group_dms": false,
+  "include_guilds": true,
+  "guild_filter_mode": "include_only",
+  "excluded_guild_ids": [],
+  "included_guild_ids": ["1533494601170563073"],
+  "start_date": null,
+  "end_date": null
+}

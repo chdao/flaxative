@@ -1,0 +1,28 @@
+[package]
+name = "fluxer-audio"
+description = "Local sound for Flaxative: audio frames, the microphone DSP chain, devices, the playback mixer, sound clips and chimes"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+bytes.workspace = true
+cpal.workspace = true
+deep_filter.workspace = true
+nnnoiseless.workspace = true
+ringbuf.workspace = true
+rubato.workspace = true
+symphonia.workspace = true
+thiserror.workspace = true
+
+# The PipeWire registry snapshot behind the Linux device lists (Text chat 51).
+[target.'cfg(target_os = "linux")'.dependencies]
+pipewire.workspace = true
+
+# Voice messages (sub-project 15): the waveform's property test and the spool's files.
+[dev-dependencies]
+proptest.workspace = true
+tempfile.workspace = true

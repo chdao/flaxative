@@ -1,0 +1,11 @@
+{
+  "code": "INVALID_FORM_BODY",
+  "message": "Input Validation Error",
+  "errors": [
+    {
+      "path": "email",
+      "message": "That email domain cannot receive mail. Use an address on a domain that accepts email.",
+      "code": "EMAIL_DOMAIN_CANNOT_RECEIVE_MAIL"
+    }
+  ]
+}

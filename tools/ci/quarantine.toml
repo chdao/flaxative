@@ -1,0 +1,23 @@
+# Quarantined tests: known-flaky tests that do not fail `cargo xtask ci` (xtask/README.md,
+# "Retries and quarantine"). Each one is left out of its blocking step (`--skip <test>
+# --exact`) and run on its own afterwards, outside the verdict; `ci` lists every quarantined
+# test with its result in the section "quarantined tests (non-blocking)" at the end of its log.
+#
+# One `[[test]]` per test:
+#   binary = "<package>/<test target>"  (as the test step names binaries; `<package>/lib`
+#                                        for a library's unit tests)
+#   test   = the test's full libtest name (`module::name` inside a module)
+#   issue  = the issue that tracks the fix
+#   since  = the day it was quarantined (YYYY-MM-DD)
+#   reason = one line: what fails and why
+#
+# A test comes off the list in the change that fixes it. xtask's unit test
+# `quarantine::tests::every_quarantined_test_exists` fails when an entry names a test that is
+# no longer in its binary's sources, so the list cannot outlive the tests it names.
+
+[[test]]
+binary = "fluxer/voice_livekit"
+test = "watching_a_real_share_puts_its_frames_on_the_bus"
+issue = 573
+since = "2026-11-28"
+reason = "LiveKit interop (FLUXER_LIVEKIT_TESTS=1 only): the watcher's frame count against a real server is short of what was sent now and then"

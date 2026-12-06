@@ -1,0 +1,43 @@
+# Vendored from DeepFilterNet v0.5.6 (libDF/Cargo.toml), trimmed to the real-time inference the
+# client runs: no binaries, datasets, augmentations, C API, WAV utilities or resampling. See
+# PATCHES.md for every change.
+[package]
+name = "deep_filter"
+version = "0.5.6"
+authors = ["Hendrik Schröter"]
+edition = "2021"
+description = "Noise supression using deep filtering"
+repository = "https://github.com/Rikorose/DeepFilterNet"
+license = "MIT OR Apache-2.0"
+rust-version = "1.60"
+publish = false
+
+[lib]
+name = "df"
+path = "src/lib.rs"
+doctest = false
+
+[features]
+default = ["tract"]
+tract = []
+timings = []
+
+[dependencies]
+rustfft = "^6.1.0"
+realfft = "^3.1.0"
+itertools = "0.10"
+num-complex = "^0.4"
+log = { version = "0.4", features = ["std"] }
+anyhow = "1.0"
+rust-ini = "^0.19"
+tract-core = "0.23.10"
+tract-onnx = "0.23.10"
+tract-pulse = "0.23.10"
+tract-hir = "0.23.10"
+flate2 = "1.0.24"
+tar = "0.4.38"
+
+# Upstream's code as published, without warnings on today's compiler.
+[lints.rust]
+unexpected_cfgs = "allow"
+mismatched_lifetime_syntaxes = "allow"

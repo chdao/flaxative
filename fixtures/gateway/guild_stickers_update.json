@@ -1,0 +1,29 @@
+{
+  "op": 0,
+  "d": {
+    "stickers": [
+      {
+        "id": "1540000000000000001",
+        "name": "wave",
+        "description": "Says hi",
+        "tags": [
+          "hello",
+          "hi"
+        ],
+        "animated": false,
+        "nsfw": false
+      },
+      {
+        "id": "1540000000000000002",
+        "name": "dance",
+        "description": "",
+        "tags": [],
+        "animated": true,
+        "nsfw": false
+      }
+    ],
+    "guild_id": "1533494601170563073"
+  },
+  "s": 41,
+  "t": "GUILD_STICKERS_UPDATE"
+}

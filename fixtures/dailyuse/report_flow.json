@@ -1,0 +1,251 @@
+{
+  "target_type": "message",
+  "surface": "in_app",
+  "revision_hash": "4be1c09a7f3d2e65",
+  "locale": "en-US",
+  "start_screen_id": "root_message",
+  "guidelines_url": "https://fluxer.forked.io/guidelines",
+  "screens": [
+    {
+      "id": "root_message",
+      "title": "Report message",
+      "subtitle": "Pick the closest match. You can check everything before it is sent.",
+      "urgent": false,
+      "options": [
+        {
+          "id": "private_info",
+          "label": "Sharing someone's private details",
+          "outcome": {
+            "type": "screen",
+            "screen_id": "private_info",
+            "reason": null,
+            "notice_id": null,
+            "url": null
+          }
+        },
+        {
+          "id": "spam",
+          "label": "Spam or unwanted ads",
+          "outcome": {
+            "type": "submit",
+            "screen_id": null,
+            "reason": "spam",
+            "notice_id": null,
+            "url": null
+          }
+        },
+        {
+          "id": "something_else",
+          "label": "Something else",
+          "outcome": {
+            "type": "screen",
+            "screen_id": "something_else_message",
+            "reason": null,
+            "notice_id": null,
+            "url": null
+          }
+        },
+        {
+          "id": "dislike",
+          "label": "It's just not for me",
+          "outcome": {
+            "type": "end",
+            "screen_id": null,
+            "reason": null,
+            "notice_id": null,
+            "url": null
+          }
+        }
+      ],
+      "options_heading": null,
+      "checklist": null,
+      "next_screen_id": null
+    },
+    {
+      "id": "private_info",
+      "title": "Which private details are involved?",
+      "subtitle": "Pick as many as you need. If an intimate photo shows someone under 18, go back and report it under Sexualizing a minor.",
+      "urgent": false,
+      "options": [],
+      "options_heading": null,
+      "checklist": {
+        "items": [
+          {
+            "id": "email",
+            "label": "Email address",
+            "description": null
+          },
+          {
+            "id": "phone",
+            "label": "Phone number",
+            "description": null
+          },
+          {
+            "id": "address",
+            "label": "Home address or workplace",
+            "description": null
+          }
+        ],
+        "min_checked": 1,
+        "outcome": {
+          "type": "submit",
+          "screen_id": null,
+          "reason": "doxxing",
+          "notice_id": null,
+          "url": null
+        }
+      },
+      "next_screen_id": null
+    },
+    {
+      "id": "something_else_message",
+      "title": "What else is going on?",
+      "subtitle": null,
+      "urgent": false,
+      "options": [
+        {
+          "id": "self_harm",
+          "label": "Someone might hurt themselves, or is encouraging self-harm",
+          "outcome": {
+            "type": "screen",
+            "screen_id": "crisis_support",
+            "reason": null,
+            "notice_id": null,
+            "url": null
+          }
+        },
+        {
+          "id": "too_young",
+          "label": "They're under the minimum age to use Fluxer",
+          "outcome": {
+            "type": "screen",
+            "screen_id": "age_stated_message",
+            "reason": null,
+            "notice_id": null,
+            "url": null
+          }
+        },
+        {
+          "id": "copyright",
+          "label": "Copyright or trademark complaint",
+          "outcome": {
+            "type": "link",
+            "screen_id": null,
+            "reason": null,
+            "notice_id": null,
+            "url": "https://fluxer.app/help/copyright"
+          }
+        },
+        {
+          "id": "other",
+          "label": "Something not listed here",
+          "outcome": {
+            "type": "submit",
+            "screen_id": null,
+            "reason": "other",
+            "notice_id": null,
+            "url": null
+          }
+        }
+      ],
+      "options_heading": null,
+      "checklist": null,
+      "next_screen_id": null
+    },
+    {
+      "id": "age_stated_message",
+      "title": "Does this message say how old they are?",
+      "subtitle": null,
+      "urgent": false,
+      "options": [
+        {
+          "id": "age_yes",
+          "label": "Yes, it mentions their age",
+          "outcome": {
+            "type": "submit",
+            "screen_id": null,
+            "reason": "underage",
+            "notice_id": null,
+            "url": null
+          }
+        },
+        {
+          "id": "age_no",
+          "label": "No, it doesn't mention it",
+          "outcome": {
+            "type": "end",
+            "screen_id": null,
+            "reason": null,
+            "notice_id": "need_more_info",
+            "url": null
+          }
+        }
+      ],
+      "options_heading": null,
+      "checklist": null,
+      "next_screen_id": null
+    },
+    {
+      "id": "crisis_support",
+      "title": "Someone can help right now",
+      "subtitle": "Crisis lines offer free, confidential support.",
+      "urgent": true,
+      "options": [
+        {
+          "id": "crisis_lines",
+          "label": "Crisis lines in your country",
+          "outcome": {
+            "type": "link",
+            "screen_id": null,
+            "reason": null,
+            "notice_id": null,
+            "url": "https://befrienders.org"
+          }
+        }
+      ],
+      "options_heading": null,
+      "checklist": null,
+      "next_screen_id": "self_harm"
+    },
+    {
+      "id": "self_harm",
+      "title": "What did they say or share?",
+      "subtitle": "Nobody is punished for saying they are struggling. Telling us you are worried helps us offer support.",
+      "urgent": true,
+      "options": [
+        {
+          "id": "worried_self_harm",
+          "label": "I'm afraid they might hurt themselves",
+          "outcome": {
+            "type": "submit",
+            "screen_id": null,
+            "reason": "wellbeing_concern",
+            "notice_id": null,
+            "url": null
+          }
+        },
+        {
+          "id": "crisis_lines",
+          "label": "Crisis lines in your country",
+          "outcome": {
+            "type": "link",
+            "screen_id": null,
+            "reason": null,
+            "notice_id": null,
+            "url": "https://befrienders.org"
+          }
+        }
+      ],
+      "options_heading": null,
+      "checklist": null,
+      "next_screen_id": null
+    }
+  ],
+  "notices": [
+    {
+      "id": "need_more_info",
+      "title": "We can't act on this yet",
+      "body": "To review this, we need a message where they say how old they are or make it clear they're under Fluxer's minimum age. Report that message instead."
+    }
+  ]
+}

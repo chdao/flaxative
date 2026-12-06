@@ -1,0 +1,3 @@
+# Upstream image-webp formatting (rustfmt's defaults for its edition), so formatting the
+# vendored sources leaves them as published. See PATCHES.md.
+edition = "2021"

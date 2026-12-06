@@ -1,0 +1,7 @@
+# Voice messages with a 2 s limit: the discovery document's default rule says
+# `max_voice_message_duration: 2`, and a voice message of more is refused with
+# `VOICE_MESSAGES_DURATION_EXCEEDS_LIMIT`.
+extends = "voice_messages"
+
+[textchat]
+voice_message_limit = 2

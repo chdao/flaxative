@@ -1,0 +1,12 @@
+{
+  "refreshed_urls": [
+    {
+      "original": "https://fluxer.forked.io/media/attachments/1533494601355112451/1569899999000000001/settings-panel.png?ex=6935b1c0&is=69346040&hm=4f1d",
+      "refreshed": "https://fluxer.forked.io/media/attachments/1533494601355112451/1569899999000000001/settings-panel.png?ex=6940d2a8&is=693f8128&hm=9c0e"
+    },
+    {
+      "original": "https://example.com/not-an-attachment.png",
+      "refreshed": "https://example.com/not-an-attachment.png"
+    }
+  ]
+}

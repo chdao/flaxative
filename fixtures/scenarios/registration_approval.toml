@@ -1,0 +1,7 @@
+# Registration (#1349): an instance whose admins approve new accounts
+# (`registration.mode = "approval"`); a form is answered `rest/register_pending.json` and the
+# form gives way to the original's "pending approval" notice.
+extends = "basic"
+
+[registration]
+mode = "approval"

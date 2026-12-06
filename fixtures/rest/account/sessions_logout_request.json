@@ -1,0 +1,5 @@
+{
+  "session_id_hashes": ["EXAMPLE-SESSION-HASH-2", "EXAMPLE-SESSION-HASH-3"],
+  "mfa_method": "totp",
+  "mfa_code": "123456"
+}

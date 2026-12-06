@@ -1,0 +1,8 @@
+# The `voice` scenario on a server without the soundboard, as an upstream Fluxer server
+# (#1407): the discovery document has no `features.soundboard`, and every soundboard route
+# (`/soundboard-default-sounds`, a guild's sounds, sending a sound) answers 404 as any
+# unknown route does. Entrance sounds are upstream's and stay.
+extends = "voice"
+
+[voice]
+soundboard = "missing"

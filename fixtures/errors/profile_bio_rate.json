@@ -1,0 +1,11 @@
+{
+  "code": "INVALID_FORM_BODY",
+  "message": "Input Validation Error",
+  "errors": [
+    {
+      "path": "bio",
+      "message": "You've changed your bio too often recently. Please try again in 1 minute.",
+      "code": "BIO_CHANGED_TOO_MANY_TIMES"
+    }
+  ]
+}

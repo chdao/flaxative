@@ -1,0 +1,7 @@
+{
+  "uid": 1000,
+  "games": [
+    { "app_id": 4242421, "name": "Example Racer \"Deluxe\"", "source": "environment", "variable": "SteamAppId", "pids": [2201, 2203], "started": 1795008001 }
+  ],
+  "unnamed_app_ids": []
+}

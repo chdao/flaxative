@@ -1,0 +1,16 @@
+[
+  {
+    "mute": true
+  },
+  {
+    "deaf": false
+  },
+  {
+    "channel_id": "1533494601414258700",
+    "connection_id": "c0nn3ct10n"
+  },
+  {
+    "channel_id": null,
+    "connection_id": "c0nn3ct10n"
+  }
+]

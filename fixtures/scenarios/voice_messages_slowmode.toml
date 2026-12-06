@@ -1,0 +1,5 @@
+# Voice messages with slowmode: #general has `rate_limit_per_user = 60` in READY.
+extends = "voice_messages"
+
+[textchat.slowmode]
+"1554245923565993984" = 60

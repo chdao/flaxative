@@ -1,0 +1,13 @@
+{
+  "op": 14,
+  "d": {
+    "video_codec": "H264",
+    "media_session_id": "media_4c1b9e0a-2d37-4f68-8a15-9b3e7d6c2f01",
+    "reason": "participant-connected",
+    "codecs": [
+      {"name": "opus", "type": "audio", "payload_type": 120, "priority": 1000, "encode": true, "decode": true},
+      {"name": "H264", "type": "video", "payload_type": 103, "rtx_payload_type": 104, "priority": 3000, "encode": true, "decode": true},
+      {"name": "VP8", "type": "video", "payload_type": 107, "rtx_payload_type": 108, "priority": 1000, "encode": true}
+    ]
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "op": 4,
+  "d": {
+    "guild_id": "1554245914976059392",
+    "channel_id": "1554245927860961280",
+    "self_mute": false,
+    "self_deaf": false,
+    "self_video": false,
+    "self_stream": true,
+    "viewer_stream_keys": [],
+    "connection_id": "amber-kestrel"
+  }
+}

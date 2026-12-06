@@ -1,0 +1,11 @@
+{
+  "code": "INVALID_FORM_BODY",
+  "message": "Input Validation Error",
+  "errors": [
+    {
+      "path": "username",
+      "message": "You've changed your username too often recently. Please try again in 112 minutes.",
+      "code": "USERNAME_CHANGED_TOO_MANY_TIMES"
+    }
+  ]
+}

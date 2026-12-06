@@ -1,0 +1,105 @@
+# The soundboard scenario of `fluxer-devserver` (`fluxer --devserver soundboard`): the voice
+# scenario, with the people in Hangout playing sounds over and over, so that the emoji of a
+# played sound (over a call tile, after a name in the sidebar) can be seen by joining
+# Hangout at any time. The voice scenario's own steps are replaced by these.
+#
+#   ada    the airhorn (📯, a Unicode emoji)       from 3 s on, every 5 s
+#   grace  the fanfare (Forked's custom emoji)    from 4.5 s on, every 5 s
+#   hedy   the quack (🦆, a default sound)         from 6 s on, every 10 s
+#   hedy   the party (Forked's animated emoji)    from 11 s on, every 10 s
+#
+# The party's emoji, `partyhorn`, is animated: Forked gets it from a GUILD_EMOJIS_UPDATE
+# 200 ms after READY (READY stays the voice scenario's), and the devserver draws it as a
+# four-frame animated WebP when asked for `animated=true`, so its tile in the popout and the
+# emoji after hedy's name play (#1525).
+
+extends = "voice"
+
+# The voice scenario's event (an array replaces the one it extends), and Forked's emoji with
+# the party's.
+[[event]]
+after_ms = 200
+t = "GUILD_EMOJIS_UPDATE"
+fixture = "guild_emojis_update_soundboard.json"
+
+[[event]]
+after_ms = 300
+t = "GUILD_CREATE"
+fixture = "guild_create.json"
+
+# The voice scenario's sounds (an array replaces the one it extends), and the party.
+[[voice.sound]]
+sound_id = "1554260000000000101"
+guild_id = "1554245914976059392"
+name = "airhorn"
+volume = 0.8
+emoji_name = "📯"
+user_id = "1554240000000000002"
+file = "blip.wav"
+duration_ms = 150
+
+[[voice.sound]]
+sound_id = "1554260000000000102"
+guild_id = "1554245914976059392"
+name = "fanfare"
+emoji_id = "1554250000000000777"
+user_id = "1554240000000000001"
+file = "tada.wav"
+duration_ms = 300
+
+[[voice.sound]]
+sound_id = "1554260000000000104"
+guild_id = "1554245914976059392"
+name = "party"
+emoji_id = "1554250000000000778"
+user_id = "1554240000000000001"
+file = "tada.wav"
+duration_ms = 300
+
+[[voice.sound]]
+sound_id = "1554260000000000103"
+guild_id = "1554245914976059393"
+name = "rimshot"
+emoji_name = "🥁"
+user_id = "1554240000000000002"
+file = "blip.wav"
+duration_ms = 150
+
+[[voice.sound]]
+sound_id = "1"
+name = "quack"
+emoji_name = "🦆"
+file = "blip.wav"
+duration_ms = 150
+
+[[voice.step]]
+name = "ada-airhorn"
+after_ms = 3000
+every_ms = 5000
+kind = "effect_send"
+user_id = "1554240000000000002"
+sound_id = "1554260000000000101"
+
+[[voice.step]]
+name = "grace-fanfare"
+after_ms = 4500
+every_ms = 5000
+kind = "effect_send"
+user_id = "1554240000000000004"
+sound_id = "1554260000000000102"
+
+[[voice.step]]
+name = "hedy-quack"
+after_ms = 6000
+every_ms = 10000
+kind = "effect_send"
+user_id = "1554240000000000006"
+sound_id = "1"
+
+[[voice.step]]
+name = "hedy-party"
+after_ms = 11000
+every_ms = 10000
+kind = "effect_send"
+user_id = "1554240000000000006"
+sound_id = "1554260000000000104"

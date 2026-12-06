@@ -1,0 +1,51 @@
+# Game activity (`fluxer --devserver activity`): a server whose presence carries `activities`
+# (game activity plan, Task 10; the server branch as read in *spikes §1*). It is the `voice`
+# scenario with READY from `gateway/ready_activity.json`, where the members of "Forked" are:
+#   ada    idle,   playing "Example Quest" since 18:30:00Z  (in voice: Hangout)
+#   grace  online, playing "Example Racer", no time         (in voice: Hangout)
+#   hedy   dnd,    custom status "heads down" and playing "Example Farm" (in voice: Hangout)
+#   linus  online, custom status "brb" only                 (in voice: Gaming)
+#   relay  online, one entry of another type (2) with extra members, as a newer server might
+#          send: a client shows no game for it
+# ada is also a friend, with her game in READY's `presences`. Three seconds in, ada turns dnd
+# and plays "Example Quest" without a time.
+extends = "voice"
+ready = "ready_activity.json"
+
+[[event]]
+after_ms = 300
+t = "GUILD_CREATE"
+fixture = "guild_create.json"
+
+[[event]]
+after_ms = 3000
+t = "PRESENCE_UPDATE"
+fixture = "presence_update_activity_and_custom_status.json"
+
+[activity]
+# The server takes and publishes `activities`: `features.presence_activities` in the discovery
+# document and `gateway_features: ["presence_activities"]` in READY. Off (the default), the
+# server is an unmodified one: the key is ignored on input and never published.
+presence_activities = true
+
+# Another session of the signed-in user (a second device), which the client's own sessions
+# never see: only a watcher of the user's presence does (`DevServer::presence()`). Played by
+# name from a test (`presence().trigger(name)`), or `after_ms` after the first READY.
+# `kind` is `other_session_presence` (the op 3 `d` of that session, inline as `presence` or
+# the `d` of a file in fixtures/gateway as `fixture`) or `end_session`.
+[[activity.step]]
+name = "phone-plays"
+kind = "other_session_presence"
+session = "phone"
+fixture = "op3_presence_activity.json"
+
+[[activity.step]]
+name = "phone-stops"
+kind = "other_session_presence"
+session = "phone"
+presence = { status = "online", afk = false, mobile = true, activities = [] }
+
+[[activity.step]]
+name = "phone-ends"
+kind = "end_session"
+session = "phone"

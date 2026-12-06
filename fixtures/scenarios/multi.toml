@@ -1,0 +1,18 @@
+# Two worlds and two logins on the first (multi-instance plan, Task 2; spec §12).
+#
+# The first world is `basic` on `127.0.0.1`, with a second persona: `demo2` / `demo` signs in as
+# "dora", a member of "Forked" with a DM with `demo`. `DevWorlds::spawn` also starts the
+# `[worlds] second` scenario on `localhost`, another port, with its own discovery document,
+# users and tokens. A plain `DevServer::spawn` of this scenario starts the first world only.
+extends = "basic"
+
+[worlds]
+second = "multi_second"
+
+# More logins on this world: `login` / `DEMO_PASSWORD` answers `login_ok` (its user and id are
+# those of `ready`'s user), and an `IDENTIFY` with the token gets `ready`. Paths are under
+# `fixtures/`.
+[[persona]]
+login = "demo2"
+login_ok = "rest/login_ok_demo2.json"
+ready = "rest/ready_demo2.json"

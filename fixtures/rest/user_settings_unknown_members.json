@@ -1,0 +1,13 @@
+{
+  "theme": "aurora",
+  "time_format": 7,
+  "timestamp_format": -1,
+  "profile_privacy": 9,
+  "friend_source_flags": 4103,
+  "incoming_call_flags": 1032,
+  "group_dm_add_permission_flags": 520,
+  "status": "online",
+  "future_member": {"nested": [1, 2, {"deep": "kept"}], "flag": true},
+  "another_future_member": "an example value",
+  "afk_timeout": 600
+}

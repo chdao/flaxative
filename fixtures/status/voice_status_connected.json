@@ -1,0 +1,63 @@
+{
+  "type": "voice_status",
+  "data": {
+    "connectionState": "connected",
+    "connected": true,
+    "selfUserId": "1554240000000000001",
+    "presenceStatus": "online",
+    "selfMute": false,
+    "selfDeaf": false,
+    "selfVideo": false,
+    "selfStream": false,
+    "channel": {
+      "guildId": "1554245914976059392",
+      "guildName": "Forked",
+      "channelId": "1554245927860961280",
+      "channelName": "Hangout",
+      "participants": [
+        {
+          "userId": "1554240000000000001",
+          "username": "charlie",
+          "displayName": "Charlie",
+          "avatarUrl": "https://fluxer.forked.io/media/avatars/1554240000000000001/6d0f3b1e2c4a5978.webp?size=160",
+          "isSelf": true,
+          "speaking": false,
+          "selfMute": false,
+          "selfDeaf": false,
+          "serverMute": false,
+          "serverDeaf": false,
+          "cameraOn": false,
+          "streaming": true
+        },
+        {
+          "userId": "1554249000000000011",
+          "username": "",
+          "displayName": "1554249000000000011",
+          "avatarUrl": null,
+          "isSelf": false,
+          "speaking": false,
+          "selfMute": false,
+          "selfDeaf": true,
+          "serverMute": false,
+          "serverDeaf": false,
+          "cameraOn": false,
+          "streaming": false
+        },
+        {
+          "userId": "1554240000000000002",
+          "username": "ada",
+          "displayName": "ada",
+          "avatarUrl": "https://fluxer.forked.io/media/avatars/1554240000000000002/abc123.webp?size=160",
+          "isSelf": false,
+          "speaking": false,
+          "selfMute": true,
+          "selfDeaf": false,
+          "serverMute": true,
+          "serverDeaf": false,
+          "cameraOn": true,
+          "streaming": false
+        }
+      ]
+    }
+  }
+}

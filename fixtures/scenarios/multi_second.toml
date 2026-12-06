@@ -1,0 +1,15 @@
+# The second world of `multi` (multi-instance plan, Task 2; spec §12): another instance, served
+# on `localhost`. Its only guild reuses the id of "Forked" and the id of `#general` under other
+# names ("Elsewhere", `#lobby`), so that data that reaches the wrong account shows as a wrong
+# name. Its user is "otto" (`other` / `demo`); one DM, with "zed".
+ready = "../worlds/second/ready.json"
+
+# Who this server is: the first login, its answer and the discovery document (paths under
+# `fixtures/`). The defaults are `demo`, `rest/login_ok.json` and `rest/well_known.json`.
+[instance]
+login = "other"
+login_ok = "worlds/second/login_ok.json"
+well_known = "worlds/second/well_known.json"
+
+[dailyuse]
+history = "worlds/second/messages/lobby.json"

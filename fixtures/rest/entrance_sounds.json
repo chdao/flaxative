@@ -1,0 +1,19 @@
+{
+  "sounds": [
+    {
+      "id": "1554261000000000201",
+      "name": "ta-da",
+      "hash": "5d41402abc4b2a76b9719d911017c592",
+      "extension": "mp3",
+      "content_type": "audio/mpeg",
+      "duration_ms": 2400,
+      "size_bytes": 38912,
+      "url": "https://media.fluxer.test/entrance-sounds/1554240000000000001/5d41402abc4b2a76b9719d911017c592.mp3",
+      "created_at": "2026-10-20T09:15:42.118Z"
+    }
+  ],
+  "selections": [
+    {"scope_id": "global", "sound_id": "1554261000000000201"},
+    {"scope_id": "guild:1554245914976059392", "sound_id": "1554261000000000201"}
+  ]
+}

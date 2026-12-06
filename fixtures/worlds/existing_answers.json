@@ -1,0 +1,214 @@
+{
+  "activity": {
+    "login": "8f702c1e01f62b4ebc09430bdeb955b1d7668ec02d2e07d4e6075d078d807e3d",
+    "ready": "e49ccc7b938f91f980d96ae952a50a26a8fe5a811a7ba00b7fec3330088948e2"
+  },
+  "activity_groups": {
+    "login": "8f702c1e01f62b4ebc09430bdeb955b1d7668ec02d2e07d4e6075d078d807e3d",
+    "ready": "a95dd44db508e87173a2e415959e2b78d647447abec938b129464d4db7c45dcb"
+  },
+  "activity_unsupported": {
+    "login": "8f702c1e01f62b4ebc09430bdeb955b1d7668ec02d2e07d4e6075d078d807e3d",
+    "ready": "3385e754233d4d089943196f80c05b027f053208f4e4ca09579d66c8e38d3af4"
+  },
+  "basic": {
+    "login": "37942be4ae8a89729a334457069edaa8601622a34537d1c556feec4c23a152d0",
+    "ready": "59e400e14bf47992b7e711d4bcaf3abebe6fa4bbc84537e93722f5b55f509843"
+  },
+  "browser_signin": {
+    "login": "37942be4ae8a89729a334457069edaa8601622a34537d1c556feec4c23a152d0",
+    "ready": "59e400e14bf47992b7e711d4bcaf3abebe6fa4bbc84537e93722f5b55f509843"
+  },
+  "camera": {
+    "login": "8f702c1e01f62b4ebc09430bdeb955b1d7668ec02d2e07d4e6075d078d807e3d",
+    "ready": "5dfd18c587b38b76936f182bd16b2d377c4e2b1864f21f3bfa660801ea57fe31"
+  },
+  "capture-card": {
+    "login": "8f702c1e01f62b4ebc09430bdeb955b1d7668ec02d2e07d4e6075d078d807e3d",
+    "ready": "5dfd18c587b38b76936f182bd16b2d377c4e2b1864f21f3bfa660801ea57fe31"
+  },
+  "cosmetics": {
+    "login": "8f702c1e01f62b4ebc09430bdeb955b1d7668ec02d2e07d4e6075d078d807e3d",
+    "ready": "8f2771a616693db818b2d8cc6dc6c66cdefbca88eb4611f14675fefeef96d8a7"
+  },
+  "cosmetics_accounts": {
+    "login": "8f702c1e01f62b4ebc09430bdeb955b1d7668ec02d2e07d4e6075d078d807e3d",
+    "ready": "8f2771a616693db818b2d8cc6dc6c66cdefbca88eb4611f14675fefeef96d8a7"
+  },
+  "cosmetics_flags": {
+    "login": "8f702c1e01f62b4ebc09430bdeb955b1d7668ec02d2e07d4e6075d078d807e3d",
+    "ready": "2b5a99d25e54fa9db621dd01e5867cc818f685e0116da57d5c0c84742bda5d7d"
+  },
+  "cosmetics_large": {
+    "login": "8f702c1e01f62b4ebc09430bdeb955b1d7668ec02d2e07d4e6075d078d807e3d",
+    "ready": "4e3f389b3d7473b35148ccf9fddd06b17525e623aa97659f1a214b85fda9ee9c"
+  },
+  "cosmetics_personal": {
+    "login": "8f702c1e01f62b4ebc09430bdeb955b1d7668ec02d2e07d4e6075d078d807e3d",
+    "ready": "51e192a6bc977322e01fe0ab7970e87024532456f9322a296cf87af31659546a"
+  },
+  "cosmetics_personal_accounts": {
+    "login": "8f702c1e01f62b4ebc09430bdeb955b1d7668ec02d2e07d4e6075d078d807e3d",
+    "ready": "51e192a6bc977322e01fe0ab7970e87024532456f9322a296cf87af31659546a"
+  },
+  "cosmetics_personal_busy": {
+    "login": "8f702c1e01f62b4ebc09430bdeb955b1d7668ec02d2e07d4e6075d078d807e3d",
+    "ready": "51e192a6bc977322e01fe0ab7970e87024532456f9322a296cf87af31659546a"
+  },
+  "cosmetics_unsupported": {
+    "login": "8f702c1e01f62b4ebc09430bdeb955b1d7668ec02d2e07d4e6075d078d807e3d",
+    "ready": "7d3682eb44d2b510d5bf20c922b37d2f3a49a353220a7ad7b920eb10ed040668"
+  },
+  "dailyuse": {
+    "login": "37942be4ae8a89729a334457069edaa8601622a34537d1c556feec4c23a152d0",
+    "ready": "bf74f2beb6cc357d3fa02e3f33680ad5e93f1a0cb86999ee1cb35b98c6699394"
+  },
+  "dailyuse_legacy_ack": {
+    "login": "37942be4ae8a89729a334457069edaa8601622a34537d1c556feec4c23a152d0",
+    "ready": "bf74f2beb6cc357d3fa02e3f33680ad5e93f1a0cb86999ee1cb35b98c6699394"
+  },
+  "forgot_password": {
+    "login": "37942be4ae8a89729a334457069edaa8601622a34537d1c556feec4c23a152d0",
+    "ready": "59e400e14bf47992b7e711d4bcaf3abebe6fa4bbc84537e93722f5b55f509843"
+  },
+  "forgot_password_email": {
+    "login": "37942be4ae8a89729a334457069edaa8601622a34537d1c556feec4c23a152d0",
+    "ready": "59e400e14bf47992b7e711d4bcaf3abebe6fa4bbc84537e93722f5b55f509843"
+  },
+  "forgot_password_expired": {
+    "login": "37942be4ae8a89729a334457069edaa8601622a34537d1c556feec4c23a152d0",
+    "ready": "59e400e14bf47992b7e711d4bcaf3abebe6fa4bbc84537e93722f5b55f509843"
+  },
+  "game_icons": {
+    "login": "8f702c1e01f62b4ebc09430bdeb955b1d7668ec02d2e07d4e6075d078d807e3d",
+    "ready": "c6916a550d0410dc21f6cd3a7f00b847a7bfd7e29d910e422f706e7ef1467303"
+  },
+  "game_icons_accounts": {
+    "login": "8f702c1e01f62b4ebc09430bdeb955b1d7668ec02d2e07d4e6075d078d807e3d",
+    "ready": "c6916a550d0410dc21f6cd3a7f00b847a7bfd7e29d910e422f706e7ef1467303"
+  },
+  "game_icons_faults": {
+    "login": "8f702c1e01f62b4ebc09430bdeb955b1d7668ec02d2e07d4e6075d078d807e3d",
+    "ready": "ef52dcbc1a9f2889d411219a651bbbd9dc8cc80ecf37b08356a71aba87cfc856"
+  },
+  "game_icons_hostile": {
+    "login": "8f702c1e01f62b4ebc09430bdeb955b1d7668ec02d2e07d4e6075d078d807e3d",
+    "ready": "c6916a550d0410dc21f6cd3a7f00b847a7bfd7e29d910e422f706e7ef1467303"
+  },
+  "game_icons_upstream": {
+    "login": "8f702c1e01f62b4ebc09430bdeb955b1d7668ec02d2e07d4e6075d078d807e3d",
+    "ready": "1fb937d27cfa8755ace76ed7a6570d68cf8a88e7c7c35c576fdc6a959a10bc4d"
+  },
+  "guild_tags": {
+    "login": "b40525319192490bfaf6e0ea6c2a8ef97844678c757986cf48c69e70c193606d",
+    "ready": "c9d787234540a2fa8574ac70cdf155bcc226c64430bb5ae5c91514f6649ac214"
+  },
+  "overlay": {
+    "login": "8f702c1e01f62b4ebc09430bdeb955b1d7668ec02d2e07d4e6075d078d807e3d",
+    "ready": "e0a8d91514289701649217cbde55dbf97c7627146611c8727dc3b097c6a0413e"
+  },
+  "profile": {
+    "login": "37942be4ae8a89729a334457069edaa8601622a34537d1c556feec4c23a152d0",
+    "ready": "bf74f2beb6cc357d3fa02e3f33680ad5e93f1a0cb86999ee1cb35b98c6699394"
+  },
+  "profile_restricted": {
+    "login": "37942be4ae8a89729a334457069edaa8601622a34537d1c556feec4c23a152d0",
+    "ready": "bf74f2beb6cc357d3fa02e3f33680ad5e93f1a0cb86999ee1cb35b98c6699394"
+  },
+  "registration": {
+    "login": "37942be4ae8a89729a334457069edaa8601622a34537d1c556feec4c23a152d0",
+    "ready": "59e400e14bf47992b7e711d4bcaf3abebe6fa4bbc84537e93722f5b55f509843"
+  },
+  "registration_approval": {
+    "login": "37942be4ae8a89729a334457069edaa8601622a34537d1c556feec4c23a152d0",
+    "ready": "59e400e14bf47992b7e711d4bcaf3abebe6fa4bbc84537e93722f5b55f509843"
+  },
+  "registration_closed": {
+    "login": "37942be4ae8a89729a334457069edaa8601622a34537d1c556feec4c23a152d0",
+    "ready": "59e400e14bf47992b7e711d4bcaf3abebe6fa4bbc84537e93722f5b55f509843"
+  },
+  "registration_refused": {
+    "login": "37942be4ae8a89729a334457069edaa8601622a34537d1c556feec4c23a152d0",
+    "ready": "59e400e14bf47992b7e711d4bcaf3abebe6fa4bbc84537e93722f5b55f509843"
+  },
+  "screenshare": {
+    "login": "8f702c1e01f62b4ebc09430bdeb955b1d7668ec02d2e07d4e6075d078d807e3d",
+    "ready": "0fcab27d01d89396c0544127711863927ce6abe67318651e1019bb065201104f"
+  },
+  "serveradmin": {
+    "login": "37942be4ae8a89729a334457069edaa8601622a34537d1c556feec4c23a152d0",
+    "ready": "13e43ed51b6f0eaeeb941d9ed94dd231e5837acf33d029ce4494e7354d2d7062"
+  },
+  "serveradmin_acceptance": {
+    "login": "37942be4ae8a89729a334457069edaa8601622a34537d1c556feec4c23a152d0",
+    "ready": "80320c239e4c87184e15995ded166aecbf0afd8b2e9b33acc4b955943019123f"
+  },
+  "serveradmin_acceptance_2fa": {
+    "login": "37942be4ae8a89729a334457069edaa8601622a34537d1c556feec4c23a152d0",
+    "ready": "23f6cfc5313b88cfb06b2c2b7fe97d616ff95e14bc55be23b5949676d1ca1713"
+  },
+  "serveradmin_moderator": {
+    "login": "37942be4ae8a89729a334457069edaa8601622a34537d1c556feec4c23a152d0",
+    "ready": "3c7585ca1ed48bca6299f68174175334709c9b7de2ce6067598deb3ffe0fa1be"
+  },
+  "settings": {
+    "login": "37942be4ae8a89729a334457069edaa8601622a34537d1c556feec4c23a152d0",
+    "ready": "bf74f2beb6cc357d3fa02e3f33680ad5e93f1a0cb86999ee1cb35b98c6699394"
+  },
+  "shell": {
+    "login": "8f702c1e01f62b4ebc09430bdeb955b1d7668ec02d2e07d4e6075d078d807e3d",
+    "ready": "3385e754233d4d089943196f80c05b027f053208f4e4ca09579d66c8e38d3af4"
+  },
+  "soundboard": {
+    "login": "8f702c1e01f62b4ebc09430bdeb955b1d7668ec02d2e07d4e6075d078d807e3d",
+    "ready": "3385e754233d4d089943196f80c05b027f053208f4e4ca09579d66c8e38d3af4"
+  },
+  "soundboard_advertised": {
+    "login": "8f702c1e01f62b4ebc09430bdeb955b1d7668ec02d2e07d4e6075d078d807e3d",
+    "ready": "3385e754233d4d089943196f80c05b027f053208f4e4ca09579d66c8e38d3af4"
+  },
+  "soundboard_advertised_off": {
+    "login": "8f702c1e01f62b4ebc09430bdeb955b1d7668ec02d2e07d4e6075d078d807e3d",
+    "ready": "3385e754233d4d089943196f80c05b027f053208f4e4ca09579d66c8e38d3af4"
+  },
+  "soundboard_flaky": {
+    "login": "8f702c1e01f62b4ebc09430bdeb955b1d7668ec02d2e07d4e6075d078d807e3d",
+    "ready": "3385e754233d4d089943196f80c05b027f053208f4e4ca09579d66c8e38d3af4"
+  },
+  "soundboard_long": {
+    "login": "8f702c1e01f62b4ebc09430bdeb955b1d7668ec02d2e07d4e6075d078d807e3d",
+    "ready": "3385e754233d4d089943196f80c05b027f053208f4e4ca09579d66c8e38d3af4"
+  },
+  "soundboard_missing": {
+    "login": "8f702c1e01f62b4ebc09430bdeb955b1d7668ec02d2e07d4e6075d078d807e3d",
+    "ready": "3385e754233d4d089943196f80c05b027f053208f4e4ca09579d66c8e38d3af4"
+  },
+  "soundboard_unadvertised": {
+    "login": "8f702c1e01f62b4ebc09430bdeb955b1d7668ec02d2e07d4e6075d078d807e3d",
+    "ready": "3385e754233d4d089943196f80c05b027f053208f4e4ca09579d66c8e38d3af4"
+  },
+  "stream_sounds": {
+    "login": "8f702c1e01f62b4ebc09430bdeb955b1d7668ec02d2e07d4e6075d078d807e3d",
+    "ready": "0fcab27d01d89396c0544127711863927ce6abe67318651e1019bb065201104f"
+  },
+  "textchat": {
+    "login": "37942be4ae8a89729a334457069edaa8601622a34537d1c556feec4c23a152d0",
+    "ready": "d52e04d837f86889c7c3ea56f68c918dd33289e92a175d369a7bb478b2a3d1c9"
+  },
+  "textchat_no_thread_search": {
+    "login": "37942be4ae8a89729a334457069edaa8601622a34537d1c556feec4c23a152d0",
+    "ready": "d52e04d837f86889c7c3ea56f68c918dd33289e92a175d369a7bb478b2a3d1c9"
+  },
+  "textchat_presigned": {
+    "login": "37942be4ae8a89729a334457069edaa8601622a34537d1c556feec4c23a152d0",
+    "ready": "d52e04d837f86889c7c3ea56f68c918dd33289e92a175d369a7bb478b2a3d1c9"
+  },
+  "voice": {
+    "login": "8f702c1e01f62b4ebc09430bdeb955b1d7668ec02d2e07d4e6075d078d807e3d",
+    "ready": "3385e754233d4d089943196f80c05b027f053208f4e4ca09579d66c8e38d3af4"
+  },
+  "voice_devices": {
+    "login": "8f702c1e01f62b4ebc09430bdeb955b1d7668ec02d2e07d4e6075d078d807e3d",
+    "ready": "3385e754233d4d089943196f80c05b027f053208f4e4ca09579d66c8e38d3af4"
+  }
+}

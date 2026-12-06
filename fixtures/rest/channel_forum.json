@@ -1,0 +1,50 @@
+{
+  "id": "1569950000000000001",
+  "type": 15,
+  "last_message_id": "1569950000000000201",
+  "last_pin_timestamp": null,
+  "guild_id": "1533494601170563073",
+  "name": "ideas",
+  "position": 4,
+  "permission_overwrites": [],
+  "parent_id": "1533494601300586498",
+  "topic": "One idea per post. Tag it so others can find it.",
+  "nsfw": false,
+  "nsfw_override": null,
+  "content_warning_level": 0,
+  "content_warning_text": null,
+  "rate_limit_per_user": 0,
+  "flags": 16,
+  "default_auto_archive_duration": null,
+  "default_thread_rate_limit_per_user": 0,
+  "available_tags": [
+    {
+      "id": "1569950000000000101",
+      "name": "Bug",
+      "moderated": false,
+      "emoji_id": null,
+      "emoji_name": "🐛"
+    },
+    {
+      "id": "1569950000000000102",
+      "name": "Feature",
+      "moderated": false,
+      "emoji_id": "1533510000000000001",
+      "emoji_name": null
+    },
+    {
+      "id": "1569950000000000103",
+      "name": "Announcement",
+      "moderated": true,
+      "emoji_id": null,
+      "emoji_name": null
+    }
+  ],
+  "default_reaction_emoji": {
+    "emoji_id": null,
+    "emoji_name": "👍"
+  },
+  "default_sort_order": 1,
+  "default_tag_setting": "match_some",
+  "default_forum_layout": 2
+}

@@ -1,0 +1,128 @@
+{
+  "threads": [
+    {
+      "id": "1569950000000000201",
+      "type": 11,
+      "guild_id": "1533494601170563073",
+      "parent_id": "1569950000000000001",
+      "owner_id": "1533492756723935786",
+      "name": "Drag and drop between channels",
+      "last_message_id": "1569950000000000201",
+      "last_pin_timestamp": null,
+      "rate_limit_per_user": 0,
+      "flags": 0,
+      "thread_metadata": {
+        "archived": false,
+        "auto_archive_duration": 4320,
+        "archive_timestamp": "2026-11-12T12:00:00.000Z",
+        "locked": false,
+        "create_timestamp": "2026-11-12T12:00:00.000Z"
+      },
+      "message_count": 0,
+      "total_message_sent": 1,
+      "member_count": 1,
+      "applied_tags": [
+        "1569950000000000102"
+      ],
+      "member_ids_preview": [
+        "1533492756723935786"
+      ]
+    },
+    {
+      "id": "1569950000000000202",
+      "type": 11,
+      "guild_id": "1533494601170563073",
+      "parent_id": "1569950000000000001",
+      "owner_id": "1533771692336222210",
+      "name": "Dark mode for the composer",
+      "last_message_id": "1569950000000000220",
+      "last_pin_timestamp": null,
+      "rate_limit_per_user": 0,
+      "flags": 0,
+      "thread_metadata": {
+        "archived": true,
+        "auto_archive_duration": 4320,
+        "archive_timestamp": "2026-11-08T10:00:00.000Z",
+        "locked": false,
+        "create_timestamp": "2026-11-05T10:00:00.000Z"
+      },
+      "message_count": 5,
+      "total_message_sent": 6,
+      "member_count": 2,
+      "applied_tags": [
+        "1569950000000000101",
+        "1569950000000000102"
+      ],
+      "member_ids_preview": [
+        "1533492756723935786",
+        "1533771692336222210"
+      ]
+    }
+  ],
+  "members": [
+    {
+      "id": "1569950000000000202",
+      "user_id": "1533492756723935786",
+      "join_timestamp": "2026-11-06T08:00:00.000Z",
+      "flags": 2,
+      "muted": false,
+      "mute_config": null
+    }
+  ],
+  "has_more": true,
+  "total_results": 27,
+  "first_messages": [
+    {
+      "id": "1569950000000000201",
+      "channel_id": "1569950000000000201",
+      "author": {
+        "id": "1533492756723935786",
+        "username": "charles",
+        "discriminator": "0001",
+        "global_name": "Charles",
+        "avatar": "a5a5a5a5f00df00df00df00da5a5a5a5",
+        "avatar_color": 4886754,
+        "flags": 0
+      },
+      "type": 0,
+      "flags": 0,
+      "content": "It would be great to drag a message into another channel to forward it.",
+      "timestamp": "2026-11-12T12:00:00.000Z",
+      "edited_timestamp": null,
+      "pinned": false,
+      "mention_everyone": false,
+      "tts": false,
+      "mentions": [],
+      "mention_roles": [],
+      "embeds": [],
+      "attachments": [],
+      "stickers": []
+    },
+    {
+      "id": "1569950000000000202",
+      "channel_id": "1569950000000000202",
+      "author": {
+        "id": "1533771692336222210",
+        "username": "maya",
+        "discriminator": "4821",
+        "global_name": null,
+        "avatar": null,
+        "avatar_color": null,
+        "flags": 0
+      },
+      "type": 0,
+      "flags": 0,
+      "content": "The composer is too bright at night.",
+      "timestamp": "2026-11-05T10:00:00.000Z",
+      "edited_timestamp": null,
+      "pinned": false,
+      "mention_everyone": false,
+      "tts": false,
+      "mentions": [],
+      "mention_roles": [],
+      "embeds": [],
+      "attachments": [],
+      "stickers": []
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+# Community tags (`fluxer --devserver guild_tags`; #1530): the `cosmetics_flags` scenario on a
+# server that also has community tags and says so (`features.guild_tags` in the discovery
+# document, `guild_tags` in READY's `gateway_features`), with the fork's routes
+# (`PUT|DELETE /guilds/{g}/tag`, `PUT|GET /users/@me/guild-tag`, `GET /guild-tags/{g}`) and the
+# `tag` keys of its contract on every user and guild object it sends (`guild_tags.rs`).
+#
+# - "Forked" (the user's; its Tag tab can be edited): FRKD with a Unicode badge (🍴). Worn by
+#   ada and relay (and Zoé): in the member list, ada's messages and the Hangout voice row.
+# - "Quiet Room": SHH, no badge; worn by hedy (in Hangout) and Mateo. Its `nameplate_flags` are
+#   13: it hides members' own banners, flags and OTHER communities' tags, so inside it only SHH
+#   is drawn.
+# - "Cube Club", a community the user is not in: CUBE with one of its custom emoji as badge and
+#   the invite `cubehq`; worn by grace and linus (in voice) and orla. Its tag card offers "Join".
+# - Eight seconds in, "Forked" renames its tag FORK (`GUILD_TAG_UPDATE`).
+# The signed-in user wears nothing; Settings → Profile → "Community tag" offers Forked and
+# Quiet Room.
+extends = "cosmetics_flags"
+
+[guild_tags]
+file = "cosmetics/scenario/tags/tags.json"
+
+[cosmetics.personal.nameplate_flags]
+"1554245914976059410" = 13 # Quiet Room: hides personal banners, flags and other communities' tags
+
+# `[[event]]` replaces the list it extends: `activity`'s two first, then the tag's.
+[[event]]
+after_ms = 300
+t = "GUILD_CREATE"
+fixture = "guild_create.json"
+
+[[event]]
+after_ms = 3000
+t = "PRESENCE_UPDATE"
+fixture = "presence_update_activity_and_custom_status.json"
+
+[[event]]
+after_ms = 8000
+t = "GUILD_TAG_UPDATE"
+fixture = "guild_tag_update_forked.json"

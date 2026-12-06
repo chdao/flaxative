@@ -1,0 +1,106 @@
+{
+  "guild": {
+    "id": "1554245914976059410",
+    "properties": {
+      "id": "1554245914976059410",
+      "name": "Lounge",
+      "icon": "8c1f3e5a7b9d2046",
+      "banner": null,
+      "splash": "3e7a9c1b5d2f4068",
+      "vanity_url_code": null,
+      "owner_id": "1554240000000000002",
+      "system_channel_id": "1554245923565994010",
+      "system_channel_flags": 0,
+      "rules_channel_id": null,
+      "afk_channel_id": null,
+      "afk_timeout": 300,
+      "features": [
+        "INVITE_SPLASH"
+      ],
+      "verification_level": 0,
+      "mfa_level": 0,
+      "nsfw_level": 0,
+      "explicit_content_filter": 0,
+      "default_message_notifications": 1
+    },
+    "channels": [
+      {
+        "id": "1554245919271026710",
+        "guild_id": "1554245914976059410",
+        "name": "Text channels",
+        "topic": null,
+        "type": 4,
+        "position": 0,
+        "parent_id": null,
+        "last_message_id": null,
+        "last_pin_timestamp": null,
+        "permission_overwrites": [],
+        "nsfw": false,
+        "rate_limit_per_user": 0
+      },
+      {
+        "id": "1554245923565994010",
+        "guild_id": "1554245914976059410",
+        "name": "welcome",
+        "topic": null,
+        "type": 0,
+        "position": 0,
+        "parent_id": "1554245919271026710",
+        "last_message_id": null,
+        "last_pin_timestamp": null,
+        "permission_overwrites": [],
+        "nsfw": false,
+        "rate_limit_per_user": 0
+      },
+      {
+        "id": "1554245923565994011",
+        "guild_id": "1554245914976059410",
+        "name": "chat",
+        "topic": null,
+        "type": 0,
+        "position": 1,
+        "parent_id": "1554245919271026710",
+        "last_message_id": null,
+        "last_pin_timestamp": null,
+        "permission_overwrites": [],
+        "nsfw": false,
+        "rate_limit_per_user": 0
+      }
+    ],
+    "emojis": [],
+    "stickers": [],
+    "members": [
+      {
+        "user": {
+          "id": "1554240000000000002"
+        },
+        "nick": null,
+        "avatar": null,
+        "roles": [],
+        "joined_at": "2026-09-20T18:00:00.000Z",
+        "mute": false,
+        "deaf": false
+      }
+    ],
+    "member_count": 12,
+    "online_count": 4,
+    "presences": [],
+    "voice_states": [],
+    "roles": [
+      {
+        "id": "1554245914976059410",
+        "name": "@everyone",
+        "color": 0,
+        "position": 0,
+        "hoist_position": null,
+        "permissions": "446676978752",
+        "hoist": false,
+        "mentionable": false,
+        "icon": null,
+        "unicode_emoji": null
+      }
+    ],
+    "joined_at": null,
+    "unavailable": false
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "attachments": [
+    {
+      "upload_mode": "singlepart",
+      "id": 0,
+      "filename": "cat.png",
+      "upload_filename": "attachments/uploads/1554245923565993984/8a1f3c/cat.png",
+      "upload_url": "https://fluxer-uploads.s3.example.invalid/attachments/uploads/1554245923565993984/8a1f3c/cat.png?X-Amz-Signature=deadbeef",
+      "file_size": 48213,
+      "content_type": "image/png"
+    },
+    {
+      "upload_mode": "multipart",
+      "id": 1,
+      "filename": "talk.mp4",
+      "upload_filename": "attachments/uploads/1554245923565993984/9b2e4d/talk.mp4",
+      "file_size": 20971520,
+      "content_type": "video/mp4",
+      "upload_id": "2~mUlTiPaRtUpLoAdId",
+      "part_size": 10485760,
+      "parts": [
+        {
+          "part_number": 1,
+          "upload_url": "https://fluxer-uploads.s3.example.invalid/x?partNumber=1&X-Amz-Signature=aa"
+        },
+        {
+          "part_number": 2,
+          "upload_url": "https://fluxer-uploads.s3.example.invalid/x?partNumber=2&X-Amz-Signature=bb"
+        }
+      ]
+    }
+  ]
+}

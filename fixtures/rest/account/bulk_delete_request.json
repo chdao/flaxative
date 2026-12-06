@@ -1,0 +1,13 @@
+{
+  "scope": "selected",
+  "include_dms": true,
+  "include_dms_closed": false,
+  "include_group_dms": true,
+  "include_guilds": true,
+  "guild_filter_mode": "exclude",
+  "excluded_guild_ids": ["1533494601170563073"],
+  "included_guild_ids": [],
+  "start_date": "2026-01-01T00:00:00.000Z",
+  "end_date": null,
+  "password": "EXAMPLE-PASSWORD"
+}

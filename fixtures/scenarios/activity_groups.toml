@@ -1,0 +1,21 @@
+# The Activity section by game (#1536; `fluxer --devserver activity_groups`): the
+# `game_icons` scenario with ten more members in "Forked" (READY
+# `gateway/ready_activity_groups.json`), so that the member list's Activity section shows
+# every kind of card:
+#   "Example Quest"  (made-up Steam app 1000001, its icon and cover): ada and eight more
+#                    (Quinn, Rosalind, Sam, Tamsin, Ulrich, Vera, Wren, Xavier), nine
+#                    players: one card of six rows and "+3 more"
+#   "Example Racer"  (1000002, its icon): grace (no start), Yusuf and Zelda, three players:
+#                    one card, grace last without a clock
+#   "Example Glider" (1000009): linus alone: today's card
+#   "Example Farm"   (added by hand, no icon): hedy alone: today's card
+# relay's "Example Song" (a type 2 entry of a newer server) is not a game: no card.
+# The timeline is the `GUILD_CREATE` of the second guild only: ada keeps her game (the
+# `game_icons` update three seconds in, which takes her start away, is left out).
+extends = "game_icons"
+ready = "ready_activity_groups.json"
+
+[[event]]
+after_ms = 300
+t = "GUILD_CREATE"
+fixture = "guild_create.json"

@@ -1,0 +1,28 @@
+{
+  "op": 0,
+  "d": {
+    "id": "1569900000000000006",
+    "type": 11,
+    "guild_id": "1533494601170563073",
+    "parent_id": "1533494601355112451",
+    "owner_id": "1533492756723935786",
+    "name": "Text chat rollout",
+    "last_message_id": "1569900000000000099",
+    "last_pin_timestamp": null,
+    "rate_limit_per_user": 0,
+    "flags": 0,
+    "thread_metadata": {
+      "archived": false,
+      "auto_archive_duration": 4320,
+      "archive_timestamp": "2026-11-12T09:35:00.000Z",
+      "locked": false,
+      "create_timestamp": "2026-11-12T09:35:00.000Z"
+    },
+    "message_count": 0,
+    "total_message_sent": 2,
+    "member_count": 3,
+    "newly_created": true
+  },
+  "s": 42,
+  "t": "THREAD_CREATE"
+}

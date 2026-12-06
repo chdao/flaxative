@@ -1,0 +1,15 @@
+{
+  "token": "flx_FIXTUREfixtureFIXTUREfixtureFIXTURE0",
+  "user_id": "1533492756723935786",
+  "user": {
+    "id": "1533492756723935786",
+    "username": "charles",
+    "discriminator": "0001",
+    "global_name": "Charles",
+    "avatar": "a5a5a5a5f00df00df00df00da5a5a5a5",
+    "avatar_color": 4886754,
+    "flags": 0
+  },
+  "recovery_key": "RKQB-TEST-BBBB-CCCC-DDDD-EEEE-FFFF-0002",
+  "recovery_kit_created_at": "2026-11-26T15:04:05.000Z"
+}

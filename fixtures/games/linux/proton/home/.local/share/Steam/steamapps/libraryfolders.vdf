@@ -1,0 +1,19 @@
+"libraryfolders"
+{
+	"0"
+	{
+		"path"		"~/.local/share/Steam"
+		"apps"
+		{
+			"4242420"		"1234567"
+		}
+	}
+	"1"
+	{
+		"path"		"~/.fixture-libraries/1"
+		"apps"
+		{
+			"4242421"		"7654321"
+		}
+	}
+}

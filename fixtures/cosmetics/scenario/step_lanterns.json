@@ -1,0 +1,18 @@
+[
+  {
+    "id": "1560000000000000303",
+    "guild_id": "1554245914976059393",
+    "name": "Lanterns",
+    "asset": "b16b00b5",
+    "animated": false,
+    "user": {
+      "id": "1554240000000000002",
+      "username": "ada",
+      "discriminator": "0000",
+      "global_name": "Ada L.",
+      "avatar": null,
+      "avatar_color": 15548997,
+      "flags": 0
+    }
+  }
+]

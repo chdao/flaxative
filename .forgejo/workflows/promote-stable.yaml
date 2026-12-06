@@ -1,0 +1,137 @@
+# Forgejo Actions: promote an existing release to the stable update channel (auto-update spec
+# §3.4, decision 1: "we'll have a specific release that we deem stable"). The only way the
+# stable feed (stable.json and releases.stable.json on the fixed release `update-feed`) moves.
+# Started by hand, by Charles, never by CI:
+#
+#   tools/fj.sh POST /repos/charles/fluxer-native/actions/workflows/promote-stable.yaml/dispatches \
+#     '{"ref":"main","inputs":{"version":"2026.1113.412","force":"false"}}'
+#
+# or "Run workflow" on the Actions page. `version` is the YYYY.MMDD.N of a published
+# native-<version> release (CI's builds of any branch qualify; a draft does not, nor a release
+# from before latest.json existed). Nothing is rebuilt: the release's own latest.json is
+# re-published with `.channel = "stable"` and nothing else changed (its asset URLs keep pointing
+# at native-<version>), after `cargo xtask check-manifest` has read it with the client's parser;
+# its Velopack feed file and full .nupkg become releases.stable.json for the Windows installs.
+# The release's body gets a line "Promoted to stable on <date>."; its assets and tag stay.
+#
+# `force`: "false" (default) refuses to move stable to a version that is not newer than the one
+# it serves ("stable already serves <v>; dispatch with force=true to move it back"). "true"
+# moves it anyway, back included. Clients never downgrade (spec §4.3): moving stable back to an
+# older release only stops further installs of a bad stable, it does not undo them.
+#
+# The job checks out the default branch (the promotion tooling of `main`, whatever ref the
+# dispatch names), builds xtask and runs tools/release/promote-stable.sh, which moves the feed
+# with tools/release/feed-swap.sh (tools/release/README.md). The nightly feed is never touched.
+# No other workflow calls this one, and it has no push or schedule trigger
+# (xtask/tests/promote_stable.rs checks both). The API token is the job's own GITHUB_TOKEN
+# secret; it reaches curl through a header file and is never printed.
+
+name: promote-stable
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "The release to promote, YYYY.MMDD.N (its tag is native-<version>)"
+        required: true
+        type: string
+      force:
+        description: "\"true\" moves stable even to an older or equal version (a rollback); \"false\" refuses that"
+        required: false
+        default: "false"
+        type: string
+
+env:
+  RUST_TOOLCHAIN: "1.98.1"
+  CARGO_TERM_COLOR: never
+  VERSION: ${{ github.event.inputs.version }}
+  FORCE: ${{ github.event.inputs.force }}
+
+jobs:
+  promote:
+    name: Promote to stable
+    runs-on: fluxer-linux
+    container:
+      image: ubuntu:22.04
+    timeout-minutes: 30
+    env:
+      DEBIAN_FRONTEND: noninteractive
+    steps:
+      # Before anything is installed: a typo fails in seconds.
+      - name: Check the inputs
+        run: |
+          set -eu
+          printf '%s' "$VERSION" | grep -Eqx '[0-9]{4}\.[0-9]{4}\.[0-9]+' \
+            || { echo "version must be YYYY.MMDD.N, got: $VERSION"; exit 1; }
+          case "$FORCE" in
+            true | false) ;;
+            *) echo "force must be \"true\" or \"false\", got: $FORCE"; exit 1 ;;
+          esac
+          echo "promote native-$VERSION to stable (force=$FORCE)"
+
+      # curl and jq as release.yaml's publish job; git for the checkout, a C toolchain to link
+      # xtask.
+      - name: Install curl, git, jq and a C toolchain
+        run: |
+          # Ubuntu's archive stalled in runs 404 and 405 (it accepted connections and sent
+          # nothing), and the mirror used instead was out of step in runs 414 and 415 (404 for a
+          # package its own index listed). So: the archive when it really delivers its index
+          # within 20 s, else the mirror if that answers; downloads retried with a time limit.
+          echo 'Acquire::Retries "5"; Acquire::http::Timeout "20";' > /etc/apt/apt.conf.d/80-retries
+          apt_probe() { timeout 20 bash -c 'exec 3<>/dev/tcp/'"$1"'/80 && printf "GET /ubuntu/dists/jammy/InRelease HTTP/1.0\r\nHost: '"$1"'\r\n\r\n" >&3 && cat <&3 | grep -q "END PGP SIGNATURE"' 2>/dev/null; }
+          if ! apt_probe archive.ubuntu.com && apt_probe mirrors.mit.edu; then
+            echo "apt: archive.ubuntu.com does not deliver; using mirrors.mit.edu"
+            sed -i -E 's#http://(archive|security)\.ubuntu\.com/ubuntu/?#http://mirrors.mit.edu/ubuntu/#g' \
+              /etc/apt/sources.list /etc/apt/sources.list.d/ubuntu.sources 2>/dev/null || true
+          fi
+          apt-get update -qq
+          apt-get install -y -qq --no-install-recommends ca-certificates curl git jq build-essential >/dev/null
+
+      - name: Checkout the default branch
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -eu
+          API="${GITHUB_SERVER_URL%/}/api/v1/repos/${GITHUB_REPOSITORY}"
+          AUTH_FILE=$(mktemp)
+          trap 'rm -f "$AUTH_FILE"' EXIT
+          (umask 077 && printf 'Authorization: token %s\n' "$GITHUB_TOKEN" >"$AUTH_FILE")
+          branch=$(curl -fsS -H "@$AUTH_FILE" "$API" | jq -r '.default_branch // "main"')
+          echo "default branch: $branch"
+          git config --global --add safe.directory '*'
+          git init -q .
+          # The token reaches git as an environment-only config value (GIT_CONFIG_COUNT), the
+          # same Basic credentials an oauth2:<token>@ URL would send, so it is in no command
+          # line (git's, sed's) and in no URL git could print.
+          GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=http.extraHeader \
+            GIT_CONFIG_VALUE_0="Authorization: Basic $(printf 'oauth2:%s' "$GITHUB_TOKEN" | base64 -w0)" \
+            git fetch --depth 1 "${GITHUB_SERVER_URL%/}/${GITHUB_REPOSITORY}.git" "refs/heads/$branch"
+          git checkout --force FETCH_HEAD
+          git log -1 --format='checked out %H (%s)'
+
+      - name: Install Rust
+        run: |
+          export PATH="$HOME/.cargo/bin:$PATH"
+          if ! command -v rustup >/dev/null 2>&1; then
+            curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs \
+              | sh -s -- -y --default-toolchain "$RUST_TOOLCHAIN" --profile minimal >/dev/null
+          fi
+          rustup toolchain install "$RUST_TOOLCHAIN" --profile minimal >/dev/null
+          rustup default "$RUST_TOOLCHAIN" >/dev/null
+          echo "$HOME/.cargo/bin" >> "$GITHUB_PATH"
+          rustc --version && cargo --version
+
+      # check-manifest only: xtask and fluxer-proto, no client build.
+      - name: Build xtask
+        run: cargo build --locked -q -p xtask
+
+      - name: Promote
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -eu
+          if [ "$FORCE" = true ]; then
+            XTASK_BIN="$PWD/target/debug/xtask" bash tools/release/promote-stable.sh "$VERSION" --force
+          else
+            XTASK_BIN="$PWD/target/debug/xtask" bash tools/release/promote-stable.sh "$VERSION"
+          fi

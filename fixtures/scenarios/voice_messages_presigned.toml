@@ -1,0 +1,5 @@
+# Voice messages over the presigned upload flow (`textchat_presigned`'s).
+extends = "voice_messages"
+
+[textchat]
+presigned = true

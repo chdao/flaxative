@@ -1,0 +1,295 @@
+== ChatSettings
+"YOUR ACCOUNT" 22 64 83.50101 16
+"Profile" 22 87 39.260002 34
+"Account" 22 124 49.023003 34
+"Accounts" 22 161 55.445004 34
+"Privacy" 22 198 43.68 34
+"Connections" 22 235 73.996 34
+"Authorized apps" 22 272 97.46101 34
+"Blocked users" 22 309 83.92801 34
+"Devices" 22 346 46.488003 34
+"APP SETTINGS" 22 392 77.28601 16
+"Appearance" 22 415 71.877 34
+"Themes" 22 452 47.385002 34
+"Notifications" 22 489 75.92 34
+"Chat" 22 526 27.663998 34
+"Voice & video" 22 563 80.48301 34
+"Accessibility" 22 600 75.101006 34
+"Language" 22 637 57.213 34
+"Shortcuts" 22 674 57.707005 34
+"Desktop app" 22 711 75.01 34
+"Advanced" 22 748 59.189003 34
+"DEVELOPER" 22 794 62.315002 16
+"Applications" 22 817 74.398994 34
+"Chat" 268 19.1 584 20.8
+"Display" 284 84 61.938004 23.4
+"Media display" 284 123.4 102.352005 20.8
+"When posted as links in chat" 296 168.7 508 19
+"When uploaded directly to Fluxer" 296 205.7 508 19
+"Link previews" 284 261.2 102.560005 20.8
+"Show embeds and preview website links" 284 294.5 532 19
+"Reactions" 284 338 73.504005 20.8
+"Show emoji reactions on messages" 284 371.3 532 19
+"Spoiler content" 284 414.8 113.42401 20.8
+"Show spoiler content when clicked" 310 469.8 202.44899 16.9
+"Always show spoiler content in channels where you have the \"Manage messages\" permission" 310 520.89996 541.64496 16.9
+"Always show spoiler content" 310 572 166.491 16.9
+"Input" 284 637.9 46.314003 23.4
+"Turn text smileys into emoji" 284 677.80005 532 19
+== AdvancedSettings
+"YOUR ACCOUNT" 22 64 83.50101 16
+"Profile" 22 87 39.260002 34
+"Account" 22 124 49.023003 34
+"Accounts" 22 161 55.445004 34
+"Privacy" 22 198 43.68 34
+"Connections" 22 235 73.996 34
+"Authorized apps" 22 272 97.46101 34
+"Blocked users" 22 309 83.92801 34
+"Devices" 22 346 46.488003 34
+"APP SETTINGS" 22 392 77.28601 16
+"Appearance" 22 415 71.877 34
+"Themes" 22 452 47.385002 34
+"Notifications" 22 489 75.92 34
+"Chat" 22 526 27.663998 34
+"Voice & video" 22 563 80.48301 34
+"Accessibility" 22 600 75.101006 34
+"Language" 22 637 57.213 34
+"Shortcuts" 22 674 57.707005 34
+"Desktop app" 22 711 75.01 34
+"Advanced" 22 748 59.189003 34
+"DEVELOPER" 22 794 62.315002 16
+"Applications" 22 817 74.398994 34
+"Advanced" 268 19.1 584 20.8
+"Experimental" 284 84 112.176 23.4
+"Features of this client that are not finished. They may not work with other clients." 284 111.4 507.65393 19
+"End-to-end encrypted voice" 284 146.9 532 19
+"Join voice channels that require end-to-end encryption. Whether others hear you has not been verified with the other Fluxer apps. Changing this reconnects to the server." 284 174.4 556.7099 38
+"Appearance" 284 261.4 100.8 23.4
+"Keyboard hints" 284 300.8 97.020004 19
+"Keybind hints in tooltips" 284 323.8 140.673 16.9
+"Voice channel join behavior" 284 356.69998 175.64401 19
+"Confirmation or double-click for community voice joins" 284 379.69998 318.46097 16.9
+"Require double-click to join voice channels" 284 409.09998 532 19
+"Confirm before joining voice channels" 284 441.09998 532 19
+"Media" 284 509.6 50.562 23.4
+"Screen share codec" 284 549 125.28601 19
+"Video codec for screen sharing" 284 572 178.91899 16.9
+"Allow AV1 for screen sharing" 284 604.9 184.56203 19
+"Used when your GPU encodes AV1 and every viewer can play it." 284 627.9 369.69397 16.9
+"Allow H.265 (HEVC) for screen sharing" 284 660.8 246.03603 19
+"May cause compatibility issues for viewers. We’re working on improving this." 284 683.8 443.15695 16.9
+"Screen share preview behavior" 284 716.7 197.638 19
+"Preview, popout, and stream thumbnail behavior" 284 739.7 283.543 16.9
+"Pause my screen share preview in the background" 296 777.10004 508 19
+"Disable picture-in-picture popout for screen shares" 296 814.10004 508 19
+"Hide my stream preview thumbnail" 296 851.10004 508 19
+"Screen share encoder controls" 284 898.6 195.14603 19
+"Encoder path, SVC mode, and content hint" 284 921.6 246.28497 16.9
+"Configure" 797.31 909.44995 60.690002 18.199999
+"Chat" 284 987.5 38.934 23.4
+"Automatically send GIFs when selected" 284 1026.9 254.17001 19
+"Automatically send GIFs from the picker without confirmation" 284 1049.9 359.801 16.9
+"Save GIF favorites as saved media" 284 1082.8 219.85602 19
+"Choose how starred GIF favorites are stored" 284 1105.8 257.452 16.9
+"Media buttons" 284 1138.7001 91.72801 19
+"Customize which buttons and indicators appear on media attachments and embeds" 284 1161.7001 435.62997 33.8
+"Configure" 797.31 1158.0001 60.690002 18.199999
+"Upload attachments before sending" 284 1211.5 229.12402 19
+"Start uploading attachments as soon as they are added to the message input" 284 1234.5 445.70493 16.9
+"Strip tracking parameters from URLs" 284 1267.4 233.92603 19
+"Automatically remove tracking parameters from URLs in messages you send" 284 1290.4 443.22195 16.9
+"Trust all external links" 284 1323.3 142.81401 19
+"Skip the external link warning for all domains" 284 1346.3 261.768 16.9
+"Message action bar" 284 1379.2 123.606 19
+"Customize the action bar that appears when hovering over messages" 284 1402.2 400.32196 16.9
+"Configure" 797.31 1390.0499 60.690002 18.199999
+"Expression autocomplete" 284 1435.1 163.17001 19
+"Pick what appears when you type a colon in the message input" 284 1458.1 363.99997 16.9
+"Configure" 797.31 1445.95 60.690002 18.199999
+"Message input buttons" 284 1491 145.51602 19
+"Pick which buttons show in the message input" 284 1514 268.48898 16.9
+"Configure" 797.31 1501.85 60.690002 18.199999
+"Turn text smileys into emoji" 284 1546.9 177.464 19
+"Swap common text faces such as :) and <3 for emoji when sending messages" 284 1569.9 448.35693 16.9
+"Keep attachments when clearing an edit" 284 1602.8 257.96402 19
+"When this is off, clearing the text of a message with attachments asks you to delete the message" 284 1625.8 506.2719 33.8
+"Scroll to bottom when sending a message" 284 1675.6001 266.53204 19
+"Choose how chat moves after you send a message" 284 1698.6001 292.79898 16.9
+"Skip \"Mark all as read\" confirmation" 284 1731.5 230.52402 19
+"Mark all unread inbox channels as read immediately, without asking to confirm" 284 1754.5 457.11896 16.9
+"Double-click a message to edit or reply" 284 1787.4001 249.13 19
+"Double-click your own message to edit it, or someone else's message to reply to it" 284 1810.4001 477.42493 16.9
+"Hide muted channels by default" 284 1843.3 203.74202 19
+"Hide channels you've muted from community sidebars" 284 1866.3 317.005 16.9
+"Send file messages in order" 284 1899.2002 176.41402 19
+"Ensures file messages appear in the order you sent them" 284 1922.2002 330.174 16.9
+"Hide messages from blocked users" 284 1955.1001 223.37003 19
+"Messages from people you've blocked don't show up in channels at all" 284 1978.1001 408.01797 16.9
+"Developer" 284 2044.0002 85.26601 23.4
+"Developer mode" 284 2083.4001 105.23801 19
+"Enable developer mode" 284 2106.4001 138.034 16.9
+"Updates" 284 2172.3003 69.840004 23.4
+"This is a development build. It does not update itself." 284 2211.7002 333.06 19
+"Advanced" 284 2279.7002 83.05201 23.4
+"Not available in Flaxative yet." 284 2307.1 183.624 19
+== Notifications
+"YOUR ACCOUNT" 22 64 83.50101 16
+"Profile" 22 87 39.260002 34
+"Account" 22 124 49.023003 34
+"Accounts" 22 161 55.445004 34
+"Privacy" 22 198 43.68 34
+"Connections" 22 235 73.996 34
+"Authorized apps" 22 272 97.46101 34
+"Blocked users" 22 309 83.92801 34
+"Devices" 22 346 46.488003 34
+"APP SETTINGS" 22 392 77.28601 16
+"Appearance" 22 415 71.877 34
+"Themes" 22 452 47.385002 34
+"Notifications" 22 489 75.92 34
+"Chat" 22 526 27.663998 34
+"Voice & video" 22 563 80.48301 34
+"Accessibility" 22 600 75.101006 34
+"Language" 22 637 57.213 34
+"Shortcuts" 22 674 57.707005 34
+"Desktop app" 22 711 75.01 34
+"Advanced" 22 748 59.189003 34
+"DEVELOPER" 22 794 62.315002 16
+"Applications" 22 817 74.398994 34
+"Notifications" 268 19.1 584 20.8
+"General" 284 84 65.916 23.4
+"Not available in Flaxative yet." 284 111.4 183.624 19
+"Mention preference" 284 179.4 163.22401 23.4
+"Not available in Flaxative yet." 284 206.79999 183.624 19
+"Sounds" 284 274.8 62.082 23.4
+"Not available in Flaxative yet." 284 302.19998 183.624 19
+"Text-to-speech notifications" 284 370.2 236.66402 23.4
+"Not available in Flaxative yet." 284 397.6 183.624 19
+== Appearance
+"YOUR ACCOUNT" 22 64 83.50101 16
+"Profile" 22 87 39.260002 34
+"Account" 22 124 49.023003 34
+"Accounts" 22 161 55.445004 34
+"Privacy" 22 198 43.68 34
+"Connections" 22 235 73.996 34
+"Authorized apps" 22 272 97.46101 34
+"Blocked users" 22 309 83.92801 34
+"Devices" 22 346 46.488003 34
+"APP SETTINGS" 22 392 77.28601 16
+"Appearance" 22 415 71.877 34
+"Themes" 22 452 47.385002 34
+"Notifications" 22 489 75.92 34
+"Chat" 22 526 27.663998 34
+"Voice & video" 22 563 80.48301 34
+"Accessibility" 22 600 75.101006 34
+"Language" 22 637 57.213 34
+"Shortcuts" 22 674 57.707005 34
+"Desktop app" 22 711 75.01 34
+"Advanced" 22 748 59.189003 34
+"DEVELOPER" 22 794 62.315002 16
+"Applications" 22 817 74.398994 34
+"Appearance" 268 19.1 584 20.8
+"Charlie" 364 104 52.032 22
+"2:30 PM" 422.032 104 44.952003 22
+"2:31 PM" 328.79 152 23.210001 22
+"2:32 PM" 328.79 178 23.210001 22
+"Charlie" 364 220 52.032 22
+"2:40 PM" 422.032 220 44.952003 22
+"2:41 PM" 352 262 0 0
+"Theme" 284 280 57.096 23.4
+"App zoom level" 284 388.4 127.58401 23.4
+"50%" 292 464.8 23.760002 13
+"75%" 374.78668 464.8 23.760002 13
+"100%" 466.15335 464.8 30.36 13
+"125%" 560.82 464.8 30.36 13
+"150%" 655.4867 464.8 30.36 13
+"175%" 750.1533 464.8 30.36 13
+"200%" 829.64 464.8 30.36 13
+"Messages" 284 526.8 81.59401 23.4
+"Chat font size" 284 572.2 87.51401 20
+"16px" 835.492 572.2 32.508003 20
+"12px" 292 639.2 25.784 13
+"" 386.6667 639.2 0 13
+"" 481.33334 639.2 0 13
+"16px" 563.108 639.2 25.784 13
+"" 670.6667 639.2 0 13
+"" 765.3333 639.2 0 13
+"24px" 834.216 639.2 25.784 13
+"Space between message groups" 284 682.2 206.29002 20
+"16px" 835.492 682.2 32.508003 20
+"0px" 292 749.2 19.184002 13
+"" 434 749.2 0 13
+"" 576 749.2 0 13
+"16px" 705.108 749.2 25.784 13
+"24px" 834.216 749.2 25.784 13
+"Spacious layout with clear visual separation between messages." 310 808.4 373.412 16.9
+"Maximizes visible messages with minimal spacing." 310 859.5 293.26697 16.9
+"Interface" 284 925.4 77.687996 23.4
+"Not available in Flaxative yet." 284 952.80005 183.624 19
+"Channel list" 284 1020.80005 98.928 23.4
+"Show unread indicator on muted channels" 284 1072.2001 270.018 20
+"Active now" 284 1153.2001 92.214005 23.4
+"Not available in Flaxative yet." 284 1180.6001 183.624 19
+"Streaming privacy" 284 1248.6001 151.50601 23.4
+"Not available in Flaxative yet." 284 1276.0001 183.624 19
+"Window" 284 1344.0001 68.310005 23.4
+"Use the system title bar" 284 1387.4001 151.844 20
+"Let the desktop draw the window's title bar and buttons instead of the app. On by default under tiling window managers." 284 1411.4001 509.26395 40
+== AccountSecurity
+"YOUR ACCOUNT" 22 64 83.50101 16
+"Profile" 22 87 39.260002 34
+"Account" 22 124 49.023003 34
+"Accounts" 22 161 55.445004 34
+"Privacy" 22 198 43.68 34
+"Connections" 22 235 73.996 34
+"Authorized apps" 22 272 97.46101 34
+"Blocked users" 22 309 83.92801 34
+"Devices" 22 346 46.488003 34
+"APP SETTINGS" 22 392 77.28601 16
+"Appearance" 22 415 71.877 34
+"Themes" 22 452 47.385002 34
+"Notifications" 22 489 75.92 34
+"Chat" 22 526 27.663998 34
+"Voice & video" 22 563 80.48301 34
+"Accessibility" 22 600 75.101006 34
+"Language" 22 637 57.213 34
+"Shortcuts" 22 674 57.707005 34
+"Desktop app" 22 711 75.01 34
+"Advanced" 22 748 59.189003 34
+"DEVELOPER" 22 794 62.315002 16
+"Applications" 22 817 74.398994 34
+"Account" 268 19.1 584 20.8
+"Sign-in details" 284 84 120.27601 23.4
+"Email address" 300 135.4 90.58 20
+"*******@example.com" 300 157.4 131.46902 18.2
+"Reveal" 439.46902 157.4 39.468002 18.2
+"Password" 300 200.6 63.028 20
+"Last changed: never" 300 222.6 116.89601 18.2
+"Change your password in the web app." 300 242.8 224.76997 18.2
+"Log out" 296 296 72 22
+"Security" 284 374 69.066 23.4
+"Two-factor authentication" 300 429.4 181.95001 19.5
+"Ask for a second step after your password when you sign in." 300 452.9 347.555 18.2
+"Authenticator app" 300 500.09998 116.102 18.199999
+"Use an authenticator app to generate codes for two-factor authentication" 300 520.3 425.698 18.2
+"Set up" 803.429 508.3 38.571 22
+"Passkeys" 300 582.5 65.115005 19.5
+"Use passkeys to sign in without a password" 300 606 252.08301 18.2
+"Add passkeys in the web app." 300 653.2 172.64 18.2
+"Apps and devices" 300 715.4 121.77001 19.5
+"Manage apps and devices with access to your account" 300 738.9 314.314 18.2
+"Authorized apps" 300 786.10004 104.958 18.199999
+"Review apps that can access your account." 300 806.30005 249.20999 18.2
+"Manage" 794.875 794.30005 47.125004 22
+"Devices" 300 849.5 50.064003 18.199999
+"Review signed-in devices and sign out of sessions you don't recognize." 300 869.7 409.34393 18.2
+"Manage" 794.875 857.7 47.125004 22
+"Blocked users" 284 948.9 117.46801 23.4
+"No blocked users" 504.171 1047.9 143.658 24
+"You haven't blocked anyone yet." 460.08798 1083.9 231.82402 20.8
+"Danger zone" 284 1157.3 104.022 23.4
+"Disable account" 300 1208.7001 102.45201 20
+"Temporarily disable your account. You can reactivate it later by signing back in." 300 1230.7001 411.13797 36.4
+"Disable account" 743.683 1221.9 96.317 32
+"Delete account" 300 1292.1001 96.53001 20
+"Permanently delete your account and all associated data. This action cannot be undone." 300 1314.1001 400.4 36.4
+"Delete account" 749.45496 1305.3 90.545006 32

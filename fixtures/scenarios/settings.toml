@@ -1,0 +1,47 @@
+# The user settings scenario of `fluxer-devserver` (`fluxer --devserver settings`; Settings spec
+# §5, §8, §9, plan Task 6): the profile scenario, whose user (charlie) owns no community, with
+# the account and data-request routes behind it.
+#
+# `PATCH /users/@me/settings` merges, normalises the call and group-add flags as the server
+# does, guards a synced-preferences write with `synced_preferences_base_hash`
+# (`SYNCED_PREFERENCES_CONFLICT`), and goes out as `USER_SETTINGS_UPDATE`. The account routes
+# ask for the identity check (the demo password, or the authenticator's code once two-factor is
+# on): password change (a new token; every other session and the recovery kit end), recovery
+# kit, devices, authenticator app (checked against the secret at the scenario's time), backup
+# codes, passkeys, authorized apps, disable and delete. The data routes: exports and "Delete my
+# messages".
+#
+# `[settings]` sets the scenario's clock (TOTP codes, the voice-activity cooldown and every
+# date the routes write); `DevServer::settings_script` moves it. Its steps are fired by name.
+
+extends = "profile"
+
+[settings]
+# The scenario's time. Nothing here reads the system clock.
+now = "2026-11-22T12:00:00.000Z"
+# The account has a recovery kit when the server starts.
+recovery_kit = false
+# Devices, passkeys and authorized apps, files under `fixtures/`.
+sessions = "rest/account/sessions.json"
+passkeys = "rest/account/passkeys.json"
+authorizations = "rest/account/authorizations.json"
+
+[[settings.step]]
+# The account's other device changes the theme: `USER_SETTINGS_UPDATE`.
+name = "other-device-theme"
+set = { theme = "light" }
+
+[[settings.step]]
+# The newest export starts: `processing`, with its progress.
+name = "harvest-processing"
+harvest = "processing"
+
+[[settings.step]]
+# The newest export is ready to download.
+name = "harvest-completes"
+harvest = "completed"
+
+[[settings.step]]
+# The next `PATCH /users/@me/settings` is refused (400 `INVALID_FORM_BODY`, this message).
+name = "refuse-next-write"
+refuse_next_write = "Your settings could not be saved. Try again."

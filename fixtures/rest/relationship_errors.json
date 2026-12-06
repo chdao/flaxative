@@ -1,0 +1,22 @@
+[
+  {
+    "code": "NO_USERS_WITH_FLUXERTAG_EXIST",
+    "message": "There are too many users with this username."
+  },
+  {
+    "code": "DISCRIMINATOR_REQUIRED",
+    "message": "Discriminator is required."
+  },
+  {
+    "code": "ALREADY_FRIENDS",
+    "message": "You're already friends with this user."
+  },
+  {
+    "code": "CANNOT_SEND_FRIEND_REQUEST_TO_SELF",
+    "message": "You can't send a friend request to yourself."
+  },
+  {
+    "code": "FRIEND_REQUEST_BLOCKED",
+    "message": "User does not accept friend requests at this time."
+  }
+]

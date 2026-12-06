@@ -1,0 +1,11 @@
+{
+  "code": "INVALID_FORM_BODY",
+  "message": "Input Validation Error",
+  "errors": [
+    {
+      "path": "audio",
+      "message": "You can save at most 8 entrance sounds.",
+      "code": "ENTRANCE_SOUND_QUOTA_REACHED"
+    }
+  ]
+}

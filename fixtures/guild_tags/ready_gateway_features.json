@@ -1,0 +1,10 @@
+{
+	"gateway_features": [
+		"presence_activities",
+		"member_cosmetics",
+		"game_icons",
+		"personal_nameplates",
+		"flag_banners",
+		"guild_tags"
+	]
+}

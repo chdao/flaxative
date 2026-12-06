@@ -1,0 +1,5 @@
+# Upstream iced formatting (the rustfmt.toml of the iced repository, which the published
+# package does not ship), so formatting the vendored sources leaves them as published.
+# See PATCHES.md.
+max_width = 80
+edition = "2024"

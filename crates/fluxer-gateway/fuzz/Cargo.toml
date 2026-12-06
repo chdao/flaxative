@@ -1,0 +1,31 @@
+# cargo-fuzz package for fluxer-gateway. Not a workspace member and not built by
+# `cargo xtask ci`; run it by hand with a nightly toolchain:
+#
+#   cargo install cargo-fuzz
+#   cd crates/fluxer-gateway && cargo +nightly fuzz run envelope
+[package]
+name = "fluxer-gateway-fuzz"
+version = "0.0.0"
+edition = "2024"
+publish = false
+license = "AGPL-3.0-or-later"
+
+[package.metadata]
+cargo-fuzz = true
+
+[dependencies]
+fluxer-gateway = { path = ".." }
+fluxer-proto = { path = "../../fluxer-proto" }
+libfuzzer-sys = "0.4"
+secrecy = "0.10"
+serde_json = "1"
+
+[[bin]]
+name = "envelope"
+path = "fuzz_targets/envelope.rs"
+test = false
+doc = false
+bench = false
+
+# Keeps this package out of the repository's workspace.
+[workspace]

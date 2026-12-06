@@ -1,0 +1,26 @@
+[package]
+name = "fluxer-proto"
+description = "Fluxer protocol data types (REST and gateway); pure data, no I/O"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+base64.workspace = true
+bitflags.workspace = true
+secrecy.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+time.workspace = true
+tracing.workspace = true
+url.workspace = true
+
+[dev-dependencies]
+proptest.workspace = true
+# `tests/personal_nameplates.rs` checks the vendored fixtures' SHA-256 against their `SOURCE`
+# (already a workspace dependency of the devserver and the platform crate).
+sha2.workspace = true

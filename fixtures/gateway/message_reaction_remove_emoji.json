@@ -1,0 +1,15 @@
+{
+  "op": 0,
+  "d": {
+    "channel_id": "1554245923565993984",
+    "message_id": "1554250000000000002",
+    "emoji": {
+      "id": "1554260000000000010",
+      "name": "fluxer_party",
+      "animated": true
+    },
+    "guild_id": "1554245914976059392"
+  },
+  "s": 16,
+  "t": "MESSAGE_REACTION_REMOVE_EMOJI"
+}

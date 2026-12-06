@@ -1,0 +1,13 @@
+{
+  "schema": 2,
+  "channel": "nightly",
+  "release": {
+    "version": "2026.1113.412"
+  },
+  "assets": [
+    {
+      "platform": "linux-x86_64",
+      "href": "x"
+    }
+  ]
+}

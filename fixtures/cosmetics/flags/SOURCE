@@ -1,0 +1,20 @@
+# Vendored byte for byte from the fork, never edited here (as `../personal/`).
+# Source: charles/fluxer, packages/constants/fixtures/flag_banners/
+# Fork commit: f0ed6b031d9af5ee7ed23c71e5d86f9b9d51e105 (branch feat-flag-banners, the server half of charles/fluxer-native#1528:
+# NOT MERGED; re-vendor from the fork's main once it merges). Re-vendor with
+# `git show <commit>:<path> > <file>` for each file, `cmp` it against the fork's blob, and rewrite the
+# hashes below (`sha256sum`). `crates/fluxer-proto/tests/flag_banners.rs` (`fixtures_match_source`)
+# checks that every file of this directory but SOURCE is listed here and that its SHA-256 matches.
+4dcb904aeedc9c2e67bc68bda2ee589ccec914228d5c988eb29c1e88cc41f85b  README.md
+69ab1be9d61ddb52168be574fc1c29ad6989161a4be325fb63be24b870634fbe  discovery_features.json
+a0d75f32da3d9eb8dbfc30a18abfc5b0cf643bd2e91e854b1041e2130585bed5  guild_with_nameplate_flags_4.json
+4820e3c212bd7c7648899d22ecf348ddce029274fa9ba1539fd5bc5351d93f34  guild_with_nameplate_flags_5.json
+7a6660c902b40ce19b8c7d08e35bc659c12b616ae71a0fc03480202f06eebba3  member_with_flag.json
+9e2b29e95af4573d84f1cd377fa2da93547f4e3549e5b0faaff0fc5f51e1c844  member_with_subdivision_flag.json
+4492547d9f630666d4db72ce913c0b5b7ccd093bb02231f9b43614d43ca8c0b8  my_guild_cosmetics.json
+439611e960e093433229fa610f243872d2a5d4ba938d93bc43f24bf3eedc7410  patch_both_request.json
+7ba04b33d3efd2f0128ea8e37eb5db28c3d065da4fd7a3902628c2577598d4f4  patch_hide_flags_request.json
+e90af40fe57ad3b7d8a72997e3bb19af116178be0543540f9b1807009871bd7a  patch_legacy_request.json
+566575d0f4e7a4166f86e108188796a68ddb16aaae6ae779bcd1a1e501830929  ready_gateway_features.json
+d1829881e103ab79dd777ac9527b4621b940720522a7627b82211dc849ac2025  wear_request.json
+7a6660c902b40ce19b8c7d08e35bc659c12b616ae71a0fc03480202f06eebba3  wear_response.json

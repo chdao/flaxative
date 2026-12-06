@@ -1,0 +1,18 @@
+{
+  "id": "1569950000000000004",
+  "type": 5,
+  "last_message_id": "1569950000000000501",
+  "last_pin_timestamp": null,
+  "guild_id": "1533494601170563073",
+  "name": "releases",
+  "position": 2,
+  "permission_overwrites": [],
+  "parent_id": "1533494601300586498",
+  "topic": "Release notes. Follow this channel to get them in your community.",
+  "nsfw": false,
+  "nsfw_override": null,
+  "content_warning_level": 0,
+  "content_warning_text": null,
+  "rate_limit_per_user": 0,
+  "default_auto_archive_duration": 1440
+}

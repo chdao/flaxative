@@ -1,0 +1,33 @@
+[package]
+name = "fluxer-core"
+description = "Fluxer application state and reducers; headless and deterministic"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[features]
+# The Flaxative Preview build (multi-instance plan, Task 0): `shell::links::SCHEMES` also
+# holds `flaxative-preview`, the scheme the Preview registers.
+preview = []
+
+[dependencies]
+# Twemoji code points of `media_urls::twemoji` (Text chat 8); pure data, no I/O.
+fluxer-emoji = { path = "../fluxer-emoji" }
+fluxer-proto = { path = "../fluxer-proto" }
+regex.workspace = true
+secrecy.workspace = true
+# The single-instance channel's messages (Desktop shell Task 10).
+serde_json.workspace = true
+thiserror.workspace = true
+time.workspace = true
+tracing.workspace = true
+url.workspace = true
+uuid.workspace = true
+
+[dev-dependencies]
+proptest.workspace = true
+serde.workspace = true
+serde_json.workspace = true

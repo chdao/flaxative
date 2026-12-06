@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "channel": "stable",
+  "version": "2026.1105.377",
+  "commit": "0a1b2c3d4e5f",
+  "branch": "main",
+  "published_at": "2026-11-05T09:30:00+01:00",
+  "notes_url": "https://git.forked.io/charles/fluxer-native/releases/tag/native-2026.1105.377",
+  "minimum_version": "2026.1001.1",
+  "assets": {
+    "linux-x86_64": {
+      "name": "Fluxer-Native-2026.1105.377-linux-x86_64.AppImage",
+      "url": "https://git.forked.io/charles/fluxer-native/releases/download/native-2026.1105.377/Fluxer-Native-2026.1105.377-linux-x86_64.AppImage",
+      "sha256": "5A0D1C9E3B7F2A4C6E8D0B1F3A5C7E9D2B4F6A8C0E1D3B5F7A9C2E4D6B8F0A13",
+      "size": 186000000,
+      "kind": "appimage"
+    },
+    "windows-x86_64": {
+      "name": "Fluxer-Native-2026.1105.377-windows-x86_64.exe",
+      "url": "https://git.forked.io/charles/fluxer-native/releases/download/native-2026.1105.377/Fluxer-Native-2026.1105.377-windows-x86_64.exe",
+      "sha256": "c3e5a7b9d1f2e4c6a8b0d2f4e6a8c0b2d4f6e8a0c2b4d6f8e0a2c4b6d8f0e2a4",
+      "size": 64000000,
+      "kind": "exe"
+    }
+  }
+}

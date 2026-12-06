@@ -1,0 +1,23 @@
+# Flag banners (`fluxer --devserver cosmetics_flags`; #1528): the `cosmetics_personal` scenario
+# on a server that also has flag banners and says so (`features.flag_banners` in the discovery
+# document, `flag_banners` in READY's `gateway_features`). The wear routes take `flag`, the
+# reset takes `{flag: true}` (and `{}` takes the flag off too), `GET …/members/@me/cosmetics`
+# answers `flag` and `flag_displayed`, and `PATCH /guilds/{g}` takes `nameplate_flags` with
+# `nameplate_flags_mask` (1, 4 or 5; without it, bit 0 alone).
+#
+# In "Forked" (flags shown): ada CA (over her own banner), relay SE (over her banner "Harbour
+# lights"), grace JP, orla FR (offline), Zoé CA-QC (bundled art), and two more members, Mateo US and Nadia
+# US-MD (bundled art), who wear nothing else. "Quiet Room" hides personal banners and flags
+# (5): ada wears CA there too, which it does not show.
+#
+# The client draws every flag from the art it bundles: this server serves none.
+extends = "cosmetics_personal"
+
+[cosmetics]
+flag_banners = true
+members = "cosmetics/scenario/flags/members.json"
+wearing = "cosmetics/scenario/flags/wearing.json"
+
+[cosmetics.personal.nameplate_flags]
+"1554245914976059392" = 0 # Forked: shows everything
+"1554245914976059410" = 5 # Quiet Room: HIDE_PERSONAL_NAMEPLATES and HIDE_FLAG_BANNERS

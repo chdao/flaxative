@@ -1,0 +1,44 @@
+{
+  "nameplates": [
+    {
+      "id": "1560000000000000101",
+      "guild_id": null,
+      "name": "Aurora",
+      "asset": "a_1f2e3d4c",
+      "animated": true
+    },
+    {
+      "id": "1560000000000000102",
+      "guild_id": null,
+      "name": "Dunes",
+      "asset": "5b6a7988",
+      "animated": false
+    }
+  ],
+  "fonts": [
+    {
+      "id": "1560000000000000201",
+      "display_name": "Cosmetics Sans",
+      "family": "Cosmetics Sans",
+      "asset": "9a8b7c6d",
+      "format": "ttf",
+      "licence": "OFL-1.1",
+      "licence_url": "https://openfontlicense.org/open-font-license-official-text/",
+      "attribution": "The Fluxer test font authors"
+    },
+    {
+      "id": "1560000000000000202",
+      "display_name": "Cosmetics Serif",
+      "family": "Cosmetics Serif",
+      "asset": "0f1e2d3c",
+      "format": "otf",
+      "licence": "OFL-1.1",
+      "licence_url": "https://openfontlicense.org/open-font-license-official-text/",
+      "attribution": "The Fluxer test font authors"
+    }
+  ],
+  "limits": {
+    "max_guild_nameplates": 20,
+    "upload_max_bytes": 4194304
+  }
+}

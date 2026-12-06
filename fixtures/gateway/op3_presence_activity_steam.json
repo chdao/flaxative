@@ -1,0 +1,17 @@
+{
+  "op": 3,
+  "d": {
+    "status": "online",
+    "afk": false,
+    "mobile": false,
+    "custom_status": null,
+    "activities": [
+      {
+        "type": 0,
+        "name": "Example Quest",
+        "started_at": 1795285800000,
+        "steam_app_id": 1145360
+      }
+    ]
+  }
+}

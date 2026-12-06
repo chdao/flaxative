@@ -1,0 +1,14 @@
+{
+  "type": "voice_status",
+  "data": {
+    "connectionState": "disconnected",
+    "connected": false,
+    "selfUserId": "1554240000000000001",
+    "presenceStatus": "online",
+    "selfMute": false,
+    "selfDeaf": false,
+    "selfVideo": false,
+    "selfStream": false,
+    "channel": null
+  }
+}

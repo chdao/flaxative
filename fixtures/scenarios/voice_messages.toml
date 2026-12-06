@@ -1,0 +1,13 @@
+# Voice messages (sub-project 15): the `textchat` scenario, multipart uploads. The devserver
+# types `.m4a` as `audio/mp4` and `.aac` as `audio/aac`, echoes an attachment's `duration` and
+# `waveform`, and applies the server's rules to a message with the `VOICE_MESSAGE` flag
+# (`MessageValidationService.ts:230-293`) against the default `max_voice_message_duration`
+# of 1200 s.
+extends = "textchat"
+
+# Joining "Hangout" (op 4) is answered with a VOICE_STATE_UPDATE and a VOICE_SERVER_UPDATE
+# for the client's fake room, as in the `voice` scenario: the runtime test of a voice message
+# recorded during a call.
+[voice]
+endpoint = "fake://room"
+token = "dev"

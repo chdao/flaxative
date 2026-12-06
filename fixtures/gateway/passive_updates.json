@@ -1,0 +1,46 @@
+{
+  "op": 0,
+  "d": {
+    "guild_id": "1554245914976059392",
+    "channels": {
+      "1554245923565993984": "1554260000000000100",
+      "1554245923565993985": "1554260000000000101"
+    },
+    "voice_states": [
+      {
+        "guild_id": "1554245914976059392",
+        "channel_id": "1554245927860961280",
+        "user_id": "1554240000000000002",
+        "connection_id": "amber-kestrel",
+        "is_mobile": false,
+        "mute": false,
+        "deaf": false,
+        "self_mute": true,
+        "self_deaf": false,
+        "self_video": false,
+        "self_stream": false,
+        "viewer_stream_keys": [],
+        "suppress": false,
+        "version": 4
+      },
+      {
+        "guild_id": "1554245914976059392",
+        "channel_id": null,
+        "user_id": "1554240000000000003",
+        "connection_id": "quiet-otter",
+        "is_mobile": false,
+        "mute": false,
+        "deaf": false,
+        "self_mute": false,
+        "self_deaf": false,
+        "self_video": false,
+        "self_stream": false,
+        "viewer_stream_keys": [],
+        "suppress": false,
+        "version": 9
+      }
+    ]
+  },
+  "s": 33,
+  "t": "PASSIVE_UPDATES"
+}

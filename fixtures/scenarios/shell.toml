@@ -1,0 +1,96 @@
+# The desktop shell scenario of `fluxer-devserver` (`fluxer --devserver shell`; Desktop shell
+# plan, Task 41): what the tray, the badge, attention, global voice shortcuts and links need,
+# played at fixed offsets so that the shell's acceptance run can wait for each in turn.
+#
+# It is the voice scenario (`gateway/voice_ready.json`): the user (charlie) is in two
+# communities, "Forked" (in READY) and "Second Guild" (GUILD_CREATE at 300 ms), and has a DM
+# with ada. Hangout holds three others: ada, grace (muted) and hedy (deafened); the user is in
+# no channel. Then, after READY:
+#
+#   0.8 s on, every 3 s   ada speaks for 1.5 s (`ada-speaks` / `ada-stops`)
+#   1.5 s                 grace mentions the user in #general of Forked (`shell_mention.json`)
+#   2.5 s                 ada posts in #lounge of Second Guild, no mention (`shell_unread.json`)
+#   3.5 s                 hedy sends a friend request (`shell_friend_request.json`)
+#   4.5 s                 ada calls the user in their DM (`ada-calls`: CALL_CREATE ringing them)
+#
+# Invites: `lounge` joins "Lounge" (`dailyuse/lounge_guild.json`, a community the user is not
+# in; the link test opens `fluxer://invite/lounge`), `forked` lands in #general of Forked.
+# `PATCH /users/@me/settings` takes `afk_timeout` (60–600) and `PATCH /users/@me` takes
+# `mention_flags` (0–2), validated as the server does, in every scenario.
+
+extends = "voice"
+
+# A list replaces the voice scenario's, so its GUILD_CREATE is repeated here.
+[[event]]
+after_ms = 300
+t = "GUILD_CREATE"
+fixture = "guild_create.json"
+
+[[event]]
+after_ms = 1500
+t = "MESSAGE_CREATE"
+fixture = "shell_mention.json"
+
+[[event]]
+after_ms = 2500
+t = "MESSAGE_CREATE"
+fixture = "shell_unread.json"
+
+[[event]]
+after_ms = 3500
+t = "RELATIONSHIP_ADD"
+fixture = "shell_friend_request.json"
+
+# The voice scenario's steps are replaced by these.
+[[voice.step]]
+name = "ada-speaks"
+after_ms = 800
+every_ms = 3000
+kind = "speak"
+user_id = "1554240000000000002"
+
+[[voice.step]]
+name = "ada-stops"
+after_ms = 2300
+every_ms = 3000
+kind = "speak"
+user_id = "1554240000000000002"
+speaking = false
+
+[[voice.step]]
+name = "ada-calls"
+after_ms = 4500
+kind = "call_create"
+channel_id = "1554246065299914752" # the DM with ada
+user_id = "1554240000000000002"
+
+# Played only on request.
+[[voice.step]]
+name = "grace-unmutes"
+kind = "mute"
+user_id = "1554240000000000004"
+self_mute = false
+
+[[voice.step]]
+name = "grace-speaks"
+kind = "speak"
+user_id = "1554240000000000004"
+
+[[voice.step]]
+name = "grace-stops"
+kind = "speak"
+user_id = "1554240000000000004"
+speaking = false
+
+[dailyuse]
+
+[[dailyuse.invite]]
+code = "lounge"
+channel_id = "1554245923565994010" # #welcome of Lounge
+inviter_id = "1554240000000000002" # ada
+guild = "dailyuse/lounge_guild.json"
+
+[[dailyuse.invite]]
+code = "forked"
+channel_id = "1554245923565993984" # #general of Forked
+inviter_id = "1554240000000000002"

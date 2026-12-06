@@ -1,0 +1,6 @@
+{
+  "code": "SEARCH_INDEX_NOT_READY",
+  "message": "The search index isn't ready yet. Try again in a moment.",
+  "documents_indexed": 0,
+  "retry_after": 2
+}

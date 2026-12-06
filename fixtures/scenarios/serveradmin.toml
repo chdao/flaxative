@@ -1,0 +1,63 @@
+# The server administration scenario of `fluxer-devserver` (`fluxer --devserver serveradmin`;
+# Server administration spec §9): the daily-use scenario with the user as the owner of "Forked".
+#
+# READY comes from `gateway/serveradmin_ready.json`, the daily-use READY with, in "Forked":
+#   - the user (charlie) as the owner;
+#   - the roles Admins (3, ADMINISTRATOR) > Moderators (2) > Helpers (1) > Members (1) >
+#     @everyone: Helpers and Members share a position, and Helpers, whose id is lower, is the
+#     higher one (the server's tie-break);
+#   - the community settings set: system channel #general with join messages suppressed, AFK
+#     channel "Hangout" after 15 minutes, verification LOW, content filter for members without
+#     roles, default notifications "Only mentions", features ANIMATED_ICON and BANNER
+#     (INVITES_DISABLED off);
+#   - grace holds Admins, relay is a bot (Helpers), linus Helpers, mallory Members.
+# `serveradmin/members.json` adds 34 members (40 in all, for paging): a bot (brambleBot), and
+# rowdy, timed out for an hour from when the server starts (`[[serveradmin.timeout]]`).
+# `serveradmin/bans.json` (three bans, one temporary) and `serveradmin/invites.json` (three
+# invites of Forked) are what the bans and invites lists start from.
+# `serveradmin_moderator.toml` is the same guild with the user holding Moderators under ada.
+
+extends = "dailyuse"
+ready = "serveradmin_ready.json"
+
+[serveradmin]
+members = "serveradmin/members.json"
+bans = "serveradmin/bans.json"
+invites = "serveradmin/invites.json"
+# `MAX_GUILD_ROLES` (`LimitConstants.ts`): the role count at which `POST .../roles` is refused.
+max_roles = 250
+# true: the next `PATCH /guilds/{id}/roles` is refused once as if another reorder held the lock.
+lock_next_reorder = false
+# true: the first `POST /guilds/{id}/members-search` answers `indexing: true` with no members.
+indexing_first = false
+# The identity check (deleting the guild, transferring it, changing `mfa_level`): without 2FA
+# the account's password answers it, with 2FA (`account_has_2fa = true`) the TOTP code does.
+# These are the demo account's (`fluxer_devserver::DEMO_PASSWORD`, `MFA_CODE`), not secrets.
+password = "demo"
+totp_code = "000000"
+account_has_2fa = false
+
+[[serveradmin.timeout]]
+guild_id = "1554245914976059392"   # Forked
+user_id = "1554240000000000102"    # rowdy
+after_ms = 3600000
+
+# What another administrator's client does, for the bulk events: tests trigger these by name
+# (`DevServer::admin_script`), and the timeline plays them `after_ms` after the first READY and
+# again every `every_ms` (each swap undoes the previous one), so `fluxer --devserver serveradmin`
+# shows the bulk events too. The first play is late enough that tests do not see it.
+[[serveradmin.step]]
+name = "other-client-reorders-roles"
+after_ms = 90000
+every_ms = 120000
+kind = "swap_roles"
+guild_id = "1554245914976059392"
+role_ids = ["1554245932155928580", "1554245932155928576"]   # Helpers <-> Moderators
+
+[[serveradmin.step]]
+name = "other-client-reorders-channels"
+after_ms = 100000
+every_ms = 120000
+kind = "swap_channels"
+guild_id = "1554245914976059392"
+channel_ids = ["1554245923565993984", "1554245923565993987"]   # #general <-> #announcements

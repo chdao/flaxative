@@ -1,0 +1,40 @@
+# Member cosmetics (`fluxer --devserver cosmetics`; member cosmetics plan, Task 18): a server
+# with name banners and name fonts, which says so (`features.member_cosmetics` in the discovery
+# document, `member_cosmetics` in READY's `gateway_features`). It is the `activity` scenario
+# (game activity in member rows, #1413) with two more members of "Forked": orla (offline) and
+# Zoé (online; the `é` is in neither test font, so her name falls back). In "Forked":
+#   ada    the animated instance banner "Aurora" and the font "Cosmetics Sans"
+#   relay  "Harbour lights", a banner of "Second Guild"
+#   grace  the instance banner "Tide" (she is playing "Example Racer")
+#   orla   the instance banner "Dunes" (offline)
+#   Zoé    the font "Cosmetics Serif"
+# The signed-in user wears nothing. "Second Guild" owns "Harbour lights" and the animated
+# "Fireflies", which "Forked" blocks; a community the user is not in owns "Elsewhere". Six
+# seconds in, ada adds "Lanterns" to "Second Guild" (`GUILD_NAMEPLATES_UPDATE`).
+extends = "activity"
+
+[cosmetics]
+# Off (or without this table) the server is upstream's: no key in discovery or READY, every
+# cosmetics route and media path a 404, no `cosmetics` on any member (`cosmetics_unsupported`).
+advertised = true
+catalogue = "cosmetics/scenario/catalogue.json"
+guild_nameplates = "cosmetics/scenario/guild_nameplates.json"
+members = "cosmetics/scenario/members.json"
+wearing = "cosmetics/scenario/wearing.json"
+blocklists = "cosmetics/scenario/blocklists.json"
+
+# The file each font of the catalogue is served from (`{media}/cosmetic-fonts/{id}/{asset}.{ext}`).
+[cosmetics.font_files]
+"1560000000000000201" = "fonts/cosmetics-sans.ttf"
+"1560000000000000202" = "fonts/cosmetics-serif.otf"
+
+# Another member changes a community's banners: `add` (a file of banners added to the list, or
+# replacing those with the same id) and `remove` (ids deleted, taken off their wearers), then
+# `GUILD_NAMEPLATES_UPDATE` with the full list. Played by name from a test
+# (`cosmetics_script().trigger(name)`), or `after_ms` after the first READY.
+[[cosmetics.step]]
+name = "lanterns"
+after_ms = 6000
+kind = "nameplates_update"
+guild_id = "1554245914976059393"
+add = "cosmetics/scenario/step_lanterns.json"

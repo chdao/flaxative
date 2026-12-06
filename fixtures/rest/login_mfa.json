@@ -1,0 +1,11 @@
+{
+  "mfa": true,
+  "ticket": "fixture-mfa-ticket-0001",
+  "allowed_methods": [
+    "totp",
+    "backup_codes"
+  ],
+  "totp": true,
+  "webauthn": false,
+  "backup_codes": true
+}

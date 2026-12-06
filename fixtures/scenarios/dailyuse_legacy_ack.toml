@@ -1,0 +1,7 @@
+# The daily-use scenario on an instance without `POST /read-states/ack` (it answers 404), so
+# the client falls back to `POST /channels/{id}/messages/{id}/ack`.
+
+extends = "dailyuse"
+
+[dailyuse]
+legacy_ack = true

@@ -1,0 +1,193 @@
+{
+  "id": "1569900000000000007",
+  "channel_id": "1533494601355112451",
+  "author": {
+    "id": "1533771692336222210",
+    "username": "maya",
+    "discriminator": "4821",
+    "global_name": null,
+    "avatar": null,
+    "avatar_color": null,
+    "flags": 0
+  },
+  "type": 0,
+  "flags": 0,
+  "content": "https://fluxer.forked.io/blog/native https://www.youtube.com/watch?v=dQw4w9WgXcQ https://tenor.com/view/party-123 https://bsky.app/profile/fluxer.app/post/3k",
+  "timestamp": "2026-11-12T09:36:20.000Z",
+  "edited_timestamp": null,
+  "pinned": false,
+  "mention_everyone": false,
+  "tts": false,
+  "mentions": [],
+  "mention_roles": [],
+  "embeds": [
+    {
+      "type": "rich",
+      "title": "Build finished",
+      "description": "`cargo xtask ci` passed on **linux** and **windows**.",
+      "url": "https://git.forked.io/charles/fluxer-native/actions/runs/412",
+      "timestamp": "2026-11-12T09:30:00.000Z",
+      "color": 3066993,
+      "author": {
+        "name": "Forgejo Actions",
+        "url": "https://git.forked.io",
+        "icon_url": "https://git.forked.io/assets/img/logo.png",
+        "proxy_icon_url": "https://fluxer.forked.io/media/external/forgejo-logo.png"
+      },
+      "thumbnail": {
+        "url": "https://git.forked.io/assets/img/logo.png",
+        "proxy_url": "https://fluxer.forked.io/media/external/forgejo-logo.png",
+        "content_type": "image/png",
+        "width": 128,
+        "height": 128,
+        "placeholder": "HBkSHYSIeHiPiHh8eJd4eTN0EEQG"
+      },
+      "footer": {
+        "text": "fluxer-native",
+        "icon_url": "https://git.forked.io/assets/img/favicon.png",
+        "proxy_icon_url": "https://fluxer.forked.io/media/external/forgejo-favicon.png"
+      },
+      "fields": [
+        {
+          "name": "Linux",
+          "value": "12m 04s",
+          "inline": true
+        },
+        {
+          "name": "Windows",
+          "value": "18m 51s",
+          "inline": true
+        },
+        {
+          "name": "Commit",
+          "value": "0283642",
+          "inline": false
+        }
+      ]
+    },
+    {
+      "type": "article",
+      "title": "A native client for Fluxer",
+      "description": "Why we replaced the Electron app.",
+      "url": "https://fluxer.forked.io/blog/native",
+      "provider": {
+        "name": "Fluxer Blog",
+        "url": "https://fluxer.forked.io/blog"
+      },
+      "image": {
+        "url": "https://fluxer.forked.io/blog/native/cover.jpg",
+        "proxy_url": "https://fluxer.forked.io/media/external/cover.jpg",
+        "content_type": "image/jpeg",
+        "width": 1200,
+        "height": 630,
+        "description": "Two windows side by side",
+        "placeholder": "1QcSHQRnh493V4dIh4eXh1h4kJUI"
+      }
+    },
+    {
+      "type": "video",
+      "title": "Rick Astley - Never Gonna Give You Up",
+      "url": "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+      "color": 16711680,
+      "provider": {
+        "name": "YouTube",
+        "url": "https://www.youtube.com"
+      },
+      "author": {
+        "name": "Rick Astley",
+        "url": "https://www.youtube.com/@RickAstleyYT"
+      },
+      "thumbnail": {
+        "url": "https://i.ytimg.com/vi/dQw4w9WgXcQ/hqdefault.jpg",
+        "proxy_url": "https://fluxer.forked.io/media/external/hqdefault.jpg",
+        "content_type": "image/jpeg",
+        "width": 480,
+        "height": 360
+      },
+      "video": {
+        "url": "https://www.youtube.com/embed/dQw4w9WgXcQ",
+        "proxy_url": "https://fluxer.forked.io/media/external/embed-dQw4w9WgXcQ",
+        "width": 1280,
+        "height": 720,
+        "duration": 213
+      }
+    },
+    {
+      "type": "gifv",
+      "url": "https://tenor.com/view/party-123",
+      "provider": {
+        "name": "Tenor",
+        "url": "https://tenor.com"
+      },
+      "thumbnail": {
+        "url": "https://media.tenor.com/party.png",
+        "proxy_url": "https://fluxer.forked.io/media/external/party.png",
+        "content_type": "image/png",
+        "width": 498,
+        "height": 280,
+        "flags": 32
+      },
+      "video": {
+        "url": "https://media.tenor.com/party.mp4",
+        "proxy_url": "https://fluxer.forked.io/media/external/party.mp4",
+        "content_type": "video/mp4",
+        "width": 498,
+        "height": 280,
+        "flags": 32
+      }
+    },
+    {
+      "type": "image",
+      "url": "https://fluxer.forked.io/static/wide.png",
+      "thumbnail": {
+        "url": "https://fluxer.forked.io/static/wide.png",
+        "proxy_url": "https://fluxer.forked.io/media/external/wide.png",
+        "content_type": "image/png",
+        "width": 3840,
+        "height": 200,
+        "flags": 16
+      }
+    },
+    {
+      "type": "audio",
+      "url": "https://fluxer.forked.io/static/airhorn.ogg",
+      "title": "airhorn.ogg",
+      "audio": {
+        "url": "https://fluxer.forked.io/static/airhorn.ogg",
+        "proxy_url": "https://fluxer.forked.io/media/external/airhorn.ogg",
+        "content_type": "audio/ogg",
+        "duration": 2
+      }
+    },
+    {
+      "type": "bluesky",
+      "url": "https://bsky.app/profile/fluxer.app/post/3k",
+      "description": "Text chat lands in the native client this week.",
+      "timestamp": "2026-11-12T08:00:00.000Z",
+      "color": 1095921,
+      "author": {
+        "name": "Fluxer (@fluxer.app)",
+        "url": "https://bsky.app/profile/fluxer.app",
+        "icon_url": "https://cdn.bsky.app/avatar.jpg",
+        "proxy_icon_url": "https://fluxer.forked.io/media/external/avatar.jpg"
+      },
+      "provider": {
+        "name": "Bluesky",
+        "url": "https://bsky.app"
+      },
+      "children": [
+        {
+          "type": "bluesky",
+          "url": "https://bsky.app/profile/charles.forked.io/post/3j",
+          "description": "Quoted post",
+          "author": {
+            "name": "Charles (@charles.forked.io)",
+            "url": "https://bsky.app/profile/charles.forked.io"
+          }
+        }
+      ]
+    }
+  ],
+  "attachments": [],
+  "stickers": []
+}

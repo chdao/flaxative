@@ -1,0 +1,62 @@
+{
+  "op": 0,
+  "d": {
+    "id": "1554250000000000003",
+    "channel_id": "1554245923565993984",
+    "author": {
+      "id": "1554240000000000002",
+      "username": "ada",
+      "discriminator": "0000",
+      "global_name": "Ada L.",
+      "avatar": "2b7c9e1f0a3d4c56",
+      "avatar_color": 15548997,
+      "bot": false,
+      "system": false,
+      "flags": 0
+    },
+    "type": 0,
+    "flags": 0,
+    "content": "look https://fluxer.forked.io/blog/native",
+    "timestamp": "2026-11-11T14:02:07.120Z",
+    "edited_timestamp": null,
+    "pinned": false,
+    "mention_everyone": false,
+    "tts": false,
+    "mentions": [],
+    "mention_roles": [],
+    "embeds": [
+      {
+        "type": "link",
+        "url": "https://fluxer.forked.io/blog/native",
+        "title": "A native client for Fluxer",
+        "description": "Why we replaced the Electron app.",
+        "provider": {
+          "name": "Fluxer Blog",
+          "url": "https://fluxer.forked.io/blog"
+        },
+        "thumbnail": {
+          "url": "https://fluxer.forked.io/blog/native/cover.jpg",
+          "proxy_url": "https://fluxer.forked.io/media/external/cover.jpg",
+          "content_type": "image/jpeg",
+          "width": 1200,
+          "height": 630,
+          "placeholder": "1QcSHQRnh493V4dIh4eXh1h4kJUI",
+          "flags": 0
+        }
+      }
+    ],
+    "attachments": [],
+    "reactions": [],
+    "guild_id": "1554245914976059392",
+    "member": {
+      "nick": "ada",
+      "avatar": null,
+      "roles": [],
+      "joined_at": "2026-10-02T18:04:11.000Z",
+      "mute": false,
+      "deaf": false
+    }
+  },
+  "s": 27,
+  "t": "MESSAGE_UPDATE"
+}

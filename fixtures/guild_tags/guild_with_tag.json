@@ -1,0 +1,38 @@
+{
+	"id": "1530000000000000001",
+	"name": "Cube Club",
+	"icon": "a1b2c3d4",
+	"banner": null,
+	"splash": null,
+	"splash_card_alignment": 0,
+	"embed_splash": null,
+	"vanity_url_code": null,
+	"owner_id": "1530000000000000010",
+	"system_channel_id": null,
+	"system_channel_flags": 0,
+	"rules_channel_id": null,
+	"afk_channel_id": null,
+	"afk_timeout": 300,
+	"features": [],
+	"badge_ids": [],
+	"verification_level": 0,
+	"mfa_level": 0,
+	"nsfw_level": 0,
+	"nsfw": false,
+	"content_warning_level": 0,
+	"content_warning_text": null,
+	"explicit_content_filter": 0,
+	"default_message_notifications": 0,
+	"disabled_operations": 0,
+	"message_history_cutoff": null,
+	"nameplate_flags": 8,
+	"tag": {
+		"text": "CUBE",
+		"badge": {
+			"emoji_id": "1530000000000000100",
+			"emoji_name": "cube",
+			"animated": false
+		},
+		"invite_code": "cubehq"
+	}
+}

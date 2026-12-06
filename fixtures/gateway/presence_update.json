@@ -1,0 +1,28 @@
+{
+  "op": 0,
+  "d": {
+    "user": {
+      "id": "1554240000000000002",
+      "username": "ada",
+      "discriminator": "0000",
+      "global_name": "Ada L.",
+      "avatar": "2b7c9e1f0a3d4c56",
+      "avatar_color": 15548997,
+      "bot": false,
+      "system": false,
+      "flags": 0
+    },
+    "status": "dnd",
+    "afk": false,
+    "mobile": false,
+    "custom_status": {
+      "text": "heads down",
+      "expires_at": null,
+      "emoji_id": null,
+      "emoji_name": null
+    },
+    "guild_id": "1554245914976059392"
+  },
+  "s": 6,
+  "t": "PRESENCE_UPDATE"
+}

@@ -1,0 +1,98 @@
+# Text chat (Text chat plan, Task 20): `cargo run -p fluxer -- --devserver textchat`.
+#
+# READY (`gateway/textchat_ready.json`) holds the "Forked" guild, owned by ada, with its custom
+# emoji (blobwave, still; partyparrot, animated), two stickers and the `threads` key; a
+# read-only #announcements (@everyone may not send, react or attach there); the DM with ada and
+# the group DM "Weekend plans" (ada, grace; the user owns it); friends ada, grace and linus, an
+# incoming request from hedy, mallory blocked. The signed-in user is a Moderator (pins, manage
+# messages, threads and webhooks).
+#
+# #general has 60 messages of chatter, then the showcase of `textchat/history.json`: image
+# mosaics of 1 to 10 pictures (alt text on the first, a spoiler in the third), a video, an audio
+# clip, files, an expired attachment, every embed type, both stickers, a forward, a reply and a
+# reply whose target is gone, the pin system message, a join, reactions, a thread starter, and a
+# few messages for search. Every server-shaped piece is copied from the Text chat 1-3 fixtures.
+#
+# Channel types (Task 41, spec §18.6), in `textchat/{channel_types,forum_posts,media_posts}.json`:
+# the forum #ideas (guidelines in `topic`, REQUIRE_TAG, four tags of which "Announcement" is
+# moderated, 👍 as default reaction) with 30 posts: one pinned, three the user follows (READY
+# acks their third message, so each has three unread), 19 other active ones and 7 archived;
+# starters with and without pictures. The media channel #gallery (HIDE_MEDIA_DOWNLOAD_OPTIONS)
+# with 8 posts whose starters are pictures or clips. The announcement channel #releases with one
+# published and one unpublished message of the user's, and its thread "1.4 feedback". The link
+# channel "Docs" (its `url` on a host the client does not trust). The voice channel "Hangout"
+# with three messages. The private thread "Moderators only" under #general, and the user's
+# personal notes (four messages). READY lists only the active threads the user joined ("Release
+# checklist", the private thread and the three followed posts); "Old bikeshed" (archived), the
+# announcement thread and the other posts arrive with op 14's `THREAD_LIST_SYNC` or the REST
+# lists. Scripted thread search: the first search of a channel answers 202 (index not ready);
+# `textchat_no_thread_search.toml` turns the search backend off.
+
+ready = "textchat_ready.json"
+
+[[messages]]
+channel_id = "1554245923565993984" # #general: chatter before the showcase
+count = 60
+last_id = "1554250000000000001"
+
+[textchat]
+# Messages after the generated chatter, oldest first, in `fixtures/` (shaped like the server's
+# message responses; hosts are rewritten to this server).
+history = "textchat/history.json"
+# Upload path: false is the multipart send (the fork instance's setting); true serves the
+# presigned flow and says so in the discovery document (`textchat_presigned.toml`).
+presigned = false
+# Threads beyond READY's, with their messages and members (Task 41).
+threads = [
+  "textchat/channel_types.json",
+  "textchat/forum_posts.json",
+  "textchat/media_posts.json",
+]
+# The thread search backend (`GET /channels/{id}/threads/search`); false answers 404 like an
+# instance without it.
+thread_search = true
+# Bookmarks of the user (`GET /users/@me/saved-messages`): the release message and the forward.
+saved = ["1554250503313948672", "1554255284820508672"]
+# Saved media (`GET /users/@me/memes`), shaped like `FavoriteMemeResponse`.
+memes = "rest/memes.json"
+# GIF endpoints answer from these.
+gifs_featured = "rest/gifs_featured.json"
+gifs_search = "rest/gifs_search.json"
+# How long after a sent message with a link its unfurl (`MESSAGE_UPDATE`) arrives.
+unfurl_delay_ms = 1000
+
+# A burst of reactions from three members: one `MESSAGE_REACTION_ADD_MANY`, as the gateway
+# batches them for a session that identified with `DEBOUNCE_MESSAGE_REACTIONS`.
+[[textchat.step]]
+name = "reaction-burst"
+after_ms = 5000
+kind = "reactions"
+channel_id = "1554245923565993984"
+message_id = "1554256543111708672"
+user_ids = ["1554240000000000002", "1554240000000000004", "1554240000000000007"]
+emoji = "🚀"
+
+# A single reaction (one entry in the gateway's batch): sent as `MESSAGE_REACTION_ADD`.
+[[textchat.step]]
+name = "ada-reacts"
+kind = "reactions"
+channel_id = "1554245923565993984"
+message_id = "1554256543111708672"
+user_ids = ["1554240000000000002"]
+emoji = "blobwave:1554247000000000001"
+
+# Ada types and replies in #general.
+[[textchat.step]]
+name = "ada-says-hi"
+kind = "message"
+channel_id = "1554245923565993984"
+user_id = "1554240000000000002"
+content = "Hi <@1554240000000000001>, the build is green :blobwave:"
+
+# Ada writes to the user in their DM (#783: the DM gets its own entry in the guild rail).
+[[textchat.step]]
+name = "ada-dms"
+kind = "message"
+channel_id = "1554246065299914752"
+user_id = "1554240000000000002"
+content = "Got a minute? The release notes need a second pair of eyes."

@@ -1,0 +1,53 @@
+# The default scenario of `fluxer-devserver` (and of `fluxer --devserver`).
+#
+# After login (`demo` / `demo`, or `mfa` / `demo` + TOTP `000000`) the gateway sends READY from
+# `gateway/ready.json`, then the `[[event]]` timeline below. Once it has played, the session
+# holds 2 guilds and 6 channels, `#general` has 120 messages of history plus one live message,
+# and the client has seen one typing burst and one presence change.
+
+# Channel histories served by `GET /channels/{id}/messages`. `count` messages are generated,
+# `interval_ms` apart (default 90000), the newest one being `last_id`; authors are the guild's
+# members in rotation. `contents = ["...", ...]` replaces the built-in texts.
+[[messages]]
+channel_id = "1554245923565993984" # #general of "Forked"
+count = 120
+# The message READY's read state for #general points at; the live MESSAGE_CREATE below is the
+# next one, so the channel shows as unread.
+last_id = "1554250000000000001"
+
+# Dispatches sent `after_ms` milliseconds after READY, in that order. `fixture` is a file in
+# `fixtures/gateway`; its `d` is sent under the dispatch name `t` with the session's next
+# sequence number.
+
+# The second guild of READY is unavailable until this arrives.
+[[event]]
+after_ms = 300
+t = "GUILD_CREATE"
+fixture = "guild_create.json"
+
+# A typing burst in #general ...
+[[event]]
+after_ms = 1000
+t = "TYPING_START"
+fixture = "typing_start.json"
+
+[[event]]
+after_ms = 1800
+t = "TYPING_START"
+fixture = "typing_start.json"
+
+[[event]]
+after_ms = 2600
+t = "TYPING_START"
+fixture = "typing_start.json"
+
+# ... that ends with the message.
+[[event]]
+after_ms = 3000
+t = "MESSAGE_CREATE"
+fixture = "message_create.json"
+
+[[event]]
+after_ms = 3500
+t = "PRESENCE_UPDATE"
+fixture = "presence_update.json"

@@ -1,0 +1,130 @@
+{
+  "id": "1533494601170563073",
+  "name": "Forked",
+  "icon": "5b0d7e2a9c314f6e8a1d0c3b2f4e6a79",
+  "vanity_url_code": null,
+  "owner_id": "1533492756723935786",
+  "system_channel_id": "1533494601355112451",
+  "system_channel_flags": 0,
+  "afk_timeout": 300,
+  "features": [
+    "SOUNDBOARD",
+    "VISITS_ENABLED"
+  ],
+  "verification_level": 1,
+  "mfa_level": 0,
+  "nsfw_level": 0,
+  "nsfw": false,
+  "explicit_content_filter": 0,
+  "default_message_notifications": 1,
+  "member_count": 12,
+  "online_count": 4,
+  "joined_at": "2026-08-02T15:20:03.871Z",
+  "roles": [
+    {
+      "id": "1533494601170563073",
+      "name": "@everyone",
+      "color": 0,
+      "position": 0,
+      "permissions": "4398150700609",
+      "hoist": false,
+      "mentionable": false,
+      "icon": null,
+      "unicode_emoji": null
+    },
+    {
+      "id": "1533504967690694662",
+      "name": "Moderators",
+      "color": 3447003,
+      "position": 1,
+      "hoist_position": 1,
+      "permissions": "2257297614433863",
+      "hoist": true,
+      "mentionable": true,
+      "icon": null,
+      "unicode_emoji": "🛡️"
+    }
+  ],
+  "channels": [
+    {
+      "id": "1533494601300586498",
+      "guild_id": "1533494601170563073",
+      "name": "Text Channels",
+      "type": 4,
+      "position": 0
+    },
+    {
+      "id": "1533494601355112451",
+      "guild_id": "1533494601170563073",
+      "name": "general",
+      "topic": "Anything goes. Be kind.",
+      "type": 0,
+      "position": 1,
+      "parent_id": "1533494601300586498",
+      "last_message_id": "1569823346768498692",
+      "last_pin_timestamp": "2026-09-14T08:22:10.640Z",
+      "permission_overwrites": [
+        {
+          "id": "1533494601170563073",
+          "type": 0,
+          "allow": "0",
+          "deny": "2048"
+        },
+        {
+          "id": "1533504967690694662",
+          "type": 0,
+          "allow": "10240",
+          "deny": "0"
+        },
+        {
+          "id": "1533771692336222210",
+          "type": 1,
+          "allow": "2048",
+          "deny": "0"
+        }
+      ],
+      "rate_limit_per_user": 5
+    },
+    {
+      "id": "1533494601422221316",
+      "guild_id": "1533494601170563073",
+      "name": "Lounge",
+      "type": 2,
+      "position": 2,
+      "bitrate": 64000,
+      "user_limit": 0,
+      "permission_overwrites": [
+        {
+          "id": "1533494601170563073",
+          "type": 0,
+          "allow": "4398046511104",
+          "deny": "0"
+        }
+      ]
+    },
+    {
+      "id": "1534517023290175493",
+      "guild_id": "1533494601170563073",
+      "name": "announcements",
+      "type": 5,
+      "position": 3,
+      "parent_id": "1533494601300586498",
+      "nsfw": true,
+      "permission_overwrites": [
+        {
+          "id": "1533494601170563073",
+          "type": 0,
+          "allow": "0",
+          "deny": "2048"
+        }
+      ]
+    }
+  ],
+  "emojis": [
+    {
+      "id": "1539982384693272577",
+      "name": "blobwave",
+      "animated": false
+    }
+  ]
+}

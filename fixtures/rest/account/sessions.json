@@ -1,0 +1,34 @@
+[
+  {
+    "id_hash": "EXAMPLE-SESSION-HASH-1",
+    "client_info": {
+      "platform": "Flaxative",
+      "os": "Linux",
+      "device": "desktop",
+      "location": {
+        "city": "Exampleville",
+        "region": "Example Region",
+        "country": "Exampleland"
+      }
+    },
+    "masked_ip": "198.51.100.7",
+    "approx_last_used_at": "2026-11-22T08:00:00.000Z",
+    "current": true
+  },
+  {
+    "id_hash": "EXAMPLE-SESSION-HASH-2",
+    "client_info": {
+      "platform": "Fluxer",
+      "os": "Android",
+      "browser": "Chrome",
+      "device": "mobile"
+    },
+    "masked_ip": "198.51.100.8",
+    "current": false
+  },
+  {
+    "id_hash": "EXAMPLE-SESSION-HASH-3",
+    "masked_ip": null,
+    "current": false
+  }
+]

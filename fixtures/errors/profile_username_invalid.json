@@ -1,0 +1,11 @@
+{
+  "code": "INVALID_FORM_BODY",
+  "message": "Input Validation Error",
+  "errors": [
+    {
+      "path": "username",
+      "message": "Username can only contain Latin letters (a-z, A-Z), numbers (0-9), and underscores (_).",
+      "code": "USERNAME_INVALID_CHARACTERS"
+    }
+  ]
+}

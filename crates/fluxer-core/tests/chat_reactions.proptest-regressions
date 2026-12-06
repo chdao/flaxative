@@ -1,0 +1,8 @@
+# Seeds for failure cases proptest has generated in the past. It is
+# automatically read and these particular cases re-run before any
+# novel cases are generated.
+#
+# It is recommended to check this file in to source control so that
+# everyone who runs the test benefits from these saved cases.
+cc 301e294eaafc7683b00aa929d29416adb8a1d7832043224532f51cb9f62681d4 # shrinks to steps = [Toggle(1), Serve(Ok), ClearEmoji(1), Deliver, Deliver]
+cc b4670cb00c56fe0c338faa2bc8ea5cbc618a220b60f93a6523e714c3ff189dac # shrinks to steps = [Toggle(1), Serve(Ok), ClearEmoji(1), Toggle(0), Other { user: 0, emoji: 1, add: true }, Flush, Toggle(1)]

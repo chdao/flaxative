@@ -1,0 +1,36 @@
+[
+  {
+    "id": "1560000000000000301",
+    "guild_id": "1533494601170563073",
+    "name": "Harbour lights",
+    "asset": "c0ffee12",
+    "animated": false,
+    "user": {
+      "id": "1533771692336222210",
+      "username": "maya",
+      "discriminator": "4821",
+      "global_name": null,
+      "avatar": null,
+      "avatar_color": null,
+      "flags": 0
+    },
+    "worn_by": 3
+  },
+  {
+    "id": "1560000000000000302",
+    "guild_id": "1533494601170563073",
+    "name": "Fireflies",
+    "asset": "a_deadbeef",
+    "animated": true,
+    "user": {
+      "id": "1533771692336222210",
+      "username": "maya",
+      "discriminator": "4821",
+      "global_name": null,
+      "avatar": null,
+      "avatar_color": null,
+      "flags": 0
+    },
+    "worn_by": 0
+  }
+]

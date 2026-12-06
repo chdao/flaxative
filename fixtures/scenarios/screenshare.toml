@@ -1,0 +1,83 @@
+# The screen-share scenario of `fluxer-devserver` (`fluxer --devserver screenshare`): a member
+# streaming, two members watching, a channel without STREAM, the preview endpoints and the
+# scripted steps of a stream's life. No LiveKit server: the client's fake room follows the
+# steps (see the crate README).
+#
+# READY comes from `gateway/screenshare_ready.json`, the voice scenario's "Forked" guild with:
+#   - relay as the guild's owner, so the signed-in user (charlie, a Moderator) is bound by
+#     channel overwrites;
+#   - @everyone allowed SPEAK and STREAM, except in Gaming, whose @everyone overwrite denies
+#     STREAM (op 4 there is answered with `self_stream: false`);
+#   - Hangout: ada streaming (`self_stream`, her own key in her viewer keys), grace and hedy
+#     watching her (`viewer_stream_keys` = ada's key);
+#   - Gaming: linus, on two devices.
+# The signed-in user is in no channel.
+
+ready = "screenshare_ready.json"
+
+[[messages]]
+channel_id = "1554245923565993984" # #general of "Forked"
+count = 40
+last_id = "1554250000000000001"
+
+[[event]]
+after_ms = 300
+t = "GUILD_CREATE"
+fixture = "guild_create.json"
+
+[voice]
+endpoint = "fake://room"
+token = "dev"
+
+# `GET /streams/{key}/preview` serves `file` (a JPEG in `fixtures/media`) for `stream_key`
+# until someone uploads a newer preview for that key. Every other key is a 404 until then.
+[[voice.preview]]
+stream_key = "1554245914976059392:1554245927860961280:amber-kestrel"
+file = "stream_preview.jpg"
+
+# Scripted steps, all on request (`DevServer::voice_script().trigger(name)`). Screen-share
+# kinds: start_stream, stop_stream, viewer_join, viewer_leave, revoke_stream_permission (see
+# the crate README for their members).
+
+[[voice.step]]
+name = "ada-stops-stream"
+kind = "stop_stream"
+user_id = "1554240000000000002"
+
+[[voice.step]]
+name = "ada-starts-stream"
+kind = "start_stream"
+user_id = "1554240000000000002"
+
+[[voice.step]]
+name = "relay-joins"
+kind = "join"
+user_id = "1554240000000000003"
+channel_id = "1554245927860961280" # Hangout
+connection_id = "quiet-otter"
+
+[[voice.step]]
+name = "relay-watches-ada"
+kind = "viewer_join"
+user_id = "1554240000000000003"
+streamer_id = "1554240000000000002"
+
+[[voice.step]]
+name = "relay-stops-watching"
+kind = "viewer_leave"
+user_id = "1554240000000000003"
+streamer_id = "1554240000000000002"
+
+# Gaming has no STREAM: refused with `VoiceScriptError::NoStreamPermission`.
+[[voice.step]]
+name = "linus-starts-stream"
+kind = "start_stream"
+user_id = "1554240000000000005"
+connection_id = "calm-lynx"
+
+# Hangout loses STREAM for @everyone: a CHANNEL_UPDATE, then a VOICE_STATE_UPDATE for every
+# member there who was streaming (or had a camera on) and no longer may.
+[[voice.step]]
+name = "hangout-loses-stream"
+kind = "revoke_stream_permission"
+channel_id = "1554245927860961280"

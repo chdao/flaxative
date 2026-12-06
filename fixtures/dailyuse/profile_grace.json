@@ -1,0 +1,92 @@
+{
+  "user": {
+    "id": "1554240000000000004",
+    "username": "grace",
+    "discriminator": "0000",
+    "global_name": "Grace H.",
+    "avatar": "5e1a7c3b9d2f4a60",
+    "avatar_color": 10181046,
+    "flags": 0
+  },
+  "user_profile": {
+    "bio": "Hosts the Friday **voice nights**.",
+    "pronouns": "she/her",
+    "banner": null,
+    "banner_color": 10181046,
+    "accent_color": 10181046
+  },
+  "guild_member_profile": {
+    "bio": null,
+    "pronouns": null,
+    "banner": null,
+    "accent_color": null
+  },
+  "profile_badges": [
+    {
+      "key": "partner",
+      "kind": "partner",
+      "label": "Partner",
+      "asset": "4d2b8f1e6a3c5079",
+      "asset_url": null,
+      "aspect_ratio": null,
+      "caption": null,
+      "href": null
+    },
+    {
+      "key": "bug_hunter",
+      "kind": "bug_hunter",
+      "label": "Bug Hunter",
+      "asset": "0123456789abcdef",
+      "asset_url": null,
+      "aspect_ratio": null,
+      "caption": null,
+      "href": null
+    }
+  ],
+  "operator_pass_since": null,
+  "mutual_friends": [
+    {
+      "id": "1554240000000000002",
+      "username": "ada",
+      "discriminator": "0000",
+      "global_name": "Ada L.",
+      "avatar": "2b7c9e1f0a3d4c56",
+      "avatar_color": 15548997,
+      "flags": 0
+    },
+    {
+      "id": "1554240000000000007",
+      "username": "linus",
+      "discriminator": "0000",
+      "global_name": "Linus",
+      "avatar": "7c4e2a9b1d3f5a08",
+      "avatar_color": 3066993,
+      "flags": 0
+    }
+  ],
+  "mutual_guilds": [
+    {
+      "id": "1554245914976059392",
+      "nick": null
+    }
+  ],
+  "connected_accounts": [
+    {
+      "id": "cn_5d1e9a3f7b20",
+      "type": "bsky",
+      "name": "grace.forked.io",
+      "verified": true,
+      "visibility_flags": 1,
+      "sort_order": 0
+    },
+    {
+      "id": "cn_8a4c2e6b0d13",
+      "type": "domain",
+      "name": "grace.dev",
+      "verified": true,
+      "visibility_flags": 7,
+      "sort_order": 1
+    }
+  ],
+  "timezone_offset": 60
+}

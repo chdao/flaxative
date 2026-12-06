@@ -1,0 +1,44 @@
+# The stream sounds scenario of `fluxer-devserver` (`fluxer --devserver stream_sounds`, #1527):
+# the screen-share scenario, with ada's stream in Hangout stopping and starting again over and
+# over, so that the sounds of someone else's stream starting ("User starts streaming") and
+# ending ("User stops streaming") can be heard by joining Hangout at any time.
+#
+#   ada    stops streaming    from 6 s on, every 6 s
+#   ada    starts streaming   from 9 s on, every 6 s
+#
+# Joining Hangout while ada streams is silent (her stream was live before), as is leaving.
+# The screen-share scenario's other steps are replaced by these (an array replaces the one it
+# extends); `relay-joins` and `relay-leaves` stay on request, for a streamer who leaves.
+
+extends = "screenshare"
+
+[[voice.step]]
+name = "ada-stops-stream"
+after_ms = 6000
+every_ms = 6000
+kind = "stop_stream"
+user_id = "1554240000000000002"
+
+[[voice.step]]
+name = "ada-starts-stream"
+after_ms = 9000
+every_ms = 6000
+kind = "start_stream"
+user_id = "1554240000000000002"
+
+[[voice.step]]
+name = "relay-joins"
+kind = "join"
+user_id = "1554240000000000003"
+channel_id = "1554245927860961280" # Hangout
+connection_id = "quiet-otter"
+
+[[voice.step]]
+name = "relay-starts-stream"
+kind = "start_stream"
+user_id = "1554240000000000003"
+
+[[voice.step]]
+name = "relay-leaves"
+kind = "leave"
+user_id = "1554240000000000003"

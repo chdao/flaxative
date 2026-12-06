@@ -1,0 +1,6 @@
+# The `voice` scenario on a server whose discovery document says `features.soundboard:
+# false` (#1407): the client asks nothing, and the soundboard routes answer 404.
+extends = "voice"
+
+[voice]
+soundboard = "advertised_off"

@@ -1,0 +1,39 @@
+{
+  "path_asset": {
+    "user": {"id": "1533771692336222210", "username": "maya", "discriminator": "4821"},
+    "joined_at": "2026-08-03T09:44:51.208Z",
+    "cosmetics": {
+      "nameplate": {"id": "1560000000000000101", "asset": "../../x"},
+      "name_font": {"id": "1560000000000000201", "asset": "9a8b7c6d", "format": "woff2", "family": "Cosmetics Sans"}
+    }
+  },
+  "query_asset": {
+    "user": {"id": "1533771692336222210", "username": "maya", "discriminator": "4821"},
+    "joined_at": "2026-08-03T09:44:51.208Z",
+    "cosmetics": {
+      "nameplate": {"id": "1560000000000000101", "asset": "a_1f2e?x=1"},
+      "name_font": {"id": "1560000000000000201", "asset": "9a8b7c6d", "format": "ttf", "family": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"}
+    }
+  },
+  "url_asset": {
+    "user": {"id": "1533771692336222210", "username": "maya", "discriminator": "4821"},
+    "joined_at": "2026-08-03T09:44:51.208Z",
+    "cosmetics": {
+      "nameplate": {"id": "1560000000000000101", "asset": "https://evil.example/a.webp"},
+      "name_font": {"id": "1560000000000000201", "asset": "9a8b7c6d", "format": "ttf", "family": "Cosmetics\u0007Sans"}
+    }
+  },
+  "long_asset": {
+    "user": {"id": "1533771692336222210", "username": "maya", "discriminator": "4821"},
+    "joined_at": "2026-08-03T09:44:51.208Z",
+    "cosmetics": {
+      "nameplate": {"id": "1560000000000000101", "asset": "0123456789abcdef0123456789abcdef0"},
+      "name_font": {"id": "1560000000000000201", "asset": "0123456789abcdef0123456789abcdef0", "format": "otf", "family": "Cosmetics Serif"}
+    }
+  },
+  "string_cosmetics": {
+    "user": {"id": "1533771692336222210", "username": "maya", "discriminator": "4821"},
+    "joined_at": "2026-08-03T09:44:51.208Z",
+    "cosmetics": "a_1f2e3d4c"
+  }
+}

@@ -1,0 +1,112 @@
+{
+  "messages": [
+    {
+      "id": "1554300000000000001",
+      "channel_id": "1554245923565993984",
+      "author": {
+        "id": "1554290000000000002",
+        "username": "zed",
+        "discriminator": "0000",
+        "global_name": "Zed",
+        "avatar": null,
+        "avatar_color": 15844367,
+        "bot": false,
+        "system": false,
+        "flags": 0
+      },
+      "type": 0,
+      "flags": 0,
+      "content": "Welcome to the lobby of the other instance.",
+      "timestamp": "2026-09-29T01:13:17.497Z",
+      "edited_timestamp": null,
+      "pinned": false,
+      "mention_everyone": false,
+      "tts": false,
+      "mentions": [],
+      "mention_roles": [],
+      "attachments": [],
+      "embeds": []
+    },
+    {
+      "id": "1554300000000000002",
+      "channel_id": "1554245923565993984",
+      "author": {
+        "id": "1554290000000000001",
+        "username": "otto",
+        "discriminator": "0000",
+        "global_name": "Otto",
+        "avatar": null,
+        "avatar_color": 3066993,
+        "bot": false,
+        "system": false,
+        "flags": 0
+      },
+      "type": 0,
+      "flags": 0,
+      "content": "Same ids as Forked, different names: a leak would show.",
+      "timestamp": "2026-09-29T01:13:17.497Z",
+      "edited_timestamp": null,
+      "pinned": false,
+      "mention_everyone": false,
+      "tts": false,
+      "mentions": [],
+      "mention_roles": [],
+      "attachments": [],
+      "embeds": []
+    },
+    {
+      "id": "1554300000000000003",
+      "channel_id": "1554245923565993984",
+      "author": {
+        "id": "1554290000000000002",
+        "username": "zed",
+        "discriminator": "0000",
+        "global_name": "Zed",
+        "avatar": null,
+        "avatar_color": 15844367,
+        "bot": false,
+        "system": false,
+        "flags": 0
+      },
+      "type": 0,
+      "flags": 0,
+      "content": "Nothing here belongs to the first world.",
+      "timestamp": "2026-09-29T01:13:17.497Z",
+      "edited_timestamp": null,
+      "pinned": false,
+      "mention_everyone": false,
+      "tts": false,
+      "mentions": [],
+      "mention_roles": [],
+      "attachments": [],
+      "embeds": []
+    },
+    {
+      "id": "1554300000000000004",
+      "channel_id": "1554296065299914752",
+      "author": {
+        "id": "1554290000000000002",
+        "username": "zed",
+        "discriminator": "0000",
+        "global_name": "Zed",
+        "avatar": null,
+        "avatar_color": 15844367,
+        "bot": false,
+        "system": false,
+        "flags": 0
+      },
+      "type": 0,
+      "flags": 0,
+      "content": "A DM on the second world.",
+      "timestamp": "2026-09-29T01:13:17.497Z",
+      "edited_timestamp": null,
+      "pinned": false,
+      "mention_everyone": false,
+      "tts": false,
+      "mentions": [],
+      "mention_roles": [],
+      "attachments": [],
+      "embeds": []
+    }
+  ]
+}

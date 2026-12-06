@@ -1,0 +1,7 @@
+# Seeds for failure cases proptest has generated in the past. It is
+# automatically read and these particular cases re-run before any
+# novel cases are generated.
+#
+# It is recommended to check this file in to source control so that
+# everyone who runs the test benefits from these saved cases.
+cc 825182f28bafa32b246b5d7819577794c17d083c96ca15e8e79059310b0c9bc4 # shrinks to modes = [Mode { layout: Yuyv, width: 640, height: 360, interval: FrameInterval { numerator: 1, denominator: 5 } }], (width, height, fps) = (854, 480, 30)

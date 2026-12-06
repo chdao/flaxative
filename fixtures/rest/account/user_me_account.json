@@ -1,0 +1,31 @@
+{
+  "id": "1533492756723935786",
+  "username": "example",
+  "discriminator": "0001",
+  "global_name": "Example",
+  "avatar": null,
+  "avatar_color": null,
+  "flags": 0,
+  "email": null,
+  "verified": true,
+  "mfa_enabled": true,
+  "traits": [],
+  "banner": null,
+  "banner_color": null,
+  "bio": null,
+  "pronouns": null,
+  "accent_color": null,
+  "password_last_changed_at": "2026-11-01T10:00:00.000Z",
+  "last_voice_activity_sharing_change_at": "2026-11-21T09:30:00.000Z",
+  "has_password": true,
+  "authenticator_types": [
+    0,
+    2,
+    7
+  ],
+  "pending_bulk_message_deletion": {
+    "scheduled_at": "2026-11-22T08:00:00.000Z",
+    "channel_count": 3,
+    "message_count": 120
+  }
+}

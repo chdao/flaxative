@@ -1,0 +1,228 @@
+{
+  "activity": {
+    "member_lists": {
+      "1554245914976059392": "16662a7394ccf1521952224061b63c5fd2d5291b9516a1379e2bb053d8148548"
+    },
+    "ready": "e49ccc7b938f91f980d96ae952a50a26a8fe5a811a7ba00b7fec3330088948e2"
+  },
+  "activity_unsupported": {
+    "member_lists": {
+      "1554245914976059392": "b1e7a6671c8fed4073ebdd54e842e3ce620ab64cc6ad462f2a03d7e589811dba"
+    },
+    "ready": "3385e754233d4d089943196f80c05b027f053208f4e4ca09579d66c8e38d3af4"
+  },
+  "basic": {
+    "member_lists": {
+      "1554245914976059392": "62e5f7fba4bdf62a6333d61f8a65786fb750432ac211bbed57ace198e67bd3b2"
+    },
+    "ready": "59e400e14bf47992b7e711d4bcaf3abebe6fa4bbc84537e93722f5b55f509843"
+  },
+  "camera": {
+    "member_lists": {
+      "1554245914976059392": "2184134935d2463410ce74a67ef3b14be38ea9255ab26efa643966479bcaf312"
+    },
+    "ready": "5dfd18c587b38b76936f182bd16b2d377c4e2b1864f21f3bfa660801ea57fe31"
+  },
+  "capture-card": {
+    "member_lists": {
+      "1554245914976059392": "2184134935d2463410ce74a67ef3b14be38ea9255ab26efa643966479bcaf312"
+    },
+    "ready": "5dfd18c587b38b76936f182bd16b2d377c4e2b1864f21f3bfa660801ea57fe31"
+  },
+  "dailyuse": {
+    "member_lists": {
+      "1554245914976059392": "aaaf1266f0d157fa445b37ae875bdfae5c4f06236e7ee517dc2d5d54c8fd5dc4",
+      "1554245914976059400": "06297d443f6ae9837fd774d640fdf9eb4062aa0b5ffbd5cae6d3461c0159c61c"
+    },
+    "ready": "b4c378074c8576272d55c3c6f3ea49d0520d63058be0d03c513b073e07d4bec0"
+  },
+  "dailyuse_legacy_ack": {
+    "member_lists": {
+      "1554245914976059392": "aaaf1266f0d157fa445b37ae875bdfae5c4f06236e7ee517dc2d5d54c8fd5dc4",
+      "1554245914976059400": "06297d443f6ae9837fd774d640fdf9eb4062aa0b5ffbd5cae6d3461c0159c61c"
+    },
+    "ready": "b4c378074c8576272d55c3c6f3ea49d0520d63058be0d03c513b073e07d4bec0"
+  },
+  "multi": {
+    "member_lists": {
+      "1554245914976059392": "62e5f7fba4bdf62a6333d61f8a65786fb750432ac211bbed57ace198e67bd3b2"
+    },
+    "ready": "59e400e14bf47992b7e711d4bcaf3abebe6fa4bbc84537e93722f5b55f509843"
+  },
+  "multi_presigned": {
+    "member_lists": {
+      "1554245914976059392": "62e5f7fba4bdf62a6333d61f8a65786fb750432ac211bbed57ace198e67bd3b2"
+    },
+    "ready": "59e400e14bf47992b7e711d4bcaf3abebe6fa4bbc84537e93722f5b55f509843"
+  },
+  "multi_second": {
+    "member_lists": {
+      "1554245914976059392": "b060618ec9a9f7858963faba694c53f7ffde447f8d845b2c21dce9605302325b"
+    },
+    "ready": "b43e1a8e2d06c6f691c4b0f89872496691037aca81290d85f0a0ff04022784f1"
+  },
+  "multi_second_upstream": {
+    "member_lists": {
+      "1554245914976059392": "b060618ec9a9f7858963faba694c53f7ffde447f8d845b2c21dce9605302325b"
+    },
+    "ready": "b43e1a8e2d06c6f691c4b0f89872496691037aca81290d85f0a0ff04022784f1"
+  },
+  "multi_soundboard": {
+    "member_lists": {
+      "1554245914976059392": "62e5f7fba4bdf62a6333d61f8a65786fb750432ac211bbed57ace198e67bd3b2"
+    },
+    "ready": "59e400e14bf47992b7e711d4bcaf3abebe6fa4bbc84537e93722f5b55f509843"
+  },
+  "overlay": {
+    "member_lists": {
+      "1554245914976059392": "f6432618e366db189e217023eec0f5555669e22a3ddb6e33bc34eb06aa39f26a"
+    },
+    "ready": "e0a8d91514289701649217cbde55dbf97c7627146611c8727dc3b097c6a0413e"
+  },
+  "profile": {
+    "member_lists": {
+      "1554245914976059392": "aaaf1266f0d157fa445b37ae875bdfae5c4f06236e7ee517dc2d5d54c8fd5dc4",
+      "1554245914976059400": "06297d443f6ae9837fd774d640fdf9eb4062aa0b5ffbd5cae6d3461c0159c61c"
+    },
+    "ready": "b4c378074c8576272d55c3c6f3ea49d0520d63058be0d03c513b073e07d4bec0"
+  },
+  "profile_restricted": {
+    "member_lists": {
+      "1554245914976059392": "aaaf1266f0d157fa445b37ae875bdfae5c4f06236e7ee517dc2d5d54c8fd5dc4",
+      "1554245914976059400": "06297d443f6ae9837fd774d640fdf9eb4062aa0b5ffbd5cae6d3461c0159c61c"
+    },
+    "ready": "b4c378074c8576272d55c3c6f3ea49d0520d63058be0d03c513b073e07d4bec0"
+  },
+  "registration": {
+    "member_lists": {
+      "1554245914976059392": "62e5f7fba4bdf62a6333d61f8a65786fb750432ac211bbed57ace198e67bd3b2"
+    },
+    "ready": "59e400e14bf47992b7e711d4bcaf3abebe6fa4bbc84537e93722f5b55f509843"
+  },
+  "registration_approval": {
+    "member_lists": {
+      "1554245914976059392": "62e5f7fba4bdf62a6333d61f8a65786fb750432ac211bbed57ace198e67bd3b2"
+    },
+    "ready": "59e400e14bf47992b7e711d4bcaf3abebe6fa4bbc84537e93722f5b55f509843"
+  },
+  "registration_closed": {
+    "member_lists": {
+      "1554245914976059392": "62e5f7fba4bdf62a6333d61f8a65786fb750432ac211bbed57ace198e67bd3b2"
+    },
+    "ready": "59e400e14bf47992b7e711d4bcaf3abebe6fa4bbc84537e93722f5b55f509843"
+  },
+  "registration_refused": {
+    "member_lists": {
+      "1554245914976059392": "62e5f7fba4bdf62a6333d61f8a65786fb750432ac211bbed57ace198e67bd3b2"
+    },
+    "ready": "59e400e14bf47992b7e711d4bcaf3abebe6fa4bbc84537e93722f5b55f509843"
+  },
+  "screenshare": {
+    "member_lists": {
+      "1554245914976059392": "2184134935d2463410ce74a67ef3b14be38ea9255ab26efa643966479bcaf312"
+    },
+    "ready": "0fcab27d01d89396c0544127711863927ce6abe67318651e1019bb065201104f"
+  },
+  "serveradmin": {
+    "member_lists": {
+      "1554245914976059392": "c9c0a28173ca972b266fa1263850af36224eaf1ad27851586d7bc97187493748",
+      "1554245914976059400": "06297d443f6ae9837fd774d640fdf9eb4062aa0b5ffbd5cae6d3461c0159c61c"
+    },
+    "ready": "1f4bd8eb4bfd0c56892ba07d51f21da5040f62f923fb8ca288822562c3919b4b"
+  },
+  "serveradmin_acceptance": {
+    "member_lists": {
+      "1554245914976059392": "c9c0a28173ca972b266fa1263850af36224eaf1ad27851586d7bc97187493748",
+      "1554245914976059400": "06297d443f6ae9837fd774d640fdf9eb4062aa0b5ffbd5cae6d3461c0159c61c",
+      "1554245914976059420": "74d5dd11b4f3df24fb8539a9dab40239eabc34771bff44eb88e701ffa27e1c11",
+      "1554245914976059430": "caa98cc6ff896a83461aaa2fd36a909fde805cadb74d713efea9ea24cb5fced2"
+    },
+    "ready": "413a22813988467257c14d61bc1ecbf58e75b1b19c200f2448f99bb7ca27fc67"
+  },
+  "serveradmin_moderator": {
+    "member_lists": {
+      "1554245914976059392": "c9c0a28173ca972b266fa1263850af36224eaf1ad27851586d7bc97187493748",
+      "1554245914976059400": "06297d443f6ae9837fd774d640fdf9eb4062aa0b5ffbd5cae6d3461c0159c61c"
+    },
+    "ready": "e20d6732c87ef827caf851544c897d3a33275c535e882dfc71376f7028173905"
+  },
+  "settings": {
+    "member_lists": {
+      "1554245914976059392": "aaaf1266f0d157fa445b37ae875bdfae5c4f06236e7ee517dc2d5d54c8fd5dc4",
+      "1554245914976059400": "06297d443f6ae9837fd774d640fdf9eb4062aa0b5ffbd5cae6d3461c0159c61c"
+    },
+    "ready": "b4c378074c8576272d55c3c6f3ea49d0520d63058be0d03c513b073e07d4bec0"
+  },
+  "shell": {
+    "member_lists": {
+      "1554245914976059392": "2184134935d2463410ce74a67ef3b14be38ea9255ab26efa643966479bcaf312"
+    },
+    "ready": "3385e754233d4d089943196f80c05b027f053208f4e4ca09579d66c8e38d3af4"
+  },
+  "soundboard": {
+    "member_lists": {
+      "1554245914976059392": "2184134935d2463410ce74a67ef3b14be38ea9255ab26efa643966479bcaf312"
+    },
+    "ready": "3385e754233d4d089943196f80c05b027f053208f4e4ca09579d66c8e38d3af4"
+  },
+  "soundboard_advertised": {
+    "member_lists": {
+      "1554245914976059392": "2184134935d2463410ce74a67ef3b14be38ea9255ab26efa643966479bcaf312"
+    },
+    "ready": "3385e754233d4d089943196f80c05b027f053208f4e4ca09579d66c8e38d3af4"
+  },
+  "soundboard_advertised_off": {
+    "member_lists": {
+      "1554245914976059392": "2184134935d2463410ce74a67ef3b14be38ea9255ab26efa643966479bcaf312"
+    },
+    "ready": "3385e754233d4d089943196f80c05b027f053208f4e4ca09579d66c8e38d3af4"
+  },
+  "soundboard_flaky": {
+    "member_lists": {
+      "1554245914976059392": "2184134935d2463410ce74a67ef3b14be38ea9255ab26efa643966479bcaf312"
+    },
+    "ready": "3385e754233d4d089943196f80c05b027f053208f4e4ca09579d66c8e38d3af4"
+  },
+  "soundboard_long": {
+    "member_lists": {
+      "1554245914976059392": "2184134935d2463410ce74a67ef3b14be38ea9255ab26efa643966479bcaf312"
+    },
+    "ready": "3385e754233d4d089943196f80c05b027f053208f4e4ca09579d66c8e38d3af4"
+  },
+  "soundboard_missing": {
+    "member_lists": {
+      "1554245914976059392": "2184134935d2463410ce74a67ef3b14be38ea9255ab26efa643966479bcaf312"
+    },
+    "ready": "3385e754233d4d089943196f80c05b027f053208f4e4ca09579d66c8e38d3af4"
+  },
+  "soundboard_unadvertised": {
+    "member_lists": {
+      "1554245914976059392": "2184134935d2463410ce74a67ef3b14be38ea9255ab26efa643966479bcaf312"
+    },
+    "ready": "3385e754233d4d089943196f80c05b027f053208f4e4ca09579d66c8e38d3af4"
+  },
+  "textchat": {
+    "member_lists": {
+      "1554245914976059392": "e0cd4a5e6f4726b6b8231348a8dab17f223f01f72ea43b22891b9ac9c1b7252d"
+    },
+    "ready": "d52e04d837f86889c7c3ea56f68c918dd33289e92a175d369a7bb478b2a3d1c9"
+  },
+  "textchat_no_thread_search": {
+    "member_lists": {
+      "1554245914976059392": "e0cd4a5e6f4726b6b8231348a8dab17f223f01f72ea43b22891b9ac9c1b7252d"
+    },
+    "ready": "d52e04d837f86889c7c3ea56f68c918dd33289e92a175d369a7bb478b2a3d1c9"
+  },
+  "textchat_presigned": {
+    "member_lists": {
+      "1554245914976059392": "e0cd4a5e6f4726b6b8231348a8dab17f223f01f72ea43b22891b9ac9c1b7252d"
+    },
+    "ready": "d52e04d837f86889c7c3ea56f68c918dd33289e92a175d369a7bb478b2a3d1c9"
+  },
+  "voice": {
+    "member_lists": {
+      "1554245914976059392": "2184134935d2463410ce74a67ef3b14be38ea9255ab26efa643966479bcaf312"
+    },
+    "ready": "3385e754233d4d089943196f80c05b027f053208f4e4ca09579d66c8e38d3af4"
+  }
+}

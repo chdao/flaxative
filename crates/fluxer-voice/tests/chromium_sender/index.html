@@ -1,0 +1,83 @@
+<!doctype html>
+<!-- The Chromium sender of livekit_video_spike.rs `chromium_sender`: publishes a canvas that
+     draws the counter pattern of fluxer_video::pattern as a screen share, with the codec,
+     scalability mode and backup codec given in the query. Logs "SENDER ..." to the console. -->
+<html><head><meta charset="utf-8"><title>sender</title></head>
+<body>
+<canvas id="c" width="1280" height="720"></canvas>
+<!-- livekit-client 2.17.2 (the original's version), downloaded next to this page:
+     curl -fsSLO https://cdn.jsdelivr.net/npm/livekit-client@2.17.2/dist/livekit-client.umd.js -->
+<script src="livekit-client.umd.js"></script>
+<script>
+const q = new URLSearchParams(location.search);
+const log = (...a) => console.log('SENDER', ...a);
+const W = 1280, H = 720, CELLS = 18;
+const canvas = document.getElementById('c');
+const ctx = canvas.getContext('2d');
+const bars = ['#fff', '#ff0', '#0ff', '#0f0', '#f0f', '#f00', '#00f', '#000'];
+let n = 0;
+function draw() {
+  const strip = Math.max(1, Math.floor(H / 4));
+  const off = (n * 8) % W;
+  for (let i = 0; i < 8; i++) {
+    ctx.fillStyle = bars[i];
+    const x = (i * W / 8 + off) % W;
+    ctx.fillRect(x, strip, W / 8, H - strip);
+    if (x + W / 8 > W) ctx.fillRect(x - W, strip, W / 8, H - strip);
+  }
+  const cell = (i) => [Math.floor(i * W / CELLS), Math.floor((i + 1) * W / CELLS)];
+  for (let i = 0; i < CELLS; i++) {
+    let white;
+    if (i === 0) white = true; else if (i === 1) white = false;
+    else white = ((n >> (15 - (i - 2))) & 1) === 1;
+    ctx.fillStyle = white ? '#fff' : '#000';
+    const [s, e] = cell(i);
+    ctx.fillRect(s, 0, e - s, strip);
+  }
+  n = (n + 1) & 0xffff;
+}
+setInterval(draw, 1000 / 30);
+draw();
+
+(async () => {
+  const LK = LivekitClient;
+  const room = new LK.Room({ dynacast: true, adaptiveStream: false });
+  await room.connect(q.get('url'), q.get('token'));
+  log('connected', room.localParticipant.identity);
+  const stream = canvas.captureStream(30);
+  const mst = stream.getVideoTracks()[0];
+  mst.contentHint = 'detail';
+  const track = new LK.LocalVideoTrack(mst, undefined, false);
+  track.source = LK.Track.Source.ScreenShare;
+  const opts = {
+    source: LK.Track.Source.ScreenShare,
+    name: 'screen',
+    videoCodec: q.get('codec'),
+    simulcast: q.get('simulcast') === '1',
+    screenShareEncoding: { maxBitrate: 2500000, maxFramerate: 30 },
+    degradationPreference: 'maintain-resolution',
+  };
+  if (q.get('mode')) opts.scalabilityMode = q.get('mode');
+  if (q.get('backup')) {
+    opts.backupCodec = { codec: q.get('backup') };
+    opts.backupCodecPolicy = LK.BackupCodecPolicy.SIMULCAST;
+  } else {
+    opts.backupCodec = false;
+  }
+  log('publishing', JSON.stringify(opts));
+  const pub = await room.localParticipant.publishTrack(track, opts);
+  log('published', pub.trackSid);
+  setInterval(async () => {
+    const stats = await room.engine.pcManager.publisher.getStats();
+    const codecs = {};
+    stats.forEach((s) => { if (s.type === 'codec') codecs[s.id] = s.mimeType; });
+    const out = [];
+    stats.forEach((s) => {
+      if (s.type === 'outbound-rtp' && s.kind === 'video')
+        out.push(`${codecs[s.codecId]} rid=${s.rid} ${s.frameWidth}x${s.frameHeight} enc=${s.framesEncoded} sent=${s.bytesSent} active=${s.active} impl=${s.encoderImplementation} sm=${s.scalabilityMode} lim=${s.qualityLimitationReason}`);
+    });
+    log('stats', out.join(' | '));
+  }, 2000);
+})().catch((e) => log('error', e && e.stack || e));
+</script>
+</body></html>

@@ -1,0 +1,11 @@
+{
+  "code": "INVALID_FORM_BODY",
+  "message": "Input Validation Error",
+  "errors": [
+    {
+      "path": "recovery_key",
+      "message": "Invalid username or recovery key.",
+      "code": "INVALID_RECOVERY_KEY"
+    }
+  ]
+}

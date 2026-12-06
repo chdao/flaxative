@@ -1,0 +1,6 @@
+{
+  "code": "ABCDEF-GHJKMN",
+  "expires_at": "2026-12-02T15:05:00.000Z",
+  "poll_secret": "FIXTUREpollSECRETfixturePOLLsecretFIXTUREpo",
+  "return_method": "code"
+}

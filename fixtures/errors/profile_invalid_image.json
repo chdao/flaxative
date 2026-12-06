@@ -1,0 +1,11 @@
+{
+  "code": "INVALID_FORM_BODY",
+  "message": "Input Validation Error",
+  "errors": [
+    {
+      "path": "banner",
+      "message": "Invalid image format. Supported extensions: png, jpeg, webp, gif, apng, avif, heic, heif, jxl, svg.",
+      "code": "INVALID_IMAGE_FORMAT"
+    }
+  ]
+}

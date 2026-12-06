@@ -1,0 +1,28 @@
+# Personal name banners across accounts (personal name banners client plan, Task 10): the
+# `cosmetics_personal` scenario with a second login on the same world and, beside it, a
+# second world running this same scenario on `localhost`.
+#
+# - `demo2` / `demo` signs in as "dora" (the `multi` scenario's second persona; her id is
+#   grace's here, so she is at limit 0 with a still banner from before), a member of
+#   "Forked": she sees what `demo` wears there.
+# - `DevWorlds::spawn` starts this scenario again on `localhost`: the same users, ids and
+#   communities on another server, so an account there must never see, send or forget what
+#   the first world's account does.
+# - The step `ada_replaces` is played only by name (`cosmetics_script().trigger(name)`), so
+#   a test sees ada's first picture before it is replaced.
+extends = "cosmetics_personal"
+
+[worlds]
+second = "cosmetics_personal_accounts"
+
+[[persona]]
+login = "demo2"
+login_ok = "rest/login_ok_demo2.json"
+ready = "rest/ready_demo2.json"
+
+[[cosmetics.step]]
+name = "ada_replaces"
+kind = "personal_replace"
+user_id = "1554240000000000002"
+slot = 0
+asset = "a_ada1c0de"

@@ -1,0 +1,18 @@
+{
+	"id": "1530000000000000010",
+	"username": "ada",
+	"discriminator": "0001",
+	"global_name": "Ada",
+	"avatar": null,
+	"avatar_color": null,
+	"flags": 0,
+	"tag": {
+		"guild_id": "1530000000000000001",
+		"text": "CUBE",
+		"badge": {
+			"emoji_id": "1530000000000000100",
+			"emoji_name": "cube",
+			"animated": false
+		}
+	}
+}

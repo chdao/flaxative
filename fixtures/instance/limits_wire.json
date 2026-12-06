@@ -1,0 +1,18 @@
+{
+  "version": 2,
+  "traitDefinitions": ["premium", "supporter"],
+  "rules": [
+    {"id": "default", "overrides": {"max_guild_emojis": 250}},
+    {
+      "id": "premium",
+      "filters": {"traits": ["premium"]},
+      "overrides": {"feature_higher_video_quality": 1, "max_screen_share_bitrate": 20000000}
+    },
+    {
+      "id": "partner-guilds",
+      "filters": {"guildFeatures": ["PARTNERED"]},
+      "overrides": {"max_screen_share_bitrate": 12000000}
+    }
+  ],
+  "defaultsHash": "fixture-defaults-hash"
+}

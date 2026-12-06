@@ -1,0 +1,23 @@
+[alias]
+xtask = "run -q -p xtask --"
+
+# libwebrtc (LiveKit's `webrtc-sys`) ships its Windows objects built against the static C
+# runtime (/MT). Everything else must link the same runtime or the link fails with LNK2038
+# and LNK2005 (#128). LiveKit's Rust SDK asks for exactly this setting. It also means
+# `flaxative.exe` does not need the Visual C++ redistributable.
+#
+# Delay-loaded DLLs: not every Windows has them (Server Core, the CI runner, has neither), and
+# a load-time import of a missing DLL stops the exe before `main` (0xc0000135, #93).
+# - msdmo.dll: imported by libwebrtc's own audio device module, which the client never uses
+#   (audio goes through cpal), so it is never loaded.
+# - opengl32.dll: imported by wgpu's GL backend, which first loads it with LoadLibrary and
+#   reports a missing one as an unavailable backend; only then does it call into it.
+# `cargo xtask package` checks the release exe for both (xtask/src/package/libs.rs). The
+# linker warns (LNK4199) for every binary that does not import one of them; that is expected.
+[target.x86_64-pc-windows-msvc]
+rustflags = [
+  "-C", "target-feature=+crt-static",
+  "-C", "link-arg=/DELAYLOAD:msdmo.dll",
+  "-C", "link-arg=/DELAYLOAD:opengl32.dll",
+  "-C", "link-arg=delayimp.lib",
+]

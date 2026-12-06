@@ -1,0 +1,34 @@
+{
+  "op": 0,
+  "d": {
+    "id": "1533492756723935786",
+    "username": "charles",
+    "discriminator": "0001",
+    "global_name": "Charles D.",
+    "avatar": "7c1e9b20",
+    "avatar_color": 4886754,
+    "flags": 0,
+    "is_staff": false,
+    "acls": [],
+    "traits": [],
+    "email": "charles@example.test",
+    "has_verified_phone": false,
+    "bio": "Building a native client.",
+    "pronouns": null,
+    "accent_color": 4604377,
+    "timezone": null,
+    "timezone_privacy_flags": 0,
+    "banner": null,
+    "banner_color": 4886754,
+    "mfa_enabled": true,
+    "authenticator_types": [
+      0
+    ],
+    "verified": true,
+    "premium_type": 0,
+    "nsfw_allowed": true,
+    "required_actions": []
+  },
+  "s": 42,
+  "t": "USER_UPDATE"
+}

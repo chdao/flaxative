@@ -1,0 +1,38 @@
+[
+  {
+    "id": "1554250000000000003",
+    "channel_id": "1554245923565993984",
+    "author": {
+      "id": "1554240000000000002",
+      "username": "ada",
+      "discriminator": "0000",
+      "global_name": "Ada L.",
+      "avatar": "2b7c9e1f0a3d4c56",
+      "avatar_color": 15548997,
+      "flags": 0
+    },
+    "type": 0,
+    "flags": 0,
+    "content": "<@1554240000000000001> can you review this?",
+    "timestamp": "2026-11-11T14:02:07.120Z",
+    "edited_timestamp": null,
+    "pinned": false,
+    "mention_everyone": false,
+    "tts": false,
+    "mentions": [
+      {
+        "id": "1554240000000000001",
+        "username": "charles",
+        "discriminator": "0001",
+        "global_name": "Charles",
+        "avatar": null,
+        "avatar_color": null,
+        "flags": 0
+      }
+    ],
+    "mention_roles": [],
+    "embeds": [],
+    "attachments": [],
+    "reactions": []
+  }
+]

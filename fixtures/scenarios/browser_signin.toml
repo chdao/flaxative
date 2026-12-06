@@ -1,0 +1,7 @@
+# Sign in with your browser (#1534): starts at the login screen. The login `passkey` (password
+# `demo`) answers a second factor this client cannot use (a passkey only), so the form offers
+# "Sign in with your browser". The browser opens the devserver's own `/login?handoff=1&code=…`
+# page, whose "Sign in" approves the code as the demo user; the app then signs in by itself.
+#
+#   cargo run -p fluxer -- --devserver browser_signin
+extends = "basic"

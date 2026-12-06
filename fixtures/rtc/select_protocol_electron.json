@@ -1,0 +1,17 @@
+{
+  "op": 1,
+  "d": {
+    "protocol": "livekit",
+    "data": {"mode": "livekit-sfu"},
+    "codecs": [
+      {"name": "opus", "type": "audio", "payload_type": 120, "priority": 1000, "encode": true, "decode": true},
+      {"name": "AV1", "type": "video", "payload_type": 101, "rtx_payload_type": 102, "priority": 5000, "encode": true, "decode": true},
+      {"name": "H265", "type": "video", "payload_type": 105, "rtx_payload_type": 106, "priority": 4000, "encode": false, "decode": false},
+      {"name": "H264", "type": "video", "payload_type": 103, "rtx_payload_type": 104, "priority": 3000, "encode": true, "decode": true},
+      {"name": "VP9", "type": "video", "payload_type": 109, "rtx_payload_type": 110, "priority": 2000, "encode": true, "decode": true},
+      {"name": "VP8", "type": "video", "payload_type": 107, "rtx_payload_type": 108, "priority": 1000, "encode": true, "decode": true}
+    ],
+    "rtc_connection_id": "rtc_7d3f6a52-18c4-4b0e-a1d9-5e2c8f904b17",
+    "experiments": []
+  }
+}

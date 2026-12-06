@@ -1,0 +1,94 @@
+{
+  "gifs": [
+    {
+      "id": "8812",
+      "slug": "cat-wave",
+      "provider": "klipy",
+      "title": "Cat Wave",
+      "url": "https://klipy.com/gifs/cat-wave",
+      "src": "https://static.klipy.com/cat-wave.mp4",
+      "proxy_src": "https://media.example.invalid/external/8812/cat-wave.mp4",
+      "width": 498,
+      "height": 280,
+      "media": {
+        "mp4": {
+          "src": "https://static.klipy.com/cat-wave.mp4",
+          "proxy_src": "https://media.example.invalid/external/8812/cat-wave.mp4",
+          "width": 498,
+          "height": 280
+        },
+        "tinywebp": {
+          "src": "https://static.klipy.com/cat-wave-tiny.webp",
+          "proxy_src": "https://media.example.invalid/external/8812/cat-wave-tiny.webp",
+          "width": 220,
+          "height": 124
+        }
+      },
+      "placeholder": "mAgKBQB3eHiAeIeAeHiAeHiAeA=="
+    },
+    {
+      "id": "8813",
+      "slug": "dog-nod",
+      "provider": "klipy",
+      "title": "Dog Nod",
+      "url": "https://klipy.com/gifs/dog-nod",
+      "src": "https://static.klipy.com/dog-nod.mp4",
+      "proxy_src": "https://media.example.invalid/external/8813/dog-nod.mp4",
+      "width": 498,
+      "height": 280,
+      "media": {
+        "mp4": {
+          "src": "https://static.klipy.com/dog-nod.mp4",
+          "proxy_src": "https://media.example.invalid/external/8813/dog-nod.mp4",
+          "width": 498,
+          "height": 280
+        },
+        "tinywebp": {
+          "src": "https://static.klipy.com/dog-nod-tiny.webp",
+          "proxy_src": "https://media.example.invalid/external/8813/dog-nod-tiny.webp",
+          "width": 220,
+          "height": 124
+        }
+      }
+    }
+  ],
+  "categories": [
+    {
+      "name": "happy",
+      "src": "https://static.klipy.com/happy.webp",
+      "proxy_src": "https://media.example.invalid/external/c1/happy.webp",
+      "gif": {
+        "id": "8814",
+        "slug": "happy-dance",
+        "provider": "klipy",
+        "title": "Happy Dance",
+        "url": "https://klipy.com/gifs/happy-dance",
+        "src": "https://static.klipy.com/happy-dance.mp4",
+        "proxy_src": "https://media.example.invalid/external/8814/happy-dance.mp4",
+        "width": 498,
+        "height": 280,
+        "media": {
+          "mp4": {
+            "src": "https://static.klipy.com/happy-dance.mp4",
+            "proxy_src": "https://media.example.invalid/external/8814/happy-dance.mp4",
+            "width": 498,
+            "height": 280
+          },
+          "tinywebp": {
+            "src": "https://static.klipy.com/happy-dance-tiny.webp",
+            "proxy_src": "https://media.example.invalid/external/8814/happy-dance-tiny.webp",
+            "width": 220,
+            "height": 124
+          }
+        },
+        "placeholder": "mAgKBQB3eHiAeIeAeHiAeHiAeA=="
+      }
+    },
+    {
+      "name": "sad",
+      "src": "https://static.klipy.com/sad.webp",
+      "proxy_src": "https://media.example.invalid/external/c2/sad.webp",
+      "gif": null
+    }
+  ]
+}

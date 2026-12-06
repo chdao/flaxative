@@ -1,0 +1,779 @@
+# Forgejo Actions: `cargo xtask ci` on Linux and Windows for every push to an integration branch.
+# The Windows job leaves the renderer tests out (FLUXER_RENDERER_TESTS=0) except for the nightly
+# push, the one that starts the release build (see the Windows job's env).
+# A task is done only when both jobs are green (CLAUDE.md).
+#
+# Runner quirks, copied from the fork's build-desktop.yaml:
+#   - actions/* cannot be fetched, so no external actions are used (manual authenticated
+#     git fetch instead of actions/checkout; no actions/cache).
+#   - The runner's server URL is internal; URLs are built from GITHUB_SERVER_URL.
+#   - This Forgejo exposes no job-log API, so each job tees its output to a log file that
+#     a final failure() step publishes as a release asset (tag ci-log-<run>-<job>). Fetch it
+#     as *draft* releases (visible only to the repo's writers, not the public release list):
+#     tools/fj.sh GET '/repos/charles/fluxer-native/releases?draft=true' and match the name ci-log-<run>-<job>.
+#   - Linux runs in an ubuntu:22.04 container (glibc 2.35 baseline, as upstream enforces for
+#     Linux packages). The container is ephemeral; the build cache lives in two named docker
+#     volumes mounted into it (#27): `fluxer-native-cargo` at /cache/cargo (CARGO_HOME, RUSTUP_HOME
+#     and the livekit-server download: toolchain, registry, git checkouts, cargo-deny and its
+#     advisory database) and `fluxer-native-target` at /cache/target (CARGO_TARGET_DIR
+#     /cache/target/ci here, /cache/target/release-build in release.yaml; the pinned FFmpeg is
+#     fetched into the target dir). The runner mounts them only if its config lists both names
+#     under `container.valid_volumes`; without that it ignores the mounts, /cache/* are plain
+#     directories of the container and the job builds cold, as before. Source is never cached
+#     (fresh fetch). The Linux CI jobs build one at a time: each holds /cache/target/ci.lock
+#     around the build (see "Prune the build cache").
+#     Windows is a persistent host runner; its cargo target dir lives under R:\fcargo, a
+#     short path (MAX_PATH) that survives between runs and doubles as the build cache. R: (the
+#     drive rustup lives on, ~128 GB free) rather than C:, which other builds fill (runs 238, 240).
+
+name: ci
+
+# Integration branches only (since 2026-11-12): task branches are gated by a local
+# `cargo xtask ci` before they are labelled, and the runners build the result after each
+# merge. Building every task-branch push queued for hours with many agents working at once.
+# Run it by hand for any branch with workflow_dispatch. `multi-instance` (multi-instance spec
+# §13) is built and tested here by dispatch only, and never released: a push to it must not
+# start a run, because two runs of different branches at the same time share /cache/target/ci
+# and one then runs the other's xtask (run 475 on textchat failed on the `preview` step of
+# run 476's xtask). Dispatch it when no other run is in progress. Its test build, Flaxative
+# Preview, comes from the Preview workflow on demand.
+on:
+  push:
+    branches: [main, foundation, voice, screenshare, textchat, parity]
+  workflow_dispatch:
+    inputs:
+      renderer_tests:
+        description: "\"true\" runs the renderer tests on Windows too, as the nightly push does (see the Windows job's FLUXER_RENDERER_TESTS)"
+        required: false
+        default: "false"
+        type: string
+
+env:
+  RUST_TOOLCHAIN: "1.98.1"
+  CARGO_DENY_VERSION: "0.20.2"
+  CARGO_TERM_COLOR: never
+
+jobs:
+  linux:
+    name: Linux (x86_64)
+    runs-on: fluxer-linux
+    container:
+      # The CI image with the system packages (tools/ci/image/Dockerfile, #1532) when the
+      # repository's Actions variable FLUXER_CI_IMAGE names it; otherwise the bare ubuntu:22.04.
+      image: ${{ vars.FLUXER_CI_IMAGE || 'ubuntu:22.04' }}
+      # The build cache (#27; header). Ignored by the runner unless both names are in its
+      # `container.valid_volumes`: then /cache/* are empty directories and the build is cold.
+      volumes:
+        - fluxer-native-cargo:/cache/cargo
+        - fluxer-native-target:/cache/target
+    timeout-minutes: 120
+    env:
+      DEBIAN_FRONTEND: noninteractive
+      # Everything cargo and rustup keep between runs, in the cache volume (#27). PATH gets
+      # $CARGO_HOME/bin in "Prepare the build cache".
+      CARGO_HOME: /cache/cargo/home
+      RUSTUP_HOME: /cache/cargo/rustup
+      CARGO_TARGET_DIR: /cache/target/ci
+      # tools/livekit-test-server.sh keeps the server binary here (default ~/.cache, which the
+      # container loses).
+      FLUXER_LIVEKIT_CACHE_DIR: /cache/cargo/downloads/livekit-server
+      # Disk guard (see "Prune the build cache"), as on Windows: drop CARGO_TARGET_DIR (and
+      # nothing else) when the volume's filesystem has less than MIN_FREE_GB free, or when the
+      # dir itself is above MAX_TARGET_GB. A cold run writes ~16 GB (debug 13.2 + release 3.0,
+      # Screen share 30, crates/fluxer-voice/README.md); a release job may build ~4 GB in its
+      # own dir at the same time. With CARGO_INCREMENTAL=0 the dir grows only by stale
+      # artifacts of changed dependencies, which the cap bounds. Below DISK_FLOOR_GB free after
+      # pruning, the job fails at once (the runner is short of disk) instead of dying mid-build.
+      # The cap was 60 until run 393 showed a single cold run now ends at 61 GB (the workspace
+      # grew), so every run pruned the dir and built cold (about 70 minutes against 20 warm).
+      # Run 405 showed a cold run is now 81 GB (76 GB of it debug/), so 100 pruned every second
+      # run. 140 leaves 46 GB of the 193 GB volume for the release dir (7 GB) and MIN_FREE_GB.
+      # MIN_FREE_GB was 30 until run 446: a warm run that rebuilds much (three sub-projects had
+      # just merged) wrote more than the 57 GB that were free. 70 prunes the dir first then.
+      MIN_FREE_GB: "70"
+      MAX_TARGET_GB: "110"
+      DISK_FLOOR_GB: "25"
+      # The screenshot tests (crates/fluxer-ui/tests/screenshots.rs) draw with wgpu on
+      # lavapipe, Mesa's software Vulkan driver from mesa-vulkan-drivers: the runner has no
+      # GPU, and the golden images in fixtures/golden are lavapipe's (docs/screenshots/README.md).
+      FLUXER_SCREENSHOT_TESTS: "1"
+      WGPU_BACKEND: vulkan
+      VK_ICD_FILENAMES: /usr/share/vulkan/icd.d/lvp_icd.x86_64.json
+      # The LiveKit interop tests (crates/fluxer-voice/tests/livekit_interop.rs,
+      # apps/fluxer/tests/voice_livekit.rs): `cargo xtask ci` starts the livekit-server v1.12.0
+      # that tools/livekit-test-server.sh fetches, loopback only, on free ports with a key pair
+      # of its own (#1272), and runs them against it.
+      FLUXER_LIVEKIT_TESTS: "1"
+      # webrtc-sys (the LiveKit SDK's libwebrtc bindings) compiles its C++ glue against the
+      # libc++ shipped inside the prebuilt libwebrtc, which needs clang >= 21; GCC is refused
+      # by its build script. Only C++ is switched; C keeps the default compiler.
+      CLANG_VERSION: "21"
+      # NVENC headers (see "Install system packages").
+      CUDA_VERSION: "12-9"
+      CUDA_HOME: /usr/local/cuda-12.9
+      CXX: clang++-21
+      # Disk: as on Windows, no incremental cache and line tables only, which roughly halves the
+      # target dir. (A full-debug job outgrew the Kubernetes build node, whose runner pod was
+      # evicted mid-job for low ephemeral storage, runs 212-217; Linux jobs now run on the VM
+      # runner labelled fluxer-linux, #306.)
+      CARGO_INCREMENTAL: "0"
+      # No debug info at all in CI builds (it was line-tables-only): panics still name their
+      # file and line, nothing here prints a backtrace, and the 460 test binaries are far
+      # smaller. Run 446 filled the Linux volume in the middle of a build (57 GB free at the
+      # start, 120 GB of target dir) and the linker died of a bus error.
+      CARGO_PROFILE_DEV_DEBUG: "0"
+      CARGO_PROFILE_TEST_DEBUG: "0"
+      BUILD_LOG: /tmp/ci-linux.log
+    steps:
+      # First of all, before anything is installed or checked out: the cache volume shares
+      # its disk with the runner's workspace and Docker, so when a build has filled it (run
+      # 446) the next job cannot even check the source out (run 447: "No space left on
+      # device" in the checkout) and never reaches "Prune the build cache" below. With less
+      # than EMERGENCY_FREE_GB free here, the CI target dir goes, unless another CI job
+      # holds its lock and is building in it. Plain shell only: nothing is installed yet.
+      - name: Free the disk if it is full
+        env:
+          EMERGENCY_FREE_GB: "15"
+        run: |
+          mkdir -p /cache/target 2>/dev/null || true
+          free=$(df -P -BG /cache/target | awk 'NR == 2 { sub("G", "", $4); print $4 }')
+          echo "disk: /cache/target has $free GB free before anything is installed"
+          if [ "${free:-0}" -lt "$EMERGENCY_FREE_GB" ]; then
+            if command -v flock >/dev/null 2>&1; then
+              exec 9>/cache/target/ci.lock
+              if ! flock -n 9; then
+                echo "disk: another CI job is building in $CARGO_TARGET_DIR; not removing it"
+                exit 0
+              fi
+            fi
+            rm -rf "$CARGO_TARGET_DIR"
+            echo "disk: removed $CARGO_TARGET_DIR; $(df -P -BG /cache/target | awk 'NR == 2 { print $4 }') free now"
+          fi
+
+      # The system packages (tools/ci/linux-packages.sh says what each is for) come from the CI
+      # image when the repository variable FLUXER_CI_IMAGE names one (tools/ci/image/Dockerfile:
+      # built from that script, it saves the ~4.5 minutes every run spent installing them,
+      # #1532); otherwise the job installs them into the bare ubuntu:22.04, as before. Here only
+      # what the checkout needs (ubuntu:22.04 ships neither git nor curl); the rest after it.
+      - name: Install git
+        run: |
+          trap 'echo "--- last lines of the build log ---"; tail -n 60 "$BUILD_LOG" 2>/dev/null || true' ERR
+          if [ -f /etc/fluxer-ci-image ]; then
+            echo "image: CI image ($(cat /etc/fluxer-ci-image))" | tee -a "$BUILD_LOG"
+            exit 0
+          fi
+          echo "image: bare ubuntu:22.04; the system packages are installed after the checkout" | tee -a "$BUILD_LOG"
+          # The archive-or-mirror choice of tools/ci/linux-packages.sh (runs 404, 405, 414, 415).
+          echo 'Acquire::Retries "5"; Acquire::http::Timeout "20";' > /etc/apt/apt.conf.d/80-retries
+          apt_probe() { timeout 20 bash -c 'exec 3<>/dev/tcp/'"$1"'/80 && printf "GET /ubuntu/dists/jammy/InRelease HTTP/1.0\r\nHost: '"$1"'\r\n\r\n" >&3 && cat <&3 | grep -q "END PGP SIGNATURE"' 2>/dev/null; }
+          if ! apt_probe archive.ubuntu.com && apt_probe mirrors.mit.edu; then
+            echo "apt: archive.ubuntu.com does not deliver; using mirrors.mit.edu"
+            sed -i -E 's#http://(archive|security)\.ubuntu\.com/ubuntu/?#http://mirrors.mit.edu/ubuntu/#g' \
+              /etc/apt/sources.list /etc/apt/sources.list.d/ubuntu.sources 2>/dev/null || true
+          fi
+          apt-get update -qq >>"$BUILD_LOG" 2>&1
+          apt-get install -y -qq --no-install-recommends ca-certificates curl git >>"$BUILD_LOG" 2>&1
+
+      # The cache volumes (#27, header), or plain directories when the runner does not mount
+      # them. Every step below works on an empty /cache, never assumes anything is there, and
+      # leaves nothing behind that a killed run could wedge the next one with: cargo and the
+      # locks below use flock(2), which the kernel releases when the holder dies.
+      - name: Prepare the build cache
+        run: |
+          mkdir -p "$CARGO_HOME/bin" "$RUSTUP_HOME" "$FLUXER_LIVEKIT_CACHE_DIR" /cache/target
+          echo "$CARGO_HOME/bin" >> "$GITHUB_PATH"
+          for dir in /cache/cargo /cache/target; do
+            if mountpoint -q "$dir"; then state="volume"; else state="NOT mounted (not in the runner's valid_volumes): cold build"; fi
+            echo "cache: $dir $state" | tee -a "$BUILD_LOG"
+          done
+
+      - name: Checkout source
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          {
+            git config --global --add safe.directory '*'
+            git init .
+            AUTH_URL=$(printf '%s/%s.git' "${GITHUB_SERVER_URL%/}" "$GITHUB_REPOSITORY" | sed "s#://#://oauth2:${GITHUB_TOKEN}@#")
+            git fetch --depth 1 "$AUTH_URL" "$GITHUB_SHA"
+            git checkout --force FETCH_HEAD
+          } 2>&1 | sed "s#${GITHUB_TOKEN}#***#g" | tee -a "$BUILD_LOG"
+
+      # Nothing to do in a CI image built from this commit's tools/ci/linux-packages.sh (its
+      # last line writes /etc/fluxer-ci-image); in the bare image, or one built from another
+      # version of the script, the script installs (or tops up) the packages.
+      - name: Install system packages
+        run: |
+          trap 'echo "--- last lines of the build log ---"; tail -n 60 "$BUILD_LOG" 2>/dev/null || true' ERR
+          want="$(sha256sum tools/ci/linux-packages.sh | cut -d' ' -f1) clang=${CLANG_VERSION} cuda=${CUDA_VERSION}"
+          have=$(cat /etc/fluxer-ci-image 2>/dev/null || true)
+          if [ "$have" = "$want" ]; then
+            echo "packages: from the CI image ($have)" | tee -a "$BUILD_LOG"
+          else
+            echo "packages: installing (image has '${have:-nothing}', this commit wants '$want')" | tee -a "$BUILD_LOG"
+            bash tools/ci/linux-packages.sh
+          fi
+
+      # Skipped when the volume already has the pinned toolchain with rustfmt and clippy.
+      # /cache/cargo/.install.lock serialises installs with a concurrent job (release.yaml's
+      # Linux job shares RUSTUP_HOME; rustup itself does not lock).
+      - name: Install Rust
+        run: |
+          set -o pipefail
+          exec 9>/cache/cargo/.install.lock
+          flock 9
+          have_toolchain() {
+            command -v rustup >/dev/null 2>&1 \
+              && rustup run "$RUST_TOOLCHAIN" rustc --version >/dev/null 2>&1 \
+              && rustup component list --installed --toolchain "$RUST_TOOLCHAIN" 2>/dev/null | grep -q '^rustfmt' \
+              && rustup component list --installed --toolchain "$RUST_TOOLCHAIN" 2>/dev/null | grep -q '^clippy'
+          }
+          if have_toolchain; then
+            echo "rust: $RUST_TOOLCHAIN from the cache" | tee -a "$BUILD_LOG"
+          else
+            if ! command -v rustup >/dev/null 2>&1; then
+              curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs \
+                | sh -s -- -y --no-modify-path --default-toolchain none --profile minimal >/dev/null
+            fi
+            # A toolchain half-installed by a killed run: remove it and install again.
+            if ! rustup toolchain install "$RUST_TOOLCHAIN" --profile minimal -c rustfmt -c clippy >/dev/null; then
+              rustup toolchain uninstall "$RUST_TOOLCHAIN" >/dev/null 2>&1 || true
+              rustup toolchain install "$RUST_TOOLCHAIN" --profile minimal -c rustfmt -c clippy >/dev/null
+            fi
+            rustup default "$RUST_TOOLCHAIN" >/dev/null
+            echo "rust: $RUST_TOOLCHAIN installed" | tee -a "$BUILD_LOG"
+          fi
+          { rustc --version && cargo --version; } | tee -a "$BUILD_LOG"
+
+      # Content-tied file times (#1532): a fresh checkout gives every file a new modification
+      # time, and cargo then rebuilds every path crate and everything above it. The stamper
+      # (tools/ci/stable_mtimes.rs, plain std, about a second with rustc) gives each tracked
+      # file and directory the start time of the first run since which it has had its current
+      # git blob or tree, kept in $STAMPS inside the target dir: unchanged sources are older
+      # than the artifacts built from them, changed ones newer than every artifact built from
+      # older content. It runs inside the lock at the start of every step that runs cargo here,
+      # so that no other job's build can come between it and the build.
+      - name: Build the file-time stamper
+        run: |
+          set -o pipefail
+          rustc --edition 2021 -O tools/ci/stable_mtimes.rs -o /tmp/stable-mtimes 2>&1 | tee -a "$BUILD_LOG"
+          echo "STAMPS=$CARGO_TARGET_DIR/ci-mtimes.stamps" >> "$GITHUB_ENV"
+          # The commit apps/fluxer/build.rs bakes in, as it would read it from git. Without it the
+          # build script reruns only when the checkout's .git/HEAD looks newer than its last run,
+          # and with unchanged sources keeping their times a binary could keep an older commit.
+          echo "FLUXER_GIT_SHA=$(git rev-parse --short=12 HEAD)" >> "$GITHUB_ENV"
+
+      # Skipped when the cached binary is the pinned version. Unpacked beside its final name,
+      # then renamed, so that a killed run never leaves a truncated binary.
+      - name: Install cargo-deny
+        run: |
+          set -o pipefail
+          exec 9>/cache/cargo/.install.lock
+          flock 9
+          deny="$CARGO_HOME/bin/cargo-deny"
+          if [ "$("$deny" --version 2>/dev/null)" = "cargo-deny ${CARGO_DENY_VERSION}" ]; then
+            echo "cargo-deny: ${CARGO_DENY_VERSION} from the cache" | tee -a "$BUILD_LOG"
+          else
+            archive="cargo-deny-${CARGO_DENY_VERSION}-x86_64-unknown-linux-musl"
+            curl -fsSL "https://github.com/EmbarkStudios/cargo-deny/releases/download/${CARGO_DENY_VERSION}/${archive}.tar.gz" \
+              | tar -xzO "${archive}/cargo-deny" > "$deny.partial"
+            chmod +x "$deny.partial"
+            mv -f "$deny.partial" "$deny"
+          fi
+          cargo deny --version | tee -a "$BUILD_LOG"
+
+      # Download (and verify) the server here, so that a failed download is not mistaken
+      # for a failed test; `cargo xtask ci` then finds it in the cache (FLUXER_LIVEKIT_CACHE_DIR).
+      # The script reuses any executable it finds there: one a killed run left truncated would
+      # not start, so it is dropped and fetched again.
+      - name: Fetch livekit-server
+        run: |
+          set -o pipefail
+          exec 9>/cache/cargo/.install.lock
+          flock 9
+          bin=$(tools/livekit-test-server.sh --fetch 2> >(tee -a "$BUILD_LOG" >&2))
+          if ! "$bin" --version >/dev/null 2>&1; then
+            echo "livekit-server: the cached binary does not run; fetching it again" | tee -a "$BUILD_LOG"
+            rm -rf "$(dirname "$bin")"
+            bin=$(tools/livekit-test-server.sh --fetch 2> >(tee -a "$BUILD_LOG" >&2))
+          fi
+          { echo "$bin" && "$bin" --version; } 2>&1 | tee -a "$BUILD_LOG"
+
+      # The disk guard, modelled on the Windows job's: print the free space of the target
+      # volume and the size of this job's target dir; when space is short or the dir is over
+      # its cap, drop CARGO_TARGET_DIR (this project's CI build only: never the registry, the
+      # toolchain or release.yaml's dir) and build cold. /cache/target/ci.lock is held around
+      # every step that writes CARGO_TARGET_DIR, so a concurrent CI job waits here instead of
+      # having its target dir removed under it (cargo would serialise the two builds anyway).
+      # If the volume still has less than DISK_FLOOR_GB free after that, the step fails here
+      # rather than start a build that would run out of disk halfway.
+      - name: Prune the build cache
+        run: |
+          exec 9>/cache/target/ci.lock
+          flock -n 9 || { echo "cache: another CI job is building in $CARGO_TARGET_DIR; waiting" | tee -a "$BUILD_LOG"; flock 9; }
+          free_gb() { df -P -BG /cache/target | awk 'NR == 2 { sub("G", "", $4); print $4 }'; }
+          size_gb() { if [ -d "$CARGO_TARGET_DIR" ]; then du -s -BG "$CARGO_TARGET_DIR" | awk '{ sub("G", "", $1); print $1 }'; else echo 0; fi; }
+          df -h /cache/target | tee -a "$BUILD_LOG"
+          free=$(free_gb); size=$(size_gb)
+          echo "disk: /cache/target has $free GB free (minimum $MIN_FREE_GB); $CARGO_TARGET_DIR is $size GB (cap $MAX_TARGET_GB)" | tee -a "$BUILD_LOG"
+          if [ "$free" -lt "$MIN_FREE_GB" ] || [ "$size" -gt "$MAX_TARGET_GB" ]; then
+            rm -rf "$CARGO_TARGET_DIR"
+            echo "disk: removed $CARGO_TARGET_DIR; /cache/target has $(free_gb) GB free after cleanup" | tee -a "$BUILD_LOG"
+          fi
+          # Like Windows: a run that starts without a target dir builds everything.
+          if [ -d "$CARGO_TARGET_DIR/debug" ] || [ -d "$CARGO_TARGET_DIR/release" ]; then kind=warm; else kind=cold; fi
+          echo "CI_BUILD_KIND=$kind" >> "$GITHUB_ENV"
+          echo "disk: $kind build" | tee -a "$BUILD_LOG"
+          free=$(free_gb)
+          if [ "$free" -lt "$DISK_FLOOR_GB" ]; then
+            echo "runner low on disk: $free GB free, need $DISK_FLOOR_GB" | tee -a "$BUILD_LOG"
+            exit 1
+          fi
+          mkdir -p "$CARGO_TARGET_DIR"
+
+      # The pinned LGPL FFmpeg (tools/ffmpeg/ffmpeg.lock), prebuilt: download and verify it
+      # here, so that a failed download is not mistaken for a failed test. `cargo xtask ci`
+      # fetches it too (a no-op then) and builds and tests against it; on both runners it
+      # lands in the persistent target dir.
+      - name: Fetch FFmpeg
+        run: |
+          set -o pipefail
+          exec 9>/cache/target/ci.lock
+          flock 9
+          /tmp/stable-mtimes "$PWD" "$STAMPS" 2>&1 | tee -a "$BUILD_LOG"
+          cargo xtask ffmpeg fetch 2>&1 | tee -a "$BUILD_LOG"
+
+      # Holding ci.lock for the whole run also means no other CI job runs `cargo deny` on the
+      # shared CARGO_HOME meanwhile: a lock file left in the advisory database is then one a
+      # killed run left behind, and is removed.
+      - name: cargo xtask ci
+        run: |
+          set -o pipefail
+          exec 9>/cache/target/ci.lock
+          flock -n 9 || { echo "cache: another CI job is building in $CARGO_TARGET_DIR; waiting" | tee -a "$BUILD_LOG"; flock 9; }
+          find "$CARGO_HOME/advisory-dbs" -name '*.lock' -print -delete 2>/dev/null | tee -a "$BUILD_LOG" || true
+          # Again inside this hold of the lock: another job may have built since the last step.
+          /tmp/stable-mtimes "$PWD" "$STAMPS" 2>&1 | tee -a "$BUILD_LOG"
+          # The test step runs FLUXER_TEST_JOBS test binaries at a time (default: half the
+          # cores, at most 4; xtask/README.md), and prints the count it chose. A failed test is
+          # retried once; the tests of tools/ci/quarantine.toml run outside the verdict and the
+          # log ends with their section, "quarantined tests (non-blocking)" (xtask/README.md,
+          # "Retries and quarantine").
+          echo "cpus: nproc=$(nproc)" | tee -a "$BUILD_LOG"
+          cargo xtask ci 2>&1 | tee -a "$BUILD_LOG"
+          # The guard against a stale build (#1532): the app this run built must report this
+          # commit (apps/fluxer/build.rs bakes FLUXER_GIT_SHA in, set from the checkout in "Build
+          # the file-time stamper"). Still inside the lock, so no other job has rebuilt it.
+          eval "$(cargo xtask ffmpeg env 2>/dev/null)"
+          "$CARGO_TARGET_DIR/debug/flaxative" --debug-info > /tmp/debug-info.txt 2>&1 || true
+          # The report's own line: the container has no session, so warnings can come first.
+          report=$(grep -m1 '^flaxative ' /tmp/debug-info.txt || sed -n 1p /tmp/debug-info.txt)
+          echo "built app: $report (want git ${GITHUB_SHA:0:12})" | tee -a "$BUILD_LOG"
+          case "$report" in *"(git ${GITHUB_SHA:0:12})"*) ;; *) echo "the built app is not from ${GITHUB_SHA}" | tee -a "$BUILD_LOG"; exit 1 ;; esac
+
+      # The figures MIN_FREE_GB and MAX_TARGET_GB are set from, in the log (also on success;
+      # read it from a failed run's published log, or from the run's page in the web UI).
+      - name: Report disk use
+        if: ${{ always() }}
+        run: |
+          echo "disk: run ${GITHUB_RUN_NUMBER}, ${GITHUB_SHA}, ${CI_BUILD_KIND:-unknown} build" | tee -a "$BUILD_LOG"
+          for dir in "$CARGO_TARGET_DIR" "$CARGO_TARGET_DIR/debug" "$CARGO_TARGET_DIR/release" "$CARGO_TARGET_DIR/ffmpeg" \
+                     /cache/target "$CARGO_HOME" "$CARGO_HOME/registry" "$CARGO_HOME/git" "$RUSTUP_HOME"; do
+            if [ -d "$dir" ]; then echo "disk: $dir is $(du -sh "$dir" 2>/dev/null | cut -f1)"; else echo "disk: $dir absent"; fi
+          done | tee -a "$BUILD_LOG"
+          df -h /cache/target /cache/cargo | tee -a "$BUILD_LOG"
+          exit 0
+
+      - name: Publish log on failure
+        if: ${{ failure() }}
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          API="${GITHUB_SERVER_URL%/}/api/v1/repos/${GITHUB_REPOSITORY}"
+          TAG="ci-log-${GITHUB_RUN_NUMBER}-linux"
+          rid=$(curl -s -X POST -H "Authorization: token $GITHUB_TOKEN" -H 'Content-Type: application/json' \
+            -d "{\"tag_name\":\"$TAG\",\"name\":\"$TAG\",\"draft\":true,\"body\":\"CI log for run ${GITHUB_RUN_NUMBER} (linux), ${GITHUB_SHA}.\"}" \
+            "$API/releases" | jq -r '.id')
+          touch "$BUILD_LOG"
+          curl -s -X POST -H "Authorization: token $GITHUB_TOKEN" -F "attachment=@$BUILD_LOG" \
+            "$API/releases/$rid/assets?name=ci-linux.log" >/dev/null && echo "log published: $TAG"
+
+  windows:
+    name: Windows (x64)
+    runs-on: windows
+    timeout-minutes: 90
+    env:
+      CARGO_TARGET_DIR: R:\fcargo\fluxer-native
+      # The target dir is shared by every branch and persists between runs; incremental
+      # artifacts are what make it grow without bound (#51).
+      CARGO_INCREMENTAL: "0"
+      # With full debug info the test binaries are 450-830 MB each (iced/wgpu, and since
+      # voice libwebrtc, linked statically into fluxer-voice's and the app's). A cold `cargo test
+      # --workspace` then writes ~22 GB (Linux, measured for Voice 25); here C: went from
+      # 22.7 GB free after the cleanup of run 161 to 6.7 GB free at the start of run 163,
+      # and 18-23 GB is all there is after a cleanup. Line tables keep file:line in panics
+      # and backtraces and cut the cold build to 8.8 GB (Linux, same measurement).
+      # No debug info at all in CI builds (it was line-tables-only): panics still name their
+      # file and line, nothing here prints a backtrace, and the 460 test binaries are far
+      # smaller. Run 446 filled the Linux volume in the middle of a build (57 GB free at the
+      # start, 120 GB of target dir) and the linker died of a bus error.
+      CARGO_PROFILE_DEV_DEBUG: "0"
+      CARGO_PROFILE_TEST_DEBUG: "0"
+      # Free space below which the target dirs are dropped before the build: what a cold
+      # run writes, so that any run fits, even one that rebuilds everything. Measured on
+      # Linux with these settings: Voice 25, 8.8 GB for the debug test build plus 2.8 GB for
+      # the release build of the packaging test; Screen share 30 (capture, video, the
+      # screen-share runtime), 13.2 GB plus 3.0 GB, so 16.2 GB, plus headroom. The "Report
+      # disk use" step measures the Windows target dirs on every run and publishes the
+      # figures of the last cold and the last warm run as the draft release `ci-disk-windows`
+      # (crates/fluxer-voice/README.md, "Building"; #127).
+      # Raised from 18 to 45 after run 385: it started warm with 27.8 GB free on R:, the debug
+      # dir grew to 120 GB in that run (stale artifacts of changed dependencies and features;
+      # there is no size cap here as on Linux) and link.exe failed with the disk full
+      # (LNK1140/LNK1180). Below 45 GB free the target dirs are dropped and the run is cold.
+      MIN_FREE_GB: "45"
+      # xtask's `vpk_pack_of_a_tiny_app_passes_check_output` (and the packaging test, with
+      # FLUXER_PACKAGE_TESTS=1, off here: release.yaml checks the package it publishes) pack
+      # with the real Velopack `vpk` (.NET 8, bootstrapped below; xtask installs the pinned vpk).
+      FLUXER_VPK_TESTS: "1"
+      # The renderer tests that draw with wgpu use its GL backend on Mesa's software OpenGL
+      # (llvmpipe, the CPU renderer, as lavapipe is on Linux), which the "cargo xtask ci" step
+      # puts next to the test binaries (tools\ci\mesa-opengl.ps1, #93). Server Core has no
+      # OpenGL of its own, and its only Direct3D 12 adapter (WARP) crashed a test process
+      # (run 547).
+      WGPU_BACKEND: gl
+      GALLIUM_DRIVER: llvmpipe
+      # The renderer tests (fluxer-ui's integration test binaries: the headless suites and the
+      # wgpu tests) run on Windows for the nightly push only, decided as the "Start the release
+      # build" job below decides (a push to main, textchat or parity; the nightly is the
+      # textchat push), or for a dispatch with renderer_tests "true". With them, the job took
+      # 75-79 of its 90 minutes (runs 607, 608: 690 test binaries, R: from 74.8 to 34.9 GB
+      # free); without, 15-30. Every other push builds and runs the rest with
+      # FLUXER_RENDERER_TESTS=0 (xtask/src/test_runner.rs): the same `--workspace` feature
+      # resolution, so the build cache serves both. Clippy still checks those tests here, and
+      # the Linux job runs them on every push. Locally `cargo xtask ci` runs everything.
+      FLUXER_RENDERER_TESTS: ${{ ((github.event_name == 'push' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/textchat' || github.ref == 'refs/heads/parity')) || github.event.inputs.renderer_tests == 'true') && '1' || '0' }}
+      BUILD_LOG: ${{ github.workspace }}\ci-windows.log
+    steps:
+      - name: Bootstrap toolchain (git, rust, cargo-deny, .NET)
+        shell: powershell
+        run: |
+          function Log { process { Add-Content -Encoding utf8 $env:BUILD_LOG $_; Write-Host $_ } }
+          $ErrorActionPreference = 'Stop'
+          $tools = Join-Path $env:GITHUB_WORKSPACE '_tools'
+          New-Item -ItemType Directory -Force -Path $tools | Out-Null
+          Add-Content -Encoding utf8 $env:BUILD_LOG "bootstrap: start (workspace $env:GITHUB_WORKSPACE, user $env:USERNAME, PS $($PSVersionTable.PSVersion))"
+          try {
+            if (-not (Get-Command git -ErrorAction SilentlyContinue)) {
+              Invoke-WebRequest -Uri 'https://github.com/git-for-windows/git/releases/download/v2.47.1.windows.1/MinGit-2.47.1-64-bit.zip' -OutFile "$tools\mingit.zip"
+              Expand-Archive "$tools\mingit.zip" -DestinationPath "$tools\mingit"
+              Add-Content $env:GITHUB_PATH "$tools\mingit\cmd"
+            }
+            Add-Content -Encoding utf8 $env:BUILD_LOG 'bootstrap: git OK'
+
+            $cargo = Get-Command cargo -ErrorAction SilentlyContinue
+            if ($cargo) {
+              $cargoBin = Split-Path $cargo.Source -Parent
+              cmd /c "rustup toolchain install $env:RUST_TOOLCHAIN --profile minimal -c rustfmt -c clippy 2>&1" | Select-Object -Last 2 | Log
+              cmd /c "rustup default $env:RUST_TOOLCHAIN 2>&1" | Select-Object -Last 1 | Log
+            } else {
+              $cargoBin = "$env:USERPROFILE\.cargo\bin"
+              Invoke-WebRequest -Uri 'https://static.rust-lang.org/rustup/dist/x86_64-pc-windows-msvc/rustup-init.exe' -OutFile "$tools\rustup-init.exe"
+              cmd /c "`"$tools\rustup-init.exe`" -y --default-toolchain $env:RUST_TOOLCHAIN --profile minimal -c rustfmt -c clippy 2>&1" | Select-Object -Last 3 | Log
+              Add-Content $env:GITHUB_PATH $cargoBin
+            }
+            cmd /c "`"$cargoBin\cargo.exe`" --version 2>&1" | Log
+            Add-Content -Encoding utf8 $env:BUILD_LOG "bootstrap: rust OK ($cargoBin)"
+
+            $deny = Join-Path $cargoBin 'cargo-deny.exe'
+            $have = (Test-Path $deny) -and ((cmd /c "`"$deny`" --version 2>&1" | Out-String) -match [regex]::Escape($env:CARGO_DENY_VERSION))
+            if (-not $have) {
+              $archive = "cargo-deny-$($env:CARGO_DENY_VERSION)-x86_64-pc-windows-msvc"
+              Invoke-WebRequest -Uri "https://github.com/EmbarkStudios/cargo-deny/releases/download/$($env:CARGO_DENY_VERSION)/$archive.tar.gz" -OutFile "$tools\cargo-deny.tar.gz"
+              cmd /c "tar.exe -xzf `"$tools\cargo-deny.tar.gz`" -C `"$tools`" 2>&1" | Log
+              Copy-Item "$tools\$archive\cargo-deny.exe" $deny -Force
+            }
+            cmd /c "`"$deny`" --version 2>&1" | Log
+            if ($LASTEXITCODE -ne 0) { throw "cargo-deny is not runnable" }
+            Add-Content -Encoding utf8 $env:BUILD_LOG 'bootstrap: cargo-deny OK'
+
+            # The .NET 8 SDK runs Velopack's `vpk`, which packs the Windows installer
+            # (release.yaml does the same). Kept on the target dirs' drive between runs. .NET apphosts
+            # such as vpk.exe find the runtime through DOTNET_ROOT, not PATH.
+            $dotnet = Get-Command dotnet -ErrorAction SilentlyContinue
+            if ($dotnet) {
+              $dotnetRoot = Split-Path $dotnet.Source -Parent
+            } else {
+              # Beside the target dirs, not in the job's workspace (a new directory for every
+              # job): the SDK was downloaded (285 MB) and unpacked on every run, 33 s on
+              # win-runner and 105-118 s on win-runner-02 (#1532). An install that does not
+              # list an 8.0 SDK (one a killed run left half unpacked) is removed and redone.
+              $dotnetRoot = Join-Path (Split-Path -Qualifier $env:CARGO_TARGET_DIR) '\fcargo\dotnet-8'
+              $sdks = if (Test-Path "$dotnetRoot\dotnet.exe") { cmd /c "`"$dotnetRoot\dotnet.exe`" --list-sdks 2>&1" | Out-String } else { '' }
+              if ($sdks -notmatch '(?m)^8\.0\.') {
+                if (Test-Path $dotnetRoot) { cmd /c "rmdir /s /q `"$dotnetRoot`" 2>&1" | Log }
+                Invoke-WebRequest -Uri 'https://dot.net/v1/dotnet-install.ps1' -OutFile "$tools\dotnet-install.ps1"
+                & "$tools\dotnet-install.ps1" -Channel 8.0 -InstallDir $dotnetRoot | Select-Object -Last 2 | Log
+              } else {
+                "bootstrap: .NET SDK from $dotnetRoot" | Log
+              }
+              Add-Content $env:GITHUB_PATH $dotnetRoot
+            }
+            Add-Content $env:GITHUB_ENV "DOTNET_ROOT=$dotnetRoot"
+            Add-Content $env:GITHUB_ENV "DOTNET_CLI_TELEMETRY_OPTOUT=1"
+            cmd /c "`"$dotnetRoot\dotnet.exe`" --version 2>&1" | Log
+            if ($LASTEXITCODE -ne 0) { throw "dotnet is not runnable" }
+            Add-Content -Encoding utf8 $env:BUILD_LOG "bootstrap: .NET OK ($dotnetRoot)"
+            # vpk's scratch space; a failed pack leaves it behind (as the fork's workflow prunes it).
+            Remove-Item -Recurse -Force 'C:\WINDOWS\SystemTemp\Velopack' -ErrorAction SilentlyContinue
+          } catch {
+            Add-Content -Encoding utf8 $env:BUILD_LOG "bootstrap failed: $($_.Exception.Message)"
+            throw
+          }
+
+      - name: Checkout source
+        shell: powershell
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          function Log { process { Add-Content -Encoding utf8 $env:BUILD_LOG $_; Write-Host $_ } }
+          $ErrorActionPreference = 'Stop'
+          $authUrl = "$($env:GITHUB_SERVER_URL.TrimEnd('/'))/$($env:GITHUB_REPOSITORY).git" -replace '://', "://oauth2:$($env:GITHUB_TOKEN)@"
+          # git writes progress to stderr; run via cmd so PowerShell's
+          # ErrorActionPreference=Stop does not turn that into a failure.
+          cmd /c "git init . 2>&1" | Log
+          cmd /c "git config core.autocrlf false 2>&1" | Log
+          cmd /c "git fetch --depth 1 `"$authUrl`" $env:GITHUB_SHA 2>&1" | ForEach-Object { $_ -replace [regex]::Escape($env:GITHUB_TOKEN), '***' } | Log
+          if ($LASTEXITCODE -ne 0) { throw "git fetch failed" }
+          cmd /c "git checkout --force FETCH_HEAD 2>&1" | Log
+          if ($LASTEXITCODE -ne 0) { throw "git checkout failed" }
+
+      # The Windows build has the MediaFoundation H.264 encoder (`fluxer-voice/mf-encoder`,
+      # turned on for Windows in apps/fluxer/Cargo.toml, #229): clippy -D warnings and every
+      # test that needs no GPU run with it (its self-test and stream checks are GPU-free unit
+      # tests; tests/mf_encoder.rs is ignored without FLUXER_HW_ENCODER_TESTS=1: no GPU here).
+      - name: cargo xtask ci
+        shell: powershell
+        run: |
+          function Log { process { Add-Content -Encoding utf8 $env:BUILD_LOG $_; Write-Host $_ } }
+          # The build lock, the fixed source path and the file-time stamper (#1532): read
+          # tools\ci\windows-build.ps1. The lock comes first: the cleanup below removes target dirs.
+          . tools\ci\windows-build.ps1
+          Enter-BuildLock
+          # The runner is persistent and its C: drive filled up once (#51). When free space is
+          # low, drop this project's own build caches (nothing else) and rebuild from scratch.
+          # The old target dirs on C: (before the move to R:) are this project's too: free them.
+          foreach ($old in @('C:\fcargo\fluxer-native', 'C:\fcargo\fluxer-native-xtask')) {
+            if (Test-Path $old) { cmd /c "rmdir /s /q `"$old`" 2>&1" | Log; "disk: removed $old (moved to R:)" | Log }
+          }
+          $drive = (Split-Path -Qualifier $env:CARGO_TARGET_DIR).TrimEnd(':')
+          $freeGb = [math]::Round((Get-PSDrive $drive).Free / 1GB, 1)
+          "disk: ${drive}: has $freeGb GB free (minimum $env:MIN_FREE_GB)" | Log
+          if ($freeGb -lt [double]$env:MIN_FREE_GB) {
+            foreach ($dir in @($env:CARGO_TARGET_DIR, "$($env:CARGO_TARGET_DIR)-xtask")) {
+              if (Test-Path $dir) { cmd /c "rmdir /s /q `"$dir`" 2>&1" | Log; "disk: removed $dir" | Log }
+            }
+            "disk: ${drive}: has $([math]::Round((Get-PSDrive $drive).Free / 1GB, 1)) GB free after cleanup" | Log
+          }
+          # A run that starts without a target dir builds everything: "Report disk use" then
+          # records a cold build's size.
+          $kind = if (Test-Path $env:CARGO_TARGET_DIR) { 'warm' } else { 'cold' }
+          Add-Content $env:GITHUB_ENV "CI_BUILD_KIND=$kind"
+          "disk: $kind build" | Log
+          New-Item -ItemType Directory -Force -Path $env:CARGO_TARGET_DIR | Out-Null
+          # Mesa's opengl32.dll (and the driver it loads) next to the test binaries, the app and
+          # the examples: Server Core has none (#93). Pinned and checked by SHA-256, kept in
+          # R:\fcargo between runs; nothing is installed on the runner. Only when the renderer
+          # tests run (FLUXER_RENDERER_TESTS above); otherwise the copies a nightly run left in
+          # the target dir are removed, so that every other run is the same whatever ran before
+          # it: no GL adapter, and the few wgpu tests left (fluxer-ui's unit tests) skip.
+          $binDirs = @('debug', 'debug\deps', 'debug\examples') | ForEach-Object { Join-Path $env:CARGO_TARGET_DIR $_ }
+          if ($env:FLUXER_RENDERER_TESTS -eq '1') {
+            "renderer tests: on (the nightly push, or a dispatch that asks for them)" | Log
+            $cache = Join-Path (Split-Path -Qualifier $env:CARGO_TARGET_DIR) '\fcargo'
+            $quoted = $binDirs | ForEach-Object { "`"$_`"" }
+            cmd /c "powershell -NoProfile -ExecutionPolicy Bypass -File tools\ci\mesa-opengl.ps1 `"$cache`" $($quoted -join ' ') 2>&1" | Log
+            if ($LASTEXITCODE -ne 0) { throw "Mesa's opengl32.dll could not be put next to the test binaries" }
+          } else {
+            "renderer tests: off (FLUXER_RENDERER_TESTS=0: not the nightly push)" | Log
+            foreach ($dir in $binDirs) {
+              foreach ($dll in @('opengl32.dll', 'libgallium_wgl.dll')) {
+                $path = Join-Path $dir $dll
+                if (Test-Path -LiteralPath $path) { Remove-Item -LiteralPath $path -Force; "mesa: removed $path" | Log }
+              }
+            }
+          }
+          # cmd-level redirection: PS pipelines drop child-process output from
+          # inherited stdio and mangle encodings.
+          # xtask runs from its own target dir: `cargo test --workspace` relinks xtask.exe
+          # whenever workspace feature unification differs from `cargo run -p xtask` (e.g.
+          # windows-sys via a dev-dependency), and Windows cannot replace a running exe
+          # ("failed to remove file ...\debug\xtask.exe: Access is denied").
+          # The test step runs FLUXER_TEST_JOBS test binaries at a time (xtask/README.md).
+          "cpus: NUMBER_OF_PROCESSORS=$env:NUMBER_OF_PROCESSORS" | Log
+          # After the cleanup above (the stamps live in the target dir and go with it): cargo runs
+          # from the fixed path, with content-tied file times.
+          Enter-StableSource
+          Invoke-Stamper
+          # Why cargo rebuilds what it rebuilds, summarised below (#1532): this job's log keeps
+          # only the end of cargo's output.
+          $env:CARGO_LOG = 'cargo::core::compiler::fingerprint=info'
+          cmd /c "cargo run -q -p xtask --target-dir %CARGO_TARGET_DIR%-xtask -- ci > %TEMP%\xtask-ci.log 2>&1"
+          $rc = $LASTEXITCODE
+          Remove-Item Env:\CARGO_LOG
+          $lines = Get-Content "$env:TEMP\xtask-ci.log" -ErrorAction SilentlyContinue
+          $reasons = @($lines | Select-String -Pattern 'fingerprint.*(dirty|stale|error for)' | ForEach-Object { ($_.Line -replace '^.*?fingerprint: ', '') -replace '\d{4}-\d\d-\d\dT[\d:.]+Z ', '' })
+          "cargo: why units were rebuilt ($($reasons.Count) log lines, first 60 distinct):" | Log
+          $reasons | Select-Object -Unique | Select-Object -First 60 | ForEach-Object { "  $_" } | Log
+          # What cargo had to compile (the log below shows only its end): the figure #1532 cuts.
+          $compiled = @($lines | Select-String -Pattern '^\s+Compiling (\S+)' | ForEach-Object { $_.Matches[0].Groups[1].Value })
+          "cargo: $($compiled.Count) compile units in this run: $(($compiled | Group-Object | ForEach-Object { if ($_.Count -gt 1) { "$($_.Name) x$($_.Count)" } else { $_.Name } }) -join ', ')" | Log
+          $take = if ($rc -eq 0) { 40 } else { 400 }
+          if ($rc -ne 0) {
+            # With --no-fail-fast a failed test's output is far above the log's last lines
+            # (run 419 showed only "1 target failed"): print each failure with what follows it.
+            "--- failures found in the log ---" | Log
+            $lines | Select-String -Pattern '\.\.\. FAILED|panicked at|^---- .* stdout ----|^failures:|^error(\[|:)' -Context 0,30 |
+              Select-Object -First 30 | ForEach-Object { $_.ToString() } | Log
+            "--- last lines of the log ---" | Log
+          }
+          $lines | Select-Object -Last $take | Log
+          if ($rc -ne 0) { throw "cargo xtask ci failed (rc=$rc)" }
+          # The guard against a stale build (#1532): the app this run built must report this
+          # commit (apps/fluxer/build.rs bakes it in). The FFmpeg DLLs it loads come from PATH.
+          cmd /c "cargo run -q -p xtask --target-dir %CARGO_TARGET_DIR%-xtask -- ffmpeg env 2>NUL" | Out-String | Invoke-Expression
+          cmd /c "`"$($env:CARGO_TARGET_DIR)\debug\flaxative.exe`" --debug-info > %TEMP%\debug-info.txt 2>&1"
+          # The report's own line: warnings may come first (the Linux job had one).
+          $all = @(Get-Content "$env:TEMP\debug-info.txt" -ErrorAction SilentlyContinue)
+          $report = @($all | Where-Object { $_ -match '^flaxative ' } | Select-Object -First 1)[0]
+          if (-not $report) { $report = $all | Select-Object -First 1 }
+          $want = $env:GITHUB_SHA.Substring(0, 12)
+          "built app: $report (want git $want)" | Log
+          if ("$report" -notlike "*(git $want)*") { throw "the built app is not from $($env:GITHUB_SHA)" }
+
+      # The figures MIN_FREE_GB is set from, for this runner (also on success): written to the
+      # log and, since this Forgejo has no job-log API, published as the asset
+      # disk-windows-<cold|warm>.txt of the draft release `ci-disk-windows`, replacing that of
+      # the previous run of the same kind (#127). Read it with
+      #   tools/fj.sh GET '/repos/charles/fluxer-native/releases?draft=true' (name ci-disk-windows)
+      # and its asset's browser_download_url. Publishing is best effort: it never fails the job.
+      - name: Report disk use
+        if: ${{ always() }}
+        shell: powershell
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          $kind = if ($env:CI_BUILD_KIND) { $env:CI_BUILD_KIND } else { 'unknown' }
+          $report = "$env:TEMP\disk-windows-$kind.txt"
+          Remove-Item $report -ErrorAction SilentlyContinue
+          function Log { process { Add-Content -Encoding utf8 $env:BUILD_LOG $_; Add-Content -Encoding utf8 $report $_; Write-Host $_ } }
+          "disk: run $($env:GITHUB_RUN_NUMBER), $($env:GITHUB_SHA), $kind build" | Log
+          function SizeGb($path) {
+            if (-not (Test-Path $path)) { return 'absent' }
+            $bytes = (Get-ChildItem -LiteralPath $path -Recurse -Force -File -ErrorAction SilentlyContinue | Measure-Object -Property Length -Sum).Sum
+            return "$([math]::Round($bytes / 1GB, 2)) GB"
+          }
+          foreach ($dir in @($env:CARGO_TARGET_DIR, "$($env:CARGO_TARGET_DIR)\debug", "$($env:CARGO_TARGET_DIR)\release", "$($env:CARGO_TARGET_DIR)-xtask")) {
+            "disk: $dir is $(SizeGb $dir)" | Log
+          }
+          Get-PSDrive -PSProvider FileSystem | ForEach-Object {
+            if ($_.Used -ne $null) { "disk: $($_.Name): has $([math]::Round($_.Free / 1GB, 1)) GB free of $([math]::Round(($_.Used + $_.Free) / 1GB, 1)) GB" | Log }
+          }
+          try {
+            $api = "$($env:GITHUB_SERVER_URL.TrimEnd('/'))/api/v1/repos/$($env:GITHUB_REPOSITORY)"
+            $hdr = "Authorization: token $($env:GITHUB_TOKEN)"
+            $tag = 'ci-disk-windows'
+            $name = Split-Path $report -Leaf
+            # A draft (only the repo's writers see it) has no tag: find it by name.
+            $release = @(curl.exe -s -H $hdr "$api/releases?draft=true&limit=50" | Out-String | ConvertFrom-Json) | Where-Object { $_.draft -and $_.name -eq $tag } | Select-Object -First 1
+            if (-not $release.id) {
+              $payload = @{ tag_name = $tag; name = $tag; draft = $true; body = "Disk use of the Windows CI runner: the last cold and the last warm run (#127, .forgejo/workflows/ci.yaml)." } | ConvertTo-Json
+              [IO.File]::WriteAllText("$env:TEMP\disk-rel.json", $payload, [Text.UTF8Encoding]::new($false))
+              $release = curl.exe -s -X POST -H $hdr -H "Content-Type: application/json" --data-binary "@$env:TEMP\disk-rel.json" "$api/releases" | Out-String | ConvertFrom-Json
+            }
+            if (-not $release.id) { throw "no release $tag" }
+            foreach ($asset in @($release.assets)) {
+              if ($asset.name -eq $name) { curl.exe -s -o NUL -X DELETE -H $hdr "$api/releases/$($release.id)/assets/$($asset.id)" }
+            }
+            curl.exe -s --fail -o NUL -X POST -H $hdr -F "attachment=@$report" "$api/releases/$($release.id)/assets?name=$name"
+            if ($LASTEXITCODE -ne 0) { throw "upload failed (curl rc=$LASTEXITCODE)" }
+            Write-Host "disk: figures published as $name on $tag"
+          } catch {
+            Write-Host "disk: the figures were not published: $($_.Exception.Message)"
+          }
+          exit 0
+
+      # cargo reports a test binary that dies in the Windows loader only as exit code
+      # 0xc0000135; there is no shell on the runner, so name the DLL in the published log (#93).
+      - name: Name missing DLLs
+        if: ${{ failure() }}
+        shell: powershell
+        run: |
+          function Log { process { Add-Content -Encoding utf8 $env:BUILD_LOG $_; Write-Host $_ } }
+          cmd /c "powershell -NoProfile -ExecutionPolicy Bypass -File tools\ci\missing-dlls.ps1 %TEMP%\xtask-ci.log > %TEMP%\missing-dlls.log 2>&1"
+          Get-Content "$env:TEMP\missing-dlls.log" -ErrorAction SilentlyContinue | Log
+          exit 0
+
+      - name: Publish log on failure
+        if: ${{ failure() }}
+        shell: powershell
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          function Log { process { Add-Content -Encoding utf8 $env:BUILD_LOG $_; Write-Host $_ } }
+          $api = "$($env:GITHUB_SERVER_URL.TrimEnd('/'))/api/v1/repos/$($env:GITHUB_REPOSITORY)"
+          $tag = "ci-log-$($env:GITHUB_RUN_NUMBER)-windows"
+          $hdr = "Authorization: token $($env:GITHUB_TOKEN)"
+          $payload = @{ tag_name = $tag; name = $tag; draft = $true; body = "CI log for run $($env:GITHUB_RUN_NUMBER) (windows), $($env:GITHUB_SHA)." } | ConvertTo-Json
+          [IO.File]::WriteAllText("$env:TEMP\log-rel.json", $payload, [Text.UTF8Encoding]::new($false))
+          $rid = ([regex]::Match((curl.exe -s -X POST -H $hdr -H "Content-Type: application/json" --data-binary "@$env:TEMP\log-rel.json" "$api/releases" | Out-String), '"id": *(\d+)')).Groups[1].Value
+          if (-not (Test-Path $env:BUILD_LOG)) { New-Item -ItemType File -Path $env:BUILD_LOG | Out-Null }
+          curl.exe -s -X POST -H $hdr -F "attachment=@$($env:BUILD_LOG)" "$api/releases/$rid/assets?name=ci-windows.log" | Out-Null
+          Write-Host "log published: $tag"
+
+  # A green push to main or an integration branch starts the release build (release.yaml)
+  # for that commit: version YYYY.MMDD.<CI run number>, a prerelease for an integration
+  # branch, a release for main. The release workflow packages, starts each package on a clean
+  # machine and only then publishes. Dispatching uses this job's own token. The Windows job's
+  # FLUXER_RENDERER_TESTS repeats this condition (the nightly push runs the renderer tests);
+  # change both together (xtask's test_runner tests check it).
+  release:
+    name: Start the release build
+    needs: [linux, windows]
+    if: ${{ github.event_name == 'push' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/textchat' || github.ref == 'refs/heads/parity') }}
+    runs-on: fluxer-linux
+    container:
+      image: ubuntu:22.04
+    timeout-minutes: 10
+    env:
+      DEBIAN_FRONTEND: noninteractive
+    steps:
+      - name: Dispatch release.yaml
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -eu
+          # Ubuntu's archive stalled in runs 404 and 405 (it accepted connections and sent
+          # nothing), and the mirror used instead was out of step in runs 414 and 415 (404 for a
+          # package its own index listed). So: the archive when it really delivers its index
+          # within 20 s, else the mirror if that answers; downloads retried with a time limit.
+          echo 'Acquire::Retries "5"; Acquire::http::Timeout "20";' > /etc/apt/apt.conf.d/80-retries
+          apt_probe() { timeout 20 bash -c 'exec 3<>/dev/tcp/'"$1"'/80 && printf "GET /ubuntu/dists/jammy/InRelease HTTP/1.0\r\nHost: '"$1"'\r\n\r\n" >&3 && cat <&3 | grep -q "END PGP SIGNATURE"' 2>/dev/null; }
+          if ! apt_probe archive.ubuntu.com && apt_probe mirrors.mit.edu; then
+            echo "apt: archive.ubuntu.com does not deliver; using mirrors.mit.edu"
+            sed -i -E 's#http://(archive|security)\.ubuntu\.com/ubuntu/?#http://mirrors.mit.edu/ubuntu/#g' \
+              /etc/apt/sources.list /etc/apt/sources.list.d/ubuntu.sources 2>/dev/null || true
+          fi
+          apt-get update -qq >/dev/null
+          apt-get install -y -qq --no-install-recommends ca-certificates curl >/dev/null
+          BRANCH="${GITHUB_REF#refs/heads/}"
+          VERSION="$(date -u +%Y.%m%d).${GITHUB_RUN_NUMBER}"
+          PRE=true
+          [ "$BRANCH" = main ] && PRE=false
+          API="${GITHUB_SERVER_URL%/}/api/v1/repos/${GITHUB_REPOSITORY}"
+          code=$(curl -s -o /tmp/dispatch.out -w '%{http_code}' -X POST \
+            -H "Authorization: token $GITHUB_TOKEN" -H 'Content-Type: application/json' \
+            -d "{\"ref\":\"$BRANCH\",\"inputs\":{\"version\":\"$VERSION\",\"prerelease\":\"$PRE\",\"branch\":\"$BRANCH\"}}" \
+            "$API/actions/workflows/release.yaml/dispatches")
+          echo "dispatch release $VERSION for $BRANCH (prerelease=$PRE): HTTP $code"
+          case "$code" in 2*) ;; *) cat /tmp/dispatch.out; exit 1 ;; esac

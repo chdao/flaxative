@@ -1,0 +1,39 @@
+{
+  "guild_id": "1554245914976059392",
+  "message_notifications": 1,
+  "muted": true,
+  "mute_config": {
+    "end_time": "2026-11-14T19:00:00.000Z",
+    "selected_time_window": 3600000
+  },
+  "mobile_push": true,
+  "suppress_everyone": true,
+  "suppress_roles": false,
+  "hide_muted_channels": false,
+  "channel_overrides": {
+    "1554245919271026688": {
+      "collapsed": true,
+      "message_notifications": 3,
+      "muted": false,
+      "mute_config": null,
+      "unread_badges": null
+    },
+    "1554245923565993984": {
+      "collapsed": false,
+      "message_notifications": 2,
+      "muted": true,
+      "mute_config": null,
+      "unread_badges": null
+    },
+    "1554245923565993985": {
+      "collapsed": false,
+      "message_notifications": 0,
+      "muted": false,
+      "mute_config": null,
+      "unread_badges": 1,
+      "flags": 16384
+    }
+  },
+  "unread_badges": null,
+  "version": 7
+}

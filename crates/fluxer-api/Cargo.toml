@@ -1,0 +1,29 @@
+[package]
+name = "fluxer-api"
+description = "Fluxer REST client over reqwest (rustls); transport only"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+base64.workspace = true
+bytes.workspace = true
+fluxer-proto = { path = "../fluxer-proto" }
+# The `Stream` of an `UploadBody` (Text chat 5); already a workspace dependency.
+futures-util.workspace = true
+reqwest.workspace = true
+ring.workspace = true
+secrecy.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+tokio.workspace = true
+tracing.workspace = true
+url.workspace = true
+uuid.workspace = true
+
+[dev-dependencies]
+wiremock.workspace = true

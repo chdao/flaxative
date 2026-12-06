@@ -1,0 +1,32 @@
+[
+  {
+    "user": {
+      "id": "1554240000000000004",
+      "username": "spammer",
+      "discriminator": "1337",
+      "global_name": null,
+      "avatar": null,
+      "avatar_color": null,
+      "flags": 0
+    },
+    "reason": "Posting scam links",
+    "moderator_id": "1554240000000000001",
+    "banned_at": "2026-11-14T09:30:00.000Z",
+    "expires_at": null
+  },
+  {
+    "user": {
+      "id": "1554240000000000005",
+      "username": "hothead",
+      "discriminator": "0007",
+      "global_name": "Hot Head",
+      "avatar": "6d0f3b1e2c4a5978",
+      "avatar_color": 5793266,
+      "flags": 0
+    },
+    "reason": null,
+    "moderator_id": "1554240000000000001",
+    "banned_at": "2026-11-15T10:00:00.000Z",
+    "expires_at": "2026-11-16T10:00:00.000Z"
+  }
+]

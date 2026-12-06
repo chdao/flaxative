@@ -1,0 +1,11 @@
+{
+  "code": "INVALID_FORM_BODY",
+  "message": "Input Validation Error",
+  "errors": [
+    {
+      "path": "avatar",
+      "message": "Image size exceeds 10485760 bytes.",
+      "code": "IMAGE_SIZE_EXCEEDS_LIMIT"
+    }
+  ]
+}

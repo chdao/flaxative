@@ -1,0 +1,7 @@
+# The `textchat` scenario without the thread search backend: `GET /channels/{id}/threads/search`
+# answers 404, as on an instance whose search is off; the client falls back to the archived
+# lists (spec §18.7).
+extends = "textchat"
+
+[textchat]
+thread_search = false

@@ -1,0 +1,10 @@
+# Seeds for failure cases proptest has generated in the past. It is
+# automatically read and these particular cases re-run before any
+# novel cases are generated.
+#
+# It is recommended to check this file in to source control so that
+# everyone who runs the test benefits from these saved cases.
+cc d2b6f6f7c982b51a6471df7f3b7ef583dd25e6a3de55619beb3e99d46b6e5ff1 # shrinks to steps = [Edit(GlobalName, "a")]
+cc 11068b4e96113177e797b7fad4e2eab0dcd1fe6ce1d4e4971abcbac7a3798244 # shrinks to steps = [Edit(GlobalName, "a"), Save, Edit(Pronouns, "a"), Answer]
+cc e9ba0fdd9faa2c9f861108f7c8dafb600cc7557d7aec477264966bbcc58a9249 # shrinks to steps = [Accent(None), Save, Accent(Some(1)), Answer, Save, Accent(None), Answer, Save]
+cc ababf392ff4c65d7c7bcb14b88ef3c01d08e35b15632615aa3a04db971828bd8 # shrinks to steps = [Edit(GlobalName, ""), Save, Answer, Edit(GlobalName, "a"), Save, Edit(GlobalName, ""), Remote(GlobalName, "r")]

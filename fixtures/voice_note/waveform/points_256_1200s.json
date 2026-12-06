@@ -1,0 +1,13 @@
+{
+	"input": {
+		"kind": "lcg",
+		"len": 57600000,
+		"seed": 1238
+	},
+	"sample_rate": 48000,
+	"start_s": 0,
+	"end_s": 1200,
+	"points": 256,
+	"waveform": "9/z/+Pv++fr++/n9/fj8//b7/vj7/vn6/fv5/f34/P/2+//4+/75+f37+f39+Pz/9vz++Pv++fr++/n9/fj8//f8/vj7/vn6/vv5/f34/f/3/P/4+/76+v77+f39+Pz/9vz++Pr++fr++/n9/ff8//f8/vj7/vr6/vv5/f34/f/3+/74+/75+v77+f39+Pz/9vz/+Pv++fr++/n9/fj8//b8/vj7/vr6/vv5/f33/P/2/P74+/75+v77+f39+Pz/9/z/+Pv++fr++/n9/fj8//b8/vj7/vr6/vv5/f33/P/3/P74+/76+v77+f39+P3/9vz++Pv++vr++/n9/fj9/w==",
+	"duration": 1200
+}

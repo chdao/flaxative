@@ -1,0 +1,434 @@
+//! Round avatar with an optional presence dot.
+//!
+//! The caller turns a user into a `fluxer_core::AvatarSource` (`fluxer_core::avatar_url`),
+//! asks for it to be loaded with [`request`] and draws it with [`view`] and [`resolve`]:
+//!
+//! ```text
+//! let source = fluxer_core::avatar_url(&endpoints, &user, 40);
+//! let task = avatar::request(&mut images, &source); // in `update`
+//! avatar::view(avatar::resolve(&images, &source), 40.0, Some(UserStatus::Online)) // in `view`
+//! ```
+//!
+//! Presence geometry is the web app's `AvatarStatusGeometry.ts`. The web app cuts the dot's
+//! surround out of the avatar with an SVG mask; here the surround is a ring painted in the
+//! colour of the surface behind the avatar ([`view_on`]).
+
+use std::sync::OnceLock;
+
+use std::time::Duration;
+
+use fluxer_core::{Avatar, AvatarSource, MediaImage};
+use fluxer_proto::UserStatus;
+use iced::widget::image::Handle;
+use iced::widget::{Space, Stack, container};
+use iced::{Color, Element, Length, Padding, Task, border};
+use image::imageops::FilterType;
+
+use crate::images::{self, Images};
+use crate::theme::Theme;
+
+/// The web app's default avatars, `fluxer_app/src/media/images/avatars/{0..5}.png` (PNG
+/// bytes). Public for the runtime, which gives them to desktop notifications (Daily use 28).
+pub const DEFAULT_AVATARS: [&[u8]; 6] = [
+    include_bytes!("../../assets/avatars/0.png"),
+    include_bytes!("../../assets/avatars/1.png"),
+    include_bytes!("../../assets/avatars/2.png"),
+    include_bytes!("../../assets/avatars/3.png"),
+    include_bytes!("../../assets/avatars/4.png"),
+    include_bytes!("../../assets/avatars/5.png"),
+];
+
+/// Edge the default avatars are scaled to once, at first use (the files are 512 px; the web
+/// app's default avatar request size is 160).
+const DEFAULT_AVATAR_EDGE: u32 = 160;
+
+/// What [`view`] draws.
+#[derive(Clone, Debug)]
+pub enum Source {
+    /// A loaded image.
+    Image(Handle),
+    /// A bundled default avatar; the index wraps around the six available.
+    Default(u8),
+    /// A plain disc in `--background-secondary-alt`, shown while the image loads and, as in
+    /// the web app, when it failed (`BaseAvatar.module.css:34-54`: the skeleton stays and
+    /// the default avatar is not swapped in).
+    Placeholder,
+}
+
+/// Starts loading the avatar if it is remote and was not requested before.
+pub fn request(images: &mut Images, source: &AvatarSource) -> Task<images::Message> {
+    match source {
+        AvatarSource::Url(url) => images.request(url),
+        AvatarSource::Default(_) => Task::none(),
+    }
+}
+
+/// What to draw for `source` right now.
+#[must_use]
+pub fn resolve(images: &Images, source: &AvatarSource) -> Source {
+    match source {
+        AvatarSource::Url(url) => images
+            .get(url)
+            .map_or(Source::Placeholder, |handle| Source::Image(handle.clone())),
+        AvatarSource::Default(index) => Source::Default(*index),
+    }
+}
+
+/// What to draw for `avatar`: the animation's frame at `elapsed` when `animate` and it has
+/// loaded, else the still image, else the placeholder (the still is shown while the
+/// animation loads). Ask for the same URLs with [`wanted`].
+#[must_use]
+pub fn source(images: &Images, avatar: &Avatar, animate: bool, elapsed: Duration) -> Source {
+    match avatar {
+        Avatar::Remote(image) => {
+            picture(images, image, animate, elapsed).map_or(Source::Placeholder, Source::Image)
+        }
+        Avatar::Default(index) => Source::Default(*index),
+    }
+}
+
+/// The handle to draw for a media image: the frame of the animated variant at `elapsed`
+/// when `animate` and it is loaded, else the still variant once loaded.
+#[must_use]
+pub fn picture(
+    images: &Images,
+    image: &MediaImage,
+    animate: bool,
+    elapsed: Duration,
+) -> Option<Handle> {
+    let animated = image
+        .animated
+        .as_ref()
+        .filter(|_| animate)
+        .and_then(|url| images.picture(url))
+        .map(|picture| picture.frame_at(elapsed).clone());
+    animated.or_else(|| images.get(&image.still).cloned())
+}
+
+/// The URLs to request for `image`: the still one always, the animated one while it is to
+/// animate.
+pub fn wanted(image: &MediaImage, animate: bool) -> impl Iterator<Item = &url::Url> {
+    std::iter::once(&image.still).chain(image.animated.as_ref().filter(|_| animate))
+}
+
+/// The bundled default avatar `index` (wrapping), decoded once and shared.
+#[must_use]
+pub fn default_avatar(index: u8) -> Handle {
+    static HANDLES: OnceLock<[Handle; 6]> = OnceLock::new();
+    let handles = HANDLES.get_or_init(|| DEFAULT_AVATARS.map(decode_default_avatar));
+    handles[usize::from(index) % handles.len()].clone()
+}
+
+fn decode_default_avatar(bytes: &[u8]) -> Handle {
+    match image::load_from_memory_with_format(bytes, image::ImageFormat::Png) {
+        Ok(decoded) => {
+            let scaled = decoded
+                .resize_exact(
+                    DEFAULT_AVATAR_EDGE,
+                    DEFAULT_AVATAR_EDGE,
+                    FilterType::Lanczos3,
+                )
+                .into_rgba8();
+            Handle::from_rgba(scaled.width(), scaled.height(), scaled.into_raw())
+        }
+        // The files are compiled in and covered by a test; never panic at runtime anyway.
+        Err(_) => Handle::from_rgba(1, 1, vec![0, 0, 0, 0]),
+    }
+}
+
+/// Where the presence dot sits on an avatar (`StatusGeometry`), in logical pixels from the
+/// avatar's top-left corner.
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct StatusGeometry {
+    /// Diameter of the dot.
+    pub size: f32,
+    /// Centre of the dot and of its surround.
+    pub cx: f32,
+    pub cy: f32,
+    /// Radius of the surround separating the dot from the avatar.
+    pub radius: f32,
+}
+
+/// `STATUS_GEOMETRY` (desktop): avatar size, dot size, centre, surround radius.
+const STATUS_GEOMETRY: [(f32, StatusGeometry); 11] = [
+    (16.0, geometry(10.0, 13.0, 5.0)),
+    (20.0, geometry(10.0, 17.0, 6.0)),
+    (24.0, geometry(10.0, 20.0, 7.0)),
+    (32.0, geometry(10.0, 27.0, 8.0)),
+    (36.0, geometry(10.0, 30.0, 8.0)),
+    (40.0, geometry(12.0, 34.0, 9.0)),
+    (44.0, geometry(14.0, 38.0, 10.0)),
+    (48.0, geometry(14.0, 42.0, 10.0)),
+    (56.0, geometry(16.0, 49.0, 11.0)),
+    (80.0, geometry(16.0, 68.0, 11.2)),
+    (120.0, geometry(24.0, 100.0, 16.8)),
+];
+
+const fn geometry(size: f32, centre: f32, radius: f32) -> StatusGeometry {
+    StatusGeometry {
+        size,
+        cx: centre,
+        cy: centre,
+        radius,
+    }
+}
+
+/// `getStatusGeometry(avatarSize)`: the table entry, or a linear interpolation between its
+/// neighbours, or the nearest end scaled.
+#[must_use]
+pub fn status_geometry(avatar_size: f32) -> StatusGeometry {
+    let table = &STATUS_GEOMETRY;
+    let (first_size, first) = table[0];
+    let (last_size, last) = table[table.len() - 1];
+    if !avatar_size.is_finite() || avatar_size <= first_size {
+        let scale = if avatar_size.is_finite() {
+            (avatar_size / first_size).max(0.0)
+        } else {
+            1.0
+        };
+        return scaled(first, scale);
+    }
+    if avatar_size >= last_size {
+        return scaled(last, avatar_size / last_size);
+    }
+    let upper = table
+        .iter()
+        .position(|(size, _)| *size >= avatar_size)
+        .unwrap_or(table.len() - 1)
+        .max(1);
+    let (lower_size, from) = table[upper - 1];
+    let (upper_size, to) = table[upper];
+    let progress = (avatar_size - lower_size) / (upper_size - lower_size);
+    let lerp = |a: f32, b: f32| a + (b - a) * progress;
+    StatusGeometry {
+        size: lerp(from.size, to.size),
+        cx: lerp(from.cx, to.cx),
+        cy: lerp(from.cy, to.cy),
+        radius: lerp(from.radius, to.radius),
+    }
+}
+
+fn scaled(geometry: StatusGeometry, scale: f32) -> StatusGeometry {
+    StatusGeometry {
+        size: geometry.size * scale,
+        cx: geometry.cx * scale,
+        cy: geometry.cy * scale,
+        radius: geometry.radius * scale,
+    }
+}
+
+/// The dot colour of a status (`--status-*`); invisible and unknown statuses look offline,
+/// as in the web app's `StatusIndicator`.
+#[must_use]
+pub fn status_color(status: &UserStatus) -> Color {
+    let theme = crate::theme::view_theme();
+    let colors = theme.colors();
+    match status {
+        UserStatus::Online => colors.status_online,
+        UserStatus::Idle => colors.status_idle,
+        UserStatus::Dnd => colors.status_dnd,
+        UserStatus::Offline | UserStatus::Invisible | UserStatus::Unknown(_) => {
+            colors.status_offline
+        }
+    }
+}
+
+/// A round avatar of `size` logical pixels, with a presence dot when `presence` is given and
+/// the avatar is larger than 16 px. The dot's surround is `--background-secondary` (channel
+/// sidebar and member list); use [`view_on`] on other surfaces.
+pub fn view<'a, Message: 'a>(
+    source: Source,
+    size: f32,
+    presence: Option<UserStatus>,
+) -> Element<'a, Message, Theme> {
+    view_on(
+        source,
+        size,
+        presence,
+        crate::theme::view_color(|colors| colors.background_secondary),
+    )
+}
+
+/// [`view`] on a surface of colour `backdrop`.
+pub fn view_on<'a, Message: 'a>(
+    source: Source,
+    size: f32,
+    presence: Option<UserStatus>,
+    backdrop: Color,
+) -> Element<'a, Message, Theme> {
+    view_faded(source, size, presence, backdrop, 1.0)
+}
+
+/// [`view_on`] with the picture drawn at `opacity` (an offline member, 0.3).
+pub fn view_faded<'a, Message: 'a>(
+    source: Source,
+    size: f32,
+    presence: Option<UserStatus>,
+    backdrop: Color,
+    opacity: f32,
+) -> Element<'a, Message, Theme> {
+    let size = if size.is_finite() { size.max(0.0) } else { 0.0 };
+    let face: Element<'a, Message, Theme> = match source {
+        Source::Image(handle) => face_image(handle, size, opacity),
+        Source::Default(index) => face_image(default_avatar(index), size, opacity),
+        Source::Placeholder => disc(
+            size,
+            crate::theme::view_color(|colors| colors.background_secondary_alt).scale_alpha(opacity),
+        ),
+    };
+    // `supportsStatus` in the web app's `AvatarStatusLayout.ts`.
+    let Some(status) = presence.filter(|_| size > 16.0) else {
+        return face;
+    };
+
+    let geometry = status_geometry(size);
+    let place = |element: Element<'a, Message, Theme>, diameter: f32| {
+        container(element)
+            .width(Length::Fixed(size))
+            .height(Length::Fixed(size))
+            .padding(Padding {
+                top: geometry.cy - diameter / 2.0,
+                left: geometry.cx - diameter / 2.0,
+                right: 0.0,
+                bottom: 0.0,
+            })
+    };
+    Stack::new()
+        .width(Length::Fixed(size))
+        .height(Length::Fixed(size))
+        .push(face)
+        .push(place(
+            disc(geometry.radius * 2.0, backdrop),
+            geometry.radius * 2.0,
+        ))
+        .push(place(
+            disc(geometry.size, status_color(&status)),
+            geometry.size,
+        ))
+        .into()
+}
+
+/// The picture, round on both renderers (the software one ignores a border radius, #1065).
+fn face_image<'a, Message: 'a>(
+    handle: Handle,
+    size: f32,
+    opacity: f32,
+) -> Element<'a, Message, Theme> {
+    super::round_image::view(handle, size, opacity)
+}
+
+/// A filled circle.
+fn disc<'a, Message: 'a>(diameter: f32, color: Color) -> Element<'a, Message, Theme> {
+    container(Space::new())
+        .width(Length::Fixed(diameter))
+        .height(Length::Fixed(diameter))
+        .style(move |_theme: &Theme| container::Style {
+            background: Some(color.into()),
+            border: border::rounded(diameter / 2.0),
+            ..container::Style::default()
+        })
+        .into()
+}
+
+#[cfg(test)]
+mod tests {
+    use std::sync::Arc;
+
+    use iced::advanced::image::Handle as RawHandle;
+    use iced::futures::future::BoxFuture;
+    use url::Url;
+
+    use super::*;
+    use crate::images::{ImageError, ImageLoader, LoadedImage, Picture};
+
+    struct NoLoader;
+
+    impl ImageLoader for NoLoader {
+        fn load(&self, _url: Url) -> BoxFuture<'static, Result<LoadedImage, ImageError>> {
+            Box::pin(async { Err(ImageError("offline".to_owned())) })
+        }
+    }
+
+    #[test]
+    fn every_default_avatar_decodes_to_a_square_rgba_image() {
+        for index in 0..6 {
+            match default_avatar(index) {
+                RawHandle::Rgba { width, height, .. } => {
+                    assert_eq!((width, height), (DEFAULT_AVATAR_EDGE, DEFAULT_AVATAR_EDGE));
+                }
+                other => panic!("default avatar {index} is not RGBA: {other:?}"),
+            }
+        }
+        // Out-of-range indices wrap instead of panicking.
+        assert_eq!(default_avatar(6).id(), default_avatar(0).id());
+        assert_eq!(default_avatar(255).id(), default_avatar(3).id());
+    }
+
+    #[test]
+    fn status_geometry_matches_the_web_app_table() {
+        assert_eq!(status_geometry(40.0), geometry(12.0, 34.0, 9.0));
+        assert_eq!(status_geometry(32.0), geometry(10.0, 27.0, 8.0));
+        assert_eq!(status_geometry(120.0), geometry(24.0, 100.0, 16.8));
+        // Between 40 and 44: halfway.
+        assert_eq!(status_geometry(42.0), geometry(13.0, 36.0, 9.5));
+        // Beyond the ends: scaled.
+        assert_eq!(status_geometry(240.0), geometry(48.0, 200.0, 33.6));
+        assert_eq!(status_geometry(8.0), geometry(5.0, 6.5, 2.5));
+        // Nonsense sizes do not panic.
+        let _ = status_geometry(f32::NAN);
+        let _ = status_geometry(-1.0);
+        let _ = status_geometry(f32::INFINITY);
+    }
+
+    #[test]
+    fn status_colors_come_from_the_tokens() {
+        let colors = &crate::theme::DARK.colors;
+        assert_eq!(status_color(&UserStatus::Online), colors.status_online);
+        assert_eq!(status_color(&UserStatus::Idle), colors.status_idle);
+        assert_eq!(status_color(&UserStatus::Dnd), colors.status_dnd);
+        assert_eq!(status_color(&UserStatus::Offline), colors.status_offline);
+        assert_eq!(status_color(&UserStatus::Invisible), colors.status_offline);
+        assert_eq!(
+            status_color(&UserStatus::Unknown("streaming".to_owned())),
+            colors.status_offline
+        );
+    }
+
+    #[test]
+    fn remote_avatar_is_a_placeholder_until_loaded() {
+        let mut images = Images::new(Arc::new(NoLoader));
+        let url = Url::parse("https://media.example/avatars/1/abc.webp?size=128").expect("url");
+        let source = AvatarSource::Url(url.clone());
+
+        assert!(matches!(resolve(&images, &source), Source::Placeholder));
+        let _ = request(&mut images, &source);
+        assert!(matches!(resolve(&images, &source), Source::Placeholder));
+
+        images.update(images::Message::Loaded {
+            url,
+            result: Ok(Picture::Still(Handle::from_rgba(1, 1, vec![0, 0, 0, 255]))),
+        });
+        assert!(matches!(resolve(&images, &source), Source::Image(_)));
+        assert!(matches!(
+            resolve(&images, &AvatarSource::Default(4)),
+            Source::Default(4)
+        ));
+    }
+
+    #[test]
+    fn view_builds_for_every_source_and_odd_sizes() {
+        let sources = || {
+            [
+                Source::Image(Handle::from_rgba(1, 1, vec![0, 0, 0, 255])),
+                Source::Default(2),
+                Source::Placeholder,
+            ]
+        };
+        for size in [0.0, 16.0, 40.0, 80.0, f32::NAN, -4.0] {
+            for source in sources() {
+                let _: Element<'_, (), Theme> = view(source.clone(), size, None);
+                let _: Element<'_, (), Theme> = view(source, size, Some(UserStatus::Idle));
+            }
+        }
+    }
+}

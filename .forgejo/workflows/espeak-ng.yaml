@@ -1,0 +1,103 @@
+# Forgejo Actions: build the GPL-3.0-or-later eSpeak NG Flaxative ships (tools/espeak-ng, read
+# aloud) for Linux and Windows, and attach the archives and the source tarball to the release
+# `espeak-ng-<version>-r<revision>` (the names in tools/espeak-ng/espeak-ng.lock). Started by
+# hand, after a change to espeak-ng.lock's pin or a bump of its `revision`:
+#
+#   tools/fj.sh POST /repos/charles/fluxer-native/actions/workflows/espeak-ng.yaml/dispatches \
+#     '{"ref":"<branch>"}'
+#
+# The workflow never edits the repository: it prints the `[artifacts.*]` lines with their
+# SHA-256 at the end of each job's log (and in the release body); a person commits them to
+# espeak-ng.lock. CI and the release workflow then only download the archives
+# (`cargo xtask espeak-ng fetch`).
+#
+# Both targets build in the Ubuntu 22.04 image, Linux natively (the glibc 2.35 baseline of the
+# AppImage) and Windows with mingw-w64 (`tools/espeak-ng/build.sh windows`, the MSVC import
+# library by llvm-dlltool). A release that already exists keeps its assets: an asset of the
+# same name is replaced, so a rerun of the same revision is safe. Runner quirks as ci.yaml.
+
+name: espeak-ng
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    name: Build eSpeak NG (Linux and Windows)
+    runs-on: fluxer-linux
+    container:
+      image: ubuntu:22.04
+    timeout-minutes: 60
+    env:
+      DEBIAN_FRONTEND: noninteractive
+      JOBS: "4"
+    steps:
+      - name: Install build tools
+        run: |
+          # Ubuntu's archive stalled in runs 404 and 405 (it accepted connections and sent
+          # nothing), and the mirror used instead was out of step in runs 414 and 415 (404 for a
+          # package its own index listed). So: the archive when it really delivers its index
+          # within 20 s, else the mirror if that answers; downloads retried with a time limit.
+          echo 'Acquire::Retries "5"; Acquire::http::Timeout "20";' > /etc/apt/apt.conf.d/80-retries
+          apt_probe() { timeout 20 bash -c 'exec 3<>/dev/tcp/'"$1"'/80 && printf "GET /ubuntu/dists/jammy/InRelease HTTP/1.0\r\nHost: '"$1"'\r\n\r\n" >&3 && cat <&3 | grep -q "END PGP SIGNATURE"' 2>/dev/null; }
+          if ! apt_probe archive.ubuntu.com && apt_probe mirrors.mit.edu; then
+            echo "apt: archive.ubuntu.com does not deliver; using mirrors.mit.edu"
+            sed -i -E 's#http://(archive|security)\.ubuntu\.com/ubuntu/?#http://mirrors.mit.edu/ubuntu/#g' \
+              /etc/apt/sources.list /etc/apt/sources.list.d/ubuntu.sources 2>/dev/null || true
+          fi
+          apt-get update -qq
+          apt-get install -y -qq --no-install-recommends \
+            ca-certificates git curl jq xz-utils build-essential autoconf automake libtool \
+            pkg-config mingw-w64 llvm >/dev/null
+
+      - name: Checkout source
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          {
+            git config --global --add safe.directory '*'
+            git init .
+            AUTH_URL=$(printf '%s/%s.git' "${GITHUB_SERVER_URL%/}" "$GITHUB_REPOSITORY" | sed "s#://#://oauth2:${GITHUB_TOKEN}@#")
+            git fetch --depth 1 "$AUTH_URL" "$GITHUB_SHA"
+            git checkout --force FETCH_HEAD
+          } 2>&1 | sed "s#${GITHUB_TOKEN}#***#g"
+
+      - name: Build for Linux
+        run: |
+          set -o pipefail
+          tools/espeak-ng/build.sh linux out | tee artifacts-linux.toml
+
+      - name: Build for Windows
+        run: |
+          set -o pipefail
+          tools/espeak-ng/build.sh windows out | tee artifacts-windows.toml
+
+      - name: Upload to the release
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -eu
+          API="${GITHUB_SERVER_URL%/}/api/v1/repos/${GITHUB_REPOSITORY}"
+          AUTH="Authorization: token $GITHUB_TOKEN"
+          version=$(sed -n '/^\[espeak_ng\]/,/^\[/s/^version = "\(.*\)"/\1/p' tools/espeak-ng/espeak-ng.lock)
+          revision=$(sed -n 's/^revision = \([0-9][0-9]*\)/\1/p' tools/espeak-ng/espeak-ng.lock)
+          TAG="espeak-ng-${version}-r${revision}"
+          lines=$(cat artifacts-linux.toml artifacts-windows.toml)
+          id=$(curl -s -H "$AUTH" "$API/releases/tags/$TAG" | jq -r '.id // empty')
+          if [ -z "$id" ]; then
+            id=$(jq -n --arg tag "$TAG" --arg sha "$GITHUB_SHA" --arg lines "$lines" '{
+                tag_name: $tag, target_commitish: $sha, name: ("eSpeak NG " + $tag),
+                body: ("The GPL-3.0-or-later eSpeak NG Flaxative ships, built by .forgejo/workflows/espeak-ng.yaml from tools/espeak-ng at " + $sha + ", with the source tarball it was built from.\n\n```toml\n" + $lines + "\n```")
+              }' | curl -fsS -X POST -H "$AUTH" -H 'Content-Type: application/json' --data-binary @- "$API/releases" | jq -r '.id')
+          fi
+          case "$id" in ''|*[!0-9]*) echo "no release $TAG"; exit 1 ;; esac
+          assets=$(curl -fsS -H "$AUTH" "$API/releases/$id/assets")
+          for file in out/*.tar.gz; do
+            name=$(basename "$file")
+            old=$(printf '%s' "$assets" | jq -r --arg name "$name" '[.[] | select(.name == $name) | .id] | first // empty')
+            [ -z "$old" ] || curl -fsS -o /dev/null -X DELETE -H "$AUTH" "$API/releases/$id/assets/$old"
+            curl -fsS -o /dev/null -X POST -H "$AUTH" -F "attachment=@$file" "$API/releases/$id/assets?name=$name"
+            echo "uploaded $name"
+          done
+          echo "Commit these lines to tools/espeak-ng/espeak-ng.lock:"
+          printf '%s\n' "$lines"

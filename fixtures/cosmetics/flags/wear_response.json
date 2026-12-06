@@ -1,0 +1,28 @@
+{
+	"user": {
+		"id": "1440000000000000010",
+		"username": "ada",
+		"discriminator": "0001",
+		"global_name": "Ada",
+		"avatar": null,
+		"avatar_color": null,
+		"flags": 0
+	},
+	"nick": null,
+	"avatar": null,
+	"banner": null,
+	"accent_color": null,
+	"roles": [],
+	"joined_at": "2026-11-01T12:00:00.000Z",
+	"mute": false,
+	"deaf": false,
+	"communication_disabled_until": null,
+	"cosmetics": {
+		"nameplate": {
+			"id": "1420000000000000501",
+			"asset": "1f2e3d4c"
+		},
+		"name_font": null,
+		"flag": "CA"
+	}
+}

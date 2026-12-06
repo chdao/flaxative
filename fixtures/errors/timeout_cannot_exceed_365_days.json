@@ -1,0 +1,11 @@
+{
+  "code": "INVALID_FORM_BODY",
+  "message": "Input Validation Error",
+  "errors": [
+    {
+      "path": "communication_disabled_until",
+      "message": "Timeout can't be longer than 365 days from now.",
+      "code": "TIMEOUT_CANNOT_EXCEED_365_DAYS"
+    }
+  ]
+}

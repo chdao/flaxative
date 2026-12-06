@@ -1,0 +1,29 @@
+{
+  "op": 0,
+  "d": {
+    "user": {
+      "id": "1554240000000000002",
+      "username": "ada",
+      "discriminator": "0000",
+      "global_name": "Ada L.",
+      "avatar": "2b7c9e1f0a3d4c56",
+      "avatar_color": 15548997,
+      "bot": false,
+      "system": false,
+      "flags": 0
+    },
+    "status": "dnd",
+    "afk": false,
+    "mobile": false,
+    "custom_status": {
+      "text": "heads down",
+      "expires_at": "2026-11-15T18:00:00.000Z",
+      "emoji_id": "1554245950000000001",
+      "emoji_name": "blobfocus",
+      "emoji_animated": true
+    },
+    "guild_id": "1554245914976059392"
+  },
+  "s": 8,
+  "t": "PRESENCE_UPDATE"
+}

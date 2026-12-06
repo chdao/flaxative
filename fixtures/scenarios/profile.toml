@@ -1,0 +1,47 @@
+# The profile editing scenario of `fluxer-devserver` (`fluxer --devserver profile`; Profile spec
+# §5, plan Task 4): the daily-use scenario, with an account that may edit everything.
+#
+# The user (charlie) is in "Forked" with ada, relay, grace, linus and mallory. `PATCH /users/@me`
+# takes the profile members as the server does (`UserRequestSchemas.ts:63-129`,
+# `UserAccountProfileService.ts`, `UserAccountSecurityService.ts`): every change answers the
+# private user and goes out as `USER_UPDATE`; a change of the username, display name or avatar
+# also goes out as `GUILD_MEMBER_UPDATE` in every community the user is in. Uploaded avatars and
+# banners are served at the media proxy's paths under their new hash. The username change asks
+# for the identity check (the demo password, `[serveradmin] password`).
+#
+# `[profile]` sets what the account may do; the limit document of discovery says the same
+# (`feature_animated_avatar`, `feature_animated_banner`, `max_bio_length`, `avatar_max_size` in
+# the `default` rule). `profile_restricted.toml` is the same account without the grants.
+# `[[profile.remote]]` steps are fired by name (`DevServer::profile_script`): `other-device`
+# is the account's other session saving the profile; `ada-new-look` is ada changing her name
+# and avatar.
+
+extends = "dailyuse"
+
+[profile]
+# `feature_animated_avatar`: GIF avatars are accepted (`a_` hash).
+animated_avatar = true
+# `feature_animated_banner`: a banner is accepted at all.
+banner = true
+# `avatar_max_size`, in bytes, for avatars and banners alike (the server's default, 10 MiB).
+avatar_max_size = 10485760
+# `max_bio_length`, in UTF-16 units.
+bio_max = 320
+# Usernames another account holds, beside those of the users the fixtures know.
+taken_usernames = ["taken_name", "fluxdev"]
+# Username changes per three hours (`FluxerTagChangeRateLimit.ts`: 5).
+username_changes_allowed = 5
+# Avatar changes per thirty minutes (`UserAccountProfileService.ts`: 25).
+avatar_changes_allowed = 25
+# No tags (discovery's `tag_style` is `none`): the client offers "Change username".
+unique_usernames = true
+
+[[profile.remote]]
+name = "other-device"
+set = { global_name = "Charlie (laptop)", bio = "Saved on another device.", accent_color = 3066993 }
+clear = ["pronouns"]
+
+[[profile.remote]]
+name = "ada-new-look"
+user_id = "1554240000000000002"
+set = { global_name = "Ada L.", avatar = "5ad1c0de" }

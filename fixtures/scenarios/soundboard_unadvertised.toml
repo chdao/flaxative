@@ -1,0 +1,7 @@
+# The `voice` scenario on the fork server before it advertises the soundboard (#1407): the
+# soundboard routes are served, the discovery document has no `features.soundboard`, so the
+# client probes `GET /soundboard-default-sounds`.
+extends = "voice"
+
+[voice]
+soundboard = "unadvertised"

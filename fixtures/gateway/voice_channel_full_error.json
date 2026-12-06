@@ -1,0 +1,7 @@
+{
+  "op": 12,
+  "d": {
+    "code": "VOICE_CHANNEL_FULL",
+    "message": "Voice channel is full"
+  }
+}

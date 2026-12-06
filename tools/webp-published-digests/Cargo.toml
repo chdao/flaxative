@@ -1,0 +1,20 @@
+# The pixel digests of the honest WebP corpus (`fixtures/media/webp/honest`) as the PUBLISHED
+# image-webp 0.2.4 decodes them: what the vendored, patched decoder's test
+# (`third_party/image-webp/src/fluxer_tests.rs`, `honest_files_decode_as_the_published_decoder`)
+# compares with. Its own workspace, outside the repository's, so the `[patch.crates-io]` of the
+# repository (the patched copy) does not apply: this links the crate from crates.io, whose
+# checksum `Cargo.lock` pins as the root `Cargo.lock` did before the patch (sha256 525e9ff3...).
+#
+#   cargo run --offline --manifest-path tools/webp-published-digests/Cargo.toml -- \
+#     fixtures/media/webp/honest > fixtures/media/webp/honest/digests.txt
+[package]
+name = "webp-published-digests"
+version = "0.0.0"
+edition = "2021"
+publish = false
+license = "AGPL-3.0-or-later"
+
+[dependencies]
+image-webp = "=0.2.4"
+
+[workspace]

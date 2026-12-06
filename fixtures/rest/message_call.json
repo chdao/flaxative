@@ -1,0 +1,29 @@
+{
+  "id": "1569822467394916400",
+  "channel_id": "1554246065299914752",
+  "author": {
+    "id": "1554240000000000002",
+    "username": "ada",
+    "discriminator": "0000",
+    "global_name": "Ada L.",
+    "avatar": null,
+    "avatar_color": 15418782,
+    "flags": 0
+  },
+  "type": 3,
+  "flags": 0,
+  "content": "",
+  "timestamp": "2026-11-10T21:14:02.118Z",
+  "pinned": false,
+  "mention_everyone": false,
+  "tts": false,
+  "mentions": [],
+  "mention_roles": [],
+  "call": {
+    "participants": [
+      "1554240000000000002",
+      "1554240000000000001"
+    ],
+    "ended_timestamp": "2026-11-10T21:26:30.000Z"
+  }
+}

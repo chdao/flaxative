@@ -1,0 +1,124 @@
+{
+  "op": 0,
+  "d": {
+    "id": "1554245914976059393",
+    "properties": {
+      "id": "1554245914976059393",
+      "name": "Second Guild",
+      "icon": "1f3e5d7c9b2a4068",
+      "banner": null,
+      "vanity_url_code": null,
+      "owner_id": "1554240000000000002",
+      "system_channel_id": null,
+      "system_channel_flags": 0,
+      "rules_channel_id": null,
+      "afk_channel_id": null,
+      "afk_timeout": 300,
+      "features": [],
+      "verification_level": 0,
+      "mfa_level": 0,
+      "nsfw_level": 0,
+      "explicit_content_filter": 0,
+      "default_message_notifications": 0
+    },
+    "channels": [
+      {
+        "id": "1554247000000000001",
+        "guild_id": "1554245914976059393",
+        "name": "lounge",
+        "topic": null,
+        "type": 0,
+        "position": 0,
+        "parent_id": null,
+        "last_message_id": null,
+        "last_pin_timestamp": null,
+        "permission_overwrites": [],
+        "nsfw": false,
+        "rate_limit_per_user": 0
+      }
+    ],
+    "emojis": [],
+    "stickers": [],
+    "members": [
+      {
+        "user": {
+          "id": "1554240000000000001",
+          "username": "charlie",
+          "discriminator": "0000",
+          "global_name": "Charlie",
+          "avatar": "a_6d0f3b1e2c4a5978",
+          "avatar_color": 5793266,
+          "bot": false,
+          "system": false,
+          "flags": 0
+        },
+        "nick": null,
+        "avatar": null,
+        "roles": [],
+        "joined_at": "2026-10-02T18:04:11.000Z",
+        "mute": false,
+        "deaf": false
+      },
+      {
+        "user": {
+          "id": "1554240000000000002",
+          "username": "ada",
+          "discriminator": "0000",
+          "global_name": "Ada L.",
+          "avatar": "2b7c9e1f0a3d4c56",
+          "avatar_color": 15548997,
+          "bot": false,
+          "system": false,
+          "flags": 0
+        },
+        "nick": null,
+        "avatar": null,
+        "roles": [],
+        "joined_at": "2026-10-02T18:04:11.000Z",
+        "mute": false,
+        "deaf": false
+      }
+    ],
+    "member_count": 2,
+    "online_count": 2,
+    "presences": [
+      {
+        "user": {
+          "id": "1554240000000000002",
+          "username": "ada",
+          "discriminator": "0000",
+          "global_name": "Ada L.",
+          "avatar": "2b7c9e1f0a3d4c56",
+          "avatar_color": 15548997,
+          "bot": false,
+          "system": false,
+          "flags": 0
+        },
+        "status": "online",
+        "afk": false,
+        "mobile": false,
+        "custom_status": null,
+        "guild_id": "1554245914976059393"
+      }
+    ],
+    "voice_states": [],
+    "roles": [
+      {
+        "id": "1554245914976059393",
+        "name": "@everyone",
+        "color": 0,
+        "position": 0,
+        "hoist_position": null,
+        "permissions": "1117184",
+        "hoist": false,
+        "mentionable": false,
+        "icon": null,
+        "unicode_emoji": null
+      }
+    ],
+    "joined_at": "2026-11-01T08:00:00.000Z",
+    "unavailable": false
+  },
+  "s": 7,
+  "t": "GUILD_CREATE"
+}

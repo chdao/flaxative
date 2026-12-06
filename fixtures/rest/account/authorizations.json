@@ -1,0 +1,24 @@
+[
+  {
+    "application": {
+      "id": "1533494601170563080",
+      "name": "Example App",
+      "icon": null,
+      "description": "An example application.",
+      "bot_public": false
+    },
+    "scopes": ["identify", "guilds"],
+    "authorized_at": "2026-09-15T10:00:00.000Z"
+  },
+  {
+    "application": {
+      "id": "1533494601170563081",
+      "name": "Example Bot",
+      "icon": "0123456789abcdef0123456789abcdef",
+      "description": null,
+      "bot_public": true
+    },
+    "scopes": ["bot"],
+    "authorized_at": "2026-09-16T10:00:00.000Z"
+  }
+]

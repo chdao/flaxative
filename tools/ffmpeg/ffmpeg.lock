@@ -1,0 +1,33 @@
+# The FFmpeg Flaxative ships: the one place its versions and checksums live (plan Task 63).
+#
+# FFmpeg 8.0: rsmpeg 0.18 (`0.18.0+ffmpeg.8.0`, rusty_ffmpeg 0.16.7+ffmpeg.8), the newest
+# rsmpeg, binds the 8.0 line, so the newest 8.0.x point release is pinned, not 7.1.
+#
+# `revision` is bumped whenever configure-flags.txt or build.sh changes the output. The
+# archives are built by .forgejo/workflows/ffmpeg.yaml (or tools/ffmpeg/build.sh) and attached,
+# with the three source tarballs, to the release `ffmpeg-<version>-r<revision>`; a person
+# commits the printed `[artifacts.*]` checksums here.
+revision = 2
+
+[ffmpeg]
+version = "8.0.3"
+source_url = "https://ffmpeg.org/releases/ffmpeg-8.0.3.tar.xz"
+source_sha256 = "6136812ea6d4e68bdba27e33c2a94382711cdf4f8602ffef056ff792bd6f9818"
+
+[dav1d]
+version = "1.5.4"
+source_url = "https://downloads.videolan.org/pub/videolan/dav1d/1.5.4/dav1d-1.5.4.tar.xz"
+source_sha256 = "686616b7c69eb88d44459391ab25cac13b6647a3b288835c5784e71c1514a5c5"
+
+[nv_codec_headers]
+version = "13.0.19.0"
+source_url = "https://github.com/FFmpeg/nv-codec-headers/releases/download/n13.0.19.0/nv-codec-headers-13.0.19.0.tar.gz"
+source_sha256 = "13da39edb3a40ed9713ae390ca89faa2f1202c9dda869ef306a8d4383e242bee"
+
+[artifacts.linux-x86_64]
+url = "https://git.forked.io/charles/fluxer-native/releases/download/ffmpeg-8.0.3-r2/ffmpeg-8.0.3-r2-linux-x86_64.tar.gz"
+sha256 = "8a576a09e47264e7a1a16cac058d60e6507ab4e5d3a0bfa76672ee8a58467617"
+
+[artifacts.win-x64]
+url = "https://git.forked.io/charles/fluxer-native/releases/download/ffmpeg-8.0.3-r2/ffmpeg-8.0.3-r2-win-x64.tar.gz"
+sha256 = "1ad7e615318928ab6faff8943c96a7a9354b662b9187813768007ed870274bac"

@@ -1,0 +1,8 @@
+{
+  "upload_url": "https://media.fixture.invalid/stream-previews/1554245914976059392-1554245927860961280-amber-kestrel.jpg?X-Amz-Signature=fixture-signature-not-real",
+  "method": "PUT",
+  "content_type": "image/jpeg",
+  "expires_at": "2026-11-11T12:05:00.000Z",
+  "expires_in": 300,
+  "max_bytes": 1000000
+}

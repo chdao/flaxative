@@ -1,0 +1,13 @@
+{
+	"input": {
+		"kind": "lcg",
+		"len": 48013,
+		"seed": 3
+	},
+	"sample_rate": 48000,
+	"start_s": 0,
+	"end_s": 1.0002708333333334,
+	"points": 11,
+	"waveform": "UHCHna6+zdnp8/8=",
+	"duration": 1
+}

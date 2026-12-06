@@ -1,0 +1,60 @@
+[
+  {
+    "guild_id": "1554245914976059393",
+    "nameplates": [
+      {
+        "id": "1560000000000000301",
+        "guild_id": "1554245914976059393",
+        "name": "Harbour lights",
+        "asset": "c0ffee12",
+        "animated": false,
+        "user": {
+          "id": "1554240000000000002",
+          "username": "ada",
+          "discriminator": "0000",
+          "global_name": "Ada L.",
+          "avatar": null,
+          "avatar_color": 15548997,
+          "flags": 0
+        }
+      },
+      {
+        "id": "1560000000000000302",
+        "guild_id": "1554245914976059393",
+        "name": "Fireflies",
+        "asset": "a_deadbeef",
+        "animated": true,
+        "user": {
+          "id": "1554240000000000002",
+          "username": "ada",
+          "discriminator": "0000",
+          "global_name": "Ada L.",
+          "avatar": null,
+          "avatar_color": 15548997,
+          "flags": 0
+        }
+      }
+    ]
+  },
+  {
+    "guild_id": "1554245914976059399",
+    "nameplates": [
+      {
+        "id": "1560000000000000401",
+        "guild_id": "1554245914976059399",
+        "name": "Elsewhere",
+        "asset": "0badc0de",
+        "animated": false,
+        "user": {
+          "id": "1554240000000000099",
+          "username": "stranger",
+          "discriminator": "0000",
+          "global_name": null,
+          "avatar": null,
+          "avatar_color": null,
+          "flags": 0
+        }
+      }
+    ]
+  }
+]

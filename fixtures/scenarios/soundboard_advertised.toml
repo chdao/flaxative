@@ -1,0 +1,7 @@
+# The `voice` scenario on a server that advertises the soundboard (#1407):
+# `features.soundboard: true` in the discovery document, the routes served. The client asks
+# nothing to know it.
+extends = "voice"
+
+[voice]
+soundboard = "advertised"

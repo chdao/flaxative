@@ -1,0 +1,34 @@
+{
+  "op": 0,
+  "d": {
+    "roles": [
+      {
+        "id": "1533504967690694662",
+        "name": "Moderators",
+        "color": 3447003,
+        "position": 2,
+        "hoist_position": 1,
+        "permissions": "2257297614433863",
+        "hoist": true,
+        "mentionable": true,
+        "icon": null,
+        "unicode_emoji": "🛡️"
+      },
+      {
+        "id": "1533771692336222211",
+        "name": "Helpers",
+        "color": 0,
+        "position": 1,
+        "hoist_position": null,
+        "permissions": "104324673",
+        "hoist": false,
+        "mentionable": false,
+        "icon": null,
+        "unicode_emoji": null
+      }
+    ],
+    "guild_id": "1533494601170563073"
+  },
+  "s": 43,
+  "t": "GUILD_ROLE_UPDATE_BULK"
+}

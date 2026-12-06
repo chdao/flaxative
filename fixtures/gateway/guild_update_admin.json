@@ -1,0 +1,43 @@
+{
+  "op": 0,
+  "d": {
+    "id": "1533494601170563073",
+    "name": "Forked",
+    "icon": "5b0d7e2a9c314f6e8a1d0c3b2f4e6a79",
+    "banner": null,
+    "banner_width": null,
+    "banner_height": null,
+    "splash": null,
+    "splash_width": null,
+    "splash_height": null,
+    "embed_splash": null,
+    "embed_splash_width": null,
+    "embed_splash_height": null,
+    "splash_card_alignment": 0,
+    "features": [
+      "INVITES_DISABLED",
+      "VISITS_ENABLED"
+    ],
+    "badge_ids": [],
+    "vanity_url_code": null,
+    "owner_id": "1533492756723935786",
+    "system_channel_id": "1533494601355112451",
+    "system_channel_flags": 1,
+    "rules_channel_id": null,
+    "afk_channel_id": "1533494601422221316",
+    "afk_timeout": 1800,
+    "verification_level": 1,
+    "mfa_level": 0,
+    "nsfw_level": 0,
+    "nsfw": false,
+    "content_warning_level": 0,
+    "content_warning_text": null,
+    "explicit_content_filter": 2,
+    "default_message_notifications": 0,
+    "disabled_operations": 0,
+    "message_history_cutoff": null,
+    "guild_id": "1533494601170563073"
+  },
+  "s": 42,
+  "t": "GUILD_UPDATE"
+}

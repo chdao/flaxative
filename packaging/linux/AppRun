@@ -1,0 +1,81 @@
+#!/bin/sh
+# Entry point of the Flaxative AppImage: starts the client that sits next to this
+# script (`usr/bin/flaxative`). The AppImage runtime mounts the image and runs this file; it
+# also works from an extracted image (`--appimage-extract`).
+#
+# Bundled: the LGPL FFmpeg libraries (libavcodec, … with dav1d inside libavcodec) under
+# usr/lib/flaxative, which the binary finds through its RUNPATH ($ORIGIN/../lib/flaxative) and
+# each library through its own ($ORIGIN); their licences and source are under
+# usr/share/doc/flaxative/licenses. Everything else at load time is glibc and GCC's runtime,
+# which every distribution has, and the runtime dependencies this package declares
+# (LINUX_DECLARED in xtask/src/package/libs.rs; `cargo xtask package` refuses a binary or a
+# bundled library that needs any other library at load time):
+# - ALSA's libasound.so.2: voice audio (PipeWire and PulseAudio serve ALSA clients). It must
+#   match the system's ALSA plugins, which is why the AppImage excludelist leaves it out too.
+# - PipeWire's libpipewire-0.3.so.0: screen share's stream audio.
+# - GLib's libglib-2.0.so.0, libgobject-2.0.so.0 and libgio-2.0.so.0: libwebrtc's screen
+#   capture, whose Wayland path (the ScreenCast portal) runs a GLib main loop.
+# - libva's libva.so.2 and libva-drm.so.2: FFmpeg's VAAPI video decoding links them (the
+#   drivers they load stay optional: without one, video is decoded in software).
+# Vulkan, Wayland/X11 and D-Bus are opened at run time; so is the ScreenCast portal
+# (xdg-desktop-portal and a backend for the desktop), which only screen sharing on Wayland
+# needs.
+set -eu
+here=$(dirname "$(readlink -f "$0")")
+binary="$here/usr/bin/flaxative"
+
+# Without one of them the loader refuses the binary with a terse message naming only the
+# first; name every missing one and what to install instead. Skipped when there is no `ldd`
+# (the loader's own message still names the file).
+#
+# One line per library: soname, then its package on Debian 12, Ubuntu 24.04+,
+# Fedora, Arch.
+declared='
+libasound.so.2 libasound2 libasound2t64 alsa-lib alsa-lib
+libpipewire-0.3.so.0 libpipewire-0.3-0 libpipewire-0.3-0t64 pipewire-libs libpipewire
+libglib-2.0.so.0 libglib2.0-0 libglib2.0-0t64 glib2 glib2
+libgobject-2.0.so.0 libglib2.0-0 libglib2.0-0t64 glib2 glib2
+libgio-2.0.so.0 libglib2.0-0 libglib2.0-0t64 glib2 glib2
+libva.so.2 libva2 libva2 libva libva
+libva-drm.so.2 libva-drm2 libva-drm2 libva libva
+'
+
+if command -v ldd >/dev/null 2>&1; then
+  libraries=$(ldd "$binary" 2>/dev/null || true)
+  missing='' debian='' ubuntu='' fedora='' arch=''
+  # Appends $2 to the variable named $1 unless it is already one of its words.
+  add() {
+    eval "current=\$$1"
+    case " $current " in
+      *" $2 "*) ;;
+      *) eval "$1=\"\${$1:+\$$1 }\$2\"" ;;
+    esac
+  }
+  while read -r soname deb deb_t64 rpm pkg; do
+    [ -n "$soname" ] || continue
+    case "$libraries" in
+      *"$soname => not found"*)
+        missing="${missing:+$missing, }$soname"
+        add debian "$deb"
+        add ubuntu "$deb_t64"
+        add fedora "$rpm"
+        add arch "$pkg"
+        ;;
+    esac
+  done <<EOF
+$declared
+EOF
+  if [ -n "$missing" ]; then
+    cat >&2 <<EOF
+Flaxative needs these libraries, which are not installed: $missing
+Install them, then start Flaxative again:
+  Debian 12:              sudo apt install $debian
+  Ubuntu 24.04 or newer:  sudo apt install $ubuntu
+  Fedora:                 sudo dnf install $fedora
+  Arch:                   sudo pacman -S $arch
+EOF
+    exit 127
+  fi
+fi
+
+exec "$binary" "$@"

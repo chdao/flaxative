@@ -1,0 +1,14 @@
+{
+  "op": 14,
+  "d": {
+    "subscriptions": {
+      "1533494601170563073": {
+        "active": true,
+        "threads": true,
+        "thread_member_lists": [
+          "1569950000000000301"
+        ]
+      }
+    }
+  }
+}

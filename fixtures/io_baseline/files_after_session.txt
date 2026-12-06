@@ -1,0 +1,4 @@
+cache/accounts/1/cache.sqlite3
+config/accounts/1/account.toml
+config/settings.toml
+config/settings.toml.pre-accounts

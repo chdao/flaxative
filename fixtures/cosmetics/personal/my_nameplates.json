@@ -1,0 +1,7 @@
+{
+	"nameplates": [
+		{"id": "1445000000000000001", "asset": "a_5d41402a", "animated": true, "slot": 0, "worn_in_count": 3},
+		{"id": "1445000000000000002", "asset": "7c4a8d09", "animated": false, "slot": 1, "worn_in_count": 0}
+	],
+	"limits": {"max_personal_nameplates": 2, "upload_max_bytes": 8388608}
+}

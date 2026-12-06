@@ -1,0 +1,16 @@
+{
+  "op": 4,
+  "d": {
+    "guild_id": "1554245914976059392",
+    "channel_id": "1554245927860961280",
+    "self_mute": true,
+    "self_deaf": false,
+    "self_video": false,
+    "self_stream": false,
+    "viewer_stream_keys": [
+      "1554245914976059392:1554245927860961280:quiet-otter",
+      "1554245914976059392:1554245927860961280:amber-kestrel"
+    ],
+    "connection_id": "silver-heron"
+  }
+}

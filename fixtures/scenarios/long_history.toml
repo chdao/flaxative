@@ -1,0 +1,11 @@
+# `basic` with 6,000 messages of history in `#general` (#97, Foundation spec §9 criterion 4:
+# "scroll back through 5,000+ messages without jank; jump to present works"). The messages are
+# a minute apart, so they span a little over four days of day separators.
+# `fluxer --devserver long_history`.
+extends = "basic"
+
+[[messages]]
+channel_id = "1554245923565993984" # #general of "Forked"
+count = 6000
+last_id = "1554250000000000001"
+interval_ms = 60000

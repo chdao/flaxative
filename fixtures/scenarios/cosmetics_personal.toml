@@ -1,0 +1,58 @@
+# Personal name banners (`fluxer --devserver cosmetics_personal`; personal name banners client
+# plan, Task 5; spec §9 "Devserver fakes"): the `cosmetics` scenario on a server that also has
+# members' own banners and says so (`features.personal_nameplates` in the discovery document,
+# `personal_nameplates` in READY's `gateway_features`), with the slot routes
+# (`GET|POST /users/@me/nameplates`, `PUT|DELETE /users/@me/nameplates/{slot}`,
+# `GET /guilds/{g}/members/@me/cosmetics`) and `nameplate_flags` on every guild object.
+#
+# - "Forked" shows members' own banners; its flags are 0b100 (bit 2 unknown to the client, kept
+#   through every write). "Quiet Room" (ada's, the user is a member) hides them (bit 0).
+# - ada wears her animated banner (slot 0) in both: "Forked" shows it, "Quiet Room" shows her
+#   fallback, the instance banner "Dunes". Three seconds in, she replaces its picture
+#   (`ada_replaces`, also played by name): a `GUILD_MEMBER_UPDATE` with the new hash in
+#   "Forked" only.
+# - grace's limit is 0; she still has her (still) banner from before and wears it in "Forked",
+#   which shows her fallback, "Tide".
+# - The signed-in user has one empty slot (the default limit, 1).
+# - A deleted slot is "being removed" for `removing_ms`: an upload into it answers 503
+#   `SERVICE_UNAVAILABLE` with `Retry-After: 5`.
+extends = "cosmetics"
+
+[dailyuse]
+guilds = ["cosmetics/scenario/personal/quiet_room.json"]
+
+[cosmetics]
+wearing = "cosmetics/scenario/personal/wearing.json"
+
+[cosmetics.personal]
+advertised = true
+removing_ms = 2000
+
+# `nameplate_flags` of the guilds that have some; every other guild sends 0.
+[cosmetics.personal.nameplate_flags]
+"1554245914976059392" = 4 # Forked: an unknown bit only
+"1554245914976059410" = 1 # Quiet Room: HIDE_PERSONAL_NAMEPLATES
+
+[[cosmetics.personal.limit]]
+user_id = "1554240000000000004" # grace
+max = 0
+
+[[cosmetics.personal.banner]]
+user_id = "1554240000000000002" # ada
+slot = 0
+id = "1446000000000000011"
+asset = "a_ada0c0de"
+
+[[cosmetics.personal.banner]]
+user_id = "1554240000000000004" # grace
+slot = 0
+id = "1446000000000000021"
+asset = "6ace0001"
+
+[[cosmetics.step]]
+name = "ada_replaces"
+after_ms = 3000
+kind = "personal_replace"
+user_id = "1554240000000000002"
+slot = 0
+asset = "a_ada1c0de"

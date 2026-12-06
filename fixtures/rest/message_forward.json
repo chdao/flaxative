@@ -1,0 +1,87 @@
+{
+  "id": "1569900000000000005",
+  "channel_id": "1533494601355112451",
+  "author": {
+    "id": "1533771692336222210",
+    "username": "maya",
+    "discriminator": "4821",
+    "global_name": null,
+    "avatar": null,
+    "avatar_color": null,
+    "flags": 0
+  },
+  "type": 0,
+  "flags": 0,
+  "content": "",
+  "timestamp": "2026-11-12T09:34:15.900Z",
+  "edited_timestamp": null,
+  "pinned": false,
+  "mention_everyone": false,
+  "tts": false,
+  "mentions": [],
+  "mention_roles": [],
+  "embeds": [],
+  "attachments": [],
+  "stickers": [],
+  "message_reference": {
+    "channel_id": "1533494601355112452",
+    "message_id": "1569800000000000077",
+    "guild_id": "1533494601170563073",
+    "type": 1
+  },
+  "message_snapshots": [
+    {
+      "content": "Release notes are up, see <#1533494601355112451>",
+      "timestamp": "2026-11-11T18:02:44.310Z",
+      "edited_timestamp": "2026-11-11T18:05:01.000Z",
+      "mention_channels": [
+        {
+          "id": "1533494601355112451",
+          "name": "general",
+          "type": 0
+        }
+      ],
+      "embeds": [
+        {
+          "type": "link",
+          "url": "https://fluxer.forked.io/notes",
+          "title": "Fluxer release notes",
+          "provider": {
+            "name": "Fluxer"
+          }
+        }
+      ],
+      "attachments": [
+        {
+          "id": "1569800000000000078",
+          "filename": "changelog.txt",
+          "title": null,
+          "description": null,
+          "content_type": "text/plain",
+          "content_hash": null,
+          "size": 1204,
+          "url": "https://fluxer.forked.io/media/attachments/1533494601355112451/1569800000000000078/changelog.txt",
+          "proxy_url": "https://fluxer.forked.io/media/attachments/1533494601355112451/1569800000000000078/changelog.txt",
+          "flags": 0,
+          "expires_at": null
+        }
+      ],
+      "stickers": [
+        {
+          "id": "1555000000000000101",
+          "name": "wave",
+          "animated": false
+        }
+      ],
+      "type": 0,
+      "flags": 0
+    }
+  ],
+  "mention_channels": [
+    {
+      "id": "1533494601355112451",
+      "name": "general",
+      "type": 0
+    }
+  ]
+}

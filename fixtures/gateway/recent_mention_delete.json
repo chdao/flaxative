@@ -1,0 +1,8 @@
+{
+  "op": 0,
+  "d": {
+    "message_id": "1554250000000000003"
+  },
+  "s": 24,
+  "t": "RECENT_MENTION_DELETE"
+}

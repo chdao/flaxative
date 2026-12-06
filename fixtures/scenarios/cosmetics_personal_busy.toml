@@ -1,0 +1,13 @@
+# Personal name banners with a full encode queue (`fluxer --devserver cosmetics_personal_busy`;
+# #1522 item 3): the `cosmetics_personal` scenario where every upload and replace that passes
+# its checks answers 503 `SERVICE_UNAVAILABLE` with `Retry-After: 5`, as the fork's
+# `NameplateImageService` does when its encode queue is full. The "Your banner" card then says
+# "Your old banner is still being removed. Try again in a moment." (`CosmeticsError::Busy`).
+#
+# The upload limit (`cosmetics_personal` and here: the fork's 5 uploads and replaces per user in
+# 10 minutes, a 429 `RATE_LIMITED` past it) is tried by sending a sixth; `upload_limit` and
+# `upload_window_ms` under `[cosmetics.personal]` change it.
+extends = "cosmetics_personal"
+
+[cosmetics.personal]
+encode_busy = true

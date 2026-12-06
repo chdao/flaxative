@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "id": "1554240000000000002",
+      "username": "ada",
+      "discriminator": "0000",
+      "global_name": "Ada L.",
+      "avatar": "2b7c9e1f0a3d4c56",
+      "avatar_color": 15548997,
+      "flags": 0
+    },
+    {
+      "id": "1554240000000000003",
+      "username": "bob",
+      "discriminator": "0042",
+      "global_name": null,
+      "avatar": null,
+      "avatar_color": null,
+      "flags": 0
+    }
+  ],
+  "has_more": true,
+  "next_after": "1554240000000000003"
+}

@@ -1,0 +1,12 @@
+{
+  "id": "1533504967690694662",
+  "name": "Moderators",
+  "color": 3447003,
+  "position": 1,
+  "hoist_position": 1,
+  "permissions": "2257297614433863",
+  "hoist": true,
+  "mentionable": true,
+  "icon": null,
+  "unicode_emoji": "🛡️"
+}

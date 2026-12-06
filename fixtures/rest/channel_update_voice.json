@@ -1,0 +1,7 @@
+{
+  "name": "Lounge",
+  "bitrate": 96000,
+  "user_limit": 10,
+  "voice_connection_limit": 3,
+  "rtc_region": null
+}

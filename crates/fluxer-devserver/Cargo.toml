@@ -1,0 +1,40 @@
+[package]
+name = "fluxer-devserver"
+description = "Fluxer dev/test fixture server: REST + gateway from recorded fixtures"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+axum.workspace = true
+clap.workspace = true
+fluxer-gateway = { path = "../fluxer-gateway" }
+fluxer-proto = { path = "../fluxer-proto" }
+futures-util.workspace = true
+hyper.workspace = true
+hyper-util.workspace = true
+image.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+# HMAC-SHA-1 of the TOTP check (`account.rs`): the `ring` the workspace already links for TLS
+# and the API client; nothing new is compiled.
+ring.workspace = true
+# The fake update feed's manifests carry the fake asset's real SHA-256, and the synced
+# preferences' base hash (`settings.rs`).
+sha2.workspace = true
+thiserror.workspace = true
+tokio = { workspace = true, features = ["net"] }
+tokio-tungstenite = { workspace = true, features = ["handshake"] }
+toml.workspace = true
+tracing.workspace = true
+url.workspace = true
+
+[dev-dependencies]
+bytes.workspace = true
+fluxer-api = { path = "../fluxer-api" }
+reqwest.workspace = true
+secrecy.workspace = true
+uuid.workspace = true

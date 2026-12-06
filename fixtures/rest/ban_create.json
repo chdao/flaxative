@@ -1,0 +1,5 @@
+{
+  "delete_message_seconds": 86400,
+  "reason": null,
+  "ban_duration_seconds": 0
+}

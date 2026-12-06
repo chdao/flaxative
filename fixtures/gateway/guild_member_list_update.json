@@ -1,0 +1,168 @@
+{
+  "op": 0,
+  "d": {
+    "guild_id": "1554245914976059392",
+    "id": "1554245923565993984",
+    "channel_id": "1554245923565993984",
+    "member_count": 3,
+    "online_count": 2,
+    "groups": [
+      {
+        "id": "1554245932155928576",
+        "count": 1
+      },
+      {
+        "id": "online",
+        "count": 1
+      },
+      {
+        "id": "offline",
+        "count": 1
+      }
+    ],
+    "ops": [
+      {
+        "op": "SYNC",
+        "range": [
+          0,
+          99
+        ],
+        "items": [
+          {
+            "group": {
+              "id": "1554245932155928576",
+              "count": 1
+            }
+          },
+          {
+            "member": {
+              "user": {
+                "id": "1554240000000000001",
+                "username": "charlie",
+                "discriminator": "0000",
+                "global_name": "Charlie",
+                "avatar": "a_6d0f3b1e2c4a5978",
+                "avatar_color": 5793266,
+                "bot": false,
+                "system": false,
+                "flags": 0
+              },
+              "nick": null,
+              "avatar": null,
+              "banner": null,
+              "accent_color": null,
+              "roles": [
+                "1554245932155928576"
+              ],
+              "joined_at": "2026-10-02T18:04:11.000Z",
+              "mute": false,
+              "deaf": false,
+              "communication_disabled_until": null,
+              "presence": {
+                "user": {
+                  "id": "1554240000000000001",
+                  "username": "charlie",
+                  "discriminator": "0000",
+                  "global_name": "Charlie",
+                  "avatar": "a_6d0f3b1e2c4a5978",
+                  "avatar_color": 5793266,
+                  "bot": false,
+                  "system": false,
+                  "flags": 0
+                },
+                "status": "online",
+                "mobile": false,
+                "afk": false,
+                "custom_status": null
+              }
+            }
+          },
+          {
+            "group": {
+              "id": "online",
+              "count": 1
+            }
+          },
+          {
+            "member": {
+              "user": {
+                "id": "1554240000000000002",
+                "username": "ada",
+                "discriminator": "0000",
+                "global_name": "Ada L.",
+                "avatar": "2b7c9e1f0a3d4c56",
+                "avatar_color": 15548997,
+                "bot": false,
+                "system": false,
+                "flags": 0
+              },
+              "nick": "ada",
+              "avatar": null,
+              "banner": null,
+              "accent_color": null,
+              "roles": [],
+              "joined_at": "2026-10-02T18:04:11.000Z",
+              "mute": false,
+              "deaf": false,
+              "communication_disabled_until": null,
+              "presence": {
+                "user": {
+                  "id": "1554240000000000002",
+                  "username": "ada",
+                  "discriminator": "0000",
+                  "global_name": "Ada L.",
+                  "avatar": "2b7c9e1f0a3d4c56",
+                  "avatar_color": 15548997,
+                  "bot": false,
+                  "system": false,
+                  "flags": 0
+                },
+                "status": "idle",
+                "mobile": false,
+                "afk": false,
+                "custom_status": null
+              }
+            }
+          },
+          {
+            "group": {
+              "id": "offline",
+              "count": 1
+            }
+          },
+          {
+            "member": {
+              "user": {
+                "id": "1554240000000000003",
+                "username": "relay",
+                "discriminator": "0000",
+                "global_name": null,
+                "avatar": null,
+                "avatar_color": 3447003,
+                "bot": true,
+                "system": false,
+                "flags": 0
+              },
+              "nick": null,
+              "avatar": null,
+              "banner": null,
+              "accent_color": null,
+              "roles": [],
+              "joined_at": "2026-10-05T09:30:00.000Z",
+              "mute": false,
+              "deaf": false,
+              "communication_disabled_until": null,
+              "presence": {
+                "status": "offline",
+                "mobile": false,
+                "afk": false
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "s": 7,
+  "t": "GUILD_MEMBER_LIST_UPDATE"
+}

@@ -1,0 +1,31 @@
+# Game icons, hostile `icon` values (game icons client plan Task 9, Review Focus 2): the
+# `game_icons` scenario, where half a second after READY three members' presences carry an
+# `icon` a client must read as no icon, or fetch only from its media host:
+#   ada    "Example Bad Hash"     `{"source": "steam", "hash": "../../x"}`: not a hash
+#   grace  "Example Other Store"  `{"source": "epic", …}`: a source this client does not know
+#   hedy   "Example Extras"       extra members (an off-host `url`, a `size`) in the icon and
+#                                 the entry around a well-formed hash the server has no file
+#                                 for (404)
+# The members' READY presences are `game_icons`'s (Q, R, the glyph), so the client has
+# shown real icons before these arrive.
+extends = "game_icons"
+
+[[event]]
+after_ms = 300
+t = "GUILD_CREATE"
+fixture = "guild_create.json"
+
+[[event]]
+after_ms = 500
+t = "PRESENCE_UPDATE"
+fixture = "presence_update_icon_bad_hash.json"
+
+[[event]]
+after_ms = 500
+t = "PRESENCE_UPDATE"
+fixture = "presence_update_icon_unknown_source.json"
+
+[[event]]
+after_ms = 500
+t = "PRESENCE_UPDATE"
+fixture = "presence_update_icon_extra_members.json"

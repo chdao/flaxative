@@ -1,0 +1,4 @@
+# Upstream rust-sdks formatting (its rustfmt.toml), so `cargo fmt --all` leaves the
+# vendored sources as published. See PATCHES.md.
+edition = "2021"
+use_small_heuristics = "Max"

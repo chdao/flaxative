@@ -1,0 +1,11 @@
+{
+  "code": "INVALID_FORM_BODY",
+  "message": "Invalid form body.",
+  "errors": [
+    {
+      "path": "password",
+      "code": "INVALID_PASSWORD",
+      "message": "Check your email and password. If you usually sign in with an email code, use Forgot password to set a password, or update the app."
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+# `multi` with presigned uploads on the first world (multi-instance plan, Task 31; spec §11):
+# its discovery document says `presigned_attachment_uploads: true` and
+# `POST /channels/{id}/attachments` hands out upload URLs (on this world, or on the origin a
+# test names with `DevServer::upload_urls_on`). The second world is `multi_second`, unchanged.
+extends = "multi"
+
+[textchat]
+presigned = true

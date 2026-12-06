@@ -1,0 +1,8 @@
+# The `textchat` scenario with presigned uploads: the discovery document says
+# `presigned_attachment_uploads: true`, `POST /channels/{id}/attachments` hands out upload URLs
+# on this server (`PUT` without a token), and multipart uploads are completed with
+# `POST /channels/{id}/attachments/complete`.
+extends = "textchat"
+
+[textchat]
+presigned = true

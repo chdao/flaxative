@@ -1,0 +1,11 @@
+{
+  "code": "INVALID_FORM_BODY",
+  "message": "Input Validation Error",
+  "errors": [
+    {
+      "path": "name",
+      "message": "Name can't be empty after normalization.",
+      "code": "NAME_EMPTY_AFTER_NORMALIZATION"
+    }
+  ]
+}

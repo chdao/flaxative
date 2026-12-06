@@ -1,0 +1,86 @@
+{
+  "id": "1569822628632350722",
+  "channel_id": "1533494601355112451",
+  "author": {
+    "id": "1533771692336222210",
+    "username": "maya",
+    "discriminator": "4821",
+    "global_name": null,
+    "avatar": null,
+    "avatar_color": null,
+    "flags": 0
+  },
+  "type": 19,
+  "flags": 0,
+  "content": "On it <@1533492756723935786>, screenshot attached.",
+  "timestamp": "2026-11-10T21:14:40.560Z",
+  "pinned": false,
+  "mention_everyone": false,
+  "tts": false,
+  "mentions": [
+    {
+      "id": "1533492756723935786",
+      "username": "charles",
+      "discriminator": "0001",
+      "global_name": "Charles",
+      "avatar": "a5a5a5a5f00df00df00df00da5a5a5a5",
+      "avatar_color": 4886754,
+      "flags": 0
+    }
+  ],
+  "mention_roles": [],
+  "attachments": [
+    {
+      "id": "1569822626702971137",
+      "filename": "native-client.png",
+      "content_type": "image/png",
+      "size": 184223,
+      "url": "https://fluxer.forked.io/media/attachments/1533494601355112451/native-client.png",
+      "width": 1280,
+      "height": 720,
+      "flags": 0
+    }
+  ],
+  "message_reference": {
+    "channel_id": "1533494601355112451",
+    "message_id": "1569822467394916353",
+    "guild_id": "1533494601170563073",
+    "type": 0
+  },
+  "referenced_message": {
+    "id": "1569822467394916353",
+    "channel_id": "1533494601355112451",
+    "author": {
+      "id": "1533492756723935786",
+      "username": "charles",
+      "discriminator": "0001",
+      "global_name": "Charles",
+      "avatar": "a5a5a5a5f00df00df00df00da5a5a5a5",
+      "avatar_color": 4886754,
+      "flags": 0
+    },
+    "type": 0,
+    "flags": 0,
+    "content": "The native client now renders **bold**, *italics* and `code`. <@&1533504967690694662> please try it.",
+    "timestamp": "2026-11-10T21:14:02.118Z",
+    "pinned": false,
+    "mention_everyone": false,
+    "tts": false,
+    "mentions": [],
+    "mention_roles": [
+      "1533504967690694662"
+    ],
+    "nonce": "1569822467394916353",
+    "edited_timestamp": "2026-11-10T21:15:11.902Z",
+    "reactions": [
+      {
+        "emoji": {
+          "id": null,
+          "name": "🎉"
+        },
+        "count": 2,
+        "me": true
+      }
+    ]
+  }
+}

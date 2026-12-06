@@ -1,0 +1,44 @@
+{
+  "backup_codes": [
+    {
+      "code": "test-0001",
+      "consumed": false
+    },
+    {
+      "code": "test-0002",
+      "consumed": false
+    },
+    {
+      "code": "test-0003",
+      "consumed": true
+    },
+    {
+      "code": "test-0004",
+      "consumed": false
+    },
+    {
+      "code": "test-0005",
+      "consumed": false
+    },
+    {
+      "code": "test-0006",
+      "consumed": false
+    },
+    {
+      "code": "test-0007",
+      "consumed": false
+    },
+    {
+      "code": "test-0008",
+      "consumed": false
+    },
+    {
+      "code": "test-0009",
+      "consumed": false
+    },
+    {
+      "code": "test-0010",
+      "consumed": false
+    }
+  ]
+}

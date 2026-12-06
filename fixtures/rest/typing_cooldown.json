@@ -1,0 +1,4 @@
+{
+  "message_send_cooldown_ms": 4000,
+  "thread_create_cooldown_ms": 0
+}

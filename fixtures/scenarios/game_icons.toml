@@ -1,0 +1,44 @@
+# Game icons (`fluxer --devserver game_icons`; game icons client plan Task 4, spec §8): the
+# `activity` scenario on a server that also has game icons. READY is
+# `gateway/ready_game_icons.json`, where in "Forked":
+#   ada    plays "Example Quest" (made-up Steam app 1000001) with its icon, a blue Q
+#   grace  plays "Example Racer" (made-up Steam app 1000002) with its icon, a red R
+#   hedy   plays "Example Farm", added by hand: no icon
+#   linus  plays "Example Glider" (made-up app 1000009) with its icon, a teal G, and a cover
+#          picture whose file always answers 500 (#1523: the client falls back to the icon)
+# ada's icon also carries its cover picture (#1523), a large Q on blue at 128 px; grace's has
+# none, as an older server sends it.
+# Three seconds in, ada turns dnd with "heads down" and plays "Example Quest" without a time,
+# as in `activity`, and keeps her icon (`gateway/presence_update_activity_icon_and_custom_status.json`).
+# The icons are `fixtures/game-icons/*.webp`, made-up art; the app ids are made up too
+# (`crates/fluxer-devserver/src/game_icons.rs` has the table). The own lookup
+# (`POST /game-icons/steam/lookup`) answers for the table: 1000003 is the race (null, and its
+# file 404, until 2 s after its first request: what the user's own first play of a new
+# game meets, so play 1000003 to see the own icon arrive with the 10 s retry), 1000007 has
+# no icon.
+extends = "activity"
+ready = "ready_game_icons.json"
+
+# The timeline replaces `activity`'s (a list is not merged): the same events, with ada's
+# icon on the scripted update, which would otherwise take it away after three seconds.
+[[event]]
+after_ms = 300
+t = "GUILD_CREATE"
+fixture = "guild_create.json"
+
+[[event]]
+after_ms = 3000
+t = "PRESENCE_UPDATE"
+fixture = "presence_update_activity_icon_and_custom_status.json"
+
+[activity]
+# `features.game_icons` in discovery, `game_icons` in READY's `gateway_features`, op 3's
+# `steam_app_id` taken, the lookup and the media path served.
+game_icons = true
+
+# The signed-in user's phone plays "Example Racer": a watcher sees its icon.
+[[activity.step]]
+name = "phone-plays-racer"
+kind = "other_session_presence"
+session = "phone"
+presence = { status = "online", afk = false, mobile = true, activities = [{ type = 0, name = "Example Racer", steam_app_id = 1000002 }] }

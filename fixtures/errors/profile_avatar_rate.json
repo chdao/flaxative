@@ -1,0 +1,11 @@
+{
+  "code": "INVALID_FORM_BODY",
+  "message": "Input Validation Error",
+  "errors": [
+    {
+      "path": "avatar",
+      "message": "You've changed your avatar too often recently. Please try again in 27 minutes.",
+      "code": "AVATAR_CHANGED_TOO_MANY_TIMES"
+    }
+  ]
+}

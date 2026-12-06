@@ -1,0 +1,13 @@
+{
+  "token": "flx_FIXTUREfixtureFIXTUREfixtureDEMO2",
+  "user_id": "1554240000000000004",
+  "user": {
+    "id": "1554240000000000004",
+    "username": "dora",
+    "discriminator": "0000",
+    "global_name": "Dora (demo2)",
+    "avatar": null,
+    "avatar_color": 10181046,
+    "flags": 0
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "op": 0,
+  "d": {
+    "guild_id": "1554245914976059392",
+    "emojis": [
+      {
+        "id": "1554250000000000777",
+        "name": "trumpet",
+        "animated": false,
+        "nsfw": false
+      },
+      {
+        "id": "1554250000000000778",
+        "name": "partyhorn",
+        "animated": true,
+        "nsfw": false
+      }
+    ]
+  },
+  "s": 0,
+  "t": "GUILD_EMOJIS_UPDATE"
+}

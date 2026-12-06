@@ -1,0 +1,1771 @@
+# Settings parity list: every setting of the original (Electron) client and where the native
+# client stands on it. `cargo xtask extract-parity --fork <fork checkout>` generated it from the
+# fork's settings search index and merges new entries in when run again; `cargo xtask
+# parity-check` (part of `cargo xtask ci`) fails when an entry lacks a status or an owner.
+#
+# Maintained by hand: `status` ("planned", "done" or "dropped"), `owner` (the number of
+# the sub-project that builds the setting, 1 to 20, see the program overview) and `note`.
+# Everything else comes from the fork and is overwritten by the next extract. Entries whose id
+# the fork's index does not have (fork additions, sections without a search entry) are kept.
+# Comments other than this header are not kept.
+
+[[setting]]
+id = "accessibility-confirm-calls"
+tab = "accessibility"
+section = "keyboard"
+label = "Confirm before starting calls"
+tags = []
+status = "done"
+owner = "7"
+note = "Accessibility → Keyboard (Settings 19, `screens/settings/accessibility.rs`): the synced member; a call the main screen starts asks \"Start a voice call?\" first (Shift skips it). Screenshots `settings_accessibility`, `call_confirm_modal`."
+
+[[setting]]
+id = "accessibility-underline-links"
+tab = "accessibility"
+section = "visual"
+label = "Always underline links"
+tags = []
+status = "done"
+owner = "7"
+note = "Accessibility → Visual (Settings 19): links in messages, bios and guidelines are underlined (`rich_text::TextDisplay`). Screenshot `chat_links_underlined`."
+
+[[setting]]
+id = "accessibility-dim-strikethrough-text"
+tab = "accessibility"
+section = "visual"
+label = "Dim strikethrough text"
+tags = []
+status = "done"
+owner = "7"
+note = "Accessibility → Visual (Settings 19): struck text at 55 % of its colour (on by default, as the original). Screenshot `chat_strikethrough_not_dimmed`."
+
+[[setting]]
+id = "accessibility-show-member-name-styles"
+tab = "accessibility"
+section = "visual"
+label = "Show member name styles"
+tags = []
+status = "done"
+owner = "21"
+note = "Flaxative-only (member cosmetics spec §5.9, Q12; plan Task 33): Accessibility → Visual, this machine's `[accessibility] show_member_name_styles`, on by default. Off, member-list rows draw no banner and names keep the bundled font. Always shown, also on a server without member cosmetics (plan Decision 9; `docs/parity/member-cosmetics.md`). Screenshot `settings_accessibility`."
+
+[[setting]]
+id = "accessibility-show-community-tags"
+tab = "accessibility"
+section = "visual"
+label = "Show community tags"
+tags = []
+status = "done"
+owner = "21"
+note = "Flaxative-only (community tags, #1530; spec `docs/superpowers/specs/2026-11-30-fluxer-native-guild-tags-design.md`): Accessibility → Visual, under \"Show member name styles\", this machine's `[accessibility] show_community_tags`, on by default (written only while off). Off, no tag chip is drawn after any name (member list, messages, voice rows, DM and friends rows, profiles, the user panel). Shown only where the server has community tags (its live READY listed `guild_tags`), and so is its settings search row; the `settings_accessibility` golden (no capability) does not show it. Test `crates/fluxer-ui/tests/guild_tags.rs`."
+
+[[setting]]
+id = "accessibility-text-selection"
+tab = "accessibility"
+section = "visual"
+label = "Enable text selection"
+audience = "advanced"
+tags = ["accessibility"]
+status = "dropped"
+owner = "7"
+note = "Not applicable: text is always selectable in this client (Text selection spec; Settings spec §3.2 row 68, §4.3)."
+
+[[setting]]
+id = "accessibility-video-seek-thumbnails"
+tab = "accessibility"
+section = "visual"
+label = "Enable video seek thumbnails"
+audience = "advanced"
+tags = ["accessibility", "media"]
+status = "planned"
+owner = "20"
+note = "The parity remainder (20, Settings spec §4.2), Settings spec row 69."
+
+[[setting]]
+id = "accessibility-dm-message-previews"
+tab = "accessibility"
+section = "visual"
+label = "DM message previews"
+tags = []
+status = "done"
+owner = "7"
+note = "Accessibility → Visual (Settings 19): all / unread only / none, under a 1:1 DM's name: the newest message loaded this session, its Markdown drawn inline on one line (#1229), as the original's desktop row (`DMListItem.tsx:149,255-276`). No relative time, as the desktop original (its mobile layout only). The DMs not loaded get theirs from `POST /users/@me/preload-messages` while previews are shown (the 1000 newest DMs, 100 per request, one request at a time; `DirectMessageList.tsx:174-180`) and from the 220 ms hover preload of every channel row (`useChannelHoverPreload.ts`) (#1259). Deviation to confirm: the original calls `preload-messages` only in its mobile layout and only with at most 100 DMs (`DirectMessageList.tsx`, `isMobile && dmChannels.length <= 100`); its desktop fills the previews from its boot-state snapshot (`BootStateHydration.ts`), which this client does not have, so it calls the route on the desktop too. Not hover-preloaded yet, unlike the original: guild icons, favourites and sidebar thread rows (#1323). Screenshots `dm_list_previews`, `dm_list_previews_unread_only`."
+
+[[setting]]
+id = "accessibility-announce-new-messages"
+tab = "accessibility"
+section = "screen-reader"
+label = "Announce new messages"
+tags = []
+status = "planned"
+owner = "19"
+note = "Keyboard (19, Settings spec row 56, §4.2): with screen-reader support; the section is not shown."
+
+[[setting]]
+id = "accessibility-escape-keyboard-mode"
+tab = "accessibility"
+section = "keyboard"
+label = "Escape key exits keyboard mode"
+tags = []
+status = "planned"
+owner = "19"
+note = "Keyboard (19, Settings spec row 59, §4.2): with message keyboard mode (#937)."
+
+[[setting]]
+id = "accessibility-context-menu-shortcuts"
+tab = "accessibility"
+section = "keyboard"
+label = "Show context menu shortcuts"
+tags = []
+status = "planned"
+owner = "19"
+note = "Keyboard (19, Settings spec row 59, §4.2): menus show no keybinds yet (#937)."
+
+[[setting]]
+id = "accessibility-textarea-focus-ring"
+tab = "accessibility"
+section = "keyboard"
+label = "Show focus ring on chat text area"
+tags = []
+status = "done"
+owner = "7"
+note = "Accessibility → Keyboard (Settings 19): the composer's 4 px ring while it has the focus and the keyboard is in use (`widgets::focus_ring`). Screenshot `settings_accessibility`."
+
+[[setting]]
+id = "accessibility-gif-autoplay"
+tab = "accessibility"
+section = "animation"
+label = "Automatically play GIFs when Fluxer is focused"
+tags = []
+status = "done"
+owner = "7"
+note = "Synced user setting `gif_auto_play` (default on). Accessibility → Animation (Settings 19): the switch; every GIF reads `media::gif_auto_play` (the guild banner, GIFV embeds: Text chat 66-68). Core's GIFV players follow the same rule (reduced motion, the keep switch, \"Stay fully interactive when unfocused\"; #1228). The fork's settings search index has no entry for it, so this one is kept by hand. Screenshot `settings_accessibility`."
+
+[[setting]]
+id = "accessibility-stay-interactive-unfocused"
+tab = "accessibility"
+section = "motion"
+label = "Stay fully interactive when unfocused"
+audience = "advanced"
+tags = ["accessibility"]
+status = "done"
+owner = "7"
+note = "Accessibility → Motion (Settings 19): animations, GIFs and tooltips keep running while the window is unfocused. Core's GIFV players too (#1228). Screenshot `settings_accessibility`."
+
+[[setting]]
+id = "accessibility-sync-reduced-motion"
+tab = "accessibility"
+section = "motion"
+label = "Sync reduced motion setting with system"
+tags = []
+status = "done"
+owner = "7"
+note = "Accessibility → Motion (Settings 19): follows the desktop's setting, read by `fluxer-platform::appearance` (#1234); where the desktop reports nothing, the switch is off and disabled with a sentence. Screenshot `settings_accessibility`."
+
+[[setting]]
+id = "accessibility-smooth-scrolling"
+tab = "accessibility"
+section = "motion"
+label = "Smooth scrolling"
+audience = "advanced"
+tags = ["accessibility", "desktop"]
+status = "planned"
+owner = "20"
+note = "The parity remainder (20, Settings spec §4.2), Settings spec row 69."
+
+[[setting]]
+id = "accessibility-middle-click-autoscroll"
+tab = "accessibility"
+section = "motion"
+label = "Use autoscrolling"
+audience = "advanced"
+tags = ["accessibility", "desktop"]
+status = "planned"
+owner = "20"
+note = "The parity remainder (20, Settings spec §4.2), Settings spec row 69."
+
+[[setting]]
+id = "account-email"
+tab = "account_security"
+section = "account"
+label = "Email"
+tags = []
+status = "done"
+owner = "7"
+note = "Account → Sign-in details (Settings 15, `screens/settings/account.rs`): the masked address with \"Reveal\" where the account has one. Simplified: no change flow, the instance sends no email (Settings spec row 25, §4.3). Screenshot `settings_account_email_identity`."
+
+[[setting]]
+id = "account-password"
+tab = "account_security"
+section = "account"
+label = "Password"
+tags = []
+status = "done"
+owner = "7"
+note = "Account → Sign-in details (Settings 13–15): \"Change password\" through `POST /users/@me/password` on a username instance, the new token into the old one's keyring entry; on an email instance the row says \"Change your password in the web app.\" (Settings spec §8.2). Screenshots `settings_account`, `settings_account_email_identity`."
+
+[[setting]]
+id = "account-recovery-kit"
+tab = "account_security"
+section = "account"
+label = "Recovery kit"
+tags = []
+status = "done"
+owner = "7"
+note = "Account → Sign-in details (Settings 15): create, create a new one (confirm), the key shown once; the modal says the old kit no longer works when the new one replaced it (#1232). Download and print are deliberately not offered: the kit never becomes a file (Settings spec §13.1). Screenshots `settings_account`, `settings_account_no_kit`."
+
+[[setting]]
+id = "account-2fa"
+tab = "account_security"
+section = "security"
+label = "Two-factor authentication"
+tags = []
+status = "done"
+owner = "7"
+note = "Account → Security (Settings 16, `screens/settings/security.rs`): \"Set up\" with the QR code and the setup key, \"Turn off\" with a code or a backup code. Screenshots `settings_security_off`, `settings_security_on`."
+
+[[setting]]
+id = "account-backup-codes"
+tab = "account_security"
+section = "security"
+label = "Backup codes"
+tags = []
+status = "done"
+owner = "7"
+note = "Account → Security (Settings 16): view, copy, regenerate; shown with any second factor, the authenticator app or passkeys (#1231). Screenshot `settings_security_on`."
+
+[[setting]]
+id = "account-passkeys"
+tab = "account_security"
+section = "security"
+label = "Passkeys"
+tags = []
+status = "done"
+owner = "7"
+note = "Account → Security (Settings 16): the list, \"Rename\", \"Delete\". Partial: adding a passkey is the parity remainder's (20; a platform authenticator and an origin the server allows, Settings spec row 33, §4.2), the row says \"Add passkeys in the web app.\"; deleting the last passkey warns when passkeys are a second factor (#1231). Screenshots `settings_security_on`, `passkey_delete_last`."
+
+[[setting]]
+id = "account-passkey-two-factor"
+tab = "account_security"
+section = "security"
+label = "Require a passkey as your second factor"
+tags = []
+status = "dropped"
+owner = "7"
+note = "Not offered (Settings spec §15 D2, row 34): this client cannot sign in with a passkey, so turning it on here could lock the user out of it."
+
+[[setting]]
+id = "account-disable"
+tab = "account_security"
+section = "danger_zone"
+label = "Disable account"
+tags = []
+status = "done"
+owner = "7"
+note = "Account → Danger zone (Settings 15): the confirmation first, then the identity check. Screenshot `settings_account`."
+
+[[setting]]
+id = "account-delete"
+tab = "account_security"
+section = "danger_zone"
+label = "Delete account"
+tags = []
+status = "done"
+owner = "7"
+note = "Account → Danger zone (Settings 15): the owned-communities warning, \"within 14 days\", then the identity check. Screenshot `settings_account`."
+
+[[setting]]
+id = "accounts-tab"
+tab = "accounts"
+label = "Accounts"
+tags = []
+status = "done"
+owner = "14"
+note = "Fork addition (multi-instance spec §6.5; the original has one account): Settings → Accounts, after Account, a row per account (avatar, username, instance host, state) with Switch to, Move up, Move down, Sign out, and \"Add an account\"; the status popout's \"Switch accounts\" opens it (multi-instance plan Task 22, `screens/settings/accounts.rs`). Not in the original's search index. Screenshots `settings_accounts_one`, `settings_accounts_three`, `settings_accounts_rejected`, `status_popout_switch_accounts`."
+
+[[setting]]
+id = "native-update-channel"
+tab = "advanced_settings"
+label = "Update channel"
+audience = "advanced"
+tags = ["desktop"]
+status = "done"
+owner = "7"
+note = "Native only (auto-update spec §4.1): Nightly or Stable, stored as `[update] channel` in the local settings; the original has no channels. Built with the updater (Text chat 71–74, owner 6 in the plan); kept under owner 7 because a setting outside a section takes its tab's owner in the skeleton. Kept by hand: the fork's settings index has no entry for it."
+
+[[setting]]
+id = "advanced-windows-fluxer-sans"
+tab = "advanced_settings"
+label = "Use Fluxer Sans on Windows"
+audience = "advanced"
+tags = ["appearance"]
+status = "dropped"
+owner = "7"
+note = "Not applicable: the client always draws its bundled Fluxer Sans (Settings spec §15 D4, row 78)."
+
+[[setting]]
+id = "advanced-unread-badge-customization"
+tab = "advanced_settings"
+label = "Unread badge customization"
+audience = "advanced"
+tags = ["notifications"]
+status = "planned"
+owner = "20"
+note = "The parity remainder (20, Settings spec §4.2), Settings spec row 79."
+
+[[setting]]
+id = "advanced-expression-clone-shortcuts"
+tab = "advanced_settings"
+label = "Emoji and sticker cloning shortcuts"
+audience = "advanced"
+tags = ["chat"]
+status = "planned"
+owner = "20"
+note = "The parity remainder (20, Settings spec §4.2), Settings spec row 80."
+
+[[setting]]
+id = "advanced-hide-blocked-messages"
+tab = "advanced_settings"
+label = "Hide messages from blocked users"
+audience = "advanced"
+tags = ["chat"]
+status = "done"
+owner = "7"
+note = "Advanced → Chat (Settings 20, `screens/settings/advanced_chat.rs`): `[chat] hide_blocked_messages`; `selectors::message_list` drops those messages, keeping the message jumped to (`MessageGroupingUtils.ts:171`)."
+
+[[setting]]
+id = "appearance-show-neko"
+tab = "appearance"
+section = "interface"
+label = "Show Neko"
+audience = "advanced"
+tags = ["appearance", "chat"]
+status = "planned"
+owner = "20"
+note = "The parity remainder (20, Settings spec §4.2), Settings spec row 76."
+
+[[setting]]
+id = "appearance-keep-neko-still"
+tab = "appearance"
+section = "interface"
+label = "Keep Neko still"
+audience = "advanced"
+tags = ["appearance", "chat"]
+status = "planned"
+owner = "20"
+note = "The parity remainder (20, Settings spec §4.2), Settings spec row 76."
+
+[[setting]]
+id = "appearance-hide-keyboard-hints"
+tab = "appearance"
+section = "interface"
+label = "Keyboard hints"
+audience = "advanced"
+tags = ["appearance"]
+status = "done"
+owner = "7"
+note = "Advanced → Appearance (Settings 20, `screens/settings/advanced.rs`): the synced `hide_keyboard_hints`; the settings button, pins and inbox tooltips show their shortcut (`widgets::tooltip::tooltip_with_keybind`)."
+
+[[setting]]
+id = "appearance-enable-favorites"
+tab = "appearance"
+section = "channel-list"
+label = "Enable favorites"
+audience = "advanced"
+tags = ["appearance"]
+status = "planned"
+owner = "20"
+note = "The parity remainder (20, Settings spec §4.2), with the Favorites space (Settings spec row 75)."
+
+[[setting]]
+id = "appearance-show-help-center-button"
+tab = "appearance"
+section = "interface"
+label = "Show help center button"
+audience = "advanced"
+tags = ["appearance"]
+status = "dropped"
+owner = "7"
+note = "Not applicable: the client has no help center button (Settings spec row 77)."
+
+[[setting]]
+id = "appearance-show-download-button"
+tab = "appearance"
+section = "interface"
+label = "Show download button"
+audience = "advanced"
+tags = ["appearance"]
+status = "dropped"
+owner = "7"
+note = "Not applicable: the client has no download button (Settings spec row 77)."
+
+[[setting]]
+id = "appearance-voice-channel-join-behavior"
+tab = "appearance"
+section = "interface"
+label = "Voice channel join behavior"
+audience = "advanced"
+tags = ["appearance", "voice"]
+status = "done"
+owner = "7"
+note = "Advanced → Appearance (Settings 20): \"Require double-click to join voice channels\" and \"Confirm before joining voice channels\" (disabled under double-click) act on the sidebar's voice rows; the confirm is \"Join voice channel\"."
+
+[[setting]]
+id = "applications-dev"
+tab = "applications"
+label = "Applications & bots"
+tags = []
+status = "planned"
+owner = "20"
+note = "The parity remainder (20, Settings spec §4.2), Settings spec row 89."
+
+[[setting]]
+id = "applications-info"
+tab = "applications"
+label = "Application information"
+tags = []
+status = "planned"
+owner = "20"
+note = "The parity remainder (20, Settings spec §4.2), Settings spec row 89."
+
+[[setting]]
+id = "applications-bot-profile"
+tab = "applications"
+label = "Bot profile"
+tags = []
+status = "planned"
+owner = "20"
+note = "The parity remainder (20, Settings spec §4.2), Settings spec row 89."
+
+[[setting]]
+id = "applications-oauth-builder"
+tab = "applications"
+label = "OAuth2 URL builder"
+tags = []
+status = "planned"
+owner = "20"
+note = "The parity remainder (20, Settings spec §4.2), Settings spec row 89."
+
+[[setting]]
+id = "applications-secrets"
+tab = "applications"
+label = "Secrets & tokens"
+tags = []
+status = "planned"
+owner = "20"
+note = "The parity remainder (20, Settings spec §4.2), Settings spec row 89."
+
+[[setting]]
+id = "authorized-apps"
+tab = "account_security"
+section = "security"
+label = "Authorized apps"
+tags = []
+status = "done"
+owner = "7"
+note = "Settings → Authorized apps, and Account → Security's \"Manage\" (Settings 16, `screens/settings/authorized_apps.rs`): the list, \"View permissions\", revoke one, several (check boxes, Settings spec §15 D9) or all. Screenshot `settings_authorized_apps`."
+
+[[setting]]
+id = "blocked-users"
+tab = "account_security"
+section = "blocked_users"
+label = "Blocked users"
+tags = []
+status = "done"
+owner = "8"
+note = "Settings → Blocked users (Daily use 33, `screens/settings/blocked_users.rs`, screenshot `blocked_users`): \"No blocked users\" / \"You haven't blocked anyone yet.\", rows with Unblock (confirm, Shift skips) and the more menu (View profile, Copy username, Copy user ID). Copy user ID does nothing yet (#597)."
+
+[[setting]]
+id = "chat-settings-auto-send-gifs"
+tab = "chat_settings"
+label = "Automatically send GIFs when selected"
+audience = "advanced"
+tags = ["chat", "media"]
+status = "done"
+owner = "4"
+
+[[setting]]
+id = "chat-settings-save-gif-favorites"
+tab = "chat_settings"
+label = "Save GIF favorites as saved media"
+audience = "advanced"
+tags = ["chat", "media"]
+status = "done"
+owner = "4"
+
+[[setting]]
+id = "chat-settings-media-buttons"
+tab = "chat_settings"
+label = "Media buttons"
+audience = "advanced"
+tags = ["chat", "media"]
+status = "done"
+owner = "4"
+
+[[setting]]
+id = "chat-settings-preupload-attachments"
+tab = "chat_settings"
+section = "input"
+label = "Upload attachments before sending"
+audience = "advanced"
+tags = ["privacy", "chat", "media"]
+status = "done"
+owner = "4"
+
+[[setting]]
+id = "chat-settings-strip-tracking"
+tab = "chat_settings"
+label = "Strip tracking parameters from URLs"
+audience = "advanced"
+tags = ["chat", "privacy"]
+status = "done"
+owner = "4"
+
+[[setting]]
+id = "chat-settings-trust-domains"
+tab = "chat_settings"
+label = "Trust all external links"
+audience = "advanced"
+tags = ["chat", "privacy"]
+status = "done"
+owner = "8"
+note = "Advanced → Chat (Daily use 37c, #417): the account's synced trusted domains holding `*` (Daily use 22c), with the original's confirm both ways."
+
+[[setting]]
+id = "chat-settings-search-engines"
+tab = "chat_settings"
+label = "Search engines"
+audience = "advanced"
+tags = ["chat"]
+status = "planned"
+owner = "20"
+note = "The parity remainder (20, Settings spec D10, row 81, §4.2), with its context-menu items \"Search with…\", translate and reverse image search (Text chat spec §11, §17 Q5)."
+
+[[setting]]
+id = "chat-settings-translators"
+tab = "chat_settings"
+label = "Translators"
+audience = "advanced"
+tags = ["chat"]
+status = "planned"
+owner = "20"
+note = "The parity remainder (20, Settings spec D10, row 81, §4.2), with its context-menu items \"Search with…\", translate and reverse image search (Text chat spec §11, §17 Q5)."
+
+[[setting]]
+id = "chat-settings-reverse-image-search"
+tab = "chat_settings"
+label = "Reverse image search"
+audience = "advanced"
+tags = ["chat", "media"]
+status = "planned"
+owner = "20"
+note = "The parity remainder (20, Settings spec D10, row 81, §4.2), with its context-menu items \"Search with…\", translate and reverse image search (Text chat spec §11, §17 Q5)."
+
+[[setting]]
+id = "chat-settings-message-action-bar"
+tab = "chat_settings"
+label = "Message action bar"
+audience = "advanced"
+tags = ["chat"]
+status = "done"
+owner = "4"
+note = "The hover bar follows these settings (shown or not, only More, quick reactions, Shift expand) since Text chat 29; their switches are in Advanced → Chat since Text chat 33."
+
+[[setting]]
+id = "chat-settings-expression-autocomplete"
+tab = "chat_settings"
+section = "input"
+label = "Expression autocomplete"
+audience = "advanced"
+tags = ["chat"]
+status = "done"
+owner = "4"
+
+[[setting]]
+id = "chat-settings-input-buttons"
+tab = "chat_settings"
+section = "input"
+label = "Message input buttons"
+audience = "advanced"
+tags = ["chat"]
+status = "done"
+owner = "4"
+
+[[setting]]
+id = "chat-settings-convert-emoticons"
+tab = "chat_settings"
+section = "input"
+label = "Turn text smileys into emoji"
+audience = "primary"
+tags = ["chat"]
+status = "done"
+owner = "4"
+
+[[setting]]
+id = "chat-settings-keep-attachments-on-empty-edit"
+tab = "chat_settings"
+section = "input"
+label = "Keep attachments when clearing an edit"
+audience = "advanced"
+tags = ["chat"]
+status = "done"
+owner = "4"
+
+[[setting]]
+id = "chat-settings-scroll-to-bottom-on-send"
+tab = "chat_settings"
+section = "input"
+label = "Scroll to bottom when sending a message"
+audience = "advanced"
+tags = ["chat"]
+status = "done"
+owner = "4"
+
+[[setting]]
+id = "chat-settings-skip-mark-all-as-read-confirmation"
+tab = "chat_settings"
+label = "Skip \"Mark all as read\" confirmation"
+audience = "advanced"
+tags = ["chat", "notifications"]
+status = "done"
+owner = "4"
+
+[[setting]]
+id = "chat-settings-double-click-message-actions"
+tab = "chat_settings"
+section = "input"
+label = "Double-click a message to edit or reply"
+audience = "advanced"
+tags = ["chat"]
+status = "done"
+owner = "4"
+note = "A double click edits the own message or replies when this is on (Text chat 29); its switch is in Advanced → Chat since Text chat 33."
+
+[[setting]]
+id = "chat-settings-hide-muted-channels"
+tab = "chat_settings"
+label = "Hide muted channels by default"
+audience = "advanced"
+tags = ["chat"]
+status = "done"
+owner = "8"
+note = "The synced `user_settings.default_hide_muted_channels` (Daily use 22c, spec §17 Q8), with the original's confirm (apply to every community or to new ones only) in Advanced → Chat (Daily use 37c); each guild's own `hide_muted_channels` is the guild menu's \"Hide muted channels\" checkbox and is honoured by the sidebar (Daily use 13, 29)."
+
+[[setting]]
+id = "chat-settings-sequential-file-send"
+tab = "advanced_settings"
+label = "Send file messages in order"
+audience = "advanced"
+tags = ["chat"]
+status = "done"
+owner = "7"
+note = "Advanced → Chat (Settings 20): the synced `sequential_file_send`; a channel's sends with files go one after another (`chat::uploads`, `MessageCommands.tsx:707-736`)."
+
+[[setting]]
+id = "client-developer-mode"
+tab = "advanced_settings"
+label = "Developer mode"
+audience = "advanced"
+tags = ["developer"]
+status = "done"
+owner = "7"
+note = "Advanced → Developer (Settings 20): the account's `developer_mode`; lists \"Embed debugger\" and \"Design system\", adds \"Copy build info\" and \"Copy voice diagnostics\" (the `--debug-info` text, #1226) to the user-area popout and \"Copy device ID\" to the participant menu. Partial: the \"Debug …\" dialogs are the parity remainder's (20). Screenshots `settings_advanced_developer`, `settings_nav_developer_mode`, `status_popout_developer`."
+
+[[setting]]
+id = "advanced-hardware-acceleration"
+tab = "desktop_settings"
+label = "Hardware acceleration"
+tags = ["desktop"]
+status = "planned"
+owner = "20"
+note = "The video widget needs wgpu; a software fallback is a renderer project (Desktop shell spec §3 row 94, §15). The parity remainder (20, Settings spec D27)."
+
+[[setting]]
+id = "advanced-automatic-updates"
+tab = "desktop_settings"
+label = "Disable automatic updates"
+tags = ["desktop"]
+status = "done"
+owner = "6"
+note = "native: shown inverted as 'Install updates automatically when quitting' (on by default); takes effect at once, no restart prompt. Updater runtime: Text chat 74 (Advanced → Updates, the header button: Text chat 73)."
+
+[[setting]]
+id = "advanced-autostart"
+tab = "desktop_settings"
+label = "Launch {productName} at login"
+audience = "primary"
+tags = ["desktop"]
+status = "done"
+owner = "6"
+note = "Desktop shell 16, 19, 38: Settings → Desktop; the XDG autostart entry on Linux, the `Run` value on Windows, launched with `--autostart`. Off by default (Desktop shell spec §18 Q5), where the original turns it on at first run. A Linux entry the desktop's autostart settings turned off (`Hidden=true`, `X-GNOME-Autostart-enabled=false`) is left alone and shown with a note (#926)."
+
+[[setting]]
+id = "advanced-start-minimized"
+tab = "desktop_settings"
+label = "Start minimized"
+audience = "primary"
+tags = ["desktop"]
+status = "done"
+owner = "6"
+note = "Desktop shell 9, 33, 38: only with `--autostart` and a tray; without a tray the window opens."
+
+[[setting]]
+id = "advanced-remember-window-state"
+tab = "desktop_settings"
+label = "Remember size & position"
+audience = "primary"
+tags = ["desktop"]
+status = "done"
+owner = "6"
+note = "Desktop shell 9, 32, 33, 38: size and maximised everywhere, position on Windows and X11 (not on Wayland); off deletes the state; `--reset-window-state`."
+
+[[setting]]
+id = "desktop-source-maps"
+tab = "desktop_settings"
+label = "Download source maps"
+audience = "advanced"
+tags = ["desktop", "developer"]
+status = "dropped"
+owner = "6"
+note = "A Chromium artefact: the native client has no web sources to map (Desktop shell spec §3 row 95)."
+
+[[setting]]
+id = "advanced-native-title-bar"
+tab = "desktop_settings"
+label = "Use native title bar"
+tags = ["desktop", "appearance"]
+status = "done"
+owner = "6"
+note = "#1500: Flaxative draws its own title bar (Discord's on Windows, the original's NativeTitlebar in its parts: wordmark, Minimize/Maximize/Restore/Close window, double-click maximises) on Windows and Linux, and this switch is Appearance → Window \"Use the system title bar\" (the design's name and place), this machine's `[appearance] system_title_bar`: off by default, on by default under a tiling window manager (XDG_CURRENT_DESKTOP / XDG_SESSION_DESKTOP); applied to the open window at once. Screenshots `title_bar_*`, `settings_appearance_window`."
+
+[[setting]]
+id = "advanced-tray-icon"
+tab = "desktop_settings"
+label = "Show tray icon"
+audience = "primary"
+tags = ["desktop"]
+status = "done"
+owner = "6"
+note = "Desktop shell 8, 20-22, 33, 38: \"Show system tray icon\"; on Linux toggling needs no restart. No tray host (GNOME without the AppIndicator extension): the page says why, close quits."
+
+[[setting]]
+id = "advanced-minimize-to-tray"
+tab = "desktop_settings"
+label = "Minimize to tray"
+audience = "primary"
+tags = ["desktop"]
+status = "done"
+owner = "6"
+note = "Desktop shell 9, 33, 38 (default off)."
+
+[[setting]]
+id = "advanced-close-to-tray"
+tab = "desktop_settings"
+label = "Close to tray"
+audience = "primary"
+tags = ["desktop"]
+status = "done"
+owner = "6"
+note = "Desktop shell 9, 33, 38 (default on, Desktop shell spec §18 Q10)."
+
+[[setting]]
+id = "devices-sessions"
+tab = "account_security"
+section = "security"
+label = "My devices"
+tags = []
+status = "done"
+owner = "7"
+note = "Settings → Devices, and Account → Security's \"Manage\" (Settings 16, `screens/settings/devices.rs`): the current device, other devices, \"Device details\", revoke one or several (check boxes for the original's Shift+X, Settings spec §15 D9). Screenshots `settings_devices`, `settings_devices_selected`."
+
+[[setting]]
+id = "devices-logout-all"
+tab = "account_security"
+section = "security"
+label = "Sign out all other devices"
+tags = []
+status = "done"
+owner = "7"
+note = "Settings → Devices (Settings 16): \"Sign out all other devices\". Screenshot `settings_devices`."
+
+[[setting]]
+id = "embed-debugger"
+tab = "embed_debugger"
+label = "Embed debugger"
+tags = []
+status = "planned"
+owner = "20"
+note = "The parity remainder (20, Settings spec §4.2), Settings spec row 90; listed in developer mode only, as the original."
+
+[[setting]]
+id = "gift-inventory"
+tab = "gift_inventory"
+label = "Redeem a gift"
+tags = []
+status = "planned"
+owner = "20"
+note = "Hidden unless the instance enables premium (Settings spec §4.3, `shouldShowPremiumFeatures`): the Billing group is not listed on this instance; where it is, the tab is a placeholder until the parity remainder (20) builds it."
+
+[[setting]]
+id = "gift-purchased"
+tab = "gift_inventory"
+label = "Your purchased gifts"
+tags = []
+status = "planned"
+owner = "20"
+note = "Hidden unless the instance enables premium (Settings spec §4.3, `shouldShowPremiumFeatures`): the Billing group is not listed on this instance; where it is, the tab is a placeholder until the parity remainder (20) builds it."
+
+[[setting]]
+id = "keybinds-shortcuts"
+tab = "keybinds"
+label = "Keyboard shortcuts"
+tags = []
+status = "done"
+owner = "6"
+note = "Desktop shell 35, 36: the voice actions in the window and system-wide; the fixed command table of `fluxer-ui/src/keybinds.rs` for the rest. Partial: rebinding every other command is Keyboard's (19, Settings spec §4.2; #937)."
+
+[[setting]]
+id = "keybinds-custom"
+tab = "keybinds"
+label = "Custom shortcuts"
+tags = []
+status = "done"
+owner = "6"
+note = "Desktop shell 36: recorder, \"Conflicts with …\", per-action \"Global shortcut\" switch. Partial: the voice actions only; rebinding every other command, \"Disable built-in shortcuts\" and sync are Keyboard's (19, Settings spec §4.2; #937); the reserved actions (#938); recorded combos are not kept across restarts yet (#925)."
+
+[[setting]]
+id = "keybinds-defaults"
+tab = "keybinds"
+label = "Default shortcuts"
+tags = []
+status = "done"
+owner = "6"
+note = "Desktop shell 36: the default shortcuts list; Ctrl+/ and Ctrl+Shift+H open it."
+
+[[setting]]
+id = "keybinds-ptt"
+tab = "keybinds"
+label = "Push to talk key"
+tags = []
+status = "done"
+owner = "6"
+note = "Desktop shell 11, 12, 34-37: recorded on Settings → Keybinds or Voice & video, in the window and system-wide (Windows hook, X11 XRecord, Wayland portal, direct input). The push-to-talk notices of Voice & video (Desktop shell 37)."
+
+[[setting]]
+id = "keybinds-mute"
+tab = "keybinds"
+label = "Mute shortcut"
+tags = []
+status = "done"
+owner = "6"
+note = "Desktop shell 11, 34-36: Ctrl+Shift+M by default, in the window and system-wide. Partial: a recorded combo is not kept across restarts yet (#925)."
+
+[[setting]]
+id = "keybinds-deafen"
+tab = "keybinds"
+label = "Deafen shortcut"
+tags = []
+status = "done"
+owner = "6"
+note = "Desktop shell 11, 34-36: Ctrl+Shift+D by default, in the window and system-wide. Partial: a recorded combo is not kept across restarts yet (#925)."
+
+[[setting]]
+id = "language-locale"
+tab = "language"
+section = "language-settings"
+label = "Language"
+tags = []
+status = "planned"
+owner = "17"
+note = "Interface language and spellcheck (17, Settings spec rows 19, 20, §4.2): English only, the client has no string catalogue."
+
+[[setting]]
+id = "language-time-format"
+tab = "language"
+section = "time-format"
+label = "Time format"
+tags = []
+status = "done"
+owner = "7"
+note = "Language → Time format and Date format (Settings 10–12, `screens/settings/language.rs`): Auto / 12-hour / 24-hour and Auto / ISO 8601 / Day first / Month first, every time through `fluxer_core::time::format`. Auto is the `en-US` form, 12-hour everywhere (Settings spec §15 D5). The profile's local time too (#1213). Screenshot `settings_language`."
+
+[[setting]]
+id = "language-spellcheck"
+tab = "language"
+section = "spellcheck"
+label = "Spellcheck"
+tags = []
+status = "planned"
+owner = "17"
+note = "Interface language and spellcheck (17, Settings spec row 23, §4.2)."
+
+[[setting]]
+id = "linked-accounts-connections"
+tab = "linked_accounts"
+label = "Connections"
+tags = []
+status = "planned"
+owner = "20"
+note = "The parity remainder (20, Settings spec §4.2), Settings spec row 87: on this instance only domain verification is on offer (§4.3)."
+
+[[setting]]
+id = "profile-avatar"
+tab = "my_profile"
+label = "Avatar"
+tags = []
+status = "done"
+owner = "7"
+note = "Settings → Profile (Profile plan; `crates/fluxer-ui/src/screens/settings/profile.rs`, `fluxer_core::profile_edit`, `docs/parity/profile.md`): \"Change avatar\" through the file dialog, the round crop for a still image (\"Skip cropping\"), GIF and APNG sent byte for byte where `feature_animated_avatar` is granted, \"Remove avatar\"; tests `crates/fluxer-ui/tests/settings_profile.rs`, `crates/fluxer-core/tests/profile_images.rs`, `apps/fluxer/tests/profile_edit_runtime.rs`, screenshots `settings_profile_dirty`, `profile_avatar_crop`, `settings_profile_image_refused`. Partial: no GIF picker as source (#1097), animated images are not cropped (#1096)."
+
+[[setting]]
+id = "profile-banner"
+tab = "my_profile"
+label = "Banner"
+tags = []
+status = "done"
+owner = "7"
+note = "Settings → Profile (Profile plan; `crates/fluxer-ui/src/screens/settings/profile.rs`, `fluxer_core::profile_edit`, `docs/parity/profile.md`): \"Change banner\" and \"Remove banner\" where `feature_animated_banner` is granted, else \"Profile banners are not enabled on this instance.\"; tests `settings_profile.rs` (`banner_row_without_the_grant`), screenshot `settings_profile_no_banner`. Partial: no 17:6 crop, the banner is sent as picked (#1096)."
+
+[[setting]]
+id = "profile-username"
+tab = "my_profile"
+label = "Username"
+tags = []
+status = "done"
+owner = "7"
+note = "Settings → Profile (Profile plan; `crates/fluxer-ui/src/screens/settings/profile.rs`, `fluxer_core::profile_edit`, `docs/parity/profile.md`): \"Change username\" opens \"Change your username\" (`screens/settings/username_modal.rs`) behind the identity check, on an instance with unique usernames; tests `crates/fluxer-core/tests/profile_username.rs`, `crates/fluxer-ui/tests/username_modal.rs`, screenshots `username_modal`, `username_modal_error`. Partial: the tag form of an instance with four-digit tags (#1093)."
+
+[[setting]]
+id = "profile-display-name"
+tab = "my_profile"
+label = "Display name"
+tags = []
+status = "done"
+owner = "7"
+note = "Settings → Profile (Profile plan; `crates/fluxer-ui/src/screens/settings/profile.rs`, `fluxer_core::profile_edit`, `docs/parity/profile.md`): text, at most 32, the username as placeholder; tests `crates/fluxer-core/tests/profile_form.rs`, `settings_profile.rs`."
+
+[[setting]]
+id = "profile-type"
+tab = "my_profile"
+label = "Profile type"
+tags = []
+status = "planned"
+owner = "20"
+note = "Per-community profiles are not in the Profile plan's slice (Profile spec §12, §17 Q1; #1092): the page edits the global profile only. The parity remainder (20, Settings spec D20)."
+
+[[setting]]
+id = "profile-community-nickname"
+tab = "my_profile"
+label = "Community nickname"
+tags = []
+status = "planned"
+owner = "20"
+note = "With the per-community profile (#1092), the parity remainder (20, Settings spec D20). \"Change nickname\" for oneself is in the member menu today (Server administration 13, 27; `docs/parity/serveradmin.md`)."
+
+[[setting]]
+id = "profile-bio"
+tab = "my_profile"
+label = "Bio"
+tags = []
+status = "done"
+owner = "7"
+note = "Settings → Profile (Profile plan; `crates/fluxer-ui/src/screens/settings/profile.rs`, `fluxer_core::profile_edit`, `docs/parity/profile.md`): \"About me\", counter against the account's `max_bio_length`; the preview card renders it; tests `profile_form.rs`, `settings_profile.rs` (`counter_counts_utf16`). Partial: plain text, not the rich composer (#1098)."
+
+[[setting]]
+id = "profile-accent-color"
+tab = "my_profile"
+label = "Accent color"
+tags = []
+status = "done"
+owner = "7"
+note = "Settings → Profile (Profile plan; `crates/fluxer-ui/src/screens/settings/profile.rs`, `fluxer_core::profile_edit`, `docs/parity/profile.md`): the colour field with its reset to the default (`null`); tests `profile_form.rs`, `settings_profile.rs` (`accent_reset_is_the_default`)."
+
+[[setting]]
+id = "profile-pronouns"
+tab = "my_profile"
+label = "Pronouns"
+tags = []
+status = "done"
+owner = "7"
+note = "Settings → Profile (Profile plan; `crates/fluxer-ui/src/screens/settings/profile.rs`, `fluxer_core::profile_edit`, `docs/parity/profile.md`): text, at most 40; tests `profile_form.rs`, `settings_profile.rs`."
+
+[[setting]]
+id = "notifications-unread-badge"
+tab = "notifications"
+section = "notifications"
+label = "Enable unread message badge"
+tags = []
+status = "done"
+owner = "6"
+note = "Desktop shell 13, 23, 24, 39 (default on): the task bar overlay on Windows, the Unity launcher count on Linux, the tray dot."
+
+[[setting]]
+id = "notifications-afk-timeout"
+tab = "notifications"
+section = "notifications"
+label = "Push notification inactive timeout"
+tags = []
+status = "done"
+owner = "8"
+note = "Desktop shell 14, 39: 1–10 minutes on Settings → Notifications, written as the synced `afk_timeout`; the presence reads it (Daily use 14)."
+
+[[setting]]
+id = "notifications-master-volume"
+tab = "notifications"
+section = "sounds"
+label = "Master volume"
+tags = []
+status = "done"
+owner = "6"
+note = "Desktop shell 14, 39: 0–200, with \"Disable all notification sounds\" and the per-sound switches for the sounds the client plays; custom uploads and per-sound volume are the parity remainder's (20, Settings spec D15)."
+
+[[setting]]
+id = "plutonium-subscription"
+tab = "plutonium"
+label = "Subscription"
+tags = []
+status = "planned"
+owner = "20"
+note = "Hidden unless the instance enables premium (Settings spec §4.3, `shouldShowPremiumFeatures`): the Billing group is not listed on this instance; where it is, the tab is a placeholder until the parity remainder (20) builds it."
+
+[[setting]]
+id = "plutonium-pricing"
+tab = "plutonium"
+label = "Pricing"
+tags = []
+status = "planned"
+owner = "20"
+note = "Hidden unless the instance enables premium (Settings spec §4.3, `shouldShowPremiumFeatures`): the Billing group is not listed on this instance; where it is, the tab is a placeholder until the parity remainder (20) builds it."
+
+[[setting]]
+id = "plutonium-gifts"
+tab = "plutonium"
+label = "Gifts"
+tags = []
+status = "planned"
+owner = "20"
+note = "Hidden unless the instance enables premium (Settings spec §4.3, `shouldShowPremiumFeatures`): the Billing group is not listed on this instance; where it is, the tab is a placeholder until the parity remainder (20) builds it."
+
+[[setting]]
+id = "plutonium-purchase-history"
+tab = "plutonium"
+label = "Purchase history"
+tags = []
+status = "planned"
+owner = "20"
+note = "Hidden unless the instance enables premium (Settings spec §4.3, `shouldShowPremiumFeatures`): the Billing group is not listed on this instance; where it is, the tab is a placeholder until the parity remainder (20) builds it."
+
+[[setting]]
+id = "plutonium-perks"
+tab = "plutonium"
+label = "Free vs {premiumProductName}"
+tags = []
+status = "planned"
+owner = "20"
+note = "Hidden unless the instance enables premium (Settings spec §4.3, `shouldShowPremiumFeatures`): the Billing group is not listed on this instance; where it is, the tab is a placeholder until the parity remainder (20) builds it."
+
+[[setting]]
+id = "themes-use-desktop-app-theme"
+tab = "themes"
+section = "this-account"
+label = "Use the desktop app theme for this account"
+tags = ["appearance"]
+status = "done"
+owner = "14"
+note = "Multiple instances and accounts (14, Settings spec row 3, §4.2; Multi-instance 23, `screens/settings/themes.rs`): with one account the section is not shown, as before; with several, the \"This account\" section of the deviation below. Screenshots `settings_themes_this_account_first`, `settings_themes_this_account_other`; `docs/parity/multi-instance.md`."
+deviation = "Multi-instance plan decision 11 (Task 23): the window's appearance is the first account's in rail order (the appearance account). With several accounts \"This account\" shows, for the appearance account, \"Sync theme across devices\"; for any other, this switch on and disabled with \"The window follows {label}.\". \"Theme to edit\" and an account's own theme are not built: the window never changes when another account comes to the front (multi-instance spec §6.5)."
+
+[[setting]]
+id = "themes-transparent-window"
+tab = "themes"
+section = "transparent-window"
+label = "Allow transparent desktop window"
+tags = ["appearance", "desktop"]
+status = "planned"
+owner = "18"
+note = "Theme files and sharing (18, Settings spec §3.2 rows 4–6, §4.2); the Themes page says \"Custom themes are not available in Flaxative yet.\" (Settings 12)."
+
+[[setting]]
+id = "themes-export-library"
+tab = "themes"
+section = "share-and-back-up"
+label = "Export library"
+tags = ["appearance"]
+status = "planned"
+owner = "18"
+note = "Theme files and sharing (18, Settings spec §3.2 rows 4–6, §4.2); the Themes page says \"Custom themes are not available in Flaxative yet.\" (Settings 12)."
+
+[[setting]]
+id = "themes-import-library"
+tab = "themes"
+section = "share-and-back-up"
+label = "Import library"
+tags = ["appearance"]
+status = "planned"
+owner = "18"
+note = "Theme files and sharing (18, Settings spec §3.2 rows 4–6, §4.2); the Themes page says \"Custom themes are not available in Flaxative yet.\" (Settings 12)."
+
+[[setting]]
+id = "themes-open-quick-css-editor"
+tab = "themes"
+section = "quick-css"
+label = "Open quick CSS editor"
+tags = ["appearance"]
+status = "planned"
+owner = "18"
+note = "Theme files and sharing (18, Settings spec §3.2 rows 4–6, §4.2); the Themes page says \"Custom themes are not available in Flaxative yet.\" (Settings 12)."
+
+[[setting]]
+id = "themes-sync-custom-css"
+tab = "themes"
+section = "quick-css"
+label = "Sync custom CSS across devices"
+tags = ["appearance"]
+status = "planned"
+owner = "18"
+note = "Theme files and sharing (18, Settings spec §3.2 rows 4–6, §4.2); the Themes page says \"Custom themes are not available in Flaxative yet.\" (Settings 12)."
+
+[[setting]]
+id = "voice-video-new-device-alerts"
+tab = "voice_video"
+section = "audio"
+label = "Show new device alerts"
+audience = "advanced"
+tags = ["voice"]
+status = "planned"
+owner = "2"
+note = "Not built yet: the audio engine lists devices but the UI does not alert on new ones (#142)."
+
+[[setting]]
+id = "voice-video-connection-volume-controls"
+tab = "voice_video"
+section = "audio"
+label = "Connection volume controls"
+audience = "advanced"
+tags = ["voice"]
+status = "planned"
+owner = "2"
+note = "Stored with the voice settings (showConnectionVolumeControls); the switch of the original's advanced controls and the per-connection volume slider are not built yet (#142)."
+
+[[setting]]
+id = "voice-video-automatic-gain-control"
+tab = "voice_video"
+section = "audio"
+label = "Automatic gain control"
+audience = "primary"
+tags = ["voice"]
+status = "done"
+owner = "2"
+
+[[setting]]
+id = "section-chat_settings-display-media"
+tab = "chat_settings"
+section = "display"
+label = "Media display"
+tags = ["chat"]
+status = "done"
+owner = "4"
+
+[[setting]]
+id = "section-chat_settings-link-previews"
+tab = "chat_settings"
+section = "display"
+label = "Link previews"
+tags = ["chat"]
+status = "done"
+owner = "4"
+
+[[setting]]
+id = "section-chat_settings-reactions"
+tab = "chat_settings"
+section = "display"
+label = "Reactions"
+tags = ["chat"]
+status = "done"
+owner = "4"
+
+[[setting]]
+id = "section-chat_settings-spoilers"
+tab = "chat_settings"
+section = "display"
+label = "Spoiler content"
+tags = ["chat"]
+status = "done"
+owner = "4"
+
+[[setting]]
+id = "section-voice_video-input-output"
+tab = "voice_video"
+section = "audio"
+label = "Input and output"
+tags = ["voice"]
+status = "done"
+owner = "2"
+note = "On Linux the device lists are PipeWire's sinks and sources (the host built with libwebrtc's PipeWire initialiser); without a PipeWire daemon, a filtered ALSA list (default, pipewire, pulse and one entry per card) instead of every ALSA PCM (#220)."
+
+[[setting]]
+id = "voice-video-stream-output-device"
+tab = "voice_video"
+section = "audio"
+label = "Sounds and streams output device"
+tags = ["voice"]
+status = "done"
+owner = "2"
+note = "Native only (#933, #1000; \"Stream output device\" before #1000): where every sound except people's voices plays (watched streams, call chimes, notification sounds and their previews, the soundboard heard and previewed, videos and other media in chat), under \"Output device\" in \"Input and output\"; the voices (the participants' microphones, and the own one in the microphone test) stay on the output device. \"Same as output device\" by default. Stored as `stream_output_device`, so earlier choices are kept. The original has one output device. Kept by hand: the fork's settings index has no entry for it."
+
+[[setting]]
+id = "section-voice_video-volume"
+tab = "voice_video"
+section = "audio"
+label = "Volume"
+tags = ["voice"]
+status = "done"
+owner = "2"
+
+[[setting]]
+id = "section-voice_video-voice-processing"
+tab = "voice_video"
+section = "audio"
+label = "Voice processing"
+tags = ["voice"]
+status = "done"
+owner = "2"
+note = "Partial: noise suppression backends other than None, RNNoise and DeepFilterNet can be chosen but run RNNoise (the page says so; DeepFilterNet, #868, says why when it cannot start); push-to-talk works while the window has the focus (no global shortcut); the profile is not kept per device (voiceProcessingModeByDeviceLabel)."
+
+[[setting]]
+id = "section-voice_video-mic-test"
+tab = "voice_video"
+section = "audio"
+label = "Mic test"
+tags = ["voice"]
+status = "done"
+owner = "2"
+note = "Deliberate improvement (#1353): during a call the test is not sent to the channel (the original's test runs beside the call's microphone, which carries on). Flaxative addition (Charles 2026-11-27): the test is gated like the call and its meter marks the activity threshold; see docs/parity/voice.md, Voice settings."
+
+[[setting]]
+id = "section-voice_video-entrance-sound"
+tab = "voice_video"
+section = "audio"
+label = "Entrance sound"
+tags = ["voice"]
+status = "planned"
+owner = "2"
+note = "Entrance sounds play and the library runs end to end (Text chat 61: upload, rename, delete, selection); the section that chooses one is Text chat 60 and is not built yet, the section says so (#142)."
+
+[[setting]]
+id = "section-voice_video-soundboard"
+tab = "voice_video"
+section = "audio"
+label = "Soundboard"
+tags = ["voice"]
+status = "done"
+owner = "2"
+
+[[setting]]
+id = "section-voice_video-voice-channels"
+tab = "voice_video"
+section = "audio"
+label = "Voice channels"
+tags = ["voice"]
+status = "done"
+owner = "2"
+note = "Partial: the \"Show connection IDs\" switch is stored, but no view reads it yet (#142)."
+
+[[setting]]
+id = "voice-video-screen-share-codec"
+tab = "voice_video"
+section = "video"
+label = "Screen share codec"
+audience = "advanced"
+tags = ["media", "voice"]
+status = "done"
+owner = "3"
+
+[[setting]]
+id = "voice-video-screen-share-av1-opt-in"
+tab = "voice_video"
+section = "video"
+label = "Allow AV1 for screen sharing"
+audience = "advanced"
+tags = ["media", "voice"]
+status = "done"
+owner = "3"
+note = "Advanced → Media (`advanced_media.rs`), screenshot `settings_advanced_media`. Stored as `screen_share_av1`; the old `screen_share_av1_opt_in` is not read (#1535)."
+deviation = "On by default (Charles 2026-12-02, #1535); the original's is an opt-in, off by default, with the note \"May cause compatibility issues for viewers\". The note here says when it is used, and \"Automatic\" uses AV1 only when it is encoded in hardware (the original also picks software AV1 once opted in); a pinned AV1 is used in software too. Turned off, the codec picker says \"AV1 (turned off in settings)\" instead of \"(requires opt-in)\". Viewers that cannot decode AV1 are protected by the codec negotiation as in the original."
+
+[[setting]]
+id = "voice-video-screen-share-hevc-opt-in"
+tab = "voice_video"
+section = "video"
+label = "Allow H.265 (HEVC) for screen sharing"
+audience = "advanced"
+tags = ["media", "voice"]
+status = "done"
+owner = "3"
+
+[[setting]]
+id = "voice-video-screen-share-preview-behavior"
+tab = "voice_video"
+section = "video"
+label = "Screen share preview behavior"
+audience = "advanced"
+tags = ["media", "privacy"]
+status = "done"
+owner = "3"
+note = "Advanced → Media: \"Pause my screen share preview in the background\", \"Disable picture-in-picture popout for screen shares\" and \"Hide my stream preview thumbnail\" (the privacy switch that stops preview uploads, #240). Deviation: the privacy switch is kept in this client's settings file, not synced to the account as the original's `PrivacyPreferences.disableStreamPreviews` is."
+
+[[setting]]
+id = "voice-video-screen-share-encoder-controls"
+tab = "voice_video"
+section = "video"
+label = "Screen share encoder controls"
+audience = "advanced"
+tags = ["media", "voice"]
+status = "done"
+owner = "3"
+note = "Deliberate addition (#857): \"Encoding GPU\" in the encoder controls dialog (shown with two GPUs or more that can encode; \"Automatic\" or one GPU, stored by its PCI id on this machine only). The original has no such setting: its browser picks the GPU. Windows (#888): \"Prefer hardware\" reads \"Prefer hardware (experimental)\" and is the only way to the MediaFoundation hardware encoder while it is experimental; \"Automatic\" stays software."
+
+[[setting]]
+id = "section-voice_video-video"
+tab = "voice_video"
+section = "video"
+label = "Video"
+tags = ["voice"]
+status = "done"
+owner = "3"
+note = "The camera group (Camera 15: \"Camera\", \"Mirror camera\", \"Start camera test and configure effects\", \"Camera quality\", the \"No camera found\" notice; `voice_video/camera.rs`), the screen sharing group (quality, frame rate, bitrate, the instance and premium notes) and \"Open advanced media settings\" are built. Not built: the macOS camera permission variants of the notice (Camera spec row 18)."
+
+[[setting]]
+id = "voice-video-camera-device"
+tab = "voice_video"
+section = "video"
+label = "Camera"
+tags = ["voice"]
+status = "done"
+owner = "3"
+note = "Built by Camera (sub-project 5), Task 15 (`voice_video/camera.rs`); the owner is the section's, as the settings skeleton says, also the camera menu and \"Camera preview\" (Camera 14): \"Default\" first, then the listed cameras; a stored camera that is gone shows \"Default\" and stays stored (Camera spec §16 D6). Stored as `videoDeviceId` on this machine. Kept by hand: the fork's settings index has no entry for it."
+
+[[setting]]
+id = "voice-video-mirror-camera"
+tab = "voice_video"
+section = "video"
+label = "Mirror camera"
+tags = ["voice"]
+status = "done"
+owner = "3"
+note = "Built by Camera (sub-project 5), Task 15, also in the camera menu and \"Camera preview\" (Camera 14); on by default (`mirrorCamera`). Only the own tile and the preview are mirrored; what is sent never is. Kept by hand: the fork's settings index has no entry for it."
+
+[[setting]]
+id = "voice-video-camera-quality"
+tab = "voice_video"
+section = "video"
+label = "Camera quality"
+tags = ["voice"]
+status = "done"
+owner = "3"
+note = "Built by Camera (sub-project 5), Task 15: 480p / 720p / 1080p (`cameraResolution`, medium by default); 1080p needs premium or `feature_higher_video_quality` as the original (Camera spec §19 Q8). A change while live keeps the old bitrate until the next publish (#997). Kept by hand: the fork's settings index has no entry for it."
+
+[[setting]]
+id = "notifications-sound-camera-on"
+tab = "notifications"
+section = "sounds"
+label = "Camera on"
+tags = []
+status = "done"
+owner = "6"
+note = "Built by Camera (sub-project 5), Tasks 5, 12, 15; the owner is the section's: the per-sound switch of `camera-on.mp3` (`SoundLabels.ts`), after \"Incoming call\" on Notifications → Sounds. Kept by hand: the fork's settings index has no entry per sound."
+
+[[setting]]
+id = "notifications-sound-camera-off"
+tab = "notifications"
+section = "sounds"
+label = "Camera off"
+tags = []
+status = "done"
+owner = "6"
+note = "Built by Camera (sub-project 5), Tasks 5, 12, 15: the per-sound switch of `camera-off.mp3` (`SoundLabels.ts`). Kept by hand: the fork's settings index has no entry per sound."
+
+[[setting]]
+id = "notifications-sound-user-stream-start"
+tab = "notifications"
+section = "sounds"
+label = "User starts streaming"
+tags = []
+status = "done"
+owner = "6"
+note = "Native only (#1527): the original plays no sound when someone else starts streaming. While in a voice channel, a member of it whose `self_stream` goes on plays the original's `stream-start.mp3` (the sound of the own share); never for streams already live when the channel is joined or for replayed states. On by default, after \"Screen share stop\" behind \"Show more sound effects\"; stored as `user-stream-start` in `[notifications.sounds]` (machine-local, as every sound switch). Kept by hand: the fork's settings index has no entry per sound."
+
+[[setting]]
+id = "notifications-sound-user-stream-stop"
+tab = "notifications"
+section = "sounds"
+label = "User stops streaming"
+tags = []
+status = "done"
+owner = "6"
+note = "Native only (#1527): a member of the client's voice channel whose `self_stream` goes off while they stay plays the original's `stream-stop.mp3`; one who leaves while streaming plays the leave sound alone. On by default; stored as `user-stream-stop` in `[notifications.sounds]`. Kept by hand: the fork's settings index has no entry per sound."
+
+[[setting]]
+id = "voice-video-screen-share-audio-boost"
+tab = "voice_video"
+section = "video"
+label = "Screen share audio boost"
+tags = ["voice"]
+status = "dropped"
+owner = "3"
+note = "Not a setting: only a search keyword of the original's voice tab (VoiceVideoSections.ts:89, with \"Audio boost\" and \"Boost\"); no control stands behind it. The stream volume (0-200 %) is on the stream tile and the stream menu (docs/parity/screenshare.md)."
+
+[[setting]]
+id = "section-desktop_settings-companion-apps"
+tab = "desktop_settings"
+section = "companion-apps"
+label = "Companion apps"
+tags = ["desktop"]
+status = "done"
+owner = "1"
+note = "Fork addition (local voice status API): toggle, connection URL, token regeneration. A settings section without a search index entry; the id is the one the web app's search gives the section."
+
+[[setting]]
+id = "accessibility-natural-voice"
+tab = "accessibility"
+section = "tts"
+label = "Natural voice"
+tags = ["accessibility"]
+status = "done"
+owner = "16"
+note = "Read aloud (Tasks 10, 13, 15; #1239, #928): Accessibility → Text-to-speech, this machine's `[read_aloud] natural_voice`; Kokoro-82M q8 on ONNX Runtime (2 threads), downloaded on first use into `natural-voice/`, unloaded when switched off. Screenshots `settings_accessibility_tts`, `settings_accessibility_tts_downloading`, `settings_accessibility_tts_other_language`."
+
+[[setting]]
+id = "accessibility-tts-rate"
+tab = "accessibility"
+section = "tts"
+label = "Speech playback speed"
+tags = ["accessibility"]
+status = "done"
+owner = "16"
+note = "Read aloud (Tasks 10, 15): synced `accessibility.tts_rate` (50), clamped 0.1–2.0 and shown as the nearest of x0.1 x0.5 x1.0 x1.5 x2.0 (`getNearestTtsRate`), written only on a change. Screenshot `settings_accessibility_tts`."
+
+[[setting]]
+id = "accessibility-narrator-voice"
+tab = "accessibility"
+section = "tts"
+label = "Narrator voice"
+tags = ["accessibility"]
+status = "done"
+owner = "16"
+note = "Read aloud (Tasks 10, 15): the 12 Kokoro voices, this machine's `[read_aloud] narrator_voice`; shown while the natural voice is on and the account's language is English. Screenshot `settings_accessibility_tts`."
+
+[[setting]]
+id = "accessibility-tts-sample"
+tab = "accessibility"
+section = "tts"
+label = "Play sample"
+tags = ["accessibility"]
+status = "done"
+owner = "16"
+note = "Read aloud (Tasks 12, 15): \"Play sample\" / \"Silence sample\", the sample line at the chosen speed (capped at 2000 characters); leaving the page stops it. Screenshot `settings_accessibility_tts`."
+
+[[setting]]
+id = "notifications-tts-command"
+tab = "notifications"
+section = "text-to-speech"
+label = "Enable /tts speech playback"
+tags = ["notifications"]
+status = "done"
+owner = "16"
+note = "Read aloud (Tasks 10, 14, 15): synced `accessibility.enable_tts_command` (49). Changed on purpose (Charles, Q1, Q2): a `/tts` message is read from every unmuted channel, not only the viewed one, and `/tts` messages queue (at most 10 waiting) instead of cutting each other off. Off: `/tts hi` is sent as text. Screenshot `settings_notifications_tts`."
+
+[[setting]]
+id = "notifications-tts-narration"
+tab = "notifications"
+section = "text-to-speech"
+label = "Automatic message narration"
+tags = ["notifications"]
+status = "done"
+owner = "16"
+note = "Read aloud (Tasks 10, 12, 15): Every channel / Active channel only / Never automatically, this machine's `[read_aloud] narration`. Screenshot `settings_notifications_tts`."
+
+[[setting]]
+id = "desktop-colored-tray-icon"
+tab = "desktop_settings"
+label = "Use colored tray icon"
+tags = ["desktop"]
+status = "done"
+owner = "6"
+note = "Fork-less entry (`coloredTrayIcon`, `DC/DesktopConfig.ts`; no search index entry): Desktop shell 20, 38. Off: the white or black icon that suits the task bar. Stored as `tray_icon_colored`; the old `colored_tray_icon` is not read (#1538)."
+deviation = "On by default (Charles 2026-12-02, #1538, after forum thread 1577603965468540928 \"Bad status bar icon\"); the original's is off by default. Off, the monochrome icon is the roll of the logo drawn in one colour (`packaging/logo/tray/`), not the original's luminance cut-out of the logo, which for Flaxative's disc gave a disc with a roll-shaped hole; on Linux it is drawn with a 2 / 22 margin instead of the original's 16 / 22."
+
+[[setting]]
+id = "desktop-dark-taskbar-badge"
+tab = "desktop_settings"
+label = "Use dark taskbar badge"
+tags = ["desktop"]
+status = "done"
+owner = "6"
+note = "Fork-less entry (`DesktopSettingsTab.tsx:233-244`; no search index entry), Windows only: Desktop shell 24, 38."
+
+[[setting]]
+id = "desktop-companion-control"
+tab = "desktop_settings"
+label = "Let companion apps control your voice"
+tags = ["desktop"]
+status = "done"
+owner = "6"
+note = "New in the native client (Desktop shell spec §11, §18 Q7): off by default, in the Companion apps section (Desktop shell 40; listed without the section, which Foundation owns). Partial: the runtime does not apply the switch or the control operations yet (#889)."
+
+[[setting]]
+id = "keybinds-direct-input"
+tab = "keybinds"
+label = "Use direct input device access"
+tags = ["desktop"]
+status = "done"
+owner = "6"
+note = "Fork-less entry (`SystemShortcutsSection.tsx`; no search index entry), Linux only, opt-in: Desktop shell 29, 37."
+
+[[setting]]
+id = "voice-video-share-device-audio"
+tab = "voice_video"
+section = "video"
+label = "Capture device audio"
+tags = ["voice"]
+status = "done"
+owner = "3"
+note = "Built by the Capture card plan (#183), Tasks 1, 5, 6: the original's `shareDeviceAudio` (on by default, `VoiceSettings.ts:455`), the audio switch of the stream settings menu for a device share (`StreamSettingsMenuContent.tsx:812`), not on a settings page; the owner is the screen-share section's. Off: the share has no sound and the line input is not opened; while live it also mutes the published stream audio, as the original. Stored as `share_device_audio`. Kept by hand: the fork's settings index has no entry for it."
+
+[[setting]]
+id = "voice-video-screen-share-audio-device"
+tab = "voice_video"
+section = "video"
+label = "Audio device"
+tags = ["voice"]
+status = "done"
+owner = "3"
+note = "Built by the Capture card plan (#183), Tasks 1, 2, 5, 6: the original's `screenShareAudioDeviceId` (`VoiceSettings.ts:456`), the \"Audio device\" submenu of a device share's stream settings (`StreamSettingsMenuContent.tsx:850-915`): \"Device audio only\" (the default: the input paired with the video device by `fluxer_capture::camera::pair`, else no sound, Capture card spec §12 Q2) or one input by name; a stored input that is gone falls back to \"Device audio only\". Stored as `screen_share_audio_device_id`. Kept by hand: the fork's settings index has no entry for it."
+
+[[setting]]
+id = "voice-video-listen-to-device"
+tab = "voice_video"
+section = "video"
+label = "Listen to this device"
+tags = ["voice"]
+status = "done"
+owner = "3"
+note = "Native only (Capture card spec §5.4, §10 D1, §12 Q1), built by the Capture card plan (#183), Tasks 1, 3, 6: in the \"Audio device\" submenu, with \"Use headphones, or your microphone will pick it up.\"; off by default. On: a device share's sound also plays locally as a sound (`fluxer_audio` `SourceId::LineMonitor`), on the \"Sounds and streams output device\" when one is set; it stops with the share. Stored as `device_audio_monitor`. The original has no monitoring. Kept by hand: the fork's settings index has no entry for it."
+
+[[setting]]
+id = "voice-video-screen-share-device-audio-uses-microphone"
+tab = "voice_video"
+section = "video"
+label = "Use the microphone as the capture device's audio"
+tags = ["voice"]
+status = "dropped"
+owner = "3"
+note = "The original's `screenShareDeviceAudioUsesMicrophone` (`VoiceSettings.ts:502`, set by `AudioSourcePickerLinux.tsx:169,190`; no label of its own). Dropped (Capture card spec §10 D4): picking the microphone's device in \"Audio device\" does the same. Kept by hand: the fork's settings index has no entry for it."
+
+[[setting]]
+id = "voice-video-overlay-enabled"
+tab = "voice_video"
+section = "overlay"
+label = "Show a voice overlay over games"
+tags = ["voice"]
+status = "done"
+owner = "11"
+note = "`enabled`, off by default (Overlay spec §18 Q1). Built by Overlay 3 (`OverlaySettings`, stored as `[overlay]` in the local settings), 10 (the runtime) and 11 (`voice_video/overlay.rs`, screenshots `settings_overlay_off`, `settings_overlay_on`). Cannot be turned on while the desktop has no back end; the reason is shown under it (spec §6.4). Kept by hand: the original has no overlay, so the fork's settings index has no entry for it."
+
+[[setting]]
+id = "voice-video-overlay-position"
+tab = "voice_video"
+section = "overlay"
+label = "Position"
+tags = ["voice"]
+status = "done"
+owner = "11"
+note = "`corner`: top left (default, Q2), top right, bottom left, bottom right; 16 px from the edges (Overlay 3, 11; `docs/parity/overlay.md` row 10). Kept by hand: the original has no overlay, so the fork's settings index has no entry for it."
+
+[[setting]]
+id = "voice-video-overlay-size"
+tab = "voice_video"
+section = "overlay"
+label = "Size"
+tags = ["voice"]
+status = "done"
+owner = "11"
+note = "`size`: Small (0.85), Medium (default), Large (1.25), times the output's scale (Overlay 3, 6, 11). Partial: on a fractional Wayland desktop the panel is drawn at the next integer scale (#1061). Kept by hand: the original has no overlay, so the fork's settings index has no entry for it."
+
+[[setting]]
+id = "voice-video-overlay-opacity"
+tab = "voice_video"
+section = "overlay"
+label = "Opacity"
+tags = ["voice"]
+status = "done"
+owner = "11"
+note = "`opacity`: 30-100 %, 85 by default, clamped on load (Overlay 3, 11). Kept by hand: the original has no overlay, so the fork's settings index has no entry for it."
+
+[[setting]]
+id = "voice-video-overlay-display"
+tab = "voice_video"
+section = "overlay"
+label = "Display"
+tags = ["voice"]
+status = "done"
+owner = "11"
+note = "`output`: \"Automatic\" (default, stored as an empty name) or one output the back end reported; the row is hidden when there is one output (Overlay 3, 10, 11). Kept by hand: the original has no overlay, so the fork's settings index has no entry for it."
+
+[[setting]]
+id = "voice-video-overlay-show"
+tab = "voice_video"
+section = "overlay"
+label = "Show"
+tags = ["voice"]
+status = "done"
+owner = "11"
+note = "`list`: \"Everyone in the call\" (default, Q3) or \"Only people speaking\" (each speaker plus 1500 ms) (Overlay 3, 4, 11). Kept by hand: the original has no overlay, so the fork's settings index has no entry for it."
+
+[[setting]]
+id = "voice-video-overlay-when"
+tab = "voice_video"
+section = "overlay"
+label = "When"
+tags = ["voice"]
+status = "done"
+owner = "11"
+note = "`show_when`: \"Only while Flaxative is not focused\" (default, Q4), \"Whenever I am in a call\" (Overlay 3, 4, 11) or \"Only while a game is running\" (`game_running`, appended by sub-project 12: Game activity 5, 6, 13; game activity spec §11; with detection off it behaves as the default and says \"Needs game detection (Privacy & safety → Game activity)\", tests `overlay_when_has_three_choices`, `overlay_note_when_detection_off`; `docs/parity/activity.md` row 19). Kept by hand: the original has no overlay, so the fork's settings index has no entry for it."
+
+[[setting]]
+id = "voice-video-overlay-show-myself"
+tab = "voice_video"
+section = "overlay"
+label = "Show myself"
+tags = ["voice"]
+status = "done"
+owner = "11"
+note = "`show_self`, on by default: the own row, first (Overlay 3, 4, 11). Kept by hand: the original has no overlay, so the fork's settings index has no entry for it."
+
+[[setting]]
+id = "voice-video-overlay-media-marks"
+tab = "voice_video"
+section = "overlay"
+label = "Show camera and stream marks"
+tags = ["voice"]
+status = "done"
+owner = "11"
+note = "`media_marks`, on by default (Q7): \"LIVE\" and the camera icon (Overlay 3, 4, 11). Kept by hand: the original has no overlay, so the fork's settings index has no entry for it."
+
+[[setting]]
+id = "voice-video-overlay-join-leave-notes"
+tab = "voice_video"
+section = "overlay"
+label = "Show when someone joins or leaves"
+tags = ["voice"]
+status = "done"
+owner = "11"
+note = "`join_leave_notes`, on by default (Q6): notes for 4 s (Overlay 3, 4, 11). Kept by hand: the original has no overlay, so the fork's settings index has no entry for it."
+
+[[setting]]
+id = "voice-video-overlay-in-captures"
+tab = "voice_video"
+section = "overlay"
+label = "Show in screen captures"
+tags = ["voice"]
+status = "done"
+owner = "11"
+note = "`in_captures`, off by default (Q5): excluded from captures where the OS allows it, else hidden while this client shares a screen (Overlay 3, 4, 9, 10, 11; spec §11). Partial: Windows reports the exclusion as unknown until checked (#1063); on Wayland window shares hide it too (#1060). Kept by hand: the original has no overlay, so the fork's settings index has no entry for it."
+
+[[setting]]
+id = "keybinds-overlay-toggle"
+tab = "keybinds"
+label = "Toggle voice overlay"
+tags = ["desktop"]
+status = "done"
+owner = "6"
+note = "Overlay 3: \"Toggle voice overlay\" (`ShortcutAction::ToggleOverlay`, id `overlay_toggle`, appended to `ShortcutAction::ALL`), a press, Ctrl+Shift+O and global by default (Overlay spec §18 Q9); hides the overlay until pressed again or the next call. On the Shortcuts page with the other global-capable actions (screenshots `system_shortcuts_*`); on KDE Wayland the key is chosen in System Settings and a client already bound asks once more, for this action only. Built by sub-project 11; the owner is the tab's, as the settings skeleton says. Kept by hand: the original has no such action, so the fork's settings index has no entry for it."
+
+[[setting]]
+id = "privacy-safety-game-activity-detect"
+tab = "privacy_safety"
+section = "game-activity"
+label = "Detect the games I run"
+tags = ["privacy"]
+status = "done"
+owner = "12"
+note = "`detect`, off by default (Game activity spec §9.2, §19 Q4): off means no scan and no detector thread at all. Built by Game activity 5 (`GamesSettings`, stored as `[games]` in the local settings), 11 (the runtime) and 13 (`screens/settings/game_activity.rs`, screenshots `settings_game_activity_off`, `settings_game_activity_on`). While detection is unavailable the reason is shown under it and it can only be turned off (`settings_game_activity_unavailable`). `docs/parity/activity.md` rows 12, 20. Kept by hand: the original has no game activity, so the fork's settings index has no entry for it."
+
+[[setting]]
+id = "privacy-safety-game-activity-share"
+tab = "privacy_safety"
+section = "game-activity"
+label = "Show what I'm playing to others"
+tags = ["privacy"]
+status = "done"
+owner = "12"
+note = "`share`, on by default, only with detection on: the name and start time in the presence's `activities` (Game activity 5, 6, 13). Disabled with \"This server does not support game activity. …\" on a server without the capability (screenshot `settings_game_activity_server_unsupported`). `docs/parity/activity.md` rows 8, 12. Kept by hand: the original has no game activity, so the fork's settings index has no entry for it."
+
+[[setting]]
+id = "privacy-safety-game-activity-show-elapsed"
+tab = "privacy_safety"
+section = "game-activity"
+label = "Show how long I've been playing"
+tags = ["privacy"]
+status = "done"
+owner = "12"
+note = "`show_elapsed`, on by default: off sends the name without `started_at`, which the server branch accepts (spikes §1, W2). Disabled while sharing is off (Game activity 5, 6, 13). Kept by hand: the original has no game activity, so the fork's settings index has no entry for it."
+
+[[setting]]
+id = "privacy-safety-game-activity-games"
+tab = "privacy_safety"
+section = "game-activity"
+label = "Games"
+tags = ["privacy"]
+status = "done"
+owner = "12"
+note = "`hidden` (`GameKey` texts, `steam:<appid>` or `exe:<name>`) and `added` (`{exe, name}`): every game seen this session (memory only) and every hidden or added one, with \"Show as activity\" and, for added games, \"Remove\" (Game activity 5, 13; `games_list_rows_and_switches`). The own line's \"Don't show <game>\" writes the same list (Game activity 12). Kept by hand: the original has no game activity, so the fork's settings index has no entry for it."
+
+[[setting]]
+id = "privacy-safety-game-activity-add-game"
+tab = "privacy_safety"
+section = "game-activity"
+label = "Add a game"
+tags = ["privacy"]
+status = "done"
+owner = "12"
+note = "`added`: the dialog of running programs, a filter and \"Name to show\" (Game activity 13, screenshot `add_game_dialog`; game activity spec §7). The candidates are asked for only while detection is on and dropped when the dialog closes. Kept by hand: the original has no game activity, so the fork's settings index has no entry for it."
+
+[[setting]]
+id = "privacy-safety-game-activity-stream-button"
+tab = "privacy_safety"
+section = "game-activity"
+label = "Stream button"
+tags = ["privacy"]
+status = "done"
+owner = "12"
+note = "`quick_share`, on by default: \"Offer 'Stream <game>' while I'm in a voice channel\" (Game activity 5, 13, 14, 16). Kept by hand: the original has no game activity, so the fork's settings index has no entry for it."
+
+[[setting]]
+id = "privacy-safety-game-activity-stream-with"
+tab = "privacy_safety"
+section = "game-activity"
+label = "Stream with"
+tags = ["privacy"]
+status = "done"
+owner = "12"
+note = "`quick_share_profile`: \"Gaming preset\" (default, §19 Q10) or \"My current stream settings\", for that stream only; the stored stream settings are never written (Game activity 5, 13, 14). Disabled while the stream button is off. Kept by hand: the original has no game activity, so the fork's settings index has no entry for it."
+
+[[setting]]
+id = "keybinds-stream-game"
+tab = "keybinds"
+label = "Stream the game I'm playing"
+tags = ["desktop"]
+status = "done"
+owner = "6"
+note = "Game activity 5: `ShortcutAction::QuickShareGame`, id `stream_game`, appended to `ShortcutAction::ALL`, a press, global-capable, no default key (game activity spec §10, §19 Q11); does nothing unless quick share is offered (Game activity 14). On the Shortcuts page with the other global-capable actions (screenshots `system_shortcuts_*`, redrawn by Game activity 5); on Wayland a note says it opens the system's screen sharing dialog (Game activity 16). Built by sub-project 12; the owner is the tab's, as the settings skeleton says. Kept by hand: the original has no game activity, so the fork's settings index has no entry for it."
+
+[[setting]]
+id = "privacy-safety-friends-and-direct-messages"
+tab = "privacy_safety"
+section = "connections"
+label = "Friends & direct messages"
+tags = []
+status = "done"
+owner = "7"
+note = "A section without a search entry (`PrivacySafetySections.ts:334`, `ConnectionsTab.tsx`): Privacy → Friends & direct messages (Settings 18, #1233): \"Friend requests\" (Everyone, Friends of friends, Community members) and \"Direct messages\" (community members, with \"apply to all communities / new only\"; community bots). Screenshots `settings_privacy`, `dm_apply_to_all_modal`."

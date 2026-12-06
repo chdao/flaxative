@@ -1,0 +1,96 @@
+# The camera scenario of `fluxer-devserver` (`fluxer --devserver camera`): members on camera,
+# a channel without STREAM, a DM for a call, and the scripted steps of a camera's life and of
+# the camera limits. No LiveKit server and no camera: the devserver moves `self_video` flags
+# and the client's fake room follows them (see the crate README).
+#
+# READY comes from `gateway/camera_ready.json`, the screen-share scenario's "Forked" guild with:
+#   - relay as the guild's owner, so the signed-in user (charlie, a Moderator) is bound by
+#     channel overwrites;
+#   - @everyone allowed SPEAK and STREAM, except in Gaming, whose @everyone overwrite denies
+#     STREAM (op 4 there is answered with `self_video: false`);
+#   - Hangout: ada on camera (`self_video`), grace streaming (her own key in her viewer keys)
+#     and on camera, hedy with neither;
+#   - Gaming: linus, on two devices;
+#   - the DM with ada (a DM call needs no permission for the camera).
+# The signed-in user is in no channel.
+
+ready = "camera_ready.json"
+
+[[messages]]
+channel_id = "1554245923565993984" # #general of "Forked"
+count = 40
+last_id = "1554250000000000001"
+
+[[event]]
+after_ms = 300
+t = "GUILD_CREATE"
+fixture = "guild_create.json"
+
+[voice]
+endpoint = "fake://room"
+token = "dev"
+
+# Scripted steps, all on request (`DevServer::voice_script().trigger(name)`). Camera kinds:
+# start_camera, stop_camera, fill_cameras, and revoke_stream_permission of the screen share
+# (see the crate README for their members).
+
+[[voice.step]]
+name = "ada-camera-off"
+kind = "stop_camera"
+user_id = "1554240000000000002"
+
+[[voice.step]]
+name = "ada-camera-on"
+kind = "start_camera"
+user_id = "1554240000000000002"
+
+[[voice.step]]
+name = "hedy-camera-on"
+kind = "start_camera"
+user_id = "1554240000000000006"
+
+# Gaming has no STREAM: refused with `VoiceScriptError::NoStreamPermission`.
+[[voice.step]]
+name = "linus-camera-on"
+kind = "start_camera"
+user_id = "1554240000000000005"
+connection_id = "calm-lynx"
+
+# 25 users other than the signed-in one with their camera on in Hangout (made-up members join
+# to make up the number): the signed-in user's next op 4 there with `self_video: true` is
+# answered with `VOICE_CAMERA_USER_LIMIT`, and the channel's user limit is 25.
+[[voice.step]]
+name = "fill-hangout-cameras"
+kind = "fill_cameras"
+channel_id = "1554245927860961280" # Hangout
+count = 25
+
+# 26 users other than the signed-in one in Hangout, the made-up ones without a camera: more
+# than 25 participants.
+[[voice.step]]
+name = "crowd-hangout"
+kind = "fill_cameras"
+channel_id = "1554245927860961280"
+count = 26
+camera = false
+
+# The made-up members leave Hangout.
+[[voice.step]]
+name = "clear-hangout"
+kind = "fill_cameras"
+channel_id = "1554245927860961280"
+count = 0
+
+# Hangout loses STREAM for @everyone: a CHANNEL_UPDATE, then a VOICE_STATE_UPDATE with
+# `self_video` (and `self_stream`) off for every member there who had a camera on (or was
+# streaming), the signed-in user included, as the gateway's permission sync does.
+[[voice.step]]
+name = "hangout-loses-stream"
+kind = "revoke_stream_permission"
+channel_id = "1554245927860961280"
+
+[[voice.step]]
+name = "ada-calls"
+kind = "call_create"
+channel_id = "1554246065299914752" # the DM with ada
+user_id = "1554240000000000002"

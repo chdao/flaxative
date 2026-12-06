@@ -1,0 +1,49 @@
+{
+  "profile_badges": [
+    {
+      "key": "staff",
+      "kind": "staff",
+      "label": "Fluxer Staff",
+      "asset": "0123456789abcdef",
+      "asset_url": null,
+      "aspect_ratio": null,
+      "caption": null,
+      "href": null
+    }
+  ],
+  "own_badges": [
+    {
+      "key": "staff",
+      "kind": "staff",
+      "label": "Fluxer Staff",
+      "asset": "0123456789abcdef",
+      "asset_url": null,
+      "aspect_ratio": null,
+      "caption": null,
+      "href": null,
+      "hidden": false
+    },
+    {
+      "key": "premium",
+      "kind": "premium",
+      "label": "Premium subscriber since November 14, 2026",
+      "asset": "fedcba9876543210",
+      "asset_url": null,
+      "aspect_ratio": null,
+      "caption": null,
+      "href": null,
+      "hidden": true
+    },
+    {
+      "key": "custom:1445000000000000077",
+      "kind": "custom",
+      "label": "Early tester",
+      "asset": null,
+      "asset_url": null,
+      "aspect_ratio": null,
+      "caption": "#42",
+      "href": null,
+      "hidden": false
+    }
+  ]
+}

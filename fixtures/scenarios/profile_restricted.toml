@@ -1,0 +1,14 @@
+# The profile scenario (`profile.toml`) with an account that has no grants: no GIF avatar, no
+# banner, a 64 KiB picture limit, a 64-unit bio, and room for only two username changes and two
+# avatar changes in their windows, so that the refusals can be reached quickly.
+
+extends = "profile"
+
+[profile]
+animated_avatar = false
+banner = false
+avatar_max_size = 65536
+bio_max = 64
+taken_usernames = ["taken_name", "fluxdev"]
+username_changes_allowed = 2
+avatar_changes_allowed = 2

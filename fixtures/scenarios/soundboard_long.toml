@@ -1,0 +1,43 @@
+# The voice scenario with a long soundboard sound (#1161): ada's airhorn is a 10 s tone
+# (`media/ten_seconds.ogg`) and relay's entrance sound too, so that leaving the call can be
+# heard cutting them short. Charlie has no entrance sound of his own here, and nothing plays
+# but on request (`DevServer::voice_script().trigger(name)`).
+
+extends = "voice"
+
+[[voice.sound]]
+sound_id = "1554260000000000101"
+guild_id = "1554245914976059392"
+name = "airhorn"
+volume = 0.8
+emoji_name = "📯"
+user_id = "1554240000000000002"
+file = "ten_seconds.ogg"
+duration_ms = 10000
+
+[[voice.entrance_sound]]
+id = "1554261000000000201"
+name = "ta-da"
+hash = "5d41402abc4b2a76b9719d911017c592"
+file = "ten_seconds.ogg"
+duration_ms = 10000
+scopes = []
+
+[[voice.step]]
+name = "airhorn"
+kind = "effect_send"
+user_id = "1554240000000000002"
+sound_id = "1554260000000000101"
+
+[[voice.step]]
+name = "relay-joins"
+kind = "join"
+user_id = "1554240000000000003"
+channel_id = "1554245927860961280" # Hangout
+connection_id = "quiet-otter"
+
+[[voice.step]]
+name = "relay-entrance"
+kind = "entrance_sound"
+user_id = "1554240000000000003"
+sound_id = "1554261000000000201"

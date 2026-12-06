@@ -1,0 +1,8 @@
+# `multi` with the soundboard on one world only (#1407 across accounts): the first world is the
+# fork server as it is today (`[voice] soundboard` left at its default, `unadvertised`: the
+# routes served, no `features.soundboard`, so the client probes and finds it); the second world
+# is `multi_second_upstream`, an upstream-like server without the soundboard.
+extends = "multi"
+
+[worlds]
+second = "multi_second_upstream"

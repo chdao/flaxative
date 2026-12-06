@@ -1,0 +1,6 @@
+# Voice messages over presigned uploads whose `PUT`s take three seconds to answer
+# (`[textchat] upload_delay_ms`): an upload stays under way long enough to cancel it.
+extends = "voice_messages_presigned"
+
+[textchat]
+upload_delay_ms = 3000

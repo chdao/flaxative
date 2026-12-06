@@ -1,0 +1,224 @@
+{
+	"accepted": [
+		{
+			"input": "CUBE",
+			"text": "CUBE",
+			"note": "4 Latin letters"
+		},
+		{
+			"input": "ab",
+			"text": "ab",
+			"note": "case is kept"
+		},
+		{
+			"input": "\u6771\u4eac",
+			"text": "\u6771\u4eac",
+			"note": "CJK"
+		},
+		{
+			"input": "\u03a91",
+			"text": "\u03a91",
+			"note": "Greek letter and a digit"
+		},
+		{
+			"input": "\u00c9T\u00c9",
+			"text": "\u00c9T\u00c9",
+			"note": "3 graphemes"
+		},
+		{
+			"input": "E\u0301TE\u0301",
+			"text": "\u00c9T\u00c9",
+			"note": "decomposed input is composed by NFKC"
+		},
+		{
+			"input": "A",
+			"text": "A",
+			"note": "1 grapheme"
+		},
+		{
+			"input": "ABCD",
+			"text": "ABCD",
+			"note": "4 graphemes"
+		},
+		{
+			"input": "\uff23\uff35\uff22\uff25",
+			"text": "CUBE",
+			"note": "full-width letters, NFKC"
+		},
+		{
+			"input": "\u2460",
+			"text": "1",
+			"note": "circled digit, NFKC"
+		},
+		{
+			"input": "\u0663",
+			"text": "\u0663",
+			"note": "Arabic-Indic digit"
+		},
+		{
+			"input": "\u05d0\u05d1",
+			"text": "\u05d0\u05d1",
+			"note": "Hebrew letters"
+		},
+		{
+			"input": "\u0915\u094d\u0937\u093f",
+			"text": "\u0915\u094d\u0937\u093f",
+			"note": "one Devanagari grapheme of 4 code points"
+		},
+		{
+			"input": "Vie\u0323\u0302t",
+			"text": "Vi\u1ec7t",
+			"note": "Vietnamese: two marks, composed by NFKC"
+		},
+		{
+			"input": "\u05e9\u05b8\u05bc\u05c1",
+			"text": "\u05e9\u05b8\u05bc\u05c1",
+			"note": "pointed Hebrew: one letter with three marks"
+		},
+		{
+			"input": "\u0f66\u0f92\u0fb2\u0f74",
+			"text": "\u0f66\u0f92\u0fb2\u0f74",
+			"note": "a Tibetan stack: three marks"
+		},
+		{
+			"input": "a\u0301\u0301\u0301\u0301",
+			"text": "\u00e1\u0301\u0301\u0301",
+			"note": "three marks after NFKC composes the first"
+		}
+	],
+	"refused": [
+		{
+			"input": "",
+			"reason": "empty"
+		},
+		{
+			"input": "ABCDE",
+			"reason": "too_many_graphemes"
+		},
+		{
+			"input": " ",
+			"reason": "not_letter_or_digit",
+			"note": "space"
+		},
+		{
+			"input": "a b",
+			"reason": "not_letter_or_digit",
+			"note": "space inside"
+		},
+		{
+			"input": "ab\u00a0",
+			"reason": "not_letter_or_digit",
+			"note": "no-break space"
+		},
+		{
+			"input": "\ud83d\ude00",
+			"reason": "not_letter_or_digit",
+			"note": "emoji"
+		},
+		{
+			"input": "\ud83c\udde8\ud83c\udde6",
+			"reason": "not_letter_or_digit",
+			"note": "flag emoji"
+		},
+		{
+			"input": "a.b",
+			"reason": "not_letter_or_digit",
+			"note": "punctuation"
+		},
+		{
+			"input": "a_b",
+			"reason": "not_letter_or_digit",
+			"note": "connector punctuation"
+		},
+		{
+			"input": "a\u200db",
+			"reason": "invisible_or_format_character",
+			"note": "zero-width joiner"
+		},
+		{
+			"input": "a\u200bb",
+			"reason": "invisible_or_format_character",
+			"note": "zero-width space"
+		},
+		{
+			"input": "\u202eab",
+			"reason": "invisible_or_format_character",
+			"note": "right-to-left override"
+		},
+		{
+			"input": "ab\u00ad",
+			"reason": "invisible_or_format_character",
+			"note": "soft hyphen"
+		},
+		{
+			"input": "a\ufe0f",
+			"reason": "invisible_or_format_character",
+			"note": "variation selector 16"
+		},
+		{
+			"input": "\u3164",
+			"reason": "invisible_or_format_character",
+			"note": "Hangul filler (a letter, but invisible)"
+		},
+		{
+			"input": "\u0301",
+			"reason": "not_letter_or_digit",
+			"note": "combining mark alone"
+		},
+		{
+			"input": "a\u0000",
+			"reason": "invisible_or_format_character",
+			"note": "control character"
+		},
+		{
+			"input": "\t",
+			"reason": "invisible_or_format_character",
+			"note": "tab (control)"
+		},
+		{
+			"input": "a\u0301\u0301\u0301\u0301\u0301\u0301",
+			"reason": "grapheme_too_long",
+			"note": "one grapheme of 6 code points after NFKC (a with an acute, then 5 more marks)"
+		},
+		{
+			"input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+			"reason": "too_long",
+			"note": "more than 64 UTF-16 code units before normalisation"
+		},
+		{
+			"input": "1\u20e32\u20e3",
+			"reason": "enclosing_or_overlay_mark",
+			"note": "keycap digits (enclosing mark U+20E3)"
+		},
+		{
+			"input": "A\u20dd",
+			"reason": "enclosing_or_overlay_mark",
+			"note": "enclosing circle (U+20DD)"
+		},
+		{
+			"input": "A\u20e0",
+			"reason": "enclosing_or_overlay_mark",
+			"note": "enclosing circle backslash (U+20E0)"
+		},
+		{
+			"input": "A\u0488",
+			"reason": "enclosing_or_overlay_mark",
+			"note": "Cyrillic hundred thousands sign (enclosing, U+0488)"
+		},
+		{
+			"input": "a\u0336",
+			"reason": "enclosing_or_overlay_mark",
+			"note": "long stroke overlay (U+0336)"
+		},
+		{
+			"input": "a\u20d2",
+			"reason": "enclosing_or_overlay_mark",
+			"note": "long vertical line overlay (U+20D2)"
+		},
+		{
+			"input": "a\u0301\u0301\u0301\u0301\u0301",
+			"reason": "too_many_marks",
+			"note": "four marks after NFKC composes the first (zalgo), five code points"
+		}
+	]
+}

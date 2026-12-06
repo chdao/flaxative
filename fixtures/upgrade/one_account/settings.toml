@@ -1,0 +1,101 @@
+# A one-account settings.toml as the client wrote it before multi-instance (spec §10.4),
+# with made-up values: the upgrade's input (crates/fluxer-platform/tests/upgrade.rs, and
+# apps/fluxer's storage tests). The cache next to it is built by the tests from
+# fixtures/gateway/ready.json, whose user is 1554240000000000001.
+instance_url = "http://127.0.0.1:4567/"
+installation_id = "00000000-0000-4000-8000-000000000008"
+sidebar_width = 300
+notifications_enabled = true
+
+[window]
+w = 1280
+h = 800
+maximized = false
+
+[status_api]
+enabled = false
+token = "upgrade-fixture-status-token-made-up"
+
+[voice]
+self_mute = true
+self_deaf = false
+local_mutes = ["1554240000000000004"]
+
+[voice.volumes]
+1554240000000000002 = 150
+
+[voice.settings]
+input_device = "default"
+output_volume = 80
+transmit_mode = "voice_activity"
+
+[voice.soundboard]
+synced = true
+favourites = ["1554245914976059392:1554250000000000013"]
+listener_mutes = ["1554240000000000005"]
+
+[voice.entrance]
+mutes = ["1554240000000000006"]
+
+[voice.entrance.volumes]
+1554240000000000003 = 40
+
+[voice.stream_audio]
+clock_secs = 3600
+
+[voice.stream_audio.entries."1554245914976059392:1554245927860961280:quiet-otter"]
+volume = 50
+muted = true
+last_used_secs = 3000
+
+[media]
+volume = 0.5
+muted = false
+
+[update]
+automatic = true
+
+[chat]
+hide_blocked_messages = false
+hide_crosspost_nudge = true
+trusted_domains = ["example.org"]
+
+[chat.drafts]
+1554245923565993984 = "half a thought"
+1554245923565993985 = "a second draft\nwith a line"
+
+[chat.settings]
+show_send_button = true
+
+[[chat.recent_searches."guild:1554245914976059392"]]
+query = "from:ada"
+ts = 1763100000000
+
+[navigation.last_location]
+channel_id = "1554245923565993984"
+guild_id = "1554245914976059392"
+
+[[navigation.recent_visits]]
+channel_id = "1554245923565993984"
+guild_id = "1554245914976059392"
+ts = 1763100000000
+
+[navigation.selected_channels]
+1554245914976059392 = "1554245923565993984"
+
+[rejoin_voice]
+user_id = "1554240000000000001"
+guild_id = "1554245914976059392"
+channel_id = "1554245927860961280"
+self_mute = false
+self_deaf = false
+at_ms = 1763100000000
+
+[shell]
+close_to_tray = false
+unread_badge = true
+
+[appearance]
+local_theme = "dark"
+theme_sync = true
+zoom = 110

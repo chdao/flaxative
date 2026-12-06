@@ -1,0 +1,31 @@
+{
+  "user": {
+    "id": "1533771692336222210",
+    "username": "maya",
+    "discriminator": "4821",
+    "global_name": null,
+    "avatar": null,
+    "avatar_color": null,
+    "flags": 0
+  },
+  "nick": "Maya (she/her)",
+  "roles": [
+    "1533504967690694662"
+  ],
+  "joined_at": "2026-08-03T09:44:51.208Z",
+  "mute": false,
+  "deaf": false,
+  "profile_flags": 0,
+  "cosmetics": {
+    "nameplate": {
+      "id": "1560000000000000101",
+      "asset": "a_1f2e3d4c"
+    },
+    "name_font": {
+      "id": "1560000000000000201",
+      "asset": "9a8b7c6d",
+      "format": "ttf",
+      "family": "Cosmetics Sans"
+    }
+  }
+}

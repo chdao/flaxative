@@ -1,0 +1,83 @@
+{
+  "guild_id": "1554245914976059392",
+  "users": [
+    {
+      "id": "1554240000000000011",
+      "username": "orla",
+      "discriminator": "0000",
+      "global_name": "Orla",
+      "avatar": null,
+      "avatar_color": 10181046,
+      "bot": false,
+      "system": false,
+      "flags": 0
+    },
+    {
+      "id": "1554240000000000012",
+      "username": "zoe",
+      "discriminator": "0000",
+      "global_name": "Zoé",
+      "avatar": null,
+      "avatar_color": 15105570,
+      "bot": false,
+      "system": false,
+      "flags": 0
+    }
+  ],
+  "members": [
+    {
+      "user": {
+        "id": "1554240000000000011",
+        "username": "orla",
+        "discriminator": "0000",
+        "global_name": "Orla",
+        "avatar": null,
+        "avatar_color": 10181046,
+        "bot": false,
+        "system": false,
+        "flags": 0
+      },
+      "roles": [],
+      "joined_at": "2026-10-04T09:12:40.000Z",
+      "mute": false,
+      "deaf": false
+    },
+    {
+      "user": {
+        "id": "1554240000000000012",
+        "username": "zoe",
+        "discriminator": "0000",
+        "global_name": "Zoé",
+        "avatar": null,
+        "avatar_color": 15105570,
+        "bot": false,
+        "system": false,
+        "flags": 0
+      },
+      "roles": [],
+      "joined_at": "2026-10-05T16:30:02.000Z",
+      "mute": false,
+      "deaf": false
+    }
+  ],
+  "presences": [
+    {
+      "user": {
+        "id": "1554240000000000012",
+        "username": "zoe",
+        "discriminator": "0000",
+        "global_name": "Zoé",
+        "avatar": null,
+        "avatar_color": 15105570,
+        "bot": false,
+        "system": false,
+        "flags": 0
+      },
+      "status": "online",
+      "afk": false,
+      "mobile": false,
+      "custom_status": null,
+      "guild_id": "1554245914976059392"
+    }
+  ]
+}

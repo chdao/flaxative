@@ -1,0 +1,30 @@
+{
+  "cosmetics": {
+    "features": "970a0d5088bd0b2a80703083359f664d1479db22196d701b533c619247d6c909",
+    "member_lists": {
+      "1554245914976059392": "d1f0636107093572f5f69ddf443eb18735b9a74f0b6d375837b3f9995113734f"
+    },
+    "ready": "8f2771a616693db818b2d8cc6dc6c66cdefbca88eb4611f14675fefeef96d8a7"
+  },
+  "cosmetics_accounts": {
+    "features": "970a0d5088bd0b2a80703083359f664d1479db22196d701b533c619247d6c909",
+    "member_lists": {
+      "1554245914976059392": "d1f0636107093572f5f69ddf443eb18735b9a74f0b6d375837b3f9995113734f"
+    },
+    "ready": "8f2771a616693db818b2d8cc6dc6c66cdefbca88eb4611f14675fefeef96d8a7"
+  },
+  "cosmetics_large": {
+    "features": "970a0d5088bd0b2a80703083359f664d1479db22196d701b533c619247d6c909",
+    "member_lists": {
+      "1554245914976059392": "f5ada8ca740a0d282f7f32d66e83c0a4e593a5c7cc28c2cdbe116921f522b3a0"
+    },
+    "ready": "4e3f389b3d7473b35148ccf9fddd06b17525e623aa97659f1a214b85fda9ee9c"
+  },
+  "cosmetics_unsupported": {
+    "features": "cb080a23ac7931ab3d6e5fd717a294cb10d5e440a51ccbbfbe7b8922cc204f96",
+    "member_lists": {
+      "1554245914976059392": "5e9b274bf39962da2ea4f7d0f60f27b4665149b394427e9214307fd7279a993d"
+    },
+    "ready": "7d3682eb44d2b510d5bf20c922b37d2f3a49a353220a7ad7b920eb10ed040668"
+  }
+}

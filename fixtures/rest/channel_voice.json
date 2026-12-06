@@ -1,0 +1,18 @@
+{
+  "id": "1533494601422221316",
+  "guild_id": "1533494601170563073",
+  "name": "Lounge",
+  "type": 2,
+  "position": 2,
+  "bitrate": 64000,
+  "user_limit": 0,
+  "rtc_region": "montreal",
+  "permission_overwrites": [
+    {
+      "id": "1533494601170563073",
+      "type": 0,
+      "allow": "4398046511104",
+      "deny": "0"
+    }
+  ]
+}

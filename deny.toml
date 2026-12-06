@@ -1,0 +1,142 @@
+# cargo-deny configuration for the fluxer-native workspace (`cargo deny check`, run by
+# `cargo xtask ci`). New dependencies only via a plan task that names them (CLAUDE.md).
+
+[graph]
+all-features = true
+
+[output]
+feature-depth = 1
+
+# ---------------------------------------------------------------------------
+# Advisories (RustSec database): vulnerabilities, unmaintained and yanked crates all fail.
+# ---------------------------------------------------------------------------
+[advisories]
+version = 2
+yanked = "deny"
+unmaintained = "all"
+# Per-advisory ignores, e.g. { id = "RUSTSEC-2024-0000", reason = "..." }. Prefer upgrading.
+ignore = [
+    { id = "RUSTSEC-2026-0206", reason = "rustybuzz: unmaintained, no vulnerability; transitive via iced 0.14 (cosmic-text, resvg), no upgrade available" },
+    { id = "RUSTSEC-2026-0192", reason = "ttf-parser: unmaintained, no vulnerability; transitive via iced 0.14 (cosmic-text, resvg), no upgrade available" },
+    # paste arrives with iced 0.14 (Task 16) and with wgpu 27 (`--debug-info`, Task 14).
+    { id = "RUSTSEC-2024-0436", reason = "paste: unmaintained, no vulnerability; transitive via iced 0.14 (wgpu-hal -> metal), no upgrade available" },
+    # `keyring` 4 reaches the Secret Service through `zbus` 5 (`secret-service` 5.2,
+    # `zbus-secret-service-keyring-store` 1.0). zbus 6 folded these three helper crates into
+    # `zbus` itself, and the 5.x ones were then marked unmaintained: a reorganisation, not a
+    # vulnerability, and there is nothing to upgrade to until `secret-service` moves to
+    # zbus 6. Remove these three lines when it has (follow-up issue linked from the Task 12 PR).
+    { id = "RUSTSEC-2026-0370", reason = "zvariant 5 merged into zbus 6; pulled in by keyring's Secret Service store, no upgrade available yet" },
+    { id = "RUSTSEC-2026-0371", reason = "zbus_names 4 merged into zbus 6; pulled in by keyring's Secret Service store, no upgrade available yet" },
+    { id = "RUSTSEC-2026-0372", reason = "zvariant_derive 5 merged into zbus 6; pulled in by keyring's Secret Service store, no upgrade available yet" },
+    # Text chat 9: `syntect` (code highlighting) reads its compiled syntax set with bincode 1.
+    # The bincode team stopped development and calls 1.3.3 complete; no vulnerability, and
+    # syntect has no release without it.
+    { id = "RUSTSEC-2025-0141", reason = "bincode: unmaintained, no vulnerability; syntect's syntax dumps need it, no upgrade available" },
+    # Daily use 10: `fluxer-ui`'s build script reads the vendored `.sublime-syntax` grammars with
+    # syntect's `yaml-load`, which is `yaml-rust` 0.4. Build time only (a build-dependency; not in
+    # the binary), and it reads only files of this repository. syntect has no release on a
+    # maintained YAML crate.
+    { id = "RUSTSEC-2024-0320", reason = "yaml-rust: unmaintained, no vulnerability; build-time only in fluxer-ui's build.rs via syntect yaml-load, reads only vendored grammars" },
+    # Text chat 72: `velopack` 1.2.161 (Windows in-place updates), pinned `=` to the `vpk` CLI that
+    # packs the installer (VPK_VERSION in xtask/src/package/velopack.rs). It depends on
+    # `derivative` 2 and on `zip` 8. The zip advisories below are all about the crate's own
+    # extraction APIs (`ZipArchive::extract`, `ZipStreamReader::extract`); velopack 1.2.161 never
+    # calls them (it reads entries with `by_index` and writes them itself, src/bundle.rs), and
+    # the packages it opens come from our own feed after its size and SHA-256 check. Remove these
+    # when velopack and vpk move to zip 9 together (#466).
+    { id = "RUSTSEC-2024-0388", reason = "derivative: unmaintained, no vulnerability; pulled in by velopack 1.2.161, no release without it" },
+    { id = "RUSTSEC-2026-0367", reason = "zip 8 extract() keeps SUID bits; velopack 1.2.161 does not call extract(), packages are hash-checked from our feed" },
+    { id = "RUSTSEC-2026-0368", reason = "zip 8 extract() symlink targets; velopack 1.2.161 does not call extract(), packages are hash-checked from our feed" },
+    { id = "RUSTSEC-2026-0369", reason = "zip 8 extract() permissions through symlinks; velopack 1.2.161 does not call extract(), packages are hash-checked from our feed" },
+    { id = "RUSTSEC-2026-0429", reason = "zip 8 extract() symlink buffer size; velopack 1.2.161 does not call extract(), packages are hash-checked from our feed" },
+    # #773: four more zip 8 advisories, all fixed only in zip 9 (no 8.x patch release). The only
+    # velopack with zip 9 is 1.3.39-g8d2844f, a pre-release (GitHub and NuGet) that also changes
+    # download paths and progress reporting; it waits for a stable release and a Windows run
+    # (#466). velopack 1.2.161 depends on zip 8 with `default-features = false, features =
+    # ["deflate"]`, so `aes-crypto` and `legacy-zip` are not compiled, and it opens packages with
+    # `ZipArchive::new` + `by_index` only (src/bundle.rs): never `extract`, never `ZipStreamReader`.
+    { id = "RUSTSEC-2026-0545", reason = "zip 8 AES entries read without HMAC check when truncated; needs the aes-crypto feature, which velopack 1.2.161 does not enable (zip 9 needed, velopack 1.2.161 pins 8.6, #466)" },
+    { id = "RUSTSEC-2026-0546", reason = "zip 8 ZipArchive::extract symlink escape; velopack 1.2.161 never calls extract() (by_index only), packages are hash-checked from our feed (zip 9 needed, #466)" },
+    { id = "RUSTSEC-2026-0547", reason = "zip 8 Shrink/Reduce/Implode preallocation; needs the legacy-zip feature, which velopack 1.2.161 does not enable (zip 9 needed, #466)" },
+    { id = "RUSTSEC-2026-0548", reason = "zip 8 ZipStreamReader trusts local-header names; velopack 1.2.161 never uses ZipStreamReader (ZipArchive by_index only) (zip >= 9.0.5 needed, #466)" },
+    # #773: chrono 0.4 is unmaintained (no vulnerability, no patched version). It is used
+    # directly by fluxer-platform (`settings::local_utc_offset_minutes`, the local UTC offset)
+    # and by the vendored livekit, and transitively by `pbjson-types` 0.9 (latest release, it
+    # depends on chrono) through livekit-protocol / livekit-api. Dropping our direct use would
+    # not remove chrono from the graph; remove this when pbjson-types and livekit move off it.
+    { id = "RUSTSEC-2026-0543", reason = "chrono: unmaintained, no vulnerability; required by pbjson-types 0.9 (latest) via livekit-protocol/livekit-api and by vendored livekit, no replacement available in those crates" },
+]
+
+# ---------------------------------------------------------------------------
+# Licenses
+# ---------------------------------------------------------------------------
+[licenses]
+version = 2
+confidence-threshold = 0.93
+# Workspace crates are unpublished; their license is not checked here.
+private = { ignore = true }
+allow = [
+    "MIT",
+    "Apache-2.0",
+    "BSD-2-Clause",
+    "BSD-3-Clause",
+    "ISC",
+    "Zlib",
+    "MPL-2.0",
+    "Unicode-3.0",
+    # Added with iced 0.14 (Task 16): clipboard-win and error-code (Windows clipboard).
+    "BSL-1.0",
+    # Added with iced 0.14 (Task 16): hexf-parse (via naga); also needed for wgpu 27 (Task 14).
+    "CC0-1.0",
+]
+exceptions = [
+    # The fork's Markdown parser (Task 19), the same code the server and the web app run. It
+    # is AGPL like the rest of Fluxer; linking it makes the client binary AGPL-3.0-or-later.
+    { crate = "fluxer_markdown_parser", allow = ["AGPL-3.0-or-later"] },
+    # Build-time only: `system-deps` → `cfg-expr` → `target-lexicon`, which the build scripts
+    # of `pipewire` (Screen share 14) and of `glib`/`gio-sys` (libwebrtc's `glib-main-loop`,
+    # Screen share 4) use to find the system libraries. Apache-2.0 with the LLVM exception,
+    # which only relaxes Apache-2.0.
+    { crate = "target-lexicon", allow = ["Apache-2.0 WITH LLVM-exception"] },
+    # Text chat 72: the Mozilla root certificates `ureq` (through `velopack`, Windows only)
+    # trusts. The data licence of the CA list: permissive, no copyleft.
+    { crate = "webpki-roots", allow = ["CDLA-Permissive-2.0"] },
+    # Desktop shell 2: `ksni`, the Linux tray (StatusNotifierItem). The Unlicense dedicates the
+    # code to the public domain (with a permissive fallback): no copyleft, no attribution.
+    { crate = "ksni", allow = ["Unlicense"] },
+]
+
+# ---------------------------------------------------------------------------
+# Bans
+# ---------------------------------------------------------------------------
+# The crate-isolation rule of Foundation spec §2 (`fluxer-core` must not depend on `iced`,
+# `wgpu`, `winit`, `reqwest` or `tokio-tungstenite`) cannot be expressed here: cargo-deny bans
+# apply to the whole workspace graph and those crates are legitimately used by `fluxer-ui`,
+# `fluxer-api` and `fluxer-gateway`. `cargo xtask ci` enforces it instead by inspecting
+# `cargo tree -p fluxer-core -e normal` (see xtask/src/main.rs, `CORE_BANNED_CRATES`).
+[bans]
+multiple-versions = "warn"
+wildcards = "deny"
+# Workspace path dependencies carry no registry version.
+allow-wildcard-paths = true
+highlight = "all"
+workspace-default-features = "allow"
+external-default-features = "allow"
+deny = []
+skip = []
+skip-tree = []
+
+# ---------------------------------------------------------------------------
+# Sources
+# ---------------------------------------------------------------------------
+[sources]
+unknown-registry = "deny"
+unknown-git = "deny"
+allow-registry = ["https://github.com/rust-lang/crates.io-index"]
+# Fork crates pinned by git rev (`fluxer_markdown_parser`, `libfluxwebp`) are added here by
+# the tasks that introduce them. `fluxer_linux_notifications` is not one of them: it is
+# napi-only, so Task 23 uses `notify-rust` (see crates/fluxer-platform/README.md).
+allow-git = [
+    # Task 19: `fluxer_markdown_parser` (`packages/markdown_parser/rust`), pinned by rev.
+    "https://git.forked.io/charles/fluxer.git",
+]

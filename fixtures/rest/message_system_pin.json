@@ -1,0 +1,31 @@
+{
+  "id": "1569900000000000004",
+  "channel_id": "1533494601355112451",
+  "author": {
+    "id": "1533492756723935786",
+    "username": "charles",
+    "discriminator": "0001",
+    "global_name": "Charles",
+    "avatar": "a5a5a5a5f00df00df00df00da5a5a5a5",
+    "avatar_color": 4886754,
+    "flags": 0
+  },
+  "type": 6,
+  "flags": 0,
+  "content": "",
+  "timestamp": "2026-11-12T09:33:00.000Z",
+  "edited_timestamp": null,
+  "pinned": false,
+  "mention_everyone": false,
+  "tts": false,
+  "mentions": [],
+  "mention_roles": [],
+  "embeds": [],
+  "attachments": [],
+  "stickers": [],
+  "message_reference": {
+    "channel_id": "1533494601355112451",
+    "message_id": "1569900000000000001",
+    "type": 0
+  }
+}

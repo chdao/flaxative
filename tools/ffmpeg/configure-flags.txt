@@ -1,0 +1,59 @@
+# FFmpeg configure flags for the LGPL build Flaxative ships (Text chat spec, video playback;
+# plan Task 63). `build.sh` passes the `[common]` lines and those of the target's section, in
+# order. One flag per line; `#` starts a comment. `xtask/src/ffmpeg.rs` tests that no line
+# enables GPL, nonfree or (L)GPLv3 code, and `build.sh` refuses a `config.h` that does.
+#
+# Bump `revision` in ffmpeg.lock whenever this file changes.
+
+[common]
+--disable-everything
+--disable-autodetect
+--disable-programs
+--disable-doc
+--disable-network
+--disable-debug
+--enable-shared
+--disable-static
+--enable-pic
+# Libraries (libpostproc no longer exists in FFmpeg 8, so there is no --disable-postproc).
+--enable-avcodec
+--enable-avformat
+--enable-avutil
+--enable-swscale
+--enable-swresample
+--enable-avfilter
+# libavdevice with no device compiled in (--disable-everything leaves none): the published
+# rusty_ffmpeg and rsmpeg link and bind all seven libraries (#458; revision 2).
+--enable-avdevice
+# Audio speed (`atempo`) and format conversion for playback.
+--enable-filter=abuffer,abuffersink,aformat,aresample,atempo
+--enable-demuxer=mov,matroska,ogg,mp3,aac,flac,wav
+--enable-parser=h264,hevc,vp8,vp9,av1,aac,opus,vorbis,mpegaudio,flac
+--enable-decoder=h264,hevc,vp8,vp9,av1,libdav1d,mpeg4,aac,opus,vorbis,mp3,flac,pcm_s16le,pcm_f32le
+# For the test clips only (Task 64 encodes them in memory): LGPL encoders and the MP4 muxer.
+--enable-encoder=mpeg4,aac
+--enable-muxer=mp4
+--enable-bsf=h264_mp4toannexb,hevc_mp4toannexb,vp9_superframe_split
+--enable-libdav1d
+# NVIDIA decoding (headers only; the driver's libraries are loaded at run time).
+--enable-ffnvcodec
+--enable-nvdec
+--enable-hwaccel=h264_nvdec,hevc_nvdec,vp8_nvdec,vp9_nvdec,av1_nvdec
+
+[linux]
+--enable-vaapi
+--enable-hwaccel=h264_vaapi,hevc_vaapi,vp8_vaapi,vp9_vaapi,av1_vaapi
+# Every library finds its siblings next to itself (the AppImage's usr/lib/flaxative): build.sh
+# sets RUNPATH=$ORIGIN on each with patchelf after the build (a `$ORIGIN` in --extra-ldflags
+# goes through configure's shell, make and the link shell, each of which may expand it).
+
+[windows]
+--target-os=mingw32
+--arch=x86_64
+--cross-prefix=x86_64-w64-mingw32-
+--enable-cross-compile
+# Win32 threads instead of winpthreads: the DLLs then need no libwinpthread-1.dll at all.
+--enable-w32threads
+--enable-d3d11va
+--enable-hwaccel=h264_d3d11va,hevc_d3d11va,vp9_d3d11va,av1_d3d11va
+--extra-ldflags=-static-libgcc

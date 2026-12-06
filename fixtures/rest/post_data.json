@@ -1,0 +1,56 @@
+{
+  "threads": {
+    "1569950000000000202": {
+      "owner": {
+        "user": {
+          "id": "1533771692336222210",
+          "username": "maya",
+          "discriminator": "4821",
+          "global_name": null,
+          "avatar": null,
+          "avatar_color": null,
+          "flags": 0
+        },
+        "nick": "Maya (she/her)",
+        "roles": [
+          "1533504967690694662"
+        ],
+        "joined_at": "2026-08-03T09:44:51.208Z",
+        "mute": false,
+        "deaf": false,
+        "communication_disabled_until": null,
+        "profile_flags": 0
+      },
+      "first_message": {
+        "id": "1569950000000000202",
+        "channel_id": "1569950000000000202",
+        "author": {
+          "id": "1533771692336222210",
+          "username": "maya",
+          "discriminator": "4821",
+          "global_name": null,
+          "avatar": null,
+          "avatar_color": null,
+          "flags": 0
+        },
+        "type": 0,
+        "flags": 0,
+        "content": "The composer is too bright at night.",
+        "timestamp": "2026-11-05T10:00:00.000Z",
+        "edited_timestamp": null,
+        "pinned": false,
+        "mention_everyone": false,
+        "tts": false,
+        "mentions": [],
+        "mention_roles": [],
+        "embeds": [],
+        "attachments": [],
+        "stickers": []
+      }
+    },
+    "1569950000000000203": {
+      "owner": null,
+      "first_message": null
+    }
+  }
+}

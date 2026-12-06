@@ -1,0 +1,13 @@
+{
+  "mfa": true,
+  "ticket": "fixture-mfa-ticket-0001",
+  "allowed_methods": [
+    "totp",
+    "backup_codes"
+  ],
+  "totp": true,
+  "webauthn": false,
+  "backup_codes": true,
+  "recovery_key": "RKQB-TEST-BBBB-CCCC-DDDD-EEEE-FFFF-0002",
+  "recovery_kit_created_at": "2026-11-26T15:04:05.000Z"
+}

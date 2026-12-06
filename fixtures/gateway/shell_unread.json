@@ -1,0 +1,40 @@
+{
+  "op": 0,
+  "d": {
+    "id": "1554250000000000102",
+    "channel_id": "1554247000000000001",
+    "author": {
+      "id": "1554240000000000002",
+      "username": "ada",
+      "discriminator": "0000",
+      "global_name": "Ada L.",
+      "avatar": null,
+      "avatar_color": 15548997,
+      "flags": 0
+    },
+    "type": 0,
+    "flags": 0,
+    "content": "new playlist is up in the lounge",
+    "timestamp": "2026-11-11T14:05:30.000Z",
+    "edited_timestamp": null,
+    "pinned": false,
+    "mention_everyone": false,
+    "tts": false,
+    "mentions": [],
+    "mention_roles": [],
+    "embeds": [],
+    "attachments": [],
+    "reactions": [],
+    "guild_id": "1554245914976059393",
+    "member": {
+      "nick": null,
+      "avatar": null,
+      "roles": [],
+      "joined_at": "2026-10-05T09:00:00.000Z",
+      "mute": false,
+      "deaf": false
+    }
+  },
+  "s": 8,
+  "t": "MESSAGE_CREATE"
+}

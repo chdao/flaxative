@@ -1,0 +1,13 @@
+{
+  "name": "general-copy",
+  "url": null,
+  "type": 0,
+  "parent_id": "1554245919271026688",
+  "bitrate": null,
+  "user_limit": null,
+  "voice_connection_limit": null,
+  "permission_overwrites": [
+    {"id": "1533494601170563073", "type": 0, "allow": "0", "deny": "2048"},
+    {"id": "1533504967690694662", "type": 1, "allow": "2048", "deny": "0"}
+  ]
+}

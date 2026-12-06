@@ -1,0 +1,11 @@
+{
+  "op": 0,
+  "d": {
+    "p2p": true,
+    "ice_servers": [{"urls": ["stun:stun.fluxer.example:3478"]}],
+    "connection_id": "amber-kestrel",
+    "channel_id": "1554250000000000001"
+  },
+  "s": 15,
+  "t": "VOICE_SERVER_UPDATE"
+}

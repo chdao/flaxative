@@ -1,0 +1,5 @@
+Made from documentation, not recorded (game activity Task 2, 2026-11-21).
+Sources: spec section 6.2 (Steam variables, reaper line, Flatpak root), proc(5) for stat/status/environ,
+the KeyValues shape of libraryfolders.vdf and appmanifest_<id>.acf as described by the
+steamlocate crate and community copies (secondary). Replace this tree with the owner's
+`game_probe --fixture` output and delete this file.

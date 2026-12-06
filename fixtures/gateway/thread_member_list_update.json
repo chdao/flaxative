@@ -1,0 +1,62 @@
+{
+  "op": 0,
+  "d": {
+    "guild_id": "1533494601170563073",
+    "thread_id": "1569950000000000301",
+    "members": [
+      {
+        "user_id": "1533492756723935786",
+        "join_timestamp": "2026-11-12T11:00:00.000Z",
+        "flags": 2,
+        "member": {
+          "user": {
+            "id": "1533492756723935786",
+            "username": "charles",
+            "discriminator": "0001",
+            "global_name": "Charles",
+            "avatar": "a5a5a5a5f00df00df00df00da5a5a5a5",
+            "avatar_color": 4886754,
+            "flags": 0
+          },
+          "nick": null,
+          "avatar": null,
+          "banner": null,
+          "accent_color": null,
+          "roles": [],
+          "joined_at": "2026-08-01T10:00:00.000Z",
+          "mute": false,
+          "deaf": false,
+          "communication_disabled_until": null
+        },
+        "presence": {
+          "user": {
+            "id": "1533492756723935786",
+            "username": "charles",
+            "discriminator": "0001",
+            "global_name": "Charles",
+            "avatar": "a5a5a5a5f00df00df00df00da5a5a5a5",
+            "avatar_color": 4886754,
+            "flags": 0
+          },
+          "status": "online",
+          "mobile": false,
+          "afk": false,
+          "custom_status": null
+        }
+      },
+      {
+        "user_id": "1533771692336222210",
+        "join_timestamp": "2026-11-12T11:05:00.000Z",
+        "flags": 0,
+        "member": null,
+        "presence": {
+          "status": "offline",
+          "mobile": false,
+          "afk": false
+        }
+      }
+    ]
+  },
+  "s": 53,
+  "t": "THREAD_MEMBER_LIST_UPDATE"
+}

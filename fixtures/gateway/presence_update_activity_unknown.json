@@ -1,0 +1,46 @@
+{
+  "op": 0,
+  "d": {
+    "user": {
+      "id": "1554240000000000002",
+      "username": "ada",
+      "discriminator": "0000",
+      "global_name": "Ada L.",
+      "avatar": "2b7c9e1f0a3d4c56",
+      "avatar_color": 15548997,
+      "bot": false,
+      "system": false,
+      "flags": 0
+    },
+    "status": "online",
+    "mobile": false,
+    "afk": false,
+    "custom_status": null,
+    "activities": [
+      {
+        "type": 2,
+        "name": "Example Song",
+        "started_at": 1795285800000,
+        "details": "from a newer server"
+      },
+      {
+        "type": 0,
+        "name": "Example Quest",
+        "started_at": 1795285800000,
+        "details": "extra member",
+        "assets": {
+          "large_image": "x"
+        },
+        "party": null
+      },
+      {
+        "type": 0,
+        "name": "Second Example",
+        "started_at": 1795285800000
+      }
+    ],
+    "guild_id": "1554245914976059392"
+  },
+  "s": 8,
+  "t": "PRESENCE_UPDATE"
+}

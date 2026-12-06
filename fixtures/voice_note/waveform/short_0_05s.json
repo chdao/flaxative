@@ -1,0 +1,13 @@
+{
+	"input": {
+		"kind": "ramp",
+		"len": 2400,
+		"amp": 20000
+	},
+	"sample_rate": 48000,
+	"start_s": 0,
+	"end_s": 0.05,
+	"points": 1,
+	"waveform": "/w==",
+	"duration": 1
+}

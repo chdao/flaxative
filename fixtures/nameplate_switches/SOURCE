@@ -1,0 +1,13 @@
+# Vendored byte for byte from the fork, never edited here (as `../guild_tags/`).
+# Source: charles/fluxer, packages/constants/fixtures/nameplate_switches/
+# Fork commit: 468f3520f43b9ec3ea89058db5bd50e858a98b0e (branch fix-cosmetics-default, the server half of charles/fluxer-native#1541:
+# NOT MERGED; re-vendor from the fork's main once it merges). Re-vendor with
+# `git show <commit>:<path> > <file>` for each file, `cmp` it against the fork's blob, and rewrite the
+# hashes below (`sha256sum`). `crates/fluxer-proto/tests/nameplate_switches.rs` (`fixtures_match_source`)
+# checks that every file of this directory but SOURCE is listed here and that its SHA-256 matches.
+da9b063a7af9ce75a778478b2ff54157c4e7871e0a3dc0c9efc880046aea6227  README.md
+378da450c7a16860731db04b8336e78a12a35f7367ad0011789888fb9eca7f57  discovery_features.json
+7ccf52d0ed6724ab0b5ff2f6f4e83f6816476b4f188e5c7e466833eb75aa4567  patch_both_off_request.json
+5e432d32ab4a510acd04603f6bd2f6f3f319fb6daf1530a27b0cde0da068b4f3  patch_hide_external_request.json
+582365415a6b96d76e012a56d0891f3771f49200897bc06ee02128e3ea05ccd0  patch_keep_inside_request.json
+3569915fe941c8f9c102002121e06fd65708bc5fd26bebc0e13b2565af6635f3  ready_gateway_features.json

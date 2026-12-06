@@ -1,0 +1,7 @@
+# Seeds for failure cases proptest has generated in the past. It is
+# automatically read and these particular cases re-run before any
+# novel cases are generated.
+#
+# It is recommended to check this file in to source control so that
+# everyone who runs the test benefits from these saved cases.
+cc 62c3cbf04d76857dc774b1d49888762dc2e1831b3fa10019fca63ddb88d034c2 # shrinks to text = "\0¡\u{b}A\u{b}A\0A\0!\u{b}¡\0 ¡¡¡\0\00aAaa Aaa¡A¡a0¡a ¡¡00¡¡\u{b}¡A ¡¡¡A\0¡¡\u{b}ª\u{6}+\":%SN\\U\u{3b60a}\u{b}%5r${A\u{3c4d3}\u{dd3f5}/\u{8}:%\u{100a4d}$}=s:]𨁋拼𬿌\r<𢞩\u{af8fb}/¢y\u{9b8fc}\u{f78b5}\tc{\u{e6cd0}\u{91f74}𩍮\u{cee9b}.\u{8b35c}$\u{6}\u{feff}�\u{1b}\u{5}=璂&\u{1}\r𤳶\u{202e}\"\u{7f}\0\u{35315}:\u{4d5e3}\u{3}//P-K𣥿\"\u{cec5c}\u{ffdf4}.\01\u{b0eb1}s&\ry\t=𣐜\r\u{b6824}uo\u{ec9c9}\u{86}L\u{7f}Ém\u{733cd}\u{b}{#¥«\u{6}D\u{7}&%\u{b0be8}\u{b30e2}.\\.t=<=H\u{e017d}.,\u{10baf7}🕴%¥\u{1}\u{10dc2}\u{7f}\u{7b645}$\"Ⱥ\u{ddb35} Ⱥ\u{feff}.:&\u{1000c4}\"\u{8}\tT&\0Ç'${\u{868e0}EHE\u{202e}\u{ea263}\u{d4703}\u{ec7ac}\0🕴¥&&/Xw\u{43ea3}\u{f99d3}=\u{75836}\u{d8fc4}\u{1063a7}\u{9e449}\u{6a98d}\u{feff}y\u{202e}Ñ\u{1b73f}Ü{\u{1c68f}::g\0\u{1b}\t\u{7}\u{817e8} ¥\u{e225b}\u{85fc6}$3\u{3642e}\u{e8511}.\r{"

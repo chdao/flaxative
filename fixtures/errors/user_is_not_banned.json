@@ -1,0 +1,11 @@
+{
+  "code": "INVALID_FORM_BODY",
+  "message": "Input Validation Error",
+  "errors": [
+    {
+      "path": "user_id",
+      "message": "This user isn't banned.",
+      "code": "USER_IS_NOT_BANNED"
+    }
+  ]
+}

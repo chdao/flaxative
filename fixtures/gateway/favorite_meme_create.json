@@ -1,0 +1,36 @@
+{
+  "op": 0,
+  "d": {
+    "id": "1300000000000000002",
+    "user_id": "1533492756723935786",
+    "name": "cat wave",
+    "alt_text": null,
+    "tags": [
+      "cat",
+      "wave"
+    ],
+    "attachment_id": "1300000000000000010",
+    "filename": "cat.mp4",
+    "content_type": "video/mp4",
+    "content_hash": null,
+    "size": 482133,
+    "width": 498,
+    "height": 280,
+    "duration": 3.2,
+    "url": "https://media.example.invalid/attachments/1533492756723935786/1300000000000000010/cat.mp4?ex=0&is=0&hm=0",
+    "is_gifv": true,
+    "gif_slug": "cat-wave",
+    "gif_provider": "klipy",
+    "media": {
+      "mp4": {
+        "src": "https://static.klipy.com/cat.mp4",
+        "proxy_src": "https://media.example.invalid/external/abc/cat.mp4",
+        "width": 498,
+        "height": 280
+      }
+    },
+    "placeholder": "mAgKBQB3eHiAeIeAeHiAeHiAeA=="
+  },
+  "s": 48,
+  "t": "FAVORITE_MEME_CREATE"
+}

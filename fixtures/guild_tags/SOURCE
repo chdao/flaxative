@@ -1,0 +1,30 @@
+# Vendored byte for byte from the fork, never edited here (as `../cosmetics/flags/`).
+# Source: charles/fluxer, packages/constants/fixtures/guild_tags/
+# Fork commit: fbd71de2ef6899691d9e3a05436ce6cc72760dc9 (branch feat-guild-tags, the server half of charles/fluxer-native#1530:
+# NOT MERGED; re-vendor from the fork's main once it merges). Re-vendor with
+# `git show <commit>:<path> > <file>` for each file, `cmp` it against the fork's blob, and rewrite the
+# hashes below (`sha256sum`). `crates/fluxer-proto/tests/guild_tags.rs` (`fixtures_match_source`)
+# checks that every file of this directory but SOURCE is listed here and that its SHA-256 matches.
+1dcf671039acbd98329f15aef48c2bfda3692c4d13b4426bc1b9afb3d0c2136b  README.md
+feab646694aee921753cd7247fca8e61d0cb7c85de3ab42371ef6692c92aaca1  discovery_features.json
+453db72a7bb4290b0a3aa62216c433aed09ad2caf06192535a2f570159fde374  guild_tag.json
+edaf77ea0062a6e462ec25004dad9362a021212b5e920e1513bbaf00eaecd10e  guild_tag_no_badge.json
+5d9ba15b29a9267c45e40101505866d40fb7b2b8a63d475e2d358c25e39d78b6  guild_tag_unicode_badge.json
+d969af5593f008cc7221218827432d78cc1775031564d48fdadcdf0550794959  guild_tag_update_event.json
+b54b8576921cfef12f08c0e43baced11dafa27f1779eaefa0c4b065c2692d636  guild_tag_update_removed_event.json
+a1e8d5db127cf41c2ce69d1964af38f6f0e82abe6904ceb421ee1440a1fbcd99  guild_without_tag.json
+aa3f4a648054e012a98d6284ce6a1941716e5109b7b552420490c8b949374b50  guild_with_tag.json
+fd5488e632c8a345634676e5a07a5798e95fc2ef3dd21ed06d8b77822350271d  member_with_tag.json
+d1fb69ba5401c2dd1673bbc3df03abeaa4a6118a697ae43f5e4abcd8c4772035  patch_hide_other_tags_request.json
+e90af40fe57ad3b7d8a72997e3bb19af116178be0543540f9b1807009871bd7a  patch_legacy_request.json
+635b990442a66e1b80c2159ec5172a3dcde3355e3c51f68329741f8df3732ef3  ready_gateway_features.json
+fd36b9352de914aa8e6557690d61879af61c0c57b257265b65c657ed61e7373a  set_tag_request.json
+6c0dc834a891031b76a23ea786d52a90af062a76bdfda550d784050f4be6e8fa  set_tag_unicode_request.json
+cee6257401e883ee3c725da3698fa44b2e8d3c97c0ea8b885f181da9b8fc0ebb  tag_card.json
+f48a20969a1a7ab5b4370162d35c742c56d721368d953b3e01592e5bc4264f6f  tag_card_without_invite.json
+f332137e222fffa6865da78dce19ba8fbbc0a619fcac4cdb5bc9493eb5020d74  text_validation.json
+963767b9b1092cd002ca81153ea10edb3c5353ae26d24b835031f95ed5000e57  user_with_tag.json
+aed697a0576db872bf65e6084f5f37b917a51f13ab10d06ac0c6b68cfaccf533  wear_cleared_response.json
+222978b9fc0216608fdc250007061c583d90095c619e0ab60b987a29c9125e2b  wear_clear_request.json
+96e7167fe5584c5fd73aa7cd544349466da04db85216e03643c131223115f343  wear_request.json
+89b6d312546b3a8fa28893882d78d89af7671ceefe2cfd679a23501f92783e19  wear_response.json

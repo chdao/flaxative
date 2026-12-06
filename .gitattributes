@@ -1,0 +1,21 @@
+# Check out every text file with LF on every OS: rustfmt.toml sets newline_style = "Unix", so a
+# CRLF checkout (Windows git default core.autocrlf=true) fails `cargo fmt --check` in CI.
+* text=auto eol=lf
+
+# Binary fixtures and assets must never be touched.
+*.png binary
+*.webp binary
+*.ico binary
+*.ttf binary
+*.otf binary
+*.svgz binary
+*.woff2 binary
+*.zst binary
+*.mp3 binary
+*.ogg binary
+*.m4a binary
+*.wav binary
+
+# Vendored cosmic-text: two published files have CRLF line endings; keep them byte for byte.
+third_party/cosmic-text/sample/crlf.txt -text
+third_party/cosmic-text/fonts/Inter-LICENSE -text

@@ -1,0 +1,82 @@
+{
+  "api_code_version": 1,
+  "endpoints": {
+    "api": "https://elsewhere.example/api",
+    "api_client": "https://elsewhere.example/api",
+    "api_public": "https://elsewhere.example/api",
+    "gateway": "wss://elsewhere.example/gateway",
+    "media": "https://elsewhere.example/media",
+    "static_cdn": "https://elsewhere.example",
+    "marketing": "https://elsewhere.example/marketing",
+    "admin": "https://elsewhere.example/admin",
+    "invite": "https://elsewhere.example/invite",
+    "gift": "https://elsewhere.example/gift",
+    "webapp": "https://elsewhere.example"
+  },
+  "captcha": {
+    "provider": "none"
+  },
+  "features": {
+    "voice_enabled": true,
+    "stripe_enabled": false,
+    "self_hosted": true,
+    "presigned_attachment_uploads": false,
+    "emails_enabled": false
+  },
+  "gif": {
+    "provider": "klipy",
+    "display_name": "Klipy",
+    "attribution_required": false
+  },
+  "sso": {
+    "enabled": false,
+    "enforced": false,
+    "display_name": null,
+    "button_label": null,
+    "redirect_uri": "https://elsewhere.example/sso/callback"
+  },
+  "registration": {
+    "mode": "open",
+    "admin_registration_urls_enabled": true
+  },
+  "community": {
+    "single_community": false,
+    "single_community_guild_id": null,
+    "direct_messages_disabled": false
+  },
+  "services": {
+    "gif_enabled": false,
+    "youtube_enabled": true,
+    "bluesky_enabled": false
+  },
+  "limits": {
+    "version": 2,
+    "traitDefinitions": [
+      "premium"
+    ],
+    "rules": [
+      {
+        "id": "default",
+        "overrides": {
+          "max_guild_emojis": 250
+        }
+      }
+    ],
+    "defaultsHash": "fixture-defaults-hash"
+  },
+  "push": {
+    "public_vapid_key": null
+  },
+  "app_public": {
+    "branding": {
+      "product_name": "Fluxer",
+      "theme_color": "#4a90e2"
+    },
+    "setup": {
+      "configured": true
+    },
+    "registration": {
+      "collect_date_of_birth": false
+    }
+  }
+}
