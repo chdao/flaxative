@@ -28,11 +28,11 @@ lists.
 
 Fork paths (`app/` = `fluxer_app/src/features/`, `api/` = `fluxer_api/src/api/`) at a654f1286.
 Native paths: `proto` = `crates/fluxer-proto/src/models/auth.rs`, `api` =
-`crates/fluxer-api/src/auth.rs`, `core` = `crates/fluxer-core/src/recovery.rs`, `session.rs`
-and `client/{accounts,links}.rs`, `ui` = `crates/fluxer-ui/src/screens/login/forgot.rs` (and
+`crates/fluxer-api/src/auth.rs`, `core` = `crates/flaxative-core/src/recovery.rs`, `session.rs`
+and `client/{accounts,links}.rs`, `ui` = `crates/flaxative-ui/src/screens/login/forgot.rs` (and
 `login.rs` for the sign-in form's link, `settings/recovery_kit_modal.rs` for the kit card),
 `devserver` = `crates/fluxer-devserver/src/recovery.rs`. Screenshots are the golden images of
-`crates/fluxer-ui/tests/screenshots.rs` (dark and `light_*`).
+`crates/flaxative-ui/tests/screenshots.rs` (dark and `light_*`).
 
 ## The flows
 

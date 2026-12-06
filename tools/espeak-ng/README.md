@@ -1,6 +1,6 @@
 # eSpeak NG (read aloud)
 
-The GPL-3.0-or-later eSpeak NG Flaxative ships: Kokoro's phonemes (`fluxer-speech`) and the
+The GPL-3.0-or-later eSpeak NG Flaxative ships: Kokoro's phonemes (`flaxative-speech`) and the
 Linux system voice. Spec: `docs/superpowers/specs/2026-12-04-fluxer-native-read-aloud-design.md`
 §8; the pin's reasons: `docs/superpowers/research/2026-12-04-read-aloud-spike.md` §4.
 

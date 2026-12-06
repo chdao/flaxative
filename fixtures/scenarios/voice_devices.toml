@@ -1,6 +1,6 @@
 # "Voice connection confirmation" (#1539): the voice scenario with the signed-in user (charlie)
 # already in voice on other devices, so that joining asks first
-# (`fluxer --devserver voice_devices`).
+# (`flaxative --devserver voice_devices`).
 #
 # Right after READY (the timeline's first steps) charlie is in
 #   Hangout: on a phone (`charlie-phone`), besides ada, grace and hedy;

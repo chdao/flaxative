@@ -1,5 +1,5 @@
 //! The pinned eSpeak NG (`tools/espeak-ng/espeak-ng.lock`, read aloud plan Task 3): the
-//! prebuilt archive (library and its compiled data) that `fluxer-speech` links
+//! prebuilt archive (library and its compiled data) that `flaxative-speech` links
 //! and the packages ship, fetched and checked like FFmpeg's ([`crate::prebuilt`]).
 //!
 //! The archive holds `lib/libespeak-ng.so.1` (Linux) or `bin/libespeak-ng.dll` with the MSVC
@@ -20,7 +20,7 @@ pub const LOCK_PATH: &str = "tools/espeak-ng/espeak-ng.lock";
 pub const BUILD_SCRIPT: &str = "tools/espeak-ng/build.sh";
 /// Every archive has it; a fetched directory holding it is complete.
 pub const BUILDINFO: &str = "buildinfo.txt";
-/// The fetched directory, read by `fluxer-speech`'s build script (link search path, dev
+/// The fetched directory, read by `flaxative-speech`'s build script (link search path, dev
 /// RUNPATH) and by its tests (the data).
 pub const DIR_ENV: &str = "FLUXER_ESPEAK_NG_DIR";
 /// The data directory inside the archive and the packages.

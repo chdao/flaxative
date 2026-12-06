@@ -1,7 +1,7 @@
 //! fluxer-native patch (PATCHES.md): tests of the patches, with files built byte by byte from
 //! the layouts of the cosmetics re-check 2 (findings 1, 2, 3 and 7). Each fails with the
 //! published 0.2.4. How much each layout made 0.2.4 allocate is measured by
-//! `crates/fluxer-platform/tests/decode_peak_alloc.rs` (this crate forbids the unsafe code a
+//! `crates/flaxative-platform/tests/decode_peak_alloc.rs` (this crate forbids the unsafe code a
 //! counting allocator needs).
 
 use std::io::Cursor;

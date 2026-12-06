@@ -30,7 +30,7 @@
 //! presence. `IDENTIFY` carries the remembered presence, and after `RESUMED` it is sent once
 //! more, since the server may have dropped it with the old socket. That re-send is the new
 //! socket's first op 3: the store counts it against the gateway's op 3 budget (#1154,
-//! `fluxer_core::presence::OP3_BUDGET`), which the machine does not keep.
+//! `flaxative_core::presence::OP3_BUDGET`), which the machine does not keep.
 //!
 //! The presence is remembered as it was sent (its raw `d`), never read back through the
 //! lenient model, which drops the write-only `steam_app_id` (game icons spec §5.1). A resumed

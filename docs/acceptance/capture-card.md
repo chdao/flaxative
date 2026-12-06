@@ -38,7 +38,7 @@ PR of Task 9 stays open and #183 stays open.
 
 ### The end-to-end test
 
-`apps/fluxer/tests/capture_card_acceptance.rs::capture_card_session_end_to_end` runs the
+`apps/flaxative/tests/capture_card_acceptance.rs::capture_card_session_end_to_end` runs the
 whole client (runtime, store, capture runtime with its device capturer, audio runtime with
 the line input, camera runtime, gateway and REST over loopback) against the in-process
 devserver playing `fixtures/scenarios/capture-card.toml`. The fake camera stands for the
@@ -71,35 +71,35 @@ complete it. No device, no window. Like the camera's, it runs only under
 
 ### What else the suite covers
 
-- **Core** (`crates/fluxer-core/tests/stream_device.rs`, `stream_params.rs`,
+- **Core** (`crates/flaxative-core/tests/stream_device.rs`, `stream_params.rs`,
   `stream_golive.rs`; Capture card 1): the device context's quality mapping, `motion` and
   `Balanced`, go-live with a device through the same machine, both same-device rules,
   pairing → chosen input → summary strings, audio failure keeps the share, `Stalled` /
   `Resumed`, and the property test `no_device_or_line_input_is_open_with_no_use`.
-- **Capture** (`crates/fluxer-capture/tests/camera_stream_modes.rs`, `camera/pair.rs`;
+- **Capture** (`crates/flaxative-capture/tests/camera_stream_modes.rs`, `camera/pair.rs`;
   Capture card 2): `choose_for_stream` over the transcribed card mode lists and its
   agreement with `format::choose`; pairing on udev strings, temporary sysfs trees, in-memory
   container ids and names; `listing_and_pairing_open_nothing`.
-- **Audio** (`crates/fluxer-audio/tests/line_input.rs`; Capture card 3): 48 kHz stereo 10 ms
+- **Audio** (`crates/flaxative-audio/tests/line_input.rs`; Capture card 3): 48 kHz stereo 10 ms
   frames, a mono input doubled, other rates resampled, a tone below the gate threshold
   unchanged, the microphone bit for bit unaffected, the monitor routed to the sounds output
   and absent when off, loss, close, no allocation in the callbacks.
-- **Voice** (`crates/fluxer-voice`, Capture card 4): a `motion` share from a non-screencast
+- **Voice** (`crates/flaxative-voice`, Capture card 4): a `motion` share from a non-screencast
   source; `livekit_interop.rs` (`FLUXER_LIVEKIT_TESTS=1`): a 1080p60 motion share received as
   a `screen_share` track per codec, measured against a screencast share (spikes doc,
   "Motion shares").
-- **Runtime** (`apps/fluxer/tests/device_share_runtime.rs`, Capture card 5 and 7): the mode
+- **Runtime** (`apps/flaxative/tests/device_share_runtime.rs`, Capture card 5 and 7): the mode
   per quality (1080p60 from a 1080p60 + 4K30 card with the entitlement, 720p30 without, a
   30-only card's rate), frames only while live, the preview's own key, `open_now == 0` and
   the line input closed after every ending, stereo sound and never the microphone, the
   sound's loss, the device's loss, `Busy` both ways, pairing on list changes opening nothing,
   no bytes in the log or the recording, the shutdown, the Wayland row before any share.
-- **Interop** (`apps/fluxer/tests/voice_livekit.rs`, `FLUXER_LIVEKIT_TESTS=1`, Capture card
+- **Interop** (`apps/flaxative/tests/voice_livekit.rs`, `FLUXER_LIVEKIT_TESTS=1`, Capture card
   7): the real runtime with the fake card streams to a second native session on a local
   `livekit-server`: the picture at the captured size, a stereo `screen_share_audio` track
   with a tone per channel, none in the microphone's track; the motion flag in the room;
   stopping unpublishes both and releases the devices.
-- **UI** (`crates/fluxer-ui/tests/screenshare_picker.rs`, Capture card 6): the Devices tab,
+- **UI** (`crates/flaxative-ui/tests/screenshare_picker.rs`, Capture card 6): the Devices tab,
   "Select" and "Stream", the disabled camera device, the Wayland rows, the "Audio device"
   submenu, the summaries; goldens `picker_devices`, `picker_devices_selected`,
   `picker_devices_empty`, `picker_devices_in_use_as_camera`, `picker_devices_no_picture`,
@@ -158,11 +158,11 @@ from a terminal); `FLUXER_LOG=info` is the default and shows every line named he
 2. **The probe** (from the repository, card plugged in, console on):
 
    ```text
-   cargo run -p fluxer-capture --example camera_probe -- list
-   cargo run -p fluxer-capture --example camera_probe -- modes <n>
+   cargo run -p flaxative-capture --example camera_probe -- list
+   cargo run -p flaxative-capture --example camera_probe -- modes <n>
    pw-dump | jq -r '.[] | select(.info.props["media.class"] == "Audio/Source") | "pipewire:\(.info.props["node.name"])\t\(.info.props["node.description"])"' > /tmp/inputs.tsv
-   cargo run -p fluxer-capture --example camera_probe -- pair --inputs /tmp/inputs.tsv
-   cargo run -p fluxer-capture --example camera_probe -- pair
+   cargo run -p flaxative-capture --example camera_probe -- pair --inputs /tmp/inputs.tsv
+   cargo run -p flaxative-capture --example camera_probe -- pair
    ```
 
    (`<n>` is the card's number in `list`'s camera list.)
@@ -244,9 +244,9 @@ console on:
 2. **The probe**
 
    ```text
-   cargo run -p fluxer-capture --example camera_probe_win -- list
-   cargo run -p fluxer-capture --example camera_probe_win -- modes <n>
-   cargo run -p fluxer-capture --example camera_probe -- pair
+   cargo run -p flaxative-capture --example camera_probe_win -- list
+   cargo run -p flaxative-capture --example camera_probe_win -- modes <n>
+   cargo run -p flaxative-capture --example camera_probe -- pair
    ```
 
    - [ ] `camera_probe_win list`: the card by its friendly name and a short hash of its

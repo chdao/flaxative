@@ -24,7 +24,7 @@ use std::time::{Duration, Instant};
 use anyhow::{Context, Result, ensure};
 
 /// The server the tests connect to (`ws://host:port`). Read by
-/// `crates/fluxer-voice/tests/livekit_interop.rs` and `apps/fluxer/tests/voice_livekit.rs`.
+/// `crates/flaxative-voice/tests/livekit_interop.rs` and `apps/flaxative/tests/voice_livekit.rs`.
 pub const URL_ENV: &str = "FLUXER_LIVEKIT_URL";
 /// The API key the tests sign their tokens with (default: the dev key, `devkey`).
 pub const KEY_ENV: &str = "FLUXER_LIVEKIT_KEY";

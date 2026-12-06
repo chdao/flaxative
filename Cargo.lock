@@ -2026,38 +2026,26 @@ dependencies = [
 ]
 
 [[package]]
-name = "float-cmp"
-version = "0.9.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "98de4bbd547a563b716d8dfa9aad1cb19bfab00f4fa09a6a4ed21dbcf44ce9c4"
-
-[[package]]
-name = "float-ord"
-version = "0.3.2"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "8ce81f49ae8a0482e4c55ea62ebbd7e5a686af544c00b9d090bba3ff9be97b3d"
-
-[[package]]
-name = "fluxer"
+name = "flaxative"
 version = "0.1.0"
 dependencies = [
  "base64 0.23.1",
  "bytes",
  "clap",
+ "flaxative-audio",
+ "flaxative-capture",
+ "flaxative-core",
+ "flaxative-media-playback",
+ "flaxative-platform",
+ "flaxative-speech",
+ "flaxative-status-api",
+ "flaxative-ui",
+ "flaxative-video",
+ "flaxative-voice",
  "fluxer-api",
- "fluxer-audio",
- "fluxer-capture",
- "fluxer-core",
  "fluxer-devserver",
  "fluxer-gateway",
- "fluxer-media-playback",
- "fluxer-platform",
  "fluxer-proto",
- "fluxer-speech",
- "fluxer-status-api",
- "fluxer-ui",
- "fluxer-video",
- "fluxer-voice",
  "futures-util",
  "getrandom 0.4.3",
  "iced",
@@ -2083,28 +2071,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "fluxer-api"
-version = "0.1.0"
-dependencies = [
- "base64 0.23.1",
- "bytes",
- "fluxer-proto",
- "futures-util",
- "reqwest",
- "ring",
- "secrecy",
- "serde",
- "serde_json",
- "thiserror 2.0.21",
- "tokio",
- "tracing",
- "url",
- "uuid",
- "wiremock",
-]
-
-[[package]]
-name = "fluxer-audio"
+name = "flaxative-audio"
 version = "0.1.0"
 dependencies = [
  "bytes",
@@ -2121,11 +2088,11 @@ dependencies = [
 ]
 
 [[package]]
-name = "fluxer-capture"
+name = "flaxative-capture"
 version = "0.1.0"
 dependencies = [
- "fluxer-capture",
- "fluxer-video",
+ "flaxative-capture",
+ "flaxative-video",
  "libwebrtc",
  "pipewire",
  "proptest",
@@ -2143,10 +2110,10 @@ dependencies = [
 ]
 
 [[package]]
-name = "fluxer-core"
+name = "flaxative-core"
 version = "0.1.0"
 dependencies = [
- "fluxer-emoji",
+ "flaxative-emoji",
  "fluxer-proto",
  "proptest",
  "regex",
@@ -2161,36 +2128,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "fluxer-devserver"
-version = "0.1.0"
-dependencies = [
- "axum",
- "bytes",
- "clap",
- "fluxer-api",
- "fluxer-gateway",
- "fluxer-proto",
- "futures-util",
- "hyper",
- "hyper-util",
- "image",
- "reqwest",
- "ring",
- "secrecy",
- "serde",
- "serde_json",
- "sha2 0.11.1",
- "thiserror 2.0.21",
- "tokio",
- "tokio-tungstenite 0.30.0",
- "toml",
- "tracing",
- "url",
- "uuid",
-]
-
-[[package]]
-name = "fluxer-emoji"
+name = "flaxative-emoji"
 version = "0.1.0"
 dependencies = [
  "serde",
@@ -2198,31 +2136,12 @@ dependencies = [
 ]
 
 [[package]]
-name = "fluxer-gateway"
+name = "flaxative-media-playback"
 version = "0.1.0"
 dependencies = [
- "fluxer-proto",
- "futures-util",
- "proptest",
- "rustls",
- "rustls-native-certs",
- "secrecy",
- "serde_json",
- "thiserror 2.0.21",
- "tokio",
- "tokio-tungstenite 0.30.0",
- "tracing",
- "url",
- "zstd",
-]
-
-[[package]]
-name = "fluxer-media-playback"
-version = "0.1.0"
-dependencies = [
- "fluxer-audio",
- "fluxer-media-playback",
- "fluxer-video",
+ "flaxative-audio",
+ "flaxative-media-playback",
+ "flaxative-video",
  "rsmpeg",
  "rusty_ffmpeg",
  "tempfile",
@@ -2231,7 +2150,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "fluxer-mf"
+name = "flaxative-mf"
 version = "0.1.0"
 dependencies = [
  "thiserror 2.0.21",
@@ -2241,7 +2160,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "fluxer-platform"
+name = "flaxative-platform"
 version = "0.1.0"
 dependencies = [
  "arboard",
@@ -2252,11 +2171,11 @@ dependencies = [
  "cosmic-text",
  "directories",
  "evdev",
- "fluxer-core",
+ "flaxative-core",
+ "flaxative-platform",
+ "flaxative-ui",
  "fluxer-devserver",
- "fluxer-platform",
  "fluxer-proto",
- "fluxer-ui",
  "futures-util",
  "getrandom 0.4.3",
  "iced",
@@ -2300,24 +2219,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "fluxer-proto"
-version = "0.1.0"
-dependencies = [
- "base64 0.23.1",
- "bitflags 2.13.2",
- "proptest",
- "secrecy",
- "serde",
- "serde_json",
- "sha2 0.11.1",
- "thiserror 2.0.21",
- "time",
- "tracing",
- "url",
-]
-
-[[package]]
-name = "fluxer-speech"
+name = "flaxative-speech"
 version = "0.1.0"
 dependencies = [
  "fancy-regex",
@@ -2331,11 +2233,11 @@ dependencies = [
 ]
 
 [[package]]
-name = "fluxer-status-api"
+name = "flaxative-status-api"
 version = "0.1.0"
 dependencies = [
  "bytes",
- "fluxer-core",
+ "flaxative-core",
  "fluxer-proto",
  "futures-util",
  "secrecy",
@@ -2347,15 +2249,15 @@ dependencies = [
 ]
 
 [[package]]
-name = "fluxer-ui"
+name = "flaxative-ui"
 version = "0.1.0"
 dependencies = [
  "base64 0.23.1",
- "fluxer-core",
+ "flaxative-core",
+ "flaxative-emoji",
+ "flaxative-video",
  "fluxer-devserver",
- "fluxer-emoji",
  "fluxer-proto",
- "fluxer-video",
  "fluxer_markdown_parser",
  "iced",
  "iced_wgpu",
@@ -2374,7 +2276,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "fluxer-video"
+name = "flaxative-video"
 version = "0.1.0"
 dependencies = [
  "image",
@@ -2384,16 +2286,16 @@ dependencies = [
 ]
 
 [[package]]
-name = "fluxer-voice"
+name = "flaxative-voice"
 version = "0.1.0"
 dependencies = [
- "fluxer-capture",
- "fluxer-core",
- "fluxer-media-playback",
- "fluxer-mf",
+ "flaxative-capture",
+ "flaxative-core",
+ "flaxative-media-playback",
+ "flaxative-mf",
+ "flaxative-video",
+ "flaxative-voice",
  "fluxer-proto",
- "fluxer-video",
- "fluxer-voice",
  "futures-util",
  "livekit",
  "livekit-api",
@@ -2406,6 +2308,104 @@ dependencies = [
  "webrtc-sys",
  "wgpu",
  "windows 0.62.2",
+]
+
+[[package]]
+name = "float-cmp"
+version = "0.9.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "98de4bbd547a563b716d8dfa9aad1cb19bfab00f4fa09a6a4ed21dbcf44ce9c4"
+
+[[package]]
+name = "float-ord"
+version = "0.3.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "8ce81f49ae8a0482e4c55ea62ebbd7e5a686af544c00b9d090bba3ff9be97b3d"
+
+[[package]]
+name = "fluxer-api"
+version = "0.1.0"
+dependencies = [
+ "base64 0.23.1",
+ "bytes",
+ "fluxer-proto",
+ "futures-util",
+ "reqwest",
+ "ring",
+ "secrecy",
+ "serde",
+ "serde_json",
+ "thiserror 2.0.21",
+ "tokio",
+ "tracing",
+ "url",
+ "uuid",
+ "wiremock",
+]
+
+[[package]]
+name = "fluxer-devserver"
+version = "0.1.0"
+dependencies = [
+ "axum",
+ "bytes",
+ "clap",
+ "fluxer-api",
+ "fluxer-gateway",
+ "fluxer-proto",
+ "futures-util",
+ "hyper",
+ "hyper-util",
+ "image",
+ "reqwest",
+ "ring",
+ "secrecy",
+ "serde",
+ "serde_json",
+ "sha2 0.11.1",
+ "thiserror 2.0.21",
+ "tokio",
+ "tokio-tungstenite 0.30.0",
+ "toml",
+ "tracing",
+ "url",
+ "uuid",
+]
+
+[[package]]
+name = "fluxer-gateway"
+version = "0.1.0"
+dependencies = [
+ "fluxer-proto",
+ "futures-util",
+ "proptest",
+ "rustls",
+ "rustls-native-certs",
+ "secrecy",
+ "serde_json",
+ "thiserror 2.0.21",
+ "tokio",
+ "tokio-tungstenite 0.30.0",
+ "tracing",
+ "url",
+ "zstd",
+]
+
+[[package]]
+name = "fluxer-proto"
+version = "0.1.0"
+dependencies = [
+ "base64 0.23.1",
+ "bitflags 2.13.2",
+ "proptest",
+ "secrecy",
+ "serde",
+ "serde_json",
+ "sha2 0.11.1",
+ "thiserror 2.0.21",
+ "time",
+ "tracing",
+ "url",
 ]
 
 [[package]]

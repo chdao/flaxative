@@ -18,7 +18,7 @@ let machine = GatewayMachine::new(token, properties);
 let mut connection = Connection::connect(gateway_url, machine).await?;
 while let Some(event) = connection.next().await {
     match event {
-        ConnectionEvent::Dispatch(seq, event) => { /* hand to fluxer-core */ }
+        ConnectionEvent::Dispatch(seq, event) => { /* hand to flaxative-core */ }
         ConnectionEvent::State(GatewayState::AuthFailed) => { /* log in again */ }
         ConnectionEvent::State(state) => { /* show connectivity */ }
         ConnectionEvent::Error(error) => { /* a request was refused (op 12) */ }

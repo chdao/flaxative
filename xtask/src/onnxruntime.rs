@@ -1,5 +1,5 @@
 //! The pinned ONNX Runtime (`tools/onnxruntime/onnxruntime.lock`, read aloud plan Task 4,
-//! Decision 9): Microsoft's CPU library, mirrored unchanged on Forgejo, which `fluxer-speech`
+//! Decision 9): Microsoft's CPU library, mirrored unchanged on Forgejo, which `flaxative-speech`
 //! loads at run time (`ort`'s `load-dynamic`) for the natural voice. Fetched like FFmpeg's
 //! archives ([`crate::prebuilt`]).
 //!
@@ -24,7 +24,7 @@ use crate::prebuilt::{self, Artifact, artifact_name, check_sha256};
 pub const LOCK_PATH: &str = "tools/onnxruntime/onnxruntime.lock";
 /// Every archive has it; a fetched directory holding it is complete.
 pub const BUILDINFO: &str = "buildinfo.txt";
-/// The library's path, for `fluxer-speech`'s tests and `cargo run` (`ort::init_from`).
+/// The library's path, for `flaxative-speech`'s tests and `cargo run` (`ort::init_from`).
 pub const DYLIB_ENV: &str = "FLUXER_ORT_DYLIB";
 /// The Linux library, by soname.
 pub const LINUX_LIBRARY: &str = "libonnxruntime.so.1";

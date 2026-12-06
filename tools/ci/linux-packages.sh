@@ -42,7 +42,7 @@ if ! apt_probe archive.ubuntu.com && apt_probe mirrors.mit.edu; then
 fi
 apt-get update -qq >>"$BUILD_LOG" 2>&1
 # jq: xtask/tests/release_manifest.rs runs tools/release/manifest.jq and feed-swap.sh.
-# dbus (dbus-daemon): fluxer-platform/tests/notify_session_bus.rs runs a private bus.
+# dbus (dbus-daemon): flaxative-platform/tests/notify_session_bus.rs runs a private bus.
 apt-get install -y -qq --no-install-recommends \
   ca-certificates build-essential pkg-config curl git file jq dbus \
   libssl-dev libdbus-1-dev libwayland-dev libxkbcommon-dev \

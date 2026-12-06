@@ -524,14 +524,14 @@ Server: the Fluxer fork, `origin/main` at `76f585427`.
 
 Client (this repository):
 
-- Name banner drawing: `crates/fluxer-ui/src/widgets/nameplate.rs:70-96` (dimming to 70 %, 72 %
+- Name banner drawing: `crates/flaxative-ui/src/widgets/nameplate.rs:70-96` (dimming to 70 %, 72 %
   and 78 %, scrim 65 % and 70 %), `:177-199` (cover, anchored right);
-  row size: `crates/fluxer-ui/src/screens/main/member_list.rs:87-101, 168-170, 355-366`.
-- Name banner upload: `crates/fluxer-ui/src/screens/main/banner_upload.rs:40-60, 89-108`.
-- Profile card and window: `crates/fluxer-ui/src/screens/main/profile_popout.rs:51-67`,
-  `crates/fluxer-ui/src/screens/main/profile_modal/mod.rs:67-73`.
-- Community banner: `crates/fluxer-ui/src/screens/main/sidebar.rs:104-109, 274-300`;
-  community icon: `crates/fluxer-ui/src/theme/tokens.rs:678`,
-  `crates/fluxer-ui/src/screens/main/guild_rail.rs:40`.
-- Profile picture checks and messages: `crates/fluxer-core/src/profile_edit/images.rs`;
-  community images: `crates/fluxer-core/src/admin/guild.rs:1201-1270`.
+  row size: `crates/flaxative-ui/src/screens/main/member_list.rs:87-101, 168-170, 355-366`.
+- Name banner upload: `crates/flaxative-ui/src/screens/main/banner_upload.rs:40-60, 89-108`.
+- Profile card and window: `crates/flaxative-ui/src/screens/main/profile_popout.rs:51-67`,
+  `crates/flaxative-ui/src/screens/main/profile_modal/mod.rs:67-73`.
+- Community banner: `crates/flaxative-ui/src/screens/main/sidebar.rs:104-109, 274-300`;
+  community icon: `crates/flaxative-ui/src/theme/tokens.rs:678`,
+  `crates/flaxative-ui/src/screens/main/guild_rail.rs:40`.
+- Profile picture checks and messages: `crates/flaxative-core/src/profile_edit/images.rs`;
+  community images: `crates/flaxative-core/src/admin/guild.rs:1201-1270`.

@@ -1,4 +1,4 @@
-# Personal name banners (`fluxer --devserver cosmetics_personal`; personal name banners client
+# Personal name banners (`flaxative --devserver cosmetics_personal`; personal name banners client
 # plan, Task 5; spec §9 "Devserver fakes"): the `cosmetics` scenario on a server that also has
 # members' own banners and says so (`features.personal_nameplates` in the discovery document,
 # `personal_nameplates` in READY's `gateway_features`), with the slot routes

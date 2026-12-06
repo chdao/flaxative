@@ -24,7 +24,7 @@ nodes of class `Audio/Sink`, `Audio/Source`, `Audio/Duplex`, their `/Internal` v
 the two stream classes (`:866-878`, `:900-909`). A virtual source, `Audio/Source/Virtual`
 (`pw-loopback`'s capture side, PulseAudio's `module-remap-source` and `module-virtual-source`,
 a soundboard's virtual microphone such as `linuxsoundboard.virtual_mic`), was therefore never a
-device: `Host::device_by_id("pipewire:<its node.name>")` found nothing and `fluxer-audio`,
+device: `Host::device_by_id("pipewire:<its node.name>")` found nothing and `flaxative-audio`,
 which lists such nodes as inputs (audio devices spec §3.1), fell back to the default
 microphone. Upstream master has the same gap.
 
@@ -38,5 +38,5 @@ microphone. Upstream master has the same gap.
   unchanged) and `virtual_sources_are_sources`.
 
 Also covered, with a PipeWire daemon, by `every_listed_pipewire_input_opens_as_itself` in
-`crates/fluxer-audio/src/host_cpal.rs` (`FLUXER_AUDIO_DEVICE_TESTS=1`). A cpal release whose
+`crates/flaxative-audio/src/host_cpal.rs` (`FLUXER_AUDIO_DEVICE_TESTS=1`). A cpal release whose
 PipeWire host enumerates `Audio/Source/Virtual` makes this patch unnecessary.

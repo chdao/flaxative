@@ -1,4 +1,4 @@
-# The overlay scenario of `fluxer-devserver` (`fluxer --devserver overlay`): a crowded voice
+# The overlay scenario of `fluxer-devserver` (`flaxative --devserver overlay`): a crowded voice
 # channel for the in-game voice overlay (Overlay spec §8; plan Task 12), an empty one, a DM for a
 # call, and the scripted steps the overlay's acceptance test drives. No LiveKit server: the
 # client's fake room follows the steps (see the crate README). Every name is made up and nobody

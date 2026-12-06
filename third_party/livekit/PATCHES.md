@@ -49,7 +49,7 @@ opt-in. Every change is marked `fluxer-native patch (PATCHES.md)` in the source.
 - Unit tests: `add_track_request_marks_stereo` (`local_participant.rs`, `mod tests`),
   `answer_munging_sets_stereo_only_for_stereo_mid` and `stereo_track_ids_are_dropped_on_unpublish`
   (`peer_transport.rs`, `mod tests`). End to
-  end: `screen_share_audio_arrives_in_stereo` in `crates/fluxer-voice/tests/livekit_interop.rs`
+  end: `screen_share_audio_arrives_in_stereo` in `crates/flaxative-voice/tests/livekit_interop.rs`
   against `livekit-server` 1.12.0.
 
 Receiving stereo in dual peer connection mode (#359; a server that declines single PC): there
@@ -88,7 +88,7 @@ viewer gap). libwebrtc's `RtpSender::set_parameters` changes them in place.
   Option<RtpParameters>` reads them.
 - Unit test: `sender_parameters_change_in_place` (same file, `mod tests`), through a real
   peer connection's transceiver.
-- Used by `fluxer-voice` (`LiveKitRoom::update_screen_encoding`, `screen_sender_parameters`).
+- Used by `flaxative-voice` (`LiveKitRoom::update_screen_encoding`, `screen_sender_parameters`).
 
 ## Sender parameters of a published audio track (#1561)
 
@@ -104,14 +104,14 @@ sender's `encodings[].maxBitrate` in place (`sender.setParameters`).
   track above.
 - Unit test: `sender_parameters_change_in_place` (same file, new `mod tests`), through a real
   peer connection's transceiver.
-- Used by `fluxer-voice` (`LiveKitRoom::set_mic_bitrate`).
+- Used by `flaxative-voice` (`LiveKitRoom::set_mic_bitrate`).
 
 ## Forgetting the WebRTC runtime (#931)
 
 `LkRuntime::instance()` (`src/rtc_engine/lk_runtime.rs:75`) hands out the process's runtime (its
 peer connection factory, and with it libwebrtc's audio device module and audio state) for as
 long as anything holds it, and makes a new one only after the last holder let go. The client
-keeps it for the whole run (`fluxer-voice` `rtc.rs`, `WebRtcRuntime`), so a runtime whose audio
+keeps it for the whole run (`flaxative-voice` `rtc.rs`, `WebRtcRuntime`), so a runtime whose audio
 device stopped pulling remote audio (#931: voices silent until a restart, across rooms) could
 not be replaced without a restart.
 
@@ -119,9 +119,9 @@ not be replaced without a restart.
   `pub fn LkRuntime::forget_instance()`, which clears the `Weak` the next `instance()` upgrades,
   so that it makes a new runtime even while the old one is still held. Holders of the old one
   keep using it until they drop it.
-- Used by `fluxer-voice` (`WebRtcRuntime::remake`) at the join after a subscribed track got no
+- Used by `flaxative-voice` (`WebRtcRuntime::remake`) at the join after a subscribed track got no
   audio at all. End to end: `a_stalled_audio_device_makes_the_runtime_again_at_the_next_join`
-  in `crates/fluxer-voice/tests/livekit_interop.rs` (a new factory although the old one is held,
+  in `crates/flaxative-voice/tests/livekit_interop.rs` (a new factory although the old one is held,
   and a voice is heard with it).
 
 ## Track signals sent in order (#573)
@@ -188,7 +188,7 @@ busy cores before, 0 in 100 after).
   `a_closed_queue_sends_nothing_more` (deafen queued behind a held send, full reconnect,
   subscribe on the new participant: the stale unsubscribe must not follow; both fail when the
   queue ignores the session and `close`). End to end:
-  `watching_a_real_share_puts_its_frames_on_the_bus` in `apps/fluxer/tests/voice_livekit.rs`.
+  `watching_a_real_share_puts_its_frames_on_the_bus` in `apps/flaxative/tests/voice_livekit.rs`.
 
 This is a candidate for upstream (livekit/rust-sdks).
 
@@ -220,7 +220,7 @@ unpublished the tracks or awaited the tasks).
   at once instead of when its tasks let go of it; after a finished close it does nothing.
 - `src/room/mod.rs` (after `close_with_reason`): new `pub fn Room::close_peer_connections`,
   which closes the current session's connections now, synchronously, without telling the
-  server. `fluxer-voice` calls it when a leave ends, however it ends (`rtc.rs`,
+  server. `flaxative-voice` calls it when a leave ends, however it ends (`rtc.rs`,
   `ClosePeerConnections`), so a leave that timed out or was cancelled halfway leaves no
   connection of the current session running. A session that a full reconnect is still
   building in the engine's detached task is not reached by it; its connections close when
@@ -235,7 +235,7 @@ unpublished the tracks or awaited the tasks).
   to end: `closing_while_joining_closes_the_peer_connection` (no server) and
   `a_cancelled_join_or_leave_closes_the_peer_connections` (`livekit-server` 1.12.0: joins
   cancelled at points spread over a join and while the connection connects, and a leave
-  cancelled after its first step) in `crates/fluxer-voice/tests/livekit_interop.rs`.
+  cancelled after its first step) in `crates/flaxative-voice/tests/livekit_interop.rs`.
 
 This is a candidate for upstream (livekit/rust-sdks).
 

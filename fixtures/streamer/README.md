@@ -1,6 +1,6 @@
 # Streaming privacy fixtures
 
-Process trees the capture-program detector (`fluxer-platform::streamer`, Settings plan
+Process trees the capture-program detector (`flaxative-platform::streamer`, Settings plan
 Task 21) is tested on, in the format of `fixtures/games/README.md` ("Linux"). No test reads
 the real `/proc`: they read these trees. Every name, process id and variable is made up.
 

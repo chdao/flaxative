@@ -104,6 +104,64 @@ accepted; any other value stops it before anything changes). `xtask/tests/previe
 checks that the Preview workflow names no other feed or release and that no nightly workflow
 starts it.
 
+## The GitHub mirror
+
+Every release is also copied to the GitHub Releases of the public repository
+[chdao/flaxative](https://github.com/chdao/flaxative), by `github-mirror.sh`. It is only a copy:
+the Forgejo releases, the update feeds and the updater neither read nor wait for it, and a
+mirror failure never fails or rolls back anything on Forgejo (the workflow step logs a warning
+and exits 0).
+
+- **When.** `release.yaml`'s publish job, once the Forgejo release is published (also when a
+  feed step after it failed): `github-mirror.sh mirror <version> true`, then
+  `github-mirror.sh prune 10`. Every build of `release.yaml` is a nightly on GitHub, a
+  *prerelease*, whatever its Forgejo prerelease flag (CI marks `main`'s builds as releases on
+  Forgejo); only a promotion makes a GitHub release a normal one. `prune 10` keeps the 10 newest
+  nightly prereleases (tag `native-YYYY.MMDD.N`, prerelease, not a draft; by creation date) and
+  deletes the older ones with their tags; it never touches a normal (stable) release, a draft
+  or another tag. `promote-stable.yaml`, after the stable feed moved:
+  `github-mirror.sh promote <version>` turns the GitHub release into a normal release marked
+  Latest, with "**Stable release.**" above its notes; when it is not on GitHub yet (or lacks an
+  asset), it is created then from the Forgejo release.
+- **What.** Tag `native-<version>` (created on GitHub's `main`: the GitHub repository has a
+  different history), title `Flaxative <version>`, assets the Linux AppImage, the Windows
+  `Setup.exe` and `SHA256SUMS` only (not the `.nupkg`, `latest.json` or feed files: GitHub is
+  not an update source), checked against `SHA256SUMS` before anything is uploaded. Notes: the
+  Forgejo release's body, then a rule and a "Source:" paragraph linking the exact commit on
+  Forgejo (`…/src/commit/<sha>`) and its `.tar.gz` archive, the corresponding source the AGPL
+  asks for. Publishing again is idempotent: an existing release gets its notes updated and its
+  three assets replaced, and a stable one is never turned back into a prerelease.
+- **The secret.** A fine-grained GitHub personal access token with access to the repository
+  chdao/flaxative only and the permission **Contents: Read and write** (releases and tags),
+  stored as the Forgejo Actions secret **`GH_RELEASE_TOKEN`** of charles/fluxer-native
+  (Settings → Actions → Secrets). Until it exists, both workflows log "GitHub mirror: skipped,
+  the Actions secret GH_RELEASE_TOKEN is not set" and go on. When the token expires, the step
+  warns on every run; renew it under the same name. It reaches curl only through a mode-600
+  header file (`-H @file`), never a command line, and the script switches tracing off.
+
+By hand (needs `GH_RELEASE_TOKEN`; `mirror` and `promote` also read the Forgejo release with
+`GITHUB_SERVER_URL`, `GITHUB_REPOSITORY` and `GITHUB_TOKEN`):
+
+```sh
+tools/release/github-mirror.sh publish <version> <dir with the 3 assets> <notes.md> <commit> <true|false>
+tools/release/github-mirror.sh mirror  <version> <true|false>   # from the Forgejo release
+tools/release/github-mirror.sh promote <version>
+tools/release/github-mirror.sh prune   <keep>
+```
+
+`GITHUB_REPOSITORY_MIRROR` names another repository (default `chdao/flaxative`; set but empty,
+the script refuses to run). `GH_MIRROR_DRY_RUN=1` makes no request and prints every call it
+would make (method, URL, JSON payload or uploaded file); `GH_MIRROR_DRY_RUN_DIR` then supplies
+what it reads (`github/tags/<tag>.json`, `github/releases.<page>.json`,
+`forgejo/<tag>.json`, `forgejo/<tag>/<asset>`; the script's header has the details).
+`xtask/tests/github_mirror.rs` runs it that way: creating a prerelease and uploading the three
+assets with their content types, a stable publish marked Latest, a second publish replacing
+the assets, never demoting a stable release, refusing assets that do not match `SHA256SUMS`,
+promoting an existing or a missing release, pruning a canned list (the 10 newest nightlies stay,
+stable releases, drafts and other tags are never touched, every page is read), an empty
+`GITHUB_REPOSITORY_MIRROR` refused, the token never printed, even under `bash -x`; it also
+checks both workflow steps (skipped without the secret, a warning on failure, always exit 0).
+
 ## How to use it
 
 ### Promoting a release to stable
@@ -189,7 +247,10 @@ token never shows up, even traced with `bash -x`. It also checks that `promote-s
 ## What it depends on
 
 `bash`, coreutils (`sha256sum`, `wc`, `find`, `mktemp`), `jq` (1.6 or newer) and, against the
-server, `curl` (7.55 or newer, for `-H @file`). The Forgejo API: `GET/POST /releases`,
+server, `curl` (7.55 or newer, for `-H @file`). `github-mirror.sh` uses the GitHub REST API (`api.github.com`:
+`GET/POST/PATCH /repos/{repo}/releases[/{id}|/tags/{tag}]`, `DELETE /releases/{id}`,
+`DELETE /releases/assets/{id}`, `DELETE /git/refs/tags/{tag}`; `uploads.github.com` for the
+assets). The Forgejo API: `GET/POST /releases`,
 `GET /releases/tags/update-feed`, `POST/DELETE/PATCH /releases/{id}/assets[/{id}]`, and the
 attachment download route `/attachments/<uuid>`; `promote-stable.sh` also `GET /repos/{repo}`
 (the public server URL), `GET /releases/tags/native-<version>` and `PATCH /releases/{id}` (the

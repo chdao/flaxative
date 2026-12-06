@@ -55,7 +55,7 @@ pub struct UserPartial {
     pub flags: u64,
     /// The community tag the user wears (#1530): `None` when the payload has no `tag` key
     /// (it does not say), `Some(None)` when it says none (`null`, or a value that is not a
-    /// tag). See [`UserTag`](super::UserTag) and `fluxer_core::users` for how a copy without
+    /// tag). See [`UserTag`](super::UserTag) and `flaxative_core::users` for how a copy without
     /// the key is merged.
     #[serde(
         default,
@@ -161,7 +161,7 @@ pub struct UserPrivate {
     pub authenticator_types: Vec<AuthenticatorType>,
     /// A message deletion scheduled by the older delayed flow; the immediate flow never sets it.
     /// Boxed because it is rare: absent, it costs one pointer in every `UserPrivate` held
-    /// inline (the session's user, READY's). `fluxer-core`'s events box the whole
+    /// inline (the session's user, READY's). `flaxative-core`'s events box the whole
     /// `UserPrivate` (`ApiResult::Me`, `ProfileSaved`, `VoiceActivitySharingSet`).
     #[serde(
         default,
@@ -171,7 +171,7 @@ pub struct UserPrivate {
     pub pending_bulk_message_deletion: Option<Box<PendingBulkMessageDeletion>>,
     /// The community tag the user wears (#1530): `None` when the payload has no `tag` key
     /// (it does not say), `Some(None)` when it says none (`null`, or a value that is not a
-    /// tag). See [`UserTag`](super::UserTag) and `fluxer_core::users` for how a copy without
+    /// tag). See [`UserTag`](super::UserTag) and `flaxative_core::users` for how a copy without
     /// the key is merged.
     #[serde(
         default,

@@ -1,7 +1,7 @@
 //! "Import Discord template" on the devserver (#1533): its copy of the template address answers
 //! each test code as documented, and `POST /guilds` with a `template` builds it, refuses what
 //! the server refuses, and refuses the `flaxrefused` template. What the new community holds
-//! is checked end to end in `apps/fluxer/tests/template_import_e2e.rs`. Nothing here leaves the
+//! is checked end to end in `apps/flaxative/tests/template_import_e2e.rs`. Nothing here leaves the
 //! loopback interface.
 
 use std::path::PathBuf;

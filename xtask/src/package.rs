@@ -17,7 +17,7 @@
 //! - `windows` → a Velopack installer (auto-update spec §5.3, [`velopack`]): the app folder
 //!   `<target dir>/package/win-x64/app/` holds `flaxative.exe` (static C runtime and
 //!   delay-loaded optional DLLs from `.cargo/config.toml`, icon and version resource from
-//!   `apps/fluxer/build.rs`), the FFmpeg DLLs next to it and `licenses/…` (the LGPL lets a
+//!   `apps/flaxative/build.rs`), the FFmpeg DLLs next to it and `licenses/…` (the LGPL lets a
 //!   user replace the FFmpeg libraries, which needs them as separate DLLs, so they cannot be
 //!   folded into the exe). The exe is smoke-run from there (`--debug-info`), then the pinned
 //!   `vpk` packs the folder and `dist/` gets `Flaxative-<version>-win-x64-Setup.exe`, the full
@@ -36,7 +36,7 @@
 //! The release channel (auto-update spec §3.1) is `--channel`, `nightly` by default (every CI
 //! build; promoting a release to stable does not rebuild it). A release version (`YYYY.MMDD.N`)
 //! is baked into the binary with that channel (`FLUXER_RELEASE_VERSION`,
-//! `FLUXER_RELEASE_CHANNEL`, read by `apps/fluxer/build.rs`); a development version bakes
+//! `FLUXER_RELEASE_CHANNEL`, read by `apps/flaxative/build.rs`); a development version bakes
 //! neither, so that build's updater stays off. On Windows the channel is also Velopack's
 //! (`vpk pack --channel`, which names `releases.<channel>.json`).
 //!
@@ -71,10 +71,10 @@ use crate::onnxruntime;
 const TAG_PREFIX: &str = "native-";
 /// File listing the SHA-256 of each package, next to the packages.
 const SUMS_FILE: &str = "SHA256SUMS";
-/// Set for the release build: `apps/fluxer/build.rs` then fails, instead of warning, when
+/// Set for the release build: `apps/flaxative/build.rs` then fails, instead of warning, when
 /// it cannot embed the Windows icon.
 const REQUIRE_ICON_ENV: &str = "FLUXER_REQUIRE_ICON";
-/// The release version baked into the binary (`apps/fluxer/build.rs`), for a release build.
+/// The release version baked into the binary (`apps/flaxative/build.rs`), for a release build.
 const RELEASE_VERSION_ENV: &str = "FLUXER_RELEASE_VERSION";
 /// The build's default update channel, baked with the version.
 const RELEASE_CHANNEL_ENV: &str = "FLUXER_RELEASE_CHANNEL";
@@ -83,7 +83,7 @@ const FRAGMENT_SUFFIX: &str = ".asset.json";
 /// The installer's icon, relative to the workspace root.
 const WINDOWS_ICON: &str = "packaging/windows/flaxative.ico";
 /// Set for the release build: the binary's `RUNPATH` is then only `$ORIGIN/../lib/flaxative`,
-/// never the development FFmpeg directory (`apps/fluxer/build.rs`).
+/// never the development FFmpeg directory (`apps/flaxative/build.rs`).
 const PACKAGE_ENV: &str = "FLAXATIVE_PACKAGE";
 /// The licence files of the bundled libraries, relative to the workspace root.
 const LICENSES_DIR: &str = "packaging/licenses";
@@ -141,7 +141,7 @@ impl Variant {
     }
 
     /// The installer's, the shortcuts' and the uninstall entry's title:
-    /// `fluxer_platform::APP_DISPLAY_NAME` of the variant.
+    /// `flaxative_platform::APP_DISPLAY_NAME` of the variant.
     pub fn pack_title(self) -> &'static str {
         match self {
             Self::Standard => velopack::PACK_TITLE,
@@ -149,7 +149,7 @@ impl Variant {
         }
     }
 
-    /// The shortcuts' AppUserModelID: `fluxer_platform::WINDOWS_APP_USER_MODEL_ID` of the
+    /// The shortcuts' AppUserModelID: `flaxative_platform::WINDOWS_APP_USER_MODEL_ID` of the
     /// variant.
     pub fn shortcut_aumid(self) -> &'static str {
         match self {
@@ -158,7 +158,7 @@ impl Variant {
         }
     }
 
-    /// `fluxer_platform::APP_ID` of the variant: the basename of the desktop file and the icon
+    /// `flaxative_platform::APP_ID` of the variant: the basename of the desktop file and the icon
     /// in the AppImage. Only the AppImage packaging reads it, which is not built on Windows.
     #[cfg_attr(not(target_os = "linux"), allow(dead_code))]
     pub fn app_id(self) -> &'static str {
@@ -176,7 +176,7 @@ impl Variant {
         }
     }
 
-    /// The client's cargo features the variant adds (`apps/fluxer/Cargo.toml`).
+    /// The client's cargo features the variant adds (`apps/flaxative/Cargo.toml`).
     fn features(self) -> &'static [&'static str] {
         match self {
             Self::Standard => &[],
@@ -219,7 +219,7 @@ impl Target {
         }
     }
 
-    /// File name of the client's executable (`[[bin]]` of `apps/fluxer/Cargo.toml`).
+    /// File name of the client's executable (`[[bin]]` of `apps/flaxative/Cargo.toml`).
     fn binary_name(self) -> &'static str {
         match self {
             Self::Linux => "flaxative",
@@ -527,20 +527,20 @@ pub(crate) fn cargo_target_dir(root: &Path) -> Result<PathBuf> {
 }
 
 /// The features a release of `target` is built with besides the client's defaults-off: on
-/// Windows the hardware H.264 encoder (`fluxer-voice/mf-encoder`, #229), rebuilt for #888. It
+/// Windows the hardware H.264 encoder (`flaxative-voice/mf-encoder`, #229), rebuilt for #888. It
 /// is compiled in so that `--check-hardware-encoder` exists, and used only on request
-/// ("Prefer hardware", self-test passed) until `fluxer_voice::hwenc::WINDOWS_HARDWARE_BY_DEFAULT`
+/// ("Prefer hardware", self-test passed) until `flaxative_voice::hwenc::WINDOWS_HARDWARE_BY_DEFAULT`
 /// is flipped. The client's manifest turns it on for Windows already; naming it here makes the
 /// release say so even if that line moves.
 fn release_features(target: Target) -> &'static [&'static str] {
     match target {
         Target::Linux => &[],
-        Target::Windows => &["--features", "fluxer-voice/mf-encoder"],
+        Target::Windows => &["--features", "flaxative-voice/mf-encoder"],
     }
 }
 
 /// `cargo build --release` of the client without the development-only `devserver` feature
-/// (`apps/fluxer/Cargo.toml`), with the `variant`'s features; returns the binary.
+/// (`apps/flaxative/Cargo.toml`), with the `variant`'s features; returns the binary.
 fn build_release(
     root: &Path,
     target_dir: &Path,
@@ -556,7 +556,7 @@ fn build_release(
         "--release",
         "--locked",
         "-p",
-        "fluxer",
+        "flaxative",
         "--no-default-features",
     ])
     .env(REQUIRE_ICON_ENV, "1")
@@ -570,7 +570,7 @@ fn build_release(
             cmd.env(name, value);
         }
     }
-    // eSpeak NG, which `fluxer-speech` links (read aloud): its build script adds the link
+    // eSpeak NG, which `flaxative-speech` links (read aloud): its build script adds the link
     // flags only when it is named (without it the release build fails to link, run 625). With
     // FLAXATIVE_PACKAGE set it adds no RUNPATH: the package ships the library.
     let espeak_dir = espeak_ng::fetch(root, target)?;
@@ -627,7 +627,7 @@ fn check_load_time_libraries(binary: &Path, target: Target) -> Result<()> {
     }
 }
 
-/// The DeepFilterNet model `fluxer-audio` compiles into the client (#868), relative to the
+/// The DeepFilterNet model `flaxative-audio` compiles into the client (#868), relative to the
 /// repository.
 const DEEP_FILTER_MODEL: &str = "third_party/deep_filter/models/DeepFilterNet3_onnx.tar.gz";
 
@@ -1467,13 +1467,13 @@ mod tests {
     fn windows_releases_have_the_hardware_encoder_compiled_in() {
         assert_eq!(
             release_features(Target::Windows),
-            ["--features", "fluxer-voice/mf-encoder"]
+            ["--features", "flaxative-voice/mf-encoder"]
         );
         assert!(release_features(Target::Linux).is_empty());
-        let manifest = include_str!("../../apps/fluxer/Cargo.toml");
+        let manifest = include_str!("../../apps/flaxative/Cargo.toml");
         assert!(
             manifest.contains(
-                "fluxer-voice = { path = \"../../crates/fluxer-voice\", features = [\"mf-encoder\"] }"
+                "flaxative-voice = { path = \"../../crates/flaxative-voice\", features = [\"mf-encoder\"] }"
             ),
             "the client's manifest turns the encoder on for Windows"
         );
@@ -1488,7 +1488,7 @@ mod tests {
     /// until the one constant is flipped, and that constant is the only switch.
     #[test]
     fn automatic_stays_software_on_windows_until_the_one_constant_is_flipped() {
-        let source = include_str!("../../crates/fluxer-voice/src/hwenc/mod.rs");
+        let source = include_str!("../../crates/flaxative-voice/src/hwenc/mod.rs");
         assert!(
             source.contains("pub const WINDOWS_HARDWARE_BY_DEFAULT: bool = false;"),
             "flip `WINDOWS_HARDWARE_BY_DEFAULT` only after real machines passed the check"
@@ -1865,13 +1865,13 @@ mod tests {
         lines
     }
 
-    /// The keys `fluxer_platform::desktop_entry` writes (`body()` of
-    /// `crates/fluxer-platform/src/desktop_entry/linux.rs`, read as text: xtask does not
+    /// The keys `flaxative_platform::desktop_entry` writes (`body()` of
+    /// `crates/flaxative-platform/src/desktop_entry/linux.rs`, read as text: xtask does not
     /// depend on the client's crates), per group in order, with the value of each key whose
     /// value is a literal in the source (`"Key=value"`) or one of the module's `const`s.
     fn written_keys() -> Vec<(String, String, Option<String>)> {
         let path = Path::new(env!("CARGO_MANIFEST_DIR"))
-            .join("../crates/fluxer-platform/src/desktop_entry/linux.rs");
+            .join("../crates/flaxative-platform/src/desktop_entry/linux.rs");
         let source = fs::read_to_string(&path).expect("read the desktop entry writer");
         let body = source
             .split_once("fn body(")
@@ -2019,11 +2019,11 @@ mod tests {
         assert!(Variant::Standard.features().is_empty());
         assert_eq!(Variant::Preview.features(), ["--features", "preview"]);
         let app = fs::read_to_string(
-            Path::new(env!("CARGO_MANIFEST_DIR")).join("../apps/fluxer/Cargo.toml"),
+            Path::new(env!("CARGO_MANIFEST_DIR")).join("../apps/flaxative/Cargo.toml"),
         )
-        .expect("read apps/fluxer/Cargo.toml");
+        .expect("read apps/flaxative/Cargo.toml");
         assert!(
-            app.contains("preview = [\"fluxer-platform/preview\", \"fluxer-ui/preview\"]"),
+            app.contains("preview = [\"flaxative-platform/preview\", \"flaxative-ui/preview\"]"),
             "the client's `preview` feature switches both identity crates"
         );
     }

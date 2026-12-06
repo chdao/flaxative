@@ -1,4 +1,4 @@
-# The Activity section by game (#1536; `fluxer --devserver activity_groups`): the
+# The Activity section by game (#1536; `flaxative --devserver activity_groups`): the
 # `game_icons` scenario with ten more members in "Forked" (READY
 # `gateway/ready_activity_groups.json`), so that the member list's Activity section shows
 # every kind of card:

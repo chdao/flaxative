@@ -1,6 +1,6 @@
 # A one-account settings.toml as the client wrote it before multi-instance (spec §10.4),
-# with made-up values: the upgrade's input (crates/fluxer-platform/tests/upgrade.rs, and
-# apps/fluxer's storage tests). The cache next to it is built by the tests from
+# with made-up values: the upgrade's input (crates/flaxative-platform/tests/upgrade.rs, and
+# apps/flaxative's storage tests). The cache next to it is built by the tests from
 # fixtures/gateway/ready.json, whose user is 1554240000000000001.
 instance_url = "http://127.0.0.1:4567/"
 installation_id = "00000000-0000-4000-8000-000000000008"

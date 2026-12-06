@@ -71,7 +71,7 @@ Everything runs against `fluxer-devserver` and checked-in fixtures; no test cont
   goldens unchanged); past six players "+N more" and "Show less" per game; each row opens
   its member's profile and menu; a player leaving shrinks the card, one left is the card of
   §7.8; 400 players in one game stay six rows, and expanded only the rows near the viewport
-  ask for avatars (`fluxer-core/tests/games_groups.rs`,
+  ask for avatars (`flaxative-core/tests/games_groups.rs`,
   `tests/member_list_activity_groups.rs`). Scenes `activity_section_grouped` (and Light),
   `activity_section_nine`, `activity_section_nine_expanded`; devserver `activity_groups`.
 - **The voice rows' tile** (spec §7.9, Charles 2026-11-29): a playing participant's row is
@@ -83,7 +83,7 @@ Everything runs against `fluxer-devserver` and checked-in fixtures; no test cont
   four state icons below a ~244 px sidebar); hidden with the activity
   (`tests/voice_row_game.rs`, `tests/activity_lines.rs`). Scenes `activity_voice_rows`
   (redrawn, the glyph) and `activity_voice_rows_icon` (`VOICE_ROW_GAME_SCREENS`).
-- **End to end** (`apps/fluxer/tests/game_icons_acceptance.rs`, Task 9): the whole client
+- **End to end** (`apps/flaxative/tests/game_icons_acceptance.rs`, Task 9): the whole client
   in-process with the fake game detector, a `MemoryTokenStore`, `Paths::under(tempdir)` and
   the window's image path played as the shell plays it (`media::game_icons_wanted`,
   `Images::request_restricted`, the window's `ImageCache`). No window, keyring or desktop.
@@ -161,7 +161,7 @@ After the server deploy (spec §10 step 4), with Flaxative from `feat-game-icons
    longest playing first; with seven or more, six rows and "+N more", which lists them all
    and becomes "Show less". A click on a row opens that member's profile, a right click
    their menu. When all but one stop, the card goes back to the one-player card. Try it
-   offline first with `cargo run -p fluxer -- --devserver activity_groups`.
+   offline first with `cargo run -p flaxative -- --devserver activity_groups`.
 4b. Join a voice channel while playing (or watch a member who plays): their row in the
    channel sidebar keeps its height, shows no game name, and ends with the game's icon as a
    small circle left of the mute/deafen icons; hovering it names the game. Make the sidebar

@@ -9,7 +9,7 @@ as a path dependency (`deep_filter = { path = "third_party/deep_filter" }` in th
 `Cargo.toml`), not through `[patch.crates-io]`. It is not a workspace member. Licence: MIT or
 Apache-2.0 (`LICENSE-MIT`, `LICENSE-APACHE`, as upstream).
 
-Used by `fluxer-audio` (`src/deep_filter.rs`) for the DeepFilterNet noise suppression (#868).
+Used by `flaxative-audio` (`src/deep_filter.rs`) for the DeepFilterNet noise suppression (#868).
 
 ## Files
 
@@ -58,7 +58,7 @@ Used by `fluxer-audio` (`src/deep_filter.rs`) for the DeepFilterNet noise suppre
 - `src/tract.rs`, `DfTract::stream` / `DfTract::set_stream` and `pub struct DfStream` (after
   `get_mut_spec_enh`): added for #910. They copy and put back the stream state (the three
   networks' `op_states`, `df_states`, the spectrum and feature buffers, the rolling
-  buffers), so `fluxer-audio` can warm the networks up on the instance and thread that will
+  buffers), so `flaxative-audio` can warm the networks up on the instance and thread that will
   run them and then start the call from a clean state; a clone of the model would start new
   tract sessions, cold again. Nothing in upstream's code paths changes.
 
@@ -66,5 +66,5 @@ Formatting: a path dependency is reached by the workspace's `cargo fmt --all`, s
 source files are formatted by it (edition 2021 rules) from the second commit on; the first
 commit that adds them has upstream's formatting.
 
-No change to the algorithm. `fluxer-audio/tests/deep_filter.rs` checks that it starts, keeps a
+No change to the algorithm. `flaxative-audio/tests/deep_filter.rs` checks that it starts, keeps a
 tone and lowers white noise by the 30 dB attenuation limit.

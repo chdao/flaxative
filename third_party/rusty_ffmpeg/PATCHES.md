@@ -32,7 +32,7 @@ warm target dir (the Windows runner's persists).
 - `build.rs:310` (`EnvVars::init`): `cargo:rerun-if-changed=<FFMPEG_BINDING_PATH>` when the
   variable is set.
 
-Covered by `crates/fluxer-media-playback` (it compiles only against these bindings); the crate has no unit tests of its own that touch the change, so it
+Covered by `crates/flaxative-media-playback` (it compiles only against these bindings); the crate has no unit tests of its own that touch the change, so it
 is not in `VENDORED_CRATES`.
 
 ## Windows: avutil, avcodec and avformat called through the bundled DLLs (#1577)
@@ -68,12 +68,12 @@ import libraries: the shipped `flaxative.exe` imported nothing from `avcodec-62.
   of the first three exports) once, each by its full path with `LOAD_WITH_ALTERED_SEARCH_PATH`:
   from the executable's folder, else from the first absolute `PATH` entry that has it (test
   binaries). Never by bare name, whose default search order includes the current directory. `load()` says which of the first three is missing (an application checks it
-  before any call: `fluxer_media_playback::ffmpeg_check`); a function no DLL exports panics
+  before any call: `flaxative_media_playback::ffmpeg_check`); a function no DLL exports panics
   with its name, which aborts in the `extern "C"` function, as a missing import would have
   stopped the process at load time.
 - `Cargo.toml`: build-dependencies `syn` 2 (`full`), `quote` 1, `proc-macro2` 1, the versions
   bindgen already builds with (no new crate in `Cargo.lock`).
 
-Covered by `fluxer-media-playback`'s tests (`ffmpeg_check`, the VP9 and AV1 fixtures) and, in a
-binary that links libwebrtc, `apps/fluxer`'s
+Covered by `flaxative-media-playback`'s tests (`ffmpeg_check`, the VP9 and AV1 fixtures) and, in a
+binary that links libwebrtc, `apps/flaxative`'s
 `media_rt::tests::playback_reaches_the_bundled_ffmpeg_beside_libwebrtc`, on the Windows runner.

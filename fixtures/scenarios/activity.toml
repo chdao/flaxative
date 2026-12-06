@@ -1,4 +1,4 @@
-# Game activity (`fluxer --devserver activity`): a server whose presence carries `activities`
+# Game activity (`flaxative --devserver activity`): a server whose presence carries `activities`
 # (game activity plan, Task 10; the server branch as read in *spikes §1*). It is the `voice`
 # scenario with READY from `gateway/ready_activity.json`, where the members of "Forked" are:
 #   ada    idle,   playing "Example Quest" since 18:30:00Z  (in voice: Hangout)

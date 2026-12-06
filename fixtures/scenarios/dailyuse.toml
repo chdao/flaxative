@@ -1,4 +1,4 @@
-# The daily-use scenario of `fluxer-devserver` (`fluxer --devserver dailyuse`; Daily use spec §9):
+# The daily-use scenario of `fluxer-devserver` (`flaxative --devserver dailyuse`; Daily use spec §9):
 # the text chat scenario, plus what the daily-use features need.
 #
 # READY comes from `gateway/dailyuse_ready.json`, the text chat READY with:

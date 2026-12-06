@@ -1,13 +1,13 @@
 #!/usr/bin/env bash
 # livekit-test-server.sh — run a local `livekit-server` in dev mode for the interop tests of
-# `fluxer-voice` (crates/fluxer-voice/tests/livekit_interop.rs).
+# `flaxative-voice` (crates/flaxative-voice/tests/livekit_interop.rs).
 #
 #   tools/livekit-test-server.sh          # download if needed, then run in the foreground
 #   tools/livekit-test-server.sh --fetch  # download only, print the binary's path
 #
 # Then, in another shell:
 #
-#   FLUXER_LIVEKIT_TESTS=1 cargo test -p fluxer-voice --test livekit_interop -- --ignored
+#   FLUXER_LIVEKIT_TESTS=1 cargo test -p flaxative-voice --test livekit_interop -- --ignored
 #
 # `cargo xtask ci` with FLUXER_LIVEKIT_TESTS=1 (and `cargo xtask livekit-interop`) only uses
 # `--fetch`: it starts the binary itself on free ports with a key pair of its own

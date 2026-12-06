@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Imports lipis/flag-icons' 4:3 flags into crates/fluxer-ui/assets/flags/set/ (flag banners, #1528).
+"""Imports lipis/flag-icons' 4:3 flags into crates/flaxative-ui/assets/flags/set/ (flag banners, #1528).
 
 Usage (run with `python3 -I`, from anywhere; the checkout is untrusted input):
 
     python3 -I tools/flag-icons/import.py <flag-icons checkout>/flags/4x3 <repo root>
 
-For every code of crates/fluxer-ui/assets/flags/names.tsv except the bundled subdivisions
+For every code of crates/flaxative-ui/assets/flags/names.tsv except the bundled subdivisions
 (CA-QC, US-MD), it reads `<code lower-case>.svg`, refuses anything but plain vector art (no
 script, image, foreignObject, style, text, link, event attribute or external href), minifies it
 losslessly (comments, the XML declaration, <metadata> and the whitespace between tags removed;
@@ -26,8 +26,8 @@ FORBIDDEN = {"script", "image", "foreignObject", "style", "text", "a", "feImage"
 
 def main():
     source, root = sys.argv[1], sys.argv[2]
-    names = os.path.join(root, "crates/fluxer-ui/assets/flags/names.tsv")
-    out = os.path.join(root, "crates/fluxer-ui/assets/flags/set")
+    names = os.path.join(root, "crates/flaxative-ui/assets/flags/names.tsv")
+    out = os.path.join(root, "crates/flaxative-ui/assets/flags/set")
     codes = [
         line.split("\t")[0]
         for line in open(names, encoding="utf-8")

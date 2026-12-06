@@ -1194,7 +1194,7 @@ async fn selection_scope_is_validated() {
     assert_eq!(form_error_code(&body), "ENTRANCE_SOUND_NOT_FOUND");
 }
 
-/// `fluxer --devserver soundboard`: the people in Hangout play their sounds again and again
+/// `flaxative --devserver soundboard`: the people in Hangout play their sounds again and again
 /// (`every_ms`), so a client that joins at any time sees their emoji; a custom emoji goes
 /// out by id alone, as the server sends it.
 #[tokio::test]

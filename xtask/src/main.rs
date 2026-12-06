@@ -1,6 +1,6 @@
 //! Repo tasks for fluxer-native, run as `cargo xtask <sub>` (alias in `.cargo/config.toml`).
 //!
-//! `ci` runs exactly what CI runs; `gen-theme` regenerates the `fluxer-ui` theme tokens;
+//! `ci` runs exactly what CI runs; `gen-theme` regenerates the `flaxative-ui` theme tokens;
 //! `vendor-spec` and `spec-check` maintain the vendored OpenAPI document; `extract-parity` and
 //! `parity-check` maintain the settings parity list; `package` builds the release packages
 //! (AppImage, Windows installer); `ffmpeg` fetches, builds or describes the pinned LGPL FFmpeg;
@@ -33,23 +33,23 @@ mod gen_theme;
 mod livekit;
 
 /// Turns desktop notifications off in every program a step runs
-/// (`fluxer_platform::NO_DESKTOP_NOTIFICATIONS_ENV`, #874): no test or gate run shows a
+/// (`flaxative_platform::NO_DESKTOP_NOTIFICATIONS_ENV`, #874): no test or gate run shows a
 /// notification on the desktop it runs on.
 const NO_DESKTOP_NOTIFICATIONS_ENV: &str = "FLUXER_NO_DESKTOP_NOTIFICATIONS";
-/// Forbids real cameras in every program a step runs (`fluxer_capture::camera::forbidden`,
+/// Forbids real cameras in every program a step runs (`flaxative_capture::camera::forbidden`,
 /// Camera spec §5.2): the real camera back ends refuse to start, so no test or gate run opens
 /// the camera of the machine it runs on. The fake camera ignores it.
 const CAMERA_FORBID_ENV: &str = "FLUXER_CAMERA_FORBID";
 /// Forbids the in-game overlay's back ends in every program a step runs
-/// (`fluxer_platform::overlay::FORBID_ENV`, Overlay spec §5.2): `system_overlay` refuses
+/// (`flaxative_platform::overlay::FORBID_ENV`, Overlay spec §5.2): `system_overlay` refuses
 /// before touching a display, so no test or gate run shows a window on the desktop it runs on.
 const OVERLAY_FORBID_ENV: &str = "FLUXER_OVERLAY_FORBID";
-/// Forbids game detection in every program a step runs (`fluxer_platform::games::FORBID_ENV`,
+/// Forbids game detection in every program a step runs (`flaxative_platform::games::FORBID_ENV`,
 /// Game activity spec §13): `system_games` refuses before it reads `/proc`, the registry or a
 /// process snapshot, so no test or gate run lists the processes of the machine it runs on.
 const GAMES_FORBID_ENV: &str = "FLUXER_GAMES_FORBID";
 /// Forbids the KDE capture back end's look at the compositor in every program a step runs
-/// (`fluxer_capture::desktop::kwin::FORBID_ENV`): `kwin::probe` answers "not granted" before
+/// (`flaxative_capture::desktop::kwin::FORBID_ENV`): `kwin::probe` answers "not granted" before
 /// connecting, so no test or gate run talks to the Wayland compositor of the desktop it runs
 /// on.
 const KWIN_FORBID_ENV: &str = "FLUXER_KWIN_FORBID";
@@ -59,12 +59,12 @@ const TTS_FORBID_ENV: &str = "FLUXER_TTS_FORBID";
 /// Set on the `cargo test` processes `ci` spawns, so the xtask smoke test does not recurse.
 const NESTED_ENV: &str = "FLUXER_XTASK_NESTED";
 /// When set to `1`, `ci` also runs the `#[ignore]`d tests: the screenshot tests of
-/// `crates/fluxer-ui/tests/screenshots.rs`, which need a Vulkan adapter and compare against
+/// `crates/flaxative-ui/tests/screenshots.rs`, which need a Vulkan adapter and compare against
 /// golden images drawn by lavapipe (`docs/screenshots/README.md`).
 const SCREENSHOT_ENV: &str = "FLUXER_SCREENSHOT_TESTS";
 /// When set to `1`, `ci` also runs the LiveKit interop tests of
-/// `crates/fluxer-voice/tests/livekit_interop.rs` and the end-to-end voice test of
-/// `apps/fluxer/tests/voice_livekit.rs` against a local `livekit-server` of its own
+/// `crates/flaxative-voice/tests/livekit_interop.rs` and the end-to-end voice test of
+/// `apps/flaxative/tests/voice_livekit.rs` against a local `livekit-server` of its own
 /// (`livekit.rs`), or the one `FLUXER_LIVEKIT_URL` names.
 const LIVEKIT_ENV: &str = "FLUXER_LIVEKIT_TESTS";
 /// Crates vendored under `third_party/`, outside the workspace (`exclude`), whose unit tests
@@ -77,7 +77,7 @@ const VENDORED_CRATES: [(&str, &str); 5] = [
     ("third_party/livekit", ""),
     ("third_party/webrtc-sys", ""),
 ];
-/// Crates `fluxer-core` must never depend on (Foundation spec §2).
+/// Crates `flaxative-core` must never depend on (Foundation spec §2).
 const CORE_BANNED_CRATES: [&str; 5] = ["iced", "wgpu", "winit", "reqwest", "tokio-tungstenite"];
 
 #[derive(Parser)]
@@ -100,19 +100,19 @@ enum Cmd {
     /// made for the run, its URL and key pair in `FLUXER_LIVEKIT_URL`, `FLUXER_LIVEKIT_KEY`
     /// and `FLUXER_LIVEKIT_SECRET`, the server stopped when the command ends. For the manual
     /// LiveKit tests and spikes, e.g. `cargo xtask livekit-server -- cargo test -p
-    /// fluxer-voice --test hw_encoder -- --ignored`. With `FLUXER_LIVEKIT_URL` already set,
+    /// flaxative-voice --test hw_encoder -- --ignored`. With `FLUXER_LIVEKIT_URL` already set,
     /// that server is used and nothing is started.
     LivekitServer {
         /// The command and its arguments.
         #[arg(trailing_var_arg = true, allow_hyphen_values = true, required = true)]
         command: Vec<String>,
     },
-    /// Generate `fluxer-ui` theme tokens from the fork's CSS.
+    /// Generate `flaxative-ui` theme tokens from the fork's CSS.
     GenTheme {
         /// Root of the fluxer fork checkout (the directory containing `fluxer_app/`).
         #[arg(long)]
         fork: PathBuf,
-        /// Write here instead of `crates/fluxer-ui/src/theme/tokens.rs`.
+        /// Write here instead of `crates/flaxative-ui/src/theme/tokens.rs`.
         #[arg(long)]
         out: Option<PathBuf>,
     },
@@ -440,19 +440,19 @@ fn run_clippy(root: &Path) -> Result<()> {
 
 /// The Flaxative Preview build (multi-instance plan, Task 0): the client compiles with its
 /// `preview` feature, and the Preview's identity differs from the daily build's in every
-/// constant (`crates/fluxer-platform/tests/preview_identity.rs`, compiled only with the
+/// constant (`crates/flaxative-platform/tests/preview_identity.rs`, compiled only with the
 /// feature).
 fn run_preview_check(root: &Path) -> Result<()> {
-    cargo(root, ["check", "-p", "fluxer", "--features", "preview"])?;
+    cargo(root, ["check", "-p", "flaxative", "--features", "preview"])?;
     let mut retries = test_runner::Retries::default();
     let result = cargo_test_with_retry(
-        "fluxer-platform/preview_identity",
+        "flaxative-platform/preview_identity",
         &|extra| {
             let mut cmd = cargo_command(root);
             cmd.args([
                 "test",
                 "-p",
-                "fluxer-platform",
+                "flaxative-platform",
                 "--features",
                 "preview",
                 "--test",
@@ -557,8 +557,8 @@ fn run_tests(root: &Path) -> Result<()> {
 
 /// The suites of the LiveKit step (`livekit_interop`): `(package, test target)`.
 const LIVEKIT_SUITES: [(&str, &str); 2] = [
-    ("fluxer-voice", "livekit_interop"),
-    ("fluxer", "voice_livekit"),
+    ("flaxative-voice", "livekit_interop"),
+    ("flaxative", "voice_livekit"),
 ];
 
 /// The unit tests of the crates vendored under `third_party/` (`VENDORED_CRATES`).
@@ -590,7 +590,7 @@ fn run_vendored_tests(root: &Path) -> Result<()> {
         let published = std::fs::read(&lock).with_context(|| format!("read {}", lock.display()))?;
         // Put back with its time too: a package whose build script names no
         // `rerun-if-changed` (livekit's) is rebuilt when any of its files is newer, and with it
-        // everything above it (the next step rebuilt livekit, fluxer-voice and the app: 108 s
+        // everything above it (the next step rebuilt livekit, flaxative-voice and the app: 108 s
         // of the screenshot step in run 587).
         let modified = std::fs::metadata(&lock)
             .and_then(|metadata| metadata.modified())
@@ -640,31 +640,31 @@ fn run_deny(root: &Path) -> Result<()> {
     cargo(root, ["deny", "check"])
 }
 
-/// Fail if any crate from [`CORE_BANNED_CRATES`] appears in `fluxer-core`'s normal dependency
+/// Fail if any crate from [`CORE_BANNED_CRATES`] appears in `flaxative-core`'s normal dependency
 /// tree. cargo-deny cannot scope a ban to one crate, so this is checked here.
 fn check_core_isolation(root: &Path) -> Result<()> {
     let output = cargo_command(root)
         .args([
             "tree",
             "-p",
-            "fluxer-core",
+            "flaxative-core",
             "-e",
             "normal",
             "--prefix",
             "none",
         ])
         .output()
-        .context("run `cargo tree -p fluxer-core`")?;
+        .context("run `cargo tree -p flaxative-core`")?;
     ensure!(
         output.status.success(),
-        "`cargo tree -p fluxer-core` failed:\n{}",
+        "`cargo tree -p flaxative-core` failed:\n{}",
         String::from_utf8_lossy(&output.stderr)
     );
     let tree = String::from_utf8(output.stdout).context("`cargo tree` output is not UTF-8")?;
     let offenders = banned_crates_in_tree(&tree);
     ensure!(
         offenders.is_empty(),
-        "fluxer-core must not depend on {} (Foundation spec §2)",
+        "flaxative-core must not depend on {} (Foundation spec §2)",
         offenders.join(", ")
     );
     Ok(())
@@ -807,7 +807,7 @@ fn livekit_interop(root: &Path) -> Result<()> {
         }
     };
     // The room against the server, then the application's whole voice path against it
-    // (`apps/fluxer/tests/voice_livekit.rs`). Quarantined tests are left out, then run on
+    // (`apps/flaxative/tests/voice_livekit.rs`). Quarantined tests are left out, then run on
     // their own against the same server once both suites are done.
     let quarantined = quarantine_list(root)?;
     let command = |package: &str, test: &str, args: &[String]| {
@@ -1023,11 +1023,11 @@ mod tests {
     #[test]
     fn a_livekit_retry_names_its_tests_exactly_once() {
         let quarantined = quarantine::parse(
-            "[[test]]\nbinary = \"fluxer/voice_livekit\"\ntest = \"q\"\nissue = 1\n\
+            "[[test]]\nbinary = \"flaxative/voice_livekit\"\ntest = \"q\"\nissue = 1\n\
              since = \"2026-01-31\"\nreason = \"r\"\n",
         )
         .expect("a quarantine list");
-        let skips = quarantine::skip_args(&quarantined, "fluxer/voice_livekit");
+        let skips = quarantine::skip_args(&quarantined, "flaxative/voice_livekit");
         assert_eq!(skips, ["--skip", "q", "--exact"]);
         // The first run leaves the quarantined test out.
         assert_eq!(livekit_suite_args(&skips, &[]), skips);
@@ -1045,7 +1045,7 @@ mod tests {
 
     #[test]
     fn banned_crates_are_found_by_exact_name() {
-        let tree = "fluxer-core v0.1.0 (/w/crates/fluxer-core)\n\
+        let tree = "flaxative-core v0.1.0 (/w/crates/flaxative-core)\n\
                     serde v1.0.219\n\
                     reqwest v0.12.0\n\
                     winit-helper v0.1.0\n\
@@ -1109,7 +1109,7 @@ mod tests {
 
     #[test]
     fn clean_tree_has_no_offenders() {
-        let tree = "fluxer-core v0.1.0 (/w/crates/fluxer-core)\nserde v1.0.219\n";
+        let tree = "flaxative-core v0.1.0 (/w/crates/flaxative-core)\nserde v1.0.219\n";
         assert!(banned_crates_in_tree(tree).is_empty());
     }
 }

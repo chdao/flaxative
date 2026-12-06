@@ -220,7 +220,7 @@ impl ReadyPayload {
 
     /// The server has personal name banners: `gateway_features` lists
     /// [`GATEWAY_FEATURE_PERSONAL_NAMEPLATES`]. Only a READY of a live connection grants it
-    /// (`fluxer_core::Session::personal_nameplates`); discovery's flag
+    /// (`flaxative_core::Session::personal_nameplates`); discovery's flag
     /// ([`WellKnown::personal_nameplates`](crate::models::WellKnown::personal_nameplates)) is
     /// only reported.
     #[must_use]
@@ -232,7 +232,7 @@ impl ReadyPayload {
 
     /// The server has flag banners: `gateway_features` lists [`GATEWAY_FEATURE_FLAG_BANNERS`].
     /// As for personal name banners, only a READY of a live connection grants it
-    /// (`fluxer_core::Session::flag_banners`); discovery's flag
+    /// (`flaxative_core::Session::flag_banners`); discovery's flag
     /// ([`WellKnown::flag_banners`](crate::models::WellKnown::flag_banners)) is only reported.
     #[must_use]
     pub fn flag_banners(&self) -> bool {
@@ -243,7 +243,7 @@ impl ReadyPayload {
 
     /// Whether this READY lists `guild_tags` (#1530): the server has community tags. As
     /// [`flag_banners`](Self::flag_banners), only a live READY's answer counts
-    /// (`fluxer_core::Session::guild_tags`).
+    /// (`flaxative_core::Session::guild_tags`).
     #[must_use]
     pub fn guild_tags(&self) -> bool {
         self.gateway_features
@@ -253,7 +253,7 @@ impl ReadyPayload {
 
     /// Whether this READY lists `nameplate_switches_external` (#1541): the community banner
     /// switches. As [`flag_banners`](Self::flag_banners), only a live READY's answer counts
-    /// (`fluxer_core::Session::nameplate_switches`).
+    /// (`flaxative_core::Session::nameplate_switches`).
     #[must_use]
     pub fn nameplate_switches(&self) -> bool {
         self.gateway_features

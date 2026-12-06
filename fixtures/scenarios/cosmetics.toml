@@ -1,4 +1,4 @@
-# Member cosmetics (`fluxer --devserver cosmetics`; member cosmetics plan, Task 18): a server
+# Member cosmetics (`flaxative --devserver cosmetics`; member cosmetics plan, Task 18): a server
 # with name banners and name fonts, which says so (`features.member_cosmetics` in the discovery
 # document, `member_cosmetics` in READY's `gateway_features`). It is the `activity` scenario
 # (game activity in member rows, #1413) with two more members of "Forked": orla (offline) and

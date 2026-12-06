@@ -1,21 +1,21 @@
 #!/usr/bin/env bash
-# Real H.264 streams for the stream checks of `fluxer-voice` (`src/h264_check/tests.rs`, #229):
-# the self-test's plan (6 frames of `fluxer-video`'s test pattern at 640x360, 30 fps, an IDR
+# Real H.264 streams for the stream checks of `flaxative-voice` (`src/h264_check/tests.rs`, #229):
+# the self-test's plan (6 frames of `flaxative-video`'s test pattern at 640x360, 30 fps, an IDR
 # at frames 0 and 3) encoded by OpenH264 (`h264enc`), NVENC and VAAPI (FFmpeg's `h264_nvenc`
 # and `h264_vaapi`), Annex B. Run by hand on a machine with those encoders; the outputs are
-# committed under crates/fluxer-voice/tests/fixtures/h264/. Needs `h264enc` (OpenH264's
+# committed under crates/flaxative-voice/tests/fixtures/h264/. Needs `h264enc` (OpenH264's
 # console encoder), `ffmpeg` with NVENC and VAAPI, and `cargo`.
 #
 #   tools/h264-fixtures/make.sh [VAAPI render node, default /dev/dri/renderD128]
 set -euo pipefail
 root="$(cd "$(dirname "$0")/../.." && pwd)"
-out="$root/crates/fluxer-voice/tests/fixtures/h264"
+out="$root/crates/flaxative-voice/tests/fixtures/h264"
 node="${1:-/dev/dri/renderD128}"
 W=640 H=360 FPS=30 FRAMES=6 BITRATE=1000000
 work="$(mktemp -d)"
 trap 'rm -rf "$work"' EXIT
 mkdir -p "$out"
-cargo run -q -p fluxer-video --example pattern_yuv -- "$W" "$H" "$FRAMES" > "$work/pattern.yuv"
+cargo run -q -p flaxative-video --example pattern_yuv -- "$W" "$H" "$FRAMES" > "$work/pattern.yuv"
 
 # OpenH264 (bitrates in kbit/s): an IDR every 3 frames, CAVLC, Constrained Baseline, one slice.
 cat > "$work/layer0.cfg" <<CFG

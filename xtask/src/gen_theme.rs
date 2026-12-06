@@ -1,5 +1,5 @@
 //! `cargo xtask gen-theme --fork <path>`: turn the Electron app's CSS variables into
-//! `crates/fluxer-ui/src/theme/tokens.rs`, so the native client never hand-picks a colour or a
+//! `crates/flaxative-ui/src/theme/tokens.rs`, so the native client never hand-picks a colour or a
 //! dimension (Foundation spec §5.3).
 //!
 //! Inputs, all under `<fork>/fluxer_app/src`:
@@ -35,7 +35,7 @@ const MESSAGE_LAYOUT_CSS: &str =
     "fluxer_app/src/features/theme/styles/generated/message-layout.css";
 const GLOBALS_CSS: &str = "fluxer_app/src/app/globals.css";
 /// Where the generated file lives, relative to the workspace root.
-const DEFAULT_OUT: &str = "crates/fluxer-ui/src/theme/tokens.rs";
+const DEFAULT_OUT: &str = "crates/flaxative-ui/src/theme/tokens.rs";
 
 /// The web app's root font size: `html { font-size: 100% }`.
 const PX_PER_REM: f64 = 16.0;
@@ -56,7 +56,7 @@ const LAYOUT_FIELDS: [(&str, &str); 9] = [
 ];
 
 /// Generates the tokens from the fork checkout at `fork` and writes them to `out` (default:
-/// `crates/fluxer-ui/src/theme/tokens.rs` under `workspace_root`).
+/// `crates/flaxative-ui/src/theme/tokens.rs` under `workspace_root`).
 pub fn run(workspace_root: &Path, fork: &Path, out: Option<&Path>) -> Result<()> {
     let colors_css = read(fork, COLOR_SYSTEM_CSS)?;
     let globals_css = read(fork, GLOBALS_CSS)?;
@@ -1466,7 +1466,7 @@ mod tests {
     /// dark theme on purpose records the new value here.
     const DARK_SOURCE_FNV1A: u64 = 0x6b9e_a1eb_cd78_37f1;
 
-    const COMMITTED_TOKENS: &str = include_str!("../../crates/fluxer-ui/src/theme/tokens.rs");
+    const COMMITTED_TOKENS: &str = include_str!("../../crates/flaxative-ui/src/theme/tokens.rs");
 
     fn fnv1a(bytes: &[u8]) -> u64 {
         bytes.iter().fold(0xcbf2_9ce4_8422_2325, |hash, byte| {

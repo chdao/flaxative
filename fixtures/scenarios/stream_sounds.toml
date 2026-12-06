@@ -1,4 +1,4 @@
-# The stream sounds scenario of `fluxer-devserver` (`fluxer --devserver stream_sounds`, #1527):
+# The stream sounds scenario of `fluxer-devserver` (`flaxative --devserver stream_sounds`, #1527):
 # the screen-share scenario, with ada's stream in Hangout stopping and starting again over and
 # over, so that the sounds of someone else's stream starting ("User starts streaming") and
 # ending ("User stops streaming") can be heard by joining Hangout at any time.

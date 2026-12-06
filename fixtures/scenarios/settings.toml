@@ -1,4 +1,4 @@
-# The user settings scenario of `fluxer-devserver` (`fluxer --devserver settings`; Settings spec
+# The user settings scenario of `fluxer-devserver` (`flaxative --devserver settings`; Settings spec
 # §5, §8, §9, plan Task 6): the profile scenario, whose user (charlie) owns no community, with
 # the account and data-request routes behind it.
 #

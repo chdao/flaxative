@@ -3,5 +3,5 @@
 # "Sign in with your browser". The browser opens the devserver's own `/login?handoff=1&code=…`
 # page, whose "Sign in" approves the code as the demo user; the app then signs in by itself.
 #
-#   cargo run -p fluxer -- --devserver browser_signin
+#   cargo run -p flaxative -- --devserver browser_signin
 extends = "basic"

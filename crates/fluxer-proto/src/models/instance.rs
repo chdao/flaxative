@@ -241,7 +241,7 @@ impl WellKnown {
     /// `features.soundboard`: whether the instance has the soundboard (#1407). The soundboard
     /// is the fork server's feature; upstream servers have none of its routes. `None` when
     /// the key is absent or not a boolean: the document does not say, and the client asks
-    /// `GET /soundboard-default-sounds` instead (`fluxer_core::Session::soundboard`).
+    /// `GET /soundboard-default-sounds` instead (`flaxative_core::Session::soundboard`).
     #[must_use]
     pub fn soundboard(&self) -> Option<bool> {
         self.features.get("soundboard").and_then(Value::as_bool)

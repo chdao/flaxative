@@ -72,7 +72,7 @@ pub const RENDERER_ENV: &str = "FLUXER_RENDERER_TESTS";
 /// `opengl32.dll`, #93). They are 195 of the workspace's ~690 test binaries, and on the
 /// Windows runner building and running them took the job from 15-30 to 75-79 minutes (runs
 /// 607 and 608).
-pub const RENDERER_PACKAGE: &str = "fluxer-ui";
+pub const RENDERER_PACKAGE: &str = "flaxative-ui";
 const DEFAULT_JOBS_CAP: usize = 4;
 const DEFAULT_BINARY_TIMEOUT: Duration = Duration::from_secs(40 * 60);
 /// The file in the target directory that keeps the last run's time of each binary in `step`:
@@ -105,17 +105,17 @@ const SLOWEST_SHOWN: usize = 20;
 /// and the binaries with tests that bound a real-time delay in milliseconds, which another
 /// binary using the same cores breaks (first seen on the 4-core Windows runner):
 ///
-/// - `fluxer-video/bus`: a bus read or write never blocks for 5 ms;
-/// - `fluxer-status-api/server`: a push reaches every client within 100 ms;
-/// - `fluxer-media-playback/player`: dropping a player joins its threads within 200 ms;
-/// - `fluxer/voice_acceptance`: a speaking change is pushed within 250 ms.
+/// - `flaxative-video/bus`: a bus read or write never blocks for 5 ms;
+/// - `flaxative-status-api/server`: a push reaches every client within 100 ms;
+/// - `flaxative-media-playback/player`: dropping a player joins its threads within 200 ms;
+/// - `flaxative/voice_acceptance`: a speaking change is pushed within 250 ms.
 pub const SERIAL: &[&str] = &[
     "xtask/ci_smoke",
     "xtask/package",
-    "fluxer-video/bus",
-    "fluxer-status-api/server",
-    "fluxer-media-playback/player",
-    "fluxer/voice_acceptance",
+    "flaxative-video/bus",
+    "flaxative-status-api/server",
+    "flaxative-media-playback/player",
+    "flaxative/voice_acceptance",
 ];
 
 /// The binaries the pass of the `#[ignore]`d tests (the screenshot step) runs after the others,
@@ -127,14 +127,14 @@ pub const SERIAL: &[&str] = &[
 /// at a time, the 670 or so binaries that run no test at all took about 75 s of the step.
 /// `ignored_drawing_and_measuring_tests_run_alone` fails for a test binary missing here.
 pub const IGNORED_ALONE: &[&str] = &[
-    "fluxer-ui/screenshots",
-    "fluxer-ui/video_widget",
-    "fluxer-ui/client_view",
-    "fluxer-ui/flag_banners",
-    "fluxer-ui/inline_flow",
-    "fluxer-ui/overlay_spike",
+    "flaxative-ui/screenshots",
+    "flaxative-ui/video_widget",
+    "flaxative-ui/client_view",
+    "flaxative-ui/flag_banners",
+    "flaxative-ui/inline_flow",
+    "flaxative-ui/overlay_spike",
     "fluxer-api/captcha",
-    "fluxer-video/camera_formats",
+    "flaxative-video/camera_formats",
 ];
 
 /// Each local package's manifest path → (name, version), from `cargo metadata`.
@@ -1049,8 +1049,8 @@ mod tests {
     fn packages() -> Packages {
         HashMap::from([
             (
-                PathBuf::from("/w/crates/fluxer-ui/Cargo.toml"),
-                ("fluxer-ui".to_owned(), "0.1.0".to_owned()),
+                PathBuf::from("/w/crates/flaxative-ui/Cargo.toml"),
+                ("flaxative-ui".to_owned(), "0.1.0".to_owned()),
             ),
             (
                 PathBuf::from("/w/xtask/Cargo.toml"),
@@ -1059,9 +1059,9 @@ mod tests {
         ])
     }
 
-    const MESSAGES: &str = r#"{"reason":"compiler-artifact","package_id":"path+file:///w/crates/fluxer-ui#0.1.0","manifest_path":"/w/crates/fluxer-ui/Cargo.toml","target":{"kind":["lib"],"crate_types":["lib"],"name":"fluxer_ui","test":true},"profile":{"test":true},"executable":"/t/debug/deps/fluxer_ui-1"}
-{"reason":"compiler-artifact","package_id":"path+file:///w/crates/fluxer-ui#0.1.0","manifest_path":"/w/crates/fluxer-ui/Cargo.toml","target":{"kind":["lib"],"crate_types":["lib"],"name":"fluxer_ui","test":true},"profile":{"test":false},"executable":null}
-{"reason":"compiler-artifact","package_id":"path+file:///w/crates/fluxer-ui#0.1.0","manifest_path":"/w/crates/fluxer-ui/Cargo.toml","target":{"kind":["test"],"crate_types":["bin"],"name":"calls","test":true},"profile":{"test":true},"executable":"/t/debug/deps/calls-2"}
+    const MESSAGES: &str = r#"{"reason":"compiler-artifact","package_id":"path+file:///w/crates/flaxative-ui#0.1.0","manifest_path":"/w/crates/flaxative-ui/Cargo.toml","target":{"kind":["lib"],"crate_types":["lib"],"name":"flaxative_ui","test":true},"profile":{"test":true},"executable":"/t/debug/deps/flaxative_ui-1"}
+{"reason":"compiler-artifact","package_id":"path+file:///w/crates/flaxative-ui#0.1.0","manifest_path":"/w/crates/flaxative-ui/Cargo.toml","target":{"kind":["lib"],"crate_types":["lib"],"name":"flaxative_ui","test":true},"profile":{"test":false},"executable":null}
+{"reason":"compiler-artifact","package_id":"path+file:///w/crates/flaxative-ui#0.1.0","manifest_path":"/w/crates/flaxative-ui/Cargo.toml","target":{"kind":["test"],"crate_types":["bin"],"name":"calls","test":true},"profile":{"test":true},"executable":"/t/debug/deps/calls-2"}
 {"reason":"compiler-artifact","package_id":"path+file:///w/xtask#0.1.0","manifest_path":"/w/xtask/Cargo.toml","target":{"kind":["bin"],"crate_types":["bin"],"name":"xtask","test":true},"profile":{"test":true},"executable":"/t/debug/deps/xtask-3"}
 {"reason":"compiler-artifact","package_id":"path+file:///w/xtask#0.1.0","manifest_path":"/w/xtask/Cargo.toml","target":{"kind":["bin"],"crate_types":["bin"],"name":"xtask","test":true},"profile":{"test":false},"executable":"/t/debug/xtask"}
 {"reason":"build-script-executed","package_id":"x","linked_libs":[],"linked_paths":["native=/t/debug/build/x/out/lib","/usr/lib"],"cfgs":[],"env":[],"out_dir":"/t/debug/build/x/out"}
@@ -1071,13 +1071,16 @@ mod tests {
     fn test_binaries_are_the_test_profile_executables() {
         let (binaries, native) = parse_artifacts(MESSAGES, &packages()).expect("parse");
         let keys: Vec<String> = binaries.iter().map(TestBinary::key).collect();
-        assert_eq!(keys, ["fluxer-ui/calls", "fluxer-ui/lib", "xtask/xtask"]);
+        assert_eq!(
+            keys,
+            ["flaxative-ui/calls", "flaxative-ui/lib", "xtask/xtask"]
+        );
         let rerun: Vec<String> = binaries.iter().map(TestBinary::rerun_args).collect();
         assert_eq!(
             rerun,
             [
-                "-p fluxer-ui --test calls",
-                "-p fluxer-ui --lib",
+                "-p flaxative-ui --test calls",
+                "-p flaxative-ui --lib",
                 "-p xtask --bin xtask"
             ]
         );
@@ -1185,10 +1188,13 @@ mod tests {
     #[test]
     fn slowest_known_binaries_start_first_and_new_ones_before_fast_ones() {
         let (mut binaries, _) = parse_artifacts(MESSAGES, &packages()).expect("parse");
-        let last = parse_times("fluxer-ui/lib\t3.0\nxtask/xtask\t90.5\nbroken line\n");
+        let last = parse_times("flaxative-ui/lib\t3.0\nxtask/xtask\t90.5\nbroken line\n");
         order(&mut binaries, &last);
         let keys: Vec<String> = binaries.iter().map(TestBinary::key).collect();
-        assert_eq!(keys, ["fluxer-ui/calls", "xtask/xtask", "fluxer-ui/lib"]);
+        assert_eq!(
+            keys,
+            ["flaxative-ui/calls", "xtask/xtask", "flaxative-ui/lib"]
+        );
     }
 
     #[test]
@@ -1220,14 +1226,14 @@ mod tests {
         assert!(text.contains("2 run, 1 failed"), "{text}");
         assert!(
             text.contains(
-                "error: test failed, to rerun pass `-p fluxer-ui --test calls` (exit status: 101)"
+                "error: test failed, to rerun pass `-p flaxative-ui --test calls` (exit status: 101)"
             ),
             "{text}"
         );
         let slow = text
-            .find("70.0s  fluxer-ui/calls  (FAILED)")
+            .find("70.0s  flaxative-ui/calls  (FAILED)")
             .expect("listed");
-        let fast = text.find("5.0s  fluxer-ui/lib").expect("listed");
+        let fast = text.find("5.0s  flaxative-ui/lib").expect("listed");
         assert!(slow < fast, "slowest first: {text}");
     }
 
@@ -1265,24 +1271,24 @@ mod tests {
     fn the_retry_list_names_each_retry_and_its_end() {
         let mut retries = Retries::default();
         assert!(retries.summary("test").is_empty());
-        retries.finished("fluxer/device_share_runtime::sound", true);
-        retries.finished("fluxer-ui/lib (the whole binary)", false);
+        retries.finished("flaxative/device_share_runtime::sound", true);
+        retries.finished("flaxative-ui/lib (the whole binary)", false);
         let text = retries.summary("test");
         assert!(
             text.contains("==> test: 2 test runs needed a retry:"),
             "{text}"
         );
         assert!(
-            text.contains("passed on retry  fluxer/device_share_runtime::sound"),
+            text.contains("passed on retry  flaxative/device_share_runtime::sound"),
             "{text}"
         );
         assert!(
-            text.contains("FAILED again     fluxer-ui/lib (the whole binary)"),
+            text.contains("FAILED again     flaxative-ui/lib (the whole binary)"),
             "{text}"
         );
         assert!(
             text.contains(
-                "warning: flaky test, failed once and passed on retry: `fluxer/device_share_runtime::sound`"
+                "warning: flaky test, failed once and passed on retry: `flaxative/device_share_runtime::sound`"
             ),
             "{text}"
         );
@@ -1322,7 +1328,7 @@ mod tests {
                     }
                     let stem = path.file_stem().expect("a name").to_string_lossy();
                     let key = format!("{package}/{stem}");
-                    if ["fluxer-voice/livekit_interop", "fluxer/voice_livekit"]
+                    if ["flaxative-voice/livekit_interop", "flaxative/voice_livekit"]
                         .contains(&key.as_str())
                     {
                         continue;

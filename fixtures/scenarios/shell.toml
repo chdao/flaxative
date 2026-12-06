@@ -1,4 +1,4 @@
-# The desktop shell scenario of `fluxer-devserver` (`fluxer --devserver shell`; Desktop shell
+# The desktop shell scenario of `fluxer-devserver` (`flaxative --devserver shell`; Desktop shell
 # plan, Task 41): what the tray, the badge, attention, global voice shortcuts and links need,
 # played at fixed offsets so that the shell's acceptance run can wait for each in turn.
 #

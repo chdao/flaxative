@@ -1,4 +1,4 @@
-# The server administration scenario of `fluxer-devserver` (`fluxer --devserver serveradmin`;
+# The server administration scenario of `fluxer-devserver` (`flaxative --devserver serveradmin`;
 # Server administration spec §9): the daily-use scenario with the user as the owner of "Forked".
 #
 # READY comes from `gateway/serveradmin_ready.json`, the daily-use READY with, in "Forked":
@@ -44,7 +44,7 @@ after_ms = 3600000
 
 # What another administrator's client does, for the bulk events: tests trigger these by name
 # (`DevServer::admin_script`), and the timeline plays them `after_ms` after the first READY and
-# again every `every_ms` (each swap undoes the previous one), so `fluxer --devserver serveradmin`
+# again every `every_ms` (each swap undoes the previous one), so `flaxative --devserver serveradmin`
 # shows the bulk events too. The first play is late enough that tests do not see it.
 [[serveradmin.step]]
 name = "other-client-reorders-roles"

@@ -23,7 +23,7 @@ pub const VPK_VERSION: &str = "1.2.161";
 /// Velopack's package id: the install folder (`%LocalAppData%\Flaxative`) and the prefix of
 /// the files `vpk` writes.
 pub const PACK_ID: &str = "Flaxative";
-/// The installer's and the uninstall entry's title: `fluxer_platform::APP_DISPLAY_NAME` (a
+/// The installer's and the uninstall entry's title: `flaxative_platform::APP_DISPLAY_NAME` (a
 /// test compares them; xtask does not depend on the client's crates).
 pub const PACK_TITLE: &str = "Flaxative";
 /// The installer's publisher.
@@ -36,7 +36,7 @@ pub const SHORTCUTS: &str = "Desktop,StartMenuRoot";
 /// The executable the shortcuts start.
 pub const MAIN_EXE: &str = "flaxative.exe";
 /// The AppUserModelID of the shortcuts (`vpk pack --aumid`, written to the
-/// package manifest as `shortcutAumid`): `fluxer_platform::WINDOWS_APP_USER_MODEL_ID`, which
+/// package manifest as `shortcutAumid`): `flaxative_platform::WINDOWS_APP_USER_MODEL_ID`, which
 /// the process and its toasts use (a test compares them). Without it Velopack gives the
 /// shortcut and the process `velopack.<packId>`, and Windows may drop toasts raised under
 /// the client's own id (#544).
@@ -649,9 +649,9 @@ mod tests {
     #[test]
     fn preview_ids_are_the_preview_clients() {
         let lib = fs::read_to_string(
-            Path::new(env!("CARGO_MANIFEST_DIR")).join("../crates/fluxer-platform/src/lib.rs"),
+            Path::new(env!("CARGO_MANIFEST_DIR")).join("../crates/flaxative-platform/src/lib.rs"),
         )
-        .expect("read fluxer-platform's lib.rs");
+        .expect("read flaxative-platform's lib.rs");
         for line in [
             format!(
                 "pub const APP_DISPLAY_NAME: &str = \"{}\";",
@@ -664,7 +664,7 @@ mod tests {
         ] {
             assert!(
                 lib.contains(&line),
-                "{line} not in fluxer-platform's lib.rs"
+                "{line} not in flaxative-platform's lib.rs"
             );
         }
     }
@@ -698,28 +698,28 @@ mod tests {
     #[test]
     fn pack_title_is_the_app_display_name() {
         let lib = fs::read_to_string(
-            Path::new(env!("CARGO_MANIFEST_DIR")).join("../crates/fluxer-platform/src/lib.rs"),
+            Path::new(env!("CARGO_MANIFEST_DIR")).join("../crates/flaxative-platform/src/lib.rs"),
         )
-        .expect("read fluxer-platform's lib.rs");
+        .expect("read flaxative-platform's lib.rs");
         assert!(
             lib.contains(&format!(
                 "pub const APP_DISPLAY_NAME: &str = \"{PACK_TITLE}\";"
             )),
-            "PACK_TITLE must equal fluxer_platform::APP_DISPLAY_NAME"
+            "PACK_TITLE must equal flaxative_platform::APP_DISPLAY_NAME"
         );
     }
 
     #[test]
     fn shortcut_aumid_is_the_clients_app_user_model_id() {
         let lib = fs::read_to_string(
-            Path::new(env!("CARGO_MANIFEST_DIR")).join("../crates/fluxer-platform/src/lib.rs"),
+            Path::new(env!("CARGO_MANIFEST_DIR")).join("../crates/flaxative-platform/src/lib.rs"),
         )
-        .expect("read fluxer-platform's lib.rs");
+        .expect("read flaxative-platform's lib.rs");
         assert!(
             lib.contains(&format!(
                 "pub const WINDOWS_APP_USER_MODEL_ID: &str = \"{SHORTCUT_AUMID}\";"
             )),
-            "SHORTCUT_AUMID must equal fluxer_platform::WINDOWS_APP_USER_MODEL_ID (#544)"
+            "SHORTCUT_AUMID must equal flaxative_platform::WINDOWS_APP_USER_MODEL_ID (#544)"
         );
     }
 

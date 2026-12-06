@@ -4,7 +4,7 @@
 libwebrtc's Wayland capturer (BaseCapturerPipeWire) asks the portal for a screen cast and gets
 a PipeWire node and a PipeWire fd. This script answers every request at once, with the node of
 a synthetic video source (the `solid_source` example) on a private PipeWire daemon, so the real capture path of
-`fluxer-capture` (libwebrtc's PipeWire stream, frame queue and our BGRA -> I420 conversion)
+`flaxative-capture` (libwebrtc's PipeWire stream, frame queue and our BGRA -> I420 conversion)
 runs without a compositor and without touching anybody's screen.
 
     fake_portal.py <pipewire-socket-path> <node-id-file>

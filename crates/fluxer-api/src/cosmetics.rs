@@ -29,7 +29,7 @@
 //! [`ApiError::Unavailable`](crate::ApiError::Unavailable) with the wait. None of these
 //! exchanges is shown to the observer: they pair the account with its banners. The wear
 //! routes (`set_member_cosmetics`, `set_cosmetics_everywhere`) and every member object stay
-//! observed for the community fields; the recorder (`apps/fluxer/src/record.rs`) replaces
+//! observed for the community fields; the recorder (`apps/flaxative/src/record.rs`) replaces
 //! `personal_nameplate_id` and the id and hash of any `personal: true` banner.
 
 use fluxer_proto::Snowflake;

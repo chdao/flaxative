@@ -20,7 +20,7 @@
 //! Everything is read leniently: a badge that cannot be read is no badge (the tag stays), a
 //! tag that cannot be read is no tag (the user, the guild or the event stays). The text is
 //! kept as received; what a row shows of it is bounded by the client
-//! (`fluxer_core::selectors::guild_tags`). No `Debug` here prints a guild id, a tag's text, an
+//! (`flaxative_core::selectors::guild_tags`). No `Debug` here prints a guild id, a tag's text, an
 //! emoji or an invite code (as the cosmetics models print no banner id or flag code): a worn
 //! tag names a community the user belongs to.
 

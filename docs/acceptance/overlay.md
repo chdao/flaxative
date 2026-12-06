@@ -31,12 +31,12 @@ open and #705 stays open.
 
 ### The end-to-end test
 
-`apps/fluxer/tests/overlay_acceptance.rs::overlay_session_end_to_end` runs the whole client
+`apps/flaxative/tests/overlay_acceptance.rs::overlay_session_end_to_end` runs the whole client
 in-process: runtime, store, overlay runtime, voice runtime, gateway and REST over loopback.
 It plays the devserver's `fixtures/scenarios/overlay.toml` (Hangout with 13 made-up members,
 a DM with ada, named scripted steps). In place of the real parts it uses the scenario's
 scripted `FakeRoom` for LiveKit, the fake screen capture, the fake overlay surface
-(`fluxer_platform::overlay::fake`) for a window, a renderer that records each frame it is
+(`flaxative_platform::overlay::fake`) for a window, a renderer that records each frame it is
 asked to draw for iced, and a fake clock that moves only when the test says. No window, no
 display, no GPU. Every step is asserted on the published snapshots, on the fake surface's
 calls (presents, hides, `set_capturable`, placement) and on the frames drawn:
@@ -82,7 +82,7 @@ Across the run:
 
 The scenario's `connection-drops` and `connection-returns` steps (`kind = "media_connection"`)
 are played by the devserver's fake room as a reconnect (`FakeRoomControl::start_reconnect`,
-`finish_reconnect`), wired by this task in `apps/fluxer/src/runtime.rs`.
+`finish_reconnect`), wired by this task in `apps/flaxative/src/runtime.rs`.
 
 ### Nothing touches the desktop or another process
 
@@ -90,12 +90,12 @@ are played by the devserver's fake room as a reconnect (`FakeRoomControl::start_
   `FLUXER_OVERLAY_FORBID` (`cargo xtask ci`), `system_overlay` answers
   `Unavailable(Forbidden)` and the overlay runtime with the system's back end reports it and
   starts no thread, with no display connection counted (`display_connections() == 0`).
-  `crates/fluxer-platform/tests/overlay_forbid.rs::forbidden_env_connects_to_nothing` does
+  `crates/flaxative-platform/tests/overlay_forbid.rs::forbidden_env_connects_to_nothing` does
   the same in a child process whose `WAYLAND_DISPLAY` and `DISPLAY` point at sockets that
   would record a connection.
 - `overlay_acceptance.rs::overlay_modules_name_nothing_that_touches_another_process`: the
-  overlay modules of `fluxer-core`, `fluxer-platform` (and `overlay_probe`), `fluxer-ui` (the
-  content and the settings section) and `apps/fluxer`'s `overlay_rt.rs` name none of
+  overlay modules of `flaxative-core`, `flaxative-platform` (and `overlay_probe`), `flaxative-ui` (the
+  content and the settings section) and `apps/flaxative`'s `overlay_rt.rs` name none of
   `OpenProcess`, `CreateRemoteThread`, `WriteProcessMemory`, `SetWindowsHookEx`,
   `SetWinEventHook`, `LD_PRELOAD`, `ptrace`, `process_vm_` (spec §12.1).
 - The private-display harness refuses a display equal to the one the shell started with
@@ -105,11 +105,11 @@ are played by the devserver's fake room as a reconnect (`FakeRoomControl::start_
 
 | Layer | Where |
 |---|---|
-| Core | `crates/fluxer-core` overlay tests: the settings value by value, clamping, an old file; the visibility table of §7 row by row; the presenter over a fake time (linger, notes, the first snapshot, the five-changes rule, the row limit and the promoted speaker, `show_self`, the marks' priority, the banner); the shortcut registry's exhaustiveness; property tests (never more than 10 rows and 3 notes; always reaches "no deadline") |
+| Core | `crates/flaxative-core` overlay tests: the settings value by value, clamping, an old file; the visibility table of §7 row by row; the presenter over a fake time (linger, notes, the first snapshot, the five-changes rule, the row limit and the promoted speaker, `show_self`, the marks' priority, the banner); the shortcut registry's exhaustiveness; property tests (never more than 10 rows and 3 notes; always reaches "no deadline") |
 | UI | the overlay content's goldens drawn by the software renderer (one row, speaking, each mark, long and right-to-left names, 10 rows and "+3 more", notes, banner, three sizes, opacity, opaque, scale 2); the transparent background; the settings section's model tests and screenshots (off, on, unavailable, experimental) |
 | Platform, pure | `geometry`, `pixels`, `choose` over a table of desktops; layer-shell's request list (empty input region, no keyboard); X11's window attributes and empty input shape; Windows' style bits and hit-test answers; DIB layout; the capture exclusion by build |
 | Platform, fake and forbid | the trait's contract on `FakeOverlay`; the forbid switch (above); `overlay_probe` refuses under it |
-| Runtime | `apps/fluxer/tests/overlay_runtime.rs`: one present per changed frame, coalescing, a speaking change within 100 ms, hides on every row of §7, avatars once, scale and transparency redraws, a lost surface, a renderer panic contained, unavailable once, the preview, shutdown, no names in the log |
+| Runtime | `apps/flaxative/tests/overlay_runtime.rs`: one present per changed frame, coalescing, a speaking change within 100 ms, hides on every row of §7, avatars once, scale and transparency redraws, a lost surface, a renderer panic contained, unavailable once, the preview, shutdown, no names in the log |
 
 ## Charles's checklist
 
@@ -131,14 +131,15 @@ windowed), the resolution and the refresh rate.
 
 #### Probe
 
-- [ ] `cargo run -p fluxer-platform --example overlay_probe -- --seconds 60` on the desktop:
+- [ ] `cargo run -p flaxative-platform --example overlay_probe -- --seconds 60` on the desktop:
       it prints `backend: LayerShell` and the panel shows top-left, 16 px from the edges.
 - [ ] `--corner top-right`, `--corner bottom-left`, `--corner bottom-right`: each corner.
 - [ ] Over a real fullscreen game, native Wayland and Proton (XWayland): the panel shows
       above it. A click on the panel reaches the game. The game keeps focus.
 - [ ] Frame rate, variable refresh and tearing while the panel shows, and after it goes.
-- [ ] Display scale 125 % or 150 %: the panel is drawn at the next integer scale and KWin
-      scales it down. Is it sharp enough? (#1061)
+- [ ] Display scale 125 % or 150 %: the panel is drawn at that scale (the log's
+      `overlay: layer surface mapped` says `viewport=true` and `scale=1.25` or `1.5`) and
+      looks as sharp as at 100 %. (#1061)
 - [ ] Two monitors: `--output <name>` (the names the probe prints under `Outputs`). Unplug
       that monitor while the panel shows: the probe says the surface was lost and does not
       crash.
@@ -186,7 +187,7 @@ Nothing of the Windows back end has ever run. Everything here is a first run.
 
 #### Probe
 
-- [ ] `cargo run -p fluxer-platform --example overlay_probe -- --seconds 60` (or the probe
+- [ ] `cargo run -p flaxative-platform --example overlay_probe -- --seconds 60` (or the probe
       from the Windows CI artifacts): it prints `backend: Windows`. The panel shows in each
       `--corner`, 16 px (scaled) from the edges. Its corners are transparent, with no black
       box.
@@ -202,7 +203,7 @@ Nothing of the Windows back end has ever run. Everything here is a first run.
 - [ ] `--exclude-capture`: the probe prints the answer. The panel is absent from the Snipping
       Tool (Win+Shift+S), Print Screen, a Flaxative monitor share and OBS display capture,
       while still on screen. **If so**, set `EXCLUSION_CHECKED = true` in
-      `crates/fluxer-platform/src/overlay/windows.rs` (#1063). Until then the client reports
+      `crates/flaxative-platform/src/overlay/windows.rs` (#1063). Until then the client reports
       the exclusion as `Unknown` and hides the overlay during every screen share.
 - [ ] HDR on: the panel's colours look right and the game is not affected.
 - [ ] One game with an anti-cheat you already play (your choice, and whether at all).
@@ -218,6 +219,10 @@ Nothing of the Windows back end has ever run. Everything here is a first run.
       the task bar or Alt+Tab.
 - [ ] **4.** "Toggle voice overlay" (Ctrl+Shift+O) hides and shows it from inside the game.
 - [ ] **5.** Leaving the call, Alt+Tab to Flaxative and locking the session each remove it.
+- [ ] **5b.** (#1553) With a detected game running and "When" on "Only while a game is
+      running": Alt+Tab to a browser hides the panel, back to the game shows it again. The
+      log says `overlay: following the front window` once. A game that hangs (Task Manager
+      "Not responding") does not stop the panel from following.
 - [ ] **6.** Frame rate and pacing (table below). The overlay may move a game from
       independent flip into composition. Note whether PresentMon or the game's own counter
       shows a change.
@@ -234,7 +239,7 @@ Nothing of the Windows back end has ever run. Everything here is a first run.
 
 #### Probe
 
-- [ ] `cargo run -p fluxer-platform --example overlay_probe -- --seconds 20`: it prints
+- [ ] `cargo run -p flaxative-platform --example overlay_probe -- --seconds 20`: it prints
       `backend: X11`. With compositing on, the panel has transparent rounded corners.
 - [ ] Stop compositing while the panel shows (Alt+Shift+F12): it prints
       `Transparency(false)` and, at the next frame, the panel is an opaque square. Turn
@@ -250,6 +255,8 @@ Nothing of the Windows back end has ever run. Everything here is a first run.
 - [ ] **5.** Leaving, focusing Flaxative and locking the session remove it. The lock comes
       from logind's `LockedHint`. Note whether the panel disappears at once or only at the
       next change (#1062).
+- [ ] **5b.** (#1553) With a detected game running (a Proton game included): switching to
+      another window hides the panel, back to the game shows it again.
 - [ ] **6.** Frame rate shown / hidden / speaking-only:
 
 | Game, mode | Hidden | Shown | "Only people speaking" |
@@ -277,8 +284,8 @@ Ask through the bug-report forum. Ask for the desktop, its version, the GPU and 
 - **GNOME (Wayland):** the settings should say "The overlay is not available on GNOME."
   Report if it says anything else. The XWayland fallback is not offered (#1064).
 - **Sway, Hyprland, niri, river, labwc, COSMIC:** "Show a preview", then a call over a
-  fullscreen game. Does the panel show above it? Do clicks reach the game? Does a fractional
-  scale look blurry (#1061)? Does a screen share hide it?
+  fullscreen game. Does the panel show above it? Do clicks reach the game? Is a fractional
+  scale sharp (#1061)? Does a screen share hide it?
 - **X11 without a compositor (i3, Openbox):** the panel is an opaque dark rectangle. Does it
   stay above a fullscreen game?
 - **Steam Deck, Game Mode:** the settings should say the overlay does not work in a gamescope
@@ -297,12 +304,16 @@ Ask through the bug-report forum. Ask for the desktop, its version, the GPU and 
   then the overlay hides during every screen share on Windows too.
 - On Wayland every Flaxative share goes through the portal, so window shares hide the overlay
   as well (#1060).
-- Fractional scales on Wayland are drawn at the next integer scale (#1061).
+- On Wayland the window in front is not known, so the panel shows over every window, not
+  only the game's; on X11 and Windows it hides while another app is in front. Nowhere is it
+  locked to the game's window yet (#1553).
+- Fractional scales on Wayland are drawn at the fractional scale where the compositor offers
+  `wp_fractional_scale_v1` and `wp_viewporter` (#1061), else at the next integer scale.
 - The runtime sees surface events (a scale change, outputs, a loss, an X11 lock) only at its
   next wake (#1062).
 - GNOME: not offered; the XWayland fallback was never shown working (#1064).
 - gamescope session / Steam Deck Game Mode: not available (#1058).
-- No interactive mode or free placement: four corners only (#1059).
+- No interactive mode: the panel is placed by its corner and the two offsets, not dragged (#1059).
 - Avatars are drawn square by the software renderer outside the overlay (#1065).
 - "More than five changes, no note" counts per batch of the store's loop (#1083): a burst of
   separate voice state events that arrive together is one change; six members dropping

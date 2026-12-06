@@ -25,14 +25,14 @@ test contacts `fluxer.forked.io`.
   (`crates/fluxer-proto/tests/guild_tags.rs`).
 - The text rule on the fork's own table, every accepted and refused row with its reason, and the
   order of the checks (`the_text_rule_matches_the_server_table`).
-- The store (`crates/fluxer-core/tests/guild_tags.rs`): only a live READY grants the capability;
+- The store (`crates/flaxative-core/tests/guild_tags.rs`): only a live READY grants the capability;
   no tag request and no bit 3 leaves without it; a payload's tag is not drawn without it; whole
   users without the key wear none, a presence with only an id keeps the tag, the own user keeps
   its tag when the key is missing; a held community's own tag wins over a user's copy;
   `GUILD_TAG_UPDATE`; the hide bit; the machine switch; the card fetched once with its states;
   wearing and its refusals; the selector's `GET /users/@me/guild-tag`; saving and removing a
   community's tag; the Moderation switch.
-- The views (`crates/fluxer-ui/tests/guild_tags.rs`): the chip after its name on the name's line
+- The views (`crates/flaxative-ui/tests/guild_tags.rs`): the chip after its name on the name's line
   in the cozy and compact headers, the member list, the user panel, the voice rows, the DM list,
   the friends page and the profile; 18 or 16 px; the name cut first, then the chip dropped; the
   member list's rows unchanged; hostile texts bounded; the card's states and buttons; the Tag

@@ -46,16 +46,16 @@ its first on the runners. On the Windows runner the renderer tests do not run (n
 
 ### 1. Login with password and 2FA; token in the keyring; relaunch opens the main screen — open
 
-- Automated: `fluxer-core/tests/session.rs` (`login_happy_path_emits_discover_login_persist_connect`,
+- Automated: `flaxative-core/tests/session.rs` (`login_happy_path_emits_discover_login_persist_connect`,
   `login_mfa_moves_to_awaiting_totp_then_connects`, `wrong_totp_code_keeps_the_ticket_and_reports_the_error`,
-  `captcha_error_shows_message_and_stays_logged_out`), `fluxer-core/tests/persist.rs`
+  `captcha_error_shows_message_and_stays_logged_out`), `flaxative-core/tests/persist.rs`
   (`loaded_token_triggers_me_then_connect`, `cached_ready_marks_store_stale_until_live_ready`,
-  `rejected_stored_token_clears_token_and_cached_data`), `fluxer-ui/tests/login_view.rs`
+  `rejected_stored_token_clears_token_and_cached_data`), `flaxative-ui/tests/login_view.rs`
   (`login_view_shows_totp_field_when_awaiting_totp`, `login_view_shows_captcha_message`),
   `fluxer-devserver/tests/scenario.rs::mfa_login_completes_with_totp_000000`,
-  `apps/fluxer/tests/runtime.rs::runtime_logs_in_against_devserver_and_reaches_ready`.
+  `apps/flaxative/tests/runtime.rs::runtime_logs_in_against_devserver_and_reaches_ready`.
 - The keyring code has only ever run against `keyring-core`'s in-memory store
-  (`fluxer-platform`, `secrets` unit tests). Nothing has written to a real Secret Service
+  (`flaxative-platform`, `secrets` unit tests). Nothing has written to a real Secret Service
   or Credential Manager.
 - Packaged AppImage, isolated XDG directories, no session bus: it starts, warns
   `cannot read the session token; starting logged out` and shows the login screen with the
@@ -64,37 +64,37 @@ its first on the runners. On the Windows runner the renderer tests do not run (n
 
 ### 2. Guild rail, channel list and message view match the Electron app side by side — open
 
-- Automated: `fluxer-ui/tests/theme.rs::layout_constants_match_spec` (72 / 320 / 56 / 264 /
+- Automated: `flaxative-ui/tests/theme.rs::layout_constants_match_spec` (72 / 320 / 56 / 264 /
   40 / 12 / 22 px), `fonts_load_and_include_fluxer_sans`, `theme_is_built_from_the_dark_tokens`
   (tokens generated from the fork's CSS by `cargo xtask gen-theme`), and the three golden
   images `fixtures/golden/{login,main-general,settings-appearance}.png`, redrawn and
   compared on every Linux CI run.
 - Native side of the comparison: the goldens, the per-task images in `docs/screenshots/`,
   and a capture of the running client (not an offscreen render):
-  `docs/screenshots/acceptance-devserver-main.png` (`fluxer --devserver`, 1280x720).
+  `docs/screenshots/acceptance-devserver-main.png` (`flaxative --devserver`, 1280x720).
 - Open: the Electron side. It needs a logged-in session of the live instance, and
   `docs/screenshots/README.md` keeps Electron images out of the repository, so the plan's
   "side-by-side PNGs in `docs/screenshots/`" are not committed (#99, step 5).
 
 ### 3. Messages, edits, deletes, typing within one gateway round-trip; unread and mention badges update — not met
 
-- Met in part, automated: `fluxer-core/tests/messages.rs` (`message_update_merges_and_delete_removes`,
+- Met in part, automated: `flaxative-core/tests/messages.rs` (`message_update_merges_and_delete_removes`,
   `typing_indicator_expires_after_10s`, `typing_indicator_ends_with_the_message_and_ignores_myself`,
   `unread_derived_from_last_message_ids`, `own_message_does_not_make_a_channel_unread`,
   `message_create_in_a_channel_that_is_not_loaded_only_moves_the_unread_marker` (Review
-  Focus 2), `ack_updates_read_state`), `fluxer-ui/tests/main_model.rs::unread_and_mentions_reach_the_rail_and_the_sidebar`,
+  Focus 2), `ack_updates_read_state`), `flaxative-ui/tests/main_model.rs::unread_and_mentions_reach_the_rail_and_the_sidebar`,
   `fluxer-devserver/tests/scenario.rs::scenario_events_arrive_in_order`.
 - Seen running: in `acceptance-devserver-main.png` the guild "F" has the unread dot and the
   mention badge "1" 3 s after READY, from the scenario's live `MESSAGE_CREATE`.
-- **Not met:** badges go up but never down. Nothing in `fluxer-ui` emits
+- **Not met:** badges go up but never down. Nothing in `flaxative-ui` emits
   `UserAction::MarkRead`, so a channel stays unread after it was opened and read: bug #60.
 - Open: the check with a second client on the live instance (#99, step 3).
 
 ### 4. Scroll back through 5,000+ messages without jank; jump to present works — open
 
-- Automated: `fluxer-ui/tests/message_list.rs` (`only_visible_rows_are_laid_out` with 1,000
+- Automated: `flaxative-ui/tests/message_list.rs` (`only_visible_rows_are_laid_out` with 1,000
   rows, `prepend_keeps_anchor_row_in_place`, `reach_top_fires_once_per_page`),
-  `fluxer-ui/tests/message_view.rs` (`list_builds_only_the_rows_that_show_and_starts_at_the_end`,
+  `flaxative-ui/tests/message_view.rs` (`list_builds_only_the_rows_that_show_and_starts_at_the_end`,
   `list_scrolls_asks_for_history_once_and_keeps_its_place_when_it_arrives`,
   `new_message_while_scrolled_up_shows_the_pill_and_a_click_jumps_to_present`),
   `fluxer-devserver/tests/scenario.rs::general_history_paginates_through_120_messages`.
@@ -104,12 +104,12 @@ its first on the runners. On the Windows runner the renderer tests do not run (n
 
 ### 5. Plain-text sending; Markdown renders with the native parser; failures show a retry banner — met (automated)
 
-- `fluxer-core/tests/messages.rs::send_failure_marks_failed_and_retry_resends`,
-  `fluxer-ui/tests/message_list.rs::failed_message_offers_retry_with_its_nonce`,
-  `fluxer-ui/tests/message_view.rs::sending_while_scrolled_up_goes_to_the_end_and_draws_pending_then_failed`,
+- `flaxative-core/tests/messages.rs::send_failure_marks_failed_and_retry_resends`,
+  `flaxative-ui/tests/message_list.rs::failed_message_offers_retry_with_its_nonce`,
+  `flaxative-ui/tests/message_view.rs::sending_while_scrolled_up_goes_to_the_end_and_draws_pending_then_failed`,
   `fluxer-devserver/tests/scenario.rs::sent_message_echoes_the_nonce_and_is_dispatched`,
-  `apps/fluxer/tests/runtime.rs::ui_events_fetch_history_and_send_a_message`.
-- Markdown: `fluxer-ui/tests/rich_text.rs` (21 tests over the AST of the fork's
+  `apps/flaxative/tests/runtime.rs::ui_events_fetch_history_and_send_a_message`.
+- Markdown: `flaxative-ui/tests/rich_text.rs` (21 tests over the AST of the fork's
   `fluxer_markdown_parser`, among them `hostile_input_never_panics`); message rows use it
   (`screens/main/messages.rs`), visible in `fixtures/golden/main-general.png`.
 - Open: sending on the live instance (#99, step 3). Issue #40 (wiring of links and spoilers)
@@ -118,13 +118,13 @@ its first on the runners. On the Windows runner the renderer tests do not run (n
 
 ### 6. Mentions trigger native notifications on both OSes — open
 
-- Automated: `fluxer-core/tests/notifications.rs` (`mention_in_unselected_channel_notifies`,
+- Automated: `flaxative-core/tests/notifications.rs` (`mention_in_unselected_channel_notifies`,
   `message_in_selected_focused_channel_does_not_notify`, `dm_notifies_even_without_mention`,
   `notifications_disabled_suppresses`, and nine more), the `notify` unit tests of
-  `fluxer-platform`, the notify worker tests of `apps/fluxer`. Window focus reaches the
-  store (`fluxer-ui/src/app.rs`, `window_event`).
+  `flaxative-platform`, the notify worker tests of `apps/flaxative`. Window focus reaches the
+  store (`flaxative-ui/src/app.rs`, `window_event`).
 - Linux: Task 23 showed one notification on KDE Plasma 6 with the example
-  (`cargo run -p fluxer-platform --example notify`); nobody clicked it. In this pass the
+  (`cargo run -p flaxative-platform --example notify`); nobody clicked it. In this pass the
   client ran without a session bus, so no notification was shown.
 - Windows: the toast code has compiled and its tests pass on the runner; no toast was ever
   shown.
@@ -138,18 +138,18 @@ its first on the runners. On the Windows runner the renderer tests do not run (n
   `resumed_dispatch_returns_to_ready`, `reconnect_backoff_caps_at_60s`),
   `fluxer-gateway/tests/connection.rs::server_close_triggers_reconnect_with_resume_payload`;
   zstd failure (Review Focus 4): `undecodable_stream_reconnects_without_compression`.
-  State across a new session: `fluxer-core/tests/messages.rs::ready_after_a_reconnect_reloads_open_channels`,
-  `fluxer-core/tests/persist.rs::live_ready_replaces_cached_data_instead_of_merging`.
+  State across a new session: `flaxative-core/tests/messages.rs::ready_after_a_reconnect_reloads_open_channels`,
+  `flaxative-core/tests/persist.rs::live_ready_replaces_cached_data_instead_of_merging`.
 - 4004: `fluxer-gateway/tests/machine.rs::close_4004_is_auth_failed`,
-  `fluxer-core/tests/session.rs::gateway_auth_failed_logs_out_and_disconnects`
+  `flaxative-core/tests/session.rs::gateway_auth_failed_logs_out_and_disconnects`
   (`AuthError::SessionExpired`), which the login screen shows as "Your session has expired.
-  Log in again." (`fluxer-ui/tests/login_view.rs::every_auth_error_has_its_own_text`),
+  Log in again." (`flaxative-ui/tests/login_view.rs::every_auth_error_has_its_own_text`),
   `fluxer-devserver/tests/scenario.rs::gateway_rejects_an_unknown_token_with_4004`.
 - Open: a real network drop (#99, step 3).
 
 ### 8. Settings skeleton shows every tab and section of the parity list with placeholders — met
 
-- `fluxer-ui/tests/settings_nav.rs::skeleton_covers_every_tab_and_section_of_the_parity_list`
+- `flaxative-ui/tests/settings_nav.rs::skeleton_covers_every_tab_and_section_of_the_parity_list`
   reads `docs/parity/settings.toml` and fails for a tab or section the skeleton lacks;
   `settings_tabs_in_web_app_order`, `unbuilt_tabs_and_sections_say_which_sub_project_brings_them`.
 - `cargo xtask parity-check` (step 5 of `cargo xtask ci`) passes: 119 settings, 1 `done`,
@@ -159,12 +159,12 @@ its first on the runners. On the Windows runner the renderer tests do not run (n
 
 ### 9. Status API answers on 127.0.0.1:21863 with the Foundation payload; Companion apps settings work — not met
 
-- The server is done and tested on its own: `fluxer-status-api/tests/server.rs` (18 tests:
+- The server is done and tested on its own: `flaxative-status-api/tests/server.rs` (18 tests:
   `get_hello_with_valid_token`, `wrong_token_403`, `web_origin_403_localhost_ok`,
   `disabled_404`, `ws_sends_hello_then_voice_status_null`, `defaults_match_the_electron_app`, ...).
-- The settings panel is done and tested: `fluxer-ui/tests/settings_nav.rs`
+- The settings panel is done and tested: `flaxative-ui/tests/settings_nav.rs`
   (`companion_apps_toggle_and_connection_url`, `companion_apps_regenerate_changes_token`).
-- **Not met:** `apps/fluxer` does not depend on `fluxer-status-api` and never starts the
+- **Not met:** `apps/flaxative` does not depend on `flaxative-status-api` and never starts the
   server, so nothing listens on port 21863 whatever the toggle says: #58.
 
 ### 10. CI green on Linux and Windows; AppImage and Windows exe published as a Forgejo release; cold start under 1 s — open
@@ -212,7 +212,7 @@ export CARGO_TARGET_DIR=~/src/fluxer-native-target/$(basename "$PWD")
 FLUXER_SCREENSHOT_TESTS=1 cargo xtask ci
 cargo xtask package --target linux --out-dir /tmp/fluxer-dist
 /tmp/fluxer-dist/Fluxer-Native-*.AppImage --debug-info
-cargo run -p fluxer -- --devserver        # demo session; touches no settings, keyring or cache
+cargo run -p flaxative -- --devserver        # demo session; touches no settings, keyring or cache
 ```
 
 To run the client without touching your own settings or your desktop (this is how the two

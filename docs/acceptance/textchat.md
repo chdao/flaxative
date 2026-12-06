@@ -27,7 +27,7 @@ cannot be changed (#397, #317); the pending sticker is sent but not drawn above 
 
 ### The end-to-end test
 
-`apps/fluxer/tests/textchat_acceptance.rs::textchat_session_end_to_end` runs the whole client
+`apps/flaxative/tests/textchat_acceptance.rs::textchat_session_end_to_end` runs the whole client
 (runtime, store, upload runtime, gateway and REST over loopback) against the in-process
 devserver playing `fixtures/scenarios/textchat.toml`, driven only by the `UserAction`s the
 views send. It checks the published snapshots (what the views render, through the same
@@ -75,7 +75,7 @@ a known shortfall with an issue.
 
 1. **Send, edit (inline, Up), reply with and without mention, delete, in a guild channel and a
    DM; Electron sees what it would see from Electron — live.** Automated: the end-to-end test
-   (send, reply with the mention off, edit with Up); `fluxer-core/tests/chat_composer.rs`
+   (send, reply with the mention off, edit with Up); `flaxative-core/tests/chat_composer.rs`
    (sends, replies, inline edit, Up, `@everyone` confirm, limits, slowmode),
    `chat_actions.rs` (delete with and without confirm), `fluxer-api/tests/messages.rs`.
 2. **Mentions, `@everyone` confirm, channels, custom emoji through autocomplete, `:smile:` and
@@ -86,12 +86,12 @@ a known shortfall with an issue.
 3. **Attachments: "+", drag and drop, paste, spoiler, alt text, progress, the limits' modals;
    multipart and presigned — met (automated) for the uploads, live for the desktop paths.**
    The end-to-end test (two files with progress, both upload paths, byte-exact);
-   `apps/fluxer/tests/textchat_runtime.rs` (cancel, record mode leaks no URL or path),
-   `chat_uploads.rs`, `fluxer-api/tests/uploads.rs`, `fluxer-ui/tests/uploads.rs`. The real
+   `apps/flaxative/tests/textchat_runtime.rs` (cancel, record mode leaks no URL or path),
+   `chat_uploads.rs`, `fluxer-api/tests/uploads.rs`, `flaxative-ui/tests/uploads.rs`. The real
    dialog, clipboard and Wayland drag and drop run only with `FLUXER_DESKTOP_TESTS=1` (spikes).
    Follow-ups: #335, #336, #355, #365, #416.
 4. **Electron's messages render like Electron — live (side-by-side).** The screenshot suite
-   (`crates/fluxer-ui/tests/screenshots.rs`, `screenshot_suite.rs`, the rows of
+   (`crates/flaxative-ui/tests/screenshots.rs`, `screenshot_suite.rs`, the rows of
    `docs/parity/textchat.md`); `chat_content.rs` and the fuzz-style tables of Text chat 23.
    Video plays in the window only after #407/#408; until then a poster with Play.
 5. **Reactions everywhere, live counts including `MESSAGE_REACTION_ADD_MANY`, tooltip and
@@ -101,34 +101,34 @@ a known shortfall with an issue.
    `textchat_runtime.rs::react_round_trip_through_gateway`. Tooltip names for
    history-loaded messages (#337): the tooltip fetches the first three reactors when it
    opens (`chat_reactions.rs::tooltip_fetches_the_first_three_reactors`,
-   `fluxer-ui/tests/reaction_tooltip.rs`).
+   `flaxative-ui/tests/reaction_tooltip.rs`).
 6. **Expression picker; frequently used emoji and favourite GIFs the same as Electron's —
    live.** `fluxer-proto/tests/prefs.rs` (`prefs_round_trip_is_byte_identical`,
    `prefs_changing_each_picker_field_touches_only_its_field`,
    `prefs_unknown_field_numbers_survive`), `chat_expressions.rs`
    (`prefs_written_debounced_1500ms`, `prefs_write_preserves_unparsed_fields`,
-   `prefs_from_other_client_replace_local`), `fluxer-ui/tests/expression_picker.rs`,
+   `prefs_from_other_client_replace_local`), `flaxative-ui/tests/expression_picker.rs`,
    `gif_picker.rs`. The live round trip against Electron's own encoder is checklist step 6
    (spec §16). Follow-ups: #308/#348 (base hash and conflict), #370, #373, #374, #414.
 7. **Pins, search (filters, results, jump, "Indexing"), bookmarks and mentions — met
    (automated), live for the look.** The end-to-end test (pin's three events, indexing then
    results, jump highlight); `chat_pins.rs`, `chat_search.rs`,
-   `textchat_runtime.rs::search_indexing_then_results`, `fluxer-ui/tests/search.rs`,
+   `textchat_runtime.rs::search_indexing_then_results`, `flaxative-ui/tests/search.rs`,
    `pins_inbox.rs`. Follow-ups: #315, #353, #362, #395, #477.
 8. **Threads: chip, side panel, post, create from a message — met (automated), live.** The
-   end-to-end test (panel, post); `chat_threads.rs`, `fluxer-ui/tests/threads.rs`,
+   end-to-end test (panel, post); `chat_threads.rs`, `flaxative-ui/tests/threads.rs`,
    `thread_view.rs`. Follow-ups: #392, #478.
 9. **DMs and group DMs — met (automated) but the icon, live.** The end-to-end test (group DM
-   from two friends); `chat_dms.rs`, `fluxer-ui/tests/dms.rs`. The icon change is not wired
+   from two friends); `chat_dms.rs`, `flaxative-ui/tests/dms.rs`. The icon change is not wired
    (#397, #317, #372); #383, #207, #423.
 10. **Ack once the newest message is visible; divider, bar, "Jump to present", highlight —
     met (automated), live.** The end-to-end test (no ack before the bottom, exactly one
-    after; highlight); `chat_navigation.rs`, `fluxer-ui/tests/message_list_polish.rs`. This is
+    after; highlight); `chat_navigation.rs`, `flaxative-ui/tests/message_list_polish.rs`. This is
     #60's fix (Text chat 16 and 33); #60 can be closed once checklist step 10 passes. #303,
     #418.
 11. **"Chat settings" and Advanced chat controls exist, persist, have parity entries — met
     (automated) for the controls and the synced ones; gap for local persistence (#371).**
-    `chat_settings.rs`, `fluxer-ui/tests/settings_chat.rs`, `docs/parity/settings.toml`
+    `chat_settings.rs`, `flaxative-ui/tests/settings_chat.rs`, `docs/parity/settings.toml`
     (`cargo xtask parity-check`). #318, #417.
 12. **`cargo xtask ci` green on both runners; everything above exercised against the
     devserver `textchat` scenario — open for the runners.** Local Linux run green; the remote
@@ -136,14 +136,14 @@ a known shortfall with an issue.
 13. **Every channel type of §18 — met (automated), live.** The end-to-end test (forum list
     after the sync, gallery, tags, search, a post with an image opening with its starter, an
     archived post known only from a search, the private thread, publish and follow, the link
-    warning, personal notes); `apps/fluxer/tests/channel_types_runtime.rs`,
+    warning, personal notes); `apps/flaxative/tests/channel_types_runtime.rs`,
     `chat_forums.rs`, `chat_channel_kinds.rs`, `chat_announcements.rs`,
     `chat_thread_admin.rs`, and the Phase 5 screenshots. Follow-ups: #454, #479.
 
 ## Live checklist for Charles
 
 Needs: a build of this branch (`cargo xtask package --target linux`, or `cargo run --release
--p fluxer`), the account on `fluxer.forked.io`, and the Electron app signed in on a second
+-p flaxative`), the account on `fluxer.forked.io`, and the Electron app signed in on a second
 account in the same guild ("the Electron side"). Where a step says "the same account in
 Electron", sign the Electron app into Charles's own account instead (on another machine or
 after the native client has quit, so both are not typing at once). Take a screenshot pair

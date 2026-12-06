@@ -1,4 +1,4 @@
-# Text chat (Text chat plan, Task 20): `cargo run -p fluxer -- --devserver textchat`.
+# Text chat (Text chat plan, Task 20): `cargo run -p flaxative -- --devserver textchat`.
 #
 # READY (`gateway/textchat_ready.json`) holds the "Forked" guild, owned by ada, with its custom
 # emoji (blobwave, still; partyparrot, animated), two stickers and the `threads` key; a

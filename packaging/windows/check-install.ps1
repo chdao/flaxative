@@ -36,7 +36,7 @@ Set-StrictMode -Version 2.0
 
 # The values `cargo xtask package --target windows` packs with (xtask/src/package/velopack.rs;
 # a test there checks this script names them).
-$ExpectedAumid = 'Forked.Flaxative'      # SHORTCUT_AUMID, fluxer_platform::WINDOWS_APP_USER_MODEL_ID
+$ExpectedAumid = 'Forked.Flaxative'      # SHORTCUT_AUMID, flaxative_platform::WINDOWS_APP_USER_MODEL_ID
 $PackId = 'Flaxative'                    # PACK_ID: the install folder and the uninstall key
 $ShortcutName = 'Flaxative.lnk'          # PACK_TITLE + .lnk
 $MainExe = 'flaxative.exe'               # MAIN_EXE

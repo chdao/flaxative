@@ -83,4 +83,4 @@ flaxative --time-startup                 # how long the start took
 ```
 
 All options, environment variables, logging and `--record` are described in
-`apps/fluxer/README.md`.
+`apps/flaxative/README.md`.

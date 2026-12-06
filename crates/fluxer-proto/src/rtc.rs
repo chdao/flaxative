@@ -17,7 +17,7 @@
 //! can be dropped without error.
 //!
 //! Messages are UTF-8 JSON, sent reliably. This module only describes them: when to send
-//! one is decided in `fluxer-core`, and sending is `fluxer-voice`.
+//! one is decided in `flaxative-core`, and sending is `flaxative-voice`.
 
 use serde_json::{Map, Value, json};
 

@@ -1,7 +1,7 @@
 // dmabuf_source.c — the synthetic screen of run.sh --dmabuf (#589): a PipeWire video source
 // that shares DMA-BUFs rendered on the GPU, as a Wayland compositor's screencast does (draw
 // into the buffer with GL, queue; by default after glFinish, see DMABUF_SOURCE_SYNC). Frame n
-// is a RowCounter frame (crates/fluxer-video/src/check.rs): every row is 24 grey cells, the
+// is a RowCounter frame (crates/flaxative-video/src/check.rs): every row is 24 grey cells, the
 // Gray-coded n mod 4096, each bit followed by its complement, light 230 / dark 60.
 //
 //   dmabuf_source <width> <height> <fps> <node-id-file> [render-node] [linear|any]

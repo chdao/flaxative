@@ -1,4 +1,4 @@
-# The camera scenario of `fluxer-devserver` (`fluxer --devserver camera`): members on camera,
+# The camera scenario of `fluxer-devserver` (`flaxative --devserver camera`): members on camera,
 # a channel without STREAM, a DM for a call, and the scripted steps of a camera's life and of
 # the camera limits. No LiveKit server and no camera: the devserver moves `self_video` flags
 # and the client's fake room follows them (see the crate README).

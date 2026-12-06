@@ -32,7 +32,7 @@ is Charles's, below; until he has run it the boxes stay unticked and the PR stay
 
 ### The end-to-end test
 
-`apps/fluxer/tests/camera_acceptance.rs::camera_session_end_to_end` runs the whole client
+`apps/flaxative/tests/camera_acceptance.rs::camera_session_end_to_end` runs the whole client
 (runtime, store, camera runtime, capture runtime, gateway and REST over loopback) against the
 in-process devserver playing `fixtures/scenarios/camera.toml`, with the fake camera (two
 scripted cameras, "Integrated Camera" and "USB Camera", drawing the camera test pattern) in
@@ -82,21 +82,21 @@ goes first, the fill second, and the room confirms last.
   `camera_acceptance.rs::real_back_end_refuses_under_the_ci_switch` starts this OS's real
   back end (V4L2 on the Linux runner, Media Foundation on the Windows runner) and sees it
   refuse with `Unsupported("forbidden by FLUXER_CAMERA_FORBID")` before anything is opened;
-  `fluxer-capture`'s `camera_v4l2.rs::forbidden_env_refuses_before_open` and
+  `flaxative-capture`'s `camera_v4l2.rs::forbidden_env_refuses_before_open` and
   `camera_mf.rs::forbidden_env_refuses_before_activation` prove the refusal comes before any
   open or activation on recorded devices. Without the switch the acceptance test skips, so
   it can never reach a camera.
-- **Runtime** (`apps/fluxer/tests/camera_runtime.rs`): `open_now == 0` after every ending
+- **Runtime** (`apps/flaxative/tests/camera_runtime.rs`): `open_now == 0` after every ending
   (turn off, toggle, leave, room lost, device lost, publish refused, preview closed, runtime
   dropped, shutdown with a stuck room); listing, hot-plug, joining and reconnecting open
   nothing; the stream-preview uploader never sees the camera; `--debug-info` names the back
   end and the cameras without ids.
-- **Core** (`crates/fluxer-core/tests/camera_*.rs`): every rule of spec §6.1 and row of §11,
+- **Core** (`crates/flaxative-core/tests/camera_*.rs`): every rule of spec §6.1 and row of §11,
   the property test (the capture is never open while nothing uses it), the order of the
   endings (capture stopped before the gateway and the room are told), op 4's flags, the
   remote subscriptions with paused time, the limits table, the indication table (camera
   state × where the user is × window shown).
-- **Capture** (`crates/fluxer-capture/tests/camera_*.rs`): the trait's contract on the fake;
+- **Capture** (`crates/flaxative-capture/tests/camera_*.rs`): the trait's contract on the fake;
   V4L2 on recorded mode lists and buffers and a temporary sysfs tree; Media Foundation on
   `MemoryIo` (COM objects released on every path).
 - **UI**: screenshot goldens of the buttons, menu, preview, tiles (mirrored against
@@ -113,9 +113,9 @@ the real-device tests refuse to run under it).
 #### Probe
 
 ```text
-cargo run -p fluxer-capture --example camera_probe -- list
-cargo run -p fluxer-capture --example camera_probe -- modes 0
-cargo run -p fluxer-capture --example camera_probe -- capture 0 5
+cargo run -p flaxative-capture --example camera_probe -- list
+cargo run -p flaxative-capture --example camera_probe -- modes 0
+cargo run -p flaxative-capture --example camera_probe -- capture 0 5
 ```
 
 - [ ] `list`: every video node with whether it counts as a camera, the cameras numbered
@@ -127,7 +127,7 @@ cargo run -p fluxer-capture --example camera_probe -- capture 0 5
   2 s), the measured rate close to the mode's, few or no skipped frames, a mean brightness
   well above 16 in a lit room (uncompressed formats), and `closed` after a closing time well
   under a second. **The light goes off when it prints `closed`.** Nothing is written.
-- [ ] Real-device test: `FLUXER_CAMERA_TESTS=1 cargo test -p fluxer-capture --test
+- [ ] Real-device test: `FLUXER_CAMERA_TESTS=1 cargo test -p flaxative-capture --test
   camera_real -- --ignored --nocapture`: the camera by name, a mode count,
   `started: WxH at N fps`, the first frame within a second or two, at least 20 frames in
   5 s, `stop took` well under a second, the second open succeeding; the light off when the
@@ -192,9 +192,9 @@ a Developer prompt:
 #### Probe
 
 ```text
-cargo run -p fluxer-capture --example camera_probe_win -- list
-cargo run -p fluxer-capture --example camera_probe_win -- modes 0
-cargo run -p fluxer-capture --example camera_probe_win -- capture 0 5
+cargo run -p flaxative-capture --example camera_probe_win -- list
+cargo run -p flaxative-capture --example camera_probe_win -- modes 0
+cargo run -p flaxative-capture --example camera_probe_win -- capture 0 5
 ```
 
 - [ ] `list`: the cameras by name and a short hash of each symbolic link; nothing
@@ -206,7 +206,7 @@ cargo run -p fluxer-capture --example camera_probe_win -- capture 0 5
   free; held by the Camera app; Settings → Privacy & security → Camera → "Let desktop apps
   access your camera" off. The `FAILED at <step>: 0x… <name> -> <CameraError>` lines tell
   which `HRESULT` "in use" and the privacy switch really give, and at which step.
-- [ ] Real-device test: `set FLUXER_CAMERA_TESTS=1` then `cargo test -p fluxer-capture
+- [ ] Real-device test: `set FLUXER_CAMERA_TESTS=1` then `cargo test -p flaxative-capture
   --test camera_real_win -- --ignored --nocapture`.
 
 #### Spec §2, on Windows

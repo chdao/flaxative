@@ -548,7 +548,7 @@ impl<'de, T: Deserialize<'de>> Deserialize<'de> for Patch<T> {
 /// [`EverywhereAccepted`].
 ///
 /// `personal_nameplate_id` is sent only to a server whose READY on this connection listed
-/// `personal_nameplates` (`fluxer_core` strips it otherwise). Its `Debug` says whether each
+/// `personal_nameplates` (`flaxative_core` strips it otherwise). Its `Debug` says whether each
 /// part is kept, cleared or set, never which banner or font.
 #[derive(Clone, Copy, Default, PartialEq, Eq, Serialize, Deserialize)]
 pub struct SetCosmetics {
@@ -561,7 +561,7 @@ pub struct SetCosmetics {
     #[serde(default, skip_serializing_if = "Patch::is_keep")]
     pub personal_nameplate_id: Patch<Snowflake>,
     /// The flag to wear (flag banners, #1528): set, cleared (`null`) or kept (absent). Sent
-    /// only to a server whose READY on this connection listed `flag_banners` (`fluxer_core`
+    /// only to a server whose READY on this connection listed `flag_banners` (`flaxative_core`
     /// strips it otherwise).
     #[serde(default, skip_serializing_if = "Patch::is_keep")]
     pub flag: Patch<FlagCode>,

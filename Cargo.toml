@@ -26,22 +26,22 @@ repository = "https://github.com/chdao/flaxative"
 # dependencies are added here only by a plan task that names them (CLAUDE.md).
 [workspace.dependencies]
 anyhow = "1"
-# Clipboard images of `fluxer-platform` (Text chat 7): paste a screenshot, copy an image.
+# Clipboard images of `flaxative-platform` (Text chat 7): paste a screenshot, copy an image.
 # `image-data` is the image API; `wayland-data-control` reads and writes the Wayland clipboard
 # through the data-control protocol (wl-clipboard-rs), X11 and Windows need nothing more.
 arboard = { version = "3.7", default-features = false, features = ["image-data", "wayland-data-control"] }
 base64 = "0.23"
-# Code-block syntax highlighting of `fluxer-ui` (Text chat 9). The plan's fallback for
+# Code-block syntax highlighting of `flaxative-ui` (Text chat 9). The plan's fallback for
 # `arborium`, whose ~30 tree-sitter grammars add ~45 MB to a release binary (limit 15 MB; see
-# crates/fluxer-ui/README.md). Sublime syntaxes compiled into the crate, matched with the
+# crates/flaxative-ui/README.md). Sublime syntaxes compiled into the crate, matched with the
 # pure-Rust `fancy-regex` (no Oniguruma, so nothing to build on Windows). Not `default-fancy`:
 # its `yaml-load` brings the unmaintained `yaml-rust`, and the application loads no YAML or
-# themes. Only `fluxer-ui`'s build script adds `yaml-load`, to compile the vendored grammars of
-# Daily use 10 into a syntax dump (build time only; see crates/fluxer-ui/README.md).
-# The Kokoro text pipeline of `fluxer-speech` (read aloud Task 5): kokoro-js's JavaScript
+# themes. Only `flaxative-ui`'s build script adds `yaml-load`, to compile the vendored grammars of
+# Daily use 10 into a syntax dump (build time only; see crates/flaxative-ui/README.md).
+# The Kokoro text pipeline of `flaxative-speech` (read aloud Task 5): kokoro-js's JavaScript
 # regexes need look-around. Already in the tree through `syntect`'s `regex-fancy`.
 fancy-regex = "0.16"
-# Read aloud's message formatter in `fluxer-core` (Task 11): the original's patterns, linear
+# Read aloud's message formatter in `flaxative-core` (Task 11): the original's patterns, linear
 # time on hostile text. Already in the tree (1.13 in Cargo.lock).
 regex = "1"
 syntect = { version = "5.3", default-features = false, features = ["default-syntaxes", "parsing", "regex-fancy"] }
@@ -50,12 +50,12 @@ axum = { version = "0.8", default-features = false, features = ["http1", "json",
 bitflags = "2"
 # The body type of `ApiClient::fetch_media` (Voice 2); already in the graph through reqwest.
 bytes = "1"
-# The system's UTC offset, read by `fluxer-platform` when it loads the settings (search dates,
+# The system's UTC offset, read by `flaxative-platform` when it loads the settings (search dates,
 # #315). Already in the tree through the LiveKit SDK; `clock` is `Local` (its own TZif reader on
 # Unix, safe in a multi-threaded process, unlike `time`'s `local-offset`).
 chrono = { version = "0.4", default-features = false, features = ["clock"] }
 clap = { version = "4", features = ["derive"] }
-# Audio devices of `fluxer-audio` (Voice 4): WASAPI on Windows, CoreAudio on macOS. On Linux
+# Audio devices of `flaxative-audio` (Voice 4): WASAPI on Windows, CoreAudio on macOS. On Linux
 # the `pipewire` feature (Text chat 51, audio devices spec §3.1 and §8) opens PipeWire nodes
 # through cpal's PipeWire host, with ALSA as the fallback; it uses the workspace's `pipewire`
 # 0.10 (and turns on its `v0_3_53` feature for the whole workspace). No JACK or PulseAudio.
@@ -79,7 +79,7 @@ iced = { version = "0.14", default-features = false, features = [
 ] }
 getrandom = "0.4"
 # iced's wgpu renderer itself (already in the tree through iced, same version, no new crate):
-# `fluxer-ui`'s offscreen renderer is made with a shell that records the redraws it asks for, as
+# `flaxative-ui`'s offscreen renderer is made with a shell that records the redraws it asks for, as
 # a window's does (a picture of 2 MiB or more is uploaded off the frame, #1564). The features
 # are iced's.
 iced_wgpu = { version = "0.14", default-features = false }
@@ -90,39 +90,39 @@ keyring = "4"
 # second tungstenite version); both are already in the graph through axum and reqwest.
 hyper = { version = "1", default-features = false }
 hyper-util = { version = "0.1", default-features = false, features = ["tokio"] }
-# Desktop notifications of `fluxer-platform` (Task 23): the freedesktop service over zbus on
+# Desktop notifications of `flaxative-platform` (Task 23): the freedesktop service over zbus on
 # Linux, WinRT toasts (`tauri-winrt-notification`) on Windows.
 notify-rust = "4"
-# RNNoise in pure Rust (`fluxer-audio`, Voice 3). No default features: the defaults build the
+# RNNoise in pure Rust (`flaxative-audio`, Voice 3). No default features: the defaults build the
 # crate's command-line tool (clap, hound, dasp).
 nnnoiseless = { version = "0.5", default-features = false }
-# DeepFilterNet3 noise suppression (`fluxer-audio`, #868): libDF 0.5.6, vendored and trimmed to its
+# DeepFilterNet3 noise suppression (`flaxative-audio`, #868): libDF 0.5.6, vendored and trimmed to its
 # tract (pure-Rust ONNX) inference, with the DFN3 model compiled in. Not on crates.io at this
 # version; see third_party/README.md.
 deep_filter = { path = "third_party/deep_filter" }
 # No default features: only the codecs the media proxy serves (WebP) and the web app uploads.
 image = { version = "0.25", default-features = false, features = ["png", "jpeg", "gif", "webp"] }
-# The Kokoro session of `fluxer-speech` (read aloud Task 6, spike verdict): ONNX Runtime loaded at
+# The Kokoro session of `flaxative-speech` (read aloud Task 6, spike verdict): ONNX Runtime loaded at
 # run time from the pinned library (tools/onnxruntime), never downloaded at build time.
 ort = { version = "=2.0.0-rc.10", default-features = false, features = ["load-dynamic"] }
 proptest = "1"
-# MJPEG camera frames to YCbCr (`fluxer-video::convert::mjpeg_to_i420`, Camera 4): already in the
+# MJPEG camera frames to YCbCr (`flaxative-video::convert::mjpeg_to_i420`, Camera 4): already in the
 # tree through `image`; a direct dependency so the decoder's colour space can be chosen.
 zune-jpeg = "0.5"
 # Lock-free single-producer single-consumer queues between the audio device callbacks and
-# the audio worker thread (`fluxer-audio`, Voice 4).
+# the audio worker thread (`flaxative-audio`, Voice 4).
 ringbuf = "0.6"
-# The LiveKit client SDK of `fluxer-voice` (Voice 13), with a prebuilt libwebrtc that its build
+# The LiveKit client SDK of `flaxative-voice` (Voice 13), with a prebuilt libwebrtc that its build
 # script downloads. TLS as everywhere else: rustls with the OS's root certificates.
 livekit = { version = "0.10.1", features = ["rustls-tls-native-roots"] }
-# libwebrtc's `DesktopCapturer` and libyuv (`yuv_helper`) for `fluxer-capture::desktop`
+# libwebrtc's `DesktopCapturer` and libyuv (`yuv_helper`) for `flaxative-capture::desktop`
 # (Screen share 4/5): the same version `livekit` pins, so no second WebRTC build. On Linux,
 # feature `glib-main-loop` runs the GLib main loop the ScreenCast portal needs.
 libwebrtc = "0.4.0"
-# `fluxer-voice` (#857): the hardware encoder order of the vendored `webrtc-sys` (the crate
+# `flaxative-voice` (#857): the hardware encoder order of the vendored `webrtc-sys` (the crate
 # `libwebrtc` builds on, through [patch.crates-io]), which `libwebrtc` does not re-export.
 webrtc-sys = "0.3.53"
-# Dev-dependency of `fluxer-voice` only: mints access tokens for the interop test's local
+# Dev-dependency of `flaxative-voice` only: mints access tokens for the interop test's local
 # server. No services, no webhooks.
 livekit-api = { version = "0.10.1", default-features = false, features = ["access-token"] }
 # Explicit crypto provider for the gateway's TLS config (same `ring` backend reqwest uses).
@@ -133,13 +133,13 @@ rustls-native-certs = "0.8"
 ring = "0.17"
 # `multipart` and `stream`: message sends with files and streamed presigned uploads (Text chat 5).
 reqwest = { version = "0.12", default-features = false, features = ["rustls-tls-native-roots", "json", "multipart", "stream"] }
-# Stream audio of `fluxer-capture` on Linux (Screen share 14): graph routing into a private
+# Stream audio of `flaxative-capture` on Linux (Screen share 14): graph routing into a private
 # null sink, as the original's `linux-audio-capture`. Default features only, which target the
 # oldest libpipewire 0.3 API. It does not compile against Ubuntu 22.04's 0.3.48 headers, so CI
 # builds with the PipeWire upstream PPA's 1.0 headers (.forgejo/workflows). Its bindgen build needs
 # libclang at build time.
 pipewire = "0.10"
-# FFmpeg for `fluxer-media-playback` (Text chat 64): the safe wrappers over `rusty_ffmpeg`'s
+# FFmpeg for `flaxative-media-playback` (Text chat 64): the safe wrappers over `rusty_ffmpeg`'s
 # bindgen bindings, for FFmpeg 8.0 (the bundled LGPL build of tools/ffmpeg/ffmpeg.lock, found
 # through the variables `cargo xtask ffmpeg env` prints). Pinned exactly: the bindings follow
 # FFmpeg's struct layouts. `rusty_ffmpeg` under it is vendored (third_party/README.md).
@@ -148,15 +148,15 @@ rsmpeg = "=0.18.0"
 # (`fluxer_dll`, #1577); the version `rsmpeg` already uses.
 rusty_ffmpeg = "=0.16.7"
 # SQLite is compiled in (`bundled`): no system library on either OS.
-# Sample-rate conversion between device rates and 48 kHz (`fluxer-audio`, Voice 3); the
+# Sample-rate conversion between device rates and 48 kHz (`flaxative-audio`, Voice 3); the
 # default `fft_resampler` feature is the fixed-ratio resampler that crate uses.
 rubato = "5"
-# Native open and save dialogs of `fluxer-platform` (Text chat 7): the XDG desktop portal on
+# Native open and save dialogs of `flaxative-platform` (Text chat 7): the XDG desktop portal on
 # Linux (libdbus loaded at run time, zenity when the portal is missing), the common dialogs on
 # Windows. 0.18 has no `tokio` feature any more (its futures need no runtime); `wayland` only
 # serves parent-window handles, which the client does not pass.
 rfd = { version = "0.18", default-features = false, features = ["xdg-portal"] }
-# The two-factor set-up QR code of `fluxer-ui` (Settings 16, spec §8.5, §18 Q5): pure Rust, no
+# The two-factor set-up QR code of `flaxative-ui` (Settings 16, spec §8.5, §18 Q5): pure Rust, no
 # dependencies. No default features: they add the `image` encoder and the SVG, EPS and PIC
 # renderers; the UI only reads the modules and draws them as quads.
 qrcode = { version = "0.15", default-features = false, features = ["std"] }
@@ -164,14 +164,14 @@ rusqlite = { version = "0.42", features = ["bundled"] }
 secrecy = "0.10"
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
-# Decoding of soundboard sounds, entrance sounds and chimes (`fluxer-audio`, Voice 5). No
+# Decoding of soundboard sounds, entrance sounds and chimes (`flaxative-audio`, Voice 5). No
 # default features: only the formats the server accepts for sounds (mp3, ogg/vorbis,
 # m4a/aac, wav) and the bundled chimes (mp3).
 symphonia = { version = "0.6", default-features = false, features = ["mp3", "ogg", "vorbis", "aac", "isomp4", "wav", "pcm"] }
 tempfile = "3"
 sha2 = "0.11"
 thiserror = "2"
-# Windows toasts of `fluxer-platform::notify` (Daily use 27): the AppUserModelID and the
+# Windows toasts of `flaxative-platform::notify` (Daily use 27): the AppUserModelID and the
 # author's avatar as the app logo. Already in the graph through `notify-rust`, same version.
 tauri-winrt-notification = "0.8"
 # Attachment and embed placeholders (Text chat 7): the ThumbHash format the media proxy writes
@@ -179,7 +179,7 @@ tauri-winrt-notification = "0.8"
 thumbhash = "0.1"
 time = { version = "0.3", default-features = false, features = ["formatting", "parsing", "macros"] }
 tokio = { version = "1", features = ["rt-multi-thread", "macros", "sync", "time"] }
-# Settings file of `fluxer-platform` (read + write) and scenario files of `fluxer-devserver`.
+# Settings file of `flaxative-platform` (read + write) and scenario files of `fluxer-devserver`.
 toml = "1"
 # No default features: each crate opts into what it needs (`handshake`, `connect`, a TLS backend).
 tokio-tungstenite = { version = "0.30", default-features = false }
@@ -190,9 +190,9 @@ tracing = "0.1"
 # `v4l2-sys-mit`'s build script (bindgen, libclang already needed by `pipewire`).
 v4l = { version = "0.14", default-features = false, features = ["v4l2"] }
 # The `log` records of the LiveKit SDK, passed on to `tracing` with secrets struck out
-# (`apps/fluxer`, issue #126). Already in the tree through the SDK.
+# (`apps/flaxative`, issue #126). Already in the tree through the SDK.
 log = { version = "0.4", features = ["std"] }
-# Log files with daily rotation (`apps/fluxer`).
+# Log files with daily rotation (`apps/flaxative`).
 tracing-appender = "0.2"
 tracing-subscriber = { version = "0.3", default-features = false, features = ["ansi", "env-filter", "fmt", "std"] }
 url = "2"
@@ -201,11 +201,11 @@ uuid = "1"
 # (`VPK_VERSION` in xtask/src/package/velopack.rs; a test checks they agree). No default
 # features: no `file-logging`.
 velopack = { version = "=1.2.161", default-features = false }
-# Win32 calls of `fluxer-capture`: WASAPI process loopback for stream audio (Screen share 15)
+# Win32 calls of `flaxative-capture`: WASAPI process loopback for stream audio (Screen share 15)
 # and, for the `desktop` backend, window owners and the capture thread's message queue
-# (Screen share 5), the client's AppUserModelID (`apps/fluxer`, `Win32_UI_Shell`), and the
-# idle probe's `GetLastInputInfo`/`GetTickCount` (`fluxer-platform`, Daily use 27), and the
-# release exe's `AttachConsole` for its command-line output (`apps/fluxer`, #657). The
+# (Screen share 5), the client's AppUserModelID (`apps/flaxative`, `Win32_UI_Shell`), and the
+# idle probe's `GetLastInputInfo`/`GetTickCount` (`flaxative-platform`, Daily use 27), and the
+# release exe's `AttachConsole` for its command-line output (`apps/flaxative`, #657). The
 # version cpal already brings; `windows-core` is named for the
 # `#[implement]` macro of the activation completion handler, whose expansion refers to
 # `::windows_core`.
@@ -242,10 +242,10 @@ windows = { version = "0.62", features = [
 windows-core = "0.62"
 # Build-time only, on Windows: embeds the icon and version resource into `flaxative.exe`.
 winresource = "0.1"
-# The version iced 0.14 renders with; `fluxer --debug-info` lists the GPU adapters through it.
+# The version iced 0.14 renders with; `flaxative --debug-info` lists the GPU adapters through it.
 wgpu = { version = "27", default-features = false, features = ["std", "dx12", "metal", "gles", "vulkan"] }
 wiremock = "0.6"
-# The idle probe of `fluxer-platform` (Daily use 27): `org.gnome.Mutter.IdleMonitor` and
+# The idle probe of `flaxative-platform` (Daily use 27): `org.gnome.Mutter.IdleMonitor` and
 # `org.freedesktop.ScreenSaver` on the session bus. The version `notify-rust` already brings;
 # only its own runtime (no tokio), as `notify-rust` uses it.
 zbus = { version = "6", default-features = false, features = ["default-rt"] }
@@ -266,7 +266,7 @@ ksni = { version = "0.3.7", default-features = false, features = ["async-io", "b
 # images: the logo is paths only.
 resvg = { version = "0.45", default-features = false }
 # The Windows tray (Desktop shell 22): `Shell_NotifyIcon` and the context menu (`muda`) on a
-# thread of the client's own with a message loop. Only on Windows (`fluxer-platform` names it
+# thread of the client's own with a message loop. Only on Windows (`flaxative-platform` names it
 # under `cfg(windows)`); without default features, which are the Linux GTK back end.
 tray-icon = { version = "0.26", default-features = false }
 # Global shortcuts by direct input on Linux (Desktop shell 29, spec §8.3): the evdev devices
@@ -337,7 +337,7 @@ rusty_ffmpeg = { path = "third_party/rusty_ffmpeg" }
 # third_party/webrtc-sys/PATCHES.md.
 webrtc-sys = { path = "third_party/webrtc-sys" }
 
-# Text layout, font rasterisation and iced's widget code for the UI tests: fluxer-ui's widget
+# Text layout, font rasterisation and iced's widget code for the UI tests: flaxative-ui's widget
 # tests render through iced's software renderer, and unoptimised most of their time went to
 # reading font tables and shaping text (perf on `calls`, `screenshare_picker`, `roles_tab`:
 # swash, ttf-parser, harfrust, cosmic-text, unicode-bidi and the generic code they instantiate).
@@ -384,7 +384,7 @@ opt-level = 2
 [profile.dev.package.iced_tiny_skia]
 opt-level = 2
 
-# Image decoding, scaling and GIF encoding for the decoder tests: `fluxer-platform`'s
+# Image decoding, scaling and GIF encoding for the decoder tests: `flaxative-platform`'s
 # `webp_decode_bounds` decodes hundreds of hostile and mutated WebP files through the patched
 # decoder, and `images` scales and re-encodes pictures of every format; unoptimised almost all
 # of their time went to image-webp's lossless and lossy paths, `image`'s resampling and

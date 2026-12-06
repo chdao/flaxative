@@ -1,0 +1,85 @@
+[package]
+name = "flaxative-capture"
+description = "Screen, window and stream audio capture for Flaxative, behind traits, with a fake backend"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[features]
+# `FakeScreenCapturer`, `FakeAudioCapturer` and `FakeCaptureControl`: a test pattern and a
+# tone instead of a screen and a sound card, for tests, `--capture-fake` and the devserver's
+# screen-share scenario. Also `camera::fake::{FakeCamera, FakeCameraControl}` (Camera 6): the
+# camera test pattern from scripted devices. Never part of a release build.
+fake = []
+
+[dependencies]
+flaxative-video = { path = "../flaxative-video" }
+thiserror.workspace = true
+tracing.workspace = true
+
+[target.'cfg(target_os = "linux")'.dependencies]
+# Stream audio (`pipewire_audio`, Screen share 14).
+pipewire.workspace = true
+# The `desktop` backend (Screen share 4): libwebrtc's `DesktopCapturer` (PipeWire portal on
+# Wayland, X11 otherwise) and libyuv for BGRA → I420; `glib-main-loop` runs the GLib main
+# loop the ScreenCast portal needs.
+libwebrtc = { workspace = true, features = ["glib-main-loop"] }
+# The vendored `webrtc-sys`'s switch between DMA-BUF and MemFd buffers for the portal capturer
+# (`pipewire_capture`, #589); already in the build through `libwebrtc`.
+webrtc-sys.workspace = true
+# The camera back end `camera::v4l2` (Camera 10; chosen by Camera 1, *camera spikes §1*): V4L2
+# ioctls, mode enumeration and memory-mapped streaming. Also `examples/camera_probe.rs`.
+v4l.workspace = true
+# The process id of an X11 window source (Game activity 15, *activity spikes §3*): the
+# X-Resource extension's `QueryClientIds` / `LocalClientPID`. Also `tests/window_pid_spike.rs`
+# and `tests/x11_window_pid.rs` (a private Xvfb only). Already in the build through
+# `flaxative-platform`; the feature `res` adds no package.
+x11rb = { version = "0.13", features = ["res"] }
+# KDE Plasma's window list and screencasts (`src/desktop/kwin.rs`): `wayland-client` over the
+# system libwayland and the KDE protocol files of `wayland-protocols-plasma`, at the versions
+# winit and `flaxative-platform` already bring (no new crate).
+wayland-client = { version = "0.31", features = ["system"] }
+wayland-protocols-plasma = { version = "0.3", features = ["client"] }
+
+[target.'cfg(windows)'.dependencies]
+# The `desktop` backend (Screen share 5): libwebrtc's `DesktopCapturer` (WGC, DXGI) and libyuv
+# for BGRA → I420; types confined to `src/desktop/`.
+libwebrtc.workspace = true
+# WASAPI process loopback (`src/wasapi/loopback.rs`, Screen share 15); window owners' pids and
+# names and the capture thread's message queue (`src/desktop/win.rs`, Screen share 5).
+# The monitor a captured source shows (`display_of`, #229: which GPU drives it).
+# Camera capture through Media Foundation (Camera 2, 11): device enumeration, the source
+# reader, the error codes of `camera::mf_errors`' Windows test; camera hot-plug through
+# `CM_Register_Notification` (Camera 11, `camera::media_foundation`). The container ids that
+# pair a capture card's video with its audio endpoint (`DEVPKEY_Device_ContainerId`,
+# `camera::pair`, capture card spec §5.1).
+windows = { workspace = true, features = [
+    "Win32_Devices_DeviceAndDriverInstallation",
+    "Win32_Devices_Properties",
+    "Win32_Graphics_Gdi",
+    "Win32_Media_MediaFoundation",
+] }
+windows-core.workspace = true
+
+[dev-dependencies]
+# The tests drive the fake backends.
+flaxative-capture = { path = ".", features = ["fake"] }
+# The real PipeWire tests write their test tone to a temporary WAV file.
+tempfile.workspace = true
+# The stream mode rule's properties (`camera::format`, capture card spec §4.2).
+proptest.workspace = true
+# The real PipeWire tests show the backend's log (`--nocapture`).
+tracing-subscriber.workspace = true
+
+[target.'cfg(windows)'.dev-dependencies]
+# `tests/wasapi_real.rs` plays its probe tones through `PlaySoundW`.
+windows.workspace = true
+
+# The camera probe (Camera 1): run by Charles only. `test = true` runs its pure unit tests
+# (argument parsing, the `FLUXER_CAMERA_FORBID` refusal) under `cargo test`; they open nothing.
+[[example]]
+name = "camera_probe"
+test = true

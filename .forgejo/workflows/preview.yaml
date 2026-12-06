@@ -299,7 +299,7 @@ jobs:
           set -o pipefail
           rustc --edition 2021 -O tools/ci/stable_mtimes.rs -o /tmp/stable-mtimes 2>&1 | tee -a "$BUILD_LOG"
           echo "STAMPS=$CARGO_TARGET_DIR/ci-mtimes.stamps" >> "$GITHUB_ENV"
-          # The commit apps/fluxer/build.rs bakes in, as it would read it from git. Without it the
+          # The commit apps/flaxative/build.rs bakes in, as it would read it from git. Without it the
           # build script reruns only when the checkout's .git/HEAD looks newer than its last run,
           # and with unchanged sources keeping their times a binary could keep an older commit.
           echo "FLUXER_GIT_SHA=$(git rev-parse --short=12 HEAD)" >> "$GITHUB_ENV"

@@ -1,4 +1,4 @@
-# Community tags (`fluxer --devserver guild_tags`; #1530): the `cosmetics_flags` scenario on a
+# Community tags (`flaxative --devserver guild_tags`; #1530): the `cosmetics_flags` scenario on a
 # server that also has community tags and says so (`features.guild_tags` in the discovery
 # document, `guild_tags` in READY's `gateway_features`), with the fork's routes
 # (`PUT|DELETE /guilds/{g}/tag`, `PUT|GET /users/@me/guild-tag`, `GET /guild-tags/{g}`) and the

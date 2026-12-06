@@ -130,9 +130,9 @@ Windows installer's details, where your data lives, and the command-line options
 ## Build from source
 
 ```sh
-cargo run -p fluxer                  # the client
-cargo run -p fluxer -- --devserver   # against built-in sample data: no account, no network
-cargo xtask ci                       # everything CI checks
+cargo run -p flaxative                # the client
+cargo run -p flaxative -- --devserver # against built-in sample data: no account, no network
+cargo xtask ci                        # everything CI checks
 ```
 
 You need Rust 1.98 (pinned, installed by rustup), clang 21+ and a few system libraries. The

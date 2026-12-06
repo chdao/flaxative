@@ -36,7 +36,7 @@ the daily Flaxative and the nightly feed are untouched.
 
 ### The acceptance tests (Multi-instance 32)
 
-`apps/fluxer/tests/multi_instance_acceptance.rs`: the whole client in process (runtime, store,
+`apps/flaxative/tests/multi_instance_acceptance.rs`: the whole client in process (runtime, store,
 account links, storage, gateway and REST over loopback) against `DevWorlds`, with
 `MemoryTokenStore` for the keyring, `Paths::under(<temp dir>)` for the folders, the scripted
 `FakeRoom` for voice and the virtual `NullHost` for sound. No window: the UI items are asserted
@@ -45,7 +45,7 @@ on the `ClientSnapshot` and on what the UI makes of it (`rail_model`, `voice_pan
 
 | Item | Test | What is asserted |
 | --- | --- | --- |
-| A1 | `acc01_one_account_is_as_before` | One account: one rail group with no label and no add button; the I/O baseline (`apps/fluxer/tests/io_baseline.rs`, `fixtures/io_baseline/`: the files written, `settings.toml` byte for byte, the keyring calls) is unchanged. The golden half is `changed_goldens_are_only_the_allowed_ones` (`crates/fluxer-ui/tests/screenshot_suite.rs`) |
+| A1 | `acc01_one_account_is_as_before` | One account: one rail group with no label and no add button; the I/O baseline (`apps/flaxative/tests/io_baseline.rs`, `fixtures/io_baseline/`: the files written, `settings.toml` byte for byte, the keyring calls) is unchanged. The golden half is `changed_goldens_are_only_the_allowed_ones` (`crates/flaxative-ui/tests/screenshot_suite.rs`) |
 | A2 | `acc02_add_second_instance_and_second_login` | `other` on world 2 through "Add an account", then `demo2` on world 1: three groups in the order added; the first account was never signed out (its gateway generation is unchanged) |
 | A3 | `acc03_background_message_badges_notifies_and_click_fronts` | A message on world 2 while account 1 is in front: its group's unread, the badge sum, one `Notify` for key 2 with the suffixed title; the click brings 2 to the front at that message |
 | A4 | `acc04_every_screen_works_in_each_account` | For each account: a channel, a DM, friends, search, a community's settings, user settings, a profile; every request went to its own world (`RequestLog`) |
@@ -58,7 +58,7 @@ on the `ClientSnapshot` and on what the UI makes of it (`rail_model`, `voice_pan
 
 ### The security tests (Multi-instance 31, spec §11)
 
-`apps/fluxer/tests/token_origins.rs`, on `multi_presigned` (presigned uploads on world 1,
+`apps/flaxative/tests/token_origins.rs`, on `multi_presigned` (presigned uploads on world 1,
 multipart on world 2, so both upload paths run). After a full session of the three accounts
 (sign in, `READY`, open a channel, send a message, upload a file, load pictures, play a video
 whose URL has expired so the URL refresher runs once), no request on either world carried
@@ -85,30 +85,30 @@ header, or one sent to a third origin, would not be seen by these tests (review 
 
 | Risk | Tests |
 | --- | --- |
-| Colliding ids across accounts | `colliding_ids_stay_apart` (`crates/fluxer-core/tests/client_accounts.rs`), `parked_scroll_is_per_account_with_colliding_channel_ids` (`crates/fluxer-ui/tests/client_view.rs`), `click_on_colliding_channel_opens_the_right_account` (`crates/fluxer-core/tests/notifications_accounts.rs`) |
-| A token following a redirect or a server-given URL elsewhere | `redirect_across_origins_drops_the_token`, `upload_url_on_another_origin_gets_no_token` (`token_origins.rs`), `same_host_other_port_is_another_origin` (`apps/fluxer/src/origins.rs`) |
-| The upgrade interrupted at any step | `upgrade_resumes_after_a_stop_at_every_step` (`crates/fluxer-platform/tests/upgrade.rs`) |
-| Signing in again on a rejected account as another user | `relogin_as_another_user_adds_instead_of_replacing` (`client_accounts.rs`), `rejected_token_on_b_keeps_a_and_its_call` (`apps/fluxer/tests/across_accounts_runtime.rs`) |
-| Two calls racing | `join_on_b_while_a_connects_ends_with_one_call_on_b`, `mute_during_owner_change_reaches_only_the_new_owner` (`crates/fluxer-core/tests/one_call.rs`) |
-| Phase A1 changed no behaviour | `client_with_one_account_matches_solo_apply` (`crates/fluxer-core/tests/client_machine.rs`): every event sequence of the core tests through `App::apply` and through `Client`, the same effects in the same order |
+| Colliding ids across accounts | `colliding_ids_stay_apart` (`crates/flaxative-core/tests/client_accounts.rs`), `parked_scroll_is_per_account_with_colliding_channel_ids` (`crates/flaxative-ui/tests/client_view.rs`), `click_on_colliding_channel_opens_the_right_account` (`crates/flaxative-core/tests/notifications_accounts.rs`) |
+| A token following a redirect or a server-given URL elsewhere | `redirect_across_origins_drops_the_token`, `upload_url_on_another_origin_gets_no_token` (`token_origins.rs`), `same_host_other_port_is_another_origin` (`apps/flaxative/src/origins.rs`) |
+| The upgrade interrupted at any step | `upgrade_resumes_after_a_stop_at_every_step` (`crates/flaxative-platform/tests/upgrade.rs`) |
+| Signing in again on a rejected account as another user | `relogin_as_another_user_adds_instead_of_replacing` (`client_accounts.rs`), `rejected_token_on_b_keeps_a_and_its_call` (`apps/flaxative/tests/across_accounts_runtime.rs`) |
+| Two calls racing | `join_on_b_while_a_connects_ends_with_one_call_on_b`, `mute_during_owner_change_reaches_only_the_new_owner` (`crates/flaxative-core/tests/one_call.rs`) |
+| Phase A1 changed no behaviour | `client_with_one_account_matches_solo_apply` (`crates/flaxative-core/tests/client_machine.rs`): every event sequence of the core tests through `App::apply` and through `Client`, the same effects in the same order |
 
 ### Core and runtime tests
 
-`fluxer-core` (`tests/client_*.rs`, `account_machines.rs`, `account_selectors.rs`,
+`flaxative-core` (`tests/client_*.rs`, `account_machines.rs`, `account_selectors.rs`,
 `appearance_account.rs`, `notifications_accounts.rs`, `one_call.rs`, `presence_accounts.rs`):
 `Client` with one, two and three accounts: routing, isolation (an event for A never changes
 B), add, remove, reorder, front, every state of spec §6.4, aggregation (badge, tray,
 notifications), one call, idle and game fan-out, the tray's status for every account, links to
-instances, the appearance account. `fluxer-platform` (`tests/account_layout.rs`,
+instances, the appearance account. `flaxative-platform` (`tests/account_layout.rs`,
 `tests/upgrade.rs`, `tests/tray_menu.rs`): the layout, the upgrade, `rekey_token`, the tray's
-"Accounts ▸" on both back ends. `apps/fluxer` (`tests/multi_account_runtime.rs`,
+"Accounts ▸" on both back ends. `apps/flaxative` (`tests/multi_account_runtime.rs`,
 `tests/across_accounts_runtime.rs`, `tests/storage_runtime.rs`): several links connecting in
 parallel, the call's account, storage and the keyring wired in.
 
 ### The new scenes
 
 Each in Dark and in Light (`light_<name>`; plan decision 17), in
-`crates/fluxer-ui/tests/screenshots.rs`, described in `docs/screenshots/README.md`:
+`crates/flaxative-ui/tests/screenshots.rs`, described in `docs/screenshots/README.md`:
 `rail_two_accounts`, `rail_three_accounts`, `rail_same_instance_usernames`,
 `rail_rejected_token`, `rail_unreachable`, `rail_unread_mention_not_front` (Multi-instance 20);
 `rail_collapsed_group` (#1576, a collapsed group);
@@ -117,7 +117,7 @@ Each in Dark and in Light (`light_<name>`; plan decision 17), in
 `status_popout_switch_accounts` (22); `settings_themes_this_account_first`,
 `settings_themes_this_account_other` (23); `call_panel_other_owner`,
 `incoming_call_other_account`, `switcher_switch_to_rows` (30). The labelled notification text is
-a text assertion, `notification_text_labelled` (`crates/fluxer-core/tests/notifications_accounts.rs`;
+a text assertion, `notification_text_labelled` (`crates/flaxative-core/tests/notifications_accounts.rs`;
 plan decision 18). The only existing goldens that changed are the 98 that show the Accounts
 tab in the settings navigation or "Switch accounts" in the status popout (Multi-instance 22,
 listed in `screenshot_suite.rs`); against `origin/textchat` no other golden is changed.
@@ -265,7 +265,7 @@ Tick each box; write what differs into the PR or an issue.
 | Q4. Quick switcher stays in the front account | Yes, plus a "Switch to {label}" row per other account | `core/switcher.rs` (Multi-instance 30) |
 | Q5. Joining voice on another account leaves without asking | Yes, with the move-between-channels sound | `core/client/call.rs` (Multi-instance 25) |
 | Q6. Group labels are hosts | Yes, without `www.`; usernames when two accounts share an instance, the host in the tooltip | `core/selectors/accounts.rs` (Multi-instance 17) |
-| Q7. The upgrade is one-way | Yes: an older build started afterwards sees no account and asks to log in; `settings.toml.pre-accounts` is kept. When the new build runs again after that, the accounts of before are listed again from their folders, and the older build's account, when it is the same user on the same instance, is merged into the earlier one: the earlier key, with the newer half's settings, the older half's drafts in other channels and the union of trusted domains and mutes; both original files are kept as `account.toml.merged-<key>` and `account.toml.before-merge-<key>` (#1342, review of #1278 F1, review of PR #1412 S2) | `fluxer_platform::upgrade` (Multi-instance 8) |
+| Q7. The upgrade is one-way | Yes: an older build started afterwards sees no account and asks to log in; `settings.toml.pre-accounts` is kept. When the new build runs again after that, the accounts of before are listed again from their folders, and the older build's account, when it is the same user on the same instance, is merged into the earlier one: the earlier key, with the newer half's settings, the older half's drafts in other channels and the union of trusted domains and mutes; both original files are kept as `account.toml.merged-<key>` and `account.toml.before-merge-<key>` (#1342, review of #1278 F1, review of PR #1412 S2) | `flaxative_platform::upgrade` (Multi-instance 8) |
 | Q8. The upgrade of a real profile is tried on a copy before the merge | Yes, by the orchestrator, as below | — |
 
 ### Q8: the upgrade on a copy of Charles's profile
@@ -280,8 +280,8 @@ the daily profile) runs the §10.4 upgrade on a copy and shows Charles the resul
    keyring is not copied and not touched: the token step is covered by tests with a fake
    keyring (`rekey_token`, `tests/upgrade.rs`).
 2. In a scratch crate outside the repository (or a throwaway test that is not committed) with
-   `fluxer-platform` as a path dependency, run
-   `fluxer_platform::upgrade::upgrade_if_needed(&fluxer_platform::Paths::under(&copy))`
+   `flaxative-platform` as a path dependency, run
+   `flaxative_platform::upgrade::upgrade_if_needed(&flaxative_platform::Paths::under(&copy))`
    and print the `UpgradeOutcome` (`Upgraded { key: 1, user_id }` is expected). Nothing in it
    may build a client, open a network connection or read the keyring.
 3. Show Charles: the outcome; `<copy>/config/settings.toml` before
@@ -294,7 +294,7 @@ the daily profile) runs the §10.4 upgrade on a copy and shows Charles the resul
    Compare every key of the backup with the two new files, by value, here (before step 4):
    each is in `settings.toml` or in `account.toml` with the same value, but `instance_url`,
    which is the account list's now.
-4. Also run `fluxer_platform::accounts::load_client(&Paths::under(&copy))` and show that it
+4. Also run `flaxative_platform::accounts::load_client(&Paths::under(&copy))` and show that it
    lists account 1 with `released_tokens = {1}`, `relisted` empty, and that it changed no
    file (compare the folder before and after). Then delete `<copy>/config/settings.toml`,
    run `load_client` again and show that account 1 is listed again from its folder (review
@@ -376,7 +376,7 @@ Known notes of the review of #1455 ("Log out" keeps the account), not filed:
   screen's instance: the signed-out record names its user, so #1408's exception for a login
   screen without a user does not apply. A login there is a second account either way. Pinned
   by `start_on_with_a_logged_out_record_adds_an_account_on_another_instance`
-  (`crates/fluxer-core/tests/client_accounts.rs`).
+  (`crates/flaxative-core/tests/client_accounts.rs`).
 
 | #1362, #1363 | Flaky proptests (`presence_activity`, `overlay_content`) | none |
 

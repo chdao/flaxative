@@ -1,0 +1,34 @@
+[package]
+name = "flaxative-media-playback"
+description = "In-client video playback for Flaxative: demux, decode, A/V sync and seeking with the bundled LGPL FFmpeg (rsmpeg)"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[features]
+# `clock::ManualTime` and `Player::open_with_time`: an injectable wall clock for tests.
+testing = []
+
+[dependencies]
+flaxative-video = { path = "../flaxative-video" }
+rsmpeg.workspace = true
+thiserror.workspace = true
+tracing.workspace = true
+
+# `rsmpeg`'s own bindings crate (vendored), for its Windows DLL loader: `ffmpeg_check` loads the
+# bundled DLLs before any FFmpeg call (#1577).
+[target.'cfg(windows)'.dependencies]
+rusty_ffmpeg.workspace = true
+
+[dev-dependencies]
+# The tests use the `testing` feature of this crate.
+flaxative-media-playback = { path = ".", features = ["testing"] }
+flaxative-video = { path = "../flaxative-video" }
+rsmpeg.workspace = true
+# Voice messages (sub-project 15): the encode tests decode with symphonia and compare the
+# waveform; their files go to a temporary directory.
+flaxative-audio = { path = "../flaxative-audio" }
+tempfile.workspace = true

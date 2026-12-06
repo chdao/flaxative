@@ -41,6 +41,7 @@ How lines get their version (nothing to do per release):
 
 ### Highlights
 
+- The voice overlay can sit anywhere on the screen: Settings → Voice & video → Overlay has "Horizontal offset" and "Vertical offset" to move it away from its corner (#1059)
 - "Change avatar" and "Change banner" in Settings → Profile offer "Choose a GIF" beside "Upload a file", as in the web app (#1097)
 - In developer mode the menus have "Debug user", "Debug member", "Debug channel" and "Debug community", which show the record as JSON, as in the web app; a voice participant's menu has "Copy user ID", and the channel name in the voice panel opens the call's channel (#1243)
 - A community's icon and banner can be a GIF chosen from the GIF picker: "Choose a GIF" sits beside "Upload a file" where the community may use animated pictures (#1568)
@@ -61,6 +62,14 @@ How lines get their version (nothing to do per release):
 
 ### Fixes
 
+- On Windows and X11 desktops, while a game is detected, the voice overlay hides when another app's window is in front, instead of showing over every window; Wayland desktops are not covered yet (#1553)
+- The voice overlay is sharp on a Wayland desktop scaled to 125 % or 150 %: it is drawn at that scale instead of the next whole one and shrunk (#1061)
+- Previews of text and code files have a copy button, and their "More options" menu offers Download and Wrap text; a CSV file's preview shows its rows as a table (#377)
+- A GIF from Tenor or another GIF site opens in the media viewer when clicked, playing there; and a video player keeps the keyboard shortcuts from a click on it until you click elsewhere, instead of only while the pointer is over it (#475)
+- Pictures in link previews and embeds, and each picture of an embed gallery, open in the media viewer when clicked, where you can step through the gallery, zoom, save or forward them (#319)
+- More cameras work: cameras that only offer RGB, grey, raw Bayer, 10-bit (P010) or the less common YUV formats (YVYU, VYUY, NV21, YV12) are no longer reported as having no usable mode (#999)
+- In a call's focus layout, cameras scrolled out of the members row (fullscreen) or below the window are no longer received, and a fullscreen members row wider than the window now scrolls, as in the web app (#998)
+- Voice messages from a quiet microphone are no longer quiet: the recording now uses the automatic gain control and noise suppression of Voice & Video, like a call (#1570)
 - On a high-resolution display (or with the app zoomed in), avatars, community icons, banners and splashes are now downloaded at the screen's resolution, as in the web app, so they are sharp instead of blurry (#213)
 - In a voice channel's call view, a participant without a camera is shown on their avatar's colour, dimmed, as in the web app, instead of the same grey for everyone (#212)
 - A profile banner is cropped to its 17:6 shape before it is used, and animated avatars and banners can be cropped too, every frame, as in the web app (#1096)

@@ -1,8 +1,8 @@
 # `serveradmin_acceptance.toml` with an authenticator on the account (#792): READY's user has
 # `mfa_enabled` and TOTP in `authenticator_types`, so the identity check asks for the
 # authenticator code (`fluxer_devserver::MFA_CODE`), not the password
-# (`identity_check_with_an_authenticator` in `apps/fluxer/tests/serveradmin_acceptance.rs`).
-# `fluxer --devserver serveradmin_acceptance_2fa`.
+# (`identity_check_with_an_authenticator` in `apps/flaxative/tests/serveradmin_acceptance.rs`).
+# `flaxative --devserver serveradmin_acceptance_2fa`.
 
 extends = "serveradmin_acceptance"
 

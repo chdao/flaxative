@@ -1,4 +1,4 @@
-# The soundboard scenario of `fluxer-devserver` (`fluxer --devserver soundboard`): the voice
+# The soundboard scenario of `fluxer-devserver` (`flaxative --devserver soundboard`): the voice
 # scenario, with the people in Hangout playing sounds over and over, so that the emoji of a
 # played sound (over a call tile, after a name in the sidebar) can be seen by joining
 # Hangout at any time. The voice scenario's own steps are replaced by these.

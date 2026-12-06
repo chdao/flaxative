@@ -38,7 +38,7 @@
 //! default, an implicit member reads its zero value, and an enum that is `UNSPECIFIED` reads
 //! as the original's table says ([`AccessibilityPrefs::values`]). The original's clamping of
 //! font size and spacings, and its migration of a legacy single spacing, are rules, not wire
-//! format; they belong to `fluxer-core`.
+//! format; they belong to `flaxative-core`.
 
 use super::PrefsError;
 use super::wire::{self, I64, VARINT, WireValue, put_varint};
@@ -161,7 +161,7 @@ pub struct AccessibilityValues {
     pub animate_gif_picker: bool,
     /// "Enable /tts speech playback" (read aloud). Default on.
     pub enable_tts_command: bool,
-    /// "Speech playback speed" (read aloud), as stored; `fluxer-core` clamps and snaps it.
+    /// "Speech playback speed" (read aloud), as stored; `flaxative-core` clamps and snaps it.
     /// Default 1.
     pub tts_rate: f64,
 }

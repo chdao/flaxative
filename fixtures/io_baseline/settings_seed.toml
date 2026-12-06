@@ -1,4 +1,4 @@
-# The settings file the I/O baseline starts from (apps/fluxer/tests/io_baseline.rs): a fresh
+# The settings file the I/O baseline starts from (apps/flaxative/tests/io_baseline.rs): a fresh
 # install's, with a fixed installation id and status API token (made up), so that what the
 # client writes is the same at every run.
 instance_url = "https://fluxer.forked.io/"

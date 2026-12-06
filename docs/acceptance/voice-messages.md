@@ -32,17 +32,17 @@ Agents never recorded from a microphone: every test feeds a generated tone throu
 5. Media proxy (spec §14): in the web app's network panel, the attachment's `content_type` is
    `audio/mp4` and the file plays; Flaxative's `.m4a` is accepted as sent. **Charles only.**
 
-Covered by: `apps/fluxer/tests/voice_message_runtime.rs::modal_sends_the_selection`
+Covered by: `apps/flaxative/tests/voice_message_runtime.rs::modal_sends_the_selection`
 (flag 8192, `audio/mp4`, decodes as AAC), `both_upload_paths_send_audio_mp4`,
-`crates/fluxer-media-playback/tests/encode.rs` (AAC-LC 48 kHz mono, moov before mdat).
+`crates/flaxative-media-playback/tests/encode.rs` (AAC-LC 48 kHz mono, moov before mdat).
 
 ## 2. A selection under half a second
 
 In review, drag the handles to less than half a second. Look for: "Selection must be at least
 0.5s." and Send greyed; nothing is sent.
 
-Covered by: `fluxer-core/tests/voice_note_machine.rs::selection_clamps`,
-`fluxer-ui/tests/voice_note_modal.rs`.
+Covered by: `flaxative-core/tests/voice_note_machine.rs::selection_clamps`,
+`flaxative-ui/tests/voice_note_modal.rs`.
 
 ## 3. Cancel sends nothing
 
@@ -64,7 +64,7 @@ Covered by: `voice_note_machine.rs::close_modal_discards`, `spool_discarded_on_e
 Covered by: `voice_message_runtime.rs::modal_sends_the_selection` (`duration: 2` for a 1–3 s
 selection, 20 points), `voice_note_machine.rs::stop_goes_to_review`, `selection_clamps`,
 `toggle_play_previews_the_selection`, `rerecord_discards_and_opens_again`;
-`fluxer-ui/tests/voice_note_modal.rs`, `keybinds.rs::ctrl_alt_v_is_bound_and_listed`.
+`flaxative-ui/tests/voice_note_modal.rs`, `keybinds.rs::ctrl_alt_v_is_bound_and_listed`.
 
 ## 5. In a voice call
 
@@ -76,10 +76,10 @@ selection, 20 points), `voice_note_machine.rs::stop_goes_to_review`, `selection_
 3. After the send: you are unmuted again (or still muted if you were before).
 4. Press mute during a recording: after it, you are muted; press it twice: as before.
 
-Covered by: `fluxer-core/tests/voice_note_hold.rs` (every transition, the property
+Covered by: `flaxative-core/tests/voice_note_hold.rs` (every transition, the property
 `wire_self_mute_returns_to_local`), `voice_message_runtime.rs::call_gets_no_audio_while_recording`
 (the room receives no microphone frame, the track is muted, then audio again),
-`fluxer-ui/tests/voice_panel.rs::label_shows_only_while_held`. What the second person hears is
+`flaxative-ui/tests/voice_panel.rs::label_shows_only_while_held`. What the second person hears is
 **Charles only**.
 
 ## 6. Without Attach Files
@@ -97,7 +97,7 @@ was denied. Enable it in your system settings and try again." with "Start record
 
 Covered by: `voice_note_machine.rs::open_failed_shows_the_permission_error`,
 `voice_message_runtime.rs::an_unwritable_folder_refuses_the_start` (a recording that cannot
-start), `fluxer-audio/tests/recording_tap.rs::unplug_ends_the_tap`. A real unplug is
+start), `flaxative-audio/tests/recording_tap.rs::unplug_ends_the_tap`. A real unplug is
 **Charles only**.
 
 ## 8. The limit
@@ -144,7 +144,7 @@ Covered by: `voice_note_machine.rs::send_refused_while_slowmode`, `nothing_queue
 Voice messages, your own and those sent from the web app, show 32 waveform bars in
 Flaxative's player; the played part is in the brand colour and a click on a bar seeks there.
 
-Covered by: `fluxer-ui/tests/voice_message_player.rs` (the original's decode, resample,
+Covered by: `flaxative-ui/tests/voice_message_player.rs` (the original's decode, resample,
 played bars and bar heights; a click on bar 16 seeks to half). Messages sent from the web app
 are **Charles only**.
 

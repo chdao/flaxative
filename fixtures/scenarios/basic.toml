@@ -1,4 +1,4 @@
-# The default scenario of `fluxer-devserver` (and of `fluxer --devserver`).
+# The default scenario of `fluxer-devserver` (and of `flaxative --devserver`).
 #
 # After login (`demo` / `demo`, or `mfa` / `demo` + TOTP `000000`) the gateway sends READY from
 # `gateway/ready.json`, then the `[[event]]` timeline below. Once it has played, the session

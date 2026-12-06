@@ -281,7 +281,7 @@ pub struct LocalVideoDevice {
     pub modes: FakeModes,
 }
 
-/// The mode lists of the client's fake cameras (`fluxer_capture::camera::fake`) a scenario
+/// The mode lists of the client's fake cameras (`flaxative_capture::camera::fake`) a scenario
 /// can give a video device.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Deserialize)]
 pub enum FakeModes {

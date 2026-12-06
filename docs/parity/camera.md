@@ -18,7 +18,7 @@ Status is one of:
 other lists: every row has a status, a `later` names its sub-project, a `not planned` gives a
 reason, and no row of any list is left `later (5)` now that sub-project 5 has built its UI.
 The platform matrix is not a status table and is not checked.
-`crates/fluxer-ui/tests/screenshot_suite.rs` checks that every camera screenshot
+`crates/flaxative-ui/tests/screenshot_suite.rs` checks that every camera screenshot
 (`CAMERA_SCREENS`) is named here.
 
 Owner decision of 2026-11-19: the screen-share picker's "Devices" tab (capture cards, row 51,
@@ -29,11 +29,11 @@ card plan built it on that trait right after Camera; its rows and platform matri
 
 Fork paths as in the spec (`app/` = `fluxer_app/src/features/voice/`, `feat/` =
 `fluxer_app/src/features/`, `D/` = `fluxer_desktop/src/main/`, `pkg/` = `packages/`, `gw/` =
-`fluxer_gateway/src/`), at ba98441b4. Native paths: `ui/` = `crates/fluxer-ui/src/screens/main/`,
-`core/camera/` = `crates/fluxer-core/src/voice/camera/`, `capture/` =
-`crates/fluxer-capture/src/camera/`, `camera_rt` = `apps/fluxer/src/camera_rt.rs`. Numbers in
+`fluxer_gateway/src/`), at ba98441b4. Native paths: `ui/` = `crates/flaxative-ui/src/screens/main/`,
+`core/camera/` = `crates/flaxative-core/src/voice/camera/`, `capture/` =
+`crates/flaxative-capture/src/camera/`, `camera_rt` = `apps/flaxative/src/camera_rt.rs`. Numbers in
 brackets are the Camera plan's tasks. Screenshots are the golden images of
-`crates/fluxer-ui/tests/screenshots.rs`, with a reference copy in `docs/screenshots/`; every
+`crates/flaxative-ui/tests/screenshots.rs`, with a reference copy in `docs/screenshots/`; every
 picture in them is the camera test pattern, never a camera.
 
 ## Buttons
@@ -71,20 +71,20 @@ picture in them is the camera test pattern, never a camera.
 
 | Area | Original | Status | Native client |
 | --- | --- | --- | --- |
-| Settings (17) | Video section: "Camera" device box, "Mirror camera", "Start camera test and configure effects", "Camera quality" (480p / 720p / 1080p; 1080p needs `feature_higher_video_quality`) (`feat/user/components/modals/tabs/UserVideoTab.tsx:102,282,306`) | done | `crates/fluxer-ui/src/screens/settings/voice_video/camera.rs` (15), 1080p as the original (spec §19 Q8); screenshots `settings_video_camera`, `settings_camera_test`; the camera test is Camera 14's "Camera preview" modal without "Turn on camera" (`camera_preview`, #991) |
+| Settings (17) | Video section: "Camera" device box, "Mirror camera", "Start camera test and configure effects", "Camera quality" (480p / 720p / 1080p; 1080p needs `feature_higher_video_quality`) (`feat/user/components/modals/tabs/UserVideoTab.tsx:102,282,306`) | done | `crates/flaxative-ui/src/screens/settings/voice_video/camera.rs` (15), 1080p as the original (spec §19 Q8); screenshots `settings_video_camera`, `settings_camera_test`; the camera test is Camera 14's "Camera preview" modal without "Turn on camera" (`camera_preview`, #991) |
 | Settings (18) | "No camera found", "Connect a camera and try again."; the permission variants and "Allow camera" | done | `voice_video/camera.rs` (15), screenshot `settings_video_no_camera`; the macOS permission variants are not planned (no macOS build) |
-| Settings (19) | Stored: `videoDeviceId`, `cameraResolution` medium, `mirrorCamera` on, `showMyOwnCamera` on, `showNonVideoParticipants` on, `preferredVideoCodec` auto (`app/state/VoiceSettings.ts:576,616,803`) | done | `fluxer_core::voice::VideoSettings`, `VoiceSettings::video_device` (5), local settings file; `docs/parity/settings.toml` (`voice-video-camera-*`) |
+| Settings (19) | Stored: `videoDeviceId`, `cameraResolution` medium, `mirrorCamera` on, `showMyOwnCamera` on, `showNonVideoParticipants` on, `preferredVideoCodec` auto (`app/state/VoiceSettings.ts:576,616,803`) | done | `flaxative_core::voice::VideoSettings`, `VoiceSettings::video_device` (5), local settings file; `docs/parity/settings.toml` (`voice-video-camera-*`) |
 | Settings (20) | `backgroundImageId`, `backgroundImages`, `backgroundBlurStrength` | later (20) | with the backgrounds of row 10 (#993); the parity remainder (Settings spec §4.2, #1243) |
 
 ## Publish and signalling
 
 | Area | Original | Status | Native client |
 | --- | --- | --- | --- |
-| Publish (21) | Presets high 1920×1080@30, medium 1280×720@30, low 640×360@20 labelled "480p" (`VoiceEngineV2AppCameraResolutionPresets.ts:14-18`) | done | `core/camera/params.rs` (7), bitrates set explicitly in `fluxer-voice` `rtc.rs` (9; spikes §3.2) |
+| Publish (21) | Presets high 1920×1080@30, medium 1280×720@30, low 640×360@20 labelled "480p" (`VoiceEngineV2AppCameraResolutionPresets.ts:14-18`) | done | `core/camera/params.rs` (7), bitrates set explicitly in `flaxative-voice` `rtc.rs` (9; spikes §3.2) |
 | Publish (22) | Codec: the stored preference if encodable, else VP9, else H264 on Windows, else VP8; H264 backup codec (`CodecCapabilityDetector.ts:345-365,531-546`) | done | `core/camera/params.rs` `codec_for` (7), spec §19 Q2 as recommended. Differs: no backup codec, the Rust SDK has none (D2); Windows encodes in software (D11; hardware H.264 is #996) |
-| Publish (23) | LiveKit defaults: simulcast, encodings from the preset; `dynacast: true` (`VoiceEngineV2AppConnectionHostAdapter.ts:152-178`) | done | `fluxer-voice` `camera_video_options` (9): VP9 / AV1 `L3T3_KEY`, VP8 / H264 simulcast with `livekit-client` 2.22.3's layers (Camera 3 spike) |
+| Publish (23) | LiveKit defaults: simulcast, encodings from the preset; `dynacast: true` (`VoiceEngineV2AppConnectionHostAdapter.ts:152-178`) | done | `flaxative-voice` `camera_video_options` (9): VP9 / AV1 `L3T3_KEY`, VP8 / H264 simulcast with `livekit-client` 2.22.3's layers (Camera 3 spike) |
 | Publish (24) | Negotiated codec checked after publishing, corrected once (`…MediaExecutionAdapter.tsx:1268-1291`) | not planned | the Rust SDK publishes the codec it is told (D12) |
-| Publish (25) | At most one camera publication (`app/engine/VoiceTrackPublicationUtils.ts:185`) | done | `fluxer-voice` `Room::publish_camera` replaces a second (9) |
+| Publish (25) | At most one camera publication (`app/engine/VoiceTrackPublicationUtils.ts:185`) | done | `flaxative-voice` `Room::publish_camera` replaces a second (9) |
 | Publish (26) | Codec negotiation data channel: screen share only (`app/engine/ScreenShareCodecNegotiation.ts:56`) | done | nothing to add: negotiation matches `LocalPublication::Share` only (5) |
 | Signal (27) | Op 4 carries `self_video`; join and disconnect send `false`; sent after the camera state is applied (`GatewaySocket.ts:102-112`, `VoiceChannelConnector.tsx:193,212,220-245`) | done | `connection::Announced::self_video` (7): `true` only after the room confirmed the publication, `false` before the unpublish, every op 4 carries the current flags |
 | Signal (28) | Shown camera state: `voiceState.self_video ?? participant.isCameraEnabled` (`VoiceParticipantDisplayState.ts:79`) | done | `core/camera/remote.rs` `has_live_camera` (8) |
@@ -98,7 +98,7 @@ picture in them is the camera test pattern, never a camera.
 | Tile (31) | Camera video in the tile, `object-fit: contain`, own camera mirrored with the setting, only locally (`VoiceParticipantTile.tsx:357,926`) | done | `ui/call/tile.rs`, `widgets/video.rs` `.mirrored` (13): the widget flips the picture, the frame sent is never mirrored; screenshots `camera_tile_video`, `camera_tile_own_mirrored` |
 | Tile (32) | Plate (name, mute and deafen), speaking ring, "⋯" on others' tiles (`VoiceParticipantTile.tsx:1409-1520`) | done | `ui/call/tile.rs` (13). "⋯" on every tile of others in the grid, a camera on or not; none in the focus layout (`isGridTile`, #998) |
 | Tile (33) | "Camera loading"; "Camera hidden" with "Show camera" on the own tile; `VideoCameraSlashIcon` when disabled locally (`voice_participant_tile/shared.ts:39,43,47`) | done | `core/camera/remote.rs` `tile_camera` (8), `ui/call/tile.rs` (13); screenshots `camera_tile_loading`, `camera_tile_hidden`, `camera_tile_disabled_locally`; a camera that cannot be decoded ends as `Unavailable` after 5 s (spec §8.2) |
-| Tile (34) | Subscribed only while visible (120 px margin), unsubscribed 2000 ms after (`voice_participant_tile/hooks.ts:68,137-160`) | done | `core/camera/remote.rs` (8), `ui/call/shown.rs` (13): from the layout (D14). Partial: the focus layout's members row reports all its tiles, without the margin (#998) |
+| Tile (34) | Subscribed only while visible (120 px margin), unsubscribed 2000 ms after (`voice_participant_tile/hooks.ts:68,137-160`) | done | `core/camera/remote.rs` (8), `ui/call/shown.rs` (13): from the layout (D14). The focus layout reports the members row's and the mini grid's tiles on screen, following their scroll (`ui/call/focus.rs` `members_row_shown`, `mini_grid_shown`; #998); the 120 px margin widens only the window's box in the original, never a scroll container's, so it changes nothing here |
 | Tile (35) | Quality layers per tile (`CAMERA_SUBSCRIPTION_QUALITY_LAYERS`) | not planned | defined in the original with no caller found (spec §17); if one is found it goes to the parity remainder (20, Settings spec §4.2, #1243; spec §15) |
 | Menu (36) | Participant menu: "Focus this person" / "Focus this device" / "Unfocus", "Preview camera", "Disable video locally", "Show non-video participants", "Turn off device camera", "Turn off all device cameras" (`VoiceParticipantMenuData.tsx:895-916`) | done | `ui/participant_menu.rs` (16), `CameraAction::{Focus, Unfocus, SetDisabledLocally, TurnOffDevice, TurnOffAllDevices}` (7, 8); screenshots `participant_menu_camera`, `call_focus_camera` |
 | Menu (37) | "Pop out video" / "Pop out user" | later (13) | pop-out windows need the multi-window shell (#994); pop-out windows (Settings spec §4.2, #1236) |
@@ -117,7 +117,7 @@ picture in them is the camera test pattern, never a camera.
 | Errors (45) | macOS prompts; elsewhere "Camera permission required" — "{productName} needs access to your camera. …" (`MediaPermissionBlockedModal.tsx:16-42`) | done | `core/camera/own.rs` (7), `ui/camera_preview.rs` (14), screenshot `camera_permission_modal`; no macOS flow (D12) |
 | Errors (46) | In use, not found, publish failed: logged, a sound, "Failed to enable camera." (`VoiceEngineV2AppCameraTransition.ts:39,79-84`) | done | `core/camera/own.rs` (7); "in use" has its own sentence (D4); a refused publication ends after `PUBLISH_TIMEOUT` (10 s), the session reports no failure |
 | Shortcut (47) | `voice_toggle_camera` "Toggle camera": unbound, global allowed, toggles without the preview (`InputKeybind.ts:897-904`, `MediaEngineFacade.ts:2344-2347`) | done | `ShortcutAction::VoiceToggleCamera` (17), in the window and system-wide; `shell.md` row 67. The other reserved actions stay with #938 |
-| Sounds (48) | `camera-on.mp3`, `camera-off.mp3`; "Camera on", "Camera off" (`SoundLabels.ts:50`) | done | `fluxer-audio` `Chime::{CameraOn, CameraOff}` with the original's files (12), Notifications → Sounds rows (15) |
+| Sounds (48) | `camera-on.mp3`, `camera-off.mp3`; "Camera on", "Camera off" (`SoundLabels.ts:50`) | done | `flaxative-audio` `Chime::{CameraOn, CameraOff}` with the original's files (12), Notifications → Sounds rows (15) |
 | Status API (49) | `selfVideo`; per participant `cameraOn` (`DesktopVoiceStatusBridge.ts:65-140`) | done | `selectors/voice_status.rs` (7): from `Starting` on (spec §12) |
 | Rules (50) | Reconnect republishes the camera; a new join starts with it off; the restart nagbar restores it (`MediaEngineFacade.ts:2752-2765`, `VoiceSessionRestoreNagbar.tsx:84-91`) | done | `core/camera/own.rs` (7): reconnect keeps the capture and republishes. Not after a restart (D8) |
 | Screen share (51) | Picker "Devices" tab: cameras and capture devices as a stream source (`ScreenSharePickerModal.tsx:164-212,887,1139`) | done | not built in sub-project 5 (owner decision of 2026-11-19); built right after it by the Capture card plan with the card's audio (#183): `ui/screenshare/picker.rs` `Tab::Devices`, a second `CameraCapturer` in `capture_rt`, the same device never camera and stream at once; screenshots `picker_devices`, `picker_devices_in_use_as_camera`; the rows are in `screenshare.md` "Capture devices" |
@@ -127,7 +127,7 @@ picture in them is the camera test pattern, never a camera.
 | Area | Original | Status | Native client |
 | --- | --- | --- | --- |
 | Tray | "Turn off camera" row and " - Camera on" tooltip suffix while the camera is on (none in the original) | done | `TrayAction::TurnOffCamera` (17, D9, spec §19 Q6); closing to the tray does not turn the camera off |
-| Indication | A visible sign in every state where the capture is open (spec §13.3) | done | `fluxer_core::voice::camera::indication` (17), its 48-case table test |
+| Indication | A visible sign in every state where the capture is open (spec §13.3) | done | `flaxative_core::voice::camera::indication` (17), its 48-case table test |
 | Privacy | The device is open exactly while the preview or the camera on uses it; no frame in a log, file or recording; device ids only as a hash (spec §13) | done | `core/camera/own.rs` property test (7), `camera_rt` `open_now` and log-and-recording tests (12), `FLUXER_CAMERA_FORBID=1` under `cargo xtask ci` (6) |
 
 ## Deferred beyond the inventory (spec §15)
@@ -136,7 +136,8 @@ picture in them is the camera test pattern, never a camera.
 | --- | --- | --- | --- |
 | Capture | PipeWire camera back end | later (20) | a second `CameraCapturer`, when a Flatpak build or sharing a camera between programs is wanted (#995); the parity remainder (Settings spec §4.2, #1243) |
 | Encode | Hardware H.264 for the camera on Windows | later (20) | a second, simulcast-free pre-encoded stream; only if software VP9 is too heavy (D11, spec §19 Q9, #996); the parity remainder (Settings spec §4.2, #1243) |
-| Capture | Device formats beyond YUYV, UYVY, NV12, I420 and MJPEG (H.264 cameras, Bayer, 10-bit) | later (20) | reported as "no usable mode" and listed by the probes (#999); the parity remainder (Settings spec §4.2, #1243) |
+| Capture | Device formats beyond YUYV, UYVY, NV12, I420 and MJPEG | done | `capture/camera/format.rs`, `decode.rs` (#999): YVYU, VYUY, NV21, YV12, P010 (read at 8 bits), GREY, RGB3, BGR3, XR24 (and Media Foundation's RGB24, RGB32, ARGB32, bottom-up unless the type says), 8-bit Bayer (BA81, GBRG, GRBG, RGGB; one colour per 2 × 2 block). At one size and rate the usual four come first, then these, then MJPEG, then Bayer, then grey |
+| Capture | H.264 cameras, 10-bit Bayer and other compressed or 16-bit formats | later (20) | reported as "no usable mode" and listed by the probes (#999); an H.264 camera needs a decoder in the capture path; the parity remainder (Settings spec §4.2, #1243) |
 | Capture | MJPEG through FFmpeg instead of `zune-jpeg` | not planned | not needed: 1080p frames decode in under 8 ms on one core (Camera 4, spikes §4; `PREFER_UNCOMPRESSED` is false). To be redone on the Linux runner by Charles's acceptance |
 
 ## Deviations from the original (spec §16)
@@ -160,7 +161,8 @@ picture in them is the camera test pattern, never a camera.
   (#183, Capture card spec §10 D7): "Share a capture device…" in the stream settings menu and
   the active-share menu opens the picker with the Devices alone (screenshot
   `picker_devices_only_modal`).
-- D14 — cameras are subscribed from the layout, not from an intersection observer.
+- D14 — cameras are subscribed from the layout, not from an intersection observer; the
+  layout computes what its scroll shows (#998).
 - One new string beyond the spec's two: "Camera capture isn't available on this system.", the
   tooltip of a system without a camera back end (Camera 7; an N edition of Windows without the
   Media Feature Pack, Camera 11).
@@ -182,7 +184,7 @@ open a camera, and Charles's runs of `camera_probe`, `camera_probe_win`, `camera
 | "In use" | `EBUSY` from `S_FMT`, `S_PARM`, `REQBUFS` or `STREAMON`: tested by CI (errno table, `busy_at_streamon_closes_descriptor`); not checked | preempted / sharing-violation HRESULTs → `Busy` (`mf_errors.rs`): tested by CI (table, codes compared with the `windows` crate on the Windows runner); the codes a real camera gives not checked |
 | "Not allowed" | `EACCES` / `EPERM`: tested by CI (errno table); not checked | `E_ACCESSDENIED` at activation or first read: tested by CI; the privacy switch not checked |
 | Device lost | `ENODEV` → `Ended(DeviceLost)`, closed first: tested by CI; not checked | removed codes, error flag, end of stream → `Ended(DeviceLost)`, source released first: tested by CI; not checked |
-| Formats | YUYV, UYVY, NV12, I420, MJPEG decoded to I420 (`capture/decode.rs`, `fluxer-video` 4): tested by CI on recorded buffers and the generated MJPEG fixtures; a real YUYV or MJPEG camera not checked | NV12 from the reader, else the native type through the same decode: tested by CI; a real MJPEG-only and YUY2 camera not checked |
+| Formats | YUYV, UYVY, NV12, I420, MJPEG decoded to I420 (`capture/decode.rs`, `flaxative-video` 4): tested by CI on recorded buffers and the generated MJPEG fixtures; a real YUYV or MJPEG camera not checked | NV12 from the reader, else the native type through the same decode: tested by CI; a real MJPEG-only and YUY2 camera not checked |
 | Encoders | software VP9 `L3T3_KEY` (VP8 / H264 simulcast by preference): tested by CI (`camera_options_per_codec_and_layers`; `livekit_interop` camera round trip per codec and beside a share on the Linux runner) | software VP9 (D11): the options tested by CI on every OS; a Windows publish not checked |
 | Release of the device | `stop` and `Drop` close before returning; shutdown stops the camera first (`camera_rt`): tested by CI (`open_now == 0` after every ending, `camera_runtime.rs`); the light going off not checked | as Linux, with COM released on every path (`com_wrappers_release_on_every_path`); not checked |
 | Interop with Electron, web and Android | not checked | not checked |

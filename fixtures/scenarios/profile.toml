@@ -1,4 +1,4 @@
-# The profile editing scenario of `fluxer-devserver` (`fluxer --devserver profile`; Profile spec
+# The profile editing scenario of `fluxer-devserver` (`flaxative --devserver profile`; Profile spec
 # §5, plan Task 4): the daily-use scenario, with an account that may edit everything.
 #
 # The user (charlie) is in "Forked" with ada, relay, grace, linus and mallory. `PATCH /users/@me`

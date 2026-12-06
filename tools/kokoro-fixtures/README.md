@@ -1,7 +1,7 @@
 # Kokoro phonemizer fixtures (read aloud)
 
 `generate.mjs` writes `fixtures/kokoro/phonemes.json`, the output of the fork's Kokoro text
-pipeline, which `crates/fluxer-speech/tests/phonemes.rs` (`matches_kokoro_js`) compares with
+pipeline, which `crates/flaxative-speech/tests/phonemes.rs` (`matches_kokoro_js`) compares with
 Flaxative's port byte for byte. Run by hand, never by CI:
 
     node --experimental-strip-types tools/kokoro-fixtures/generate.mjs \
@@ -17,5 +17,5 @@ Flaxative's port byte for byte. Run by hand, never by CI:
 
 `waveform-length.mjs` gives `fixtures/kokoro/waveform.json`: the number of samples the Kokoro q8
 model makes from "Hello there." with `af_heart` at speed 1.0 on the fork's `onnxruntime-web`,
-which `crates/fluxer-speech/tests/kokoro_smoke.rs` (gated on the model) holds Flaxative to within
+which `crates/flaxative-speech/tests/kokoro_smoke.rs` (gated on the model) holds Flaxative to within
 10 %.

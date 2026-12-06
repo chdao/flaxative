@@ -4,7 +4,7 @@
 //! The types mirror `packages/desktop_ipc/src/DesktopBridgeTypes.ts` in the Electron fork
 //! member for member, in the fork's order and camelCase on the wire, so companion apps
 //! written against the Electron client keep working. They live here, not in
-//! `fluxer-status-api` (which serves them and re-exports them), because `fluxer-core` builds
+//! `flaxative-status-api` (which serves them and re-exports them), because `flaxative-core` builds
 //! the snapshot and must not depend on a crate that does I/O.
 //!
 //! One member is the native client's own: [`VoiceStatusPayload::game`] (#1146), appended,
@@ -72,7 +72,7 @@ pub struct VoiceStatusPayload {
     /// the fork's type, so written only when `Some` (no `"game"` member at all otherwise) and
     /// read as `None` when missing. `None` while game detection is off, while the game is
     /// hidden, while the user's status is invisible and while streaming privacy is on
-    /// (`fluxer_core::games::rules::status_api_game`).
+    /// (`flaxative_core::games::rules::status_api_game`).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub game: Option<String>,
 }

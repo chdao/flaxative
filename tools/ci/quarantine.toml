@@ -16,7 +16,7 @@
 # no longer in its binary's sources, so the list cannot outlive the tests it names.
 
 [[test]]
-binary = "fluxer/voice_livekit"
+binary = "flaxative/voice_livekit"
 test = "watching_a_real_share_puts_its_frames_on_the_bus"
 issue = 573
 since = "2026-11-28"

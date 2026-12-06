@@ -46,7 +46,7 @@ pub const LINUX_DECLARED: &[(&str, &str)] = &[
     // cpal's ALSA backend (PipeWire and PulseAudio serve ALSA clients). The AppImage
     // excludelist keeps it out of AppImages: it must match the system's ALSA plugins.
     ("libasound.so.2", "libasound2"),
-    // Screen share (Screen share spec §12): stream audio through PipeWire (`fluxer-capture`'s
+    // Screen share (Screen share spec §12): stream audio through PipeWire (`flaxative-capture`'s
     // `pipewire_audio`), and libwebrtc's desktop capturer, whose ScreenCast portal path runs
     // a GLib main loop. Every desktop with PipeWire has GLib. Linked rather than opened at
     // run time, as the spec (§12) declares them; `AppRun`, the release workflow's clean
@@ -73,7 +73,7 @@ pub const LINUX_BUNDLED: &[&str] = &[
     "libswresample.so.6",
     "libswscale.so.9",
     // eSpeak NG (GPL-3.0-or-later, `tools/espeak-ng`, read aloud): Kokoro's phonemes and the
-    // Linux system voice; `fluxer-speech` links it.
+    // Linux system voice; `flaxative-speech` links it.
     "libespeak-ng.so.1",
     // ONNX Runtime (MIT, `tools/onnxruntime`, read aloud): loaded at run time by the natural
     // voice (`ort`'s `load-dynamic`), never linked.
@@ -513,12 +513,12 @@ pub fn pe_subsystem(bytes: &[u8]) -> Result<u16> {
 
 /// Checks that the Windows exe is a GUI program: a console program gets a console window
 /// when started from Explorer or a shortcut (#657). Its command-line output attaches to the
-/// parent's console instead (`apps/fluxer/src/main.rs`).
+/// parent's console instead (`apps/flaxative/src/main.rs`).
 pub fn check_windows_subsystem(subsystem: u16) -> Result<()> {
     ensure!(
         subsystem == PE_SUBSYSTEM_GUI,
         "the exe's subsystem is {subsystem}{}, not the GUI subsystem ({PE_SUBSYSTEM_GUI}): it \
-         would open a console window with the app; `apps/fluxer/src/main.rs` sets \
+         would open a console window with the app; `apps/flaxative/src/main.rs` sets \
          `windows_subsystem = \"windows\"` for release builds",
         if subsystem == PE_SUBSYSTEM_CONSOLE {
             " (console)"

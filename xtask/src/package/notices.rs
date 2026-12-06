@@ -186,15 +186,15 @@ mod tests {
         let notices = collect(&root).expect("every asset folder has a notice");
         let dests = dests(&notices);
         for expected in [
-            "assets/fluxer-ui/flags/LICENSE-flag-icons.txt",
-            "assets/fluxer-ui/flags/README.md",
-            "assets/fluxer-ui/fonts/LICENSE-IBM-PLEX.txt",
-            "assets/fluxer-ui/fonts/NOTICE.md",
-            "assets/fluxer-ui/icons/LICENSE-PHOSPHOR.txt",
-            "assets/fluxer-ui/syntaxes/LICENSES/bat.txt",
-            "assets/fluxer-ui/syntaxes/README.md",
-            "assets/fluxer-ui/avatars/README.md",
-            "assets/fluxer-audio/sounds/README.md",
+            "assets/flaxative-ui/flags/LICENSE-flag-icons.txt",
+            "assets/flaxative-ui/flags/README.md",
+            "assets/flaxative-ui/fonts/LICENSE-IBM-PLEX.txt",
+            "assets/flaxative-ui/fonts/NOTICE.md",
+            "assets/flaxative-ui/icons/LICENSE-PHOSPHOR.txt",
+            "assets/flaxative-ui/syntaxes/LICENSES/bat.txt",
+            "assets/flaxative-ui/syntaxes/README.md",
+            "assets/flaxative-ui/avatars/README.md",
+            "assets/flaxative-audio/sounds/README.md",
         ] {
             assert!(
                 dests.iter().any(|dest| dest == expected),

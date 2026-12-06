@@ -78,7 +78,7 @@ impl Session {
         payload: &Value,
         files: &[(&str, &str, &[u8])],
     ) -> (StatusCode, Value) {
-        let boundary = "----fluxer-voice-boundary-3c9a";
+        let boundary = "----flaxative-voice-boundary-3c9a";
         let mut body = Vec::new();
         body.extend_from_slice(
             format!(

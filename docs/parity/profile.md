@@ -17,17 +17,17 @@ Status is one of:
 `cargo xtask parity-check` (part of `cargo xtask ci`) checks the inventory as it checks the
 other lists: every row has a status, a `later` names its sub-project, a `not planned` gives a
 reason. User settings (7), of which this was the profile slice, has built its UI (Settings plan
-Task 23), so no row is `later (7)`: what it left names a follow-up of Settings spec §4.2. `crates/fluxer-ui/tests/screenshot_suite.rs` checks that every profile
+Task 23), so no row is `later (7)`: what it left names a follow-up of Settings spec §4.2. `crates/flaxative-ui/tests/screenshot_suite.rs` checks that every profile
 screenshot (`PROFILE_SCREENS`) is named here.
 
 Fork paths as in the spec (`app/` = `fluxer_app/src/features/`, `MP/` =
 `app/user/components/modals/tabs/` (`MyProfileTab.tsx` and `my_profile_tab/`), `api/` =
 `fluxer_api/src/api/`, `pkg/` = `packages/`), at ba98441b4. Native paths: `core/` =
-`crates/fluxer-core/src/profile_edit/`, `sel/` = `crates/fluxer-core/src/selectors/profile_edit.rs`,
-`ui/` = `crates/fluxer-ui/src/screens/settings/`, `profile_rt` = `apps/fluxer/src/profile_rt.rs`,
+`crates/flaxative-core/src/profile_edit/`, `sel/` = `crates/flaxative-core/src/selectors/profile_edit.rs`,
+`ui/` = `crates/flaxative-ui/src/screens/settings/`, `profile_rt` = `apps/flaxative/src/profile_rt.rs`,
 `devserver` = `crates/fluxer-devserver/src/profile_edit.rs`. Numbers in brackets are the
 Profile plan's tasks. Screenshots are the golden images of
-`crates/fluxer-ui/tests/screenshots.rs`, with a reference copy in `docs/screenshots/`; every
+`crates/flaxative-ui/tests/screenshots.rs`, with a reference copy in `docs/screenshots/`; every
 picture in them is a generated pattern. The settings of the tab are in `settings.toml`
 (`profile-*`).
 
@@ -82,11 +82,11 @@ picture in them is a generated pattern. The settings of the tab are in `settings
 
 | Area | Original | Status | Native client |
 | --- | --- | --- | --- |
-| D1 | The original sends six members with every save | done | only the changed members are sent; an emptied text and a removed picture are `null` (`core/form.rs`, 5; the property test of `crates/fluxer-core/tests/profile_form.rs`) |
+| D1 | The original sends six members with every save | done | only the changed members are sent; an emptied text and a removed picture are `null` (`core/form.rs`, 5; the property test of `crates/flaxative-core/tests/profile_form.rs`) |
 | D2 | The avatar's source is a modal offering upload or a GIF | done | as in the original (#1097) |
 | D3 | Banners are cropped 17:6, animated images are offered the crop | done | both, as in the original (#1096); a cropped animation is written as a GIF, where the original writes an animated WebP from an APNG or a WebP (this client has no animated WebP encoder) |
 | D4 | The bio is the rich composer | done | plain text with the rendered preview (#1098) |
 | D5 | The guard covers the settings modal, which cannot be left another way | done | the guard covers the settings screen's own navigation (tabs, close, Escape); a dirty draft survives leaving the screen by another route, and quitting discards it without asking (spec §17 Q8) |
 | D6 | The form is disabled for unclaimed, unconfirmed or limited accounts | done | disabled with the original's reason from the server's `account_tier` (#1099); the "Unclaimed account" alert has no button |
 | D7 | A username set by the sign-in provider disables "Change username" with a tooltip | done | not detected beforehand (the client does not read the instance's SSO settings); the server's refusal shows in the modal |
-| D8 | The original drops its own cached profiles after a save | done | also on `USER_UPDATE`, so a change made on another device shows in the own popout at once (`crates/fluxer-core/src/profiles.rs`, 3) |
+| D8 | The original drops its own cached profiles after a save | done | also on `USER_UPDATE`, so a change made on another device shows in the own popout at once (`crates/flaxative-core/src/profiles.rs`, 3) |

@@ -1,7 +1,7 @@
 # ONNX Runtime (read aloud)
 
 Microsoft's ONNX Runtime (MIT), the CPU library the natural voice runs Kokoro-82M with
-(`fluxer-speech`, `ort` with `load-dynamic`: loaded only when the natural voice first speaks).
+(`flaxative-speech`, `ort` with `load-dynamic`: loaded only when the natural voice first speaks).
 Mirrored, not rebuilt (read aloud plan Decision 9).
 
 - `onnxruntime.lock`: the version, Microsoft's package (`[upstream]`: the

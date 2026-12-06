@@ -1,4 +1,4 @@
-# Game icons (`fluxer --devserver game_icons`; game icons client plan Task 4, spec §8): the
+# Game icons (`flaxative --devserver game_icons`; game icons client plan Task 4, spec §8): the
 # `activity` scenario on a server that also has game icons. READY is
 # `gateway/ready_game_icons.json`, where in "Forked":
 #   ada    plays "Example Quest" (made-up Steam app 1000001) with its icon, a blue Q

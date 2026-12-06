@@ -26,7 +26,7 @@ session).
 
 ### The end-to-end test
 
-`apps/fluxer/tests/voice_acceptance.rs::voice_session_end_to_end` runs the whole client
+`apps/flaxative/tests/voice_acceptance.rs::voice_session_end_to_end` runs the whole client
 (runtime, store, status API, gateway and REST over loopback) against the in-process
 devserver playing `fixtures/scenarios/voice.toml`, with `FakeRoom` in place of LiveKit and
 the virtual `NullHost` in place of the sound card. One session, in order:
@@ -56,14 +56,14 @@ devserver, the live check (if any) is still Charles's; **live** = needs the chec
 **gap** = a known shortfall with an issue.
 
 1. **Join, move, leave; others see the right icons — live.** Automated: the end-to-end test;
-   `fluxer-core/tests/voice_connection.rs` (`join_sends_op4_then_connects_on_server_update`,
+   `flaxative-core/tests/voice_connection.rs` (`join_sends_op4_then_connects_on_server_update`,
    `move_keeps_connection_id`, `move_survives_the_gateway_leave_announcement`,
    `move_failing_after_the_leave_reports_the_failure`, `leave_disconnects_room_then_sends_null_channel`,
    `kicked_by_moderator_goes_idle_and_plays_disconnect_chime`), `voice_states.rs`,
-   `fluxer-ui/tests/voice_sidebar.rs`.
+   `flaxative-ui/tests/voice_sidebar.rs`.
 2. **Two-way audio with Electron, no echo, < 150 ms added latency — live.** Automated:
-   capture → DSP → room and room → mixer in `apps/fluxer/tests/voice_runtime.rs`, the
-   interop tests in `fluxer-voice/tests/livekit_interop.rs` (not yet run, #120). Echo
+   capture → DSP → room and room → mixer in `apps/flaxative/tests/voice_runtime.rs`, the
+   interop tests in `flaxative-voice/tests/livekit_interop.rs` (not yet run, #120). Echo
    cancellation: §12 Q3, #90.
 3. **Mute, deafen, server mute/deaf, suppress — met (automated).** The end-to-end test;
    `voice_connection.rs` (`deafen_implies_mute_and_undeafen_restores`,
@@ -76,23 +76,23 @@ devserver, the live check (if any) is still Charles's; **live** = needs the chec
    `speaking` follows the rings (#732): `voice_status.rs::status_payload_reports_*`, and the
    end-to-end test reads it over the WebSocket within 250 ms of the window showing it.
 5. **Per-user volume, curve, local mute, persisted — met (automated).**
-   `fluxer-audio/tests/dsp.rs::user_volume_curve_reference_points`,
+   `flaxative-audio/tests/dsp.rs::user_volume_curve_reference_points`,
    `voice_live.rs::gain_is_curve_times_output_volume`,
    `local_mute_unsubscribes_that_user_only`, `volumes_are_loaded_from_the_settings`, the
    end-to-end test.
 6. **Soundboard — live.** Automated: the end-to-end test,
-   `fluxer-core/tests/soundboard.rs`, `fluxer-devserver/tests/voice.rs`,
-   `fluxer-ui/tests/soundboard.rs`. Favourites stay local (§12 Q5, #92).
+   `flaxative-core/tests/soundboard.rs`, `fluxer-devserver/tests/voice.rs`,
+   `flaxative-ui/tests/soundboard.rs`. Favourites stay local (§12 Q5, #92).
 7. **A screen sharer keeps its codec — live.** Automated:
    `voice_settings.rs` (`advert_on_connect_participant_join_and_reconnect`,
    `advert_reply_once_per_identity`, `invalid_codec_message_is_dropped`) and the data
    round trip of the interop test (#120).
 8. **Devices, volumes, processing, PTT (window focused) — met (automated).**
-   `voice_settings.rs`, `fluxer-audio/tests/{dsp,engine}.rs`
+   `voice_settings.rs`, `flaxative-audio/tests/{dsp,engine}.rs`
    (`unplugging_input_falls_back_to_default_and_reports_device_lost`, ...),
-   `fluxer-ui/tests/settings_voice.rs`. No real device was used; global PTT is §12 Q2 (#89).
-9. **DM calls — live.** Automated: `fluxer-core/tests/calls.rs`,
-   `fluxer-ui/tests/calls.rs`, `fluxer-devserver/tests/voice.rs`
+   `flaxative-ui/tests/settings_voice.rs`. No real device was used; global PTT is §12 Q2 (#89).
+9. **DM calls — live.** Automated: `flaxative-core/tests/calls.rs`,
+   `flaxative-ui/tests/calls.rs`, `fluxer-devserver/tests/voice.rs`
    (`scripted_call_create_rings_and_op4_joins_the_call`).
 10. **Status API payload shape — met (automated).**
     `voice_status.rs::status_payload_json_matches_fork_fixture`, the end-to-end test over
@@ -210,15 +210,15 @@ not do that.
 
 ### Voice connection confirmation (#1539)
 
-Automated: `fluxer-core/tests/voice_connection_confirm.rs` (when it asks and when not, each
+Automated: `flaxative-core/tests/voice_connection_confirm.rs` (when it asks and when not, each
 answer's op 4s, a device leaving while it is open, a disconnect the server does not carry
 out, no live gateway, the ghost of the last run after a crash and after the app's own
 restart, DM calls), `one_call.rs::the_other_device_question_is_per_account`,
-`fluxer-ui/tests/voice_connection_confirm.rs` (the texts with one and two devices, three
+`flaxative-ui/tests/voice_connection_confirm.rs` (the texts with one and two devices, three
 stacked buttons, two at the connection limit, the X, the backdrop and Escape), the devserver
 scenario `voice_devices` (`fluxer-devserver/tests/voice.rs`) and the goldens
 `voice_connection_confirm`, `light_voice_connection_confirm`,
-`voice_connection_confirm_devices`. Offline: `cargo run -p fluxer -- --devserver
+`voice_connection_confirm_devices`. Offline: `cargo run -p flaxative -- --devserver
 voice_devices`, then click Hangout (1 other device) or Gaming (2).
 
 On the real instance, with the Electron app or a phone already in a voice channel:
@@ -262,7 +262,7 @@ On the real instance, with the Electron app or a phone already in a voice channe
 - #126 Voice 14: the LiveKit SDK's own log records carry the access token
 - #125 LiveKitRoom: report `ParticipantJoined` only when the participant can receive data
 - #122 Voice: keep the LiveKit endpoint in `VoiceConnection::Connected` for the details popout
-- #119 fluxer-audio clips: cache byte budget, stale audio under a cached key, decode cost at odd sample rates
+- #119 flaxative-audio clips: cache byte budget, stale audio under a cached key, decode cost at odd sample rates
 - #115 Voice 11 follow-ups: stop the ring at once, speaking and avatars in the status payload
 - #111 Voice sidebar: finish what waits on the connection machine, permissions and the image cache
 - #109 `VoiceConnection::Connected.since` has no clock to come from

@@ -23,15 +23,15 @@ contacts `fluxer.forked.io`.
 - The wire: the fork's `packages/constants/fixtures/flag_banners/`, vendored byte for byte under
   `fixtures/cosmetics/flags/` (`SOURCE`); the three PATCH bodies match byte for byte; every code
   of the vendored `FlagBannerCodeType` parses (`crates/fluxer-proto/tests/flag_banners.rs`).
-- The capability and the gates (`crates/fluxer-core/tests/flag_banners.rs`): only a live READY
+- The capability and the gates (`crates/flaxative-core/tests/flag_banners.rs`): only a live READY
   grants it; no `flag` field, flag reset or bit 2 leaves without it; the legacy PATCH on a server
   without flags is unchanged.
-- Drawing (`crates/fluxer-ui/tests/flag_banners.rs`, unit tests in `widgets/flag_banner/`): the
+- Drawing (`crates/flaxative-ui/tests/flag_banners.rs`, unit tests in `widgets/flag_banner/`): the
   row's layer, the banner fallback, the motion gates (hover and dwell, reduced motion, an
   unfocused window, the software renderer), the GPU wind (two clock values, two pictures; skipped
   without an adapter), the name's 4.5:1 over JP, CA, US and DE in Dark and Light, at most 48
   rasters however long the list, the shader validated by naga without a GPU.
-- The picker (`crates/fluxer-ui/tests/cosmetics_picker_flags.rs`) and the switch
+- The picker (`crates/flaxative-ui/tests/cosmetics_picker_flags.rs`) and the switch
   (`guild_settings_name_banners.rs`).
 - Goldens: `member_list_flags`, `cosmetics_picker_flags_list`, `cosmetics_picker_flags_preview`,
   `cosmetics_picker_flags_hidden`, `guild_settings_moderation_flag_banners` (Dark and Light).

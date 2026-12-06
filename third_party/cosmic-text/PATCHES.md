@@ -47,7 +47,7 @@ string (message content, topics, bios, embeds) is cleaner.
   ships (`fonts/`), so they need no system font.
 
 The client's own tests render the same strings through every path of the UI
-(`crates/fluxer-ui/tests/bidi_paragraph_text.rs`).
+(`crates/flaxative-ui/tests/bidi_paragraph_text.rs`).
 
 ## b. Families left out of the last-resort glyph fallback (#1484)
 
@@ -75,6 +75,6 @@ system itself (no `Fallback` of the client's can be given).
   letter in a Hebrew text until it is excluded).
 
 The client calls it for every family name of a name font's face before handing the font to
-iced (`fluxer-ui`'s `cosmetic_fonts::LoadedFonts::loaded`), and
-`apps/fluxer/tests/member_cosmetics_acceptance.rs` (`a_name_font_draws_no_glyph_of_another_text`)
+iced (`flaxative-ui`'s `cosmetic_fonts::LoadedFonts::loaded`), and
+`apps/flaxative/tests/member_cosmetics_acceptance.rs` (`a_name_font_draws_no_glyph_of_another_text`)
 draws a message whose character only a loaded name font covers exactly as before the load.

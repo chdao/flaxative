@@ -23,8 +23,8 @@ On Windows: the MSVC toolchain and the Windows SDK (its `rc.exe` embeds the icon
 is a .NET tool, installed by xtask into the target directory) and a release `--version`.
 
 ```sh
-cargo run -p fluxer                     # the client
-cargo run -p fluxer -- --devserver      # against recorded fixtures: no account, no network
+cargo run -p flaxative                     # the client
+cargo run -p flaxative -- --devserver      # against recorded fixtures: no account, no network
 cargo xtask ci                          # what CI runs (see Testing)
 cargo xtask package --target linux      # dist/Flaxative-<version>-linux-x86_64.AppImage
 cargo xtask package --target windows --version 2026.1113.1  # dist/Flaxative-…-win-x64-Setup.exe
@@ -59,7 +59,7 @@ Invoke-Expression`) sets what the Rust build and the tests need. `cargo xtask ci
 ### Hardware video encoding
 
 Screen sharing encodes in software (libvpx, libaom, OpenH264) everywhere. On Windows the
-H.264 hardware encoder is MediaFoundation's, per GPU (`crates/fluxer-mf`). On Linux x86-64 a
+H.264 hardware encoder is MediaFoundation's, per GPU (`crates/flaxative-mf`). On Linux x86-64 a
 build can also encode on the GPU; whether it does is decided when `webrtc-sys` is built, and
 checked again at run time:
 
@@ -113,7 +113,7 @@ unavailable").
 
 `cargo xtask ci` runs exactly what CI runs, stopping at the first failure: the FFmpeg fetch,
 `cargo fmt --check`, clippy with `-D warnings` (and a check that the Flaxative Preview build
-compiles), `cargo deny`, the core isolation check (`fluxer-core` never depends on iced, wgpu,
+compiles), `cargo deny`, the core isolation check (`flaxative-core` never depends on iced, wgpu,
 winit, reqwest or tokio-tungstenite), the parity check, the workspace's tests (several test
 binaries at a time; they include the `CHANGELOG.md` format check) and the vendored crates'
 tests.
@@ -121,7 +121,7 @@ tests.
 is reported as flaky and does not fail the run, and known-flaky tests are quarantined in
 `tools/ci/quarantine.toml`, each with its issue.
 
-- **Screenshot tests** (`FLUXER_SCREENSHOT_TESTS=1`): `crates/fluxer-ui/tests/screenshots.rs`
+- **Screenshot tests** (`FLUXER_SCREENSHOT_TESTS=1`): `crates/flaxative-ui/tests/screenshots.rs`
   draws the screens offscreen with wgpu and compares them with the golden images in
   `fixtures/golden/` (Dark and Light), failing when more than 0.5 % of the pixels differ. The
   goldens are drawn on lavapipe, Mesa's software Vulkan driver, as on the CI runner, which has
@@ -132,7 +132,7 @@ is reported as flaky and does not fail the run, and known-flaky tests are quaran
   starts on loopback with free ports and a key pair of its own.
 - **CI** (`.forgejo/workflows/ci.yaml`) runs `cargo xtask ci` on Linux (an Ubuntu 22.04
   container, with the screenshot and LiveKit tests) and on Windows for every push to an
-  integration branch. On Windows the renderer tests (`fluxer-ui`'s integration tests) draw
+  integration branch. On Windows the renderer tests (`flaxative-ui`'s integration tests) draw
   with wgpu's GL backend on Mesa's software OpenGL (llvmpipe, put next to the test binaries
   by `tools/ci/mesa-opengl.ps1`) and run only for the pushes that start a nightly release
   build (or a dispatch that asks for them); Linux runs them on every push.
@@ -147,22 +147,22 @@ is reported as flaky and does not fail the run, and known-flaky tests are quaran
 
 | Path | What |
 | --- | --- |
-| `apps/fluxer` | the binary `flaxative`: effect runtime, configuration, logging |
+| `apps/flaxative` | the package and binary `flaxative`: effect runtime, configuration, logging |
 | `crates/fluxer-proto` | wire types (REST models, gateway events), pure data |
 | `crates/fluxer-api` | REST client |
 | `crates/fluxer-gateway` | gateway state machine and WebSocket transport |
-| `crates/fluxer-core` | application state and reducers; no I/O, no UI |
-| `crates/fluxer-ui` | iced views and widgets, the theme, the overlay's renderer, the screenshot harness; no I/O |
-| `crates/fluxer-platform` | OS adapters: paths, settings file, keyring, cache, images, notifications, tray, shortcuts, overlay windows, game detection, updates |
-| `crates/fluxer-voice` | voice transport: one LiveKit room per call |
-| `crates/fluxer-audio` | audio devices, the microphone's processing, the playback mixer, soundboard clips |
-| `crates/fluxer-capture` | screen, window, stream audio and camera capture |
-| `crates/fluxer-video` | video frames, conversions and the `FrameBus` that carries them to the views |
-| `crates/fluxer-mf` | MediaFoundation's H.264 encoder on Windows |
-| `crates/fluxer-media-playback` | video and audio playback with the bundled FFmpeg |
-| `crates/fluxer-speech` | read aloud: eSpeak NG phonemes and system voice, the Kokoro session, the voice catalogue, WinRT voices |
-| `crates/fluxer-emoji` | Unicode emoji data and the original client's emoji rules |
-| `crates/fluxer-status-api` | the companion-apps status server (`127.0.0.1:21863`) |
+| `crates/flaxative-core` | application state and reducers; no I/O, no UI |
+| `crates/flaxative-ui` | iced views and widgets, the theme, the overlay's renderer, the screenshot harness; no I/O |
+| `crates/flaxative-platform` | OS adapters: paths, settings file, keyring, cache, images, notifications, tray, shortcuts, overlay windows, game detection, updates |
+| `crates/flaxative-voice` | voice transport: one LiveKit room per call |
+| `crates/flaxative-audio` | audio devices, the microphone's processing, the playback mixer, soundboard clips |
+| `crates/flaxative-capture` | screen, window, stream audio and camera capture |
+| `crates/flaxative-video` | video frames, conversions and the `FrameBus` that carries them to the views |
+| `crates/flaxative-mf` | MediaFoundation's H.264 encoder on Windows |
+| `crates/flaxative-media-playback` | video and audio playback with the bundled FFmpeg |
+| `crates/flaxative-speech` | read aloud: eSpeak NG phonemes and system voice, the Kokoro session, the voice catalogue, WinRT voices |
+| `crates/flaxative-emoji` | Unicode emoji data and the original client's emoji rules |
+| `crates/flaxative-status-api` | the companion-apps status server (`127.0.0.1:21863`) |
 | `crates/fluxer-devserver` | fixture server for development and tests |
 | `xtask` | repository tasks (`cargo xtask ...`) |
 | `third_party` | vendored and patched crates (`third_party/README.md`) |

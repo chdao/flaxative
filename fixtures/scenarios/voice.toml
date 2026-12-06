@@ -1,4 +1,4 @@
-# The voice scenario of `fluxer-devserver` (`fluxer --devserver voice`): everything the voice
+# The voice scenario of `fluxer-devserver` (`flaxative --devserver voice`): everything the voice
 # UI and the screenshot tests need, with no LiveKit server.
 #
 # READY comes from `gateway/voice_ready.json`: the "Forked" guild has two voice channels and

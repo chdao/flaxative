@@ -13,9 +13,9 @@ line, of `buildWaveformBytes` and `computeVoiceWaveformFromAudioBuffer`
 
 The generators (`silence`, `square { period, amp }`, `ramp { amp }`, `lcg { seed }`) use
 integer arithmetic only, so JavaScript and Rust build the same `i16` samples; the input is
-held as an `AudioBuffer` holds it, `Math.fround(s / 32768)`. `crates/fluxer-audio/tests/voice_note.rs`
+held as an `AudioBuffer` holds it, `Math.fround(s / 32768)`. `crates/flaxative-audio/tests/voice_note.rs`
 (`waveform_matches_the_original`) rebuilds each input and compares
-`fluxer_audio::voice_note::waveform` with the bytes here.
+`flaxative_audio::voice_note::waveform` with the bytes here.
 
 Regenerate from the repository root (Node 18 or later, no packages):
 

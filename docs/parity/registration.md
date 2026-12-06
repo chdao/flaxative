@@ -22,10 +22,10 @@ lists.
 
 Fork paths (`app/` = `fluxer_app/src/features/`, `api/` = `fluxer_api/src/api/`, `pkg/` =
 `packages/`) at ba98441b4. Native paths: `proto` = `crates/fluxer-proto/src/models/{auth,instance}.rs`,
-`api` = `crates/fluxer-api/src/auth.rs`, `core` = `crates/fluxer-core/src/registration.rs` and
-`session.rs`, `ui` = `crates/fluxer-ui/src/screens/login/register.rs` (and `login.rs` for the
+`api` = `crates/fluxer-api/src/auth.rs`, `core` = `crates/flaxative-core/src/registration.rs` and
+`session.rs`, `ui` = `crates/flaxative-ui/src/screens/login/register.rs` (and `login.rs` for the
 sign-in form's link), `devserver` = `crates/fluxer-devserver/src/registration.rs`. Screenshots are
-the golden images of `crates/fluxer-ui/tests/screenshots.rs` (dark and `light_*`).
+the golden images of `crates/flaxative-ui/tests/screenshots.rs` (dark and `light_*`).
 
 ## The screen
 
@@ -64,7 +64,7 @@ the golden images of `crates/fluxer-ui/tests/screenshots.rs` (dark and `light_*`
 ## Strings
 
 Every string of the form is the original's English text, cited in `ui`
-(`crates/fluxer-ui/src/screens/login/register.rs`): "Need an account?", "Register",
+(`crates/flaxative-ui/src/screens/login/register.rs`): "Need an account?", "Register",
 "Already have an account?", "Sign in", "Create an account", "Email",
 "Display name (optional)", "What should people call you?", "Username (optional)",
 "Username", "Leave blank for a random username",

@@ -11,11 +11,11 @@ Flaxative: flax (seed), laxative, Fluxer.
 - `flaxative-small.svg`: the 16 and 24 px variant, without the waves and with a heavier outline.
 - `tray/`: the monochrome tray glyph (#1538), the roll alone in one colour on a transparent
   background (the client paints it white or near-black by its alpha and crops it to the
-  drawing; `fluxer_platform::tray::icon`). `mono-mark.svg` is the one in use: the solid roll
+  drawing; `flaxative_platform::tray::icon`). `mono-mark.svg` is the one in use: the solid roll
   with its core, the edge of its end and the waves cut out; `mono-mark-small.svg` is the same
   without the waves and with a wider core, below 22 px. `mono-outline.svg` (line art) and
   `mono-ring.svg` (the disc as a ring around the roll) are candidates drawn only by
-  `cargo run -p fluxer-platform --example tray_icons -- <dir>`.
+  `cargo run -p flaxative-platform --example tray_icons -- <dir>`.
 
 `packaging/windows/flaxative.ico` holds 16, 24 (small variant) and 32, 48, 64, 128, 256 px.
 Rebuild it with:
@@ -28,7 +28,7 @@ magick 16.png 24.png 32.png 48.png 64.png 128.png 256.png ../windows/flaxative.i
 
 `packaging/linux/icons/hicolor/<n>x<n>/apps/flaxative.png` are the same sizes for Linux (16 and
 24 from the small variant, 32 to 512 from the logo; #1501). The client installs them besides the
-SVG under `~/.local/share/icons/hicolor` (`fluxer_platform::desktop_entry`, embedded with
+SVG under `~/.local/share/icons/hicolor` (`flaxative_platform::desktop_entry`, embedded with
 `include_bytes!`), and `xtask package` puts them in the AppImage under `usr/share/icons/hicolor`
 with `.DirIcon` linking to the 256 px one; both name them after the variant's app id
 (`flaxative`, `flaxative-preview`). librsvg writes no timestamp, so the same `rsvg-convert` gives

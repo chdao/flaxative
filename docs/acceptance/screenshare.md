@@ -32,7 +32,7 @@ statistics reach the store but nothing shows or logs them (#288).
 
 ### The end-to-end test
 
-`apps/fluxer/tests/screenshare_acceptance.rs::screenshare_session_end_to_end` runs the whole
+`apps/flaxative/tests/screenshare_acceptance.rs::screenshare_session_end_to_end` runs the whole
 client (runtime, store, capture runtime, preview uploader, gateway and REST over loopback)
 against the in-process devserver playing `fixtures/scenarios/screenshare.toml`, with
 `FakeRoom` in place of LiveKit, the virtual `NullHost` in place of the sound card and the
@@ -68,32 +68,32 @@ devserver, the live check (if any) is still Charles's; **live** = needs the chec
 
 1. **Share a monitor or window, Electron sees and watches it at the preset's size and rate,
    the sharer counts the viewer — live.** Automated: the end-to-end test;
-   `fluxer-core/tests/stream_golive.rs` (`start_order_capture_publish_op4_ownkey_chime`,
+   `flaxative-core/tests/stream_golive.rs` (`start_order_capture_publish_op4_ownkey_chime`,
    `self_stream_never_true_before_publication`), `stream_params.rs` (presets, entitlement,
-   bitrate), `fluxer-capture/tests/fake.rs`; Wayland portal and X11 capture by hand
+   bitrate), `flaxative-capture/tests/fake.rs`; Wayland portal and X11 capture by hand
    (`linux_real.rs`, spikes §2; #200 for the portal run); Windows capture never ran on a
    real Windows desktop (#204).
 2. **Stream audio, never the client's own voice output — live.** Automated:
-   `apps/fluxer/tests/screenshare_runtime.rs::go_live_publishes_and_sends_op4_sequence` and
-   the end-to-end test (the process id is excluded); `fluxer-capture/tests/pipewire_real.rs`
+   `apps/flaxative/tests/screenshare_runtime.rs::go_live_publishes_and_sends_op4_sequence` and
+   the end-to-end test (the process id is excluded); `flaxative-capture/tests/pipewire_real.rs`
    and `wasapi_real.rs` behind `FLUXER_CAPTURE_TESTS=1`. Whether PipeWire tells the cpal
    playback stream apart from other apps is unverified (spec §15). The SDK publishes the
    track mono (#223).
 3. **Watch an Electron sharer: video, stream audio at the stream volume, "Stop watching"
    ends both, the sharer's count goes up and down — gap for the picture (#237), live for
    the rest.** Automated: the end-to-end test (frames on the bus, volume, unsubscribe, the
-   devserver's count), `fluxer-core/tests/stream_watch.rs`, `fluxer-ui/tests/video_widget.rs`
+   devserver's count), `flaxative-core/tests/stream_watch.rs`, `flaxative-ui/tests/video_widget.rs`
    and the screenshot suite. Native viewers cannot decode H264 (#179).
 4. **Codec chosen with the original's rules; a native viewer does not break a share — met
-   (automated) for the rules, live for Electron.** `fluxer-core/tests/stream_codec.rs`
+   (automated) for the rules, live for Electron.** `flaxative-core/tests/stream_codec.rs`
    (`selection_matches_fork_rules`, `advert_switches_to_capabilities_and_never_claims_missing_decoder`,
    `viewers_are_those_watching_or_unknown`, `op14_on_change_only`,
-   `republish_command_on_codec_change`), `fluxer-voice/tests/livekit_interop.rs`
+   `republish_command_on_codec_change`), `flaxative-voice/tests/livekit_interop.rs`
    (`republish_with_other_codec_reaches_viewer`, `advert_reaches_newcomer_after_active`; not
    run, #120); the end-to-end test (a viewer joining keeps the share published).
 5. **Previews on the original's schedule; other clients show them; the native client shows
    others' — met (automated) for the schedule, gap for the native display (#237).**
-   `fluxer-core/tests/stream_previews.rs` (`bootstrap_10_attempts_1s_apart`,
+   `flaxative-core/tests/stream_previews.rs` (`bootstrap_10_attempts_1s_apart`,
    `then_every_4min_with_bounded_jitter_only_with_viewers`, `no_viewers_polls_every_5s`,
    `privacy_switch_stops_uploads_at_once`, `viewer_fetch_every_60s_for_channel_streams`),
    `fluxer-api/tests/streams.rs`, `screenshare_runtime.rs`
@@ -102,7 +102,7 @@ devserver, the live check (if any) is still Charles's; **live** = needs the chec
 6. **Stream settings, change source, stop, mid-stream quality — met (automated), live for
    the look.** The end-to-end test (quality in place, stop); `stream_golive.rs`
    (`change_source_keeps_publication`, `sharer_audio_mute_mutes_published_track`);
-   `fluxer-ui/tests/screenshare_controls.rs`, `screenshare_picker.rs`. Bitrate and
+   `flaxative-ui/tests/screenshare_controls.rs`, `screenshare_picker.rs`. Bitrate and
    degradation changes in place need an RTP sender the SDK does not expose (#224).
 7. **Disconnect, channel move, STREAM revoked, the OS ending the capture — met
    (automated).** The end-to-end test (STREAM revoked); `stream_golive.rs`
@@ -111,12 +111,12 @@ devserver, the live check (if any) is still Charles's; **live** = needs the chec
    `start_timeout_30s`); `screenshare_runtime.rs::capture_end_stops_share`. Live: the
    portal's own "Stop sharing" and closing the shared window.
 8. **Settings → Voice & video and Advanced controls, persisted, with parity entries — met
-   (automated).** `fluxer-ui/tests/settings_screenshare.rs`, `fluxer-core/tests/voice_settings.rs`,
+   (automated).** `flaxative-ui/tests/settings_screenshare.rs`, `flaxative-core/tests/voice_settings.rs`,
    `docs/parity/screenshare.md` and `settings.toml` (`cargo xtask parity-check`), with the
    preview privacy switch in Advanced → Media (#240).
 9. **1080p30 software encode keeps up on 4 cores; VAAPI used when present — live, and hard
    to read (#288).** Measured by the spikes (§1.4 software cost, §5 VAAPI against
-   software); `fluxer-voice/tests/hw_encoder.rs` behind `FLUXER_HW_ENCODER_TESTS=1`.
+   software); `flaxative-voice/tests/hw_encoder.rs` behind `FLUXER_HW_ENCODER_TESTS=1`.
    Windows hardware encoding is the Screen share 19 spike, unverified on Windows hardware
    (#229, §16 Q2 #180).
 10. **CI on both runners; LiveKit interop with video and stream audio — open.** Local Linux
@@ -130,10 +130,10 @@ devserver, the live check (if any) is still Charles's; **live** = needs the chec
 Needs: a build of this branch (`cargo xtask package --target linux` →
 `dist/Fluxer-Native-<version>-linux-x86_64.AppImage`, or the Windows artifact of CI), the
 Electron client on a second machine logged in as another account, both in the same voice
-channel of a guild where both may stream. Before starting, run `fluxer --debug-info` on the
+channel of a guild where both may stream. Before starting, run `flaxative --debug-info` on the
 native machine and keep its output: it lists the capture backend, whether the in-app picker
 is used, the encodable and decodable codecs and the hardware encoders. Start the native
-client with `FLUXER_LOG=info,fluxer_voice=debug` so the encoder lines below are logged; the
+client with `FLUXER_LOG=info,flaxative_voice=debug` so the encoder lines below are logged; the
 logs are in `~/.local/state/fluxer-native/logs` (Linux). Attach the logs and the
 `--debug-info` output to any issue you open.
 
@@ -295,7 +295,7 @@ state:
 
 ### 9. Encoder load (spec §2 item 9)
 
-1. On a 4-core machine (or with the client pinned to 4 cores: `taskset -c 0-3 fluxer`),
+1. On a 4-core machine (or with the client pinned to 4 cores: `taskset -c 0-3 flaxative`),
    software encoding (Settings → Advanced → Media → "Screen share encoder controls" →
    "Configure" → "Encoder path": "Prefer software", or a machine without VAAPI), Screen
    share mode at 1080p30, share a screen playing a 1080p video.
@@ -345,7 +345,7 @@ used (the next GPU's, then software). This checklist is what tells us it works. 
    `self-test`/`MediaFoundation` lines for that share, and `encoder implementation=` names
    OpenH264 or libvpx.
 8. With the developer tools (optional, needs a GPU): `$env:FLUXER_HW_ENCODER_TESTS=1;
-   cargo test -p fluxer-voice --features mf-encoder --test mf_encoder -- --ignored --nocapture`
+   cargo test -p flaxative-voice --features mf-encoder --test mf_encoder -- --ignored --nocapture`
    and record the results in spikes §6.
 
 ## Open questions (label `question`)
@@ -367,7 +367,7 @@ used (the next GPU's, then software). This checklist is what tells us it works. 
 - #243 Linux package: PipeWire and GLib are now load-time dependencies (AppRun, release container, README)
 - #240 Preview privacy switch in Advanced → Media (after Screen share 13)
 - #238 Wire the source picker's previews notice to the privacy switch
-- #237 Hand the runtime's `FrameBus` to fluxer-ui and redraw on new frames
+- #237 Hand the runtime's `FrameBus` to flaxative-ui and redraw on new frames
 - #233 Stream settings menu: Linux "Audio sources" submenu
 - #231 Rank H264 as software when Encoder path is Prefer software
 - #229 Run the MediaFoundation H.264 encoder on Windows hardware
@@ -376,8 +376,8 @@ used (the next GPU's, then software). This checklist is what tells us it works. 
 - #224 In-place bitrate/degradation changes need the RTP sender the SDK does not expose
 - #204 Verify Windows capture on a real Windows 10/11 desktop
 - #200 Run the Wayland portal capture tests by hand
-- #193 Bundle the stream-start and stream-stop chimes in fluxer-audio (looks done on this
-  base: `audio_rt.rs` maps both to bundled `fluxer_audio` chimes; Charles to confirm and close)
+- #193 Bundle the stream-start and stream-stop chimes in flaxative-audio (looks done on this
+  base: `audio_rt.rs` maps both to bundled `flaxative_audio` chimes; Charles to confirm and close)
 - #185 `UserPrivate.traits` is not modelled; limit resolution sees no traits
 
 Voice and Foundation issues that also touch screen share: #93 (no `opengl32.dll` on the
@@ -388,7 +388,7 @@ into Screen share 17), #126 (the SDK's own log records may carry the access toke
 ## Known gaps
 
 - **No video in the views of the running app** (#237): the runtime's `FrameBus` is not
-  handed to `fluxer-ui`. Capture, encode, publication, op 4, previews, receive and decode all
+  handed to `flaxative-ui`. Capture, encode, publication, op 4, previews, receive and decode all
   work and are tested; the views draw only in the screenshot tests. This is the first thing
   to land before the live checklist's items 3 and 5.
 - **Encoder statistics are invisible** (#288): `VoiceEvent::EncoderStats` reaches the store

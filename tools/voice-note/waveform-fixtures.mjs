@@ -1,6 +1,6 @@
 // Writes fixtures/voice_note/waveform/*.json: the original client's voice message waveform
 // and duration (fluxer_app/src/features/voice/utils/VoiceMessageRecordingUtils.ts:22-58 and
-// :84-98 at ba98441b4), computed on generated i16 input. `fluxer-audio`'s
+// :84-98 at ba98441b4), computed on generated i16 input. `flaxative-audio`'s
 // tests/voice_note.rs rebuilds the same input and checks `voice_note::waveform` against it.
 //
 // Run from the repository root: node tools/voice-note/waveform-fixtures.mjs

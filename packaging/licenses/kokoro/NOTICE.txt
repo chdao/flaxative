@@ -8,7 +8,7 @@ Flaxative's natural voice (read aloud) runs Kokoro-82M
 voice files are not shipped: they are downloaded from Hugging Face the first time the natural
 voice is needed, each checked against its SHA-256.
 
-The text-to-phoneme pipeline (crates/fluxer-speech/src/kokoro/text.rs) is a port of
+The text-to-phoneme pipeline (crates/flaxative-speech/src/kokoro/text.rs) is a port of
 kokoro-js (Copyright Xenova, https://github.com/hexgrad/kokoro/tree/main/kokoro.js), under the
 Apache License 2.0, as the Fluxer fork's KokoroTtsPhonemes.ts ports it.
 

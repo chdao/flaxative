@@ -87,7 +87,7 @@ function Invoke-Stamper {
         cmd /c "rustc --edition 2021 -O tools\ci\stable_mtimes.rs -o `"$stamper`" 2>&1" | Log
         if ($LASTEXITCODE -ne 0) { throw "the file-time stamper does not build" }
     }
-    # The commit apps/fluxer/build.rs bakes in (ci.yaml's Linux "Build the file-time stamper"
+    # The commit apps/flaxative/build.rs bakes in (ci.yaml's Linux "Build the file-time stamper"
     # says why it is set).
     $env:FLUXER_GIT_SHA = (cmd /c "git rev-parse --short=12 HEAD").Trim()
     cmd /c "`"$stamper`" `"$($global:FluxerCargoRoot)`" `"$($env:CARGO_TARGET_DIR)\ci-mtimes.stamps`" 2>&1" | Log

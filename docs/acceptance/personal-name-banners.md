@@ -74,9 +74,9 @@ Everything runs against `fluxer-devserver` and checked-in fixtures; no test cont
   `b770ff87f` (the last commit to touch code): 576 scenes, every one matching its golden (log
   `~/src/fluxer-native-target/pnp-shots-review.log`); the `docs/screenshots` copies of the
   personal scenes equal their goldens.
-- **End to end** (`apps/fluxer/tests/personal_banners_acceptance.rs`, Task 10): the whole client
+- **End to end** (`apps/flaxative/tests/personal_banners_acceptance.rs`, Task 10): the whole client
   in-process, a `MemoryTokenStore`, `Paths::under(tempdir)`, the window's part played as
-  `fluxer_ui::app` plays it (the sheet's and the Profile tab's `sync`/`update`, the card's
+  `flaxative_ui::app` plays it (the sheet's and the Profile tab's `sync`/`update`, the card's
   messages, `Images::sync_forgotten`, the window's `ImageCache`, also the runtime's). No window,
   keyring or desktop.
   - `upstream_and_old_fork_get_zero_personal_requests` (Charles's capability rule): an account

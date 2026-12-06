@@ -2,7 +2,7 @@
 # that asks for the date of birth (`app_public.registration.collect_date_of_birth`) and any
 # well-formed form is accepted and signed in as the demo user.
 #
-#   cargo run -p fluxer -- --devserver --scenario registration
+#   cargo run -p flaxative -- --devserver --scenario registration
 extends = "basic"
 
 [registration]

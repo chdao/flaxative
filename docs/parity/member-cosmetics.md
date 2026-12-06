@@ -21,10 +21,10 @@ Statuses are as in `overlay.md`: `done` (with "Partial:" when something is missi
 is a follow-up of this sub-project, not yet scheduled, named by its issue. This file is
 not read by `cargo xtask parity-check` (like `multi-instance.md`); its one setting is in
 `settings.toml` (`accessibility-show-member-name-styles`, owner 21, `done`; the plan said 15,
-which is voice messages, #1486). Screenshots are the golden images of `crates/fluxer-ui/tests/screenshots.rs`
+which is voice messages, #1486). Screenshots are the golden images of `crates/flaxative-ui/tests/screenshots.rs`
 (`fixtures/golden/`), each in Dark and Light (`light_<name>`). Native paths: `core/` =
-`crates/fluxer-core/src/`, `ui/` = `crates/fluxer-ui/src/`, `platform/` =
-`crates/fluxer-platform/src/`, `app/` = `apps/fluxer/src/`.
+`crates/flaxative-core/src/`, `ui/` = `crates/flaxative-ui/src/`, `platform/` =
+`crates/flaxative-platform/src/`, `app/` = `apps/flaxative/src/`.
 
 ## Deviations
 
@@ -138,7 +138,7 @@ Charles 2026-11-28, D1–D3 "Go"). Written by personal name banners client Task 
 checks are `docs/acceptance/personal-name-banners.md`. Shown and sent only while the account's
 server listed `personal_nameplates` in this connection's READY (`Session::personal_nameplates_live`);
 everything else draws and sends exactly as before, so no existing golden changed and the new
-scenes are `PERSONAL_BANNER_SCREENS` of `crates/fluxer-ui/tests/screenshot_suite.rs`.
+scenes are `PERSONAL_BANNER_SCREENS` of `crates/flaxative-ui/tests/screenshot_suite.rs`.
 
 ### Deviations
 

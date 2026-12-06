@@ -1,10 +1,10 @@
 # `serveradmin.toml` for the acceptance run (Server administration 35,
-# `apps/fluxer/tests/serveradmin_acceptance.rs`): the same "Forked" with the user as the owner,
+# `apps/flaxative/tests/serveradmin_acceptance.rs`): the same "Forked" with the user as the owner,
 # plus two empty communities the user owns, "Throwaway" (`serveradmin/throwaway_guild.json`) and
 # "Scratch" (`serveradmin/scratch_guild.json`), so that the identity check can be shown on a
 # transfer of Forked and then on deleting a community twice: within the sudo token's 4.5
 # minutes (no second prompt) and after them (a prompt, a wrong password first).
-# `fluxer --devserver serveradmin_acceptance`.
+# `flaxative --devserver serveradmin_acceptance`.
 
 extends = "serveradmin"
 

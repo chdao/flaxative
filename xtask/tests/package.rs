@@ -329,12 +329,12 @@ fn desktop_entry_icon_exec_and_wm_class_match_app_id() {
             .join(format!("{APP_ID}.ico"))
             .is_file()
     );
-    // The client's window settings use the same id (`fluxer_ui::app::APP_ID`).
-    let app = fs::read_to_string(workspace_root().join("crates/fluxer-ui/src/app.rs"))
+    // The client's window settings use the same id (`flaxative_ui::app::APP_ID`).
+    let app = fs::read_to_string(workspace_root().join("crates/flaxative-ui/src/app.rs"))
         .expect("read app.rs");
     assert!(
         app.contains(&format!("pub const APP_ID: &str = \"{APP_ID}\";")),
-        "fluxer-ui's APP_ID"
+        "flaxative-ui's APP_ID"
     );
     // And `AppRun` starts the binary of that name.
     let apprun = fs::read_to_string(packaging.join("linux/AppRun")).expect("read AppRun");
@@ -669,24 +669,24 @@ fn assert_licences(licenses: &Path) {
     // The bundled assets' notices (#1529), copied unchanged from the source tree.
     for (shipped, source) in [
         (
-            "assets/fluxer-ui/flags/LICENSE-flag-icons.txt",
-            "crates/fluxer-ui/assets/flags/LICENSE-flag-icons.txt",
+            "assets/flaxative-ui/flags/LICENSE-flag-icons.txt",
+            "crates/flaxative-ui/assets/flags/LICENSE-flag-icons.txt",
         ),
         (
-            "assets/fluxer-ui/flags/README.md",
-            "crates/fluxer-ui/assets/flags/README.md",
+            "assets/flaxative-ui/flags/README.md",
+            "crates/flaxative-ui/assets/flags/README.md",
         ),
         (
-            "assets/fluxer-ui/fonts/LICENSE-IBM-PLEX.txt",
-            "crates/fluxer-ui/assets/fonts/LICENSE-IBM-PLEX.txt",
+            "assets/flaxative-ui/fonts/LICENSE-IBM-PLEX.txt",
+            "crates/flaxative-ui/assets/fonts/LICENSE-IBM-PLEX.txt",
         ),
         (
-            "assets/fluxer-ui/syntaxes/LICENSES/bat.txt",
-            "crates/fluxer-ui/assets/syntaxes/LICENSES/bat.txt",
+            "assets/flaxative-ui/syntaxes/LICENSES/bat.txt",
+            "crates/flaxative-ui/assets/syntaxes/LICENSES/bat.txt",
         ),
         (
-            "assets/fluxer-audio/sounds/README.md",
-            "crates/fluxer-audio/assets/sounds/README.md",
+            "assets/flaxative-audio/sounds/README.md",
+            "crates/flaxative-audio/assets/sounds/README.md",
         ),
     ] {
         assert_eq!(

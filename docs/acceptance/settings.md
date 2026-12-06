@@ -16,14 +16,14 @@ a real desktop, a real keyring, or on Windows.
 
 - **Commit:** `origin/settings` at `09273fef` (Settings 1–22 and the extras merged; Settings 23,
   parity, built at the same time) plus this task.
-- **By an agent, without credentials:** the crate's tests of `apps/fluxer` on Linux, under
+- **By an agent, without credentials:** the crate's tests of `apps/flaxative` on Linux, under
   `dbus-run-session`, with `FLUXER_GAMES_FORBID`, `FLUXER_OVERLAY_FORBID`,
   `FLUXER_CAMERA_FORBID`, `FLUXER_KWIN_FORBID` and `FLUXER_NO_DESKTOP_NOTIFICATIONS` set. No
   test of this sub-project needs a display, a media server, the session bus or a process list.
 
 ### The end-to-end tests
 
-`apps/fluxer/tests/settings_acceptance.rs` runs the whole client (the runtime, the store, the
+`apps/flaxative/tests/settings_acceptance.rs` runs the whole client (the runtime, the store, the
 gateway and REST over loopback, `account_rt`, `settings_rt`, `streamer_rt`, the games and
 overlay threads with their fakes) against the in-process devserver. Its scenario,
 `settings_acceptance`, is written by the test into a copy of the fixtures: `extends =
@@ -34,18 +34,18 @@ snapshot with members this client does not know (one at the top level, one insid
 accessibility block).
 
 The settings pages are driven as the window drives them: every click is a
-`fluxer_ui::screens::settings::Message` through `apply_local` and `update_with`, and the
+`flaxative_ui::screens::settings::Message` through `apply_local` and `update_with`, and the
 screen's `sync` takes each new snapshot. The main window is read through its models
 (`screens::main::messages::model`, `rich_text::spans` with `mask_invite_links`, the bar's
 `shown`) and the shell's own functions (`app::app_theme`, the theme the next frame draws with;
 `app::scale_factor`); its clicks go through `screens::main::update` with the window's `Local`.
 The fakes: the keyring is the token file of `Runtime::with_devserver_session`; the desktop's
-colour scheme is `fluxer_platform::appearance` on `Source::Fake`, handed to the window's
+colour scheme is `flaxative_platform::appearance` on `Source::Fake`, handed to the window's
 `Services` by `appearance_rt::hand_to`; a capture program "runs" because the
 capture-program detector is the devserver's fake (`StreamerSource::fake`, given with
 `Runtime::with_streamer_source` so the test keeps its control) and its control says one runs:
 the detector thread's own first look reports it; games are
-`fluxer_platform::games::fake`; the overlay surface is the fake one; desktop notifications and
+`flaxative_platform::games::fake`; the overlay surface is the fake one; desktop notifications and
 opened links go to recording fakes. Each test starts its own devserver.
 
 | Test | What is asserted |
@@ -240,7 +240,7 @@ two things are **not to be tried on your real account at all** (item 30).
 
 ### Windows (everything the PRs listed)
 
-31. The Windows runner's clippy and build of the new platform code (`fluxer-platform::streamer`
+31. The Windows runner's clippy and build of the new platform code (`flaxative-platform::streamer`
     with `games::windows::open`, `appearance/win32.rs` with its `SAFETY:` comment).
 32. **Reduced motion.** Settings → Accessibility → Visual effects → "Animation effects" off:
     after the window regains the focus (within 2 s of the change) Flaxative shows the sync

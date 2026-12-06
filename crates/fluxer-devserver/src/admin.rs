@@ -2880,7 +2880,7 @@ mod tests {
         }
     }
 
-    /// `fluxer --devserver serveradmin` shows the other client's bulk events without a test
+    /// `flaxative --devserver serveradmin` shows the other client's bulk events without a test
     /// triggering them: every step of the shipped scenario plays on a repeating timer.
     #[test]
     fn shipped_scenario_steps_play_on_a_timer() {

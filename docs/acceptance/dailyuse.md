@@ -20,13 +20,13 @@ meet on the way, each with an issue, are under "Known gaps".
   task.
 - **By an agent, without credentials:** `FLUXER_SCREENSHOT_TESTS=1 FLUXER_LIVEKIT_TESTS=1
   cargo xtask ci` on Linux; the end-to-end test below; a manual-style smoke of
-  `fluxer --devserver dailyuse` (below). Not set: `FLUXER_DESKTOP_TESTS` (real clipboard,
+  `flaxative --devserver dailyuse` (below). Not set: `FLUXER_DESKTOP_TESTS` (real clipboard,
   idle probe, notifications; Daily use 27 recorded its own run). Nothing was run against
   `fluxer.forked.io`, against an Electron client, or on Windows in this task.
 
 ### The end-to-end test
 
-`apps/fluxer/tests/dailyuse_acceptance.rs::daily_use_session` runs the whole client
+`apps/flaxative/tests/dailyuse_acceptance.rs::daily_use_session` runs the whole client
 (runtime, store, gateway and REST over loopback, the daily-use runtime of Daily use 28)
 against the in-process devserver playing `fixtures/scenarios/dailyuse.toml`. It is driven only
 by what the views send: the actions of the rows of the core's menus (`menus::channel`,
@@ -52,7 +52,7 @@ received, and a fake notifier. The settings file lives in a temporary directory
 | Leave a community | Lounge's menu "Leave community", confirmed: `DELETE /users/@me/guilds/{Lounge}`; Lounge is gone. |
 | Ctrl+K, Alt+↓ ×2, Escape | Ctrl+K, "general": `#general` ranks first and Enter opens it in Forked; Alt+↓ goes to `#announcements`, Alt+↓ again to `#releases` (muted channels are walked); Escape sends its ack (`POST /channels/{releases}/messages/…/ack`) and it is read. |
 | Join the full voice channel | "Small room" (`user_limit = 2`, grace and linus in it): the refusal modal "Voice channel full". |
-| Community-mute grace | Grace's participant menu (`fluxer-ui`'s `participant_menu::model`) has "Community mute"; its action sends `PATCH /guilds/{Forked}/members/{grace}` with exactly `{"mute": true}`; grace's voice state turns muted. |
+| Community-mute grace | Grace's participant menu (`flaxative-ui`'s `participant_menu::model`) has "Community mute"; its action sends `PATCH /guilds/{Forked}/members/{grace}` with exactly `{"mute": true}`; grace's voice state turns muted. |
 | Mark a mention unread | "Mark as unread" on linus's mention: `POST /read-states/ack` with one entry `{channel_id, message_id (the message before), mention_count, manual: true}`, the count being the mentions from there on (`manual_ack`); `#general` is unread again with that many mentions. `mark_mention_unread_with_legacy_ack` repeats it on `dailyuse_legacy_ack.toml`: the bulk ack answers 404, the per-message ack carries the same `manual` and `mention_count`; "Mark as read" on Forked then falls back to one `POST /read-states/ack-bulk` with every channel (#623). |
 | Report a message | "Report message" on grace's message: the server's first screen ("Sharing someone's private details" among its options), its checklist, "Email address" ticked, the summary lists it; "Send report": `POST /reports/flows/message/submissions` names the message and the steps (`root_message`, `private_info`, `email`) and copies no message content; the thank-you screen. |
 | `PASSIVE_UPDATES` | Big (300 members) is never selected; within the devserver's 30 s passive clock it turns unread, and `PASSIVE_UPDATES` was received. |
@@ -62,7 +62,7 @@ plan's wording: "create a community → leave it" leaves Lounge, joined just bef
 original does not let the owner leave the community they created (the test asserts that the
 menu has no such row); "block mallory" first unblocks her, since the scenario starts with her
 blocked; "server-mute a member" takes the participant menu's row (its `update` needs an iced
-`Point`, which `apps/fluxer` does not depend on, so the test sends the action the row's
+`Point`, which `apps/flaxative` does not depend on, so the test sends the action the row's
 message maps to after checking the row is there).
 
 ### Spec §2, item by item
@@ -74,12 +74,12 @@ issue.
 1. **Restart keeps drafts, recent searches, local chat settings, the nudge choice, the last
    channel per community, the switcher's recent channels; old `settings.toml` loads; trusted
    domains sync — met (automated), live for Electron.** The end-to-end test (draft, search,
-   last channel); `fluxer-platform/tests/settings_chat.rs`, `fluxer-core/tests/chat_persist.rs`
+   last channel); `flaxative-platform/tests/settings_chat.rs`, `flaxative-core/tests/chat_persist.rs`
    (old and new files, Daily use 7), `trusted_domains.rs` (Daily use 22c).
 2. **Every right-click menu with the original's items and order, labels never wrap, every
    item works — met (automated) for the item lists and their actions, live for the look.**
-   `fluxer-core/tests/menus_channel_guild.rs`, `menus_user_dm.rs` (table tests),
-   `fluxer-ui/tests/context_menu.rs` (width), `copy_actions.rs` (#639), the screenshot suite
+   `flaxative-core/tests/menus_channel_guild.rs`, `menus_user_dm.rs` (table tests),
+   `flaxative-ui/tests/context_menu.rs` (width), `copy_actions.rs` (#639), the screenshot suite
    (`DAILYUSE_SCREENS`), the end-to-end test (channel mute, member Block, guild Leave).
    Gaps: #636 (participant menu rows), #640 (editing roles), #638 (two copy toasts).
 3. **Idle, DND for 1 hour, Invisible; custom status with emoji and "Clear after"; idle after
@@ -100,10 +100,10 @@ issue.
 6. **Invite link → modal, paste into "Join community", create with an icon, invite with
    1 hour / 5 uses and copy, leave through the confirm — met (automated), live.** The
    end-to-end test (card join, create with icon, leave); `invites.rs`, `guild_membership.rs`,
-   `fluxer-ui/tests/invites.rs`. Gaps: #632, #604.
+   `flaxative-ui/tests/invites.rs`. Gaps: #632, #604.
 7. **Ctrl+K with and without prefixes; Alt/Ctrl navigation keys, Escape, Shift+Escape — met
    (automated), live for "as in Electron".** The end-to-end test (Ctrl+K, Alt+↓, Escape);
-   `switcher.rs`, `keynav.rs`, `fluxer-ui/tests/keybinds.rs`. Gaps: #570, #641, #642.
+   `switcher.rs`, `keynav.rs`, `flaxative-ui/tests/keybinds.rs`. Gaps: #570, #641, #642.
 8. **Moderator mute, deafen, move, disconnect; "Voice channel full"; the limit badge; a lone
    tile centred — met (automated), live.** The end-to-end test (refusal, community mute);
    `dailyuse_runtime.rs::server_mute_deafen_move_disconnect_reach_devserver`,
@@ -112,11 +112,11 @@ issue.
    blocked groups; a 3-minute audio file with seek; the four new languages highlighted; the
    disabled composer — met (automated), live.** The end-to-end test (manual ack, both ack
    paths; blocked groups); `dailyuse_runtime.rs::group_icon_patch_sent`,
-   `copy_image_writes_png`, `apps/fluxer/tests/audio_attachment.rs`, `blocked_messages.rs`,
+   `copy_image_writes_png`, `apps/flaxative/tests/audio_attachment.rs`, `blocked_messages.rs`,
    `composer_barriers.rs`, the highlight tests of Daily use 10. Gaps: #575, #576, #577, #601,
    #602.
 10. **Full profile from the popout; badges, custom status, local time; a failed avatar
-    reloads — met (automated), live.** `profile_full.rs`, `fluxer-ui/tests/profile_modal.rs`,
+    reloads — met (automated), live.** `profile_full.rs`, `flaxative-ui/tests/profile_modal.rs`,
     `profile_popout.rs`, `profile_triggers.rs`,
     the image retry tests of Daily use 9. Gap: #629.
 11. **A notification click raises the window on the message (GNOME/KDE, Windows); the
@@ -131,7 +131,7 @@ issue.
 ## Manual-style smoke (devserver)
 
 Run by the agent of Daily use 41 on Charles's machine, without touching his desktop: the
-debug build of this commit ran as `fluxer --devserver dailyuse` inside a private X server
+debug build of this commit ran as `flaxative --devserver dailyuse` inside a private X server
 (Xvfb; the window opened at its default 1280 × 720) so that no window, focus or input of his Wayland session was involved;
 clicks and keys were sent with `xdotool` to that server only, and screenshots taken from it.
 What was clicked and seen:

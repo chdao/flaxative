@@ -22,6 +22,9 @@
 # The job checks out the default branch (the promotion tooling of `main`, whatever ref the
 # dispatch names), builds xtask and runs tools/release/promote-stable.sh, which moves the feed
 # with tools/release/feed-swap.sh (tools/release/README.md). The nightly feed is never touched.
+# Then tools/release/github-mirror.sh makes the copy of the release on GitHub (chdao/flaxative)
+# a normal release marked Latest (skipped without the secret GH_RELEASE_TOKEN; a warning when
+# it fails).
 # No other workflow calls this one, and it has no push or schedule trigger
 # (xtask/tests/promote_stable.rs checks both). The API token is the job's own GITHUB_TOKEN
 # secret; it reaches curl through a header file and is never printed.
@@ -135,3 +138,25 @@ jobs:
           else
             XTASK_BIN="$PWD/target/debug/xtask" bash tools/release/promote-stable.sh "$VERSION"
           fi
+
+      # The public copy on GitHub (tools/release/README.md, "The GitHub mirror"): the release
+      # native-<version> of chdao/flaxative becomes a normal release marked Latest, its notes
+      # the Forgejo body (now with "Promoted to stable on ...") under "**Stable release.**";
+      # when it is not on GitHub yet it is created from the Forgejo release's assets. Optional:
+      # without the secret GH_RELEASE_TOKEN it is skipped with a log line, and a failure is a
+      # warning; the stable feed has moved either way.
+      - name: Mirror to GitHub Releases
+        timeout-minutes: 15
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_RELEASE_TOKEN: ${{ secrets.GH_RELEASE_TOKEN }}
+        run: |
+          set -u
+          if [ -z "${GH_RELEASE_TOKEN:+set}" ]; then
+            echo "GitHub mirror: skipped, the Actions secret GH_RELEASE_TOKEN is not set"
+            exit 0
+          fi
+          if ! bash tools/release/github-mirror.sh promote "$VERSION"; then
+            echo "::warning::GitHub mirror: marking native-$VERSION stable on GitHub failed; the stable feed has moved regardless"
+          fi
+          exit 0

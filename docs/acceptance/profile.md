@@ -20,11 +20,11 @@ Electron client, or on Windows.
 
 ### The end-to-end tests
 
-`apps/fluxer/tests/profile_edit_acceptance.rs` runs the whole client (the runtime, the store,
+`apps/flaxative/tests/profile_edit_acceptance.rs` runs the whole client (the runtime, the store,
 the gateway and REST over loopback, `profile_rt`) against the in-process devserver playing
 `fixtures/scenarios/profile.toml`. The settings screen is driven as the window drives it: each
 click is a `screens::settings::Message` through `apply_local` and `update_with`, and what the
-screen asks of the shell is carried out as `fluxer_ui::app` does it, with a fake open dialog
+screen asks of the shell is carried out as `flaxative_ui::app` does it, with a fake open dialog
 and real files in a temporary directory (`LocalFiles::describe` names them, the picked file is
 read, the cropped PNG is named with `LocalFiles::keep_pasted` and read back by the runtime).
 The window's other views are read through their models (`screens::main::model`,

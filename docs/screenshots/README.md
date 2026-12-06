@@ -9,7 +9,7 @@ Three kinds of images document how the client looks:
   pass (`docs/acceptance/`), not offscreen renders: the debug build against the devserver
   and the packaged AppImage, each in a headless compositor at 1280x720.
 - `fixtures/golden/*.png`: the golden images of the screenshot tests
-  (`crates/fluxer-ui/tests/screenshots.rs`). CI redraws the same screens offscreen and fails
+  (`crates/flaxative-ui/tests/screenshots.rs`). CI redraws the same screens offscreen and fails
   when more than 0.5 % of the pixels differ.
 
 - `docs/screenshots/overlay-*.png`: reference copies of the in-game overlay's content
@@ -105,6 +105,7 @@ it is sized to its rows; the `theme_swatch_*` goldens are 720x480, one per theme
 | `attachment_single_wide_matches_golden` | `attachment_single_wide.png` | the same with a 1920×640 picture: shown whole at 550×183 (#1563) |
 | `attachment_file_card_matches_golden` | `attachment_file_card.png` | the same with "Build artefacts" (a PDF as a 400 px file card: icon box, name with the extension dimmed, size, download button; the log as its inline text preview: its first six lines, the expand button, name, size and download, #377), the WAV clip's audio player (`InlineAudioPlayer.module.css`: play button, name, `size · M:SS`, progress bar and time, volume, rate, star and download; Daily use 37a) and the "wave" sticker (10 rem) |
 | `attachment_text_preview_expanded_matches_golden` | `attachment_text_preview_expanded.png` | the "Build artefacts" message with the log's text preview expanded: its 24 lines in the taller surface, the button now "Collapse" (#377) |
+| `attachment_text_preview_csv_matches_golden` | `attachment_text_preview_csv.png` | the "Build artefacts" message with its log renamed `scores.csv`: the preview shows the first rows as a table, header first, and the footer "Expand (13 rows)", name, size and "More options" (#377) |
 | `attachment_spoiler_matches_golden` | `attachment_spoiler.png` | the same with "3 images": the 2fr + 1fr mosaic, the second (a spoiler) under the spoiler cover with its "SPOILER" pill |
 | `media_viewer_tall_matches_golden` | `media_viewer_tall.png` | the 700×1001 picture of `attachment_single_tall` opened in the lightbox: whole, contained and centred at 420×600, its frame on all four sides (#1563) |
 | `media_viewer_matches_golden` | `media_viewer.png` | the same with "4 images" and the lightbox open on the second: the 78 % black backdrop, the picture fitted to the window, the name and "2 / 4", previous and next, the bottom toolbar (`MediaControls.tsx`: Close; Open in browser, Copy link, Copy media, the star, Download; rotations, reset, zoom; Reply and Forward; Daily use 37a) |
@@ -355,6 +356,7 @@ it is sized to its rows; the `theme_swatch_*` goldens are 720x480, one per theme
 | `call_grid_cameras_matches_golden` | `call_grid_cameras.png` | the grid with cameras: the own camera mirrored, ada's desktop and relay received (frames 11 and 12 of the camera test pattern), ada's phone without a camera; the plates, the "⋯" buttons and ada's speaking border over the video |
 | `call_focus_camera_matches_golden` | `call_focus_camera.png` | the cameras of `call_grid_cameras` with ada's desktop pinned by "Focus this person": her camera (frame 11 of the camera test pattern) in the 16:9 focus area with square corners and no stream header, the others in the mini grid under the participants toggle, "Enter fullscreen" alone in the corner (Camera plan, Task 16; `usePinnedTrackRef.ts`) |
 | `call_focus_camera_fullscreen_matches_golden` | `call_focus_camera_fullscreen.png` | `call_focus_camera` in fullscreen: the camera over the members row and the bar, "Exit fullscreen" without a volume control |
+| `call_focus_members_row_scrolls_matches_golden` | `call_focus_members_row_scrolls.png` | `call_focus_camera_fullscreen` with ten more cameras: the members row is wider than the window and scrolls (scrollbar hidden), its first tiles from its start (#998) |
 | `call_grid_video_only_matches_golden` | `call_grid_video_only.png` | the cameras of `call_grid_cameras` with "Show non-video participants" off: the own camera, ada's desktop and relay; ada's phone, without a camera, left out (`useVoiceCallTracksAndLayout.ts:337-344`) |
 | `more_options_camera_matches_golden` | `more_options_camera.png` | the bar's "More options" over the cameras of `call_grid_cameras`: "Grid view", "Show my own camera" and "Show non-video participants", the last two checked (`VoiceSettingsMenus.tsx:757-819`) |
 | `hide_own_camera_modal_matches_golden` | `hide_own_camera_modal.png` | the own camera on and "Show my own camera" turned off: "Hide your own camera?" with its description, "Don't ask me again", "Cancel" and "Hide" over the call (`HideOwnCameraConfirmModal.tsx`) |
@@ -752,7 +754,7 @@ The community tags screens (#1530) are the rows from `guild_tags_channel` to
 `settings_profile_community_tag`, listed in `GUILD_TAG_SCREENS` of `tests/screenshot_suite.rs`
 (the same three checks). They run on a server whose live READY listed `guild_tags`; every other
 screen runs without it, so no existing golden changed. A chip is below the 0.5 % tolerance, so
-its place, size and the cut-then-drop rule are tested in `crates/fluxer-ui/tests/guild_tags.rs`;
+its place, size and the cut-then-drop rule are tested in `crates/flaxative-ui/tests/guild_tags.rs`;
 no CJK tag text is drawn here (the CI image has no CJK font).
 
 Sign in with your browser (#1534) added `login_browser_waiting` (Dark and Light) and
@@ -760,7 +762,7 @@ Sign in with your browser (#1534) added `login_browser_waiting` (Dark and Light)
 the "Sign in with your browser" button under it: `login`, `light_login`,
 `account_rejected_login`, `account_rejected_remove_confirm`, `add_account_screen` and their
 `light_` twins, on lavapipe in the `fluxer-native-shots:u2204` image (every other scene matched
-its golden). The button is below the 0.5 % tolerance, so `crates/fluxer-ui/tests/browser_signin_view.rs`
+its golden). The button is below the 0.5 % tolerance, so `crates/flaxative-ui/tests/browser_signin_view.rs`
 tests it.
 
 Every golden was last redrawn on the CI renderer (lavapipe in the `fluxer-native-shots:u2204`
@@ -770,19 +772,19 @@ test does not load falls back to what the machine has (a Unicode emoji to the sy
 font, which the CI image lacks), so tests load stand-ins for every picture they show
 (`twemoji_stand_in` for Twemoji).
 
-The state is built from the files in `fixtures/` by applying events to `fluxer_core::App`;
+The state is built from the files in `fixtures/` by applying events to `flaxative_core::App`;
 no devserver runs. The images the screen wants (avatars, guild icons, the guild banner) are
 put into `Local::media` already loaded, drawn by the devserver's picture generator
 (`fluxer_devserver::images::asset_frames`, the same pictures `--devserver` serves), so the
-goldens show what the screen looks like once its images have arrived. `fluxer_ui::testing::render(view, (width, height))` draws the view with
+goldens show what the screen looks like once its images have arrived. `flaxative_ui::testing::render(view, (width, height))` draws the view with
 iced's wgpu renderer into an offscreen texture, and
-`fluxer_ui::testing::assert_matches_golden(name, &image, tolerance)` compares the result with
+`flaxative_ui::testing::assert_matches_golden(name, &image, tolerance)` compares the result with
 `fixtures/golden/<name>.png`.
 
 The renderer registers the bundled fonts (once per process). A view that measures text while
 it is built, such as the member list's banner scrim (`member_list::text_extent`), would
 measure in fallback fonts when it is built before any renderer of the run exists, so its
-frame would depend on which tests ran first. `fluxer_ui::testing::load_fonts()` registers
+frame would depend on which tests ran first. `flaxative_ui::testing::load_fonts()` registers
 them without a renderer: the suite's `local_for` and `common::load_fixture_images` call it
 before any view is built (#1511), and so does a scene that builds its `Local` by hand.
 
@@ -799,7 +801,7 @@ FLUXER_SCREENSHOT_TESTS=1 cargo xtask ci
 `cargo xtask ci` runs them only when `FLUXER_SCREENSHOT_TESTS=1`. To run them alone:
 
 ```sh
-cargo test -p fluxer-ui --test screenshots -- --ignored
+cargo test -p flaxative-ui --test screenshots -- --ignored
 ```
 
 A hardware GPU rasterises edges and glyphs a little differently from lavapipe. If the tests
@@ -819,7 +821,7 @@ docker run --rm -v "$PWD":/src -w /src ubuntu:22.04 sh -c '
   . "$HOME/.cargo/env" &&
   export CARGO_TARGET_DIR=/tmp/target WGPU_BACKEND=vulkan \
     VK_ICD_FILENAMES=/usr/share/vulkan/icd.d/lvp_icd.x86_64.json &&
-  cargo test -p fluxer-ui --test screenshots -- --ignored'
+  cargo test -p flaxative-ui --test screenshots -- --ignored'
 ```
 
 (The container runs as root, so a golden it writes belongs to root: `chown` it afterwards, or
@@ -839,7 +841,7 @@ When a screen is meant to look different, redraw its golden **on the reference r
 (the commands above, in the container if need be) with `UPDATE_GOLDEN=1`:
 
 ```sh
-UPDATE_GOLDEN=1 cargo test -p fluxer-ui --test screenshots -- --ignored
+UPDATE_GOLDEN=1 cargo test -p flaxative-ui --test screenshots -- --ignored
 ```
 
 Look at the new image, and commit it with the change that caused it. A golden drawn by a
@@ -867,9 +869,9 @@ to the table (`tests/screenshot_suite.rs` fails until it is there). Keep the sta
 ## The overlay's content
 
 The in-game overlay draws its panel with iced's software renderer into a bitmap
-(`fluxer_ui::overlay`, Overlay 6); `crates/fluxer-ui/tests/overlay_content.rs` compares it with
+(`flaxative_ui::overlay`, Overlay 6); `crates/flaxative-ui/tests/overlay_content.rs` compares it with
 `fixtures/golden/overlay/<name>.png` exactly (premultiplied RGBA, as the back ends take it;
-on Linux, and on Windows for the nightly push). Redraw them with `UPDATE_GOLDEN=1 cargo test -p fluxer-ui --test
+on Linux, and on Windows for the nightly push). Redraw them with `UPDATE_GOLDEN=1 cargo test -p flaxative-ui --test
 overlay_content`. The copies here, `docs/screenshots/overlay-<name>.png`, are converted to
 straight alpha so that an image viewer shows them as they look over a game. The users are made
 up. `docs/parity/overlay.md` names each as `` `overlay/<name>` ``.
@@ -913,7 +915,7 @@ and at the same size.
    conversations: use a test account or a test guild, and check the image for names, avatars
    and message text before it leaves your machine.
 2. **Native side.** For a screen that has a screenshot test, the golden image is the native
-   side: `fixtures/golden/<name>.png`. For anything else, run `cargo run -p fluxer --
+   side: `fixtures/golden/<name>.png`. For anything else, run `cargo run -p flaxative --
    --devserver`, size the window's content to 1280x720 at scale factor 1 and capture it with
    the screenshot tool of your desktop (window contents only).
 3. **Side by side.** Put the two next to each other, Electron on the left, with ImageMagick:

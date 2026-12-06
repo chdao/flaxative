@@ -300,14 +300,14 @@ mod tests {
 
     const SAMPLE: &str = r#"
 [[test]]
-binary = "fluxer-ui/overlay_content"
+binary = "flaxative-ui/overlay_content"
 test = "any_frame_renders"
 issue = 1363
 since = "2026-11-28"
 reason = "cosmic-text"
 
 [[test]]
-binary = "fluxer/lib"
+binary = "flaxative/lib"
 test = "voice::tests::a_test"
 issue = 1
 since = "2026-01-31"
@@ -318,13 +318,13 @@ reason = "r"
     fn the_list_parses_and_skips_exactly() {
         let entries = parse(SAMPLE).expect("parse");
         assert_eq!(entries.len(), 2);
-        assert_eq!(entries[0].binary, "fluxer-ui/overlay_content");
+        assert_eq!(entries[0].binary, "flaxative-ui/overlay_content");
         assert_eq!(entries[1].test, "voice::tests::a_test");
         assert_eq!(
-            skip_args(&entries, "fluxer-ui/overlay_content"),
+            skip_args(&entries, "flaxative-ui/overlay_content"),
             ["--skip", "any_frame_renders", "--exact"]
         );
-        assert!(skip_args(&entries, "fluxer-ui/calls").is_empty());
+        assert!(skip_args(&entries, "flaxative-ui/calls").is_empty());
         assert_eq!(parse("").expect("empty"), Vec::new());
     }
 
@@ -378,11 +378,11 @@ reason = "r"
         let text = render(&entries, &outcomes);
         assert!(text.contains("quarantined tests (non-blocking"), "{text}");
         assert!(
-            text.contains("FAIL  fluxer-ui/overlay_content::any_frame_renders (#1363, since 2026-11-28): FAILED (boom)"),
+            text.contains("FAIL  flaxative-ui/overlay_content::any_frame_renders (#1363, since 2026-11-28): FAILED (boom)"),
             "{text}"
         );
         assert!(
-            text.contains("SKIP  fluxer/lib::voice::tests::a_test"),
+            text.contains("SKIP  flaxative/lib::voice::tests::a_test"),
             "{text}"
         );
         assert!(text.contains("2 quarantined, 1 failed"), "{text}");

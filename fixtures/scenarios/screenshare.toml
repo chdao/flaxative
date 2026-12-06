@@ -1,4 +1,4 @@
-# The screen-share scenario of `fluxer-devserver` (`fluxer --devserver screenshare`): a member
+# The screen-share scenario of `fluxer-devserver` (`flaxative --devserver screenshare`): a member
 # streaming, two members watching, a channel without STREAM, the preview endpoints and the
 # scripted steps of a stream's life. No LiveKit server: the client's fake room follows the
 # steps (see the crate README).

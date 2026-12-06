@@ -1,0 +1,113 @@
+[package]
+name = "flaxative"
+description = "Flaxative: the desktop client binary (wiring, config, logging, effect runtime)"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+license.workspace = true
+repository.workspace = true
+
+# The executable is `flaxative` (`flaxative.exe`); `cargo run -p flaxative` runs it, as the
+# package's only binary.
+[[bin]]
+name = "flaxative"
+path = "src/main.rs"
+
+# Version resource of `flaxative.exe` (Explorer's "Details" tab), read by `winresource` in
+# `build.rs`, which also embeds the icon; the version numbers are the package version.
+[package.metadata.winresource]
+ProductName = "Flaxative"
+FileDescription = "Flaxative"
+OriginalFilename = "flaxative.exe"
+
+[features]
+default = ["devserver"]
+# `--devserver`: run against the fixture server. A development tool; release packages are
+# built with `--no-default-features` so that `fluxer-devserver` (axum) is not shipped.
+devserver = ["dep:fluxer-devserver", "flaxative-voice/fake", "capture-fake", "flaxative-platform/fake"]
+# `--capture-fake`: the fake capture backends (a test pattern and a tone) instead of the
+# screen and the computer's sound. On with `devserver`; never in a release build.
+capture-fake = ["flaxative-capture/fake"]
+# The Flaxative Preview build (multi-instance plan, Task 0; spec §13): its own application id,
+# name, folders, keyring service, lock, URL scheme and update feed, beside the daily build.
+# Packaged with `cargo xtask package --variant preview`; never published to the nightly feed.
+preview = ["flaxative-platform/preview", "flaxative-ui/preview"]
+
+[dependencies]
+# Icons sent as `data:` URIs (a group DM's, a new community's).
+base64.workspace = true
+bytes.workspace = true
+clap.workspace = true
+fluxer-api = { path = "../../crates/fluxer-api" }
+flaxative-audio = { path = "../../crates/flaxative-audio" }
+flaxative-capture = { path = "../../crates/flaxative-capture" }
+flaxative-core = { path = "../../crates/flaxative-core" }
+fluxer-devserver = { path = "../../crates/fluxer-devserver", optional = true }
+fluxer-gateway = { path = "../../crates/fluxer-gateway" }
+# In-client video playback (Text chat 68): the crate that links FFmpeg (`flaxative-voice` uses
+# its H.264 decoder for the Windows encoder's self-test, #229).
+flaxative-media-playback = { path = "../../crates/flaxative-media-playback" }
+flaxative-platform = { path = "../../crates/flaxative-platform" }
+# Read aloud's speech runtime (`speech_rt.rs`): eSpeak NG, Kokoro, WinRT.
+flaxative-speech = { path = "../../crates/flaxative-speech" }
+fluxer-proto = { path = "../../crates/fluxer-proto" }
+flaxative-status-api = { path = "../../crates/flaxative-status-api" }
+flaxative-ui = { path = "../../crates/flaxative-ui" }
+flaxative-video = { path = "../../crates/flaxative-video" }
+flaxative-voice = { path = "../../crates/flaxative-voice" }
+# Reading an upload's file part by part (presigned multipart uploads).
+futures-util.workspace = true
+# The authenticator secret's twenty random bytes (Settings 14, `account_rt.rs`); the version
+# `flaxative-platform` already links (no new crate).
+getrandom.workspace = true
+# Decoding fetched stream preview JPEGs into frames for the `FrameBus`.
+image.workspace = true
+log.workspace = true
+secrecy.workspace = true
+serde_json.workspace = true
+# `synced_preferences_base_hash` (Settings 14, `settings_rt.rs`); the version `flaxative-platform`
+# already links (no new crate).
+sha2.workspace = true
+thiserror.workspace = true
+time = { workspace = true, features = ["std"] }
+tokio = { workspace = true, features = ["signal"] }
+tracing.workspace = true
+tracing-appender.workspace = true
+tracing-subscriber.workspace = true
+url.workspace = true
+uuid = { workspace = true, features = ["v4"] }
+wgpu.workspace = true
+
+[dev-dependencies]
+# The end-to-end voice test mints tokens for a local `livekit-server --dev` with its
+# well-known key.
+livekit-api.workspace = true
+flaxative-voice = { path = "../../crates/flaxative-voice", features = ["fake"] }
+flaxative-capture = { path = "../../crates/flaxative-capture", features = ["fake"] }
+# The overlay runtime's tests drive the fake overlay surface (Overlay 10).
+flaxative-platform = { path = "../../crates/flaxative-platform", features = ["fake"] }
+tempfile.workspace = true
+tokio = { workspace = true, features = ["test-util", "net", "io-util"] }
+# The natural voice's download against a local server (read aloud Task 13).
+wiremock.workspace = true
+# Captures the log of the video runtime tests (no signed URL in it).
+tracing-subscriber.workspace = true
+# The shell acceptance test drives the UI's window rules (`flaxative_ui::shell::Lifecycle`)
+# with iced's window ids and events, without a display.
+iced.workspace = true
+
+# The process's AppUserModelID (`SetCurrentProcessExplicitAppUserModelID`), set before the
+# window opens, and the parent's console for command-line output (`AttachConsole`).
+[target.'cfg(windows)'.dependencies]
+windows.workspace = true
+# Hardware H.264 on Windows (#229), rebuilt after nightly 377 hung (#888): compiled into every
+# Windows build so that `--check-hardware-encoder` exists, but used only when the user picks
+# "Prefer hardware" and the encoder passed its self-test; "Automatic" stays software until
+# `flaxative_voice::hwenc::WINDOWS_HARDWARE_BY_DEFAULT` is flipped. To take it out of Windows
+# builds again, delete this line (and the feature in `xtask/src/package.rs`).
+flaxative-voice = { path = "../../crates/flaxative-voice", features = ["mf-encoder"] }
+
+# `build.rs` runs on the build machine, so this is "when building on Windows".
+[target.'cfg(windows)'.build-dependencies]
+winresource.workspace = true

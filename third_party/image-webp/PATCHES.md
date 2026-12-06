@@ -8,7 +8,7 @@ for how to upgrade.
 
 The client decodes WebP files that a third-party, possibly hostile, server sends (avatars,
 emoji, stickers, member banners). 0.2.4 allocates from fields of the file before it checks
-them against anything the caller bounded. A pre-decode walk in `fluxer-platform`
+them against anything the caller bounded. A pre-decode walk in `flaxative-platform`
 (`webp_shape.rs`) twice failed to close this because it and the decoder disagreed about which
 bytes are image data (cosmetics re-check 2, findings 1 to 3 and 7), so the decoder itself is
 fixed; the walk stays as a second layer.
@@ -19,7 +19,7 @@ which leave `groups_the_meta_image_does_not_name_are_not_kept` passing at a 270 
 `honest_files_decode_as_the_published_decoder`, which compares the pixels of the honest corpus
 `fixtures/media/webp/honest` with digests recorded from the published decoder by
 `tools/webp-published-digests`); the peaks are measured, before and after, by
-`crates/fluxer-platform/tests/decode_peak_alloc.rs` and `webp_decode_bounds.rs` (this crate
+`crates/flaxative-platform/tests/decode_peak_alloc.rs` and `webp_decode_bounds.rs` (this crate
 forbids the unsafe code a counting allocator needs).
 
 ## a. VP8: the key frame is the expected size before anything is allocated
@@ -112,7 +112,7 @@ somewhere the walk saw only an unknown chunk (finding 2).
 - Frames must lie within the canvas (`:780`, unchanged). The frame count, durations and loop
   count size no allocation.
 
-The platform's walk (`crates/fluxer-platform/src/webp_shape.rs`) applies the same rules, so
+The platform's walk (`crates/flaxative-platform/src/webp_shape.rs`) applies the same rules, so
 the two agree by construction about which chunks and frames exist; the platform also hands the
 decoder only the bytes up to the RIFF end.
 
@@ -138,11 +138,11 @@ byte per canvas pixel plus 4 MiB, apart from the pixel buffers' and whatever the
 the 16 bytes per pixel of a 16383 x 5461 canvas, 1.37 GiB; an honest file needed at most 0.5
 byte per pixel for them). `read_image` and `read_frame` start both budgets; `LosslessDecoder`
 takes the codes' (`with_budget`), and `read_alpha_chunk` both (its decode buffer and plane are
-pixel buffers). The caller sets the memory limit (`fluxer-platform`'s `images.rs` does, for
+pixel buffers). The caller sets the memory limit (`flaxative-platform`'s `images.rs` does, for
 every decode, from what the decode reserved; `image`'s own WebP wrapper sets none).
 
 Measured by cosmetics re-check 3 on 111 honest files (libwebp through ffmpeg, photographs,
-animations; `crates/fluxer-platform/tests/webp_decode_bounds.rs`): the live peak of one call
+animations; `crates/flaxative-platform/tests/webp_decode_bounds.rs`): the live peak of one call
 is at most 8.41 bytes per canvas pixel for a frame (lossy 7.0, lossy with alpha 8.0, lossless
 8.0 to 8.41), 6.5 for a still, more only at 64 x 64 where the fixed costs dominate (at most
 60 KB). What the budget counts for a canvas-sized frame of lossy colour and lossless alpha is
@@ -162,13 +162,13 @@ lossy-with-alpha animations of 3072 x 3072 and more were refused.
 ## f. Entry points for bytes in memory, compiled in this crate
 
 Not a behaviour change. `WebPDecoder<R>`'s methods are generic over the reader, so they are
-compiled in the crate that names the reader (`fluxer-platform`, with `Cursor<&[u8]>`), at that
+compiled in the crate that names the reader (`flaxative-platform`, with `Cursor<&[u8]>`), at that
 crate's optimisation level: the workspace's `[profile.dev.package.image-webp] opt-level = 2`
-did not reach the decoder in unoptimised builds, and `fluxer-platform`'s
+did not reach the decoder in unoptimised builds, and `flaxative-platform`'s
 `webp_decode_bounds` test spent most of its time in unoptimised decoding. New, after the
 `impl<R>` block of `src/decoder.rs`: `impl WebPDecoder<Cursor<&[u8]>>` with
 `new_in_memory`, `read_image_in_memory` and `read_frame_in_memory` (`#[inline(never)]`), which
-call `new`, `read_image` and `read_frame`; `fluxer-platform` decodes through them.
+call `new`, `read_image` and `read_frame`; `flaxative-platform` decodes through them.
 
 ## Build: tested on its own, outside the workspace
 

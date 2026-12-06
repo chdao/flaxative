@@ -34,12 +34,12 @@ testers for Sway and Hyprland). Two gaps are known before it starts:
 
 ### The end-to-end test
 
-`apps/fluxer/tests/shell_acceptance.rs::desktop_shell_end_to_end` runs the whole client
+`apps/flaxative/tests/shell_acceptance.rs::desktop_shell_end_to_end` runs the whole client
 (runtime, store, shell runtime, shortcuts runtime, status API, gateway and REST over loopback)
 against the in-process devserver playing `fixtures/scenarios/shell.toml`. Every OS
 integration is a fake: `FakeTray`, `FakeBackend` (X11 kind), `FakeBadge`, `FakeAutostart`, a
 displays probe with one 1920×1040 display, and the single-instance channel in a temporary
-directory. The window is headless: the UI's own window rules (`fluxer_ui::shell::Lifecycle`,
+directory. The window is headless: the UI's own window rules (`flaxative_ui::shell::Lifecycle`,
 what the daemon runs) take the store's window commands, "open" at the asked placement at once
 and send their reports back, so start-minimised, show, hide and quit are the daemon's
 decisions, not the test's. The status API is read (`GET /status`) and driven (a WebSocket with
@@ -83,7 +83,7 @@ platform matrix.
 
 ## Charles's checklist
 
-Run a nightly built from `shell` (or `cargo run -p fluxer --release` from it). Before each
+Run a nightly built from `shell` (or `cargo run -p flaxative --release` from it). Before each
 desktop: Settings → Desktop shows the tray, autostart and system-wide shortcut states; take a
 screenshot of it with each section. Tick a box when it passes; for a failure, open a `bug`
 issue with the desktop, its version and the step.
@@ -151,7 +151,7 @@ The eight items of spec §2, the same on every desktop:
   - [ ] The task bar button flashes for a mention while the window is unfocused, and stops
         when it is focused.
 - Global shortcuts (Task 26):
-  - [ ] `FLUXER_DESKTOP_TESTS=1 cargo test -p fluxer-platform --lib real_hooks_start_and_stop`.
+  - [ ] `FLUXER_DESKTOP_TESTS=1 cargo test -p flaxative-platform --lib real_hooks_start_and_stop`.
   - [ ] Push-to-talk bound to a key, and to mouse back / forward, works while another app has
         the focus, in a windowed and in a fullscreen game; other apps still get every key and
         click.
@@ -171,7 +171,7 @@ The eight items of spec §2, the same on every desktop:
 - [ ] Items 1–8. Item 2: a covered window is not raised until #941 (it is shown when hidden).
       Item 7: size and maximised only (no position on Wayland).
 - Tray (Task 21):
-  - [ ] `FLUXER_DESKTOP_TESTS=1 cargo test -p fluxer-platform --test tray_session_bus tray_click_round_trip -- --nocapture`,
+  - [ ] `FLUXER_DESKTOP_TESTS=1 cargo test -p flaxative-platform --test tray_session_bus tray_click_round_trip -- --nocapture`,
         then click the icon or a menu row within 60 s. The white glyph has a margin and a red
         dot; the tooltip reads "Flaxative - Unread messages".
   - [ ] In the client: left click toggles the window (closing and reopening it on Wayland);
@@ -206,7 +206,7 @@ The eight items of spec §2, the same on every desktop:
 
 - [ ] Items 1–8. Item 7 includes the position: check it with two window managers if you
       can (the frame offset is learned from the first move, spec §16).
-- [ ] `FLUXER_X11_TESTS=1 cargo test -p fluxer-platform --test shortcuts_x11` (runs a private
+- [ ] `FLUXER_X11_TESTS=1 cargo test -p flaxative-platform --test shortcuts_x11` (runs a private
       Xvfb; never your display).
 - [ ] Global shortcuts (XRecord): push-to-talk, mute and deafen while a game has the focus;
       a mouse side button bound to push-to-talk.
@@ -260,7 +260,7 @@ The eight items of spec §2, the same on every desktop:
 - XRecord under XWayland is refused by design; X11 `Moved` coordinates per window manager
   need a person at a desktop.
 - The Unity LauncherEntry signature was checked against Plasma's source, not a specification.
-- Raising with the Wayland activation token is built (`fluxer_platform::activation`) but not
+- Raising with the Wayland activation token is built (`flaxative_platform::activation`) but not
   called (#941).
 - Held shortcuts are not released on screen lock or suspend on Linux (#940); the Windows hook
   does it.
@@ -291,4 +291,4 @@ Built by sub-project 11 (#705): what it does, its deferrals and its platform mat
 `docs/parity/overlay.md`; its acceptance and the owner's checklist (KDE Wayland, Windows, an
 X11 session) are `docs/acceptance/overlay.md` (Overlay 14). The `overlay_x11`,
 `overlay_layer_shell` and `overlay_windows` spike examples named in #705 are gone:
-`cargo run -p fluxer-platform --example overlay_probe` runs the real back end instead.
+`cargo run -p flaxative-platform --example overlay_probe` runs the real back end instead.

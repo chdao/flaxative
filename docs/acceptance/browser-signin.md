@@ -27,7 +27,7 @@ fake that plays the web app).
 - The transport (`crates/fluxer-api/tests/browser_signin.rs`): initiate without a body or a
   token; the status poll posts the secret to the normalised code; a code of another shape is never
   put into a path; cancel; a 404 instance.
-- The flow (`crates/fluxer-core/tests/browser_signin.rs`): the browser sent to the instance's own
+- The flow (`crates/flaxative-core/tests/browser_signin.rs`): the browser sent to the instance's own
   web app with the code, the API origin and the prefill, never the secret; a completed answer signs
   in as a login does; declined, expired, the client's own 5-minute deadline (and the code
   withdrawn), cancel and logout (withdrawn), three failed polls then "Try again", a rate limit's
@@ -38,17 +38,17 @@ fake that plays the web app).
   attempt runs; the passkey error at both sites; under `Client`, the hand-off is the account's
   that started it, another user becomes its own account, the same user brings the listed account
   to the front, and `fluxer://handoff?…` / `flaxative://handoff?…` links from outside are ignored.
-- The screen (`crates/fluxer-ui/tests/login_view.rs`, `browser_signin_view.rs`, headless): the
+- The screen (`crates/flaxative-ui/tests/login_view.rs`, `browser_signin_view.rs`, headless): the
   button under the form sends the action (with the typed instance and login), does nothing while a
   login is on its way; the passkey error names the button; the waiting card shows the code, the web
   address, "Open browser again", "Cancel", and "Try again" once stopped; every failure has its own
   text; the form scrolls rather than losing the button in the 480 px window.
-- The runtime (`apps/fluxer/tests/browser_signin_runtime.rs`, devserver): the passkey login's
+- The runtime (`apps/flaxative/tests/browser_signin_runtime.rs`, devserver): the passkey login's
   error, then the browser opened on the devserver's own `/login`, approved by the "web app" with
   its own session, the app signed in, the token filed under the user in the keyring, and neither
   the token nor the poll secret in the whole log (trace level); a cancelled code can no longer be
   approved.
-- The recording (`apps/fluxer/src/record.rs`): the poll secret, the token and the code in the
+- The recording (`apps/flaxative/src/record.rs`): the poll secret, the token and the code in the
   routes' paths are redacted.
 - The devserver (`crates/fluxer-devserver/tests/browser_signin.rs`): the hand-off both sides.
 - Goldens: `login` and `light_login` (the button), `login_browser_waiting`,
@@ -93,7 +93,7 @@ widening the alias list is Charles's call.
 
 ## Try it offline
 
-`cargo run -p fluxer -- --devserver browser_signin`, then either "Sign in with your browser", or
+`cargo run -p flaxative -- --devserver browser_signin`, then either "Sign in with your browser", or
 log in as `passkey` / `demo` first to see the error. The browser opens the devserver's bare
 `/login?handoff=1&code=…` page; its "Sign in" approves as the demo user and the app signs in on its
 own within two seconds. (Run it on a machine where opening a browser is fine.)

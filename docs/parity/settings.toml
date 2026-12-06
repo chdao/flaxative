@@ -57,7 +57,7 @@ label = "Show community tags"
 tags = []
 status = "done"
 owner = "21"
-note = "Flaxative-only (community tags, #1530; spec `docs/superpowers/specs/2026-11-30-fluxer-native-guild-tags-design.md`): Accessibility → Visual, under \"Show member name styles\", this machine's `[accessibility] show_community_tags`, on by default (written only while off). Off, no tag chip is drawn after any name (member list, messages, voice rows, DM and friends rows, profiles, the user panel). Shown only where the server has community tags (its live READY listed `guild_tags`), and so is its settings search row; the `settings_accessibility` golden (no capability) does not show it. Test `crates/fluxer-ui/tests/guild_tags.rs`."
+note = "Flaxative-only (community tags, #1530; spec `docs/superpowers/specs/2026-11-30-fluxer-native-guild-tags-design.md`): Accessibility → Visual, under \"Show member name styles\", this machine's `[accessibility] show_community_tags`, on by default (written only while off). Off, no tag chip is drawn after any name (member list, messages, voice rows, DM and friends rows, profiles, the user panel). Shown only where the server has community tags (its live READY listed `guild_tags`), and so is its settings search row; the `settings_accessibility` golden (no capability) does not show it. Test `crates/flaxative-ui/tests/guild_tags.rs`."
 
 [[setting]]
 id = "accessibility-text-selection"
@@ -160,7 +160,7 @@ label = "Sync reduced motion setting with system"
 tags = []
 status = "done"
 owner = "7"
-note = "Accessibility → Motion (Settings 19): follows the desktop's setting, read by `fluxer-platform::appearance` (#1234); where the desktop reports nothing, the switch is off and disabled with a sentence. Screenshot `settings_accessibility`."
+note = "Accessibility → Motion (Settings 19): follows the desktop's setting, read by `flaxative-platform::appearance` (#1234); where the desktop reports nothing, the switch is off and disabled with a sentence. Screenshot `settings_accessibility`."
 
 [[setting]]
 id = "accessibility-smooth-scrolling"
@@ -822,7 +822,7 @@ label = "Keyboard shortcuts"
 tags = []
 status = "done"
 owner = "6"
-note = "Desktop shell 35, 36: the voice actions in the window and system-wide; the fixed command table of `fluxer-ui/src/keybinds.rs` for the rest. Partial: rebinding every other command is Keyboard's (19, Settings spec §4.2; #937)."
+note = "Desktop shell 35, 36: the voice actions in the window and system-wide; the fixed command table of `flaxative-ui/src/keybinds.rs` for the rest. Partial: rebinding every other command is Keyboard's (19, Settings spec §4.2; #937)."
 
 [[setting]]
 id = "keybinds-custom"
@@ -887,7 +887,7 @@ label = "Time format"
 tags = []
 status = "done"
 owner = "7"
-note = "Language → Time format and Date format (Settings 10–12, `screens/settings/language.rs`): Auto / 12-hour / 24-hour and Auto / ISO 8601 / Day first / Month first, every time through `fluxer_core::time::format`. Auto is the `en-US` form, 12-hour everywhere (Settings spec §15 D5). The profile's local time too (#1213). Screenshot `settings_language`."
+note = "Language → Time format and Date format (Settings 10–12, `screens/settings/language.rs`): Auto / 12-hour / 24-hour and Auto / ISO 8601 / Day first / Month first, every time through `flaxative_core::time::format`. Auto is the `en-US` form, 12-hour everywhere (Settings spec §15 D5). The profile's local time too (#1213). Screenshot `settings_language`."
 
 [[setting]]
 id = "language-spellcheck"
@@ -915,7 +915,7 @@ label = "Avatar"
 tags = []
 status = "done"
 owner = "7"
-note = "Settings → Profile (Profile plan; `crates/fluxer-ui/src/screens/settings/profile.rs`, `fluxer_core::profile_edit`, `docs/parity/profile.md`): \"Change avatar\" through the file dialog, the round crop for a still image (\"Skip cropping\"), GIF, APNG and animated WebP where `feature_animated_avatar` is granted, offered the crop too (every frame cropped into a GIF, #1096) or sent byte for byte with \"Skip cropping\", \"Remove avatar\"; tests `crates/fluxer-ui/tests/settings_profile.rs`, `crates/fluxer-ui/tests/animated_crop.rs`, `crates/fluxer-core/tests/profile_images.rs`, `apps/fluxer/tests/profile_edit_runtime.rs`, the source picker with \"Upload a file\" and \"Choose a GIF\" (#1097, `settings_profile_gif.rs`); screenshots `settings_profile_dirty`, `profile_avatar_crop`, `profile_avatar_source`, `settings_profile_image_refused`."
+note = "Settings → Profile (Profile plan; `crates/flaxative-ui/src/screens/settings/profile.rs`, `flaxative_core::profile_edit`, `docs/parity/profile.md`): \"Change avatar\" through the file dialog, the round crop for a still image (\"Skip cropping\"), GIF, APNG and animated WebP where `feature_animated_avatar` is granted, offered the crop too (every frame cropped into a GIF, #1096) or sent byte for byte with \"Skip cropping\", \"Remove avatar\"; tests `crates/flaxative-ui/tests/settings_profile.rs`, `crates/flaxative-ui/tests/animated_crop.rs`, `crates/flaxative-core/tests/profile_images.rs`, `apps/flaxative/tests/profile_edit_runtime.rs`, the source picker with \"Upload a file\" and \"Choose a GIF\" (#1097, `settings_profile_gif.rs`); screenshots `settings_profile_dirty`, `profile_avatar_crop`, `profile_avatar_source`, `settings_profile_image_refused`."
 
 [[setting]]
 id = "profile-banner"
@@ -924,7 +924,7 @@ label = "Banner"
 tags = []
 status = "done"
 owner = "7"
-note = "Settings → Profile (Profile plan; `crates/fluxer-ui/src/screens/settings/profile.rs`, `fluxer_core::profile_edit`, `docs/parity/profile.md`): \"Change banner\" and \"Remove banner\" where `feature_animated_banner` is granted, else \"Profile banners are not enabled on this instance.\"; the 17:6 crop (\"Crop profile banner\", at most 2048 × 723, animated banners frame by frame, #1096); tests `settings_profile.rs` (`banner_row_without_the_grant`, `banner_is_cropped_to_17_6`), screenshots `settings_profile_no_banner`, `profile_banner_crop`."
+note = "Settings → Profile (Profile plan; `crates/flaxative-ui/src/screens/settings/profile.rs`, `flaxative_core::profile_edit`, `docs/parity/profile.md`): \"Change banner\" and \"Remove banner\" where `feature_animated_banner` is granted, else \"Profile banners are not enabled on this instance.\"; the 17:6 crop (\"Crop profile banner\", at most 2048 × 723, animated banners frame by frame, #1096); tests `settings_profile.rs` (`banner_row_without_the_grant`, `banner_is_cropped_to_17_6`), screenshots `settings_profile_no_banner`, `profile_banner_crop`."
 
 [[setting]]
 id = "profile-username"
@@ -933,7 +933,7 @@ label = "Username"
 tags = []
 status = "done"
 owner = "7"
-note = "Settings → Profile (Profile plan; `crates/fluxer-ui/src/screens/settings/profile.rs`, `fluxer_core::profile_edit`, `docs/parity/profile.md`): \"Change username\" opens \"Change your username\" (`screens/settings/username_modal.rs`) behind the identity check, on an instance with unique usernames; tests `crates/fluxer-core/tests/profile_username.rs`, `crates/fluxer-ui/tests/username_modal.rs`, screenshots `username_modal`, `username_modal_error`. Partial: the tag form of an instance with four-digit tags (#1093)."
+note = "Settings → Profile (Profile plan; `crates/flaxative-ui/src/screens/settings/profile.rs`, `flaxative_core::profile_edit`, `docs/parity/profile.md`): \"Change username\" opens \"Change your username\" (`screens/settings/username_modal.rs`) behind the identity check, on an instance with unique usernames; tests `crates/flaxative-core/tests/profile_username.rs`, `crates/flaxative-ui/tests/username_modal.rs`, screenshots `username_modal`, `username_modal_error`. Partial: the tag form of an instance with four-digit tags (#1093)."
 
 [[setting]]
 id = "profile-display-name"
@@ -942,7 +942,7 @@ label = "Display name"
 tags = []
 status = "done"
 owner = "7"
-note = "Settings → Profile (Profile plan; `crates/fluxer-ui/src/screens/settings/profile.rs`, `fluxer_core::profile_edit`, `docs/parity/profile.md`): text, at most 32, the username as placeholder; tests `crates/fluxer-core/tests/profile_form.rs`, `settings_profile.rs`."
+note = "Settings → Profile (Profile plan; `crates/flaxative-ui/src/screens/settings/profile.rs`, `flaxative_core::profile_edit`, `docs/parity/profile.md`): text, at most 32, the username as placeholder; tests `crates/flaxative-core/tests/profile_form.rs`, `settings_profile.rs`."
 
 [[setting]]
 id = "profile-type"
@@ -969,7 +969,7 @@ label = "Bio"
 tags = []
 status = "done"
 owner = "7"
-note = "Settings → Profile (Profile plan; `crates/fluxer-ui/src/screens/settings/profile.rs`, `fluxer_core::profile_edit`, `docs/parity/profile.md`): \"About me\", counter against the account's `max_bio_length`; the preview card renders it; tests `profile_form.rs`, `settings_profile.rs` (`counter_counts_utf16`). Partial: plain text, not the rich composer (#1098)."
+note = "Settings → Profile (Profile plan; `crates/flaxative-ui/src/screens/settings/profile.rs`, `flaxative_core::profile_edit`, `docs/parity/profile.md`): \"About me\", counter against the account's `max_bio_length`; the preview card renders it; tests `profile_form.rs`, `settings_profile.rs` (`counter_counts_utf16`). Partial: plain text, not the rich composer (#1098)."
 
 [[setting]]
 id = "profile-accent-color"
@@ -978,7 +978,7 @@ label = "Accent color"
 tags = []
 status = "done"
 owner = "7"
-note = "Settings → Profile (Profile plan; `crates/fluxer-ui/src/screens/settings/profile.rs`, `fluxer_core::profile_edit`, `docs/parity/profile.md`): the colour field with its reset to the default (`null`); tests `profile_form.rs`, `settings_profile.rs` (`accent_reset_is_the_default`)."
+note = "Settings → Profile (Profile plan; `crates/flaxative-ui/src/screens/settings/profile.rs`, `flaxative_core::profile_edit`, `docs/parity/profile.md`): the colour field with its reset to the default (`null`); tests `profile_form.rs`, `settings_profile.rs` (`accent_reset_is_the_default`)."
 
 [[setting]]
 id = "profile-pronouns"
@@ -987,7 +987,7 @@ label = "Pronouns"
 tags = []
 status = "done"
 owner = "7"
-note = "Settings → Profile (Profile plan; `crates/fluxer-ui/src/screens/settings/profile.rs`, `fluxer_core::profile_edit`, `docs/parity/profile.md`): text, at most 40; tests `profile_form.rs`, `settings_profile.rs`."
+note = "Settings → Profile (Profile plan; `crates/flaxative-ui/src/screens/settings/profile.rs`, `flaxative_core::profile_edit`, `docs/parity/profile.md`): text, at most 40; tests `profile_form.rs`, `settings_profile.rs`."
 
 [[setting]]
 id = "notifications-unread-badge"
@@ -1540,7 +1540,7 @@ label = "Audio device"
 tags = ["voice"]
 status = "done"
 owner = "3"
-note = "Built by the Capture card plan (#183), Tasks 1, 2, 5, 6: the original's `screenShareAudioDeviceId` (`VoiceSettings.ts:456`), the \"Audio device\" submenu of a device share's stream settings (`StreamSettingsMenuContent.tsx:850-915`): \"Device audio only\" (the default: the input paired with the video device by `fluxer_capture::camera::pair`, else no sound, Capture card spec §12 Q2) or one input by name; a stored input that is gone falls back to \"Device audio only\". Stored as `screen_share_audio_device_id`. Kept by hand: the fork's settings index has no entry for it."
+note = "Built by the Capture card plan (#183), Tasks 1, 2, 5, 6: the original's `screenShareAudioDeviceId` (`VoiceSettings.ts:456`), the \"Audio device\" submenu of a device share's stream settings (`StreamSettingsMenuContent.tsx:850-915`): \"Device audio only\" (the default: the input paired with the video device by `flaxative_capture::camera::pair`, else no sound, Capture card spec §12 Q2) or one input by name; a stored input that is gone falls back to \"Device audio only\". Stored as `screen_share_audio_device_id`. Kept by hand: the fork's settings index has no entry for it."
 
 [[setting]]
 id = "voice-video-listen-to-device"
@@ -1550,7 +1550,7 @@ label = "Listen to this device"
 tags = ["voice"]
 status = "done"
 owner = "3"
-note = "Native only (Capture card spec §5.4, §10 D1, §12 Q1), built by the Capture card plan (#183), Tasks 1, 3, 6: in the \"Audio device\" submenu, with \"Use headphones, or your microphone will pick it up.\"; off by default. On: a device share's sound also plays locally as a sound (`fluxer_audio` `SourceId::LineMonitor`), on the \"Sounds and streams output device\" when one is set; it stops with the share. Stored as `device_audio_monitor`. The original has no monitoring. Kept by hand: the fork's settings index has no entry for it."
+note = "Native only (Capture card spec §5.4, §10 D1, §12 Q1), built by the Capture card plan (#183), Tasks 1, 3, 6: in the \"Audio device\" submenu, with \"Use headphones, or your microphone will pick it up.\"; off by default. On: a device share's sound also plays locally as a sound (`flaxative_audio` `SourceId::LineMonitor`), on the \"Sounds and streams output device\" when one is set; it stops with the share. Stored as `device_audio_monitor`. The original has no monitoring. Kept by hand: the fork's settings index has no entry for it."
 
 [[setting]]
 id = "voice-video-screen-share-device-audio-uses-microphone"
@@ -1590,7 +1590,7 @@ label = "Size"
 tags = ["voice"]
 status = "done"
 owner = "11"
-note = "`size`: Small (0.85), Medium (default), Large (1.25), times the output's scale (Overlay 3, 6, 11). Partial: on a fractional Wayland desktop the panel is drawn at the next integer scale (#1061). Kept by hand: the original has no overlay, so the fork's settings index has no entry for it."
+note = "`size`: Small (0.85), Medium (default), Large (1.25), times the output's scale (Overlay 3, 6, 11); on a fractional Wayland desktop at the fractional scale, through a viewport (#1061). Kept by hand: the original has no overlay, so the fork's settings index has no entry for it."
 
 [[setting]]
 id = "voice-video-overlay-opacity"
@@ -1601,6 +1601,26 @@ tags = ["voice"]
 status = "done"
 owner = "11"
 note = "`opacity`: 30-100 %, 85 by default, clamped on load (Overlay 3, 11). Kept by hand: the original has no overlay, so the fork's settings index has no entry for it."
+
+[[setting]]
+id = "voice-video-overlay-offset-x"
+tab = "voice_video"
+section = "overlay"
+label = "Horizontal offset"
+tags = ["voice"]
+status = "done"
+owner = "11"
+note = "`offset_x`: 0-1000 logical px from the corner's side edge beyond the 16 px margin, 0 by default, clamped on load; the panel is kept on its output (#1059). Kept by hand: the original has no overlay, so the fork's settings index has no entry for it."
+
+[[setting]]
+id = "voice-video-overlay-offset-y"
+tab = "voice_video"
+section = "overlay"
+label = "Vertical offset"
+tags = ["voice"]
+status = "done"
+owner = "11"
+note = "`offset_y`: 0-1000 logical px from the corner's top or bottom edge beyond the 16 px margin, 0 by default, clamped on load; the panel is kept on its output (#1059). Kept by hand: the original has no overlay, so the fork's settings index has no entry for it."
 
 [[setting]]
 id = "voice-video-overlay-display"

@@ -1,7 +1,7 @@
 //! Community tags (#1530): the tag card, a community's tag, and the tag a user wears.
 //!
 //! Routes of the client/server contract of 2026-11-30. The client sends none of them unless
-//! the account's live READY listed `guild_tags` (`fluxer_core::effect::gate_tags`).
+//! the account's live READY listed `guild_tags` (`flaxative_core::effect::gate_tags`).
 
 use fluxer_proto::Snowflake;
 use fluxer_proto::models::{

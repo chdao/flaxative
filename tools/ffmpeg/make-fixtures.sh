@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# The exact commands that produced crates/fluxer-media-playback/tests/fixtures/ (plan Task 64).
+# The exact commands that produced crates/flaxative-media-playback/tests/fixtures/ (plan Task 64).
 #
 # Run with any ffmpeg that has libx264, libvpx-vp9, libopus and libaom (a distribution build is
 # fine): the encoders only make test data. The files are data; no GPL code is linked or shipped.
@@ -7,7 +7,7 @@
 # a 440 Hz tone where the container carries audio, and must stay at or under 20 KB.
 set -euo pipefail
 
-out="${1:-$(dirname "$0")/../../crates/fluxer-media-playback/tests/fixtures}"
+out="${1:-$(dirname "$0")/../../crates/flaxative-media-playback/tests/fixtures}"
 mkdir -p "$out"
 common=(-hide_banner -loglevel error -y -fflags +bitexact -flags:v +bitexact -flags:a +bitexact
         -f lavfi -i testsrc2=size=64x64:rate=15:duration=1)

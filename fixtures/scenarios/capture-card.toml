@@ -1,4 +1,4 @@
-# The capture-card scenario of `fluxer-devserver` (`fluxer --devserver capture-card`): the
+# The capture-card scenario of `fluxer-devserver` (`flaxative --devserver capture-card`): the
 # camera scenario's guild and members, plus the devices of a machine with a capture card
 # (Capture card spec §9, plan Task 7). No LiveKit server, no camera, no capture card and no
 # sound card: the client's fake cameras and virtual sound devices stand for them.
@@ -6,7 +6,7 @@
 # Everything of `camera.toml` (READY `camera_ready.json`, the messages, the `[voice]` endpoint)
 # is kept; its steps are replaced by the ones below.
 #
-# The devices (read by `apps/fluxer` when it runs this scenario with its own fakes; a test that
+# The devices (read by `apps/flaxative` when it runs this scenario with its own fakes; a test that
 # brings its own fakes plugs the same ones):
 #   - video: "USB Video", a USB 3 capture card (NV12 up to 1080p60, MJPEG 4K30 and 4K60), and
 #     "Integrated Camera", a webcam. The card's id is the udev `by-id` name of a USB card;

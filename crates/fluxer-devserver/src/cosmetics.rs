@@ -131,7 +131,7 @@ pub(crate) struct CosmeticsConfig {
 
 /// The flag codes the fork takes (`FlagBannerCodeType`): the client's list, the same 253.
 fn known_flag(code: &FlagCode) -> bool {
-    include_str!("../../fluxer-ui/assets/flags/names.tsv")
+    include_str!("../../flaxative-ui/assets/flags/names.tsv")
         .lines()
         .filter(|line| !line.starts_with('#'))
         .any(|line| line.split('\t').next() == Some(code.as_str()))

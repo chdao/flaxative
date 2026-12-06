@@ -24,7 +24,7 @@ community). Nothing here was run against `fluxer.forked.io`.
 
 ### The end-to-end tests
 
-`apps/fluxer/tests/serveradmin_acceptance.rs` runs the whole client (runtime, store, gateway
+`apps/flaxative/tests/serveradmin_acceptance.rs` runs the whole client (runtime, store, gateway
 and REST over loopback, the administration runtime of Server administration 22) against the
 in-process devserver. It is driven only by what the views send: the actions of the rows of the
 core's menus (`menus::channel`, `menus::user`), of the settings screens (`AdminAction::Form`,
@@ -69,58 +69,58 @@ is still Charles's; **live** = needs the checklist below; **gap** = a known shor
 issue.
 
 1. **Edit a text channel's name, topic and slowmode; the bar; close while dirty flashes — met
-   (automated), live for Electron.** `channels_as_owner`; `fluxer-core/tests/admin_channel.rs`,
-   `admin_form.rs` (the unsaved-changes proptest), `fluxer-ui/tests/channel_settings.rs`,
+   (automated), live for Electron.** `channels_as_owner`; `flaxative-core/tests/admin_channel.rs`,
+   `admin_form.rs` (the unsaved-changes proptest), `flaxative-ui/tests/channel_settings.rs`,
    `entity_settings_shell.rs`. Gap: #716 (slowmode slider snapping).
 2. **Voice channel bitrate, limit, region; a category's name; announcement on and off — met
-   (automated), live.** `fluxer-core/tests/admin_channel.rs` (voice fields, the region list,
+   (automated), live.** `flaxative-core/tests/admin_channel.rs` (voice fields, the region list,
    the announcement confirm), `fluxer-api/tests/channels_admin.rs`,
-   `apps/fluxer/tests/admin_runtime.rs::channel_edit_and_overwrites_round_trip` (regions),
+   `apps/flaxative/tests/admin_runtime.rs::channel_edit_and_overwrites_round_trip` (regions),
    the channel settings goldens. Gap: #777 (region select).
 3. **Delete a channel and a category; duplicate (Shift skips the dialog) — met (automated),
-   live.** `channels_as_owner` (duplicate, delete); `fluxer-core/tests/admin_channel.rs`,
+   live.** `channels_as_owner` (duplicate, delete); `flaxative-core/tests/admin_channel.rs`,
    `menus_admin.rs` (`with_shift`).
 4. **Drag channels and categories; the order survives a restart; no drag without
    MANAGE_CHANNELS; a reorder elsewhere shows up — met (automated), live for the drag itself
    and for "matches Electron's".** `channels_as_owner` (two drops, the other client);
-   `fluxer-core/tests/admin_reorder.rs` (any sequence of drops gives a valid order),
-   `fluxer-ui/tests/sidebar_reorder.rs`, `reorder.rs` (synthetic pointer events). The restart
+   `flaxative-core/tests/admin_reorder.rs` (any sequence of drops gives a valid order),
+   `flaxative-ui/tests/sidebar_reorder.rs`, `reorder.rs` (synthetic pointer events). The restart
    is the server's order in `READY`; it is not exercised end to end here.
 5. **Overrides for a role and a member, @everyone denied VIEW_CHANNEL, "Sync with category",
    the non-owner limits with their reason — met (automated), live.** `channels_as_owner`;
-   `fluxer-core/tests/admin_overwrites.rs`, `admin_perm_spec.rs`,
-   `fluxer-ui/tests/channel_permissions.rs`. Gaps: #774 ("Set all" stricter), #776 (create
+   `flaxative-core/tests/admin_overwrites.rs`, `admin_perm_spec.rs`,
+   `flaxative-ui/tests/channel_permissions.rs`. Gaps: #774 ("Set all" stricter), #776 (create
    channel's private switch).
 6. **Roles: create, name, colour, hoist, MANAGE_MESSAGES, drag above another, save,
    duplicate, delete; locked roles for a moderator; @everyone shows only its colour and permissions (#746) — met
    (automated), live.** `roles_as_owner`, `moderator_sees_the_hierarchy`;
-   `fluxer-core/tests/admin_roles.rs`, `admin_perms.rs` (the hierarchy table),
-   `fluxer-ui/tests/roles_tab.rs`. Gaps: #746 (@everyone colour), #722 (the lock's code).
+   `flaxative-core/tests/admin_roles.rs`, `admin_perms.rs` (the hierarchy table),
+   `flaxative-ui/tests/roles_tab.rs`. Gaps: #746 (@everyone colour), #722 (the lock's code).
 7. **Member menu: roles (#640), nickname, timeout 10 minutes with a reason, remove timeout,
    kick, ban 1 day / 1 hour; no rows for a member above — met (automated), live for the
    composer barrier in Electron.** `members_as_owner`, `moderator_sees_the_hierarchy`;
-   `fluxer-core/tests/admin_members.rs`, `menus_admin.rs`,
-   `fluxer-ui/tests/moderation_modals.rs`, `menus_admin.rs`.
+   `flaxative-core/tests/admin_members.rs`, `menus_admin.rs`,
+   `flaxative-ui/tests/moderation_modals.rs`, `menus_admin.rs`.
 8. **Bans: find, details, revoke; Invites: uses and expiry, revoke, pause and enable — met
    (automated), live.** `bans_and_invites_as_owner`;
-   `fluxer-core/tests/admin_bans_invites.rs`, `fluxer-ui/tests/guild_settings.rs`,
+   `flaxative-core/tests/admin_bans_invites.rs`, `flaxative-ui/tests/guild_settings.rs`,
    `invites.rs`.
 9. **Overview and Moderation saved with one bar — met (automated), live.**
    `overview_as_owner`; `admin_runtime.rs::guild_overview_save_round_trip`,
-   `icon_sent_as_data_uri`; `fluxer-core/tests/admin_guild.rs`. Gaps: #747 (banner crop),
+   `icon_sent_as_data_uri`; `flaxative-core/tests/admin_guild.rs`. Gaps: #747 (banner crop),
    #748 (animated images, GIF source), #749 (per-field errors).
 10. **Members page: search, role and "past 7 days" filters, oldest first, page 2, the row
     menu — met (automated), live.** `members_page_as_owner`;
-    `fluxer-core/tests/admin_members_page.rs` (date filters, sort), `fluxer-ui/tests/
+    `flaxative-core/tests/admin_members_page.rs` (date filters, sort), `flaxative-ui/tests/
     members_page.rs`. Gap: #777.
 11. **Transfer ownership with the identity check (password, or code with 2FA); delete a
     throwaway community — met (automated), live.** `identity_check_as_owner`,
     `identity_check_with_an_authenticator`, `logout_drops_the_sudo_token`; `admin_runtime.rs` (the code path with 2FA, the 4.5
-    minutes, `--record`), `fluxer-core/tests/admin_sudo.rs` (at most two re-prompts),
-    `fluxer-api/tests/sudo.rs`, `fluxer-ui/tests/sudo_modal.rs`. Gap: #724.
+    minutes, `--record`), `flaxative-core/tests/admin_sudo.rs` (at most two re-prompts),
+    `fluxer-api/tests/sudo.rs`, `flaxative-ui/tests/sudo_modal.rs`. Gap: #724.
 12. **Nothing administrative without the permission; a refusal shows the original's message
     and reverts — met (automated), live.** `moderator_sees_the_hierarchy`;
-    `fluxer-core/tests/menus_admin.rs` (rows per permission set and target),
+    `flaxative-core/tests/menus_admin.rs` (rows per permission set and target),
     `admin_guild.rs` (tabs per permission set), `admin_members.rs`, `admin_roles.rs`
     (refusals revert). Gap: #723 (devserver role checks after a role change).
 

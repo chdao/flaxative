@@ -32,11 +32,11 @@ ignore = [
     # The bincode team stopped development and calls 1.3.3 complete; no vulnerability, and
     # syntect has no release without it.
     { id = "RUSTSEC-2025-0141", reason = "bincode: unmaintained, no vulnerability; syntect's syntax dumps need it, no upgrade available" },
-    # Daily use 10: `fluxer-ui`'s build script reads the vendored `.sublime-syntax` grammars with
+    # Daily use 10: `flaxative-ui`'s build script reads the vendored `.sublime-syntax` grammars with
     # syntect's `yaml-load`, which is `yaml-rust` 0.4. Build time only (a build-dependency; not in
     # the binary), and it reads only files of this repository. syntect has no release on a
     # maintained YAML crate.
-    { id = "RUSTSEC-2024-0320", reason = "yaml-rust: unmaintained, no vulnerability; build-time only in fluxer-ui's build.rs via syntect yaml-load, reads only vendored grammars" },
+    { id = "RUSTSEC-2024-0320", reason = "yaml-rust: unmaintained, no vulnerability; build-time only in flaxative-ui's build.rs via syntect yaml-load, reads only vendored grammars" },
     # Text chat 72: `velopack` 1.2.161 (Windows in-place updates), pinned `=` to the `vpk` CLI that
     # packs the installer (VPK_VERSION in xtask/src/package/velopack.rs). It depends on
     # `derivative` 2 and on `zip` 8. The zip advisories below are all about the crate's own
@@ -60,7 +60,7 @@ ignore = [
     { id = "RUSTSEC-2026-0547", reason = "zip 8 Shrink/Reduce/Implode preallocation; needs the legacy-zip feature, which velopack 1.2.161 does not enable (zip 9 needed, #466)" },
     { id = "RUSTSEC-2026-0548", reason = "zip 8 ZipStreamReader trusts local-header names; velopack 1.2.161 never uses ZipStreamReader (ZipArchive by_index only) (zip >= 9.0.5 needed, #466)" },
     # #773: chrono 0.4 is unmaintained (no vulnerability, no patched version). It is used
-    # directly by fluxer-platform (`settings::local_utc_offset_minutes`, the local UTC offset)
+    # directly by flaxative-platform (`settings::local_utc_offset_minutes`, the local UTC offset)
     # and by the vendored livekit, and transitively by `pbjson-types` 0.9 (latest release, it
     # depends on chrono) through livekit-protocol / livekit-api. Dropping our direct use would
     # not remove chrono from the graph; remove this when pbjson-types and livekit move off it.
@@ -109,11 +109,11 @@ exceptions = [
 # ---------------------------------------------------------------------------
 # Bans
 # ---------------------------------------------------------------------------
-# The crate-isolation rule of Foundation spec §2 (`fluxer-core` must not depend on `iced`,
+# The crate-isolation rule of Foundation spec §2 (`flaxative-core` must not depend on `iced`,
 # `wgpu`, `winit`, `reqwest` or `tokio-tungstenite`) cannot be expressed here: cargo-deny bans
-# apply to the whole workspace graph and those crates are legitimately used by `fluxer-ui`,
+# apply to the whole workspace graph and those crates are legitimately used by `flaxative-ui`,
 # `fluxer-api` and `fluxer-gateway`. `cargo xtask ci` enforces it instead by inspecting
-# `cargo tree -p fluxer-core -e normal` (see xtask/src/main.rs, `CORE_BANNED_CRATES`).
+# `cargo tree -p flaxative-core -e normal` (see xtask/src/main.rs, `CORE_BANNED_CRATES`).
 [bans]
 multiple-versions = "warn"
 wildcards = "deny"
@@ -135,7 +135,7 @@ unknown-git = "deny"
 allow-registry = ["https://github.com/rust-lang/crates.io-index"]
 # Fork crates pinned by git rev (`fluxer_markdown_parser`, `libfluxwebp`) are added here by
 # the tasks that introduce them. `fluxer_linux_notifications` is not one of them: it is
-# napi-only, so Task 23 uses `notify-rust` (see crates/fluxer-platform/README.md).
+# napi-only, so Task 23 uses `notify-rust` (see crates/flaxative-platform/README.md).
 allow-git = [
     # Task 19: `fluxer_markdown_parser` (`packages/markdown_parser/rust`), pinned by rev.
     "https://git.forked.io/charles/fluxer.git",

@@ -39,11 +39,11 @@ open and #872 stays open.
 
 ### The end-to-end test
 
-`apps/fluxer/tests/activity_acceptance.rs::the_whole_feature_on_a_server_with_game_activity`
+`apps/flaxative/tests/activity_acceptance.rs::the_whole_feature_on_a_server_with_game_activity`
 runs the whole client in-process (runtime, store, games thread, voice, capture and overlay
 runtimes, gateway and REST over loopback) against the devserver's
 `fixtures/scenarios/activity.toml`, with `--record` on. In place of the real parts: the fake
-detector (`fluxer_platform::games::fake`) on a games clock that moves only when the test says
+detector (`flaxative_platform::games::fake`) on a games clock that moves only when the test says
 (`Runtime::with_games_clock`, `GamesWaker`), the scripted `FakeRoom`, the fake capture back
 end (in-app picker, windows with made-up process ids) and the fake overlay surface. The store
 runs on the system clock, so the 15 s pace is real time (the test takes about two minutes).
@@ -93,8 +93,8 @@ steps.
 
 ### Nothing touches another process
 
-- `games_modules_name_nothing_that_touches_another_process` greps `fluxer-core/src/games`,
-  `fluxer-platform/src/games`, the probe, the settings section and `games_rt.rs` for the
+- `games_modules_name_nothing_that_touches_another_process` greps `flaxative-core/src/games`,
+  `flaxative-platform/src/games`, the probe, the settings section and `games_rt.rs` for the
   names of spec §12 (`PROCESS_VM`, `PROCESS_ALL_ACCESS`, `PROCESS_QUERY_INFORMATION` as a
   whole word, `ReadProcessMemory`, `WriteProcessMemory`, `CreateRemoteThread`,
   `SetWindowsHookEx`, `SetWinEventHook`, `TH32CS_SNAPMODULE`, `ptrace`, `process_vm_`,
@@ -108,7 +108,7 @@ steps.
 - `--record` wrote the games of every presence into `gateway.jsonl` (#1151): every member of
   an `activities` entry but `type` and `started_at` is now struck out.
 - A quick share's audio rule printed the game's process ids and executable in its `Debug`
-  (#1149): `AppMatch` prints its kind only, in `fluxer-core` and `fluxer-capture`.
+  (#1149): `AppMatch` prints its kind only, in `flaxative-core` and `flaxative-capture`.
 - The own activity menu and the status popout could be open together: opening one closes the
   other.
 
@@ -130,7 +130,7 @@ except for `game_probe`, which runs from a checkout.
 ### Part A — before (or without) the server upgrade
 
 Against the instance as it is now, or the devserver
-(`cargo run -p fluxer -- --devserver activity_unsupported`). The settings say "This server
+(`cargo run -p flaxative -- --devserver activity_unsupported`). The settings say "This server
 does not support game activity" until the upgrade; everything else below works the same.
 
 #### KDE Plasma 6, Wayland
@@ -139,11 +139,11 @@ Probe (from a checkout; prints only what the feature would use, exits 4 under
 `FLUXER_GAMES_FORBID`):
 
 ```text
-cargo run -p fluxer-platform --example game_probe -- --why        # with a native Steam game running
-cargo run -p fluxer-platform --example game_probe -- --why        # with a Proton game running
-cargo run -p fluxer-platform --example game_probe -- --watch      # start and quit a game; Ctrl+C
-cargo run -p fluxer-platform --example game_probe -- --fixture /tmp/game-fixture-native
-cargo run -p fluxer-platform --example game_probe -- --fixture /tmp/game-fixture-proton
+cargo run -p flaxative-platform --example game_probe -- --why        # with a native Steam game running
+cargo run -p flaxative-platform --example game_probe -- --why        # with a Proton game running
+cargo run -p flaxative-platform --example game_probe -- --watch      # start and quit a game; Ctrl+C
+cargo run -p flaxative-platform --example game_probe -- --fixture /tmp/game-fixture-native
+cargo run -p flaxative-platform --example game_probe -- --fixture /tmp/game-fixture-proton
 ```
 
 What it should print: per game the manifest's name, `steam`, how many processes and since
@@ -184,9 +184,9 @@ and a disappear line within 15 s of each. Read the fixture tree before attaching
 Nothing of the Windows back end has ever run. Probe:
 
 ```text
-cargo run -p fluxer-platform --example game_probe -- --why        # with a Steam game running
-cargo run -p fluxer-platform --example game_probe -- --watch      # start and quit the game; Ctrl+C
-cargo run -p fluxer-platform --example game_probe -- --fixture %TEMP%\game-fixture-windows
+cargo run -p flaxative-platform --example game_probe -- --why        # with a Steam game running
+cargo run -p flaxative-platform --example game_probe -- --watch      # start and quit the game; Ctrl+C
+cargo run -p flaxative-platform --example game_probe -- --fixture %TEMP%\game-fixture-windows
 ```
 
 What it should print: `RunningAppID` = the game's app id while it runs and 0 after; or, if

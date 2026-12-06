@@ -4,7 +4,7 @@
 # taken), and with a display name typed and no username it suggests one
 # (`POST /auth/username-suggestions`).
 #
-#   cargo run -p fluxer -- --devserver --scenario registration_usernames
+#   cargo run -p flaxative -- --devserver --scenario registration_usernames
 extends = "registration"
 
 [recovery]

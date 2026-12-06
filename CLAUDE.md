@@ -14,7 +14,7 @@ lists the sub-projects and their order. The server is never changed from this re
 - `cargo xtask ci` runs exactly what CI runs (fmt check, clippy `-D warnings`, cargo deny,
   core isolation, parity check, tests; with `FLUXER_SCREENSHOT_TESTS=1`, as on the Linux
   runner, also the screenshot tests). A task is done only when it is green locally and on both the
-  Linux and Windows runners. The Windows runner runs the renderer tests (`fluxer-ui`'s integration
+  Linux and Windows runners. The Windows runner runs the renderer tests (`flaxative-ui`'s integration
   tests) for the nightly push only (`FLUXER_RENDERER_TESTS=0` otherwise, `.forgejo/workflows/ci.yaml`);
   Linux runs them on every push, and `cargo xtask ci` locally runs everything.
 - A failed test is retried once by `ci` (only the tests that failed); one that passes on retry is
@@ -22,36 +22,36 @@ lists the sub-projects and their order. The server is never changed from this re
   quarantined in `tools/ci/quarantine.toml` (binary, test, issue, date, reason): left out of the
   verdict, run on their own and reported in the log's last section. Never quarantine a test to
   get past a failure you have not understood (xtask/README.md, "Retries and quarantine").
-- `cargo run -p fluxer -- --devserver` runs the app against recorded fixtures. No task needs
+- `cargo run -p flaxative -- --devserver` runs the app against recorded fixtures. No task needs
   credentials or the live instance; never put tokens in the repo or in fixtures.
 
 ## Crate rules (see Foundation spec §2)
 
 - `fluxer-proto`: pure data. REST types are generated from the vendored OpenAPI document;
   gateway types are hand-written. Protocol changes start here, with a fixture, as their own task.
-- `fluxer-core`: app state and reducers. Never imports `iced`, `wgpu`, `winit`, `reqwest`
+- `flaxative-core`: app state and reducers. Never imports `iced`, `wgpu`, `winit`, `reqwest`
   or `tokio-tungstenite`. No I/O. Everything testable with plain asserts.
-- `fluxer-ui`: iced views and widgets. No I/O; emits `CoreEvent`s, renders `&App`.
-  Two sanctioned exceptions. Remote images: `fluxer-ui` defines `images::ImageLoader`,
-  `fluxer-platform::images::ImageCache` implements it, `apps/fluxer` injects it, and the UI calls
+- `flaxative-ui`: iced views and widgets. No I/O; emits `CoreEvent`s, renders `&App`.
+  Two sanctioned exceptions. Remote images: `flaxative-ui` defines `images::ImageLoader`,
+  `flaxative-platform::images::ImageCache` implements it, `apps/flaxative` injects it, and the UI calls
   it only through `iced::Task::perform` (`images::Images::request`), and cosmetics fonts through
   `ImageLoader::load_restricted` (`images::Images::request_restricted`, which also carries member
-  banners and game icons and fetches only from the accounts' media hosts). Video frames: `fluxer-video`
-  defines `FrameBus`, `apps/fluxer` owns it and publishes capture, remote and preview frames on
+  banners and game icons and fetches only from the accounts' media hosts). Video frames: `flaxative-video`
+  defines `FrameBus`, `apps/flaxative` owns it and publishes capture, remote and preview frames on
   it, and the UI reads it only in `widgets::video` (the widget's draw and
-  `redraw_subscription`). Files, dialogs and clipboard images: `fluxer-ui` defines
-  `files::{SoundFileReader, Dialogs, ClipboardImages, LocalFiles}`, `fluxer-platform`
+  `redraw_subscription`). Files, dialogs and clipboard images: `flaxative-ui` defines
+  `files::{SoundFileReader, Dialogs, ClipboardImages, LocalFiles}`, `flaxative-platform`
   implements the first three (`files::SoundFiles`, `dialogs::RfdDialogs`,
-  `clipboard::ArboardClipboard`) and `apps/fluxer`'s `desktop_rt::Desktop` the last (it names
-  dropped files and pasted images as `FileRef`s), `apps/fluxer` injects them, and the UI calls them only through `iced::Task::perform`; they answer with
-  paths and PNG bytes, which reach `fluxer-core` only as `FileRef`s (text goes through iced's
+  `clipboard::ArboardClipboard`) and `apps/flaxative`'s `desktop_rt::Desktop` the last (it names
+  dropped files and pasted images as `FileRef`s), `apps/flaxative` injects them, and the UI calls them only through `iced::Task::perform`; they answer with
+  paths and PNG bytes, which reach `flaxative-core` only as `FileRef`s (text goes through iced's
   own clipboard; `ClipboardImages::clear_text_if` only reads it back to clear a copied
-  secret, #1469). The window: `fluxer-ui` defines `shell::{WindowHost, WindowRef}`, `apps/fluxer`
+  secret, #1469). The window: `flaxative-ui` defines `shell::{WindowHost, WindowRef}`, `apps/flaxative`
   injects a host (`Services::window_host`), and the UI calls it only from the window lifecycle:
   `opened` with the window's raw handles (through `window::run`) when the window opens, `closed`
-  before it closes, so `fluxer-platform` can put the badge on the window and activate it.
-  Images and frames are view data and stay out of `fluxer-core`. Do not add
-  another I/O path to `fluxer-ui`.
+  before it closes, so `flaxative-platform` can put the badge on the window and activate it.
+  Images and frames are view data and stay out of `flaxative-core`. Do not add
+  another I/O path to `flaxative-ui`.
 - `fluxer-api` / `fluxer-gateway`: transport only; they do not interpret data.
 - Every crate has a `README.md` answering: what it does, how to use it, what it depends on.
   Update it when the answer changes.

@@ -83,7 +83,7 @@ at 1280×720 at 60 fps with NVENC).
   and `fixed_selector_keeps_asking_for_pre_encoded`.
 
 The application finds out which encoder runs from the sender's statistics
-(`encoderImplementation`, `powerEfficientEncoder`); `fluxer-voice` logs it and `fluxer-core`
+(`encoderImplementation`, `powerEfficientEncoder`); `flaxative-voice` logs it and `flaxative-core`
 tells a "Prefer hardware" user once.
 
 ### NVDEC's probe printed to stdout
@@ -99,7 +99,7 @@ log (`RTC_LOG(LS_INFO)`) instead.
 `FLUXER_H264_DUMP=<file>` set, `VideoEncoderWrapper::OnEncodedImage` (`:794`) appends every
 H.264 access unit any encoder of the process produces to `<file>` (Annex B), so that `ffprobe`
 can read the SPS (profile, level) of what was sent. Off unless the variable is set; the
-measurement test `crates/fluxer-voice/tests/sender_consistency.rs` documents it.
+measurement test `crates/flaxative-voice/tests/sender_consistency.rs` documents it.
 
 ## VAAPI encoding on AMD and Intel, and the order of the hardware encoders (#857)
 
@@ -202,9 +202,9 @@ GPU the user picked) and the sender walks it:
   `ordered_selector_trace_for_test`, new, declared in `include/livekit/rtp_sender.h`) and
   `h264_level::tests::vaapi_level_is_the_minimum_level_or_the_highest`.
 
-## The level table, shared with `fluxer-voice` (#229)
+## The level table, shared with `flaxative-voice` (#229)
 
-- `src/lib.rs`: `h264_level` is `pub mod` (was `#[cfg(test)] mod`), so that `fluxer-voice`'s
+- `src/lib.rs`: `h264_level` is `pub mod` (was `#[cfg(test)] mod`), so that `flaxative-voice`'s
   Rust port of Table A-1 (`h264_check::minimum_level_idc`, the stream checks of the Windows
   hardware encoder's self-test) is tested against `h264_minimum_level_idc` on a grid of sizes,
   frame rates and bitrates (`h264_check::tests::minimum_level_is_the_one_webrtc_sys_uses`,
@@ -239,7 +239,7 @@ of 601 frames (3440×1440 fitted to 1920×802) had black rows; with MemFd, none.
   into `OUT_DIR/egl-headers` and adds that directory: `egl_dmabuf.h` includes them and the
   build hosts have no EGL, GL or GBM development package. Nothing else includes them.
 
-`fluxer-capture` turns the switch off while the NVIDIA kernel driver is loaded
+`flaxative-capture` turns the switch off while the NVIDIA kernel driver is loaded
 (`desktop::linux::portal_dmabuf`).
 
 ## The synthetic audio device is initialised again after the voice engine terminated it (#931)
@@ -259,7 +259,7 @@ room received audio until the factory was made again: `AudioState` started playo
 (`InitPlayout`, `StartPlayout`) on a device that pulls nothing. Shown by the ADM trace of the
 investigator's #931 reproducer, not kept in the repo (`StopPlayout`, `StopRecording`,
 `RegisterAudioCallback(nullptr)`, `Terminate` at the leave; `Init`, `RegisterAudioCallback`,
-`InitPlayout`, `StartPlayout` at the next join; no pull from then on), and by `fluxer-voice`'s
+`InitPlayout`, `StartPlayout` at the next join; no pull from then on), and by `flaxative-voice`'s
 interop test `a_voice_is_heard_after_leaving_a_room_where_nothing_was_received`, which fails
 without this patch. Same code on every desktop platform. The platform ADM is created only
 through `AcquirePlatformAdm` (the SDK's `PlatformAudio`), which Fluxer never uses: in Fluxer
@@ -293,7 +293,7 @@ worth fixing either way.
 - `src/audio_device_controller.cpp`, `init_playout` and `start_playout` (`:209`, `:213`):
   `RestartTerminatedDevices()` first. The voice engine never goes through the controller, so
   this is the recovery an application asks for in a call when its subscribed tracks receive
-  nothing (`PeerConnectionFactoryExt::start_playout` of `libwebrtc`; `fluxer-voice` does).
+  nothing (`PeerConnectionFactoryExt::start_playout` of `libwebrtc`; `flaxative-voice` does).
   It does nothing to a device that runs.
 - `src/synthetic_audio_device.cpp`, the pump in `Init()` (`:58`): pulls only with a transport
   (`playing_ && audio_transport_`, was `playing_`): the engine unregisters it when it

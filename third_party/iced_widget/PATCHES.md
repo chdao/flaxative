@@ -46,9 +46,9 @@ the code that handles Ctrl+C/X/V, rather than in a wrapper around each field.
 
 Ctrl+C/X/V, a plain Insert (nothing) and a plain Delete are handled as published.
 
-Covered by `crates/fluxer-ui/tests/pc_clipboard_keys.rs` (the widgets driven headless with a
+Covered by `crates/flaxative-ui/tests/pc_clipboard_keys.rs` (the widgets driven headless with a
 clipboard of the test's own: the settings search, a synced settings field, a plain and a
 password input, the multi-line field and the composer) and the `pc_clipboard_keys` test of
-`crates/fluxer-ui/tests/composer.rs` (the composer's bindings, on every runner). The package
+`crates/flaxative-ui/tests/composer.rs` (the composer's bindings, on every runner). The package
 is not in `VENDORED_CRATES`: its own unit tests do not touch the patch, and building it alone
 would compile iced's renderer a second time for nothing.

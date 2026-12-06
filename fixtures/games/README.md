@@ -1,10 +1,10 @@
 # Game fixtures
 
 What a running game looks like to game activity's detection (game activity spec §6, §14),
-as files the readers of `fluxer-platform::games` are tested on (plan Tasks 7–9). No test
+as files the readers of `flaxative-platform::games` are tested on (plan Tasks 7–9). No test
 ever reads the real `/proc`, registry or Steam folder: they read these trees.
 
-The format is defined by `crates/fluxer-platform/examples/game_probe.rs`, which writes it
+The format is defined by `crates/flaxative-platform/examples/game_probe.rs`, which writes it
 (`--fixture <dir>`) and replays it (`--proc-root`/`--home`/`--uid`, `--windows-fixture`). The
 probe's own tests check every case below against its `expected.json` / `expected`.
 

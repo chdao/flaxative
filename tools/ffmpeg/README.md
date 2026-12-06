@@ -1,7 +1,7 @@
 # tools/ffmpeg
 
 The LGPL build of FFmpeg that Flaxative ships for video playback (Text chat plan, Task 63;
-Task 64's `fluxer-media-playback` links it through `rsmpeg`).
+Task 64's `flaxative-media-playback` links it through `rsmpeg`).
 
 ## What is here
 
@@ -38,7 +38,7 @@ Task 64's `fluxer-media-playback` links it through `rsmpeg`).
   for the MSVC ABI (32-bit `long`, `int` enums, `char *` `va_list`) and type-checks
   `rusty_ffmpeg` for that target. Linux generates its bindings at build time.
 - `make-fixtures.sh [out-dir]`: the exact commands that made the three test clips of
-  `crates/fluxer-media-playback/tests/fixtures/` (H.264 + AAC, VP9 + Opus, AV1; 64×64, one
+  `crates/flaxative-media-playback/tests/fixtures/` (H.264 + AAC, VP9 + Opus, AV1; 64×64, one
   second, ≤ 20 KB each). Run with any ffmpeg that has libx264, libvpx-vp9, libopus and
   libaom: the clips are data, nothing GPL is linked or shipped.
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# H.264 streams for the hardware encoder self-test's own tests (`fluxer-voice`,
+# H.264 streams for the hardware encoder self-test's own tests (`flaxative-voice`,
 # `src/selftest/tests.rs`, #888): the self-test's frame plan at 256x144, 30 fps, 300 kbit/s
 # (half a second of warm-up, a second at 30 fps with an IDR asked for half-way, a second at
 # 15 fps) of `selftest::pattern::DetailPattern`, encoded by x264 (Baseline, zerolatency,
@@ -12,16 +12,16 @@
 #                          the full rate, so half the bitrate.
 # - selftest-starved.h264: 40 % of the target throughout: blocky.
 #
-# Run by hand; the outputs are committed under crates/fluxer-voice/tests/fixtures/h264/.
+# Run by hand; the outputs are committed under crates/flaxative-voice/tests/fixtures/h264/.
 # Needs `ffmpeg` with libx264 and `cargo`.
 set -euo pipefail
 root="$(cd "$(dirname "$0")/../.." && pwd)"
-out="$root/crates/fluxer-voice/tests/fixtures/h264"
+out="$root/crates/flaxative-voice/tests/fixtures/h264"
 W=256 H=144 FPS=30
 work="$(mktemp -d)"
 trap 'rm -rf "$work"' EXIT
 FLUXER_SELFTEST_DUMP="$work/pattern.yuv:${W}x${H}@${FPS}" \
-  cargo test -q --release -p fluxer-voice --lib selftest::tests::dump_pattern -- --ignored >/dev/null
+  cargo test -q --release -p flaxative-voice --lib selftest::tests::dump_pattern -- --ignored >/dev/null
 frame=$((W * H * 3 / 2))
 split=$((FPS * 3 / 2)) # warm-up and phase A; phase B after
 head -c $((split * frame)) "$work/pattern.yuv" > "$work/a.yuv"

@@ -272,7 +272,7 @@ export PRIVATE_DISPLAY_PIDS="${pids[*]}"
 echo "overlay-private-display: $kind up (WAYLAND_DISPLAY=${WAYLAND_DISPLAY:-} DISPLAY=${DISPLAY:-})" >&2
 set +e
 # OVERLAY_INHERITED_SET and OVERLAY_INHERITED_* stay set: they are how the opt-in tests' guard
-# (crates/fluxer-platform/tests/common/private_display.rs) knows it runs in here.
+# (crates/flaxative-platform/tests/common/private_display.rs) knows it runs in here.
 "$@"
 status=$?
 set -e

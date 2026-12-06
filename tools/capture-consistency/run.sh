@@ -6,9 +6,9 @@
 #       [--setting 720p|1080p|1440p|source]
 #
 # Starts, all private to this run: a D-Bus session bus, a PipeWire daemon (its own runtime
-# dir, no session manager, no devices), a synthetic video source (`fluxer-capture`'s example
+# dir, no session manager, no devices), a synthetic video source (`flaxative-capture`'s example
 # `solid_source`: frame n is one solid colour) and a stand-in ScreenCast portal (fake_portal.py). Then it runs
-# `fluxer-capture`'s `portal_consistency` test, which captures that source through the real
+# `flaxative-capture`'s `portal_consistency` test, which captures that source through the real
 # Wayland path (libwebrtc's portal capturer and PipeWire stream) and checks every frame.
 # `--load N` keeps N cores busy meanwhile (at nice 19). `--cpus LIST` pins the whole run
 # (daemons, source, test, load) to those CPUs (taskset), so a few load processes put the
@@ -16,7 +16,7 @@
 # on a shared machine. Nothing touches the desktop or its PipeWire.
 #
 # `--chain` measures the whole sender instead (#589, second round): the source's every row
-# carries its frame number (`RowCounter`), and `fluxer-voice`'s `sender_consistency` test
+# carries its frame number (`RowCounter`), and `flaxative-voice`'s `sender_consistency` test
 # checks every frame row by row as libwebrtc hands it over, after conversion, and as a viewer
 # decodes it after the screen share's H.264 encoder and a local `livekit-server --dev`
 # (FLUXER_LIVEKIT_URL, default ws://127.0.0.1:7880, signed with FLUXER_LIVEKIT_KEY and
@@ -65,11 +65,11 @@ done
 
 if [ -z "${FLUXER_CC_INNER:-}" ]; then
   # Build first, outside the private session.
-  cargo build -p fluxer-capture --example solid_source --manifest-path "$root/Cargo.toml" >&2
+  cargo build -p flaxative-capture --example solid_source --manifest-path "$root/Cargo.toml" >&2
   if [ $chain = 1 ]; then
-    cargo test -p fluxer-voice --test sender_consistency --no-run --manifest-path "$root/Cargo.toml" >&2
+    cargo test -p flaxative-voice --test sender_consistency --no-run --manifest-path "$root/Cargo.toml" >&2
   else
-    cargo test -p fluxer-capture --test portal_consistency --no-run --manifest-path "$root/Cargo.toml" >&2
+    cargo test -p flaxative-capture --test portal_consistency --no-run --manifest-path "$root/Cargo.toml" >&2
   fi
   if [ -n "$dmabuf" ]; then
     # shellcheck disable=SC2046
@@ -147,7 +147,7 @@ if [ $chain = 1 ]; then
   XDG_SESSION_TYPE=wayland WAYLAND_DISPLAY=fluxer-consistency-none \
     FLUXER_SENDER_CONSISTENCY=1 SC_SOURCE=capture SC_SIZE=$size SC_FPS=$fps SC_SECONDS=$seconds \
     SC_EXPECT_CLEAN=$clean \
-    cargo test -q -p fluxer-voice --test sender_consistency --manifest-path "$root/Cargo.toml" \
+    cargo test -q -p flaxative-voice --test sender_consistency --manifest-path "$root/Cargo.toml" \
       -- --ignored --nocapture 2>&1 | grep -v '^$'
 status=${PIPESTATUS[0]}
 grep -E 'dmabuf_source: (fixating|buffer fd|memfd buffer|sync|.*modifiers|the consumer)' "$work/source.log" | sort -u | head -6 >&2 || true
@@ -161,7 +161,7 @@ XDG_SESSION_TYPE=wayland WAYLAND_DISPLAY=fluxer-consistency-none \
   FLUXER_PORTAL_CONSISTENCY=1 FLUXER_PORTAL_TARGET=$target FLUXER_PORTAL_SECONDS=$seconds \
   FLUXER_PORTAL_EXPECT_CLEAN=$clean FLUXER_PORTAL_DUMP=${FLUXER_PORTAL_DUMP:-} \
   FLUXER_PORTAL_ROWS=$([ -n "$dmabuf" ] && echo 1 || echo 0) \
-  cargo test -q -p fluxer-capture --test portal_consistency --manifest-path "$root/Cargo.toml" \
+  cargo test -q -p flaxative-capture --test portal_consistency --manifest-path "$root/Cargo.toml" \
     -- --ignored --nocapture 2>&1 | grep -v '^$'
 status=${PIPESTATUS[0]}
 grep -E 'dmabuf_source: (fixating|buffer fd|memfd buffer|sync|.*modifiers|the consumer)' "$work/source.log" | sort -u | head -6 >&2 || true

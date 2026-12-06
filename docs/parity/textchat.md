@@ -18,10 +18,10 @@ Status is one of:
 `cargo xtask parity-check` (part of `cargo xtask ci`) checks this table as it checks
 `voice.md` and `screenshare.md`: every row has a status, a `later` names its sub-project, a
 `not planned` gives a reason, and no row is left `later (4)` now that sub-project 4 has built
-its UI. `crates/fluxer-ui/tests/screenshot_suite.rs` checks that every text-chat screenshot is
+its UI. `crates/flaxative-ui/tests/screenshot_suite.rs` checks that every text-chat screenshot is
 named here. Fork paths are under `fluxer_app/src/` (`feat/` = `features/`); native paths under
-`crates/fluxer-ui/src/` unless they name another crate; screenshots are the golden images of
-`crates/fluxer-ui/tests/screenshots.rs`, with a reference copy in `docs/screenshots/`.
+`crates/flaxative-ui/src/` unless they name another crate; screenshots are the golden images of
+`crates/flaxative-ui/tests/screenshots.rs`, with a reference copy in `docs/screenshots/`.
 
 Two gaps run through several rows: in-window video playback is Text chat 63–68 (spec §19;
 the inline and lightbox player is Text chat 67, #407, its runtime Text chat 68, #408), so
@@ -31,7 +31,7 @@ searches are written to `settings.toml`'s `[chat]` table since Daily use 7 (#371
 ## Composer (spec §3.2)
 
 `feat/channel/components/LexicalChannelTextareaContent.tsx`, `feat/lexical/composer/*`; native
-`screens/main/composer/` and `widgets/composer.rs`, state in `fluxer-core/src/chat/composer.rs`.
+`screens/main/composer/` and `widgets/composer.rs`, state in `flaxative-core/src/chat/composer.rs`.
 
 | Area | Original | Status | Native client |
 | --- | --- | --- | --- |
@@ -43,25 +43,25 @@ searches are written to `settings.toml`'s `[chat]` table since Daily use 7 (#371
 | Composer | Ctrl+B / Ctrl+I / Ctrl+U / Ctrl+Shift+S wrap the selection | done | `widgets/composer.rs` |
 | Composer | Up on an empty composer edits the last editable message | done | `composer/mod.rs`, `UserAction::EditLastMessage` |
 | Composer | A printable key while unfocused focuses the composer | done | `app.rs` |
-| Composer | Escape ladder: inline edit → pending sticker → attachments → reply | done | `fluxer-core/src/chat/composer.rs` |
+| Composer | Escape ladder: inline edit → pending sticker → attachments → reply | done | `flaxative-core/src/chat/composer.rs` |
 | Composer | Floating formatting toolbar on selection | later (20) | shortcuts only (spec §15); the parity remainder (Settings spec §4.2, #1243) |
-| Autocomplete | `@` members (recent speakers first), `@everyone` / `@here` when allowed, mentionable roles; 10 per kind | done | `composer/autocomplete.rs`, `fluxer-core/src/chat/autocomplete.rs`; screenshot `composer_autocomplete_mentions`. Recent speakers lead only an empty query; a typed one ranks by match (#347) |
+| Autocomplete | `@` members (recent speakers first), `@everyone` / `@here` when allowed, mentionable roles; 10 per kind | done | `composer/autocomplete.rs`, `flaxative-core/src/chat/autocomplete.rs`; screenshot `composer_autocomplete_mentions`. Recent speakers lead only an empty query; a typed one ranks by match (#347) |
 | Autocomplete | `#` channels, `:` emoji (≥2 chars), `+:name` reaction | done | screenshot `composer_autocomplete_emoji` |
-| Autocomplete | `/gif`, `/sticker`, `/saved` and `/` commands (`/me`, `/shrug`, … of `SlashCommandUtils.ts`) | done | `fluxer-core/src/chat/autocomplete.rs` |
+| Autocomplete | `/gif`, `/sticker`, `/saved` and `/` commands (`/me`, `/shrug`, … of `SlashCommandUtils.ts`) | done | `flaxative-core/src/chat/autocomplete.rs` |
 | Autocomplete | `@everyone` asks for confirmation before sending | done | `composer/mod.rs` (`EveryoneConfirm`); a Shift-drop send asks it too (#355) |
-| Composer | `:name:` typed in full and `:)`-style emoticons become emoji ("Turn text smileys into emoji") | done | `fluxer-core/src/chat/composer.rs`, `chat/content.rs`; no emoticon inside a Markdown link is converted (`findMarkdownLinkEnd`, #347) |
+| Composer | `:name:` typed in full and `:)`-style emoticons become emoji ("Turn text smileys into emoji") | done | `flaxative-core/src/chat/composer.rs`, `chat/content.rs`; no emoticon inside a Markdown link is converted (`findMarkdownLinkEnd`, #347) |
 | Composer | Character counter above 80 %, `--status-danger` under 50 or over; send blocked over the limit | done | `composer/mod.rs`; screenshot `composer_counter` |
 | Composer | Pasting text longer than the limit makes `message.txt` | done | `composer/mod.rs`. Partial: the whole draft is filed, not the pasted text (#335) |
 | Composer | Slowmode "Slowmode is active (mm:ss)" with the clock icon | done | `composer/status_rail.rs`; the countdown also starts from the typing answer's cooldown (#307) |
-| Composer | Typing: first send after 1500 ms, then every 8000 ms, at once after 16 s idle; indicators expire after 10 s; avatars in the typing bar | done | `fluxer-core/src/typing.rs`, `composer/status_rail.rs` (#211) |
+| Composer | Typing: first send after 1500 ms, then every 8000 ms, at once after 16 s idle; indicators expire after 10 s; avatars in the typing bar | done | `flaxative-core/src/typing.rs`, `composer/status_rail.rs` (#211) |
 | Reply bar | "Replying to **{name}**", "@ On/Off" (on by default except own messages and DMs; Shift-click Reply turns it off), "Cancel reply" | done | `composer/reply_bar.rs`; screenshot `composer_reply` |
 | Inline edit | "Escape to cancel • Enter to save"; saving an empty edit asks to delete | done | `composer/edit.rs`; screenshot `composer_edit_inline` |
-| Composer | Drafts per channel, saved 400 ms after the last edit | done | `fluxer-core/src/chat/composer.rs`. Kept across restarts in `[chat.drafts]` (Daily use 7); the draft echo race is fixed (Daily use 22b, #400); text typed in the composer during an inline edit is the draft's (`UserAction::DraftEdited`), and a key typed while no box is focused goes into the edit box (#400) |
+| Composer | Drafts per channel, saved 400 ms after the last edit | done | `flaxative-core/src/chat/composer.rs`. Kept across restarts in `[chat.drafts]` (Daily use 7); the draft echo race is fixed (Daily use 22b, #400); text typed in the composer during an inline edit is the draft's (`UserAction::DraftEdited`), and a key typed while no box is focused goes into the edit box (#400) |
 | Plus menu | "Upload file", "Upload your message as a file", "Customize" submenu; two presses within 500 ms open the file picker | done | `composer/plus_menu.rs` |
 | Plus menu | "Send voice message" | done | `composer/plus_menu.rs`, `screens/main/voice_note.rs`: after "Upload your message as a file", greyed with "You can't send messages in this channel." / "You can't upload files in this channel.", else "Ctrl+Alt+V" under it; not in a draft; opens the "Voice message" modal (record, Stop, trim with the handles and the playhead, Play/Pause, Re-record, Send; voice messages spec §5.2, §5.3, #1238); goldens `plus_menu_voice_message*`, `voice_message_modal_*` |
 | Composer | The mic button: hold to record, drag up to lock, release to send | not planned | The original's mic recorder is its mobile layout's (`TextareaButtons.tsx:188-207`); Flaxative is desktop-only, so voice messages are recorded in the modal (plus menu, Ctrl+Alt+V), as in the original desktop app (Charles, 2026-12-05; voice messages spec §5.1) |
-| Composer | Voice messages: a selection under 0.5 s cannot be sent; the limit `max_voice_message_duration` (fallback 1200 s) stops the modal into review (the original's modal has none); slowmode disables Send (spec §5.7) | done | `fluxer-core/src/chat/voice_note.rs`, `selectors/voice_note.rs` |
-| Composer | Voice messages: the file | done | AAC-LC 48 kHz mono 96 kbit/s in `.m4a` (`audio/mp4`) on both upload paths, `duration` and `waveform` computed as the original's `buildWaveformBytes` (`fluxer-media-playback/src/encode.rs`, `fluxer-audio/src/voice_note`); the modal's file is AAC too where the original sends WAV (spec §5.5, §13). Muxer `mp4` until FFmpeg revision 3 (`ipod`, Task 14) |
+| Composer | Voice messages: a selection under 0.5 s cannot be sent; the limit `max_voice_message_duration` (fallback 1200 s) stops the modal into review (the original's modal has none); slowmode disables Send (spec §5.7) | done | `flaxative-core/src/chat/voice_note.rs`, `selectors/voice_note.rs` |
+| Composer | Voice messages: the file | done | AAC-LC 48 kHz mono 96 kbit/s in `.m4a` (`audio/mp4`) on both upload paths, `duration` and `waveform` computed as the original's `buildWaveformBytes` (`flaxative-media-playback/src/encode.rs`, `flaxative-audio/src/voice_note`); the modal's file is AAC too where the original sends WAV (spec §5.5, §13). Muxer `mp4` until FFmpeg revision 3 (`ipod`, Task 14) |
 | Composer | Voice messages: errors "Microphone access was denied. …", and "Something went wrong" with "Recording failed. Try again." or "Unable to send voice message. Try again." | done | `screens/main/voice_note.rs` |
 | Plus menu | "Send gift" | not planned | gifts are not offered on this instance |
 
@@ -69,7 +69,7 @@ searches are written to `settings.toml`'s `[chat]` table since Daily use 7 (#371
 
 `ChannelAttachmentArea`, `AttachmentEditModal`, `UploadDropModal`; native
 `screens/main/composer/attachments.rs`, `screens/main/modals/`, state in
-`fluxer-core/src/chat/uploads.rs`.
+`flaxative-core/src/chat/uploads.rs`.
 
 | Area | Original | Status | Native client |
 | --- | --- | --- | --- |
@@ -81,12 +81,12 @@ searches are written to `settings.toml`'s `[chat]` table since Daily use 7 (#371
 | Uploads | Drop overlay "Upload to {name}", Shift to send at once | done | `modals/drop_overlay.rs`; screenshot `upload_drop_overlay`. Partial: files of one drop split across event batches are sent as two messages (#416) |
 | Uploads | Paste an image from the clipboard | done | Partial: the composer does not hand pasted images to the runtime yet (#365) |
 | Uploads | Progress row in the pending message (0.25 rem bar, "Cancel upload") | done | `screens/main/messages.rs`; screenshot `upload_progress`; a cancel that crosses the answer takes the sent files back out of the tray (#336) |
-| Uploads | Upload on send; "Upload attachments before sending" uploads when added | done | `fluxer-core/src/chat/uploads.rs` |
+| Uploads | Upload on send; "Upload attachments before sending" uploads when added | done | `flaxative-core/src/chat/uploads.rs` |
 
 ## Expression picker (spec §3.4)
 
 `feat/expressions/components/popouts/ExpressionPickerPopout.tsx`; native
-`screens/main/expressions/`, state in `fluxer-core/src/chat/expressions.rs` and `fluxer-emoji`.
+`screens/main/expressions/`, state in `flaxative-core/src/chat/expressions.rs` and `flaxative-emoji`.
 
 | Area | Original | Status | Native client |
 | --- | --- | --- | --- |
@@ -96,11 +96,11 @@ searches are written to `settings.toml`'s `[chat]` table since Daily use 7 (#371
 | Emoji | Search "Find the emoji of your dreams", inspector footer | done | screenshot `emoji_picker_search` |
 | Emoji | Skin tones (6) | done | `expressions/skin_tone.rs` |
 | Emoji | Emoji the user cannot use hidden, with the premium banner | done | `expressions/mod.rs` |
-| Emoji | Frecency `log2(count+1) · 0.5^(age / 7 days)`, 200 keys, synced in `synced_preferences` | done | `fluxer-emoji`, `fluxer-core/src/chat/expressions.rs`. Partial: no base hash or conflict handling on the synced write (#308, #348); one writer of the snapshot (#370, #373) |
+| Emoji | Frecency `log2(count+1) · 0.5^(age / 7 days)`, 200 keys, synced in `synced_preferences` | done | `flaxative-emoji`, `flaxative-core/src/chat/expressions.rs`. Partial: no base hash or conflict handling on the synced write (#308, #348); one writer of the snapshot (#370, #373) |
 | Stickers | 120 px tracks, 4 per row; sent alone, or held as the pending sticker when the composer has text | done | `expressions/stickers.rs`; screenshot `sticker_picker`. Arrow keys move the selection and Enter in the search picks it; a section header ("Frequently used" or a community) folds it, synced as `sticker_picker.collapsed_category_ids`, not while searching (#414). Stickers, saved media and GIFs sent from the pickers show as pending messages (with the sticker or the file) and as failed messages with Retry (#374). Partial: the pending sticker is not drawn (#374) |
 | Media | Saved media tab | done | `expressions/memes.rs` |
 | GIFs | Masonry `floor((w+8)/208)` in 2..=8 columns, search debounce 350 ms, suggest 250 ms, skeleton after 800 ms; views default, trending, favourites | done | `expressions/gifs.rs`; screenshots `gif_picker_categories`, `gif_picker_results` |
-| GIFs | Choosing sends the page URL (auto-send; Shift inserts) and `POST /gifs/register-share` | done | `fluxer-core/src/chat/expressions.rs` (`ApiRequest::RegisterGifShare`) |
+| GIFs | Choosing sends the page URL (auto-send; Shift inserts) and `POST /gifs/register-share` | done | `flaxative-core/src/chat/expressions.rs` (`ApiRequest::RegisterGifShare`) |
 
 ## Message rendering (spec §3.5)
 
@@ -109,10 +109,10 @@ searches are written to `settings.toml`'s `[chat]` table since Daily use 7 (#371
 
 | Area | Original | Status | Native client |
 | --- | --- | --- | --- |
-| Messages | Layout tokens (avatar 2.5 rem, gutter 0.75 rem, line 1.375 rem) and grouping rules | done | `widgets/message_row.rs`, `fluxer-core/src/messages.rs` |
+| Messages | Layout tokens (avatar 2.5 rem, gutter 0.75 rem, line 1.375 rem) and grouping rules | done | `widgets/message_row.rs`, `flaxative-core/src/messages.rs` |
 | Messages | Compact display mode, message-group spacing | done | Appearance → Messages (Settings 11, 12): Comfy and Dense, the space between message groups, "Hide user avatars", the chat font size; screenshots `settings_appearance_dense`, `chat_dense`, `chat_dense_avatars`. Partial: Dense's hanging indent, inline "(edited)" and the compact reply spine are not drawn (Settings 11) |
 | Emoji | Emoji 1.5 em inline as images; jumbo 3 rem for ≤30 emoji-only | done | `widgets/inline_flow.rs`, `widgets/emoji.rs`; screenshots `rich_text_emoji`, `rich_text_jumbo`. A paragraph with right-to-left text keeps its emoji as images too: the flow orders each line by the bidi algorithm on a left-to-right paragraph, as the browser (`inline_flow::reorder_bidi`); profile bios draw their emoji as images (`profile_popout::bio_view`, `bio_emoji_urls`) (#295). A right-to-left paragraph without emoji is still drawn by iced's `rich_text`, which aligns it to the right where the original keeps it left |
-| Messages | Code blocks highlighted | done | `widgets/rich_text/highlight.rs`; screenshots `code_block_highlighted`, `code_block_typescript`. All 30 languages of the original's list, the ten syntect lacks from grammars vendored in `crates/fluxer-ui/assets/syntaxes/` (Daily use 10, #293) |
+| Messages | Code blocks highlighted | done | `widgets/rich_text/highlight.rs`; screenshots `code_block_highlighted`, `code_block_typescript`. All 30 languages of the original's list, the ten syntect lacks from grammars vendored in `crates/flaxative-ui/assets/syntaxes/` (Daily use 10, #293) |
 | Attachments | One image fitted to 550 × 350; 2–10 in the fixed mosaic; 4 px gap, cover | done | `message_content/mosaic.rs`; screenshots `attachments_mosaic_4`, `attachments_mosaic_7`. The proxy is asked for each picture at its own aspect (`resolveProxyRequestSize`, `media_urls::proxy_request_size`), and one drawn alone is never cropped (#1563) |
 | Attachments | ThumbHash placeholder fading to the image | done | `images.rs` (`placeholder_from_thumbhash`) |
 | Attachments | Hover toolbar (Delete, Download, Favorite) | done | `message_content/attachments.rs`; screenshot `attachment_hover_toolbar`; "Add to saved media" in `modals/add_saved_media.rs` (Daily use 37a, #376) |
@@ -121,7 +121,7 @@ searches are written to `settings.toml`'s `[chat]` table since Daily use 7 (#371
 | Attachments | Audio card (play, seek, rate) | done | `message_content/audio.rs`; screenshots `attachment_file_card`, `audio_player_playing`: progress, `M:SS / M:SS`, seek (bar, ←/→ 5 %), rate, volume, star (Daily use 25, 37a; #378, #352). Partial: the play button stops instead of pausing (the store has no pause for attachments); voice messages have no waveform bars yet |
 | Attachments | Video poster + play | done | Partial: in-window playback is Text chat 67 / 68 (#407, #408) |
 | Attachments | Spoiler cover with the "Spoiler" pill; "ALT" badge; "This attachment has expired" | done | `message_content/spoiler.rs`, `message_content/attachments.rs`; screenshot `attachment_spoiler` |
-| Media proxy | `format=webp`, sizes snapped to the media-proxy list | done | `fluxer-core/src/media_urls.rs` |
+| Media proxy | `format=webp`, sizes snapped to the media-proxy list | done | `flaxative-core/src/media_urls.rs` |
 | Lightbox | Media viewer: backdrop, fit, name and "n / m", previous / next, zoom, toolbar | done | `screens/main/media_viewer.rs`; the picture asked for whole and contained in the window (#1563); screenshots `media_viewer`, `media_viewer_toolbar`: Copy media, Favorite, Delete attachment, Forward media (Daily use 37a, #376) |
 | Embeds | Duplicates dropped; media-only embeds (image, GIF, GIFV, video, audio, YouTube) | done | `message_content/embed_media.rs`; screenshot `embed_gifv`. GIFVs in the thread side panel play as in the channel (#475). Partial: a click on a GIFV embed does not open the lightbox, and the video player takes its keys only under the pointer (#475); NSFW-flagged embeds get no spoiler cover (#382) |
 | Embeds | Rich card: colour bar, provider, author, title, description (Markdown in rich and Bluesky only), fields grid, thumbnail, footer | done | `message_content/embed.rs`; screenshots `embed_rich_fields`, `embed_article`. Partial: spoilers in embeds have no reveal state of their own (#381) |
@@ -135,22 +135,22 @@ searches are written to `settings.toml`'s `[chat]` table since Daily use 7 (#371
 | System messages | Strings of `SystemMessageUtils.tsx`, the pin message with its two links, the join rotation | done | `message_content/system.rs`; screenshot `message_system_pin`; call messages with their `call`: ended (how long), missed, "Join the call" (#375) |
 | Reactions | Pills, mine in the brand tint, add-reaction button, tooltip after 500 ms | done | `message_content/reactions.rs`; screenshot `message_reactions`. The add-reaction button opens the emoji picker beside it for its message, under any kind of message (#1514; it did nothing before). The tooltip fetches the first three reactors when it opens (#337); animated emoji follow "Play animated emoji", else play while the pill or its tooltip is hovered |
 | Reactions | `MessageReactionsModal` | done | `modals/reactors.rs`; screenshot `reactors_modal` |
-| Reactions | Optimistic, 429 retried with 2^n s backoff (≤3), reverted on failure | done | `fluxer-core/src/chat/reactions.rs` |
+| Reactions | Optimistic, 429 retried with 2^n s backoff (≤3), reverted on failure | done | `flaxative-core/src/chat/reactions.rs` |
 | Dividers | Date divider; new-messages line with "NEW"; `NewMessagesBar` "{n} new since {time}" + "Mark read" | done | `widgets/message_list/dividers.rs`; screenshot `message_list_new_divider`; "Mark as read" takes a scrolled-up list to its end (`MessageList::to_end`, #418) |
 | Dividers | "You're viewing older messages" / "Jump to present" | done | `screens/main/messages.rs`; screenshot `jump_to_present` |
-| Read state | Ack only when the newest message is visible, the window focused and the list at the bottom (#60) | done | `fluxer-core/src/chat/navigation.rs`. A manual ack ("Mark as unread") sends `mention_count` (Daily use 22a, #303) |
+| Read state | Ack only when the newest message is visible, the window focused and the list at the bottom (#60) | done | `flaxative-core/src/chat/navigation.rs`. A manual ack ("Mark as unread") sends `mention_count` (Daily use 22a, #303) |
 
 ## Message actions (spec §3.6)
 
 `MessageActionBar.tsx:463-690`, `MessageContextMenu.tsx:423-664`; native
-`screens/main/message_actions/`, state in `fluxer-core/src/chat/actions.rs`.
+`screens/main/message_actions/`, state in `flaxative-core/src/chat/actions.rs`.
 
 | Area | Original | Status | Native client |
 | --- | --- | --- | --- |
 | Hover bar | 3 quick reactions, Add Reaction, Edit or Reply, Forward, Create thread, More; Shift expands it | done | `message_actions/hover_bar.rs`; screenshot `message_hover_bar` |
 | Context menu | 4 quick reactions, "Add reaction" submenu (16 + "Other reaction…"), "View reactions" | done | `message_actions/menu.rs`; screenshot `message_context_menu` |
 | Context menu | Edit, Reply, Forward, Create thread; Copy message, Pin/Unpin, Bookmark, Mark as unread, Copy message link, Suppress embeds; Remove reactions, Remove all reactions, Delete message; Copy message ID | done | `message_actions/menu.rs`; screenshot `message_context_menu`. Partial: long labels wrap over the next row (#367) |
-| Context menu | Speak message | done | read aloud Task 14 (#1239, #928): "Speak message" after "Copy text" for text that is not blank, "Stop speaking" while anything speaks or waits (the menu closes on the click, spec §9.5); `fluxer-core::chat::actions`, `ui/screens/main/message_actions`; screenshots `message_context_menu`, `message_menu_stop_speaking` |
+| Context menu | Speak message | done | read aloud Task 14 (#1239, #928): "Speak message" after "Copy text" for text that is not blank, "Stop speaking" while anything speaks or waits (the menu closes on the click, spec §9.5); `flaxative-core::chat::actions`, `ui/screens/main/message_actions`; screenshots `message_context_menu`, `message_menu_stop_speaking` |
 | Context menu | Report message | done | the last row of the danger group when `canReportMessage`; the server-driven report modal `modals/report.rs` (Daily use 23, 39; `docs/parity/dailyuse.md`) |
 | Context menu | "Search with…", translators, reverse image search | later (20) | spec §17 Q5; the parity remainder (Settings spec §4.2, #1243) |
 | Failed messages | "Try again", Delete | done | `widgets/message_row.rs` ("Retry") |
@@ -164,7 +164,7 @@ Native `screens/main/search/`, `pins.rs`, `inbox.rs`, `threads/`, `dms/`.
 
 | Area | Original | Status | Native client |
 | --- | --- | --- | --- |
-| Search | Header bar; popout with Recent searches, Filters, Users, Channels, Dates; every filter of `SearchQueryParser.ts` and `-` negations | done | `search/bar.rs`, `search/suggestions.rs`, `fluxer-core/src/chat/search.rs`. Recent searches per guild (DMs per channel) kept in `[chat.recent_searches]`, dates in the local UTC offset (Daily use 7, #315). ↑ and ↓ step through the popout's rows and Enter picks one; the bar's magnifying glass carries the scope's badge and opens the scope menu under the bar; "Clear" in the recent searches' header forgets them; a pagination "…" becomes the page-number field (#395). Partial: suggestions are for the word at the end of the text, not at the cursor (iced's text input does not report its cursor) (#395) |
+| Search | Header bar; popout with Recent searches, Filters, Users, Channels, Dates; every filter of `SearchQueryParser.ts` and `-` negations | done | `search/bar.rs`, `search/suggestions.rs`, `flaxative-core/src/chat/search.rs`. Recent searches per guild (DMs per channel) kept in `[chat.recent_searches]`, dates in the local UTC offset (Daily use 7, #315). ↑ and ↓ step through the popout's rows and Enter picks one; the bar's magnifying glass carries the scope's badge and opens the scope menu under the bar; "Clear" in the recent searches' header forgets them; a pagination "…" becomes the page-number field (#395). Partial: suggestions are for the word at the end of the text, not at the cursor (iced's text input does not report its cursor) (#395) |
 | Search | Results panel 420 px: "{total} results", Sort and Scope, runs grouped by channel, "Jump", 25 per page | done | `search/results.rs`; screenshot `search_results`; a superseded answer is dropped (#353) |
 | Search | "Indexing channel" polled at 1500 ms × 1.25 up to 5000 ms; "No results" | done | screenshot `search_indexing` |
 | Pins | Popout "Pinned messages" 480 × 640, infinite load at 80 %, empty and end states, Jump | done | `pins.rs`; screenshot `pins_popout`. Resizable from its bottom and left edges (min 320 × 200), the size kept on this machine (`popout_resize.rs`, #395) |
@@ -200,29 +200,29 @@ The per-setting statuses are in `docs/parity/settings.toml`; this is the screen-
 
 Sidebar and views of every text channel type (Text chat 43–48); native
 `screens/main/sidebar.rs`, `forum/`, `threads/`, `announcements/`, `dms/notes.rs`,
-`modals/external_link.rs`, state in `fluxer-core/src/chat/{channel_kinds,forums,threads,
+`modals/external_link.rs`, state in `flaxative-core/src/chat/{channel_kinds,forums,threads,
 thread_admin,announcements,links}.rs`.
 
 | Area | Original | Status | Native client |
 | --- | --- | --- | --- |
 | Sidebar | Icons of every type (mature / locked / plain, `ChannelUtils.tsx:109-189`); text bucket before voice | done | `screens/main/sidebar.rs`, `theme/icons.rs`; screenshot `sidebar_channel_types` |
-| Sidebar | Forum and media rows show unread from their posts (`hasForumUnread`) | done | `fluxer-core/src/chat/forums.rs` |
-| Sidebar | Type labels ("Text", "Text (mature)", …) as the name of a channel without one | done | `fluxer_core::channels::type_label`, `main::channel_name`, channel mentions (#479) |
+| Sidebar | Forum and media rows show unread from their posts (`hasForumUnread`) | done | `flaxative-core/src/chat/forums.rs` |
+| Sidebar | Type labels ("Text", "Text (mature)", …) as the name of a channel without one | done | `flaxative_core::channels::type_label`, `main::channel_name`, channel mentions (#479) |
 | Forum | Header without the members toggle and pins; "Post guidelines" collapsed | done | `forum/mod.rs`, `forum/guidelines.rs`; screenshot `forum_list` |
 | Forum | Search card ("Search or create a post...", "New post", Shift+Enter, counts, "Clear") | done | `forum/toolbar.rs`; screenshot `forum_list` |
 | Forum | "Sort & view" popout (Sort by, View as), tag pills with "Clear", `default_tag_setting` | done | `forum/sort_popout.rs`, `forum/toolbar.rs`; screenshot `forum_sort_popout` |
 | Forum | Post list: pinned first, active, "Older posts", "Load older posts"; list and gallery; skeletons, empty, no match, error, indexing | done | `forum/post_list.rs`; screenshots `forum_list`, `forum_gallery`, `forum_empty` |
 | Forum | Post card: pin, "New", tags "+N", title, preview, default reaction, count, new messages, last activity, thumbnail / 4:3 media | done | `forum/post_card.rs`; screenshots `forum_list`, `forum_gallery` |
 | Forum | Post card: the starter's other reactions as reaction pills, one line and "+N", a click toggles the user's own (#620; beyond the original, whose card shows only the default reaction) | done | `forum/post_card.rs`, `reactions::pill_button`; screenshots `forum_list_reactions`, `forum_gallery_reactions` |
-| Forum | Archived-post filter "Show": Active (default: pinned and active posts, no "Older posts", no archived page loaded, a quiet "Show archived posts" at the end that chooses All) / Archived (only archived posts, paged, "Load older posts") / All (the original's list); a fourth group of "Sort & view" (media channels too), named on the pill when not the default ("Sort & view (Archived)"); ignored while searching; remembered per forum in the local settings (`[[chat.forum_filters]]`, at most 100, the most recent first). Archived cards show `Archive` "Archived" in the footer and a quieter title (list and gallery). **Divergence (#780, Charles 2026-11-17):** the original has no such filter (it always lists archived posts under "Older posts", loading the first 25 when there are fewer than 25 active posts) and does not mark archived cards | done | `fluxer-core/src/chat/forums.rs` (`ArchivedFilter`, `ForumFilters`), `fluxer-platform/src/settings.rs`, `forum/sort_popout.rs`, `forum/post_list.rs`, `forum/post_card.rs`; screenshots `forum_sort_popout`, `forum_active_show_archived`, `forum_all_archived_list`, `forum_all_archived_gallery` |
+| Forum | Archived-post filter "Show": Active (default: pinned and active posts, no "Older posts", no archived page loaded, a quiet "Show archived posts" at the end that chooses All) / Archived (only archived posts, paged, "Load older posts") / All (the original's list); a fourth group of "Sort & view" (media channels too), named on the pill when not the default ("Sort & view (Archived)"); ignored while searching; remembered per forum in the local settings (`[[chat.forum_filters]]`, at most 100, the most recent first). Archived cards show `Archive` "Archived" in the footer and a quieter title (list and gallery). **Divergence (#780, Charles 2026-11-17):** the original has no such filter (it always lists archived posts under "Older posts", loading the first 25 when there are fewer than 25 active posts) and does not mark archived cards | done | `flaxative-core/src/chat/forums.rs` (`ArchivedFilter`, `ForumFilters`), `flaxative-platform/src/settings.rs`, `forum/sort_popout.rs`, `forum/post_list.rs`, `forum/post_card.rs`; screenshots `forum_sort_popout`, `forum_active_show_archived`, `forum_all_archived_list`, `forum_all_archived_gallery` |
 | Forum | Card context menu "Pin post" / "Unpin post", "Edit tags" | done | `forum/mod.rs`, `forum/tags_modal.rs` |
-| Forum | Loading: thread sync, archived search (202 retry), archived fallback, `post-data`, op 28 forum unreads | done | `fluxer-core/src/chat/forums.rs`; the archived fallback asks for 25 a page (`FORUM_ARCHIVED_PAGE`, #454), the thread browser 50 (`ARCHIVED_PAGE`) |
+| Forum | Loading: thread sync, archived search (202 retry), archived fallback, `post-data`, op 28 forum unreads | done | `flaxative-core/src/chat/forums.rs`; the archived fallback asks for 25 a page (`FORUM_ARCHIVED_PAGE`, #454), the thread browser 50 (`ARCHIVED_PAGE`) |
 | Forum | Opening a post in the side panel; Shift+click full view; `ForumPostActions` (React to post, Follow, Copy post link) | done | `forum/post_actions.rs`, `threads/panel.rs`; screenshot `forum_post_panel` |
 | Forum | New-post composer: title, body, attach, emoji, tags (5, required, moderated), preview, "Post", errors and slowmode | done | `forum/composer.rs`, `forum/composer_tags.rs`; screenshots `forum_composer`, `forum_composer_tags` |
 | Forum | Forum channel settings (tags, default reaction, layout, sort, guidelines editing) | later (10) | the forum and media Overview and the tags editor (Server administration spec §3.1 rows 51–53, §16); until then a forum's settings have the Permissions tab only; `fluxer-proto` types the endpoints |
 | Media | Always gallery, no "View as"; "Add a description (optional)"; image or video required | done | `forum/media.rs`; screenshots `media_composer`, `media_channel` |
 | Media | `HIDE_MEDIA_DOWNLOAD_OPTIONS` hides download, open in browser and copy | done | `screens/main/media_viewer.rs`; screenshot `media_post_no_downloads` |
-| Link | A click opens `channel.url`; `ExternalLinkWarningModal` with "Always trust **{hostname}**"; every external link uses it | done | `modals/external_link.rs`, `fluxer-core/src/chat/links.rs`; screenshot `external_link_warning` |
+| Link | A click opens `channel.url`; `ExternalLinkWarningModal` with "Always trust **{hostname}**"; every external link uses it | done | `modals/external_link.rs`, `flaxative-core/src/chat/links.rs`; screenshot `external_link_warning` |
 | Link | Invite URLs open the invite modal | done | an invite card under the message joins, a click on the link text opens the accept modal (Daily use 16a, 34a; `docs/parity/dailyuse.md`) |
 | Link | Mature-content channel gate (`MatureContentChannelGate`) | later (20) | no NSFW gate anywhere in this client (spec §15); the parity remainder (Settings spec §4.2, #1243) |
 | Announcements | Publish with its confirm; "Published" once crossposted; publish nudge with "Don't show again" | done | `announcements/publish.rs`, `announcements/nudge.rs`; screenshots `announcement_publish`, `announcement_nudge` |
@@ -237,4 +237,4 @@ thread_admin,announcements,links}.rs`.
 | Threads | Add people to a thread | not planned | no "add to thread" UI exists in the original (spec §18.2.5) |
 | Voice text | The text chat of a voice channel is the full text-chat view, with its unread count on the call surface | done | `screens/main/call/compact.rs`, the unread count in `header.rs`; screenshot `call_view_compact` |
 | Personal notes | Fixed first DM entry, notes header, `PersonalNotesWelcomeSection`, "Purge personal notes" | done | `dms/notes.rs`; screenshot `personal_notes_welcome`; the composer reads "Message Personal notes" (#451) |
-| Gating | Thread types only for thread-enabled guilds | done | `fluxer-core/src/chat/threads.rs` |
+| Gating | Thread types only for thread-enabled guilds | done | `flaxative-core/src/chat/threads.rs` |

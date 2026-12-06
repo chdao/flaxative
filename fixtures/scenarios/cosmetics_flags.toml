@@ -1,4 +1,4 @@
-# Flag banners (`fluxer --devserver cosmetics_flags`; #1528): the `cosmetics_personal` scenario
+# Flag banners (`flaxative --devserver cosmetics_flags`; #1528): the `cosmetics_personal` scenario
 # on a server that also has flag banners and says so (`features.flag_banners` in the discovery
 # document, `flag_banners` in READY's `gateway_features`). The wear routes take `flag`, the
 # reset takes `{flag: true}` (and `{}` takes the flag off too), `GET …/members/@me/cosmetics`

@@ -254,7 +254,7 @@ fn run(repo: &Path, stamp_file: &Path) -> Result<(), String> {
     Ok(())
 }
 
-/// The top two path components, for the log: `crates/fluxer-ui`, `third_party/livekit`.
+/// The top two path components, for the log: `crates/flaxative-ui`, `third_party/livekit`.
 fn group(path: &str) -> String {
     let mut parts = path.split('/');
     match (parts.next(), parts.next(), parts.next()) {
