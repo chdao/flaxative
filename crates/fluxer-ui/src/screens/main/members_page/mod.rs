@@ -31,7 +31,7 @@ pub mod date_range;
 mod table;
 mod toolbar;
 
-pub use table::{JUMP_ID, column_widths, progress_offset};
+pub use table::{JUMP_ID, column_widths, page_jump_field, progress_offset};
 
 use fluxer_core::admin::AdminAction;
 use fluxer_core::admin::members::{

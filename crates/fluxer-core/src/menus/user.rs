@@ -780,6 +780,222 @@ pub(super) fn invite_to_community(app: &App, user_id: Snowflake) -> Option<MenuI
     })
 }
 
+/// The full profile's relationship button (`UserProfileModal.tsx`
+/// `renderPrimaryActionButton`, #629): a square button with its tooltip.
+#[derive(Clone, Debug)]
+pub struct RelationshipButton {
+    pub kind: RelationshipButtonKind,
+    /// The tooltip and the button's name.
+    pub label: &'static str,
+    /// What a click sends ([`FriendSurface::Menu`]'s confirms: Remove, Unblock and Accept
+    /// ask, Shift skips; Cancel and Send act at once).
+    pub action: UserAction,
+}
+
+/// Which relationship button, for its icon.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum RelationshipButtonKind {
+    /// `UserMinusIcon`, "Remove friend".
+    RemoveFriend,
+    /// `ProhibitIcon`, "Unblock user".
+    Unblock,
+    /// `CheckCircleIcon`, "Accept friend request".
+    Accept,
+    /// `ClockCounterClockwiseIcon`, "Cancel friend request".
+    Cancel,
+    /// `UserPlusIcon`, "Send friend request".
+    SendRequest,
+}
+
+/// The relationship button of `user_id`'s full profile: by the relationship, none on one's
+/// own profile, nor for a bot that takes no friend requests (unless blocked).
+#[must_use]
+pub fn relationship_button(app: &App, user_id: Snowflake) -> Option<RelationshipButton> {
+    let target = Target::of(app, user_id)?;
+    if target.me {
+        return None;
+    }
+    let friendly = target.user.is_some_and(friendly_bot);
+    if target.bot && !friendly && !target.blocked() {
+        return None;
+    }
+    let (kind, label, action) = match target.relationship {
+        Some(RelationshipType::Friend) => (
+            RelationshipButtonKind::RemoveFriend,
+            "Remove friend",
+            FriendAction::Remove(user_id),
+        ),
+        Some(RelationshipType::Blocked) => (
+            RelationshipButtonKind::Unblock,
+            "Unblock user",
+            FriendAction::Unblock(user_id),
+        ),
+        Some(RelationshipType::IncomingRequest) => (
+            RelationshipButtonKind::Accept,
+            "Accept friend request",
+            FriendAction::Accept(user_id),
+        ),
+        Some(RelationshipType::OutgoingRequest) => (
+            RelationshipButtonKind::Cancel,
+            "Cancel friend request",
+            FriendAction::Cancel(user_id),
+        ),
+        Some(RelationshipType::Unknown(_)) => return None,
+        None => (
+            RelationshipButtonKind::SendRequest,
+            "Send friend request",
+            FriendAction::Send(user_id),
+        ),
+    };
+    Some(RelationshipButton {
+        kind,
+        label,
+        action: UserAction::Friend {
+            action,
+            surface: FriendSurface::Menu,
+            confirmed: false,
+        },
+    })
+}
+
+/// The full profile's "More" menu (`UserProfileModal.tsx` `openMoreOptionsMenu`, #629):
+/// "View global profile" / "View community profile" while the open profile has a
+/// per-community one; "Start voice call" and "Start video call" for a friend (not a bot)
+/// without a call going on, when their DM is known; "Copy username" and "Copy user ID";
+/// "Remove friend" for a friend; "Block" (or "Unblock") for anyone but oneself and the
+/// system user. Not built: "Report user profile" and the picture rows.
+#[must_use]
+pub fn profile_more(app: &App, user_id: Snowflake) -> MenuModel {
+    let Some(target) = Target::of(app, user_id) else {
+        return MenuModel::default();
+    };
+    let switch = match app.profiles.modal {
+        Some(modal)
+            if modal.user_id == user_id && crate::selectors::profile::has_guild_profile(app) =>
+        {
+            vec![if modal.global {
+                MenuItem::action(
+                    "view-community-profile",
+                    "View community profile",
+                    UserAction::ShowGlobalProfile(false),
+                )
+            } else {
+                MenuItem::action(
+                    "view-global-profile",
+                    "View global profile",
+                    UserAction::ShowGlobalProfile(true),
+                )
+            }]
+        }
+        _ => Vec::new(),
+    };
+    // `StartVideoCallMenuItem` starts the same call (the camera stays off, as the friends
+    // page's "More" menu).
+    let mut calls = Vec::new();
+    if target.friend()
+        && let Some(voice) = start_voice_call(app, &target)
+        && let MenuItemKind::Action(start) = &voice.kind
+    {
+        let video = MenuItem::action("start-video-call", "Start video call", start.clone());
+        calls.push(voice);
+        calls.push(video);
+    }
+    let copies = vec![
+        MenuItem::action(
+            "copy-username",
+            "Copy username",
+            UserAction::CopyUsername(user_id),
+        ),
+        copy_user_id(user_id),
+    ];
+    let remove = if !target.me && target.friend() {
+        vec![
+            friend_row(
+                "remove-friend",
+                "Remove friend",
+                FriendAction::Remove(user_id),
+            )
+            .with_danger(),
+        ]
+    } else {
+        Vec::new()
+    };
+    let block = if target.me || target.system() {
+        Vec::new()
+    } else {
+        vec![block_row(user_id, target.blocked())]
+    };
+    MenuModel {
+        groups: vec![switch, calls, copies, remove, block],
+    }
+}
+
+/// The menu of the profile's "Add role" button (`AddRoleButton` → `ManageRolesMenuContent`,
+/// `RoleManagement.tsx`; #217): every role but @everyone, highest first, as checkboxes that
+/// send [`MemberAction::ToggleRole`] (the menu stays open, `closeOnChange={false}`), faded
+/// where the user may not manage the role. A guild without roles has the one row "No roles
+/// yet. Add roles in Community settings > Roles", which opens that tab. Empty without
+/// MANAGE_ROLES or for a member the client does not know.
+#[must_use]
+pub fn manage_roles(app: &App, guild_id: Snowflake, user_id: Snowflake) -> MenuModel {
+    let known = app
+        .guilds
+        .by_id
+        .get(&guild_id)
+        .is_some_and(|record| record.members.contains_key(&user_id));
+    let manage = app.session.user().is_some_and(|me| {
+        app.guilds
+            .guild_permissions(me.id, guild_id)
+            .contains(Permissions::MANAGE_ROLES)
+    });
+    if !known || !manage {
+        return MenuModel::default();
+    }
+    let checks = members::roles_menu(app, guild_id, user_id);
+    let rows = if checks.is_empty() {
+        vec![MenuItem::action(
+            "open-roles-settings",
+            format!(
+                "{NO_ROLES_YET} {} > Roles",
+                super::guild::COMMUNITY_SETTINGS
+            ),
+            UserAction::Admin(AdminAction::OpenGuildSettings {
+                guild_id,
+                tab: Some(crate::admin::GuildTab::Roles),
+            }),
+        )]
+    } else {
+        checks
+            .into_iter()
+            .map(|check| MenuItem {
+                id: format!("role-{}", check.role).into(),
+                label: check.name,
+                kind: if check.enabled {
+                    MenuItemKind::Toggle {
+                        checked: check.checked,
+                        action: member_action(MemberAction::ToggleRole {
+                            guild_id,
+                            user_id,
+                            role_id: check.role,
+                        }),
+                    }
+                } else {
+                    MenuItemKind::DisabledToggle {
+                        checked: check.checked,
+                    }
+                },
+                danger: false,
+                hint: None,
+            })
+            .collect()
+    };
+    MenuModel { groups: vec![rows] }
+}
+
+/// The start of the add-role menu's row in a guild without roles
+/// (`NO_ROLES_YET_ADD_ROLES_IN_DESCRIPTOR`).
+const NO_ROLES_YET: &str = "No roles yet. Add roles in";
+
 /// "Roles ▸" (`ManageRolesMenuItem`). With MANAGE_ROLES ([`perms::ModerationCaps::roles`]):
 /// every role but @everyone, highest first, as checkboxes ([`members::roles_menu`]), each
 /// sending [`MemberAction::ToggleRole`] at once, and faded where the user may not manage

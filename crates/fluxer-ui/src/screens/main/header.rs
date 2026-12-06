@@ -62,6 +62,8 @@ pub struct Tools<'q> {
     pub pins: Option<bool>,
     /// The search bar with its query; `None` without an open channel.
     pub search: Option<&'q str>,
+    /// The search scope the bar's glass shows, and whether its menu is open (#395).
+    pub search_scope: Option<search::bar::Scope>,
     /// The inbox popout is open.
     pub inbox_open: bool,
     /// "Follow" after the name of this announcement channel (Text chat 48).
@@ -304,9 +306,9 @@ pub fn view<'a>(
         )
     });
     let search_width = search_width(tools.thread_panel);
-    let search_bar = tools
-        .search
-        .map(|query| search::bar::view_width(query, search_width).map(Message::Search));
+    let search_bar = tools.search.map(|query| {
+        search::bar::view_width(query, search_width, tools.search_scope).map(Message::Search)
+    });
     // Under the client's title bar the inbox is the bar's (#1500).
     let inbox = (!crate::widgets::title_bar::bar_drawn()).then(|| {
         tool_button_with_keys(

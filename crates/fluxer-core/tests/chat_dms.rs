@@ -625,6 +625,36 @@ fn group_icon_data_uri_static_only() {
     );
 }
 
+/// A recipient typing turns the DM row's status dot into the typing pill
+/// (`DMListItem.tsx:130`, #383): the other user of a DM, any recipient of a group; the user
+/// typing elsewhere does not count.
+#[test]
+fn dm_row_typing_follows_the_recipients() {
+    let mut app = app();
+    let typing = |channel: Snowflake, user: Snowflake| {
+        CoreEvent::Gateway(GatewayEvent::TypingStart {
+            channel_id: channel,
+            user_id: user,
+            timestamp: 1_794_492_130,
+            guild_id: None,
+        })
+    };
+    assert!(!dm_row(&app, ADA_DM).expect("DM row").typing);
+    assert!(!dm_row(&app, GROUP).expect("group row").typing);
+
+    app.apply(typing(ADA_DM, ADA));
+    assert!(dm_row(&app, ADA_DM).expect("DM row").typing);
+    assert!(!dm_row(&app, GROUP).expect("group row").typing);
+
+    app.apply(typing(GROUP, BOB));
+    assert!(dm_row(&app, GROUP).expect("group row").typing);
+
+    // Someone who is not a recipient of the DM does not light it.
+    let mut other = app_with(well_known());
+    other.apply(typing(ADA_DM, BOB));
+    assert!(!dm_row(&other, ADA_DM).expect("DM row").typing);
+}
+
 #[test]
 fn dm_row_cluster_two_and_three() {
     let mut app = app();

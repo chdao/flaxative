@@ -510,6 +510,15 @@ pub fn preview(app: &App) -> ProfilePopout {
             };
         }
         card.accent = profile::accent_color(&partial, draft.accent_color);
+        // The badges the draft's settings show, once the preview has answered
+        // (`previewProfileBadges ?? cachedProfileBadges`).
+        if let Some(shown) = &app.profile_edit.badges.shown {
+            let static_cdn = match &app.session.auth {
+                Auth::LoggedIn { endpoints, .. } => Some(endpoints.static_cdn.as_str()),
+                _ => None,
+            };
+            card.badges = profile::badges(static_cdn, shown);
+        }
     }
     card
 }

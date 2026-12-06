@@ -169,6 +169,12 @@ impl Search {
                 self.open = true;
                 self.search(ctx, 1, None, effects);
             }
+            SearchAction::ClearRecent => {
+                let view = View::from_ctx(ctx);
+                if let Some(channel) = view.selected_channel() {
+                    self.recent.remove(&RecentSearchScope::of(channel));
+                }
+            }
             SearchAction::Page(page) => {
                 if self.query.is_some() && (1..=MAX_PAGE).contains(page) {
                     self.search(ctx, *page, None, effects);

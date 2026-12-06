@@ -64,7 +64,7 @@ const SCREENSHARE_SCREENS: [&str; 22] = [
 
 /// The screens of the Text chat plan's Phase 3 (Tasks 22 to 33) and the two of its Phase 0 UI
 /// spikes (Tasks 8 and 9), by golden name.
-const TEXTCHAT_SCREENS: [&str; 50] = [
+const TEXTCHAT_SCREENS: [&str; 51] = [
     // Text chat 8, 9: inline emoji and code highlighting.
     "rich_text_emoji",
     "rich_text_jumbo",
@@ -120,6 +120,7 @@ const TEXTCHAT_SCREENS: [&str; 50] = [
     "thread_panel",
     // 32: DMs.
     "dm_list",
+    "dm_list_typing",
     "friend_picker",
     "group_dm_welcome",
     "group_settings",

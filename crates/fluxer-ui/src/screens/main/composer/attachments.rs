@@ -179,6 +179,8 @@ impl Previews {
             .by_channel
             .values()
             .flat_map(|draft| draft.attachments.iter().map(|pending| &pending.file))
+            // The thread create pane's starter files (#392).
+            .chain(app.chat.threads.all_starter_files())
             .filter(|file| previewable(file))
             .collect();
         self.by_file
@@ -385,6 +387,70 @@ pub fn drop_index(from: usize, target: usize, after: bool) -> usize {
     to
 }
 
+/// What a tray message changes in the files of a tray.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum TrayChange {
+    /// "Spoiler attachment" / "Remove spoiler" of the tile at `index`.
+    Spoiler { index: usize, spoiler: bool },
+    /// "Remove attachment" of the tile at `index`.
+    Remove(usize),
+    /// The tile at `from` dropped so that it lands at `to`.
+    Move { from: usize, to: usize },
+}
+
+/// Applies `message` (but [`Message::Edit`], which the composer handles) to the tray state
+/// over `tiles` and says what it changes in the files, if anything: the drag of a tile, a
+/// click that uncovers a spoiler, the bar's buttons.
+pub fn apply(state: &mut State, message: Message, tiles: &[TileView]) -> Option<TrayChange> {
+    match message {
+        Message::ToggleSpoiler(index) => tiles.get(index).map(|tile| TrayChange::Spoiler {
+            index,
+            spoiler: !tile.spoiler,
+        }),
+        Message::Remove(index) if index < tiles.len() => {
+            state.drag = None;
+            Some(TrayChange::Remove(index))
+        }
+        Message::Remove(_) | Message::Edit(_) => None,
+        Message::Press(index) => {
+            state.drag = (index < tiles.len()).then_some(Drag {
+                from: index,
+                over: None,
+            });
+            None
+        }
+        Message::Move { index, after } => {
+            if let Some(drag) = &mut state.drag {
+                drag.over = (index != drag.from).then_some((index, after));
+            }
+            None
+        }
+        Message::Release(index) => {
+            let drag = state.drag.take()?;
+            match drag.over {
+                Some((target, after)) if target == index && target < tiles.len() => {
+                    Some(TrayChange::Move {
+                        from: drag.from,
+                        to: drop_index(drag.from, target, after),
+                    })
+                }
+                // A click: a covered spoiler opens.
+                None if drag.from == index => {
+                    if let Some(tile) = tiles.get(index).filter(|tile| tile.spoiler) {
+                        state.revealed.insert(tile.file_id);
+                    }
+                    None
+                }
+                _ => None,
+            }
+        }
+        Message::DragEnd => {
+            state.drag = None;
+            None
+        }
+    }
+}
+
 /// Applies `message` (but [`Message::Edit`], which the composer handles) to the tray of
 /// `channel` and says what the store has to hear.
 pub fn update(
@@ -394,63 +460,39 @@ pub fn update(
     channel: Snowflake,
 ) -> Vec<UserAction> {
     let tiles = tiles(app, channel);
-    match message {
-        Message::ToggleSpoiler(index) => tiles
-            .get(index)
-            .map(|tile| UserAction::SetAttachmentSpoiler {
-                channel_id: channel,
-                index,
-                spoiler: !tile.spoiler,
-            })
-            .into_iter()
-            .collect(),
-        Message::Remove(index) if index < tiles.len() => {
-            state.drag = None;
-            vec![UserAction::RemoveAttachment {
-                channel_id: channel,
-                index,
-            }]
-        }
-        Message::Remove(_) | Message::Edit(_) => Vec::new(),
-        Message::Press(index) => {
-            state.drag = (index < tiles.len()).then_some(Drag {
-                from: index,
-                over: None,
-            });
-            Vec::new()
-        }
-        Message::Move { index, after } => {
-            if let Some(drag) = &mut state.drag {
-                drag.over = (index != drag.from).then_some((index, after));
-            }
-            Vec::new()
-        }
-        Message::Release(index) => {
-            let Some(drag) = state.drag.take() else {
-                return Vec::new();
-            };
-            match drag.over {
-                Some((target, after)) if target == index && target < tiles.len() => {
-                    vec![UserAction::MoveAttachment {
-                        channel_id: channel,
-                        from: drag.from,
-                        to: drop_index(drag.from, target, after),
-                    }]
-                }
-                // A click: a covered spoiler opens.
-                None if drag.from == index => {
-                    if let Some(tile) = tiles.get(index).filter(|tile| tile.spoiler) {
-                        state.revealed.insert(tile.file_id);
-                    }
-                    Vec::new()
-                }
-                _ => Vec::new(),
-            }
-        }
-        Message::DragEnd => {
-            state.drag = None;
-            Vec::new()
-        }
+    let change = match apply(state, message, &tiles) {
+        Some(change) => change,
+        None => return Vec::new(),
+    };
+    vec![match change {
+        TrayChange::Spoiler { index, spoiler } => UserAction::SetAttachmentSpoiler {
+            channel_id: channel,
+            index,
+            spoiler,
+        },
+        TrayChange::Remove(index) => UserAction::RemoveAttachment {
+            channel_id: channel,
+            index,
+        },
+        TrayChange::Move { from, to } => UserAction::MoveAttachment {
+            channel_id: channel,
+            from,
+            to,
+        },
+    }]
+}
+
+/// The tile of a picked file that is not in a composer's draft (the thread create pane's
+/// starter files, #392): never a spoiler.
+#[must_use]
+pub fn file_tile(file: &FileRef) -> TileView {
+    TileView {
+        file_id: file.id,
+        extension: extension(&file.name),
+        size: format_size(file.size),
+        icon: icon(FileKind::of(&file.name, &file.content_type)),
+        spoiler: false,
+        name: file.name.clone(),
     }
 }
 
@@ -465,6 +507,26 @@ pub fn view_with<'a>(
     tiles: &[TileView],
     state: &State,
     previews: Option<&Previews>,
+) -> Option<Element<'a, Message>> {
+    tray(tiles, state, previews, true)
+}
+
+/// [`view_with`] whose tiles' bars have "Remove attachment" only (the thread create pane's
+/// starter files, which carry no spoiler or description, #392).
+pub fn view_removable<'a>(
+    tiles: &[TileView],
+    state: &State,
+    previews: Option<&Previews>,
+) -> Option<Element<'a, Message>> {
+    tray(tiles, state, previews, false)
+}
+
+/// The tray; `full` bars have the spoiler and edit buttons too.
+fn tray<'a>(
+    tiles: &[TileView],
+    state: &State,
+    previews: Option<&Previews>,
+    full: bool,
 ) -> Option<Element<'a, Message>> {
     if tiles.is_empty() {
         return None;
@@ -486,6 +548,7 @@ pub fn view_with<'a>(
             line,
             dragging == Some(index),
             dragging.is_some(),
+            full,
         ));
     }
     let tray = mouse_area(
@@ -524,6 +587,7 @@ fn tile_view<'a>(
     line: Option<bool>,
     dragged: bool,
     sorting: bool,
+    full: bool,
 ) -> Element<'a, Message> {
     let hidden = tile.spoiler && !revealed;
     let glyph: Element<'a, Message> = if hidden {
@@ -699,7 +763,7 @@ fn tile_view<'a>(
     // `isSortingList` hides the bars while a tile is dragged.
     if !sorting {
         cell = cell.push(
-            container(action_bar(index, tile.spoiler))
+            container(action_bar(index, tile.spoiler, full))
                 .width(TILE + BAR_SHIFT_X)
                 .align_right(TILE + BAR_SHIFT_X),
         );
@@ -710,34 +774,35 @@ fn tile_view<'a>(
         .into()
 }
 
-/// `AttachmentActionBar`: spoiler, edit, remove.
-fn action_bar<'a>(index: usize, spoiler: bool) -> Element<'a, Message> {
+/// `AttachmentActionBar`: spoiler, edit, remove (remove alone unless `full`).
+fn action_bar<'a>(index: usize, spoiler: bool, full: bool) -> Element<'a, Message> {
     let (spoiler_icon, spoiler_label) = if spoiler {
         (IconName::EyeSlash, REMOVE_SPOILER)
     } else {
         (IconName::Eye, SPOILER_ATTACHMENT)
     };
-    let bar = row![
-        bar_button(
-            spoiler_icon,
-            spoiler_label,
-            Message::ToggleSpoiler(index),
-            false
-        ),
-        bar_button(
-            IconName::Pencil,
-            EDIT_ATTACHMENT,
-            Message::Edit(index),
-            false
-        ),
-        bar_button(
-            IconName::Trash,
-            REMOVE_ATTACHMENT,
-            Message::Remove(index),
-            true
-        ),
-    ]
-    .spacing(BAR_GAP);
+    let mut bar = Row::new().spacing(BAR_GAP);
+    if full {
+        bar = bar
+            .push(bar_button(
+                spoiler_icon,
+                spoiler_label,
+                Message::ToggleSpoiler(index),
+                false,
+            ))
+            .push(bar_button(
+                IconName::Pencil,
+                EDIT_ATTACHMENT,
+                Message::Edit(index),
+                false,
+            ));
+    }
+    let bar = bar.push(bar_button(
+        IconName::Trash,
+        REMOVE_ATTACHMENT,
+        Message::Remove(index),
+        true,
+    ));
     container(bar)
         .padding(BAR_PADDING)
         .style(|theme: &Theme| {

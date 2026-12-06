@@ -83,6 +83,12 @@ pub enum Message {
         user_id: Snowflake,
         bounds: iced::Rectangle,
     },
+    /// The pointer entered (`hovered`) or left a person's name: resting there fetches the
+    /// profile (`useUserProfileHoverPreload`, #218).
+    HoverProfile {
+        user_id: Snowflake,
+        hovered: bool,
+    },
     Link(Link),
 }
 
@@ -159,6 +165,16 @@ pub fn content<'a>(model: &SystemModel, time: &str, full_date: &str) -> Element<
                     user_id,
                     bounds,
                 });
+                let piece = iced::widget::mouse_area(piece)
+                    .on_enter(Message::HoverProfile {
+                        user_id,
+                        hovered: true,
+                    })
+                    .on_exit(Message::HoverProfile {
+                        user_id,
+                        hovered: false,
+                    })
+                    .into();
                 push(&mut pieces, piece, space_before);
                 space_before = false;
             }

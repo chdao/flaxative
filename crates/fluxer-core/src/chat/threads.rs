@@ -28,7 +28,7 @@ use fluxer_proto::{
     ThreadMembersUpdate,
 };
 
-use super::port::{FileRef, ThreadOpenMode, UploadEvent};
+use super::port::{FileDialog, FilePurpose, FileRef, FilesPicked, ThreadOpenMode, UploadEvent};
 use super::{ChatCtx, Effects};
 use crate::app::App;
 use crate::channels::Channels;
@@ -71,6 +71,10 @@ pub struct Threads {
     /// The create request on its way, its parent channel and the first message to send into
     /// the new thread once it is created (`sendThreadStarter`, #392).
     pending_starter: Option<(EffectId, Snowflake, ThreadStarter)>,
+    /// The files picked for the create pane's starter message and the channel the thread is
+    /// started in (the original's `thread-create:{parent}` draft, #392): kept until the
+    /// thread is created, so a failed create keeps them.
+    starter_files: Option<(Snowflake, Vec<FileRef>)>,
     /// `by_id` changed since [`Channels`] last mirrored it.
     changed: bool,
 }
@@ -132,6 +136,7 @@ impl Threads {
             CoreEvent::Gateway(event) => self.on_gateway(event, ctx),
             CoreEvent::Api(result) => self.on_result(result, ctx),
             CoreEvent::User(action) => self.on_user(action, ctx, effects),
+            CoreEvent::Files(picked) => self.on_files(picked),
             // A forum post created with files (Text chat 39).
             CoreEvent::Upload(UploadEvent::ForumPostDone { created, .. }) => {
                 self.upsert(&created.thread, None);
@@ -434,6 +439,13 @@ impl Threads {
                     .is_some_and(|(_, parent, _)| thread.parent_id == Some(*parent))
                     && let Some((_, _, starter)) = self.pending_starter.take()
                 {
+                    if self
+                        .starter_files
+                        .as_ref()
+                        .is_some_and(|(parent, _)| thread.parent_id == Some(*parent))
+                    {
+                        self.starter_files = None;
+                    }
                     self.follow_ups.push(FollowUp::Starter {
                         thread_id: thread.id,
                         starter,
@@ -520,8 +532,47 @@ impl Threads {
                 ctx,
                 effects,
             ),
+            UserAction::OpenFileDialog(dialog @ FileDialog::ThreadStarter { parent }) => {
+                if ctx.channels.by_id.contains_key(parent) {
+                    effects.push(Effect::OpenFileDialog(dialog.clone()));
+                }
+            }
+            UserAction::SetThreadStarterFiles { parent, files } => {
+                self.starter_files = (!files.is_empty()).then(|| (*parent, files.clone()));
+            }
             _ => {}
         }
+    }
+
+    /// Files picked for the create pane's starter message: added to those of the same
+    /// channel, in place of another channel's (#392).
+    fn on_files(&mut self, picked: &FilesPicked) {
+        let FilePurpose::ThreadStarter { parent } = picked.purpose else {
+            return;
+        };
+        if picked.files.is_empty() {
+            return;
+        }
+        match &mut self.starter_files {
+            Some((current, files)) if *current == parent => {
+                files.extend(picked.files.iter().cloned());
+            }
+            slot => *slot = Some((parent, picked.files.clone())),
+        }
+    }
+
+    /// The files picked for the starter message of a thread started in `parent` (#392).
+    #[must_use]
+    pub fn starter_files(&self, parent: Snowflake) -> &[FileRef] {
+        match &self.starter_files {
+            Some((current, files)) if *current == parent => files,
+            _ => &[],
+        }
+    }
+
+    /// Every file picked for a starter message (the shell's image previews).
+    pub fn all_starter_files(&self) -> impl Iterator<Item = &FileRef> {
+        self.starter_files.iter().flat_map(|(_, files)| files)
     }
 
     /// `ThreadGuilds.handleGuild` and `ChannelThreads.ingestGuildThreads`: the key turns

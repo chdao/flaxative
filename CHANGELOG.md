@@ -59,6 +59,15 @@ How lines get their version (nothing to do per release):
 
 ### Fixes
 
+- Profiles open faster: resting on a member, a message author or a voice participant loads their profile ahead, as in the web app; a bio now shows its lists and reveals a spoiler when you click it (#218)
+- The full profile has the friend button (add, remove, accept, cancel or unblock) and a "More" menu with View global / community profile, calls, Copy username, Copy user ID, Remove friend and Block, as in the web app (#629)
+- With Manage Roles, a member's profile has the "Add role" button beside Roles and an X on each role you may manage, so you add and remove roles from the profile as in the web app (#217)
+- Settings → Profile: the preview card shows the badges your Badges switches leave visible instead of the saved ones, and the development server answers the badge preview (#1569)
+- Search: the magnifying glass shows and changes the search scope, "Clear" empties recent searches, and "…" between result pages lets you type a page; inbox entries show their community icon, mentions can be removed, and both lists load more as you scroll (#395)
+- Emoji show as pictures in messages written in Hebrew, Arabic and other right-to-left scripts, in the right reading order, and in profile bios (#295)
+- In the sticker picker, the arrow keys and Enter pick a sticker, and a click on a section's title folds it (kept across your devices), as in the emoji picker (#414)
+- The new thread pane's message box has a plus button to add files to the thread's first message; they show above the text, can be removed or dragged into order, and are sent once the thread is created (#392)
+- In the direct messages list, a conversation's status dot turns into the typing bubble while the other person (or someone in the group) is typing, as in the web app (#383)
 - Invite cards show the community's splash across the top, the invite window shows the community's splash (or the web app's pattern) behind it, and right-clicking an invite card offers Copy community ID and Copy channel ID (#632)
 - The buttons and the switch of the "Your banner" card can be reached with Tab and pressed with Enter or Space (#1567)
 - The community bar shows the green voice badge with a speaker when people are in a community's voice channels (the camera or screen share icon when one is on), and on a direct message whose call has someone in it, as in the web app (#1579)

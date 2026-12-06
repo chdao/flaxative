@@ -43,7 +43,7 @@ use iced::{Color, Element, Font, Length, Pixels, border};
 use time::UtcOffset;
 use url::Url;
 
-pub use self::ast_to_spans::{Block, STRIKETHROUGH_DIM, SpanModel, blocks, spans};
+pub use self::ast_to_spans::{Block, STRIKETHROUGH_DIM, SpanModel, blocks, list_marker, spans};
 pub use self::code_block::{code_block, code_block_selectable};
 use crate::theme::fonts::{FONT_MONO, FONT_SANS};
 use crate::theme::tokens::DARK;
@@ -76,7 +76,7 @@ const MESSAGE_FLAGS: u32 = ParserFlags::ALL
 
 /// `RESTRICTED_USER_BIO_FLAGS` (`fork:fluxer_app/src/features/messaging/utils/markdown/MarkdownParserFlags.ts:37-46`):
 /// no headings, code blocks, role or everyone mentions, subtext, tables or alerts. Lists are
-/// left out as well: this renderer has no list layout yet, so they stay literal text.
+/// drawn ([`Block::List`], #218).
 const BIO_FLAGS: u32 = ParserFlags::ALL
     & !(ParserFlags::ALLOW_HEADINGS
         | ParserFlags::ALLOW_CODE_BLOCKS
@@ -84,8 +84,7 @@ const BIO_FLAGS: u32 = ParserFlags::ALL
         | ParserFlags::ALLOW_EVERYONE_MENTIONS
         | ParserFlags::ALLOW_SUBTEXT
         | ParserFlags::ALLOW_TABLES
-        | ParserFlags::ALLOW_ALERTS
-        | ParserFlags::ALLOW_LISTS);
+        | ParserFlags::ALLOW_ALERTS);
 
 /// Parses a profile bio, with [`BIO_FLAGS`]. Like [`parse_message`], never nothing.
 #[must_use]
@@ -445,6 +444,11 @@ pub fn selectable_blocks(nodes: &[Node], ctx: &RenderCtx<'_>) -> Vec<BlockText> 
                     });
                 }
                 Block::Quote(inner) => walk(inner, out),
+                Block::List { items, .. } => {
+                    for item in items {
+                        walk(item, out);
+                    }
+                }
             }
         }
     }
@@ -459,6 +463,7 @@ fn leaf_count(blocks: &[Block]) -> usize {
         .iter()
         .map(|block| match block {
             Block::Quote(inner) => leaf_count(inner),
+            Block::List { items, .. } => items.iter().map(|item| leaf_count(item)).sum(),
             Block::Paragraph(_) | Block::Code { .. } => 1,
         })
         .sum()
@@ -766,7 +771,7 @@ fn view_block<'a>(block: Block, draw: Draw<'_>, next: &mut usize) -> Element<'a,
                     flow_paragraph(&spans, draw, Some(&images), leaf)
                 }
                 // A user mention that opens a menu needs the flow, which knows its runs.
-                _ if draw.user_menus && has_user_mention(&spans) && !is_rtl_paragraph(&spans) => {
+                _ if draw.user_menus && has_user_mention(&spans) => {
                     flow_paragraph(&spans, draw, None, leaf)
                 }
                 _ => paragraph(&spans, draw, leaf),
@@ -814,8 +819,59 @@ fn view_block<'a>(block: Block, draw: Draw<'_>, next: &mut usize) -> Element<'a,
         .spacing(QUOTE_GAP)
         .height(Length::Shrink)
         .into(),
+        // `.markup ul, ol`: 0.25rem above, the items 0.25rem apart; the marker outside the
+        // text, in a 1.25rem margin (`calc(0.65em + digits × 0.6em)` for numbers).
+        Block::List {
+            ordered,
+            start,
+            depth,
+            items,
+        } => {
+            let size = draw.metrics.size;
+            let last = start.saturating_add(items.len().saturating_sub(1));
+            #[expect(clippy::cast_precision_loss, reason = "a few digits")]
+            let margin = if ordered {
+                size * (0.65 + 0.6 * last.to_string().len() as f32)
+            } else {
+                LIST_MARGIN
+            };
+            let rows: Vec<Element<'a, Message, Theme>> = items
+                .into_iter()
+                .enumerate()
+                .map(|(index, item)| {
+                    let marker =
+                        iced::widget::text(ast_to_spans::list_marker(ordered, start, depth, index))
+                            .size(size)
+                            .line_height(LineHeight::Absolute(Pixels(draw.metrics.line_height)))
+                            .wrapping(iced::widget::text::Wrapping::None);
+                    row![
+                        container(marker)
+                            .width(margin)
+                            .align_x(iced::alignment::Horizontal::Right)
+                            .padding(iced::Padding {
+                                right: LIST_MARKER_GAP,
+                                ..iced::Padding::ZERO
+                            }),
+                        container(view_blocks(item, draw, next)).width(Length::Fill),
+                    ]
+                    .into()
+                })
+                .collect();
+            container(Column::with_children(rows).spacing(BLOCK_GAP))
+                .padding(iced::Padding {
+                    top: BLOCK_GAP,
+                    ..iced::Padding::ZERO
+                })
+                .width(Length::Fill)
+                .into()
+        }
     }
 }
+
+/// `.markup ul { margin-inline-start: 1.25rem }`.
+const LIST_MARGIN: f32 = 20.0;
+/// The space between an outside marker and its item's text (about 0.5em).
+const LIST_MARKER_GAP: f32 = 6.0;
 
 fn paragraph<'a>(
     spans: &[SpanModel],
@@ -873,13 +929,19 @@ fn paragraph<'a>(
     }
 }
 
-/// Whether a paragraph is drawn with [`InlineFlow`]: it has an emoji to show as an image, and
-/// no right-to-left text (which the flow would place in the wrong order).
+/// Whether a paragraph of `spans` is drawn with [`InlineFlow`] when there are emoji images
+/// ([`wants_flow`]).
+#[must_use]
+pub fn uses_flow(spans: &[SpanModel]) -> bool {
+    wants_flow(spans)
+}
+
+/// Whether a paragraph is drawn with [`InlineFlow`]: it has an emoji to show as an image
+/// (right-to-left text too: the flow orders it by the bidi algorithm, #295).
 fn wants_flow(spans: &[SpanModel]) -> bool {
     spans
         .iter()
         .any(|span| (span.emoji.is_some() && !span.hidden) || emoji_pill(span))
-        && !is_rtl_paragraph(spans)
 }
 
 /// Whether a span is a mention pill (a channel's, a role's, a user's) whose name has Unicode
@@ -962,21 +1024,9 @@ fn emoji_pill_box<'a>(
     }
 }
 
-/// Whether a paragraph has right-to-left text, which [`InlineFlow`] would place in the
-/// wrong order.
-fn is_rtl_paragraph(spans: &[SpanModel]) -> bool {
-    spans.iter().any(|span| span.text.chars().any(is_rtl))
-}
-
 /// Whether a paragraph has a user mention that shows (not under a covered spoiler).
 fn has_user_mention(spans: &[SpanModel]) -> bool {
     spans.iter().any(|span| span.user.is_some() && !span.hidden)
-}
-
-/// Characters of right-to-left scripts (Hebrew, Arabic, Syriac, Thaana, N'Ko, …).
-fn is_rtl(c: char) -> bool {
-    matches!(c as u32,
-        0x0590..=0x08FF | 0xFB1D..=0xFDFF | 0xFE70..=0xFEFF | 0x10800..=0x10FFF | 0x1E800..=0x1EFFF)
 }
 
 /// What one span becomes in the flow, before its content is attached.

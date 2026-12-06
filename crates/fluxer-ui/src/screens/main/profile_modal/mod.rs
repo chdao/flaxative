@@ -24,13 +24,15 @@
 //! note when it changed (`UserNoteEditor.tsx` `handleBlur`; the store skips an unchanged
 //! note); whatever else closes the modal saves it first ([`State::save_before_closing`]).
 //! "Add note" opens it with the note edited and focused once the note is known
-//! ([`State::sync`], #629). Left out: the relationship button, the "More" menu, the avatar
-//! and banner menus, the global/community profile switch, and the right-click menus of the
-//! mutual rows.
+//! ([`State::sync`], #629). The header has the relationship button and "More", whose menu
+//! (`fluxer_core::menus::profile_more`) opens over the modal (#629). Left out: "Report user
+//! profile", the avatar and banner menus, the global/community profile switch, and the
+//! right-click menus of the mutual rows.
 
 pub mod mutuals;
 pub mod overview;
 
+use fluxer_core::menus::RelationshipButtonKind;
 use fluxer_core::selectors::profile::{ProfileAction, ProfileModalModel, ProfilePopout};
 use fluxer_core::{App, ProfileTab, SettingsTab, UserAction};
 use fluxer_proto::{Snowflake, UserStatus};
@@ -114,7 +116,14 @@ pub struct State {
     /// The modal "Add note" opened whose note was given the keyboard (#629), so it is given
     /// once per opening.
     note_focused: Option<Snowflake>,
+    /// The spoilers of a bio revealed by a click (#218), by spoiler index, with the user
+    /// whose bio it is: the popout and the full profile of that user share them; another
+    /// user's bio starts hidden.
+    bio_spoilers: Option<(Snowflake, std::collections::BTreeSet<usize>)>,
 }
+
+/// No spoiler revealed.
+static NO_SPOILERS: std::collections::BTreeSet<usize> = std::collections::BTreeSet::new();
 
 #[derive(Debug)]
 struct NoteDraft {
@@ -132,11 +141,37 @@ impl Clone for State {
             }),
             focus: self.focus,
             note_focused: self.note_focused,
+            bio_spoilers: self.bio_spoilers.clone(),
         }
     }
 }
 
 impl State {
+    /// The spoilers of `user_id`'s bio that were revealed (#218).
+    #[must_use]
+    pub fn bio_revealed(&self, user_id: Snowflake) -> &std::collections::BTreeSet<usize> {
+        match &self.bio_spoilers {
+            Some((user, revealed)) if *user == user_id => revealed,
+            _ => &NO_SPOILERS,
+        }
+    }
+
+    /// A click on spoiler `index` of `user_id`'s bio: revealed, or hidden again.
+    pub fn toggle_bio_spoiler(&mut self, user_id: Snowflake, index: usize) {
+        if self
+            .bio_spoilers
+            .as_ref()
+            .is_none_or(|(user, _)| *user != user_id)
+        {
+            self.bio_spoilers = Some((user_id, std::collections::BTreeSet::new()));
+        }
+        if let Some((_, revealed)) = &mut self.bio_spoilers
+            && !revealed.remove(&index)
+        {
+            revealed.insert(index);
+        }
+    }
+
     /// Whether the note on `user_id` is being edited.
     #[must_use]
     pub fn editing(&self, user_id: Snowflake) -> bool {
@@ -242,12 +277,35 @@ pub enum Message {
         guild_id: Option<Snowflake>,
         channel_id: Snowflake,
     },
-    /// Nothing for the store (a bio spoiler).
+    /// Nothing for the store.
     Nothing,
+    /// A spoiler of the bio was clicked: revealed or hidden again (#218).
+    Spoiler(usize),
     /// The community tag chip beside the name (#1530): its tag card (`main::update` takes it
     /// before it gets here).
     OpenTagCard {
         guild_id: Snowflake,
+        bounds: iced::Rectangle,
+    },
+    /// The roles section's "Add role" (#217; `main::update` takes it before it gets here).
+    AddRole {
+        guild_id: Snowflake,
+        user_id: Snowflake,
+        bounds: iced::Rectangle,
+    },
+    /// A pill's "Remove role {name}" (#217).
+    RemoveRole {
+        guild_id: Snowflake,
+        user_id: Snowflake,
+        role_id: Snowflake,
+    },
+    /// The relationship button of the user's profile (#629;
+    /// [`fluxer_core::menus::relationship_button`]).
+    Relationship(Snowflake),
+    /// The "More" button (#629): its menu, under `bounds` (`main::update` takes it before
+    /// it gets here).
+    More {
+        user_id: Snowflake,
         bounds: iced::Rectangle,
     },
 }
@@ -263,6 +321,19 @@ pub fn go_to_voice(guild_id: Option<Snowflake>, channel_id: Snowflake) -> Vec<Us
     ]
 }
 
+/// A pill's "Remove role {name}" (`GuildMemberCommands.removeRole`, #217): the member
+/// action that toggles the role off.
+#[must_use]
+pub fn remove_role(guild_id: Snowflake, user_id: Snowflake, role_id: Snowflake) -> UserAction {
+    UserAction::Admin(fluxer_core::admin::AdminAction::Member(
+        fluxer_core::admin::MemberAction::ToggleRole {
+            guild_id,
+            user_id,
+            role_id,
+        },
+    ))
+}
+
 /// What `message` asks of the store.
 pub fn update(state: &mut State, message: Message, app: &App) -> Vec<UserAction> {
     let Some(open) = app.profiles.modal else {
@@ -270,6 +341,10 @@ pub fn update(state: &mut State, message: Message, app: &App) -> Vec<UserAction>
         return Vec::new();
     };
     match message {
+        Message::Spoiler(index) => {
+            state.toggle_bio_spoiler(open.user_id, index);
+            Vec::new()
+        }
         Message::EditNote => {
             if !state.editing(open.user_id) {
                 state.start_editing(open.user_id, app);
@@ -339,11 +414,25 @@ pub fn update(state: &mut State, message: Message, app: &App) -> Vec<UserAction>
                     go.extend(go_to_voice(guild_id, channel_id));
                     go
                 }
+                Message::RemoveRole {
+                    guild_id,
+                    user_id,
+                    role_id,
+                } => vec![remove_role(guild_id, user_id, role_id)],
+                Message::Relationship(user_id) => {
+                    fluxer_core::menus::relationship_button(app, user_id)
+                        .map(|button| button.action)
+                        .into_iter()
+                        .collect()
+                }
                 Message::Blur
                 | Message::Nothing
                 | Message::EditNote
                 | Message::Note(_)
-                | Message::OpenTagCard { .. } => Vec::new(),
+                | Message::Spoiler(_)
+                | Message::OpenTagCard { .. }
+                | Message::AddRole { .. }
+                | Message::More { .. } => Vec::new(),
             });
             actions
         }
@@ -392,6 +481,12 @@ pub fn wanted(app: &App, local: &crate::app::Local) -> (Vec<Url>, Vec<Url>) {
     if let fluxer_core::Avatar::Remote(image) = &header.avatar {
         add(image, true);
     }
+    // The bio's emoji (#295).
+    let bio_emoji = header
+        .bio
+        .as_deref()
+        .map(|bio| super::profile_popout::bio_emoji_urls(app, bio))
+        .unwrap_or_default();
     if let Some(banner) = &header.banner {
         add(
             banner,
@@ -424,6 +519,7 @@ pub fn wanted(app: &App, local: &crate::app::Local) -> (Vec<Url>, Vec<Url>) {
     }
     still.extend(badge_urls(header));
     still.extend(super::status_popout::wanted(app, [header.user_id]));
+    still.extend(bio_emoji);
     (still, animated)
 }
 
@@ -541,7 +637,7 @@ pub fn view<'a>(
     body = body.push(content);
 
     let card = column![
-        media_header(model, media, accent, inner, scale),
+        media_header(model, app, media, accent, inner, scale),
         container(body)
             .padding(CONTENT_MARGIN * scale)
             .width(Fill)
@@ -568,6 +664,7 @@ pub fn view<'a>(
 /// right (`ProfileMediaHeader`).
 fn media_header<'a>(
     model: &ProfileModalModel,
+    app: &App,
     media: &media::State,
     accent: Color,
     inner: f32,
@@ -593,7 +690,7 @@ fn media_header<'a>(
         border: border::rounded(border::top(RADIUS - BORDER)),
         ..container::Style::default()
     });
-    let buttons = container(action_button(header))
+    let buttons = container(action_buttons(header, app))
         .height(HEADER_MIN * scale)
         .align_y(Center);
     let header_row = container(row![space().width(Fill), buttons])
@@ -640,19 +737,63 @@ fn media_header<'a>(
     .into()
 }
 
-/// "Message" for someone else, "Edit profile" for oneself.
-fn action_button<'a>(header: &ProfilePopout) -> Element<'a, Message> {
-    let (label, glyph, message) = match header.action {
-        Some(ProfileAction::EditProfile) => {
-            ("Edit profile", IconName::PencilSimple, Message::EditProfile)
-        }
-        Some(ProfileAction::Message) => (
-            "Message",
+/// The header's buttons (`renderActionButtons`, #629): "Message" ("Open DM" for a blocked
+/// user), the relationship button and "More" for someone else; "Edit profile" and "More"
+/// for oneself.
+fn action_buttons<'a>(header: &ProfilePopout, app: &App) -> Element<'a, Message> {
+    let user_id = header.user_id;
+    let blocked = fluxer_core::social::relationship(app, user_id).is_some_and(|relationship| {
+        relationship.r#type == fluxer_proto::models::RelationshipType::Blocked
+    });
+    let main = match header.action {
+        Some(ProfileAction::EditProfile) => Some(primary_button(
+            "Edit profile",
+            IconName::PencilSimple,
+            Message::EditProfile,
+        )),
+        Some(ProfileAction::Message) => Some(primary_button(
+            if blocked { "Open DM" } else { "Message" },
             IconName::ChatTeardrop,
-            Message::Message(header.user_id),
-        ),
-        None => return Space::new().into(),
+            Message::Message(user_id),
+        )),
+        None => None,
     };
+    let Some(main) = main else {
+        return Space::new().into();
+    };
+    let mut buttons = row![main].spacing(ACTION_GAP).align_y(Center);
+    if let Some(button) = fluxer_core::menus::relationship_button(app, user_id) {
+        let icon = match button.kind {
+            RelationshipButtonKind::RemoveFriend => IconName::UserMinus,
+            RelationshipButtonKind::Unblock => IconName::Prohibit,
+            RelationshipButtonKind::Accept => IconName::CheckCircle,
+            RelationshipButtonKind::Cancel => IconName::ClockCounterClockwise,
+            RelationshipButtonKind::SendRequest => IconName::UserPlus,
+        };
+        let square = iced::widget::button(square_icon(icon))
+            .width(BUTTON_HEIGHT)
+            .height(BUTTON_HEIGHT)
+            .padding(0)
+            .on_press(Message::Relationship(user_id))
+            .style(crate::theme::palette::button::secondary);
+        buttons = buttons.push(crate::widgets::tooltip::tooltip_for(
+            square,
+            button.label,
+            iced::widget::tooltip::Position::Top,
+        ));
+    }
+    buttons.push(more_button(user_id)).into()
+}
+
+/// `.actionButtons { gap: 0.5rem }`.
+const ACTION_GAP: f32 = 8.0;
+
+/// The small primary button with its icon before the label.
+fn primary_button<'a>(
+    label: &'static str,
+    glyph: IconName,
+    message: Message,
+) -> Element<'a, Message> {
     let content = row![
         svg(icons::svg(glyph))
             .width(16)
@@ -676,6 +817,55 @@ fn action_button<'a>(header: &ProfilePopout) -> Element<'a, Message> {
         .on_press(message)
         .style(crate::theme::palette::button::primary)
         .into()
+}
+
+/// A square secondary button's icon, 16 px in the button's text colour.
+fn square_icon<'a>(glyph: IconName) -> Element<'a, Message> {
+    container(
+        svg(icons::svg(glyph))
+            .width(16)
+            .height(16)
+            .style(|theme: &Theme, status| svg::Style {
+                color: Some(
+                    crate::theme::palette::button::secondary(
+                        theme,
+                        match status {
+                            svg::Status::Hovered => iced::widget::button::Status::Hovered,
+                            svg::Status::Idle => iced::widget::button::Status::Active,
+                        },
+                    )
+                    .text_color,
+                ),
+            }),
+    )
+    .center(BUTTON_HEIGHT)
+    .into()
+}
+
+/// "More" (`DotsThreeIcon` bold, a square secondary button): its menu opens under it, its
+/// right edge on the button's (`openFromElementBottomRight`).
+fn more_button<'a>(user_id: Snowflake) -> Element<'a, Message> {
+    let face = |status: iced::widget::button::Status| -> Element<'a, Message> {
+        container(square_icon(IconName::DotsThree))
+            .width(BUTTON_HEIGHT)
+            .height(BUTTON_HEIGHT)
+            .style(move |theme: &Theme| {
+                let style = crate::theme::palette::button::secondary(theme, status);
+                container::Style {
+                    background: style.background,
+                    border: style.border,
+                    ..container::Style::default()
+                }
+            })
+            .into()
+    };
+    crate::widgets::popout::trigger(
+        iced::widget::hover(
+            face(iced::widget::button::Status::Active),
+            face(iced::widget::button::Status::Hovered),
+        ),
+        move |bounds| Message::More { user_id, bounds },
+    )
 }
 
 /// The notices, the name with the BOT tag, the username with the badges, the pronouns and
@@ -789,6 +979,25 @@ fn user_info<'a>(
 pub(crate) fn popout_message(message: profile_popout::Message) -> Message {
     match message {
         profile_popout::Message::Link(url) => Message::Link(url),
+        profile_popout::Message::Spoiler(index) => Message::Spoiler(index),
+        profile_popout::Message::AddRole {
+            guild_id,
+            user_id,
+            bounds,
+        } => Message::AddRole {
+            guild_id,
+            user_id,
+            bounds,
+        },
+        profile_popout::Message::RemoveRole {
+            guild_id,
+            user_id,
+            role_id,
+        } => Message::RemoveRole {
+            guild_id,
+            user_id,
+            role_id,
+        },
         profile_popout::Message::Voice {
             guild_id,
             channel_id,

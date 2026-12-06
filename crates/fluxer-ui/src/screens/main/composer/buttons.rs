@@ -184,6 +184,18 @@ pub fn expression_button<'a, Message: Clone + 'a>(
     popout::trigger(glyph, on_press)
 }
 
+/// The plus button that opens the file dialog at once (the thread create pane's starter
+/// composer, which has no plus menu here, #392): "Upload file".
+pub fn upload<'a, Message: Clone + 'a>(on_press: Message) -> Element<'a, Message> {
+    styled_button(
+        IconName::PlusFill,
+        super::plus_menu::PlusItem::UploadFile.label(),
+        Some(on_press),
+        false,
+        false,
+    )
+}
+
 /// The plus button: a click reports its bounds (the plus menu opens above it).
 pub fn plus<'a, Message: Clone + 'a>(
     enabled: bool,

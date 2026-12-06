@@ -451,7 +451,7 @@ pub(crate) fn reduce(
             form::resync(state, ProfileDraft::from_user(user));
         }
         CoreEvent::Api(ApiResult::ProfileBadgePreview { id, preview }) => {
-            badges::answered(state, *id, &preview.own_badges);
+            badges::answered(state, *id, preview);
         }
         CoreEvent::EffectFailed { id, error } => {
             badges::failed(state, *id);

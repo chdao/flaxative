@@ -135,6 +135,7 @@ fn without_hover(published: Vec<Message>) -> Vec<Message> {
                     | Message::Hover(_)
                     | Message::Unhover(_)
                     | Message::VoiceGameInView { .. }
+                    | Message::HoverProfile { .. }
             )
         })
         .collect()

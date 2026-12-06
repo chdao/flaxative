@@ -23,8 +23,12 @@
 //! instead when it drags. Hit-testing and the highlight use the layout the widget already
 //! keeps.
 //!
-//! Not supported: right-to-left text (words are placed left to right; callers draw such
-//! paragraphs with iced's `rich_text`).
+//! Right-to-left text (#295): a paragraph with Hebrew, Arabic or another right-to-left
+//! script is laid out word by word, then each line's words and boxes are put in display
+//! order by the Unicode bidi algorithm on a left-to-right paragraph, as the browser draws the
+//! original's message text (`.markup` has no `dir`): right-to-left words read from right to
+//! left, a box (an emoji) or a space between two of them goes with them, numbers keep their
+//! digits' order. A word's own glyphs are shaped by cosmic-text. See [`reorder_bidi`].
 
 use std::collections::HashMap;
 use std::hash::{Hash, Hasher};
@@ -307,6 +311,9 @@ struct Placed {
 }
 
 struct Lines {
+    /// Every word and space is a fragment of its own (a paragraph with right-to-left text,
+    /// whose words [`reorder_bidi`] moves).
+    split: bool,
     max_width: f32,
     line_height: f32,
     strut: (f32, f32),
@@ -319,6 +326,7 @@ impl Lines {
     fn new(max_width: f32, line_height: f32, base_size: f32) -> Self {
         let ascent = baseline_offset(line_height, base_size);
         Self {
+            split: false,
             max_width,
             line_height,
             strut: (ascent, line_height - ascent),
@@ -348,7 +356,7 @@ impl Lines {
 
     /// Appends text to the current line, extending the run's last fragment there.
     fn push_text(&mut self, run: usize, range: Range<usize>, width: f32, size: f32, inset: f32) {
-        if let Some(last) = self.current.last_mut()
+        if let Some(last) = self.current.last_mut().filter(|_| !self.split)
             && last.run == run
             && last.kind == FragmentKind::Text
             && last.range.end == range.start
@@ -441,6 +449,10 @@ fn layout_with(
     widths: &mut Widths,
 ) -> FlowLayout {
     let mut lines = Lines::new(max_width.max(1.0), line_height, base_size);
+    let bidi = shapes
+        .iter()
+        .any(|shape| matches!(shape, Shape::Text { text, .. } if text.chars().any(is_rtl)));
+    lines.split = bidi;
     for (run, shape) in shapes.iter().enumerate() {
         match *shape {
             Shape::Break => lines.finish(),
@@ -493,7 +505,179 @@ fn layout_with(
             }
         }
     }
-    lines.into_layout()
+    let mut layout = lines.into_layout();
+    if bidi {
+        reorder_bidi(&mut layout, shapes);
+    }
+    layout
+}
+
+/// Characters of right-to-left scripts (Hebrew, Arabic, Syriac, Thaana, N'Ko, …): the bidi
+/// classes R and AL.
+#[must_use]
+pub fn is_rtl(c: char) -> bool {
+    matches!(c as u32,
+        0x0590..=0x08FF | 0xFB1D..=0xFDFF | 0xFE70..=0xFEFF | 0x10800..=0x10FFF | 0x1E800..=0x1EFFF)
+}
+
+/// A fragment's bidi class, as far as ordering words needs it.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+enum Class {
+    /// Left-to-right letters.
+    L,
+    /// Right-to-left letters.
+    R,
+    /// A number (European or Arabic digits, no letter before them).
+    Number,
+    /// White space, punctuation, symbols, emoji and other boxes.
+    Neutral,
+}
+
+/// The class of a fragment's text: that of its first strong character, else a number when
+/// it has digits, else neutral.
+fn class_of(text: &str) -> Class {
+    let mut digits = false;
+    for c in text.chars() {
+        if is_rtl(c) {
+            return Class::R;
+        }
+        if c.is_numeric() {
+            digits = true;
+        } else if c.is_alphabetic() {
+            return Class::L;
+        }
+    }
+    if digits {
+        Class::Number
+    } else {
+        Class::Neutral
+    }
+}
+
+/// Puts each line of `layout` (its fragments in the paragraph's order) in display order by
+/// the Unicode bidi algorithm (UAX #9) on a paragraph of level 0, the browser's for a
+/// left-to-right page, at the granularity of the fragments (words, spaces, boxes):
+///
+/// - W7: a number after left-to-right letters (or at the start) is left-to-right;
+/// - N1, N2: neutrals between two right-to-left sides (a number counting as one) are
+///   right-to-left, all others left-to-right;
+/// - I1: right-to-left at level 1, numbers at level 2;
+/// - L1: white space at the end of a line back to level 0;
+/// - L2: from the highest level down to 1, each run of fragments at that level or above is
+///   reversed; the line's fragments then stand side by side from its start.
+fn reorder_bidi(layout: &mut FlowLayout, shapes: &[Shape<'_>]) {
+    let classes: Vec<Class> = layout
+        .fragments
+        .iter()
+        .map(|fragment| match (fragment.kind, shapes.get(fragment.run)) {
+            (FragmentKind::Text, Some(Shape::Text { text, .. })) => {
+                class_of(text.get(fragment.range.clone()).unwrap_or_default())
+            }
+            _ => Class::Neutral,
+        })
+        .collect();
+    // W7: a number preceded by left-to-right letters (or nothing strong) is left-to-right.
+    let mut resolved = classes.clone();
+    let mut last_strong = Class::L;
+    for class in &mut resolved {
+        match *class {
+            Class::L | Class::R => last_strong = *class,
+            Class::Number if last_strong == Class::L => *class = Class::L,
+            _ => {}
+        }
+    }
+    // N1, N2: a run of neutrals takes the direction of its sides when they agree (numbers
+    // count as right-to-left), else the paragraph's (left-to-right).
+    let direction = |class: Class| match class {
+        Class::L => Some(Class::L),
+        Class::R | Class::Number => Some(Class::R),
+        Class::Neutral => None,
+    };
+    let mut at = 0;
+    while at < resolved.len() {
+        if resolved[at] != Class::Neutral {
+            at += 1;
+            continue;
+        }
+        let end = (at..resolved.len())
+            .find(|&i| resolved[i] != Class::Neutral)
+            .unwrap_or(resolved.len());
+        let before = at
+            .checked_sub(1)
+            .and_then(|i| direction(resolved[i]))
+            .unwrap_or(Class::L);
+        let after = resolved
+            .get(end)
+            .and_then(|class| direction(*class))
+            .unwrap_or(Class::L);
+        let side = if before == after { before } else { Class::L };
+        for class in &mut resolved[at..end] {
+            *class = side;
+        }
+        at = end;
+    }
+    // I1: the levels on a level 0 paragraph.
+    let mut levels: Vec<u8> = resolved
+        .iter()
+        .map(|class| match class {
+            Class::L | Class::Neutral => 0,
+            Class::R => 1,
+            Class::Number => 2,
+        })
+        .collect();
+    // L1 and L2, line by line.
+    let mut start = 0;
+    while start < layout.fragments.len() {
+        let line = layout.fragments[start].line;
+        let end = (start..layout.fragments.len())
+            .find(|&i| layout.fragments[i].line != line)
+            .unwrap_or(layout.fragments.len());
+        // L1: the line's trailing white space.
+        for i in (start..end).rev() {
+            let fragment = &layout.fragments[i];
+            let blank = fragment.kind == FragmentKind::Text
+                && matches!(shapes.get(fragment.run), Some(Shape::Text { text, .. })
+                    if text.get(fragment.range.clone()).is_some_and(|piece| piece.trim().is_empty()));
+            if !blank {
+                break;
+            }
+            levels[i] = 0;
+        }
+        let mut order: Vec<usize> = (start..end).collect();
+        let highest = levels[start..end].iter().copied().max().unwrap_or(0);
+        for level in (1..=highest).rev() {
+            let mut i = 0;
+            while i < order.len() {
+                if levels[order[i]] < level {
+                    i += 1;
+                    continue;
+                }
+                let run_end = (i..order.len())
+                    .find(|&j| levels[order[j]] < level)
+                    .unwrap_or(order.len());
+                order[i..run_end].reverse();
+                i = run_end;
+            }
+        }
+        if highest > 0 {
+            let origin = layout.fragments[start..end]
+                .iter()
+                .map(|fragment| fragment.bounds.x)
+                .fold(f32::INFINITY, f32::min);
+            let mut x = if origin.is_finite() { origin } else { 0.0 };
+            // The fragments stay in the paragraph's order (selection and hit-testing walk
+            // them so); only their places change.
+            let mut places = vec![0.0f32; end - start];
+            for index in order {
+                places[index - start] = x;
+                x += layout.fragments[index].bounds.width;
+            }
+            for (fragment, place) in layout.fragments[start..end].iter_mut().zip(places) {
+                fragment.bounds.x = place;
+            }
+        }
+        start = end;
+    }
 }
 
 #[allow(
@@ -770,7 +954,9 @@ fn paragraph(text: &str, font: Font, size: f32, line_height: f32) -> Paragraph {
         size: Pixels(size),
         line_height: LineHeight::Absolute(Pixels(line_height)),
         font,
-        align_x: Alignment::Default,
+        // Left, not the default: a right-to-left word would be aligned to the right of the
+        // unbounded width (#295).
+        align_x: Alignment::Left,
         align_y: alignment::Vertical::Top,
         shaping: Shaping::Advanced,
         wrapping: Wrapping::None,

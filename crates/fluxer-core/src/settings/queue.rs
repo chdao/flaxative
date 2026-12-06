@@ -228,6 +228,8 @@ pub struct PickerParts {
     pub emoji_collapsed: Option<Vec<String>>,
     /// `sticker_picker.usage`.
     pub sticker_usage: Option<BTreeMap<String, UsageStat>>,
+    /// `sticker_picker.collapsed_category_ids` (#414).
+    pub sticker_collapsed: Option<Vec<String>>,
     /// `memes_picker.usage`.
     pub meme_usage: Option<BTreeMap<String, UsageStat>>,
     /// `emoji.skin_tone`.
@@ -254,6 +256,7 @@ impl PickerParts {
         take(&mut self.favorite_emoji_ids, &later.favorite_emoji_ids);
         take(&mut self.emoji_collapsed, &later.emoji_collapsed);
         take(&mut self.sticker_usage, &later.sticker_usage);
+        take(&mut self.sticker_collapsed, &later.sticker_collapsed);
         take(&mut self.meme_usage, &later.meme_usage);
         take(&mut self.skin_tone, &later.skin_tone);
         take(&mut self.favorite_gifs, &later.favorite_gifs);
@@ -273,6 +276,9 @@ impl PickerParts {
         }
         if let Some(usage) = &self.sticker_usage {
             prefs.sticker_picker.usage.clone_from(usage);
+        }
+        if let Some(ids) = &self.sticker_collapsed {
+            prefs.sticker_picker.collapsed_category_ids.clone_from(ids);
         }
         if let Some(usage) = &self.meme_usage {
             prefs.memes_picker.usage.clone_from(usage);

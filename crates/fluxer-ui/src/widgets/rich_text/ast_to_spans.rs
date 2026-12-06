@@ -72,6 +72,80 @@ pub enum Block {
     },
     /// A block quote and its content.
     Quote(Vec<Block>),
+    /// A list (a bio's, #218; messages leave lists literal): its items' blocks, numbered
+    /// from `start` when `ordered`, `depth` lists deep (0 for a list that is in none).
+    List {
+        ordered: bool,
+        start: usize,
+        depth: usize,
+        items: Vec<Vec<Block>>,
+    },
+}
+
+/// The marker of item `index` of a list (`.markup ul` / `ol` and their nested
+/// `list-style-type`s): a disc, a circle, then a square; decimal, lower-alpha, then
+/// lower-roman numbers, each with its dot.
+#[must_use]
+pub fn list_marker(ordered: bool, start: usize, depth: usize, index: usize) -> String {
+    if !ordered {
+        return match depth {
+            0 => "\u{2022}",
+            1 => "\u{25e6}",
+            _ => "\u{25aa}",
+        }
+        .to_owned();
+    }
+    let number = start.saturating_add(index);
+    match depth {
+        0 => format!("{number}."),
+        1 => format!("{}.", alpha(number)),
+        _ => format!("{}.", roman(number)),
+    }
+}
+
+/// `lower-alpha`: 1 is a, 26 z, 27 aa.
+fn alpha(mut number: usize) -> String {
+    if number == 0 {
+        return "0".to_owned();
+    }
+    let mut letters = Vec::new();
+    while number > 0 {
+        number -= 1;
+        letters.push(char::from(b'a' + u8::try_from(number % 26).unwrap_or(0)));
+        number /= 26;
+    }
+    letters.iter().rev().collect()
+}
+
+/// `lower-roman`, for 1 to 3999 (decimal beyond, as browsers do).
+fn roman(number: usize) -> String {
+    if number == 0 || number >= 4000 {
+        return number.to_string();
+    }
+    const PARTS: [(usize, &str); 13] = [
+        (1000, "m"),
+        (900, "cm"),
+        (500, "d"),
+        (400, "cd"),
+        (100, "c"),
+        (90, "xc"),
+        (50, "l"),
+        (40, "xl"),
+        (10, "x"),
+        (9, "ix"),
+        (5, "v"),
+        (4, "iv"),
+        (1, "i"),
+    ];
+    let mut left = number;
+    let mut out = String::new();
+    for (value, part) in PARTS {
+        while left >= value {
+            out.push_str(part);
+            left -= value;
+        }
+    }
+    out
 }
 
 /// The block structure of a message.
@@ -82,6 +156,7 @@ pub fn blocks(nodes: &[Node], ctx: &RenderCtx<'_>) -> Vec<Block> {
         ctx,
         colors: theme.colors(),
         next_spoiler: 0,
+        list_depth: 0,
     };
     let mut out = Vec::new();
     builder.walk(nodes, &Style::default(), &mut out);
@@ -135,6 +210,36 @@ fn flatten(blocks: Vec<Block>, out: &mut Vec<SpanModel>) {
                 flatten(inner, &mut quoted);
                 for span in quoted {
                     push_span(out, span);
+                }
+            }
+            Block::List {
+                ordered,
+                start,
+                depth,
+                items,
+            } => {
+                for (index, item) in items.into_iter().enumerate() {
+                    if index > 0 {
+                        push_span(
+                            out,
+                            SpanModel {
+                                text: "\n".to_owned(),
+                                ..SpanModel::default()
+                            },
+                        );
+                    }
+                    push_span(
+                        out,
+                        SpanModel {
+                            text: format!("{} ", list_marker(ordered, start, depth, index)),
+                            ..SpanModel::default()
+                        },
+                    );
+                    let mut inner = Vec::new();
+                    flatten(item, &mut inner);
+                    for span in inner {
+                        push_span(out, span);
+                    }
                 }
             }
         }
@@ -195,6 +300,7 @@ fn tidy(blocks: &mut Vec<Block>) {
                 spans.retain(|span| !span.text.is_empty());
             }
             Block::Quote(inner) => tidy(inner),
+            Block::List { items, .. } => items.iter_mut().for_each(tidy),
             Block::Code { .. } => {}
         }
     }
@@ -238,6 +344,8 @@ struct Builder<'c> {
     ctx: &'c RenderCtx<'c>,
     colors: &'c Colors,
     next_spoiler: usize,
+    /// How many lists the node being walked is in.
+    list_depth: usize,
 }
 
 impl Builder<'_> {
@@ -341,6 +449,28 @@ impl Builder<'_> {
                 self.walk(children, style, &mut inner);
                 out.push(Block::Quote(inner));
             }
+            // Only a bio's parser makes lists (`parse_bio`).
+            Node::List { ordered, items } => {
+                let start = items.first().and_then(|item| item.ordinal).unwrap_or(1);
+                let depth = self.list_depth;
+                self.list_depth += 1;
+                let items = items
+                    .iter()
+                    .map(|item| {
+                        let mut inner = Vec::new();
+                        self.walk(&item.children, style, &mut inner);
+                        tidy(&mut inner);
+                        inner
+                    })
+                    .collect();
+                self.list_depth -= 1;
+                out.push(Block::List {
+                    ordered: *ordered,
+                    start,
+                    depth,
+                    items,
+                });
+            }
             // `.markup .link { text-decoration: var(--link-decoration, none) }`: underlined
             // with "Always underline links".
             Node::Link { text, url, .. } => {
@@ -410,7 +540,6 @@ impl Builder<'_> {
             // Not rendered natively yet (and not produced for messages, see
             // `parse_message`): show the plain text rather than nothing.
             Node::Heading { .. }
-            | Node::List { .. }
             | Node::Table { .. }
             | Node::TableRow { .. }
             | Node::TableCell { .. }

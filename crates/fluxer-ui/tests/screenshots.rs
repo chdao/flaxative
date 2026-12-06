@@ -1531,6 +1531,42 @@ fn profile_popout_member_matches_golden() {
     assert_matches_golden("profile_popout_member", &image, DEFAULT_TOLERANCE);
 }
 
+/// Ada's profile from her member list row with the roles menu of "Add role" open over it
+/// (#217, `ManageRolesMenuContent`): the community's roles as checkboxes with their dots,
+/// hers checked.
+#[test]
+#[ignore = "needs a Vulkan adapter; run by `cargo xtask ci` when FLUXER_SCREENSHOT_TESTS=1"]
+fn profile_popout_roles_menu_matches_golden() {
+    let mut app = basic_scenario();
+    let profile = serde_json::from_str(include_str!("../../../fixtures/rest/user_profile.json"))
+        .expect("user_profile.json");
+    let anchor = fluxer_core::ProfileAnchor {
+        x: 1024.0,
+        y: 132.0,
+        width: 248.0,
+        height: 40.0,
+    };
+    with_profile(&mut app, ADA, anchor, profile);
+    let mut local = local_with_badges(&app);
+    let opened = fluxer_ui::screens::main::update(
+        &mut local,
+        fluxer_ui::screens::main::Message::Profile(
+            fluxer_ui::screens::main::profile_popout::Message::AddRole {
+                guild_id: common::GUILD,
+                user_id: Snowflake(ADA),
+                bounds: iced::Rectangle::new(
+                    iced::Point::new(990.0, 420.0),
+                    iced::Size::new(16.0, 16.0),
+                ),
+            },
+        ),
+        &app,
+    );
+    assert!(opened.is_empty());
+    let image = render(view(&app, &local), SIZE);
+    assert_matches_golden("profile_popout_roles_menu", &image, DEFAULT_TOLERANCE);
+}
+
 /// Relay's profile from a message author: no banner, so the banner is the accent colour;
 /// the BOT tag; no bio, no roles.
 #[test]
@@ -2440,6 +2476,28 @@ fn dm_list_matches_golden() {
         ));
     let image = render(view(&app, &local), SIZE);
     assert_matches_golden("dm_list", &image, DEFAULT_TOLERANCE);
+}
+
+/// The DM list while ada types in her DM and in the group "Weekend plans" (#383): both
+/// status dots become the typing pill with its three dots (`DMListItem.tsx` `isTyping`).
+#[test]
+#[ignore = "needs a Vulkan adapter; run by `cargo xtask ci` when FLUXER_SCREENSHOT_TESTS=1"]
+fn dm_list_typing_matches_golden() {
+    let mut app = common::textchat_app(None);
+    user(&mut app, UserAction::SelectChannel(common::DM_ADA));
+    for channel in [common::DM_ADA, common::GROUP_DM] {
+        app.apply(CoreEvent::Gateway(
+            fluxer_proto::GatewayEvent::TypingStart {
+                channel_id: channel,
+                user_id: Snowflake(common::ADA),
+                timestamp: 1_794_492_130,
+                guild_id: None,
+            },
+        ));
+    }
+    let local = local_for(&app);
+    let image = render(view(&app, &local), SIZE);
+    assert_matches_golden("dm_list_typing", &image, DEFAULT_TOLERANCE);
 }
 
 /// The guild rail of the devserver `textchat` scenario with Forked open while two
@@ -7460,6 +7518,41 @@ fn profile_modal_overview_matches_golden() {
     assert_matches_golden("profile_modal_overview", &image, DEFAULT_TOLERANCE);
 }
 
+/// Grace's full profile with its "More" menu open under the button (#629,
+/// `openMoreOptionsMenu`): "Copy username", "Copy user ID" and "Block", over the modal.
+#[test]
+#[ignore = "needs a Vulkan adapter; run by `cargo xtask ci` when FLUXER_SCREENSHOT_TESTS=1"]
+fn profile_modal_more_menu_matches_golden() {
+    let mut app = grace_in_forked();
+    user(
+        &mut app,
+        UserAction::OpenProfileModal {
+            user_id: Snowflake(common::GRACE),
+            guild_id: Some(common::GUILD),
+            tab: fluxer_core::ProfileTab::Overview,
+        },
+    );
+    answer_grace(&mut app);
+    let mut local = local_with_badges(&app);
+    // About where the modal's "More" button is at 1280 × 1024.
+    let opened = fluxer_ui::screens::main::update(
+        &mut local,
+        fluxer_ui::screens::main::Message::ProfileModal(
+            fluxer_ui::screens::main::profile_modal::Message::More {
+                user_id: Snowflake(common::GRACE),
+                bounds: iced::Rectangle::new(
+                    iced::Point::new(910.0, 373.0),
+                    iced::Size::new(34.0, 34.0),
+                ),
+            },
+        ),
+        &app,
+    );
+    assert!(opened.is_empty());
+    let image = render(view(&app, &local), (1280, 1024));
+    assert_matches_golden("profile_modal_more_menu", &image, DEFAULT_TOLERANCE);
+}
+
 /// The same on "Mutual places (2)" (`ProfileBody.tsx` `renderMutualCommunitiesGroupsList`):
 /// the group "Weekend plans", the divider, then Forked with its icon.
 #[test]
@@ -10632,10 +10725,30 @@ fn settings_profile_app(banner: bool) -> App {
     ] }))
     .expect("limit document");
     app.session.limits = Some(Box::new(limits));
-    user(
-        &mut app,
-        UserAction::OpenSettings(Some(SettingsTab::MyProfile)),
-    );
+    let effects = app.apply(CoreEvent::User(UserAction::OpenSettings(Some(
+        SettingsTab::MyProfile,
+    ))));
+    // The badge preview answers as the server would (#1569): the Badges section lists the
+    // badges held and the preview card draws the ones shown.
+    let preview = effects.iter().find_map(|effect| match effect {
+        fluxer_core::Effect::Api {
+            id,
+            req: fluxer_core::ApiRequest::PreviewProfileBadges(_),
+        } => Some(*id),
+        _ => None,
+    });
+    if let Some(id) = preview {
+        let answer: fluxer_proto::models::ProfileBadgePreview = serde_json::from_str(include_str!(
+            "../../../fixtures/rest/profile_badge_preview.json"
+        ))
+        .expect("badge preview fixture");
+        app.apply(CoreEvent::Api(
+            fluxer_core::ApiResult::ProfileBadgePreview {
+                id,
+                preview: Box::new(answer),
+            },
+        ));
+    }
     app
 }
 

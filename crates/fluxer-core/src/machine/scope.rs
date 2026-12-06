@@ -285,6 +285,7 @@ fn user_scope(action: &UserAction) -> Scope {
         | UserAction::PickGif { .. }
         | UserAction::ToggleFavoriteEmoji(..)
         | UserAction::ToggleEmojiSection(..)
+        | UserAction::ToggleStickerSection(..)
         | UserAction::ToggleFavoriteGif(..)
         | UserAction::SetSkinTone(..)
         | UserAction::GifSearch(..)
@@ -309,6 +310,9 @@ fn user_scope(action: &UserAction) -> Scope {
         | UserAction::OpenThread(..)
         | UserAction::CloseThread
         | UserAction::CreateThread { .. }
+        | UserAction::SetThreadStarterFiles { .. }
+        | UserAction::LoadMoreInbox
+        | UserAction::RemoveRecentMention(..)
         | UserAction::CreateDm { .. }
         | UserAction::EditGroupDm { .. }
         | UserAction::AddRecipients { .. }
@@ -377,6 +381,7 @@ fn user_scope(action: &UserAction) -> Scope {
         | UserAction::LeaveGroup { .. }
         | UserAction::PinDm { .. }
         | UserAction::CopyId(..)
+        | UserAction::CopyUsername(..)
         | UserAction::CopyChannelLink(..)
         | UserAction::CopyLinkChannelUrl(..)
         | UserAction::OpenNotificationSettings { .. }
@@ -390,6 +395,8 @@ fn user_scope(action: &UserAction) -> Scope {
         | UserAction::OpenProfileModal { .. }
         | UserAction::AddNote { .. }
         | UserAction::CloseProfileModal
+        | UserAction::ShowGlobalProfile(_)
+        | UserAction::HoverProfile { .. }
         | UserAction::SaveNote { .. }
         | UserAction::DeleteAttachment { .. }
         | UserAction::FavoriteAttachment { .. }

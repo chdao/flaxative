@@ -306,17 +306,28 @@ fn inbox_tabs() {
         items: saved,
     }));
     let model = inbox::model(&app).expect("open");
-    let inbox::Body::Cards { cards, end } = &model.body else {
+    let inbox::Body::Cards {
+        cards,
+        end,
+        loading_more,
+    } = &model.body
+    else {
         panic!("cards, not {:?}", model.body);
     };
+    assert!(!loading_more);
     assert_eq!(cards.len(), 2);
+    // The community's icon (or acronym) before the channel's name (#395).
+    assert!(matches!(&cards[0].source, inbox::Source::Guild { name, .. } if name == "Forked"));
     assert!(cards[0].message.is_some());
     assert_eq!(cards[0].channel_label, "general");
     assert!(
         cards[1].message.is_none(),
         "a bookmark the user lost access to"
     );
-    assert_eq!(*end, ("You've reached the end", "That's all of them."));
+    assert_eq!(
+        *end,
+        Some(("You've reached the end", "That's all of them."))
+    );
 
     // Remove bookmark and Jump.
     let first = &cards[0];
@@ -367,17 +378,24 @@ fn inbox_tabs() {
             .collect::<Vec<_>>(),
         [false, true]
     );
-    let inbox::Body::Cards { cards, end } = &model.body else {
+    let inbox::Body::Cards { cards, end, .. } = &model.body else {
         panic!("cards, not {:?}", model.body);
     };
     assert_eq!(cards.len(), 1);
-    assert!(!cards[0].removable, "recent mentions have no X here");
+    // A mention's X is "Remove mention" (#395).
+    assert!(cards[0].removable && cards[0].mention);
+    same(
+        &inbox::update(inbox::Message::RemoveMention(cards[0].message_id), &app),
+        &[UserAction::RemoveRecentMention(cards[0].message_id)],
+    );
+    // One short page: the whole list, no next page when scrolled to its end.
+    assert!(inbox::update(inbox::Message::Scrolled(true), &app).is_empty());
     assert_eq!(
         *end,
-        (
+        Some((
             "You've reached the end",
             "You've seen all your recent mentions. More will appear here soon."
-        )
+        ))
     );
 
     // An empty tab.

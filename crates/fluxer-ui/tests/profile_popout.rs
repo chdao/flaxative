@@ -376,3 +376,257 @@ fn a_member_without_roles_shows_the_section_to_role_managers() {
     assert!(!popout.can_manage_roles);
     assert!(!profile_popout::sections(&popout).contains(&profile_popout::Section::Roles));
 }
+
+/// Adding and removing a role from the profile (#217; `RoleManagement.tsx`): a role the
+/// owner may manage is removable from its pill; "Add role" opens the community's roles as
+/// checkboxes over the profile, and a checkbox toggles the role with the menu left open.
+#[test]
+fn roles_are_added_and_removed_from_the_popout() {
+    use fluxer_core::admin::{AdminAction, MemberAction};
+    use fluxer_core::menus::MenuItemKind;
+    use main::menus;
+
+    let mut app = app();
+    let mut local = Local::default();
+    open(&mut app, &mut local, ADA, Rectangle::default());
+    let mods = Snowflake(900);
+    let helpers = Snowflake(901);
+    {
+        let guild = app.guilds.by_id.get_mut(&GUILD).expect("guild");
+        for (id, name, position) in [(mods, "Mods", 2), (helpers, "Helpers", 1)] {
+            let role: fluxer_proto::Role = serde_json::from_value(serde_json::json!({
+                "id": id.to_string(), "name": name, "color": 0x00_33_66, "position": position
+            }))
+            .expect("role");
+            guild.roles.insert(id, role);
+        }
+        let ada = guild.members.get_mut(&Snowflake(ADA)).expect("ada");
+        ada.roles = vec![helpers];
+    }
+    let popout = profile::popout(&app).expect("open");
+    let pills: Vec<(&str, bool)> = popout
+        .roles
+        .iter()
+        .map(|role| (role.name.as_str(), role.removable))
+        .collect();
+    assert_eq!(pills, [("Helpers", true)]);
+    assert_eq!(
+        profile_popout::managed_by_viewer(&popout),
+        Some((GUILD, Snowflake(ADA)))
+    );
+    assert_eq!(profile::remove_role_label("Helpers"), "Remove role Helpers");
+
+    // The pill's X.
+    let toggle = |role_id| {
+        UserAction::Admin(AdminAction::Member(MemberAction::ToggleRole {
+            guild_id: GUILD,
+            user_id: Snowflake(ADA),
+            role_id,
+        }))
+    };
+    let removed = main::update(
+        &mut local,
+        main::Message::Profile(profile_popout::Message::RemoveRole {
+            guild_id: GUILD,
+            user_id: Snowflake(ADA),
+            role_id: helpers,
+        }),
+        &app,
+    );
+    assert_actions!(removed, [toggle(helpers)]);
+
+    // "Add role": the menu under the button, every role highest first.
+    let opened = main::update(
+        &mut local,
+        main::Message::Profile(profile_popout::Message::AddRole {
+            guild_id: GUILD,
+            user_id: Snowflake(ADA),
+            bounds: Rectangle::new(Point::new(300.0, 200.0), Size::new(16.0, 16.0)),
+        }),
+        &app,
+    );
+    assert!(opened.is_empty());
+    let menu = local.account.menus.open.clone().expect("the roles menu");
+    assert_eq!(
+        menu.target,
+        menus::Target::ManageRoles {
+            guild_id: GUILD,
+            user_id: Snowflake(ADA)
+        }
+    );
+    assert_eq!(menu.position, Point::new(300.0, 216.0));
+    let model = menus::model(&app, menu.target);
+    let rows: Vec<(&str, Option<bool>)> = model
+        .groups
+        .iter()
+        .flatten()
+        .map(|item| {
+            let checked = match item.kind {
+                MenuItemKind::Toggle { checked, .. } => Some(checked),
+                _ => None,
+            };
+            (item.label.as_str(), checked)
+        })
+        .collect();
+    // The fixture community's own "Moderators" is below the two.
+    assert_eq!(
+        rows,
+        [
+            ("Mods", Some(false)),
+            ("Helpers", Some(true)),
+            ("Moderators", Some(false))
+        ]
+    );
+    // A checkbox sends at once and leaves the menu open.
+    let picked = menus::update(
+        &mut local.account.menus,
+        menus::Message::Pick(0),
+        &app,
+        false,
+    );
+    assert_actions!(picked, [toggle(mods)]);
+    assert!(local.account.menus.open.is_some());
+
+    // Without MANAGE_ROLES: nothing to remove, no menu.
+    app.guilds
+        .by_id
+        .get_mut(&GUILD)
+        .expect("guild")
+        .guild
+        .owner_id = Snowflake(ADA);
+    let popout = profile::popout(&app).expect("open");
+    assert!(popout.roles.iter().all(|role| !role.removable));
+    assert!(profile_popout::managed_by_viewer(&popout).is_none());
+    assert!(fluxer_core::menus::manage_roles(&app, GUILD, Snowflake(ADA)).is_empty());
+}
+
+/// A community without roles: the roles menu's one row opens Community settings > Roles.
+#[test]
+fn the_roles_menu_of_a_community_without_roles_points_to_its_settings() {
+    let mut app = app();
+    let guild = app.guilds.by_id.get_mut(&GUILD).expect("guild");
+    guild.roles.retain(|id, _| *id == GUILD);
+    let model = fluxer_core::menus::manage_roles(&app, GUILD, Snowflake(ADA));
+    let labels: Vec<&str> = model
+        .groups
+        .iter()
+        .flatten()
+        .map(|item| item.label.as_str())
+        .collect();
+    assert_eq!(
+        labels,
+        ["No roles yet. Add roles in Community settings > Roles"]
+    );
+}
+
+/// The X of a removable pill reads on its role's colour (`getBestContrastColor`).
+#[test]
+fn the_remove_icon_contrasts_with_the_role_colour() {
+    assert!(profile_popout::contrast_is_black(0));
+    assert!(profile_popout::contrast_is_black(0xff_ff_ff));
+    assert!(profile_popout::contrast_is_black(0xf1_c4_0f));
+    assert!(!profile_popout::contrast_is_black(0x00_00_01));
+    assert!(!profile_popout::contrast_is_black(0x58_65_f2));
+}
+
+/// Hover prefetch (#218): a member row and a message author are profile triggers; entering
+/// and leaving them tells the store, which fetches after 220 ms of rest.
+#[test]
+fn member_rows_and_authors_tell_the_store_when_hovered() {
+    let app = app();
+    let mut local = Local::default();
+    let entered = main::update(
+        &mut local,
+        main::Message::Hover(media::Hovered::MemberRow(Snowflake(ADA))),
+        &app,
+    );
+    assert_actions!(
+        entered,
+        [UserAction::HoverProfile {
+            user_id: Snowflake(ADA),
+            guild_id: app.ui.selected_guild,
+            hovered: true,
+        }]
+    );
+    let left = main::update(
+        &mut local,
+        main::Message::Unhover(media::Hovered::MemberRow(Snowflake(ADA))),
+        &app,
+    );
+    assert_actions!(
+        left,
+        [UserAction::HoverProfile {
+            user_id: Snowflake(ADA),
+            guild_id: app.ui.selected_guild,
+            hovered: false,
+        }]
+    );
+    let author = main::update(
+        &mut local,
+        main::Message::Messages(main::messages::Message::HoverProfile {
+            user_id: Snowflake(ADA),
+            hovered: true,
+        }),
+        &app,
+    );
+    assert!(
+        matches!(
+            author.as_slice(),
+            [UserAction::HoverProfile { user_id, hovered: true, .. }] if *user_id == Snowflake(ADA)
+        ),
+        "{author:?}"
+    );
+    // A reply's author, a system message's name and a voice participant too.
+    for message in [
+        main::Message::Messages(main::messages::Message::Reply(
+            fluxer_ui::widgets::message_content::reply_preview::Message::HoverProfile {
+                user_id: Snowflake(ADA),
+                hovered: true,
+            },
+        )),
+        main::Message::Messages(main::messages::Message::System(
+            fluxer_ui::widgets::message_content::system::Message::HoverProfile {
+                user_id: Snowflake(ADA),
+                hovered: true,
+            },
+        )),
+        main::Message::HoverProfile {
+            user_id: Snowflake(ADA),
+            guild_id: Some(GUILD),
+            hovered: true,
+        },
+    ] {
+        let actions = main::update(&mut local, message, &app);
+        assert!(
+            matches!(
+                actions.as_slice(),
+                [UserAction::HoverProfile { user_id, hovered: true, .. }] if *user_id == Snowflake(ADA)
+            ),
+            "{actions:?}"
+        );
+    }
+}
+
+/// The bio's emoji are drawn as images (#295): the open popout wants the Twemoji of its
+/// Unicode emoji and the image of its custom emoji.
+#[test]
+fn it_wants_the_bio_emoji() {
+    let mut app = app();
+    let mut local = Local::default();
+    open(&mut app, &mut local, ADA, Rectangle::default());
+    let mut value: serde_json::Value = serde_json::from_str(PROFILE).expect("profile fixture");
+    value["user_profile"]["bio"] = serde_json::json!("Hello 😄 <:blob:1533494601170563073>");
+    if value["guild_member_profile"].is_object() {
+        value["guild_member_profile"]["bio"] = value["user_profile"]["bio"].clone();
+    }
+    answer(&mut app, ADA, &value.to_string());
+    let (still, _) = wanted(&app, &local);
+    let urls = profile_popout::bio_emoji_urls(&app, "Hello 😄 <:blob:1533494601170563073>");
+    assert_eq!(urls.len(), 2, "{urls:?}");
+    for url in urls {
+        assert!(
+            still.contains(&String::from(url.clone())),
+            "{url} in {still:?}"
+        );
+    }
+}

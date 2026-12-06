@@ -461,6 +461,17 @@ impl DesktopRuntime {
                     );
                 });
             }
+            FileDialog::ThreadStarter { parent } => {
+                tokio::spawn(async move {
+                    let picked = dialogs.pick_files(true).await;
+                    report_picked(
+                        &desktop,
+                        &sink,
+                        FilePurpose::ThreadStarter { parent },
+                        picked,
+                    );
+                });
+            }
             FileDialog::SaveAttachment { url, filename } => {
                 let downloads = desktop.downloads.clone();
                 tokio::spawn(async move {

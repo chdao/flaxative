@@ -404,6 +404,15 @@ icons! {
     UserMinus => "user-minus-fill",
     /// The user menus' "Accept friend request" (`AcceptFriendRequestIcon`: `CheckCircleIcon`).
     CheckCircle => "check-circle-fill",
+    /// The full profile's "Cancel friend request" (`ClockCounterClockwiseIcon`, #629).
+    ClockCounterClockwise => "clock-counter-clockwise-fill",
+    /// The full profile's "Copy username" (`CopyIcon`, #629).
+    Copy => "copy-fill",
+    /// The full profile's "Copy user ID" (`IdentificationCardIcon`, #629).
+    IdentificationCard => "identification-card-fill",
+    /// The full profile's "View global profile" / "View community profile" (`GlobeIcon`,
+    /// #629).
+    Globe => "globe-fill",
     /// The status popout's "Set a custom status" (`SmileyIcon weight="regular"`).
     SmileyRegular => "smiley-regular",
     /// The status popout's "Copy user ID" (`IdentificationBadgeIcon weight="bold"`).

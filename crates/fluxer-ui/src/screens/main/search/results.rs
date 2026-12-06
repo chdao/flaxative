@@ -24,7 +24,7 @@ use iced::widget::{
 };
 use iced::{Border, Center, Fill, Padding, Pixels};
 
-use super::{Menu, Message, State};
+use super::{Menu, Message, PageJump, State};
 use crate::Element;
 use crate::screens::main::channel_name;
 use crate::screens::main::{media, message_actions, messages};
@@ -57,7 +57,7 @@ const CHANNEL_NAME_SIZE: f32 = 14.0;
 /// `.jumpButton`: 0.6875 rem semibold, 1.25 rem line, 0 0.5 rem padding.
 const JUMP_SIZE: f32 = 11.0;
 /// The menus' width (`ContextMenu.module.css` `min-width: 11.25rem`).
-const MENU_WIDTH: f32 = 220.0;
+pub const MENU_WIDTH: f32 = 220.0;
 
 /// The sort modes of the sort menu (`getSortModeOptions`).
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
@@ -110,7 +110,8 @@ impl SortMode {
 }
 
 /// `SCOPE_ICON_COMPONENTS`.
-fn scope_icon(scope: SearchScope) -> IconName {
+#[must_use]
+pub fn scope_icon(scope: SearchScope) -> IconName {
     match scope {
         SearchScope::Current => IconName::Hash,
         SearchScope::AllDms => IconName::ChatCircleBold,
@@ -153,6 +154,9 @@ pub fn scope_options(app: &App) -> Vec<(SearchScope, &'static str)> {
         ]
     }
 }
+
+/// The pagination's page-number field, focused when it opens (#395).
+pub const JUMP_ID: &str = "search-results-page-jump";
 
 /// One slot of the pagination bar.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
@@ -559,15 +563,18 @@ pub fn view<'a>(model: &PanelModel, state: &State, ctx: CardCtx<'_>) -> Element<
             groups,
             page,
             pages,
-        } => results_list(groups, *page, pages, ctx),
+        } => results_list(groups, *page, pages, state.jump, ctx),
     };
 
     let panel = column![header, hairline(), body].width(Fill).height(Fill);
-    let panel: Element<'a, Message> = match state.menu.filter(|_| model.show_menus) {
+    let panel: Element<'a, Message> = match state
+        .menu
+        .filter(|menu| model.show_menus && *menu != Menu::BarScope)
+    {
         Some(menu) => stack![
             panel,
             mouse_area(space().width(Fill).height(Fill)).on_press(Message::CloseMenu),
-            container(menu_view(menu, model, ctx.app))
+            container(menu_view(menu, model.sort, model.scope, ctx.app))
                 .width(Fill)
                 .align_right(Fill)
                 .padding(Padding {
@@ -650,6 +657,7 @@ fn results_list<'a>(
     groups: &[GroupModel],
     page: u32,
     pages: &[PageItem],
+    jump: Option<PageJump>,
     ctx: CardCtx<'_>,
 ) -> Element<'a, Message> {
     let mut list = Column::new().width(Fill);
@@ -684,7 +692,9 @@ fn results_list<'a>(
         }
     }
     // `.resultsSpacer`, then the pagination bar.
-    list = list.push(space().height(8.0)).push(pagination(page, pages));
+    list = list
+        .push(space().height(8.0))
+        .push(pagination(page, pages, jump));
     scrollable(container(list).padding(Padding {
         top: 8.0,
         right: 8.0,
@@ -736,12 +746,41 @@ fn group_header<'a>(
 }
 
 /// `Pagination`: round page buttons, the current one in the brand colour.
-fn pagination<'a>(current: u32, pages: &[PageItem]) -> Element<'a, Message> {
+fn pagination<'a>(
+    current: u32,
+    pages: &[PageItem],
+    jump: Option<PageJump>,
+) -> Element<'a, Message> {
     let mut bar = row![].spacing(4.0).align_y(Center);
-    for item in pages {
+    let last = pages
+        .iter()
+        .rev()
+        .find_map(|item| match item {
+            PageItem::Page(page) => Some(*page),
+            PageItem::Ellipsis => None,
+        })
+        .unwrap_or(1);
+    // The field stays open only on the page and page count it opened on.
+    let jump = jump.filter(|jump| jump.page == current && jump.pages == last);
+    for (slot, item) in pages.iter().enumerate() {
+        if jump.is_some_and(|jump| jump.slot == slot) {
+            // The left "…" says the first page, the right one the last (`placeholder`).
+            let placeholder = if slot == 1 {
+                "1".to_owned()
+            } else {
+                last.to_string()
+            };
+            bar = bar.push(crate::screens::main::members_page::page_jump_field(
+                JUMP_ID,
+                placeholder,
+                Message::JumpTo,
+            ));
+            continue;
+        }
         let (label, on_press, active) = match *item {
             PageItem::Page(page) => (page.to_string(), Some(Message::Page(page)), page == current),
-            PageItem::Ellipsis => ("…".to_owned(), None, false),
+            // "Jump to page": the page-number field in its place (#395).
+            PageItem::Ellipsis => ("…".to_owned(), Some(Message::OpenJump(slot)), false),
         };
         let button = button(
             text(label)
@@ -780,8 +819,18 @@ fn pagination<'a>(current: u32, pages: &[PageItem]) -> Element<'a, Message> {
     container(bar).center_x(Fill).padding([12.0, 0.0]).into()
 }
 
+/// The scope menu of the search bar's magnifying glass (#395), as the results panel's.
+pub fn bar_scope_menu<'a>(app: &App) -> Element<'a, Message> {
+    menu_view(Menu::BarScope, SortMode::ALL[0], app.chat.search.scope, app)
+}
+
 /// The sort or scope menu: one row per option, the chosen one checked.
-fn menu_view<'a>(menu: Menu, model: &PanelModel, app: &App) -> Element<'a, Message> {
+fn menu_view<'a>(
+    menu: Menu,
+    sort: SortMode,
+    scope_now: SearchScope,
+    app: &App,
+) -> Element<'a, Message> {
     let rows: Vec<(IconName, &'static str, bool, Message)> = match menu {
         Menu::Sort => SortMode::ALL
             .iter()
@@ -789,18 +838,18 @@ fn menu_view<'a>(menu: Menu, model: &PanelModel, app: &App) -> Element<'a, Messa
                 (
                     mode.icon(),
                     mode.label(),
-                    *mode == model.sort,
+                    *mode == sort,
                     Message::Sort(*mode),
                 )
             })
             .collect(),
-        Menu::Scope => scope_options(app)
+        Menu::Scope | Menu::BarScope => scope_options(app)
             .into_iter()
             .map(|(scope, label)| {
                 (
                     scope_icon(scope),
                     label,
-                    scope == model.scope,
+                    scope == scope_now,
                     Message::Scope(scope),
                 )
             })

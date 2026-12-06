@@ -379,6 +379,10 @@ pub struct DmRowModel {
     /// Somebody is in the conversation's call: the guild rail's voice badge on its entry
     /// ([`dm_voice_badge`](crate::selectors::dm_voice_badge), #1579).
     pub voice: Option<crate::selectors::VoiceBadge>,
+    /// Someone else in the conversation is typing (`TypingIndicator.isTyping` for the
+    /// recipient, or any recipient of a group, `DMListItem.tsx:130`): the status dot becomes
+    /// the typing pill (#383). Never for personal notes.
+    pub typing: bool,
 }
 
 /// The top of a DM's message list (`DMWelcomeSection.tsx`, `GroupDMWelcomeSection.tsx`,
@@ -484,6 +488,20 @@ pub fn dm_row(app: &App, channel_id: Snowflake) -> Option<DmRowModel> {
         muted: crate::notif_settings::is_muted(app, channel_id),
         custom_status,
         voice: crate::selectors::dm_voice_badge(app, channel_id),
+        typing: dm_typing(app, channel),
+    })
+}
+
+/// Whether a recipient of the DM or group `channel` is typing in it (#383).
+fn dm_typing(app: &App, channel: &Channel) -> bool {
+    if !matches!(channel.r#type, ChannelType::Dm | ChannelType::GroupDm) {
+        return false;
+    }
+    app.typing.by_channel.get(&channel.id).is_some_and(|users| {
+        channel
+            .recipients
+            .iter()
+            .any(|recipient| users.contains_key(&recipient.id))
     })
 }
 

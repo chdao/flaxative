@@ -18,6 +18,11 @@
 
 extends = "dailyuse"
 
+[dailyuse]
+# The daily-use profiles, and the user's own with three badges, so that Settings → Profile →
+# "Badges" has something to list (`POST /users/@me/profile-badges/preview`, #1569).
+profiles = ["dailyuse/profile_grace.json", "dailyuse/profile_charlie.json"]
+
 [profile]
 # `feature_animated_avatar`: GIF avatars are accepted (`a_` hash).
 animated_avatar = true

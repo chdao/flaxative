@@ -77,6 +77,16 @@ pub enum Target {
         message_id: Snowflake,
         media: fluxer_core::MediaItem,
     },
+    /// The roles of a member, from the profile's "Add role" button
+    /// (`ManageRolesMenuContent`, #217; `fluxer_core::menus::manage_roles`): drawn over the
+    /// profile popout and modal ([`over_profile`]).
+    ManageRoles {
+        guild_id: Snowflake,
+        user_id: Snowflake,
+    },
+    /// The full profile's "More" (#629; `fluxer_core::menus::profile_more`): drawn over the
+    /// profile modal ([`over_profile`]).
+    ProfileMore(Snowflake),
 }
 
 /// The menu that is open: what for, where it opened (window coordinates) and which of its
@@ -296,6 +306,10 @@ fn store_model(app: &App, target: Target) -> MenuModel {
             media,
             super::forum::media::policy(app, channel_id).downloads,
         ),
+        Target::ManageRoles { guild_id, user_id } => {
+            fluxer_core::menus::manage_roles(app, guild_id, user_id)
+        }
+        Target::ProfileMore(user_id) => fluxer_core::menus::profile_more(app, user_id),
     }
 }
 
@@ -325,7 +339,9 @@ pub fn open_model(app: &App, open: &Open) -> MenuModel {
         | Target::ChannelList(_)
         | Target::User(_)
         | Target::Dm(_)
-        | Target::Media { .. } => {
+        | Target::Media { .. }
+        | Target::ManageRoles { .. }
+        | Target::ProfileMore(_) => {
             return model;
         }
     };
@@ -551,6 +567,11 @@ fn icon(item: &MenuItem) -> Option<IconName> {
         "favorite" => IconName::StarRegular,
         "unfavorite" => IconName::StarFill,
         "copy-media" => IconName::CopySimple,
+        // The full profile's "More" (#629): `CopyIcon`, `VideoCameraIcon`.
+        "copy-username" => IconName::Copy,
+        "start-video-call" => IconName::VideoCamera,
+        // `GlobeIcon`.
+        "view-global-profile" | "view-community-profile" => IconName::Globe,
         "download-media" => IconName::DownloadSimple,
         "copy-media-link" => IconName::Link,
         "open-media-link" => IconName::ArrowSquareOutRegular,
@@ -629,7 +650,9 @@ pub fn update(state: &mut State, message: Message, app: &App, shift: bool) -> Ve
                     | Target::ChannelList(_)
                     | Target::User(_)
                     | Target::Dm(_)
-                    | Target::Media { .. } => None,
+                    | Target::Media { .. }
+                    | Target::ManageRoles { .. }
+                    | Target::ProfileMore(_) => None,
                 },
             });
             Vec::new()
@@ -685,14 +708,17 @@ fn pick(
     let Some((item, action)) = action_at(&model, row, sub) else {
         return Vec::new();
     };
-    // A role's checkbox in "Roles ▸" leaves the menu and its submenu open
-    // (`closeOnChange={false}`).
-    if sub.is_some() && matches!(item.kind, MenuItemKind::Toggle { .. }) {
+    // A role's checkbox in "Roles ▸", or in the profile's roles menu, leaves the menu and
+    // its submenu open (`closeOnChange={false}`).
+    if (sub.is_some() || matches!(open.target, Target::ManageRoles { .. }))
+        && matches!(item.kind, MenuItemKind::Toggle { .. })
+    {
         return vec![action];
     }
     let toast = channel::toast(item)
         .or_else(|| guild::toast(item))
-        .or_else(|| dm::toast(open.target, item));
+        .or_else(|| dm::toast(open.target, item))
+        .or_else(|| profile_more_toast(open.target, item));
     state.open = None;
     if let Some(toast) = toast {
         state.show_toast(toast);
@@ -729,7 +755,7 @@ pub fn over<'a>(
     // as `context_menu::view` stacks it.
     let screen = match &state.open {
         // The media viewer's menu goes over the viewer ([`over_lightbox`]).
-        Some(open) if over_viewer(app, open) => stack![base].into(),
+        Some(open) if over_viewer(app, open) || over_profile_menu(open) => stack![base].into(),
         Some(open) => {
             let model = open_model(app, open);
             if model.is_empty() {
@@ -829,6 +855,100 @@ pub fn over_lightbox<'a>(
     )
 }
 
+/// The full profile's "Copy username" and "Copy user ID" say "Copied to clipboard"
+/// (`TextCopyCommands.copy(…, true)`, #629).
+fn profile_more_toast(target: Target, item: &MenuItem) -> Option<&'static str> {
+    (matches!(target, Target::ProfileMore(_))
+        && matches!(item.id.as_str(), "copy-username" | "copy-user-id"))
+    .then_some(guild::COPIED_TO_CLIPBOARD)
+}
+
+/// Whether `open` is the profile's roles menu or "More" menu, drawn over the profile
+/// ([`over_profile`]).
+fn over_profile_menu(open: &Open) -> bool {
+    matches!(
+        open.target,
+        Target::ManageRoles { .. } | Target::ProfileMore(_)
+    )
+}
+
+/// `screen` (the profile popout and modal over the screen) with the roles menu of their
+/// "Add role" over it (#217); `screen` alone otherwise. Its rows are the checkboxes of the
+/// community's roles with their colour dots, as `ManageRolesMenuContent` draws them.
+pub fn over_profile<'a>(
+    screen: Element<'a, MainMessage>,
+    state: &State,
+    app: &App,
+) -> Element<'a, MainMessage> {
+    let profile_open = app.profiles.open.is_some()
+        || fluxer_core::selectors::profile::profile_modal(app).is_some();
+    let Some(open) = state
+        .open
+        .as_ref()
+        .filter(|open| profile_open && over_profile_menu(open))
+    else {
+        return stack![screen].into();
+    };
+    let model = open_model(app, open);
+    if model.is_empty() {
+        return stack![screen].into();
+    }
+    let items = role_items(app, guild_of(app, open.target), &model, MainMessage::Menus);
+    let anchor = if open.top_right {
+        context_menu::top_right_anchor(open.position, &items)
+    } else {
+        open.position
+    };
+    context_menu::view(
+        screen,
+        Menu {
+            items,
+            anchor,
+            open_submenu: open.submenu,
+            on_submenu: Box::new(|index| MainMessage::Menus(Message::Submenu(index))),
+            on_close: MainMessage::Menus(Message::Close),
+        },
+    )
+}
+
+/// [`items_in`] with the top-level checkboxes drawn as the role checkboxes of "Roles ▸"
+/// (`CheckboxItem` with the role's dot), not as switches.
+pub fn role_items<'a, M: Clone + 'a>(
+    app: &App,
+    guild_id: Option<Snowflake>,
+    model: &MenuModel,
+    on: impl Fn(Message) -> M,
+) -> Vec<Item<'a, M>> {
+    let roles = guild_id.and_then(|guild_id| app.guilds.by_id.get(&guild_id));
+    model
+        .flatten()
+        .into_iter()
+        .enumerate()
+        .map(|(index, row)| match row {
+            MenuRow::Separator => Item::Separator,
+            MenuRow::Item(item) => match item.kind {
+                MenuItemKind::Toggle { checked, .. } | MenuItemKind::DisabledToggle { checked } => {
+                    let swatch = item
+                        .id
+                        .as_str()
+                        .strip_prefix("role-")
+                        .and_then(|role| role.parse().ok())
+                        .and_then(|role| roles?.roles.get(&Snowflake(role)))
+                        .map(|role| role_color(role.color));
+                    Item::Check {
+                        label: item.label.clone(),
+                        checked,
+                        disabled: matches!(item.kind, MenuItemKind::DisabledToggle { .. }),
+                        swatch,
+                        on_toggle: on(Message::Pick(index)),
+                    }
+                }
+                _ => row_item(item, index, &on, &|_| None),
+            },
+        })
+        .collect()
+}
+
 /// `screen` with the moderation modal the store has open over it.
 fn moderation_over<'a>(
     screen: Element<'a, MainMessage>,
@@ -871,6 +991,8 @@ fn guild_of(app: &App, target: Target) -> Option<Snowflake> {
     match target {
         Target::User(context) => context.guild_id,
         Target::Guild(id) | Target::ChannelList(id) => Some(id),
+        Target::ManageRoles { guild_id, .. } => Some(guild_id),
+        Target::ProfileMore(_) => None,
         Target::Media { channel_id: id, .. }
         | Target::Channel(id)
         | Target::Category(id)

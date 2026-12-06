@@ -423,3 +423,50 @@ fn fetch_profile_asks_once_without_opening_anything() {
     answer(&mut app, CHARLIE, None, fixture_profile());
     assert!(fetches(&app.apply(fetch())).is_empty());
 }
+
+/// The timers `effects` schedule.
+fn schedules(effects: &[Effect]) -> Vec<(fluxer_core::TimerId, std::time::Duration)> {
+    effects
+        .iter()
+        .filter_map(|effect| match effect {
+            Effect::Schedule { id, after } => Some((*id, *after)),
+            _ => None,
+        })
+        .collect()
+}
+
+fn hover(app: &mut App, user_id: Snowflake, hovered: bool) -> Vec<Effect> {
+    app.apply(CoreEvent::User(UserAction::HoverProfile {
+        user_id,
+        guild_id: Some(GUILD),
+        hovered,
+    }))
+}
+
+/// `useUserProfileHoverPreload` (#218): resting 220 ms on a trigger fetches the profile;
+/// leaving before then, or a profile already cached, fetches nothing.
+#[test]
+fn resting_on_a_trigger_preloads_the_profile() {
+    let mut app = app();
+    let effects = hover(&mut app, ADA, true);
+    let timers = schedules(&effects);
+    assert_eq!(timers.len(), 1);
+    assert_eq!(timers[0].1, std::time::Duration::from_millis(220));
+    assert!(fetches(&effects).is_empty());
+    // Left in time: the timer means nothing.
+    hover(&mut app, ADA, false);
+    assert!(fetches(&app.apply(CoreEvent::Timer(timers[0].0))).is_empty());
+    // Rested: fetched once, with the trigger's guild.
+    let timer = schedules(&hover(&mut app, ADA, true))[0].0;
+    let fetched = fetches(&app.apply(CoreEvent::Timer(timer)));
+    assert_eq!(fetched.len(), 1);
+    assert_eq!((fetched[0].1, fetched[0].2), (ADA, Some(GUILD)));
+    // On its way: nothing more is scheduled; opening the popout asks nothing again.
+    assert!(schedules(&hover(&mut app, ADA, true)).is_empty());
+    assert!(fetches(&open(&mut app, ADA, Some(GUILD))).is_empty());
+    // Another trigger replaces the first: only the last one counts.
+    let first = schedules(&hover(&mut app, RELAY, true))[0].0;
+    let second = schedules(&hover(&mut app, CHARLIE, true))[0].0;
+    assert!(fetches(&app.apply(CoreEvent::Timer(first))).is_empty());
+    assert_eq!(fetches(&app.apply(CoreEvent::Timer(second)))[0].1, CHARLIE);
+}

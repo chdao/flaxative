@@ -79,6 +79,10 @@ pub enum ProfileEntry {
     Failed,
 }
 
+/// How long the pointer rests on a profile trigger before its profile is fetched
+/// (`useUserProfileHoverPreload.ts:6`, `USER_PROFILE_HOVER_PRELOAD_DELAY_MS = 220`; #218).
+pub const PROFILE_HOVER_PRELOAD: std::time::Duration = std::time::Duration::from_millis(220);
+
 /// The popout and the profile cache.
 #[derive(Clone, Debug, Default)]
 pub struct Profiles {
@@ -96,6 +100,9 @@ pub struct Profiles {
     pub notes: HashMap<Snowflake, String>,
     /// The full profile modal, when open (Daily use 23).
     pub modal: Option<ProfileModal>,
+    /// The profile trigger the pointer rests on and the timer that fetches its profile
+    /// ([`PROFILE_HOVER_PRELOAD`], #218).
+    hover: Option<(ProfileKey, TimerId)>,
     /// The users whose note was asked for this session (or is on its way).
     notes_fetched: HashSet<Snowflake>,
     /// Note fetches on their way, by the id their failure would come back with.
@@ -116,6 +123,9 @@ pub struct ProfileModal {
     /// Opened by "Add note" (`openUserProfile(id, undefined, true)`, `autoFocusNote`): the
     /// note takes the keyboard (#629).
     pub focus_note: bool,
+    /// "View global profile" was chosen (#629): the profile shows without its community's
+    /// (when it has one, `selectors::profile::has_guild_profile`). Kept across the tabs.
+    pub global: bool,
 }
 
 impl Profiles {
@@ -192,6 +202,11 @@ impl Profiles {
             CoreEvent::Timer(timer) => {
                 if self.tick == Some(*timer) {
                     self.tick = None;
+                }
+                // The pointer rested on a trigger: its profile is fetched (#218).
+                if let Some((key, _)) = self.hover.filter(|(_, id)| id == timer) {
+                    self.hover = None;
+                    self.fetch(key, effects);
                 }
                 let expired: Vec<ProfileKey> = self
                     .expiry
@@ -271,13 +286,18 @@ impl Profiles {
                 guild_id,
                 tab,
             } => {
-                // The modal replaces the popout it was opened from.
+                // The modal replaces the popout it was opened from; a tab of the same profile
+                // keeps its global/community choice.
                 self.open = None;
+                let global = self.modal.is_some_and(|modal| {
+                    modal.global && modal.user_id == *user_id && modal.guild_id == *guild_id
+                });
                 self.modal = Some(ProfileModal {
                     user_id: *user_id,
                     guild_id: *guild_id,
                     tab: *tab,
                     focus_note: false,
+                    global,
                 });
                 self.fetch(
                     ProfileKey {
@@ -305,6 +325,30 @@ impl Profiles {
                 return events;
             }
             UserAction::CloseProfileModal => self.modal = None,
+            // `useUserProfileHoverPreload`: resting on a trigger fetches its profile; leaving
+            // it before then fetches nothing (an older timer means nothing).
+            UserAction::HoverProfile {
+                user_id,
+                guild_id,
+                hovered,
+            } => {
+                let key = ProfileKey {
+                    user_id: *user_id,
+                    guild_id: *guild_id,
+                };
+                if *hovered {
+                    let cached = matches!(self.entries.get(&key), Some(ProfileEntry::Loaded(_)))
+                        || self.is_fetching(key);
+                    self.hover = (!cached).then(|| (key, effects.schedule(PROFILE_HOVER_PRELOAD)));
+                } else if self.hover.is_some_and(|(hovered, _)| hovered == key) {
+                    self.hover = None;
+                }
+            }
+            UserAction::ShowGlobalProfile(global) => {
+                if let Some(modal) = self.modal.as_mut() {
+                    modal.global = *global;
+                }
+            }
             UserAction::FetchProfile { user_id, guild_id } => self.fetch(
                 ProfileKey {
                     user_id: *user_id,

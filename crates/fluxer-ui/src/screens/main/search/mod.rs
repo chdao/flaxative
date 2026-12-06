@@ -25,13 +25,36 @@ pub struct State {
     pub selected: Option<usize>,
     /// The results panel's sort or scope menu is open.
     pub menu: Option<Menu>,
+    /// The pagination's "…" that became a page-number field (`activeEllipsis`, #395).
+    pub jump: Option<PageJump>,
+    /// The page-number field is to take the keyboard focus, once.
+    focus_jump: bool,
 }
 
-/// The menus of the results panel's header.
+/// An open page-number field of the results' pagination: its place among the bar's slots,
+/// and the page and page count it opened on (another page or count closes it).
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct PageJump {
+    pub slot: usize,
+    pub page: u32,
+    pub pages: u32,
+}
+
+impl State {
+    /// Whether the page-number field is to take the keyboard focus now; once
+    /// ([`results::JUMP_ID`]).
+    pub fn take_focus(&mut self) -> bool {
+        std::mem::take(&mut self.focus_jump)
+    }
+}
+
+/// The menus of the results panel's header, and the search bar's scope menu.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
 pub enum Menu {
     Sort,
     Scope,
+    /// The search bar's magnifying glass (`handleScopeMenuOpen`, #395).
+    BarScope,
 }
 
 /// What the user did in the search bar, its popout or the results panel.
@@ -47,10 +70,16 @@ pub enum Message {
     Clear,
     /// A row of the suggestions popout was chosen.
     Pick(Suggestion),
+    /// "Clear" of the recent searches (#395).
+    ClearRecent,
     /// Escape, or a click outside the popout.
     Dismiss,
     /// A page of the pagination bar.
     Page(u32),
+    /// A "…" of the pagination bar, by its slot: the page-number field in its place.
+    OpenJump(usize),
+    /// The page-number field's Enter (the page typed) or its closing (`None`).
+    JumpTo(Option<u32>),
     /// The sort or scope button of the panel's header (again: close it).
     OpenMenu(Menu),
     CloseMenu,
@@ -129,12 +158,37 @@ pub fn update(state: &mut State, message: Message, app: &App) -> Vec<UserAction>
             state.suggesting = suggestion.insert.ends_with(':');
             search(SearchAction::Edit(text))
         }
+        Message::ClearRecent => {
+            state.selected = None;
+            search(SearchAction::ClearRecent)
+        }
         Message::Dismiss => {
             state.suggesting = false;
             state.selected = None;
             Vec::new()
         }
+        Message::OpenJump(slot) => {
+            let model = fluxer_core::selectors::search_results(app);
+            let items = results::page_items(model.page, model.pages);
+            if items.get(slot) == Some(&results::PageItem::Ellipsis) {
+                state.jump = Some(PageJump {
+                    slot,
+                    page: model.page,
+                    pages: model.pages,
+                });
+                state.focus_jump = true;
+            }
+            Vec::new()
+        }
+        Message::JumpTo(page) => {
+            state.jump = None;
+            match page {
+                Some(page) => update(state, Message::Page(page), app),
+                None => Vec::new(),
+            }
+        }
         Message::Page(page) => {
+            state.jump = None;
             let model = fluxer_core::selectors::search_results(app);
             if model.page == page || page == 0 || page > model.pages {
                 return Vec::new();
@@ -142,6 +196,10 @@ pub fn update(state: &mut State, message: Message, app: &App) -> Vec<UserAction>
             search(SearchAction::Page(page))
         }
         Message::OpenMenu(menu) => {
+            if menu == Menu::BarScope {
+                state.suggesting = false;
+                state.selected = None;
+            }
             state.menu = if state.menu == Some(menu) {
                 None
             } else {

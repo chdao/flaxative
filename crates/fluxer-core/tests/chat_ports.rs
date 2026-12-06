@@ -238,6 +238,7 @@ fn every_chat_action() -> Vec<UserAction> {
         },
         UserAction::ToggleFavoriteEmoji(emoji),
         UserAction::ToggleEmojiSection("people".to_owned()),
+        UserAction::ToggleStickerSection("frequently-used".to_owned()),
         UserAction::ToggleFavoriteGif(GifRef {
             url: "https://example.org/gif".to_owned(),
             src: "https://example.org/gif.mp4".to_owned(),
@@ -415,6 +416,7 @@ fn stubs_emit_nothing() {
                 | UserAction::PickGif { .. }
                 | UserAction::ToggleFavoriteEmoji(_)
                 | UserAction::ToggleEmojiSection(_)
+                | UserAction::ToggleStickerSection(_)
                 | UserAction::ToggleFavoriteGif(_)
                 | UserAction::SetSkinTone(_)
                 | UserAction::GifSearch(_)

@@ -719,9 +719,9 @@ fn apply(state: &mut State, message: Message, app: &App) -> Vec<UserAction> {
             let Some(open) = state.open else {
                 return Vec::new();
             };
-            let width = state.grid_viewport(app).width;
-            match stickers::update(&mut state.stickers, message, app, open.channel_id, width) {
-                Some(sticker_id) => {
+            let viewport = state.grid_viewport(app);
+            match stickers::update(&mut state.stickers, message, app, open.channel_id, viewport) {
+                Some(stickers::Outcome::Pick(sticker_id)) => {
                     if !state.shift {
                         state.close();
                     }
@@ -730,6 +730,7 @@ fn apply(state: &mut State, message: Message, app: &App) -> Vec<UserAction> {
                         sticker_id,
                     }]
                 }
+                Some(stickers::Outcome::Store(action)) => vec![action],
                 None => {
                     if let Some(y) = state.stickers.take_jump() {
                         state.scroll = Some((Tab::Stickers, y));
@@ -1083,17 +1084,21 @@ pub fn over<'a, M: Clone + 'a>(
     let placed = responsive(move |window| {
         let size = clamp_size(state.size, window);
         let at = place(open.anchor, size, window);
-        // The emoji grid's arrow keys work wherever the focus is (`usePickerGridKeyboard`'s
-        // document listener, #414).
-        let emojis = state.shown_tab(app) == Tab::Emojis;
+        // The emoji and sticker grids' arrow keys work wherever the focus is
+        // (`usePickerGridKeyboard`'s document listener, #414).
+        let shown = state.shown_tab(app);
         let popout = crate::widgets::key_intercept::intercept(
             popout(app, state, media, size),
             move |key, modifiers| {
-                if !emojis || modifiers.command() || modifiers.alt() {
+                if modifiers.command() || modifiers.alt() {
                     return None;
                 }
-                emoji_grid::Arrow::of(key)
-                    .map(|arrow| Message::Emoji(emoji_grid::Message::Arrow(arrow)))
+                let arrow = emoji_grid::Arrow::of(key)?;
+                match shown {
+                    Tab::Emojis => Some(Message::Emoji(emoji_grid::Message::Arrow(arrow))),
+                    Tab::Stickers => Some(Message::Stickers(stickers::Message::Arrow(arrow))),
+                    Tab::Gifs | Tab::Media => None,
+                }
             },
         )
         .map(map_placed.clone());

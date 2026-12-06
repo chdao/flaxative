@@ -392,3 +392,55 @@ fn widget_builds_for_every_block_kind() {
         Message::SpoilerToggled(0)
     );
 }
+
+/// A bio's lists (#218, `ListRenderer`): a list block per list, its items' blocks, numbered
+/// from the first item's number; nested lists one deeper. Messages keep lists literal.
+#[test]
+fn bio_lists_are_list_blocks() {
+    use fluxer_ui::widgets::rich_text::{list_marker, parse_bio};
+    let bio = blocks(
+        &parse_bio("Likes:\n- tea\n- cats\n  - big ones\n\n3. three\n4. four"),
+        &ctx(&NONE_REVEALED),
+    );
+    let lists: Vec<(bool, usize, usize, usize)> = bio
+        .iter()
+        .filter_map(|block| match block {
+            Block::List {
+                ordered,
+                start,
+                depth,
+                items,
+            } => Some((*ordered, *start, *depth, items.len())),
+            _ => None,
+        })
+        .collect();
+    assert_eq!(lists, [(false, 1, 0, 2), (true, 3, 0, 2)], "{bio:?}");
+    // "cats" holds the nested list, one deeper.
+    let Some(Block::List { items, .. }) =
+        bio.iter().find(|block| matches!(block, Block::List { .. }))
+    else {
+        panic!("a list");
+    };
+    assert!(items[1].iter().any(|block| matches!(
+        block,
+        Block::List {
+            depth: 1,
+            ordered: false,
+            ..
+        }
+    )));
+    // A message leaves the same text literal.
+    let message = blocks(&parse_message("- tea\n- cats"), &ctx(&NONE_REVEALED));
+    assert!(
+        message
+            .iter()
+            .all(|block| !matches!(block, Block::List { .. }))
+    );
+    // The markers of `.markup`'s list styles.
+    assert_eq!(list_marker(false, 1, 0, 0), "\u{2022}");
+    assert_eq!(list_marker(false, 1, 1, 3), "\u{25e6}");
+    assert_eq!(list_marker(false, 1, 2, 0), "\u{25aa}");
+    assert_eq!(list_marker(true, 3, 0, 1), "4.");
+    assert_eq!(list_marker(true, 1, 1, 27), "ab.");
+    assert_eq!(list_marker(true, 1, 2, 13), "xiv.");
+}

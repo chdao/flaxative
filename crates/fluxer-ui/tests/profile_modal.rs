@@ -276,3 +276,232 @@ fn add_note_focuses_the_note_once_it_is_known() {
     assert!(!app.profiles.modal.expect("open").focus_note);
     assert_eq!(state.sync(&app), None);
 }
+
+/// Sets the relationship with `user_id` (`None` removes it).
+fn relate(app: &mut App, user_id: u64, kind: Option<fluxer_proto::models::RelationshipType>) {
+    let id = Snowflake(user_id);
+    match kind {
+        Some(kind) => {
+            let relationship: fluxer_proto::models::Relationship =
+                serde_json::from_value(serde_json::json!({
+                    "id": id.to_string(),
+                    "type": serde_json::to_value(kind).expect("type"),
+                }))
+                .expect("relationship");
+            app.social.relationships.insert(id, relationship);
+        }
+        None => {
+            app.social.relationships.remove(&id);
+        }
+    }
+}
+
+/// The relationship button (#629, `renderPrimaryActionButton`): by the relationship, with
+/// its tooltip, sending the relationship action (Remove, Unblock and Accept ask first).
+#[test]
+fn the_relationship_button_follows_the_relationship() {
+    use fluxer_core::menus::{RelationshipButtonKind as Kind, relationship_button};
+    use fluxer_proto::models::RelationshipType as Type;
+    let (mut app, mut local) = grace_modal(ProfileTab::Overview);
+    for (kind, expected, label) in [
+        (Some(Type::Friend), Kind::RemoveFriend, "Remove friend"),
+        (Some(Type::Blocked), Kind::Unblock, "Unblock user"),
+        (
+            Some(Type::IncomingRequest),
+            Kind::Accept,
+            "Accept friend request",
+        ),
+        (
+            Some(Type::OutgoingRequest),
+            Kind::Cancel,
+            "Cancel friend request",
+        ),
+        (None, Kind::SendRequest, "Send friend request"),
+    ] {
+        relate(&mut app, GRACE, kind);
+        let button = relationship_button(&app, Snowflake(GRACE)).expect("a button");
+        assert_eq!((button.kind, button.label), (expected, label));
+        let actions = main::update(
+            &mut local,
+            main::Message::ProfileModal(profile_modal::Message::Relationship(Snowflake(GRACE))),
+            &app,
+        );
+        assert_actions!(actions, [button.action]);
+    }
+    // None on one's own profile.
+    let me = app.session.user().expect("signed in").id;
+    assert!(relationship_button(&app, me).is_none());
+}
+
+/// "More" (#629, `openMoreOptionsMenu`): under the button, right edges aligned, over the
+/// modal; a friend's has the calls, the copies, "Remove friend" and "Block"; "Copy username"
+/// puts the tag on the clipboard with the toast.
+#[test]
+fn the_more_menu_of_a_friend() {
+    use fluxer_core::{Effect, chat::port::ClipboardWrite};
+    use main::menus;
+    let (mut app, mut local) = grace_modal(ProfileTab::Overview);
+    relate(
+        &mut app,
+        GRACE,
+        Some(fluxer_proto::models::RelationshipType::Friend),
+    );
+    let opened = main::update(
+        &mut local,
+        main::Message::ProfileModal(profile_modal::Message::More {
+            user_id: Snowflake(GRACE),
+            bounds: iced::Rectangle::new(
+                iced::Point::new(500.0, 100.0),
+                iced::Size::new(34.0, 34.0),
+            ),
+        }),
+        &app,
+    );
+    assert!(opened.is_empty());
+    let open = local.account.menus.open.clone().expect("the menu");
+    assert_eq!(open.target, menus::Target::ProfileMore(Snowflake(GRACE)));
+    assert!(open.top_right);
+    assert_eq!(open.position, iced::Point::new(534.0, 134.0));
+    let model = menus::model(&app, open.target);
+    let ids: Vec<&str> = model
+        .groups
+        .iter()
+        .flatten()
+        .map(|item| item.id.as_str())
+        .collect();
+    // The calls need the DM with her, which the fixtures may not have.
+    let copies_at = ids
+        .iter()
+        .position(|id| *id == "copy-username")
+        .expect("copy");
+    assert_eq!(
+        &ids[copies_at..],
+        ["copy-username", "copy-user-id", "remove-friend", "block"]
+    );
+    // Her profile in Forked has a per-community part: the switch leads.
+    assert_eq!(ids[0], "view-global-profile");
+    if copies_at > 1 {
+        assert_eq!(&ids[1..copies_at], ["start-voice-call", "start-video-call"]);
+    }
+    // "Copy username": the store copies her tag; the menu closes with the toast.
+    let row = model
+        .flatten()
+        .iter()
+        .position(|row| {
+            matches!(row, fluxer_core::menus::MenuRow::Item(item) if item.id.as_str() == "copy-username")
+        })
+        .expect("row");
+    let picked = menus::update(
+        &mut local.account.menus,
+        menus::Message::Pick(row),
+        &app,
+        false,
+    );
+    assert!(local.account.menus.open.is_none());
+    let effects: Vec<Effect> = picked
+        .into_iter()
+        .flat_map(|action| app.apply(CoreEvent::User(action)))
+        .collect();
+    let grace = app.users.get(Snowflake(GRACE)).expect("grace");
+    let tag = profile::user_tag(grace, app.session.unique_usernames);
+    assert!(
+        effects.iter().any(
+            |effect| matches!(effect, Effect::Clipboard(ClipboardWrite::Text(text)) if *text == tag)
+        ),
+        "{effects:?}"
+    );
+    assert_eq!(
+        local.account.menus.toast(i64::MAX),
+        Some("Copied to clipboard")
+    );
+
+    // Not a friend: no calls, no "Remove friend".
+    relate(&mut app, GRACE, None);
+    let ids: Vec<String> = menus::model(&app, open.target)
+        .groups
+        .iter()
+        .flatten()
+        .map(|item| item.id.as_str().to_owned())
+        .collect();
+    assert_eq!(
+        ids,
+        [
+            "view-global-profile",
+            "copy-username",
+            "copy-user-id",
+            "block"
+        ]
+    );
+    // One's own: the copies only.
+    let me = app.session.user().expect("signed in").id;
+    let ids: Vec<String> = fluxer_core::menus::profile_more(&app, me)
+        .groups
+        .iter()
+        .flatten()
+        .map(|item| item.id.as_str().to_owned())
+        .collect();
+    assert_eq!(ids, ["copy-username", "copy-user-id"]);
+}
+
+/// "View global profile" / "View community profile" (#629, `showGlobalProfile`): the profile
+/// without its community (no roles, the account's dates), kept across the tabs, and back.
+#[test]
+fn the_global_profile_switch() {
+    let (mut app, mut local) = grace_modal(ProfileTab::Overview);
+    assert!(profile::has_guild_profile(&app));
+    assert_eq!(model(&app).header.guild_id, Some(GUILD));
+    user(&mut app, UserAction::ShowGlobalProfile(true));
+    let global = model(&app);
+    assert_eq!(global.header.guild_id, None);
+    assert!(global.overview.roles.is_empty());
+    assert!(matches!(
+        global.overview.member_since,
+        profile::MemberSince::Account { .. }
+    ));
+    let ids: Vec<String> = fluxer_core::menus::profile_more(&app, Snowflake(GRACE))
+        .groups
+        .iter()
+        .flatten()
+        .map(|item| item.id.as_str().to_owned())
+        .collect();
+    assert_eq!(ids[0], "view-community-profile");
+    // A tab keeps it.
+    for action in main::update(
+        &mut local,
+        main::Message::ProfileModal(profile_modal::Message::Tab(ProfileTab::MutualFriends)),
+        &app,
+    ) {
+        user(&mut app, action);
+    }
+    assert_eq!(model(&app).header.guild_id, None);
+    user(&mut app, UserAction::ShowGlobalProfile(false));
+    assert_eq!(model(&app).header.guild_id, Some(GUILD));
+}
+
+/// A bio's spoilers (#218): a click reveals one, a second hides it again; the reveal is the
+/// bio's user's, so another user's bio starts hidden.
+#[test]
+fn bio_spoilers_are_revealed_by_a_click() {
+    let (app, mut local) = grace_modal(ProfileTab::Overview);
+    let grace = Snowflake(GRACE);
+    assert!(local.account.profile_modal.bio_revealed(grace).is_empty());
+    main::update(
+        &mut local,
+        main::Message::ProfileModal(profile_modal::Message::Spoiler(0)),
+        &app,
+    );
+    assert!(local.account.profile_modal.bio_revealed(grace).contains(&0));
+    assert!(
+        local
+            .account
+            .profile_modal
+            .bio_revealed(Snowflake(1))
+            .is_empty()
+    );
+    main::update(
+        &mut local,
+        main::Message::ProfileModal(profile_modal::Message::Spoiler(0)),
+        &app,
+    );
+    assert!(local.account.profile_modal.bio_revealed(grace).is_empty());
+}

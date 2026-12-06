@@ -113,6 +113,10 @@ pub struct Expressions {
     /// The emoji picker's folded sections, by section id (`EmojiPicker.collapsedCategories`,
     /// synced as `emoji_picker.collapsed_category_ids`, #414).
     pub collapsed_emoji_sections: Vec<String>,
+    /// The sticker picker's folded sections (`StickerPicker.collapsedCategories`:
+    /// `frequently-used` or a guild id, synced as `sticker_picker.collapsed_category_ids`,
+    /// #414).
+    pub collapsed_sticker_sections: Vec<String>,
     pub skin_tone: SkinTone,
     /// The user's saved media, newest first.
     pub memes: Vec<FavoriteMeme>,
@@ -211,6 +215,8 @@ pub struct PrefsFields {
     pub emoji_favorites: bool,
     /// `emoji_picker.collapsed_category_ids`.
     pub emoji_collapsed: bool,
+    /// `sticker_picker.collapsed_category_ids`.
+    pub sticker_collapsed: bool,
     /// `sticker_picker.usage`.
     pub sticker_usage: bool,
     /// `memes_picker.usage`.
@@ -414,22 +420,17 @@ impl Expressions {
                 self.mark(effects, |dirty| dirty.emoji_favorites = true);
             }
             UserAction::ToggleEmojiSection(id) => {
-                if let Some(index) = self
-                    .collapsed_emoji_sections
-                    .iter()
-                    .position(|known| known == id)
-                {
-                    self.collapsed_emoji_sections.remove(index);
-                } else if id != "search" {
-                    // `MAX_COLLAPSED_CATEGORIES`: past it, nothing more folds.
-                    if self.collapsed_emoji_sections.len() >= MAX_COLLAPSED_SECTIONS {
-                        return;
-                    }
-                    self.collapsed_emoji_sections.push(id.clone());
-                } else {
+                // `MAX_COLLAPSED_CATEGORIES`: past it, nothing more folds.
+                if !toggle_section(&mut self.collapsed_emoji_sections, id) {
                     return;
                 }
                 self.mark(effects, |dirty| dirty.emoji_collapsed = true);
+            }
+            UserAction::ToggleStickerSection(id) => {
+                if !toggle_section(&mut self.collapsed_sticker_sections, id) {
+                    return;
+                }
+                self.mark(effects, |dirty| dirty.sticker_collapsed = true);
             }
             UserAction::ToggleFavoriteGif(gif) => {
                 self.gifs.toggle_favorite(gif);
@@ -842,6 +843,21 @@ impl Expressions {
                 .collect();
             self.prefs.dirty.emoji_collapsed = false;
         }
+        if changed(|fields| fields.sticker_collapsed, &|base| {
+            base.sticker_picker.collapsed_category_ids
+                != prefs.sticker_picker.collapsed_category_ids
+        }) {
+            let mut seen = HashSet::new();
+            self.collapsed_sticker_sections = prefs
+                .sticker_picker
+                .collapsed_category_ids
+                .iter()
+                .filter(|id| seen.insert(id.as_str()))
+                .take(MAX_COLLAPSED_SECTIONS)
+                .cloned()
+                .collect();
+            self.prefs.dirty.sticker_collapsed = false;
+        }
         if changed(|fields| fields.skin_tone, &|base| {
             base.skin_tone != prefs.skin_tone
         }) {
@@ -968,6 +984,11 @@ impl Expressions {
                     .usage
                     .clone_from(&before.sticker_picker.usage);
             }
+            if fields.sticker_collapsed {
+                base.sticker_picker
+                    .collapsed_category_ids
+                    .clone_from(&before.sticker_picker.collapsed_category_ids);
+            }
             if fields.meme_usage {
                 base.memes_picker
                     .usage
@@ -992,6 +1013,7 @@ impl Expressions {
         dirty.emoji_favorites |= fields.emoji_favorites;
         dirty.emoji_collapsed |= fields.emoji_collapsed;
         dirty.sticker_usage |= fields.sticker_usage;
+        dirty.sticker_collapsed |= fields.sticker_collapsed;
         dirty.meme_usage |= fields.meme_usage;
         dirty.skin_tone |= fields.skin_tone;
         dirty.favorite_gifs |= fields.favorite_gifs;
@@ -1034,6 +1056,11 @@ impl Expressions {
             next.sticker_picker.usage =
                 usage_stats(&self.sticker_frecency, &base.sticker_picker.usage);
         }
+        if dirty.sticker_collapsed {
+            next.sticker_picker
+                .collapsed_category_ids
+                .clone_from(&self.collapsed_sticker_sections);
+        }
         if dirty.meme_usage {
             next.memes_picker.usage = usage_stats(&self.meme_frecency, &base.memes_picker.usage);
         }
@@ -1062,6 +1089,9 @@ impl Expressions {
             sticker_usage: dirty
                 .sticker_usage
                 .then(|| next.sticker_picker.usage.clone()),
+            sticker_collapsed: dirty
+                .sticker_collapsed
+                .then(|| next.sticker_picker.collapsed_category_ids.clone()),
             meme_usage: dirty.meme_usage.then(|| next.memes_picker.usage.clone()),
             skin_tone: dirty.skin_tone.then(|| next.skin_tone.clone()),
             favorite_gifs: dirty
@@ -1760,6 +1790,32 @@ pub struct StickerSection {
     /// The guild's name.
     pub label: String,
     pub stickers: Vec<GuildSticker>,
+    /// Folded: the header shows, the stickers do not (`StickerPicker.isCategoryCollapsed`,
+    /// #414).
+    pub collapsed: bool,
+}
+
+/// Folds the section `id` of `collapsed`, or unfolds it (`toggleCategory`); `false` when
+/// nothing changed (`MAX_COLLAPSED_CATEGORIES` reached, or the search "section").
+fn toggle_section(collapsed: &mut Vec<String>, id: &str) -> bool {
+    if let Some(index) = collapsed.iter().position(|known| known == id) {
+        collapsed.remove(index);
+        true
+    } else if id == "search" || collapsed.len() >= MAX_COLLAPSED_SECTIONS {
+        false
+    } else {
+        collapsed.push(id.to_owned());
+        true
+    }
+}
+
+/// The id of the sticker picker's "Frequently used" section (`buildPickerRows`' category).
+pub const FREQUENT_STICKERS_SECTION: &str = "frequently-used";
+
+/// The id a guild's section of the sticker picker folds by: the guild's id.
+#[must_use]
+pub fn sticker_section_id(guild_id: Snowflake) -> String {
+    guild_id.to_string()
 }
 
 /// The sticker picker: the frequently used stickers, then each guild's (the channel's guild
@@ -1767,6 +1823,8 @@ pub struct StickerSection {
 #[derive(Clone, Debug, Default, PartialEq, Eq)]
 pub struct StickerPickerModel {
     pub frequently_used: Vec<GuildSticker>,
+    /// "Frequently used" is folded (#414).
+    pub frequently_used_collapsed: bool,
     pub sections: Vec<StickerSection>,
     /// Stickers hidden because the user cannot use them here.
     pub locked_count: usize,
@@ -1807,6 +1865,9 @@ pub fn sticker_picker(app: &App, channel: Option<Snowflake>) -> StickerPickerMod
                 guild_id: guild,
                 label: guild_name(app, guild),
                 stickers: stickers.clone(),
+                collapsed: expressions
+                    .collapsed_sticker_sections
+                    .contains(&sticker_section_id(guild)),
             });
         }
     }
@@ -1818,6 +1879,10 @@ pub fn sticker_picker(app: &App, channel: Option<Snowflake>) -> StickerPickerMod
         .filter_map(|key| usable_by_key.get(key).map(|sticker| (*sticker).clone()))
         .take(MAX_FRECENT_EMOJIS)
         .collect();
+    model.frequently_used_collapsed = expressions
+        .collapsed_sticker_sections
+        .iter()
+        .any(|id| id == FREQUENT_STICKERS_SECTION);
     model
 }
 

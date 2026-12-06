@@ -274,6 +274,13 @@ pub enum Message {
         guild_id: Option<Snowflake>,
         bounds: Rectangle,
     },
+    /// The pointer entered (`hovered`) or left a voice participant: resting there fetches
+    /// the profile (`useUserProfileHoverPreload`, #218).
+    HoverProfile {
+        user_id: Snowflake,
+        guild_id: Option<Snowflake>,
+        hovered: bool,
+    },
     /// A tag chip was clicked: its community's tag card beside `bounds` (window coordinates;
     /// community tags, #1530).
     OpenTagCard {
@@ -420,6 +427,15 @@ impl Message {
                     height: bounds.height,
                 },
             },
+            Self::HoverProfile {
+                user_id,
+                guild_id,
+                hovered,
+            } => UserAction::HoverProfile {
+                user_id,
+                guild_id,
+                hovered,
+            },
             Self::Profile(message) => return profile_action(message),
             Self::VoiceRefusal(message) => return modals::voice_refusal::update(message).pop(),
             Self::VoiceConnectionConfirm(message) => {
@@ -518,6 +534,14 @@ impl Message {
 /// (`DMListItem.tsx:490-491`, `useChannelHoverPreload`, #1259), or the channel a click on
 /// the guild would open (`GuildListItem.tsx`, #1323).
 fn row_hover(app: &App, target: media::Hovered, hovered: bool) -> Vec<UserAction> {
+    // A member list row is a profile trigger: resting on it fetches the profile (#218).
+    if let media::Hovered::MemberRow(user_id) = target {
+        return vec![UserAction::HoverProfile {
+            user_id,
+            guild_id: app.ui.selected_guild,
+            hovered,
+        }];
+    }
     let channel_id = match target {
         media::Hovered::Dm(channel_id) => channel_id,
         media::Hovered::Guild(guild) => match fluxer_core::keynav::guild_open_channel(app, guild) {
@@ -576,12 +600,19 @@ fn profile_action(message: profile_popout::Message) -> Option<UserAction> {
             url::Url::parse(&url).ok()?;
             UserAction::OpenExternal { url }
         }
+        Popout::RemoveRole {
+            guild_id,
+            user_id,
+            role_id,
+        } => profile_modal::remove_role(guild_id, user_id, role_id),
         // `main::update` takes them: they depend on the store.
-        Popout::Spoiler
+        Popout::Spoiler(_)
+        | Popout::Nothing
         | Popout::BannerHovered(_)
         | Popout::ViewFullProfile
         | Popout::Voice { .. }
-        | Popout::OpenTagCard { .. } => return None,
+        | Popout::OpenTagCard { .. }
+        | Popout::AddRole { .. } => return None,
     })
 }
 
@@ -1336,6 +1367,43 @@ fn route(local: &mut Local, message: Message, app: &App) -> Vec<UserAction> {
             messages::Message::OpenTagCard { guild_id, bounds },
         ))) => tag_card::open(&mut local.account.tag_card, guild_id, bounds),
         Message::TagCard(message) => tag_card::update(&mut local.account.tag_card, message),
+        // The full profile's "More" (#629): its menu under the button, right edges aligned
+        // (`openFromElementBottomRight`).
+        Message::ProfileModal(profile_modal::Message::More { user_id, bounds }) => {
+            let actions = menus::update(
+                &mut local.account.menus,
+                menus::Message::Open {
+                    target: menus::Target::ProfileMore(user_id),
+                    position: iced::Point::new(bounds.x + bounds.width, bounds.y + bounds.height),
+                },
+                app,
+                false,
+            );
+            if let Some(open) = &mut local.account.menus.open {
+                open.top_right = true;
+            }
+            actions
+        }
+        // "Add role" in the popout's or the modal's roles section (#217): the roles menu,
+        // its top left under the button's bottom left, over the profile.
+        Message::Profile(profile_popout::Message::AddRole {
+            guild_id,
+            user_id,
+            bounds,
+        })
+        | Message::ProfileModal(profile_modal::Message::AddRole {
+            guild_id,
+            user_id,
+            bounds,
+        }) => menus::update(
+            &mut local.account.menus,
+            menus::Message::Open {
+                target: menus::Target::ManageRoles { guild_id, user_id },
+                position: iced::Point::new(bounds.x, bounds.y + bounds.height),
+            },
+            app,
+            false,
+        ),
         Message::TextSelection(event) => {
             match event {
                 // A press anywhere clears the selection (a press on text starts a new one
@@ -1863,6 +1931,16 @@ fn route(local: &mut Local, message: Message, app: &App) -> Vec<UserAction> {
                 .set_game_in_view(channel_id, user_id, in_view);
             Vec::new()
         }
+        // A spoiler of the popout's bio (#218).
+        Message::Profile(profile_popout::Message::Spoiler(index)) => {
+            if let Some(popout) = fluxer_core::selectors::profile::popout(app) {
+                local
+                    .account
+                    .profile_modal
+                    .toggle_bio_spoiler(popout.user_id, index);
+            }
+            Vec::new()
+        }
         Message::Profile(profile_popout::Message::BannerHovered(entered)) => {
             if entered {
                 local.media.hover(media::Hovered::ProfileBanner);
@@ -2369,7 +2447,14 @@ pub fn view<'a>(
         |message| Message::Threads(threads::Message::Panel(message)),
         |message| Message::Threads(threads::Message::Create(message)),
     );
-    let tools = header_tools(model, app);
+    let mut tools = header_tools(model, app);
+    // The glass's scope badge, and its menu open (#395).
+    tools.search_scope = tools.search.and_then(|_| {
+        search::bar::scope(
+            app,
+            local.account.search.menu == Some(search::Menu::BarScope),
+        )
+    });
     let update = fluxer_core::selectors::update_button(app);
     // Under the client's title bar the update button is the bar's (#1500).
     let update_tool = || {
@@ -2947,12 +3032,21 @@ pub fn view<'a>(
         None => alone(screen),
     };
     let screen = match fluxer_core::selectors::profile::popout(app) {
-        Some(popout) => profile_popout::over(screen, &popout, app, &local.media, Message::Profile),
+        Some(popout) => profile_popout::over(
+            screen,
+            &popout,
+            app,
+            &local.media,
+            local.account.profile_modal.bio_revealed(popout.user_id),
+            Message::Profile,
+        ),
         None => alone(screen),
     };
     // A tag card (#1530) is opened from chips in rows, the profile popout and the full
     // profile: over both.
     let screen = tag_card_over(screen, local, app);
+    // The roles menu of the profile's "Add role" (#217): over the popout and the modal.
+    let screen = menus::over_profile(screen, &local.account.menus, app);
     // The lightbox is over every layer of the screen (#610: `media_viewer::over` covers
     // them, so none floats over it or takes the pointer); only what its own toolbar opens
     // goes over it: the message confirms ("Delete attachment"), the forward modal and "Add
@@ -3160,6 +3254,7 @@ fn header_tools<'q>(model: &MainModel, app: &'q App) -> header::Tools<'q> {
             && !model.header.icon.is_some_and(crate::theme::icons::is_voice))
         .then_some(app.chat.pins.open.is_some()),
         search: open.then_some(app.chat.search.text.as_str()),
+        search_scope: None,
         inbox_open: app.chat.inbox.open.is_some(),
         follow: app
             .ui
@@ -3315,6 +3410,24 @@ fn header_popouts<'a>(
             )
         });
         Some((popout.into(), Message::Inbox(inbox::Message::Close)))
+    } else if local.account.search.menu == Some(search::Menu::BarScope)
+        && model.header.channel_name.is_some()
+    {
+        // The scope menu opens under the bar, from its left edge (`openFromElementBottomRight`
+        // of the glass, #395).
+        let popout = iced::widget::responsive(move |size| {
+            let search_width = if beside > 0.0 {
+                header::search_width(Some(header::panel_header(size.width - left - beside)))
+            } else {
+                search::bar::WIDTH
+            };
+            let right = (search_right + search_width - search::results::MENU_WIDTH).max(0.0);
+            at(
+                search::results::bar_scope_menu(app).map(Message::Search),
+                right,
+            )
+        });
+        Some((popout.into(), Message::Search(search::Message::CloseMenu)))
     } else if local.account.search.suggesting && model.header.channel_name.is_some() {
         let sections = search::suggestions::model(app, &app.chat.search.text);
         (!sections.is_empty()).then(|| {

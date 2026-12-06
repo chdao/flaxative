@@ -477,3 +477,78 @@ fn recent_mentions_tab() {
     assert!(app.chat.inbox.mentions.is_empty());
     assert!(app.chat.inbox.open.is_none());
 }
+
+/// The inbox's lists load page after page while the last page was full (`loadMore`, #395),
+/// and a mention's X removes it at once and tells the server.
+#[test]
+fn inbox_pages_and_remove_mention() {
+    let mut app = app();
+    app.apply(user(UserAction::OpenInbox(InboxTab::Mentions)));
+    // A full page of 50 mentions, ids 1..=50 newest first.
+    let page = |from: u64| -> Vec<Message> {
+        (0..50)
+            .map(|at| message(Snowflake(1_554_260_000_000_000_000 - from - at), TEXT, ADA))
+            .collect()
+    };
+    let first = page(0);
+    app.apply(CoreEvent::Api(ApiResult::RecentMentions(first.clone())));
+    assert!(app.chat.inbox.mentions_more);
+    // The next page, before the last mention.
+    let effects = app.apply(user(UserAction::LoadMoreInbox));
+    let before = api_requests(&effects)
+        .into_iter()
+        .find_map(|req| match req {
+            ApiRequest::FetchRecentMentions(query) => Some(query.before),
+            _ => None,
+        })
+        .expect("a next page");
+    assert_eq!(before, Some(first[49].id));
+    // Once on its way, not again.
+    assert!(api_requests(&app.apply(user(UserAction::LoadMoreInbox))).is_empty());
+    let mut second = page(50);
+    second.truncate(10);
+    app.apply(CoreEvent::Api(ApiResult::RecentMentions(second.clone())));
+    assert_eq!(app.chat.inbox.mentions.len(), 60);
+    assert_eq!(app.chat.inbox.mentions[50].id, second[0].id);
+    // A short page was the last.
+    assert!(!app.chat.inbox.mentions_more);
+    assert!(api_requests(&app.apply(user(UserAction::LoadMoreInbox))).is_empty());
+
+    // "Remove mention".
+    let gone = first[3].id;
+    let effects = app.apply(user(UserAction::RemoveRecentMention(gone)));
+    assert!(api_requests(&effects).iter().any(
+        |req| matches!(req, ApiRequest::DeleteRecentMention { message_id } if *message_id == gone)
+    ));
+    assert!(
+        app.chat
+            .inbox
+            .mentions
+            .iter()
+            .all(|message| message.id != gone)
+    );
+    // Not known: nothing asked.
+    assert!(api_requests(&app.apply(user(UserAction::RemoveRecentMention(gone)))).is_empty());
+
+    // Bookmarks: a full page asks for the next before the last bookmark's message.
+    app.apply(user(UserAction::OpenInbox(InboxTab::Bookmarks)));
+    let saved: Vec<SavedMessage> = (0..50)
+        .map(|at| {
+            SavedMessage::from_message(message(
+                Snowflake(1_554_270_000_000_000_000 - at),
+                TEXT,
+                ADA,
+            ))
+        })
+        .collect();
+    app.apply(CoreEvent::Api(ApiResult::SavedMessages {
+        before: None,
+        items: saved.clone(),
+    }));
+    assert!(app.chat.inbox.bookmarks_more);
+    let effects = app.apply(user(UserAction::LoadMoreInbox));
+    assert!(api_requests(&effects).iter().any(|req| matches!(
+        req,
+        ApiRequest::FetchSavedMessages { before: Some(before), .. } if *before == saved[49].message_id
+    )));
+}

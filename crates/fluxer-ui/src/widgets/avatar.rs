@@ -21,7 +21,7 @@ use fluxer_core::{Avatar, AvatarSource, MediaImage};
 use fluxer_proto::UserStatus;
 use iced::widget::image::Handle;
 use iced::widget::{Space, Stack, container};
-use iced::{Color, Element, Length, Padding, Task, border};
+use iced::{Color, Element, Length, Padding, Point, Rectangle, Task, border};
 use image::imageops::FilterType;
 
 use crate::images::{self, Images};
@@ -217,6 +217,166 @@ fn scaled(geometry: StatusGeometry, scale: f32) -> StatusGeometry {
     }
 }
 
+/// `TYPING_WIDTH_MULTIPLIER`: the typing pill is this much wider than the status dot.
+pub const TYPING_WIDTH_MULTIPLIER: f32 = 1.8;
+/// `TYPING_BRIDGE_RIGHT_SHIFT_RATIO`: how much of its extra width the pill moves right.
+pub const TYPING_BRIDGE_SHIFT_RATIO: f32 = 0.35;
+/// `TYPING_DOT_SIZE_RATIO` and `TYPING_DOT_GAP_RATIO` (`BaseAvatar.tsx`), of the pill's height.
+const TYPING_DOT_SIZE_RATIO: f32 = 0.25;
+const TYPING_DOT_GAP_RATIO: f32 = 0.12;
+
+/// Where the typing pill that replaces the presence dot sits (`getAvatarStatusLayout`'s
+/// `innerTyping*` and `renderTypingCutouts`, #383), in logical pixels from the avatar's
+/// top-left corner. It grows left from the dot and moves a little right, past the avatar's
+/// edge.
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct TypingGeometry {
+    /// The pill, in the status colour.
+    pub pill: Rectangle,
+    /// The surround: a capsule of `radius` from the centre `left` to the centre `right`, at
+    /// height `cy`.
+    pub left: f32,
+    pub right: f32,
+    pub cy: f32,
+    pub radius: f32,
+    /// The three white dots' diameter and the gap between them.
+    pub dot: f32,
+    pub gap: f32,
+}
+
+/// The typing pill of an avatar of `avatar_size` (`getAvatarStatusLayout`).
+#[must_use]
+pub fn typing_geometry(avatar_size: f32) -> TypingGeometry {
+    let status = status_geometry(avatar_size);
+    let width = (status.size * TYPING_WIDTH_MULTIPLIER).round();
+    let extend = (width - status.size).max(0.0);
+    let shift = extend * TYPING_BRIDGE_SHIFT_RATIO;
+    let right_edge = status.cx + status.size / 2.0 + shift;
+    TypingGeometry {
+        pill: Rectangle {
+            x: right_edge - width,
+            y: status.cy - status.size / 2.0,
+            width,
+            height: status.size,
+        },
+        left: status.cx - extend + shift,
+        right: status.cx + shift,
+        cy: status.cy,
+        radius: status.radius,
+        dot: (status.size * TYPING_DOT_SIZE_RATIO).round(),
+        gap: (status.size * TYPING_DOT_GAP_RATIO).round(),
+    }
+}
+
+/// Draws the typing pill of an avatar of `size` at `origin` (its top-left corner): the
+/// surround in `backdrop`, the pill in `color` and its three white dots. The dots stay lit,
+/// as the original's do while the window is not focused (their blink is not drawn).
+pub(crate) fn draw_typing(
+    renderer: &mut iced::Renderer,
+    origin: Point,
+    size: f32,
+    color: Color,
+    backdrop: Color,
+) {
+    use iced::advanced::renderer::{Quad, Renderer as _};
+    let geometry = typing_geometry(size);
+    let quad = |bounds: Rectangle, radius: f32| Quad {
+        bounds,
+        border: border::rounded(radius),
+        ..Quad::default()
+    };
+    let surround = Rectangle {
+        x: origin.x + geometry.left - geometry.radius,
+        y: origin.y + geometry.cy - geometry.radius,
+        width: geometry.right - geometry.left + 2.0 * geometry.radius,
+        height: 2.0 * geometry.radius,
+    };
+    let pill = Rectangle {
+        x: origin.x + geometry.pill.x,
+        y: origin.y + geometry.pill.y,
+        ..geometry.pill
+    };
+    renderer.with_layer(surround, |renderer| {
+        renderer.fill_quad(quad(surround, geometry.radius), backdrop);
+    });
+    renderer.with_layer(surround, |renderer| {
+        renderer.fill_quad(quad(pill, pill.height / 2.0), color);
+        let total = 3.0 * geometry.dot + 2.0 * geometry.gap;
+        let mut x = pill.center_x() - total / 2.0;
+        let y = pill.center_y() - geometry.dot / 2.0;
+        for _ in 0..3 {
+            let dot = Rectangle {
+                x,
+                y,
+                width: geometry.dot,
+                height: geometry.dot,
+            };
+            renderer.fill_quad(quad(dot, geometry.dot / 2.0), Color::WHITE);
+            x += geometry.dot + geometry.gap;
+        }
+    });
+}
+
+/// An avatar-sized box that draws the typing pill over the avatar (see [`draw_typing`]).
+struct TypingBadge {
+    size: f32,
+    color: Color,
+    backdrop: Color,
+}
+
+impl<Message> iced::advanced::Widget<Message, Theme, iced::Renderer> for TypingBadge {
+    fn size(&self) -> iced::Size<Length> {
+        iced::Size::new(Length::Fixed(self.size), Length::Fixed(self.size))
+    }
+
+    fn layout(
+        &mut self,
+        _tree: &mut iced::advanced::widget::Tree,
+        _renderer: &iced::Renderer,
+        limits: &iced::advanced::layout::Limits,
+    ) -> iced::advanced::layout::Node {
+        iced::advanced::layout::Node::new(limits.resolve(
+            Length::Fixed(self.size),
+            Length::Fixed(self.size),
+            iced::Size::new(self.size, self.size),
+        ))
+    }
+
+    fn draw(
+        &self,
+        _tree: &iced::advanced::widget::Tree,
+        renderer: &mut iced::Renderer,
+        _theme: &Theme,
+        _style: &iced::advanced::renderer::Style,
+        layout: iced::advanced::Layout<'_>,
+        _cursor: iced::mouse::Cursor,
+        viewport: &Rectangle,
+    ) {
+        let bounds = layout.bounds();
+        if bounds
+            .expand(self.size / 2.0)
+            .intersection(viewport)
+            .is_none()
+        {
+            return;
+        }
+        draw_typing(
+            renderer,
+            bounds.position(),
+            self.size,
+            self.color,
+            self.backdrop,
+        );
+    }
+}
+
+/// The colour of the typing pill for `status` (an offline or unknown status types in the
+/// offline colour, as `BaseAvatar` does).
+#[must_use]
+pub fn typing_color(status: Option<&UserStatus>) -> Color {
+    status.map_or_else(|| status_color(&UserStatus::Offline), status_color)
+}
+
 /// The dot colour of a status (`--status-*`); invisible and unknown statuses look offline,
 /// as in the web app's `StatusIndicator`.
 #[must_use]
@@ -257,6 +417,32 @@ pub fn view_on<'a, Message: 'a>(
     backdrop: Color,
 ) -> Element<'a, Message, Theme> {
     view_faded(source, size, presence, backdrop, 1.0)
+}
+
+/// [`view_on`] with the presence dot turned into the typing pill while `typing`
+/// (`StatusAwareAvatar isTyping`, the DM list, #383); the pill shows on an offline user too.
+pub fn view_typing<'a, Message: 'a>(
+    source: Source,
+    size: f32,
+    presence: Option<UserStatus>,
+    backdrop: Color,
+    typing: bool,
+) -> Element<'a, Message, Theme> {
+    let size = if size.is_finite() { size.max(0.0) } else { 0.0 };
+    if !typing || size <= 16.0 {
+        return view_on(source, size, presence, backdrop);
+    }
+    let color = typing_color(presence.as_ref());
+    Stack::new()
+        .width(Length::Fixed(size))
+        .height(Length::Fixed(size))
+        .push(view_faded(source, size, None, backdrop, 1.0))
+        .push(Element::new(TypingBadge {
+            size,
+            color,
+            backdrop,
+        }))
+        .into()
 }
 
 /// [`view_on`] with the picture drawn at `opacity` (an offline member, 0.3).
@@ -378,6 +564,27 @@ mod tests {
         let _ = status_geometry(f32::NAN);
         let _ = status_geometry(-1.0);
         let _ = status_geometry(f32::INFINITY);
+    }
+
+    /// `getAvatarStatusLayout(32)`: a 10 px dot becomes an 18 px pill moved 2.8 px right,
+    /// its surround a capsule of the dot's radius (#383).
+    #[test]
+    fn typing_pill_matches_the_web_app_layout() {
+        let geometry = typing_geometry(32.0);
+        assert!((geometry.pill.width - 18.0).abs() < 1e-4);
+        assert!((geometry.pill.height - 10.0).abs() < 1e-4);
+        // innerTypingRight = 32 - 27 - 5 - 2.8 = -2.8: the pill ends past the edge.
+        assert!((geometry.pill.x + geometry.pill.width - 34.8).abs() < 1e-4);
+        assert!((geometry.pill.y - 22.0).abs() < 1e-4);
+        assert!((geometry.left - 21.8).abs() < 1e-4);
+        assert!((geometry.right - 29.8).abs() < 1e-4);
+        assert!((geometry.radius - 8.0).abs() < 1e-4);
+        assert!((geometry.dot - 3.0).abs() < 1e-4);
+        assert!((geometry.gap - 1.0).abs() < 1e-4);
+        // The pill sits inside its surround.
+        assert!(geometry.pill.x >= geometry.left - geometry.radius);
+        assert!(geometry.pill.x + geometry.pill.width <= geometry.right + geometry.radius);
+        assert_eq!(typing_color(None), status_color(&UserStatus::Offline));
     }
 
     #[test]

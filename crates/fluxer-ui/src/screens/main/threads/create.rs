@@ -12,9 +12,13 @@
 //! the name field or the "Create thread" button start the thread, and what the composer
 //! holds is sent into it as its first message once it is created
 //! (`UserAction::CreateThread { starter }`, `sendThreadStarter`, #392); the thread then
-//! opens in the panel. The starter is text: the original's composer here also takes files,
-//! stickers and saved media.
+//! opens in the panel. The plus button at the composer's start picks files for it
+//! (`FileDialog::ThreadStarter`): the store keeps them (`Threads::starter_files`, the
+//! original's `thread-create:{parent}` draft) and the tray above the text shows them, each
+//! with "Remove attachment", in an order the tiles are dragged to; they go up with the first
+//! message (#392). Stickers and saved media are not offered here.
 
+use fluxer_core::chat::FileDialog;
 use fluxer_core::chat::threads::{
     ThreadStarter, can_create_private_thread, can_create_public_thread, suggested_name,
 };
@@ -25,6 +29,7 @@ use iced::widget::{Column, column, container, row, space, svg, text, toggler};
 use iced::{Center, Fill, Padding, Pixels, border};
 
 use crate::Element;
+use crate::screens::main::composer::{attachments, buttons};
 use crate::theme::Theme;
 use crate::theme::fonts::FONT_SANS_MEDIUM;
 use crate::theme::icons::{self, IconName};
@@ -78,6 +83,8 @@ const SWITCH_DESCRIPTION_SIZE: f32 = 13.0;
 const SWITCH_LINE: f32 = 20.0;
 const SWITCH_TEXT_GAP: f32 = 4.0;
 const SWITCH_GAP: f32 = 16.0;
+/// The plus button's inset from the composer box's start (the composer's `.buttons`).
+const STARTER_BUTTON_INSET: f32 = 4.0;
 
 /// The pane's view state.
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -94,6 +101,8 @@ pub struct State {
     pub private: bool,
     /// What is typed into the starter composer: the thread's first message (#392).
     pub starter: String,
+    /// The starter's file tray: a tile being dragged.
+    pub tray: attachments::State,
 }
 
 impl State {
@@ -107,6 +116,7 @@ impl State {
             error: None,
             private: false,
             starter: String::new(),
+            tray: attachments::State::default(),
         }
     }
 }
@@ -119,6 +129,10 @@ pub enum Message {
     PrivateChanged(bool),
     /// The starter composer's text changed.
     StarterChanged(String),
+    /// The starter composer's plus button: pick files for the first message.
+    Attach,
+    /// Something done on the starter's file tray.
+    Tray(attachments::Message),
     /// Enter in the name field or the starter composer, or "Create thread".
     Submit,
     Cancel,
@@ -178,6 +192,30 @@ pub fn update(pane: &mut Option<State>, message: Message, app: &App) -> Vec<User
             state.starter = starter;
             Vec::new()
         }
+        Message::Attach => vec![UserAction::OpenFileDialog(FileDialog::ThreadStarter {
+            parent: state.parent,
+        })],
+        Message::Tray(message) => {
+            let mut files = app.chat.threads.starter_files(state.parent).to_vec();
+            let tiles = starter_tiles(app, state);
+            match attachments::apply(&mut state.tray, message, &tiles) {
+                Some(attachments::TrayChange::Remove(index)) if index < files.len() => {
+                    files.remove(index);
+                }
+                Some(attachments::TrayChange::Move { from, to })
+                    if from < files.len() && to < files.len() =>
+                {
+                    let file = files.remove(from);
+                    files.insert(to, file);
+                }
+                _ => return Vec::new(),
+            }
+            vec![UserAction::SetThreadStarterFiles {
+                parent: state.parent,
+                files,
+            }]
+        }
+        // The files stay for the next pane in this channel, as the original's draft does.
         Message::Cancel => {
             *pane = None;
             Vec::new()
@@ -200,16 +238,36 @@ pub fn update(pane: &mut Option<State>, message: Message, app: &App) -> Vec<User
                 private: private_selected(app, state),
                 starter: ThreadStarter {
                     content: state.starter.trim().to_owned(),
-                    files: Vec::new(),
+                    files: app.chat.threads.starter_files(state.parent).to_vec(),
                 },
             }]
         }
     }
 }
 
+/// The tiles of the starter's files, in the order they are sent.
+#[must_use]
+pub fn starter_tiles(app: &App, state: &State) -> Vec<attachments::TileView> {
+    app.chat
+        .threads
+        .starter_files(state.parent)
+        .iter()
+        .map(attachments::file_tile)
+        .collect()
+}
+
 /// Draws the pane: the disc, the name field and the message the thread starts from at the
 /// bottom of the panel (`.body { justify-content: flex-end }`), the buttons under them.
 pub fn view<'a>(app: &App, state: &State) -> Element<'a, Message> {
+    view_with(app, state, None)
+}
+
+/// [`view`] with the pictures of the starter's image files that `previews` has decoded.
+pub fn view_with<'a>(
+    app: &App,
+    state: &State,
+    previews: Option<&attachments::Previews>,
+) -> Element<'a, Message> {
     let disc = container(
         svg(icons::svg(IconName::Chats))
             .width(GLYPH)
@@ -274,8 +332,12 @@ pub fn view<'a>(app: &App, state: &State) -> Element<'a, Message> {
         .padding(PADDING)
         .width(Fill)
         .height(Fill);
-    // The starter composer: the channel composer's box (`--background-textarea`, `radius-xl`).
-    let starter = container(
+    // The starter composer: the channel composer's box (`--background-textarea`, `radius-xl`),
+    // the tray of its files over the plus button and the text.
+    let tray = attachments::view_removable(&starter_tiles(app, state), &state.tray, previews)
+        .map(|tray| tray.map(Message::Tray));
+    let text_row = row![
+        buttons::upload(Message::Attach),
         input(STARTER_PLACEHOLDER, &state.starter)
             .id(STARTER_ID)
             .on_input(Message::StarterChanged)
@@ -291,13 +353,19 @@ pub fn view<'a>(app: &App, state: &State) -> Element<'a, Message> {
                     selection: colors.text_selection,
                 }
             }),
-    )
-    .width(Fill)
-    .style(|theme: &Theme| container::Style {
-        background: Some(theme.colors().background_textarea.into()),
-        border: border::rounded(theme.tokens().radii.xl),
-        ..container::Style::default()
+    ]
+    .align_y(Center)
+    .padding(Padding {
+        left: STARTER_BUTTON_INSET,
+        ..Padding::ZERO
     });
+    let starter = container(Column::new().push(tray).push(text_row))
+        .width(Fill)
+        .style(|theme: &Theme| container::Style {
+            background: Some(theme.colors().background_textarea.into()),
+            border: border::rounded(theme.tokens().radii.xl),
+            ..container::Style::default()
+        });
     let starter = container(starter).padding(Padding {
         top: 0.0,
         right: PADDING,

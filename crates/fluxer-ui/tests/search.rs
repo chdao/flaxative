@@ -448,3 +448,87 @@ fn suggestion_keys() {
     let _ = search::update(&mut state, Message::Edit("release".to_owned()), &app);
     assert_eq!(state.selected, None);
 }
+
+/// The bar's magnifying glass shows the scope's badge and opens the scope menu (#395): the
+/// menu closes the suggestions, a choice tells the store and closes it.
+#[test]
+fn bar_scope_menu() {
+    use fluxer_core::chat::SearchScope;
+    let mut app = general();
+    let mut state = search::State::default();
+    let scope = search::bar::scope(&app, false).expect("a scope in a community");
+    assert_eq!(scope.label, "Current community");
+    assert_eq!(
+        search::bar::scope_tooltip(scope.label),
+        "Search scope: Current community"
+    );
+    let actions = search::update(&mut state, Message::Edit("from".to_owned()), &app);
+    apply(&mut app, actions);
+    assert!(state.suggesting);
+    let actions = search::update(&mut state, Message::OpenMenu(search::Menu::BarScope), &app);
+    assert!(actions.is_empty());
+    assert_eq!(state.menu, Some(search::Menu::BarScope));
+    assert!(!state.suggesting);
+    let actions = search::update(&mut state, Message::Scope(SearchScope::AllGuilds), &app);
+    same(
+        &actions,
+        &[UserAction::Search(SearchAction::Scope(
+            SearchScope::AllGuilds,
+        ))],
+    );
+    assert_eq!(state.menu, None);
+    apply(&mut app, actions);
+    let scope = search::bar::scope(&app, false).expect("a scope");
+    assert_eq!(scope.label, "All communities");
+    // Again: the menu closes.
+    search::update(&mut state, Message::OpenMenu(search::Menu::BarScope), &app);
+    search::update(&mut state, Message::OpenMenu(search::Menu::BarScope), &app);
+    assert_eq!(state.menu, None);
+}
+
+/// "Clear" in the recent searches' header forgets the community's recent searches (#395).
+#[test]
+fn recent_searches_clear() {
+    let mut app = general();
+    let mut state = search::State::default();
+    submit(&mut app, &mut state, "release notes");
+    let recent = |app: &App| {
+        suggestions::model(app, "")
+            .into_iter()
+            .any(|section| section.kind == SuggestionKind::Recent)
+    };
+    assert!(recent(&app));
+    assert_eq!(suggestions::CLEAR, "Clear");
+    let actions = search::update(&mut state, Message::ClearRecent, &app);
+    same(&actions, &[UserAction::Search(SearchAction::ClearRecent)]);
+    apply(&mut app, actions);
+    assert!(!recent(&app));
+    assert!(app.chat.search.recent.is_empty());
+}
+
+/// The pagination's "…" becomes a page-number field (`Pagination.tsx` `activeEllipsis`,
+/// #395): Enter on a page goes there, nothing typed or a page out of range only closes it.
+#[test]
+fn pagination_ellipsis_jumps() {
+    let mut app = general();
+    let mut state = search::State::default();
+    submit(&mut app, &mut state, "release");
+    // 500 results at 25 a page: twenty pages, "…" before the last.
+    answer(&mut app, SearchResponse::Results(results_with(&[], 500, 1)));
+    let model = fluxer_core::selectors::search_results(&app);
+    assert_eq!((model.page, model.pages), (1, 20));
+    // Slot 6 is "…" ([1, 2, 3, 4, 5, 6, …, 20]); slot 0 a page, which opens nothing.
+    assert!(search::update(&mut state, Message::OpenJump(0), &app).is_empty());
+    assert_eq!(state.jump, None);
+    search::update(&mut state, Message::OpenJump(6), &app);
+    assert_eq!(state.jump.map(|jump| jump.slot), Some(6));
+    assert!(state.take_focus());
+    assert!(!state.take_focus());
+    // Out of range: closed, nothing asked.
+    assert!(search::update(&mut state, Message::JumpTo(Some(21)), &app).is_empty());
+    assert_eq!(state.jump, None);
+    search::update(&mut state, Message::OpenJump(6), &app);
+    let actions = search::update(&mut state, Message::JumpTo(Some(12)), &app);
+    same(&actions, &[UserAction::Search(SearchAction::Page(12))]);
+    assert_eq!(state.jump, None);
+}

@@ -128,6 +128,18 @@ pub fn view<'a, Message: 'a>(
     status: Option<UserStatus>,
     backdrop: Color,
 ) -> IcedElement<'a, Message, Theme, iced::Renderer> {
+    view_typing(faces, size, status, backdrop, false)
+}
+
+/// [`view`] with the group's status dot turned into the typing pill while `typing` and the
+/// group has a status (`GroupDMAvatar`'s `shouldShowTypingIndicator`, #383).
+pub fn view_typing<'a, Message: 'a>(
+    faces: Vec<Source>,
+    size: f32,
+    status: Option<UserStatus>,
+    backdrop: Color,
+    typing: bool,
+) -> IcedElement<'a, Message, Theme, iced::Renderer> {
     let mut faces = faces;
     faces.truncate(3);
     let size = if size.is_finite() { size.max(0.0) } else { 0.0 };
@@ -136,6 +148,7 @@ pub fn view<'a, Message: 'a>(
         faces,
         status,
         backdrop,
+        typing,
     })
 }
 
@@ -145,6 +158,7 @@ struct GroupAvatar {
     size: f32,
     status: Option<UserStatus>,
     backdrop: Color,
+    typing: bool,
 }
 
 /// A circle of `diameter` centred in `around`'s centre.
@@ -233,6 +247,16 @@ impl<Message> Widget<Message, Theme, iced::Renderer> for GroupAvatar {
         }
         // `supportsStatus`: no dot on a cluster of 16 px or less.
         if let Some(status) = self.status.as_ref().filter(|_| self.size > 16.0) {
+            if self.typing {
+                avatar::draw_typing(
+                    renderer,
+                    origin,
+                    self.size,
+                    status_color(status),
+                    self.backdrop,
+                );
+                return;
+            }
             let geometry = status_geometry(self.size);
             let at = |diameter: f32| Quad {
                 bounds: Rectangle {

@@ -304,7 +304,7 @@ pub fn view<'a, M: Clone + 'a>(
         if let Some(pane) = state.create.as_ref().filter(|_| create_open(app, state)) {
             column![
                 header(create::NEW_THREAD, None, None, on),
-                create::view(app, pane).map(on_create),
+                create::view_with(app, pane, media.map(|media| &media.previews)).map(on_create),
             ]
             .into()
         } else {

@@ -54,14 +54,29 @@ pub fn view<'a>(
         );
     }
     if let Some(bio) = &model.header.bio {
-        sections.push(profile_popout::bio_view(bio, app, None).map(popout_message));
+        sections.push(
+            profile_popout::bio_view(
+                bio,
+                app,
+                Some(media),
+                None,
+                state.bio_revealed(model.header.user_id),
+            )
+            .map(popout_message),
+        );
     }
     if let Some(time) = &overview.local_time {
         sections.push(profile_popout::local_time(time).map(popout_message));
     }
     sections.push(profile_popout::member_since(&overview.member_since, media).map(popout_message));
-    if !overview.roles.is_empty() {
-        sections.push(profile_popout::roles(&overview.roles).map(popout_message));
+    // Also without roles for whoever may manage them (`UserProfileRoles`, #217).
+    if !overview.roles.is_empty() || overview.can_manage_roles {
+        let manage = model
+            .header
+            .guild_id
+            .filter(|_| overview.can_manage_roles)
+            .map(|guild_id| (guild_id, model.header.user_id));
+        sections.push(profile_popout::roles(&overview.roles, manage).map(popout_message));
     }
     // `UserProfileConnections` draws nothing while streaming privacy hides personal
     // information (`UserProfileShared.tsx:515-517`; #1244).

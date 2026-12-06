@@ -211,6 +211,125 @@ fn pane(state: &mut threads::State, app: &App, message: create::Message) -> Vec<
     threads::update(state, threads::Message::Create(message), app)
 }
 
+/// The starter composer's files (#392): the plus button asks for the dialog, the tray's
+/// "Remove attachment" and a drag set the store's files again, and the create carries them.
+#[test]
+fn create_pane_starter_files() {
+    use composer::attachments;
+    use fluxer_core::chat::{FileDialog, FilePurpose, FileRef, FileSource, FilesPicked};
+    let file = |id: u64, name: &str| FileRef {
+        id,
+        source: FileSource::Path(std::path::PathBuf::from(format!("/tmp/{name}"))),
+        name: name.to_owned(),
+        size: 1_024,
+        content_type: "text/plain".to_owned(),
+    };
+    let mut app = general();
+    let mut state = threads::State::default();
+    threads::update(
+        &mut state,
+        threads::Message::StartCreate {
+            channel_id: GENERAL,
+            message_id: None,
+        },
+        &app,
+    );
+    same(
+        pane(&mut state, &app, create::Message::Attach),
+        vec![UserAction::OpenFileDialog(FileDialog::ThreadStarter {
+            parent: GENERAL,
+        })],
+    );
+    app.apply(CoreEvent::Files(FilesPicked {
+        purpose: FilePurpose::ThreadStarter { parent: GENERAL },
+        files: vec![file(1, "a.txt"), file(2, "b.txt"), file(3, "c.txt")],
+    }));
+    let tiles = create::starter_tiles(&app, state.create.as_ref().expect("the pane"));
+    assert_eq!(
+        tiles
+            .iter()
+            .map(|tile| tile.name.as_str())
+            .collect::<Vec<_>>(),
+        ["a.txt", "b.txt", "c.txt"]
+    );
+    assert_eq!(tiles[0].extension, "txt");
+    assert!(tiles.iter().all(|tile| !tile.spoiler));
+
+    // "Remove attachment" of the second tile.
+    let actions = pane(
+        &mut state,
+        &app,
+        create::Message::Tray(attachments::Message::Remove(1)),
+    );
+    same(
+        actions.clone(),
+        vec![UserAction::SetThreadStarterFiles {
+            parent: GENERAL,
+            files: vec![file(1, "a.txt"), file(3, "c.txt")],
+        }],
+    );
+    for action in actions {
+        user(&mut app, action);
+    }
+    // The first tile dragged after the second.
+    pane(
+        &mut state,
+        &app,
+        create::Message::Tray(attachments::Message::Press(0)),
+    );
+    pane(
+        &mut state,
+        &app,
+        create::Message::Tray(attachments::Message::Move {
+            index: 1,
+            after: true,
+        }),
+    );
+    let actions = pane(
+        &mut state,
+        &app,
+        create::Message::Tray(attachments::Message::Release(1)),
+    );
+    same(
+        actions.clone(),
+        vec![UserAction::SetThreadStarterFiles {
+            parent: GENERAL,
+            files: vec![file(3, "c.txt"), file(1, "a.txt")],
+        }],
+    );
+    for action in actions {
+        user(&mut app, action);
+    }
+    // The spoiler and edit buttons are not on these tiles: their messages change nothing.
+    assert!(
+        pane(
+            &mut state,
+            &app,
+            create::Message::Tray(attachments::Message::ToggleSpoiler(0)),
+        )
+        .is_empty()
+    );
+
+    pane(
+        &mut state,
+        &app,
+        create::Message::NameChanged("Files".to_owned()),
+    );
+    same(
+        pane(&mut state, &app, create::Message::Submit),
+        vec![UserAction::CreateThread {
+            channel_id: GENERAL,
+            message_id: None,
+            name: "Files".to_owned(),
+            private: false,
+            starter: ThreadStarter {
+                content: String::new(),
+                files: vec![file(3, "c.txt"), file(1, "a.txt")],
+            },
+        }],
+    );
+}
+
 /// The "Private thread" switch (#478): in a text channel, not from a message, where both
 /// kinds may be started; on, the thread is private.
 #[test]

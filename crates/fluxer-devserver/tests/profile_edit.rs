@@ -1035,3 +1035,46 @@ async fn the_tag_is_checked_and_stored() {
     };
     assert!(session.api.update_profile(&bad, None).await.is_err());
 }
+
+/// `POST /users/@me/profile-badges/preview` (#1569): every badge of the own profile, each
+/// `hidden` as the request asks, and the others as what people see; a bad body is refused.
+#[tokio::test]
+async fn badge_preview_answers_the_held_badges() {
+    let session = Session::start("profile").await;
+    let preview = session
+        .api
+        .preview_profile_badges(&fluxer_proto::models::ProfileBadgePreviewRequest {
+            hidden_profile_badges: vec!["premium".to_owned()],
+            ..Default::default()
+        })
+        .await
+        .unwrap();
+    let own: Vec<(&str, bool)> = preview
+        .own_badges
+        .iter()
+        .map(|own| (own.badge.key.as_str(), own.hidden))
+        .collect();
+    assert_eq!(
+        own,
+        [
+            ("staff", false),
+            ("premium", true),
+            ("custom:1445000000000000077", false)
+        ]
+    );
+    let shown: Vec<&str> = preview
+        .profile_badges
+        .iter()
+        .map(|badge| badge.key.as_str())
+        .collect();
+    assert_eq!(shown, ["staff", "custom:1445000000000000077"]);
+    let (status, _, body) = session
+        .call_with(
+            Method::POST,
+            "/users/@me/profile-badges/preview",
+            Some(json!({ "hidden_profile_badges": [1] })),
+            None,
+        )
+        .await;
+    assert_eq!(status, StatusCode::BAD_REQUEST, "{body}");
+}

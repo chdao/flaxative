@@ -4,7 +4,7 @@
 //!
 //! - **Linux**: every `DT_NEEDED` library is part of glibc or GCC's runtime (present on every
 //!   distribution), or is a runtime dependency the package declares ([`LINUX_DECLARED`]:
-//!   ALSA's `libasound.so.2`, which `AppRun` checks for and the README lists; PipeWire's
+//!   ALSA's `libasound.so.2`, which `AppRun` checks for and the install guide lists; PipeWire's
 //!   `libpipewire-0.3.so.0` and GLib's `libglib-2.0`, `libgobject-2.0` and `libgio-2.0`,
 //!   for screen share; libva's `libva.so.2` and `libva-drm.so.2`, which FFmpeg links for
 //!   VAAPI decoding), or is one of the FFmpeg libraries the AppImage bundles under
@@ -50,7 +50,7 @@ pub const LINUX_DECLARED: &[(&str, &str)] = &[
     // `pipewire_audio`), and libwebrtc's desktop capturer, whose ScreenCast portal path runs
     // a GLib main loop. Every desktop with PipeWire has GLib. Linked rather than opened at
     // run time, as the spec (§12) declares them; `AppRun`, the release workflow's clean
-    // container and the README list them too (tests below; #243).
+    // container and the install guide list them too (tests below; #243).
     ("libpipewire-0.3.so.0", "libpipewire-0.3-0"),
     ("libglib-2.0.so.0", "libglib2.0-0"),
     ("libgobject-2.0.so.0", "libglib2.0-0"),
@@ -344,7 +344,7 @@ pub fn check_linux(needed: &[String]) -> Result<()> {
         unexpected.is_empty(),
         "the binary needs {} at load time, which a clean system may lack: bundle it into the \
          AppImage, load it at run time, or declare it (LINUX_DECLARED in xtask/src/package/libs.rs, \
-         AppRun, README) — see xtask/README.md",
+         AppRun, docs/guides/install.md) — see xtask/README.md",
         unexpected.join(", ")
     );
     Ok(())
@@ -1066,13 +1066,13 @@ mod tests {
     /// Every runtime dependency in [`LINUX_DECLARED`] is declared where a user and the
     /// release check look for it, not only here (#243): `AppRun` names the library and its
     /// package when it is missing, the release's clean-machine job installs exactly the
-    /// declared packages, and the top-level README lists them.
+    /// declared packages, and the install guide (`docs/guides/install.md`) lists them.
     mod declared_everywhere {
         use super::super::LINUX_DECLARED;
 
         const APPRUN: &str = include_str!("../../../packaging/linux/AppRun");
         const RELEASE: &str = include_str!("../../../.forgejo/workflows/release.yaml");
-        const README: &str = include_str!("../../../README.md");
+        const INSTALL_GUIDE: &str = include_str!("../../../docs/guides/install.md");
 
         fn packages() -> Vec<&'static str> {
             let mut packages: Vec<&str> = LINUX_DECLARED.iter().map(|(_, deb)| *deb).collect();
@@ -1117,15 +1117,21 @@ mod tests {
         }
 
         #[test]
-        fn the_readme_lists_every_declared_package() {
-            let install = README
-                .split("\n## Install\n")
+        fn the_install_guide_lists_every_declared_package() {
+            let install = INSTALL_GUIDE
+                .split("\n## Packages\n")
                 .nth(1)
                 .and_then(|rest| rest.split("\n## ").next())
-                .expect("README.md has an Install section");
+                .expect("docs/guides/install.md has a Packages section");
             for (library, package) in LINUX_DECLARED {
-                assert!(install.contains(library), "README Install lacks {library}");
-                assert!(has_word(install, package), "README Install lacks {package}");
+                assert!(
+                    install.contains(library),
+                    "the install guide lacks {library}"
+                );
+                assert!(
+                    has_word(install, package),
+                    "the install guide lacks {package}"
+                );
             }
         }
     }

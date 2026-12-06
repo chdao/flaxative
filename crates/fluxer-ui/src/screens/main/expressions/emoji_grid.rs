@@ -310,7 +310,17 @@ pub fn step(
     from: Option<(usize, usize)>,
     arrow: Arrow,
 ) -> Option<((usize, usize), usize)> {
-    let rows = cell_rows(layout);
+    step_rows(&cell_rows(layout), from, arrow)
+}
+
+/// [`step`] over a grid's rows of cells, each `(section, start, end, index of the row)`
+/// (the sticker grid's too, #414).
+#[must_use]
+pub fn step_rows(
+    rows: &[(usize, usize, usize, usize)],
+    from: Option<(usize, usize)>,
+    arrow: Arrow,
+) -> Option<((usize, usize), usize)> {
     let last = rows.len().checked_sub(1)?;
     let len = |row: usize| rows[row].2 - rows[row].1;
     let at = from.and_then(|(section, item)| {

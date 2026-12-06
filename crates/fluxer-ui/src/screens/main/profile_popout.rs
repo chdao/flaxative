@@ -21,9 +21,10 @@
 //! the custom status, the voice activity card, "View full profile" under a bio longer than
 //! its three lines, the local time and the compact connections; a click on the avatar or the
 //! name opens the full profile ([`super::profile_modal`]). The display name shrinks with its
-//! length ([`name_size`], #218). Left out: the hover icons (note, the community profile), the
-//! voice card's participants, preview and join button, the slide-in, the skeleton's shimmer,
-//! hover prefetch, lists and revealable spoilers in the bio (#218).
+//! length ([`name_size`], #218). The bio draws its lists and reveals a spoiler on a click
+//! (#218); with MANAGE_ROLES the roles are added and removed here (#217). Left out: the hover
+//! icons (note, the community profile), the voice card's participants, preview and join
+//! button, the slide-in (iced has no opacity for a whole card) and the skeleton's shimmer.
 
 use fluxer_core::App;
 use fluxer_core::selectors::profile::{
@@ -156,9 +157,11 @@ pub enum Message {
     EditProfile,
     /// A link in the bio.
     Link(String),
-    /// A spoiler in the bio was clicked. Bio spoilers stay hidden (nothing keeps them
-    /// revealed yet), so this changes nothing.
-    Spoiler,
+    /// Spoiler `index` of the bio was clicked: revealed, or hidden again (#218; the main
+    /// screen keeps which, `profile_modal::State::bio_revealed`).
+    Spoiler(usize),
+    /// Nothing to do (a bio's mention or selection, which a bio does not have).
+    Nothing,
     /// The pointer entered (`true`) or left the banner: it plays meanwhile when GIFs do not
     /// play on their own.
     BannerHovered(bool),
@@ -173,6 +176,19 @@ pub enum Message {
     OpenTagCard {
         guild_id: Snowflake,
         bounds: Rectangle,
+    },
+    /// The roles section's "Add role" button (`AddRoleButton`, #217): the menu of the
+    /// community's roles, under `bounds`.
+    AddRole {
+        guild_id: Snowflake,
+        user_id: Snowflake,
+        bounds: Rectangle,
+    },
+    /// A pill's "Remove role {name}" (`RoleBadge`, #217).
+    RemoveRole {
+        guild_id: Snowflake,
+        user_id: Snowflake,
+        role_id: Snowflake,
     },
 }
 
@@ -358,6 +374,7 @@ pub fn over<'a, M: Clone + 'a>(
     model: &ProfilePopout,
     app: &'a App,
     media: &media::State,
+    revealed: &std::collections::BTreeSet<usize>,
     wrap: impl Fn(Message) -> M + 'a,
 ) -> Element<'a, M> {
     let anchor = Rectangle {
@@ -367,7 +384,8 @@ pub fn over<'a, M: Clone + 'a>(
         height: model.anchor.height,
     };
     let close = wrap(Message::Close);
-    popout::view(base, card(model, app, media).map(wrap), anchor, close)
+    let card = card_with(model, app, media, &Pictures::default(), revealed);
+    popout::view(base, card.map(wrap), anchor, close)
 }
 
 /// Pictures drawn in place of the model's avatar and banner: Settings → Profile's preview
@@ -381,15 +399,23 @@ pub struct Pictures {
 
 /// The card.
 pub fn card<'a>(model: &ProfilePopout, app: &'a App, media: &media::State) -> Element<'a, Message> {
-    card_with(model, app, media, &Pictures::default())
+    card_with(
+        model,
+        app,
+        media,
+        &Pictures::default(),
+        &std::collections::BTreeSet::new(),
+    )
 }
 
-/// The card with `pictures` over the model's avatar and banner.
+/// The card with `pictures` over the model's avatar and banner, and the bio's `revealed`
+/// spoilers shown.
 pub fn card_with<'a>(
     model: &ProfilePopout,
     app: &'a App,
     media: &media::State,
     pictures: &Pictures,
+    revealed: &std::collections::BTreeSet<usize>,
 ) -> Element<'a, Message> {
     let accent = rgb(model.accent);
     let body: Element<'a, Message> = if model.load == ProfileLoad::Loading {
@@ -397,7 +423,7 @@ pub fn card_with<'a>(
     } else {
         column![
             header(model, app, media, pictures, accent),
-            content(model, app, media)
+            content(model, app, media, revealed)
         ]
         .push(footer(model))
         .spacing(CARD_GAP)
@@ -577,7 +603,12 @@ fn badge_view<'a>(badge: &ProfileBadgeView, media: &media::State) -> Element<'a,
     tooltip::tooltip_for(content, &badge.label, iced::widget::tooltip::Position::Top).into()
 }
 
-fn content<'a>(model: &ProfilePopout, app: &'a App, media: &media::State) -> Element<'a, Message> {
+fn content<'a>(
+    model: &ProfilePopout,
+    app: &'a App,
+    media: &media::State,
+    revealed: &std::collections::BTreeSet<usize>,
+) -> Element<'a, Message> {
     let sections: Vec<Element<'a, Message>> = sections_in(model, app)
         .into_iter()
         .map(|section| match section {
@@ -597,13 +628,18 @@ fn content<'a>(model: &ProfilePopout, app: &'a App, media: &media::State) -> Ele
                 &model.voice_activity,
                 fluxer_core::selectors::is_streaming(app, model.user_id),
             ),
-            Section::Bio => bio_section(model.bio.as_deref().unwrap_or_default(), app),
+            Section::Bio => bio_section(
+                model.bio.as_deref().unwrap_or_default(),
+                app,
+                media,
+                revealed,
+            ),
             Section::LocalTime => model
                 .local_time
                 .as_ref()
                 .map_or_else(|| Space::new().into(), local_time),
             Section::MemberSince => member_since(&model.member_since, media),
-            Section::Roles => roles(&model.roles),
+            Section::Roles => roles(&model.roles, managed_by_viewer(model)),
             Section::Connections => connections_compact(&model.connections),
         })
         .collect();
@@ -635,8 +671,14 @@ fn custom_status<'a>(
 
 /// The bio cut to three lines, and "View full profile" under it when it is cut
 /// (`UserProfileBio` with `onShowMore`).
-fn bio_section<'a>(bio: &str, app: &'a App) -> Element<'a, Message> {
-    let mut section = column![bio_view(bio, app, Some(BIO_LINES))].spacing(8);
+fn bio_section<'a>(
+    bio: &str,
+    app: &'a App,
+    media: &media::State,
+    revealed: &std::collections::BTreeSet<usize>,
+) -> Element<'a, Message> {
+    let mut section =
+        column![bio_view(bio, app, Some(media), Some(BIO_LINES), revealed)].spacing(8);
     if bio_overflows(
         bio,
         WIDTH - 2.0 * BORDER - CONTENT_PADDING.left - CONTENT_PADDING.right,
@@ -1012,8 +1054,24 @@ fn names<'a>(model: &ProfilePopout, chip: Option<tag_chip::ChipArt>) -> Element<
     block.into()
 }
 
-/// The bio as Markdown, `lines` lines at most (all of it with `None`).
-pub(crate) fn bio_view<'a>(bio: &str, app: &'a App, lines: Option<f32>) -> Element<'a, Message> {
+/// The emoji images a bio wants (still: a bio's custom emoji do not play), #295.
+#[must_use]
+pub fn bio_emoji_urls(app: &App, bio: &str) -> Vec<url::Url> {
+    let fluxer_core::Auth::LoggedIn { endpoints, .. } = &app.session.auth else {
+        return Vec::new();
+    };
+    rich_text::wanted(&rich_text::parse_bio(bio), endpoints)
+}
+
+/// The bio as Markdown, `lines` lines at most (all of it with `None`); its emoji as Twemoji
+/// and custom emoji images once `media` has them (#295); `revealed` are its spoilers shown.
+pub(crate) fn bio_view<'a>(
+    bio: &str,
+    app: &'a App,
+    media: Option<&media::State>,
+    lines: Option<f32>,
+    revealed: &std::collections::BTreeSet<usize>,
+) -> Element<'a, Message> {
     let nodes = rich_text::parse_bio(bio);
     let resolve_user = |id: Snowflake| fluxer_core::selectors::members::display_name(app, id, None);
     let resolve_channel = |id: Snowflake| {
@@ -1025,18 +1083,17 @@ pub(crate) fn bio_view<'a>(bio: &str, app: &'a App, lines: Option<f32>) -> Eleme
     };
     let resolve_role = |_: Snowflake| String::new();
     let resolve_role_color = |_: Snowflake| None;
-    let revealed = std::collections::BTreeSet::new();
     let ctx = rich_text::RenderCtx {
         resolve_user: &resolve_user,
         resolve_channel: &resolve_channel,
         resolve_role: &resolve_role,
         resolve_role_color: &resolve_role_color,
-        revealed_spoilers: &revealed,
+        revealed_spoilers: revealed,
         utc_offset: app.utc_offset(),
         // The store's clock, for relative `<t:…:R>` timestamps.
         now_unix: app.notif_settings.now().unix_millis() / 1000,
-        // Emoji in a bio are drawn as the system font's glyphs.
-        emoji: None,
+        // Its emoji as images, as the original's `UserProfileBio` (#295).
+        emoji: super::messages::emoji_images(app, media),
         animate_emoji: false,
         // Not message text: the default size, the account's time formats and Visual
         // switches.
@@ -1046,10 +1103,11 @@ pub(crate) fn bio_view<'a>(bio: &str, app: &'a App, lines: Option<f32>) -> Eleme
         rich_text::rich_text_sized(&nodes, &ctx, BIO_SIZE, BIO_LINE_HEIGHT).map(|message| {
             match message {
                 rich_text::Message::LinkClicked(url) => Message::Link(url),
-                rich_text::Message::SpoilerToggled(_)
-                | rich_text::Message::UserMenu { .. }
+                rich_text::Message::SpoilerToggled(index) => Message::Spoiler(index),
+                // A bio's mentions are text (`parse_bio`), and it has no selection.
+                rich_text::Message::UserMenu { .. }
                 | rich_text::Message::UserPopout { .. }
-                | rich_text::Message::Select(_) => Message::Spoiler,
+                | rich_text::Message::Select(_) => Message::Nothing,
             }
         });
     let drawn = container(drawn).width(Fill);
@@ -1144,7 +1202,29 @@ pub(crate) fn member_since<'a>(since: &MemberSince, media: &media::State) -> Ele
     }
 }
 
-pub(crate) fn roles<'a>(roles: &[ProfileRole]) -> Element<'a, Message> {
+/// The member whose roles the viewer may manage from the roles section: the community
+/// and the user, when the viewer has MANAGE_ROLES there (#217).
+#[must_use]
+pub fn managed_by_viewer(model: &ProfilePopout) -> Option<(Snowflake, Snowflake)> {
+    model
+        .guild_id
+        .filter(|_| model.can_manage_roles)
+        .map(|guild_id| (guild_id, model.user_id))
+}
+
+/// `.assignRoleButtonIcon`: a 1 rem plus.
+const ADD_ROLE_ICON: f32 = 16.0;
+/// `.roleRemoveIconContainer`: 0.625 rem.
+const REMOVE_ROLE_ICON: f32 = 10.0;
+
+/// The roles section (`UserProfileRoles`): its title, with the "Add role" button at the end
+/// when `manage` names the member (#217), then the pills or [`NO_ROLES`].
+///
+/// [`NO_ROLES`]: fluxer_core::selectors::profile::NO_ROLES
+pub(crate) fn roles<'a>(
+    roles: &[ProfileRole],
+    manage: Option<(Snowflake, Snowflake)>,
+) -> Element<'a, Message> {
     // `.rolesEmpty`: 0.75rem, italic, light, `--text-tertiary` (#217).
     let body: Element<'a, Message> = if roles.is_empty() {
         text(fluxer_core::selectors::profile::NO_ROLES)
@@ -1160,19 +1240,87 @@ pub(crate) fn roles<'a>(roles: &[ProfileRole]) -> Element<'a, Message> {
             })
             .into()
     } else {
-        iced::widget::Row::with_children(roles.iter().map(pill).collect::<Vec<_>>())
-            .spacing(PILL_GAP)
-            .wrap()
-            .vertical_spacing(PILL_GAP)
-            .into()
-    };
-    column![section_title("Roles"), body]
-        .spacing(SECTION_GAP)
+        iced::widget::Row::with_children(
+            roles
+                .iter()
+                .map(|role| {
+                    let remove = manage
+                        .filter(|_| role.removable)
+                        .map(|(guild_id, user_id)| Message::RemoveRole {
+                            guild_id,
+                            user_id,
+                            role_id: role.id,
+                        });
+                    pill(role, remove)
+                })
+                .collect::<Vec<_>>(),
+        )
+        .spacing(PILL_GAP)
+        .wrap()
+        .vertical_spacing(PILL_GAP)
         .into()
+    };
+    // `.rolesHeader`: the title and the button at either end.
+    let header: Element<'a, Message> = match manage {
+        Some((guild_id, user_id)) => row![
+            section_title("Roles"),
+            space::horizontal(),
+            add_role_button(guild_id, user_id)
+        ]
+        .align_y(Center)
+        .into(),
+        None => section_title("Roles"),
+    };
+    column![header, body].spacing(SECTION_GAP).into()
 }
 
-/// A role pill with its colour dot.
-fn pill<'a>(role: &ProfileRole) -> Element<'a, Message> {
+/// "Add role" (`AddRoleButton`): a plus in `--text-tertiary`, `--text-primary` under the
+/// pointer, with its tooltip; a click opens the roles menu under it.
+fn add_role_button<'a>(guild_id: Snowflake, user_id: Snowflake) -> Element<'a, Message> {
+    let plus = |hovered: bool| -> Element<'a, Message> {
+        svg(icons::svg(IconName::Plus))
+            .width(ADD_ROLE_ICON)
+            .height(ADD_ROLE_ICON)
+            .style(move |theme: &Theme, _| svg::Style {
+                color: Some(if hovered {
+                    theme.colors().text_primary
+                } else {
+                    theme.colors().text_tertiary
+                }),
+            })
+            .into()
+    };
+    let button = popout::trigger(
+        iced::widget::hover(plus(false), plus(true)),
+        move |bounds| Message::AddRole {
+            guild_id,
+            user_id,
+            bounds,
+        },
+    );
+    tooltip::tooltip_for(
+        button,
+        fluxer_core::selectors::profile::ADD_ROLE,
+        iced::widget::tooltip::Position::Top,
+    )
+    .into()
+}
+
+/// A role pill with its colour dot. With `remove`, the dot turns into the "Remove role
+/// {name}" button while the pointer is over the pill: an X in black or white, whichever
+/// reads better on the role's colour (`getBestContrastColor`).
+fn pill<'a>(role: &ProfileRole, remove: Option<Message>) -> Element<'a, Message> {
+    match remove {
+        Some(remove) => iced::widget::hover(
+            pill_layer(role, None),
+            pill_layer(role, Some((remove, role.name.clone()))),
+        ),
+        None => pill_layer(role, None),
+    }
+}
+
+/// The pill; with `remove` (the hover layer) its dot carries the X and the button.
+fn pill_layer<'a>(role: &ProfileRole, remove: Option<(Message, String)>) -> Element<'a, Message> {
     let color = if role.color == 0 {
         NO_ROLE_COLOR
     } else {
@@ -1186,6 +1334,32 @@ fn pill<'a>(role: &ProfileRole) -> Element<'a, Message> {
             border: border::rounded(PILL_DOT / 2.0),
             ..container::Style::default()
         });
+    let dot: Element<'a, Message> = match remove {
+        Some((message, name)) => {
+            let ink = if contrast_is_black(role.color) {
+                Color::BLACK
+            } else {
+                Color::WHITE
+            };
+            let x = container(
+                svg(icons::svg(IconName::X))
+                    .width(REMOVE_ROLE_ICON)
+                    .height(REMOVE_ROLE_ICON)
+                    .style(move |_: &Theme, _| svg::Style { color: Some(ink) }),
+            )
+            .center(PILL_DOT);
+            let button = mouse_area(stack![dot, x])
+                .on_press(message)
+                .interaction(iced::mouse::Interaction::Pointer);
+            tooltip::tooltip_for(
+                button,
+                &fluxer_core::selectors::profile::remove_role_label(&name),
+                iced::widget::tooltip::Position::Top,
+            )
+            .into()
+        }
+        None => dot.into(),
+    };
     let name = container(
         text(role.name.clone())
             .size(PILL_TEXT)
@@ -1212,6 +1386,27 @@ fn pill<'a>(role: &ProfileRole) -> Element<'a, Message> {
             }
         })
         .into()
+}
+
+/// `getBestContrastColor` (`ColorUtils.ts:54-71`): black on a light colour (and on no
+/// colour), white on a dark one, by the WCAG relative luminance.
+#[must_use]
+pub fn contrast_is_black(color: u32) -> bool {
+    if color == 0 {
+        return true;
+    }
+    let linear = |channel: u32| {
+        #[expect(clippy::cast_precision_loss, reason = "a byte")]
+        let value = (channel & 0xff) as f32 / 255.0;
+        if value <= 0.039_28 {
+            value / 12.92
+        } else {
+            ((value + 0.055) / 1.055).powf(2.4)
+        }
+    };
+    let luminance =
+        0.2126 * linear(color >> 16) + 0.7152 * linear(color >> 8) + 0.0722 * linear(color);
+    luminance > 0.5
 }
 
 /// `WarningAlert`: the bar, the icon and the text in `--alert-warning-color`.

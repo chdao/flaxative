@@ -335,6 +335,9 @@ pub enum Message {
         user_id: Snowflake,
         bounds: iced::Rectangle,
     },
+    /// The pointer entered (`hovered`) or left the author's avatar or name: resting there
+    /// fetches their profile (`useUserProfileHoverPreload.ts`, #218).
+    HoverAuthor { user_id: Snowflake, hovered: bool },
     /// The author's avatar or name was right-pressed at `position` (window coordinates):
     /// their user menu, about this message (`PreloadableUserPopout.tsx:107-135`, Daily use
     /// 31).
@@ -515,8 +518,19 @@ fn author_input<'a>(
     if target.2 {
         return content;
     }
+    let user_id = target.1;
+    // Resting on the author fetches their profile (`useUserProfileHoverPreload`, #218).
+    let content = iced::widget::mouse_area(content)
+        .on_enter(Message::HoverAuthor {
+            user_id,
+            hovered: true,
+        })
+        .on_exit(Message::HoverAuthor {
+            user_id,
+            hovered: false,
+        });
     crate::screens::main::message_actions::row_input(
-        content,
+        content.into(),
         move |position| menu_of(target, position).unwrap_or(Message::Hovered(true)),
         None,
     )

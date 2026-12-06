@@ -2777,6 +2777,13 @@ impl Shell {
                     .members_page
                     .take_focus()
                     .then(|| operation::focus(main::members_page::JUMP_ID));
+                // A search results' "…" opens its page-number field (#395).
+                let search_jump_focus = self
+                    .local
+                    .account
+                    .search
+                    .take_focus()
+                    .then(|| operation::focus(main::search::results::JUMP_ID));
                 // A click on the full profile's note edits it (Daily use 38).
                 let note_focus = self
                     .local
@@ -2802,6 +2809,7 @@ impl Shell {
                         .chain(forum_focus)
                         .chain(note_focus)
                         .chain(jump_focus)
+                        .chain(search_jump_focus)
                         .chain(card_files)
                         .chain([window]),
                 )

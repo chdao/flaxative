@@ -56,7 +56,8 @@ iced paragraph: the system emoji font's fallback is what makes iced's shaping sl
 - **RTL:** the flow places words left to right, which is wrong for Hebrew or Arabic. A
   paragraph with any right-to-left character is drawn by iced's `rich_text` (cosmic-text
   handles bidi there) with the emoji as the system font's glyphs. Proper bidi in the flow is a
-  follow-up if it is ever wanted.
+  follow-up if it is ever wanted. (Done in #295: the flow orders right-to-left words itself,
+  `inline_flow::reorder_bidi`.)
 - **CJK:** breaks between characters, like the browser; cosmic-text shapes each character
   alone, which loses nothing for CJK (no ligatures) and is the 100 µs above.
 - **Measurement vs drawing:** a line's text is drawn as one paragraph while its width was

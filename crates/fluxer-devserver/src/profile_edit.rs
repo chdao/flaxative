@@ -977,6 +977,59 @@ impl World {
         Ok((user, answered))
     }
 
+    /// `POST /users/@me/profile-badges/preview` (#1569, `UserProfileBadgePreviewService`):
+    /// every badge the own profile fixture holds, each with whether the request's
+    /// `hidden_profile_badges` hides it, and the badges other people would see. Nothing is
+    /// stored. The four variants are checked as booleans but do not change a badge's label
+    /// here (the fixtures' badges have no variants).
+    pub(crate) fn preview_badges(&self, body: &Value) -> Result<Value, Refused> {
+        let Some(fields) = body.as_object() else {
+            return Err(invalid_format("body"));
+        };
+        let hidden: Vec<&str> = match fields.get("hidden_profile_badges") {
+            None | Some(Value::Null) => Vec::new(),
+            Some(Value::Array(keys)) => keys
+                .iter()
+                .map(|key| {
+                    key.as_str()
+                        .ok_or_else(|| invalid_format("hidden_profile_badges"))
+                })
+                .collect::<Result<_, _>>()?,
+            Some(_) => return Err(invalid_format("hidden_profile_badges")),
+        };
+        for variant in [
+            "premium_badge_masked",
+            "premium_badge_timestamp_hidden",
+            "operator_pass_badge_timestamp_hidden",
+            "operator_pass_badge_count_hidden",
+        ] {
+            if fields.get(variant).is_some_and(|value| !value.is_boolean()) {
+                return Err(invalid_format(variant));
+            }
+        }
+        let held: Vec<Value> = self
+            .fixture_profile(self.me_id)
+            .and_then(|profile| profile.get("profile_badges"))
+            .and_then(Value::as_array)
+            .cloned()
+            .unwrap_or_default();
+        let mut own_badges = Vec::with_capacity(held.len());
+        let mut profile_badges = Vec::new();
+        for badge in held {
+            let key = badge.get("key").and_then(Value::as_str).unwrap_or_default();
+            let is_hidden = hidden.contains(&key);
+            if !is_hidden {
+                profile_badges.push(badge.clone());
+            }
+            let mut own = badge;
+            if let Some(object) = own.as_object_mut() {
+                object.insert("hidden".to_owned(), Value::Bool(is_hidden));
+            }
+            own_badges.push(own);
+        }
+        Ok(json!({ "profile_badges": profile_badges, "own_badges": own_badges }))
+    }
+
     /// `GUILD_MEMBER_UPDATE` of `user` in every community of the scenario they are in, by
     /// community id, each with `partial` as its user.
     fn member_updates(&self, mutable: &Mutable, user: Snowflake, partial: &Value) -> Vec<Value> {

@@ -177,6 +177,23 @@ pub enum Message {
         user_id: Snowflake,
         bounds: Rectangle,
     },
+    /// The pointer entered (`hovered`) or left the avatar or the name: resting there
+    /// fetches the profile (`useUserProfileHoverPreload`, #218).
+    HoverProfile { user_id: Snowflake, hovered: bool },
+}
+
+/// `content` that tells when the pointer enters and leaves it (#218).
+fn preloading<'a>(content: Element<'a, Message>, user_id: Snowflake) -> Element<'a, Message> {
+    iced::widget::mouse_area(content)
+        .on_enter(Message::HoverProfile {
+            user_id,
+            hovered: true,
+        })
+        .on_exit(Message::HoverProfile {
+            user_id,
+            hovered: false,
+        })
+        .into()
 }
 
 /// The line, as wide as the message row's content column plus the avatar column it starts
@@ -237,6 +254,7 @@ fn loaded<'a>(reply: &LoadedReply, ctx: &RowCtx<'_>) -> Element<'a, Message> {
             bounds,
         },
     );
+    let picture = preloading(picture, author);
     let color = reply.color;
     let name = text(reply.name.clone())
         .size(FONT_SIZE)
@@ -254,6 +272,7 @@ fn loaded<'a>(reply: &LoadedReply, ctx: &RowCtx<'_>) -> Element<'a, Message> {
         user_id: author,
         bounds,
     });
+    let name = preloading(name, author);
     let jump = Message::Jump {
         channel_id: reply.channel_id,
         message_id: reply.message_id,

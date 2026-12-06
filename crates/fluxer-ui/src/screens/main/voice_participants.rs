@@ -650,6 +650,18 @@ pub fn participant_rows<'a>(
             } else {
                 popout::trigger(view, open)
             };
+            // Resting on a participant fetches their profile (#218).
+            let view = iced::widget::mouse_area(view)
+                .on_enter(Message::HoverProfile {
+                    user_id,
+                    guild_id,
+                    hovered: true,
+                })
+                .on_exit(Message::HoverProfile {
+                    user_id,
+                    guild_id,
+                    hovered: false,
+                });
             // The list's margin above the first, its gap (less the list's own spacing)
             // above the others, its margin below the last.
             let padding = Padding {

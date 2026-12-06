@@ -168,6 +168,8 @@ pub enum FilePurpose {
     AttachAndSend { channel_id: Snowflake },
     /// The icon of this group DM.
     GroupIcon { channel_id: Snowflake },
+    /// The first message of a thread being started in `parent` (the create pane, #392).
+    ThreadStarter { parent: Snowflake },
 }
 
 /// A file dialog to open, carried by [`Effect::OpenFileDialog`](crate::Effect::OpenFileDialog).
@@ -179,6 +181,9 @@ pub enum FileDialog {
     SaveAttachment { url: String, filename: String },
     /// Pick an image for this group DM's icon; answered with [`FilesPicked`].
     GroupIcon { channel_id: Snowflake },
+    /// Pick files for the first message of a thread being started in `parent` (the create
+    /// pane's composer, #392); answered with [`FilesPicked`].
+    ThreadStarter { parent: Snowflake },
 }
 
 /// How a [`FileDialog::SaveAttachment`] ended, carried by
@@ -320,6 +325,9 @@ pub enum SearchAction {
     Scope(SearchScope),
     /// Close the results panel.
     Close,
+    /// "Clear" of the recent searches: forget those of the open channel's scope (its
+    /// community, or the DM itself; `SearchHistory.clear`, #395).
+    ClearRecent,
 }
 
 /// The tabs of the inbox popout.

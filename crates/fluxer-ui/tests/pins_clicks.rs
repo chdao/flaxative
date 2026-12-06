@@ -307,7 +307,12 @@ impl Screen {
             Event::Mouse(mouse::Event::ButtonPressed(button)),
             Event::Mouse(mouse::Event::ButtonReleased(button)),
         ];
-        self.frame(at, &events).1
+        // Resting on an author asks for their profile ahead (#218): not what a click does.
+        self.frame(at, &events)
+            .1
+            .into_iter()
+            .filter(|action| !matches!(action, UserAction::HoverProfile { .. }))
+            .collect()
     }
 
     /// The pointer resting at `at` for a frame.

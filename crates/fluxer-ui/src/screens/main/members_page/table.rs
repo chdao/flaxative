@@ -824,11 +824,22 @@ enum JumpEvent {
 /// first page (left "…") or the last (right "…") as its placeholder; Enter goes to the page
 /// typed when it is one, a press elsewhere or Escape closes it (`onBlur`).
 fn jump_field<'a>(placeholder: String) -> Element<'a, Message> {
+    page_jump_field(JUMP_ID, placeholder, Message::JumpTo)
+}
+
+/// [`jump_field`] for any pager: `id` is the field's widget id, `done` the message for the
+/// page typed (`None`: closed, or nothing that is a number). The search results' pager has
+/// it too (#395).
+pub fn page_jump_field<'a, M: 'a>(
+    id: &'static str,
+    placeholder: String,
+    done: impl Fn(Option<u32>) -> M + 'a,
+) -> Element<'a, M> {
     Stateful::owned(
         JumpState::default,
         move |state: &JumpState| {
             iced::widget::text_input(&placeholder, &state.value)
-                .id(JUMP_ID)
+                .id(id)
                 .on_input(JumpEvent::Input)
                 .on_submit(JumpEvent::Submit)
                 .size(JUMP_TEXT)
@@ -856,7 +867,7 @@ fn jump_field<'a>(placeholder: String) -> Element<'a, Message> {
                 })
                 .into()
         },
-        |state: &mut JumpState, event: JumpEvent| match event {
+        move |state: &mut JumpState, event: JumpEvent| match event {
             JumpEvent::Input(value) => {
                 // `type="number"`: digits only.
                 if value.chars().all(|c| c.is_ascii_digit()) {
@@ -864,8 +875,8 @@ fn jump_field<'a>(placeholder: String) -> Element<'a, Message> {
                 }
                 None
             }
-            JumpEvent::Submit => Some(Message::JumpTo(state.value.parse().ok())),
-            JumpEvent::Dismiss => Some(Message::JumpTo(None)),
+            JumpEvent::Submit => Some(done(state.value.parse().ok())),
+            JumpEvent::Dismiss => Some(done(None)),
         },
     )
     .on_press_outside(JumpEvent::Dismiss)

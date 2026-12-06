@@ -67,11 +67,15 @@ fn probe(
             // The user area's microphone and speaker buttons open the voice settings
             // on a right-click (Voice plan, Task 17); that is not the sidebar's. Avatars
             // report the pointer (they play while hovered), and so do channel rows (the
-            // 220 ms hover preload, #1259); that is not a click.
+            // 220 ms hover preload, #1259), and participants (the profile preload, #218); that is
+            // not a click.
             if message != Message::OpenVoiceSettings
                 && !matches!(
                     message,
-                    Message::Hover(_) | Message::Unhover(_) | Message::ChannelRowHover { .. }
+                    Message::Hover(_)
+                        | Message::Unhover(_)
+                        | Message::ChannelRowHover { .. }
+                        | Message::HoverProfile { .. }
                 )
             {
                 hits.push((at, message));

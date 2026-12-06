@@ -24,7 +24,10 @@ pub use channel::{category, channel, with_shift};
 pub use dm::dm;
 pub use guild::{channel_list, guild};
 pub use media::media;
-pub use user::{UserMenuContext, user};
+pub use user::{
+    RelationshipButton, RelationshipButtonKind, UserMenuContext, manage_roles, profile_more,
+    relationship_button, user,
+};
 
 /// A context menu: groups of rows, a separator between two groups
 /// (`AM/MenuGroup.tsx:22-23`). Build it with every group the original has, empty ones

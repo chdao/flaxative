@@ -4,10 +4,13 @@
 //! stickers and each guild's in 120 px tracks (4 per row at the default size), the
 //! inspector. The sections come from `fluxer_core::selectors::sticker_picker`; a pick goes to
 //! the store (`PickSticker`), which sends the sticker alone or holds it as the draft's pending
-//! sticker.
+//! sticker. A section's header folds it (`UserAction::ToggleStickerSection`, not while
+//! searching); the arrow keys move the selection through the stickers shown and Enter in the
+//! search picks it, or the first (`usePickerGridKeyboard`, #414).
 
+use fluxer_core::chat::expressions::{FREQUENT_STICKERS_SECTION, sticker_section_id};
 use fluxer_core::selectors::{SectionIcon, StickerPickerModel, sticker_picker};
-use fluxer_core::{App, Auth};
+use fluxer_core::{App, Auth, UserAction};
 use fluxer_proto::{Endpoints, GuildSticker, Snowflake};
 use iced::widget::scrollable::{Direction, Scrollbar};
 use iced::widget::{
@@ -17,8 +20,8 @@ use iced::{Fill, Size};
 use url::Url;
 
 use super::emoji_grid::{
-    FREQUENTLY_USED, HEADER_GAP, HEADER_HEIGHT, SECTION_GAP, empty_state, header_row,
-    inspector_frame, inspector_row, rail_divider, rail_view, search_field,
+    Arrow, FREQUENTLY_USED, HEADER_GAP, HEADER_HEIGHT, SECTION_GAP, empty_state, header_row,
+    inspector_frame, inspector_row, rail_divider, rail_view, search_field_with, step_rows,
 };
 use super::{Tab, grid_id};
 use crate::Element;
@@ -75,7 +78,12 @@ pub fn model(app: &App, channel: Option<Snowflake>, query: &str) -> StickerPicke
     let mut model = sticker_picker(app, channel);
     let query = query.trim().to_lowercase();
     if !query.is_empty() {
+        // Search results never fold (`buildPickerRows` lists them without headers).
         model.frequently_used.clear();
+        model.frequently_used_collapsed = false;
+        for section in &mut model.sections {
+            section.collapsed = false;
+        }
         for section in &mut model.sections {
             section.stickers.retain(|sticker| matches(sticker, &query));
         }
@@ -88,24 +96,31 @@ pub fn model(app: &App, channel: Option<Snowflake>, query: &str) -> StickerPicke
 
 /// A section as the grid lists it.
 struct Section<'m> {
+    /// What it folds by (`frequently-used` or the guild's id).
+    id: String,
     icon: SectionIcon,
     label: String,
     stickers: &'m [GuildSticker],
+    collapsed: bool,
 }
 
 fn sections(model: &StickerPickerModel) -> Vec<Section<'_>> {
     let mut out = Vec::new();
     if !model.frequently_used.is_empty() {
         out.push(Section {
+            id: FREQUENT_STICKERS_SECTION.to_owned(),
             icon: SectionIcon::FrequentlyUsed,
             label: FREQUENTLY_USED.to_owned(),
             stickers: &model.frequently_used,
+            collapsed: model.frequently_used_collapsed,
         });
     }
     out.extend(model.sections.iter().map(|section| Section {
+        id: sticker_section_id(section.guild_id),
         icon: SectionIcon::Guild(section.guild_id),
         label: section.label.clone(),
         stickers: &section.stickers,
+        collapsed: section.collapsed,
     }));
     out
 }
@@ -120,7 +135,12 @@ fn layout(sections: &[Section<'_>], columns: usize) -> (Vec<StickerRow>, Vec<f32
     let mut rows = Vec::new();
     for (index, section) in sections.iter().enumerate() {
         rows.push((index, None));
-        let mut start = 0;
+        // A folded section shows its header alone (#414).
+        let mut start = if section.collapsed {
+            section.stickers.len()
+        } else {
+            0
+        };
         while start < section.stickers.len() {
             let end = (start + columns).min(section.stickers.len());
             rows.push((index, Some((start, end))));
@@ -161,21 +181,42 @@ fn visible(offsets: &[f32], top: f32, height: f32) -> std::ops::Range<usize> {
     row_at(top)..(row_at(top + height) + 1).min(count)
 }
 
+/// The rows of stickers of a layout, each `(section, start, end, index in the rows)`.
+fn cell_rows(rows: &[StickerRow]) -> Vec<(usize, usize, usize, usize)> {
+    rows.iter()
+        .enumerate()
+        .filter_map(|(index, (section, cells))| {
+            cells.map(|(start, end)| (*section, start, end, index))
+        })
+        .collect()
+}
+
 /// The stickers tab's view state.
 #[derive(Clone, Debug, Default, PartialEq)]
 pub struct State {
     pub query: String,
     pub scroll_y: f32,
+    /// The sticker under the pointer, or the one the arrow keys selected (the original's
+    /// selection is its hover, `useVirtualPickerGrid`): highlighted and in the inspector.
     pub hovered: Option<Snowflake>,
     /// The offset a rail press asks the list to scroll to.
     jump: Option<f32>,
 }
 
 impl State {
-    /// The scroll a rail press asked for, once.
+    /// The scroll a rail press or an arrow key asked for, once.
     pub fn take_jump(&mut self) -> Option<f32> {
         self.jump.take()
     }
+}
+
+/// What the store has to be told after a stickers tab message.
+#[derive(Clone, Debug)]
+pub enum Outcome {
+    /// This sticker was picked.
+    Pick(Snowflake),
+    /// Tell the store this (a section folded).
+    Store(UserAction),
 }
 
 /// What the user did in the stickers tab.
@@ -187,19 +228,27 @@ pub enum Message {
     Jump(usize),
     Hover(Option<Snowflake>),
     Pick(Snowflake),
+    /// A section header: fold or unfold it (#414).
+    ToggleSection(usize),
+    /// An arrow key moves the selection (`usePickerGridKeyboard`, #414).
+    Arrow(Arrow),
+    /// Enter in the search field: pick the selected sticker, else the first (#414).
+    Submit,
 }
 
 /// A scroll offset that can sit in an `Eq` message (whole pixels).
 pub type OrderedOffset = i32;
 
-/// Applies `message`; the sticker picked, if one was.
+/// Applies `message` (the grid `viewport` sized as drawn); what the store has to hear, if
+/// anything.
 pub fn update(
     state: &mut State,
     message: Message,
     app: &App,
     channel: Snowflake,
-    width: f32,
-) -> Option<Snowflake> {
+    viewport: Size,
+) -> Option<Outcome> {
+    let width = viewport.width;
     match message {
         Message::Query(query) => {
             state.query = query;
@@ -217,9 +266,68 @@ pub fn update(
                 state.jump = Some(offsets[at] + super::LIST_PADDING_TOP);
             }
         }
-        Message::Pick(sticker) => return Some(sticker),
+        Message::Pick(sticker) => return Some(Outcome::Pick(sticker)),
+        Message::ToggleSection(index) => {
+            if !state.query.trim().is_empty() {
+                return None;
+            }
+            let model = model(app, Some(channel), &state.query);
+            let sections = sections(&model);
+            let section = sections.get(index)?;
+            state.hovered = None;
+            return Some(Outcome::Store(UserAction::ToggleStickerSection(
+                section.id.clone(),
+            )));
+        }
+        Message::Arrow(arrow) => {
+            let model = model(app, Some(channel), &state.query);
+            let sections = sections(&model);
+            let (rows, offsets) = layout(&sections, columns(width));
+            let cells = cell_rows(&rows);
+            let from = state.hovered.and_then(|id| position(&sections, id));
+            let ((section, item), row) = step_rows(&cells, from, arrow)?;
+            state.hovered = Some(sections[section].stickers[item].id);
+            // Scrolled into view (`onSelectionChange(…, shouldScroll)`).
+            let top = offsets[row] + super::LIST_PADDING_TOP;
+            let bottom = offsets[row + 1] + super::LIST_PADDING_TOP;
+            if top < state.scroll_y {
+                state.scroll_y = top;
+                state.jump = Some(top);
+            } else if bottom > state.scroll_y + viewport.height {
+                let y = (bottom - viewport.height).max(0.0);
+                state.scroll_y = y;
+                state.jump = Some(y);
+            }
+        }
+        Message::Submit => {
+            let model = model(app, Some(channel), &state.query);
+            let sections = sections(&model);
+            let picked = state
+                .hovered
+                .filter(|id| position(&sections, *id).is_some())
+                .or_else(|| {
+                    let (rows, _) = layout(&sections, columns(width));
+                    step_rows(&cell_rows(&rows), None, Arrow::Right)
+                        .map(|((section, item), _)| sections[section].stickers[item].id)
+                })?;
+            return Some(Outcome::Pick(picked));
+        }
     }
     None
+}
+
+/// Where the sticker `id` is shown: `(section, index)`, in an unfolded section.
+fn position(sections: &[Section<'_>], id: Snowflake) -> Option<(usize, usize)> {
+    sections.iter().enumerate().find_map(|(index, section)| {
+        if section.collapsed {
+            return None;
+        }
+        section
+            .stickers
+            .iter()
+            .position(|sticker| sticker.id == id)
+            .map(|item| (index, item))
+    })
 }
 
 fn sticker_url(endpoints: &Endpoints, sticker: &GuildSticker) -> Option<Url> {
@@ -253,7 +361,12 @@ pub fn wanted(
 
 /// The search bar (`StickerPickerSearchBar.tsx`).
 pub fn search_bar(state: &State) -> Element<'_, Message> {
-    search_field(PLACEHOLDER, &state.query, Message::Query)
+    search_field_with(
+        PLACEHOLDER,
+        &state.query,
+        Message::Query,
+        Some(Message::Submit),
+    )
 }
 
 /// The stickers tab under the header.
@@ -310,6 +423,7 @@ pub fn view<'a>(
             hovered = Some((sticker, &section.label));
         }
     }
+    let searching = !state.query.trim().is_empty();
     for (section, cells) in &rows[range.clone()] {
         let section_model = &sections[*section];
         match cells {
@@ -319,8 +433,9 @@ pub fn view<'a>(
                     section_model.icon,
                     &section_model.label,
                     media,
-                    None,
-                ))
+                    (!searching)
+                        .then_some((section_model.collapsed, Message::ToggleSection(*section))),
+                ));
             }
             Some((start, end)) => {
                 let mut line = Row::new().spacing(GAP).height(ROW_HEIGHT);

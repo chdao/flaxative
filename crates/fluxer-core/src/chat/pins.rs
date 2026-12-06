@@ -64,6 +64,11 @@ pub struct Inbox {
     /// Whether each list was fetched in this session.
     pub bookmarks_loaded: bool,
     pub mentions_loaded: bool,
+    /// The last page of each list was full: there may be more (`hasMore`, #395).
+    pub bookmarks_more: bool,
+    pub mentions_more: bool,
+    /// The request on its way is a next page, to add to the list (`isLoadingMore`).
+    pub loading_more: bool,
     /// Why the last bookmark was not added, until the inbox closes or a bookmark is removed.
     pub refusal: Option<InboxRefusal>,
     /// Save requests on their way, by message.
@@ -267,6 +272,19 @@ impl Inbox {
                     channel_id,
                     message_id,
                 } => self.toggle(*channel_id, *message_id, ctx, effects),
+                UserAction::LoadMoreInbox => self.load_more(effects),
+                // "Remove mention": gone at once, the server told (`RecentMentionCommands.remove`).
+                UserAction::RemoveRecentMention(message_id)
+                    if self
+                        .mentions
+                        .iter()
+                        .any(|message| message.id == *message_id) =>
+                {
+                    self.mentions.retain(|message| message.id != *message_id);
+                    effects.api(ApiRequest::DeleteRecentMention {
+                        message_id: *message_id,
+                    });
+                }
                 _ => {}
             },
             CoreEvent::Api(result) => match result {
@@ -276,7 +294,9 @@ impl Inbox {
                     }
                     self.loading = None;
                     self.loading_tab = None;
+                    self.loading_more = false;
                     self.bookmarks_loaded = true;
+                    self.bookmarks_more = items.len() >= usize::from(SAVED_MESSAGES_PAGE_SIZE);
                     if before.is_none() {
                         self.bookmarks.clone_from(items);
                     } else {
@@ -290,7 +310,17 @@ impl Inbox {
                     self.loading = None;
                     self.loading_tab = None;
                     self.mentions_loaded = true;
-                    self.mentions.clone_from(messages);
+                    self.mentions_more = messages.len() >= usize::from(MENTIONS_PAGE_SIZE);
+                    if std::mem::take(&mut self.loading_more) {
+                        // A next page: after those known, without one twice.
+                        for message in messages {
+                            if !self.mentions.iter().any(|known| known.id == message.id) {
+                                self.mentions.push(message.clone());
+                            }
+                        }
+                    } else {
+                        self.mentions.clone_from(messages);
+                    }
                 }
                 ApiResult::Saved { message_id, saved } => {
                     if *saved {
@@ -327,6 +357,7 @@ impl Inbox {
                 if self.loading == Some(*id) {
                     self.loading = None;
                     self.loading_tab = None;
+                    self.loading_more = false;
                 }
                 if self.saving.remove(id).is_some() && is_bookmark_limit(error) {
                     self.refusal = Some(InboxRefusal::BookmarkLimit {
@@ -375,6 +406,46 @@ impl Inbox {
         };
         self.loading = Some(effects.api(request));
         self.loading_tab = Some(tab);
+        self.loading_more = false;
+    }
+
+    /// The next page of the open tab, once its list is loaded, while the last page was full
+    /// and nothing is on its way (`loadMore` at 80 % of the scroll, #395): bookmarks before
+    /// the last one's message (`cursor`), mentions before the last mention.
+    fn load_more(&mut self, effects: &mut Effects<'_>) {
+        let Some(tab) = self.open else {
+            return;
+        };
+        if self.loading.is_some() {
+            return;
+        }
+        let request = match tab {
+            InboxTab::Bookmarks if self.bookmarks_loaded && self.bookmarks_more => {
+                let Some(last) = self.bookmarks.last() else {
+                    return;
+                };
+                ApiRequest::FetchSavedMessages {
+                    limit: SAVED_MESSAGES_PAGE_SIZE,
+                    before: Some(last.message_id),
+                }
+            }
+            InboxTab::Mentions if self.mentions_loaded && self.mentions_more => {
+                let Some(last) = self.mentions.last() else {
+                    return;
+                };
+                ApiRequest::FetchRecentMentions(MentionsQuery {
+                    limit: MENTIONS_PAGE_SIZE,
+                    before: Some(last.id),
+                    roles: None,
+                    everyone: None,
+                    guilds: None,
+                })
+            }
+            _ => return,
+        };
+        self.loading = Some(effects.api(request));
+        self.loading_tab = Some(tab);
+        self.loading_more = true;
     }
 
     /// "Bookmark" / "Remove bookmark" (`requestToggleBookmark`). At the limit a new bookmark

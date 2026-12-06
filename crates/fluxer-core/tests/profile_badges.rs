@@ -212,3 +212,41 @@ fn the_page_rows_follow_the_original() {
     assert!(!rows[1].shown && rows[1].variants.is_empty());
     assert!(!rows[2].enabled && rows[2].needs_visionary);
 }
+
+/// The preview card draws what the preview says other people see (`ProfilePreview.tsx:119`,
+/// #1569): nothing of the preview before its first answer, its `profile_badges` after, kept
+/// while the next preview is out.
+#[test]
+fn the_preview_card_draws_the_previewed_badges() {
+    let mut app = app();
+    let first = previews(&open_tab(&mut app))[0].0;
+    assert!(app.profile_edit.badges.shown.is_none());
+    let saved = selectors::preview(&app).badges;
+    assert!(saved.is_empty(), "the own profile is not loaded: {saved:?}");
+    answer_preview(&mut app, first);
+    let card = selectors::preview(&app);
+    let labels: Vec<&str> = card
+        .badges
+        .iter()
+        .map(|badge| badge.label.as_str())
+        .collect();
+    assert_eq!(labels, ["Fluxer Staff"]);
+    // A switch asks again; the card keeps the last answer meanwhile.
+    let again = edit(
+        &mut app,
+        ProfileField::BadgeHidden {
+            key: "staff".to_owned(),
+            hidden: true,
+        },
+    );
+    let second = previews(&again)[0].0;
+    assert_eq!(selectors::preview(&app).badges.len(), 1);
+    app.apply(CoreEvent::Api(ApiResult::ProfileBadgePreview {
+        id: second,
+        preview: Box::new(ProfileBadgePreview {
+            profile_badges: Vec::new(),
+            ..preview()
+        }),
+    }));
+    assert!(selectors::preview(&app).badges.is_empty());
+}

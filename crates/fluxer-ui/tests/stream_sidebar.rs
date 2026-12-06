@@ -141,7 +141,10 @@ fn update_all(local: &mut Local, app: &mut App, messages: Vec<Message>) -> Vec<U
     for message in messages {
         for action in main::update(local, message, app) {
             app.apply(CoreEvent::User(action.clone()));
-            actions.push(action);
+            // Resting on a participant asks for their profile ahead (#218).
+            if !matches!(action, UserAction::HoverProfile { .. }) {
+                actions.push(action);
+            }
         }
     }
     actions

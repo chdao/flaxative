@@ -201,7 +201,19 @@ pub struct ProfileRole {
     pub name: String,
     /// `0xRRGGBB`; 0 is "no colour" (the dot is drawn in `rgb(219,222,225)`).
     pub color: u32,
+    /// The pill's dot is a "Remove role {name}" button: the viewer has MANAGE_ROLES and is
+    /// above the role (`RoleList`'s `canManage && canManageRole`, #217).
+    pub removable: bool,
 }
+
+/// The tooltip of a pill's remove button (`REMOVE_ROLE_DESCRIPTOR`).
+#[must_use]
+pub fn remove_role_label(name: &str) -> String {
+    format!("Remove role {name}")
+}
+
+/// The tooltip of the roles section's add button (`ADD_ROLE_DESCRIPTOR`).
+pub const ADD_ROLE: &str = "Add role";
 
 /// The footer button.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -221,6 +233,23 @@ pub fn popout(app: &App) -> Option<ProfilePopout> {
     Some(model(app, open.key, open.anchor))
 }
 
+/// Whether the open full profile has a per-community profile to switch from
+/// (`hasGuildProfile`: a guild and its `guild_member_profile`, #629).
+#[must_use]
+pub fn has_guild_profile(app: &App) -> bool {
+    let Some(modal) = app.profiles.modal else {
+        return false;
+    };
+    modal.guild_id.is_some()
+        && matches!(
+            app.profiles.entry(ProfileKey {
+                user_id: modal.user_id,
+                guild_id: modal.guild_id,
+            }),
+            Some(ProfileEntry::Loaded(profile)) if profile.guild_member_profile.is_some()
+        )
+}
+
 /// The roles section of a member without roles, for whoever may manage roles
 /// (`UserProfileShared.tsx:453-455`).
 pub const NO_ROLES: &str = "This user has no roles in this community.";
@@ -228,12 +257,31 @@ pub const NO_ROLES: &str = "This user has no roles in this community.";
 /// The popout for `key`, opened at `anchor`.
 #[must_use]
 pub fn model(app: &App, key: ProfileKey, anchor: ProfileAnchor) -> ProfilePopout {
+    model_as(app, key, anchor, false)
+}
+
+/// [`model`]; with `global`, the profile fetched for `key` as its global profile: without
+/// the community's member, its per-community profile and its roles
+/// (`profile.withUpdates({guild_member_profile: null}).withGuildId(null)`, the full
+/// profile's "View global profile", #629).
+fn model_as(app: &App, key: ProfileKey, anchor: ProfileAnchor, global: bool) -> ProfilePopout {
     let ProfileKey { user_id, guild_id } = key;
     let entry = app.profiles.entry(key);
     let (profile, load) = match entry {
         Some(ProfileEntry::Loaded(profile)) => (Some(profile.as_ref()), ProfileLoad::Loaded),
         Some(ProfileEntry::Failed) => (None, ProfileLoad::Failed),
         Some(ProfileEntry::Loading) | None => (None, ProfileLoad::Loading),
+    };
+    let global_profile = global.then(|| {
+        profile.map(|profile| UserProfileResponse {
+            guild_member_profile: None,
+            guild_member: None,
+            ..profile.clone()
+        })
+    });
+    let (profile, guild_id) = match &global_profile {
+        Some(stripped) => (stripped.as_ref(), None),
+        None => (profile, guild_id),
     };
     let user = app
         .users
@@ -316,6 +364,13 @@ pub fn model(app: &App, key: ProfileKey, anchor: ProfileAnchor) -> ProfilePopout
         _ => MemberSince::Account { date: created },
     };
 
+    let can_manage_roles = match (guild_id, member, app.session.user()) {
+        (Some(guild_id), Some(_), Some(me)) => app
+            .guilds
+            .guild_permissions(me.id, guild_id)
+            .contains(Permissions::MANAGE_ROLES),
+        _ => false,
+    };
     let mut roles: Vec<(i32, ProfileRole)> = match (guild, member) {
         (Some(record), Some(member)) => member
             .roles
@@ -329,6 +384,10 @@ pub fn model(app: &App, key: ProfileKey, anchor: ProfileAnchor) -> ProfilePopout
                         id: role.id,
                         name: role.name.clone(),
                         color: role.color,
+                        removable: can_manage_roles
+                            && guild_id.is_some_and(|guild_id| {
+                                crate::admin::perms::can_manage_role(app, guild_id, role)
+                            }),
                     },
                 )
             })
@@ -370,13 +429,7 @@ pub fn model(app: &App, key: ProfileKey, anchor: ProfileAnchor) -> ProfilePopout
         notices,
         member_since,
         roles: roles.into_iter().map(|(_, role)| role).collect(),
-        can_manage_roles: match (guild_id, member, app.session.user()) {
-            (Some(guild_id), Some(_), Some(me)) => app
-                .guilds
-                .guild_permissions(me.id, guild_id)
-                .contains(Permissions::MANAGE_ROLES),
-            _ => false,
-        },
+        can_manage_roles,
         action: Some(if is_self {
             ProfileAction::EditProfile
         } else {
@@ -431,6 +484,9 @@ pub struct ProfileOverview {
     pub local_time: Option<LocalTime>,
     pub member_since: MemberSince,
     pub roles: Vec<ProfileRole>,
+    /// As the popout's [`ProfilePopout::can_manage_roles`]: the section shows without roles,
+    /// with the add button (`ProfileContent.tsx:25,51-57`).
+    pub can_manage_roles: bool,
     /// Drawn as cards.
     pub connections: Vec<ProfileConnection>,
     /// The note, empty when there is none.
@@ -472,7 +528,8 @@ pub fn profile_modal(app: &App) -> Option<ProfileModalModel> {
         user_id: modal.user_id,
         guild_id: modal.guild_id,
     };
-    let header = model(app, key, ProfileAnchor::default());
+    let global = modal.global && has_guild_profile(app);
+    let header = model_as(app, key, ProfileAnchor::default(), global);
     let profile = match app.profiles.entry(key) {
         Some(ProfileEntry::Loaded(profile)) => Some(profile.as_ref()),
         _ => None,
@@ -569,6 +626,7 @@ pub fn profile_modal(app: &App) -> Option<ProfileModalModel> {
         local_time: header.local_time.clone(),
         member_since: header.member_since.clone(),
         roles: header.roles.clone(),
+        can_manage_roles: header.can_manage_roles,
         connections: header.connections.clone(),
         note: app
             .profiles

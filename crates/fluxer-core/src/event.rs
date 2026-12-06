@@ -1418,6 +1418,10 @@ pub enum UserAction {
     /// Fold or unfold a section of the emoji picker, by its id
     /// ([`EmojiSection::id`](crate::chat::expressions::EmojiSection::id), #414). Synced.
     ToggleEmojiSection(String),
+    /// Fold or unfold a section of the sticker picker, by its id
+    /// ([`FREQUENT_STICKERS_SECTION`](crate::chat::expressions::FREQUENT_STICKERS_SECTION) or a
+    /// guild's id, #414). Synced.
+    ToggleStickerSection(String),
     ToggleFavoriteGif(GifRef),
     SetSkinTone(SkinTone),
     /// The GIF picker's search text changed.
@@ -1492,6 +1496,17 @@ pub enum UserAction {
         private: bool,
         starter: crate::chat::threads::ThreadStarter,
     },
+    /// The files of the create pane's starter message in `parent` are now `files` (one
+    /// removed or moved, or all dropped; #392).
+    SetThreadStarterFiles {
+        parent: Snowflake,
+        files: Vec<crate::chat::FileRef>,
+    },
+    /// The inbox's open tab was scrolled near its end: its next page (#395).
+    LoadMoreInbox,
+    /// The X of a recent mention: "Remove mention" (`DELETE /users/@me/mentions/{mid}`,
+    /// #395).
+    RemoveRecentMention(Snowflake),
     /// One recipient opens a DM, several a group DM.
     CreateDm {
         recipients: Vec<Snowflake>,
@@ -1729,6 +1744,9 @@ pub enum UserAction {
     },
     /// "Copy … ID" of the menus (Daily use 17, 18).
     CopyId(IdKind, Snowflake),
+    /// "Copy username" of the full profile's "More" menu (#629): the user's tag as the
+    /// profile shows it (`displayUser.tag`).
+    CopyUsername(Snowflake),
     /// "Copy channel link" (Daily use 17).
     CopyChannelLink(Snowflake),
     /// "Copy link" of a link channel: its URL (Daily use 17).
@@ -1773,6 +1791,9 @@ pub enum UserAction {
         tab: ProfileTab,
     },
     CloseProfileModal,
+    /// The full profile's "View global profile" (`true`) or "View community profile"
+    /// (`false`, #629): which of the open profile's two to show.
+    ShowGlobalProfile(bool),
     /// "Add note" (#629): the full profile on its Overview, its note taking the keyboard
     /// (`openUserProfile(id, undefined, true)`).
     AddNote {
@@ -1876,6 +1897,14 @@ pub enum UserAction {
     FetchProfile {
         user_id: Snowflake,
         guild_id: Option<Snowflake>,
+    },
+    /// The pointer entered (`hovered`) or left a profile trigger (a member row, a message
+    /// author): resting on it for [`PROFILE_HOVER_PRELOAD`](crate::profiles::PROFILE_HOVER_PRELOAD)
+    /// fetches the profile (`useUserProfileHoverPreload.ts`, #218).
+    HoverProfile {
+        user_id: Snowflake,
+        guild_id: Option<Snowflake>,
+        hovered: bool,
     },
 
     /// Game activity (Game activity spec §9.2, §9.3, §7): its settings, the hidden and

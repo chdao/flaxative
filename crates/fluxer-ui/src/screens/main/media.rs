@@ -710,6 +710,10 @@ pub fn wanted(model: &MainModel, app: &App, local: &crate::app::Local) -> (Vec<U
     for image in super::quick_switcher::images(app) {
         add_image(&image, false);
     }
+    // The open inbox's community icons and DM pictures (#395).
+    for image in super::inbox::images(app) {
+        add_image(&image, false);
+    }
     let mut add_avatar = |avatar: &Avatar, animate: bool| {
         if let Avatar::Remote(image) = avatar {
             add_image(image, animate);
@@ -812,9 +816,12 @@ pub fn wanted(model: &MainModel, app: &App, local: &crate::app::Local) -> (Vec<U
         {
             add_image(icon, false);
         }
-        // Its badges and custom status emoji (Daily use 38).
+        // Its badges and custom status emoji (Daily use 38), and its bio's emoji (#295).
         still.extend(super::profile_modal::badge_urls(&popout));
         still.extend(super::status_popout::wanted(app, [popout.user_id]));
+        if let Some(bio) = &popout.bio {
+            still.extend(super::profile_popout::bio_emoji_urls(app, bio));
+        }
     }
     // Settings → Profile's preview card: the own avatar, banner and badges (Profile plan,
     // Task 9).

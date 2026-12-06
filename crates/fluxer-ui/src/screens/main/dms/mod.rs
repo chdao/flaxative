@@ -323,17 +323,41 @@ pub fn picture<'a, M: 'a>(
     media: &media::State,
     animate: Animate,
 ) -> Element<'a, M> {
+    picture_typing(
+        channel_id, avatar, status, size, backdrop, media, animate, false,
+    )
+}
+
+/// [`picture`] with the status dot turned into the typing pill while `typing` (the DM
+/// list's rows, `DMListItem.tsx` `isTyping`, #383): a DM's pill shows whatever the status,
+/// a group's only while it has one (`GroupDMAvatar`).
+#[allow(clippy::too_many_arguments, reason = "the picture's parts")]
+pub fn picture_typing<'a, M: 'a>(
+    channel_id: Snowflake,
+    avatar: &DmAvatar,
+    status: Option<UserStatus>,
+    size: f32,
+    backdrop: Color,
+    media: &media::State,
+    animate: Animate,
+    typing: bool,
+) -> Element<'a, M> {
     match avatar {
-        DmAvatar::User(picture) => {
-            avatar::view_on(media.avatar(picture, animate), size, status, backdrop)
-        }
+        DmAvatar::User(picture) => avatar::view_typing(
+            media.avatar(picture, animate),
+            size,
+            status,
+            backdrop,
+            typing,
+        ),
         DmAvatar::GroupIcon(icon) => {
             let source = media
                 .image(icon, Animate::No)
                 .map_or(avatar::Source::Placeholder, avatar::Source::Image);
-            avatar::view_on(source, size, status, backdrop)
+            let typing = typing && status.is_some();
+            avatar::view_typing(source, size, status, backdrop, typing)
         }
-        DmAvatar::Cluster(members) if !members.is_empty() => group_avatar::view(
+        DmAvatar::Cluster(members) if !members.is_empty() => group_avatar::view_typing(
             members
                 .iter()
                 .map(|member| media.avatar(member, Animate::No))
@@ -341,6 +365,7 @@ pub fn picture<'a, M: 'a>(
             size,
             status,
             backdrop,
+            typing,
         ),
         DmAvatar::Cluster(_) => {
             let accent = palette::server_color(group_dm_color(channel_id));
@@ -594,7 +619,7 @@ pub fn row_view_with<'a>(
     let channel_id = model.channel_id;
     let bright = selected || hovered || model.unread;
     let muted = model.muted;
-    let picture = picture(
+    let picture = picture_typing(
         channel_id,
         &model.avatar,
         model.status.clone(),
@@ -602,6 +627,7 @@ pub fn row_view_with<'a>(
         row_backdrop(selected, hovered),
         media,
         Animate::hovered_if(hovered),
+        model.typing,
     );
     // The other user's community tag after the name (#1530), in a one-to-one DM: the name
     // is cut first, and the chip dropped when it cannot fit. The name stays the emoji text

@@ -885,6 +885,57 @@ fn emoji_sections_fold_and_sync() {
     assert_eq!(app.chat.expressions.collapsed_emoji_sections, vec![id]);
 }
 
+/// A sticker section's header folds it (`StickerPicker.toggleCategory`, #414): written to
+/// `sticker_picker.collapsed_category_ids` (the emoji folds untouched), and another
+/// device's folds are taken in.
+#[test]
+fn sticker_sections_fold_and_sync() {
+    use fluxer_core::chat::expressions::{FREQUENT_STICKERS_SECTION, sticker_section_id};
+    let mut app = app();
+    select(&mut app, HOME_TEXT);
+    let emoji_folds = app.chat.expressions.collapsed_emoji_sections.clone();
+    let initial = app.chat.expressions.collapsed_sticker_sections.clone();
+    let guild = sticker_section_id(Snowflake(1_554_245_914_976_059_392));
+    assert_eq!(guild, "1554245914976059392");
+    let effects = app.apply(user(UserAction::ToggleStickerSection(guild.clone())));
+    assert!(
+        app.chat
+            .expressions
+            .collapsed_sticker_sections
+            .contains(&guild)
+    );
+    let model = fluxer_core::selectors::sticker_picker(&app, Some(HOME_TEXT));
+    for section in &model.sections {
+        assert_eq!(
+            section.collapsed,
+            sticker_section_id(section.guild_id) == guild
+        );
+    }
+    let written = patches(&fire(&mut app, &effects, Duration::from_millis(1500)));
+    assert_eq!(written.len(), 1);
+    let snapshot = snapshot_of(&written[0]);
+    let mut expected = initial.clone();
+    expected.push(guild.clone());
+    assert_eq!(snapshot.sticker_picker.collapsed_category_ids, expected);
+    assert_eq!(snapshot.emoji_picker.collapsed_category_ids, emoji_folds);
+    // Unfolded again; "search" never folds.
+    app.apply(user(UserAction::ToggleStickerSection(guild.clone())));
+    app.apply(user(UserAction::ToggleStickerSection("search".to_owned())));
+    assert_eq!(app.chat.expressions.collapsed_sticker_sections, initial);
+
+    // Another device folded the frequently used stickers.
+    let mut prefs = snapshot.clone();
+    prefs.sticker_picker.collapsed_category_ids = vec![FREQUENT_STICKERS_SECTION.to_owned()];
+    app.apply(settings_update(&prefs));
+    assert_eq!(
+        app.chat.expressions.collapsed_sticker_sections,
+        vec![FREQUENT_STICKERS_SECTION.to_owned()]
+    );
+    let model = fluxer_core::selectors::sticker_picker(&app, Some(HOME_TEXT));
+    assert!(model.frequently_used_collapsed);
+    assert!(model.sections.iter().all(|section| !section.collapsed));
+}
+
 #[test]
 fn prefs_write_preserves_unparsed_fields() {
     let mut app = app();

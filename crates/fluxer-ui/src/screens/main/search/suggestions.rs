@@ -7,13 +7,14 @@ use fluxer_core::App;
 use fluxer_core::chat::search::{Suggestion, SuggestionKind};
 use fluxer_core::selectors::search_suggestions;
 use iced::widget::text::Wrapping;
-use iced::widget::{Column, button, container, row, scrollable, text};
+use iced::widget::{Column, button, container, row, scrollable, space, svg, text};
 use iced::{Border, Center, Fill, Padding, Pixels};
 
 use super::Message;
 use crate::Element;
 use crate::screens::main::status_popout::ellipsize_in;
 use crate::theme::fonts::{FONT_SANS, FONT_SANS_MEDIUM, FONT_SANS_SEMIBOLD};
+use crate::theme::icons::{self, IconName};
 use crate::theme::{Theme, palette};
 use crate::widgets::inline_flow::measure_text;
 
@@ -37,6 +38,10 @@ const OPTION_SIZE: f32 = 15.0;
 const DETAIL_SIZE: f32 = 13.0;
 /// `.popoutSectionHeader`: 0.75 rem semibold, uppercase.
 const HEADER_SIZE: f32 = 12.0;
+/// `CLEAR_DESCRIPTOR`: the recent searches' "Clear" (#395).
+pub const CLEAR: &str = "Clear";
+/// Its trash icon (`size={remFromPx(10)}`).
+const CLEAR_ICON: f32 = 10.0;
 
 /// One section of the popout.
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -103,20 +108,24 @@ pub fn view<'a>(sections: &[SectionModel], selected: Option<usize>) -> Element<'
     let mut list = Column::new().spacing(4.0).padding(4.0);
     let mut index = 0;
     for section in sections {
-        let mut rows = Column::new().push(
-            container(
-                text(section.title.to_uppercase())
-                    .size(HEADER_SIZE)
-                    .font(FONT_SANS_SEMIBOLD)
-                    .style(palette::text::muted),
-            )
-            .padding(Padding {
-                top: 2.0,
-                bottom: 4.0,
-                left: 8.0,
-                right: 8.0,
-            }),
-        );
+        let title = text(section.title.to_uppercase())
+            .size(HEADER_SIZE)
+            .font(FONT_SANS_SEMIBOLD)
+            .style(palette::text::muted);
+        // The recent searches' header ends with "Clear" (`HistorySection.tsx`, #395).
+        let header: Element<'a, Message> = if section.kind == SuggestionKind::Recent {
+            row![title, space().width(Fill), clear_button()]
+                .align_y(Center)
+                .into()
+        } else {
+            title.into()
+        };
+        let mut rows = Column::new().push(container(header).padding(Padding {
+            top: 2.0,
+            bottom: 4.0,
+            left: 8.0,
+            right: 8.0,
+        }));
         for item in &section.items {
             rows = rows.push(option(section.kind, item, selected == Some(index)));
             index += 1;
@@ -143,6 +152,37 @@ pub fn view<'a>(sections: &[SectionModel], selected: Option<usize>) -> Element<'
             }
         })
         .into()
+}
+
+/// "Clear" with its trash icon, in the header's muted text, brighter when hovered.
+fn clear_button<'a>() -> Element<'a, Message> {
+    button(
+        row![
+            svg(icons::svg(IconName::Trash))
+                .width(CLEAR_ICON)
+                .height(CLEAR_ICON)
+                .style(|theme: &Theme, _| svg::Style {
+                    color: Some(theme.colors().text_tertiary),
+                }),
+            text(CLEAR).size(HEADER_SIZE).font(FONT_SANS_SEMIBOLD),
+        ]
+        .spacing(4.0)
+        .align_y(Center),
+    )
+    .padding(0)
+    .on_press(Message::ClearRecent)
+    .style(|theme: &Theme, status| {
+        let colors = theme.colors();
+        button::Style {
+            text_color: if status == button::Status::Hovered {
+                colors.text_primary
+            } else {
+                colors.text_tertiary
+            },
+            ..button::Style::default()
+        }
+    })
+    .into()
 }
 
 /// `.option`: a filter as a chip (`.searchFilter`) with its hint, a recent search in muted

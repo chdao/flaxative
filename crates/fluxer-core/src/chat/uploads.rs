@@ -173,7 +173,7 @@ impl Uploads {
                         }
                     }
                 }
-                FilePurpose::GroupIcon { .. } => {}
+                FilePurpose::GroupIcon { .. } | FilePurpose::ThreadStarter { .. } => {}
             },
             CoreEvent::Upload(event) => self.on_upload(composers, event, effects),
             CoreEvent::Gateway(GatewayEvent::MessageCreate(message)) => {

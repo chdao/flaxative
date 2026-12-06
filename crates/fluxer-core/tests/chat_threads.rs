@@ -611,6 +611,136 @@ fn create_sends_the_starter_into_the_new_thread() {
     );
 }
 
+/// Files picked in the create pane's composer (#392): the store keeps them for that channel
+/// (another channel's are replaced), the pane sets them again after a removal or a move, the
+/// create carries them, and they go up into the new thread with its first message; a failed
+/// create keeps them.
+#[test]
+fn starter_files_wait_for_the_thread() {
+    use fluxer_core::chat::{FileDialog, FilePurpose, FileRef, FileSource, FilesPicked};
+    let file = |id: u64, name: &str| FileRef {
+        id,
+        source: FileSource::Path(std::path::PathBuf::from(format!("/home/someone/{name}"))),
+        name: name.to_owned(),
+        size: 2_048,
+        content_type: "image/png".to_owned(),
+    };
+    let picked = |parent: Snowflake, files: Vec<FileRef>| {
+        CoreEvent::Files(FilesPicked {
+            purpose: FilePurpose::ThreadStarter { parent },
+            files,
+        })
+    };
+    let mut app = app();
+    app.apply(user(UserAction::SelectChannel(TEXT)));
+
+    // The plus button asks for the dialog, for a known channel only.
+    let effects = app.apply(user(UserAction::OpenFileDialog(
+        FileDialog::ThreadStarter { parent: TEXT },
+    )));
+    assert!(effects.iter().any(|effect| matches!(
+        effect,
+        Effect::OpenFileDialog(FileDialog::ThreadStarter { parent }) if *parent == TEXT
+    )));
+    let effects = app.apply(user(UserAction::OpenFileDialog(
+        FileDialog::ThreadStarter {
+            parent: Snowflake(42),
+        },
+    )));
+    assert!(
+        !effects
+            .iter()
+            .any(|effect| matches!(effect, Effect::OpenFileDialog(_)))
+    );
+
+    // Picked files add up; they are not the channel composer's.
+    app.apply(picked(TEXT, vec![file(1, "a.png"), file(2, "b.png")]));
+    app.apply(picked(TEXT, vec![file(3, "c.png")]));
+    let names = |app: &App, parent| -> Vec<String> {
+        app.chat
+            .threads
+            .starter_files(parent)
+            .iter()
+            .map(|file| file.name.clone())
+            .collect()
+    };
+    assert_eq!(names(&app, TEXT), ["a.png", "b.png", "c.png"]);
+    assert!(
+        app.chat
+            .composer
+            .by_channel
+            .get(&TEXT)
+            .is_none_or(|draft| draft.attachments.is_empty())
+    );
+    // Another channel's pick replaces them.
+    app.apply(picked(NEWS, vec![file(4, "d.png")]));
+    assert!(names(&app, TEXT).is_empty());
+    assert_eq!(names(&app, NEWS), ["d.png"]);
+    app.apply(picked(TEXT, vec![file(1, "a.png"), file(2, "b.png")]));
+
+    // The pane sets them again (one removed): an empty list drops them.
+    app.apply(user(UserAction::SetThreadStarterFiles {
+        parent: TEXT,
+        files: vec![file(2, "b.png")],
+    }));
+    assert_eq!(names(&app, TEXT), ["b.png"]);
+
+    // A create that fails keeps them.
+    let effects = app.apply(user(UserAction::CreateThread {
+        channel_id: TEXT,
+        message_id: None,
+        name: "Doomed".to_owned(),
+        private: false,
+        starter: ThreadStarter {
+            content: String::new(),
+            files: vec![file(2, "b.png")],
+        },
+    }));
+    let failed = effects
+        .iter()
+        .find_map(|effect| match effect {
+            Effect::Api {
+                id,
+                req: ApiRequest::CreateThread { .. },
+            } => Some(*id),
+            _ => None,
+        })
+        .expect("the create");
+    app.apply(CoreEvent::EffectFailed {
+        id: failed,
+        error: fluxer_core::CoreError::Network("reset".to_owned()),
+    });
+    assert_eq!(names(&app, TEXT), ["b.png"]);
+
+    // Created: the file goes up into the thread, and the pane's files are gone.
+    app.apply(user(UserAction::CreateThread {
+        channel_id: TEXT,
+        message_id: None,
+        name: "Pictures".to_owned(),
+        private: false,
+        starter: ThreadStarter {
+            content: "Look".to_owned(),
+            files: vec![file(2, "b.png")],
+        },
+    }));
+    let id = Snowflake(1_554_260_000_000_000_072);
+    let created: Channel =
+        serde_json::from_value(thread(id, TEXT, "Pictures", true, false)).expect("thread");
+    let effects = app.apply(CoreEvent::Api(ApiResult::ThreadCreated(Box::new(created))));
+    assert!(
+        effects
+            .iter()
+            .any(|effect| matches!(effect, Effect::Upload(_))),
+        "{effects:?}"
+    );
+    assert!(names(&app, TEXT).is_empty());
+    app.apply(user(UserAction::SetThreadStarterFiles {
+        parent: TEXT,
+        files: Vec::new(),
+    }));
+    assert!(app.chat.threads.all_starter_files().next().is_none());
+}
+
 #[test]
 fn create_needs_permission() {
     let mut app = app();

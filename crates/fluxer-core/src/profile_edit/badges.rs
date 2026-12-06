@@ -14,7 +14,9 @@
 //! [`ProfileAction::RetryBadges`]: super::ProfileAction::RetryBadges
 
 use fluxer_proto::UserPrivate;
-use fluxer_proto::models::{OwnProfileBadge, ProfileBadgePreviewRequest};
+use fluxer_proto::models::{
+    OwnProfileBadge, ProfileBadge, ProfileBadgePreview, ProfileBadgePreviewRequest,
+};
 
 use super::{ProfileDraft, ProfileEdit};
 use crate::effect::{ApiRequest, Effects};
@@ -112,6 +114,11 @@ pub enum BadgeList {
 #[derive(Clone, Debug, Default, PartialEq)]
 pub struct Badges {
     pub list: BadgeList,
+    /// What other people would see with the form's settings, as the last answered preview
+    /// had it (`profile_badges`): the preview card draws these instead of the saved badges
+    /// (`ProfilePreview.tsx:119`). Kept while a later preview is out; `None` before the
+    /// first answer.
+    pub shown: Option<Vec<ProfileBadge>>,
     /// The request out, if any, and the last one sent.
     request: Option<EffectId>,
     last: Option<EffectId>,
@@ -180,11 +187,12 @@ pub(super) fn retry(state: &mut ProfileEdit) {
     }
 }
 
-/// The preview `id` answered with `own`.
-pub(super) fn answered(state: &mut ProfileEdit, id: EffectId, own: &[OwnProfileBadge]) {
+/// The preview `id` answered with `preview`.
+pub(super) fn answered(state: &mut ProfileEdit, id: EffectId, preview: &ProfileBadgePreview) {
     if state.badges.is_request(id) {
         state.badges.request = None;
-        state.badges.list = BadgeList::Loaded(own.to_vec());
+        state.badges.list = BadgeList::Loaded(preview.own_badges.clone());
+        state.badges.shown = Some(preview.profile_badges.clone());
     }
 }
 

@@ -937,6 +937,17 @@ impl App {
             );
             // The menus' copy rows (Daily use 17).
             crate::menus::channel::reduce(&event, &self.session, &self.channels, &mut effects);
+            // "Copy username" of the full profile (#629).
+            if let CoreEvent::User(UserAction::CopyUsername(user_id)) = &event
+                && let Some(user) = self.users.get(*user_id)
+            {
+                effects.push(crate::effect::Effect::Clipboard(
+                    crate::chat::port::ClipboardWrite::Text(crate::selectors::profile::user_tag(
+                        user,
+                        self.session.unique_usernames,
+                    )),
+                ));
+            }
             // Relationship actions ask with the store's confirm (Daily use 15).
             self.social
                 .reduce(&event, &self.session, &mut self.chat.confirm, &mut effects);

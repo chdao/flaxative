@@ -61,6 +61,10 @@ pub(crate) fn router(world: Arc<World>, updates: UpdateFeed) -> Router {
         .route("/api/v1/auth/logout", post(logout))
         .merge(crate::handoff::routes())
         .route("/api/v1/users/@me", get(me).patch(patch_me))
+        .route(
+            "/api/v1/users/@me/profile-badges/preview",
+            post(preview_badges),
+        )
         .route("/api/v1/users/@me/channels", post(open_dm))
         .merge(chat_routes::routes())
         .merge(forum_routes::routes())
@@ -519,6 +523,23 @@ async fn patch_me(State(world): State<Arc<World>>, headers: HeaderMap, body: Byt
             }
             response
         }
+        Err(refusal) => refused(refusal),
+    }
+}
+
+/// `POST /users/@me/profile-badges/preview` (#1569, `profile_edit.rs`): the badges held and
+/// shown with the request's settings.
+async fn preview_badges(
+    State(world): State<Arc<World>>,
+    headers: HeaderMap,
+    body: Bytes,
+) -> Response {
+    if let Err(response) = authorize(&world, &headers) {
+        return response;
+    }
+    let body = serde_json::from_slice(&body).unwrap_or(Value::Null);
+    match world.preview_badges(&body) {
+        Ok(preview) => Json(preview).into_response(),
         Err(refusal) => refused(refusal),
     }
 }

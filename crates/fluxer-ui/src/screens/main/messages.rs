@@ -312,6 +312,11 @@ pub enum Message {
         user_id: Snowflake,
         bounds: iced::Rectangle,
     },
+    /// The pointer entered (`hovered`) or left an author's avatar or name (#218).
+    HoverProfile {
+        user_id: Snowflake,
+        hovered: bool,
+    },
     /// An author's community tag chip was clicked at `bounds` (#1530; `main::update` takes it
     /// before it gets here).
     OpenTagCard {
@@ -438,6 +443,15 @@ pub fn update_in(
         | Message::Reply(reply_preview::Message::OpenProfile { user_id, bounds })
         | Message::System(system::Message::OpenProfile { user_id, bounds }) => {
             vec![open_profile(app, channel_id, user_id, bounds)]
+        }
+        Message::HoverProfile { user_id, hovered }
+        | Message::Reply(reply_preview::Message::HoverProfile { user_id, hovered })
+        | Message::System(system::Message::HoverProfile { user_id, hovered }) => {
+            vec![UserAction::HoverProfile {
+                user_id,
+                guild_id: guild_of(app, channel_id),
+                hovered,
+            }]
         }
         Message::Reply(reply_preview::Message::Jump {
             channel_id,
@@ -1469,6 +1483,9 @@ pub(crate) fn row_message(
         message_row::Message::OpenProfile { user_id, bounds } => {
             Message::OpenProfile { user_id, bounds }
         }
+        message_row::Message::HoverAuthor { user_id, hovered } => {
+            Message::HoverProfile { user_id, hovered }
+        }
         message_row::Message::OpenTagCard { guild_id, bounds } => {
             Message::OpenTagCard { guild_id, bounds }
         }
@@ -1515,6 +1532,9 @@ fn starter_message(parent: Snowflake, message: message_row::Message) -> Message 
             message: parent,
             entered,
         },
+        message_row::Message::HoverAuthor { user_id, hovered } => {
+            Message::HoverProfile { user_id, hovered }
+        }
         _ => Message::Hovered {
             message: parent,
             entered: false,

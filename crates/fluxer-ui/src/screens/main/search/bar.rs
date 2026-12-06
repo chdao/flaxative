@@ -2,15 +2,19 @@
 //! 2.25 rem (`--message-search-bar-width`, `--message-search-bar-height`), `--radius-xl`
 //! corners, a 1 px `--background-modifier-accent` border on `--background-textarea`; the
 //! magnifying glass (1 rem, `--text-tertiary`) 0.5 rem before the text, "Search messages"
-//! as the placeholder, and a 1.5 rem clear X once there is text.
+//! as the placeholder, and a 1.5 rem clear X once there is text. The glass is a button with
+//! the scope's badge on its corner (`.scopeButton`, `.scopeBadge`: 0.75 rem, an 8 px icon of
+//! the scope) that opens the scope menu under the bar (#395).
 
-use iced::widget::{button, container, row, svg, text_input};
-use iced::{Border, Center, Color, Fill, Pixels};
+use iced::widget::tooltip::Position;
+use iced::widget::{button, container, row, stack, svg, text_input};
+use iced::{Border, Center, Color, Fill, Padding, Pixels};
 
-use super::Message;
+use super::{Menu, Message};
 use crate::Element;
 use crate::theme::Theme;
 use crate::theme::icons::{self, IconName};
+use crate::widgets::tooltip::tooltip_for;
 
 /// `--message-search-bar-width`.
 pub const WIDTH: f32 = 244.0;
@@ -34,23 +38,124 @@ const TEXT_SIZE: f32 = 14.0;
 /// "Search messages" (`SEARCH_MESSAGES_PLACEHOLDER_DESCRIPTOR`).
 pub const PLACEHOLDER: &str = "Search messages";
 
+/// `.scopeBadge`: 0.75 rem, 0.25 rem out of the glass's bottom left corner.
+const BADGE: f32 = 12.0;
+const BADGE_OUT: f32 = 4.0;
+/// The badge's icon (`size={remFromPx(8)}`).
+const BADGE_ICON: f32 = 8.0;
+
 /// The bar's text input: Ctrl+F puts the keyboard focus into it (Daily use 35).
 pub const INPUT_ID: &str = "search-bar";
 
+/// The scope the glass's badge shows: its icon and label, and whether its menu is open.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct Scope {
+    pub icon: IconName,
+    pub label: &'static str,
+    pub open: bool,
+}
+
+/// The scope of `app`'s search for the bar: the menu's option for the chosen scope, else
+/// its first (`activeScopeOption`).
+#[must_use]
+pub fn scope(app: &fluxer_core::App, open: bool) -> Option<Scope> {
+    let options = super::results::scope_options(app);
+    let (scope, label) = options
+        .iter()
+        .find(|(scope, _)| *scope == app.chat.search.scope)
+        .or_else(|| options.first())
+        .copied()?;
+    Some(Scope {
+        icon: super::results::scope_icon(scope),
+        label,
+        open,
+    })
+}
+
+/// "Search scope: {label}" (`SEARCH_SCOPE_DESCRIPTOR`).
+#[must_use]
+pub fn scope_tooltip(label: &str) -> String {
+    format!("Search scope: {label}")
+}
+
 /// The bar with `query` in it.
 pub fn view<'a>(query: &str) -> Element<'a, Message> {
-    view_width(query, WIDTH)
+    view_width(query, WIDTH, None)
+}
+
+/// The glass, with the scope's badge and its menu button when there is a scope.
+fn glass<'a>(scope: Option<Scope>) -> Element<'a, Message> {
+    let open = scope.is_some_and(|scope| scope.open);
+    let icon = move |hovered: bool| {
+        svg(icons::svg(IconName::MagnifyingGlass))
+            .width(ICON)
+            .height(ICON)
+            .style(move |theme: &Theme, _| svg::Style {
+                color: Some(if hovered || open {
+                    theme.colors().text_primary
+                } else {
+                    theme.colors().text_tertiary
+                }),
+            })
+    };
+    let Some(scope) = scope else {
+        return icon(false).into();
+    };
+    let badge = container(
+        svg(icons::svg(scope.icon))
+            .width(BADGE_ICON)
+            .height(BADGE_ICON)
+            .style(move |theme: &Theme, status| svg::Style {
+                color: Some(if open || status == svg::Status::Hovered {
+                    theme.colors().text_primary
+                } else {
+                    theme.colors().text_primary_muted
+                }),
+            }),
+    )
+    .center(BADGE)
+    .style(move |theme: &Theme| {
+        let colors = theme.colors();
+        container::Style {
+            background: Some(
+                if open {
+                    colors.background_secondary_alt
+                } else {
+                    colors.background_secondary
+                }
+                .into(),
+            ),
+            border: Border {
+                color: colors.background_modifier_accent,
+                width: 1.0,
+                radius: theme.tokens().radii.sm.into(),
+            },
+            ..container::Style::default()
+        }
+    });
+    // The badge hangs out of the glass's bottom left corner (`inset-inline-start: -0.25rem`,
+    // `bottom: -0.25rem`): the button is that much larger, the glass at its top right.
+    let face = stack![
+        container(icon(false)).padding(Padding {
+            left: BADGE_OUT,
+            ..Padding::ZERO
+        }),
+        container(badge).padding(Padding {
+            top: ICON + BADGE_OUT - BADGE,
+            ..Padding::ZERO
+        }),
+    ];
+    let button = button(face)
+        .padding(0)
+        .on_press(Message::OpenMenu(Menu::BarScope))
+        .style(|_: &Theme, _| button::Style::default());
+    tooltip_for(button, &scope_tooltip(scope.label), Position::Bottom).into()
 }
 
 /// The bar `width` wide: at [`WIDTH_COLLAPSED`] only the glass shows, over the input that a
-/// click still focuses (the thread panel's narrow header, #656).
-pub fn view_width<'a>(query: &str, width: f32) -> Element<'a, Message> {
-    let glass = svg(icons::svg(IconName::MagnifyingGlass))
-        .width(ICON)
-        .height(ICON)
-        .style(|theme: &Theme, _| svg::Style {
-            color: Some(theme.colors().text_tertiary),
-        });
+/// click still focuses (the thread panel's narrow header, #656). With a `scope`, the glass
+/// is the scope menu's button with its badge, but at the collapsed width.
+pub fn view_width<'a>(query: &str, width: f32, scope: Option<Scope>) -> Element<'a, Message> {
     let input = crate::widgets::text_input::synced_plain(PLACEHOLDER, query)
         .id(INPUT_ID)
         .on_input(Message::Edit)
@@ -102,9 +207,9 @@ pub fn view_width<'a>(query: &str, width: f32) -> Element<'a, Message> {
     });
     let collapsed = width <= WIDTH_COLLAPSED;
     let content: Element<'a, Message> = if collapsed {
-        iced::widget::stack![input, container(glass).center_x(Fill).center_y(Fill)].into()
+        iced::widget::stack![input, container(glass(None)).center_x(Fill).center_y(Fill)].into()
     } else {
-        row![glass, input]
+        row![glass(scope), input]
             .push(clear)
             .spacing(ICON_GAP)
             .align_y(Center)
@@ -114,7 +219,18 @@ pub fn view_width<'a>(query: &str, width: f32) -> Element<'a, Message> {
         .width(width)
         .height(HEIGHT)
         .center_y(HEIGHT)
-        .padding([0.0, if collapsed { 0.0 } else { PADDING }])
+        .padding(Padding {
+            top: 0.0,
+            bottom: 0.0,
+            left: if collapsed {
+                0.0
+            } else if scope.is_some() {
+                PADDING - BADGE_OUT
+            } else {
+                PADDING
+            },
+            right: if collapsed { 0.0 } else { PADDING },
+        })
         .clip(true)
         .style(|theme: &Theme| {
             let colors = theme.colors();

@@ -1041,7 +1041,14 @@ fn preview<'a>(app: &'a App, state: &State, media: &media::State) -> Element<'a,
     if model.load == ProfileLoad::Loading {
         model.load = ProfileLoad::Loaded;
     }
-    profile_popout::card_with(&model, app, media, &pictures(state, app)).map(|_| Message::Preview)
+    profile_popout::card_with(
+        &model,
+        app,
+        media,
+        &pictures(state, app),
+        &std::collections::BTreeSet::new(),
+    )
+    .map(|_| Message::Preview)
 }
 
 fn layout<'a>(

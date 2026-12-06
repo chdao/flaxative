@@ -747,3 +747,93 @@ fn grid_keys_and_folding() {
             .contains(&emoji_grid::GridRow::Header { section: first })
     );
 }
+
+/// The sticker grid takes the arrow keys and Enter as the emoji grid does, and its section
+/// headers fold (`StickerPicker.toggleCategory`, #414); a folded section's stickers are not
+/// stepped through, and search results never fold.
+#[test]
+fn sticker_keys_and_folding() {
+    use emoji_grid::Arrow;
+    use fluxer_core::chat::expressions::sticker_section_id;
+    let mut app = app();
+    let mut state = State::default();
+    state.toggle(GENERAL, Tab::Stickers, None);
+    let model = stickers::model(&app, Some(GENERAL), "");
+    let first = model.sections.first().expect("a guild with stickers");
+    let ids: Vec<Snowflake> = first.stickers.iter().map(|sticker| sticker.id).collect();
+    assert!(
+        ids.len() >= 2,
+        "the fixture's guild has two stickers or more"
+    );
+    // Nothing used yet: no "Frequently used", the guild's stickers come first.
+    assert!(model.frequently_used.is_empty());
+    let arrow = |state: &mut State, app: &App, arrow| {
+        let _ = expressions::update(
+            state,
+            Message::Stickers(stickers::Message::Arrow(arrow)),
+            app,
+        );
+        state.stickers.hovered
+    };
+    assert_eq!(arrow(&mut state, &app, Arrow::Down), Some(ids[0]));
+    assert_eq!(arrow(&mut state, &app, Arrow::Right), Some(ids[1]));
+    assert_eq!(arrow(&mut state, &app, Arrow::Left), Some(ids[0]));
+    assert_eq!(arrow(&mut state, &app, Arrow::Up), Some(ids[0]));
+    arrow(&mut state, &app, Arrow::Right);
+    let actions = expressions::update(
+        &mut state,
+        Message::Stickers(stickers::Message::Submit),
+        &app,
+    );
+    assert!(
+        matches!(
+            actions.as_slice(),
+            [UserAction::PickSticker { sticker_id, .. }] if *sticker_id == ids[1]
+        ),
+        "{actions:?}"
+    );
+
+    // The header asks the store to fold the guild's section.
+    let mut state = State::default();
+    state.toggle(GENERAL, Tab::Stickers, None);
+    let actions = expressions::update(
+        &mut state,
+        Message::Stickers(stickers::Message::ToggleSection(0)),
+        &app,
+    );
+    let id = sticker_section_id(first.guild_id);
+    assert!(
+        matches!(actions.as_slice(), [UserAction::ToggleStickerSection(folded)] if *folded == id),
+        "{actions:?}"
+    );
+    for action in actions {
+        app.apply(CoreEvent::User(action));
+    }
+    let model = stickers::model(&app, Some(GENERAL), "");
+    assert!(model.sections[0].collapsed);
+    // Folded, the keys skip its stickers; Enter picks nothing from it.
+    let before = state.stickers.hovered;
+    arrow(&mut state, &app, Arrow::Down);
+    assert!(
+        state
+            .stickers
+            .hovered
+            .is_none_or(|hovered| !ids.contains(&hovered)),
+        "{before:?} -> {:?}",
+        state.stickers.hovered
+    );
+    // A search unfolds everything, and its headers fold nothing.
+    let searched = stickers::model(&app, Some(GENERAL), &first.stickers[0].name);
+    assert!(searched.sections.iter().all(|section| !section.collapsed));
+    let _ = expressions::update(
+        &mut state,
+        Message::Stickers(stickers::Message::Query(first.stickers[0].name.clone())),
+        &app,
+    );
+    let actions = expressions::update(
+        &mut state,
+        Message::Stickers(stickers::Message::ToggleSection(0)),
+        &app,
+    );
+    assert!(actions.is_empty(), "{actions:?}");
+}

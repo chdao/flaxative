@@ -490,3 +490,73 @@ fn clamp_lines_cuts_with_an_ellipsis() {
     assert!(cut.len() < long.len() / 2, "{}", cut.len());
     assert!(cut.len() > 40, "{cut}");
 }
+
+/// The text each line shows in display order (left to right), boxes as `[]`.
+fn shown(shapes: &[Shape<'_>], flow: &FlowLayout) -> Vec<String> {
+    let mut fragments: Vec<_> = flow.fragments.iter().collect();
+    fragments.sort_by(|a, b| {
+        (a.line, a.bounds.x)
+            .partial_cmp(&(b.line, b.bounds.x))
+            .expect("finite")
+    });
+    let mut out = vec![String::new(); flow.lines];
+    for fragment in fragments {
+        let line = &mut out[fragment.line];
+        match (&fragment.kind, &shapes[fragment.run]) {
+            (FragmentKind::Text, Shape::Text { text, .. }) => {
+                line.push_str(&text[fragment.range.clone()]);
+            }
+            _ => line.push_str("[]"),
+        }
+    }
+    out
+}
+
+/// Right-to-left words are put in display order on a left-to-right paragraph, as the
+/// browser draws the original's messages (#295): an emoji between two Hebrew words goes with
+/// them, a number keeps its place in the Hebrew run, left-to-right text after it stays
+/// after it, and the line's pieces stand side by side from its start.
+#[test]
+fn right_to_left_words_in_display_order() {
+    let shapes = [text("שלום "), emoji_box(), text(" עולם")];
+    let flow = run(&shapes, 1000.0);
+    assert_eq!(shown(&shapes, &flow), ["עולם [] שלום"]);
+    // Side by side from x = 0, no gap and no overlap.
+    let mut spans: Vec<(f32, f32)> = flow
+        .fragments
+        .iter()
+        .map(|fragment| (fragment.bounds.x, fragment.bounds.x + fragment.bounds.width))
+        .collect();
+    spans.sort_by(|a, b| a.partial_cmp(b).expect("finite"));
+    assert!(spans[0].0.abs() < 0.01);
+    for pair in spans.windows(2) {
+        assert!((pair[0].1 - pair[1].0).abs() < 0.01, "{spans:?}");
+    }
+
+    let shapes = [text("שלום עולם "), emoji_box(), text(" abc")];
+    let flow = run(&shapes, 1000.0);
+    assert_eq!(shown(&shapes, &flow), ["עולם שלום [] abc"]);
+
+    let shapes = [text("abc שלום 123 עולם def")];
+    let flow = run(&shapes, 1000.0);
+    assert_eq!(shown(&shapes, &flow), ["abc עולם 123 שלום def"]);
+
+    // Each line is ordered on its own: the Hebrew run wraps in its reading order.
+    let shapes = [text("אחת שתיים שלוש ארבע")];
+    let flow = run(&shapes, 90.0);
+    assert_eq!(shown(&shapes, &flow), ["שתיים אחת ", "ארבע שלוש"]);
+
+    // Left-to-right text alone is laid out as before (words of a run on one fragment).
+    let shapes = [text("ab cd "), emoji_box()];
+    let flow = run(&shapes, 1000.0);
+    assert_eq!(flow.fragments.len(), 2);
+}
+
+/// A paragraph with right-to-left text and an emoji is drawn by the flow, its emoji as
+/// images (#295).
+#[test]
+fn right_to_left_paragraph_with_emoji_uses_the_flow() {
+    let spans = spans(&parse_message("שלום 😄 עולם"), &ctx());
+    assert!(spans.iter().any(|span| span.emoji.is_some()));
+    assert!(rich_text::uses_flow(&spans));
+}
