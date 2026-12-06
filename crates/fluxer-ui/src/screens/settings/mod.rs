@@ -441,6 +441,22 @@ pub enum Outcome {
     /// Name the cropped avatar's PNG with `LocalFiles::keep_pasted`, and answer with
     /// `profile::Message::Cropped`.
     KeepCroppedAvatar(std::sync::Arc<Vec<u8>>),
+    /// Crop every frame of an animated pick on a thread, answering with
+    /// `profile::Message::CropProgress` (#1096).
+    CropAnimatedProfileImage {
+        file_id: u64,
+        job: crate::screens::main::dms::animated_crop::Job,
+    },
+    /// Name the cropped GIF with `LocalFiles::keep_downloaded`, and answer with
+    /// `profile::Message::Cropped` (#1096).
+    KeepCroppedGif {
+        gif: std::sync::Arc<Vec<u8>>,
+        name: String,
+    },
+    /// Download the GIF chosen as the avatar or banner, keep it with
+    /// `LocalFiles::keep_downloaded`, and answer with `profile::Message::Read` or
+    /// `profile::Message::GifFailed` (#1097).
+    DownloadProfileGif(profile::GifDownload),
     /// Scroll the page to this row and mark it: `search::reveal` (#1252).
     Reveal(search::Target),
     /// Send this message to the screen after this long (the search's mark ends, #1252).
@@ -474,6 +490,17 @@ impl fmt::Debug for Outcome {
                 f.debug_tuple("ReadProfileImage").field(request).finish()
             }
             // The picture's bytes are never logged.
+            Self::CropAnimatedProfileImage { file_id, job } => f
+                .debug_struct("CropAnimatedProfileImage")
+                .field("file_id", file_id)
+                .field("job", job)
+                .finish(),
+            Self::DownloadProfileGif(request) => {
+                f.debug_tuple("DownloadProfileGif").field(request).finish()
+            }
+            Self::KeepCroppedGif { gif, name } => {
+                write!(f, "KeepCroppedGif(<{} bytes>, {name:?})", gif.len())
+            }
             Self::KeepCroppedAvatar(png) => {
                 write!(f, "KeepCroppedAvatar(<{} bytes>)", png.len())
             }
@@ -509,6 +536,12 @@ pub fn update_with(state: &mut State, message: Message, app: &App) -> Outcome {
                 profile::Outcome::Pick(slot) => Outcome::PickProfileImage(slot),
                 profile::Outcome::Read(request) => Outcome::ReadProfileImage(request),
                 profile::Outcome::Keep(png) => Outcome::KeepCroppedAvatar(png),
+                profile::Outcome::CropAnimated { file_id, job } => {
+                    Outcome::CropAnimatedProfileImage { file_id, job }
+                }
+                profile::Outcome::KeepGif { gif, name } => Outcome::KeepCroppedGif { gif, name },
+                profile::Outcome::Actions(actions) => Outcome::Actions(actions),
+                profile::Outcome::Download(request) => Outcome::DownloadProfileGif(request),
             };
         }
         Message::BlockedUsers(message) => {
@@ -1097,11 +1130,10 @@ pub fn view_client_local<'a>(
         media,
         fonts,
     };
-    camera_over(
-        app,
-        screen_with(app, client, state, Some(&media.images), Some(profile)),
-        Some(&media.frames),
-    )
+    let screen = screen_with(app, client, state, Some(&media.images), Some(profile));
+    // Settings → Profile's "Choose a GIF" (#1097).
+    let screen = profile::gif_over(screen, app, &state.profile, media, Message::Profile);
+    camera_over(app, screen, Some(&media.frames))
 }
 
 /// What Settings → Profile's preview is drawn with.

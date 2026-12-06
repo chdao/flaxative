@@ -457,11 +457,14 @@ fn change_avatar_asks_for_the_dialog() {
             ImageSlot::Avatar
         ))]
     );
+    // The source picker first (#1097), then its "Upload a file".
     let outcome = send(
         &mut state,
         profile::Message::Change(ImageSlot::Avatar),
         &app,
     );
+    assert!(matches!(outcome, Outcome::None), "{outcome:?}");
+    let outcome = send(&mut state, profile::Message::UploadFile, &app);
     assert!(
         matches!(outcome, Outcome::PickProfileImage(ImageSlot::Avatar)),
         "{outcome:?}"
@@ -493,14 +496,25 @@ fn still_image_opens_the_crop() {
     assert!(!profile::takes_escape(&state.profile, &app));
 }
 
+/// An animated avatar the account may send opens the crop step too (#1096); "Skip cropping"
+/// sends it byte for byte.
 #[test]
-fn gif_skips_the_crop() {
+fn gif_opens_the_crop_and_skip_sends_it_as_picked() {
     let mut app = on_profile();
     grant(&mut app, true, false);
     let mut state = State::default();
     let bytes = gif();
     let file = picked(8, "dance.gif", "image/gif", bytes.len());
     let outcome = pick_and_read(&app, &mut state, &file, bytes);
+    assert!(matches!(outcome, Outcome::None), "{outcome:?}");
+    let open = state.profile.crop.as_ref().expect("the crop step");
+    assert!(open.is_animated());
+    assert!(open.crop.skip, "a small square: skippable");
+    let outcome = send(
+        &mut state,
+        profile::Message::Crop(CropMessage::CropSkip),
+        &app,
+    );
     assert!(
         is_edit(&outcome, &ProfileField::Avatar(Some(file.clone()))),
         "{outcome:?}"
@@ -512,10 +526,27 @@ fn gif_skips_the_crop() {
     assert_eq!(form.draft.avatar, ImageValue::Picked(file));
 }
 
+/// Without `feature_animated_avatar`, an animated avatar is not cropped: it goes to the
+/// store as picked, which refuses it with its alert (the original refuses it before the crop).
+#[test]
+fn gif_without_the_grant_goes_as_picked() {
+    let mut app = on_profile();
+    grant(&mut app, false, false);
+    let mut state = State::default();
+    let bytes = gif();
+    let file = picked(16, "dance.gif", "image/gif", bytes.len());
+    let outcome = pick_and_read(&app, &mut state, &file, bytes);
+    assert!(state.profile.crop.is_none(), "no crop step");
+    assert!(
+        is_edit(&outcome, &ProfileField::Avatar(Some(file))),
+        "{outcome:?}"
+    );
+}
+
 /// `LocalFiles::describe` takes the media type from the extension first
 /// (`fluxer_platform::upload_files::open`, `content_type_from_extension`), so a GIF named
 /// `.png` is described as `image/png` (spec §15). The page looks at the bytes it read: an
-/// animated picture is never cropped into a still.
+/// animated picture is never cropped into a still; its crop crops every frame (#1096).
 #[test]
 fn gif_named_png_is_not_cropped_into_a_still() {
     let mut app = on_profile();
@@ -523,12 +554,152 @@ fn gif_named_png_is_not_cropped_into_a_still() {
     let mut state = State::default();
     let bytes = gif();
     let file = picked(9, "dance.png", "image/png", bytes.len());
-    let outcome = pick_and_read(&app, &mut state, &file, bytes);
-    assert!(state.profile.crop.is_none(), "no crop step");
+    let outcome = pick_and_read(&app, &mut state, &file, bytes.clone());
+    assert!(matches!(outcome, Outcome::None), "{outcome:?}");
     assert!(
-        is_edit(&outcome, &ProfileField::Avatar(Some(file))),
+        state
+            .profile
+            .crop
+            .as_ref()
+            .is_some_and(profile::AvatarCrop::is_animated),
+        "the crop step, animated"
+    );
+    send(
+        &mut state,
+        profile::Message::Crop(CropMessage::CropRotate),
+        &app,
+    );
+    let outcome = send(
+        &mut state,
+        profile::Message::Crop(CropMessage::CropSave),
+        &app,
+    );
+    let Outcome::CropAnimatedProfileImage { file_id, job } = outcome else {
+        panic!("every frame cropped, not a still PNG: {outcome:?}");
+    };
+    assert_eq!(file_id, file.id);
+    assert_eq!(job.bytes.as_slice(), bytes.as_slice());
+    assert_eq!(job.rotation, 1);
+    assert_eq!(job.max_bytes, 10 * 1024 * 1024);
+}
+
+/// The animated crop's progress shows on the save button, every button but "Cancel" off;
+/// its GIF is named by the shell and goes into the draft (#1096).
+#[test]
+fn animated_crop_runs_then_edits_the_draft_with_the_gif() {
+    use fluxer_ui::screens::main::dms::animated_crop::{self, Progress};
+    let mut app = on_profile();
+    grant(&mut app, true, false);
+    let mut state = State::default();
+    let bytes = gif();
+    let file = picked(17, "dance.gif", "image/gif", bytes.len());
+    pick_and_read(&app, &mut state, &file, bytes);
+    send(
+        &mut state,
+        profile::Message::Crop(CropMessage::CropZoom(2.0)),
+        &app,
+    );
+    let outcome = send(
+        &mut state,
+        profile::Message::Crop(CropMessage::CropSave),
+        &app,
+    );
+    let Outcome::CropAnimatedProfileImage { job, .. } = outcome else {
+        panic!("the animated crop: {outcome:?}");
+    };
+    let progress = |progress| profile::Message::CropProgress {
+        file_id: file.id,
+        progress,
+    };
+    send(&mut state, progress(Progress::Cropping(50)), &app);
+    let shown = texts(&app, &state);
+    assert!(shown.iter().any(|text| text == "Cropping 50%"), "{shown:?}");
+    assert!(!shown.iter().any(|text| text == profile::SAVE_AVATAR));
+    // While it runs, the step does not move.
+    let zoom = state.profile.crop.as_ref().map(|open| open.crop.zoom);
+    send(
+        &mut state,
+        profile::Message::Crop(CropMessage::CropZoom(3.0)),
+        &app,
+    );
+    assert_eq!(state.profile.crop.as_ref().map(|open| open.crop.zoom), zoom);
+    // Another pick's answer is let go.
+    let stray = send(
+        &mut state,
+        profile::Message::CropProgress {
+            file_id: 99,
+            progress: Progress::Done(Ok(Arc::new(vec![1]))),
+        },
+        &app,
+    );
+    assert!(matches!(stray, Outcome::None), "{stray:?}");
+    let gif = animated_crop::crop(&job, |_| {}).expect("the crop");
+    let outcome = send(
+        &mut state,
+        progress(Progress::Done(Ok(Arc::new(gif.clone())))),
+        &app,
+    );
+    let Outcome::KeepCroppedGif { gif: kept, name } = outcome else {
+        panic!("the GIF for the shell: {outcome:?}");
+    };
+    assert_eq!(kept.as_slice(), gif.as_slice());
+    assert_eq!(name, "dance.gif");
+    assert!(state.profile.crop.is_none(), "the step closes");
+    let named = FileRef {
+        id: 18,
+        source: FileSource::Clipboard(18),
+        name,
+        size: gif.len() as u64,
+        content_type: "image/gif".to_owned(),
+    };
+    let outcome = send(&mut state, profile::Message::Cropped(named.clone()), &app);
+    assert!(
+        is_edit(&outcome, &ProfileField::Avatar(Some(named.clone()))),
         "{outcome:?}"
     );
+    assert!(state.profile.preview(named.id).is_some(), "its picture");
+}
+
+/// A failed animated crop says why in "Couldn't crop image"; "Close" (or Escape) closes it.
+#[test]
+fn animated_crop_failure_shows_the_error() {
+    use fluxer_ui::screens::main::dms::animated_crop::{self, CropError, Progress};
+    let mut app = on_profile();
+    grant(&mut app, true, false);
+    let mut state = State::default();
+    let bytes = gif();
+    let file = picked(19, "dance.gif", "image/gif", bytes.len());
+    pick_and_read(&app, &mut state, &file, bytes);
+    send(
+        &mut state,
+        profile::Message::Crop(CropMessage::CropRotate),
+        &app,
+    );
+    send(
+        &mut state,
+        profile::Message::Crop(CropMessage::CropSave),
+        &app,
+    );
+    let outcome = send(
+        &mut state,
+        profile::Message::CropProgress {
+            file_id: file.id,
+            progress: Progress::Done(Err(CropError::Budget)),
+        },
+        &app,
+    );
+    assert!(matches!(outcome, Outcome::None), "{outcome:?}");
+    assert!(state.profile.crop.is_none());
+    let shown = texts(&app, &state);
+    for text in [
+        animated_crop::CROP_FAILED_TITLE,
+        animated_crop::BUDGET_EXCEEDED,
+    ] {
+        assert!(shown.iter().any(|shown| shown == text), "{text}: {shown:?}");
+    }
+    assert!(profile::takes_escape(&state.profile, &app));
+    profile::escape(&mut state.profile, &app).expect("Escape is taken");
+    assert!(state.profile.crop_error.is_none());
 }
 
 #[test]
@@ -704,11 +875,12 @@ fn banner_row_without_the_grant() {
         shown.iter().any(|text| text == profile::CHANGE_BANNER),
         "{shown:?}"
     );
-    let outcome = send(
+    send(
         &mut state,
         profile::Message::Change(ImageSlot::Banner),
         &app,
     );
+    let outcome = send(&mut state, profile::Message::UploadFile, &app);
     assert!(matches!(
         outcome,
         Outcome::PickProfileImage(ImageSlot::Banner)
@@ -733,12 +905,86 @@ fn banner_row_without_the_grant() {
         },
         &app,
     );
+    // The banner's crop step (#1096): 17:6, at most 2048 × 723.
+    assert!(matches!(outcome, Outcome::None), "{outcome:?}");
+    let open = state.profile.crop.as_ref().expect("the banner's crop step");
+    assert_eq!(open.slot, ImageSlot::Banner);
+    assert!(open.crop.skip, "17:6 and within the limits: skippable");
+    let texts = texts(&app, &state);
+    for shown in [
+        profile::CROP_BANNER_TITLE,
+        profile::CROP_BANNER_DESCRIPTION,
+        profile::SAVE_BANNER,
+    ] {
+        assert!(texts.iter().any(|text| text == shown), "{shown}: {texts:?}");
+    }
+    // Untouched, "Save banner" takes the file as picked (`handleSave`).
+    let outcome = send(
+        &mut state,
+        profile::Message::Crop(CropMessage::CropSave),
+        &app,
+    );
     assert!(
         is_edit(&outcome, &ProfileField::Banner(Some(file.clone()))),
         "{outcome:?}"
     );
-    assert!(state.profile.crop.is_none(), "a banner is not cropped");
+    assert!(state.profile.crop.is_none());
     assert!(state.profile.preview(file.id).is_some());
+}
+
+/// A banner of another shape is cut to 17:6 and "Save banner" gives its PNG, which goes
+/// into the draft as the banner (#1096).
+#[test]
+fn banner_is_cropped_to_17_6() {
+    let mut app = on_profile();
+    grant(&mut app, false, true);
+    let mut state = State::default();
+    let bytes = png(1200, 1200);
+    let file = picked(20, "square.png", "image/png", bytes.len());
+    send(
+        &mut state,
+        profile::Message::Picked(ImageSlot::Banner, Some(file.clone())),
+        &app,
+    );
+    send(
+        &mut state,
+        profile::Message::Read {
+            slot: ImageSlot::Banner,
+            file,
+            bytes: Some(Arc::new(bytes)),
+        },
+        &app,
+    );
+    assert!(
+        state
+            .profile
+            .crop
+            .as_ref()
+            .is_some_and(|open| !open.crop.skip),
+        "a square banner cannot skip the crop"
+    );
+    let outcome = send(
+        &mut state,
+        profile::Message::Crop(CropMessage::CropSave),
+        &app,
+    );
+    let Outcome::KeepCroppedAvatar(png) = outcome else {
+        panic!("the cropped PNG: {outcome:?}");
+    };
+    let cropped = ::image::load_from_memory(&png).expect("a PNG");
+    assert_eq!((cropped.width(), cropped.height()), (1200, 424), "17:6");
+    let named = FileRef {
+        id: 21,
+        source: FileSource::Clipboard(21),
+        name: "image.png".to_owned(),
+        size: png.len() as u64,
+        content_type: "image/png".to_owned(),
+    };
+    let outcome = send(&mut state, profile::Message::Cropped(named.clone()), &app);
+    assert!(
+        is_edit(&outcome, &ProfileField::Banner(Some(named))),
+        "{outcome:?}"
+    );
 }
 
 #[test]

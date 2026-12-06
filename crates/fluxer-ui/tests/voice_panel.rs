@@ -684,3 +684,23 @@ fn mute_button_shows_the_users_own_choice() {
         "their choice shows at once"
     );
 }
+
+/// The channel line is the original's "Jump to …" link (`channelSourceLink`, #1243): a press
+/// on it opens the call's channel, from wherever the user is.
+#[test]
+fn the_channel_line_jumps_to_the_call() {
+    let mut app = connected_app();
+    assert_ne!(app.ui.selected_channel, Some(HANGOUT));
+    let mut harness = Harness::new();
+    let local = Local::default();
+    let messages = probe(&mut harness, &app, &local, mouse::Button::Left);
+    assert!(
+        messages.contains(&Message::Voice(voice_panel::Message::JumpToCall)),
+        "{messages:?}"
+    );
+    let action = voice_panel::Message::JumpToCall
+        .into_action()
+        .expect("the jump is the store's");
+    user(&mut app, action);
+    assert_eq!(app.ui.selected_channel, Some(HANGOUT));
+}

@@ -119,6 +119,7 @@ fn menu_items_for_other_user() {
             "Timeout",
             "Kick member",
             "Ban member",
+            "Copy user ID",
         ]
     );
 
@@ -150,6 +151,7 @@ fn menu_items_for_other_user() {
             "Timeout",
             "Kick member",
             "Ban member",
+            "Copy user ID",
         ]
     );
     let channels = model
@@ -261,6 +263,7 @@ fn menu_items_for_self() {
             "Voice & video settings",
             "Community mute",
             "Community deafen",
+            "Copy user ID",
         ]
     );
     // The checkboxes follow the user's own switches.
@@ -322,11 +325,18 @@ fn moderation_items_need_permissions() {
             "Change friend nickname",
             "Remove friend",
             "Block",
+            "Copy user ID",
         ]
     );
     assert_eq!(
         labels(&app, CHARLIE, Some(MINE)),
-        ["View profile", "Mute", "Deafen", "Voice & video settings"]
+        [
+            "View profile",
+            "Mute",
+            "Deafen",
+            "Voice & video settings",
+            "Copy user ID"
+        ]
     );
 
     plain_member(&mut app, member | Permissions::MUTE_MEMBERS);
@@ -345,7 +355,8 @@ fn moderation_items_need_permissions() {
             "Change friend nickname",
             "Remove friend",
             "Block",
-            "Community mute"
+            "Community mute",
+            "Copy user ID",
         ]
     );
 
@@ -370,6 +381,7 @@ fn moderation_items_need_permissions() {
             "Block",
             "Community mute",
             "Community deafen",
+            "Copy user ID",
         ]
     );
 
@@ -391,12 +403,19 @@ fn moderation_items_need_permissions() {
             "Block",
             "Move to…",
             "Disconnect device",
+            "Copy user ID",
         ]
     );
     // Moving oneself is joining: not in this menu.
     assert_eq!(
         labels(&app, CHARLIE, Some(MINE)),
-        ["View profile", "Mute", "Deafen", "Voice & video settings"]
+        [
+            "View profile",
+            "Mute",
+            "Deafen",
+            "Voice & video settings",
+            "Copy user ID"
+        ]
     );
 }
 
@@ -590,6 +609,7 @@ fn entrance_submenu_in_dm_calls() {
             "Change friend nickname",
             "Remove friend",
             "Block",
+            "Copy user ID",
         ]
     );
 }
@@ -908,6 +928,7 @@ fn participant_menu_rows_match_user_menu() {
             "Timeout",
             "Kick member",
             "Ban member",
+            "Copy user ID",
         ]
     );
 
@@ -1055,6 +1076,7 @@ fn participant_menu_rows_self_other_other_device() {
             "Timeout",
             "Kick member",
             "Ban member",
+            "Copy user ID",
         ]
     );
     // From the sidebar: no "Show non-video participants" (call tiles only).
@@ -1154,6 +1176,7 @@ fn participant_menu_rows_self_other_other_device() {
             "Show non-video participants",
             "Community mute",
             "Community deafen",
+            "Copy user ID",
         ]
     );
     // Its row opens the preview.

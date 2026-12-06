@@ -25,7 +25,7 @@ use iced::{
 };
 
 use super::stream_tile::{OVERLAY_STRONG, feed_hidden, spinner};
-use super::{Message, VOICE_HUD_BORDER, VOICE_SURFACE_0, VOICE_SURFACE_2, VOICE_TEXT_STRONG};
+use super::{Message, VOICE_HUD_BORDER, VOICE_SURFACE_0, VOICE_TEXT_STRONG};
 pub use crate::screens::main::soundboard::effect::{EffectModel, Glyph};
 
 use crate::Element;
@@ -129,6 +129,10 @@ pub struct TileModel {
     pub name: String,
     /// The user's avatar in the guild (`VoiceParticipantTile.tsx:985-999`).
     pub avatar: fluxer_core::Avatar,
+    /// The colour behind the avatar, `0xRRGGBB` before it is dimmed
+    /// (`getPlaceholderAvatarColor`, `fluxer_core::selectors::profile::placeholder_avatar_color`;
+    /// #212): drawn as [`placeholder_background`].
+    pub placeholder: u32,
     /// Shown speaking: never while muted, deafened or suppressed.
     pub speaking: bool,
     pub icons: VoiceStateIcons,
@@ -160,6 +164,27 @@ impl TileModel {
 #[must_use]
 pub fn shows_activity(width: f32) -> bool {
     width > SMALL_TILE
+}
+
+/// `AVATAR_BACKGROUND_DIM_AMOUNT` of `ColorUtils.ts`.
+pub const PLACEHOLDER_DIM: f32 = 0.12;
+
+/// `dimColor(placeholderColor)` (`VoiceParticipantTile.tsx:640-654`, `ColorUtils.ts:73-113`):
+/// the tile's background behind the avatar, each channel of `rgb` (`0xRRGGBB`) times
+/// 1 − [`PLACEHOLDER_DIM`], rounded (#212).
+#[must_use]
+pub fn placeholder_background(rgb: u32) -> Color {
+    let channel = |shift: u32| {
+        let value = f32::from(u8::try_from((rgb >> shift) & 0xFF).unwrap_or(0));
+        #[expect(
+            clippy::cast_possible_truncation,
+            clippy::cast_sign_loss,
+            reason = "clamped to 0..=255"
+        )]
+        let dimmed = (value * (1.0 - PLACEHOLDER_DIM)).round().clamp(0.0, 255.0) as u32;
+        dimmed << shift
+    };
+    palette::server_color(channel(16) | channel(8) | channel(0))
 }
 
 /// The avatar's edge on a tile of `width` × `height`.
@@ -197,6 +222,7 @@ pub fn view_in<'a>(
     grid: bool,
 ) -> Element<'a, Message> {
     let speaking = tile.speaking;
+    let background = placeholder_background(tile.placeholder);
     let Face {
         avatar: face,
         effect: glyph,
@@ -227,14 +253,15 @@ pub fn view_in<'a>(
         // The overlay dims the avatar, not the tile's border.
         TileCamera::DisabledLocally => (
             Stack::new()
-                .push(avatar_surface(face, width, height, speaking))
+                .push(avatar_surface(face, width, height, speaking, background))
                 .push(disabled_overlay())
                 .into(),
             true,
         ),
-        TileCamera::None | TileCamera::Unavailable => {
-            (avatar_surface(face, width, height, speaking), false)
-        }
+        TileCamera::None | TileCamera::Unavailable => (
+            avatar_surface(face, width, height, speaking, background),
+            false,
+        ),
     };
     let ring = (border_on_top && speaking).then(|| {
         container(Space::new())
@@ -297,16 +324,18 @@ pub fn view_in<'a>(
     }
 }
 
-/// The avatar on the tile surface, with the speaking ring and border.
+/// The avatar on the tile surface, the participant's dimmed colour (`.lkParticipantPlaceholder`
+/// with its `placeholderStyle`, #212), with the speaking ring and border.
 fn avatar_surface<'a>(
     face: avatar::Source,
     width: f32,
     height: f32,
     speaking: bool,
+    background: Color,
 ) -> Element<'a, Message> {
     let size = avatar_size(width, height);
     let face = speaking_ring(
-        avatar::view_on(face, size, None, VOICE_SURFACE_2),
+        avatar::view_on(face, size, None, background),
         // At least 44 px: the ring is its widest, the CSS's 3 px.
         size,
         speaking,
@@ -315,7 +344,7 @@ fn avatar_surface<'a>(
         .center_x(Length::Fixed(width))
         .center_y(Length::Fixed(height))
         .style(move |theme: &Theme| container::Style {
-            background: Some(VOICE_SURFACE_2.into()),
+            background: Some(background.into()),
             border: border::rounded(RADIUS)
                 .width(if speaking { SPEAKING_BORDER } else { 0.0 })
                 .color(theme.colors().status_online),

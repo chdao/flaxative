@@ -159,12 +159,18 @@ fn copy_items_only_in_developer_mode() {
         )),
         "{effects:?}"
     );
-    // "Copy device ID" ends the menu of one connection, with that connection's id; not on
-    // the row of the user as a whole.
+    // "Copy device ID" opens the last group of the menu of one connection, with that
+    // connection's id, before "Copy user ID"; not on the row of the user as a whole.
     let menu = participant_menu::model(&app, Snowflake(ADA), Some(ADAS));
     assert_eq!(
         menu.groups.last().map(Vec::as_slice),
-        Some(&[participant_menu::Entry::CopyDeviceId(ADAS.to_owned())][..])
+        Some(
+            &[
+                participant_menu::Entry::CopyDeviceId(ADAS.to_owned()),
+                participant_menu::Entry::DebugUser,
+                participant_menu::Entry::CopyUserId,
+            ][..]
+        )
     );
     assert!(
         !participant_menu::model(&app, Snowflake(ADA), None)
@@ -455,5 +461,166 @@ fn copy_voice_diagnostics_in_developer_mode() {
     assert_eq!(
         status_popout::COPY_VOICE_DIAGNOSTICS,
         "Copy voice diagnostics"
+    );
+}
+
+/// "Copy user ID" ends the participant menu in every mode, alone in its group outside
+/// developer mode, on oneself too, and copies the participant's id through the store
+/// (`VoiceParticipantMenuData.tsx:1357-1365`, #1243).
+#[test]
+fn the_participant_menu_copies_the_user_id() {
+    let mut app = in_call();
+    for connection in [Some(ADAS), None] {
+        let menu = participant_menu::model(&app, Snowflake(ADA), connection);
+        assert_eq!(
+            menu.groups.last().map(Vec::as_slice),
+            Some(&[participant_menu::Entry::CopyUserId][..])
+        );
+    }
+    let me = app.session.user().map(|user| user.id).expect("signed in");
+    assert!(
+        participant_menu::model(&app, me, None)
+            .labels()
+            .contains(&participant_menu::COPY_USER_ID)
+    );
+    let mut open = Some(participant_menu::State {
+        user_id: Snowflake(ADA),
+        connection_id: Some(ADAS.to_owned()),
+        position: iced::Point::ORIGIN,
+        submenu: None,
+        surface: participant_menu::Surface::List,
+    });
+    let actions = participant_menu::update(&mut open, participant_menu::Message::CopyUserId, &app);
+    assert!(open.is_none());
+    let effects: Vec<_> = actions
+        .into_iter()
+        .flat_map(|action| app.apply(CoreEvent::User(action)))
+        .collect();
+    assert!(
+        effects.iter().any(|effect| matches!(
+            effect,
+            fluxer_core::Effect::Clipboard(fluxer_core::chat::ClipboardWrite::Text(text))
+                if *text == ADA.to_string()
+        )),
+        "{effects:?}"
+    );
+}
+
+/// The labels of `menu`'s rows that open a "Debug …" dialog.
+fn debug_rows(menu: &fluxer_core::menus::MenuModel) -> Vec<String> {
+    menu.groups
+        .iter()
+        .flatten()
+        .filter(|item| item.label.starts_with("Debug "))
+        .map(|item| item.label.clone())
+        .collect()
+}
+
+/// The "Debug …" rows show in developer mode only, each before its menu's copy row as in
+/// the original (`ChannelMenuData.tsx:578-607`, `CategoryMenuData.tsx:317-333`,
+/// `GuildMenuData.tsx:468-494`, `DMMenuData.tsx:670-700`, `GuildMemberContextMenu.tsx:351-370`),
+/// and the dialog shows the record as JSON until it is closed (#1243).
+#[test]
+fn debug_dialogs_only_in_developer_mode() {
+    use fluxer_core::menus::{self, UserMenuContext};
+    use fluxer_core::record_debug::{NO_DATA, RecordDebug, RecordKind};
+    use fluxer_ui::screens::main::modals::record_debug;
+
+    const LOBBY: Snowflake = Snowflake(1_554_245_919_271_026_688);
+    let mut app = app_with_history(Vec::new());
+    let member = |app: &App| {
+        menus::user::user(
+            app,
+            UserMenuContext {
+                user_id: Snowflake(ADA),
+                guild_id: Some(GUILD),
+                channel_id: None,
+                message: None,
+            },
+        )
+    };
+    let all = |app: &App| {
+        [
+            debug_rows(&menus::channel::channel(app, common::GENERAL)),
+            debug_rows(&menus::channel::category(app, LOBBY)),
+            debug_rows(&menus::guild::guild(app, GUILD)),
+            debug_rows(&member(app)),
+        ]
+    };
+    for rows in all(&app) {
+        assert!(rows.is_empty(), "{rows:?}");
+    }
+    developer_mode(&mut app, true);
+    assert_eq!(
+        all(&app),
+        [
+            vec!["Debug channel".to_owned()],
+            vec!["Debug channel".to_owned()],
+            vec!["Debug community".to_owned()],
+            vec!["Debug user".to_owned(), "Debug member".to_owned()],
+        ]
+    );
+    // A DM: "Debug user" for its other user, then "Debug channel".
+    assert_eq!(
+        debug_rows(&menus::dm::dm(&app, common::DM_ADA)),
+        ["Debug user", "Debug channel"]
+    );
+    // The row comes just before "Copy channel ID", in the same group.
+    let channel = menus::channel::channel(&app, common::GENERAL);
+    let group = channel
+        .groups
+        .iter()
+        .find(|group| group.iter().any(|item| item.label == "Copy channel ID"))
+        .expect("the copy group");
+    assert_eq!(
+        group
+            .iter()
+            .map(|item| item.label.as_str())
+            .collect::<Vec<_>>(),
+        ["Debug channel", "Copy channel ID"]
+    );
+    // The member menu's last group: "Debug user", "Debug member", "Copy user ID".
+    assert_eq!(
+        member(&app).groups.last().map(|group| group
+            .iter()
+            .map(|item| item.label.as_str())
+            .collect::<Vec<_>>()),
+        Some(vec!["Debug user", "Debug member", "Copy user ID"])
+    );
+
+    // The row opens the dialog: the community's record, by its title, as JSON.
+    let row = menus::guild::guild(&app, GUILD)
+        .groups
+        .into_iter()
+        .flatten()
+        .find(|item| item.label == "Debug community")
+        .expect("the row");
+    let fluxer_core::menus::MenuItemKind::Action(action) = row.kind else {
+        panic!("an action row");
+    };
+    user(&mut app, action);
+    let dialog = record_debug::model(&app).expect("the dialog is open");
+    assert_eq!(dialog.title, "Community debug");
+    assert_eq!(dialog.label, "Community record");
+    let value: Value = serde_json::from_str(&dialog.json).expect("JSON");
+    assert_eq!(value["id"], Value::String(GUILD.0.to_string()));
+    assert!(value["roles"].is_array());
+    assert!(
+        main::open_modals(&fluxer_ui::Local::default(), &app).contains(&main::Modal::RecordDebug)
+    );
+    user(&mut app, record_debug::update(record_debug::Message::Close));
+    assert_eq!(record_debug::model(&app), None);
+
+    // A record the client no longer has says so.
+    user(
+        &mut app,
+        UserAction::OpenRecordDebug(RecordDebug {
+            kind: RecordKind::Channel,
+            id: Snowflake(1),
+        }),
+    );
+    assert_eq!(
+        record_debug::model(&app).map(|dialog| dialog.json),
+        Some(NO_DATA.to_owned())
     );
 }

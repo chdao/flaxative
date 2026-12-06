@@ -420,7 +420,7 @@ const OVERLAY_CONTENT_SCREENS: [&str; 21] = [
 
 /// The screens of the Profile plan (Tasks 7, 9 and 10), by golden name. Every picture in
 /// them is a generated pattern.
-const PROFILE_SCREENS: [&str; 12] = [
+const PROFILE_SCREENS: [&str; 14] = [
     // 7: the user settings screen's unsaved-changes bar.
     "settings_unsaved_bar",
     "settings_unsaved_flash",
@@ -433,6 +433,8 @@ const PROFILE_SCREENS: [&str; 12] = [
     "settings_profile_image_refused",
     "settings_profile_flash",
     "profile_avatar_crop",
+    "profile_banner_crop",
+    "profile_avatar_source",
     // 10: the username modal.
     "username_modal",
     "username_modal_error",

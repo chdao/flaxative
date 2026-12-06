@@ -38,9 +38,10 @@
 //! moderation.
 //!
 //! The original's rows that belong to later sub-projects are left out, not disabled:
-//! pop-out, connection volume and "Copy user ID". In
-//! developer mode the menu of one connection ends with "Copy device ID" (Settings plan Task
-//! 20).
+//! pop-out and connection volume. The menu ends with its advanced group: in developer mode
+//! "Copy device ID" for one connection (Settings plan Task 20) and "Debug user"
+//! ([`record_debug`](fluxer_core::record_debug)), then "Copy user ID" in every mode
+//! (#1243; `VoiceParticipantMenuData.tsx:1338-1365`).
 //!
 //! While the participant shares their screen, the rows of the
 //! [`stream_menu`](super::stream_menu) follow the listener's own controls (the stream
@@ -122,6 +123,8 @@ pub const TURN_OFF_DEVICE_CAMERA: &str = "Turn off device camera";
 pub const TURN_OFF_ALL_DEVICE_CAMERAS: &str = "Turn off all device cameras";
 /// `COPY_DEVICE_ID_DESCRIPTOR` (`voice_participant_menu_data/shared.ts:5`).
 pub const COPY_DEVICE_ID: &str = "Copy device ID";
+/// `COPY_USER_ID_DESCRIPTOR`.
+pub const COPY_USER_ID: &str = "Copy user ID";
 
 /// The slider row: `.sliderItem { padding: 0.375rem 0.5rem; gap: 0.25rem }` around the
 /// 18 px label line and the slider.
@@ -215,6 +218,11 @@ pub enum Message {
     /// "Copy device ID" (developer mode): the connection's id goes to the clipboard, which
     /// the shell writes; the menu closes (Settings plan Task 20).
     CopyDeviceId(String),
+    /// "Copy user ID": the participant's id goes to the clipboard as the user menu's row
+    /// does; the menu closes (#1243).
+    CopyUserId,
+    /// "Debug user" (developer mode): the user's debug dialog (#1243).
+    DebugUser,
 }
 
 /// A row of the user menu the participant menu takes ([`menus::user::participant_rows`]
@@ -433,6 +441,10 @@ pub enum Entry {
     /// "Copy device ID" with the connection's id (developer mode,
     /// `VoiceParticipantMenuData.tsx:381-394`).
     CopyDeviceId(String),
+    /// "Copy user ID" (`VoiceParticipantMenuData.tsx:1357-1365`).
+    CopyUserId,
+    /// "Debug user" (developer mode, `VoiceParticipantMenuData.tsx:1338-1356`).
+    DebugUser,
 }
 
 /// What the focus row says.
@@ -504,6 +516,8 @@ impl MenuModel {
                 Entry::TurnOffDeviceCamera => TURN_OFF_DEVICE_CAMERA,
                 Entry::TurnOffAllDeviceCameras => TURN_OFF_ALL_DEVICE_CAMERAS,
                 Entry::CopyDeviceId(_) => COPY_DEVICE_ID,
+                Entry::CopyUserId => COPY_USER_ID,
+                Entry::DebugUser => fluxer_core::record_debug::DEBUG_USER,
             })
             .collect()
     }
@@ -719,7 +733,7 @@ pub fn model_on(
     }
 
     let Some(guild_id) = guild_id else {
-        push_copy_device_id(&mut menu, app);
+        push_advanced(&mut menu, app);
         return menu;
     };
 
@@ -764,20 +778,28 @@ pub fn model_on(
     if !moderation.is_empty() {
         menu.groups.push(moderation);
     }
-    push_copy_device_id(&mut menu, app);
+    push_advanced(&mut menu, app);
     menu
 }
 
 /// The advanced group (`advancedActions`, last): "Copy device ID" for one connection, in
-/// developer mode only (Settings spec §12).
-fn push_copy_device_id(menu: &mut MenuModel, app: &App) {
+/// developer mode only (Settings spec §12), and "Debug user" in developer mode, then
+/// "Copy user ID" in every mode
+/// (`VoiceParticipantMenuData.tsx:1338-1365`, #1243).
+fn push_advanced(menu: &mut MenuModel, app: &App) {
+    let mut advanced = Vec::new();
     if let Some(connection) = menu
         .connection_id
         .clone()
         .filter(|_| app.user_settings.developer_mode())
     {
-        menu.groups.push(vec![Entry::CopyDeviceId(connection)]);
+        advanced.push(Entry::CopyDeviceId(connection));
     }
+    if fluxer_core::record_debug::rows_shown(app) {
+        advanced.push(Entry::DebugUser);
+    }
+    advanced.push(Entry::CopyUserId);
+    menu.groups.push(advanced);
 }
 
 /// The voice channels of the guild, in position order, other than the one the user is in,
@@ -1000,6 +1022,19 @@ pub fn update(menu: &mut Option<State>, message: Message, app: &App) -> Vec<User
         Message::CopyDeviceId(_) => {
             *menu = None;
             Vec::new()
+        }
+        Message::CopyUserId => {
+            *menu = None;
+            vec![UserAction::CopyId(fluxer_core::IdKind::User, user_id)]
+        }
+        Message::DebugUser => {
+            *menu = None;
+            vec![UserAction::OpenRecordDebug(
+                fluxer_core::record_debug::RecordDebug {
+                    kind: fluxer_core::record_debug::RecordKind::User,
+                    id: user_id,
+                },
+            )]
         }
         Message::MoveTo(channel_id) => {
             *menu = None;
@@ -1298,6 +1333,11 @@ fn item<'a>(entry: &Entry, move_label: &'static str) -> Item<'a, MainMessage> {
         Entry::CopyDeviceId(connection) => action(
             COPY_DEVICE_ID,
             message(Message::CopyDeviceId(connection.clone())),
+        ),
+        Entry::CopyUserId => action(COPY_USER_ID, message(Message::CopyUserId)),
+        Entry::DebugUser => action(
+            fluxer_core::record_debug::DEBUG_USER,
+            message(Message::DebugUser),
         ),
     }
 }

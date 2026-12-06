@@ -44,7 +44,7 @@ The voice gaps still open in sub-project 2 are tracked in #142.
 | --- | --- | --- | --- |
 | Connection panel | `VoiceConnectionStatus.tsx` / `VoiceConnectionStatusInner.tsx`: "Connecting...", connected, "Connection failed" with Try again and Dismiss | done | `screens/main/voice_panel.rs`, screenshots `voice_panel_connected`, `voice_panel_failed` |
 | Connection panel | "Ping: {n}ms" and "Measuring latency..." (signal RTT every 2000 ms) | done | `voice_panel.rs` signal icon and tooltip |
-| Connection panel | "Jump to …" (the channel name jumps to the call) | later (20) | not built: the channel name is plain text; the parity remainder (Settings spec §4.2, #1243) (#142) |
+| Connection panel | "Jump to …" (the channel name jumps to the call) | done | `voice_panel.rs` `Message::JumpToCall` (`NavAction::CurrentCall`), test `voice_panel::the_channel_line_jumps_to_the_call` (#1243). Partial: no underline on hover (the pointer shows the link); the "Jump to {name}" label is the original's aria label, and this client has no accessibility tree |
 | Connection panel | "Show call avatars" and "Show connection ID" toggles | later (2) | the settings are stored (`show_connection_avatar_stack`, `show_connection_id`) but no view reads them yet (#142) |
 | Connection panel | `VoiceDetailsPopout.tsx`: ping graph, average ping, duration, participants, endpoint copy | done | `screens/main/voice_details.rs`; the endpoint and the duration for the whole call (#122, #109) |
 | Connection panel | `VoiceDetailsPopout.tsx`: send/receive bandwidth ("Advanced") | later (20) | the room reports no transport statistics yet; the parity remainder (Settings spec §4.2, #1243) (#142) |
@@ -70,7 +70,7 @@ The voice gaps still open in sub-project 2 are tracked in #142.
 | --- | --- | --- | --- |
 | Call view | `VoiceCallView.tsx`, `VoiceCallLayoutContent.tsx` | done | `screens/main/call/mod.rs`, with the "Join voice" state; screenshot `call_view_4` |
 | Call view | `VoiceGridLayout.tsx` | done | `call/grid.rs` (`resolveVoiceGridPackedLayoutMetrics`) |
-| Call view | `VoiceParticipantTile.tsx` and `voice_participant_tile/*` | done | `call/tile.rs`, stream tiles `call/stream_tile.rs` (`screenshare.md`), camera video, "Camera loading", "Camera hidden" and disabled locally (Camera 13, `camera.md` rows 31–34) |
+| Call view | `VoiceParticipantTile.tsx` and `voice_participant_tile/*` | done | `call/tile.rs`, stream tiles `call/stream_tile.rs` (`screenshare.md`), camera video, "Camera loading", "Camera hidden" and disabled locally (Camera 13, `camera.md` rows 31–34); behind the avatar the participant's colour dimmed by 12 % (`getPlaceholderAvatarColor`, `dimColor`: the avatar colour, else the default avatar's, else `#4641D9`; `tile::placeholder_background`, #212) |
 | Call view | `CompactVoiceCallView.tsx` | done | `call/compact.rs`, screenshot `call_view_compact` |
 | Call view | `VoiceParticipantAvatarList.tsx` | done | the compact view's avatar row |
 | Call view | `VoiceCallCornerControls.tsx` | done | `call/corner_controls.rs`, screenshot `stream_focus`; Partial: no "Pop out call" (pop-out windows, 7) |
@@ -132,7 +132,7 @@ Items of `ui/action_menu/VoiceParticipantContextMenu.tsx` and
 | Participant menu | Move to | done | "Move to…" submenu of the channels the target may connect to |
 | Participant menu | Timeout / remove timeout, Kick, Ban, Change nickname | done | the member menu's builders, `menus::user::{change_nickname, moderation_rows}` (Server admin 27); the modals' screenshots in `serveradmin.md` |
 | Participant menu | Add / Remove / Accept / Ignore friend, Block / Unblock | done | from the user menu's builder after "Change nickname", with the original's confirms and Shift skip (Daily use 15, 31, #636); no "Friend request sent" row, as the original's participant menu |
-| Participant menu | Debug user, Copy user ID | later (20) | developer mode is built (Settings 20); these two rows are not; the parity remainder (Settings spec §4.2, #1243) (#142) |
+| Participant menu | Debug user, Copy user ID | done | `participant_menu.rs`: the advanced group, "Copy device ID" and "Debug user" in developer mode, then "Copy user ID" in every mode; `fluxer-core/src/record_debug.rs`, `screens/main/modals/record_debug.rs`: the record as indented JSON (the wire form, not the web model's `toJSON()`) in a JSON code block, test `settings_advanced_rows::debug_dialogs_only_in_developer_mode` (#1243); test `settings_advanced_rows::the_participant_menu_copies_the_user_id` |
 | Participant menu | Stream menu (`VoiceParticipantStreamMenuBuilder.tsx`) | done | the stream section from `stream_menu::items` while the participant shares; item by item in `screenshare.md` |
 | Participant menu | Mobile `VoiceParticipantBottomSheet.tsx` | not planned | the native client is desktop only |
 

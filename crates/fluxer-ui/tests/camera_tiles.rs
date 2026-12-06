@@ -591,3 +591,25 @@ fn others_tiles_in_the_grid_have_the_menu_button_without_a_picture() {
         "no button in the focus layout"
     );
 }
+
+/// A tile without a camera is the participant's colour dimmed by 12 % behind the avatar
+/// (`VoiceParticipantTile.tsx:640-654`, `dimColor`; #212).
+#[test]
+fn tile_background_is_the_dimmed_avatar_colour() {
+    let mut app = in_call();
+    enter_without_camera(&mut app, BOB, "conn-b");
+    let tile = tile_of(&app, "conn-b");
+    assert_eq!(
+        tile.placeholder,
+        fluxer_core::selectors::profile::placeholder_avatar_color(app.users.get(Snowflake(BOB)))
+    );
+    // `rgb(r × 0.88, g × 0.88, b × 0.88)`, rounded.
+    assert_eq!(
+        tile::placeholder_background(0x0046_41d9),
+        iced::Color::from_rgb8(62, 57, 191)
+    );
+    assert_eq!(
+        tile::placeholder_background(0x00ff_ffff),
+        iced::Color::from_rgb8(224, 224, 224)
+    );
+}

@@ -425,6 +425,7 @@ fn participant_menu_has_stream_section_when_streaming() {
             "Timeout",
             "Kick member",
             "Ban member",
+            "Copy user ID",
         ]
     );
     user(&mut app, UserAction::WatchStream(key(ADAS)));
@@ -454,6 +455,7 @@ fn participant_menu_has_stream_section_when_streaming() {
             "Timeout",
             "Kick member",
             "Ban member",
+            "Copy user ID",
         ]
     );
     assert!(
@@ -511,6 +513,7 @@ fn participant_menu_has_stream_section_when_streaming() {
             "More options",
             "Community mute",
             "Community deafen",
+            "Copy user ID",
         ]
     );
 }

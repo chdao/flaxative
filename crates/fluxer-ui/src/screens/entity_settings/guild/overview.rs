@@ -137,7 +137,7 @@ pub const CHOOSE_A_GIF: &str = "Choose a GIF";
 pub const INVALID_IMAGE: &str = "That image is invalid. Try another one.";
 /// The GIF provider's name on its card when the instance names none
 /// (`DEFAULT_GIF_PROVIDER_INFO`'s).
-const GIF_PROVIDER_FALLBACK: &str = "GIFs";
+pub const GIF_PROVIDER_FALLBACK: &str = "GIFs";
 /// `GifPickerSelectModal.module.css`: the modal 31.125 rem wide, its picker as high.
 pub const GIF_MODAL_WIDTH: f32 = 498.0;
 pub const GIF_BODY_HEIGHT: f32 = 498.0;
@@ -158,8 +158,8 @@ const BANNER_MINIMUM: &str = "960×540";
 const BANNER_ASPECT: &str = "16:9";
 /// `formatAssetUploadExtensions('avatar', …)`: with animation (`ANIMATED_IMAGE_FORMATS`) and
 /// without (`STATIC_IMAGE_FORMATS`).
-const ANIMATED_FORMATS: &str = "PNG, JPEG, WebP, GIF, APNG, AVIF, HEIC, HEIF, JXL, SVG";
-const STATIC_FORMATS: &str = "PNG, JPEG, WebP, AVIF, HEIC, HEIF, JXL, SVG";
+pub const ANIMATED_FORMATS: &str = "PNG, JPEG, WebP, GIF, APNG, AVIF, HEIC, HEIF, JXL, SVG";
+pub const STATIC_FORMATS: &str = "PNG, JPEG, WebP, AVIF, HEIC, HEIF, JXL, SVG";
 
 /// `.container { gap: var(--spacing-10) }` between the sections.
 const SECTIONS_GAP: f32 = 40.0;
@@ -630,6 +630,37 @@ pub fn gif_file_name(id: &str, slug: &str) -> String {
     format!("{base}.gif")
 }
 
+/// The files to download for the GIF `pick_id` chosen in a GIF picker, and its file name: a
+/// GIF of the picker's lists ([`download_candidates`], [`gif_file_name`]), or a favourite (its
+/// URLs that are `.gif` files). `None` when the picker no longer has it.
+#[must_use]
+pub fn chosen_gif(app: &App, pick_id: &str) -> Option<(Vec<Url>, String)> {
+    let gifs = &app.chat.expressions.gifs;
+    gifs.find(pick_id)
+        .map(|gif| (download_candidates(gif), gif_file_name(&gif.id, &gif.slug)))
+        .or_else(|| {
+            // A favourite is its URLs only.
+            gifs.favorites.iter().find(|f| f.url == pick_id).map(|f| {
+                let urls = [&f.proxy_src, &f.src]
+                    .into_iter()
+                    .filter_map(|text| Url::parse(text).ok())
+                    .filter(|url| url.path().to_ascii_lowercase().ends_with(".gif"))
+                    .collect();
+                (urls, gif_file_name("", "gif"))
+            })
+        })
+}
+
+/// The source picker's GIF card, sending `on_press`: the instance's GIF provider by name.
+pub fn gif_card<M>(app: &App, on_press: M) -> crate::widgets::asset_source::GifCard<M> {
+    crate::widgets::asset_source::GifCard {
+        provider: fluxer_core::selectors::gif_picker(app)
+            .provider_name
+            .unwrap_or_else(|| GIF_PROVIDER_FALLBACK.to_owned()),
+        on_press,
+    }
+}
+
 /// A message of "Choose a GIF"'s picker: the store hears its searches and views; a pick
 /// closes it and asks the shell for the GIF's file.
 fn gif_message(
@@ -647,21 +678,7 @@ fn gif_message(
         Outcome::SavedMedia => Vec::new(),
         Outcome::Pick(pick_id) => {
             let slot = pick.slot;
-            let gifs = &app.chat.expressions.gifs;
-            let found = gifs
-                .find(&pick_id)
-                .map(|gif| (download_candidates(gif), gif_file_name(&gif.id, &gif.slug)))
-                .or_else(|| {
-                    // A favourite is its URLs only.
-                    gifs.favorites.iter().find(|f| f.url == pick_id).map(|f| {
-                        let urls = [&f.proxy_src, &f.src]
-                            .into_iter()
-                            .filter_map(|text| Url::parse(text).ok())
-                            .filter(|url| url.path().to_ascii_lowercase().ends_with(".gif"))
-                            .collect();
-                        (urls, gif_file_name("", "gif"))
-                    })
-                });
+            let found = chosen_gif(app, &pick_id);
             let max = overview(app).and_then(|model| match slot {
                 Slot::Icon => Some(model.icon.max_size),
                 Slot::Banner => model.banner.map(|banner| banner.max_size),
@@ -882,12 +899,7 @@ pub fn over<'a, M: Clone + 'a>(
                 Slot::Icon => CHANGE_ICON,
                 Slot::Banner => CHANGE_BANNER,
             };
-            let gif = gif_allowed(app, slot).then(|| crate::widgets::asset_source::GifCard {
-                provider: fluxer_core::selectors::gif_picker(app)
-                    .provider_name
-                    .unwrap_or_else(|| GIF_PROVIDER_FALLBACK.to_owned()),
-                on_press: map(Message::ChooseGif),
-            });
+            let gif = gif_allowed(app, slot).then(|| gif_card(app, map(Message::ChooseGif)));
             let card = crate::widgets::asset_source::view(
                 title,
                 upload_hint(slot, field),
@@ -988,18 +1000,30 @@ pub fn gif_viewport() -> iced::Size {
 /// "Choose a GIF" (`GifPickerSelectModal.tsx`): the GIF picker's header and grid in a
 /// 31.125 rem modal.
 fn gif_modal<'a>(app: &'a App, pick: &'a GifPick, media: &'a media::State) -> Element<'a, Message> {
+    gif_picker_modal(app, &pick.picker, media, Message::Gif, Message::CloseGif)
+}
+
+/// "Choose a GIF" (`GifPickerSelectModal.tsx`) over the picker state `picker`: its messages
+/// mapped by `on_gif`, its "x" sending `close` (the community's images, the profile's, #1097).
+pub fn gif_picker_modal<'a, M: Clone + 'a>(
+    app: &'a App,
+    picker: &'a crate::screens::main::expressions::gifs::State,
+    media: &'a media::State,
+    on_gif: fn(crate::screens::main::expressions::gifs::Message) -> M,
+    close: M,
+) -> Element<'a, M> {
     use crate::screens::main::expressions::gifs;
     let model = fluxer_core::selectors::gif_picker(app);
-    let header = gifs::header(&model).map(Message::Gif);
+    let header = gifs::header(&model).map(on_gif);
     let viewport = gif_viewport();
     let size = iced::Size::new(viewport.width, viewport.height);
-    let grid = gifs::view(app, model, &pick.picker, media, size).map(Message::Gif);
+    let grid = gifs::view(app, model, picker, media, size).map(on_gif);
     let body = column![header, container(grid).height(viewport.height)]
         .spacing(GIF_HEADER_GAP)
         .height(GIF_BODY_HEIGHT);
     modal::card(
         CHOOSE_A_GIF,
-        Some(Message::CloseGif),
+        Some(close),
         body.into(),
         Vec::new(),
         GIF_MODAL_WIDTH,
@@ -1009,14 +1033,23 @@ fn gif_modal<'a>(app: &'a App, pick: &'a GifPick, media: &'a media::State) -> El
 /// The previews of "Choose a GIF"'s tiles in view, which load; and those that play.
 #[must_use]
 pub fn gif_wanted(app: &App, state: &State) -> (Vec<Url>, Vec<Url>) {
+    match &state.gif {
+        Some(pick) => gif_picker_wanted(app, &pick.picker),
+        None => (Vec::new(), Vec::new()),
+    }
+}
+
+/// The previews of a "Choose a GIF" picker's tiles in view, which load; and those that play.
+#[must_use]
+pub fn gif_picker_wanted(
+    app: &App,
+    picker: &crate::screens::main::expressions::gifs::State,
+) -> (Vec<Url>, Vec<Url>) {
     use crate::screens::main::expressions::gifs;
-    let Some(pick) = &state.gif else {
-        return (Vec::new(), Vec::new());
-    };
     let model = fluxer_core::selectors::gif_picker(app);
     (
-        gifs::wanted(app, &pick.picker, &model, gif_viewport()),
-        gifs::playing(app, &pick.picker, &model, gif_viewport()),
+        gifs::wanted(app, picker, &model, gif_viewport()),
+        gifs::playing(app, picker, &model, gif_viewport()),
     )
 }
 

@@ -854,6 +854,16 @@ pub fn accent_color(user: &UserPartial, profile_accent: Option<u32>) -> u32 {
         .unwrap_or(DEFAULT_ACCENT_COLOR)
 }
 
+/// `getPlaceholderAvatarColor(user, DEFAULT_ACCENT_COLOR)` (`GetPlaceholderAvatarColor.ts`):
+/// the colour behind a voice tile's avatar before it is dimmed (#212). The user's
+/// `avatar_color`, else the default avatar's colour for a user without an avatar, else
+/// [`DEFAULT_ACCENT_COLOR`] (the profile's accent colour is not on the user object here,
+/// as the web app's user record seldom has it); an unknown user takes the default too.
+#[must_use]
+pub fn placeholder_avatar_color(user: Option<&UserPartial>) -> u32 {
+    user.map_or(DEFAULT_ACCENT_COLOR, |user| accent_color(user, None))
+}
+
 /// `formatUserTag`.
 #[must_use]
 pub fn user_tag(user: &UserPartial, unique_usernames: bool) -> String {

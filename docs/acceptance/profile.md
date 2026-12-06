@@ -85,12 +85,13 @@ signed in as a friend who shares a community with you. About fifteen minutes. Ke
    shows the bio, the pronouns and the colour (it may need the popout reopened: other people
    fetch the profile when they open it).
 4. **Avatar.** "Change avatar", pick a PNG or JPEG, crop it, "Save avatar", "Save changes":
-   both clients show it, round, framed as you cropped it. Pick a GIF: it is sent as it is (no
-   crop step), and animates on hover in the other client when the instance grants animated
-   avatars; when it does not, the alert "Animated avatars not available" shows and nothing is
-   sent. "Remove avatar", save: the default avatar comes back in both clients.
+   both clients show it, round, framed as you cropped it. Pick a GIF: the crop step opens;
+   "Skip cropping" sends it as it is, a zoom and "Save avatar" shows "Cropping N%" and sends a
+   cropped GIF that still animates (#1096); either animates on hover in the other client when
+   the instance grants animated avatars; when it does not, the alert "Animated avatars not
+   available" shows and nothing is sent. "Remove avatar", save: the default avatar comes back in both clients.
 5. **Banner.** When the row has buttons: "Change banner", save; the other client's popout shows
-   it (check the framing: it is sent uncropped, #1096). "Remove banner" brings the colour back.
+   it, framed as cropped in "Crop profile banner" (17:6, #1096). "Remove banner" brings the colour back.
    When the row is the sentence, there is nothing to press.
 6. **The guard.** With unsaved changes: another settings tab, the close button and Escape each
    flash the bar red and do nothing else. Quitting the application drops the draft without

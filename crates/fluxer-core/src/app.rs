@@ -134,6 +134,8 @@ pub struct App {
     pub keynav: KeyNav,
     /// The report being made, if any (Daily use 23).
     pub report: Option<ReportFlowState>,
+    /// The open developer-mode "Debug …" dialog, if any (#1243).
+    pub record_debug: Option<crate::record_debug::RecordDebug>,
     /// Server administration: settings screens, moderation, the identity check (Server
     /// administration 9a).
     pub admin: Admin,
@@ -215,6 +217,7 @@ impl App {
             switcher: Switcher::default(),
             keynav: KeyNav::default(),
             report: None,
+            record_debug: None,
             admin: Admin::default(),
             stale: false,
             stale_user: None,
@@ -1078,6 +1081,7 @@ impl App {
                 &report_ctx,
                 &mut effects,
             ));
+            crate::record_debug::reduce(&mut self.record_debug, &event);
             // After the messages, the read markers and the profiles: text chat reads them.
             let ctx = ChatCtx {
                 legacy_send,

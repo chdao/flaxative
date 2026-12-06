@@ -304,6 +304,33 @@ fn accent_colour_priority() {
     );
 }
 
+/// The colour behind a voice tile's avatar (`getPlaceholderAvatarColor`, #212).
+#[test]
+fn placeholder_avatar_colour() {
+    let user = |avatar: Option<&str>, color: Option<u32>| -> fluxer_proto::UserPartial {
+        serde_json::from_value(json!({"id": "7", "username": "u", "discriminator": "1",
+            "avatar": avatar, "avatar_color": color}))
+        .expect("user")
+    };
+    assert_eq!(
+        profile::placeholder_avatar_color(Some(&user(Some("abc"), Some(0x12_3456)))),
+        0x12_3456
+    );
+    // Id 7: default avatar 1, `#F0B100`.
+    assert_eq!(
+        profile::placeholder_avatar_color(Some(&user(None, None))),
+        0x00f0_b100
+    );
+    assert_eq!(
+        profile::placeholder_avatar_color(Some(&user(Some("abc"), None))),
+        DEFAULT_ACCENT_COLOR
+    );
+    assert_eq!(
+        profile::placeholder_avatar_color(None),
+        DEFAULT_ACCENT_COLOR
+    );
+}
+
 #[test]
 fn user_tags_follow_the_instance() {
     let user: fluxer_proto::UserPartial = serde_json::from_value(json!({

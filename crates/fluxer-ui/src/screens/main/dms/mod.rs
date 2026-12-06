@@ -17,6 +17,7 @@
 //! selectors of `fluxer_core::selectors::sidebar`; what is typed into the modals is
 //! view-local state ([`State`]).
 
+pub mod animated_crop;
 pub mod friend_picker;
 pub mod group_settings;
 pub mod notes;

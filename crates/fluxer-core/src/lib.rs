@@ -38,6 +38,7 @@ pub mod profile_edit;
 pub mod profiles;
 pub mod read_aloud;
 pub mod read_state;
+pub mod record_debug;
 pub mod recovery;
 pub mod registration;
 pub mod rejoin;

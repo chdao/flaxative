@@ -586,7 +586,7 @@ fn voice_bars<'a>(model: &Model, bars: &[f32]) -> Element<'a, AttachmentMessage>
         .style(move |theme: &Theme| container::Style {
             background: Some(
                 if lit {
-                    theme.colors().brand_primary
+                    crate::theme::palette::voice_bar_played(theme)
                 } else {
                     theme.colors().background_modifier_accent
                 }

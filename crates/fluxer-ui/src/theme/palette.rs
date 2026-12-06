@@ -1476,6 +1476,32 @@ pub fn timeline_dot(theme: &Theme) -> Color {
     }
 }
 
+/// The image source picker's accent (`AssetSourceModal.module.css:37-41,63-70`): the
+/// card's icon and its 12 % disc, and the hovered card's border, in
+/// `--brand-primary-light`, `--brand-primary` in the light theme (#1209).
+#[must_use]
+pub fn asset_source_accent(theme: &Theme) -> Color {
+    let colors = theme.colors();
+    if is_light(theme) {
+        colors.brand_primary
+    } else {
+        colors.brand_primary_light
+    }
+}
+
+/// A voice message's played bars (`.waveformBarPast`): the brand colour the client drew
+/// before in the dark themes (`--brand-primary`), and `--brand-primary-foreground` in the
+/// light theme (`fork:…/VoiceMessagePlayer.module.css:90-92`, #1209).
+#[must_use]
+pub fn voice_bar_played(theme: &Theme) -> Color {
+    let colors = theme.colors();
+    if is_light(theme) {
+        colors.brand_primary_foreground
+    } else {
+        colors.brand_primary
+    }
+}
+
 /// The shadow of a popout card, `0 0.5rem 1rem rgb(0 0 0 / 0.24)`, lighter in the light
 /// theme, `rgb(0 0 0 / 0.14)`: `ContextMenu.module.css:32,41-43`,
 /// `AddOverridePopout.module.css:9,13-15`, `SearchableListPopout.module.css:9,12-14`,

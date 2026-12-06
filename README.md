@@ -12,7 +12,7 @@ Written in Rust. No Electron, no browser engine.
 ![Windows](https://img.shields.io/badge/Windows-10%2B-informational?logo=windows&logoColor=white)
 ![Rust](https://img.shields.io/badge/Rust-1.98-orange?logo=rust)
 
-[**Download**](https://git.forked.io/charles/fluxer-native/releases) ·
+[**Download**](https://github.com/chdao/flaxative/releases) ·
 [What's new](CHANGELOG.md) ·
 [Install guide](docs/guides/install.md) ·
 [Build from source](docs/guides/building.md)
@@ -113,7 +113,7 @@ they always show the current version.</sub>
 ## Install
 
 Download the latest build from the
-[releases page](https://git.forked.io/charles/fluxer-native/releases):
+[releases page](https://github.com/chdao/flaxative/releases):
 
 - **Linux:** `Flaxative-<version>-linux-x86_64.AppImage`. Make it executable
   (`chmod +x`) and run it. It needs glibc 2.35+ and PipeWire 0.3.53+ (Ubuntu 24.04, Debian

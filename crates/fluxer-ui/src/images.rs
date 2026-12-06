@@ -14,6 +14,7 @@
 //! if let Some(handle) = self.images.get(&url) { iced::widget::image(handle.clone()) }
 //! ```
 
+use std::borrow::Cow;
 use std::collections::{HashMap, HashSet};
 use std::fmt;
 use std::sync::Arc;
@@ -588,6 +589,9 @@ pub struct Images {
     /// The loader's mark of the URLs it forgot that this map has dropped too
     /// ([`Images::sync_forgotten`]).
     forgotten_seen: u64,
+    /// The window's physical pixels per logical one ([`Images::set_density`], #213): the
+    /// avatars, icons, banners and splashes of the media proxy are fetched (and kept) at it.
+    density: f32,
 }
 
 impl Default for Images {
@@ -607,8 +611,83 @@ impl Default for Images {
             animated_banners: HashSet::new(),
             restricted: HashSet::new(),
             forgotten_seen: 0,
+            density: 1.0,
         }
     }
+}
+
+/// What a media proxy path asks for, by its kind: avatars and icons are snapped into the
+/// server's icon range, banners and splashes into its wide range (`snapIconImageSize`,
+/// `snapWideAssetImageSize`).
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+enum EntityKind {
+    Icon,
+    Wide,
+}
+
+/// The kind of entity picture `url` is: `{media}/avatars|icons|banners|splashes|embed-splashes/{id}/{file}`
+/// or `{media}/guilds/{guild}/users/{user}/avatars|banners/{file}` (`AvatarUtils.ts`).
+fn entity_kind(url: &Url) -> Option<EntityKind> {
+    let segments: Vec<&str> = url.path_segments()?.collect();
+    let kind = |name: &str| match name {
+        "avatars" | "icons" => Some(EntityKind::Icon),
+        "banners" | "splashes" | "embed-splashes" => Some(EntityKind::Wide),
+        _ => None,
+    };
+    match segments.as_slice() {
+        [.., "guilds", _, "users", _, name, _] => match *name {
+            "avatars" => Some(EntityKind::Icon),
+            "banners" => Some(EntityKind::Wide),
+            _ => None,
+        },
+        [.., name, _, _] => kind(name),
+        _ => None,
+    }
+}
+
+/// `url` as the web app asks for it at a device pixel ratio of `density` (#213): an entity
+/// picture of the media proxy (avatar, icon, banner, splash) with a `size` asks for that
+/// size times `density`, snapped up the ladder into the server's range for its kind
+/// (`snapMediaProxyImageSize` multiplies by `devicePixelRatio`). `None` when it stays as it
+/// is: another kind of URL, no `size`, a density of 1 or less, or the same size.
+#[must_use]
+pub fn at_density(url: &Url, density: f32) -> Option<Url> {
+    if !density.is_finite() || density <= 1.0 {
+        return None;
+    }
+    let kind = entity_kind(url)?;
+    let size: u32 = url
+        .query_pairs()
+        .find(|(key, _)| key == "size")
+        .and_then(|(_, value)| value.parse().ok())?;
+    #[expect(
+        clippy::cast_possible_truncation,
+        clippy::cast_sign_loss,
+        clippy::cast_precision_loss,
+        reason = "image sizes are small; the product is clamped to u32"
+    )]
+    let target = (size as f32 * density).ceil().clamp(0.0, u32::MAX as f32) as u32;
+    let snapped = u32::from(match kind {
+        EntityKind::Icon => fluxer_core::media_urls::snap_icon_image_size(target),
+        EntityKind::Wide => fluxer_core::media_urls::snap_wide_asset_image_size(target),
+    });
+    if snapped == size {
+        return None;
+    }
+    let pairs: Vec<(String, String)> = url
+        .query_pairs()
+        .map(|(key, value)| {
+            let value = if key == "size" {
+                snapped.to_string()
+            } else {
+                value.into_owned()
+            };
+            (key.into_owned(), value)
+        })
+        .collect();
+    let mut out = url.clone();
+    out.query_pairs_mut().clear().extend_pairs(pairs);
+    Some(out)
 }
 
 /// A number in [0, 1) for the retry jitter, as `Math.random()`. Not cryptographic: each
@@ -625,6 +704,34 @@ fn jitter() -> f64 {
 }
 
 impl Images {
+    /// Sets the window's physical pixels per logical one (the monitor's factor times the
+    /// zoom, #213): the entity pictures asked for from now on are fetched at it
+    /// ([`at_density`]), as the web app asks for them at its `devicePixelRatio`. Pictures
+    /// fetched at another density stay until the budget drops them; the screen shows the
+    /// new ones once they load.
+    pub fn set_density(&mut self, density: f32) {
+        self.density = if density.is_finite() && density > 0.0 {
+            density
+        } else {
+            1.0
+        };
+    }
+
+    /// The density pictures are fetched at ([`Images::set_density`]).
+    #[must_use]
+    pub fn density(&self) -> f32 {
+        self.density
+    }
+
+    /// The key `url` is kept (and fetched) under: [`at_density`] for an ordinary load, the
+    /// URL itself for a restricted one.
+    fn key<'u>(&self, url: &'u Url) -> Cow<'u, Url> {
+        if self.restricted.contains(url) {
+            return Cow::Borrowed(url);
+        }
+        at_density(url, self.density).map_or(Cow::Borrowed(url), Cow::Owned)
+    }
+
     /// The loader the pictures come from, for a download that goes through its allow-list
     /// ([`ImageLoader::download`], #1568); `None` without one.
     #[must_use]
@@ -689,6 +796,7 @@ impl Images {
     /// retry is due), and marks it as in use. Map the task's message into the application's
     /// and return it from `update`.
     pub fn request(&mut self, url: &Url) -> Task<Message> {
+        let url = &self.key(url).into_owned();
         if self.restricted.contains(url) {
             // Shown as the restricted load gives it, never loaded the ordinary way.
             let used = self.tick();
@@ -864,7 +972,7 @@ impl Images {
             .cloned()
             .collect();
         for url in drop {
-            match self.entries.get(&url) {
+            match self.entries.get(self.key(&url).as_ref()) {
                 None => {
                     banners.remove(&url);
                 }
@@ -1005,6 +1113,7 @@ impl Images {
     /// Puts a loaded picture in, as a finished load would (tests and screenshots use it to
     /// show images without a loader).
     pub fn insert(&mut self, url: Url, image: LoadedImage) {
+        let url = self.key(&url).into_owned();
         let now = self.tick();
         self.entries.insert(
             url.clone(),
@@ -1038,7 +1147,7 @@ impl Images {
                 .min_by_key(|(_, entry)| entry.last_used)
                 .map(|(key, _)| key.clone());
             let Some(oldest) = oldest else { break };
-            self.forget(&oldest);
+            self.forget_key(&oldest);
         }
         let in_view = self
             .entries
@@ -1074,7 +1183,11 @@ impl Images {
     /// The loaded picture.
     #[must_use]
     pub fn picture(&self, url: &Url) -> Option<&Picture> {
-        match self.entries.get(url).map(|entry| &entry.slot) {
+        match self
+            .entries
+            .get(self.key(url).as_ref())
+            .map(|entry| &entry.slot)
+        {
             Some(Slot::Ready(picture)) => Some(picture),
             _ => None,
         }
@@ -1103,7 +1216,11 @@ impl Images {
 
     #[must_use]
     pub fn state(&self, url: &Url) -> ImageState {
-        match self.entries.get(url).map(|entry| &entry.slot) {
+        match self
+            .entries
+            .get(self.key(url).as_ref())
+            .map(|entry| &entry.slot)
+        {
             None => ImageState::Unknown,
             Some(Slot::Loading(_)) => ImageState::Loading,
             Some(Slot::Ready(_) | Slot::Delivered) => ImageState::Ready,
@@ -1142,7 +1259,7 @@ impl Images {
                 .cloned()
                 .collect();
             for url in every {
-                self.forget(&url);
+                self.forget_key(&url);
             }
             return;
         }
@@ -1154,11 +1271,18 @@ impl Images {
     /// Drops what is known about `url`, so the next [`Images::request`] loads it again
     /// ([`Images::sync_forgotten`] does it for each URL of `Effect::ForgetMedia`).
     pub fn forget(&mut self, url: &Url) {
+        let key = self.key(url).into_owned();
         self.restricted.remove(url);
+        self.forget_key(&key);
+    }
+
+    /// Drops the entry kept under `key` (a key of the map, already at its density).
+    fn forget_key(&mut self, key: &Url) {
+        self.restricted.remove(key);
         if let Some(Entry {
             slot: Slot::Ready(picture),
             ..
-        }) = self.entries.remove(url)
+        }) = self.entries.remove(key)
         {
             self.bytes = self.bytes.saturating_sub(picture.byte_size());
         }

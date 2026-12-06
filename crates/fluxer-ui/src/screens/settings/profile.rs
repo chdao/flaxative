@@ -30,17 +30,25 @@
 //! (`selectors::profile_edit::page`); every change is a `ProfileAction::Edit` for it, and
 //! nothing is sent before the bar's "Save changes".
 //!
-//! Pictures take the file dialog through the shell ([`Outcome::Pick`], the injected
-//! `Dialogs` and `LocalFiles`, as the community Overview does). A picked image the account
-//! may upload is read ([`Outcome::Read`]) for its picture: a still avatar opens the crop step
-//! ("Crop avatar", round, at most 1024 px, `AssetCropModal.tsx` for `AssetType.AVATAR`),
-//! whose "Save avatar" hands the PNG to the shell to be named ([`Outcome::Keep`]) and whose
-//! "Skip cropping" takes the file as picked. A GIF, APNG or animated WebP (told by its bytes,
-//! not its name: `LocalFiles::describe` takes the type from the extension first, so a GIF
-//! named `.png` is `image/png`, spec §15), an SVG, a banner, and a file the store will refuse
-//! go into the draft as picked; the store checks them and the refusal shows as the
-//! original's alert ("Couldn't upload avatar", …). The pictures of picked files stay here and
-//! are drawn by the preview card ([`pictures`]); they never enter the store.
+//! "Change avatar" / "Change banner" open the source picker (`AssetSourceModal.tsx`, #1097):
+//! "Upload a file" takes the file dialog through the shell ([`Outcome::Pick`], the injected
+//! `Dialogs` and `LocalFiles`, as the community Overview does); where the instance has GIFs,
+//! the GIF provider's card opens "Choose a GIF", whose pick the shell downloads from the media
+//! host ([`Outcome::Download`]) and hands back as a read file. A picked image the account
+//! may upload is read ([`Outcome::Read`]) for its picture: an avatar opens the crop step
+//! ("Crop avatar", round, at most 1024 px, `AssetCropModal.tsx` for `AssetType.AVATAR`), a
+//! banner its own ("Crop profile banner", 17:6, at most 2048 × 723, `AssetType.PROFILE_BANNER`,
+//! #1096); "Save avatar" / "Save banner" hands the PNG to the shell to be named
+//! ([`Outcome::Keep`]) and "Skip cropping" takes the file as picked. A GIF, APNG or animated
+//! WebP (told by its bytes, not its name: `LocalFiles::describe` takes the type from the
+//! extension first, so a GIF named `.png` is `image/png`, spec §15) is offered the crop too
+//! where the account may send it: its save crops every frame on a thread of its own
+//! ([`Outcome::CropAnimated`], `dms::animated_crop`), the button saying "Preparing" then
+//! "Cropping 42%", and the GIF is named by the shell ([`Outcome::KeepGif`]); a failure says
+//! why in "Couldn't crop image". An animated avatar without the grant, an SVG and a file the
+//! store will refuse go into the draft as picked; the store checks them and the refusal shows
+//! as the original's alert ("Couldn't upload avatar", …). The pictures of picked files stay
+//! here and are drawn by the preview card ([`pictures`]); they never enter the store.
 //!
 //! On a server with member cosmetics the page ends with the "Name style" card (member
 //! cosmetics plan Task 30, spec §5.8): the banner and font picker (`cosmetics_picker`) for
@@ -70,8 +78,11 @@ use iced::{Center, Fill, Length, Pixels, Shrink};
 
 use crate::Element;
 use crate::cosmetic_fonts::LoadedFonts;
+use crate::screens::entity_settings::guild::overview;
 use crate::screens::main::cosmetics_picker;
-use crate::screens::main::dms::group_settings::{self, Crop};
+use crate::screens::main::dms::animated_crop::{self, Progress};
+use crate::screens::main::dms::group_settings::{self, Crop, CropShape};
+use crate::screens::main::expressions::gifs;
 use crate::screens::main::media;
 use crate::screens::main::personal_banner;
 use crate::screens::main::profile_popout::{self, Pictures};
@@ -122,6 +133,21 @@ pub const BIO_DESCRIPTION: &str = "You can use links, emoji, and Markdown.";
 pub const CROP_TITLE: &str = "Crop avatar";
 pub const CROP_DESCRIPTION: &str = "Drag to reposition your avatar and use the scroll wheel or pinch to zoom. The recommended minimum size is 256×256 pixels.";
 pub const SAVE_AVATAR: &str = "Save avatar";
+/// `CROP_PROFILE_BANNER_TITLE_DESCRIPTOR`, `PROFILE_BANNER_CROP_DESCRIPTION_DESCRIPTOR` with
+/// the banner's recommended minimum (680 × 240), `SAVE_BANNER_DESCRIPTOR`
+/// (`AssetCropModal.tsx:53, 98, 123`; #1096).
+pub const CROP_BANNER_TITLE: &str = "Crop profile banner";
+pub const CROP_BANNER_DESCRIPTION: &str = "Drag to reposition your banner and use the scroll wheel or pinch to zoom. The recommended minimum size is 680×240 pixels (17:6).";
+pub const SAVE_BANNER: &str = "Save banner";
+/// `AVATAR_RECOMMENDED_SIZE_LABEL`, `BANNER_MINIMUM_SIZE_LABEL`, `BANNER_ASPECT_RATIO_LABEL`
+/// (`I18nDisplayConstants.ts:73-75`): the source picker's hints (#1097).
+pub const AVATAR_RECOMMENDED_SIZE: &str = "512×512px";
+pub const BANNER_MINIMUM_SIZE: &str = "680×240px";
+pub const BANNER_ASPECT_RATIO: &str = "17:6";
+/// `FAILED_TO_CROP_AVATAR_PLEASE_TRY_AGAIN_DESCRIPTOR`,
+/// `FAILED_TO_CROP_BANNER_PLEASE_TRY_AGAIN_DESCRIPTOR`: the crop error's fallback body.
+pub const CROP_AVATAR_FAILED: &str = "Failed to crop avatar. Try again.";
+pub const CROP_BANNER_FAILED: &str = "Failed to crop banner. Try again.";
 /// The member cosmetics card (spec §5.8, the plan's strings).
 pub const NAME_STYLE: &str = "Name style";
 pub const USE_IN_ALL_MY_COMMUNITIES: &str = "Use in all my communities";
@@ -209,14 +235,28 @@ impl fmt::Debug for ReadRequest {
     }
 }
 
-/// The crop step of a picked avatar.
+/// The crop step of a picked avatar or banner.
 #[derive(Clone, PartialEq)]
 pub struct AvatarCrop {
     pub crop: Crop,
+    /// The picture it is for: the avatar (round) or the banner (17:6, #1096).
+    pub slot: ImageSlot,
     /// The pick.
     pub file: FileRef,
     /// Its picture as read: the preview after "Skip cropping".
     picture: Handle,
+    /// The pick's bytes when it is animated: "Save" crops every frame (#1096).
+    animated: Option<Arc<Vec<u8>>>,
+    /// The animated crop under way, and where it is.
+    pub busy: Option<Progress>,
+}
+
+impl AvatarCrop {
+    /// The pick is animated: "Save" crops every frame into a GIF.
+    #[must_use]
+    pub fn is_animated(&self) -> bool {
+        self.animated.is_some()
+    }
 }
 
 impl fmt::Debug for AvatarCrop {
@@ -224,7 +264,10 @@ impl fmt::Debug for AvatarCrop {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         f.debug_struct("AvatarCrop")
             .field("crop", &self.crop)
+            .field("slot", &self.slot)
             .field("file", &self.file.id)
+            .field("animated", &self.animated.as_ref().map(|bytes| bytes.len()))
+            .field("busy", &self.busy)
             .finish_non_exhaustive()
     }
 }
@@ -233,10 +276,19 @@ impl fmt::Debug for AvatarCrop {
 /// whether the own profile was asked for since the tab opened.
 #[derive(Clone, Debug, Default, PartialEq)]
 pub struct State {
-    /// "Crop avatar", while open.
+    /// "Crop avatar" or "Crop profile banner", while open.
     pub crop: Option<AvatarCrop>,
-    /// The picture of "Save avatar", until the shell names its PNG.
-    cropped: Option<Handle>,
+    /// The picture of "Save avatar" or "Save banner", until the shell names its file.
+    cropped: Option<(ImageSlot, Handle)>,
+    /// "Couldn't crop image": why the animated crop failed (#1096).
+    pub crop_error: Option<String>,
+    /// "Change avatar" / "Change banner": the source picker, while open (#1097).
+    pub source: Option<ImageSlot>,
+    /// "Choose a GIF", while open: the picture it is for, and its picker.
+    pub gif: Option<(ImageSlot, gifs::State)>,
+    /// "Couldn't upload avatar" / "Couldn't upload banner" with "That image is invalid. Try
+    /// another one.": the GIF chosen could not be had.
+    pub gif_failed: Option<ImageSlot>,
     /// The pictures of picked files, by file id.
     previews: HashMap<u64, Handle>,
     /// The own profile was asked for since the tab opened.
@@ -273,8 +325,22 @@ pub enum Message {
     AccentColor(u32),
     /// The colour picker's "Reset": back to the default (`null`).
     AccentReset,
-    /// "Change avatar", "Change banner".
+    /// "Change avatar", "Change banner": the source picker (#1097).
     Change(ImageSlot),
+    /// The source picker's "Upload a file": the open dialog.
+    UploadFile,
+    /// The source picker's "x".
+    CloseSource,
+    /// The source picker's GIF card: "Choose a GIF".
+    ChooseGif,
+    /// What the user did in "Choose a GIF"'s picker.
+    Gif(gifs::Message),
+    /// "Choose a GIF"'s "x".
+    CloseGif,
+    /// The chosen GIF could not be downloaded or kept.
+    GifFailed(ImageSlot),
+    /// "Close" on "That image is invalid. Try another one.".
+    DismissGifFailed,
     /// "Remove avatar", "Remove banner".
     Remove(ImageSlot),
     /// The file the open dialog answered with, as `LocalFiles` names it (`None`:
@@ -288,8 +354,15 @@ pub enum Message {
     },
     /// The crop step.
     Crop(group_settings::Message),
-    /// The shell named the cropped PNG.
+    /// The shell named the cropped PNG (or GIF).
     Cropped(FileRef),
+    /// The animated crop of the pick `file_id` moved on (#1096).
+    CropProgress {
+        file_id: u64,
+        progress: Progress,
+    },
+    /// "Close" on "Couldn't crop image".
+    DismissCropError,
     /// "Close" on the refused-image alert.
     DismissNotice,
     /// "Change username".
@@ -343,6 +416,25 @@ impl fmt::Debug for Message {
                 .finish(),
             Self::Crop(message) => f.debug_tuple("Crop").field(message).finish(),
             Self::Cropped(file) => f.debug_tuple("Cropped").field(&file.id).finish(),
+            Self::UploadFile => f.write_str("UploadFile"),
+            Self::CloseSource => f.write_str("CloseSource"),
+            Self::ChooseGif => f.write_str("ChooseGif"),
+            Self::Gif(message) => f.debug_tuple("Gif").field(message).finish(),
+            Self::CloseGif => f.write_str("CloseGif"),
+            Self::GifFailed(slot) => f.debug_tuple("GifFailed").field(slot).finish(),
+            Self::DismissGifFailed => f.write_str("DismissGifFailed"),
+            Self::CropProgress { file_id, progress } => f
+                .debug_struct("CropProgress")
+                .field("file_id", file_id)
+                .field(
+                    "progress",
+                    &match progress {
+                        Progress::Done(Ok(bytes)) => format!("Done(<{} bytes>)", bytes.len()),
+                        other => format!("{other:?}"),
+                    },
+                )
+                .finish(),
+            Self::DismissCropError => f.write_str("DismissCropError"),
             Self::DismissNotice => f.write_str("DismissNotice"),
             Self::ChangeUsername => f.write_str("ChangeUsername"),
             Self::Preview => f.write_str("Preview"),
@@ -383,6 +475,35 @@ pub enum Outcome {
     /// Name the cropped avatar's PNG (`LocalFiles::keep_pasted`), and answer with
     /// [`Message::Cropped`].
     Keep(Arc<Vec<u8>>),
+    /// Crop every frame of an animated pick on a thread (#1096), answering with
+    /// [`Message::CropProgress`] for `file_id`.
+    CropAnimated {
+        file_id: u64,
+        job: animated_crop::Job,
+    },
+    /// Name the cropped GIF `name` (`LocalFiles::keep_downloaded`), and answer with
+    /// [`Message::Cropped`].
+    KeepGif {
+        gif: Arc<Vec<u8>>,
+        name: String,
+    },
+    /// Tell the store these, in order.
+    Actions(Vec<UserAction>),
+    /// Download the GIF chosen in "Choose a GIF" (#1097), keep it as a file and answer with
+    /// [`Message::Read`], or with [`Message::GifFailed`].
+    Download(GifDownload),
+}
+
+/// A GIF chosen as the avatar or the banner, for the shell to download
+/// (`downloadGifAsImageFile`): the files to try in order, the first that comes whole wins.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct GifDownload {
+    pub slot: ImageSlot,
+    pub urls: Vec<url::Url>,
+    /// `{id}.gif` (`sanitizeGifFileBaseName`).
+    pub name: String,
+    /// The largest file the account may send.
+    pub max: u64,
 }
 
 impl fmt::Debug for Outcome {
@@ -394,6 +515,14 @@ impl fmt::Debug for Outcome {
             Self::Pick(slot) => f.debug_tuple("Pick").field(slot).finish(),
             Self::Read(request) => f.debug_tuple("Read").field(request).finish(),
             Self::Keep(png) => write!(f, "Keep(<{} bytes>)", png.len()),
+            Self::CropAnimated { file_id, job } => f
+                .debug_struct("CropAnimated")
+                .field("file_id", file_id)
+                .field("job", job)
+                .finish(),
+            Self::KeepGif { gif, name } => write!(f, "KeepGif(<{} bytes>, {name:?})", gif.len()),
+            Self::Actions(actions) => f.debug_tuple("Actions").field(actions).finish(),
+            Self::Download(request) => f.debug_tuple("Download").field(request).finish(),
         }
     }
 }
@@ -465,7 +594,39 @@ pub fn update(state: &mut State, message: Message, app: &App) -> Outcome {
         Message::AccentColor(color) => edit(ProfileField::AccentColor(Some(color))),
         Message::AccentReset => edit(ProfileField::AccentColor(None)),
         Message::Change(ImageSlot::Banner) if !limits.banner => Outcome::None,
-        Message::Change(slot) => Outcome::Pick(slot),
+        // `openAssetSourceModal`: upload a file, or choose a GIF.
+        Message::Change(slot) => {
+            state.source = Some(slot);
+            Outcome::None
+        }
+        // `handlePickUpload`: the dialog opens and the source picker closes.
+        Message::UploadFile => state.source.take().map_or(Outcome::None, Outcome::Pick),
+        Message::CloseSource => {
+            state.source = None;
+            Outcome::None
+        }
+        // The source picker gives way to the GIF picker, on its default view.
+        Message::ChooseGif => match state.source {
+            Some(slot) if gif_allowed(app) => {
+                state.source = None;
+                state.gif = Some((slot, gifs::State::default()));
+                Outcome::Action(UserAction::OpenGifView(fluxer_core::chat::GifView::Default))
+            }
+            _ => Outcome::None,
+        },
+        Message::Gif(message) => gif_message(state, app, message, limits.avatar_max),
+        Message::CloseGif => {
+            state.gif = None;
+            Outcome::None
+        }
+        Message::GifFailed(slot) => {
+            state.gif_failed = Some(slot);
+            Outcome::None
+        }
+        Message::DismissGifFailed => {
+            state.gif_failed = None;
+            Outcome::None
+        }
         Message::Remove(slot) => set_image(slot, None),
         Message::Picked(_, None) => Outcome::None,
         Message::Picked(slot, Some(file)) => {
@@ -485,15 +646,20 @@ pub fn update(state: &mut State, message: Message, app: &App) -> Outcome {
                 _ => set_image(slot, Some(file)),
             }
         }
-        Message::Read { slot, file, bytes } => read(state, slot, file, bytes),
-        Message::Crop(message) => crop(state, message),
+        Message::Read { slot, file, bytes } => read(state, slot, file, bytes, &limits),
+        Message::Crop(message) => crop(state, message, limits.avatar_max),
         Message::Cropped(file) => match state.cropped.take() {
-            Some(picture) => {
+            Some((slot, picture)) => {
                 state.previews.insert(file.id, picture);
-                set_image(ImageSlot::Avatar, Some(file))
+                set_image(slot, Some(file))
             }
             None => Outcome::None,
         },
+        Message::CropProgress { file_id, progress } => cropping(state, file_id, progress),
+        Message::DismissCropError => {
+            state.crop_error = None;
+            Outcome::None
+        }
         Message::DismissNotice => {
             Outcome::Action(UserAction::Profile(ProfileAction::DismissNotice))
         }
@@ -546,12 +712,82 @@ pub fn update(state: &mut State, message: Message, app: &App) -> Outcome {
     }
 }
 
-/// A picked file was read: a still avatar opens the crop step; anything else goes into the
-/// draft as picked, its picture kept for the preview.
-fn read(state: &mut State, slot: ImageSlot, file: FileRef, bytes: Option<Arc<Vec<u8>>>) -> Outcome {
-    let still = slot == ImageSlot::Avatar
-        && !matches!(media_type(&file).as_str(), "image/gif" | "image/apng")
-        && bytes.as_ref().is_some_and(|bytes| !keeps_its_bytes(bytes));
+/// Whether the source picker offers the GIF provider: the instance has GIFs (the original
+/// always passes `onSelectGif` for the avatar and the banner; an animated avatar without the
+/// grant is refused once chosen, as one picked from disk is).
+#[must_use]
+pub fn gif_allowed(app: &App) -> bool {
+    app.session.gif.is_some()
+}
+
+/// The source picker's hint (`formatImageUploadRecommendedHint` for the avatar, with the
+/// animated formats where they are granted; `formatImageUploadMinimumHint` for the banner).
+#[must_use]
+pub fn upload_hint(slot: ImageSlot, limits: &fluxer_core::profile_edit::ProfileLimits) -> String {
+    let max = crate::widgets::message_content::file_card::format_size(limits.avatar_max);
+    match slot {
+        ImageSlot::Avatar => {
+            let formats = if limits.animated_avatar {
+                overview::ANIMATED_FORMATS
+            } else {
+                overview::STATIC_FORMATS
+            };
+            format!("{formats}. Max {max}. Recommended: {AVATAR_RECOMMENDED_SIZE}")
+        }
+        ImageSlot::Banner => format!(
+            "{}. Max {max}. Minimum: {BANNER_MINIMUM_SIZE} ({BANNER_ASPECT_RATIO})",
+            overview::ANIMATED_FORMATS
+        ),
+    }
+}
+
+/// A message of "Choose a GIF"'s picker: the store hears its searches and views; a pick
+/// closes it and asks the shell for the GIF's file, within the account's limit.
+fn gif_message(state: &mut State, app: &App, message: gifs::Message, max: u64) -> Outcome {
+    let Some((slot, picker)) = state.gif.as_mut() else {
+        return Outcome::None;
+    };
+    let slot = *slot;
+    match gifs::update(picker, message, app) {
+        gifs::Outcome::Store(actions) => Outcome::Actions(actions),
+        // Saved media are not GIFs of the provider.
+        gifs::Outcome::SavedMedia => Outcome::None,
+        gifs::Outcome::Pick(pick_id) => {
+            state.gif = None;
+            match overview::chosen_gif(app, &pick_id) {
+                Some((urls, name)) if !urls.is_empty() => Outcome::Download(GifDownload {
+                    slot,
+                    urls,
+                    name,
+                    max,
+                }),
+                _ => {
+                    state.gif_failed = Some(slot);
+                    Outcome::None
+                }
+            }
+        }
+    }
+}
+
+/// A picked file was read: a picture opens the crop step, the avatar's round one or the
+/// banner's 17:6 one (#1096), an animated one too where the account may send it (the
+/// original's animated avatar without the grant is refused before the crop: here the store
+/// refuses it, with its alert); anything else goes into the draft as picked, its picture
+/// kept for the preview.
+fn read(
+    state: &mut State,
+    slot: ImageSlot,
+    file: FileRef,
+    bytes: Option<Arc<Vec<u8>>>,
+    limits: &fluxer_core::profile_edit::ProfileLimits,
+) -> Outcome {
+    let animated = matches!(media_type(&file).as_str(), "image/gif" | "image/apng")
+        || bytes.as_ref().is_some_and(|bytes| keeps_its_bytes(bytes));
+    let may_crop = match slot {
+        ImageSlot::Avatar => !animated || limits.animated_avatar,
+        ImageSlot::Banner => limits.banner,
+    };
     // Decoded here (its first frame for an animated one), so the preview draws from the
     // first frame it is shown in.
     let decoded = bytes
@@ -559,10 +795,17 @@ fn read(state: &mut State, slot: ImageSlot, file: FileRef, bytes: Option<Arc<Vec
         .and_then(|bytes| ::image::load_from_memory(bytes).ok())
         .map(|picture| picture.to_rgba8());
     match decoded {
-        Some(picture) if still => {
+        Some(picture) if may_crop => {
+            let shape = match slot {
+                ImageSlot::Avatar => CropShape::ICON,
+                ImageSlot::Banner => CropShape::PROFILE_BANNER,
+            };
             state.crop = Some(AvatarCrop {
                 picture: rgba_handle(&picture),
-                crop: Crop::new(file.id, picture),
+                crop: Crop::shaped(file.id, picture, shape),
+                slot,
+                animated: if animated { bytes } else { None },
+                busy: None,
                 file,
             });
             return Outcome::None;
@@ -579,13 +822,16 @@ fn rgba_handle(picture: &::image::RgbaImage) -> Handle {
     Handle::from_rgba(picture.width(), picture.height(), picture.as_raw().clone())
 }
 
-fn crop(state: &mut State, message: group_settings::Message) -> Outcome {
+fn crop(state: &mut State, message: group_settings::Message, max_bytes: u64) -> Outcome {
     use group_settings::Message as Step;
+    let busy = state.crop.as_ref().is_some_and(|open| open.busy.is_some());
     match message {
         Step::CropCancel => {
             state.crop = None;
             Outcome::None
         }
+        // While the animated crop runs, only "Cancel" does anything.
+        _ if busy => Outcome::None,
         Step::CropSkip => match state.crop.take() {
             Some(open) => skip(state, open),
             None => Outcome::None,
@@ -598,12 +844,20 @@ fn crop(state: &mut State, message: group_settings::Message) -> Outcome {
             if !open.crop.has_edits() && open.crop.skip {
                 return skip(state, open);
             }
+            if let Some(bytes) = &open.animated {
+                let job = open.crop.animated_job(Arc::clone(bytes), max_bytes);
+                let file_id = open.file.id;
+                state.crop = Some(AvatarCrop {
+                    busy: Some(Progress::Preparing),
+                    ..open
+                });
+                return Outcome::CropAnimated { file_id, job };
+            }
             match open.crop.export() {
                 Some((png, picture)) => {
-                    state.cropped = Some(Handle::from_rgba(
-                        picture.width(),
-                        picture.height(),
-                        picture.into_raw(),
+                    state.cropped = Some((
+                        open.slot,
+                        Handle::from_rgba(picture.width(), picture.height(), picture.into_raw()),
                     ));
                     Outcome::Keep(Arc::new(png))
                 }
@@ -622,7 +876,60 @@ fn crop(state: &mut State, message: group_settings::Message) -> Outcome {
 /// "Skip cropping": the file goes as picked, its picture as the preview.
 fn skip(state: &mut State, open: AvatarCrop) -> Outcome {
     state.previews.insert(open.file.id, open.picture);
-    set_image(ImageSlot::Avatar, Some(open.file))
+    set_image(open.slot, Some(open.file))
+}
+
+/// The animated crop of the pick `file_id` moved on: its progress on the save button, the
+/// GIF to be named once done (its first frame cut as the preview), or "Couldn't crop image".
+/// A crop that was cancelled, or is for another pick, is let go.
+fn cropping(state: &mut State, file_id: u64, progress: Progress) -> Outcome {
+    let Some(open) = state.crop.as_mut().filter(|open| open.file.id == file_id) else {
+        return Outcome::None;
+    };
+    if open.busy.is_none() {
+        return Outcome::None;
+    }
+    let Progress::Done(result) = progress else {
+        open.busy = Some(progress);
+        return Outcome::None;
+    };
+    let Some(open) = state.crop.take() else {
+        return Outcome::None;
+    };
+    match result {
+        Ok(gif) => {
+            let preview = open.crop.export().map_or_else(
+                || open.picture.clone(),
+                |(_, picture)| {
+                    Handle::from_rgba(picture.width(), picture.height(), picture.into_raw())
+                },
+            );
+            state.cropped = Some((open.slot, preview));
+            Outcome::KeepGif {
+                gif,
+                name: gif_name(&open.file.name),
+            }
+        }
+        Err(error) => {
+            let fallback = match open.slot {
+                ImageSlot::Avatar => CROP_AVATAR_FAILED,
+                ImageSlot::Banner => CROP_BANNER_FAILED,
+            };
+            state.crop_error = Some(error.message(fallback));
+            Outcome::None
+        }
+    }
+}
+
+/// The cropped GIF's name: the pick's, its extension `.gif`.
+#[must_use]
+pub fn gif_name(picked: &str) -> String {
+    let stem = match picked.rfind('.') {
+        Some(dot) if dot > 0 => &picked[..dot],
+        _ => picked,
+    };
+    let stem = if stem.is_empty() { "image" } else { stem };
+    format!("{stem}.gif")
 }
 
 fn on_tab(app: &App) -> bool {
@@ -643,6 +950,10 @@ pub fn sync(state: &mut State, app: &App) -> Vec<UserAction> {
     if !on_tab(app) {
         state.fetched = false;
         state.crop = None;
+        state.crop_error = None;
+        state.source = None;
+        state.gif = None;
+        state.gif_failed = None;
         state.local_time = false;
         state.name_style = cosmetics_picker::State::default();
         state.name_style_fetched = false;
@@ -690,6 +1001,10 @@ pub fn sync(state: &mut State, app: &App) -> Vec<UserAction> {
 pub fn takes_escape(state: &State, app: &App) -> bool {
     on_tab(app)
         && (state.crop.is_some()
+            || state.crop_error.is_some()
+            || state.source.is_some()
+            || state.gif.is_some()
+            || state.gif_failed.is_some()
             || state.local_time
             || app.profile_edit.notice.is_some()
             || state.your_banner.confirm().is_some())
@@ -701,7 +1016,13 @@ pub fn escape(state: &mut State, app: &App) -> Option<Vec<UserAction>> {
     if !on_tab(app) {
         return None;
     }
-    if state.crop.take().is_some() || std::mem::take(&mut state.local_time) {
+    if state.crop_error.take().is_some()
+        || state.gif_failed.take().is_some()
+        || state.gif.take().is_some()
+        || state.source.take().is_some()
+        || state.crop.take().is_some()
+        || std::mem::take(&mut state.local_time)
+    {
         return Some(Vec::new());
     }
     if state.your_banner.escape() {
@@ -757,14 +1078,63 @@ pub fn over<'a, M: Clone + 'a>(
     if !on_tab(app) {
         return screen;
     }
+    if let Some(slot) = state.source {
+        let limits = fluxer_core::profile_edit::limits(&app.session);
+        let title = match slot {
+            ImageSlot::Avatar => CHANGE_AVATAR,
+            ImageSlot::Banner => CHANGE_BANNER,
+        };
+        let gif = gif_allowed(app).then(|| overview::gif_card(app, map(Message::ChooseGif)));
+        let card = crate::widgets::asset_source::view(
+            title,
+            upload_hint(slot, &limits),
+            map(Message::UploadFile),
+            gif,
+            map(Message::CloseSource),
+        );
+        return modal::over(screen, card, map(Message::CloseSource));
+    }
+    if let Some(slot) = state.gif_failed {
+        let title = match slot {
+            ImageSlot::Avatar => fluxer_core::profile_edit::images::COULDNT_UPLOAD_AVATAR,
+            ImageSlot::Banner => fluxer_core::profile_edit::images::COULDNT_UPLOAD_BANNER,
+        };
+        let card = modal::card(
+            title,
+            Some(map(Message::DismissGifFailed)),
+            modal::description(overview::INVALID_IMAGE.to_owned()),
+            vec![
+                buttons::primary(CLOSE)
+                    .on_press(map(Message::DismissGifFailed))
+                    .into(),
+            ],
+            modal::SMALL,
+        );
+        return modal::over(screen, card, map(Message::DismissGifFailed));
+    }
+    if let Some(error) = &state.crop_error {
+        let card = modal::card(
+            animated_crop::CROP_FAILED_TITLE,
+            Some(map(Message::DismissCropError)),
+            modal::description(error.clone()),
+            vec![
+                buttons::primary(CLOSE)
+                    .on_press(map(Message::DismissCropError))
+                    .into(),
+            ],
+            modal::SMALL,
+        );
+        return modal::over(screen, card, map(Message::DismissCropError));
+    }
     if let Some(open) = &state.crop {
-        let card = group_settings::crop_view_labelled(
-            &open.crop,
-            CROP_TITLE,
-            CROP_DESCRIPTION,
-            SAVE_AVATAR,
-        )
-        .map(move |message| map(Message::Crop(message)));
+        let (title, description, save) = match open.slot {
+            ImageSlot::Avatar => (CROP_TITLE, CROP_DESCRIPTION, SAVE_AVATAR),
+            ImageSlot::Banner => (CROP_BANNER_TITLE, CROP_BANNER_DESCRIPTION, SAVE_BANNER),
+        };
+        let busy = open.busy.as_ref().map(animated_crop::progress_label);
+        let card =
+            group_settings::crop_view_busy(&open.crop, title, description, save, busy.as_deref())
+                .map(move |message| map(Message::Crop(message)));
         return modal::over(
             screen,
             card,
@@ -791,6 +1161,35 @@ pub fn over<'a, M: Clone + 'a>(
         return modal::over(screen, card, map(Message::DismissNotice));
     }
     screen
+}
+
+/// `screen` with "Choose a GIF" over it while it is open on this tab (#1097): drawn apart
+/// from [`over`] because its grid borrows the store and the images for the view's life.
+pub fn gif_over<'a, M: Clone + 'a>(
+    screen: Element<'a, M>,
+    app: &'a App,
+    state: &'a State,
+    media: &'a media::State,
+    map: fn(Message) -> M,
+) -> Element<'a, M> {
+    match &state.gif {
+        Some((_, picker)) if on_tab(app) => {
+            let card =
+                overview::gif_picker_modal(app, picker, media, Message::Gif, Message::CloseGif)
+                    .map(map);
+            modal::over(screen, card, map(Message::CloseGif))
+        }
+        _ => screen,
+    }
+}
+
+/// The previews of "Choose a GIF"'s tiles in view, which load; and those that play.
+#[must_use]
+pub fn gif_wanted(app: &App, state: &State) -> (Vec<url::Url>, Vec<url::Url>) {
+    match &state.gif {
+        Some((_, picker)) if on_tab(app) => overview::gif_picker_wanted(app, picker),
+        _ => (Vec::new(), Vec::new()),
+    }
 }
 
 /// The page with its preview, laid out for the panel's width (side by side from

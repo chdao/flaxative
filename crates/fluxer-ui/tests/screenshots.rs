@@ -10920,8 +10920,24 @@ fn pick_avatar(
     bytes: Vec<u8>,
     then: Option<fluxer_ui::screens::main::dms::group_settings::Message>,
 ) {
+    pick_image(
+        app,
+        local,
+        fluxer_core::profile_edit::ImageSlot::Avatar,
+        bytes,
+        then,
+    );
+}
+
+/// Picks `bytes` as the profile's `slot` picture, then sends `then` to its crop step.
+fn pick_image(
+    app: &mut App,
+    local: &mut Local,
+    slot: fluxer_core::profile_edit::ImageSlot,
+    bytes: Vec<u8>,
+    then: Option<fluxer_ui::screens::main::dms::group_settings::Message>,
+) {
     use fluxer_core::chat::port::{FileRef, FileSource};
-    use fluxer_core::profile_edit::ImageSlot;
     use fluxer_ui::screens::settings::{self, Message as SettingsMessage, Outcome, profile};
 
     let file = FileRef {
@@ -10932,9 +10948,9 @@ fn pick_avatar(
         content_type: "image/png".to_owned(),
     };
     let mut messages = vec![
-        profile::Message::Picked(ImageSlot::Avatar, Some(file.clone())),
+        profile::Message::Picked(slot, Some(file.clone())),
         profile::Message::Read {
-            slot: ImageSlot::Avatar,
+            slot,
             file,
             bytes: Some(std::sync::Arc::new(bytes)),
         },
@@ -11125,6 +11141,45 @@ fn profile_avatar_crop_matches_golden() {
     assert!(local.settings.profile.crop.is_some(), "the crop step");
     let image = render(view(&app, &local), SIZE);
     assert_matches_golden("profile_avatar_crop", &image, DEFAULT_TOLERANCE);
+}
+
+/// "Change avatar" pressed (#1097): the source picker over Settings → Profile, "Upload a
+/// file" with the formats, the size limit and "Recommended: 512×512px", and the GIF provider's
+/// card when the instance has GIFs (`AvatarUploader.tsx:283-315`, `AssetSourceModal.tsx`).
+#[test]
+#[ignore = "needs a Vulkan adapter; run by `cargo xtask ci` when FLUXER_SCREENSHOT_TESTS=1"]
+fn profile_avatar_source_matches_golden() {
+    use fluxer_core::profile_edit::ImageSlot;
+    use fluxer_ui::screens::settings::{self, Message as SettingsMessage, profile};
+
+    let app = settings_profile_app(true);
+    let mut local = local_for(&app);
+    let message = SettingsMessage::Profile(profile::Message::Change(ImageSlot::Avatar));
+    settings::apply_local(&mut local.settings, &message);
+    let _ = settings::update_with(&mut local.settings, message, &app);
+    assert_eq!(local.settings.profile.source, Some(ImageSlot::Avatar));
+    let image = render(view(&app, &local), SIZE);
+    assert_matches_golden("profile_avatar_source", &image, DEFAULT_TOLERANCE);
+}
+
+/// A banner picked (#1096): "Crop profile banner" over the page, the 17:6 rectangle, "Save
+/// banner" (`AssetCropModal.tsx` for `AssetType.PROFILE_BANNER`); the picture is a generated
+/// 400×300 pattern, so "Skip cropping" is not offered.
+#[test]
+#[ignore = "needs a Vulkan adapter; run by `cargo xtask ci` when FLUXER_SCREENSHOT_TESTS=1"]
+fn profile_banner_crop_matches_golden() {
+    let mut app = settings_profile_app(true);
+    let mut local = local_for(&app);
+    pick_image(
+        &mut app,
+        &mut local,
+        fluxer_core::profile_edit::ImageSlot::Banner,
+        pattern_png(400, 300),
+        None,
+    );
+    assert!(local.settings.profile.crop.is_some(), "the crop step");
+    let image = render(view(&app, &local), SIZE);
+    assert_matches_golden("profile_banner_crop", &image, DEFAULT_TOLERANCE);
 }
 
 /// The basic scenario on an instance with unique usernames, Settings → Profile open and
@@ -14926,6 +14981,30 @@ fn status_popout_developer_matches_golden() {
     assert!(model.copy_build_info && model.copy_voice_diagnostics == Some(None));
     let image = render(view(&app, &local), SIZE);
     assert_matches_golden("status_popout_developer", &image, DEFAULT_TOLERANCE);
+}
+
+/// The developer-mode "Debug channel" dialog over the `dailyuse` scenario (#1243): "Channel
+/// debug" with #general's record as indented JSON in a JSON code block
+/// (`RecordDebugModal.tsx`, `DebugModal.module.css`).
+#[test]
+#[ignore = "needs a Vulkan adapter; run by `cargo xtask ci` when FLUXER_SCREENSHOT_TESTS=1"]
+fn record_debug_dialog_matches_golden() {
+    use fluxer_core::record_debug::{RecordDebug, RecordKind};
+    let mut app = common::dailyuse_app();
+    user(
+        &mut app,
+        UserAction::Settings(fluxer_core::settings::developer_mode_change(true)),
+    );
+    user(
+        &mut app,
+        UserAction::OpenRecordDebug(RecordDebug {
+            kind: RecordKind::Channel,
+            id: common::GENERAL,
+        }),
+    );
+    let local = local_for(&app);
+    let image = render(view(&app, &local), SIZE);
+    assert_matches_golden("record_debug_dialog", &image, DEFAULT_TOLERANCE);
 }
 
 // --- The member list's time played (#1257) ---------------------------------------------------

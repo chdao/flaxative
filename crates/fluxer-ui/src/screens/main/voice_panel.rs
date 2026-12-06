@@ -8,7 +8,8 @@
 //! shows "Connection failed" with "Try again" and "Dismiss" instead, and under it what the
 //! user can do about it when there is something (a channel that requires end-to-end
 //! encryption names the setting). Clicking the status line opens the connection details
-//! ([`voice_details`](super::voice_details)).
+//! ([`voice_details`](super::voice_details)); clicking the channel line ("Jump to …", the
+//! original's `channelSourceLink`) opens the call's channel ([`Message::JumpToCall`], #1243).
 //!
 //! Under it, the media section (`LocalParticipantControls.tsx`, `.mediaSection`: a grid of
 //! equal columns 4 px apart) has first the camera button (Camera spec §10.1, row 6): with
@@ -151,6 +152,9 @@ pub enum Message {
     /// The channel line of a call on another account (multi-instance spec §8): bring that
     /// account to the front. Nothing more is done there.
     GoToCall,
+    /// The channel line of this account's call ("Jump to …", `channelSourceLink`): open
+    /// the call's channel, as "Go to current call" does (#1243).
+    JumpToCall,
 }
 
 impl Message {
@@ -166,6 +170,7 @@ impl Message {
             Self::Dismiss => Some(UserAction::DismissVoiceError),
             Self::OpenSoundboard(_) => Some(UserAction::OpenSoundboard),
             Self::StreamGame => Some(UserAction::QuickShareGame),
+            Self::JumpToCall => Some(UserAction::Navigate(fluxer_core::NavAction::CurrentCall)),
             Self::ToggleDetails
             | Self::GoToCall
             | Self::CopyEndpoint(_)
@@ -998,7 +1003,14 @@ fn channel_line<'a>(
     .width(Fill)
     .clip(true);
     let Some(owner) = owner else {
-        return line.into();
+        // `<Link to={channelRoute}>`: the line opens the call's channel. The original
+        // underlines it on hover; here the pointer shows it is a link.
+        return button(line)
+            .width(Fill)
+            .padding(0)
+            .on_press(Message::JumpToCall)
+            .style(|_theme: &Theme, _status| button::Style::default())
+            .into();
     };
     // A call on another account (multi-instance spec §8): the owner's group label in the
     // rail's small caption under the channel, and the channel brings the owner forward.

@@ -382,6 +382,8 @@ fn user_scope(action: &UserAction) -> Scope {
         | UserAction::PinDm { .. }
         | UserAction::CopyId(..)
         | UserAction::CopyUsername(..)
+        | UserAction::OpenRecordDebug(..)
+        | UserAction::CloseRecordDebug
         | UserAction::CopyChannelLink(..)
         | UserAction::CopyLinkChannelUrl(..)
         | UserAction::OpenNotificationSettings { .. }

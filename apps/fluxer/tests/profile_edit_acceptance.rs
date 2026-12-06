@@ -651,6 +651,7 @@ async fn profile_editing_end_to_end() {
         .await;
     rig.page(profile::Message::Bio(BIO.to_owned())).await;
     rig.page(profile::Message::Change(ImageSlot::Avatar)).await;
+    rig.page(profile::Message::UploadFile).await;
     assert!(
         rig.screen.profile.crop.is_some(),
         "a still avatar is cropped"
@@ -748,11 +749,21 @@ async fn profile_editing_end_to_end() {
     assert_eq!(stored.bio.as_deref(), Some(BIO));
     assert_eq!(stored.pronouns.as_deref(), Some("they/them"));
 
-    // A GIF avatar: no crop, the bytes untouched, an animated hash.
+    // A GIF avatar: its crop step (#1096), "Skip cropping", the bytes untouched, an animated
+    // hash.
     let gif = picture(Kind::Avatar, "acceptance-gif", "image/gif");
     rig.offer(&format!("{FILE_MARK}-avatar.gif"), &gif);
     rig.page(profile::Message::Change(ImageSlot::Avatar)).await;
-    assert!(rig.screen.profile.crop.is_none(), "a GIF is not cropped");
+    rig.page(profile::Message::UploadFile).await;
+    assert!(
+        rig.screen
+            .profile
+            .crop
+            .as_ref()
+            .is_some_and(profile::AvatarCrop::is_animated),
+        "a GIF's crop step"
+    );
+    rig.page(profile::Message::Crop(CropStep::CropSkip)).await;
     let app = rig.save_and_settle().await;
     let hash = me(&app).avatar.clone().expect("an avatar");
     assert!(hash.starts_with("a_"), "animated: {hash}");
@@ -781,20 +792,33 @@ async fn profile_editing_end_to_end() {
     );
     assert!(rig.stored(&app).await.avatar.is_none());
 
-    // A banner.
+    // A banner: a 16:9 picture cropped to 17:6 (#1096), sent as the crop's PNG.
     let banner = picture(Kind::Banner, "acceptance-banner", "image/jpeg");
     rig.offer(&format!("{FILE_MARK}-banner.jpg"), &banner);
     rig.page(profile::Message::Change(ImageSlot::Banner)).await;
+    rig.page(profile::Message::UploadFile).await;
+    assert!(
+        rig.screen
+            .profile
+            .crop
+            .as_ref()
+            .is_some_and(|open| open.slot == ImageSlot::Banner),
+        "the banner's crop step"
+    );
+    rig.page(profile::Message::Crop(CropStep::CropSave)).await;
+    let cropped = rig.cropped.clone().expect("the cropped banner");
+    let decoded = ::image::load_from_memory(&cropped).expect("a PNG");
+    assert_eq!((decoded.width(), decoded.height()), (192, 68), "17:6");
     let app = rig.save_and_settle().await;
     let banner_hash = me(&app).banner.clone().expect("a banner");
     let served = rig
         .media(&app, &format!("banners/{ME}/{banner_hash}.webp"))
         .await;
-    assert!(served == banner, "the banner as picked");
+    assert!(served == *cropped, "the cropped banner");
     let patches = rig.patches_when(4).await;
     assert_eq!(
         patches[3]["request"]["banner"],
-        "data:image/jpeg;base64,<redacted>"
+        "data:image/png;base64,<redacted>"
     );
 
     // The account's other session saves the profile while the form is clean: it follows.
@@ -877,6 +901,7 @@ async fn profile_editing_end_to_end() {
         .and_then(|file| file.set_len(10 * 1024 * 1024 + 1))
         .expect("a large file");
     rig.page(profile::Message::Change(ImageSlot::Avatar)).await;
+    rig.page(profile::Message::UploadFile).await;
     let app = rig
         .wait_for("the alert", |app| app.profile_edit.notice.is_some())
         .await;
@@ -900,6 +925,7 @@ async fn profile_editing_end_to_end() {
     let before = rig.patches().len();
     rig.offer(&format!("{FILE_MARK}-text.png"), b"not a picture at all\n");
     rig.page(profile::Message::Change(ImageSlot::Avatar)).await;
+    rig.page(profile::Message::UploadFile).await;
     let app = rig.save_refused().await;
     let error = refusal(&app).expect("an error");
     assert!(!error.contains(FILE_MARK), "no file name in the message");
@@ -928,6 +954,7 @@ async fn profile_editing_end_to_end() {
         rig.page(profile::Message::Bio(format!("{BIO} round")))
             .await;
         rig.page(profile::Message::Change(ImageSlot::Avatar)).await;
+        rig.page(profile::Message::UploadFile).await;
         rig.page(profile::Message::Crop(CropStep::CropSkip)).await;
         rig.dirty().await;
         rig.click(Screen::ProfileSave).await;
@@ -1181,6 +1208,7 @@ async fn without_the_grants() {
     );
     let asked = *rig.dialogs.asked.lock().unwrap();
     rig.page(profile::Message::Change(ImageSlot::Banner)).await;
+    rig.page(profile::Message::UploadFile).await;
     assert_eq!(*rig.dialogs.asked.lock().unwrap(), asked, "no dialog");
 
     // A GIF avatar is refused before any request.
@@ -1188,6 +1216,7 @@ async fn without_the_grants() {
     assert!(gif.len() < 65_536, "under the restricted limit");
     rig.offer(&format!("{FILE_MARK}-restricted.gif"), &gif);
     rig.page(profile::Message::Change(ImageSlot::Avatar)).await;
+    rig.page(profile::Message::UploadFile).await;
     assert!(rig.screen.profile.crop.is_none(), "a GIF is not cropped");
     let app = rig
         .wait_for("the refusal", |app| app.profile_edit.notice.is_some())

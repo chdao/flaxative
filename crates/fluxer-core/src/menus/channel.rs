@@ -4,7 +4,9 @@
 //! As the original's desktop menus (`AM/ChannelContextMenu.tsx`,
 //! `AM/items/ChannelMenuData.tsx:429-632`, `AM/CategoryContextMenu.tsx`,
 //! `AM/items/CategoryMenuData.tsx:263-339`), with the rows of features not built here left
-//! out (favourites, developer items, "Delete my messages", P2P calls: spec §3.2 "O").
+//! out (favourites, "Delete my messages", P2P calls: spec §3.2 "O"). In developer mode
+//! "Debug channel" opens the copy row's group ([`crate::record_debug`], #1243); the
+//! mature-content reset beside it is not built (no mature-content gate).
 //!
 //! The administration rows (Server administration 20; spec §3.1 rows 59–61): "Edit
 //! channel" and "Duplicate channel" in their own group after the notification rows, "Delete
@@ -132,11 +134,13 @@ pub fn channel(app: &App, channel_id: Snowflake) -> MenuModel {
 
     let (manage, destructive) = channel_admin_rows(app, channel);
 
-    let ids = vec![MenuItem::action(
+    // `debugItems`: "Debug channel" in developer mode (#1243), then the copy row.
+    let mut ids: Vec<MenuItem> = debug_channel(app, channel_id).into_iter().collect();
+    ids.push(MenuItem::action(
         "copy-channel-id",
         "Copy channel ID",
         UserAction::CopyId(IdKind::Channel, channel_id),
-    )];
+    ));
 
     MenuModel {
         groups: vec![
@@ -149,6 +153,17 @@ pub fn channel(app: &App, channel_id: Snowflake) -> MenuModel {
             destructive,
         ],
     }
+}
+
+/// "Debug channel" (developer mode, [`crate::record_debug`]).
+pub(super) fn debug_channel(app: &App, channel_id: Snowflake) -> Option<MenuItem> {
+    crate::record_debug::row_if_shown(
+        app,
+        crate::record_debug::RecordDebug {
+            kind: crate::record_debug::RecordKind::Channel,
+            id: channel_id,
+        },
+    )
 }
 
 /// The user's permissions in `channel`; none while logged out.
@@ -315,11 +330,13 @@ pub fn category(app: &App, category_id: Snowflake) -> MenuModel {
         );
     }
 
-    let ids = vec![MenuItem::action(
+    // `utilityItems`: "Debug channel" first in developer mode (#1243).
+    let mut ids: Vec<MenuItem> = debug_channel(app, category_id).into_iter().collect();
+    ids.push(MenuItem::action(
         "copy-category-id",
         "Copy category ID",
         UserAction::CopyId(IdKind::Category, category_id),
-    )];
+    ));
 
     let mute = vec![mute::item(
         app,

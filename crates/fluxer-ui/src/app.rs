@@ -2013,6 +2013,10 @@ impl Shell {
         self.local
             .fonts
             .set_window_scale(scale_factor(&self.app), self.local.media.monitor_scale);
+        // Entity pictures at the window's density, as the web app asks for them at its
+        // device pixel ratio (#213): 320 px avatars and icons on a 2x display.
+        let density = main::media::banner_scale(&self.app, &self.local.media);
+        self.local.media.images.set_density(density);
         // With one account its group is the shown one; while one is being added, every
         // listed account's group is beside it.
         let mut others: Vec<url::Url> = rail_model(&self.client)
@@ -3064,6 +3068,10 @@ impl Shell {
                         fluxer_core::voice::VoiceConnectionChoice::Cancel,
                     )))
                 }
+                // A developer-mode "Debug …" dialog (#1243).
+                WindowEvent::Escape if self.app.record_debug.is_some() => {
+                    self.send(CoreEvent::User(UserAction::CloseRecordDebug))
+                }
                 // The voice refusal and moderation failure alerts (Daily use 36).
                 WindowEvent::Escape if fluxer_core::voice::voice_refusal(&self.app).is_some() => {
                     self.send(CoreEvent::User(UserAction::DismissVoiceError))
@@ -4055,6 +4063,77 @@ impl Shell {
                     })
                 }))
             }
+            // A GIF chosen as the avatar or banner (#1097): its first file that comes whole
+            // from the media host, kept as a file and read as a picked one.
+            settings::Outcome::DownloadProfileGif(request) => {
+                let settings::profile::GifDownload {
+                    slot,
+                    urls,
+                    name,
+                    max,
+                } = request;
+                let failed = profile_message(settings::profile::Message::GifFailed(slot));
+                match (self.local.media.images.loader(), self.local_files.clone()) {
+                    (Some(loader), Some(files)) => self.for_shown(Task::perform(
+                        async move {
+                            for url in urls {
+                                if let Ok(bytes) = loader.download(url, max).await
+                                    && !bytes.is_empty()
+                                {
+                                    return Some(bytes);
+                                }
+                            }
+                            None
+                        },
+                        move |bytes| {
+                            let kept = bytes.and_then(|bytes| {
+                                let shared = Arc::new(bytes.clone());
+                                files
+                                    .keep_downloaded(bytes, name.clone(), "image/gif".to_owned())
+                                    .map(|file| (file, shared))
+                            });
+                            match kept {
+                                Some((file, bytes)) => {
+                                    profile_message(settings::profile::Message::Read {
+                                        slot,
+                                        file,
+                                        bytes: Some(bytes),
+                                    })
+                                }
+                                None => {
+                                    profile_message(settings::profile::Message::GifFailed(slot))
+                                }
+                            }
+                        },
+                    )),
+                    _ => Task::done(failed),
+                }
+            }
+            // An animated pick cropped frame by frame on its own thread (#1096), then its GIF
+            // named as a downloaded file is.
+            settings::Outcome::CropAnimatedProfileImage { file_id, job } => {
+                self.for_shown(Task::run(
+                    crate::screens::main::dms::animated_crop::run(job),
+                    move |progress| {
+                        profile_message(settings::profile::Message::CropProgress {
+                            file_id,
+                            progress,
+                        })
+                    },
+                ))
+            }
+            settings::Outcome::KeepCroppedGif { gif, name } => match &self.local_files {
+                Some(files) => {
+                    match files.keep_downloaded(gif.as_ref().clone(), name, "image/gif".to_owned())
+                    {
+                        Some(file) => self.for_shown(Task::done(profile_message(
+                            settings::profile::Message::Cropped(file),
+                        ))),
+                        None => Task::none(),
+                    }
+                }
+                None => Task::none(),
+            },
             settings::Outcome::KeepCroppedAvatar(png) => match &self.local_files {
                 Some(files) => {
                     let file = files.keep_pasted(png.as_ref().clone());

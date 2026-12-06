@@ -76,6 +76,7 @@ pub mod leave;
 pub mod nickname;
 pub mod notification_settings;
 pub mod reactors;
+pub mod record_debug;
 pub mod report;
 pub mod sudo;
 pub mod timeout;

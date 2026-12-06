@@ -129,7 +129,7 @@ pub fn user(app: &App, context: UserMenuContext) -> MenuModel {
         return MenuModel {
             groups: vec![
                 vec![view_profile(target.id, context.guild_id)],
-                vec![copy_user_id(target.id)],
+                advanced(app, target.id, None),
             ],
         };
     }
@@ -177,7 +177,7 @@ fn member_menu(
             moderation_rows(app, guild_id, target.id),
             cosmetics_rows(app, guild_id, target.id),
             roles(app, guild_id, target.id).into_iter().collect(),
-            vec![copy_user_id(target.id)],
+            advanced(app, target.id, Some(guild_id)),
         ],
     }
 }
@@ -419,7 +419,7 @@ fn default_menu(
             owner,
             social_rows,
             report_rows(app, target, context.message),
-            vec![copy_user_id(target.id)],
+            advanced(app, target.id, None),
         ],
     }
 }
@@ -445,7 +445,7 @@ fn dm_user_menu(
             groups: vec![
                 mark_read,
                 vec![view_profile(target.id, None), close],
-                vec![copy_user_id(target.id)],
+                advanced(app, target.id, None),
             ],
         };
     }
@@ -472,7 +472,7 @@ fn dm_user_menu(
             first,
             social_rows,
             report_rows(app, target, message),
-            vec![copy_user_id(target.id)],
+            advanced(app, target.id, None),
         ],
     }
 }
@@ -693,6 +693,43 @@ fn report_message(channel_id: Snowflake, message_id: Snowflake) -> MenuItem {
         }),
     )
     .with_danger()
+}
+
+/// The advanced group (`renderAdvancedMenuGroup`, the member menu's last group): in
+/// developer mode "Debug user" and, for a member of `guild_id`, "Debug member"
+/// ([`record_debug`](crate::record_debug), #1243), then "Copy user ID".
+pub(super) fn advanced(
+    app: &App,
+    user_id: Snowflake,
+    guild_id: Option<Snowflake>,
+) -> Vec<MenuItem> {
+    use crate::record_debug::{RecordDebug, RecordKind, row_if_shown};
+    let mut rows: Vec<MenuItem> = row_if_shown(
+        app,
+        RecordDebug {
+            kind: RecordKind::User,
+            id: user_id,
+        },
+    )
+    .into_iter()
+    .collect();
+    if let Some(guild_id) = guild_id
+        && app
+            .guilds
+            .by_id
+            .get(&guild_id)
+            .is_some_and(|guild| guild.members.contains_key(&user_id))
+    {
+        rows.extend(row_if_shown(
+            app,
+            RecordDebug {
+                kind: RecordKind::Member { guild_id },
+                id: user_id,
+            },
+        ));
+    }
+    rows.push(copy_user_id(user_id));
+    rows
 }
 
 pub(super) fn copy_user_id(user_id: Snowflake) -> MenuItem {

@@ -30,6 +30,14 @@
 //!   emoji after the member's name in the voice sidebar and over their call tile) for as
 //!   long as its effect shows, unless motion is reduced ([`sound_playing_animates`]).
 //!
+//! The original's data saver (`useShouldAnimate.ts:62-76`, `useSaveData`: the browser's
+//! `navigator.connection.saveData`) stops every animation; a desktop Chromium never sets it
+//! (it is the mobile browsers' Lite mode), so the Electron app always animates as above, and
+//! so does this client (#213). Entity pictures are asked for at the window's density, the
+//! monitor's factor times the zoom ([`banner_scale`], `Images::set_density`,
+//! `images::at_density`), as the web app asks at its `devicePixelRatio`: 320 px avatars and
+//! icons on a 2x display (#213).
+//!
 //! Hover ends when the window loses the focus (`useHover.ts:56-75`), so nothing plays
 //! behind another window except someone speaking, unless "Stay fully interactive when
 //! unfocused" is on.
@@ -1089,6 +1097,11 @@ pub fn wanted(model: &MainModel, app: &App, local: &crate::app::Local) -> (Vec<U
         app,
         &local.account.guild_settings.overview,
     );
+    still.extend(gifs);
+    animated.extend(playing);
+    // Settings → Profile: "Choose a GIF"'s previews (#1097).
+    let (gifs, playing) =
+        crate::screens::settings::profile::gif_wanted(app, &local.settings.profile);
     still.extend(gifs);
     animated.extend(playing);
     // Community settings → Soundboard: the sounds' emoji and its dialogs' (#1573), the

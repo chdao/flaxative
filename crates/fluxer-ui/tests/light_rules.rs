@@ -430,3 +430,37 @@ fn the_action_toolbar_shadow_is_lighter_in_light() {
         assert!((shadow.blur_radius - 14.0).abs() < f32::EPSILON);
     }
 }
+
+/// `AssetSourceModal.module.css:63-70`: the image source picker's icon, its disc and the
+/// hovered card's border are `--brand-primary` in Light, `--brand-primary-light` elsewhere.
+#[test]
+fn the_image_source_picker_uses_the_strong_brand_in_light() {
+    let light = &Theme::LIGHT;
+    assert_eq!(
+        palette::asset_source_accent(light),
+        light.colors().brand_primary
+    );
+    for theme in &OTHERS {
+        assert_eq!(
+            palette::asset_source_accent(theme),
+            theme.colors().brand_primary_light
+        );
+    }
+}
+
+/// `VoiceMessagePlayer.module.css:90-92` (the fork): a voice message's played bars are
+/// `--brand-primary-foreground` in Light; the dark themes keep what they drew.
+#[test]
+fn played_voice_bars_use_the_brand_foreground_in_light() {
+    let light = &Theme::LIGHT;
+    assert_eq!(
+        palette::voice_bar_played(light),
+        light.colors().brand_primary_foreground
+    );
+    for theme in &OTHERS {
+        assert_eq!(
+            palette::voice_bar_played(theme),
+            theme.colors().brand_primary
+        );
+    }
+}

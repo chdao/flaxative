@@ -41,6 +41,8 @@ How lines get their version (nothing to do per release):
 
 ### Highlights
 
+- "Change avatar" and "Change banner" in Settings → Profile offer "Choose a GIF" beside "Upload a file", as in the web app (#1097)
+- In developer mode the menus have "Debug user", "Debug member", "Debug channel" and "Debug community", which show the record as JSON, as in the web app; a voice participant's menu has "Copy user ID", and the channel name in the voice panel opens the call's channel (#1243)
 - A community's icon and banner can be a GIF chosen from the GIF picker: "Choose a GIF" sits beside "Upload a file" where the community may use animated pictures (#1568)
 - Community settings have a Soundboard tab, as in the web app: search the community's sounds, see the free slots, upload a sound (also by dropping a file on the window), and preview, edit or delete each sound (#1573)
 - Read aloud: "Speak message", /tts heard from every channel you have not muted (queued, up to 10), automatic narration, and Text-to-speech settings. English uses a natural voice downloaded once (92 MB); other languages your system voice (#1239)
@@ -59,6 +61,10 @@ How lines get their version (nothing to do per release):
 
 ### Fixes
 
+- On a high-resolution display (or with the app zoomed in), avatars, community icons, banners and splashes are now downloaded at the screen's resolution, as in the web app, so they are sharp instead of blurry (#213)
+- In a voice channel's call view, a participant without a camera is shown on their avatar's colour, dimmed, as in the web app, instead of the same grey for everyone (#212)
+- A profile banner is cropped to its 17:6 shape before it is used, and animated avatars and banners can be cropped too, every frame, as in the web app (#1096)
+- In the Light theme the image source picker's icons and hovered card border, and a voice message's played bars, use the stronger brand colour the web app uses there, so they read on the light surfaces (#1209)
 - Profiles open faster: resting on a member, a message author or a voice participant loads their profile ahead, as in the web app; a bio now shows its lists and reveals a spoiler when you click it (#218)
 - The full profile has the friend button (add, remove, accept, cancel or unblock) and a "More" menu with View global / community profile, calls, Copy username, Copy user ID, Remove friend and Block, as in the web app (#629)
 - With Manage Roles, a member's profile has the "Add role" button beside Roles and an X on each role you may manage, so you add and remove roles from the profile as in the web app (#217)

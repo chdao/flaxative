@@ -1747,6 +1747,11 @@ pub enum UserAction {
     /// "Copy username" of the full profile's "More" menu (#629): the user's tag as the
     /// profile shows it (`displayUser.tag`).
     CopyUsername(Snowflake),
+    /// "Debug user", "Debug member", "Debug channel", "Debug community" (developer mode):
+    /// open the record's debug dialog ([`crate::record_debug`], #1243).
+    OpenRecordDebug(crate::record_debug::RecordDebug),
+    /// The debug dialog's X, its backdrop or Escape.
+    CloseRecordDebug,
     /// "Copy channel link" (Daily use 17).
     CopyChannelLink(Snowflake),
     /// "Copy link" of a link channel: its URL (Daily use 17).

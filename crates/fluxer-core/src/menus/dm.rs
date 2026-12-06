@@ -3,8 +3,9 @@
 //! As the original's desktop menus (`AM/DMContextMenu.tsx`, `AM/GroupDMContextMenu.tsx:108-131`,
 //! data `AM/items/DMMenuData.tsx:468-702`): the menu data without its mute rows, then a last
 //! group with the mute row ("Mute @{name}" / "Mute {groupName}", Daily use 12's
-//! [`mute::item`]). Favourites, "Edit group", "Invites", "Delete my messages" and the
-//! developer items are not built (spec §3.2 "O").
+//! [`mute::item`]). Favourites, "Edit group", "Invites" and "Delete my messages" are not
+//! built (spec §3.2 "O"); the developer items are "Debug user" and "Debug channel"
+//! ([`crate::record_debug`], #1243).
 
 use fluxer_proto::models::RelationshipType;
 use fluxer_proto::{ChannelType, Snowflake};
@@ -143,6 +144,21 @@ pub fn dm(app: &App, channel_id: Snowflake) -> MenuModel {
     } else {
         close_dm(channel_id)
     }]);
+
+    // `advancedItems` (developer mode, #1243): "Debug user" for a DM's other user, then
+    // "Debug channel".
+    let mut advanced = Vec::new();
+    if let Some(user) = recipient {
+        advanced.extend(crate::record_debug::row_if_shown(
+            app,
+            crate::record_debug::RecordDebug {
+                kind: crate::record_debug::RecordKind::User,
+                id: user.id,
+            },
+        ));
+    }
+    advanced.extend(super::channel::debug_channel(app, channel_id));
+    groups.push(advanced);
 
     let mut copies = Vec::new();
     if let Some(user) = recipient {

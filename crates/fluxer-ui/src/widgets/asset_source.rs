@@ -74,7 +74,8 @@ pub fn view<'a, M: Clone + 'a>(
 }
 
 /// `.card`: the round icon, the label and the hint, centred; the border turns
-/// `--brand-primary-light` on hover.
+/// `--brand-primary-light` on hover. In Light the icon, its disc and the hover border are
+/// `--brand-primary` (`AssetSourceModal.module.css:63-70`, [`palette::asset_source_accent`]).
 fn card<'a, M: Clone + 'a>(
     icon: IconName,
     label: String,
@@ -86,7 +87,7 @@ fn card<'a, M: Clone + 'a>(
             .width(CARD_GLYPH)
             .height(CARD_GLYPH)
             .style(|theme: &Theme, _| svg::Style {
-                color: Some(theme.colors().brand_primary_light),
+                color: Some(palette::asset_source_accent(theme)),
             }),
     )
     .center(CARD_ICON)
@@ -94,7 +95,7 @@ fn card<'a, M: Clone + 'a>(
         background: Some(
             iced::Color {
                 a: 0.12,
-                ..theme.colors().brand_primary_light
+                ..palette::asset_source_accent(theme)
             }
             .into(),
         ),
@@ -135,7 +136,7 @@ fn card<'a, M: Clone + 'a>(
                 ),
                 text_color: colors.text_primary,
                 border: border::rounded(CARD_RADIUS).width(1).color(if hovered {
-                    colors.brand_primary_light
+                    palette::asset_source_accent(theme)
                 } else {
                     colors.background_modifier_accent
                 }),

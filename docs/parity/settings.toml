@@ -915,7 +915,7 @@ label = "Avatar"
 tags = []
 status = "done"
 owner = "7"
-note = "Settings → Profile (Profile plan; `crates/fluxer-ui/src/screens/settings/profile.rs`, `fluxer_core::profile_edit`, `docs/parity/profile.md`): \"Change avatar\" through the file dialog, the round crop for a still image (\"Skip cropping\"), GIF and APNG sent byte for byte where `feature_animated_avatar` is granted, \"Remove avatar\"; tests `crates/fluxer-ui/tests/settings_profile.rs`, `crates/fluxer-core/tests/profile_images.rs`, `apps/fluxer/tests/profile_edit_runtime.rs`, screenshots `settings_profile_dirty`, `profile_avatar_crop`, `settings_profile_image_refused`. Partial: no GIF picker as source (#1097), animated images are not cropped (#1096)."
+note = "Settings → Profile (Profile plan; `crates/fluxer-ui/src/screens/settings/profile.rs`, `fluxer_core::profile_edit`, `docs/parity/profile.md`): \"Change avatar\" through the file dialog, the round crop for a still image (\"Skip cropping\"), GIF, APNG and animated WebP where `feature_animated_avatar` is granted, offered the crop too (every frame cropped into a GIF, #1096) or sent byte for byte with \"Skip cropping\", \"Remove avatar\"; tests `crates/fluxer-ui/tests/settings_profile.rs`, `crates/fluxer-ui/tests/animated_crop.rs`, `crates/fluxer-core/tests/profile_images.rs`, `apps/fluxer/tests/profile_edit_runtime.rs`, the source picker with \"Upload a file\" and \"Choose a GIF\" (#1097, `settings_profile_gif.rs`); screenshots `settings_profile_dirty`, `profile_avatar_crop`, `profile_avatar_source`, `settings_profile_image_refused`."
 
 [[setting]]
 id = "profile-banner"
@@ -924,7 +924,7 @@ label = "Banner"
 tags = []
 status = "done"
 owner = "7"
-note = "Settings → Profile (Profile plan; `crates/fluxer-ui/src/screens/settings/profile.rs`, `fluxer_core::profile_edit`, `docs/parity/profile.md`): \"Change banner\" and \"Remove banner\" where `feature_animated_banner` is granted, else \"Profile banners are not enabled on this instance.\"; tests `settings_profile.rs` (`banner_row_without_the_grant`), screenshot `settings_profile_no_banner`. Partial: no 17:6 crop, the banner is sent as picked (#1096)."
+note = "Settings → Profile (Profile plan; `crates/fluxer-ui/src/screens/settings/profile.rs`, `fluxer_core::profile_edit`, `docs/parity/profile.md`): \"Change banner\" and \"Remove banner\" where `feature_animated_banner` is granted, else \"Profile banners are not enabled on this instance.\"; the 17:6 crop (\"Crop profile banner\", at most 2048 × 723, animated banners frame by frame, #1096); tests `settings_profile.rs` (`banner_row_without_the_grant`, `banner_is_cropped_to_17_6`), screenshots `settings_profile_no_banner`, `profile_banner_crop`."
 
 [[setting]]
 id = "profile-username"

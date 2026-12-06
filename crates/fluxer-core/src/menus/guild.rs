@@ -89,8 +89,19 @@ pub fn guild(app: &App, guild_id: Snowflake) -> MenuModel {
         "Mute community",
     )];
 
+    // `debugItems`: "Debug community" in its own group in developer mode (#1243).
+    let debug: Vec<MenuItem> = crate::record_debug::row_if_shown(
+        app,
+        crate::record_debug::RecordDebug {
+            kind: crate::record_debug::RecordKind::Community,
+            id: guild_id,
+        },
+    )
+    .into_iter()
+    .collect();
+
     MenuModel {
-        groups: vec![quick, settings, hide, danger, ids, mute],
+        groups: vec![quick, settings, hide, danger, debug, ids, mute],
     }
 }
 

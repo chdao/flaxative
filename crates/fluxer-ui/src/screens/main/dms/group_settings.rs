@@ -301,6 +301,13 @@ impl CropShape {
         max: (2048, 1152),
         height_ratios: (0.5, 1.0),
     };
+    /// `PROFILE_BANNER`: 17:6, at most 2048 × 723 (#1096).
+    pub const PROFILE_BANNER: Self = Self {
+        aspect: 17.0 / 6.0,
+        round: false,
+        max: (2048, 723),
+        height_ratios: (1.0, 1.0),
+    };
 
     /// The "Height" slider is drawn (`heightSliderEnabled`).
     #[must_use]
@@ -474,6 +481,21 @@ impl Crop {
 
     fn reset(&mut self) {
         *self = Self::shaped(self.file_id, self.original.as_ref().clone(), self.shape);
+    }
+
+    /// The crop of every frame of an animated picture (#1096): the same quarter turns,
+    /// rectangle and size as [`Crop::export`]'s, for `bytes`, the picked file, at most
+    /// `max_bytes` written.
+    #[must_use]
+    pub fn animated_job(&self, bytes: Arc<Vec<u8>>, max_bytes: u64) -> super::animated_crop::Job {
+        let frame = self.frame();
+        super::animated_crop::Job {
+            bytes,
+            rotation: self.rotation,
+            source: frame.source,
+            output: frame.output,
+            max_bytes,
+        }
     }
 
     /// The cropped picture: the circle's square (the rectangle) of the picture, at most the
@@ -1039,6 +1061,20 @@ pub fn crop_view_labelled<'a>(
     description: &str,
     save: &str,
 ) -> Element<'a, Message> {
+    crop_view_busy(crop, title, description, save, None)
+}
+
+/// The crop step while an animated picture is being cropped (#1096): `busy` replaces the
+/// primary button's label ("Cropping 42%") and every button but "Cancel" is off
+/// (`ImageCropModal.tsx`'s `isProcessing`).
+pub fn crop_view_busy<'a>(
+    crop: &Crop,
+    title: &str,
+    description: &str,
+    save: &str,
+    busy: Option<&str>,
+) -> Element<'a, Message> {
+    let idle = busy.is_none();
     let frame = crop.frame();
     let scaled = Size::new(
         frame.fitted.width * crop.zoom,
@@ -1143,7 +1179,7 @@ pub fn crop_view_labelled<'a>(
     .spacing(16);
     let mut footer: Vec<Element<'a, Message>> = vec![
         crate::widgets::button::secondary(RESET)
-            .on_press_maybe(crop.has_edits().then_some(Message::CropReset))
+            .on_press_maybe((idle && crop.has_edits()).then_some(Message::CropReset))
             .into(),
         crate::widgets::button::secondary(CANCEL)
             .on_press(Message::CropCancel)
@@ -1152,11 +1188,12 @@ pub fn crop_view_labelled<'a>(
     if crop.skip {
         footer.push(
             crate::widgets::button::secondary(SKIP_CROPPING)
-                .on_press(Message::CropSkip)
+                .on_press_maybe(idle.then_some(Message::CropSkip))
                 .into(),
         );
     }
-    let primary = crate::widgets::button::primary(save).on_press(Message::CropSave);
+    let primary = crate::widgets::button::primary(busy.unwrap_or(save))
+        .on_press_maybe(idle.then_some(Message::CropSave));
     // The original's button grows with its label: a label longer than "Save icon" ("Save
     // avatar") would wrap in the 72 px minimum the icon steps are drawn with.
     footer.push(if save == SAVE_ICON {

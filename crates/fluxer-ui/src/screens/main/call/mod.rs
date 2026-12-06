@@ -432,6 +432,9 @@ pub fn model(app: &App) -> Option<CallViewModel> {
             connection_id: row.connection_id.clone(),
             name: row.display_name.clone(),
             avatar: crate::screens::main::media::user_avatar(app, row.user_id, channel.guild_id),
+            placeholder: fluxer_core::selectors::profile::placeholder_avatar_color(
+                app.users.get(row.user_id),
+            ),
             speaking: shown_speaking(row),
             icons: icons(row),
             current_user: Some(row.user_id) == me

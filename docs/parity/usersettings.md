@@ -138,7 +138,7 @@ The rows that were not `done` in `docs/parity/settings.toml` when the sub-projec
 
 | Area | Original | Status | Native client |
 | --- | --- | --- | --- |
-| Advanced (70) | "Developer mode" (`AdvancedClientDeveloperControls.tsx:7-19`) | done | `ui/advanced.rs` (Settings 20): the switch, the Developer tabs listed with it (`SettingsTab::listed`), "Copy build info" in the status popout, "Copy device ID" in the participant menu. "Copy voice diagnostics" in the status popout, which copies what `--debug-info` prints (#1226; the original copies its stats JSON, which this client does not have). Screenshots `settings_advanced_developer`, `settings_nav_developer_mode`, `status_popout_developer`. Partial: the "Debug …" dialogs are the parity remainder's (20, #1243) |
+| Advanced (70) | "Developer mode" (`AdvancedClientDeveloperControls.tsx:7-19`) | done | `ui/advanced.rs` (Settings 20): the switch, the Developer tabs listed with it (`SettingsTab::listed`), "Copy build info" in the status popout, "Copy device ID" in the participant menu. "Copy voice diagnostics" in the status popout, which copies what `--debug-info` prints (#1226; the original copies its stats JSON, which this client does not have). Screenshots `settings_advanced_developer`, `settings_nav_developer_mode`, `status_popout_developer`. The "Debug …" rows of the menus and their dialogs (`fluxer-core/src/record_debug.rs`, `screens/main/modals/record_debug.rs`, #1243: the record as indented JSON). Partial: the mature-content resets beside them wait for the mature-content gate (20, #1243) |
 | Advanced (71) | "Hide messages from blocked users" (`MessageGroupingUtils.ts:171`) | done | `ui/advanced_chat.rs`, `selectors::message_list` (Settings 20). Screenshot `settings_advanced_chat` |
 | Advanced (72) | "Send file messages in order" (`MessageCommands.tsx:707-736`) | done | Settings 20, `chat::uploads`. Screenshot `settings_advanced_chat` |
 | Advanced (73) | "Voice channel join behavior": double-click; confirm (`AdvancedAppearanceControls.tsx:82-101`) | done | Settings 20. Screenshots `settings_advanced_developer`, `voice_join_confirm` |
@@ -215,7 +215,7 @@ Flaxative yet." (spec §14).
 | D18 | Compact display, message-group spacing, zoom keys | built (rows 9, 10, 12) |
 | D19 | The Account tab | built (rows 24–38) |
 | D20 | Per-community profiles, time zone, badges | 20 (#1243; #1092, #1094, #1095) |
-| D21 | Developer-mode menu items, "Copy build info", "Copy voice diagnostics" | the switch, "Copy build info", "Copy voice diagnostics" (#1226) and "Copy device ID" built (row 70); the "Debug …" dialogs 20 (#1243) |
+| D21 | Developer-mode menu items, "Copy build info", "Copy voice diagnostics" | the switch, "Copy build info", "Copy voice diagnostics" (#1226) and "Copy device ID" built (row 70); the "Debug …" dialogs built (#1243) |
 | D22 | "Switch accounts" | built by Multiple instances and accounts (sub-project 14, #1278, Multi-instance 22): deviation, it opens the Accounts tab (`docs/parity/multi-instance.md`) |
 | D23 | Favourites | 20 (#1243) |
 | D24 | "Hide messages from blocked users", the faded option for muted channels, unread badge customization | the first two built (rows 71, 16); the third 20 (#1243) |

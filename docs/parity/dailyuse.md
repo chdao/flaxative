@@ -74,7 +74,7 @@ lightbox's "Copy link" toasts "Link copied to clipboard" over the lightbox, and 
 | Channel menu | Notification settings | done | the guild's notification settings modal (Daily use 30) |
 | Channel menu | Show new posts as unread (forum checkbox) | later (20) | forum read preferences; the parity remainder (Settings spec §4.2, #1243) |
 | Channel menu | Edit channel, Duplicate channel (MANAGE_CHANNELS) | done | Server admin 20, 27, 29 (`fluxer-core/src/menus/channel.rs`); screenshot `channel_menu_admin`; the screens in `serveradmin.md` |
-| Channel menu | Debug channel, Reset mature content agreement state (developer mode) | later (20) | the "Debug …" dialogs and the mature-content gate; developer mode itself is built (Settings 20); the parity remainder (Settings spec §4.2, #1243) |
+| Channel menu | Debug channel, Reset mature content agreement state (developer mode) | done | "Debug channel" before "Copy channel ID"; `fluxer-core/src/record_debug.rs`, `screens/main/modals/record_debug.rs`: the record as indented JSON (the wire form, not the web model's `toJSON()`) in a JSON code block, test `settings_advanced_rows::debug_dialogs_only_in_developer_mode` (#1243). Partial: "Reset mature content agreement state" waits for the mature-content gate (the parity remainder, #1243) |
 | Channel menu | Copy channel ID (always) | done | |
 | Channel menu | Delete channel (MANAGE_CHANNELS) | done | Server admin 20, 27; screenshots `channel_menu_admin`, `delete_channel_confirm` in `serveradmin.md` |
 | Channel menu | Delete my messages | later (10) | Server administration spec §16: needs its identity check, not administration of a community |
@@ -94,7 +94,7 @@ lightbox's "Copy link" toasts "Link copied to clipboard" over the lightbox, and 
 | Category menu | Mark as read (always shown, disabled when nothing is unread; acks every child) | done | `fluxer-core/src/menus/channel.rs` (Daily use 17); screenshot `category_menu` |
 | Category menu | Collapse category / Expand category; Collapse all categories / Expand all categories (synced `collapsed`) | done | screenshot `category_menu` |
 | Category menu | Edit category, Delete category | done | Server admin 20, 27, 29; screenshots `category_menu_admin`, `delete_category_confirm` in `serveradmin.md` |
-| Category menu | Reset mature content agreement state, Debug channel | later (20) | the "Debug …" dialogs and the mature-content gate; developer mode itself is built (Settings 20); the parity remainder (Settings spec §4.2, #1243) |
+| Category menu | Reset mature content agreement state, Debug channel | done | "Debug channel" before "Copy category ID"; `fluxer-core/src/record_debug.rs`, `screens/main/modals/record_debug.rs`: the record as indented JSON (the wire form, not the web model's `toJSON()`) in a JSON code block, test `settings_advanced_rows::debug_dialogs_only_in_developer_mode` (#1243). Partial: "Reset mature content agreement state" waits for the mature-content gate (the parity remainder, #1243) |
 | Category menu | Copy category ID (always) | done | |
 | Category menu | Mute category ▸ / Unmute category | done | screenshot `category_menu` |
 
@@ -112,7 +112,7 @@ lightbox's "Copy link" toasts "Link copied to clipboard" over the lightbox, and 
 | Guild menu | Hide muted channels (checkbox, the guild's `hide_muted_channels`) | done | screenshot `guild_menu` |
 | Guild menu | Delete my messages | later (10) | Server administration spec §16: needs its identity check, not administration of a community |
 | Guild menu | Leave community (not the owner) | done | the leave modal (Daily use 33, 34b) |
-| Guild menu | Debug community, Reset mature content agreement state | later (20) | the "Debug …" dialogs and the mature-content gate; developer mode itself is built (Settings 20); the parity remainder (Settings spec §4.2, #1243) |
+| Guild menu | Debug community, Reset mature content agreement state | done | "Debug community" in its own group before "Copy community ID"; `fluxer-core/src/record_debug.rs`, `screens/main/modals/record_debug.rs`: the record as indented JSON (the wire form, not the web model's `toJSON()`) in a JSON code block, test `settings_advanced_rows::debug_dialogs_only_in_developer_mode` (#1243). Partial: "Reset mature content agreement state" waits for the mature-content gate (the parity remainder, #1243) |
 | Guild menu | Copy community ID | done | |
 | Guild menu | Mute community ▸ / Unmute community | done | screenshot `guild_menu` |
 | Guild menu | Join, Stop previewing (while previewing) | later (20) | no guild preview: invites join directly (spec §13, §17 Q11); the parity remainder (Settings spec §4.2, #1243) |
@@ -162,7 +162,7 @@ Unblock (#636).
 | User menu | Remove from thread | done | in the thread members popout (Text chat 46) |
 | User menu | Transfer ownership, Timeout / Remove timeout, Kick member, Ban member | done | Server admin 13, 19, 20, 27, 33; screenshots `member_menu_moderation`, `timeout_modal`, `kick_confirm`, `ban_modal`, `transfer_ownership_modal` in `serveradmin.md` |
 | User menu | Roles ▸ | done | a read-only list without MANAGE_ROLES, screenshot `member_menu_moderator`; checkboxes with it (#640, Server admin 27), screenshot `member_menu_roles_checkboxes` in `serveradmin.md` |
-| User menu | Debug user, Debug member | later (20) | the "Debug …" dialogs; developer mode itself is built (Settings 20); the parity remainder (Settings spec §4.2, #1243) |
+| User menu | Debug user, Debug member | done | `menus/user.rs` `advanced`: "Debug user" and, for a member, "Debug member" before "Copy user ID"; `fluxer-core/src/record_debug.rs`, `screens/main/modals/record_debug.rs`: the record as indented JSON (the wire form, not the web model's `toJSON()`) in a JSON code block, test `settings_advanced_rows::debug_dialogs_only_in_developer_mode` (#1243) |
 | User menu | Copy user ID (always) | done | |
 | User menu | Group DM: Remove from group (owner) | done | `menus/user.rs`, moved from Text chat's DM member list |
 | User menu | Group DM: Change group nickname, Make group owner | later (10) | group DM administration (Server administration spec §16) |
@@ -179,12 +179,12 @@ Unblock (#636).
 | DM menu | Invite to community ▸, the relationship row ("Remove friend" in danger), Block / Unblock | done | screenshot `dm_menu` |
 | DM menu | Delete my messages | later (10) | Server administration spec §16: needs its identity check |
 | DM menu | Close DM (confirm "Close your DM with {displayName}? You can reopen it anytime.") | done | screenshot `dm_menu`; the DM list's X closes at once (`useDMListItemHandlers.tsx:139-143`) |
-| DM menu | Developer items | later (20) | developer mode is built (Settings 20); the DM menu's developer rows are not; the parity remainder (Settings spec §4.2, #1243) |
+| DM menu | Developer items | done | `menus/dm.rs`: "Debug user" and "Debug channel" in their own group before the copy rows; `fluxer-core/src/record_debug.rs`, `screens/main/modals/record_debug.rs`: the record as indented JSON (the wire form, not the web model's `toJSON()`) in a JSON code block, test `settings_advanced_rows::debug_dialogs_only_in_developer_mode` (#1243) |
 | DM menu | Copy user ID, Copy channel ID | done | screenshot `dm_menu` |
 | DM menu | Mute @{name} ▸ / Unmute @{name} | done | the `@me` scope's `channel_overrides`; screenshot `dm_menu`; a muted DM row is drawn muted (`.dmItemMuted`: `--text-tertiary-muted`, opacity 0.5; #633) |
 | Group DM menu | Mark as read, Pin group DM / Unpin group DM, Leave group, Copy channel ID, Mute {groupName} ▸ | done | screenshot `group_dm_menu`; "Leave group" opens the leave confirm (screenshot `leave_group_confirm`) |
 | Group DM menu | Edit group, Invites (group invites modal) | later (10) | Edit group is in the DM header (Text chat 32); group invites are group DM administration (Server administration spec §16) |
-| Group DM menu | Favourites, Delete my messages, Debug channel | later (20) | as the 1:1 DM's rows; the parity remainder (Settings spec §4.2, #1243) |
+| Group DM menu | Favourites, Delete my messages, Debug channel | later (20) | Partial: "Debug channel" is built (the DM menu's row, #1243); favourites and "Delete my messages" as the 1:1 DM's rows; the parity remainder (Settings spec §4.2, #1243) |
 
 ### (g) Message menu
 

@@ -251,6 +251,8 @@ pub enum Message {
     CommunityProfile(modals::community_profile::Message),
     /// Something happened in a voice refusal modal (Daily use 36).
     VoiceRefusal(modals::voice_refusal::Message),
+    /// Something happened in a developer-mode "Debug …" dialog (#1243).
+    RecordDebug(modals::record_debug::Message),
     /// Something happened in "Voice connection confirmation" (#1539).
     VoiceConnectionConfirm(modals::voice_connection_confirm::Message),
     /// The user area's avatar and name were clicked, or something happened in the status
@@ -438,6 +440,7 @@ impl Message {
             },
             Self::Profile(message) => return profile_action(message),
             Self::VoiceRefusal(message) => return modals::voice_refusal::update(message).pop(),
+            Self::RecordDebug(message) => modals::record_debug::update(message),
             Self::VoiceConnectionConfirm(message) => {
                 modals::voice_connection_confirm::update(message)
             }
@@ -2181,6 +2184,8 @@ pub enum Modal {
     Reactors,
     AttachmentEdit,
     VoiceRefusal,
+    /// A developer-mode "Debug …" dialog (#1243).
+    RecordDebug,
     /// "Voice connection confirmation" (#1539).
     VoiceConnectionConfirm,
     ModerationFailure,
@@ -2240,12 +2245,13 @@ pub enum Modal {
 
 impl Modal {
     /// Every modal layer.
-    pub const ALL: [Self; 40] = [
+    pub const ALL: [Self; 41] = [
         Self::FriendPicker,
         Self::GroupSettings,
         Self::Reactors,
         Self::AttachmentEdit,
         Self::VoiceRefusal,
+        Self::RecordDebug,
         Self::VoiceConnectionConfirm,
         Self::ModerationFailure,
         Self::UploadErrors,
@@ -2298,6 +2304,7 @@ impl Modal {
             // Either composer's tray (#621).
             Self::AttachmentEdit => attachment_form(local).is_some(),
             Self::VoiceRefusal => modals::voice_refusal::model(app).is_some(),
+            Self::RecordDebug => modals::record_debug::model(app).is_some(),
             Self::VoiceConnectionConfirm => modals::voice_connection_confirm::model(app).is_some(),
             Self::ModerationFailure => fluxer_core::voice::moderation_failure(app).is_some(),
             Self::UploadErrors => modals::upload_errors::model(app).is_some(),
@@ -2860,6 +2867,15 @@ pub fn view<'a>(
         None => alone(screen),
     };
     let screen = participant_menu::failure_over(screen, app);
+    // A developer-mode "Debug …" dialog (#1243).
+    let screen = match modals::record_debug::model(app) {
+        Some(dialog) => modals::record_debug::over(
+            screen,
+            &dialog,
+            Message::RecordDebug(modals::record_debug::Message::Close),
+        ),
+        None => alone(screen),
+    };
     // "Voice connection confirmation": the user is in the channel on another device (#1539).
     let screen = match modals::voice_connection_confirm::model(app) {
         Some(confirm) => modals::voice_connection_confirm::over(
