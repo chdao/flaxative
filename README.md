@@ -36,6 +36,11 @@ It is in daily use and ships as nightly and stable builds that update themselves
 - **Voice and video:** voice channels and DM calls, push-to-talk, per-user volume, the
   soundboard with entrance sounds, cameras, and screen sharing with sound (AV1 or H.264,
   encoded on your GPU when it can).
+- **Name banners and fonts:** stand out in the member list with a banner behind your name
+  and a font for it, per community or everywhere: the community's own banners, your personal
+  banner (animated too) and flag banners, plus community tags beside names. Admins upload and
+  moderate a community's banners. These come from the Fluxer server fork Flaxative grows
+  with: on a server that does not offer them, nothing is shown or sent.
 - **Several accounts at once:** sign in to as many accounts and instances as you like, all
   live in one window, with one call for the whole client.
 - **In-game overlay:** see who is in your call and who is talking, drawn over your games on
@@ -83,6 +88,23 @@ It is in daily use and ships as nightly and stable builds that update themselves
   <tr>
     <td align="center">Calls with cameras and screen shares</td>
     <td align="center">The soundboard</td>
+  </tr>
+</table>
+
+### Name banners and fonts
+
+<p align="center">
+  <img src="docs/readme/member-banners.png" alt="Member list rows with a community banner, a flag banner and a personal banner" width="820">
+</p>
+
+<table>
+  <tr>
+    <td width="50%"><img src="docs/readme/banner-picker.png" alt="Choosing a name banner and a name font"></td>
+    <td width="50%"><img src="docs/screenshots/guild-settings-banners.png" alt="A community's banners in its settings"></td>
+  </tr>
+  <tr>
+    <td align="center">Pick a banner and a font, for one community or all</td>
+    <td align="center">Communities upload their own banners</td>
   </tr>
 </table>
 

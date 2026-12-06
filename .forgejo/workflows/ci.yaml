@@ -403,7 +403,7 @@ jobs:
     runs-on: windows
     timeout-minutes: 90
     env:
-      CARGO_TARGET_DIR: R:\fcargo\fluxer-native
+      CARGO_TARGET_DIR: R:\fcargo\flaxative
       # The target dir is shared by every branch and persists between runs; incremental
       # artifacts are what make it grow without bound (#51).
       CARGO_INCREMENTAL: "0"
@@ -563,8 +563,10 @@ jobs:
           # The runner is persistent and its C: drive filled up once (#51). When free space is
           # low, drop this project's own build caches (nothing else) and rebuild from scratch.
           # The old target dirs on C: (before the move to R:) are this project's too: free them.
-          foreach ($old in @('C:\fcargo\fluxer-native', 'C:\fcargo\fluxer-native-xtask')) {
-            if (Test-Path $old) { cmd /c "rmdir /s /q `"$old`" 2>&1" | Log; "disk: removed $old (moved to R:)" | Log }
+          # R:\fcargo\fluxer-native was the cache before the app crates were renamed (flaxative-*):
+          # its artefacts no longer match anything, and keeping them filled R: (run 652).
+          foreach ($old in @('C:\fcargo\fluxer-native', 'C:\fcargo\fluxer-native-xtask', 'R:\fcargo\fluxer-native', 'R:\fcargo\fluxer-native-xtask')) {
+            if (Test-Path $old) { cmd /c "rmdir /s /q `"$old`" 2>&1" | Log; "disk: removed the old cache $old" | Log }
           }
           $drive = (Split-Path -Qualifier $env:CARGO_TARGET_DIR).TrimEnd(':')
           $freeGb = [math]::Round((Get-PSDrive $drive).Free / 1GB, 1)

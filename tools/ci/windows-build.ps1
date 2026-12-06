@@ -24,7 +24,7 @@
 # stamps recorded under another path are dropped (a full rebuild of the path crates) rather than
 # reused.
 #
-# The lock (an exclusive open of R:\fcargo\fluxer-native.lock, released by Windows when the
+# The lock (an exclusive open of R:\fcargo\flaxative.lock, released by Windows when the
 # step's process exits, also when it is killed) covers the junction, the stamps and the target
 # dirs, so two jobs on one runner never build through each other's junction. A junction left by
 # a crashed job is replaced; a real directory at the fixed path is never removed.

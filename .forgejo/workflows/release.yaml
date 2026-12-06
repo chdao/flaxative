@@ -168,7 +168,7 @@ jobs:
             tag_name: $tag,
             target_commitish: $sha,
             name: ("Flaxative " + $version + (if $pre == "true" and $branch != "" then " (" + $branch + ")" else "" end)),
-            body: ("Flaxative " + $version + ", built from " + $sha + " (formerly Fluxer Native).\n\nLinux: `Flaxative-" + $version + "-linux-x86_64.AppImage` (x86_64, glibc 2.35 or newer, PipeWire 0.3.53 or newer: Ubuntu 24.04+, Debian 12+, Fedora 36+, Arch; needs ALSA, PipeWire, GLib and libva: `libasound2t64 libpipewire-0.3-0t64 libglib2.0-0t64 libva2 libva-drm2` on Ubuntu 24.04+, `libasound2 libpipewire-0.3-0 libglib2.0-0 libva2 libva-drm2` on Debian 12, `alsa-lib pipewire-libs glib2 libva` on Fedora, `alsa-lib libpipewire glib2 libva` on Arch; screen sharing on Wayland also needs xdg-desktop-portal with a backend for the desktop). Windows: `Flaxative-" + $version + "-win-x64-Setup.exe` (installer: per-user, no administrator rights, Start-menu and Desktop shortcuts, uninstall from Installed apps; the `.nupkg` and `releases.nightly.json` are its update files). Both include FFmpeg under the LGPL v2.1+ (licence, notice and source links in the package). Checksums: `SHA256SUMS`."),
+            body: ("**Flaxative " + $version + "**" + (if $pre == "true" then " · nightly build" else "" end) + "\n\n## Downloads\n\n| Platform | File | |\n|---|---|---|\n| **Linux** (x86_64) | `Flaxative-" + $version + "-linux-x86_64.AppImage` | Make it executable (`chmod +x`) and run it |\n| **Windows** 10 or newer | `Flaxative-" + $version + "-win-x64-Setup.exe` | Installs for your user, no administrator rights |\n\nThe files are listed below; check them against `SHA256SUMS`. Once installed, Flaxative updates itself.\n\n<!-- whats-new -->\n\n<details>\n<summary><b>Linux requirements</b></summary>\n\nglibc 2.35 or newer and PipeWire 0.3.53 or newer. The AppImage needs ALSA, PipeWire, GLib and libva from the system:\n\n| Distribution | Packages |\n|---|---|\n| Ubuntu 24.04+ | `libasound2t64 libpipewire-0.3-0t64 libglib2.0-0t64 libva2 libva-drm2` |\n| Debian 12 | `libasound2 libpipewire-0.3-0 libglib2.0-0 libva2 libva-drm2` |\n| Fedora 36+ | `alsa-lib pipewire-libs glib2 libva` |\n| Arch | `alsa-lib libpipewire glib2 libva` |\n\nScreen sharing on Wayland also needs `xdg-desktop-portal` with the backend of your desktop.\n</details>\n\n<details>\n<summary><b>Windows installer</b></summary>\n\nPer-user install with Start-menu and Desktop shortcuts; uninstall from Settings → Apps → Installed apps. The `.nupkg` and `releases.*.json` files are for the built-in updater.\n</details>\n\n<sub>Built from commit `" + $sha + "`. Both packages include FFmpeg under the LGPL v2.1+ (licence, notice and source links in the package). Flaxative was formerly Fluxer Native.</sub>"),
             draft: true,
             prerelease: ($pre == "true")
           }')
@@ -572,7 +572,7 @@ jobs:
     env:
       # ci.yaml's target dir: the release profile built by its packaging test is reused.
       # R:, as ci.yaml: C: fills up (run 240 ran out of disk there).
-      CARGO_TARGET_DIR: R:\fcargo\fluxer-native
+      CARGO_TARGET_DIR: R:\fcargo\flaxative
       CARGO_INCREMENTAL: "0"
       # Free space on R: below which CI's debug dir (in the same target dir) is dropped before
       # the package build, as the Linux job's guard: run 623 started after a warm CI run had
@@ -992,7 +992,7 @@ jobs:
             if curl -fsS --retry 3 --retry-all-errors -H "Authorization: token $GITHUB_TOKEN" \
                 -o release.json "$API/releases/$RELEASE_ID" &&
               jq -e 'type == "object"' release.json >/dev/null &&
-              jq --rawfile notes notes.md '{body: ((.body // "") + "\n\n" + $notes)}' release.json > body.json &&
+              jq --rawfile notes notes.md '{body: ((.body // "") as $b | if ($b | contains("<!-- whats-new -->")) then ($b | split("<!-- whats-new -->") | .[0] + $notes + .[1:][0]) else $b + "\n\n" + $notes end)}' release.json > body.json &&
               curl -fsS --retry 3 --retry-all-errors -X PATCH -H "Authorization: token $GITHUB_TOKEN" \
                 -H 'Content-Type: application/json' --data-binary @body.json "$API/releases/$RELEASE_ID" >/dev/null; then
               cat notes.md

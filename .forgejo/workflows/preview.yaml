@@ -465,7 +465,7 @@ jobs:
     timeout-minutes: 90
     env:
       # release.yaml's target dir.
-      CARGO_TARGET_DIR: R:\fcargo\fluxer-native
+      CARGO_TARGET_DIR: R:\fcargo\flaxative
       CARGO_INCREMENTAL: "0"
       RELEASE_ID: ${{ needs.prepare.outputs.release_id }}
       VERSION: ${{ needs.prepare.outputs.version }}
