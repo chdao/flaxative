@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flaxative — a native desktop client for Fluxer</title>
+<meta name="description" content="Flaxative is a native desktop client for Fluxer, written in Rust. No Electron, no browser engine. Linux and Windows.">
+<link rel="icon" href="img/logo.svg" type="image/svg+xml">
+<style>
+  :root {
+    --bg: #121216; --panel: #1b1b21; --line: #2a2a33; --text: #e8e8ee; --muted: #a2a2b0;
+    --accent: #5865f2; --accent-2: #7b86ff;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Ubuntu, Cantarell, sans-serif;
+  }
+  a { color: var(--accent-2); }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+  header.hero { text-align: center; padding: 72px 0 40px; }
+  header.hero img.logo { width: 96px; height: 96px; }
+  h1 { font-size: 44px; line-height: 1.1; margin: 16px 0 8px; letter-spacing: -0.02em; }
+  .tagline { font-size: 20px; color: var(--muted); margin: 0 auto 28px; max-width: 640px; }
+  .buttons { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+  .btn {
+    display: inline-block; padding: 12px 22px; border-radius: 10px; font-weight: 600;
+    text-decoration: none; border: 1px solid var(--line); color: var(--text); background: var(--panel);
+  }
+  .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .btn:hover { filter: brightness(1.12); }
+  .platforms { color: var(--muted); font-size: 14px; margin-top: 14px; }
+  .shot {
+    display: block; width: 100%; height: auto; border-radius: 12px;
+    border: 1px solid var(--line); box-shadow: 0 20px 60px rgba(0,0,0,.45);
+  }
+  .hero-shot { margin: 8px auto 72px; }
+  section { padding: 24px 0 56px; }
+  h2 { font-size: 28px; margin: 0 0 20px; letter-spacing: -0.01em; }
+  .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 20px; }
+  .card h3 { margin: 0 0 6px; font-size: 17px; }
+  .card p { margin: 0; color: var(--muted); font-size: 15px; }
+  .gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px; }
+  figure { margin: 0; }
+  figcaption { color: var(--muted); font-size: 14px; text-align: center; margin-top: 8px; }
+  footer { border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; padding: 28px 0 48px; text-align: center; }
+  footer a { color: var(--muted); }
+  @media (max-width: 600px) { h1 { font-size: 34px; } .tagline { font-size: 18px; } }
+</style>
+</head>
+<body>
+<header class="hero wrap">
+  <img class="logo" src="img/logo.svg" alt="">
+  <h1>Flaxative</h1>
+  <p class="tagline">A native desktop client for <a href="https://github.com/fluxerapp/fluxer">Fluxer</a>.
+    Written in Rust and drawn on your GPU. No Electron, no browser engine.</p>
+  <div class="buttons">
+    <a class="btn primary" href="https://github.com/chdao/flaxative/releases">Download</a>
+    <a class="btn" href="https://github.com/chdao/flaxative">Source on GitHub</a>
+    <a class="btn" href="https://github.com/chdao/flaxative/blob/main/CHANGELOG.md">What's new</a>
+  </div>
+  <p class="platforms">Linux (x86_64 AppImage) · Windows 10 or newer · stable and nightly builds that update themselves</p>
+</header>
+
+<div class="wrap">
+  <img class="shot hero-shot" src="img/member-list-banner-activity.png" width="1280" height="720"
+       alt="Flaxative showing a community with its channels, chat and member list">
+
+  <section>
+    <h2>Highlights</h2>
+    <div class="features">
+      <div class="card"><h3>Everything you chat with</h3><p>Communities, channels, DMs and group DMs, threads and forums, Markdown with highlighted code, reactions, custom emoji, stickers, GIFs, embeds, voice messages, search and the inbox.</p></div>
+      <div class="card"><h3>Voice, video and screen share</h3><p>Voice channels and calls, push-to-talk, per-user volume, the soundboard, cameras, and screen sharing with sound, encoded on your GPU when it can.</p></div>
+      <div class="card"><h3>Several instances at once</h3><p>Connect to as many Fluxer instances as you like, with one or more accounts on each, all live side by side in one window.</p></div>
+      <div class="card"><h3>Name banners and fonts</h3><p>A banner behind your name and a font for it, per community or everywhere, on servers that offer them.</p></div>
+      <div class="card"><h3>In-game overlay</h3><p>See who is in your call and who is talking, over your games on Linux (Wayland and X11) and Windows.</p></div>
+      <div class="card"><h3>At home on your desktop</h3><p>Its own title bar, tray icon, notifications, global shortcuts (Wayland too), <code>fluxer://</code> links and a local status API for stream decks.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>A look around</h2>
+    <div class="gallery">
+      <figure><img class="shot" loading="lazy" src="img/code-block-highlighted.png" width="1280" height="720" alt="A message with a highlighted code block"><figcaption>Markdown and highlighted code</figcaption></figure>
+      <figure><img class="shot" loading="lazy" src="img/call-grid-cameras.png" width="1280" height="720" alt="A voice call with cameras in a grid"><figcaption>Calls with cameras</figcaption></figure>
+      <figure><img class="shot" loading="lazy" src="img/rail-three-accounts.png" width="1280" height="720" alt="Three accounts on different instances in the server list"><figcaption>Several accounts and instances</figcaption></figure>
+      <figure><img class="shot" loading="lazy" src="img/guild-settings-banners.png" width="1280" height="720" alt="A community's name banners in its settings"><figcaption>Name banners for your community</figcaption></figure>
+      <figure><img class="shot" loading="lazy" src="img/soundboard-popout.png" width="1280" height="720" alt="The soundboard"><figcaption>The soundboard</figcaption></figure>
+      <figure><img class="shot" loading="lazy" src="img/forum-gallery.png" width="1280" height="720" alt="A forum channel in gallery view"><figcaption>Threads and forums</figcaption></figure>
+    </div>
+  </section>
+</div>
+
+<footer class="wrap">
+  Flaxative is free software under the <a href="https://github.com/chdao/flaxative/blob/main/LICENSE">AGPL-3.0-or-later</a>.
+  It is an independent client and is not made by the Fluxer team.
+</footer>
+</body>
+</html>
