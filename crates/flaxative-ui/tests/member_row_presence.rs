@@ -122,7 +122,7 @@ fn friends_path(app: &mut App, status: &str) {
 }
 
 fn groups(app: &App) -> Vec<MemberGroupModel> {
-    main::model(app).members.expect("the member list")
+    main::model(app).members.expect("the member list").groups()
 }
 
 /// ada's row and the label of its group.
@@ -144,9 +144,10 @@ fn draw(app: &App) -> Vec<u8> {
     let groups = groups(app);
     let local = Local::default();
     let mut harness = Harness::new();
-    let frame = harness.frame(member_list::view(
+    let frame = harness.frame(member_list::view_groups(
         app,
         &groups,
+        member_list::ListKind::Community,
         &local.media,
         &local.fonts,
         &local.member_list,
@@ -156,27 +157,24 @@ fn draw(app: &App) -> Vec<u8> {
     harness.draw(&frame, Point::new(800.0, 500.0), "member_row_presence")
 }
 
-/// The centre of ada's dot in the list drawn alone: a 32 px header before each group, 2 px
-/// between everything, the row's 4 px padding and its avatar centred in it.
+/// The centre of ada's dot in the list drawn alone: a 32 px header before each group, a 44 px
+/// slot per member, nothing between them, the row centred in its slot and its avatar centred
+/// in the row.
 fn ada_dot(app: &App) -> (usize, usize) {
+    const SLOT: f32 = 44.0;
     let mut y = 0.0;
-    for (index, group) in groups(app).iter().enumerate() {
-        if index > 0 {
-            y += 2.0;
-        }
+    for group in &groups(app) {
         y += 32.0;
         for member in &group.members {
-            y += 2.0;
-            let height = member_list::row_height(member);
             if member.user_id == Snowflake(ADA) {
-                let avatar_top = y + (height - 32.0) / 2.0;
+                let avatar_top = y + (SLOT - 32.0) / 2.0;
                 #[expect(clippy::cast_possible_truncation, clippy::cast_sign_loss)]
                 return (
                     (AVATAR_X + DOT_CENTRE) as usize,
                     (avatar_top + DOT_CENTRE) as usize,
                 );
             }
-            y += height;
+            y += SLOT;
         }
     }
     panic!("no row for ada");

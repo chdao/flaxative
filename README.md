@@ -23,8 +23,9 @@ Written in Rust. No Electron, no browser engine.
 
 Flaxative looks and behaves like the Fluxer app you know, but it is a native program drawn
 on your GPU with [iced](https://iced.rs) and wgpu instead of a bundled web browser. It talks
-to any Fluxer instance: on the first start you type your instance's address, and nothing is
-sent anywhere before that.
+to any Fluxer instance, and to **several instances at once**: add your accounts on different
+servers and they all stay signed in, side by side in one window. On the first start you type
+your instance's address, and nothing is sent anywhere before that.
 
 It is in daily use and ships as nightly and stable builds that update themselves.
 
@@ -41,8 +42,10 @@ It is in daily use and ships as nightly and stable builds that update themselves
   banner (animated too) and flag banners, plus community tags beside names. Admins upload and
   moderate a community's banners. These come from the Fluxer server fork Flaxative grows
   with: on a server that does not offer them, nothing is shown or sent.
-- **Several accounts at once:** sign in to as many accounts and instances as you like, all
-  live in one window, with one call for the whole client.
+- **Several instances and accounts at once:** connect to as many Fluxer instances as you
+  like, with one or more accounts on each, all live in one window: the server list is grouped
+  per account, notifications, unread badges and the tray cover every account, and there is one
+  call for the whole client.
 - **In-game overlay:** see who is in your call and who is talking, drawn over your games on
   Linux (Wayland and X11) and Windows.
 - **Game activity:** "Playing …" for running Steam games and the games you add, off until you
@@ -124,7 +127,7 @@ It is in daily use and ships as nightly and stable builds that update themselves
     <td><img src="docs/screenshots/light-member-list-banner-activity.png" alt="The light theme"></td>
   </tr>
   <tr>
-    <td align="center">Several accounts in one window</td>
+    <td align="center">Several instances and accounts in one window</td>
     <td align="center">Dark and light themes</td>
   </tr>
 </table>

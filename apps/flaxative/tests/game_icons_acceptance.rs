@@ -617,9 +617,7 @@ struct Block {
 
 /// The member list row's game block of `user`, as the window draws it.
 fn block(app: &App, user: Snowflake) -> Option<Block> {
-    main::model(app)
-        .members
-        .unwrap_or_default()
+    flaxative_ui::testing::whole_member_list(app)
         .into_iter()
         .flat_map(|group| group.members)
         .find(|row| row.user_id == user)
@@ -741,7 +739,7 @@ impl Window {
     /// One frame for `app`: the game icons the screen asks for, loaded when `Images` starts
     /// a load (the task `request_restricted` returns, run here).
     async fn frame(&mut self, app: &App) {
-        let model = main::model(app);
+        let model = main::model_with(app, &self.local.member_list);
         let wanted = media::game_icons_wanted(&model, app, &self.local);
         for url in wanted {
             let before = self.images().state(&url);
@@ -889,7 +887,11 @@ async fn upstream_server_gets_zero_game_icon_requests() {
             .await;
     }
     assert_eq!(
-        media::game_icons_wanted(&main::model(&app), &app, &window.local),
+        media::game_icons_wanted(
+            &main::model_with(&app, &window.local.member_list),
+            &app,
+            &window.local,
+        ),
         Vec::<Url>::new()
     );
     assert!(
@@ -1086,7 +1088,11 @@ async fn steam_game_sends_its_id_and_shows_the_looked_up_icon() {
     // The own popout: the card's cover at 128.
     rig.open_profile(key, ME).await;
     let app = rig.app(key);
-    let wanted = media::game_icons_wanted(&main::model(&app), &app, &window.local);
+    let wanted = media::game_icons_wanted(
+        &main::model_with(&app, &window.local.member_list),
+        &app,
+        &window.local,
+    );
     let card = card_slot(&app, ME)
         .and_then(|slot| slot.cover().cloned())
         .expect("the card's cover");

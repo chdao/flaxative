@@ -128,7 +128,7 @@ fn a_click_opens_it_where_the_target_is_and_its_buttons_reach_the_store() {
 }
 
 fn wanted(app: &App, local: &Local) -> (Vec<String>, Vec<String>) {
-    let (still, animated) = media::wanted(&main::model(app), app, local);
+    let (still, animated) = media::wanted(&main::model_with(app, &local.member_list), app, local);
     let strings = |urls: Vec<Url>| urls.into_iter().map(String::from).collect();
     (strings(still), strings(animated))
 }

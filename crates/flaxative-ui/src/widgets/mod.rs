@@ -35,6 +35,8 @@
 //! - [`qr`]: a QR code drawn as quads, never an image (the two-factor set-up).
 //! - [`modal`]: a card over a dimmed backdrop, closed by the backdrop and Escape
 //!   (`features/app/components/dialogs/Modal.module.css`).
+//! - [`skeleton`]: the static placeholder of a member row the client does not hold yet (a
+//!   circle and two bars of seeded widths; member list ranges, #195).
 //! - [`slider`]: the mini percent slider with its 100 % detent (`features/ui/components/Slider.tsx`),
 //!   and the slider over stops of the channel settings.
 //! - [`stateful`]: a widget with a state of its own, under the form widgets.
@@ -97,6 +99,8 @@ pub mod reorder;
 pub mod resizable_split;
 pub mod rich_text;
 pub mod round_image;
+// Member list ranges 7 (#195): the placeholder of a member row not loaded yet.
+pub mod skeleton;
 pub mod slider;
 pub mod speaking_ring;
 pub mod stateful;

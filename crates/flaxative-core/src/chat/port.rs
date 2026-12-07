@@ -40,7 +40,9 @@ impl fmt::Debug for FileRef {
         f.debug_struct("FileRef")
             .field("id", &self.id)
             .field("source", &self.source)
-            .field("name", &self.name)
+            // A file's name can say who or what it is about: logs and test output show its
+            // length only, as they show no path.
+            .field("name", &format_args!("<{} chars>", self.name.chars().count()))
             .field("size", &self.size)
             .field("content_type", &self.content_type)
             .finish()
@@ -473,4 +475,24 @@ pub enum ArchivedBefore {
     Archived(Timestamp),
     /// The id of the last thread of the previous page ([`ArchivedKind::MinePrivate`]).
     Thread(Snowflake),
+}
+
+#[cfg(test)]
+mod file_ref_debug {
+    use super::*;
+
+    /// A picked file's name never reaches a log or a test's output, only its length.
+    #[test]
+    fn debug_hides_the_name() {
+        let file = FileRef {
+            id: 7,
+            source: FileSource::Clipboard(Default::default()),
+            name: "tax return 2025.pdf".to_owned(),
+            size: 1234,
+            content_type: "application/pdf".to_owned(),
+        };
+        let debug = format!("{file:?}");
+        assert!(!debug.contains("tax return"), "{debug}");
+        assert!(debug.contains("<19 chars>"), "{debug}");
+    }
 }

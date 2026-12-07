@@ -1692,3 +1692,24 @@ pub fn action_toolbar_shadow(theme: &Theme) -> iced::Shadow {
         blur_radius: 14.0,
     }
 }
+
+/// A placeholder row's circle and name bar: `--background-modifier-accent` at the skeleton's
+/// opacity, 0.45 (`Skeleton.module.css:4-18`; [`crate::widgets::skeleton::OPACITY`]).
+#[must_use]
+pub fn skeleton(theme: &Theme) -> Color {
+    theme
+        .colors()
+        .background_modifier_accent
+        .scale_alpha(crate::widgets::skeleton::OPACITY)
+}
+
+/// A placeholder row's status bar: `--background-modifier-accent` at the muted skeleton's
+/// opacity, 0.35 (`.emphasisMuted`, `Skeleton.module.css:55`;
+/// [`crate::widgets::skeleton::OPACITY_MUTED`]).
+#[must_use]
+pub fn skeleton_muted(theme: &Theme) -> Color {
+    theme
+        .colors()
+        .background_modifier_accent
+        .scale_alpha(crate::widgets::skeleton::OPACITY_MUTED)
+}

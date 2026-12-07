@@ -7,7 +7,8 @@
 use flaxative_core::selectors::DmRowModel;
 use flaxative_core::selectors::cosmetics::RowCosmetics;
 use flaxative_core::selectors::members::{
-    MemberGroupKind, RowLines, display_name, member_list, status_of,
+    MemberGroupKind, RowLines, WindowGroup, WindowMember, WindowRow, display_name, member_window,
+    status_of,
 };
 use flaxative_core::selectors::sidebar::{ChannelIcon, RowClick, row_click, row_icon};
 use flaxative_core::selectors::{VoiceBadge, channel_tree, dm_list, guild_order, rail_dms};
@@ -55,9 +56,9 @@ pub struct MainModel {
     /// The logged-in user, at the bottom of the sidebar.
     pub user: UserAreaModel,
     pub header: HeaderModel,
-    /// The member list of the selected guild, or of the selected group DM; `None` when it
-    /// is toggled off or there is none.
-    pub members: Option<Vec<MemberGroupModel>>,
+    /// The member list of the selected guild (the rows near its viewport), or of the
+    /// selected group DM; `None` when it is toggled off or there is none.
+    pub members: Option<Members>,
     /// The call panel of a call on another account of the client (multi-instance spec §8,
     /// plan Task 30: [`voice_panel::elsewhere`](super::voice_panel::elsewhere)), drawn
     /// where the store's own panel goes when it has none. [`model`] leaves it `None`: one
@@ -333,6 +334,212 @@ pub struct MemberGroupModel {
     pub icon: Option<flaxative_core::selectors::members::RoleIconModel>,
 }
 
+/// The member list the screen shows (member list ranges plan, Decision 4): a community's,
+/// windowed, or a group DM's groups, every row of them.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub enum Members {
+    Community(MemberListModel),
+    GroupDm(Vec<MemberGroupModel>),
+}
+
+impl Members {
+    /// How the list is laid out: a community's in slots, a group DM's column.
+    #[must_use]
+    pub fn kind(&self) -> super::member_list::ListKind {
+        match self {
+            Self::Community(_) => super::member_list::ListKind::Community,
+            Self::GroupDm(_) => super::member_list::ListKind::GroupDm,
+        }
+    }
+
+    /// The groups of the rows built: a group DM's groups; a community's headers each with the
+    /// member rows built under it (every row, for a list that fits the rows built), the groups
+    /// none of whose rows is built left out. Placeholders are left out. For tests.
+    #[must_use]
+    pub fn groups(&self) -> Vec<MemberGroupModel> {
+        match self {
+            Self::GroupDm(groups) => groups.clone(),
+            Self::Community(list) => list.groups(),
+        }
+    }
+
+    /// The member rows built, in list order.
+    pub fn members(&self) -> Box<dyn Iterator<Item = &MemberModel> + '_> {
+        match self {
+            Self::GroupDm(groups) => Box::new(groups.iter().flat_map(|group| &group.members)),
+            Self::Community(list) => Box::new(list.members().map(|(_, member)| member)),
+        }
+    }
+}
+
+/// A community's member list, windowed (member list ranges spec §5.3–§5.6): what the virtual
+/// list (`member_list::windowed`) draws and the image passes ask for. It holds every group's
+/// header and count, the rows near the viewport (never the whole list) and the Activity
+/// section's players.
+#[derive(Clone, Debug, Default, PartialEq, Eq)]
+pub struct MemberListModel {
+    /// Every group, in list order (groups of 0 included): what a [`RowModel::Header`] points
+    /// at.
+    pub headers: Vec<GroupHeaderModel>,
+    /// Each group's member count, in list order, for `member_list::layout::Metrics`; a list
+    /// without groups: its member count alone.
+    pub counts: Vec<u64>,
+    /// Whether the list has groups (spec §5.7: a list the server sent without groups is its
+    /// member rows alone).
+    pub grouped: bool,
+    /// The row of `rows[0]`.
+    pub first: u64,
+    /// The rows near the viewport (`Metrics::built`), never the whole list.
+    pub rows: Vec<RowModel>,
+    /// The members of rows 0–99 who play a game, in row order: the Activity section's
+    /// players (spec §5.5).
+    pub players: Vec<MemberModel>,
+}
+
+/// A group's header in a [`MemberListModel`]: "Moderators — 2", after the role's icon.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct GroupHeaderModel {
+    /// The hoisted role's name, "Online" or "Offline".
+    pub label: String,
+    /// The group's members, also those not loaded.
+    pub count: u64,
+    /// The hoisted role's icon (#210).
+    pub icon: Option<flaxative_core::selectors::members::RoleIconModel>,
+}
+
+/// One row of a [`MemberListModel`].
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub enum RowModel {
+    /// The header of [`MemberListModel::headers`]`[i]`.
+    Header(usize),
+    /// A member row the client holds.
+    Member(Box<MemberModel>),
+    /// A member row the client does not hold yet: a placeholder (`widgets::skeleton`).
+    Placeholder,
+}
+
+impl MemberListModel {
+    /// The list's rows in pixels, the Activity section of its players (with `expansion`)
+    /// above them.
+    #[must_use]
+    pub fn metrics<'e>(
+        &self,
+        expansion: impl Into<super::member_list::Expansion<'e>>,
+    ) -> super::member_list::layout::Metrics<'_> {
+        super::member_list::list_metrics(self, expansion.into())
+    }
+
+    /// The rows built: their row numbers.
+    #[must_use]
+    pub fn built(&self) -> std::ops::Range<u64> {
+        self.first..self.first + self.rows.len() as u64
+    }
+
+    /// Row `row`, if it is built.
+    #[must_use]
+    pub fn row(&self, row: u64) -> Option<&RowModel> {
+        let index = usize::try_from(row.checked_sub(self.first)?).ok()?;
+        self.rows.get(index)
+    }
+
+    /// The member rows built, with their row numbers, in list order.
+    pub fn members(&self) -> impl Iterator<Item = (u64, &MemberModel)> {
+        (self.first..)
+            .zip(&self.rows)
+            .filter_map(|(row, model)| match model {
+                RowModel::Member(member) => Some((row, member.as_ref())),
+                RowModel::Header(_) | RowModel::Placeholder => None,
+            })
+    }
+
+    /// See [`Members::groups`].
+    #[must_use]
+    pub fn groups(&self) -> Vec<MemberGroupModel> {
+        let metrics = self.metrics(false);
+        let mut groups: Vec<(usize, MemberGroupModel)> = Vec::new();
+        for (row, model) in (self.first..).zip(&self.rows) {
+            let RowModel::Member(member) = model else {
+                continue;
+            };
+            let group = metrics.group_of(row).unwrap_or(0);
+            if groups.last().is_none_or(|(at, _)| *at != group) {
+                let header = self.headers.get(group);
+                groups.push((
+                    group,
+                    MemberGroupModel {
+                        label: header.map_or_else(|| "Online".to_owned(), |h| h.label.clone()),
+                        count: header
+                            .map_or(self.counts.first().copied().unwrap_or(0), |h| h.count),
+                        members: Vec::new(),
+                        icon: header.and_then(|h| h.icon.clone()),
+                    },
+                ));
+            }
+            if let Some((_, last)) = groups.last_mut() {
+                last.members.push(member.as_ref().clone());
+            }
+        }
+        groups.into_iter().map(|(_, group)| group).collect()
+    }
+
+    /// The windowed list of `groups`, every row held, at `viewport` with `expansion`: the
+    /// Activity section's players are those of rows 0–99 who play. For tests and scenes that
+    /// lay a community's list out from groups (`member_list::view_groups`).
+    #[must_use]
+    pub fn of_groups<'e>(
+        groups: &[MemberGroupModel],
+        viewport: super::member_list::MemberViewport,
+        expansion: impl Into<super::member_list::Expansion<'e>>,
+    ) -> Self {
+        let mut rows = Vec::new();
+        for (index, group) in groups.iter().enumerate() {
+            // A group of 0 takes no row (`layout::Metrics`).
+            if group.members.is_empty() {
+                continue;
+            }
+            rows.push(RowModel::Header(index));
+            rows.extend(
+                group
+                    .members
+                    .iter()
+                    .map(|member| RowModel::Member(Box::new(member.clone()))),
+            );
+        }
+        let players = rows
+            .iter()
+            .take(usize::try_from(RESIDENT_ROWS.end).unwrap_or(usize::MAX))
+            .filter_map(|row| match row {
+                RowModel::Member(member) if member.game.is_some() => Some(member.as_ref().clone()),
+                _ => None,
+            })
+            .collect();
+        let mut list = Self {
+            headers: groups
+                .iter()
+                .map(|group| GroupHeaderModel {
+                    label: group.label.clone(),
+                    count: group.count,
+                    icon: group.icon.clone(),
+                })
+                .collect(),
+            counts: groups
+                .iter()
+                .map(|group| group.members.len() as u64)
+                .collect(),
+            grouped: true,
+            first: 0,
+            rows,
+            players,
+        };
+        let built = list.metrics(expansion).built(viewport);
+        let start = usize::try_from(built.start).unwrap_or(usize::MAX);
+        let end = usize::try_from(built.end).unwrap_or(usize::MAX);
+        list.rows = list.rows.drain(..).take(end).skip(start).collect();
+        list.first = built.start;
+        list
+    }
+}
+
 /// One row of the member list.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct MemberModel {
@@ -349,7 +556,8 @@ pub struct MemberModel {
     /// section.
     pub custom_status: Option<flaxative_core::presence::CustomStatusView>,
     /// The game they play (#1413), at the store's clock: one more line in the row
-    /// ([`member_list::row_height`](super::member_list::row_height)) and a card in the
+    /// ([`member_list::row_height`](super::member_list::row_height); in a community's list only
+    /// without a custom status) and a card in the
     /// Activity section (game icons spec §7.8).
     pub game: Option<super::member_list::GameBlock>,
     /// The member's banner and name font (Member cosmetics plan, Task 26; spec §5.9):
@@ -406,9 +614,19 @@ impl MemberModel {
     }
 }
 
-/// What the main screen shows for `app`. A logged-out store gives an empty screen.
+/// What the main screen shows for `app`, its member list at the first screen with the
+/// Activity section collapsed ([`model_with`] with a fresh `member_list::State`). A
+/// logged-out store gives an empty screen.
 #[must_use]
 pub fn model(app: &App) -> MainModel {
+    model_with(app, &super::member_list::State::default())
+}
+
+/// What the main screen shows for `app`, its member list built for where `list` (the list's
+/// view-local state) says it is scrolled and what of its Activity section is expanded: a
+/// community's list holds only the rows near its viewport (member list ranges spec §5.6).
+#[must_use]
+pub fn model_with(app: &App, list: &super::member_list::State) -> MainModel {
     let selected_guild = app
         .ui
         .selected_guild
@@ -469,7 +687,7 @@ pub fn model(app: &App) -> MainModel {
         members_open: app.ui.member_list_open,
     };
 
-    let members = member_groups_of(app, selected_guild, group_dm);
+    let members = members_of(app, list, selected_guild, group_dm);
 
     let user = app.session.user().map_or(
         UserAreaModel {
@@ -627,28 +845,34 @@ pub(crate) fn channel_name(app: &App, channel: &Channel) -> String {
     names.join(", ")
 }
 
-/// The member list's groups while it is open: the selected guild's, or the selected group
-/// DM's; `None` while it is closed or there is none.
-fn member_groups_of(
+/// The member list while it is open: the selected guild's rows near `list`'s viewport, or the
+/// selected group DM's groups; `None` while it is closed or there is none.
+fn members_of(
     app: &App,
+    list: &super::member_list::State,
     guild: Option<Snowflake>,
     group_dm: Option<Snowflake>,
-) -> Option<Vec<MemberGroupModel>> {
+) -> Option<Members> {
     if !app.ui.member_list_open {
         return None;
     }
     match (guild, group_dm) {
-        (Some(guild), _) => Some(member_groups(app, guild)),
-        (None, Some(group)) => Some(super::dms::member_groups(app, group)),
+        (Some(guild), _) => Some(Members::Community(community_list(
+            app,
+            guild,
+            list.viewport(),
+            list.expansion(),
+        ))),
+        (None, Some(group)) => Some(Members::GroupDm(super::dms::member_groups(app, group))),
         (None, None) => None,
     }
 }
 
 /// Whether `user_id` has a row in the member list the screen shows, without building the
-/// list's model (`member_list::clock_shown`, #1415): `None` while the list is closed or there
-/// is none. The same rows as [`member_groups`] (`members::member_list`: the loaded sections of
-/// the subscribed list, else every member) and `dms::member_groups` (the user and the
-/// recipients).
+/// list's model (`member_list::in_shown_list`): `None` while the list is closed or there is
+/// none. A community's list: a row the client holds of the subscribed list (the rows of its
+/// ranges, never the whole list), else of the list built from every member the client has;
+/// a group DM's: the user and the recipients.
 pub(crate) fn shown_list_has(app: &App, user_id: Snowflake) -> Option<bool> {
     if !app.ui.member_list_open {
         return None;
@@ -664,11 +888,12 @@ pub(crate) fn shown_list_has(app: &App, user_id: Snowflake) -> Option<bool> {
             return Some(false);
         }
         return Some(match app.member_lists.get(guild) {
-            Some(list) => list.sections().iter().any(|section| {
-                section
-                    .members
-                    .iter()
-                    .any(|member| member.member.user.id() == user_id)
+            Some(list) => list.rows_in(0..list.total_rows()).any(|(_, row)| {
+                matches!(
+                    row,
+                    flaxative_core::member_list::MemberListRow::Member(listed)
+                        if listed.member.user.id() == user_id
+                )
             }),
             None => record.members.contains_key(&user_id),
         });
@@ -681,42 +906,133 @@ pub(crate) fn shown_list_has(app: &App, user_id: Snowflake) -> Option<bool> {
     Some(me == Some(user_id) || channel.recipients.iter().any(|user| user.id == user_id))
 }
 
-fn member_groups(app: &App, guild: Snowflake) -> Vec<MemberGroupModel> {
+/// The rows the Activity section draws on (member list ranges spec §5.5): rows 0–99, the
+/// range that is always subscribed.
+const RESIDENT_ROWS: std::ops::Range<u64> = 0..100;
+
+/// The community list of `guild` at `viewport` (member list ranges spec §5.3–§5.6): every
+/// group's header, its counts, the Activity section's players from rows 0–99, and the rows
+/// [`Metrics::built`](super::member_list::layout::Metrics::built) finds near the viewport,
+/// each a member, a header or a placeholder for a row the client does not hold. Costs the
+/// rows built and the 100 resident rows, never the list's length (but the list the client
+/// builds from its members before the server's first answer, which is all held). Empty for
+/// an unknown or unavailable guild.
+fn community_list(
+    app: &App,
+    guild: Snowflake,
+    viewport: super::member_list::MemberViewport,
+    expansion: super::member_list::Expansion<'_>,
+) -> MemberListModel {
+    let Some(resident) = member_window(app, guild, RESIDENT_ROWS) else {
+        return MemberListModel::default();
+    };
     let owner = app.guilds.by_id.get(&guild).map(|r| r.guild.owner_id);
-    member_list(app, guild)
-        .into_iter()
-        .map(|group| MemberGroupModel {
-            label: match (group.kind, &group.role) {
-                (MemberGroupKind::Role, Some(role)) => role.name.clone(),
-                (MemberGroupKind::Offline, _) => "Offline".to_owned(),
-                (MemberGroupKind::Online | MemberGroupKind::Role, _) => "Online".to_owned(),
-            },
-            count: group.count,
-            icon: group
-                .role
-                .as_ref()
-                .filter(|_| group.kind == MemberGroupKind::Role)
-                .and_then(|role| flaxative_core::selectors::members::role_icon(app, role, 2 * 16)),
-            members: group
-                .rows()
-                .zip(&group.lines)
-                .map(|((member, status, cosmetics), lines)| {
-                    let (custom_status, game) =
-                        MemberModel::listed_lines(app, member.user.id(), status, lines);
-                    MemberModel {
-                        user_id: member.user.id(),
-                        name: display_name(app, member.user.id(), Some(guild)),
-                        status: status.clone(),
-                        owner: owner == Some(member.user.id()),
-                        avatar: member_avatar(app, guild, member),
-                        custom_status,
-                        game,
-                        cosmetics: cosmetics.cloned(),
-                    }
-                })
-                .collect(),
+    let grouped = !resident.groups.is_empty();
+    let counts: Vec<u64> = if grouped {
+        resident.groups.iter().map(|group| group.count).collect()
+    } else {
+        vec![resident.total_rows]
+    };
+    let headers = resident
+        .groups
+        .iter()
+        .map(|group| header_model(app, group))
+        .collect();
+    // The players of rows 0–99, the own row among them (`resident_players` leaves it out:
+    // its game is the own broadcast, which `listed_lines` reads).
+    let players = resident
+        .rows
+        .iter()
+        .filter_map(|row| match row {
+            WindowRow::Member(member) => member_model(app, guild, owner, member, true),
+            WindowRow::Header(_) | WindowRow::Missing => None,
         })
-        .collect()
+        .collect();
+    let mut list = MemberListModel {
+        headers,
+        counts,
+        grouped,
+        first: 0,
+        rows: Vec::new(),
+        players,
+    };
+    let range = list.metrics(expansion).built(viewport);
+    // The resident window again when the rows built lie in it (the top of the list).
+    let (first, rows) = if range.end <= resident.first + resident.rows.len() as u64 {
+        let skip = usize::try_from(range.start - resident.first).unwrap_or(usize::MAX);
+        let take = usize::try_from(range.end - range.start).unwrap_or(0);
+        (
+            range.start,
+            resident.rows.into_iter().skip(skip).take(take).collect(),
+        )
+    } else {
+        let start = range.start;
+        member_window(app, guild, range)
+            .map_or((start, Vec::new()), |window| (window.first, window.rows))
+    };
+    list.first = first;
+    list.rows = rows
+        .iter()
+        .map(|row| match row {
+            WindowRow::Header(group) => RowModel::Header(*group),
+            WindowRow::Member(member) => member_model(app, guild, owner, member, false)
+                .map_or(RowModel::Placeholder, |member| {
+                    RowModel::Member(Box::new(member))
+                }),
+            WindowRow::Missing => RowModel::Placeholder,
+        })
+        .collect();
+    list
+}
+
+/// A group's header: its label, its count and its role's icon.
+fn header_model(app: &App, group: &WindowGroup) -> GroupHeaderModel {
+    GroupHeaderModel {
+        label: group_label(group.kind, group.role.as_ref()),
+        count: group.count,
+        icon: group
+            .role
+            .as_ref()
+            .filter(|_| group.kind == MemberGroupKind::Role)
+            .and_then(|role| flaxative_core::selectors::members::role_icon(app, role, 2 * 16)),
+    }
+}
+
+/// "Moderators", "Online" or "Offline".
+fn group_label(kind: MemberGroupKind, role: Option<&fluxer_proto::Role>) -> String {
+    match (kind, role) {
+        (MemberGroupKind::Role, Some(role)) => role.name.clone(),
+        (MemberGroupKind::Offline, _) => "Offline".to_owned(),
+        (MemberGroupKind::Online | MemberGroupKind::Role, _) => "Online".to_owned(),
+    }
+}
+
+/// The row of `member` in `guild`'s list; with `players_only`, `None` unless its row shows a
+/// game (the Activity section's players). The row's lines come from its own presence (#1537),
+/// the own row's game from the own broadcast.
+fn member_model(
+    app: &App,
+    guild: Snowflake,
+    owner: Option<Snowflake>,
+    member: &WindowMember,
+    players_only: bool,
+) -> Option<MemberModel> {
+    let user_id = member.member.user.id();
+    let (custom_status, game) =
+        MemberModel::listed_lines(app, user_id, &member.status, &member.lines);
+    if players_only && game.is_none() {
+        return None;
+    }
+    Some(MemberModel {
+        user_id,
+        name: display_name(app, user_id, Some(guild)),
+        status: member.status.clone(),
+        owner: owner == Some(user_id),
+        avatar: member_avatar(app, guild, &member.member),
+        custom_status,
+        game,
+        cosmetics: member.cosmetics.clone(),
+    })
 }
 
 /// The avatar of a member-list row: the member's own avatar for the guild, else the user's.

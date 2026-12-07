@@ -180,10 +180,10 @@ fn list_pixels(app: &App) -> Vec<u8> {
             )),
         );
     }
-    let groups = model.members.clone().expect("the member list");
+    let members = model.members.clone().expect("the member list");
     let element = member_list::view(
         app,
-        &groups,
+        &members,
         &local.media,
         &local.fonts,
         &member_list::State::default(),
@@ -208,8 +208,7 @@ fn toggle_off_draws_plain_rows() {
     let worn: Vec<_> = model
         .members
         .iter()
-        .flatten()
-        .flat_map(|group| &group.members)
+        .flat_map(|members| members.members())
         .filter(|row| row.cosmetics.is_some())
         .map(|row| row.user_id.0)
         .collect();

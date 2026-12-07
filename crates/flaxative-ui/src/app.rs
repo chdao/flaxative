@@ -895,7 +895,7 @@ fn screen<'a>(
             main::view(
                 &main::MainModel {
                     call_elsewhere,
-                    ..main::model(app)
+                    ..main::model_with(app, &local.member_list)
                 },
                 rail,
                 local,
@@ -1840,6 +1840,9 @@ impl Shell {
             if !only_one_gone {
                 self.local.login = login::Form::default();
             }
+            // The member list's row window was told to the account leaving; the one coming
+            // is told its own (member list ranges, #195).
+            self.local.member_list.forget_report();
             let coming = self.parked.remove(&shown).unwrap_or_default();
             let leaving = std::mem::replace(&mut self.local.account, coming);
             leaving.park();
@@ -2005,7 +2008,8 @@ impl Shell {
     /// Asks for every image the screen wants now ([`main::media::wanted`]), and those of the
     /// rail groups of the other accounts ([`main::media::rail_group_wanted`], review of PR
     /// #1383); the store of images loads each URL once. Only the main screen shows entity
-    /// images.
+    /// images. It also tells the core the member list's row window when it changed
+    /// ([`main::member_list::report_shown`]), from the same model.
     fn request_images(&mut self) -> Task<UiMessage> {
         // The window's zoom and monitor factor for the name checks, before anything else:
         // a name is drawn in its font only once it passed at the zoom times every factor the
@@ -2034,6 +2038,7 @@ impl Shell {
         }
         if !matches!(self.app.session.auth, Auth::LoggedIn { .. }) {
             self.local.media.playing.clear();
+            self.local.member_list.forget_report();
             if others.is_empty() {
                 return Task::none();
             }
@@ -2046,7 +2051,17 @@ impl Shell {
                     .map(|task| task.map(UiMessage::Images)),
             );
         }
-        let model = main::model(&self.app);
+        let model = main::model_with(&self.app, &self.local.member_list);
+        // The rows the community's member list shows, told to the core when they changed
+        // (member list ranges spec §5.3, #195): its ranges follow them. From this pass, which
+        // follows every message that can move the list (a scroll, a resize, "Show all", a
+        // snapshot that changes the list or the channel), never from a view.
+        let report = main::member_list::report_shown(
+            &self.app,
+            model.members.as_ref(),
+            &mut self.local.member_list,
+        )
+        .map_or_else(Task::none, |action| self.send(CoreEvent::User(action)));
         let (mut still, animated) = main::media::wanted(&model, &self.app, &self.local);
         still.extend(others);
         // Settings → Accounts shows every account's avatar (multi-instance plan Task 22).
@@ -2064,6 +2079,7 @@ impl Shell {
             .into_iter()
             .map(|task| task.map(UiMessage::Images))
             .collect();
+        tasks.push(report);
         // The soundboard's animations no longer shown are dropped at once (#1525).
         let sounds = main::media::soundboard_animations(&self.app, &self.local);
         self.local.media.retain_soundboard_animations(&sounds);

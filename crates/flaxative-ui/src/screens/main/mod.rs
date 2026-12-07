@@ -107,8 +107,9 @@ pub use self::guild_rail::label_id as rail_label_id;
 pub(crate) use self::model::channel_name;
 pub use self::model::{
     ACRONYM_FALLBACK, ACRONYM_MAX_CHARS, BANNER_DEFAULT_ASPECT, BannerLayout, ChannelItem,
-    DM_LIST_TITLE, GuildRailItem, HeaderModel, HomeItem, MainModel, MemberGroupModel, MemberModel,
-    SidebarModel, SidebarSectionModel, UserAreaModel, VoiceClicks, acronym, group_dm_color, model,
+    DM_LIST_TITLE, GroupHeaderModel, GuildRailItem, HeaderModel, HomeItem, MainModel,
+    MemberGroupModel, MemberListModel, MemberModel, Members, RowModel, SidebarModel,
+    SidebarSectionModel, UserAreaModel, VoiceClicks, acronym, group_dm_color, model, model_with,
 };
 pub use self::rail_model::{RailGroup, RailModel, account_label, rail_model};
 pub use self::sidebar::{
@@ -2548,12 +2549,12 @@ pub fn view<'a>(
         // A forum has no member list (`showMembersToggle={false}`).
         model
             .members
-            .as_deref()
+            .as_ref()
             .filter(|_| panel.is_none() && forum_open.is_none())
-            .map(|groups| {
+            .map(|members| {
                 member_list::view(
                     app,
-                    groups,
+                    members,
                     &local.media,
                     &local.fonts,
                     &local.member_list,

@@ -43,10 +43,9 @@ fn plain(shade: u8) -> image::RgbaImage {
 fn banner_of(model: &MainModel, user: u64) -> flaxative_core::selectors::cosmetics::RowBanner {
     model
         .members
-        .as_deref()
+        .as_ref()
         .expect("the member list")
-        .iter()
-        .flat_map(|group| &group.members)
+        .members()
         .find(|member| member.user_id == Snowflake(user))
         .and_then(|member| member.cosmetics.as_ref())
         .and_then(|cosmetics| cosmetics.banner.clone())
@@ -85,7 +84,7 @@ fn rest(local: &mut Local) {
 
 /// What `user`'s row draws for its banner now.
 fn drawn(app: &App, local: &Local, user: u64) -> Option<Handle> {
-    let model = main::model(app);
+    let model = main::model_with(app, &local.member_list);
     let banner = banner_of(&model, user);
     local
         .media
@@ -131,7 +130,7 @@ impl ImageLoader for Recorder {
 /// Asks for what the screen wants as the shell does (`App::request_images`): the ordinary set,
 /// the still banners, then the hovered row's animation.
 fn request_as_the_shell(app: &App, local: &mut Local) -> Option<Url> {
-    let model = main::model(app);
+    let model = main::model_with(app, &local.member_list);
     let (still, animated) = media::wanted(&model, app, local);
     let _ = local
         .media
@@ -252,7 +251,7 @@ fn gif_auto_play_does_not_animate_banners() {
     // "Automatically play GIFs" is on (the server's default), and the window has the focus.
     assert!(media::gif_auto_play(&app));
     let mut local = Local::default();
-    let model = main::model(&app);
+    let model = main::model_with(&app, &local.member_list);
     assert_eq!(media::banner_animation_wanted(&model, &app, &local), None);
     assert!(!media::member_banner_animates(
         &app,
@@ -289,7 +288,7 @@ fn reduced_motion_keeps_the_still() {
     let mut local = Local::default();
     local.media.hover(Hovered::MemberRow(Snowflake(ADA)));
     rest(&mut local);
-    let model = main::model(&app);
+    let model = main::model_with(&app, &local.member_list);
     assert_eq!(media::banner_animation_wanted(&model, &app, &local), None);
     assert!(!media::member_banner_animates(
         &app,
@@ -348,7 +347,7 @@ fn only_one_animation_at_a_time() {
     let app = app();
     let mut local = Local::default();
     local.media.images = Images::new(Arc::new(Recorder::default()));
-    let model = main::model(&app);
+    let model = main::model_with(&app, &local.member_list);
     let ada = banner_of(&model, ADA).animated_1x.expect("animated");
     let charlie = banner_of(&model, CHARLIE).animated_1x.expect("animated");
 
@@ -382,7 +381,7 @@ fn animation_decoded_at_1x_when_scale_is_1() {
     let mut local = Local::default();
     local.media.hover(Hovered::MemberRow(Snowflake(ADA)));
     rest(&mut local);
-    let model = main::model(&app);
+    let model = main::model_with(&app, &local.member_list);
     let size = |url: Url| {
         url.query_pairs()
             .find(|(key, _)| key == "size")
@@ -406,7 +405,7 @@ fn a_still_banner_has_no_animation_to_play() {
     let mut local = Local::default();
     local.media.hover(Hovered::MemberRow(Snowflake(ADA)));
     rest(&mut local);
-    let model = main::model(&app);
+    let model = main::model_with(&app, &local.member_list);
     assert_eq!(media::banner_animation_wanted(&model, &app, &local), None);
     local
         .media
@@ -547,7 +546,7 @@ fn a_fast_scroll_across_30_rows_requests_no_animation() {
     local.media.elapsed += media::BANNER_DWELL - Duration::from_millis(20);
     assert_eq!(request_as_the_shell(&app, &mut local), None);
     local.media.elapsed += Duration::from_millis(20);
-    let model = main::model(&app);
+    let model = main::model_with(&app, &local.member_list);
     let charlie = banner_of(&model, CHARLIE).animated_1x.expect("animated");
     assert_eq!(
         request_as_the_shell(&app, &mut local),

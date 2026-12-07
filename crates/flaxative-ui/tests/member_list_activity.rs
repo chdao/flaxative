@@ -24,7 +24,7 @@ use flaxative_ui::images::{
     ImageError, ImageLoader, Images, LoadedImage, Message as ImageMessage, Picture,
     RestrictedBytes, RestrictedKind,
 };
-use flaxative_ui::screens::main::member_list::{self, MemberViewport};
+use flaxative_ui::screens::main::member_list::{self, ListKind, MemberViewport};
 use flaxative_ui::screens::main::{
     self, MemberGroupModel, MemberModel, media, menus, status_popout,
 };
@@ -143,14 +143,13 @@ fn row_of(app: &App, user_id: u64) -> MemberModel {
     main::model(app)
         .members
         .iter()
-        .flatten()
-        .flat_map(|group| group.members.clone())
+        .flat_map(|members| members.members().cloned().collect::<Vec<_>>())
         .find(|member| member.user_id == Snowflake(user_id))
         .unwrap_or_else(|| panic!("no row for {user_id}"))
 }
 
 fn groups(app: &App) -> Vec<MemberGroupModel> {
-    main::model(app).members.expect("the member list")
+    main::model(app).members.expect("the member list").groups()
 }
 
 /// The top of the Activity section's card `index` in the list drawn alone at (0, 0): the
@@ -159,25 +158,30 @@ fn card_top(index: usize) -> f32 {
     32.0 + (CARD_H + 8.0) * index as f32
 }
 
+/// A member row's slot in a community's list (member list ranges spec §5.1).
+const SLOT: f32 = 44.0;
+
 /// Each row's user, top and height in the list as drawn: the Activity section (when a member
-/// plays) and 2 px, then a 32 px header before each group, 2 px between everything.
+/// plays), then a 32 px header before each group and a 44 px slot per member, nothing between
+/// them; each row centred in its slot.
 fn row_tops(groups: &[MemberGroupModel], expanded: bool) -> Vec<(Snowflake, f32, f32)> {
     let mut rows = Vec::new();
     let section = member_list::activity_height(groups, expanded);
     let mut y = section;
-    for (index, group) in groups.iter().enumerate() {
-        if index > 0 || section > 0.0 {
-            y += 2.0;
-        }
+    for group in groups {
         y += 32.0;
         for member in &group.members {
-            y += 2.0;
-            let height = member_list::row_height(member);
-            rows.push((member.user_id, y, height));
-            y += height;
+            let height = member_list::row_height(member, ListKind::Community);
+            rows.push((member.user_id, y + (SLOT - height) / 2.0, height));
+            y += SLOT;
         }
     }
     rows
+}
+
+/// Where the slot of a row placed at `top`, `height` by [`row_tops`] ends.
+fn slot_end(top: f32, height: f32) -> f32 {
+    top + height + (SLOT - height) / 2.0
 }
 
 /// The top-left corner of `user_id`'s 48 px picture in the Activity section of the list drawn
@@ -200,9 +204,10 @@ fn list<'a>(
     groups: &'a [MemberGroupModel],
     local: &Local,
 ) -> flaxative_ui::Element<'a, main::Message> {
-    member_list::view(
+    member_list::view_groups(
         app,
         groups,
+        ListKind::Community,
         &local.media,
         &local.fonts,
         &local.member_list,
@@ -954,7 +959,9 @@ fn a_card_opens_what_the_row_opens() {
 
 #[test]
 fn the_row_shows_the_game_on_one_muted_line() {
-    for (status, height) in [(None, 42.0), (Some("heads down"), 56.0)] {
+    // With a custom status the status keeps the one line under the name, and the game is a
+    // 12 px glyph at the row's end (member list ranges spec §5.2).
+    for (status, height) in [(None, 42.0), (Some("heads down"), 42.0)] {
         let app = app_with(true, |d| {
             with_cover(d);
             if let Some(text) = status {
@@ -964,7 +971,11 @@ fn the_row_shows_the_game_on_one_muted_line() {
             }
         });
         let ada = row_of(&app, ADA);
-        assert_eq!(member_list::row_height(&ada), height, "{status:?}");
+        assert_eq!(
+            member_list::row_height(&ada, ListKind::Community),
+            height,
+            "{status:?}"
+        );
         let rows = row_tops(&groups(&app), false);
         let (_, top, _) = rows
             .iter()
@@ -981,12 +992,22 @@ fn the_row_shows_the_game_on_one_muted_line() {
         };
         let name = in_row(&ada.name);
         let game = in_row("Example Quest");
+        if let Some(text) = status {
+            // The status's line under the name; no game's line.
+            let line = in_row(text);
+            assert_eq!(
+                (name.len(), line.len(), game.len()),
+                (1, 1, 0),
+                "{placed:?}"
+            );
+            assert!((line[0].y - (name[0].y + 20.0)).abs() < 0.01, "{line:?}");
+            continue;
+        }
         assert_eq!((name.len(), game.len()), (1, 1), "{placed:?}");
-        // The game's line under the name (and the status), after the 12 px glyph and 4 px.
-        let status_line = if status.is_some() { 14.0 } else { 0.0 };
+        // The game's line under the name, after the 12 px glyph and 4 px.
         assert_eq!(game[0].x, LIST_X + member_list::TEXT_LEFT + 12.0 + 4.0);
         assert!(
-            (game[0].y - (name[0].y + 20.0 + status_line)).abs() < 0.01,
+            (game[0].y - (name[0].y + 20.0)).abs() < 0.01,
             "{name:?} {game:?}"
         );
         assert!(game[0].height <= 14.0 + 0.01, "{game:?}");
@@ -1050,11 +1071,12 @@ fn rows_without_a_game_are_unchanged() {
         );
     }
     // The same rows beside a player: unchanged pixel for pixel, the section aside (they
-    // move down by its height and 2 px).
+    // move down by its height: nothing separates it from the first header but the header's
+    // own padding, member list ranges spec §5.1).
     let playing = app_with(true, |_| {});
-    let section = member_list::activity_height(&self::groups(&playing), false) + 2.0;
-    assert_eq!(section, 32.0 + CARD_H + 2.0);
-    assert_eq!(section, 94.0);
+    let section = member_list::activity_height(&self::groups(&playing), false);
+    assert_eq!(section, 32.0 + CARD_H);
+    assert_eq!(section, 92.0);
     let before = draw_list(&app, &Local::default());
     let after = draw_list(&playing, &Local::default());
     let rows_before = row_tops(&groups, false);
@@ -1112,11 +1134,11 @@ fn list_height_is_what_is_drawn() {
                 member.name
             );
         }
-        // The list's height: the last row's end and the list's 8 px padding.
+        // The list's height: the last slot's end and the list's 8 px padding.
         let (_, top, height) = tops.last().copied().expect("rows");
         assert_eq!(
-            member_list::list_height(&groups, expanded),
-            top + height + 8.0,
+            member_list::list_height(&groups, ListKind::Community, expanded),
+            slot_end(top, height) + 8.0,
             "{what}"
         );
         // The drawn content as tall: the scrollable's content node.
@@ -1125,14 +1147,16 @@ fn list_height_is_what_is_drawn() {
         let content = deepest_tall_child(frame.node());
         assert_eq!(
             content,
-            member_list::list_height(&groups, expanded),
+            member_list::list_height(&groups, ListKind::Community, expanded),
             "{what}"
         );
         // The rows near a viewport just above a row's top end with the row before.
         for (index, (_, top, height)) in tops.iter().enumerate() {
+            let end = slot_end(*top, *height);
             let at = |offset_y: f32| {
                 member_list::visible_rows(
                     &groups,
+                    ListKind::Community,
                     MemberViewport {
                         offset_y,
                         height: 0.0,
@@ -1140,14 +1164,8 @@ fn list_height_is_what_is_drawn() {
                     expanded,
                 )
             };
-            assert!(
-                at(top + height - 0.5).contains(&index),
-                "{what}: row {index}"
-            );
-            assert!(
-                !at(top + height + 0.5).contains(&index),
-                "{what}: row {index}"
-            );
+            assert!(at(end - 0.5).contains(&index), "{what}: row {index}");
+            assert!(!at(end + 0.5).contains(&index), "{what}: row {index}");
         }
     }
 }
@@ -1191,7 +1209,8 @@ fn deepest_tall_child(node: &iced::advanced::layout::Node) -> f32 {
 #[test]
 fn pictures_only_for_the_cards_near_the_viewport_each_once() {
     // 500 players, each of a game of their own (a game of several players has one card and
-    // one picture: `member_list_activity_groups.rs`).
+    // one picture: `member_list_activity_groups.rs`). The section draws on rows 0–99 (member
+    // list ranges spec §5.5): fewer than 100 cards, the first players.
     let list: Vec<Player> = (0..500)
         .map(|i| Player {
             name: "Player",
@@ -1202,7 +1221,12 @@ fn pictures_only_for_the_cards_near_the_viewport_each_once() {
         .collect();
     let app = players(&list, 0);
     let model = main::model(&app);
-    let groups = model.members.clone().expect("the member list");
+    let Some(main::Members::Community(list)) = model.members.clone() else {
+        panic!("the community's member list");
+    };
+    // The fixture's own members take some of those rows.
+    let cards = member_list::player_groups(&list.players).len();
+    assert!((61..100).contains(&cards), "{cards} cards");
     let mut local = Local::default();
     let icon = |hash: u64| {
         let endpoints = status_popout::endpoints(&app).expect("logged in");
@@ -1231,16 +1255,16 @@ fn pictures_only_for_the_cards_near_the_viewport_each_once() {
         main::Message::MemberListScrolled(viewport),
         &app,
     );
-    let range = member_list::visible_cards(&groups, viewport, true);
+    let range = member_list::visible_player_cards(&list, viewport, true);
     assert_eq!(range.start, 0);
     // Cards reach 1600 px: (1600 - 32) / 68 + 1 = 24 cards.
     assert_eq!(range.len(), 24, "{range:?}");
     let wanted = media::game_icons_wanted(&model, &app, &local);
     let expected: Vec<Url> = (1..=24).map(icon).collect();
     assert_eq!(wanted, expected);
-    // Scrolled to card 200: only the cards a screen above to a screen below.
+    // Scrolled to card 60: only the cards a screen above to a screen below.
     let viewport = MemberViewport {
-        offset_y: card_top(200),
+        offset_y: card_top(60),
         height: 800.0,
     };
     let _ = main::update(
@@ -1248,15 +1272,15 @@ fn pictures_only_for_the_cards_near_the_viewport_each_once() {
         main::Message::MemberListScrolled(viewport),
         &app,
     );
-    let range = member_list::visible_cards(&groups, viewport, true);
+    let range = member_list::visible_player_cards(&list, viewport, true);
     assert!(
-        range.contains(&200) && !range.contains(&0) && !range.contains(&499),
+        range.contains(&60) && !range.contains(&0) && !range.contains(&(cards - 1)),
         "{range:?}"
     );
     let middle = media::game_icons_wanted(&model, &app, &local);
-    assert!(middle.contains(&icon(201)), "{middle:?}");
+    assert!(middle.contains(&icon(61)), "{middle:?}");
     assert!(
-        !middle.contains(&icon(1)) && !middle.contains(&icon(500)),
+        !middle.contains(&icon(1)) && !middle.contains(&icon(cards as u64)),
         "{middle:?}"
     );
     assert!(middle.len() <= 37, "{}", middle.len());
@@ -1365,7 +1389,10 @@ fn without_game_icons_the_card_draws_the_glyph() {
     assert_eq!(block.icon, None);
     assert_eq!(block.name, "Example Quest");
     let local = Local::default();
-    assert!(media::game_icons_wanted(&main::model(&app), &app, &local).is_empty());
+    assert!(
+        media::game_icons_wanted(&main::model_with(&app, &local.member_list), &app, &local)
+            .is_empty()
+    );
     assert_eq!(
         game_icon::slot(&app, Some(&quest_icon()), GameIconSize::Card),
         None
@@ -1405,7 +1432,7 @@ fn old_server_draws_the_icon_enlarged() {
     );
     let mut local = Local::default();
     assert_eq!(
-        media::game_icons_wanted(&main::model(&app), &app, &local),
+        media::game_icons_wanted(&main::model_with(&app, &local.member_list), &app, &local),
         vec![url.clone()]
     );
     let before = draw_list(&app, &local);
@@ -1450,7 +1477,7 @@ fn cover_preferred_over_the_icon() {
     assert_eq!(cover.query(), Some("size=128"));
     let mut local = Local::default();
     assert_eq!(
-        media::game_icons_wanted(&main::model(&app), &app, &local),
+        media::game_icons_wanted(&main::model_with(&app, &local.member_list), &app, &local),
         vec![cover.clone()]
     );
     local
@@ -1462,7 +1489,7 @@ fn cover_preferred_over_the_icon() {
         .images
         .insert(cover.clone(), LoadedImage::Still(cover_picture()));
     assert_eq!(
-        media::game_icons_wanted(&main::model(&app), &app, &local),
+        media::game_icons_wanted(&main::model_with(&app, &local.member_list), &app, &local),
         vec![cover]
     );
     let pixels = draw_list(&app, &local);

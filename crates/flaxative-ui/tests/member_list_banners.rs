@@ -6,6 +6,7 @@
 use flaxative_core::App;
 use flaxative_ui::Local;
 use flaxative_ui::images::LoadedImage;
+use flaxative_ui::screens::main::member_list::ListKind;
 use flaxative_ui::screens::main::{self, media, member_list};
 use flaxative_ui::theme::Theme;
 use flaxative_ui::widgets::nameplate::{
@@ -942,10 +943,11 @@ mod drawn {
                     .insert(url, LoadedImage::Still(plain(color)));
             }
         }
-        let groups = model.members.clone().expect("the member list");
-        let element = member_list::view(
+        let groups = model.members.clone().expect("the member list").groups();
+        let element = member_list::view_groups(
             app,
             &groups,
+            member_list::ListKind::Community,
             &local.media,
             &local.fonts,
             &member_list::State::default(),
@@ -958,22 +960,19 @@ mod drawn {
     }
 
     /// Each row's user, top and height, laid out as the list does (a 32 px header before each
-    /// group, 2 px between everything).
+    /// group, a 44 px slot per member, nothing between them; the row centred in its slot).
     fn row_tops(groups: &[MemberGroupModel]) -> Vec<(Snowflake, f32, f32)> {
+        const SLOT: f32 = 44.0;
         let mut rows = Vec::new();
         // After the Activity section, when a member plays (game icons spec §7.8).
         let section = member_list::activity_height(groups, false);
         let mut y = section;
-        for (index, group) in groups.iter().enumerate() {
-            if index > 0 || section > 0.0 {
-                y += 2.0;
-            }
+        for group in groups {
             y += 32.0;
             for member in &group.members {
-                y += 2.0;
-                let height = member_list::row_height(member);
-                rows.push((member.user_id, y, height));
-                y += height;
+                let height = member_list::row_height(member, member_list::ListKind::Community);
+                rows.push((member.user_id, y + (SLOT - height) / 2.0, height));
+                y += SLOT;
             }
         }
         rows
@@ -1106,7 +1105,7 @@ mod drawn {
         const BAND: f32 = 100.0;
         let app = cosmetics_app(&[(ADA, DUNES)]);
         let model = main::model(&app);
-        let groups = model.members.clone().expect("the member list");
+        let groups = model.members.clone().expect("the member list").groups();
         let (top, height) = row_of(&row_tops(&groups), ADA);
         let scene = |banner: bool| {
             let mut local = Local::default();
@@ -1119,9 +1118,10 @@ mod drawn {
                 }
             }
             let mut harness = Harness::new();
-            let list = member_list::view(
+            let list = member_list::view_groups(
                 &app,
                 &groups,
+                member_list::ListKind::Community,
                 &local.media,
                 &local.fonts,
                 &member_list::State::default(),
@@ -1176,7 +1176,7 @@ mod drawn {
         const BAND: f32 = 100.0;
         let app = cosmetics_app(&[(ADA, DUNES)]);
         let model = main::model(&app);
-        let groups = model.members.clone().expect("the member list");
+        let groups = model.members.clone().expect("the member list").groups();
         let (top, height) = row_of(&row_tops(&groups), ADA);
         // `bottom`: the list ends halfway down ada's row, the band under it; else the band
         // is above and the list scrolled so that her row is half under its top edge.
@@ -1191,9 +1191,10 @@ mod drawn {
                 }
             }
             let mut harness = Harness::new();
-            let list = member_list::view(
+            let list = member_list::view_groups(
                 &app,
                 &groups,
+                member_list::ListKind::Community,
                 &local.media,
                 &local.fonts,
                 &member_list::State::default(),
@@ -1376,7 +1377,7 @@ mod drawn {
             Some(json!({"type": 0, "name": "Example Quest", "started_at": now - 600_000})),
         );
         let model = main::model(&app);
-        let groups = model.members.clone().expect("the member list");
+        let groups = model.members.clone().expect("the member list").groups();
         let rows = row_tops(&groups);
         let bottom = rows
             .iter()
@@ -1396,9 +1397,10 @@ mod drawn {
                     .insert(url, LoadedImage::Still(pictures[index].clone()));
             }
             let mut harness = Harness::new();
-            let list = member_list::view(
+            let list = member_list::view_groups(
                 &app,
                 &groups,
+                member_list::ListKind::Community,
                 &local.media,
                 &local.fonts,
                 &member_list::State::default(),
@@ -1463,7 +1465,7 @@ mod drawn {
 fn banners_go_only_through_the_restricted_load() {
     let app = cosmetics_app(&[(ADA, DUNES), (CHARLIE, TIDE)]);
     let local = Local::default();
-    let model = main::model(&app);
+    let model = main::model_with(&app, &local.member_list);
     let banners = media::banners_wanted(&model, &app, &local);
     assert_eq!(
         {
@@ -1497,8 +1499,7 @@ fn no_banner_without_the_capability() {
         model
             .members
             .iter()
-            .flatten()
-            .flat_map(|group| &group.members)
+            .flat_map(|members| members.members())
             .all(|member| member.cosmetics.is_none())
     );
     assert!(media::banners_wanted(&model, &app, &Local::default()).is_empty());
@@ -1602,8 +1603,7 @@ fn large_app() -> App {
 #[test]
 fn still_banners_decoded_stay_within_40() {
     let app = large_app();
-    let model = main::model(&app);
-    let groups = model.members.as_deref().expect("the member list");
+    let groups = &common::whole_list(&app);
     let rows: Vec<_> = groups.iter().flat_map(|group| &group.members).collect();
     assert_eq!(rows.len(), 1_000);
     let worn = rows
@@ -1624,7 +1624,7 @@ fn still_banners_decoded_stay_within_40() {
         },
     ] {
         local.member_list.scrolled(viewport);
-        let range = member_list::visible_rows(groups, viewport, false);
+        let range = member_list::visible_rows(groups, ListKind::Community, viewport, false);
         let near = rows[range.clone()]
             .iter()
             .filter(|member| member.cosmetics.is_some())
@@ -1633,12 +1633,14 @@ fn still_banners_decoded_stay_within_40() {
             near > 40,
             "{near} banners near {viewport:?}: the cap is not tested"
         );
+        let model = main::model_with(&app, &local.member_list);
         let banners = media::banners_wanted(&model, &app, &local);
         assert_eq!(banners.len(), media::MAX_STILL_BANNERS);
         assert_eq!(media::MAX_STILL_BANNERS, 40);
         // The rows on screen come first: the banner of the row in its middle is asked for.
         let middle = member_list::visible_rows(
             groups,
+            ListKind::Community,
             member_list::MemberViewport {
                 offset_y: viewport.offset_y + viewport.height / 2.0,
                 height: 0.0,
@@ -1674,6 +1676,7 @@ fn still_banners_decoded_stay_within_40() {
     loop {
         let viewport = member_list::MemberViewport { offset_y, height };
         local.member_list.scrolled(viewport);
+        let model = main::model_with(&app, &local.member_list);
         let banners = media::banners_wanted(&model, &app, &local);
         let _ = images.request_all([]);
         let _ = media::request_banners(&mut images, &banners);
@@ -1698,7 +1701,8 @@ fn still_banners_decoded_stay_within_40() {
             "{} bytes at {offset_y}",
             images.bytes()
         );
-        if member_list::visible_rows(groups, viewport, false).end >= rows.len() {
+        if member_list::visible_rows(groups, ListKind::Community, viewport, false).end >= rows.len()
+        {
             break;
         }
         offset_y += height;

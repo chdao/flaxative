@@ -442,8 +442,7 @@ fn avatar_hash(avatar: &Avatar) -> Option<String> {
 
 /// The member list row of `user` in the selected community.
 fn member_row(app: &App, user: Snowflake) -> Option<flaxative_ui::screens::main::MemberModel> {
-    flaxative_ui::screens::main::model(app)
-        .members?
+    flaxative_ui::testing::whole_member_list(app)
         .into_iter()
         .flat_map(|group| group.members)
         .find(|member| member.user_id == user)

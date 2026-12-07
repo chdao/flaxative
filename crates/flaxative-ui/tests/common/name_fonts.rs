@@ -134,8 +134,7 @@ pub fn row_font_of(app: &App, user: u64) -> RowFont {
     main::model(app)
         .members
         .iter()
-        .flatten()
-        .flat_map(|group| &group.members)
+        .flat_map(|members| members.members())
         .find(|row| row.user_id == Snowflake(user))
         .and_then(|row| row.cosmetics.clone())
         .and_then(|c| c.font)
@@ -217,7 +216,7 @@ pub fn bytes_for(font: &RowFont) -> FontBytes {
 /// The fonts the screen asks for in one frame, as the shell asks for them
 /// (`media::fonts_to_request`).
 pub fn fonts_asked_now(app: &App, local: &flaxative_ui::Local) -> Vec<RowFont> {
-    main::media::fonts_to_request(&main::model(app), app, local)
+    main::media::fonts_to_request(&main::model_with(app, &local.member_list), app, local)
 }
 
 /// Frames of a running client until nothing more is asked for: each frame the fonts the

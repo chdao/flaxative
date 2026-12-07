@@ -14,7 +14,7 @@ use flaxative_ui::cosmetic_fonts::{
     Refusal, Registration,
 };
 use flaxative_ui::images::FontBytes;
-use flaxative_ui::screens::main::member_list::{self, MemberViewport};
+use flaxative_ui::screens::main::member_list::{self, ListKind, MemberViewport};
 use flaxative_ui::screens::main::{self, MemberModel, media};
 use flaxative_ui::theme::fonts::FONT_SANS_MEDIUM;
 use fluxer_proto::models::FontFormat;
@@ -523,7 +523,7 @@ fn the_names_near_the_viewport_are_checked() {
     let app = many_members(20, |_| 5);
     let mut local = Local::default();
     local.fonts.set_window_scale(1.0, Some(1.0));
-    let model = main::model(&app);
+    let model = main::model_with(&app, &local.member_list);
     assert!(
         media::wanted_names(&model, &local).is_empty(),
         "the font is not loaded"
@@ -532,8 +532,7 @@ fn the_names_near_the_viewport_are_checked() {
         model
             .members
             .iter()
-            .flatten()
-            .flat_map(|group| &group.members)
+            .flat_map(|members| members.members())
             .next()
             .expect("a row"),
     )
@@ -596,14 +595,10 @@ fn many_members_with(count: u64, font: impl Fn(u64) -> u64, family: impl Fn(u64)
 /// The rows (indexes into the list's members, one group after the other, as
 /// [`member_list::visible_rows`] counts them) whose fonts the screen asks for.
 fn rows_asked(app: &App, local: &Local) -> Vec<usize> {
-    let model = main::model(app);
+    let model = main::model_with(app, &local.member_list);
     let wanted = media::wanted_fonts(&model, local);
-    let rows: Vec<&MemberModel> = model
-        .members
-        .iter()
-        .flatten()
-        .flat_map(|group| &group.members)
-        .collect();
+    let whole = common::whole_list(app);
+    let rows: Vec<&MemberModel> = whole.iter().flat_map(|group| &group.members).collect();
     wanted
         .iter()
         .map(|font| {
@@ -623,15 +618,14 @@ fn loads_lazily_only_for_visible_rows() {
     // 1,000 members, every one in a font of their own.
     let app = many_members(1_000, |i| i);
     let mut local = Local::default();
-    let model = main::model(&app);
-    let groups = model.members.as_deref().expect("the member list");
+    let groups = &common::whole_list(&app);
     let rows: Vec<&MemberModel> = groups.iter().flat_map(|group| &group.members).collect();
     let viewport = MemberViewport {
         offset_y: 0.0,
         height: 400.0,
     };
     local.member_list.scrolled(viewport);
-    let near = member_list::visible_rows(groups, viewport, false);
+    let near = member_list::visible_rows(groups, ListKind::Community, viewport, false);
 
     // At the top: the fonts of the rows near the viewport, every one of them.
     let asked = rows_asked(&app, &local);
@@ -651,7 +645,7 @@ fn loads_lazily_only_for_visible_rows() {
         height: 400.0,
     };
     local.member_list.scrolled(middle);
-    let near = member_list::visible_rows(groups, middle, false);
+    let near = member_list::visible_rows(groups, ListKind::Community, middle, false);
     let asked = rows_asked(&app, &local);
     assert!(!asked.is_empty(), "{asked:?}");
     assert_eq!(
@@ -689,7 +683,7 @@ fn loads_lazily_only_for_visible_rows() {
     // `row_cosmetics`).
     let mut plain = common::app_with_history(Vec::new());
     plain.apply(CoreEvent::Gateway(dispatch(MEMBER_LIST)));
-    let model = main::model(&plain);
+    let model = main::model_with(&plain, &local.member_list);
     assert!(media::wanted_fonts(&model, &Local::default()).is_empty());
 }
 
@@ -706,8 +700,7 @@ fn members_in_their_own_fonts(count: u64) -> App {
 fn every_visible_row_ends_up_in_its_font() {
     let app = members_in_their_own_fonts(100);
     let mut local = common::name_fonts::pending_local();
-    let model = main::model(&app);
-    let groups = model.members.as_deref().expect("the member list");
+    let groups = &common::whole_list(&app);
     let rows: Vec<&MemberModel> = groups.iter().flat_map(|group| &group.members).collect();
     let wearing = rows.iter().filter(|row| font_of(row).is_some()).count();
     assert_eq!(wearing, 100, "the 100 members wear a font each");
@@ -723,7 +716,7 @@ fn every_visible_row_ends_up_in_its_font() {
             most <= FONT_LOADS_IN_FLIGHT,
             "{most} asked for in one frame"
         );
-        for i in member_list::visible_rows(groups, viewport, false) {
+        for i in member_list::visible_rows(groups, ListKind::Community, viewport, false) {
             let row = rows[i];
             let Some(font) = font_of(row) else {
                 continue;

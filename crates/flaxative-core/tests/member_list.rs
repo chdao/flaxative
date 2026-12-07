@@ -3,6 +3,7 @@
 //! presences) and `fixtures/gateway/guild_member_list_update.json`.
 
 use flaxative_core::ids::TimerId;
+use flaxative_core::member_list::SETTLE_AFTER;
 use flaxative_core::selectors::members::{MemberGroupKind, display_name, member_list, status_of};
 use flaxative_core::{
     ApiResult, App, CoreConfig, CoreEvent, Effect, GatewayState, REFRESH_AFTER, UserAction,
@@ -356,8 +357,10 @@ fn another_channel_moves_the_subscription_and_drops_late_updates() {
     );
 }
 
+/// #195: the ranges follow the viewport the UI reports, not the length of the list. Until one
+/// is reported, the list is subscribed with its first page only, however long it is.
 #[test]
-fn a_long_list_asks_for_ranges_covering_it_up_to_the_server_limit() {
+fn a_long_list_asks_for_the_first_page_until_a_viewport_says_otherwise() {
     let mut app = ready_app();
     select(&mut app, GENERAL);
     let mut d = list();
@@ -365,20 +368,7 @@ fn a_long_list_asks_for_ranges_covering_it_up_to_the_server_limit() {
     d["member_count"] = json!(249);
     d["groups"][2]["count"] = json!(247);
     let effects = app.apply(event("GUILD_MEMBER_LIST_UPDATE", d.clone()));
-    assert_eq!(
-        lazy_requests(&effects),
-        [LazyRequest::guild(
-            GUILD,
-            subscribe_list(
-                GENERAL,
-                vec![
-                    MemberListRange(0, 99),
-                    MemberListRange(100, 199),
-                    MemberListRange(200, 299)
-                ]
-            )
-        )]
-    );
+    assert!(lazy_requests(&effects).is_empty(), "{effects:?}");
     assert_eq!(
         summary(&app)[2].1,
         247,
@@ -388,13 +378,8 @@ fn a_long_list_asks_for_ranges_covering_it_up_to_the_server_limit() {
     d["member_count"] = json!(5000);
     d["groups"][2]["count"] = json!(4997);
     let effects = app.apply(event("GUILD_MEMBER_LIST_UPDATE", d));
-    let sent = lazy_requests(&effects);
-    let ranges = &sent[0].subscriptions[&GUILD]
-        .member_list_channels
-        .as_ref()
-        .expect("ranges")[&GENERAL];
-    assert_eq!(ranges.len(), 10, "the server keeps ten ranges per channel");
-    assert_eq!(ranges[9], MemberListRange(900, 999));
+    assert!(lazy_requests(&effects).is_empty(), "{effects:?}");
+    assert_eq!(app.member_lists.desired(GUILD), first_window());
 }
 
 #[test]
@@ -404,6 +389,31 @@ fn rows_of_a_later_range_join_the_first() {
     let mut d = list();
     d["groups"][2]["count"] = json!(101);
     app.apply(event("GUILD_MEMBER_LIST_UPDATE", d.clone()));
+    // The list is scrolled to its end: the second page is subscribed after the settle.
+    let effects = app.apply(CoreEvent::User(UserAction::MemberListViewport {
+        guild_id: GUILD,
+        channel_id: GENERAL,
+        first: 90,
+        last: 105,
+        buffer: 1,
+    }));
+    let settle = effects
+        .iter()
+        .find_map(|effect| match effect {
+            Effect::Schedule { id, after } if *after == SETTLE_AFTER => Some(*id),
+            _ => None,
+        })
+        .expect("a settle timer");
+    assert_eq!(
+        lazy_requests(&app.apply(CoreEvent::Timer(settle))),
+        [LazyRequest::guild(
+            GUILD,
+            subscribe_list(
+                GENERAL,
+                vec![MemberListRange(0, 99), MemberListRange(100, 199)]
+            )
+        )]
+    );
 
     // The second range: row 100 is someone offline, ada's twin.
     let twin = json!({"member": {
@@ -612,10 +622,16 @@ fn a_new_session_subscribes_at_once() {
             }
         )]
     );
-    assert!(
-        !effects.iter().any(
-            |effect| matches!(effect, Effect::Schedule { after, .. } if *after == REFRESH_AFTER)
-        )
+    // No refresh round: the one timer of 1 s is the stall timer of the send (#195; it lasts as
+    // long as `REFRESH_AFTER`, `member_list_ranges.rs` tests it).
+    assert_eq!(
+        effects
+            .iter()
+            .filter(
+                |effect| matches!(effect, Effect::Schedule { after, .. } if *after == REFRESH_AFTER)
+            )
+            .count(),
+        1
     );
 }
 

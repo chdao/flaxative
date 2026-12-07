@@ -1,0 +1,8 @@
+# A large member list on a server that coalesces op 14 (member list ranges, #195; spec §8,
+# finding 2): `member_list_large` with a 400 ms window. Two requests 400 ms apart or closer are
+# merged into their union, so the server can hold ranges the client no longer asked for, and a
+# return to a page it dropped is a subset of what the server holds: it is answered with nothing.
+extends = "member_list_large"
+
+[member_list]
+coalesce_ms = 400

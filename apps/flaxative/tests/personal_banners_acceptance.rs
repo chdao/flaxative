@@ -461,9 +461,7 @@ impl Rig {
 
 /// The member list's rows as the window draws them.
 fn rows(app: &App) -> Vec<main::MemberModel> {
-    main::model(app)
-        .members
-        .unwrap_or_default()
+    flaxative_ui::testing::whole_member_list(app)
         .into_iter()
         .flat_map(|group| group.members)
         .collect()
@@ -635,7 +633,7 @@ impl Window {
         let mut actions = community_profile::sync(&mut self.local.account.community_profile, &app);
         actions.extend(profile::sync(&mut self.profile, &app));
         rig.acts(key, actions).await;
-        let model = main::model(&app);
+        let model = main::model_with(&app, &self.local.member_list);
         let (still, animated) = media::banners_to_request(&model, &app, &self.local);
         let _ = media::request_banners(&mut self.images, &still);
         let _ = media::request_banner_animation(&mut self.images, animated.as_ref());

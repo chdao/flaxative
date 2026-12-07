@@ -2659,7 +2659,7 @@ fn with_showcase(ids: &[u64]) -> (App, Local) {
             )
         })
         .collect();
-    let model = main::model(&app);
+    let model = main::model_with(&app, &local.member_list);
     let (still, animated) = main::media::wanted(&model, &app, &local);
     for url in still.into_iter().chain(animated) {
         let path = url.path().to_owned();
@@ -2805,7 +2805,7 @@ fn with_single_picture(natural: (u32, u32)) -> (App, Local) {
     messages.push(serde_json::from_value(value).expect("a message"));
     let app = app_with_history(messages);
     let mut local = local_for(&app);
-    let model = flaxative_ui::screens::main::model(&app);
+    let model = flaxative_ui::screens::main::model_with(&app, &local.member_list);
     let (still, _) = flaxative_ui::screens::main::media::wanted(&model, &app, &local);
     let mut served = 0;
     for url in still {
@@ -3643,7 +3643,7 @@ fn local_with_emoji(app: &App) -> Local {
     use flaxative_ui::screens::main;
 
     let mut local = local_for(app);
-    let model = main::model(app);
+    let model = main::model_with(app, &local.member_list);
     let (still, _) = main::media::wanted(&model, app, &local);
     let palette = ["#ffcc4d", "#dd2e44", "#55acee", "#78b159", "#aa8dd8"];
     for url in still {
@@ -7480,7 +7480,7 @@ fn switcher_open() -> App {
 /// [`twemoji_stand_in`]s.
 fn local_with_badges(app: &App) -> Local {
     let mut local = local_for(app);
-    let model = flaxative_ui::screens::main::model(app);
+    let model = flaxative_ui::screens::main::model_with(app, &local.member_list);
     let (still, _) = flaxative_ui::screens::main::media::wanted(&model, app, &local);
     for url in still.into_iter().filter(|url| url.path().ends_with(".svg")) {
         let picture = twemoji_stand_in(&url);
@@ -15417,10 +15417,10 @@ fn activity_member_block_cover_failed_matches_golden() {
     let app = member_block_icon_value_scene(quest_icon_with_cover(common::BROKEN_COVER_HASH));
     let local = local_for(&app);
     // The tile draws the icon, not the glyph (#1523 review, item 1).
-    let slot = flaxative_ui::screens::main::model(&app)
+    let slot = flaxative_ui::screens::main::model_with(&app, &local.member_list)
         .members
         .into_iter()
-        .flatten()
+        .flat_map(|members| members.groups())
         .flat_map(|group| group.members)
         .find(|member| member.user_id == Snowflake(common::GRACE))
         .and_then(|member| member.game)
@@ -15680,11 +15680,13 @@ fn activity_section_nine_scene() -> App {
 /// The member list of `app` alone, as the window draws it, 264 x 720.
 fn render_member_list(app: &App, local: &Local) -> image::RgbaImage {
     use flaxative_ui::screens::main::{self, member_list};
-    let model = main::model(app);
-    let groups = model.members.unwrap_or_default();
+    let model = main::model_with(app, &local.member_list);
+    let members = model
+        .members
+        .unwrap_or(main::Members::Community(main::MemberListModel::default()));
     let list = member_list::view(
         app,
-        &groups,
+        &members,
         &local.media,
         &local.fonts,
         &local.member_list,
@@ -15709,8 +15711,11 @@ fn activity_section_nine_matches_golden() {
 fn activity_section_nine_expanded_matches_golden() {
     let app = activity_section_nine_scene();
     let mut local = local_for(&app);
-    let model = flaxative_ui::screens::main::model(&app);
-    let groups = model.members.unwrap_or_default();
+    let model = flaxative_ui::screens::main::model_with(&app, &local.member_list);
+    let groups = model
+        .members
+        .map(|members| members.groups())
+        .unwrap_or_default();
     let key = flaxative_ui::screens::main::member_list::activity_groups(&groups)[0]
         .key
         .clone();
@@ -18286,7 +18291,7 @@ fn member_list_personal_banner_scene() -> (App, Local) {
     assert!(app.session.personal_nameplates);
     status_clock(&mut app);
     let mut local = local_for(&app);
-    let model = flaxative_ui::screens::main::model(&app);
+    let model = flaxative_ui::screens::main::model_with(&app, &local.member_list);
     let hash = ADA_BANNER.1.trim_start_matches("a_");
     for url in flaxative_ui::screens::main::media::banners_wanted(&model, &app, &local) {
         if url.path().contains(&ADA_BANNER.0.to_string()) {
@@ -19536,4 +19541,613 @@ fn voice_message_failed_matches_golden() {
     let local = local_for(&app);
     let image = render(view(&app, &local), SIZE);
     assert_matches_golden("voice_message_failed", &image, DEFAULT_TOLERANCE);
+}
+
+/// A small community's member list in slots (member list ranges spec §5.1, §11): two hoisted
+/// roles ("Moderators", the owner with the crown; "Helpers"), "Online" (a custom status, a
+/// game alone, a plain row) and "Offline" (faded), each member row in a 44 px slot and each
+/// header in a 32 px one, nothing between them. Built from row models; default avatars.
+fn member_list_slots_groups() -> Vec<flaxative_ui::screens::main::MemberGroupModel> {
+    use flaxative_ui::screens::main::{MemberGroupModel, MemberModel, member_list::GameBlock};
+    let row = |i: u64, name: &str, status: fluxer_proto::UserStatus| MemberModel {
+        user_id: Snowflake(1_554_260_000_000_000_000 + i),
+        name: name.to_owned(),
+        status,
+        owner: false,
+        avatar: flaxative_core::Avatar::Default(flaxative_core::media_urls::default_avatar_index(
+            Snowflake(1_554_260_000_000_000_000 + i),
+        )),
+        custom_status: None,
+        game: None,
+        cosmetics: None,
+    };
+    let online = fluxer_proto::UserStatus::Online;
+    let offline = fluxer_proto::UserStatus::Offline;
+    let group = |label: &str, members: Vec<MemberModel>| MemberGroupModel {
+        label: label.to_owned(),
+        count: members.len() as u64,
+        members,
+        icon: None,
+    };
+    let status = |text: &str| flaxative_core::presence::CustomStatusView {
+        text: Some(text.to_owned()),
+        emoji: None,
+        expires_at: None,
+    };
+    let game = |name: &str| GameBlock {
+        name: name.to_owned(),
+        clock: None,
+        since: None,
+        icon: None,
+        key: flaxative_core::games::groups::PlayKey::of(name, None),
+    };
+    vec![
+        group(
+            "Moderators",
+            vec![
+                MemberModel {
+                    owner: true,
+                    ..row(0, "Avery", online.clone())
+                },
+                MemberModel {
+                    custom_status: Some(status("reviewing patches")),
+                    ..row(1, "Blake", fluxer_proto::UserStatus::Idle)
+                },
+            ],
+        ),
+        group(
+            "Helpers",
+            vec![row(2, "Casey", fluxer_proto::UserStatus::Dnd)],
+        ),
+        group(
+            "Online",
+            vec![
+                MemberModel {
+                    custom_status: Some(status("heads down")),
+                    ..row(3, "Devon", online.clone())
+                },
+                MemberModel {
+                    game: Some(game("Example Quest")),
+                    ..row(4, "Emery", online.clone())
+                },
+                row(5, "Finley", online),
+            ],
+        ),
+        group(
+            "Offline",
+            vec![row(6, "Harper", offline.clone()), row(7, "Jordan", offline)],
+        ),
+    ]
+}
+
+/// [`member_list_slots_groups`]' list alone, 264 x 720, in `theme`.
+fn render_member_list_slots(theme: flaxative_ui::theme::Theme) -> image::RgbaImage {
+    use flaxative_ui::screens::main::member_list::{self, ListKind};
+    let mut app = common::dailyuse_app();
+    user(&mut app, UserAction::SelectGuild(Some(common::GUILD)));
+    user(&mut app, UserAction::SelectChannel(common::GENERAL));
+    let local = local_for(&app);
+    let groups = member_list_slots_groups();
+    let list = member_list::view_groups(
+        &app,
+        &groups,
+        ListKind::Community,
+        &local.media,
+        &local.fonts,
+        &local.member_list,
+        Some(common::GUILD),
+        Some(common::GENERAL),
+    );
+    let mut offscreen = flaxative_ui::testing::Offscreen::wgpu().with_theme(theme);
+    offscreen.render(list.map(UiMessage::Main), (264, 720))
+}
+
+/// A community's member list in 44 px slots, 32 px headers (member list ranges spec §5.1).
+#[test]
+#[ignore = "needs a Vulkan adapter; run by `cargo xtask ci` when FLUXER_SCREENSHOT_TESTS=1"]
+fn member_list_slots_matches_golden() {
+    let image = render_member_list_slots(flaxative_ui::theme::Theme::DARK);
+    assert_matches_golden("member_list_slots", &image, DEFAULT_TOLERANCE);
+}
+
+/// [`member_list_slots_matches_golden`] in the Light theme.
+#[test]
+#[ignore = "needs a Vulkan adapter; run by `cargo xtask ci` when FLUXER_SCREENSHOT_TESTS=1"]
+fn light_member_list_slots_matches_golden() {
+    let image = render_member_list_slots(flaxative_ui::theme::Theme::LIGHT);
+    assert_matches_golden("light_member_list_slots", &image, DEFAULT_TOLERANCE);
+}
+
+/// A community row with a custom status and a game (member list ranges spec §5.2): grace's
+/// row keeps one line, "heads down", and the 12 px muted controller glyph sits at its end;
+/// the game and its clock are on the Activity card above the groups. The list alone.
+#[test]
+#[ignore = "needs a Vulkan adapter; run by `cargo xtask ci` when FLUXER_SCREENSHOT_TESTS=1"]
+fn member_list_row_status_and_game_matches_golden() {
+    let app = member_block_scene(
+        "Example Quest",
+        Some(PLAYED_OVER_AN_HOUR),
+        Some("heads down"),
+    );
+    let local = local_for(&app);
+    let image = render_member_list(&app, &local);
+    assert_matches_golden("member_list_row_status_and_game", &image, DEFAULT_TOLERANCE);
+}
+
+/// Member list ranges 7 (#195): a header and eight placeholder rows in the member column,
+/// as the list draws the rows it does not hold yet: a circle and two bars of seeded widths
+/// in each 44 px slot (`MemberListSkeleton.tsx`; spec §3.6, §5.4).
+#[test]
+#[ignore = "needs a Vulkan adapter; run by `cargo xtask ci` when FLUXER_SCREENSHOT_TESTS=1"]
+fn member_list_placeholders_matches_golden() {
+    let image = render(
+        member_list_placeholders_view(),
+        MEMBER_LIST_PLACEHOLDERS_SIZE,
+    );
+    assert_matches_golden("member_list_placeholders", &image, DEFAULT_TOLERANCE);
+}
+
+/// `member_list_placeholders` in the light theme.
+#[test]
+#[ignore = "needs a Vulkan adapter; run by `cargo xtask ci` when FLUXER_SCREENSHOT_TESTS=1"]
+fn light_member_list_placeholders_matches_golden() {
+    let mut offscreen =
+        flaxative_ui::testing::Offscreen::wgpu().with_theme(flaxative_ui::theme::Theme::LIGHT);
+    let image = offscreen.render(
+        member_list_placeholders_view(),
+        MEMBER_LIST_PLACEHOLDERS_SIZE,
+    );
+    assert_matches_golden("light_member_list_placeholders", &image, DEFAULT_TOLERANCE);
+}
+
+/// The member column's width and a header slot and eight member slots, with room under them.
+const MEMBER_LIST_PLACEHOLDERS_SIZE: (u32, u32) = (264, 420);
+
+/// The member column of `member_list_placeholders`: the "Online — 1,234" header in its 32 px
+/// slot (`.groupHeader`), then list rows 1 to 8 as placeholders, drawn with the member list's
+/// metrics.
+fn member_list_placeholders_view() -> flaxative_ui::Element<'static, UiMessage> {
+    use flaxative_ui::screens::main::member_list::{ROW_WIDTH, TEXT_LEFT};
+    use flaxative_ui::theme::fonts::FONT_SANS_SEMIBOLD;
+    use flaxative_ui::theme::{DARK, Theme, palette};
+    use flaxative_ui::widgets::skeleton::{self, RowMetrics};
+    use iced::widget::{Column, container, text};
+    use iced::{Fill, Padding, Pixels};
+
+    // `--member-list-item-padding-inline: 0.5rem`, the 2 rem avatar, and the content gap
+    // between them and the text (`TEXT_LEFT`).
+    let padding_x = 8.0;
+    let avatar = 32.0;
+    let metrics = RowMetrics {
+        slot: 44.0,
+        padding_x,
+        avatar,
+        gap: TEXT_LEFT - padding_x - avatar,
+        name_line: 20.0,
+        status_line: 14.0,
+        width: ROW_WIDTH,
+    };
+    let header = container(
+        text("Online — 1,234")
+            .size(14.0)
+            .line_height(Pixels(16.0))
+            .font(FONT_SANS_SEMIBOLD)
+            .style(|theme: &Theme| text::Style {
+                color: Some(theme.colors().text_primary_muted),
+            }),
+    )
+    .width(Fill)
+    .padding(Padding {
+        top: 12.0,
+        right: 8.0,
+        bottom: 4.0,
+        left: 8.0,
+    });
+    let rows = (1..=8u64).fold(Column::new().push(header), |rows, row| {
+        rows.push(skeleton::member_row(row, metrics))
+    });
+    container(container(rows).padding(Padding {
+        top: 0.0,
+        right: 8.0,
+        bottom: 8.0,
+        left: 8.0,
+    }))
+    .width(DARK.layout.member_list_width)
+    .height(Fill)
+    .style(palette::container::secondary)
+    .into()
+}
+
+/// Member list ranges 8 (#195): a community of 6,000 members as the virtual list draws it
+/// (spec §11). Three hoisted roles and "Online" (Staff 29, Regulars 2,470, Moderators 41 (the
+/// fixture's role), Online 460: 3,000 online, the 3,000 offline left out by the server's
+/// threshold), so that
+/// the "Moderators" header is row 2,501, in the window around row 2,500. Built here from
+/// generated members ("Member 0001", default avatars), sent as the server sends them: one
+/// `GUILD_MEMBER_LIST_UPDATE` with a `SYNC` op per 100 rows of `held` (inclusive ranges); the
+/// members of rows 3, 8 and 15 play a game (the Activity section, rows 0–99).
+const LARGE_STAFF: u64 = 1_554_245_932_155_928_901;
+const LARGE_REGULARS: u64 = 1_554_245_932_155_928_902;
+const LARGE_GROUPS: [(&str, u64); 4] = [
+    ("1554245932155928901", 29),
+    ("1554245932155928902", 2_470),
+    ("1554245932155928576", 41),
+    ("online", 460),
+];
+/// The member list ranges 8 scenes' window: the member list alone, 264 x 720.
+const LARGE_LIST_SIZE: (u32, u32) = (264, 720);
+const LARGE_FIRST: u64 = 1_554_280_000_000_000_000;
+
+/// The item the server sends for `row` of `groups`: its group's, or a member's.
+fn large_item(groups: &[(&str, u64)], row: u64) -> Value {
+    let mut header = 0;
+    let mut before = 0;
+    for (id, count) in groups {
+        if row == header {
+            return json!({"group": {"id": id, "count": count}});
+        }
+        if row <= header + count {
+            let k = before + row - header;
+            let user_id = (LARGE_FIRST + k).to_string();
+            let status = if *id == "offline" {
+                "offline"
+            } else {
+                "online"
+            };
+            let activities = match row {
+                3 => vec![
+                    json!({"type": 0, "name": "Example Quest", "started_at": 1_763_141_000_000_i64}),
+                ],
+                8 => vec![
+                    json!({"type": 0, "name": "Example Racer", "started_at": 1_763_138_000_000_i64}),
+                ],
+                15 => vec![
+                    json!({"type": 0, "name": "Example Quest", "started_at": 1_763_139_500_000_i64}),
+                ],
+                _ => Vec::new(),
+            };
+            return json!({"member": {
+                "user": {
+                    "id": user_id, "username": format!("member{k:04}"), "discriminator": "0000",
+                    "global_name": format!("Member {k:04}"), "avatar": null,
+                    "bot": false, "system": false, "flags": 0,
+                },
+                "nick": null, "avatar": null, "roles": [],
+                "joined_at": "2026-10-02T18:04:11.000Z", "mute": false, "deaf": false,
+                "presence": {
+                    "user": {"id": user_id}, "status": status, "custom_status": null,
+                    "activities": activities,
+                },
+            }});
+        }
+        header += count + 1;
+        before += count;
+    }
+    json!({})
+}
+
+/// "Forked" with #general open and the list of `groups`, the rows of `held` received, the
+/// list scrolled to `at` (as [`large_viewport`]; `None`: the top). As the client gets them:
+/// the list arrives, its viewport is reported to the core
+/// (`member_list::report_shown`, `UserAction::MemberListViewport`) and the ranges settle
+/// (`SETTLE_AFTER`), then the server's `SYNC` of `held` arrives; the core keeps only the rows
+/// inside the ranges it asked for (member list ranges plan Task 2).
+fn large_list_scene(groups: &[(&str, u64)], held: &[(u64, u64)], at: Option<(u64, f32)>) -> App {
+    let mut app = common::app_with_history(Vec::new());
+    status_clock(&mut app);
+    for (id, name, position) in [(LARGE_STAFF, "Staff", 3), (LARGE_REGULARS, "Regulars", 2)] {
+        let frame = json!({
+            "op": 0,
+            "t": "GUILD_ROLE_CREATE",
+            "d": {
+                "guild_id": common::GUILD.0.to_string(),
+                "role": {
+                    "id": id.to_string(), "name": name, "color": 3_447_003,
+                    "position": position, "hoist_position": null, "permissions": "0",
+                    "hoist": true, "mentionable": false, "icon": null, "unicode_emoji": null,
+                },
+            },
+        });
+        app.apply(CoreEvent::Gateway(common::dispatch(&frame.to_string())));
+    }
+    let total: u64 = groups.iter().map(|(_, count)| count).sum();
+    let ops: Vec<Value> = held
+        .iter()
+        .flat_map(|&(start, end)| {
+            (start..=end)
+                .step_by(100)
+                .map(move |from| (from, (from + 99).min(end)))
+        })
+        .map(|(start, end)| {
+            let items: Vec<Value> = (start..=end).map(|row| large_item(groups, row)).collect();
+            json!({"op": "SYNC", "range": [start, end], "items": items})
+        })
+        .collect();
+    let frame = json!({
+        "op": 0,
+        "t": "GUILD_MEMBER_LIST_UPDATE",
+        "d": {
+            "guild_id": common::GUILD.0.to_string(),
+            "id": common::GENERAL.0.to_string(),
+            "channel_id": common::GENERAL.0.to_string(),
+            "member_count": 6_000,
+            "online_count": total,
+            "groups": groups
+                .iter()
+                .map(|(id, count)| json!({"id": id, "count": count}))
+                .collect::<Vec<_>>(),
+            "ops": ops,
+        },
+    })
+    .to_string();
+    app.apply(CoreEvent::Gateway(common::dispatch(&frame)));
+    report_large_viewport(&mut app, at);
+    app.apply(CoreEvent::Gateway(common::dispatch(&frame)));
+    app
+}
+
+/// Tells the core of `app` the viewport of its list scrolled to `at` ([`large_viewport`]) as
+/// the shell does, and fires the settle timer: the ranges of that viewport are then desired.
+fn report_large_viewport(app: &mut App, at: Option<(u64, f32)>) {
+    use flaxative_ui::screens::main::{self, member_list};
+
+    let mut state = member_list::State::default();
+    state.scrolled(large_viewport(app, at));
+    let model = main::model_with(app, &state);
+    let Some(action) = member_list::report_shown(app, model.members.as_ref(), &mut state) else {
+        panic!("the community's list reports its viewport");
+    };
+    let effects = app.apply(CoreEvent::User(action));
+    for effect in effects {
+        if let flaxative_core::Effect::Schedule { id, after } = effect
+            && after == flaxative_core::member_list::SETTLE_AFTER
+        {
+            app.apply(CoreEvent::Timer(id));
+        }
+    }
+}
+
+/// The viewport of the member list of `app` scrolled so that `row`'s top is at `at` px from
+/// the list's top (the last screen for a row past it; `None`: the top), in a list
+/// [`LARGE_LIST_SIZE`] high.
+fn large_viewport(
+    app: &App,
+    at: Option<(u64, f32)>,
+) -> flaxative_ui::screens::main::member_list::MemberViewport {
+    use flaxative_ui::screens::main::{self, member_list};
+
+    let height = LARGE_LIST_SIZE.1 as f32;
+    let Some((row, at)) = at else {
+        return member_list::MemberViewport {
+            offset_y: 0.0,
+            height,
+        };
+    };
+    let Some(main::Members::Community(list)) = main::model(app).members else {
+        panic!("the community's member list");
+    };
+    let metrics = list.metrics(false);
+    let offset = (metrics.row_top(row) - at)
+        .min(metrics.content_height() - height)
+        .max(0.0);
+    member_list::MemberViewport {
+        offset_y: offset,
+        height,
+    }
+}
+
+/// The scenes of the 6,000-member list (and the 1,500-member one) hold the rows they show,
+/// without a GPU: each viewport's member rows are members, but for the rows the scene leaves
+/// out on purpose (`_loading`: all of them; `_boundary`: from row 1,500), which are
+/// placeholders.
+#[test]
+fn large_list_scenes_hold_the_rows_they_show() {
+    use flaxative_ui::screens::main::{self, RowModel, member_list};
+
+    let offline: [(&str, u64); 2] = [("online", 600), ("offline", 900)];
+    /// A scene: its name, groups, held rows, where it is scrolled, and the first row it
+    /// leaves out on purpose.
+    type Scene<'a> = (
+        &'a str,
+        &'a [(&'a str, u64)],
+        &'a [(u64, u64)],
+        (u64, f32),
+        u64,
+    );
+    let scenes: [Scene<'_>; 5] = [
+        (
+            "scrolled",
+            &LARGE_GROUPS,
+            &[(0, 99), (2_400, 2_599)],
+            (2_501, 344.0),
+            u64::MAX,
+        ),
+        ("loading", &LARGE_GROUPS, &[(0, 99)], (2_501, 344.0), 0),
+        (
+            "boundary",
+            &LARGE_GROUPS,
+            &[(0, 99), (1_400, 1_499)],
+            (1_500, 344.0),
+            1_500,
+        ),
+        (
+            "end",
+            &LARGE_GROUPS,
+            &[(0, 99), (2_900, 3_003)],
+            (3_003, 0.0),
+            u64::MAX,
+        ),
+        (
+            "offline",
+            &offline,
+            &[(0, 99), (500, 799)],
+            (601, 200.0),
+            u64::MAX,
+        ),
+    ];
+    for (name, groups, held, at, held_below) in scenes {
+        let app = large_list_scene(groups, held, Some(at));
+        let mut state = member_list::State::default();
+        let viewport = large_viewport(&app, Some(at));
+        state.scrolled(viewport);
+        let Some(main::Members::Community(list)) = main::model_with(&app, &state).members else {
+            panic!("{name}: the community's member list");
+        };
+        let (first, last) = list.metrics(state.expansion()).visible(viewport);
+        assert!(
+            first > 99,
+            "{name}: scrolled past the resident rows ({first})"
+        );
+        let mut members = 0;
+        for row in first..=last {
+            match list.row(row) {
+                Some(RowModel::Header(_)) => {}
+                Some(RowModel::Member(_)) if row < held_below => members += 1,
+                Some(RowModel::Placeholder) if row >= held_below => {}
+                other => panic!("{name}: row {row} is {other:?}"),
+            }
+        }
+        if held_below > first {
+            assert!(members > 0, "{name}: no member row in the viewport");
+        }
+    }
+}
+
+/// The member list of `app` alone in `theme`, scrolled so that `row`'s top is at `at` px
+/// from the list's top (the last screen for a row past it; `None`: the top): the list's
+/// scrollable moved by a wheel, the list's state told the viewport it reported.
+fn render_large_list(
+    app: &App,
+    row: Option<(u64, f32)>,
+    theme: flaxative_ui::theme::Theme,
+) -> image::RgbaImage {
+    use flaxative_ui::screens::main::{self, member_list};
+    use iced::{Event, Point, mouse};
+
+    let mut local = local_for(app);
+    let view = |local: &Local| {
+        let model = main::model_with(app, &local.member_list);
+        let members = model
+            .members
+            .unwrap_or(main::Members::Community(main::MemberListModel::default()));
+        member_list::view(
+            app,
+            &members,
+            &local.media,
+            &local.fonts,
+            &local.member_list,
+            Some(common::GUILD),
+            Some(common::GENERAL),
+        )
+        .map(UiMessage::Main)
+    };
+    let mut offscreen = flaxative_ui::testing::Offscreen::wgpu().with_theme(theme);
+    if row.is_some() {
+        let member_list::MemberViewport {
+            offset_y: offset,
+            height,
+        } = large_viewport(app, row);
+        let wheel = Event::Mouse(mouse::Event::WheelScrolled {
+            delta: mouse::ScrollDelta::Pixels { x: 0.0, y: -offset },
+        });
+        let _ = offscreen.event(
+            view(&local),
+            LARGE_LIST_SIZE,
+            Point::new(130.0, 360.0),
+            &wheel,
+        );
+        local.member_list.scrolled(member_list::MemberViewport {
+            offset_y: offset,
+            height,
+        });
+    }
+    offscreen.render_at(
+        view(&local),
+        LARGE_LIST_SIZE,
+        iced::mouse::Cursor::Unavailable,
+    )
+}
+
+/// The 6,000-member list at the top, rows 0–99 held: the Activity section (two games of
+/// rows 0–99), "Staff — 29" and the start of "Regulars", and the scrollbar's small thumb.
+#[test]
+#[ignore = "needs a Vulkan adapter; run by `cargo xtask ci` when FLUXER_SCREENSHOT_TESTS=1"]
+fn member_list_large_top_matches_golden() {
+    let app = large_list_scene(&LARGE_GROUPS, &[(0, 99)], None);
+    let image = render_large_list(&app, None, flaxative_ui::theme::Theme::DARK);
+    assert_matches_golden("member_list_large_top", &image, DEFAULT_TOLERANCE);
+}
+
+/// [`member_list_large_top_matches_golden`] in the Light theme.
+#[test]
+#[ignore = "needs a Vulkan adapter; run by `cargo xtask ci` when FLUXER_SCREENSHOT_TESTS=1"]
+fn light_member_list_large_top_matches_golden() {
+    let app = large_list_scene(&LARGE_GROUPS, &[(0, 99)], None);
+    let image = render_large_list(&app, None, flaxative_ui::theme::Theme::LIGHT);
+    assert_matches_golden("light_member_list_large_top", &image, DEFAULT_TOLERANCE);
+}
+
+/// Scrolled to row 2,500, every row there held: "Moderators — 41" (row 2,501) in the middle
+/// of the window, Regulars above it.
+#[test]
+#[ignore = "needs a Vulkan adapter; run by `cargo xtask ci` when FLUXER_SCREENSHOT_TESTS=1"]
+fn member_list_large_scrolled_matches_golden() {
+    let app = large_list_scene(
+        &LARGE_GROUPS,
+        &[(0, 99), (2_400, 2_599)],
+        Some((2_501, 344.0)),
+    );
+    let image = render_large_list(&app, Some((2_501, 344.0)), flaxative_ui::theme::Theme::DARK);
+    assert_matches_golden("member_list_large_scrolled", &image, DEFAULT_TOLERANCE);
+}
+
+/// The same place before its range arrived (rows 0–99 held only): placeholders, and the
+/// "Moderators — 41" header, which is never one.
+#[test]
+#[ignore = "needs a Vulkan adapter; run by `cargo xtask ci` when FLUXER_SCREENSHOT_TESTS=1"]
+fn member_list_large_loading_matches_golden() {
+    let app = large_list_scene(&LARGE_GROUPS, &[(0, 99)], Some((2_501, 344.0)));
+    let image = render_large_list(&app, Some((2_501, 344.0)), flaxative_ui::theme::Theme::DARK);
+    assert_matches_golden("member_list_large_loading", &image, DEFAULT_TOLERANCE);
+}
+
+/// A page boundary: rows up to 1,499 held, placeholders from row 1,500 (in the middle of the
+/// window).
+#[test]
+#[ignore = "needs a Vulkan adapter; run by `cargo xtask ci` when FLUXER_SCREENSHOT_TESTS=1"]
+fn member_list_large_boundary_matches_golden() {
+    let app = large_list_scene(
+        &LARGE_GROUPS,
+        &[(0, 99), (1_400, 1_499)],
+        Some((1_500, 344.0)),
+    );
+    let image = render_large_list(&app, Some((1_500, 344.0)), flaxative_ui::theme::Theme::DARK);
+    assert_matches_golden("member_list_large_boundary", &image, DEFAULT_TOLERANCE);
+}
+
+/// The end of the list: its last rows (row 3,003 the last) and the bottom padding.
+#[test]
+#[ignore = "needs a Vulkan adapter; run by `cargo xtask ci` when FLUXER_SCREENSHOT_TESTS=1"]
+fn member_list_large_end_matches_golden() {
+    let app = large_list_scene(
+        &LARGE_GROUPS,
+        &[(0, 99), (2_900, 3_003)],
+        Some((3_003, 0.0)),
+    );
+    let image = render_large_list(&app, Some((3_003, 0.0)), flaxative_ui::theme::Theme::DARK);
+    assert_matches_golden("member_list_large_end", &image, DEFAULT_TOLERANCE);
+}
+
+/// A community of 1,500 members, 600 online: "Offline — 900" (row 601) reached by scrolling,
+/// its rows faded.
+#[test]
+#[ignore = "needs a Vulkan adapter; run by `cargo xtask ci` when FLUXER_SCREENSHOT_TESTS=1"]
+fn member_list_large_offline_matches_golden() {
+    let app = large_list_scene(
+        &[("online", 600), ("offline", 900)],
+        &[(0, 99), (500, 799)],
+        Some((601, 200.0)),
+    );
+    let image = render_large_list(&app, Some((601, 200.0)), flaxative_ui::theme::Theme::DARK);
+    assert_matches_golden("member_list_large_offline", &image, DEFAULT_TOLERANCE);
 }

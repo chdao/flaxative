@@ -2,12 +2,15 @@
 
 use std::cmp::Reverse;
 use std::collections::HashMap;
+use std::ops::Range;
 
-use fluxer_proto::gateway::MemberListGroupId;
+use fluxer_proto::gateway::{MemberListGroup, MemberListGroupId};
 use fluxer_proto::{GuildMember, Role, Snowflake, UserStatus};
 
 use crate::app::App;
-use crate::member_list::ListedMember;
+use crate::guilds::GuildRecord;
+use crate::member_list::layout::{MAX_ROWS, RowKind};
+use crate::member_list::{ListedMember, MemberListRow};
 use crate::presence::{
     ActivityView, CustomStatusView, activity_of, activity_view, custom_status, custom_view,
 };
@@ -97,15 +100,7 @@ pub fn member_list(app: &App, guild: Snowflake) -> Vec<MemberGroup> {
             .sections()
             .into_iter()
             .map(|section| {
-                let (kind, role) = match section.group.kind() {
-                    MemberListGroupId::Role(id) => {
-                        (MemberGroupKind::Role, record.roles.get(&id).cloned())
-                    }
-                    MemberListGroupId::Online | MemberListGroupId::Unknown => {
-                        (MemberGroupKind::Online, None)
-                    }
-                    MemberListGroupId::Offline => (MemberGroupKind::Offline, None),
-                };
+                let (kind, role) = group_kind(record, section.group);
                 let (statuses, lines): (Vec<_>, Vec<_>) = section
                     .members
                     .iter()
@@ -132,6 +127,21 @@ pub fn member_list(app: &App, guild: Snowflake) -> Vec<MemberGroup> {
             .collect();
     }
 
+    fallback_groups(app, guild, record)
+}
+
+/// What a group of the server's list collects, and its hoisted role.
+fn group_kind(record: &GuildRecord, group: &MemberListGroup) -> (MemberGroupKind, Option<Role>) {
+    match group.kind() {
+        MemberListGroupId::Role(id) => (MemberGroupKind::Role, record.roles.get(&id).cloned()),
+        MemberListGroupId::Online | MemberListGroupId::Unknown => (MemberGroupKind::Online, None),
+        MemberListGroupId::Offline => (MemberGroupKind::Offline, None),
+    }
+}
+
+/// The list built from the members the client has (`READY` and the member events), the way
+/// the server builds it: for a guild the server has sent no list for.
+fn fallback_groups(app: &App, guild: Snowflake, record: &GuildRecord) -> Vec<MemberGroup> {
     // Hoisted roles, the one listed first at the front. A custom hoist order
     // (`hoist_position`) replaces the role's own position.
     let mut hoisted: Vec<&Role> = record.roles.values().filter(|role| role.hoist).collect();
@@ -296,6 +306,235 @@ pub fn listed_games(app: &App, guild: Snowflake) -> Option<Vec<(Snowflake, Activ
             })
             .collect(),
     )
+}
+
+/// The rows of a member list between two row indexes ([`member_window`]): what the windowed
+/// list draws, never more (member list ranges spec §5.6, §9).
+#[derive(Clone, Debug, PartialEq)]
+pub struct MemberWindow {
+    /// Every group with members, in list order: what a [`WindowRow::Header`] points at, and
+    /// what the list's height is laid out from.
+    pub groups: Vec<WindowGroup>,
+    /// The rows of the whole list (headers included), at most
+    /// [`MAX_ROWS`](crate::member_list::layout::MAX_ROWS).
+    pub total_rows: u64,
+    /// The row of `rows[0]`: the start asked for, cut to the list.
+    pub first: u64,
+    /// The rows asked for that lie inside the list, in order.
+    pub rows: Vec<WindowRow>,
+}
+
+/// One group of a [`MemberWindow`]: a header's label and number.
+#[derive(Clone, Debug, PartialEq)]
+pub struct WindowGroup {
+    pub kind: MemberGroupKind,
+    /// The hoisted role of a [`MemberGroupKind::Role`] group; `None` for the other two, and
+    /// for a role the client does not know.
+    pub role: Option<Role>,
+    /// How many members the group has, the ones not loaded included.
+    pub count: u64,
+}
+
+/// One row of a [`MemberWindow`].
+#[derive(Clone, Debug, PartialEq)]
+pub enum WindowRow {
+    /// The header of [`MemberWindow::groups`]`[i]`: known from the groups, whether or not
+    /// its row is held.
+    Header(usize),
+    /// A member row the client holds.
+    Member(Box<WindowMember>),
+    /// A member row the client does not hold (yet): a placeholder.
+    Missing,
+}
+
+/// A member row of a [`MemberWindow`]: what [`MemberGroup`] gives for one row.
+#[derive(Clone, Debug, PartialEq)]
+pub struct WindowMember {
+    pub member: GuildMember,
+    /// The row's own status, held to its group's side of online/offline (#1537).
+    pub status: UserStatus,
+    /// What the row shows under the name, from the same presence as `status`.
+    pub lines: RowLines,
+    /// What the row draws for the member's cosmetics (see [`MemberGroup::cosmetics`]).
+    pub cosmetics: Option<RowCosmetics>,
+}
+
+/// The rows `rows` of the list shown in `guild`: the server's list, else the list built from
+/// the members the client has (every row held, as [`member_list`] builds it). `None` for an
+/// unknown or unavailable guild.
+///
+/// With a server list it costs the rows asked for (each a binary search over the groups and
+/// a lookup of the rows held), never the list's length: it never builds the list's
+/// sections. A range past the list, or one whose start is past its end, gives no row.
+#[must_use]
+pub fn member_window(app: &App, guild: Snowflake, rows: Range<u64>) -> Option<MemberWindow> {
+    let record = app.guilds.by_id.get(&guild)?;
+    if record.unavailable {
+        return None;
+    }
+    let Some(list) = app.member_lists.get(guild) else {
+        return Some(fallback_window(app, guild, record, rows));
+    };
+    let groups: Vec<(MemberGroupKind, Option<Role>)> = list
+        .groups
+        .iter()
+        .map(|group| group_kind(record, group))
+        .collect();
+    let layout = list.layout();
+    let total_rows = layout.total_rows();
+    let first = rows.start.min(total_rows);
+    let end = rows.end.clamp(first, total_rows);
+    let mut held = list.rows_in(first..end).peekable();
+    let mut window = Vec::with_capacity(usize::try_from(end - first).unwrap_or(0));
+    for index in first..end {
+        // The held row at `index`, if any: `held` yields in ascending order.
+        while held.next_if(|(at, _)| *at < index).is_some() {}
+        let row = held.next_if(|(at, _)| *at == index).map(|(_, row)| row);
+        window.push(match layout.kind(index) {
+            RowKind::Header { group } => WindowRow::Header(group),
+            RowKind::Member { group, .. } => match row {
+                Some(MemberListRow::Member(listed)) => {
+                    // A list without groups lists online members (as `listed_games` reads it).
+                    let kind = groups
+                        .get(group)
+                        .map_or(MemberGroupKind::Online, |(kind, _)| *kind);
+                    let (status, lines) = listed_row(app, kind, listed);
+                    WindowRow::Member(Box::new(WindowMember {
+                        member: listed.member.clone(),
+                        status,
+                        lines,
+                        cosmetics: row_cosmetics(app, listed.member.cosmetics.as_ref()),
+                    }))
+                }
+                Some(MemberListRow::Group(_)) | None => WindowRow::Missing,
+            },
+            RowKind::Past => break,
+        });
+    }
+    Some(MemberWindow {
+        groups: list
+            .groups
+            .iter()
+            .zip(groups)
+            .map(|(group, (kind, role))| WindowGroup {
+                kind,
+                role,
+                count: group.count,
+            })
+            .collect(),
+        total_rows,
+        first,
+        rows: window,
+    })
+}
+
+/// [`member_window`] over the list built from the members the client has: each group a
+/// header row then a row per member, every row held. Laid out like the server's list, and
+/// cut at [`MAX_ROWS`] the same way.
+fn fallback_window(
+    app: &App,
+    guild: Snowflake,
+    record: &GuildRecord,
+    rows: Range<u64>,
+) -> MemberWindow {
+    let built = fallback_groups(app, guild, record);
+    let total_rows = built
+        .iter()
+        .fold(0u64, |rows, group| {
+            rows.saturating_add(group.count.saturating_add(1))
+        })
+        .min(MAX_ROWS);
+    let first = rows.start.min(total_rows);
+    let end = rows.end.clamp(first, total_rows);
+    let mut window = Vec::new();
+    let mut groups = Vec::with_capacity(built.len());
+    let mut header = 0u64;
+    for (index, group) in built.into_iter().enumerate() {
+        let next = header.saturating_add(group.count.saturating_add(1));
+        groups.push(WindowGroup {
+            kind: group.kind,
+            role: group.role,
+            count: group.count,
+        });
+        if next > first && header < end {
+            if (first..end).contains(&header) {
+                window.push(WindowRow::Header(index));
+            }
+            let members = group
+                .members
+                .into_iter()
+                .zip(group.lines)
+                .zip(group.cosmetics);
+            for (nth, (((member, status), lines), cosmetics)) in members.enumerate() {
+                let row = header.saturating_add(1).saturating_add(nth as u64);
+                if row >= end {
+                    break;
+                }
+                if row >= first {
+                    window.push(WindowRow::Member(Box::new(WindowMember {
+                        member,
+                        status,
+                        lines,
+                        cosmetics,
+                    })));
+                }
+            }
+        }
+        header = next;
+    }
+    MemberWindow {
+        groups,
+        total_rows,
+        first,
+        rows: window,
+    }
+}
+
+/// The rows the Activity section draws on (member list ranges spec §5.5): rows 0–99, the
+/// range that is always subscribed.
+const RESIDENT_ROWS: Range<u64> = 0..100;
+
+/// The members of rows 0–99 of the list shown in `guild` whose row shows a game, in row
+/// order: the Activity section's players (member list ranges spec §5.5). The user's own row
+/// is never among them ([`RowLines::activity`]: the UI reads the own broadcast, with
+/// [`resident_has`]). Empty for an unknown or unavailable guild.
+#[must_use]
+pub fn resident_players(app: &App, guild: Snowflake) -> Vec<WindowMember> {
+    let me = app.session.user().map(|user| user.id);
+    member_window(app, guild, RESIDENT_ROWS)
+        .map(|window| window.rows)
+        .unwrap_or_default()
+        .into_iter()
+        .filter_map(|row| match row {
+            WindowRow::Member(member)
+                if member.lines.activity.is_some() && Some(member.member.user.id()) != me =>
+            {
+                Some(*member)
+            }
+            _ => None,
+        })
+        .collect()
+}
+
+/// Whether one of rows 0–99 of the list shown in `guild` is `user`'s (for the Activity
+/// section's clock, `clock_shown`). False for an unknown or unavailable guild. Builds no row.
+#[must_use]
+pub fn resident_has(app: &App, guild: Snowflake, user: Snowflake) -> bool {
+    let Some(record) = app.guilds.by_id.get(&guild) else {
+        return false;
+    };
+    if record.unavailable {
+        return false;
+    }
+    match app.member_lists.get(guild) {
+        Some(list) => list.rows_in(RESIDENT_ROWS).any(|(_, row)| {
+            matches!(row, MemberListRow::Member(listed) if listed.member.user.id() == user)
+        }),
+        None => fallback_window(app, guild, record, RESIDENT_ROWS)
+            .rows
+            .iter()
+            .any(|row| matches!(row, WindowRow::Member(member) if member.member.user.id() == user)),
+    }
 }
 
 /// The status to show for a user.

@@ -669,7 +669,7 @@ fn add_members(path: &Path, ready: &mut Value) -> Result<(), Error> {
 }
 
 /// Adds users, members and presences to a guild of `READY`.
-fn join_guild(
+pub(crate) fn join_guild(
     ready: &mut Value,
     guild: Snowflake,
     users: Vec<Value>,

@@ -93,7 +93,7 @@ pub use media_urls::{
 };
 pub use member_list::{
     ListedMember, MemberList, MemberListRow, MemberListSection, MemberLists, REFRESH_AFTER,
-    RowPresence,
+    RowPresence, SETTLE_AFTER,
 };
 pub use messages::{ChannelMessages, MessageRecord, MessageState, Messages, PendingMessage};
 pub use persist::{

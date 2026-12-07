@@ -41,6 +41,7 @@ How lines get their version (nothing to do per release):
 
 ### Highlights
 
+- The member list of a community of any size now scrolls from its first member to its last: members load as you scroll, with grey placeholder rows for a moment where they have not arrived yet (#195)
 - The voice overlay can sit anywhere on the screen: Settings → Voice & video → Overlay has "Horizontal offset" and "Vertical offset" to move it away from its corner (#1059)
 - "Change avatar" and "Change banner" in Settings → Profile offer "Choose a GIF" beside "Upload a file", as in the web app (#1097)
 - In developer mode the menus have "Debug user", "Debug member", "Debug channel" and "Debug community", which show the record as JSON, as in the web app; a voice participant's menu has "Copy user ID", and the channel name in the voice panel opens the call's channel (#1243)
@@ -255,6 +256,7 @@ How lines get their version (nothing to do per release):
 - Voice keys work while you type, as in the web app: a bare push-to-talk or mute key works from the message box (the letter is still typed), and Escape there declines a ringing call (#907)
 - Companion apps get a picture for people with the default avatar, and Settings warns when another program holds the companion apps' port (#889)
 - Starting Flaxative with --time-startup prints how long the start took, to the settings and to the first picture of the window; with --debug-info it then quits (#96)
+- Members in a community's member list sit a little further apart, as in the web app, and show at most one line under their name: with both a status and a game, the status stays and a small controller at the end of the row names the game when you point at it (#195)
 
 ## 2026.1202.589
 

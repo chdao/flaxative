@@ -10,8 +10,10 @@ use flaxative_core::CoreEvent;
 use flaxative_core::games::groups::PlayKey;
 use flaxative_core::notif_settings::Clock;
 use flaxative_ui::Local;
-use flaxative_ui::screens::main::member_list::{self, MemberViewport};
-use flaxative_ui::screens::main::{self, MemberGroupModel, media, menus, status_popout};
+use flaxative_ui::screens::main::member_list::{self, ListKind, MemberViewport};
+use flaxative_ui::screens::main::{
+    self, MemberGroupModel, MemberListModel, media, menus, status_popout,
+};
 use flaxative_ui::widgets::game_icon::ICON_REQUEST;
 use fluxer_proto::models::{GameIcon, IconHash, IconSource};
 use fluxer_proto::{Snowflake, Timestamp};
@@ -110,8 +112,18 @@ fn players(players: &[Player]) -> App {
     app
 }
 
+/// Every group of `app`'s list, every row of it.
 fn groups(app: &App) -> Vec<MemberGroupModel> {
-    main::model(app).members.expect("the member list")
+    common::whole_list(app)
+}
+
+/// `app`'s community list as the screen builds it for `local`: its Activity section draws on
+/// rows 0–99 (member list ranges spec §5.5).
+fn community(app: &App, local: &Local) -> MemberListModel {
+    match main::model_with(app, &local.member_list).members {
+        Some(main::Members::Community(list)) => list,
+        other => panic!("not a community's list: {other:?}"),
+    }
 }
 
 fn list<'a>(
@@ -119,9 +131,10 @@ fn list<'a>(
     groups: &'a [MemberGroupModel],
     local: &Local,
 ) -> flaxative_ui::Element<'a, main::Message> {
-    member_list::view(
+    member_list::view_groups(
         app,
         groups,
+        ListKind::Community,
         &local.media,
         &local.fonts,
         &local.member_list,
@@ -133,7 +146,10 @@ fn list<'a>(
 /// The texts of the Activity section (above `section` px) of `app`'s list, with their bounds.
 fn section_texts(app: &App, local: &Local) -> Vec<(String, Rectangle)> {
     let groups = groups(app);
-    let section = member_list::activity_height(&groups, local.member_list.expansion());
+    let section = member_list::players_height(
+        &community(app, local).players,
+        local.member_list.expansion(),
+    );
     let mut harness = Harness::new();
     let mut frame = harness.frame(list(app, &groups, local));
     harness
@@ -540,15 +556,24 @@ fn hundreds_in_one_game_stay_bounded() {
     let app = players(&list);
     let groups = groups(&app);
     let mut local = Local::default();
-    // Collapsed: six rows and "+394 more"; nothing reaches past the text column.
+    // The section draws on rows 0–99 (member list ranges spec §5.5): fewer than 100 of the
+    // 400 (the fixture's own members take a few of those rows). Collapsed: six rows and
+    // "+N more"; nothing reaches past the text column.
+    let section = community(&app, &local);
+    let players = section.players.len();
+    assert!((90..100).contains(&players), "{players}");
     let placed = section_texts(&app, &local);
-    assert_eq!(find(&placed, "+394 more").len(), 1, "{placed:?}");
+    let more = format!("+{} more", players - 6);
+    assert_eq!(find(&placed, &more).len(), 1, "{placed:?}");
     for (text, bounds) in &placed {
         if text.starts_with('W') {
             assert!(bounds.x + bounds.width <= TEXT_RIGHT + 0.5, "{bounds:?}");
         }
     }
-    assert_eq!(member_list::activity_height(&groups, false), HEADER + 156.0);
+    assert_eq!(
+        member_list::players_height(&section.players, false),
+        HEADER + 156.0
+    );
     // Expanded: every row, and only the rows near the viewport ask for their avatars.
     let quest = member_list::activity_groups(&groups)[0].key.clone();
     let _ = main::update(
@@ -560,24 +585,25 @@ fn hundreds_in_one_game_stay_bounded() {
         &app,
     );
     assert_eq!(
-        member_list::activity_height(&groups, local.member_list.expansion()),
-        HEADER + 18.0 + 401.0 * 18.0 + 12.0
+        member_list::players_height(&section.players, local.member_list.expansion()),
+        HEADER + 18.0 + (players + 1) as f32 * 18.0 + 12.0
     );
     let viewport = MemberViewport {
         offset_y: 0.0,
         height: 600.0,
     };
-    let near = member_list::near_card_members(&groups, viewport, local.member_list.expansion());
+    let near = member_list::near_player_cards(&section, viewport, local.member_list.expansion());
     // The viewport and one screen below it (1 200 px) of 18 px rows from 56 px: 64.
     assert_eq!(near.len(), 64);
     // Lower down, the first player (the card's picture) and the rows near there only.
     let viewport = MemberViewport {
-        offset_y: 4_000.0,
+        offset_y: 1_200.0,
         height: 600.0,
     };
-    let near = member_list::near_card_members(&groups, viewport, local.member_list.expansion());
-    // A screen above to a screen below (1 800 px): 100 rows, and the first player.
-    assert!(near.len() <= 102, "{}", near.len());
+    let near = member_list::near_player_cards(&section, viewport, local.member_list.expansion());
+    // A screen above to a screen below (1 800 px): at most 100 rows, and the first player.
+    assert!(near.len() <= 100, "{}", near.len());
+    assert!(near.len() < section.players.len(), "{}", near.len());
     assert_eq!(near[0].user_id, Snowflake(FIRST));
 }
 

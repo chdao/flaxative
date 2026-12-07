@@ -494,7 +494,7 @@ fn header_buttons_by_kind() {
     );
     let model = main::model(&app);
     assert!(model.header.has_members);
-    let groups = model.members.expect("the group's member list");
+    let groups = model.members.expect("the group's member list").groups();
     let labels: Vec<(&str, u64)> = groups.iter().map(|g| (g.label.as_str(), g.count)).collect();
     assert_eq!(labels.iter().map(|(_, n)| n).sum::<u64>(), 3, "{labels:?}");
     assert_eq!(labels[0].0, dms::ONLINE);

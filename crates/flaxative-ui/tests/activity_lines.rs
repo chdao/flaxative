@@ -775,10 +775,11 @@ fn member_row_clock_counts_at_draw_time() {
 }
 
 #[test]
-fn custom_status_keeps_its_line_above_the_game_block() {
-    // A custom status and a game with a start (spec §9.1, game icons §7.8): in the row, the
-    // name, the status and the game's line one under the other, no clock and no icon at the
-    // row's end; the clock is on the Activity card above the groups.
+fn custom_status_keeps_the_line_and_the_game_is_a_glyph() {
+    // A custom status and a game with a start (spec §9.1, game icons §7.8, member list ranges
+    // spec §5.2): in a community's row, the name and the status under it, no game's line (the
+    // controller glyph at the row's end, its tooltip "Playing <game>") and no clock; the game
+    // and its clock are on the Activity card above the groups.
     let mut app = ada_playing_with_status();
     presence(&mut app, PRESENCE_ACTIVITY_CUSTOM, |d| {
         d["activities"][0]["started_at"] = Value::from(T0 - 3_600_000 - 23 * 60_000);
@@ -790,11 +791,10 @@ fn custom_status_keeps_its_line_above_the_game_block() {
         .filter(|(text, _)| text == NAME)
         .map(|(_, bounds)| *bounds)
         .collect();
-    assert_eq!(games.len(), 2, "the card's and the row's: {placed:?}");
+    assert_eq!(games.len(), 1, "the card's only: {placed:?}");
     let clock = placed_at(&placed, "1:23:00");
     // The card first (the clock under its game), then the row.
     assert!(games[0].y < clock.y && clock.y < status.y, "{placed:?}");
-    assert!((games[1].y - status.y - status_popout::LINE_HEIGHT).abs() < 0.5);
     // The DM and friends rows keep theirs: the icon's tooltip names the game.
     let line = status_popout::row_line(&app, Snowflake(ADA)).expect("a line");
     assert_eq!(line.tooltip().as_deref(), Some("Playing Example Quest"));
@@ -802,22 +802,26 @@ fn custom_status_keeps_its_line_above_the_game_block() {
 
 #[test]
 fn member_row_heights() {
-    let row = |custom_status: bool, game: Option<member_list::GameBlock>| {
-        member_list::row_height(&flaxative_ui::screens::main::MemberModel {
-            user_id: Snowflake(ADA),
-            name: "ada".to_owned(),
-            status: fluxer_proto::UserStatus::Online,
-            owner: false,
-            avatar: flaxative_core::Avatar::Default(0),
-            custom_status: custom_status.then(|| flaxative_core::presence::CustomStatusView {
-                text: Some("away".to_owned()),
-                emoji: None,
-                expires_at: None,
-            }),
-            game,
-            cosmetics: None,
-        })
+    let row_in = |kind, custom_status: bool, game: Option<member_list::GameBlock>| {
+        member_list::row_height(
+            &flaxative_ui::screens::main::MemberModel {
+                user_id: Snowflake(ADA),
+                name: "ada".to_owned(),
+                status: fluxer_proto::UserStatus::Online,
+                owner: false,
+                avatar: flaxative_core::Avatar::Default(0),
+                custom_status: custom_status.then(|| flaxative_core::presence::CustomStatusView {
+                    text: Some("away".to_owned()),
+                    emoji: None,
+                    expires_at: None,
+                }),
+                game,
+                cosmetics: None,
+            },
+            kind,
+        )
     };
+    let row = |custom_status, game| row_in(member_list::ListKind::GroupDm, custom_status, game);
     let game = |clock: Option<&str>| member_list::GameBlock {
         name: NAME.to_owned(),
         clock: clock.map(str::to_owned),
@@ -833,6 +837,10 @@ fn member_row_heights() {
     assert_eq!(row(false, Some(game(None))), 42.0);
     assert_eq!(row(true, Some(game(Some("1:47:31")))), 56.0);
     assert_eq!(row(true, Some(game(None))), 56.0);
+    // A community's row: one line under the name, the status's when there are both.
+    let community = member_list::ListKind::Community;
+    assert_eq!(row_in(community, true, Some(game(Some("1:47:31")))), 42.0);
+    assert_eq!(row_in(community, false, Some(game(None))), 42.0);
     // In the list: the game's line under the name, and the next row after it.
     let placed = window_placed(&ada_playing());
     let list: Vec<&(String, iced::Rectangle)> = placed
@@ -1028,7 +1036,7 @@ fn clock_gate_membership_agrees_with_the_list() {
     use flaxative_ui::screens::main;
     let app = ada_playing();
     let model = main::model(&app);
-    let groups = model.members.as_deref().expect("the list is open");
+    let groups = &model.members.as_ref().expect("the list is open").groups();
     for member in groups.iter().flat_map(|group| &group.members) {
         assert_eq!(
             main::member_list::in_shown_list(&app, member.user_id),

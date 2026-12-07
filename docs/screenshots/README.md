@@ -698,6 +698,18 @@ it is sized to its rows; the `theme_swatch_*` goldens are 720x480, one per theme
 | `guild_settings_soundboard_empty_matches_golden` | `guild_settings_soundboard_empty.png` | #1573: the Soundboard tab of a community without sounds: "0 / 200", the drop zone, and "No sounds yet" with its music notes |
 | `guild_settings_soundboard_delete_matches_golden` | `guild_settings_soundboard_delete.png` | #1573: the Soundboard tab with the airhorn's delete confirmation over it ("Delete airhorn? Members will no longer be able to play it."), the soundboard popout's own dialog, centred on the dim backdrop |
 | `settings_profile_community_tag_matches_golden` | `settings_profile_community_tag.png` | community tags: Settings → My Profile scrolled to its end: "Community tag" with "None" and Forked's row (its icon, name and FRKD chip), Forked's checked (the answer of `GET /users/@me/guild-tag`) |
+| `member_list_placeholders_matches_golden` | `member_list_placeholders.png` | #195: member list ranges 7: the member column with the "Online — 1,234" header and eight placeholder rows (a circle and two bars of seeded widths in each 44 px slot, `background_modifier_accent` at 0.45 and 0.35; `MemberListSkeleton.tsx`), static, no shimmer |
+| `light_member_list_placeholders_matches_golden` | `light_member_list_placeholders.png` | `member_list_placeholders.png` drawn with Light |
+| `member_list_slots_matches_golden` | `member_list_slots.png` | member list ranges (#195): a small community's list alone (264 × 720), built from row models: "Moderators" (Avery with the crown, Blake idle with a custom status), "Helpers" (Casey, do not disturb), "Online" (Devon's custom status, Emery's game on its own line, Finley) and "Offline" (two faded rows); each member row centred in a 44 px slot, each header in a 32 px one, nothing between them |
+| `light_member_list_slots_matches_golden` | `light_member_list_slots.png` | `member_list_slots.png` in the Light theme |
+| `member_list_row_status_and_game_matches_golden` | `member_list_row_status_and_game.png` | member list ranges (#195, spec §5.2): Forked's list alone (264 × 720), grace with the custom status "heads down" and "Example Quest" for 1:47:31: her row keeps one line under the name, the status, and a 12 px muted controller glyph at its end ("Playing Example Quest" on the pointer); the game and its clock on the Activity card above the groups |
+| `member_list_large_top_matches_golden` | `member_list_large_top.png` | member list ranges 8 (#195, spec §11): a community of 6,000 members as the virtual list draws it, alone (264 × 720), at the top with rows 0–99 held: the Activity section of rows 0–99 (two games), "Staff — 29" and the start of "Regulars — 2470", and the scrollbar's small thumb |
+| `light_member_list_large_top_matches_golden` | `light_member_list_large_top.png` | `member_list_large_top.png` in the Light theme |
+| `member_list_large_scrolled_matches_golden` | `member_list_large_scrolled.png` | member list ranges 8: the same list scrolled to row 2,500, every row there held: "Moderators — 41" (row 2,501) in the middle of the window, the last Regulars above it |
+| `member_list_large_loading_matches_golden` | `member_list_large_loading.png` | member list ranges 8: the same place before its range arrived (rows 0–99 held only): placeholder rows in their 44 px slots, and the "Moderators — 41" header, which is never a placeholder |
+| `member_list_large_boundary_matches_golden` | `member_list_large_boundary.png` | member list ranges 8: a page boundary: rows up to 1,499 held, placeholders from row 1,500 in the middle of the window |
+| `member_list_large_end_matches_golden` | `member_list_large_end.png` | member list ranges 8: the end of the list: its last rows (row 3,003) and the bottom padding |
+| `member_list_large_offline_matches_golden` | `member_list_large_offline.png` | member list ranges 8: a community of 1,500 members, 600 online: "Offline — 900" (row 601) reached by scrolling, its rows faded |
 
 The voice screens (Voice plan, Phase 4) are the rows from `sidebar_voice` on; the
 screen-share screens (Screen share plan, Phase 4: `sidebar_live`, `stream_hover_card`, the
@@ -729,6 +741,18 @@ a server that advertises member cosmetics; every other screen runs without the c
 the only existing golden the sub-project changed is `settings_accessibility.png` (Task 33,
 `changed_goldens_are_only_settings_accessibility`). Their feature list is
 `docs/parity/member-cosmetics.md`, the owner's checks `docs/acceptance/member-cosmetics.md`.
+
+The member list ranges screens (#195, plan Tasks 6 to 8) are `member_list_slots` (Dark and
+Light), `member_list_row_status_and_game`, `member_list_placeholders` (Dark and Light) and the
+6,000-member list's `member_list_large_*` (Task 8: the virtual list; `_top` in Dark and Light),
+listed in `MEMBER_LIST_RANGES_SCREENS` of `tests/screenshot_suite.rs` (the same three
+checks). Task 6 put every member row of a
+community's list in a 44 px slot and every header in a 32 px one, with nothing between them
+(spec §5.1), and gave a community's row one line under the name (spec §5.2), so it redrew
+every golden that shows a community's member list; only the member column differs in each. A
+group DM's list keeps its column. Task 8 draws a community's list as a virtual list (the
+rows of the render window between two spaces), which lays a list that fits its window out
+exactly as the column did, so it changed no golden.
 
 The personal name banners screens (personal name banners client plan, Tasks 8 and 9) are the
 rows from `cosmetics_picker_personal_empty` on, in Dark and Light, listed in

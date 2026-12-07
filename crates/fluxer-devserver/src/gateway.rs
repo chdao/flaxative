@@ -716,6 +716,20 @@ async fn session<S: AsyncRead + AsyncWrite + Unpin>(
                     _ => {}
                 }
             }
+            // The member list's coalescing window ends: what was merged in it is subscribed.
+            () = async {
+                match live.lists.window_ends() {
+                    Some(ends) => tokio::time::sleep_until(ends).await,
+                    None => std::future::pending().await,
+                }
+            } => {
+                for update in live.lists.end_window(&world.members) {
+                    live.seq += 1;
+                    if !peer.dispatch(live.seq, "GUILD_MEMBER_LIST_UPDATE", update).await {
+                        return None;
+                    }
+                }
+            }
             broadcast = live.broadcasts.recv() => match broadcast {
                 Ok(broadcast) => {
                     if !deliver(&mut peer, world, &mut live, broadcast).await {
@@ -802,7 +816,10 @@ async fn session<S: AsyncRead + AsyncWrite + Unpin>(
                             .and_then(|d| serde_json::from_value::<LazyRequest>(d).ok());
                         // The real server skips what it cannot read.
                         let Some(request) = request else { continue };
-                        for update in live.lists.lazy_request(&world.members, &request) {
+                        world.member_list_requests.record(&request);
+                        let answers =
+                            live.lists.lazy_request(&world.members, &request, Instant::now());
+                        for update in answers {
                             live.seq += 1;
                             if !peer.dispatch(live.seq, "GUILD_MEMBER_LIST_UPDATE", update).await {
                                 return None;

@@ -1001,14 +1001,21 @@ pub fn wanted(model: &MainModel, app: &App, local: &crate::app::Local) -> (Vec<U
     // The invite cards' and the accept modal's guild icons and inviters' avatars (#632).
     still.extend(crate::widgets::message_content::invite::wanted(app));
     // The role icons of the member list's group headers (#210).
-    still.extend(
-        model
-            .members
-            .iter()
-            .flatten()
-            .filter_map(|group| group.icon.as_ref())
-            .map(|icon| icon.image.url().clone()),
-    );
+    match &model.members {
+        Some(super::model::Members::Community(list)) => still.extend(
+            list.headers
+                .iter()
+                .filter_map(|header| header.icon.as_ref())
+                .map(|icon| icon.image.url().clone()),
+        ),
+        Some(super::model::Members::GroupDm(groups)) => still.extend(
+            groups
+                .iter()
+                .filter_map(|group| group.icon.as_ref())
+                .map(|icon| icon.image.url().clone()),
+        ),
+        None => {}
+    }
     // The soundboard popout: guild icons, the tiles' emoji, a dialog's emoji (Text chat 59);
     // the animations of the tiles in view that play (#1525).
     still.extend(super::soundboard::wanted(app, &local.soundboard));
@@ -1153,7 +1160,7 @@ pub fn flags_wanted(
         {
             let size = texture_for_row(iced::Size::new(
                 super::member_list::ROW_WIDTH,
-                super::member_list::row_height(member),
+                super::member_list::row_height(member, members_kind(model)),
             ));
             let key = (code, size.0, size.1, light);
             if !keys.contains(&key) {
@@ -1224,7 +1231,10 @@ pub fn flag_waving(model: &MainModel, app: &App, local: &crate::app::Local) -> b
             .is_some_and(|code| {
                 member_banner_animates(app, state, member.user_id)
                     && state.member_flag_wave(member.user_id).is_some()
-                    && ready(code, super::member_list::row_height(member))
+                    && ready(
+                        code,
+                        super::member_list::row_height(member, members_kind(model)),
+                    )
             })
     });
     row || (picker_flag(app, local)
@@ -1458,37 +1468,7 @@ pub fn banners_wanted(model: &MainModel, app: &App, local: &crate::app::Local) -
         ),
         None => Vec::new(),
     };
-    let Some(groups) = model.members.as_deref() else {
-        return urls;
-    };
-    let viewport = local.member_list.viewport();
-    let expanded = local.member_list.expansion();
-    let range = super::member_list::visible_rows(groups, viewport, expanded);
-    // The row in the middle of the screen: the rows nearest to it are drawn first.
-    let height = if viewport.height.is_finite() {
-        viewport.height.max(0.0)
-    } else {
-        0.0
-    };
-    let middle = super::member_list::visible_rows(
-        groups,
-        super::member_list::MemberViewport {
-            offset_y: viewport.offset_y + height / 2.0,
-            height: 0.0,
-        },
-        expanded,
-    )
-    .start
-    .clamp(range.start, range.end.max(range.start));
-    let mut rows: Vec<(usize, &super::model::MemberModel)> = groups
-        .iter()
-        .flat_map(|group| &group.members)
-        .enumerate()
-        .skip(range.start)
-        .take(range.len())
-        .collect();
-    rows.sort_by_key(|(index, _)| index.abs_diff(middle));
-    for (_, member) in rows {
+    for member in near_viewport_by_distance(model, local) {
         let Some(banner) = member
             .cosmetics
             .as_ref()
@@ -1767,74 +1747,129 @@ pub fn picker_open(app: &App, local: &crate::app::Local) -> Option<Option<Snowfl
     .then_some(None)
 }
 
+/// How the member list the screen shows is laid out (a community's when there is none).
+fn members_kind(model: &MainModel) -> super::member_list::ListKind {
+    model.members.as_ref().map_or(
+        super::member_list::ListKind::Community,
+        super::model::Members::kind,
+    )
+}
+
 /// [`near_viewport`]'s rows, the one in the viewport's middle first, then outward.
 fn near_viewport_by_distance<'a>(
     model: &'a MainModel,
     local: &crate::app::Local,
 ) -> Vec<&'a super::model::MemberModel> {
-    let Some(groups) = model.members.as_deref() else {
-        return Vec::new();
-    };
     let viewport = local.member_list.viewport();
     let expanded = local.member_list.expansion();
-    let range = super::member_list::visible_rows(groups, viewport, expanded);
-    let height = if viewport.height.is_finite() {
-        viewport.height.max(0.0)
-    } else {
-        0.0
+    let mut rows: Vec<(u64, &super::model::MemberModel)> = match &model.members {
+        None => return Vec::new(),
+        Some(super::model::Members::Community(list)) => {
+            let metrics = list.metrics(expanded);
+            let near = metrics.near(viewport);
+            let (first, last) = metrics.visible(viewport);
+            let middle = first.midpoint(last);
+            let mut rows: Vec<_> = list
+                .members()
+                .filter(|(row, _)| near.contains(row))
+                .collect();
+            rows.sort_by_key(|(row, _)| row.abs_diff(middle));
+            return rows.into_iter().map(|(_, member)| member).collect();
+        }
+        Some(super::model::Members::GroupDm(groups)) => {
+            let kind = super::member_list::ListKind::GroupDm;
+            let range = super::member_list::visible_rows(groups, kind, viewport, expanded);
+            let height = if viewport.height.is_finite() {
+                viewport.height.max(0.0)
+            } else {
+                0.0
+            };
+            let middle = super::member_list::visible_rows(
+                groups,
+                kind,
+                super::member_list::MemberViewport {
+                    offset_y: viewport.offset_y + height / 2.0,
+                    height: 0.0,
+                },
+                expanded,
+            )
+            .start as u64;
+            let rows = groups
+                .iter()
+                .flat_map(|group| &group.members)
+                .enumerate()
+                .skip(range.start)
+                .take(range.len())
+                .map(|(index, member)| (index as u64, member))
+                .collect::<Vec<_>>();
+            rows.into_iter()
+                .map(|(index, member)| (index.abs_diff(middle), member))
+                .collect()
+        }
     };
-    let middle = super::member_list::visible_rows(
-        groups,
-        super::member_list::MemberViewport {
-            offset_y: viewport.offset_y + height / 2.0,
-            height: 0.0,
-        },
-        expanded,
-    )
-    .start;
-    let mut rows: Vec<(usize, &super::model::MemberModel)> = groups
-        .iter()
-        .flat_map(|group| &group.members)
-        .enumerate()
-        .skip(range.start)
-        .take(range.len())
-        .collect();
-    rows.sort_by_key(|(index, _)| index.abs_diff(middle));
+    rows.sort_by_key(|(distance, _)| *distance);
     rows.into_iter().map(|(_, member)| member).collect()
 }
 
+/// The member list rows within its viewport ± one screen, in list order: a community's
+/// built rows that [`Metrics::near`](super::member_list::layout::Metrics::near) finds (the
+/// model holds no others), a group DM's that
+/// [`member_list::visible_rows`](super::member_list::visible_rows) finds. Placeholders ask
+/// for nothing.
 fn near_viewport<'a>(
     model: &'a MainModel,
     local: &crate::app::Local,
 ) -> Vec<&'a super::model::MemberModel> {
-    let Some(groups) = model.members.as_deref() else {
-        return Vec::new();
-    };
     let viewport = local.member_list.viewport();
-    let range = super::member_list::visible_rows(groups, viewport, local.member_list.expansion());
-    groups
-        .iter()
-        .flat_map(|group| &group.members)
-        .skip(range.start)
-        .take(range.len())
-        .collect()
+    let expansion = local.member_list.expansion();
+    match &model.members {
+        None => Vec::new(),
+        Some(super::model::Members::Community(list)) => {
+            let near = list.metrics(expansion).near(viewport);
+            list.members()
+                .filter(|(row, _)| near.contains(row))
+                .map(|(_, member)| member)
+                .collect()
+        }
+        Some(super::model::Members::GroupDm(groups)) => {
+            let range = super::member_list::visible_rows(
+                groups,
+                super::member_list::ListKind::GroupDm,
+                viewport,
+                expansion,
+            );
+            groups
+                .iter()
+                .flat_map(|group| &group.members)
+                .skip(range.start)
+                .take(range.len())
+                .collect()
+        }
+    }
 }
 
 /// The members whose cards the member list's Activity section draws within its viewport ± one
 /// screen ([`member_list::visible_cards`](super::member_list::visible_cards)): the cards whose
-/// pictures and avatars are asked for.
+/// pictures and avatars are asked for. A community's section draws on rows 0–99 (member list
+/// ranges spec §5.5).
 pub(crate) fn near_cards<'a>(
     model: &'a MainModel,
     local: &crate::app::Local,
 ) -> Vec<&'a super::model::MemberModel> {
-    let Some(groups) = model.members.as_deref() else {
-        return Vec::new();
-    };
-    super::member_list::near_card_members(
-        groups,
-        local.member_list.viewport(),
-        local.member_list.expansion(),
-    )
+    let viewport = local.member_list.viewport();
+    let expansion = local.member_list.expansion();
+    match &model.members {
+        None => Vec::new(),
+        Some(super::model::Members::Community(list)) => {
+            super::member_list::near_player_cards(list, viewport, expansion)
+        }
+        Some(super::model::Members::GroupDm(groups)) => super::member_list::near_card_members(
+            groups,
+            super::member_list::ListKind::GroupDm,
+            viewport,
+            expansion,
+        ),
+    }
 }
 
 /// The Twemoji images of the Unicode emoji in the names the screen draws (#622): every

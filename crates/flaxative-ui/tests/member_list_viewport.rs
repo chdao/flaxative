@@ -5,7 +5,7 @@
 
 use flaxative_core::{App, Avatar, CoreEvent};
 use flaxative_ui::Local;
-use flaxative_ui::screens::main::member_list::{self, GameBlock, MemberViewport};
+use flaxative_ui::screens::main::member_list::{self, GameBlock, ListKind, MemberViewport};
 use flaxative_ui::screens::main::{self, MemberGroupModel, MemberModel, media};
 use fluxer_proto::{Snowflake, UserStatus};
 use serde_json::{Value, json};
@@ -71,29 +71,37 @@ fn own_game(i: u64) -> Option<GameBlock> {
 #[test]
 fn row_heights_as_drawn() {
     // 4 px padding above and below: the avatar (32) beside the name (20); the name and a
-    // custom status (14) under it; the game's line (14) under those (§7.8), clock or not.
-    assert_eq!(member_list::row_height(&member(1, false, None)), 40.0);
-    assert_eq!(member_list::row_height(&member(1, true, None)), 42.0);
+    // custom status (14) under it; the game's line (14) under those (§7.8), clock or not. A
+    // community's row has one line at most (member list ranges spec §5.2): with both, the
+    // status keeps it. A group DM's has both lines.
+    let height = |member: &MemberModel, kind| member_list::row_height(member, kind);
+    for kind in [ListKind::Community, ListKind::GroupDm] {
+        assert_eq!(height(&member(1, false, None), kind), 40.0);
+        assert_eq!(height(&member(1, true, None), kind), 42.0);
+        assert_eq!(height(&member(1, false, playing(true)), kind), 42.0);
+        assert_eq!(height(&member(1, false, playing(false)), kind), 42.0);
+    }
     assert_eq!(
-        member_list::row_height(&member(1, false, playing(true))),
+        height(&member(1, true, playing(true)), ListKind::Community),
         42.0
     );
     assert_eq!(
-        member_list::row_height(&member(1, false, playing(false))),
+        height(&member(1, true, playing(false)), ListKind::Community),
         42.0
     );
     assert_eq!(
-        member_list::row_height(&member(1, true, playing(true))),
+        height(&member(1, true, playing(true)), ListKind::GroupDm),
         56.0
     );
     assert_eq!(
-        member_list::row_height(&member(1, true, playing(false))),
+        height(&member(1, true, playing(false)), ListKind::GroupDm),
         56.0
     );
 }
 
 #[test]
 fn visible_rows_cover_viewport_plus_one_screen() {
+    // A group DM's column (a community's slots: `member_list_slots.rs`).
     // Two groups: a header (32 px) then rows, everything 2 px apart, after the Activity
     // section of the 10 players (§7.8), each of a game of their own (#1536): its header (32),
     // 3 cards of 60 px 8 px apart, and "Show all (10)" (8 + 28): 264 px. "Playing": 10 rows
@@ -105,7 +113,10 @@ fn visible_rows_cover_viewport_plus_one_screen() {
     // Row tops: the first group's header at 266, its rows at 300 + 44 i (i < 10); the
     // second header at 740, its rows at 774 + 42 j (j = i - 10). The whole list is
     // 772 + 40 * 42 + 8 = 2460.
-    assert_eq!(member_list::list_height(&groups, false), 2460.0);
+    assert_eq!(
+        member_list::list_height(&groups, ListKind::GroupDm, false),
+        2460.0
+    );
     let top = |i: usize| {
         if i < 10 {
             300.0 + 44.0 * i as f32
@@ -120,7 +131,13 @@ fn visible_rows_cover_viewport_plus_one_screen() {
             .collect()
     };
     let rows = |offset_y: f32, height: f32| -> Vec<usize> {
-        member_list::visible_rows(&groups, MemberViewport { offset_y, height }, false).collect()
+        member_list::visible_rows(
+            &groups,
+            ListKind::GroupDm,
+            MemberViewport { offset_y, height },
+            false,
+        )
+        .collect()
     };
 
     // At the top, 300 px high: the first screen and the next, nothing above.
@@ -139,19 +156,22 @@ fn visible_rows_cover_viewport_plus_one_screen() {
     assert_eq!(rows(2160.0, 300.0).last(), Some(&49));
     // No viewport yet: the first screen, as tall as a tall window's list.
     assert_eq!(
-        member_list::visible_rows(&groups, MemberViewport::default(), false),
+        member_list::visible_rows(&groups, ListKind::GroupDm, MemberViewport::default(), false),
         0..50
     );
     // Nothing to show, or a broken viewport: no panic.
     assert_eq!(
-        member_list::visible_rows(&[], MemberViewport::default(), false),
+        member_list::visible_rows(&[], ListKind::GroupDm, MemberViewport::default(), false),
         0..0
     );
     let broken = MemberViewport {
         offset_y: f32::NAN,
         height: f32::INFINITY,
     };
-    assert_eq!(member_list::visible_rows(&groups, broken, false), 0..50);
+    assert_eq!(
+        member_list::visible_rows(&groups, ListKind::GroupDm, broken, false),
+        0..50
+    );
 }
 
 /// [`MANY`] more online members in the fixture's list: ids from [`FIRST`], each with an
@@ -202,7 +222,7 @@ fn thousand_members() -> App {
 
 /// The member avatars the screen asks for (still), as member numbers from [`FIRST`].
 fn member_avatars(app: &App, local: &Local) -> Vec<u64> {
-    let model = main::model(app);
+    let model = main::model_with(app, &local.member_list);
     let (still, _) = media::wanted(&model, app, local);
     let mut members: Vec<u64> = still
         .iter()
@@ -220,7 +240,7 @@ fn member_avatars(app: &App, local: &Local) -> Vec<u64> {
 fn wanted_requests_only_rows_near_viewport() {
     let app = thousand_members();
     let model = main::model(&app);
-    let groups = model.members.as_deref().expect("the member list");
+    let groups = &common::whole_list(&app);
     let rows: Vec<Snowflake> = groups
         .iter()
         .flat_map(|group| group.members.iter().map(|member| member.user_id))
@@ -235,13 +255,15 @@ fn wanted_requests_only_rows_near_viewport() {
 
     // Not scrolled yet: the first screen and the next only.
     let mut local = Local::default();
-    let range = member_list::visible_rows(groups, MemberViewport::default(), false);
+    let kind = model.members.as_ref().expect("the member list").kind();
+    assert_eq!(kind, ListKind::Community);
+    let range = member_list::visible_rows(groups, kind, MemberViewport::default(), false);
     assert_eq!(range.start, 0);
     assert!(range.len() < 100, "{range:?}");
     assert_eq!(member_avatars(&app, &local), made_up(range));
 
     // Scrolled to the middle of the list, 800 px high: the rows from a screen above to a
-    // screen below (2 400 px of 42 px rows: about 58), and none of the others.
+    // screen below (2 400 px of 44 px slots: about 55), and none of the others.
     let viewport = MemberViewport {
         offset_y: 21_000.0,
         height: 800.0,
@@ -252,11 +274,11 @@ fn wanted_requests_only_rows_near_viewport() {
         &app,
     );
     assert_eq!(local.member_list.viewport(), viewport);
-    let range = member_list::visible_rows(groups, viewport, false);
-    assert!((56..=60).contains(&range.len()), "{range:?}");
+    let range = member_list::visible_rows(groups, kind, viewport, false);
+    assert!((54..=57).contains(&range.len()), "{range:?}");
     let middle = member_avatars(&app, &local);
     assert_eq!(middle, made_up(range));
-    // Row 500 is at about 21 000 px; the first and last are far away.
+    // Row 500 is at about 22 000 px; the first and last are far away.
     assert!(middle.contains(&500), "{middle:?}");
     assert!(
         !middle.contains(&0) && !middle.contains(&(MANY - 1)),
@@ -288,7 +310,7 @@ fn fixture_app() -> App {
 }
 
 fn animated(app: &App, local: &Local) -> Vec<String> {
-    let model = main::model(app);
+    let model = main::model_with(app, &local.member_list);
     media::wanted(&model, app, local)
         .1
         .into_iter()
@@ -429,8 +451,7 @@ mod layout {
         main::model(app)
             .members
             .iter()
-            .flatten()
-            .flat_map(|group| group.members.clone())
+            .flat_map(|members| members.members().cloned().collect::<Vec<_>>())
             .find(|member| member.user_id == Snowflake(ADA))
             .expect("ada's row")
     }
@@ -463,14 +484,16 @@ mod layout {
             }
             let placed = placed(&app);
             let drawn = header_y(&placed, "Offline") - header_y(&placed, "Online");
-            // The header (32 px), the row, 2 px before and after it.
-            let row = member_list::row_height(&ada(&app));
-            assert_eq!(drawn, 32.0 + 2.0 + row + 2.0, "{shape}");
+            // The header (32 px) and the row's 44 px slot, whatever the row's own height
+            // (member list ranges spec §5.1).
+            let row = member_list::row_height(&ada(&app), ListKind::Community);
+            assert_eq!(drawn, 32.0 + 44.0, "{shape}");
             heights.push(row);
         }
         // The game's line is as tall as the custom status's (§7.8): a game alone and a
-        // custom status alone make rows of the same height.
-        assert_eq!(heights, [40.0, 42.0, 42.0, 56.0], "{heights:?}");
+        // custom status alone make rows of the same height; with both, the status keeps the
+        // line (spec §5.2).
+        assert_eq!(heights, [40.0, 42.0, 42.0, 42.0], "{heights:?}");
     }
 
     /// The row's mouse area: the pointer on charlie's name (not his avatar) enters his row,
@@ -522,9 +545,10 @@ mod layout {
             )]
         };
         let list = |groups: &[MemberGroupModel]| {
-            main::member_list::view(
+            main::member_list::view_groups(
                 &app,
                 groups,
+                ListKind::Community,
                 &local.media,
                 &local.fonts,
                 &local.member_list,
@@ -542,8 +566,8 @@ mod layout {
         let mut harness = Harness::sized(WINDOW);
         let before = groups(&[a, b, c]);
         let mut frame = harness.frame(list(&before));
-        // The second row (b): the header (8 + 32), 2 px, a's row (40), 2 px, then b's.
-        let at = Point::new(150.0, 8.0 + 32.0 + 2.0 + 40.0 + 2.0 + 20.0);
+        // The second row (b): the header (8 + 32), a's slot (44), then b's.
+        let at = Point::new(150.0, 8.0 + 32.0 + 44.0 + 22.0);
         let entered = harness.event(&mut frame, at, &moved(at));
         let hover = |user| format!("Hover({:?})", media::Hovered::MemberRow(user));
         let unhover = |user| format!("Unhover({:?})", media::Hovered::MemberRow(user));

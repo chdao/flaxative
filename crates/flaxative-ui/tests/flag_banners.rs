@@ -11,6 +11,7 @@ use std::time::Duration;
 use flaxative_core::{App, CoreEvent, UserAction};
 use flaxative_ui::Local;
 use flaxative_ui::screens::main::media::{self, Hovered};
+use flaxative_ui::screens::main::member_list::ListKind;
 use flaxative_ui::screens::main::{self, member_list};
 use flaxative_ui::theme::Theme;
 use flaxative_ui::widgets::flag_banner::{self, Lookup, Motion};
@@ -45,7 +46,7 @@ fn a_row_carries_the_flag_only_with_the_capability() {
         Some(code("CA"))
     );
     assert!(matches!(
-        member_list::row_flag(&row(&app, ADA), &local.media),
+        member_list::row_flag(&row(&app, ADA), ListKind::Community, &local.media),
         Some(Lookup::Ready(_))
     ));
     // Without the capability: exactly today's row, no flag drawn even though the payload
@@ -53,7 +54,10 @@ fn a_row_carries_the_flag_only_with_the_capability() {
     let (old, local) = scene(false);
     let ada = row(&old, ADA);
     assert!(ada.cosmetics.as_ref().is_none_or(|c| c.flag.is_none()));
-    assert_eq!(member_list::row_flag(&ada, &local.media), None);
+    assert_eq!(
+        member_list::row_flag(&ada, ListKind::Community, &local.media),
+        None
+    );
     assert!(local.media.flags.is_empty(), "no raster made");
 }
 
@@ -66,7 +70,7 @@ fn a_code_without_art_falls_back_to_the_banner() {
     load_flags(&app, &mut local);
     let bob = row(&app, BOB);
     assert_eq!(
-        member_list::row_flag(&bob, &local.media),
+        member_list::row_flag(&bob, ListKind::Community, &local.media),
         Some(Lookup::NoArt)
     );
     assert!(
@@ -76,16 +80,20 @@ fn a_code_without_art_falls_back_to_the_banner() {
     let (app, local) = scene(true);
     for user in [common::MALLORY, common::CHARLIE] {
         assert!(matches!(
-            member_list::row_flag(&row(&app, user), &local.media),
+            member_list::row_flag(&row(&app, user), ListKind::Community, &local.media),
             Some(Lookup::Ready(_))
         ));
     }
     // Before the art arrives: neither a flag nor a give-up.
     let app = flags_app(true, 0, &[(ADA, "JP")], &[]);
     let mut local = Local::default();
-    let _jobs = main::media::prepare_flags(&main::model(&app), &app, &mut local);
+    let _jobs = main::media::prepare_flags(
+        &main::model_with(&app, &local.member_list),
+        &app,
+        &mut local,
+    );
     assert_eq!(
-        member_list::row_flag(&row(&app, ADA), &local.media),
+        member_list::row_flag(&row(&app, ADA), ListKind::Community, &local.media),
         Some(Lookup::Pending)
     );
 }
@@ -411,19 +419,17 @@ fn big_list_app(count: u64) -> App {
 
 /// The member rows within `viewport` (not the screen above and below it).
 fn on_screen(app: &App, viewport: member_list::MemberViewport) -> Vec<main::MemberModel> {
-    let model = main::model(app);
-    let groups = model.members.as_deref().expect("the member list");
-    let range = member_list::visible_rows(groups, viewport, false);
-    let near: Vec<main::MemberModel> = groups
-        .iter()
-        .flat_map(|group| &group.members)
-        .skip(range.start)
-        .take(range.len())
-        .cloned()
-        .collect();
-    // `visible_rows` adds a screen on each side: the middle third is the screen.
-    let third = near.len() / 3;
-    near[third..near.len() - third].to_vec()
+    let mut list = member_list::State::default();
+    list.scrolled(viewport);
+    let model = main::model_with(app, &list);
+    let Some(main::Members::Community(list)) = model.members else {
+        panic!("the community's member list");
+    };
+    let (first, last) = list.metrics(false).visible(viewport);
+    list.members()
+        .filter(|(row, _)| (first..=last).contains(row))
+        .map(|(_, member)| member.clone())
+        .collect()
 }
 
 /// A tall window whose rows near the viewport wear more than 48 different flags: every row
@@ -438,7 +444,7 @@ fn rows_on_screen_keep_their_flags_past_the_cap() {
         height: 1_200.0,
     };
     local.member_list.scrolled(viewport);
-    let model = main::model(&app);
+    let model = main::model_with(&app, &local.member_list);
     let keys = media::flags_wanted(&model, &app, &local);
     assert!(
         keys.len() > flag_banner::raster::MAX_TEXTURES,
@@ -449,7 +455,7 @@ fn rows_on_screen_keep_their_flags_past_the_cap() {
     for row in on_screen(&app, viewport) {
         assert!(
             matches!(
-                member_list::row_flag(&row, &local.media),
+                member_list::row_flag(&row, ListKind::Community, &local.media),
                 Some(Lookup::Ready(_))
             ),
             "{} has no flag on screen",

@@ -28,7 +28,7 @@ fn app() -> flaxative_core::App {
 }
 
 fn wanted(app: &flaxative_core::App, local: &Local) -> (Vec<String>, Vec<String>) {
-    let model = main::model(app);
+    let model = main::model_with(app, &local.member_list);
     let (still, animated) = media::wanted(&model, app, local);
     let strings = |urls: Vec<Url>| urls.into_iter().map(String::from).collect();
     (strings(still), strings(animated))

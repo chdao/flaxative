@@ -498,7 +498,9 @@ fn file_ref_debug_hides_path() {
     let printed = format!("{reference:?}");
     assert!(!printed.contains("/home/someone"), "{printed}");
     assert!(!printed.contains("Private"), "{printed}");
-    assert!(printed.contains("holiday.png"), "{printed}");
+    // The name says what the file is about: only its length is printed.
+    assert!(!printed.contains("holiday"), "{printed}");
+    assert!(printed.contains("<11 chars>"), "{printed}");
     assert!(printed.contains("1234"), "{printed}");
 
     // Pasted text is file content: not printed either.

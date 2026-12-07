@@ -725,7 +725,8 @@ fn the_tag_tab_asks_for_its_badge_pictures() {
     use flaxative_ui::screens::main;
     let emoji_count = |app: &App| {
         let local = flaxative_ui::Local::default();
-        let (still, _) = main::media::wanted(&main::model(app), app, &local);
+        let (still, _) =
+            main::media::wanted(&main::model_with(app, &local.member_list), app, &local);
         still
             .iter()
             .filter(|url| url.path().starts_with("/emoji/"))

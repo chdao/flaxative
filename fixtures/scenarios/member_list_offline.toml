@@ -1,0 +1,11 @@
+# A member list whose offline members are listed (member list ranges, #195; spec §8): the
+# `activity` scenario with "Forked" grown to 1,500 members, 600 online (594 generated, spread
+# evenly, and the fixture's 6) and 900 offline, at or below the server's threshold of 1,000, so
+# "Offline" is listed.
+extends = "activity"
+
+[members.generate]
+guild_id = "1554245914976059392"
+members = 1500
+online = 594
+status_every = 10

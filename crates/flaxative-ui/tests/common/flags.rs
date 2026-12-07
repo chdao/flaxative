@@ -82,7 +82,7 @@ pub fn flags_app(
 /// either; the shell's next pass after a theme change makes them likewise).
 pub fn load_flags(app: &App, local: &mut Local) {
     use flaxative_ui::theme::palette;
-    let model = main::model(app);
+    let model = main::model_with(app, &local.member_list);
     let theme = palette::view_theme();
     for pass in [palette::opposite(&theme), theme] {
         palette::set_view_theme(pass);
@@ -95,10 +95,9 @@ pub fn load_flags(app: &App, local: &mut Local) {
 pub fn row(app: &App, user: u64) -> main::MemberModel {
     main::model(app)
         .members
-        .as_deref()
+        .as_ref()
         .expect("the member list")
-        .iter()
-        .flat_map(|group| &group.members)
+        .members()
         .find(|member| member.user_id == Snowflake(user))
         .cloned()
         .expect("the member's row")

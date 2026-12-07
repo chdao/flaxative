@@ -249,7 +249,7 @@ pub fn load_fixture_images(app: &App, local: &mut flaxative_ui::Local) {
     if !matches!(app.session.auth, flaxative_core::Auth::LoggedIn { .. }) {
         return;
     }
-    let model = main::model(app);
+    let model = main::model_with(app, &local.member_list);
     let (still, animated) = main::media::wanted(&model, app, local);
     for url in still.into_iter().chain(animated) {
         let Some(path) = url.path().strip_prefix("/media/") else {
@@ -458,7 +458,7 @@ pub fn load_emoji_images(app: &App, local: &mut flaxative_ui::Local) {
     if !matches!(app.session.auth, flaxative_core::Auth::LoggedIn { .. }) {
         return;
     }
-    let model = main::model(app);
+    let model = main::model_with(app, &local.member_list);
     let (still, _) = main::media::wanted(&model, app, local);
     for url in still {
         let segments: Vec<&str> = url.path().trim_start_matches('/').split('/').collect();
@@ -842,4 +842,10 @@ pub fn rejected(mut app: App) -> App {
         flaxative_core::GatewayState::AuthFailed,
     ));
     app
+}
+
+/// The whole member list the screen shows for `app`, every row built
+/// (`testing::whole_member_list`).
+pub fn whole_list(app: &App) -> Vec<flaxative_ui::screens::main::MemberGroupModel> {
+    flaxative_ui::testing::whole_member_list(app)
 }

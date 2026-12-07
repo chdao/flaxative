@@ -303,9 +303,7 @@ impl Rig {
 
 /// The member list's rows as the window draws them.
 fn rows(app: &App) -> Vec<main::MemberModel> {
-    main::model(app)
-        .members
-        .unwrap_or_default()
+    flaxative_ui::testing::whole_member_list(app)
         .into_iter()
         .flat_map(|group| group.members)
         .collect()
@@ -465,7 +463,7 @@ impl Window {
 
     /// One frame for `app`: the banners and name fonts the screen asks for, loaded.
     async fn frame(&mut self, app: &App) {
-        let model = main::model(app);
+        let model = main::model_with(app, &self.local.member_list);
         let (still, animated) = media::banners_to_request(&model, app, &self.local);
         let _ = self.images.request_all([]);
         let _ = media::request_banners(&mut self.images, &still);
@@ -1155,7 +1153,11 @@ async fn nameplates_update_refreshes_the_banners_tab() {
         .expect("its pictures")
         .still_at(media::banner_scale(&app, &window.local.media))
         .clone();
-    let (wanted, animated) = media::banners_to_request(&main::model(&app), &app, &window.local);
+    let (wanted, animated) = media::banners_to_request(
+        &main::model_with(&app, &window.local.member_list),
+        &app,
+        &window.local,
+    );
     assert_eq!(
         wanted.first(),
         Some(&still),
@@ -1180,7 +1182,11 @@ async fn nameplates_update_refreshes_the_banners_tab() {
             app.admin.guild_settings.is_none()
         })
         .await;
-    let (wanted, _) = media::banners_to_request(&main::model(&app), &app, &window.local);
+    let (wanted, _) = media::banners_to_request(
+        &main::model_with(&app, &window.local.member_list),
+        &app,
+        &window.local,
+    );
     let tiles = picker_tiles(&app, &window);
     assert!(tiles.contains(&still));
     assert_eq!(&wanted[..tiles.len()], &tiles[..]);
@@ -1196,6 +1202,19 @@ async fn scrolling_1000_members_keeps_banners_within_budget() {
     let one = rig.sign_in(&server.instance_url, DEMO_LOGIN, true).await;
     rig.act(one, UserAction::SelectGuild(Some(FORKED))).await;
     rig.act(one, UserAction::SelectChannel(GENERAL)).await;
+    // The ranges follow the viewport (#195): a viewport of 700 rows with the largest buffer
+    // asks for the ten pages the server allows, rows 0 to 999.
+    rig.act(
+        one,
+        UserAction::MemberListViewport {
+            guild_id: FORKED,
+            channel_id: GENERAL,
+            first: 0,
+            last: 699,
+            buffer: 256,
+        },
+    )
+    .await;
     let counts = |app: &App| {
         let rows = rows(app);
         let banners = rows
@@ -1207,9 +1226,9 @@ async fn scrolling_1000_members_keeps_banners_within_budget() {
     let deadline = std::time::Instant::now() + STEP;
     let app = loop {
         let app = rig.app(one);
-        // The server's 1,000 rows (`MEMBER_LIST_MAX_RANGES`) count the group headers too.
+        // The ten ranges' 1,000 rows (`MEMBER_LIST_MAX_RANGES`) count the group headers too.
         let (members, banners) = counts(&app);
-        let groups = main::model(&app).members.map_or(0, |groups| groups.len());
+        let groups = flaxative_ui::testing::whole_member_list(&app).len();
         if members + groups == 1_000 && banners == 200 {
             break app;
         }
@@ -1220,14 +1239,14 @@ async fn scrolling_1000_members_keeps_banners_within_budget() {
         );
         tokio::time::sleep(Duration::from_millis(50)).await;
     };
-    let model = main::model(&app);
-    let groups = model.members.as_deref().expect("the member list");
+    let groups = &flaxative_ui::testing::whole_member_list(&app);
+    let kind = member_list::ListKind::Community;
     let all = rows(&app);
 
     let mut window = Window::new(&rig.cache);
     window.local.media.monitor_scale = Some(2.0);
-    // The list's height: its rows, their spacing and the group headers, generously.
-    let content: f32 = all.iter().map(member_list::row_height).sum::<f32>()
+    // The list's height: its rows, their slots and the group headers, generously.
+    let content: f32 = member_list::list_height(groups, kind, false)
         + all.len() as f32 * 8.0
         + groups.len() as f32 * 48.0;
     let height = 800.0;
@@ -1239,6 +1258,7 @@ async fn scrolling_1000_members_keeps_banners_within_budget() {
         let viewport = member_list::MemberViewport { offset_y, height };
         window.local.member_list.scrolled(viewport);
         window.frame(&app).await;
+        let model = main::model_with(&app, &window.local.member_list);
         let (wanted, animated) = media::banners_to_request(&model, &app, &window.local);
         assert!(
             animated.is_none(),
@@ -1258,7 +1278,7 @@ async fn scrolling_1000_members_keeps_banners_within_budget() {
             window.images.bytes()
         );
         assert!(window.images.bytes() <= flaxative_ui::images::DEFAULT_MAX_BYTES);
-        last_end = member_list::visible_rows(groups, viewport, false).end;
+        last_end = member_list::visible_rows(groups, kind, viewport, false).end;
     }
     assert_eq!(
         last_end,

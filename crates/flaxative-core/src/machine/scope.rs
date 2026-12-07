@@ -438,7 +438,8 @@ fn user_scope(action: &UserAction) -> Scope {
         | UserAction::ReplacePersonalNameplate { .. }
         | UserAction::DeletePersonalNameplate { .. }
         | UserAction::GuildTags(..)
-        | UserAction::VoiceNote(..) => Scope::Account,
+        | UserAction::VoiceNote(..)
+        | UserAction::MemberListViewport { .. } => Scope::Account,
     }
 }
 

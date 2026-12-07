@@ -819,6 +819,8 @@ scenes `activity_member_block_cover`, `activity_member_block_cover_failed`,
 
 ### 7.8 Addendum 2026-11-29: the Activity section (Charles)
 
+Amended 2026-12-06: see the member list ranges spec §5.2 and §5.5.
+
 **[Charles, 2026-11-29]**, with a screenshot of one of Discord's activity cards: "This is what
 it looks like on discord -- however, that's the 'Activity' part of the sidebar which appears to
 sit above the user list (separate). Maybe we should do that? The users should only show a

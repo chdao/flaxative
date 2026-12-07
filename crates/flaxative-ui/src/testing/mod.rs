@@ -73,7 +73,7 @@ pub fn pass_wanted_names(app: &flaxative_core::App, local: &mut crate::app::Loca
         crate::app::scale_factor(app),
         Some(local.media.monitor_scale.unwrap_or(1.0)),
     );
-    let model = crate::screens::main::model(app);
+    let model = crate::screens::main::model_with(app, &local.member_list);
     let mut names = crate::screens::main::media::wanted_names(&model, local);
     names.extend(crate::screens::main::media::picker_wanted_names(app, local));
     for (font, name) in names {
@@ -375,6 +375,23 @@ pub fn assert_rounded_corners(image: &image::RgbaImage, radius: f32, what: &str)
     ] {
         assert_eq!(image.get_pixel(x, y)[3], 255, "{what}: edge ({x}, {y})");
     }
+}
+
+/// The whole member list the screen shows for `app`, every row built, as groups: the model
+/// at a viewport taller than any list (a community's model holds only the rows near its
+/// viewport, member list ranges spec §5.6). For tests that walk the list's rows by index.
+#[must_use]
+pub fn whole_member_list(app: &flaxative_core::App) -> Vec<crate::screens::main::MemberGroupModel> {
+    use crate::screens::main::{self, member_list};
+    let mut list = member_list::State::default();
+    list.scrolled(member_list::MemberViewport {
+        offset_y: 0.0,
+        height: 1.0e7,
+    });
+    main::model_with(app, &list)
+        .members
+        .map(|members| members.groups())
+        .unwrap_or_default()
 }
 
 #[cfg(test)]

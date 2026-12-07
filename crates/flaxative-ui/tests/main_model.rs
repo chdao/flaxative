@@ -251,7 +251,10 @@ fn member_list_hidden_when_toggled_off() {
     let model = main::model(&app);
     assert!(model.header.members_open);
 
-    let groups = model.members.expect("the member list is open by default");
+    let groups = model
+        .members
+        .expect("the member list is open by default")
+        .groups();
     let summary: Vec<(&str, Vec<MemberRow<'_>>)> = groups
         .iter()
         .map(|group| {
@@ -309,7 +312,7 @@ fn member_list_headers_count_what_the_server_says() {
         GatewayEvent::from_dispatch("GUILD_MEMBER_LIST_UPDATE", frame["d"].clone())
             .expect("typed dispatch"),
     ));
-    let groups = main::model(&app).members.expect("the member list");
+    let groups = main::model(&app).members.expect("the member list").groups();
     let headers: Vec<(&str, u64, usize)> = groups
         .iter()
         .map(|group| (group.label.as_str(), group.count, group.members.len()))

@@ -1,0 +1,24 @@
+{
+  "op": 0,
+  "d": {
+    "user": {
+      "id": "1558000000000005002",
+      "username": "member5002",
+      "discriminator": "0000",
+      "global_name": "member 5002",
+      "avatar": null,
+      "avatar_color": null,
+      "bot": false,
+      "system": false,
+      "flags": 0
+    },
+    "status": "dnd",
+    "mobile": false,
+    "afk": false,
+    "custom_status": null,
+    "activities": [],
+    "guild_id": "1554245914976059392"
+  },
+  "s": 7,
+  "t": "PRESENCE_UPDATE"
+}

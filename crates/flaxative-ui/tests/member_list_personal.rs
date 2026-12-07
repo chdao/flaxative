@@ -182,10 +182,9 @@ fn personal_row_layout_equals_community_row_layout() {
     let row = |app: &App| {
         main::model(app)
             .members
-            .as_deref()
+            .as_ref()
             .expect("the member list")
-            .iter()
-            .flat_map(|group| &group.members)
+            .members()
             .find(|member| member.user_id == Snowflake(ADA))
             .cloned()
             .expect("ada's row")

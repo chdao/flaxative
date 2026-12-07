@@ -8,7 +8,9 @@
 //!
 //! The Activity section sits above the groups and scrolls with them (it is the list's first
 //! content, not pinned): a header in the groups' style, "Activity — N", and one card per game
-//! the members of the list play ([`activity_groups`], #1536: the games with the most players
+//! the members of the list play (in a community's list, the members of rows 0–99, the rows
+//! always subscribed: member list ranges spec §5.5, [`player_groups`]) ([`activity_groups`],
+//! #1536: the games with the most players
 //! first, then the most recently started, those without a start last, by name; each member
 //! once), at most [`ACTIVITY_CAP`] until "Show all (N)" is pressed
 //! (`State::activity_expanded`, per window, not persisted). A game of several players has one
@@ -28,10 +30,15 @@
 //! card is drawn; the shell redraws once a second only while such a card is shown
 //! ([`clock_shown`]).
 //!
-//! The list lays every row out, but asks for images only for the rows near where it is
-//! scrolled (member cosmetics spec §7): the scrollable reports its viewport
-//! (`Message::MemberListScrolled`, kept in the account's [`State`]), and [`visible_rows`]
-//! adds up the rows' heights ([`row_height`]) to find the rows within it ± one screen. Each
+//! A community's list is a virtual list ([`windowed`], member list ranges spec §5.3–§5.6): its
+//! model holds the rows near where it is scrolled, never the whole list, and its view draws
+//! the rows of the render window between two spaces. The rows it shows are told to the core
+//! ([`report_shown`], [`State::report`]: the rows at the viewport's edges and the buffer, once
+//! per change), whose ranges follow them (member list ranges spec §5.3). Images are asked for
+//! only for the rows near where it is scrolled (member cosmetics spec §7): the scrollable
+//! reports its viewport (`Message::MemberListScrolled`, kept in the account's [`State`]); a
+//! community's rows near it are those [`layout::Metrics::near`] finds, a group DM's those [`visible_rows`] finds by
+//! adding up the rows' heights ([`row_height`]). Each
 //! row is a hover target of its own (`Hovered::MemberRow`, spec §5.9); its avatar plays while
 //! the row is hovered. A member who wears a name font has their name drawn in it once the
 //! font registry has loaded it (member cosmetics Task 29, [`name_font`]): 16 px on a 20 px
@@ -47,6 +54,17 @@
 //! While the row is hovered, an animated banner plays from its first frame
 //! (`State::member_banner`, `media::member_banner_animates`, Task 27), and returns to the
 //! still frame when the hover ends.
+//!
+//! A community's list ([`ListKind::Community`], member list ranges spec §5.1, §5.2) puts every
+//! member row in a 44 px slot and every group header in a 32 px one, nothing between them
+//! ([`layout`]): the row is drawn as above and centred in its slot. Its row has at most one
+//! line under the name: the custom status, else the game's line; with both, the custom
+//! status keeps the line and a 12 px muted controller glyph sits at the row's end, left of
+//! the crown, with the tooltip "Playing <game>". A group DM's list ([`ListKind::GroupDm`])
+//! keeps the column of rows [`ROW_SPACING`] apart and the game's line under the status.
+
+pub mod layout;
+pub mod windowed;
 
 use iced::widget::text::Wrapping;
 use iced::widget::tooltip::Position;
@@ -60,7 +78,7 @@ use iced::{Center, Fill, Font, Padding, Pixels, Size, Top, border};
 use super::Message;
 use super::media::{self, Hovered};
 use super::menus;
-use super::model::{MemberGroupModel, MemberModel};
+use super::model::{MemberGroupModel, MemberListModel, MemberModel, Members};
 use super::status_popout;
 use crate::Element;
 use crate::cosmetic_fonts::LoadedFonts;
@@ -73,12 +91,12 @@ use crate::widgets::keyed_hover::keyed_hover;
 use crate::widgets::tag_chip::{self, ChipSize};
 use crate::widgets::tooltip::tooltip_for;
 use crate::widgets::{avatar, flag_banner, nameplate, popout};
-use flaxative_core::App;
 use flaxative_core::games::groups::{self as play_groups, PlayKey};
 use flaxative_core::games::rules;
 use flaxative_core::menus::UserMenuContext;
 use flaxative_core::presence::ActivityView;
-use fluxer_proto::{Snowflake, Timestamp, UserStatus};
+use flaxative_core::{App, UserAction};
+use fluxer_proto::{ChannelType, Snowflake, Timestamp, UserStatus};
 
 /// `.groupHeader { font-size: 0.875rem; line-height: 1rem; font-weight: 600 }`.
 const GROUP_SIZE: f32 = 14.0;
@@ -197,6 +215,34 @@ const GROUP_HEIGHT: f32 = GROUP_PADDING.top + GROUP_LINE_HEIGHT + GROUP_PADDING.
 /// told its own: a tall window's list, so that nothing shown on opening waits for a scroll.
 pub const FIRST_SCREEN_HEIGHT: f32 = 1440.0;
 
+/// Which list is drawn: a community's, in [`layout`]'s slots with one line under the name, or
+/// a group DM's, a column of rows [`ROW_SPACING`] apart (the original's layout for a group DM).
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub enum ListKind {
+    #[default]
+    Community,
+    GroupDm,
+}
+
+impl ListKind {
+    /// The room between two items of the list: none between slots, [`ROW_SPACING`] in a group
+    /// DM's column.
+    fn spacing(self) -> f32 {
+        match self {
+            Self::Community => 0.0,
+            Self::GroupDm => ROW_SPACING,
+        }
+    }
+
+    /// How much of the list `member`'s row takes: its slot, or its own height.
+    fn row_extent(self, member: &MemberModel) -> f32 {
+        match self {
+            Self::Community => layout::SLOT,
+            Self::GroupDm => row_height(member, self),
+        }
+    }
+}
+
 /// Where the member list's scrollable shows its content: the offset of the viewport's top
 /// from the list's top, and the viewport's height (iced's `Viewport`, cut to what
 /// [`visible_rows`] needs).
@@ -227,11 +273,42 @@ impl Default for MemberViewport {
 ///
 /// And which games' cards list every player (#1536): per game ([`PlayKey`]), per window, not
 /// persisted, at most [`MAX_EXPANDED_GAMES`] of them.
+///
+/// And the row window last told the core ([`Reported`], member list ranges spec §5.3): a
+/// community's list tells the core which rows it shows ([`State::report`]), once per change.
 #[derive(Clone, Debug, Default, PartialEq)]
 pub struct State {
     scrolled: Option<MemberViewport>,
     activity_expanded: bool,
     expanded_games: Vec<PlayKey>,
+    reported: Option<Reported>,
+}
+
+/// The row window of a community's list last told the core
+/// (`UserAction::MemberListViewport`, member list ranges spec §5.3): the list's guild and
+/// channel, the rows at the viewport's top and bottom edges ([`layout::Metrics::visible`]) and
+/// the buffer ([`layout::Metrics::buffer_rows`]).
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct Reported {
+    pub guild_id: Snowflake,
+    pub channel_id: Snowflake,
+    pub first: u64,
+    pub last: u64,
+    pub buffer: u16,
+}
+
+impl Reported {
+    /// The action that tells the core this window.
+    #[must_use]
+    pub fn action(self) -> UserAction {
+        UserAction::MemberListViewport {
+            guild_id: self.guild_id,
+            channel_id: self.channel_id,
+            first: self.first,
+            last: self.last,
+            buffer: self.buffer,
+        }
+    }
 }
 
 /// What of the Activity section is expanded: every card (`all`), and the games whose cards
@@ -304,50 +381,224 @@ impl State {
             games: &self.expanded_games,
         }
     }
+
+    /// The window to tell the core for the community list `list` of `channel_id` in
+    /// `guild_id` (member list ranges spec §5.3), if it differs from the one told last;
+    /// remembers it. The rows at the viewport's edges after what precedes the rows (the list's
+    /// padding and the Activity section, as expanded: a viewport inside it gives row 0 for
+    /// both), an offset past the end of a list that has shrunk counted from its last screen;
+    /// the buffer is half the viewport in rows.
+    pub fn report(
+        &mut self,
+        list: &MemberListModel,
+        guild_id: Snowflake,
+        channel_id: Snowflake,
+    ) -> Option<UserAction> {
+        let viewport = self.viewport();
+        let (first, last) = list.metrics(self.expansion()).visible(viewport);
+        let window = Reported {
+            guild_id,
+            channel_id,
+            first,
+            last,
+            buffer: layout::Metrics::buffer_rows(viewport),
+        };
+        if self.reported == Some(window) {
+            return None;
+        }
+        self.reported = Some(window);
+        Some(window.action())
+    }
+
+    /// The window told last, if any since [`forget_report`](Self::forget_report).
+    #[must_use]
+    pub fn reported(&self) -> Option<Reported> {
+        self.reported
+    }
+
+    /// No community list is shown (the list is closed, a group DM or no channel is open, the
+    /// account is logged out) or another account is shown: the core has forgotten the
+    /// window, so the next list shown is reported again, even at the same rows.
+    pub fn forget_report(&mut self) {
+        self.reported = None;
+    }
 }
 
-/// The list: `--layout-member-list-width` wide, on the sidebar's surface: the Activity
-/// section (when a member of it is playing), then the groups.
-/// A click on a member opens their profile in `guild_id` (`MemberListItem.tsx:265-278`); a
-/// right press their user menu in `guild_id` and `channel_id` (`MemberListItem.tsx:117`,
-/// Daily use 31). A card of the Activity section does the same for its member.
-///
-/// A member's name is drawn in their name font once `fonts` has it loaded ([`name_font`]).
-/// `list` says whether the Activity section shows every card.
+/// Tells the core the row window of the community list `members` shows (member list ranges
+/// spec §5.3), run by the shell after each update that may change it, never from a view:
+/// [`State::report`] for the list of the selected channel when the core subscribes it (an
+/// available community, a channel of it other than a category, the list open); otherwise the
+/// report is forgotten ([`State::forget_report`]) and `None`.
+pub fn report_shown(app: &App, members: Option<&Members>, state: &mut State) -> Option<UserAction> {
+    let shown = match members {
+        Some(Members::Community(list)) => shown_community(app).map(|ids| (list, ids)),
+        Some(Members::GroupDm(_)) | None => None,
+    };
+    let Some((list, (guild_id, channel_id))) = shown else {
+        state.forget_report();
+        return None;
+    };
+    state.report(list, guild_id, channel_id)
+}
+
+/// The community and channel whose list the core subscribes (`member_list::subscribe`'s
+/// rule): the selected community, known and available, and the selected channel of it that
+/// is not a category, while the list is open.
+fn shown_community(app: &App) -> Option<(Snowflake, Snowflake)> {
+    if !app.ui.member_list_open {
+        return None;
+    }
+    let guild_id = app.ui.selected_guild.filter(|id| {
+        app.guilds
+            .by_id
+            .get(id)
+            .is_some_and(|record| !record.unavailable)
+    })?;
+    let channel = app
+        .ui
+        .selected_channel
+        .and_then(|id| app.channels.by_id.get(&id))
+        .filter(|channel| {
+            channel.guild_id == Some(guild_id) && channel.r#type != ChannelType::GuildCategory
+        })?;
+    Some((guild_id, channel.id))
+}
+
+/// The list the screen shows: a community's virtual list ([`windowed::view`]), or a group DM's
+/// column ([`column_view`]).
 pub fn view<'a>(
     app: &App,
-    groups: &[MemberGroupModel],
+    members: &Members,
     media: &media::State,
     fonts: &LoadedFonts,
     list: &State,
     guild_id: Option<Snowflake>,
     channel_id: Option<Snowflake>,
 ) -> Element<'a, Message> {
-    let section = activity_section(groups, media, list.expansion(), guild_id, channel_id);
+    match members {
+        Members::Community(model) => {
+            windowed::view(app, model, media, fonts, list, guild_id, channel_id)
+        }
+        Members::GroupDm(groups) => column_view(
+            app,
+            groups,
+            ListKind::GroupDm,
+            media,
+            fonts,
+            list,
+            guild_id,
+            channel_id,
+        ),
+    }
+}
+
+/// The list of `groups`, every row held, as [`view`] draws it for `kind`: a community's
+/// through the virtual list over [`MemberListModel::of_groups`] at `list`'s viewport, a group
+/// DM's as its column. For tests and scenes that lay a list out from groups.
+pub fn view_groups<'a>(
+    app: &App,
+    groups: &[MemberGroupModel],
+    kind: ListKind,
+    media: &media::State,
+    fonts: &LoadedFonts,
+    list: &State,
+    guild_id: Option<Snowflake>,
+    channel_id: Option<Snowflake>,
+) -> Element<'a, Message> {
+    match kind {
+        ListKind::Community => windowed::view(
+            app,
+            &MemberListModel::of_groups(groups, list.viewport(), list.expansion()),
+            media,
+            fonts,
+            list,
+            guild_id,
+            channel_id,
+        ),
+        ListKind::GroupDm => {
+            column_view(app, groups, kind, media, fonts, list, guild_id, channel_id)
+        }
+    }
+}
+
+/// The list as a column of every group and row: `--layout-member-list-width` wide, on the
+/// sidebar's surface: the Activity section (when a member of it is playing), then the groups.
+/// A group DM's list ([`view`]); a community's is drawn by [`windowed::view`], which lays a
+/// list that fits its window out exactly as this column does in [`ListKind::Community`].
+/// A click on a member opens their profile in `guild_id` (`MemberListItem.tsx:265-278`); a
+/// right press their user menu in `guild_id` and `channel_id` (`MemberListItem.tsx:117`,
+/// Daily use 31). A card of the Activity section does the same for its member.
+///
+/// A member's name is drawn in their name font once `fonts` has it loaded ([`name_font`]).
+/// `list` says whether the Activity section shows every card. `kind` says how the rows are
+/// laid out ([`ListKind`]).
+pub fn column_view<'a>(
+    app: &App,
+    groups: &[MemberGroupModel],
+    kind: ListKind,
+    media: &media::State,
+    fonts: &LoadedFonts,
+    list: &State,
+    guild_id: Option<Snowflake>,
+    channel_id: Option<Snowflake>,
+) -> Element<'a, Message> {
+    let cards = activity_groups(groups);
+    let section = activity_section(
+        &cards,
+        activity_count(groups),
+        media,
+        list.expansion(),
+        guild_id,
+        channel_id,
+    );
     let rows = groups.iter().fold(
-        Column::new().spacing(ROW_SPACING).push(section),
+        Column::new().spacing(kind.spacing()).push(section),
         |rows, group| {
             group.members.iter().fold(
                 rows.push(group_header(
                     &group.label,
                     group.count,
-                    group.icon.as_ref().and_then(|icon| {
-                        crate::widgets::message_row::RoleIconArt::of(
-                            icon,
-                            Some(media),
-                            GROUP_ICON_SIZE,
-                            GROUP_ICON_EMOJI_SIZE,
-                        )
-                    }),
+                    header_icon(group.icon.as_ref(), media),
                 )),
                 |rows, member| {
-                    rows.push(member_row(app, member, media, fonts, guild_id, channel_id))
+                    let row = member_row(app, member, kind, media, fonts, guild_id, channel_id);
+                    rows.push(match kind {
+                        // Centred in its slot (`.virtualRow { align-items: center }`).
+                        ListKind::Community => container(row)
+                            .width(Fill)
+                            .height(layout::SLOT)
+                            .align_y(Center)
+                            .into(),
+                        ListKind::GroupDm => row,
+                    })
                 },
             )
         },
     );
+    list_frame(rows.into())
+}
+
+/// The pixel layout of the community list `list` (member list ranges spec §7.2): what precedes
+/// its rows (the list's padding and the Activity section of its players, with `expansion`),
+/// its groups' counts, and the list's bottom padding.
+#[must_use]
+pub fn list_metrics<'a>(
+    list: &'a MemberListModel,
+    expansion: Expansion<'_>,
+) -> layout::Metrics<'a> {
+    layout::Metrics {
+        top: LIST_PADDING.top + players_height(&list.players, expansion),
+        bottom: LIST_PADDING.bottom,
+        counts: &list.counts,
+        grouped: list.grouped,
+    }
+}
+
+/// The list's surface around its `content`: the scrollable (which reports its viewport,
+/// `Message::MemberListScrolled`) with the list's padding, `--layout-member-list-width` wide.
+fn list_frame<'a>(content: Element<'a, Message>) -> Element<'a, Message> {
     container(
-        scrollable(container(rows).padding(LIST_PADDING).width(Fill))
+        scrollable(container(content).padding(LIST_PADDING).width(Fill))
             .on_scroll(|viewport| {
                 Message::MemberListScrolled(MemberViewport {
                     offset_y: viewport.absolute_offset().y,
@@ -368,6 +619,21 @@ pub fn view<'a>(
 const GROUP_ICON_SIZE: f32 = 16.0;
 const GROUP_ICON_EMOJI_SIZE: f32 = 14.0;
 const GROUP_ICON_GAP: f32 = 4.0;
+
+/// The art of a group header's role icon, when it has one.
+fn header_icon(
+    icon: Option<&flaxative_core::selectors::members::RoleIconModel>,
+    media: &media::State,
+) -> Option<crate::widgets::message_row::RoleIconArt> {
+    icon.and_then(|icon| {
+        crate::widgets::message_row::RoleIconArt::of(
+            icon,
+            Some(media),
+            GROUP_ICON_SIZE,
+            GROUP_ICON_EMOJI_SIZE,
+        )
+    })
+}
 
 /// "Moderators — 2", after the role's icon when it has one (#210).
 fn group_header<'a>(
@@ -454,11 +720,12 @@ pub fn block_of(app: &App, game: ActivityView, now: Timestamp) -> GameBlock {
     }
 }
 
-/// The height of `member`'s row as drawn, its padding included: the avatar beside the name
-/// and, when there are any, the custom status's line and the game's line under it (§7.8),
-/// whichever is taller.
+/// The height of `member`'s row as drawn in a list of `kind`, its padding included: the
+/// avatar beside the name and, when there are any, the lines under it ([`game_line_shown`]),
+/// whichever is taller. A community's row is at most 42 px (one line under the name); a
+/// group DM's has the custom status's line and the game's (§7.8).
 #[must_use]
-pub fn row_height(member: &MemberModel) -> f32 {
+pub fn row_height(member: &MemberModel, kind: ListKind) -> f32 {
     let line = |shown: bool| {
         if shown {
             status_popout::LINE_HEIGHT
@@ -466,10 +733,25 @@ pub fn row_height(member: &MemberModel) -> f32 {
             0.0
         }
     };
-    (NAME_LINE_HEIGHT + line(member.custom_status.is_some()) + line(member.game.is_some()))
+    (NAME_LINE_HEIGHT + line(member.custom_status.is_some()) + line(game_line_shown(member, kind)))
         .max(AVATAR)
         + ROW_PADDING.top
         + ROW_PADDING.bottom
+}
+
+/// Whether `member`'s row in a list of `kind` has the game's line: a group DM's whenever they
+/// play; a community's only without a custom status (spec §5.2: the status keeps the line,
+/// and the game is a glyph at the row's end, [`game_glyph_shown`]).
+#[must_use]
+pub fn game_line_shown(member: &MemberModel, kind: ListKind) -> bool {
+    member.game.is_some() && (kind == ListKind::GroupDm || member.custom_status.is_none())
+}
+
+/// Whether `member`'s row in a list of `kind` has the 12 px controller glyph at its end, with
+/// the tooltip "Playing <game>": a community's row with both a custom status and a game.
+#[must_use]
+pub fn game_glyph_shown(member: &MemberModel, kind: ListKind) -> bool {
+    member.game.is_some() && !game_line_shown(member, kind)
 }
 
 /// The players of one game in the Activity section (#1536): its key and its members, the
@@ -488,11 +770,20 @@ pub struct ActivityGroup<'a> {
 /// first, then by name and id. A section of one-player cards keeps the order of before.
 #[must_use]
 pub fn activity_groups(groups: &[MemberGroupModel]) -> Vec<ActivityGroup<'_>> {
-    let members: Vec<&MemberModel> = groups
-        .iter()
-        .flat_map(|group| &group.members)
-        .filter(|member| member.game.is_some())
-        .collect();
+    groups_of(groups.iter().flat_map(|group| &group.members))
+}
+
+/// The Activity section's cards of a community's list (member list ranges spec §5.5): those
+/// of `players`, the members of rows 0–99 who play ([`MemberListModel::players`]), by
+/// [`activity_groups`]' rules.
+#[must_use]
+pub fn player_groups(players: &[MemberModel]) -> Vec<ActivityGroup<'_>> {
+    groups_of(players.iter())
+}
+
+/// [`activity_groups`] of `members`, in list order.
+fn groups_of<'a>(members: impl Iterator<Item = &'a MemberModel>) -> Vec<ActivityGroup<'a>> {
+    let members: Vec<&MemberModel> = members.filter(|member| member.game.is_some()).collect();
     let players: Vec<play_groups::Player<'_>> = members
         .iter()
         .filter_map(|member| {
@@ -533,10 +824,13 @@ pub fn activity_members(groups: &[MemberGroupModel]) -> Vec<&MemberModel> {
 /// length, counted without grouping.
 #[must_use]
 pub fn activity_count(groups: &[MemberGroupModel]) -> usize {
+    count_of(groups.iter().flat_map(|group| &group.members))
+}
+
+/// How many of `members` play a game, each once.
+fn count_of<'a>(members: impl Iterator<Item = &'a MemberModel>) -> usize {
     let mut seen = std::collections::HashSet::new();
-    groups
-        .iter()
-        .flat_map(|group| &group.members)
+    members
         .filter(|member| member.game.is_some() && seen.insert(member.user_id))
         .count()
 }
@@ -609,8 +903,18 @@ pub fn activity_height<'e>(
     groups: &[MemberGroupModel],
     expansion: impl Into<Expansion<'e>>,
 ) -> f32 {
-    let expansion = expansion.into();
-    let cards = activity_groups(groups);
+    section_height(&activity_groups(groups), expansion.into())
+}
+
+/// The height of the Activity section of a community's list, drawn from `players` (member
+/// list ranges spec §5.5), as [`activity_height`] measures it.
+#[must_use]
+pub fn players_height<'e>(players: &[MemberModel], expansion: impl Into<Expansion<'e>>) -> f32 {
+    section_height(&player_groups(players), expansion.into())
+}
+
+/// The height of the Activity section of `cards` (see [`activity_height`]).
+fn section_height(cards: &[ActivityGroup<'_>], expansion: Expansion<'_>) -> f32 {
     if cards.is_empty() {
         return 0.0;
     }
@@ -619,7 +923,7 @@ pub fn activity_height<'e>(
     } else {
         0.0
     };
-    let bottom = card_layout(&cards, expansion)
+    let bottom = card_layout(cards, expansion)
         .last()
         .map_or(GROUP_HEIGHT, |(_, top, height)| top + height);
     bottom + button
@@ -631,15 +935,38 @@ pub fn activity_height<'e>(
 #[must_use]
 pub fn visible_cards<'e>(
     groups: &[MemberGroupModel],
+    kind: ListKind,
     viewport: MemberViewport,
     expansion: impl Into<Expansion<'e>>,
 ) -> std::ops::Range<usize> {
     let expansion = expansion.into();
     let cards = activity_groups(groups);
-    let (top, bottom) = reach(groups, viewport, expansion);
+    let reach = reach(groups, kind, viewport, expansion);
+    cards_within(&cards, expansion, reach)
+}
+
+/// The cards of the Activity section (indexes into [`player_groups`] of `list`'s players)
+/// within `viewport` ± one screen, as [`visible_cards`] finds them in a community's list.
+#[must_use]
+pub fn visible_player_cards<'e>(
+    list: &MemberListModel,
+    viewport: MemberViewport,
+    expansion: impl Into<Expansion<'e>>,
+) -> std::ops::Range<usize> {
+    let expansion = expansion.into();
+    let reach = list.metrics(expansion).near_span(viewport);
+    cards_within(&player_groups(&list.players), expansion, reach)
+}
+
+/// The cards of `cards` that reach into `top..=bottom` (from the content's top).
+fn cards_within(
+    cards: &[ActivityGroup<'_>],
+    expansion: Expansion<'_>,
+    (top, bottom): (f32, f32),
+) -> std::ops::Range<usize> {
     let mut first = None;
     let mut last = 0;
-    for (index, (_, card_top, height)) in card_layout(&cards, expansion).enumerate() {
+    for (index, (_, card_top, height)) in card_layout(cards, expansion).enumerate() {
         let y = LIST_PADDING.top + card_top;
         if y + height >= top && y <= bottom {
             first.get_or_insert(index);
@@ -656,12 +983,35 @@ pub fn visible_cards<'e>(
 #[must_use]
 pub fn near_card_members<'a, 'e>(
     groups: &'a [MemberGroupModel],
+    kind: ListKind,
     viewport: MemberViewport,
     expansion: impl Into<Expansion<'e>>,
 ) -> Vec<&'a MemberModel> {
     let expansion = expansion.into();
-    let cards = activity_groups(groups);
-    let (top, bottom) = reach(groups, viewport, expansion);
+    let reach = reach(groups, kind, viewport, expansion);
+    members_near(activity_groups(groups), expansion, reach)
+}
+
+/// The members whose avatar or card picture the Activity section of a community's list
+/// draws within `viewport` ± one screen, as [`near_card_members`] finds them, from `list`'s
+/// players (member list ranges spec §5.5).
+#[must_use]
+pub fn near_player_cards<'a, 'e>(
+    list: &'a MemberListModel,
+    viewport: MemberViewport,
+    expansion: impl Into<Expansion<'e>>,
+) -> Vec<&'a MemberModel> {
+    let expansion = expansion.into();
+    let reach = list.metrics(expansion).near_span(viewport);
+    members_near(player_groups(&list.players), expansion, reach)
+}
+
+/// The members of `cards` drawn within `top..=bottom` (see [`near_card_members`]).
+fn members_near<'a>(
+    cards: Vec<ActivityGroup<'a>>,
+    expansion: Expansion<'_>,
+    (top, bottom): (f32, f32),
+) -> Vec<&'a MemberModel> {
     let mut near = Vec::new();
     for (group, card_top, height) in card_layout(&cards, expansion) {
         let y = LIST_PADDING.top + card_top;
@@ -690,6 +1040,7 @@ pub fn near_card_members<'a, 'e>(
 /// screen.
 fn reach(
     groups: &[MemberGroupModel],
+    kind: ListKind,
     viewport: MemberViewport,
     expanded: Expansion<'_>,
 ) -> (f32, f32) {
@@ -698,7 +1049,7 @@ fn reach(
     } else {
         FIRST_SCREEN_HEIGHT
     };
-    let total = list_height(groups, expanded);
+    let total = list_height(groups, kind, expanded);
     let offset = if viewport.offset_y.is_finite() {
         viewport.offset_y.clamp(0.0, (total - height).max(0.0))
     } else {
@@ -708,19 +1059,22 @@ fn reach(
 }
 
 /// The rows (indexes into the members of `groups`, one after the other) within `viewport` ±
-/// one screen (member cosmetics spec §7): the list's rows laid out as [`view`] does (the
-/// Activity section when a member plays, [`activity_height`] with `expanded`; each group's
-/// header, then its rows, [`ROW_SPACING`] apart), those that reach into
+/// one screen (member cosmetics spec §7): the list's rows laid out as [`view`] does for
+/// `kind` (the Activity section when a member plays, [`activity_height`] with `expanded`;
+/// each group's header, then its rows: a community's in slots, nothing between them, a group
+/// DM's [`ROW_SPACING`] apart), those that reach into
 /// `offset_y - height ..= offset_y + 2 * height`. An offset past the end of a list that has
 /// since shrunk counts from its last screen.
 #[must_use]
 pub fn visible_rows<'e>(
     groups: &[MemberGroupModel],
+    kind: ListKind,
     viewport: MemberViewport,
     expanded: impl Into<Expansion<'e>>,
 ) -> std::ops::Range<usize> {
     let expanded = expanded.into();
-    let (top, bottom) = reach(groups, viewport, expanded);
+    let (top, bottom) = reach(groups, kind, viewport, expanded);
+    let spacing = kind.spacing();
     let section = activity_height(groups, expanded);
     let mut y = LIST_PADDING.top + section;
     let mut index = 0;
@@ -729,13 +1083,13 @@ pub fn visible_rows<'e>(
     let mut placed = section > 0.0;
     for group in groups {
         if placed {
-            y += ROW_SPACING;
+            y += spacing;
         }
         y += GROUP_HEIGHT;
         placed = true;
         for member in &group.members {
-            y += ROW_SPACING;
-            let row = row_height(member);
+            y += spacing;
+            let row = kind.row_extent(member);
             if y + row >= top && y <= bottom {
                 first.get_or_insert(index);
                 last = index + 1;
@@ -747,10 +1101,15 @@ pub fn visible_rows<'e>(
     first.map_or(0..0, |first| first..last)
 }
 
-/// The height of the list's content: the Activity section, every header and row,
-/// [`ROW_SPACING`] apart, and the list's padding.
+/// The height of the list's content: the Activity section, every header and row (a
+/// community's in slots, nothing between them; a group DM's [`ROW_SPACING`] apart), and the
+/// list's padding.
 #[must_use]
-pub fn list_height<'e>(groups: &[MemberGroupModel], expanded: impl Into<Expansion<'e>>) -> f32 {
+pub fn list_height<'e>(
+    groups: &[MemberGroupModel],
+    kind: ListKind,
+    expanded: impl Into<Expansion<'e>>,
+) -> f32 {
     let section = activity_height(groups, expanded);
     let items: usize = groups
         .iter()
@@ -760,16 +1119,17 @@ pub fn list_height<'e>(groups: &[MemberGroupModel], expanded: impl Into<Expansio
     let rows: f32 = groups
         .iter()
         .flat_map(|group| &group.members)
-        .map(row_height)
+        .map(|member| kind.row_extent(member))
         .sum();
-    let spacing = ROW_SPACING * items.saturating_sub(1) as f32;
+    let spacing = kind.spacing() * items.saturating_sub(1) as f32;
     let headers = GROUP_HEIGHT * groups.len() as f32;
     LIST_PADDING.top + LIST_PADDING.bottom + section + headers + rows + spacing
 }
 
 /// Whether an Activity card with a clock is on screen (§7.8), so that the shell redraws once
 /// a second (`UiMessage::ActivityTick`): the member list is open and drawn and a member of it
-/// shares a start. Since the cards are by game (#1536), a clock may be on a card or a row the
+/// shares a start (in a community's list, a member of rows 0–99, whose games the section
+/// shows: member list ranges spec §5.5). Since the cards are by game (#1536), a clock may be on a card or a row the
 /// collapsed section does not draw: the list then redraws once a second for nothing on
 /// screen, which costs a redraw and nothing else. The list is not drawn under the user settings, the community or channel settings
 /// (full-window screens), the start-up screen, the members page, the search results, a forum
@@ -795,18 +1155,28 @@ pub fn clock_shown(app: &App) -> bool {
             && in_shown_list(app, user_id) == Some(true)
     };
     let me = app.session.user().map(|me| me.id);
-    // A community's server list: the games its rows carried (#1537), and the own row's.
-    let listed = app
+    // A community's list: the games of rows 0–99, which the Activity section draws on
+    // (member list ranges spec §5.5), as their rows carried them (#1537), and the own row's
+    // when it is one of them. Costs those 100 rows, never the list's length.
+    if let Some(guild) = app
         .ui
         .selected_guild
-        .and_then(|guild| flaxative_core::selectors::members::listed_games(app, guild));
-    if let Some(games) = listed {
+        .filter(|guild| app.guilds.by_id.contains_key(guild))
+    {
+        use flaxative_core::selectors::members::{resident_has, resident_players};
         let clock = |game: &ActivityView| {
             game.started_at
                 .and_then(|started| rules::row_clock(started, now))
                 .is_some()
         };
-        return games.iter().any(|(_, game)| clock(game)) || me.is_some_and(counts);
+        let own = me.is_some_and(|me| {
+            game_block(app, me, now).is_some_and(|block| block.clock.is_some())
+                && resident_has(app, guild, me)
+        });
+        return own
+            || resident_players(app, guild)
+                .iter()
+                .any(|player| player.lines.activity.as_ref().is_some_and(clock));
     }
     app.presence
         .activity_by_user
@@ -847,6 +1217,7 @@ pub fn name_font(member: &MemberModel, fonts: &LoadedFonts) -> Font {
 fn member_row<'a>(
     app: &App,
     member: &MemberModel,
+    kind: ListKind,
     media: &media::State,
     fonts: &LoadedFonts,
     guild_id: Option<Snowflake>,
@@ -863,8 +1234,17 @@ fn member_row<'a>(
     };
     // The custom status and the game the row's own presence carried (#1537), not the
     // account-wide store's. The game on a line of its own (§7.8); the custom status keeps
-    // its line above it.
-    let block = member.game.as_ref();
+    // its line above it. In a community's list, one line at most (member list ranges spec
+    // §5.2): with a custom status, the game is the glyph at the row's end.
+    let block = member
+        .game
+        .as_ref()
+        .filter(|_| game_line_shown(member, kind));
+    let glyph = member
+        .game
+        .as_ref()
+        .filter(|_| game_glyph_shown(member, kind))
+        .map(|game| row_game_glyph(&game.name, line_color));
     let custom = member.custom_status.as_ref().map(|status| {
         status_popout::line_view(
             status,
@@ -917,8 +1297,20 @@ fn member_row<'a>(
     let lines = container(Column::new().push(name).push(custom).push(game_line))
         .width(Fill)
         .clip(true);
+    // The glyph left of the crown, the two [`ROW_GAME_GLYPH_GAP`] apart.
+    let end: Option<Element<'a, Message>> = match (glyph, crown) {
+        (Some(glyph), Some(crown)) => Some(
+            row![glyph, crown]
+                .spacing(ROW_GAME_GLYPH_GAP)
+                .align_y(Center)
+                .into(),
+        ),
+        (Some(glyph), None) => Some(glyph),
+        (None, Some(crown)) => Some(crown.into()),
+        (None, None) => None,
+    };
     let content: Element<'a, Message> = row![avatar(member, opacity, media), lines]
-        .push(crown)
+        .push(end)
         .spacing(ROW_GAP)
         .align_y(Center)
         .into();
@@ -929,8 +1321,8 @@ fn member_row<'a>(
         .cosmetics
         .as_ref()
         .and_then(|cosmetics| cosmetics.banner.as_ref());
-    let row_size = Size::new(ROW_WIDTH, row_height(member));
-    let flag = row_flag(member, media);
+    let row_size = Size::new(ROW_WIDTH, row_height(member, kind));
+    let flag = row_flag(member, kind, media);
     let lines = TextLines {
         name: &member.name,
         name_font: font,
@@ -1014,9 +1406,13 @@ fn member_row<'a>(
 /// it is not there (`Pending`: the art loads, the raster is on its way or past the cap) and
 /// when there is no art for the code (`NoArt`).
 #[must_use]
-pub fn row_flag(member: &MemberModel, media: &media::State) -> Option<flag_banner::Lookup> {
+pub fn row_flag(
+    member: &MemberModel,
+    kind: ListKind,
+    media: &media::State,
+) -> Option<flag_banner::Lookup> {
     let code = member.cosmetics.as_ref()?.flag?;
-    let size = flag_banner::texture_for_row(Size::new(ROW_WIDTH, row_height(member)));
+    let size = flag_banner::texture_for_row(Size::new(ROW_WIDTH, row_height(member, kind)));
     let light = crate::theme::palette::is_light(&crate::theme::palette::view_theme());
     Some(media.flags.lookup(&code, size, light))
 }
@@ -1188,23 +1584,22 @@ fn measured(text: &str, font: Font, size: f32) -> f32 {
     width
 }
 
-/// The Activity section of `groups` (game icons spec §7.8, #1536): the header "Activity — N"
-/// (N, every member who plays), the first [`ACTIVITY_CAP`] cards of [`activity_groups`] (all
+/// The Activity section of `cards` (game icons spec §7.8, #1536): the header "Activity — N"
+/// (N, `players`: every member who plays), the first [`ACTIVITY_CAP`] of `cards` (all
 /// of them when `expansion.all`) [`CARD_GAP`] apart, a one-player game's as [`activity_card`]
 /// and a game of several players' as [`game_card`], and with more cards than that "Show all
 /// (N)" or "Show less" after them. `None` when nobody in the list plays.
 fn activity_section<'a>(
-    groups: &[MemberGroupModel],
+    cards: &[ActivityGroup<'_>],
+    players: usize,
     media: &media::State,
     expansion: Expansion<'_>,
     guild_id: Option<Snowflake>,
     channel_id: Option<Snowflake>,
 ) -> Option<Element<'a, Message>> {
-    let cards = activity_groups(groups);
     if cards.is_empty() {
         return None;
     }
-    let players = activity_count(groups);
     let count = cards.len();
     let column = cards.iter().take(cards_shown(count, expansion.all)).fold(
         Column::new().spacing(CARD_GAP),
@@ -1578,6 +1973,22 @@ fn activity_card<'a>(
         |user| Message::Hover(Hovered::ActivityCard(user)),
         |user| Message::Unhover(Hovered::ActivityCard(user)),
     )
+}
+
+/// The 12 px muted controller glyph at the end of a community row that keeps its line for the
+/// custom status (member list ranges spec §5.2), in `color`, with the tooltip
+/// "Playing <game>".
+fn row_game_glyph<'a>(
+    game: &str,
+    color: impl Fn(&Theme) -> iced::Color + 'a,
+) -> Element<'a, Message> {
+    let glyph = svg(icons::svg(IconName::GameController))
+        .width(ROW_GAME_GLYPH)
+        .height(ROW_GAME_GLYPH)
+        .style(move |theme: &Theme, _| svg::Style {
+            color: Some(color(theme)),
+        });
+    tooltip_for(glyph, &status_popout::playing(game), Position::Top).into()
 }
 
 /// A member row's game line (§7.8): a muted controller glyph and the game's name in the custom

@@ -2073,6 +2073,18 @@ pub enum UserAction {
     ReadAloud(crate::read_aloud::machine::ReadAloudAction),
     /// Appended (voice messages, sub-project 15): the voice message modal and its keybind.
     VoiceNote(crate::chat::voice_note::VoiceNoteAction),
+    /// Appended (member list ranges, #195): the rows the member list of `channel_id` shows,
+    /// the first and the last in its viewport, and how many rows either side it wants loaded
+    /// too. The core clamps it (`buffer` at most 256 rows, at most 700 rows shown) and ignores
+    /// one for a channel whose list is not shown. The subscription's ranges follow it
+    /// (`member_list`, "Ranges that follow the viewport").
+    MemberListViewport {
+        guild_id: Snowflake,
+        channel_id: Snowflake,
+        first: u64,
+        last: u64,
+        buffer: u16,
+    },
 }
 
 /// The tabs of the settings screen, in the web app's display order

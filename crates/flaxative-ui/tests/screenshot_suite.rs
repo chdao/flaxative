@@ -1921,3 +1921,35 @@ fn soundboard_tab_screens_are_in_the_suite_and_described() {
         "docs/parity/serveradmin.md names no row for: {missing:?}"
     );
 }
+
+/// Member list ranges (#195, spec §11): a community's list in 44 px slots and 32 px headers
+/// (Dark and Light), a row with a custom status and a game keeping one line (plan Task 6), and
+/// the placeholder rows of a member list (Task 7). Later tasks of the plan append theirs.
+const MEMBER_LIST_RANGES_SCREENS: [&str; 12] = [
+    "member_list_slots",
+    "light_member_list_slots",
+    "member_list_row_status_and_game",
+    "member_list_placeholders",
+    "light_member_list_placeholders",
+    "member_list_large_top",
+    "light_member_list_large_top",
+    "member_list_large_scrolled",
+    "member_list_large_loading",
+    "member_list_large_boundary",
+    "member_list_large_end",
+    "member_list_large_offline",
+];
+
+#[test]
+fn member_list_ranges_screens_are_in_the_suite_and_described() {
+    let missing = not_in_suite(&MEMBER_LIST_RANGES_SCREENS);
+    assert!(missing.is_empty(), "no screenshot test: {missing:?}");
+    let missing = missing_references(&MEMBER_LIST_RANGES_SCREENS);
+    assert!(missing.is_empty(), "no reference in docs: {missing:?}");
+    let readme = read("docs/screenshots/README.md");
+    let missing: Vec<&str> = MEMBER_LIST_RANGES_SCREENS
+        .into_iter()
+        .filter(|screen| !readme.contains(&format!("`{screen}.png`")))
+        .collect();
+    assert!(missing.is_empty(), "no README row for: {missing:?}");
+}

@@ -24,7 +24,7 @@ use crate::chat::{Chat, ChatConfig, ChatLoad, ChatState, rewrite_invite_links};
 use crate::gateway::Connections;
 use crate::guild_settings::{GuildSettings, set_mute_end};
 use crate::invites::{InviteConfig, Membership};
-use crate::member_list::{MemberRowChanges, MemberStatuses, Members};
+use crate::member_list::{MemberListRequests, MemberRowChanges, MemberStatuses, Members};
 use crate::personas::{
     InstanceConfig, Persona, PersonaConfig, PersonaId, TokenRegistry, WorldId, WorldsConfig,
 };
@@ -118,6 +118,13 @@ pub(crate) struct Scenario {
     /// speaks with the French system voice). `None` keeps the READY fixture's.
     #[serde(default)]
     pub(crate) locale: Option<String>,
+    /// Generated members (`[members.generate]`, `member_list.rs`).
+    #[serde(default)]
+    pub(crate) members: Option<crate::member_list::MembersConfig>,
+    /// The member lists' coalescing window and offline threshold (`[member_list]`,
+    /// `member_list.rs`).
+    #[serde(default)]
+    pub(crate) member_list: Option<crate::member_list::MemberListConfig>,
 }
 
 impl Scenario {
@@ -354,6 +361,8 @@ pub(crate) struct World {
     pub(crate) member_statuses: MemberStatuses,
     /// The members whose list row changed while the server runs (member cosmetics).
     pub(crate) member_rows: MemberRowChanges,
+    /// Every op 14 member list request received.
+    pub(crate) member_list_requests: MemberListRequests,
     /// Sessions kept for a `RESUME`, and the cutting of connections.
     pub(crate) connections: Connections,
     /// Voice states, sounds, calls and the voice script.
@@ -446,6 +455,14 @@ impl World {
             scenario.cosmetics.as_ref(),
             &mut ready,
         )?;
+        if let Some(generate) = scenario.members.as_ref().and_then(|m| m.generate.as_ref()) {
+            crate::member_list::generate(generate, &mut ready).map_err(|reason| {
+                Error::Fixture {
+                    path: scenario_path.clone(),
+                    reason,
+                }
+            })?;
+        }
         for mute in &daily.expiring_mutes {
             let at = SystemTime::now()
                 .duration_since(UNIX_EPOCH)
@@ -475,7 +492,11 @@ impl World {
         let activity = scenario.activity.clone().unwrap_or_default();
         let activities_on = activity.presence_activities;
         let game_icons_on = activities_on && activity.game_icons;
-        let mut members = Members::new(me_id, activities_on);
+        let mut members = Members::new(
+            me_id,
+            activities_on,
+            &scenario.member_list.clone().unwrap_or_default(),
+        );
         members.presences(&typed.presences);
         members.fixture_extras(&ready["presences"]);
         for guild in ready["guilds"].as_array().into_iter().flatten() {
@@ -863,6 +884,7 @@ impl World {
             members,
             member_statuses: MemberStatuses::default(),
             member_rows: MemberRowChanges::default(),
+            member_list_requests: MemberListRequests::default(),
             connections: Connections::default(),
             voice,
             rtc_regions,

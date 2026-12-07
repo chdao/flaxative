@@ -87,7 +87,7 @@ fn panel_width(app: &App, local: &Local) -> f32 {
 /// say.
 fn placed(app: &App, local: &Local, label: &str) -> Option<Rectangle> {
     let mut harness = Harness::sized(WINDOW);
-    let model = main::model(app);
+    let model = main::model_with(app, &local.member_list);
     let mut frame = harness.frame(main::view(&model, &main::RailModel::solo(app), local, app));
     harness
         .placed(&mut frame)
@@ -203,7 +203,7 @@ fn search_filter_hints_end_with_an_ellipsis() {
     let mut local = local_for(&app);
     local.account.search.suggesting = true;
     let mut harness = Harness::sized(WINDOW);
-    let model = main::model(&app);
+    let model = main::model_with(&app, &local.member_list);
     let mut frame = harness.frame(main::view(
         &model,
         &main::RailModel::solo(&app),
@@ -244,7 +244,7 @@ fn header_beside_the_thread_panel_keeps_the_name() {
     ] {
         let local = local_for(&app);
         let mut harness = Harness::sized(window);
-        let model = main::model(&app);
+        let model = main::model_with(&app, &local.member_list);
         let mut frame = harness.frame(main::view(
             &model,
             &main::RailModel::solo(&app),

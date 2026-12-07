@@ -1,0 +1,40 @@
+# A large member list (member list ranges, #195; spec §8): the `activity` scenario with "Forked"
+# grown to 6,000 members (`member0001`, …; every second one online). Of the 3,003 online, the
+# generated ones are spread over three hoisted roles ("Staff" and "Regulars", added here, and
+# the fixture's "Moderators"), the rest under "Online"; every tenth has a custom status and
+# every twenty-fifth a game. The 2,997 offline are hidden by the server's threshold (more than
+# 1,000 offline), so the list is 3,007 rows and ends with "Online": Staff 29, Regulars 990,
+# Moderators 41, Online 1,943 ("Online" starts at row 1,063).
+#
+# Its timeline is this one step (it replaces `activity`'s): two seconds in, `member5002`, deep
+# in "Online" (row 2,684), turns dnd, and every session subscribed to the list is sent its
+# ranges again.
+extends = "activity"
+
+[[event]]
+after_ms = 2000
+t = "PRESENCE_UPDATE"
+fixture = "presence_update_member_list_deep.json"
+
+[members.generate]
+guild_id = "1554245914976059392"
+members = 6000
+online_every = 2
+status_every = 10
+game_every = 25
+
+[[members.generate.roles]]
+role = "1558100000000000001"
+name = "Staff"
+position = 3
+every = 100
+
+[[members.generate.roles]]
+role = "1558100000000000002"
+name = "Regulars"
+position = 2
+every = 3
+
+[[members.generate.roles]]
+role = "1554245932155928576"
+every = 40

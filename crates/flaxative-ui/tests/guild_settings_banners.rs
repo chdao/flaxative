@@ -900,7 +900,7 @@ fn request_as_the_shell(
     app: &App,
     local: &mut flaxative_ui::Local,
 ) -> (Vec<url::Url>, Option<url::Url>) {
-    let model = flaxative_ui::screens::main::model(app);
+    let model = flaxative_ui::screens::main::model_with(app, &local.member_list);
     let (still, animated) = media::wanted(&model, app, local);
     let _ = local
         .media

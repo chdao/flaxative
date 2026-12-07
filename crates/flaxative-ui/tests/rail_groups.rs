@@ -80,10 +80,22 @@ impl Booted {
         self.daemon.update(UiMessage::Snapshot(Arc::new(client)));
     }
 
+    /// The events sent since the last call, but the member list's row window, which the
+    /// shell tells each account shown on its own (member list ranges, #195).
     fn drain(&mut self) -> Vec<ClientEvent> {
         let mut sent = Vec::new();
         while let Ok(event) = self.sent.try_recv() {
-            sent.push(event);
+            if !matches!(
+                event,
+                ClientEvent::Account(
+                    _,
+                    flaxative_core::CoreEvent::User(
+                        flaxative_core::UserAction::MemberListViewport { .. }
+                    )
+                )
+            ) {
+                sent.push(event);
+            }
         }
         sent
     }

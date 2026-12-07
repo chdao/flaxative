@@ -75,6 +75,7 @@ fn member_row(app: &App) -> MemberModel {
     main::model(app)
         .members
         .expect("the member list")
+        .groups()
         .into_iter()
         .flat_map(|group| group.members)
         .find(|member| member.user_id == Snowflake(ADA))

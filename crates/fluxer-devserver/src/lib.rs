@@ -54,6 +54,7 @@ use std::net::{Ipv4Addr, SocketAddr};
 use std::path::{Path, PathBuf};
 use std::sync::Arc;
 
+use fluxer_proto::gateway::MemberListRange;
 use fluxer_proto::{Snowflake, UserStatus};
 use tokio::sync::watch;
 use tokio::task::JoinHandle;
@@ -311,6 +312,13 @@ impl DevServer {
     #[must_use]
     pub fn request_log(&self) -> RequestLog {
         self.world.request_log.clone()
+    }
+
+    /// The member list requests of every op 14 received so far, oldest first: guild, channel
+    /// and the `member_list_channels` ranges as received (an empty list unsubscribes).
+    #[must_use]
+    pub fn member_list_requests(&self) -> Vec<(Snowflake, Snowflake, Vec<MemberListRange>)> {
+        self.world.member_list_requests.all()
     }
 
     /// A step of the security tests (multi-instance plan, Task 31; spec §11): while `to` is
