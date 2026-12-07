@@ -80,6 +80,11 @@ pub(crate) struct Scenario {
     /// Profile editing: what the account may do, remote steps (`[profile]`).
     #[serde(default)]
     pub(crate) profile: Option<ProfileConfig>,
+    /// The community profile: per-community profiles on the instance, the account's tier and
+    /// limit, the user's nickname permission and timeout per community
+    /// (`[community_profile]`, `member_profile.rs`).
+    #[serde(default)]
+    pub(crate) community_profile: Option<crate::member_profile::CommunityProfileConfig>,
     /// Game activity: `presence_activities` (off by default: the server ignores and never
     /// publishes `activities`), other sessions of the user (`[activity]`).
     #[serde(default)]
@@ -303,6 +308,9 @@ pub(crate) struct Mutable {
     pub(crate) mention_flags: u64,
     /// The profile as `PATCH /users/@me` and the remote steps changed it (`profile_edit.rs`).
     pub(crate) profile: ProfileState,
+    /// The community profiles as `PATCH /guilds/{g}/members/@me` changed them
+    /// (`member_profile.rs`).
+    pub(crate) member_profile: crate::member_profile::MemberProfileState,
     /// The scenario's clock and the refusal of the next settings write (`settings.rs`).
     pub(crate) settings: SettingsState,
     /// Sessions, the token, two-factor, the recovery kit, passkeys, authorized apps
@@ -403,6 +411,9 @@ pub(crate) struct World {
     pub(crate) admin_steps: AdminSteps,
     /// `[profile]` of the scenario (its defaults without one).
     pub(crate) profile_config: ProfileConfig,
+    /// `[community_profile]` of the scenario (its defaults without one: no per-community
+    /// profiles, as the server's default).
+    pub(crate) community_profile: crate::member_profile::CommunityProfileConfig,
     /// `[settings]` of the scenario (its defaults without one).
     pub(crate) settings_config: SettingsConfig,
     /// Ids of gateway sessions.
@@ -483,6 +494,13 @@ impl World {
                 });
             }
         }
+        let community_profile = scenario.community_profile.clone().unwrap_or_default();
+        community_profile
+            .prepare_ready(&mut ready)
+            .map_err(|reason| Error::Fixture {
+                path: scenario_path.clone(),
+                reason,
+            })?;
         let mut typed: ReadyPayload = typed(&ready_path, &ready)?;
         // Members arrive as `{"id"}` with the users beside them, as the server sends them.
         typed.resolve_users();
@@ -632,6 +650,9 @@ impl World {
                 reason,
             })?;
             crate::profile_edit::announce_limits(&mut well_known, profile);
+        }
+        if scenario.community_profile.is_some() {
+            crate::member_profile::announce_limits(&mut well_known, &community_profile);
         }
         let registration = RegistrationAnswer::load(
             fixtures_dir,
@@ -908,6 +929,7 @@ impl World {
             report_flow,
             admin_steps: AdminSteps::new(&admin_config),
             profile_config,
+            community_profile,
             settings_config,
             next_session: AtomicU64::new(1),
             world_id,
@@ -930,6 +952,7 @@ impl World {
                 admin,
                 mention_flags,
                 profile: ProfileState::default(),
+                member_profile: crate::member_profile::MemberProfileState::default(),
                 settings: SettingsState::new(clock_ms),
                 account,
                 data_requests: crate::data_requests::DataRequests::default(),
@@ -1125,6 +1148,7 @@ impl World {
             .and_then(|guild| self.members.member(guild, user));
         let mut profile = self.profiles.answer(user, self.me_id, query, member)?;
         self.overlay_profile(user, &mut profile);
+        self.overlay_member_profile(user, query.guild_id, &mut profile);
         Some(profile)
     }
 

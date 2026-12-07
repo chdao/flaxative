@@ -5,14 +5,26 @@
 //! is dirty by the trimmed test of [`profile_edit::dirty`](crate::profile_edit::dirty), and
 //! the preview is the own popout with the draft over it (Profile plan Task 5); Task 6 fills
 //! the username modal.
+//!
+//! In a community scope (Community profiles 7, #1092; spec §5.8, §5.11, §9.2) the page is
+//! [`community`]'s, the bar is the community form's and the preview is the own popout in
+//! that community with the community draft over it; [`scope_row`] is the "Profile type"
+//! selector above both.
 
 use std::fmt;
 
-use fluxer_proto::UserPrivate;
+use fluxer_proto::{Snowflake, UserPrivate};
 
 use crate::App;
 use crate::admin::form::ImageValue;
-use crate::media_urls::{self, AVATAR_SIZE_DEFAULT, PROFILE_BANNER_SIZE_POPOUT};
+use crate::media_urls::{
+    self, AVATAR_SIZE_DEFAULT, Avatar, MediaImage, PROFILE_BANNER_SIZE_POPOUT, default_avatar_index,
+};
+use crate::profile_edit::community::draft::{self, CommunityRights};
+use crate::profile_edit::community::{
+    AssetChoice, AssetMode, CommunityDraft, CommunityEdit, CommunityFieldErrors, CommunityLoad,
+    ProfileScope,
+};
 use crate::profile_edit::username::{RuleState, can_submit, rules};
 use crate::profile_edit::{ImageNotice, ProfileDraft, ProfileLimits, TextLen, limits};
 use crate::profiles::{ProfileAnchor, ProfileKey};
@@ -447,21 +459,37 @@ pub fn page(app: &App) -> ProfilePage {
     }
 }
 
-/// The settings screen's unsaved-changes bar: `None` while the form is clean or closed.
+/// The settings screen's unsaved-changes bar: `None` while the form of the scope is clean or
+/// closed. In a community scope it is the community form's (spec §5.1).
 #[must_use]
 pub fn bar(app: &App) -> Option<ProfileBar> {
+    let flash = app.profile_edit.flash;
+    if let ProfileScope::Community(_) = app.profile_edit.scope {
+        let form = scoped_edit(app)?.form.as_ref()?;
+        return draft::dirty(form).then(|| ProfileBar {
+            saving: form.saving,
+            error: form.error.clone(),
+            flash,
+        });
+    }
     let form = app.profile_edit.form.as_ref()?;
     crate::profile_edit::dirty(form).then(|| ProfileBar {
         saving: form.saving,
         error: form.error.clone(),
-        flash: app.profile_edit.flash,
+        flash,
     })
 }
 
 /// The preview card: the own popout without a guild, with the draft's texts and accent
-/// colour over it. The pictures of a picked file are the UI's.
+/// colour over it. The pictures of a picked file are the UI's. In a community scope, the
+/// own popout in that community with the community draft over it ([`community_preview`]).
 #[must_use]
 pub fn preview(app: &App) -> ProfilePopout {
+    if let (ProfileScope::Community(guild_id), Some(me)) =
+        (app.profile_edit.scope, app.session.user())
+    {
+        return community_preview(app, me, guild_id);
+    }
     let Some(me) = app.session.user() else {
         return profile::model(
             app,
@@ -561,4 +589,356 @@ pub fn username(app: &App) -> Option<UsernameModel> {
         }),
         reroll: change.reroll.clone(),
     })
+}
+
+// ---- Community profiles (#1092) -----------------------------------------------------------
+
+/// `PROFILE_TYPE_DESCRIPTOR` (`app/user/utils/UserMessageDescriptors.ts:688`): the
+/// selector's label.
+pub const PROFILE_TYPE: &str = "Profile type";
+/// `GLOBAL_PROFILE_DESCRIPTOR` (`UserMessageDescriptors.ts:683`): the selector's first entry.
+pub const GLOBAL_PROFILE: &str = "Global profile";
+/// The line under the selector in a community scope (`ProfileTypeSelector.tsx:91-98`).
+pub const EDITING_COMMUNITY_PROFILE: &str = "You are editing your per-community profile. This \
+     profile will only be visible in this community and will override your global profile.";
+/// The notice without per-community profiles (`MyProfileTab.tsx:902-904`).
+pub const NOT_ENABLED_NOTICE: &str = "Customizing your avatar, banner, accent color, and bio \
+     for individual communities is not enabled on this instance. Community nicknames and \
+     pronouns are available for everyone.";
+/// The section's line with the email not confirmed, in a community scope
+/// (`MyProfileTab.tsx:105-108`).
+pub const CONFIRM_EMAIL_TO_EDIT_COMMUNITY: &str =
+    "Confirm your email before editing this community profile. You can still preview it here.";
+/// Flaxative's own (spec §5.2): the community's profile could not be fetched; "Try again"
+/// ([`TRY_AGAIN`]) beside it.
+pub const COMMUNITY_LOAD_FAILED: &str = "Your community profile couldn't be loaded.";
+
+/// The "Profile type" selector (spec §3.1, §9.2): "Global profile", then the user's
+/// communities.
+#[derive(Clone, Debug, Default, PartialEq, Eq)]
+pub struct ScopeRow {
+    /// The scope the page edits.
+    pub selected: ProfileScope,
+    /// The user's communities, in the rail's order (spec §9.2, Q10).
+    pub communities: Vec<ScopeChoice>,
+    /// Drawn at half opacity and not opened: a form is dirty or a save is out (spec §5.1).
+    pub disabled: bool,
+}
+
+/// A community entry of the selector: its name and its icon (`None`: its acronym on a dark
+/// disc).
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct ScopeChoice {
+    pub guild_id: Snowflake,
+    pub name: String,
+    pub icon: Option<MediaImage>,
+}
+
+/// What the page shows in a community scope (spec §5.2).
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub enum CommunityPage {
+    /// The spinner, in place of the form and the preview.
+    Loading,
+    /// [`COMMUNITY_LOAD_FAILED`] with "Try again".
+    Failed,
+    Ready(Box<CommunityForm>),
+}
+
+/// The community form's rows (spec §3.2, §5.3, §5.4, §5.5).
+#[derive(Clone, PartialEq, Eq)]
+pub struct CommunityForm {
+    /// "Profile customization for {name}".
+    pub guild_name: String,
+    /// "Community nickname".
+    pub nick: String,
+    /// The nickname's placeholder: the user's display name.
+    pub nick_placeholder: String,
+    /// The nickname may be edited: `CHANGE_NICKNAME` and not timed out; else greyed with
+    /// "You can't change your nickname here".
+    pub can_change_nick: bool,
+    pub pronouns: String,
+    pub bio: String,
+    /// The bio's length in UTF-16 units, for the counter.
+    pub bio_length: usize,
+    /// The bio's maximum ([`CommunityRights::bio_max`]).
+    pub bio_max: usize,
+    /// The bio's placeholder: the global bio, when there is one; else the global form's.
+    pub bio_placeholder: Option<String>,
+    /// `None` is the default colour.
+    pub accent_color: Option<u32>,
+    /// The avatar's radio.
+    pub avatar: AssetMode,
+    /// "Remove avatar" shows: a custom avatar with a picture.
+    pub has_avatar: bool,
+    /// The banner's radio.
+    pub banner: AssetMode,
+    /// "Remove banner" shows: a custom banner with a picture.
+    pub has_banner: bool,
+    /// What may be edited: the greyed "Use custom image", the notice, the disabled bio and
+    /// colour.
+    pub rights: CommunityRights,
+    /// A refused picture's alert.
+    pub notice: Option<crate::profile_edit::ImageNotice>,
+    /// The last save's refusal under its fields.
+    pub errors: CommunityFieldErrors,
+    /// Why the form is disabled ([`gates`], with [`CONFIRM_EMAIL_TO_EDIT_COMMUNITY`] for the
+    /// unconfirmed email); `None` while it may be edited.
+    pub locked: Option<&'static str>,
+}
+
+impl fmt::Debug for CommunityForm {
+    /// Lengths, never the texts.
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        f.debug_struct("CommunityForm")
+            .field("guild_name", &TextLen(&self.guild_name))
+            .field("nick", &TextLen(&self.nick))
+            .field("nick_placeholder", &TextLen(&self.nick_placeholder))
+            .field("can_change_nick", &self.can_change_nick)
+            .field("pronouns", &TextLen(&self.pronouns))
+            .field("bio", &TextLen(&self.bio))
+            .field("bio_length", &self.bio_length)
+            .field("bio_max", &self.bio_max)
+            .field(
+                "bio_placeholder",
+                &self.bio_placeholder.as_deref().map(TextLen),
+            )
+            .field("accent_color", &self.accent_color)
+            .field("avatar", &self.avatar)
+            .field("has_avatar", &self.has_avatar)
+            .field("banner", &self.banner)
+            .field("has_banner", &self.has_banner)
+            .field("rights", &self.rights)
+            .field("notice", &self.notice)
+            .field("errors", &self.errors)
+            .field("locked", &self.locked)
+            .finish()
+    }
+}
+
+/// The community edit of the scope, when the scope is a community and its state is for it.
+fn scoped_edit(app: &App) -> Option<&CommunityEdit> {
+    let ProfileScope::Community(guild_id) = app.profile_edit.scope else {
+        return None;
+    };
+    app.profile_edit
+        .community
+        .as_ref()
+        .filter(|edit| edit.guild_id == guild_id)
+}
+
+/// Whether the selector is disabled (spec §5.1): the global form or the community form is
+/// dirty, or a save of either is out.
+fn scope_locked(app: &App) -> bool {
+    let edit = &app.profile_edit;
+    let global = edit.write.is_some()
+        || edit
+            .form
+            .as_ref()
+            .is_some_and(|form| form.saving || crate::profile_edit::dirty(form));
+    let community = edit.community.as_ref().is_some_and(|community| {
+        community.write.is_some()
+            || community
+                .form
+                .as_ref()
+                .is_some_and(|form| form.saving || draft::dirty(form))
+    });
+    global || community
+}
+
+/// The "Profile type" selector (spec §9.2): the scope, the user's communities in the rail's
+/// order (`selectors::sidebar::guild_order`) with their names and icons, and whether it is
+/// disabled. A locked account may still choose (spec §5.11).
+#[must_use]
+pub fn scope_row(app: &App) -> ScopeRow {
+    let endpoints = match &app.session.auth {
+        Auth::LoggedIn { endpoints, .. } => Some(endpoints),
+        _ => None,
+    };
+    let communities = crate::selectors::sidebar::guild_order(app)
+        .into_iter()
+        .filter_map(|guild_id| {
+            let record = app.guilds.by_id.get(&guild_id)?;
+            Some(ScopeChoice {
+                guild_id,
+                name: record.guild.name.clone(),
+                icon: endpoints.and_then(|endpoints| {
+                    media_urls::guild_icon(endpoints, guild_id, record.guild.icon.as_deref())
+                }),
+            })
+        })
+        .collect();
+    ScopeRow {
+        selected: app.profile_edit.scope,
+        communities,
+        disabled: scope_locked(app),
+    }
+}
+
+/// What the account may edit in the community `guild_id` (spec §5.3–§5.5): per-community
+/// profiles ([`per_guild_profiles`](crate::profile_edit::limits::per_guild_profiles)), its
+/// own nickname (the member menu's answer, `admin::perms::moderation_caps`: `CHANGE_NICKNAME`
+/// and not timed out) and the account's profile limits.
+#[must_use]
+pub fn rights(app: &App, guild_id: Snowflake) -> CommunityRights {
+    CommunityRights {
+        per_guild: crate::profile_edit::limits::per_guild_profiles(&app.session),
+        nickname: app
+            .session
+            .user()
+            .is_some_and(|me| crate::admin::perms::moderation_caps(app, guild_id, me.id).nickname),
+        limits: limits(&app.session),
+    }
+}
+
+/// The user's display name: the global name, else the username.
+fn display_name(me: &UserPrivate) -> String {
+    me.global_name
+        .as_deref()
+        .map(str::trim)
+        .filter(|name| !name.is_empty())
+        .unwrap_or(&me.username)
+        .to_owned()
+}
+
+/// A text trimmed, `None` when empty.
+fn non_empty(text: Option<&str>) -> Option<String> {
+    text.map(str::trim)
+        .filter(|text| !text.is_empty())
+        .map(str::to_owned)
+}
+
+/// Whether a picture choice holds a picture ("Remove …" shows).
+fn has_picture(choice: &AssetChoice) -> bool {
+    matches!(
+        choice,
+        AssetChoice::Custom(ImageValue::Picked(_) | ImageValue::Server(Some(_)))
+    )
+}
+
+/// The community page of the scope; `None` in the global scope (spec §5.2). Loading until
+/// the community's profile has filled its form.
+#[must_use]
+pub fn community(app: &App) -> Option<CommunityPage> {
+    let ProfileScope::Community(guild_id) = app.profile_edit.scope else {
+        return None;
+    };
+    let Some(edit) = scoped_edit(app) else {
+        return Some(CommunityPage::Loading);
+    };
+    let form = match (edit.load, &edit.form) {
+        (CommunityLoad::Failed, _) => return Some(CommunityPage::Failed),
+        (CommunityLoad::Ready, Some(form)) => form,
+        (CommunityLoad::Loading(_) | CommunityLoad::Ready, _) => {
+            return Some(CommunityPage::Loading);
+        }
+    };
+    let Some(me) = app.session.user() else {
+        return Some(CommunityPage::Loading);
+    };
+    let draft = &form.draft;
+    let rights = rights(app, guild_id);
+    // The global page's gates, with the community wording for the email (spec §5.11).
+    let locked = gates(app, me).0.map(|line| {
+        if line == CONFIRM_EMAIL_TO_EDIT {
+            CONFIRM_EMAIL_TO_EDIT_COMMUNITY
+        } else {
+            line
+        }
+    });
+    Some(CommunityPage::Ready(Box::new(CommunityForm {
+        guild_name: app
+            .guilds
+            .by_id
+            .get(&guild_id)
+            .map(|record| record.guild.name.clone())
+            .unwrap_or_default(),
+        nick: draft.nick.clone(),
+        nick_placeholder: display_name(me),
+        can_change_nick: rights.nickname,
+        pronouns: draft.pronouns.clone(),
+        bio: draft.bio.clone(),
+        bio_length: draft.bio.encode_utf16().count(),
+        bio_max: rights.bio_max(),
+        bio_placeholder: non_empty(me.bio.as_deref()),
+        accent_color: draft.accent_color,
+        avatar: draft.avatar.mode(),
+        has_avatar: has_picture(&draft.avatar),
+        banner: draft.banner.mode(),
+        has_banner: has_picture(&draft.banner),
+        rights,
+        notice: edit.notice,
+        errors: edit.errors.clone(),
+        locked,
+    })))
+}
+
+/// The preview card of a community scope (spec §5.8, Q7): what others will see in that
+/// community once saved. The own popout for `(me, guild)`, with the community draft over it:
+///
+/// - the name is the nickname, else the global display name;
+/// - the pronouns and the bio are the draft's, else the global ones;
+/// - the avatar is the community's, else (`Inherit`) the global one, else (`Unset`) the
+///   default avatar; the banner the same, `Unset` leaving the accent colour only;
+/// - a picked picture leaves the server's choice, for the UI to draw over;
+/// - the accent colour is the draft's.
+///
+/// Until the form is filled, the popout as the cache has it.
+fn community_preview(app: &App, me: &UserPrivate, guild_id: Snowflake) -> ProfilePopout {
+    let mut card = profile::model(
+        app,
+        ProfileKey {
+            user_id: me.id,
+            guild_id: Some(guild_id),
+        },
+        ProfileAnchor::default(),
+    );
+    let Some(form) = scoped_edit(app).and_then(|edit| edit.form.as_ref()) else {
+        return card;
+    };
+    let draft: &CommunityDraft = &form.draft;
+    // The card is the draft's, whatever the cache holds.
+    card.load = profile::ProfileLoad::Loaded;
+    card.notices.clear();
+    card.display_name = non_empty(Some(&draft.nick)).unwrap_or_else(|| display_name(me));
+    card.pronouns = non_empty(Some(&draft.pronouns)).or_else(|| non_empty(me.pronouns.as_deref()));
+    card.bio = non_empty(Some(&draft.bio)).or_else(|| non_empty(me.bio.as_deref()));
+    let partial = me.partial();
+    if let Auth::LoggedIn { endpoints, .. } = &app.session.auth {
+        // A picked picture is the UI's: the card shows the server's choice under it.
+        let shown = |draft: &AssetChoice, server: &AssetChoice| match draft {
+            AssetChoice::Custom(ImageValue::Picked(_)) => server.clone(),
+            other => other.clone(),
+        };
+        card.avatar = match shown(&draft.avatar, &form.server.avatar) {
+            AssetChoice::Unset => Avatar::Default(default_avatar_index(me.id)),
+            AssetChoice::Custom(ImageValue::Server(Some(hash))) => media_urls::member_avatar(
+                endpoints,
+                guild_id,
+                &partial,
+                Some(&hash),
+                AVATAR_SIZE_DEFAULT,
+            ),
+            AssetChoice::Inherit | AssetChoice::Custom(_) => {
+                media_urls::user_avatar(endpoints, &partial, AVATAR_SIZE_DEFAULT)
+            }
+        };
+        card.banner = match shown(&draft.banner, &form.server.banner) {
+            AssetChoice::Unset => None,
+            AssetChoice::Custom(ImageValue::Server(Some(hash))) => media_urls::member_banner(
+                endpoints,
+                guild_id,
+                me.id,
+                Some(&hash),
+                PROFILE_BANNER_SIZE_POPOUT,
+            ),
+            AssetChoice::Inherit | AssetChoice::Custom(_) => media_urls::user_banner(
+                endpoints,
+                me.id,
+                me.banner.as_deref(),
+                PROFILE_BANNER_SIZE_POPOUT,
+            ),
+        };
+    }
+    card.accent = profile::accent_color(&partial, draft.accent_color);
+    card
 }

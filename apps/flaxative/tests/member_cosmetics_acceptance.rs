@@ -368,7 +368,18 @@ fn member_menu(app: &App, user: Snowflake) -> MenuModel {
 fn cosmetics_rows(app: &App, users: &[Snowflake]) -> Vec<String> {
     let mut found = Vec::new();
     let guild = menus::guild(app, FORKED);
-    found.extend(item(&guild, "edit-community-profile").map(|item| item.label.clone()));
+    // The row is on every server (Community profiles 7, #1092); it is a cosmetics row only
+    // while it opens the sheet.
+    found.extend(
+        item(&guild, "edit-community-profile")
+            .filter(|item| {
+                matches!(
+                    &item.kind,
+                    MenuItemKind::Action(UserAction::OpenCosmeticsPicker(_))
+                )
+            })
+            .map(|item| item.label.clone()),
+    );
     for user in users {
         let menu = member_menu(app, *user);
         for id in ["block-nameplate-here", "reset-member-cosmetics"] {

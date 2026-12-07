@@ -838,8 +838,9 @@ pub enum Panel {
     SystemShortcuts(Box<flaxative_core::shell::system_shortcuts::SystemShortcutsPanel>),
     /// Voice & video → Overlay: the in-game voice overlay (Overlay plan Task 11).
     Overlay(Box<voice_video::overlay::OverlayModel>),
-    /// Profile → "Profile customization": the form and its preview (Profile plan, Task 9).
-    Profile(Box<flaxative_core::selectors::profile_edit::ProfilePage>),
+    /// Profile → "Profile customization": the "Profile type" selector, the form and its
+    /// preview (Profile plan, Task 9; Community profiles 10).
+    Profile(Box<profile::ProfilePanel>),
     /// Settings → Profile → "Badges" (#1095).
     ProfileBadges(Box<flaxative_core::selectors::profile_edit::BadgesSection>),
     /// Privacy & safety → "Game activity" (Game activity plan, Task 13).
@@ -957,6 +958,7 @@ pub(crate) fn panels(tab: SettingsTab, app: &App) -> Vec<Panel> {
         if appearance::folded(tab, section.id)
             || privacy::hidden(tab, section.id)
             || accessibility::folded(tab, section.id)
+            || profile::hidden(app, tab, section.id)
         {
             continue;
         }
@@ -1000,9 +1002,9 @@ pub(crate) fn panels(tab: SettingsTab, app: &App) -> Vec<Panel> {
 /// The panel of a section that is built, when the store has what it shows.
 fn built(tab: SettingsTab, section: &SettingsSection, app: &App) -> Option<Panel> {
     match (tab, section.id) {
-        (SettingsTab::MyProfile, "profile-customization") => Some(Panel::Profile(Box::new(
-            flaxative_core::selectors::profile_edit::page(app),
-        ))),
+        (SettingsTab::MyProfile, "profile-customization") => {
+            Some(Panel::Profile(Box::new(profile::panel(app))))
+        }
         (SettingsTab::MyProfile, "profile-badges") => Some(Panel::ProfileBadges(Box::new(
             flaxative_core::selectors::profile_edit::page(app).badges,
         ))),
@@ -1340,9 +1342,9 @@ fn page<'a>(
             Panel::Overlay(overlay) => voice_video::overlay::view(overlay).map(Message::Overlay),
             // With the store held for the view's life, the page and its preview; else the
             // page alone.
-            Panel::Profile(page) => match profile_view {
+            Panel::Profile(panel) => match profile_view {
                 Some(view) => profile::view(view.app, view.state, view.media, view.fonts),
-                None => profile::view_form(page),
+                None => profile::view_form(panel),
             }
             .map(Message::Profile),
             Panel::ProfileBadges(section) => {

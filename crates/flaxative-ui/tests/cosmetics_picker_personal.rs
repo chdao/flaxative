@@ -1005,6 +1005,54 @@ fn form_stays_while_sending() {
     );
 }
 
+#[test]
+/// The row "Edit in Profile settings" (Community profiles 12, #1092) leaves the sheet's own
+/// rule alone: with a confirm of the card open, Escape still cancels the confirm first and
+/// the sheet stays. The button itself leaves the sheet, confirm and all, except while the
+/// card's upload is on its way: then it is off and does nothing, as Escape and the X keep
+/// the form for its answer.
+fn with_a_confirm_open_escape_still_cancels_the_confirm_first() {
+    let mut app = with_banner();
+    let mut state = open_sheet(&mut app, GUILD);
+    card_update(&mut state, Card::Delete, &app);
+    assert_eq!(state.card.confirm(), Some(Confirm::Delete));
+    assert!(community_profile::escape(&mut state));
+    assert_eq!(state.card.confirm(), None);
+    assert!(
+        community_profile::model(&app, &state).is_some(),
+        "the sheet stays"
+    );
+
+    // The confirm open: the button closes the sheet and opens the page.
+    card_update(&mut state, Card::Delete, &app);
+    assert_eq!(
+        click_text(&app, &state, community_profile::EDIT_IN_PROFILE_SETTINGS),
+        vec![Message::EditInSettings]
+    );
+    assert_eq!(
+        debug(&community_profile::update(
+            &mut state,
+            Message::EditInSettings,
+            &app
+        )),
+        debug(&vec![UserAction::OpenCommunityProfile(GUILD)])
+    );
+    assert_eq!(state, State::default());
+
+    // A replace on its way: the button is off, and its message keeps the sheet.
+    let mut state = open_sheet(&mut app, GUILD);
+    card_update(&mut state, Card::Replace, &app);
+    card_update(&mut state, Card::Picked(Some(picked("moonrise.png"))), &app);
+    for action in card_update(&mut state, Card::Submit, &app) {
+        app.apply(CoreEvent::User(action));
+    }
+    assert!(state.card.sending());
+    assert!(click_text(&app, &state, community_profile::EDIT_IN_PROFILE_SETTINGS).is_empty());
+    assert!(community_profile::update(&mut state, Message::EditInSettings, &app).is_empty());
+    assert!(state.card.upload.is_some(), "the form waits for its answer");
+    assert!(community_profile::model(&app, &state).is_some());
+}
+
 /// #1546: while a replace goes, the form says how much of the picked file was sent.
 #[cfg(not(windows))]
 #[test]

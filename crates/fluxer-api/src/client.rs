@@ -408,6 +408,22 @@ impl ApiClient {
         }
     }
 
+    /// [`ApiClient::execute_json`] for a form that is not sudo-capable but whose refusals are
+    /// shown field by field: a 400 `INVALID_FORM_BODY` naming fields is
+    /// [`ApiError::Invalid`] ([`ApiError::with_fields`]); every other failure is the usual
+    /// [`ApiError`].
+    pub(crate) async fn execute_invalid_form_json<T: DeserializeOwned>(
+        &self,
+        request: RequestBuilder,
+        retry: Retry,
+    ) -> Result<T> {
+        let (body, _) = self
+            .execute_failure(request, retry, None)
+            .await
+            .map_err(|failure| failure.error.with_fields(failure.fields))?;
+        Ok(serde_json::from_slice(&body)?)
+    }
+
     /// [`ApiClient::execute_form_json`] for an answer without a body (204).
     pub(crate) async fn execute_form_empty(
         &self,

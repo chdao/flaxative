@@ -10,8 +10,8 @@
 use fluxer_proto::Snowflake;
 use fluxer_proto::errors::validation;
 use fluxer_proto::models::{
-    BanCreateRequest, GuildBan, GuildMember, MemberSearchRequest, MemberSearchResponse,
-    MemberUpdateRequest,
+    BanCreateRequest, GuildBan, GuildMember, MemberProfilePatch, MemberSearchRequest,
+    MemberSearchResponse, MemberUpdateRequest,
 };
 use reqwest::Method;
 use serde_json::Value;
@@ -60,6 +60,26 @@ impl ApiClient {
             )
             .json(req);
         self.execute_json(request, Retry::Never).await
+    }
+
+    /// `PATCH /guilds/{g}/members/@me` with the profile members of `patch` (#1092, the
+    /// original's `MyGuildMemberUpdateRequest`): absent is unchanged, `null` removes; pictures
+    /// as `data:` URIs. Returns the member as saved (`GUILD_MEMBER_UPDATE` follows). Never
+    /// repeated: a 429 is [`ApiError::RateLimited`](crate::ApiError::RateLimited). A
+    /// validation refusal naming fields is [`ApiError::Invalid`](crate::ApiError::Invalid) with
+    /// their paths, for the community form to show under its fields.
+    pub async fn update_own_member_profile(
+        &self,
+        guild: Snowflake,
+        patch: &MemberProfilePatch,
+    ) -> Result<GuildMember> {
+        let request = self
+            .request(
+                Method::PATCH,
+                self.api_url(&format!("/guilds/{guild}/members/@me")),
+            )
+            .json(patch);
+        self.execute_invalid_form_json(request, Retry::Never).await
     }
 
     /// `PUT /guilds/{g}/members/{u}/roles/{r}` (204): gives the member the role.

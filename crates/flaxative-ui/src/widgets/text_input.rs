@@ -360,6 +360,7 @@ pub fn multiline<'a, Message: 'a>(
         counter: true,
         min_height: MULTILINE_MIN_HEIGHT,
         disabled: false,
+        faded: false,
     }
 }
 
@@ -373,9 +374,18 @@ pub struct Multiline<'a, Message> {
     counter: bool,
     min_height: f32,
     disabled: bool,
+    faded: bool,
 }
 
 impl<Message> Multiline<'_, Message> {
+    /// Drawn at half opacity (a field the instance does not offer: the community bio
+    /// without per-community profiles, #1092).
+    #[must_use]
+    pub fn faded(mut self, faded: bool) -> Self {
+        self.faded = faded;
+        self
+    }
+
     /// Read-only, drawn disabled (a locked form, #1099).
     #[must_use]
     pub fn disabled(mut self, disabled: bool) -> Self {
@@ -567,6 +577,7 @@ impl<'a, Message: 'a> From<Multiline<'a, Message>> for Element<'a, Message> {
             counter: show_counter,
             min_height,
             disabled,
+            faded,
         } = field;
         let synced = value.clone();
         crate::widgets::stateful::Stateful::new(
@@ -614,7 +625,22 @@ impl<'a, Message: 'a> From<Multiline<'a, Message>> for Element<'a, Message> {
                     .padding([10, 16])
                     .min_height(min_height)
                     .max_height(MULTILINE_MAX_HEIGHT)
-                    .style(palette::text_editor::default);
+                    .style(move |theme: &Theme, status| {
+                        let style = palette::text_editor::default(theme, status);
+                        if !faded {
+                            return style;
+                        }
+                        text_editor::Style {
+                            background: style.background.scale_alpha(0.5),
+                            border: iced::Border {
+                                color: style.border.color.scale_alpha(0.5),
+                                ..style.border
+                            },
+                            placeholder: style.placeholder.scale_alpha(0.5),
+                            value: style.value.scale_alpha(0.5),
+                            ..style
+                        }
+                    });
                 column![]
                     .push(heading)
                     .push(container(editor).width(iced::Fill))

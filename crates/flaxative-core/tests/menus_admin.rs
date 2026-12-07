@@ -821,7 +821,8 @@ fn rows_are_in_the_original_groups_and_order() {
     assert_eq!(
         ids(&menus::guild(&app, GUILD)),
         "invite-members community-settings create-channel create-category \
-         | notification-settings | hide-muted-channels | copy-community-id | mute"
+         | notification-settings edit-community-profile | hide-muted-channels \
+         | copy-community-id | mute"
     );
     // `GuildMemberContextMenu.tsx:179-372`: "Change nickname" leads group 2; the moderation
     // group after "Block"; "Roles ▸" before "Copy user ID".
@@ -852,7 +853,8 @@ fn existing_menu_rows_unchanged_without_permissions() {
     );
     assert_eq!(
         ids(&menus::guild(&app, GUILD)),
-        "notification-settings | hide-muted-channels | leave-community | copy-community-id | mute"
+        "notification-settings edit-community-profile | hide-muted-channels | leave-community \
+         | copy-community-id | mute"
     );
     assert_eq!(
         ids(&menus::user(&app, in_guild(T_LOWER))),

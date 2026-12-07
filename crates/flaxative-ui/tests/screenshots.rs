@@ -22,6 +22,7 @@ use time::format_description::well_known::Rfc3339;
 use url::Url;
 
 mod common;
+mod headless;
 use common::{
     ADA, BOB, CHARLIE, GENERAL, HANGOUT, READY, app_with_history, call_create, dispatch, user,
     voice_state, voice_update,
@@ -6281,7 +6282,7 @@ fn category_menu_matches_golden() {
 
 /// "Forked"'s menu from the guild rail (`AM/GuildContextMenu.tsx`,
 /// `GuildMenuData.tsx:314-497`): "Mark as read", "Invite members", "Notification settings",
-/// the "Hide muted channels" checkbox, "Leave community", "Copy community ID",
+/// "Edit community profile" (Community profiles 7), the "Hide muted channels" checkbox, "Leave community", "Copy community ID",
 /// "Mute community ▸".
 #[test]
 #[ignore = "needs a Vulkan adapter; run by `cargo xtask ci` when FLUXER_SCREENSHOT_TESTS=1"]
@@ -11206,6 +11207,309 @@ fn settings_profile_flash_matches_golden() {
     let image = offscreen.render(view(&app, &local), SIZE);
     flaxative_ui::screens::main::media::set_system_reduced_motion(None);
     assert_matches_golden("settings_profile_flash", &image, DEFAULT_TOLERANCE);
+}
+
+/// "Second Guild" (`guild_create.json`).
+const SECOND_GUILD: Snowflake = Snowflake(1_554_245_914_976_059_393);
+
+/// [`settings_profile_app`] where "Second Guild" has no icon: the "Profile type" selector
+/// lists Forked with its icon and "Second Guild" with its acronym (Community profiles 10).
+fn settings_profile_type_app() -> App {
+    let mut app = settings_profile_app(true);
+    app.guilds
+        .by_id
+        .get_mut(&SECOND_GUILD)
+        .expect("Second Guild")
+        .guild
+        .icon = None;
+    app
+}
+
+/// Settings → Profile with "Profile type" above the section on "Global profile" (Community
+/// profiles 10, #1092; `ProfileTypeSelector.tsx`, spec §3.1, §9.2).
+#[test]
+#[ignore = "needs a Vulkan adapter; run by `cargo xtask ci` when FLUXER_SCREENSHOT_TESTS=1"]
+fn settings_profile_type_matches_golden() {
+    let app = settings_profile_type_app();
+    let local = local_for(&app);
+    let image = render(view(&app, &local), SIZE);
+    assert_matches_golden("settings_profile_type", &image, DEFAULT_TOLERANCE);
+}
+
+/// The same with the selector's list open: "Global profile", then the communities in the
+/// rail's order, Forked with its icon and "Second Guild" with its acronym on the dark disc,
+/// 28 px round, the labels at 14.4 px (`ProfileTypeSelector.module.css`).
+#[test]
+#[ignore = "needs a Vulkan adapter; run by `cargo xtask ci` when FLUXER_SCREENSHOT_TESTS=1"]
+fn settings_profile_type_open_matches_golden() {
+    use iced::{Event, Point, mouse};
+    let app = settings_profile_type_app();
+    let local = local_for(&app);
+    // The field is under its label (a 20 px line, 8 px above the 40 px field).
+    let at = {
+        let mut harness = headless::Harness::sized(iced::Size::new(1280.0, 720.0));
+        let mut frame = harness.frame(view(&app, &local));
+        let label = harness
+            .placed(&mut frame)
+            .into_iter()
+            .find(|(text, _)| text == flaxative_ui::screens::settings::profile::PROFILE_TYPE)
+            .map(|(_, bounds)| bounds)
+            .expect("Profile type is drawn");
+        Point::new(label.x + 200.0, label.y + label.height + 8.0 + 20.0)
+    };
+    let mut offscreen = flaxative_ui::testing::Offscreen::wgpu();
+    for event in [
+        mouse::Event::ButtonPressed(mouse::Button::Left),
+        mouse::Event::ButtonReleased(mouse::Button::Left),
+    ] {
+        offscreen.event(view(&app, &local), SIZE, at, &Event::Mouse(event));
+    }
+    let image = offscreen.render(view(&app, &local), SIZE);
+    assert_matches_golden("settings_profile_type_open", &image, DEFAULT_TOLERANCE);
+}
+
+/// Forked chosen: the line under the selector, "Profile customization for Forked" and the
+/// spinner in place of the form and the preview while its profile loads (spec §5.2).
+fn settings_profile_community_loading() -> (App, Vec<flaxative_core::Effect>) {
+    use flaxative_core::profile_edit::ProfileAction;
+    use flaxative_core::profile_edit::community::ProfileScope;
+    let mut app = settings_profile_type_app();
+    let effects = app.apply(CoreEvent::User(UserAction::Profile(
+        ProfileAction::SelectScope(ProfileScope::Community(common::GUILD)),
+    )));
+    (app, effects)
+}
+
+#[test]
+#[ignore = "needs a Vulkan adapter; run by `cargo xtask ci` when FLUXER_SCREENSHOT_TESTS=1"]
+fn settings_profile_community_loading_matches_golden() {
+    let (app, _) = settings_profile_community_loading();
+    let local = local_for(&app);
+    let image = render(view(&app, &local), SIZE);
+    assert_matches_golden(
+        "settings_profile_community_loading",
+        &image,
+        DEFAULT_TOLERANCE,
+    );
+}
+
+/// The same once the fetch failed: "Your community profile couldn't be loaded." with "Try
+/// again" (Flaxative's own words, spec §5.2).
+#[test]
+#[ignore = "needs a Vulkan adapter; run by `cargo xtask ci` when FLUXER_SCREENSHOT_TESTS=1"]
+fn settings_profile_community_failed_matches_golden() {
+    let (mut app, effects) = settings_profile_community_loading();
+    let id = effects
+        .iter()
+        .find_map(|effect| match effect {
+            flaxative_core::Effect::Api {
+                id,
+                req:
+                    flaxative_core::ApiRequest::FetchProfile {
+                        guild_id: Some(_), ..
+                    },
+            } => Some(*id),
+            _ => None,
+        })
+        .expect("the community's profile is asked for");
+    app.apply(CoreEvent::EffectFailed {
+        id,
+        error: flaxative_core::CoreError::Http {
+            status: 500,
+            code: None,
+            message: String::new(),
+        },
+    });
+    let local = local_for(&app);
+    let image = render(view(&app, &local), SIZE);
+    assert_matches_golden(
+        "settings_profile_community_failed",
+        &image,
+        DEFAULT_TOLERANCE,
+    );
+}
+
+/// [`settings_profile_type_app`] with per-community profiles granted (or not), the community
+/// `guild` chosen and its profile answered: a nickname, pronouns and a bio, the global
+/// avatar and banner (Community profiles 11, #1092).
+fn settings_profile_community_app(guild: Snowflake, per_guild: bool) -> App {
+    use flaxative_core::profile_edit::ProfileAction;
+    use flaxative_core::profile_edit::community::ProfileScope;
+    let mut app = settings_profile_type_app();
+    let limits: fluxer_proto::limits::LimitConfig = serde_json::from_value(json!({ "rules": [
+        { "id": "default", "limits": {
+            "avatar_max_size": 10 * 1024 * 1024,
+            "feature_animated_avatar": 1,
+            "feature_animated_banner": 1,
+            "feature_per_guild_profiles": u8::from(per_guild),
+            "max_bio_length": 320
+        } }
+    ] }))
+    .expect("limit document");
+    app.session.limits = Some(Box::new(limits));
+    app.apply(CoreEvent::User(UserAction::Profile(
+        ProfileAction::SelectScope(ProfileScope::Community(guild)),
+    )));
+    let me = app.session.user().expect("logged in").id;
+    let user = json!({ "id": me.0.to_string(), "username": "charlie", "discriminator": "0001",
+                       "flags": 0 });
+    let profile: fluxer_proto::models::UserProfileResponse = serde_json::from_value(json!({
+        "user": user,
+        "user_profile": { "bio": null, "pronouns": null, "banner": null,
+                          "banner_color": null, "accent_color": null },
+        "profile_badges": [],
+        "operator_pass_since": null,
+        "timezone_offset": null,
+        "guild_member": {
+            "user": user,
+            "nick": "Charlie of the Fork",
+            "roles": [],
+            "joined_at": "2026-10-02T18:04:11.000Z",
+        },
+        "guild_member_profile": { "bio": "Here for the builds.", "pronouns": "they/them",
+                                  "banner": null, "accent_color": null },
+    }))
+    .expect("profile answer");
+    app.apply(CoreEvent::Api(ApiResult::Profile {
+        user_id: me,
+        guild_id: Some(guild),
+        profile: Box::new(profile),
+    }));
+    app
+}
+
+/// Forked chosen and loaded (`MyProfileTab.tsx:840-974`): "Community nickname" with its
+/// footer, Pronouns, the avatar's three choices on "Use global profile" with their
+/// descriptions, and the preview card with the nickname, the pronouns and the community bio.
+#[test]
+#[ignore = "needs a Vulkan adapter; run by `cargo xtask ci` when FLUXER_SCREENSHOT_TESTS=1"]
+fn settings_profile_community_matches_golden() {
+    let app = settings_profile_community_app(common::GUILD, true);
+    let local = local_for(&app);
+    let image = render(view(&app, &local), SIZE);
+    assert_matches_golden("settings_profile_community", &image, DEFAULT_TOLERANCE);
+}
+
+/// The same in the light theme.
+#[test]
+#[ignore = "needs a Vulkan adapter; run by `cargo xtask ci` when FLUXER_SCREENSHOT_TESTS=1"]
+fn light_settings_profile_community_matches_golden() {
+    let app = settings_profile_community_app(common::GUILD, true);
+    let local = local_for(&app);
+    assert_matches_golden(
+        "light_settings_profile_community",
+        &render_light(&app, &local),
+        DEFAULT_TOLERANCE,
+    );
+}
+
+/// The community form edited: another nickname and a picked avatar (flat quadrants,
+/// "Skip cropping"): the bar in the header, the selector greyed, "Use custom image" checked
+/// with "Change avatar" and "Remove avatar" under it, and the preview showing the picture.
+#[test]
+#[ignore = "needs a Vulkan adapter; run by `cargo xtask ci` when FLUXER_SCREENSHOT_TESTS=1"]
+fn settings_profile_community_dirty_matches_golden() {
+    use flaxative_core::profile_edit::ProfileAction;
+    use flaxative_core::profile_edit::community::CommunityField;
+    use flaxative_ui::screens::main::dms::group_settings::Message as Crop;
+    let mut app = settings_profile_community_app(common::GUILD, true);
+    app.apply(CoreEvent::User(UserAction::Profile(
+        ProfileAction::Community(CommunityField::Nick("Charlie, builder".to_owned())),
+    )));
+    let mut local = local_for(&app);
+    let quadrants = {
+        let picture = ::image::RgbaImage::from_fn(80, 80, |x, y| match (x < 40, y < 40) {
+            (true, true) => ::image::Rgba([235, 120, 60, 255]),
+            (false, true) => ::image::Rgba([60, 160, 235, 255]),
+            (true, false) => ::image::Rgba([90, 200, 120, 255]),
+            (false, false) => ::image::Rgba([240, 210, 80, 255]),
+        });
+        let mut bytes = Vec::new();
+        ::image::DynamicImage::ImageRgba8(picture)
+            .write_to(
+                &mut std::io::Cursor::new(&mut bytes),
+                ::image::ImageFormat::Png,
+            )
+            .expect("encode");
+        bytes
+    };
+    pick_avatar(&mut app, &mut local, quadrants, Some(Crop::CropSkip));
+    let image = render(view(&app, &local), SIZE);
+    assert_matches_golden(
+        "settings_profile_community_dirty",
+        &image,
+        DEFAULT_TOLERANCE,
+    );
+}
+
+/// Avatar and banner on "Don't show": the preview card with the default avatar and the
+/// accent colour alone for a banner (`ProfileAssetCustomizationStateMachine.ts`).
+#[test]
+#[ignore = "needs a Vulkan adapter; run by `cargo xtask ci` when FLUXER_SCREENSHOT_TESTS=1"]
+fn settings_profile_community_unset_matches_golden() {
+    use flaxative_core::profile_edit::ProfileAction;
+    use flaxative_core::profile_edit::community::{AssetMode, CommunityField};
+    let mut app = settings_profile_community_app(common::GUILD, true);
+    for field in [
+        CommunityField::AvatarMode(AssetMode::Unset),
+        CommunityField::BannerMode(AssetMode::Unset),
+    ] {
+        app.apply(CoreEvent::User(UserAction::Profile(
+            ProfileAction::Community(field),
+        )));
+    }
+    let local = local_for(&app);
+    let image = render(view(&app, &local), SIZE);
+    assert_matches_golden(
+        "settings_profile_community_unset",
+        &image,
+        DEFAULT_TOLERANCE,
+    );
+}
+
+/// An instance without per-community profiles: the notice between Pronouns and Avatar
+/// (`MyProfileTab.tsx:902-904`), "Use custom image" greyed; in a 1400 px tall window so the
+/// banner's greyed choice, the colour and the bio at half opacity show.
+#[test]
+#[ignore = "needs a Vulkan adapter; run by `cargo xtask ci` when FLUXER_SCREENSHOT_TESTS=1"]
+fn settings_profile_community_not_enabled_matches_golden() {
+    let app = settings_profile_community_app(common::GUILD, false);
+    let local = local_for(&app);
+    let image = render(view(&app, &local), (1280, 1400));
+    assert_matches_golden(
+        "settings_profile_community_not_enabled",
+        &image,
+        DEFAULT_TOLERANCE,
+    );
+}
+
+/// "Second Guild", where the user may not change their nickname: the field greyed with
+/// "You can't change your nickname here" (`MyProfileTab.tsx:146-153, 855-860`).
+#[test]
+#[ignore = "needs a Vulkan adapter; run by `cargo xtask ci` when FLUXER_SCREENSHOT_TESTS=1"]
+fn settings_profile_community_no_nickname_matches_golden() {
+    let app = settings_profile_community_app(SECOND_GUILD, true);
+    let local = local_for(&app);
+    let image = render(view(&app, &local), SIZE);
+    assert_matches_golden(
+        "settings_profile_community_no_nickname",
+        &image,
+        DEFAULT_TOLERANCE,
+    );
+}
+
+/// Below 1024 px the community form and its preview stack, the preview under the form.
+#[test]
+#[ignore = "needs a Vulkan adapter; run by `cargo xtask ci` when FLUXER_SCREENSHOT_TESTS=1"]
+fn settings_profile_community_narrow_matches_golden() {
+    let app = settings_profile_community_app(common::GUILD, true);
+    let local = local_for(&app);
+    let image = render(view(&app, &local), (960, 720));
+    assert_matches_golden(
+        "settings_profile_community_narrow",
+        &image,
+        DEFAULT_TOLERANCE,
+    );
 }
 
 /// A still avatar picked: "Crop avatar" over the page, round, with "Save avatar"
@@ -17650,6 +17954,31 @@ fn light_community_profile_sheet_matches_golden() {
         &render_light(&app, &local),
         DEFAULT_TOLERANCE,
     );
+}
+
+/// "Edit community profile" on a server with member cosmetics (Community profiles 12,
+/// #1092; spec §5.9): under the community's name, the row "Nickname, avatar, banner, bio,
+/// pronouns and accent color" with its "Edit in Profile settings" button under the pointer,
+/// above the sample rows and "Name banner".
+#[test]
+#[ignore = "needs a Vulkan adapter; run by `cargo xtask ci` when FLUXER_SCREENSHOT_TESTS=1"]
+fn community_profile_sheet_link_matches_golden() {
+    use flaxative_ui::screens::main::modals::community_profile::EDIT_IN_PROFILE_SETTINGS;
+    let app = picker_scene();
+    let local = picker_sheet(&app, &[]);
+    let at = {
+        let mut harness = headless::Harness::sized(iced::Size::new(1280.0, 720.0));
+        let mut frame = harness.frame(view(&app, &local));
+        harness
+            .placed(&mut frame)
+            .into_iter()
+            .find(|(text, _)| text == EDIT_IN_PROFILE_SETTINGS)
+            .map(|(_, bounds)| bounds.center())
+            .expect("the button is drawn")
+    };
+    let mut offscreen = flaxative_ui::testing::Offscreen::wgpu();
+    let image = offscreen.render_at(view(&app, &local), SIZE, iced::mouse::Cursor::Available(at));
+    assert_matches_golden("community_profile_sheet_link", &image, DEFAULT_TOLERANCE);
 }
 
 /// The sheet after a click on Forked's "Harbour lights": it is bordered, and both sample

@@ -674,3 +674,85 @@ fn guild_read_when_opened_gains_no_mark_read() {
     let open_menu = local.account.menus.open.as_ref().expect("an open menu");
     assert_eq!(model_labels(&menus::open_model(&app, open_menu)), drawn);
 }
+
+/// Clicks the row labelled `label` of the open menu as it is drawn, and hands what it
+/// published to the main screen: what the store is told.
+fn click_drawn(local: &mut Local, app: &App, label: &str) -> Vec<UserAction> {
+    let mut harness = Harness::new();
+    let published = {
+        let mut frame = harness.frame(menus::over(space().into(), &local.account.menus, app, 0));
+        let at = harness
+            .placed(&mut frame)
+            .into_iter()
+            .find(|(text, _)| text == label)
+            .map(|(_, bounds)| bounds.center())
+            .unwrap_or_else(|| panic!("no drawn row {label:?}"));
+        harness.click(&mut frame, at, mouse::Button::Left)
+    };
+    assert!(
+        published
+            .iter()
+            .any(|message| matches!(message, Message::Menus(menus::Message::Pick(_)))),
+        "{published:?}"
+    );
+    published
+        .into_iter()
+        .flat_map(|message| main::update(local, message, app))
+        .collect()
+}
+
+#[test]
+/// "Edit community profile" on a server without member cosmetics (Community profiles 12,
+/// #1092; spec §5.9): the drawn row tells the store `OpenCommunityProfile`, no sheet opens,
+/// and the store opens Settings → Profile with the community as the scope.
+fn the_menu_row_without_cosmetics_opens_the_page() {
+    let mut app = common::cosmetics::cosmetics_app_with(false, &[]);
+    let mut local = Local::default();
+    open(&mut local, &app, Target::Guild(GUILD));
+    let told = click_drawn(&mut local, &app, guild::EDIT_COMMUNITY_PROFILE);
+    assert!(
+        matches!(told.as_slice(), [UserAction::OpenCommunityProfile(id)] if *id == GUILD),
+        "{told:?}"
+    );
+    assert!(local.account.menus.open.is_none());
+    assert_eq!(local.account.community_profile.guild, None, "no sheet");
+    for action in told {
+        app.apply(CoreEvent::User(action));
+    }
+    assert_eq!(
+        app.ui.settings,
+        Some(flaxative_core::SettingsTab::MyProfile)
+    );
+    assert_eq!(
+        app.profile_edit.scope,
+        flaxative_core::profile_edit::community::ProfileScope::Community(GUILD)
+    );
+}
+
+#[test]
+/// "Edit community profile" on a server with member cosmetics: the drawn row opens the
+/// sheet (which leads to the page with its own button) and the page does not open.
+fn with_cosmetics_opens_the_sheet() {
+    use flaxative_ui::screens::main::modals::community_profile;
+    let mut app = common::cosmetics::cosmetics_app(&[]);
+    let mut local = Local::default();
+    open(&mut local, &app, Target::Guild(GUILD));
+    let told = click_drawn(&mut local, &app, guild::EDIT_COMMUNITY_PROFILE);
+    assert!(
+        matches!(told.as_slice(), [UserAction::OpenCosmeticsPicker(id)] if *id == GUILD),
+        "{told:?}"
+    );
+    assert!(local.account.menus.open.is_none());
+    for action in told {
+        app.apply(CoreEvent::User(action));
+    }
+    assert_eq!(
+        community_profile::model(&app, &local.account.community_profile),
+        Some(GUILD),
+        "the sheet shows"
+    );
+    assert_eq!(
+        app.ui.settings, None,
+        "the page waits for the sheet's button"
+    );
+}

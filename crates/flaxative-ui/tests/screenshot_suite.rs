@@ -1806,6 +1806,57 @@ fn guild_tag_screens_are_in_the_suite_and_described() {
     assert!(missing.is_empty(), "no README row for: {missing:?}");
 }
 
+/// Community profiles (#1092), by golden name: Settings → Profile's "Profile type" selector,
+/// closed and open, and a community scope loading and failed (Task 10); the community form
+/// clean (Dark and Light), dirty, on "Don't show", without per-community profiles, without
+/// the nickname permission, and narrow (Task 11). The selector moved
+/// the `settings_profile*` goldens of [`PROFILE_SCREENS`] down by its height. The cosmetics
+/// sheet's row "Edit in Profile settings" (Task 12), which moved the sheet's sections of
+/// [`COSMETICS_SCREENS`] (and the personal and flag picker scenes) down by its height.
+const COMMUNITY_PROFILE_SCREENS: [&str; 12] = [
+    "settings_profile_type",
+    "settings_profile_type_open",
+    "settings_profile_community_loading",
+    "settings_profile_community_failed",
+    "community_profile_sheet_link",
+    "settings_profile_community",
+    "light_settings_profile_community",
+    "settings_profile_community_dirty",
+    "settings_profile_community_unset",
+    "settings_profile_community_not_enabled",
+    "settings_profile_community_no_nickname",
+    "settings_profile_community_narrow",
+];
+
+#[test]
+fn community_profile_screens_are_in_the_suite_and_described() {
+    let missing = not_in_suite(&COMMUNITY_PROFILE_SCREENS);
+    assert!(missing.is_empty(), "no screenshot test: {missing:?}");
+    let missing = missing_references(&COMMUNITY_PROFILE_SCREENS);
+    assert!(missing.is_empty(), "no reference in docs: {missing:?}");
+    let readme = read("docs/screenshots/README.md");
+    let missing: Vec<&str> = COMMUNITY_PROFILE_SCREENS
+        .into_iter()
+        .filter(|screen| !readme.contains(&format!("`{screen}.png`")))
+        .collect();
+    assert!(missing.is_empty(), "no README row for: {missing:?}");
+}
+
+/// Each community profile screen is named (as `` `<name>` ``) by a row of the profile parity
+/// table (Community profiles 13), as the Profile plan's are.
+#[test]
+fn community_profile_parity_names_every_screen() {
+    let table = read("docs/parity/profile.md");
+    let missing: Vec<&str> = COMMUNITY_PROFILE_SCREENS
+        .into_iter()
+        .filter(|screen| !table.contains(&format!("`{screen}`")))
+        .collect();
+    assert!(
+        missing.is_empty(),
+        "docs/parity/profile.md names no row for: {missing:?}"
+    );
+}
+
 /// The client's title bar (#1500), by golden name: Dark at rest, maximised (the restore
 /// glyph), the close button under the pointer, Light, a community with the back arrow lit,
 /// an update available, a DM, the header under the bar with the inbox open, and the

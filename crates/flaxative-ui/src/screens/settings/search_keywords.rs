@@ -152,6 +152,10 @@ pub const KEYWORDS: &[(&str, &[&str])] = &[
     ("Accent color", &["Accent", "Color", "Theme color", "Profile color"]),
     // `profile-pronouns`
     ("Pronouns", &["Identity", "He", "She", "They"]),
+    // `profile-type`
+    ("Profile type", &["Global profile", "Community profile", "Per-community profile"]),
+    // `profile-community-nickname`
+    ("Community nickname", &["Nickname", "Profile nickname", "Per-community profile"]),
     // `notifications-unread-badge`
     ("Enable unread message badge", &["unread", "Unread badge", "Unread message badge", "Application icon badge", "Message badge", "Dock badge", "Taskbar badge"]),
     // `notifications-afk-timeout`

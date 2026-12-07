@@ -68,8 +68,8 @@ const MAX_BIO: usize = 320;
 /// (`base64LengthForBytes`).
 const BASE64_IMAGE_MAX_LENGTH: u64 = 4 * (100 * 1024 * 1024_u64).div_ceil(3);
 /// Changes of the bio, pronouns, accent colour or banner in [`PROFILE_WINDOW`].
-const PROFILE_CHANGES: usize = 25;
-const PROFILE_WINDOW: Duration = Duration::from_secs(30 * 60);
+pub(crate) const PROFILE_CHANGES: usize = 25;
+pub(crate) const PROFILE_WINDOW: Duration = Duration::from_secs(30 * 60);
 /// `FluxerTagChangeRateLimit.ts`: 5 username changes per three hours.
 const USERNAME_CHANGES: usize = 5;
 const USERNAME_WINDOW: Duration = Duration::from_secs(3 * 60 * 60);
@@ -209,9 +209,9 @@ pub enum ProfileScriptError {
 
 /// A picture as uploaded.
 #[derive(Clone)]
-struct Picture {
-    content_type: String,
-    bytes: Vec<u8>,
+pub(crate) struct Picture {
+    pub(crate) content_type: String,
+    pub(crate) bytes: Vec<u8>,
 }
 
 /// What changed while the server runs.
@@ -239,14 +239,14 @@ impl fmt::Debug for ProfileState {
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
-enum PictureKind {
+pub(crate) enum PictureKind {
     Avatar,
     Banner,
 }
 
 /// The rate limits of the profile.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
-enum Counter {
+pub(crate) enum Counter {
     Username,
     Avatar,
     Banner,
@@ -332,32 +332,20 @@ struct Members {
 }
 
 /// A picture of the request, decoded.
-struct Upload {
-    hash: String,
-    animated: bool,
+pub(crate) struct Upload {
+    pub(crate) hash: String,
+    pub(crate) animated: bool,
     /// Whether the `image` crate read it, or it is an SVG.
-    readable: bool,
-    picture: Picture,
+    pub(crate) readable: bool,
+    pub(crate) picture: Picture,
 }
 
 /// Adds the `[profile]` grants to the limit document's `default` rule, so that what the client
 /// resolves agrees with what this server accepts.
 pub(crate) fn announce_limits(well_known: &mut Value, config: &ProfileConfig) {
-    let limits = &mut well_known["limits"];
-    if !limits["rules"].is_array() {
-        limits["rules"] = json!([]);
-    }
-    let Some(rules) = limits["rules"].as_array_mut() else {
+    let Some(overrides) = default_overrides(well_known) else {
         return;
     };
-    let index = match rules.iter().position(|rule| rule["id"] == "default") {
-        Some(index) => index,
-        None => {
-            rules.push(json!({"id": "default", "overrides": {}}));
-            rules.len() - 1
-        }
-    };
-    let overrides = &mut rules[index]["overrides"];
     overrides[FEATURE_ANIMATED_AVATAR] = json!(u8::from(config.animated_avatar));
     overrides[FEATURE_ANIMATED_BANNER] = json!(u8::from(config.banner));
     overrides[MAX_BIO_LENGTH] = json!(config.bio_max);
@@ -367,14 +355,31 @@ pub(crate) fn announce_limits(well_known: &mut Value, config: &ProfileConfig) {
     }
 }
 
+/// The `overrides` of the limit document's `default` rule, made when missing.
+pub(crate) fn default_overrides(well_known: &mut Value) -> Option<&mut Value> {
+    let limits = &mut well_known["limits"];
+    if !limits["rules"].is_array() {
+        limits["rules"] = json!([]);
+    }
+    let rules = limits["rules"].as_array_mut()?;
+    let index = match rules.iter().position(|rule| rule["id"] == "default") {
+        Some(index) => index,
+        None => {
+            rules.push(json!({"id": "default", "overrides": {}}));
+            rules.len() - 1
+        }
+    };
+    Some(&mut rules[index]["overrides"])
+}
+
 // ---- the schema ------------------------------------------------------------------------------
 
-fn invalid_format(path: &'static str) -> Refused {
+pub(crate) fn invalid_format(path: &'static str) -> Refused {
     Refused::form_message(path, "INVALID_FORMAT", INVALID_FORMAT)
 }
 
 /// `normalizeString`: control and format characters removed, then trimmed.
-fn normalize(text: &str) -> String {
+pub(crate) fn normalize(text: &str) -> String {
     text.chars()
         .filter(|c| !is_removed(*c))
         .collect::<String>()
@@ -404,7 +409,11 @@ fn nullable_text(path: &'static str, value: &Value) -> Result<Option<String>, Re
 }
 
 /// `createStringType(1, max)`.
-fn bounded_text(path: &'static str, value: &Value, max: usize) -> Result<Option<String>, Refused> {
+pub(crate) fn bounded_text(
+    path: &'static str,
+    value: &Value,
+    max: usize,
+) -> Result<Option<String>, Refused> {
     let text = nullable_text(path, value)?;
     if let Some(text) = &text
         && !(1..=max).contains(&utf16_len(text))
@@ -509,7 +518,7 @@ fn timezone(value: &Value) -> Result<Option<String>, Refused> {
     }
 }
 
-fn accent_color(value: &Value) -> Result<Option<u32>, Refused> {
+pub(crate) fn accent_color(value: &Value) -> Result<Option<u32>, Refused> {
     const PATH: &str = "accent_color";
     if value.is_null() {
         return Ok(None);
@@ -537,7 +546,7 @@ fn accent_color(value: &Value) -> Result<Option<u32>, Refused> {
 
 /// `createBase64ImageType().nullish()`, decoded with the shared helper; the format is read
 /// from the bytes.
-fn upload(path: &'static str, value: &Value) -> Result<Option<Upload>, Refused> {
+pub(crate) fn upload(path: &'static str, value: &Value) -> Result<Option<Upload>, Refused> {
     match value {
         Value::String(raw) if normalize(raw).is_empty() => {
             return Err(Refused::form_message(
@@ -649,7 +658,7 @@ impl Members {
 
 // ---- the services ----------------------------------------------------------------------------
 
-fn rate_limited(counter: Counter, wait: Duration) -> Refused {
+pub(crate) fn rate_limited(counter: Counter, wait: Duration) -> Refused {
     let minutes = wait.as_secs().div_ceil(60).max(1);
     let unit = if minutes == 1 { "minute" } else { "minutes" };
     Refused::form_message(
@@ -875,7 +884,7 @@ impl World {
     }
 
     /// `prepareAssetUpload`: the size, then the format.
-    fn check_picture(&self, path: &'static str, upload: &Upload) -> Result<(), Refused> {
+    pub(crate) fn check_picture(&self, path: &'static str, upload: &Upload) -> Result<(), Refused> {
         let max = self.profile_config.avatar_max_size;
         if u64::try_from(upload.picture.bytes.len()).unwrap_or(u64::MAX) > max {
             return Err(Refused::form_message(

@@ -3473,8 +3473,9 @@ pub(crate) async fn perform(
         | ApiRequest::PinDm { .. }) => {
             return crate::dailyuse_rt::perform(client, files, req).await;
         }
-        // Settings → Profile's save and the username change (Profile plan, Task 8).
-        req @ ApiRequest::UpdateProfile { .. } => {
+        // Settings → Profile's save and the username change (Profile plan, Task 8), and the
+        // community profile's save (Community profiles plan, Task 8).
+        req if crate::profile_rt::handles(&req) => {
             return crate::profile_rt::perform(client, files, sudo, req).await;
         }
         // The server administration requests (Server administration 9a, 22).
@@ -4123,6 +4124,7 @@ pub async fn perform_chat(client: &ApiClient, req: ApiRequest) -> Result<ApiResu
         | ApiRequest::FetchFollowerStats { .. }
         | ApiRequest::UpdateMember { .. }
         | ApiRequest::UpdateOwnMember { .. }
+        | ApiRequest::UpdateOwnMemberProfile { .. }
         | ApiRequest::AddMemberRole { .. }
         | ApiRequest::RemoveMemberRole { .. }
         | ApiRequest::KickMember { .. }

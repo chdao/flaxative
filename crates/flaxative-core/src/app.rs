@@ -1000,12 +1000,26 @@ impl App {
             // first (Server administration 16).
             follow_ups.extend(self.admin.channel_admin.take_follow_ups());
             // Settings → Profile (Profile plan, Task 3): after the session, which took the
-            // saved user, and after the identity check.
+            // saved user, and after the identity check. The community form is told which
+            // guilds the user is in and whether they may change their own nickname in the
+            // scope's (the member menu's answer; Community profiles plan Decision 7).
+            let may_change_nickname = match (self.profile_edit.scope, self.session.user()) {
+                (profile_edit::community::ProfileScope::Community(guild_id), Some(me)) => {
+                    admin::perms::moderation_caps(self, guild_id, me.id).nickname
+                }
+                _ => false,
+            };
+            let guilds = &self.guilds;
+            let in_guild = |guild_id| guilds.by_id.contains_key(&guild_id);
             profile_edit::reduce(
                 &mut self.profile_edit,
                 &event,
                 &self.session,
                 &self.ui,
+                &profile_edit::community::reduce::Inputs {
+                    in_guild: &in_guild,
+                    may_change_nickname,
+                },
                 &mut self.admin.toast,
                 &mut effects,
             );

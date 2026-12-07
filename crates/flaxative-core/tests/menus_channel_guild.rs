@@ -466,7 +466,7 @@ fn guild_menu_items() {
     assert_eq!(
         ids(&mine),
         row(
-            "mark-read invite-members community-settings create-channel create-category | notification-settings | hide-muted-channels | copy-community-id | mute"
+            "mark-read invite-members community-settings create-channel create-category | notification-settings edit-community-profile | hide-muted-channels | copy-community-id | mute"
         )
     );
     assert_eq!(label(&mine, "create-channel"), "Create channel");
@@ -515,7 +515,7 @@ fn guild_menu_items() {
     assert_eq!(
         ids(&theirs),
         row(
-            "notification-settings | hide-muted-channels | leave-community | copy-community-id | mute"
+            "notification-settings edit-community-profile | hide-muted-channels | leave-community | copy-community-id | mute"
         )
     );
     let leave = find(&theirs, "leave-community");
@@ -563,6 +563,46 @@ fn guild_menu_items() {
         Some("mark-read")
     );
     assert!(menus::guild(&app, Snowflake(42)).is_empty());
+}
+
+/// Community profiles 7 (#1092; spec §5.9, Q2): "Edit community profile" on every server,
+/// after "Notification settings". Without member cosmetics it opens Settings → Profile with
+/// that community (`OpenCommunityProfile`); with them it keeps opening the cosmetics sheet,
+/// which leads there.
+#[test]
+fn guild_menu_row() {
+    let mut app = app();
+    assert!(!app.cosmetics_supported());
+    for guild in [GUILD, ADA_GUILD] {
+        let menu = menus::guild(&app, guild);
+        let settings = &menu.groups[1];
+        let at = settings
+            .iter()
+            .position(|item| item.id.as_str() == "edit-community-profile")
+            .expect("the row on every server");
+        assert_eq!(settings[at - 1].id.as_str(), "notification-settings");
+        assert_eq!(
+            label(&menu, "edit-community-profile"),
+            menus::guild::EDIT_COMMUNITY_PROFILE
+        );
+        assert_eq!(
+            menus::guild::EDIT_COMMUNITY_PROFILE,
+            "Edit community profile"
+        );
+        assert_act!(
+            action(&menu, "edit-community-profile"),
+            UserAction::OpenCommunityProfile(guild)
+        );
+    }
+
+    app.session.member_cosmetics = true;
+    assert!(app.cosmetics_supported());
+    let menu = menus::guild(&app, GUILD);
+    assert_eq!(menu.groups[1].len(), 2);
+    assert_act!(
+        action(&menu, "edit-community-profile"),
+        UserAction::OpenCosmeticsPicker(GUILD)
+    );
 }
 
 #[test]

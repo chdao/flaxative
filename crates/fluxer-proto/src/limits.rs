@@ -44,6 +44,11 @@ pub const FEATURE_ANIMATED_AVATAR: &str = "feature_animated_avatar";
 /// original and the server use this one key for both (`BannerUploader.tsx:128-131`).
 pub const FEATURE_ANIMATED_BANNER: &str = "feature_animated_banner";
 
+/// Whether the user may give a community its own avatar, banner, bio and accent colour (`1` =
+/// yes; default 0, `fork:packages/limits/src/LimitDefaults.ts:58`). Off, the server drops those
+/// four members of `PATCH /guilds/{g}/members/@me` silently; nicknames and pronouns stay.
+pub const FEATURE_PER_GUILD_PROFILES: &str = "feature_per_guild_profiles";
+
 /// The longest bio the user may have, in UTF-16 units (default 320).
 pub const MAX_BIO_LENGTH: &str = "max_bio_length";
 
@@ -177,7 +182,7 @@ pub fn default_limit(key: &str) -> Option<f64> {
         MAX_SCREEN_SHARE_BITRATE => Some(9_000_000.0),
         // `DEFAULT_RESTRICTED_LIMITS` of `packages/limits/src/LimitDefaults.ts:45-61`;
         // `MAX_BIO_LENGTH` of `LimitConstants.ts`.
-        FEATURE_ANIMATED_AVATAR | FEATURE_ANIMATED_BANNER => Some(0.0),
+        FEATURE_ANIMATED_AVATAR | FEATURE_ANIMATED_BANNER | FEATURE_PER_GUILD_PROFILES => Some(0.0),
         MAX_BIO_LENGTH => Some(320.0),
         MAX_VOICE_MESSAGE_DURATION => Some(1200.0),
         _ => None,

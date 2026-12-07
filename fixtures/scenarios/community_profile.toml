@@ -1,0 +1,31 @@
+# The community profile scenario of `fluxer-devserver` (`flaxative --devserver community_profile`;
+# Community profiles spec §9.4, plan Task 3): the profile scenario (`profile.toml`: GIF avatars and
+# banners granted, a 320-unit bio), on an instance with per-community profiles.
+#
+# The user (charlie) is in two communities: "Forked", where they may change their nickname, and
+# "Big", where they may not (a nickname sent there is dropped without an error, as the server
+# does). `PATCH /guilds/{g}/members/@me` takes the profile members as the server does
+# (`GuildMemberOperationsService.ts`): the nickname, a picture or "Don't show" for the avatar and
+# the banner (`profile_flags`), the bio, the pronouns and the accent colour; the answer is the
+# member, and `GUILD_MEMBER_UPDATE` goes out when something changed.
+# `GET /users/{me}/profile?guild_id=` reflects the saved values, and the uploaded pictures are
+# served at `guilds/{g}/users/{me}/avatars/{hash}.webp` and `…/banners/{hash}.webp`.
+# `community_profile_off.toml` is the same instance without per-community profiles.
+
+extends = "profile"
+
+[community_profile]
+# `feature_per_guild_profiles` (default 0): avatars, banners, bios and accent colours per
+# community. Discovery's limit document says the same.
+per_guild_profiles = true
+# account_tier = "unverified"         # "verified", "unverified" or "unclaimed"
+# account_limited = true              # the account's messaging is paused
+
+[[community_profile.guild]]
+guild_id = "1554245914976059392"      # Forked
+change_nickname = true                # `@everyone` gets CHANGE_NICKNAME
+# timed_out = true                    # timed out for a day from the server's start
+
+[[community_profile.guild]]
+guild_id = "1554245914976059400"      # Big
+change_nickname = false

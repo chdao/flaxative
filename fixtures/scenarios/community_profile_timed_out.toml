@@ -1,0 +1,14 @@
+# The community profile scenario (`community_profile.toml`) with the user timed out in "Forked":
+# a nickname change there is refused (`403 COMMUNICATION_DISABLED`); the rest of the profile is
+# taken.
+
+extends = "community_profile"
+
+[[community_profile.guild]]
+guild_id = "1554245914976059392"      # Forked
+change_nickname = true
+timed_out = true
+
+[[community_profile.guild]]
+guild_id = "1554245914976059400"      # Big
+change_nickname = false

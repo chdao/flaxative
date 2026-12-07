@@ -13,6 +13,7 @@
 //! `Debug` hides the path.
 
 pub mod badges;
+pub mod community;
 pub mod form;
 pub mod images;
 pub mod limits;
@@ -52,6 +53,10 @@ pub struct ProfileEdit {
     pub errors: FieldErrors,
     /// The "Badges" section's list (#1095).
     pub badges: badges::Badges,
+    /// Which profile the page edits (Community profiles, #1092; spec §5.1).
+    pub scope: community::ProfileScope,
+    /// The community form of [`scope`](Self::scope)'s community, while it is one.
+    pub community: Option<community::CommunityEdit>,
 }
 
 /// A save's refusal field by field (`handleError` of `lib/forms`: the API error's field
@@ -292,6 +297,12 @@ pub enum ProfileAction {
     Username(UsernameAction),
     /// "Try again" of the "Badges" section (#1095).
     RetryBadges,
+    /// The "Profile type" selector (#1092): the global profile or a community's.
+    SelectScope(community::ProfileScope),
+    /// A field of the community form changed (#1092).
+    Community(community::CommunityField),
+    /// "Try again" of a community profile that could not be loaded (#1092).
+    RetryCommunity,
 }
 
 impl fmt::Debug for ProfileAction {
@@ -303,6 +314,9 @@ impl fmt::Debug for ProfileAction {
             Self::DismissNotice => f.write_str("DismissNotice"),
             Self::Username(action) => f.debug_tuple("Username").field(action).finish(),
             Self::RetryBadges => f.write_str("RetryBadges"),
+            Self::SelectScope(scope) => f.debug_tuple("SelectScope").field(scope).finish(),
+            Self::Community(field) => f.debug_tuple("Community").field(field).finish(),
+            Self::RetryCommunity => f.write_str("RetryCommunity"),
         }
     }
 }
@@ -429,40 +443,83 @@ impl fmt::Debug for TextLen<'_> {
 /// The profile form, the bar and the username modal, while an account is logged in (the
 /// store drops [`ProfileEdit`] when it is not). `ui` is the settings screen as it was
 /// before the event; `toast` is the client's toast of the settings forms
-/// ([`Admin::toast`](crate::Admin::toast)). Task 5 gives the form its rules ([`form`]);
-/// Task 6 the username modal.
+/// ([`Admin::toast`](crate::Admin::toast)); `inputs` what the community form needs to know of
+/// the guilds (Community profiles plan Decision 7). Task 5 gives the form its rules
+/// ([`form`]); Task 6 the username modal; Community profiles 6 the community form
+/// ([`community`]).
 pub(crate) fn reduce(
     state: &mut ProfileEdit,
     event: &CoreEvent,
     session: &Session,
     ui: &UiState,
+    inputs: &community::reduce::Inputs<'_>,
     toast: &mut Option<String>,
     effects: &mut Effects<'_>,
 ) {
+    use community::reduce as community_reduce;
     match event {
         CoreEvent::User(UserAction::Profile(action)) => {
-            form::on_action(state, action, session, effects);
+            form::on_action(state, action, session, ui, inputs, effects);
         }
         CoreEvent::User(action @ (UserAction::OpenSettings(_) | UserAction::CloseSettings)) => {
             form::follow_tab(state, action, ui, session);
         }
-        CoreEvent::Api(ApiResult::ProfileSaved(user)) => form::on_saved(state, user, toast),
+        CoreEvent::User(UserAction::OpenCommunityProfile(guild_id)) => {
+            form::ensure_form(state, session);
+            community_reduce::open(state, *guild_id, session, inputs, effects);
+        }
+        CoreEvent::Api(ApiResult::ProfileSaved(user)) => {
+            let old = state.form.as_ref().map(|form| form.server.accent_color);
+            if let Some(old) = old {
+                community_reduce::global_accent_changed(state, old, user.accent_color);
+            }
+            form::on_saved(state, user, toast);
+        }
         CoreEvent::Gateway(GatewayEvent::UserUpdate(user)) => {
+            let old = state.form.as_ref().map(|form| form.server.accent_color);
+            if let Some(old) = old {
+                community_reduce::global_accent_changed(state, old, user.accent_color);
+            }
             form::resync(state, ProfileDraft::from_user(user));
         }
+        CoreEvent::Api(ApiResult::Profile {
+            user_id,
+            guild_id,
+            profile,
+        }) => community_reduce::answered(state, *user_id, *guild_id, profile, session),
+        CoreEvent::Api(ApiResult::OwnMemberProfileSaved { guild_id, member }) => {
+            community_reduce::saved(state, *guild_id, member, session, toast);
+        }
+        CoreEvent::Gateway(GatewayEvent::GuildMemberUpdate { guild_id, member }) => {
+            community_reduce::member_updated(state, *guild_id, member, session, effects);
+        }
+        CoreEvent::Gateway(GatewayEvent::GuildMemberRemove { guild_id, user })
+            if session.user().is_some_and(|me| me.id == user.id()) =>
+        {
+            community_reduce::left_community(state, *guild_id);
+        }
+        CoreEvent::Gateway(GatewayEvent::GuildDelete {
+            id,
+            unavailable: false,
+        }) => community_reduce::left_community(state, *id),
         CoreEvent::Api(ApiResult::ProfileBadgePreview { id, preview }) => {
             badges::answered(state, *id, preview);
         }
         CoreEvent::EffectFailed { id, error } => {
             badges::failed(state, *id);
             form::on_failed(state, *id, error);
+            community_reduce::failed(state, *id, error);
         }
         _ => {}
     }
     // The badge preview follows the tab's opening, the badge switches, "Try again" and the
     // preview's own outcome; nothing else asks for it.
     let badge_event = match event {
-        CoreEvent::User(UserAction::OpenSettings(_) | UserAction::CloseSettings) => true,
+        CoreEvent::User(
+            UserAction::OpenSettings(_)
+            | UserAction::CloseSettings
+            | UserAction::OpenCommunityProfile(_),
+        ) => true,
         CoreEvent::User(UserAction::Profile(action)) => matches!(
             action,
             ProfileAction::RetryBadges
@@ -481,7 +538,8 @@ pub(crate) fn reduce(
 }
 
 /// The guard of the settings screen (spec §6.2): `true` when `event` is a tab switch or a
-/// close the dirty profile form refuses; the bar flashes and the store does nothing else.
+/// close a dirty profile form (the global one, or the community one; Community profiles
+/// spec §5.1) refuses; the bar flashes and the store does nothing else.
 pub(crate) fn guard(state: &mut ProfileEdit, event: &CoreEvent, ui: &UiState) -> bool {
     match event {
         CoreEvent::User(action) => form::guard(state, action, ui),

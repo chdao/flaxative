@@ -10,7 +10,8 @@
 use std::collections::BTreeSet;
 
 use fluxer_proto::limits::{
-    self, FEATURE_ANIMATED_AVATAR, FEATURE_ANIMATED_BANNER, MAX_BIO_LENGTH,
+    self, FEATURE_ANIMATED_AVATAR, FEATURE_ANIMATED_BANNER, FEATURE_PER_GUILD_PROFILES,
+    MAX_BIO_LENGTH,
 };
 
 use crate::session::Session;
@@ -87,6 +88,24 @@ pub fn custom_discriminator(session: &Session) -> bool {
     limits::resolve(
         config,
         "feature_custom_discriminator",
+        &session.traits(),
+        &BTreeSet::new(),
+    )
+    .is_some_and(|value| value.is_finite() && value > 0.0)
+}
+
+/// `feature_per_guild_profiles` (Community profiles, #1092; spec §3.5, §5.5): the account may
+/// give a community its own avatar, banner, accent colour and bio (without it the server
+/// drops those members and the page shows the notice of `MyProfileTab.tsx:902-904`); off
+/// without a limit document, as the key's default is 0.
+#[must_use]
+pub fn per_guild_profiles(session: &Session) -> bool {
+    let Some(config) = session.limits.as_deref() else {
+        return false;
+    };
+    limits::resolve(
+        config,
+        FEATURE_PER_GUILD_PROFILES,
         &session.traits(),
         &BTreeSet::new(),
     )

@@ -1,0 +1,8 @@
+# The community profile scenario (`community_profile.toml`) with an account whose email is not
+# confirmed: under the legacy limits every member profile patch is refused
+# (`403 PROFILE_EMAIL_VERIFICATION_REQUIRED`).
+
+extends = "community_profile"
+
+[community_profile]
+account_tier = "unverified"

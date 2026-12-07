@@ -66,6 +66,10 @@ pub use models::{
     PROFILE_FIELD_FRIENDS, PROFILE_FIELD_MUTUAL_GUILDS, PRONOUNS_MAX, ProfileFieldPrivacyFlags,
     USERNAME_MAX,
 };
+pub use models::{
+    MEMBER_AVATAR_UNSET, MEMBER_BANNER_UNSET, MEMBER_BIO_MAX, MEMBER_PRONOUNS_MAX,
+    MemberProfilePatch,
+};
 pub use permissions::Permissions;
 pub use snowflake::{FLUXER_EPOCH, ParseSnowflakeError, Snowflake};
 pub use stream::{StreamKey, StreamPreviewUploadUrl, StreamScope};

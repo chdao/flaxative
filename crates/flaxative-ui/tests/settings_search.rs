@@ -527,6 +527,11 @@ fn every_row_a_page_draws_is_in_the_index_and_back() {
                 if item.section.is_none() {
                     continue;
                 }
+                // Drawn in another state of the page than these stores': the community form's
+                // first field, in a community scope (Community profiles 10).
+                if item.label == settings::profile::COMMUNITY_NICKNAME {
+                    continue;
+                }
                 let shown = drawn.contains(&item.label)
                     || item
                         .description
@@ -1074,4 +1079,58 @@ fn the_originals_keywords_find_their_rows() {
     let found = flaxative_core::settings_search::search(items, "tooltip shortcuts");
     let first = &found.first().expect("a match").found[0].item;
     assert_eq!(first.label, settings::advanced::KEYBOARD_HINTS);
+}
+
+/// Community profiles 10 (#1092; spec §3.6, `MyProfileIndex.ts:208-233`): "Profile type" is
+/// found by "per-community profile" and "global profile", "Community nickname" by
+/// "nickname", and both open the Profile tab.
+#[test]
+fn profile_type_and_community_nickname_are_found() {
+    let app = app();
+    let items = search::index(&app);
+    let row = |label: &str| {
+        items
+            .iter()
+            .find(|item| item.label == label)
+            .unwrap_or_else(|| panic!("{label:?} is a row of the index"))
+            .clone()
+    };
+    let profile_type = row(settings::profile::PROFILE_TYPE);
+    assert_eq!(profile_type.tab, SettingsTab::MyProfile);
+    assert_eq!(
+        profile_type.description.as_deref(),
+        Some("Switch between your global profile and per-community profiles")
+    );
+    let nickname = row(settings::profile::COMMUNITY_NICKNAME);
+    assert_eq!(nickname.tab, SettingsTab::MyProfile);
+    assert_eq!(
+        nickname.description.as_deref(),
+        Some("Change your nickname for a community profile")
+    );
+    let finds = |query: &str, label: &str| {
+        let found = flaxative_core::settings_search::search(items.clone(), query);
+        found
+            .iter()
+            .flat_map(|tab| tab.found.iter())
+            .any(|found| found.item.label == label)
+    };
+    for query in ["per-community profile", "global profile"] {
+        assert!(finds(query, settings::profile::PROFILE_TYPE), "{query}");
+    }
+    assert!(finds("nickname", settings::profile::COMMUNITY_NICKNAME));
+    for label in [
+        settings::profile::PROFILE_TYPE,
+        settings::profile::COMMUNITY_NICKNAME,
+    ] {
+        let mut state = settings::State::default();
+        let target = search::Target::of(&row(label));
+        let outcome = open(&mut state, &app, &target);
+        assert!(
+            matches!(
+                outcome,
+                Outcome::Action(UserAction::OpenSettings(Some(SettingsTab::MyProfile)))
+            ),
+            "{label}: {outcome:?}"
+        );
+    }
 }

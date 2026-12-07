@@ -1,0 +1,7 @@
+# The community profile scenario (`community_profile.toml`) with an account whose messaging is
+# paused: every member profile patch is refused (`403 ACCOUNT_LIMITED`).
+
+extends = "community_profile"
+
+[community_profile]
+account_limited = true

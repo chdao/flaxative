@@ -557,7 +557,7 @@ No test needs credentials, a display or the live instance.
 
 | Item | To | What it would need |
 |---|---|---|
-| Per-community profile (rows 2, 6, 14) | 7 | the selector, `GET /users/@me/profile?guild_id`, `PATCH /guilds/{g}/members/@me` with `avatar`, `banner`, `bio`, `pronouns`, `accent_color`, `profile_flags` (`pkg/schema/src/domains/guild/GuildRequestSchemas.ts:132-171`; `MemberUpdateRequest` has only `nick` today), the three image modes, `feature_per_guild_profiles`. The form, the page and the preview of this sub-project are written so that a guild key can be added. |
+| Per-community profile (rows 2, 6, 14) | 7 | the selector, `GET /users/@me/profile?guild_id`, `PATCH /guilds/{g}/members/@me` with `avatar`, `banner`, `bio`, `pronouns`, `accent_color`, `profile_flags` (`pkg/schema/src/domains/guild/GuildRequestSchemas.ts:132-171`; `MemberUpdateRequest` has only `nick` today), the three image modes, `feature_per_guild_profiles`. The form, the page and the preview of this sub-project are written so that a guild key can be added. Built: see the community profiles spec (`2026-12-06-flaxative-community-profiles-design.md`, #1092). |
 | Username with tags (row 4) | 7 | the tag field, `checkFluxerTagAvailability`, the reroll confirmation, `feature_custom_discriminator` |
 | Time zone (row 8) | 7 | a time zone list and the privacy flags |
 | Badge visibility (row 22) | 7 | the badge preview endpoint |

@@ -274,6 +274,11 @@ impl UiState {
                 self.last_settings_tab = tab;
                 self.settings = Some(tab);
             }
+            // The community's profile is on the Profile tab (Community profiles, #1092).
+            UserAction::OpenCommunityProfile(_) => {
+                self.last_settings_tab = SettingsTab::MyProfile;
+                self.settings = Some(SettingsTab::MyProfile);
+            }
             UserAction::CloseSettings => self.settings = None,
             _ => {}
         }

@@ -1,13 +1,13 @@
 //! The form widgets of the administration screens (Server administration plan, Task 8):
 //! the colour field, the tri-state permission buttons, the stop slider, the multi-line
-//! field and the searchable select, driven through iced's widget protocol with the
+//! field, the searchable select and the radio options, driven through iced's widget protocol with the
 //! software renderer (no window, no GPU); and the user settings' rows, which moved into
 //! `widgets::form`, laid out as before.
 
 use flaxative_core::{SettingsTab, UserAction};
 use flaxative_ui::screens::settings;
 use flaxative_ui::widgets::color_field;
-use flaxative_ui::widgets::form::{self, Choice};
+use flaxative_ui::widgets::form::{self, Choice, ChoicePicture, RadioOption};
 use flaxative_ui::widgets::slider;
 use flaxative_ui::widgets::text_input;
 use flaxative_ui::widgets::tri_state::{self, TriState};
@@ -685,4 +685,300 @@ fn user_settings_rows_unchanged() {
     }
     let expected = std::fs::read_to_string(&path).expect("the recorded settings rows");
     assert_eq!(actual, expected);
+}
+
+/// Three radios, the middle one disabled when `disabled`, the whole group when `group`.
+fn radios(
+    selected: Option<u32>,
+    disabled: bool,
+    group: bool,
+) -> flaxative_ui::Element<'static, Msg> {
+    let options = [
+        RadioOption {
+            value: 1,
+            label: "Use global profile",
+            description: Some("Show your global profile avatar in this community"),
+            disabled: false,
+        },
+        RadioOption {
+            value: 2,
+            label: "Use custom image",
+            description: Some("Upload a custom avatar for this community"),
+            disabled,
+        },
+        RadioOption {
+            value: 3,
+            label: "Don't show",
+            description: None,
+            disabled: false,
+        },
+    ];
+    container(form::radio_options(&options, selected, group, Msg::Pick))
+        .width(500)
+        .into()
+}
+
+/// The bounds of each radio (its circle and its label) of a [`radios`] frame, in order: the
+/// container's column holds one column per option, the radio first.
+fn radio_bounds(frame: &headless::Frame<'_, Msg>) -> Vec<iced::Rectangle> {
+    let layout = iced::advanced::Layout::new(frame.node());
+    let group = layout.children().next().expect("the group");
+    group
+        .children()
+        .map(|item| item.children().next().expect("the radio").bounds())
+        .collect()
+}
+
+/// The centre of the `index`th radio's label (right of the 18 px circle).
+fn label_of(frame: &headless::Frame<'_, Msg>, index: usize) -> Point {
+    let bounds = radio_bounds(frame)[index];
+    Point::new(bounds.x + 40.0, bounds.center_y())
+}
+
+/// The centre of the `index`th radio's 18 px circle.
+fn circle_of(frame: &headless::Frame<'_, Msg>, index: usize) -> Point {
+    let bounds = radio_bounds(frame)[index];
+    Point::new(bounds.x + 9.0, bounds.center_y())
+}
+
+#[test]
+fn a_disabled_radio_cannot_be_picked() {
+    let mut harness = Harness::new();
+    let mut frame = harness.frame(radios(Some(1), true, false));
+    let disabled = label_of(&frame, 1);
+    assert!(
+        harness.click(&mut frame, disabled, LEFT).is_empty(),
+        "the disabled radio sends nothing"
+    );
+    let circle = circle_of(&frame, 1);
+    assert!(harness.click(&mut frame, circle, LEFT).is_empty());
+    let neighbour = label_of(&frame, 2);
+    assert_eq!(
+        harness.click(&mut frame, neighbour, LEFT),
+        vec![Msg::Pick(3)]
+    );
+    // Enabled, the same radio is picked.
+    let mut frame = harness.frame(radios(Some(1), false, false));
+    assert_eq!(
+        harness.click(&mut frame, disabled, LEFT),
+        vec![Msg::Pick(2)]
+    );
+}
+
+#[test]
+fn a_disabled_selected_radio_stays_checked() {
+    let mut harness = Harness::new();
+    let at = |harness: &mut Harness, selected: Option<u32>| {
+        let frame = harness.frame(radios(selected, true, false));
+        let circle = circle_of(&frame, 1);
+        let pixels = harness.draw(&frame, Point::ORIGIN, "disabled_radio");
+        #[expect(
+            clippy::cast_possible_truncation,
+            clippy::cast_sign_loss,
+            reason = "positions inside the frame"
+        )]
+        headless::pixel(&pixels, circle.x as usize, circle.y as usize)
+    };
+    let checked = at(&mut harness, Some(2));
+    let unchecked = at(&mut harness, Some(1));
+    assert_ne!(checked, unchecked, "the disabled radio shows its dot");
+    // And it still cannot be picked away from by clicking on it.
+    let mut frame = harness.frame(radios(Some(2), true, false));
+    let disabled = label_of(&frame, 1);
+    assert!(harness.click(&mut frame, disabled, LEFT).is_empty());
+}
+
+#[test]
+fn a_disabled_group_sends_nothing() {
+    let mut harness = Harness::new();
+    let mut frame = harness.frame(radios(Some(1), false, true));
+    for index in 0..3 {
+        let at = label_of(&frame, index);
+        assert!(harness.click(&mut frame, at, LEFT).is_empty(), "{index}");
+    }
+}
+
+/// An existing caller's group (the ban modal's history choice) is laid out and drawn as
+/// before: `radio_group` is `radio_options` with nothing disabled, and greying an option
+/// moves nothing.
+#[test]
+fn radio_group_is_unchanged() {
+    let tuples: [(u32, &str, Option<&str>); 3] = [
+        (
+            1,
+            "Use global profile",
+            Some("Show your global profile avatar in this community"),
+        ),
+        (
+            2,
+            "Use custom image",
+            Some("Upload a custom avatar for this community"),
+        ),
+        (3, "Don't show", None),
+    ];
+    let mut harness = Harness::new();
+    let mut group =
+        harness.frame(container(form::radio_group(&tuples, Some(1), Msg::Pick)).width(500));
+    let mut options = harness.frame(radios(Some(1), false, false));
+    let placed = harness.placed(&mut group);
+    assert_eq!(placed, harness.placed(&mut options));
+    let bounds = radio_bounds(&group);
+    assert_eq!(bounds, radio_bounds(&options));
+    assert_eq!(
+        harness.draw(&group, Point::ORIGIN, "radio_group"),
+        harness.draw(&options, Point::ORIGIN, "radio_options"),
+    );
+    // The radios start at the left edge; the descriptions past the 26 px indent.
+    assert!(bounds.iter().all(|radio| radio.x == 0.0), "{bounds:?}");
+    let description = placed
+        .iter()
+        .find(|(text, _)| text == "Show your global profile avatar in this community")
+        .map(|(_, bounds)| *bounds)
+        .expect("placed");
+    assert_eq!(description.x, 26.0);
+    // Greying an option, or the group, moves nothing.
+    let mut greyed = harness.frame(radios(Some(1), true, false));
+    assert_eq!(placed, harness.placed(&mut greyed));
+    assert_eq!(bounds, radio_bounds(&greyed));
+    let mut all = harness.frame(radios(Some(1), false, true));
+    assert_eq!(placed, harness.placed(&mut all));
+    assert_eq!(bounds, radio_bounds(&all));
+}
+
+/// The "Profile type" choices: the global profile without a picture, a community with its
+/// acronym, one with its icon.
+fn pictured_choices() -> Vec<Choice<u32>> {
+    vec![
+        Choice::new(0, "Global profile"),
+        Choice::new(1, "Rust Lounge").picture(Some(ChoicePicture::Acronym("RL".to_owned()))),
+        Choice::new(2, "Pictured").picture(Some(ChoicePicture::Image(
+            iced::widget::image::Handle::from_rgba(2, 2, vec![200; 16]),
+        ))),
+    ]
+}
+
+#[test]
+fn select_entries_draw_their_picture() {
+    let field = Point::new(40.0, 20.0);
+    let mut harness = Harness::new();
+    let pictured = pictured_choices();
+    let view = |choices: &[Choice<u32>], selected: u32| -> flaxative_ui::Element<'static, Msg> {
+        container(form::select(choices, Some(&selected), Msg::Pick))
+            .width(300)
+            .into()
+    };
+
+    // The field: the chosen community's picture, 28 px, centred in the 40 px field.
+    let mut frame = harness.frame(view(&pictured, 2));
+    let pictures = harness.containers(&mut frame, form::CHOICE_PICTURE_ID);
+    assert_eq!(pictures.len(), 1, "{pictures:?}");
+    assert_eq!((pictures[0].width, pictures[0].height), (28.0, 28.0));
+    assert_eq!((pictures[0].x, pictures[0].y), (16.0, 6.0));
+    // An acronym's letters stand in the picture.
+    let mut frame = harness.frame(view(&pictured, 1));
+    let pictures = harness.containers(&mut frame, form::CHOICE_PICTURE_ID);
+    assert_eq!(pictures.len(), 1, "{pictures:?}");
+    let letters = harness
+        .placed(&mut frame)
+        .into_iter()
+        .find(|(text, _)| text == "RL")
+        .map(|(_, bounds)| bounds)
+        .expect("the acronym is placed");
+    assert!(pictures[0].contains(letters.center()), "{letters:?}");
+    // No picture for the global profile.
+    let mut frame = harness.frame(view(&pictured, 0));
+    assert!(
+        harness
+            .containers(&mut frame, form::CHOICE_PICTURE_ID)
+            .is_empty()
+    );
+
+    // The list: a picture before each community's label.
+    let mut frame = harness.frame(view(&pictured, 0));
+    assert!(harness.click(&mut frame, field, LEFT).is_empty());
+    let mut frame = harness.frame_after(view(&pictured, 0), frame.into_tree());
+    let pictures = harness
+        .overlay_containers(&mut frame, form::CHOICE_PICTURE_ID)
+        .expect("the list is open");
+    assert_eq!(pictures.len(), 2, "{pictures:?}");
+    let placed = harness.overlay(&mut frame).expect("the list is open");
+    let label = |text: &str| {
+        placed
+            .iter()
+            .find(|(placed, _)| placed == text)
+            .map(|(_, bounds)| *bounds)
+            .unwrap_or_else(|| panic!("{text:?} in {placed:?}"))
+    };
+    for (picture, name) in pictures.iter().zip(["Rust Lounge", "Pictured"]) {
+        assert_eq!((picture.width, picture.height), (28.0, 28.0), "{name}");
+        let label = label(name);
+        assert_eq!(
+            label.x,
+            picture.x + 28.0 + 4.0,
+            "{name}: 4 px after the picture"
+        );
+        assert!(
+            (label.center_y() - picture.center_y()).abs() < 1.0,
+            "{name}: {label:?} beside {picture:?}"
+        );
+    }
+    assert!(
+        pictures[0].contains(label("RL").center()),
+        "the acronym in its disc"
+    );
+
+    // An entry without a picture is laid out as in a list without pictures.
+    let plain: Vec<Choice<u32>> = pictured
+        .iter()
+        .map(|choice| Choice::new(choice.value, choice.label.clone()))
+        .collect();
+    let mut frame = harness.frame(view(&plain, 0));
+    assert!(harness.click(&mut frame, field, LEFT).is_empty());
+    let mut frame = harness.frame_after(view(&plain, 0), frame.into_tree());
+    let before = harness.overlay(&mut frame).expect("the list is open");
+    let global = |placed: &[(String, iced::Rectangle)]| {
+        placed
+            .iter()
+            .find(|(text, _)| text == "Global profile")
+            .map(|(_, bounds)| *bounds)
+            .expect("listed")
+    };
+    assert_eq!(global(&placed), global(&before));
+}
+
+#[test]
+fn a_disabled_select_does_not_open() {
+    let choices = pictured_choices();
+    let mut harness = Harness::new();
+    let view = || -> flaxative_ui::Element<'static, Msg> {
+        container(form::select(&choices, Some(&1), Msg::Pick).disabled(true))
+            .width(300)
+            .into()
+    };
+    let field = Point::new(40.0, 20.0);
+    let mut frame = harness.frame(view());
+    let mut published = harness.click(&mut frame, field, LEFT);
+    for character in "rust".chars() {
+        published.extend(harness.event(&mut frame, field, &type_char(character)));
+    }
+    assert!(published.is_empty(), "{published:?}");
+    let mut frame = harness.frame_after(view(), frame.into_tree());
+    assert!(harness.overlay(&mut frame).is_none(), "no list");
+    // Still shows the chosen entry's picture, greyed.
+    assert_eq!(
+        harness
+            .containers(&mut frame, form::CHOICE_PICTURE_ID)
+            .len(),
+        1
+    );
+    // Enabled, the same click opens it.
+    let enabled = || -> flaxative_ui::Element<'static, Msg> {
+        container(form::select(&choices, Some(&1), Msg::Pick).disabled(false))
+            .width(300)
+            .into()
+    };
+    let mut frame = harness.frame(enabled());
+    assert!(harness.click(&mut frame, field, LEFT).is_empty());
+    let mut frame = harness.frame_after(enabled(), frame.into_tree());
+    assert!(harness.overlay(&mut frame).is_some(), "the list opens");
 }

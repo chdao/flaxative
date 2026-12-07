@@ -108,7 +108,7 @@ lightbox's "Copy link" toasts "Link copied to clipboard" over the lightbox, and 
 | Guild menu | Create channel, Create category (MANAGE_CHANNELS in the guild) | done | `flaxative-core/src/channel_create.rs`, `flaxative-ui/src/screens/main/modals/channel_create.rs` (#663, pulled forward from 7); screenshots `channel_create`, `category_create` |
 | Guild menu | Notification settings | done | the notification settings modal (Daily use 30) |
 | Guild menu | Privacy settings | later (10) | per-community member privacy, a user-side setting (Server administration spec §16) |
-| Guild menu | Edit community profile | later (10) | per-community member profile, a user-side setting (Server administration spec §16; the profile side is #1092, `docs/parity/profile.md`) |
+| Guild menu | Edit community profile | done | on every server (Community profiles 7, 12; #1092): Settings → Profile with that community as the scope; on a server with member cosmetics their sheet first, whose "Edit in Profile settings" leads there (`docs/parity/profile.md`, "The community profile") |
 | Guild menu | Hide muted channels (checkbox, the guild's `hide_muted_channels`) | done | screenshot `guild_menu` |
 | Guild menu | Delete my messages | later (10) | Server administration spec §16: needs its identity check, not administration of a community |
 | Guild menu | Leave community (not the owner) | done | the leave modal (Daily use 33, 34b) |

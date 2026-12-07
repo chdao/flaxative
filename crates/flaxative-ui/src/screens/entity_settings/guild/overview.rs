@@ -1099,7 +1099,8 @@ pub fn view<'a>(
                 &afk_choices,
                 Some(&model.afk_channel_id),
                 Message::AfkChannel
-            ),
+            )
+            .into(),
         ),
         compact_row(
             AFK_TIMEOUT,
@@ -1117,7 +1118,8 @@ pub fn view<'a>(
                 &system_choices,
                 Some(&model.system_channel_id),
                 Message::SystemChannel,
-            ),
+            )
+            .into(),
         ),
         switch(
             HIDE_JOIN_MESSAGES,

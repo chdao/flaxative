@@ -1,12 +1,15 @@
 //! "Edit community profile" (member cosmetics plan Task 30; spec §5.8): the sheet the guild
 //! menu's row opens (`UserAction::OpenCosmeticsPicker`, which also has the store fetch the
-//! catalogue and the community banner lists). For now it has only the "Name banner" and
-//! "Name font" sections (`cosmetics_picker`); #1414 part 2 can add the community avatar,
-//! banner, bio and pronouns.
+//! catalogue and the community banner lists): the "Name banner" and "Name font" sections
+//! (`cosmetics_picker`). The community's nickname, avatar, banner, bio, pronouns and accent
+//! color are on Settings → Profile (Community profiles, #1092; spec §5.9): the row above
+//! the sections, "Edit in Profile settings", closes the sheet and opens that page with the
+//! community as the scope (`UserAction::OpenCommunityProfile`).
 //!
 //! ```text
 //! | Edit community profile                                   x |
 //! | Forked                                                     |
+//! | Nickname, avatar, banner, bio, …  [Edit in Profile settings] |
 //! | [ sample row, this theme ]  [ sample row, the other theme ] |
 //! | Name banner …                                              |
 //! | Name font …                                                |
@@ -23,8 +26,8 @@
 
 use flaxative_core::{App, UserAction};
 use fluxer_proto::Snowflake;
-use iced::widget::{column, container, scrollable, text};
-use iced::{Fill, Length, Pixels};
+use iced::widget::{column, container, row, scrollable, text};
+use iced::{Alignment, Fill, Length, Pixels};
 
 use crate::Element;
 use crate::cosmetic_fonts::LoadedFonts;
@@ -32,11 +35,23 @@ use crate::screens::main::cosmetics_picker::{self, Context, REMOVE, SAVE, USE_IN
 use crate::screens::main::media;
 use crate::screens::main::personal_banner;
 use crate::theme::palette;
+use crate::widgets::button as buttons;
 use crate::widgets::modal;
 use flaxative_core::selectors::cosmetics::personal_card;
 
 /// The row's label and the sheet's title (`EDIT_COMMUNITY_PROFILE_DESCRIPTOR`).
 pub const TITLE: &str = flaxative_core::menus::guild::EDIT_COMMUNITY_PROFILE;
+/// The line of the row above the sections: what the community's profile page edits
+/// (Flaxative's own words, Community profiles spec §5.9; the sheet is Flaxative's own).
+pub const PROFILE_FIELDS_LINE: &str = "Nickname, avatar, banner, bio, pronouns and accent color";
+/// The row's button: closes the sheet and opens Settings → Profile with the community as
+/// the scope (Flaxative's own words, Community profiles spec §5.9).
+pub const EDIT_IN_PROFILE_SETTINGS: &str = "Edit in Profile settings";
+/// The row's line: as the community's name under the title.
+const LINK_SIZE: f32 = 14.0;
+const LINK_LINE: f32 = 20.0;
+/// Between the row's line and its button.
+const LINK_GAP: f32 = 12.0;
 /// `Modal.Root size="medium"`.
 pub const WIDTH: f32 = 600.0;
 /// The room the window leaves around the card.
@@ -70,6 +85,9 @@ pub enum Message {
     Card(personal_banner::Message),
     /// The X, a click beside the card, Escape.
     Close,
+    /// "Edit in Profile settings": the sheet closes and Settings → Profile opens with the
+    /// community as the scope (Community profiles, #1092).
+    EditInSettings,
 }
 
 /// Opens the sheet afresh when `actions` (what a menu told the store) has
@@ -132,6 +150,15 @@ pub fn update(state: &mut State, message: Message, app: &App) -> Vec<UserAction>
             }
             Vec::new()
         }
+        // The card's upload on its way keeps the sheet (as Escape does): its form waits for
+        // the answer. Otherwise the sheet goes, its draft and any confirm with it.
+        Message::EditInSettings => match model(app, state) {
+            Some(guild) if !state.card.sending() => {
+                *state = State::default();
+                vec![UserAction::OpenCommunityProfile(guild)]
+            }
+            _ => Vec::new(),
+        },
         Message::Card(message) => match model(app, state) {
             Some(guild) => personal_banner::update(
                 &mut state.card,
@@ -220,6 +247,7 @@ pub fn card_keyed<'a>(
             .size(NAME_SIZE)
             .line_height(Pixels(NAME_LINE))
             .style(palette::text::muted),
+        link_row(!state.card.sending()),
         cosmetics_picker::body_with_card(cx, card, Message::Picker),
     ]
     .spacing(GAP)
@@ -276,4 +304,27 @@ pub fn card_keyed<'a>(
             .collect(),
         WIDTH,
     ))
+}
+
+/// The row above the sections: [`PROFILE_FIELDS_LINE`] and the [`EDIT_IN_PROFILE_SETTINGS`]
+/// button, off while the card's upload is on its way ([`Message::EditInSettings`]).
+fn link_row<'a>(enabled: bool) -> Element<'a, Message> {
+    let button = buttons::secondary(EDIT_IN_PROFILE_SETTINGS).width(Length::Shrink);
+    let button = if enabled {
+        button.on_press(Message::EditInSettings)
+    } else {
+        button
+    };
+    row![
+        text(PROFILE_FIELDS_LINE)
+            .size(LINK_SIZE)
+            .line_height(Pixels(LINK_LINE))
+            .style(palette::text::muted)
+            .width(Fill),
+        button,
+    ]
+    .spacing(LINK_GAP)
+    .align_y(Alignment::Center)
+    .width(Fill)
+    .into()
 }

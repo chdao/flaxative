@@ -199,6 +199,7 @@ fn me_does_not_touch_the_profile_form() {
         notice: None,
         errors: FieldErrors::default(),
         badges: Default::default(),
+        ..ProfileEdit::default()
     };
     let before = app.profile_edit.clone();
 
@@ -387,6 +388,7 @@ fn debug_of_new_types_hides_text_and_paths() {
             ..FieldErrors::default()
         },
         badges: Default::default(),
+        ..ProfileEdit::default()
     };
     app.profile_edit = state.clone();
 

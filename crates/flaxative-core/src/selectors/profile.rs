@@ -52,8 +52,8 @@ use crate::session::Auth;
 /// `DEFAULT_ACCENT_COLOR` (`packages/constants/src/AppConstants.ts:8`).
 pub const DEFAULT_ACCENT_COLOR: u32 = 0x0046_41d9;
 /// `GuildMemberProfileFlags.AVATAR_UNSET` / `BANNER_UNSET` (`GuildConstants.ts:69-71`).
-pub const AVATAR_UNSET: u32 = 1;
-pub const BANNER_UNSET: u32 = 2;
+/// Re-exported from `fluxer-proto` (Community profiles plan, Decision 8).
+pub use fluxer_proto::{MEMBER_AVATAR_UNSET as AVATAR_UNSET, MEMBER_BANNER_UNSET as BANNER_UNSET};
 /// `UserProfileDataWarning.tsx:10`.
 pub const LOAD_FAILED_WARNING: &str = "Unable to load profile banner, badges, and bio.";
 /// `LimitedProfileNotice.tsx:10`.

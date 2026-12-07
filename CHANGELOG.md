@@ -60,6 +60,7 @@ How lines get their version (nothing to do per release):
 - With the Move Members permission you can drag someone in a voice channel onto another voice channel in the channel list to move them there, as in the web app (#1555)
 - Flaxative no longer signs in to fluxer.forked.io by default: on a first start the instance field is empty, and nothing is sent anywhere until you type the address of your instance (accounts you already have keep theirs) (#1556)
 - With several accounts, click an account's name in the community bar (or Shift+Tab to it from the message box and press Enter) to collapse its group to its DM button, which then shows the unread and mention badges of everything hidden; it stays collapsed after a restart (#1576)
+- Settings → Profile can now edit your profile for one community: pick it under "Profile type" to give yourself a nickname, avatar, banner, bio, pronouns and accent color there (#1092)
 
 ### Fixes
 
@@ -256,6 +257,7 @@ How lines get their version (nothing to do per release):
 - Voice keys work while you type, as in the web app: a bare push-to-talk or mute key works from the message box (the letter is still typed), and Escape there declines a ringing call (#907)
 - Companion apps get a picture for people with the default avatar, and Settings warns when another program holds the companion apps' port (#889)
 - Starting Flaxative with --time-startup prints how long the start took, to the settings and to the first picture of the window; with --debug-info it then quits (#96)
+- "Edit community profile" in a community's menu now leads to your profile for that community in Settings → Profile (#1092)
 - Members in a community's member list sit a little further apart, as in the web app, and show at most one line under their name: with both a status and a game, the status stays and a small controller at the end of the row names the game when you point at it (#195)
 
 ## 2026.1202.589

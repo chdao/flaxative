@@ -509,6 +509,15 @@ pub mod incoming_call {
     pub const REJECT_BG_HOVER: Color = Color::from_rgb(1.0, 69.0 / 255.0, 58.0 / 255.0);
 }
 
+/// `#0f1014`, the dark of the "Profile type" selector's acronym disc
+/// (`ProfileTypeSelector.module.css:45-54`, `.guildAvatarPlaceholder`), mixed 80 % with
+/// `--background-header-secondary` (`widgets::form::ChoicePicture::Acronym`).
+pub const ACRONYM_DISC_DARK: Color = Color::from_rgb(
+    0x0f as f32 / 255.0,
+    0x10 as f32 / 255.0,
+    0x14 as f32 / 255.0,
+);
+
 /// CSS `color-mix(in srgb, a <100 - percent_b>%, b <percent_b>%)` for opaque colours.
 pub fn mix(a: Color, b: Color, percent_b: f32) -> Color {
     let t = (percent_b / 100.0).clamp(0.0, 1.0);

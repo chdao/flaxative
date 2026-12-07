@@ -8,7 +8,9 @@
 //!   freely, else `MANAGE_ROLES` and every role added or removed below the user's highest),
 //!   `communication_disabled_until` and `timeout_reason` (`MODERATE_MEMBERS`, never oneself
 //!   nor an administrator, the target check, at most 365 days, a past instant clears it);
-//!   `GUILD_MEMBER_UPDATE`, the member answers with its full user;
+//!   `GUILD_MEMBER_UPDATE`, the member answers with its full user (a body of `@me` with a
+//!   profile member and no `roles` or timeout, the member menu's `{nick}` among them, is
+//!   `member_profile.rs`'s);
 //! - `PUT` / `DELETE /guilds/{id}/members/{user}/roles/{role}` (`validateRoleAssignment`):
 //!   `GUILD_MEMBER_UPDATE`, 204;
 //! - `DELETE /guilds/{id}/members/{user}` (`removeMember`): `KICK_MEMBERS`, not oneself nor
@@ -210,7 +212,7 @@ fn can_manage_role(view: &Value, user: Snowflake, role: Snowflake) -> bool {
 
 impl World {
     /// A `READY`-shaped member with its full user, as answers and events carry it.
-    fn full_member(&self, guild: Snowflake, member: &Value) -> Value {
+    pub(crate) fn full_member(&self, guild: Snowflake, member: &Value) -> Value {
         let mut member = member.clone();
         if let Some(user) = snowflake(&member["user"]["id"]).and_then(|id| self.users.get(&id)) {
             member["user"] = partial_user(user);
@@ -226,7 +228,7 @@ impl World {
     }
 
     /// Stores `member` (`READY`-shaped) in place of the guild's member with the same user.
-    fn store_member(&self, guild: Snowflake, member: &Value) {
+    pub(crate) fn store_member(&self, guild: Snowflake, member: &Value) {
         let mut mutable = self.lock();
         let Some(admin) = mutable.admin.guilds.get_mut(&guild) else {
             return;

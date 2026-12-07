@@ -6,10 +6,10 @@ use fluxer_proto::models::{
     BanCreateRequest, ChannelInviteCreate, ChannelPosition, ChannelUpdateRequest,
     CreateGroupDmRequest, EditChannelRequest, EditMessageRequest, EditThreadRequest,
     FollowChannelRequest, FriendRequestByTag, GuildChannelCreate, GuildUpdateRequest,
-    MemberSearchRequest, MemberUpdateRequest, MentionsQuery, MessageFilter, MessageReport,
-    NameplateFlags, PinsQuery, ReadStatesAck, ReportSubmission, ResetCosmetics, RoleCreateRequest,
-    RolePosition, RoleUpdateRequest, SearchRequest, SendMessageRequest, SetCosmetics,
-    StartForumPost, ThreadCreate, ThreadCreateFromMessage, ThreadMemberSettingsPatch,
+    MemberProfilePatch, MemberSearchRequest, MemberUpdateRequest, MentionsQuery, MessageFilter,
+    MessageReport, NameplateFlags, PinsQuery, ReadStatesAck, ReportSubmission, ResetCosmetics,
+    RoleCreateRequest, RolePosition, RoleUpdateRequest, SearchRequest, SendMessageRequest,
+    SetCosmetics, StartForumPost, ThreadCreate, ThreadCreateFromMessage, ThreadMemberSettingsPatch,
     ThreadSearchQuery, UserGuildSettingsPatch, UserNote, UserPatch, UserSettingsPatch,
 };
 use fluxer_proto::stream::StreamKey;
@@ -932,6 +932,18 @@ pub enum ApiRequest {
         guild_id: Snowflake,
         request: Box<MemberUpdateRequest>,
     },
+    /// `PATCH /guilds/{id}/members/@me` with the community profile's members (Community
+    /// profiles, #1092; spec §5.6, §6.1). `avatar` and `banner`, when set, are files the
+    /// runtime reads and sends as `data:<content_type>;base64,…` in `patch.avatar` /
+    /// `patch.banner`. Answered with
+    /// [`ApiResult::OwnMemberProfileSaved`](crate::ApiResult::OwnMemberProfileSaved), never
+    /// `OwnMemberUpdated`, which the nickname modal takes as its own (plan Decision 3).
+    UpdateOwnMemberProfile {
+        guild_id: Snowflake,
+        patch: Box<MemberProfilePatch>,
+        avatar: Option<FileRef>,
+        banner: Option<FileRef>,
+    },
     /// `PUT /guilds/{gid}/members/{uid}/roles/{rid}`. Answered with
     /// [`ApiResult::MemberRoleAdded`](crate::ApiResult::MemberRoleAdded).
     AddMemberRole {
@@ -1480,6 +1492,7 @@ impl ApiRequest {
             | Self::FetchFollowerStats { .. }
             | Self::UpdateMember { .. }
             | Self::UpdateOwnMember { .. }
+            | Self::UpdateOwnMemberProfile { .. }
             | Self::AddMemberRole { .. }
             | Self::RemoveMemberRole { .. }
             | Self::KickMember { .. }
@@ -1694,6 +1707,7 @@ impl ApiRequest {
             | Self::FetchFollowerStats { .. }
             | Self::UpdateMember { .. }
             | Self::UpdateOwnMember { .. }
+            | Self::UpdateOwnMemberProfile { .. }
             | Self::AddMemberRole { .. }
             | Self::RemoveMemberRole { .. }
             | Self::KickMember { .. }

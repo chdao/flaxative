@@ -1,0 +1,20 @@
+{
+  "user": {
+    "id": "1533492756723935786",
+    "username": "charles",
+    "discriminator": "0001",
+    "global_name": "Charles",
+    "avatar": null,
+    "avatar_color": null,
+    "flags": 0
+  },
+  "nick": "Charles in Lounge",
+  "avatar": "4f1d2c3b5a69788796a5b4c3d2e1f0a1",
+  "banner": "a_9e8d7c6b5a4938271605f4e3d2c1b0a9",
+  "accent_color": 4604377,
+  "roles": [],
+  "joined_at": "2026-08-03T09:44:51.208Z",
+  "mute": false,
+  "deaf": false,
+  "profile_flags": 2
+}

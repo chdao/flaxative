@@ -9,7 +9,12 @@
 //! like `S/guild/GuildRequestSchemas.ts` and `GuildMemberSearchSchemas.ts`.
 
 use fluxer_api::{ApiClient, ApiError};
-use fluxer_proto::models::{BanCreateRequest, MemberSearchRequest, MemberUpdateRequest};
+use std::time::Duration;
+
+use fluxer_proto::models::{
+    BanCreateRequest, MEMBER_BANNER_UNSET, MemberProfilePatch, MemberSearchRequest,
+    MemberUpdateRequest,
+};
 use fluxer_proto::{Snowflake, Timestamp, errors};
 use secrecy::SecretString;
 use serde_json::{Value, json};
@@ -32,6 +37,11 @@ const NOT_BANNED: &str = include_str!("../../../fixtures/errors/user_is_not_bann
 const TIMEOUT_TOO_LONG: &str =
     include_str!("../../../fixtures/errors/timeout_cannot_exceed_365_days.json");
 const NO_PERMISSION: &str = include_str!("../../../fixtures/errors/missing_permissions.json");
+const PROFILE_PATCH: &str =
+    include_str!("../../../fixtures/rest/member_profile_patch_request.json");
+const PROFILE_SAVED: &str =
+    include_str!("../../../fixtures/rest/member_profile_patch_response.json");
+const BIO_TOO_LONG: &str = include_str!("../../../fixtures/errors/profile_bio_too_long.json");
 const GUILD: Snowflake = Snowflake(1_533_494_601_170_563_073);
 /// Maya, the member of `member.json`.
 const MAYA: Snowflake = Snowflake(1_533_771_692_336_222_210);
@@ -117,6 +127,109 @@ async fn own_member_goes_to_me() {
         .update_own_member(GUILD, &MemberUpdateRequest::nick("Ada"))
         .await
         .expect("renamed");
+}
+
+/// The community profile (#1092): the patch's JSON to `PATCH …/members/@me`, the member answered
+/// is read.
+#[tokio::test]
+async fn own_member_profile_patch_path_and_body() {
+    let server = MockServer::start().await;
+    let body = fixture(PROFILE_PATCH);
+    Mock::given(method("PATCH"))
+        .and(path(ME_PATH))
+        .and(body_json(&body))
+        .respond_with(json_body(PROFILE_SAVED))
+        .expect(1)
+        .mount(&server)
+        .await;
+
+    let patch: MemberProfilePatch = serde_json::from_value(body).expect("patch fixture");
+    let member = client(&server)
+        .update_own_member_profile(GUILD, &patch)
+        .await
+        .expect("saved");
+    assert_eq!(member.user.id(), Snowflake(1_533_492_756_723_935_786));
+    assert_eq!(member.profile_flags, Some(MEMBER_BANNER_UNSET));
+    assert_eq!(member.accent_color, Some(4_604_377));
+}
+
+/// A validation refusal naming fields is `ApiError::Invalid` with their paths, so the form can
+/// show them under its fields.
+#[tokio::test]
+async fn own_member_profile_refusal_keeps_field_paths() {
+    let server = MockServer::start().await;
+    Mock::given(method("PATCH"))
+        .and(path(ME_PATH))
+        .respond_with(error_body(400, BIO_TOO_LONG))
+        .expect(1)
+        .mount(&server)
+        .await;
+
+    let patch = MemberProfilePatch {
+        bio: Some(Some("x".repeat(400))),
+        ..MemberProfilePatch::default()
+    };
+    let error = client(&server)
+        .update_own_member_profile(GUILD, &patch)
+        .await
+        .expect_err("refused");
+    let ApiError::Invalid { message, fields } = error else {
+        panic!("expected field errors, got {error:?}");
+    };
+    assert_eq!(message, fixture(BIO_TOO_LONG)["errors"][0]["message"]);
+    let paths: Vec<&str> = fields.iter().map(|field| field.path.as_str()).collect();
+    assert_eq!(paths, ["bio"]);
+}
+
+/// A save is never sent twice: a 500 and a short 429 are reported after one request each.
+#[tokio::test]
+async fn own_member_profile_is_never_repeated() {
+    let patch = MemberProfilePatch {
+        pronouns: Some(Some("they/them".into())),
+        ..MemberProfilePatch::default()
+    };
+
+    let server = MockServer::start().await;
+    Mock::given(method("PATCH"))
+        .and(path(ME_PATH))
+        .respond_with(error_body(
+            500,
+            r#"{"code":"GENERAL_ERROR","message":"Internal Server Error"}"#,
+        ))
+        .expect(1)
+        .mount(&server)
+        .await;
+    let error = client(&server)
+        .update_own_member_profile(GUILD, &patch)
+        .await
+        .expect_err("server error");
+    assert!(
+        matches!(error, ApiError::Http { status: 500, .. }),
+        "{error:?}"
+    );
+
+    let server = MockServer::start().await;
+    Mock::given(method("PATCH"))
+        .and(path(ME_PATH))
+        .respond_with(
+            ResponseTemplate::new(429)
+                .insert_header("retry-after", "1")
+                .set_body_raw(
+                    r#"{"code":"RATE_LIMITED","message":"You are being rate limited.","retry_after":1,"global":false}"#,
+                    "application/json",
+                ),
+        )
+        .expect(1)
+        .mount(&server)
+        .await;
+    let error = client(&server)
+        .update_own_member_profile(GUILD, &patch)
+        .await
+        .expect_err("rate limited");
+    assert!(
+        matches!(error, ApiError::RateLimited { retry_after } if retry_after == Duration::from_secs(1)),
+        "{error:?}"
+    );
 }
 
 /// Timeout with and without a reason, and "Remove timeout", as the fixtures hold them.

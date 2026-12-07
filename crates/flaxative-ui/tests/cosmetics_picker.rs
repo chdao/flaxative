@@ -83,7 +83,10 @@ fn open_sheet(app: &App) -> State {
 }
 
 #[test]
-fn guild_menu_has_edit_community_profile_only_when_supported() {
+/// "Edit community profile" opens the cosmetics sheet only with member cosmetics; without
+/// them it opens Settings → Profile with the community (Community profiles 7, #1092; spec
+/// §5.9).
+fn guild_menu_row_opens_the_sheet_only_when_supported() {
     let app = cosmetics_app(&[]);
     let row = guild_menu(&app, GUILD)
         .groups
@@ -104,16 +107,22 @@ fn guild_menu_has_edit_community_profile_only_when_supported() {
     community_profile::open_on(&mut state, &[UserAction::OpenCosmeticsPicker(GUILD)]);
     assert_eq!(community_profile::model(&app, &state), Some(GUILD));
 
-    // Without the capability: no row (the `guild_menu` golden is unchanged), no sheet, and
-    // opening it anyway sends nothing.
+    // Without the capability: the row opens the community's profile page, not the sheet;
+    // opening the sheet anyway shows nothing and sends nothing.
     let mut app = cosmetics_app_with(false, &[]);
-    assert!(
-        !guild_menu(&app, GUILD)
-            .groups
-            .iter()
-            .flatten()
-            .any(|item| item.label == EDIT_COMMUNITY_PROFILE)
-    );
+    let row = guild_menu(&app, GUILD)
+        .groups
+        .into_iter()
+        .flatten()
+        .find(|item| item.label == EDIT_COMMUNITY_PROFILE)
+        .expect("the row on every server");
+    match &row.kind {
+        MenuItemKind::Action(action) => assert_eq!(
+            debug(action),
+            debug(&UserAction::OpenCommunityProfile(GUILD))
+        ),
+        other => panic!("not an action row: {other:?}"),
+    }
     assert_eq!(community_profile::model(&app, &state), None);
     let effects = app.apply(CoreEvent::User(UserAction::OpenCosmeticsPicker(GUILD)));
     assert!(cosmetics_requests(&effects).is_empty());
@@ -174,6 +183,106 @@ fn sheet_has_name_banner_and_name_font_sections() {
             at(button);
         }
     }
+}
+
+/// The messages a left click on the sheet's text `label` publishes.
+fn click_on_sheet(app: &App, state: &State, label: &str) -> Vec<Message> {
+    let media = flaxative_ui::screens::main::media::State::default();
+    let fonts = LoadedFonts::default();
+    let mut harness = headless::Harness::sized(iced::Size::new(1280.0, 2000.0));
+    let mut frame =
+        harness.frame(community_profile::card(app, state, &media, &fonts).expect("the sheet"));
+    let at = harness
+        .placed(&mut frame)
+        .into_iter()
+        .find(|(text, _)| text == label)
+        .map(|(_, bounds)| bounds.center())
+        .unwrap_or_else(|| panic!("no {label:?} on the sheet"));
+    harness.click(&mut frame, at, iced::mouse::Button::Left)
+}
+
+#[test]
+/// Above the sections, under the community's name: the line saying what the community's
+/// profile page edits and its "Edit in Profile settings" button (Community profiles 12,
+/// #1092; spec §5.9).
+fn the_sheet_has_the_row_and_its_button() {
+    let app = listed(true);
+    let state = open_sheet(&app);
+    let texts = sheet_texts(&app, &state, &LoadedFonts::default());
+    let at = |label: &str| {
+        texts
+            .iter()
+            .position(|text| text == label)
+            .unwrap_or_else(|| panic!("no {label:?} in {texts:?}"))
+    };
+    assert_eq!(
+        community_profile::PROFILE_FIELDS_LINE,
+        "Nickname, avatar, banner, bio, pronouns and accent color"
+    );
+    assert_eq!(
+        community_profile::EDIT_IN_PROFILE_SETTINGS,
+        "Edit in Profile settings"
+    );
+    assert!(at(community_profile::TITLE) < at("Forked"));
+    assert!(at("Forked") < at(community_profile::PROFILE_FIELDS_LINE));
+    assert!(
+        at(community_profile::PROFILE_FIELDS_LINE)
+            < at(community_profile::EDIT_IN_PROFILE_SETTINGS)
+    );
+    assert!(at(community_profile::EDIT_IN_PROFILE_SETTINGS) < at(cosmetics_picker::NAME_BANNER));
+}
+
+#[test]
+/// "Edit in Profile settings" closes the sheet and tells the store
+/// `OpenCommunityProfile(guild)`, which opens Settings → Profile with the community as the
+/// scope (Community profiles 12, #1092; spec §5.9).
+fn the_button_closes_the_sheet_and_opens_the_page() {
+    let mut app = listed(true);
+    let mut state = open_sheet(&app);
+    // A draft in the picker goes with the sheet.
+    community_profile::update(
+        &mut state,
+        Message::Picker(Pick::Banner(Some(AURORA))),
+        &app,
+    );
+    let messages = click_on_sheet(&app, &state, community_profile::EDIT_IN_PROFILE_SETTINGS);
+    assert_eq!(messages, vec![Message::EditInSettings]);
+    let actions: Vec<UserAction> = messages
+        .into_iter()
+        .flat_map(|message| community_profile::update(&mut state, message, &app))
+        .collect();
+    assert_eq!(state, State::default(), "the sheet is closed");
+    assert_eq!(community_profile::model(&app, &state), None);
+    assert_eq!(
+        debug(&actions),
+        debug(&vec![UserAction::OpenCommunityProfile(GUILD)])
+    );
+
+    // Through the main screen: the sheet goes and the store opens the page on Forked.
+    let mut local = Local::default();
+    local.account.community_profile = open_sheet(&app);
+    let told = flaxative_ui::screens::main::update(
+        &mut local,
+        flaxative_ui::screens::main::Message::CommunityProfile(Message::EditInSettings),
+        &app,
+    );
+    assert_eq!(local.account.community_profile, State::default());
+    assert_eq!(
+        debug(&told),
+        debug(&vec![UserAction::OpenCommunityProfile(GUILD)])
+    );
+    for action in told {
+        app.apply(CoreEvent::User(action));
+    }
+    assert_eq!(app.ui.settings, Some(SettingsTab::MyProfile));
+    assert_eq!(
+        app.profile_edit.scope,
+        flaxative_core::profile_edit::community::ProfileScope::Community(GUILD)
+    );
+
+    // A closed sheet sends nothing.
+    let mut closed = State::default();
+    assert!(community_profile::update(&mut closed, Message::EditInSettings, &app).is_empty());
 }
 
 #[test]

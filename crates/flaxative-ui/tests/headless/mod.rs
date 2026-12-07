@@ -141,6 +141,36 @@ impl Harness {
         Some(collect.placed)
     }
 
+    /// The bounds of every container with the id `id` in what floats over the frame, in
+    /// window coordinates and layout order; `None` when nothing floats.
+    pub fn overlay_containers<Message>(
+        &mut self,
+        frame: &mut Frame<'_, Message>,
+        id: &'static str,
+    ) -> Option<Vec<Rectangle>> {
+        let mut overlay = frame.element.as_widget_mut().overlay(
+            &mut frame.tree,
+            Layout::new(&frame.node),
+            &self.renderer,
+            &Rectangle::with_size(self.size),
+            Vector::ZERO,
+        )?;
+        let node = overlay.as_overlay_mut().layout(&self.renderer, self.size);
+        let mut collect = Collect::default();
+        overlay
+            .as_overlay_mut()
+            .operate(Layout::new(&node), &self.renderer, &mut collect);
+        let wanted = iced::widget::Id::new(id);
+        Some(
+            collect
+                .containers
+                .into_iter()
+                .filter(|(id, _)| *id == wanted)
+                .map(|(_, bounds)| bounds)
+                .collect(),
+        )
+    }
+
     /// Delivers `event` to what floats over the frame (an open dropdown or popover) with
     /// the cursor at `at`, and returns what it published; nothing when nothing floats.
     pub fn overlay_event<Message>(
@@ -172,6 +202,40 @@ impl Harness {
         drop(shell);
         drop(overlay);
         published
+    }
+
+    /// [`Harness::overlay_event`], and whether what floats took the event for itself
+    /// (`Shell::capture_event`: the window's own shortcuts, Escape among them, never see it).
+    pub fn overlay_event_captured<Message>(
+        &mut self,
+        frame: &mut Frame<'_, Message>,
+        at: Point,
+        event: &Event,
+    ) -> (Vec<Message>, bool) {
+        let mut published = Vec::new();
+        let Some(mut overlay) = frame.element.as_widget_mut().overlay(
+            &mut frame.tree,
+            Layout::new(&frame.node),
+            &self.renderer,
+            &Rectangle::with_size(self.size),
+            Vector::ZERO,
+        ) else {
+            return (published, false);
+        };
+        let node = overlay.as_overlay_mut().layout(&self.renderer, self.size);
+        let mut shell = Shell::new(&mut published);
+        overlay.as_overlay_mut().update(
+            event,
+            Layout::new(&node),
+            mouse::Cursor::Available(at),
+            &self.renderer,
+            &mut clipboard::Null,
+            &mut shell,
+        );
+        let captured = shell.is_event_captured();
+        drop(shell);
+        drop(overlay);
+        (published, captured)
     }
 
     /// One frame of what floats over the frame as iced's runtime runs it, the cursor at

@@ -97,6 +97,127 @@ impl MemberUpdateRequest {
     }
 }
 
+/// `GuildMemberProfileFlags.AVATAR_UNSET`: the member shows the default avatar, ignoring the
+/// global one ("Don't show"; `fork:packages/constants/src/GuildConstants.ts:61-64`).
+pub const MEMBER_AVATAR_UNSET: u32 = 1;
+/// `GuildMemberProfileFlags.BANNER_UNSET`: the member shows no banner, only the accent colour,
+/// ignoring the global one ("Don't show").
+pub const MEMBER_BANNER_UNSET: u32 = 2;
+/// The longest member bio the server takes (`MyGuildMemberUpdateRequest.bio`, 1–320), in
+/// UTF-16 units.
+pub const MEMBER_BIO_MAX: usize = 320;
+/// The longest member pronouns the server takes (`MyGuildMemberUpdateRequest.pronouns`, 1–40).
+pub const MEMBER_PRONOUNS_MAX: usize = 40;
+
+/// The profile members of `PATCH /guilds/{g}/members/@me` (`MyGuildMemberUpdateRequest`,
+/// `fork:packages/schema/src/domains/guild/GuildRequestSchemas.ts:132-171`): the community
+/// profile's save (Community profiles; spec §6.1). Kept apart from [`MemberUpdateRequest`],
+/// which moderation uses and whose `Debug` prints the nickname.
+///
+/// Every member: `None` is absent (unchanged), `Some(None)` is `null` (cleared). `avatar` and
+/// `banner` are `data:` URIs. `Debug` shows the length of every text and picture, never its
+/// content.
+#[derive(Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
+pub struct MemberProfilePatch {
+    /// 1–[`MemberUpdateRequest::NICK_MAX`]; `null` clears the community nickname.
+    #[serde(
+        default,
+        deserialize_with = "present",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub nick: Option<Option<String>>,
+    /// A `data:` URI; `null` removes the community avatar.
+    #[serde(
+        default,
+        deserialize_with = "present",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub avatar: Option<Option<String>>,
+    /// A `data:` URI; `null` removes the community banner.
+    #[serde(
+        default,
+        deserialize_with = "present",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub banner: Option<Option<String>>,
+    /// 1–[`MEMBER_BIO_MAX`]; `null` clears it.
+    #[serde(
+        default,
+        deserialize_with = "present",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub bio: Option<Option<String>>,
+    /// 1–[`MEMBER_PRONOUNS_MAX`]; `null` clears them.
+    #[serde(
+        default,
+        deserialize_with = "present",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub pronouns: Option<Option<String>>,
+    /// `0xRRGGBB`; `null` goes back to the global one.
+    #[serde(
+        default,
+        deserialize_with = "present",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub accent_color: Option<Option<u32>>,
+    /// [`MEMBER_AVATAR_UNSET`] | [`MEMBER_BANNER_UNSET`]; `null` clears both.
+    #[serde(
+        default,
+        deserialize_with = "present",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub profile_flags: Option<Option<u32>>,
+}
+
+impl MemberProfilePatch {
+    /// Nothing would travel: the body would be `{}`.
+    #[must_use]
+    pub fn is_empty(&self) -> bool {
+        *self == Self::default()
+    }
+}
+
+/// A patch member's text: absent, `null`, or its length in bytes.
+struct PatchBytes<'a>(&'a Option<Option<String>>);
+
+impl fmt::Debug for PatchBytes<'_> {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        match self.0 {
+            Some(Some(text)) => write!(f, "Some(<{} bytes>)", text.len()),
+            Some(None) => f.write_str("null"),
+            None => f.write_str("absent"),
+        }
+    }
+}
+
+/// A patch member's number: absent, `null`, or the value.
+struct PatchValue<'a>(&'a Option<Option<u32>>);
+
+impl fmt::Debug for PatchValue<'_> {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        match self.0 {
+            Some(Some(value)) => write!(f, "Some({value})"),
+            Some(None) => f.write_str("null"),
+            None => f.write_str("absent"),
+        }
+    }
+}
+
+impl fmt::Debug for MemberProfilePatch {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        f.debug_struct("MemberProfilePatch")
+            .field("nick", &PatchBytes(&self.nick))
+            .field("avatar", &PatchBytes(&self.avatar))
+            .field("banner", &PatchBytes(&self.banner))
+            .field("bio", &PatchBytes(&self.bio))
+            .field("pronouns", &PatchBytes(&self.pronouns))
+            .field("accent_color", &PatchValue(&self.accent_color))
+            .field("profile_flags", &PatchValue(&self.profile_flags))
+            .finish()
+    }
+}
+
 /// Body of `PUT /guilds/{g}/bans/{u}` (`GuildBanCreateRequest`), as `banMemberRequest` in the
 /// original's `GuildCommands.ts` builds it: all three fields always, `reason` `null` when
 /// empty, `ban_duration_seconds` 0 for a permanent ban.

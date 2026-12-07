@@ -644,6 +644,14 @@ pub enum ApiResult {
         guild_id: Snowflake,
         member: Box<GuildMember>,
     },
+    /// The answer to
+    /// [`ApiRequest::UpdateOwnMemberProfile`](crate::ApiRequest::UpdateOwnMemberProfile): the
+    /// member as changed (Community profiles, #1092). Never `OwnMemberUpdated`, so the
+    /// nickname modal never takes a profile save for its own.
+    OwnMemberProfileSaved {
+        guild_id: Snowflake,
+        member: Box<GuildMember>,
+    },
     MemberRoleAdded {
         guild_id: Snowflake,
         user_id: Snowflake,
@@ -2073,6 +2081,10 @@ pub enum UserAction {
     ReadAloud(crate::read_aloud::machine::ReadAloudAction),
     /// Appended (voice messages, sub-project 15): the voice message modal and its keybind.
     VoiceNote(crate::chat::voice_note::VoiceNoteAction),
+    /// Appended (Community profiles, #1092; spec §5.9): "Edit community profile" of the guild
+    /// menu and the cosmetics sheet. Opens Settings → Profile on this community's profile;
+    /// until Community profiles plan Task 6 it only opens the Profile tab.
+    OpenCommunityProfile(Snowflake),
     /// Appended (member list ranges, #195): the rows the member list of `channel_id` shows,
     /// the first and the last in its viewport, and how many rows either side it wants loaded
     /// too. The core clamps it (`buffer` at most 256 rows, at most 700 rows shown) and ignores

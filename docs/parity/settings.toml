@@ -949,18 +949,18 @@ id = "profile-type"
 tab = "my_profile"
 label = "Profile type"
 tags = []
-status = "planned"
+status = "done"
 owner = "20"
-note = "Per-community profiles are not in the Profile plan's slice (Profile spec §12, §17 Q1; #1092): the page edits the global profile only. The parity remainder (20, Settings spec D20)."
+note = "Settings → Profile, above the form (Community profiles plan, #1092; `crates/flaxative-ui/src/screens/settings/profile.rs`, `flaxative_core::profile_edit::community`, `selectors::profile_edit::scope_row`, `docs/parity/profile.md` \"The community profile\"): a searchable select of \"Global profile\" then the user's communities in the rail's order with their icons; greyed while a form is dirty or saving; a community loads its profile afresh. The guild menu's \"Edit community profile\" leads there. Tests `crates/flaxative-ui/tests/settings_profile_scope.rs`, `crates/flaxative-core/tests/community_profile_reducer.rs`, `apps/flaxative/tests/community_profile_acceptance.rs`; screenshots `settings_profile_type`, `settings_profile_type_open`."
 
 [[setting]]
 id = "profile-community-nickname"
 tab = "my_profile"
 label = "Community nickname"
 tags = []
-status = "planned"
+status = "done"
 owner = "20"
-note = "With the per-community profile (#1092), the parity remainder (20, Settings spec D20). \"Change nickname\" for oneself is in the member menu today (Server administration 13, 27; `docs/parity/serveradmin.md`)."
+note = "Settings → Profile with a community chosen in \"Profile type\" (Community profiles plan, #1092; `crates/flaxative-ui/src/screens/settings/profile.rs`, `flaxative_core::profile_edit::community`, `docs/parity/profile.md`): at most 32, the display name as placeholder, greyed with \"You can't change your nickname here\" without `CHANGE_NICKNAME` or while timed out; saved with the community's profile by `PATCH /guilds/{g}/members/@me`. The member menu's \"Change nickname\" edits the same value. Tests `crates/flaxative-core/tests/community_profile_draft.rs`, `crates/flaxative-ui/tests/settings_profile_community.rs`, `apps/flaxative/tests/community_profile_acceptance.rs` (`no_nickname_permission`); screenshot `settings_profile_community_no_nickname`."
 
 [[setting]]
 id = "profile-bio"

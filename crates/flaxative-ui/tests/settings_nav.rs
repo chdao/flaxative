@@ -459,10 +459,15 @@ const MOVED_FROM_THE_SHELL: [(&str, u8); 1] = [("advanced-hardware-acceleration"
 /// Flaxative's own settings that another sub-project added to a section the skeleton gives to
 /// User settings (7), with that sub-project: "Show member name styles" in Accessibility →
 /// Visual (member cosmetics plan Task 33, owner 21: member cosmetics, #1486), and "Show community
-/// tags" under it (community tags, #1530, with the cosmetics).
-const ADDED_BY_LATER_SUB_PROJECTS: [(&str, u8); 2] = [
+/// tags" under it (community tags, #1530, with the cosmetics). Also the original's settings a
+/// follow-up built, once done, in a section the skeleton gives to User settings (7): "Profile
+/// type" and "Community nickname" on the Profile tab (Community profiles, #1092, owner 20: the
+/// parity remainder).
+const ADDED_BY_LATER_SUB_PROJECTS: [(&str, u8); 4] = [
     ("accessibility-show-member-name-styles", 21),
     ("accessibility-show-community-tags", 21),
+    ("profile-type", 20),
+    ("profile-community-nickname", 20),
 ];
 
 /// The follow-ups of User settings (Settings spec §4.2): 13 pop-out windows, 14 multiple

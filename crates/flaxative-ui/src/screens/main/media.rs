@@ -846,6 +846,23 @@ pub fn wanted(model: &MainModel, app: &App, local: &crate::app::Local) -> (Vec<U
             }
         }
         still.extend(super::profile_modal::badge_urls(&preview));
+        // In a community scope the card is the own popout in that community (Community
+        // profiles 11, #1092): its avatar and banner above are the member's (or the global
+        // ones), and it names the community with its icon.
+        if let flaxative_core::selectors::profile::MemberSince::Guild {
+            guild_icon: Some(icon),
+            ..
+        } = &preview.member_since
+        {
+            still.push(icon.still.clone());
+        }
+        // The communities' icons of "Profile type" (Community profiles 10, #1092), still.
+        still.extend(
+            flaxative_core::selectors::profile_edit::scope_row(app)
+                .communities
+                .into_iter()
+                .filter_map(|community| community.icon.map(|icon| icon.still)),
+        );
         // The art of the "Badges" section's rows (#1095).
         if let flaxative_core::selectors::profile_edit::BadgesSection::Loaded(rows) =
             flaxative_core::selectors::profile_edit::page(app).badges

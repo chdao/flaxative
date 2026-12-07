@@ -144,8 +144,10 @@ pub use message::{
     ReactionUsersPage, SendMessageRequest, TypingCooldowns,
 };
 pub use moderation::{
-    BanCreateRequest, GuildBan, JoinSourceType, MemberSearchRequest, MemberSearchResponse,
-    MemberSearchResult, MemberSearchSupplemental, MemberSort, MemberUpdateRequest,
+    BanCreateRequest, GuildBan, JoinSourceType, MEMBER_AVATAR_UNSET, MEMBER_BANNER_UNSET,
+    MEMBER_BIO_MAX, MEMBER_PRONOUNS_MAX, MemberProfilePatch, MemberSearchRequest,
+    MemberSearchResponse, MemberSearchResult, MemberSearchSupplemental, MemberSort,
+    MemberUpdateRequest,
 };
 pub use pins::{PinnedMessage, PinsPage, PinsQuery};
 pub use presence::{CUSTOM_STATUS_TEXT_LIMIT, CustomStatus, Presence};

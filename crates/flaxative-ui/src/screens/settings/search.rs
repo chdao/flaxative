@@ -278,9 +278,19 @@ fn panel_items(rows: &mut Rows<'_>, panel: &Panel) {
             rows.heading_with(accounts::ADD_AN_ACCOUNT, std::iter::empty::<&str>());
         }
         Panel::Profile(_) => {
+            // "Community nickname" is the community form's (Community profiles 10, #1092;
+            // `MyProfileIndex.ts:208-233`): found in either scope, as in the original.
             rows.heading(profile::PROFILE_CUSTOMIZATION, Some(profile::DESCRIPTION))
+                .row(
+                    profile::PROFILE_TYPE,
+                    Some(profile::PROFILE_TYPE_DESCRIPTION),
+                )
                 .row(profile::USERNAME, None)
                 .row(profile::DISPLAY_NAME, None)
+                .row(
+                    profile::COMMUNITY_NICKNAME,
+                    Some(profile::COMMUNITY_NICKNAME_DESCRIPTION),
+                )
                 .row(profile::PRONOUNS, None)
                 .row(
                     profile::PROFILE_LOCAL_TIME,

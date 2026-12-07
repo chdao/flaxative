@@ -59,6 +59,26 @@
 //! The preview is the profile popout's card over `selectors::profile_edit::preview`, its
 //! buttons inert. When the tab opens, the own profile is fetched once ([`sync`]) for what the
 //! user object does not carry; until it arrives the card shows the user object.
+//!
+//! Above the section, "Profile type" (Community profiles 10, #1092; spec §3.1, §9.2;
+//! `MP/my_profile_tab/ProfileTypeSelector.tsx`): a searchable select of "Global profile" and
+//! the user's communities in the rail's order, each with its icon or its acronym
+//! (`selectors::profile_edit::scope_row`), greyed and shut while a form is dirty or saving.
+//! Picking sends `ProfileAction::SelectScope`. In a community scope the line "You are
+//! editing your per-community profile. …" is under it, the section is "Profile customization
+//! for {name}", and its body is the store's `selectors::profile_edit::community`: a spinner
+//! while the community's profile loads, "Your community profile couldn't be loaded." with
+//! "Try again" (`ProfileAction::RetryCommunity`), or the community form beside its preview.
+//! The username row, "Display name", "Profile local time", the "Badges" panel, "Community
+//! tag" and "Name style" are global choices and are not drawn there (spec §5.10).
+//!
+//! The community form (Community profiles 11; spec §3.2, §3.3, §5.3–§5.5): "Community
+//! nickname", "Pronouns", the instance's notice without per-community profiles, the avatar's
+//! and the banner's three choices ("Use global profile", "Use custom image", "Don't show"),
+//! "Accent color" and "About me", each edit a `ProfileAction::Community`. "Use custom image"
+//! opens the same source picker, GIF provider and crop steps; the picture that comes back
+//! goes to the form of the scope ([`set_image`]), and its picture to the preview card
+//! ([`pictures`]).
 
 use std::collections::HashMap;
 use std::fmt;
@@ -67,10 +87,17 @@ use std::sync::Arc;
 
 use flaxative_core::admin::form::ImageValue;
 use flaxative_core::chat::port::{FileRef, FileSource};
+use flaxative_core::profile_edit::community::{
+    AssetChoice, AssetMode, CommunityField, ProfileScope,
+};
 use flaxative_core::profile_edit::images::BANNERS_NOT_ENABLED;
-use flaxative_core::profile_edit::{ImageSlot, ProfileAction, ProfileField, UsernameAction};
+use flaxative_core::profile_edit::{
+    ImageNotice, ImageSlot, ProfileAction, ProfileField, UsernameAction,
+};
 use flaxative_core::selectors::profile::ProfileLoad;
-use flaxative_core::selectors::profile_edit::{self, ProfilePage};
+use flaxative_core::selectors::profile_edit::{
+    self, CommunityForm, CommunityPage, ProfilePage, ScopeRow,
+};
 use flaxative_core::{App, SettingsTab, UserAction};
 use iced::widget::image::Handle;
 use iced::widget::{Column, column, container, responsive, row, text};
@@ -97,6 +124,54 @@ use flaxative_core::selectors::cosmetics::personal_card;
 pub const PROFILE_CUSTOMIZATION: &str = "Profile customization";
 /// `EDIT_YOUR_PROFILE_APPEARANCE_AND_SEE_A_LIVE_DESCRIPTOR` (`MyProfileTab.tsx:114`).
 pub const DESCRIPTION: &str = "Edit your profile appearance and see a live preview";
+/// `PROFILE_TYPE_DESCRIPTOR` (`UserMessageDescriptors.ts:688`): the selector's label.
+pub const PROFILE_TYPE: &str = profile_edit::PROFILE_TYPE;
+/// `SWITCH_BETWEEN_YOUR_GLOBAL_PROFILE_AND_PER_COMMUNITY_DESCRIPTOR`
+/// (`MyProfileIndex.ts:100-103`): the search row's description of "Profile type".
+pub const PROFILE_TYPE_DESCRIPTION: &str =
+    "Switch between your global profile and per-community profiles";
+/// `COMMUNITY_NICKNAME_DESCRIPTOR` (`MyProfileTab.tsx:840-862`): the community form's first
+/// field, and its search row.
+pub const COMMUNITY_NICKNAME: &str = "Community nickname";
+/// `CHANGE_YOUR_NICKNAME_FOR_A_COMMUNITY_PROFILE_DESCRIPTOR` (`MyProfileIndex.ts:108-111`):
+/// the search row's description of "Community nickname".
+pub const COMMUNITY_NICKNAME_DESCRIPTION: &str = "Change your nickname for a community profile";
+/// `THIS_NICKNAME_WILL_ONLY_BE_VISIBLE_IN_THIS_COMMUNITY_DESCRIPTOR` (`MyProfileTab.tsx:855-860`):
+/// the community nickname's footer.
+pub const NICKNAME_FOOTER: &str = "This nickname will only be visible in this community";
+/// `YOU_CAN_T_CHANGE_YOUR_NICKNAME_HERE_DESCRIPTOR` (`MyProfileTab.tsx:146-153, 855-860`): its
+/// footer without `CHANGE_NICKNAME` (or timed out), the field greyed.
+pub const NICKNAME_NOT_ALLOWED: &str = "You can't change your nickname here";
+/// The three choices of a community picture (`UserMessageDescriptors.ts:663-675`,
+/// `AvatarUploader.tsx:337-357`, `BannerUploader.tsx:133-152`).
+pub const USE_GLOBAL_PROFILE: &str = "Use global profile";
+pub const USE_CUSTOM_IMAGE: &str = "Use custom image";
+pub const DONT_SHOW: &str = "Don't show";
+/// The avatar's choices' descriptions, in the order "Use global profile", "Use custom image",
+/// "Don't show" (`AvatarUploader.tsx:30-42`).
+pub const AVATAR_MODE_DESCRIPTIONS: [&str; 3] = [
+    "Show your global profile avatar in this community",
+    "Upload a custom avatar for this community",
+    "Show default avatar, ignoring your global profile",
+];
+/// The banner's (`BannerUploader.tsx:52-70`).
+pub const BANNER_MODE_DESCRIPTIONS: [&str; 3] = [
+    "Show your global profile banner in this community",
+    "Upload a custom banner for this community",
+    "Show accent color only, ignoring your global profile",
+];
+/// The notice without per-community profiles (`MyProfileTab.tsx:902-904`).
+pub const NOT_ENABLED_NOTICE: &str = profile_edit::NOT_ENABLED_NOTICE;
+
+/// `PROFILE_CUSTOMIZATION_FOR_DESCRIPTOR` (`MyProfileTab.tsx:121-124`): the section's title
+/// in a community scope, "Profile customization" in the global one.
+#[must_use]
+pub fn customization_title(guild_name: Option<&str>) -> String {
+    match guild_name {
+        Some(name) => format!("{PROFILE_CUSTOMIZATION} for {name}"),
+        None => PROFILE_CUSTOMIZATION.to_owned(),
+    }
+}
 /// `MyProfileTabUsernameSection.tsx:74`.
 pub const USERNAME: &str = "Username";
 /// `MyProfileTabUsernameSection.tsx:101`.
@@ -389,6 +464,26 @@ pub enum Message {
     BadgeVariant(flaxative_core::profile_edit::badges::BadgeVariant, bool),
     /// "Try again" of the badges.
     RetryBadges,
+    /// "Profile type": edit this profile (Community profiles 10, #1092).
+    Scope(ProfileScope),
+    /// "Try again" of a community profile that could not be loaded.
+    RetryCommunity,
+    /// The community form (Community profiles 11): "Community nickname" as typed.
+    Nick(String),
+    /// Its pronouns, as typed.
+    CommunityPronouns(String),
+    /// Its "About me", as typed.
+    CommunityBio(String),
+    /// Its accent colour, typed or picked.
+    CommunityAccent(u32),
+    /// The colour picker's "Reset".
+    CommunityAccentReset,
+    /// "Use global profile" or "Don't show" of a picture ("Use custom image" is
+    /// [`Message::Change`]: the source picker).
+    Mode(
+        ImageSlot,
+        flaxative_core::profile_edit::community::AssetMode,
+    ),
 }
 
 impl fmt::Debug for Message {
@@ -459,6 +554,17 @@ impl fmt::Debug for Message {
                 .field(on)
                 .finish(),
             Self::RetryBadges => f.write_str("RetryBadges"),
+            Self::Scope(scope) => f.debug_tuple("Scope").field(scope).finish(),
+            Self::RetryCommunity => f.write_str("RetryCommunity"),
+            Self::Nick(text) => f.debug_tuple("Nick").field(&len(text)).finish(),
+            Self::CommunityPronouns(text) => f
+                .debug_tuple("CommunityPronouns")
+                .field(&len(text))
+                .finish(),
+            Self::CommunityBio(text) => f.debug_tuple("CommunityBio").field(&len(text)).finish(),
+            Self::CommunityAccent(color) => f.debug_tuple("CommunityAccent").field(color).finish(),
+            Self::CommunityAccentReset => f.write_str("CommunityAccentReset"),
+            Self::Mode(slot, mode) => f.debug_tuple("Mode").field(slot).field(mode).finish(),
         }
     }
 }
@@ -531,11 +637,58 @@ fn edit(field: ProfileField) -> Outcome {
     Outcome::Action(UserAction::Profile(ProfileAction::Edit(field)))
 }
 
-fn set_image(slot: ImageSlot, file: Option<FileRef>) -> Outcome {
-    edit(match slot {
-        ImageSlot::Avatar => ProfileField::Avatar(file),
-        ImageSlot::Banner => ProfileField::Banner(file),
-    })
+fn community_edit(field: CommunityField) -> Outcome {
+    Outcome::Action(UserAction::Profile(ProfileAction::Community(field)))
+}
+
+/// A picture picked (`Some`) or removed (`None`) for the form of `scope` (plan Decision 9):
+/// the global form's `Avatar` / `Banner`; a community's picked file, or "Remove", which is
+/// "Use global profile" there (`AvatarUploader.tsx:375-410`).
+fn set_image(scope: ProfileScope, slot: ImageSlot, file: Option<FileRef>) -> Outcome {
+    match scope {
+        ProfileScope::Global => edit(match slot {
+            ImageSlot::Avatar => ProfileField::Avatar(file),
+            ImageSlot::Banner => ProfileField::Banner(file),
+        }),
+        ProfileScope::Community(_) => community_edit(match (slot, file) {
+            (ImageSlot::Avatar, Some(file)) => CommunityField::Avatar(file),
+            (ImageSlot::Banner, Some(file)) => CommunityField::Banner(file),
+            (ImageSlot::Avatar, None) => CommunityField::AvatarMode(AssetMode::Inherit),
+            (ImageSlot::Banner, None) => CommunityField::BannerMode(AssetMode::Inherit),
+        }),
+    }
+}
+
+/// Whether "Use custom image" of `slot` may be chosen in the community scope (spec §5.4); in
+/// the global scope, always.
+fn custom_allowed(app: &App, slot: ImageSlot) -> bool {
+    let ProfileScope::Community(guild_id) = app.profile_edit.scope else {
+        return true;
+    };
+    let rights = profile_edit::rights(app, guild_id);
+    match slot {
+        ImageSlot::Avatar => rights.custom_avatar(),
+        ImageSlot::Banner => rights.custom_banner(),
+    }
+}
+
+/// The community edit of the scope, when it is a community's.
+fn scoped_community(app: &App) -> Option<&flaxative_core::profile_edit::community::CommunityEdit> {
+    let ProfileScope::Community(guild_id) = app.profile_edit.scope else {
+        return None;
+    };
+    app.profile_edit
+        .community
+        .as_ref()
+        .filter(|edit| edit.guild_id == guild_id)
+}
+
+/// The refused-picture alert of the scope's form.
+fn notice(app: &App) -> Option<ImageNotice> {
+    match app.profile_edit.scope {
+        ProfileScope::Global => app.profile_edit.notice,
+        ProfileScope::Community(_) => scoped_community(app).and_then(|edit| edit.notice),
+    }
 }
 
 /// The media type without parameters, in lower case.
@@ -587,7 +740,19 @@ pub fn keeps_its_bytes(bytes: &[u8]) -> bool {
 /// Applies `message` and says what the shell has to do.
 pub fn update(state: &mut State, message: Message, app: &App) -> Outcome {
     let limits = flaxative_core::profile_edit::limits(&app.session);
+    let scope = app.profile_edit.scope;
     match message {
+        Message::Nick(nick) => community_edit(CommunityField::Nick(nick)),
+        Message::CommunityPronouns(text) => community_edit(CommunityField::Pronouns(text)),
+        Message::CommunityBio(text) => community_edit(CommunityField::Bio(text)),
+        Message::CommunityAccent(color) => community_edit(CommunityField::AccentColor(Some(color))),
+        Message::CommunityAccentReset => community_edit(CommunityField::AccentColor(None)),
+        // "Use custom image" changes nothing yet: the source picker (plan Decision 5).
+        Message::Mode(slot, AssetMode::Custom) => update(state, Message::Change(slot), app),
+        Message::Mode(_, _) if scope == ProfileScope::Global => Outcome::None,
+        Message::Mode(ImageSlot::Avatar, mode) => community_edit(CommunityField::AvatarMode(mode)),
+        Message::Mode(ImageSlot::Banner, mode) => community_edit(CommunityField::BannerMode(mode)),
+        Message::Change(slot) if !custom_allowed(app, slot) => Outcome::None,
         Message::GlobalName(name) => edit(ProfileField::GlobalName(name)),
         Message::Pronouns(pronouns) => edit(ProfileField::Pronouns(pronouns)),
         Message::Bio(bio) => edit(ProfileField::Bio(bio)),
@@ -629,7 +794,7 @@ pub fn update(state: &mut State, message: Message, app: &App) -> Outcome {
             state.gif_failed = None;
             Outcome::None
         }
-        Message::Remove(slot) => set_image(slot, None),
+        Message::Remove(slot) => set_image(scope, slot, None),
         Message::Picked(_, None) => Outcome::None,
         Message::Picked(slot, Some(file)) => {
             // A file the store will refuse (too large, not an image), an SVG (nothing here
@@ -645,15 +810,15 @@ pub fn update(state: &mut State, message: Message, app: &App) -> Outcome {
                     max: usize::try_from(limits.avatar_max).unwrap_or(usize::MAX),
                     file,
                 }),
-                _ => set_image(slot, Some(file)),
+                _ => set_image(scope, slot, Some(file)),
             }
         }
-        Message::Read { slot, file, bytes } => read(state, slot, file, bytes, &limits),
-        Message::Crop(message) => crop(state, message, limits.avatar_max),
+        Message::Read { slot, file, bytes } => read(state, slot, file, bytes, &limits, scope),
+        Message::Crop(message) => crop(state, message, limits.avatar_max, scope),
         Message::Cropped(file) => match state.cropped.take() {
             Some((slot, picture)) => {
                 state.previews.insert(file.id, picture);
-                set_image(slot, Some(file))
+                set_image(scope, slot, Some(file))
             }
             None => Outcome::None,
         },
@@ -686,6 +851,13 @@ pub fn update(state: &mut State, message: Message, app: &App) -> Outcome {
         }),
         Message::BadgeVariant(variant, on) => edit(ProfileField::BadgeVariant { variant, on }),
         Message::RetryBadges => Outcome::Action(UserAction::Profile(ProfileAction::RetryBadges)),
+        // The store refuses it while a form is dirty or saving (the bar flashes).
+        Message::Scope(scope) => {
+            Outcome::Action(UserAction::Profile(ProfileAction::SelectScope(scope)))
+        }
+        Message::RetryCommunity => {
+            Outcome::Action(UserAction::Profile(ProfileAction::RetryCommunity))
+        }
         // Saved at once, as a whole; nothing while not live (the rows are off then).
         Message::WearTag(guild) => match flaxative_core::guild_tags::wear_model(app) {
             Some(model) if model.live && model.pending.is_none() && model.worn != guild => {
@@ -786,6 +958,7 @@ fn read(
     file: FileRef,
     bytes: Option<Arc<Vec<u8>>>,
     limits: &flaxative_core::profile_edit::ProfileLimits,
+    scope: ProfileScope,
 ) -> Outcome {
     let animated = matches!(media_type(&file).as_str(), "image/gif" | "image/apng")
         || bytes.as_ref().is_some_and(|bytes| keeps_its_bytes(bytes));
@@ -820,14 +993,19 @@ fn read(
         }
         None => {}
     }
-    set_image(slot, Some(file))
+    set_image(scope, slot, Some(file))
 }
 
 fn rgba_handle(picture: &::image::RgbaImage) -> Handle {
     Handle::from_rgba(picture.width(), picture.height(), picture.as_raw().clone())
 }
 
-fn crop(state: &mut State, message: group_settings::Message, max_bytes: u64) -> Outcome {
+fn crop(
+    state: &mut State,
+    message: group_settings::Message,
+    max_bytes: u64,
+    scope: ProfileScope,
+) -> Outcome {
     use group_settings::Message as Step;
     let busy = state.crop.as_ref().is_some_and(|open| open.busy.is_some());
     match message {
@@ -838,7 +1016,7 @@ fn crop(state: &mut State, message: group_settings::Message, max_bytes: u64) -> 
         // While the animated crop runs, only "Cancel" does anything.
         _ if busy => Outcome::None,
         Step::CropSkip => match state.crop.take() {
-            Some(open) => skip(state, open),
+            Some(open) => skip(state, open, scope),
             None => Outcome::None,
         },
         Step::CropSave => {
@@ -847,7 +1025,7 @@ fn crop(state: &mut State, message: group_settings::Message, max_bytes: u64) -> 
             };
             // Untouched and skippable: the file goes as picked (`handleSave`).
             if !open.crop.has_edits() && open.crop.skip {
-                return skip(state, open);
+                return skip(state, open, scope);
             }
             if let Some(bytes) = &open.animated {
                 let job = open.crop.animated_job(Arc::clone(bytes), max_bytes);
@@ -879,9 +1057,9 @@ fn crop(state: &mut State, message: group_settings::Message, max_bytes: u64) -> 
 }
 
 /// "Skip cropping": the file goes as picked, its picture as the preview.
-fn skip(state: &mut State, open: AvatarCrop) -> Outcome {
+fn skip(state: &mut State, open: AvatarCrop, scope: ProfileScope) -> Outcome {
     state.previews.insert(open.file.id, open.picture);
-    set_image(open.slot, Some(open.file))
+    set_image(scope, open.slot, Some(open.file))
 }
 
 /// The animated crop of the pick `file_id` moved on: its progress on the save button, the
@@ -948,7 +1126,14 @@ fn on_tab(app: &App) -> bool {
 /// crop step and forgets the card's draft; the pictures go with the form. The card's draft
 /// is also forgotten, and its lists asked for again, when the window shows another account.
 pub fn sync(state: &mut State, app: &App) -> Vec<UserAction> {
-    if app.profile_edit.form.is_none() {
+    // The pictures go once no form can hold a picked file (plan Decision 10): a dirty
+    // community draft waiting with its scope keeps its own.
+    let community_form = app
+        .profile_edit
+        .community
+        .as_ref()
+        .is_some_and(|edit| edit.form.is_some());
+    if app.profile_edit.form.is_none() && !community_form {
         state.previews.clear();
         state.cropped = None;
     }
@@ -1011,7 +1196,7 @@ pub fn takes_escape(state: &State, app: &App) -> bool {
             || state.gif.is_some()
             || state.gif_failed.is_some()
             || state.local_time
-            || app.profile_edit.notice.is_some()
+            || notice(app).is_some()
             || state.your_banner.confirm().is_some())
 }
 
@@ -1033,19 +1218,31 @@ pub fn escape(state: &mut State, app: &App) -> Option<Vec<UserAction>> {
     if state.your_banner.escape() {
         return Some(Vec::new());
     }
-    app.profile_edit
-        .notice
+    notice(app)
         .is_some()
         .then(|| vec![UserAction::Profile(ProfileAction::DismissNotice)])
 }
 
-/// The pictures of the draft's picked avatar and banner, for the preview card.
+/// The pictures of the draft's picked avatar and banner, for the preview card: the global
+/// form's, or in a community scope the community form's (plan Decision 10).
 #[must_use]
 pub fn pictures(state: &State, app: &App) -> Pictures {
     let picked = |value: &ImageValue| match value {
         ImageValue::Picked(file) => state.previews.get(&file.id).cloned(),
         ImageValue::Server(_) => None,
     };
+    if app.profile_edit.scope != ProfileScope::Global {
+        let chosen = |choice: &AssetChoice| match choice {
+            AssetChoice::Custom(value) => picked(value),
+            AssetChoice::Inherit | AssetChoice::Unset => None,
+        };
+        return scoped_community(app)
+            .and_then(|edit| edit.form.as_ref())
+            .map_or_else(Pictures::default, |form| Pictures {
+                avatar: chosen(&form.draft.avatar),
+                banner: chosen(&form.draft.banner),
+            });
+    }
     app.profile_edit
         .form
         .as_ref()
@@ -1068,7 +1265,7 @@ pub fn display_name_placeholder(page: &ProfilePage) -> &str {
 pub fn covered(app: &App, state: &State) -> bool {
     state.crop.is_some()
         || state.local_time
-        || app.profile_edit.notice.is_some()
+        || notice(app).is_some()
         || flaxative_core::selectors::profile_edit::username(app).is_some()
         || crate::screens::main::camera_preview::model(app, false).is_some()
 }
@@ -1151,7 +1348,7 @@ pub fn over<'a, M: Clone + 'a>(
         let card = local_time_modal(&page).map(map);
         return modal::over(screen, card, map(Message::CloseLocalTime));
     }
-    if let Some(notice) = app.profile_edit.notice {
+    if let Some(notice) = notice(app) {
         let card = modal::card(
             notice.title(),
             Some(map(Message::DismissNotice)),
@@ -1197,9 +1394,38 @@ pub fn gif_wanted(app: &App, state: &State) -> (Vec<url::Url>, Vec<url::Url>) {
     }
 }
 
+/// What the `profile-customization` panel draws, as the store has it: the global page, the
+/// "Profile type" selector and, in a community scope, the community page.
+#[derive(Clone, Debug, Default, PartialEq, Eq)]
+pub struct ProfilePanel {
+    pub page: ProfilePage,
+    pub scope: ScopeRow,
+    /// `None` in the global scope.
+    pub community: Option<CommunityPage>,
+}
+
+/// The panel of the store `app`.
+#[must_use]
+pub fn panel(app: &App) -> ProfilePanel {
+    ProfilePanel {
+        page: profile_edit::page(app),
+        scope: profile_edit::scope_row(app),
+        community: profile_edit::community(app),
+    }
+}
+
+/// Whether the section `section` of `tab` is not drawn: the "Badges" panel is the global
+/// profile's, and is left out in a community scope (spec §5.10).
+#[must_use]
+pub fn hidden(app: &App, tab: SettingsTab, section: &str) -> bool {
+    tab == SettingsTab::MyProfile
+        && section == "profile-badges"
+        && app.profile_edit.scope != ProfileScope::Global
+}
+
 /// The page with its preview, laid out for the panel's width (side by side from
-/// [`WIDE_FROM`]), and, on a server with member cosmetics, the "Name style" card under it
-/// (its fonts drawn once `fonts` has them).
+/// [`WIDE_FROM`]), and, in the global scope on a server with member cosmetics, the "Name
+/// style" card under it (its fonts drawn once `fonts` has them).
 pub fn view<'a>(
     app: &'a App,
     state: &'a State,
@@ -1207,11 +1433,19 @@ pub fn view<'a>(
     fonts: Option<&'a LoadedFonts>,
 ) -> Element<'a, Message> {
     let page: Element<'a, Message> = responsive(move |size| {
-        let page = profile_edit::page(app);
-        layout(&page, Some(preview(app, state, media)), size.width)
+        layout(
+            &panel(app),
+            Some(preview(app, state, media)),
+            size.width,
+            Some(media),
+        )
     })
     .height(Shrink)
     .into();
+    // "Community tag" and "Name style" are for every community at once (spec §5.10).
+    if app.profile_edit.scope != ProfileScope::Global {
+        return page;
+    }
     let page = match community_tag(app, media) {
         Some(section) => column![page, section].spacing(ROWS_GAP).into(),
         None => page,
@@ -1430,9 +1664,257 @@ pub fn name_style<'a>(
 }
 
 /// The page without its preview: what a view that does not hold the store for its whole
-/// life can draw (the card renders the bio with the store's emoji and mentions).
-pub fn view_form<'a>(page: &ProfilePage) -> Element<'a, Message> {
-    layout(page, None, 0.0)
+/// life can draw (the card renders the bio with the store's emoji and mentions). The
+/// selector's communities show their acronyms.
+pub fn view_form<'a>(panel: &ProfilePanel) -> Element<'a, Message> {
+    layout(panel, None, 0.0, None)
+}
+
+/// `.container { margin-bottom: 1rem }` (`ProfileTypeSelector.module.css:3-5`): the selector
+/// above the section.
+const SELECTOR_GAP: f32 = 16.0;
+/// `.loadingContainer { padding: 3rem 0 }` (`MyProfileTab.module.css:3-9`).
+const LOADING_PADDING: f32 = 48.0;
+/// The id of the community page's spinner.
+pub const COMMUNITY_LOADING_ID: &str = "settings-profile-community-loading";
+
+/// "Profile type" (`ProfileTypeSelector.tsx`): the label, the searchable select of "Global
+/// profile" and the user's communities (their icons once `media` has them, else their
+/// acronyms, 28 px round), at half opacity and shut while `row.disabled`; in a community
+/// scope, the line under it (14 px, muted, 8 px above).
+fn scope_selector<'a>(row: &ScopeRow, media: Option<&media::State>) -> Element<'a, Message> {
+    let mut choices = vec![form::Choice::new(
+        ProfileScope::Global,
+        profile_edit::GLOBAL_PROFILE,
+    )];
+    choices.extend(row.communities.iter().map(|community| {
+        let image = community
+            .icon
+            .as_ref()
+            .and_then(|icon| media?.images.get(&icon.still))
+            .cloned();
+        let picture = match image {
+            Some(handle) => form::ChoicePicture::Image(handle),
+            None => form::ChoicePicture::Acronym(crate::screens::main::acronym(&community.name)),
+        };
+        form::Choice::new(
+            ProfileScope::Community(community.guild_id),
+            community.name.clone(),
+        )
+        .picture(Some(picture))
+    }));
+    // `.label.disabled`: the label greys with the field.
+    let alpha = if row.disabled { 0.5 } else { 1.0 };
+    let title = text(PROFILE_TYPE)
+        .size(LABEL_SIZE)
+        .line_height(Pixels(LABEL_LINE_HEIGHT))
+        .font(FONT_SANS_MEDIUM)
+        .style(move |theme: &Theme| text::Style {
+            color: Some(theme.colors().text_primary.scale_alpha(alpha)),
+        });
+    let select = form::select(&choices, Some(&row.selected), Message::Scope).disabled(row.disabled);
+    let line = matches!(row.selected, ProfileScope::Community(_))
+        .then(|| note(profile_edit::EDITING_COMMUNITY_PROFILE));
+    column![title, select]
+        .push(line)
+        .spacing(LABEL_GAP)
+        .width(Fill)
+        .into()
+}
+
+/// A community scope's section body (spec §5.2): the spinner alone while its profile loads,
+/// "Your community profile couldn't be loaded." with "Try again", or the community form
+/// beside `preview`.
+fn community_body<'a>(
+    page: &CommunityPage,
+    preview: Option<Element<'a, Message>>,
+    width: f32,
+) -> Element<'a, Message> {
+    use flaxative_core::selectors::profile_edit::{COMMUNITY_LOAD_FAILED, TRY_AGAIN};
+    match page {
+        CommunityPage::Loading => {
+            container(crate::screens::entity_settings::invite_list::spinner())
+                .id(iced::widget::Id::new(COMMUNITY_LOADING_ID))
+                .center_x(Fill)
+                .padding([LOADING_PADDING, 0.0])
+                .into()
+        }
+        CommunityPage::Failed => row![
+            note(COMMUNITY_LOAD_FAILED),
+            small(TRY_AGAIN, false, Some(Message::RetryCommunity)),
+        ]
+        .spacing(BADGE_ITEM_GAP)
+        .align_y(Center)
+        .into(),
+        CommunityPage::Ready(form) => beside(community_rows(form), preview, width),
+    }
+}
+
+/// The community form's rows (spec §3.2, §5.3–§5.5; `MyProfileTab.tsx:840-974`): "Community
+/// nickname" where "Display name" is on the global page, "Pronouns", without per-community
+/// profiles the instance's notice, the avatar's and the banner's three choices, "Accent
+/// color" and "About me". Every control is disabled while the account may not edit its
+/// profile (spec §5.11); without per-community profiles "Use custom image", the colour and
+/// the bio are (spec §5.5).
+fn community_rows<'a>(form: &CommunityForm) -> Element<'a, Message> {
+    let open = form.locked.is_none();
+    let per_guild = form.rights.per_guild;
+    let nick = column![
+        field(
+            COMMUNITY_NICKNAME,
+            synced(&form.nick_placeholder, &form.nick)
+                .on_input_maybe((open && form.can_change_nick).then_some(Message::Nick)),
+            form.errors.nick.clone(),
+        ),
+        note(if form.can_change_nick {
+            NICKNAME_FOOTER
+        } else {
+            NICKNAME_NOT_ALLOWED
+        }),
+    ]
+    .spacing(LABEL_GAP);
+    let pronouns = field(
+        PRONOUNS,
+        synced("", &form.pronouns).on_input_maybe(open.then_some(Message::CommunityPronouns)),
+        form.errors.pronouns.clone(),
+    );
+    let notice = (!per_guild).then(|| {
+        crate::screens::settings::system_shortcuts::warning_alert(None, NOT_ENABLED_NOTICE, None)
+    });
+    let accent = Column::new()
+        .push(
+            color_field::view(
+                form.accent_color.unwrap_or(DEFAULT_ACCENT_COLOR),
+                Message::CommunityAccent,
+            )
+            .label(ACCENT_COLOR)
+            .description(ACCENT_COLOR_DESCRIPTION)
+            .reset_to(DEFAULT_ACCENT_COLOR, Message::CommunityAccentReset)
+            .disabled(!open || !per_guild),
+        )
+        .push(form.errors.accent_color.clone().map(error_text))
+        .spacing(LABEL_GAP);
+    column![nick, pronouns]
+        .push(notice)
+        .push(mode_row(ImageSlot::Avatar, form))
+        .push(mode_row(ImageSlot::Banner, form))
+        .push(accent)
+        .push(community_bio_row(form))
+        .spacing(ROWS_GAP)
+        .width(Fill)
+        .into()
+}
+
+/// A community picture (spec §3.3, §5.4; `AvatarUploader.tsx:337-410`,
+/// `BannerUploader.tsx:133-152, 303-330`): its label, the three choices with their
+/// descriptions, the server's checked; in "Use custom image", "Change …" and, with a
+/// picture, "Remove …" under them. "Use custom image" opens the source picker
+/// ([`Message::Change`]) and is greyed where the account may not have one (still checked if
+/// it is the choice); "Remove" is "Use global profile".
+fn mode_row<'a>(slot: ImageSlot, form: &CommunityForm) -> Element<'a, Message> {
+    let open = form.locked.is_none();
+    let (title, mode, has_picture, custom, descriptions, change, remove, error) = match slot {
+        ImageSlot::Avatar => (
+            AVATAR,
+            form.avatar,
+            form.has_avatar,
+            form.rights.custom_avatar(),
+            AVATAR_MODE_DESCRIPTIONS,
+            CHANGE_AVATAR,
+            REMOVE_AVATAR,
+            form.errors.avatar.clone(),
+        ),
+        ImageSlot::Banner => (
+            BANNER,
+            form.banner,
+            form.has_banner,
+            form.rights.custom_banner(),
+            BANNER_MODE_DESCRIPTIONS,
+            CHANGE_BANNER,
+            REMOVE_BANNER,
+            form.errors.banner.clone(),
+        ),
+    };
+    let options = [
+        (AssetMode::Inherit, USE_GLOBAL_PROFILE, descriptions[0]),
+        (AssetMode::Custom, USE_CUSTOM_IMAGE, descriptions[1]),
+        (AssetMode::Unset, DONT_SHOW, descriptions[2]),
+    ]
+    .map(|(value, label, description)| form::RadioOption {
+        value,
+        label,
+        description: Some(description),
+        disabled: value == AssetMode::Custom && !custom,
+    });
+    let radios = form::radio_options(&options, Some(mode), !open, move |picked| match picked {
+        AssetMode::Custom => Message::Change(slot),
+        other => Message::Mode(slot, other),
+    });
+    let live = open && custom;
+    let buttons = (mode == AssetMode::Custom).then(|| {
+        let mut buttons = vec![small(change, true, live.then_some(Message::Change(slot)))];
+        if has_picture {
+            buttons.push(small(remove, false, live.then_some(Message::Remove(slot))));
+        }
+        iced::widget::Row::with_children(buttons).spacing(BUTTONS_GAP)
+    });
+    column![label(title), radios]
+        .push(buttons)
+        .push(error.map(error_text))
+        .spacing(LABEL_GAP)
+        .into()
+}
+
+/// "About me" of a community (`MyProfileTab.tsx:948-974`): the characters left of its
+/// maximum (at most 320), the field with the global bio as its placeholder when there is
+/// one; disabled and at half opacity without per-community profiles (spec §5.5).
+fn community_bio_row<'a>(form: &CommunityForm) -> Element<'a, Message> {
+    let per_guild = form.rights.per_guild;
+    let alpha = if per_guild { 1.0 } else { 0.5 };
+    let max = i64::try_from(form.bio_max).unwrap_or(i64::MAX);
+    let used = i64::try_from(form.bio_length).unwrap_or(i64::MAX);
+    let left = max.saturating_sub(used);
+    let counter = text(left.to_string())
+        .font(FONT_MONO)
+        .size(COUNTER_SIZE)
+        .line_height(Pixels(COUNTER_LINE_HEIGHT))
+        .style(move |theme: &Theme| text::Style {
+            color: Some(
+                if left < COUNTER_NEAR {
+                    theme.colors().status_danger
+                } else {
+                    theme.colors().text_tertiary
+                }
+                .scale_alpha(alpha),
+            ),
+        });
+    let title = text(ABOUT_ME)
+        .size(LABEL_SIZE)
+        .line_height(Pixels(LABEL_LINE_HEIGHT))
+        .font(FONT_SANS_MEDIUM)
+        .style(move |theme: &Theme| text::Style {
+            color: Some(theme.colors().text_primary.scale_alpha(alpha)),
+        });
+    let editor = multiline(&form.bio, form.bio_max, Message::CommunityBio)
+        .without_counter()
+        .min_rows(BIO_ROWS)
+        .placeholder(form.bio_placeholder.as_deref().unwrap_or(BIO_PLACEHOLDER))
+        .disabled(form.locked.is_some() || !per_guild)
+        .faded(!per_guild);
+    let line = text(BIO_DESCRIPTION)
+        .size(NOTE_SIZE)
+        .line_height(Pixels(NOTE_LINE_HEIGHT))
+        .style(move |theme: &Theme| text::Style {
+            color: Some(theme.colors().text_secondary.scale_alpha(alpha)),
+        });
+    column![
+        row![container(title).width(Fill), counter].align_y(Center),
+        editor
+    ]
+    .push(form.errors.bio.clone().map(error_text))
+    .push(line)
+    .spacing(BIO_DESCRIPTION_GAP)
+    .into()
 }
 
 /// The preview card: the popout's card for the own user with the draft over it and the
@@ -1455,13 +1937,14 @@ fn preview<'a>(app: &'a App, state: &State, media: &media::State) -> Element<'a,
     .map(|_| Message::Preview)
 }
 
-fn layout<'a>(
-    page: &ProfilePage,
+/// `fields` and the preview `card`: side by side from [`WIDE_FROM`], else stacked, the card
+/// centred (`.contentLayout`, `.previewColumn`).
+fn beside<'a>(
+    fields: Element<'a, Message>,
     preview: Option<Element<'a, Message>>,
     width: f32,
 ) -> Element<'a, Message> {
-    let fields = rows(page);
-    let content: Element<'a, Message> = match preview {
+    match preview {
         None => fields,
         Some(card) if width >= WIDE_FROM => {
             // The window is the panel, the navigation and the gutters (below the content's
@@ -1475,14 +1958,57 @@ fn layout<'a>(
         Some(card) => column![fields, container(card).center_x(Fill)]
             .spacing(STACKED_GAP)
             .into(),
-    };
+    }
+}
+
+/// The "Unclaimed account" alert, the "Profile type" selector and the section of the scope.
+fn layout<'a>(
+    panel: &ProfilePanel,
+    preview: Option<Element<'a, Message>>,
+    width: f32,
+    media: Option<&media::State>,
+) -> Element<'a, Message> {
+    let page = &panel.page;
     // `profileCustomizationDescription`: why the form is disabled, in the description's
-    // place; the "Unclaimed account" alert above the form (#1099).
-    let section = form::section(
-        PROFILE_CUSTOMIZATION,
-        Some(page.locked.unwrap_or(DESCRIPTION)),
-        Some(content),
-    );
+    // place (#1099); in a community scope with its own wording for the email.
+    let section = match &panel.community {
+        None => form::section(
+            PROFILE_CUSTOMIZATION,
+            Some(page.locked.unwrap_or(DESCRIPTION)),
+            Some(beside(rows(page), preview, width)),
+        ),
+        Some(community) => {
+            let (name, locked) = match community {
+                CommunityPage::Ready(form) => (Some(form.guild_name.clone()), form.locked),
+                CommunityPage::Loading | CommunityPage::Failed => (
+                    panel
+                        .scope
+                        .communities
+                        .iter()
+                        .find(|choice| {
+                            ProfileScope::Community(choice.guild_id) == panel.scope.selected
+                        })
+                        .map(|choice| choice.name.clone()),
+                    page.locked.map(|line| {
+                        if line == profile_edit::CONFIRM_EMAIL_TO_EDIT {
+                            profile_edit::CONFIRM_EMAIL_TO_EDIT_COMMUNITY
+                        } else {
+                            line
+                        }
+                    }),
+                ),
+            };
+            form::section(
+                &customization_title(name.as_deref()),
+                Some(locked.unwrap_or(DESCRIPTION)),
+                Some(community_body(community, preview, width)),
+            )
+        }
+    };
+    let section: Element<'a, Message> = column![scope_selector(&panel.scope, media), section]
+        .spacing(SELECTOR_GAP)
+        .into();
+    // The "Unclaimed account" alert above the form (#1099).
     match page.unclaimed {
         Some(message) => column![
             crate::screens::settings::system_shortcuts::warning_alert(

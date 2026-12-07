@@ -497,3 +497,77 @@ fn resting_on_a_trigger_preloads_the_profile() {
     assert!(fetches(&app.apply(CoreEvent::Timer(first))).is_empty());
     assert_eq!(fetches(&app.apply(CoreEvent::Timer(second)))[0].1, CHARLIE);
 }
+
+/// A member of [`GUILD`] as a `GUILD_MEMBER_UPDATE` carries it.
+fn member(user_id: Snowflake, nick: &str) -> Box<fluxer_proto::GuildMember> {
+    Box::new(
+        serde_json::from_value(json!({
+            "user": { "id": user_id.0.to_string() },
+            "nick": nick,
+            "avatar": null,
+            "roles": [],
+            "joined_at": "2026-10-02T18:04:11.000Z",
+            "mute": false,
+            "deaf": false
+        }))
+        .expect("member"),
+    )
+}
+
+/// Community profiles 7 (#1092; spec §5.7, Q13): a `GUILD_MEMBER_UPDATE` forgets that
+/// member's cached profile in that guild (the bio and pronouns it shows may have changed), and
+/// so does the own community save's answer; other keys stay. A popout showing that profile
+/// keeps it and asks for it again.
+#[test]
+fn profiles_forget_on_member_update() {
+    let mut app = app();
+    let key = |user_id, guild_id| ProfileKey { user_id, guild_id };
+    let loaded = |app: &App, k| matches!(app.profiles.entry(k), Some(ProfileEntry::Loaded(_)));
+    for (user, guild) in [
+        (ADA, Some(GUILD)),
+        (ADA, None),
+        (RELAY, Some(GUILD)),
+        (CHARLIE, Some(GUILD)),
+        (CHARLIE, None),
+    ] {
+        answer(&mut app, user, guild, fixture_profile());
+        assert!(loaded(&app, key(user, guild)));
+    }
+
+    // Ada's member changes: her profile in that guild goes, nothing else.
+    let effects = app.apply(CoreEvent::Gateway(GatewayEvent::GuildMemberUpdate {
+        guild_id: GUILD,
+        member: member(ADA, "ada lovelace"),
+    }));
+    assert!(fetches(&effects).is_empty(), "nothing shows it");
+    assert!(app.profiles.entry(key(ADA, Some(GUILD))).is_none());
+    assert!(loaded(&app, key(ADA, None)));
+    assert!(loaded(&app, key(RELAY, Some(GUILD))));
+    assert!(loaded(&app, key(CHARLIE, Some(GUILD))));
+
+    // The own community save's answer: the own profile in that guild goes.
+    app.apply(CoreEvent::Api(ApiResult::OwnMemberProfileSaved {
+        guild_id: GUILD,
+        member: member(CHARLIE, "chaz"),
+    }));
+    assert!(app.profiles.entry(key(CHARLIE, Some(GUILD))).is_none());
+    assert!(loaded(&app, key(CHARLIE, None)));
+    assert!(loaded(&app, key(RELAY, Some(GUILD))));
+
+    // The open popout of a changed member asks again; its expiry timer means nothing now.
+    open(&mut app, RELAY, Some(GUILD));
+    let effects = app.apply(CoreEvent::Gateway(GatewayEvent::GuildMemberUpdate {
+        guild_id: GUILD,
+        member: member(RELAY, "relay"),
+    }));
+    assert_eq!(fetches(&effects).len(), 1);
+    assert_eq!(fetches(&effects)[0].1, RELAY);
+    assert_eq!(fetches(&effects)[0].2, Some(GUILD));
+    // It keeps showing what it had until the answer comes, and asks only once.
+    assert!(loaded(&app, key(RELAY, Some(GUILD))));
+    let effects = app.apply(CoreEvent::Gateway(GatewayEvent::GuildMemberUpdate {
+        guild_id: GUILD,
+        member: member(RELAY, "relay again"),
+    }));
+    assert!(fetches(&effects).is_empty());
+}

@@ -1960,6 +1960,34 @@ fn spec_contract_moderation_types() {
             ..member
         }),
     );
+    // The community profile's save (Community profiles Task 1): every member set, then every
+    // member `null`.
+    request(
+        "MemberProfilePatch",
+        "MyGuildMemberUpdateRequest",
+        to(&fluxer_proto::models::MemberProfilePatch {
+            nick: Some(Some("Ada".to_owned())),
+            avatar: Some(Some("data:image/png;base64,AA==".to_owned())),
+            banner: Some(Some("data:image/png;base64,AA==".to_owned())),
+            bio: Some(Some("bio".to_owned())),
+            pronouns: Some(Some("she/her".to_owned())),
+            accent_color: Some(Some(0x0046_41D9)),
+            profile_flags: Some(Some(3)),
+        }),
+    );
+    request(
+        "MemberProfilePatch (null)",
+        "MyGuildMemberUpdateRequest",
+        to(&fluxer_proto::models::MemberProfilePatch {
+            nick: Some(None),
+            avatar: Some(None),
+            banner: Some(None),
+            bio: Some(None),
+            pronouns: Some(None),
+            accent_color: Some(None),
+            profile_flags: Some(None),
+        }),
+    );
     request(
         "BanCreateRequest",
         "GuildBanCreateRequest",

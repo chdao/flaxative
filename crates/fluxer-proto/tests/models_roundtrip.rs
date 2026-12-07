@@ -654,6 +654,15 @@ const FIXTURES: &[(&str, Check)] = &[
         "member_update_nick.json",
         roundtrip::<Vec<MemberUpdateRequest>>,
     ),
+    // The community profile's save and its answer (Community profiles Task 1).
+    (
+        "member_profile_patch_request.json",
+        roundtrip::<fluxer_proto::models::MemberProfilePatch>,
+    ),
+    (
+        "member_profile_patch_response.json",
+        roundtrip::<GuildMember>,
+    ),
     (
         "member_update_timeout.json",
         roundtrip::<Vec<MemberUpdateRequest>>,
@@ -1067,6 +1076,14 @@ const UNKNOWN_FIELD_CHECKS: &[(&str, Check)] = &[
     (
         "member_update_nick.json",
         tolerates_unknown_fields::<Vec<MemberUpdateRequest>>,
+    ),
+    (
+        "member_profile_patch_request.json",
+        tolerates_unknown_fields::<fluxer_proto::models::MemberProfilePatch>,
+    ),
+    (
+        "member_profile_patch_response.json",
+        tolerates_unknown_fields::<GuildMember>,
     ),
     (
         "member_update_timeout.json",

@@ -17,6 +17,7 @@ use fluxer_proto::{
     PRONOUNS_MAX, UserPrivate,
 };
 
+use super::community::{self, ProfileScope};
 use super::{ImageSlot, ProfileAction, ProfileDraft, ProfileEdit, ProfileField, images, limits};
 use crate::admin::form::{Form, ImageValue};
 use crate::channel_create::UNEXPECTED_ERROR;
@@ -199,7 +200,12 @@ pub fn guard(state: &mut ProfileEdit, action: &UserAction, ui: &UiState) -> bool
     if !leaves || ui.settings != Some(SettingsTab::MyProfile) {
         return false;
     }
-    if !state.form.as_ref().is_some_and(dirty) {
+    // The form of the scope: the community's while it is one (Community profiles spec §5.1).
+    let held = match state.scope {
+        ProfileScope::Global => state.form.as_ref().is_some_and(dirty),
+        ProfileScope::Community(_) => community::reduce::dirty(state),
+    };
+    if !held {
         return false;
     }
     state.flash = state.flash.wrapping_add(1);
@@ -207,7 +213,10 @@ pub fn guard(state: &mut ProfileEdit, action: &UserAction, ui: &UiState) -> bool
 }
 
 /// The form follows the settings screen: opening the Profile tab builds it (if no dirty one
-/// waits), leaving the tab or the settings with a clean form drops it.
+/// waits), leaving the tab or the settings with a clean form drops it. The community scope
+/// goes back to `Global` on leaving with nothing unsaved (Community profiles spec §5.1); while
+/// a community draft waits, the global form stays too (its accent colour is the one the
+/// community's counts from).
 pub(super) fn follow_tab(
     state: &mut ProfileEdit,
     action: &UserAction,
@@ -223,10 +232,14 @@ pub(super) fn follow_tab(
     };
     if on_profile {
         ensure_form(state, session);
-    } else if state
-        .form
-        .as_ref()
-        .is_some_and(|form| !dirty(form) && !form.saving)
+        return;
+    }
+    community::reduce::left_tab(state);
+    if state.community.is_none()
+        && state
+            .form
+            .as_ref()
+            .is_some_and(|form| !dirty(form) && !form.saving)
     {
         state.form = None;
         state.notice = None;
@@ -234,7 +247,7 @@ pub(super) fn follow_tab(
 }
 
 /// The form, built from the session's user when there is none.
-fn ensure_form<'a>(
+pub(super) fn ensure_form<'a>(
     state: &'a mut ProfileEdit,
     session: &Session,
 ) -> Option<&'a mut Form<ProfileDraft>> {
@@ -245,14 +258,24 @@ fn ensure_form<'a>(
     state.form.as_mut()
 }
 
-/// The page's actions (the username modal's are Task 6's).
+/// The page's actions (the username modal's are Task 6's). `Reset`, `Save` and
+/// `DismissNotice` act on the scope's form; the global form's fields are not edited while the
+/// scope is a community (Community profiles spec §8.1).
 pub(super) fn on_action(
     state: &mut ProfileEdit,
     action: &ProfileAction,
     session: &Session,
+    ui: &UiState,
+    inputs: &community::reduce::Inputs<'_>,
     effects: &mut Effects<'_>,
 ) {
+    use community::reduce as community_reduce;
+    let in_community = matches!(state.scope, ProfileScope::Community(_));
     match action {
+        ProfileAction::Edit(_) if in_community => {}
+        ProfileAction::Reset if in_community => community_reduce::reset(state),
+        ProfileAction::Save if in_community => community_reduce::save(state, session, effects),
+        ProfileAction::DismissNotice if in_community => community_reduce::dismiss_notice(state),
         ProfileAction::Edit(field) => on_edit(state, field, session),
         ProfileAction::Reset => {
             if let Some(form) = state.form.as_mut().filter(|form| !form.saving) {
@@ -265,6 +288,14 @@ pub(super) fn on_action(
         ProfileAction::DismissNotice => state.notice = None,
         ProfileAction::RetryBadges => super::badges::retry(state),
         ProfileAction::Username(_) => {}
+        // "Profile type" works on the tab only.
+        ProfileAction::SelectScope(scope) => {
+            if ui.settings == Some(SettingsTab::MyProfile) {
+                community_reduce::select_scope(state, *scope, session, inputs, effects);
+            }
+        }
+        ProfileAction::Community(field) => community_reduce::edit(state, field, session, inputs),
+        ProfileAction::RetryCommunity => community_reduce::retry(state, session, effects),
     }
 }
 

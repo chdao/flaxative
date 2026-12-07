@@ -360,6 +360,27 @@ clear = ["pronouns"]                 # set to null
 
 Not served: the content blocklist, the emoji rewriting of the bio, `PRESENCE_UPDATE` to friends, the derived avatar colour; the hash is the image helper's, not the server's MD5 prefix.
 
+### Community profile
+
+`PATCH /guilds/{g}/members/@me` with any of `nick`, `avatar`, `banner`, `bio`, `pronouns`, `accent_color` and `profile_flags` (and none of `roles`, `communication_disabled_until`, `timeout_reason`, which stay moderation's) is the community profile (#1092; `member_profile.rs` cites the server's `GuildMemberOperationsService.ts`), served in every scenario: the schema of `MyGuildMemberUpdateRequest` (`nick` 1–32, a blank one `null`; `bio` 1–320 and `pronouns` 1–40 UTF-16 units after trimming; `accent_color` up to `0xffffff`; `profile_flags` an int32, `1` "Don't show" the avatar, `2` the banner); a `nick` without `CHANGE_NICKNAME` dropped without an error, and `403 COMMUNICATION_DISABLED` while timed out; with any profile member, the account's refusals (`403 PROFILE_EMAIL_VERIFICATION_REQUIRED` for an unverified account and `UNCLAIMED_ACCOUNTS_CAN_ONLY_SET_EMAIL_VIA_TOKEN` on `profile` for an unclaimed one under the legacy limits, `403 ACCOUNT_LIMITED`); without per-community profiles (the server's default) `avatar`, `banner`, `bio` and `accent_color` dropped without an error; the avatar and the banner counted against 25 per thirty minutes per community each time they are sent, a changed bio, accent colour or pronouns likewise, past which the member's `*_CHANGED_TOO_MANY_TIMES`; pictures through the shared image helper (`a_` for a GIF; over `avatar_max_size` `IMAGE_SIZE_EXCEEDS_LIMIT`, unreadable bytes `INVALID_IMAGE_FORMAT`; no GIF or banner grant checked). A request is applied whole or not at all; the answer is the member with its full user (`profile_flags` left out when zero) and a change sends `GUILD_MEMBER_UPDATE`. `GET /users/{me}/profile?guild_id=` (`guild_member`, `guild_member_profile`) and the media routes `guilds/{g}/users/{me}/avatars/{hash}.webp` and `…/banners/{hash}.webp` (served as uploaded) reflect the stored values until the server stops. The member menu's `{nick}` takes the same path and answers as before.
+
+`community_profile.toml` (`cargo run -p flaxative -- --devserver community_profile`) is the profile scenario with per-community profiles: in "Forked" the user may change their nickname, in "Big" they may not. `community_profile_off.toml` has no per-community profiles; `community_profile_restricted.toml` has no GIF avatar or banner grant and a 64 KiB picture limit; `community_profile_timed_out.toml` times the user out in Forked; `community_profile_unverified.toml` and `community_profile_limited.toml` lock the account. The limit document of discovery says `feature_per_guild_profiles` in the `default` rule.
+
+```toml
+[community_profile]
+per_guild_profiles = true            # feature_per_guild_profiles
+# account_tier = "unverified"        # "verified", "unverified" or "unclaimed" (READY's user too)
+# account_limited = true             # account_limited (READY's user too)
+
+[[community_profile.guild]]          # the user in one community of READY
+guild_id = "1554245914976059392"
+change_nickname = true               # true: @everyone gets CHANGE_NICKNAME; false: taken from
+#                                    # @everyone and the user's roles
+# timed_out = true                   # timed out for a day from the server's start
+```
+
+Not served: the content blocklist and moderation scan, `mention_flags` and the voice members on a profile patch, the member's new values in a later `READY`.
+
 ### User settings
 
 `settings.toml` (Settings spec §5, §8, §9) is the profile scenario with the account routes behind it; they are served in every scenario, with the defaults below:

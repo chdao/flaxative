@@ -1331,6 +1331,10 @@ async fn media(
     if let Some((content_type, body)) = world.uploaded_picture(&path) {
         return media_range::respond(&content_type, body, range);
     }
+    // A member's own avatar or banner in a community, as uploaded (`member_profile.rs`).
+    if let Some((content_type, body)) = world.member_picture(&path) {
+        return media_range::respond(&content_type, body, range);
+    }
     match crate::images::asset(&path, animated) {
         Some((content_type, body)) => media_range::respond(content_type, body, range),
         None => error(StatusCode::NOT_FOUND, "NOT_FOUND", "No such media file"),
@@ -3251,8 +3255,10 @@ mod daily_routes {
         }
     }
 
-    /// `PATCH /guilds/{guild}/members/{user}` (and `@me`): the moderation fields
-    /// (`moderation.rs`) when the body has any, else the voice fields (`MemberVoicePatch`).
+    /// `PATCH /guilds/{guild}/members/{user}` (and `@me`): the profile members of `@me`
+    /// (`member_profile.rs`) when the body has any and no moderation-only member, else the
+    /// moderation fields (`moderation.rs`) when the body has any, else the voice fields
+    /// (`MemberVoicePatch`).
     async fn patch_member(
         State(world): State<Arc<World>>,
         Path((guild, user)): Path<(String, String)>,
@@ -3268,6 +3274,16 @@ mod daily_routes {
             Err(response) => return response,
         };
         let body = body(&bytes);
+        if user == "@me" && crate::member_profile::is_profile_patch(&body) {
+            let answer = answer(world.update_own_member_profile(guild, &body));
+            // The member menu's nickname alone is recorded, as it was as moderation; a profile
+            // body (texts, pictures) is not kept.
+            return if crate::member_profile::is_nick_only(&body) {
+                super::record(&world, "PATCH", &uri, &headers, &bytes, answer)
+            } else {
+                answer
+            };
+        }
         if crate::moderation::is_moderation_patch(&body) && world.administers(guild) {
             let target = if user == "@me" {
                 None

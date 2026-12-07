@@ -8,7 +8,9 @@
 //! - The answer is cached per user and guild (`@me` without one) for 60 s
 //!   (`state/UserProfile.ts:13,25-27,137-151`); the store has no clock, so the expiry is a
 //!   timer. `READY`, joining or leaving a guild and a member of it joining or leaving forget
-//!   what they concern (:29-54).
+//!   what they concern (:29-54). Flaxative also forgets a member's profile in a guild when
+//!   the member changes (`GUILD_MEMBER_UPDATE`) and when the own community profile is saved
+//!   (Community profiles spec §5.7, Q13).
 //! - The popout opens on what is cached, fetching only what is not; it shows a skeleton
 //!   only while nothing is cached, and after a failure the user object with a warning
 //!   (`hooks/useUserProfileSurfaceState.ts:78-101`).
@@ -225,6 +227,12 @@ impl Profiles {
             // `on_api` sees): the cached profiles of it are stale.
             CoreEvent::Gateway(GatewayEvent::UserUpdate(user)) => {
                 self.forget_user(user.id, effects);
+            }
+            // A member changed (their nickname, pictures, colour or community profile): their
+            // cached profile in that guild is stale (Community profiles spec §5.7, Q13; the
+            // original keeps it until it expires).
+            CoreEvent::Gateway(GatewayEvent::GuildMemberUpdate { guild_id, member }) => {
+                self.forget_member(member.user.id(), *guild_id, effects);
             }
             CoreEvent::Gateway(event) => self.on_gateway(event),
             _ => {}
@@ -477,6 +485,11 @@ impl Profiles {
             // The own profile was saved: its cached profiles are stale
             // (`clearCurrentUserProfiles`, `MyProfileTab.tsx:578`; Profile spec §5.4 gap 3).
             ApiResult::ProfileSaved(user) => self.forget_user(user.id, effects),
+            // The own community profile was saved: its cached profile in that guild is stale
+            // (Community profiles spec §5.6).
+            ApiResult::OwnMemberProfileSaved { guild_id, member } => {
+                self.forget_member(member.user.id(), *guild_id, effects);
+            }
             ApiResult::DmOpened(channel) => {
                 let wanted = self.pending_dm.take();
                 // The channel is the store's like any other; select it only if this
@@ -520,6 +533,39 @@ impl Profiles {
 
     fn forget_guild(&mut self, guild_id: Snowflake) {
         self.entries.retain(|key, _| key.guild_id != Some(guild_id));
+    }
+
+    /// Forgets the cached profile of `user_id` in `guild_id`. A popout or a modal that shows
+    /// it keeps showing it (no skeleton for a role change) and asks for it again; the answer
+    /// replaces it.
+    fn forget_member(
+        &mut self,
+        user_id: Snowflake,
+        guild_id: Snowflake,
+        effects: &mut Effects<'_>,
+    ) {
+        let key = ProfileKey {
+            user_id,
+            guild_id: Some(guild_id),
+        };
+        self.expiry.remove(&key);
+        let popout = self.open.map(|open| open.key);
+        let modal = self.modal.map(|modal| ProfileKey {
+            user_id: modal.user_id,
+            guild_id: modal.guild_id,
+        });
+        if popout != Some(key) && modal != Some(key) {
+            self.forget(user_id, guild_id);
+        } else if !self.is_fetching(key) {
+            if !matches!(self.entries.get(&key), Some(ProfileEntry::Loaded(_))) {
+                self.entries.insert(key, ProfileEntry::Loading);
+            }
+            let id = effects.api(ApiRequest::FetchProfile {
+                user_id,
+                guild_id: Some(guild_id),
+            });
+            self.in_flight.insert(id, key);
+        }
     }
 
     fn forget(&mut self, user_id: Snowflake, guild_id: Snowflake) {

@@ -5,9 +5,11 @@
 //! `AM/items/GuildMenuData.tsx:314-497`), with the rows of features not built here left
 //! out ("Privacy settings", "Delete my messages", developer items: spec §3.2 "O"). "Create
 //! channel" and "Create category" are #663's; "Community settings ▸" is Server
-//! administration 20's (spec §3.1 row 36). "Edit community profile" is member cosmetics'
-//! (Task 30, Decision 8): shown only while the account's server has member cosmetics, it
-//! opens the sheet of the community's name banner and name font. The channel list's menu is
+//! administration 20's (spec §3.1 row 36). "Edit community profile" shows on every server
+//! (Community profiles 7, #1092; spec §5.9): it opens Settings → Profile with the community
+//! as the scope (`GuildMenuItems.tsx:83-99`), except on a server with member cosmetics,
+//! where it keeps opening the sheet of the community's name banner and name font (member
+//! cosmetics Task 30), which leads to that page. The channel list's menu is
 //! `AM/ChannelListContextMenu.tsx`.
 
 use fluxer_proto::Snowflake;
@@ -44,21 +46,25 @@ pub fn guild(app: &App, guild_id: Snowflake) -> MenuModel {
     quick.extend(community_settings(app, guild_id));
     quick.extend(create_rows(app, guild_id));
 
-    let mut settings = vec![MenuItem::action(
-        "notification-settings",
-        "Notification settings",
-        UserAction::OpenNotificationSettings { guild_id },
-    )];
-    // `GuildMenuData.tsx:436-442`, after "Notification settings" (and the left-out
-    // "Privacy settings"); its sheet has only the cosmetics sections, so it waits for the
-    // capability (member cosmetics plan Decision 8).
-    if app.cosmetics_supported() {
-        settings.push(MenuItem::action(
+    // `GuildMenuData.tsx:436-442`: "Edit community profile" after "Notification settings"
+    // (and the left-out "Privacy settings"), on every server (Community profiles spec §5.9,
+    // Q2). With member cosmetics it opens their sheet, whose row leads to the profile page.
+    let settings = vec![
+        MenuItem::action(
+            "notification-settings",
+            "Notification settings",
+            UserAction::OpenNotificationSettings { guild_id },
+        ),
+        MenuItem::action(
             "edit-community-profile",
             EDIT_COMMUNITY_PROFILE,
-            UserAction::OpenCosmeticsPicker(guild_id),
-        ));
-    }
+            if app.cosmetics_supported() {
+                UserAction::OpenCosmeticsPicker(guild_id)
+            } else {
+                UserAction::OpenCommunityProfile(guild_id)
+            },
+        ),
+    ];
 
     let hide = vec![hide_muted_row(app, guild_id)];
 
@@ -133,7 +139,8 @@ pub fn channel_list(app: &App, guild_id: Snowflake) -> MenuModel {
 }
 
 /// `EDIT_COMMUNITY_PROFILE_DESCRIPTOR` (`GuildMenuData.tsx:98`): the row that opens the
-/// community's name banner and name font (member cosmetics plan Task 30).
+/// community's profile in Settings → Profile, or, with member cosmetics, the sheet of its name
+/// banner and name font (member cosmetics plan Task 30; Community profiles spec §5.9).
 pub const EDIT_COMMUNITY_PROFILE: &str = "Edit community profile";
 
 /// `GUILD_SETTINGS_LABEL_DESCRIPTOR` (`GuildSettingsConstants.ts:237`).
