@@ -8,9 +8,15 @@ use serde::{Deserialize, Serialize};
 use crate::enums::UserStatus;
 use crate::models::{Activity, CustomStatus};
 
+/// The fork's `GatewayIdentifyFlags.UNREAD_COUNTS`: the session asks for `unread_count` on
+/// READY's read states (unread counts spec §5.2). Far from upstream's bits; a gateway that
+/// does not know it ignores it.
+pub const IDENTIFY_FLAG_UNREAD_COUNTS: u32 = 1 << 30;
+
 /// `flags` of `IDENTIFY`: `DEBOUNCE_MESSAGE_REACTIONS` (1 << 1) | `CHANNEL_THREADS` (1 << 2) |
-/// `GUILD_VISITS` (1 << 3), as the Electron client sends (`GatewayIdentifyFlags` in the fork).
-pub const IDENTIFY_FLAGS: u32 = 14;
+/// `GUILD_VISITS` (1 << 3), as the Electron client sends (`GatewayIdentifyFlags` in the fork),
+/// and [`IDENTIFY_FLAG_UNREAD_COUNTS`], sent to every server (unread counts spec §15 D8).
+pub const IDENTIFY_FLAGS: u32 = 14 | IDENTIFY_FLAG_UNREAD_COUNTS;
 
 /// `d` of `HELLO` (op 10).
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]

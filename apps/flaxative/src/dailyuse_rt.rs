@@ -4,6 +4,7 @@
 //! |---|---|
 //! | the `ApiRequest`s of Daily use 4 and 5 (guild settings, relationships, invites, guilds, reports, notes, DM pins) and `CreateGuildChannel` (#663) | [`perform`]: one `fluxer-api` call each, answered with its `ApiResult` |
 //! | `AckReadStates` | `POST /read-states/ack`, else (404, 405: an instance without it) the automatic entries in one `POST /read-states/ack-bulk` and one `POST /channels/{c}/messages/{m}/ack` per manual entry, as `ReadStates.ts` `postLegacyAckEntries` |
+//! | `UnreadCounts` (unread counts plan, Task 13) | `POST /read-states/unread-counts`, sent once and answered with `ApiResult::UnreadCounts`; a 429 (`RateLimited`, with its wait), a 404 or 405 (no route) and a 503 come back as the error, and the store's planner decides when to ask again (spec §7.4). The log line names how many channels, never which |
 //! | `UpdateMemberVoice` (#134) | `PATCH /guilds/{g}/members/{u}` with only the voice fields ([`member_voice_patch`]) |
 //! | `EditGroupDmIcon` (#317), `CreateGuild` with an icon | the picked image read through the [`UploadReader`] and sent as `data:<type>;base64,…` ([`image_data_uri`]); the exchange is not recorded |
 //! | `CoreEvent::Idle` | [`idle_loop`]: every [`IDLE_POLL`], the system's idle time ([`IdleProbe`], `flaxative_platform::idle::system_idle`), else the time since the last input in the client's windows ([`InputClock`], `flaxative_ui::app::last_input`) |
@@ -262,6 +263,17 @@ pub async fn perform(
                 Err(error) => return Err(error),
             }
             ApiResult::ReadStatesAcked(acks.read_states)
+        }
+        // Sent once: the route is rate-limited, and the store's planner owns the retries and
+        // the waits (spec §7.4), so every failure goes back to it as it came.
+        ApiRequest::UnreadCounts(request) => {
+            let response = client.unread_counts(&request).await?;
+            tracing::debug!(
+                asked = request.channel_ids.len(),
+                answered = response.unread_counts.len(),
+                "unread counts"
+            );
+            ApiResult::UnreadCounts(response)
         }
         ApiRequest::SendFriendRequestByTag(request) => {
             client.send_friend_request_by_tag(&request).await?;

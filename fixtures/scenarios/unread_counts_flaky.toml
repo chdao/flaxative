@@ -1,0 +1,9 @@
+# Unread counts with a failing route (unread counts plan, Task 9):
+# `flaxative --devserver unread_counts_flaky`. The `unread_counts` scenario without counts in
+# READY (`ready_counts = false`) whose `POST /read-states/unread-counts` answers 503 to its
+# first two calls, then counts. A client retries a bounded number of times and never loops.
+extends = "unread_counts"
+
+[unread_counts]
+ready_counts = false
+route_failures = 2

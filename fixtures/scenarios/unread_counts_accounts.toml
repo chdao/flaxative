@@ -1,0 +1,9 @@
+# Unread counts across accounts (unread counts plan, Task 15): the `unread_counts` world and,
+# beside it on `localhost`, `unread_counts_upstream` (the same communities, messages, markers
+# and timeline from a server without the capability), for two accounts in one client. Each
+# account's communities follow their own server: numbers on the first, plain pills on the
+# second, and no `POST /read-states/unread-counts` reaches the second.
+extends = "unread_counts"
+
+[worlds]
+second = "unread_counts_upstream"

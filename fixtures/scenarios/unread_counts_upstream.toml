@@ -1,0 +1,10 @@
+# Unread counts on an upstream server (unread counts plan, Task 9):
+# `flaxative --devserver unread_counts_upstream`. The `unread_counts` scenario's communities,
+# messages, markers and timeline from a server without the capability: no
+# `features.unread_counts`, no `unread_counts` in READY's `gateway_features`, no count on any
+# read state (whatever the identify flags), and `POST /read-states/unread-counts` is a 404. A
+# client must draw today's pill and never ask.
+extends = "unread_counts"
+
+[unread_counts]
+advertised = false

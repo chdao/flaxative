@@ -1,0 +1,7 @@
+# Seeds for failure cases proptest has generated in the past. It is
+# automatically read and these particular cases re-run before any
+# novel cases are generated.
+#
+# It is recommended to check this file in to source control so that
+# everyone who runs the test benefits from these saved cases.
+cc e4b4fdcecc7d6d54575becaed154e0d0d8253965ded532acc5747961e734c89a # shrinks to initial = [(0, None), (0, None), (0, None)], ops = [Request { mask: 6 }, Passive { ch: 1, n: 1 }, Create { ch: 1, own: false }, Answer { late: false, leave: 4 }]

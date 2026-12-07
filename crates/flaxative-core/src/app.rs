@@ -102,6 +102,9 @@ pub struct App {
     pub users: Users,
     pub presence: PresenceState,
     pub read_state: ReadStates,
+    /// How many messages are unread per community channel (unread counts spec §7.1); empty
+    /// without [`unread_counts_supported`](Self::unread_counts_supported).
+    pub unread_counts: crate::unread_counts::UnreadCounts,
     pub ui: UiState,
     /// Voice: who is in which voice channel, and this client's own connection.
     pub voice: Voice,
@@ -204,6 +207,7 @@ impl App {
             users: Users::default(),
             presence: PresenceState::default(),
             read_state: ReadStates::default(),
+            unread_counts: crate::unread_counts::UnreadCounts::default(),
             ui: UiState::default(),
             voice: Voice::default(),
             profiles: Profiles::default(),
@@ -600,6 +604,9 @@ impl App {
         // Whether the DM list shows previews before the event: turning them on preloads
         // them (#1259).
         let previews_before = Self::dm_previews_shown(&self.user_settings);
+        // A live message changes a channel's unread count by what it was before the message
+        // (unread counts spec §7.2).
+        let unread_before = crate::unread_counts::before(self, &event);
         // "Mark as unread" counts the mentions after it on the store as it was (#303).
         let manual_ack = match &event {
             CoreEvent::User(UserAction::MarkUnread {
@@ -823,8 +830,24 @@ impl App {
                 self.read_state.add_mention(channel_id);
             }
             if let Some(ack) = manual_ack {
-                self.read_state.start_manual_ack(ack, &mut effects);
+                let channel = ack.channel_id;
+                let id = self.read_state.start_manual_ack(ack, &mut effects);
+                // Its count is asked for once the server has the new marker (unread counts
+                // spec §7.3).
+                self.unread_counts.hold_for_ack(channel, id);
             }
+            // After the read markers and `PASSIVE_UPDATES` (unread counts spec §7.2). Kept on
+            // the READY's answer, which survives a disconnect, so the numbers do not flicker.
+            self.unread_counts.reduce(
+                &event,
+                &crate::unread_counts::View {
+                    me: me.id,
+                    read_state: &self.read_state,
+                    channels: &self.channels,
+                    kept: self.session.unread_counts,
+                    before: unread_before,
+                },
+            );
             // After the voice states took the event in: the connection reads its own state.
             self.voice.reduce_connection(
                 &mut Arc::make_mut(&mut self.machine).voice,
@@ -1287,6 +1310,7 @@ impl App {
             self.chat.clear_account();
             self.messages = Messages::default();
             self.typing = TypingState::default();
+            self.unread_counts.clear();
             // Cached read markers stay while the stored token is being checked.
             if !self.stale {
                 self.read_state = ReadStates::default();
@@ -1659,6 +1683,10 @@ impl App {
                 ))));
             }
         }
+        // After every reducer, `follow_view` included (it moves a "Mark as unread"'s
+        // marker): the unread counts that are not known are asked for (unread counts spec
+        // §7.4).
+        crate::unread_counts::plan(self, &mut effects);
 
         let mut effects = effects.finish();
         // The notification sounds' switches and master volume, and their preview (Desktop
@@ -1945,6 +1973,44 @@ impl App {
     #[must_use]
     pub fn guild_tags_shown(&self) -> bool {
         self.session.guild_tags
+    }
+
+    /// Whether this account counts unread messages (unread counts spec §5.1):
+    /// [`Session::unread_counts_live`](crate::Session::unread_counts_live), the last live
+    /// READY listed `unread_counts` and the gateway is live on its connection. Without it no
+    /// number is drawn, no `unread_count` of a payload is used and no
+    /// [`ApiRequest::UnreadCounts`](crate::ApiRequest::UnreadCounts) is sent.
+    #[must_use]
+    pub fn unread_counts_supported(&self) -> bool {
+        self.session.unread_counts_live()
+    }
+
+    /// Sends an unread counts request for `channels` now, as the planner does (unread
+    /// counts spec §7.4), and returns its effect; nothing without
+    /// [`unread_counts_supported`](Self::unread_counts_supported) or while one is under way.
+    /// For tests of the store (unread counts plan, Task 11), on a store used on its own (ids
+    /// from [`App::apply`]'s counter).
+    #[doc(hidden)]
+    pub fn request_unread_counts(&mut self, channels: &[Snowflake]) -> Vec<Effect> {
+        if !self.unread_counts_supported() {
+            return Vec::new();
+        }
+        let mut next_id = self.next_effect_id;
+        let mut effects = Effects::new(&mut next_id);
+        self.unread_counts
+            .start_request(channels.iter().copied(), &mut effects);
+        let out = effects.finish();
+        self.next_effect_id = next_id;
+        out
+    }
+
+    /// Stops the unread count planner (unread counts spec §7.4) of this store for good: it
+    /// sends nothing, and requests go out only through
+    /// [`request_unread_counts`](Self::request_unread_counts). For the store's tests, which
+    /// choose when to ask (unread counts plan, Task 11).
+    #[doc(hidden)]
+    pub fn pause_unread_count_planner(&mut self) {
+        self.unread_counts.pause();
     }
 
     /// Whether this account may send a community tag request or switch now:

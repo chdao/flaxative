@@ -28,6 +28,7 @@ use crate::chat::Navigation;
 use crate::chat::media::MediaPlayback;
 use crate::effect::{ApiRequest, Effects};
 use crate::event::{CoreEvent, UserAction};
+use crate::ids::EffectId;
 use crate::messages::{MessageRecord, MessageState, Messages};
 use crate::ui::UiState;
 
@@ -196,9 +197,14 @@ impl ReadStates {
     /// Sends a "Mark as unread" ([`manual_ack`]): `POST /read-states/ack` with one entry
     /// `{channel_id, message_id, mention_count, manual: true}` (the runtime falls back to
     /// the per-message ack on 404/405). The read state takes it after the selection, in
-    /// [`ReadStates::follow_view`].
-    pub(crate) fn start_manual_ack(&mut self, ack: ManualAck, effects: &mut Effects<'_>) {
-        effects.api(ApiRequest::AckReadStates(ReadStatesAck {
+    /// [`ReadStates::follow_view`]. Returns the request's id (the unread count planner waits
+    /// for its answer).
+    pub(crate) fn start_manual_ack(
+        &mut self,
+        ack: ManualAck,
+        effects: &mut Effects<'_>,
+    ) -> EffectId {
+        let id = effects.api(ApiRequest::AckReadStates(ReadStatesAck {
             read_states: vec![ReadStateAckEntry {
                 channel_id: ack.channel_id,
                 message_id: ack.message_id,
@@ -207,6 +213,7 @@ impl ReadStates {
             }],
         }));
         self.pending_manual = Some(ack);
+        id
     }
 
     pub(crate) fn last_read(&self, channel_id: Snowflake) -> Option<Snowflake> {
@@ -223,6 +230,8 @@ impl ReadStates {
             last_message_id: None,
             last_pin_timestamp: None,
             version: None,
+            unread_count: None,
+            unread_through: None,
         });
         state.mention_count = state.mention_count.saturating_add(1);
     }
@@ -234,6 +243,8 @@ impl ReadStates {
             last_message_id: None,
             last_pin_timestamp: None,
             version: None,
+            unread_count: None,
+            unread_through: None,
         });
         state.last_message_id = Some(message_id);
         state.mention_count = mention_count;

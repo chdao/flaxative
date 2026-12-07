@@ -1,15 +1,16 @@
 //! Read-state acknowledgements against `wiremock`: `POST /read-states/ack` and the
 //! per-message fallback the original uses when that route is missing (Daily use spec §3.9,
-//! `ReadStates.ts:935-998`).
+//! `ReadStates.ts:935-998`), and the fork's `POST /read-states/unread-counts`.
 
 use fluxer_api::{ApiClient, ApiError};
 use fluxer_proto::Snowflake;
-use fluxer_proto::models::{AckBody, ReadStateAckEntry, ReadStatesAck};
+use fluxer_proto::models::{AckBody, ReadStateAckEntry, ReadStatesAck, UnreadCountsRequest};
 use secrecy::SecretString;
 use serde_json::json;
+use std::time::Duration;
 use url::Url;
 use uuid::Uuid;
-use wiremock::matchers::{body_json, method, path};
+use wiremock::matchers::{body_json, header, method, path};
 use wiremock::{Mock, MockServer, ResponseTemplate};
 
 const ACK_REQUEST: &str = include_str!("../../../fixtures/rest/read_states_ack.json");
@@ -172,5 +173,109 @@ async fn manual_ack_carries_mention_count() {
         AckBody::default(),
     ] {
         api.ack(CHANNEL, MESSAGE, &body).await.expect("ack");
+    }
+}
+
+/// `POST /read-states/unread-counts` answer of the fork (`fixtures/dailyuse`).
+const UNREAD_COUNTS_RESPONSE: &str =
+    include_str!("../../../fixtures/dailyuse/unread_counts_response.json");
+
+fn unread_counts_request() -> UnreadCountsRequest {
+    UnreadCountsRequest {
+        channel_ids: vec![
+            Snowflake(1_554_245_923_565_993_984),
+            Snowflake(1_554_245_923_565_993_985),
+            Snowflake(1_554_245_927_860_961_281),
+        ],
+    }
+}
+
+#[tokio::test]
+async fn unread_counts_posts_the_ids() {
+    let server = MockServer::start().await;
+    Mock::given(method("POST"))
+        .and(path("/api/v1/read-states/unread-counts"))
+        .and(header("authorization", TOKEN))
+        .and(body_json(json!({"channel_ids": [
+            "1554245923565993984",
+            "1554245923565993985",
+            "1554245927860961281"
+        ]})))
+        .respond_with(
+            ResponseTemplate::new(200)
+                .set_body_raw(UNREAD_COUNTS_RESPONSE.to_owned(), "application/json"),
+        )
+        .expect(1)
+        .mount(&server)
+        .await;
+    let answer = client(&server)
+        .unread_counts(&unread_counts_request())
+        .await
+        .expect("counted");
+    let counts: Vec<_> = answer
+        .unread_counts
+        .iter()
+        .map(|entry| (entry.channel_id, entry.unread_count))
+        .collect();
+    assert_eq!(
+        counts,
+        vec![
+            (Snowflake(1_554_245_923_565_993_984), 7),
+            (Snowflake(1_554_245_923_565_993_985), 100),
+            (Snowflake(1_554_245_927_860_961_281), 0),
+        ],
+        "in request order"
+    );
+    assert_eq!(
+        answer.unread_counts[0].unread_through,
+        Some(Snowflake(1_554_250_000_000_000_009))
+    );
+}
+
+/// The route is rate-limited (10 per 10 s). The call is not retried by the client: the 429
+/// reaches the caller with the wait the server asked for, and the caller schedules it.
+#[tokio::test]
+async fn a_429_carries_the_retry_time() {
+    let server = MockServer::start().await;
+    Mock::given(method("POST"))
+        .and(path("/api/v1/read-states/unread-counts"))
+        .respond_with(ResponseTemplate::new(429).set_body_raw(
+            r#"{"code":"RATE_LIMITED","message":"You are being rate limited.","retry_after":4,"global":false}"#,
+            "application/json",
+        ))
+        .expect(1)
+        .mount(&server)
+        .await;
+    let error = client(&server)
+        .unread_counts(&unread_counts_request())
+        .await
+        .expect_err("rate limited");
+    assert!(matches!(error, ApiError::RateLimited { .. }), "{error:?}");
+    assert_eq!(error.retry_after(), Some(Duration::from_secs(4)));
+}
+
+/// An instance without the route (upstream, an older fork) answers 404 or 405.
+#[tokio::test]
+async fn a_404_is_reported_as_missing() {
+    for status in [404, 405] {
+        let server = MockServer::start().await;
+        Mock::given(method("POST"))
+            .and(path("/api/v1/read-states/unread-counts"))
+            .respond_with(ResponseTemplate::new(status).set_body_raw(
+                r#"{"code":"UNKNOWN_ENDPOINT","message":"Not Found"}"#,
+                "application/json",
+            ))
+            .expect(1)
+            .mount(&server)
+            .await;
+        let error = client(&server)
+            .unread_counts(&unread_counts_request())
+            .await
+            .expect_err("no such route");
+        assert!(error.is_missing_endpoint(), "{status}: {error:?}");
+        assert!(
+            matches!(error, ApiError::Http { status: s, .. } if s == status),
+            "{error:?}"
+        );
     }
 }

@@ -1,0 +1,22 @@
+{
+  "unread_counts": [
+    {
+      "channel_id": "1554245923565993984",
+      "last_message_id": "1554250000000000001",
+      "unread_count": 7,
+      "unread_through": "1554250000000000009"
+    },
+    {
+      "channel_id": "1554245923565993985",
+      "last_message_id": null,
+      "unread_count": 100,
+      "unread_through": "1554250000000000120"
+    },
+    {
+      "channel_id": "1554245927860961281",
+      "last_message_id": "1554250000000000004",
+      "unread_count": 0,
+      "unread_through": null
+    }
+  ]
+}

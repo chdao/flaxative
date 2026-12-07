@@ -1,10 +1,11 @@
 //! Channel messages: list, send, edit, delete, typing, acks (per message, the bulk
-//! `/read-states/ack` and the older `/read-states/ack-bulk`), purging personal notes, and
-//! preloading the newest message of DMs.
+//! `/read-states/ack` and the older `/read-states/ack-bulk`), the fork's unread counts
+//! (`/read-states/unread-counts`), purging personal notes, and preloading the newest message
+//! of DMs.
 
 use fluxer_proto::models::{
     AckBody, PreloadMessagesRequest, PreloadedMessages, PurgeResult, ReadState, ReadStatesAck,
-    ReadStatesAckBulk, TypingCooldowns,
+    ReadStatesAckBulk, TypingCooldowns, UnreadCountsRequest, UnreadCountsResponse,
 };
 use fluxer_proto::{EditMessageRequest, Message, MessagesQuery, SendMessageRequest, Snowflake};
 use reqwest::Method;
@@ -131,6 +132,27 @@ impl ApiClient {
             .json(acks);
         let response: ReadStatesAckResponse = self.execute_json(request, Retry::Never).await?;
         Ok(response.read_states)
+    }
+
+    /// `POST /read-states/unread-counts` (the fork, operation `get_unread_counts`): how many
+    /// messages are unread in each of 1 to [`UnreadCountsRequest::MAX_CHANNELS`] community
+    /// channels, in request order. A channel the user may not view, or that is unknown, is
+    /// left out of the answer without a reason; an unreadable entry is dropped
+    /// ([`UnreadCountsResponse`]). Sent only to a server whose live `READY` listed
+    /// `unread_counts`.
+    ///
+    /// The route is rate-limited (10 per 10 s) and the call is not retried here: a 429 is
+    /// [`ApiError::RateLimited`](crate::ApiError::RateLimited) with the server's wait, which
+    /// the caller schedules. An instance without the route answers 404 or 405
+    /// ([`ApiError::is_missing_endpoint`](crate::ApiError::is_missing_endpoint)).
+    pub async fn unread_counts(
+        &self,
+        request: &UnreadCountsRequest,
+    ) -> Result<UnreadCountsResponse> {
+        let request = self
+            .request(Method::POST, self.api_url("/read-states/unread-counts"))
+            .json(request);
+        self.execute_json(request, Retry::Never).await
     }
 
     /// `POST /read-states/ack-bulk` (204): marks each channel read up to its message, the

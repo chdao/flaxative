@@ -33,9 +33,9 @@ pub struct SeenRequest {
     /// Its token.
     pub auth: AuthSeen,
     /// Its JSON body, for a request to a member cosmetics route (a path naming `cosmetics` or
-    /// `nameplate`) or a `PATCH /api/v1/guilds/{id}`, of at most [`BODY_KEPT`] bytes, so a
-    /// test can tell which fields reached the server (personal name banners' acceptance
-    /// test). `None` otherwise: no body, another route (a password or a code is never kept),
+    /// `nameplate`), a `PATCH /api/v1/guilds/{id}` or a `POST /api/v1/read-states/unread-counts`
+    /// (the channels asked for), of at most [`BODY_KEPT`] bytes, so a test can tell which
+    /// fields reached the server (personal name banners' acceptance test). `None` otherwise: no body, another route (a password or a code is never kept),
     /// another type, larger, or not JSON.
     pub body: Option<serde_json::Value>,
 }

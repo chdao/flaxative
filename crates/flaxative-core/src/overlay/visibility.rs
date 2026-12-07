@@ -1,6 +1,10 @@
 //! When the overlay is shown (Overlay spec §7, with the capture rule of §11): [`wanted`], a
 //! pure rule table over the store.
 //!
+//! In every "When" mode, while a game is detected and the back end tells which process owns
+//! the window in front, the panel shows only while that is the game's
+//! ([`HiddenBecause::GameNotInFront`], #1553).
+//!
 //! The preview (§9) is not decided here: it is the presenter's, for ten seconds, whatever
 //! the verdict says but [`HiddenBecause::NoBackend`]. "Shown" can still show nothing: an
 //! empty frame unmaps the window.
@@ -56,8 +60,8 @@ pub enum HiddenBecause {
     /// [`NoBackend`](Self::NoBackend).
     Streaming,
     /// A game is detected, the back end tells which process owns the window in front, and
-    /// it is not one of the game's: the panel shows only over the game (#1553). Not with
-    /// "Whenever I am in a call". Appended; checked just after [`Focused`](Self::Focused).
+    /// it is not one of the game's: the panel shows only over the game (#1553), whatever
+    /// "When" says. Appended; checked just after [`Focused`](Self::Focused).
     GameNotInFront,
 }
 
@@ -142,8 +146,9 @@ fn hidden_because(app: &App, status: Option<&VoiceStatusPayload>) -> Option<Hidd
     {
         return Some(HiddenBecause::Focused);
     }
-    if settings.show_when != ShowWhen::Always
-        && let Some(front) = app.machine.overlay.front_pid
+    // Only over the game (#1553), in every "When" mode: with no game detected, or the
+    // window in front not known, as before.
+    if let Some(front) = app.machine.overlay.front_pid
         && let Some(game) = games::rules::current(app)
         && !game.game.pids.contains(&front)
     {

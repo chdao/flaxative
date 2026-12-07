@@ -697,24 +697,34 @@ fn shown_only_while_the_game_is_in_front() {
         ))),
     );
     assert_eq!(wanted(&app), Verdict::Hidden(HiddenBecause::GameNotInFront));
-    // "Whenever I am in a call": always.
+    // "Whenever I am in a call" with a game detected: the same too (Charles, 2026-12-07).
     user(
         &mut app,
         UserAction::Overlay(OverlayAction::Set(OverlaySettingChange::ShowWhen(
             ShowWhen::Always,
         ))),
     );
+    assert_eq!(wanted(&app), Verdict::Hidden(HiddenBecause::GameNotInFront));
+    front(&mut app, Some(7));
     assert_eq!(wanted(&app), Verdict::Shown);
-    // No game detected: the front window does not matter.
+    front(&mut app, None);
+    assert_eq!(wanted(&app), Verdict::Shown, "not known: as before");
+    // In this mode Flaxative's own window in front hides it too: it is not the game's.
+    front(&mut app, Some(4242));
+    user(&mut app, UserAction::WindowFocus(true));
+    assert_eq!(wanted(&app), Verdict::Hidden(HiddenBecause::GameNotInFront));
+    user(&mut app, UserAction::WindowFocus(false));
+    // No game detected: the front window does not matter, in either mode.
+    scan(&mut app, vec![]);
+    two_scans(&mut app, &[]);
+    assert!(flaxative_core::games::rules::current(&app).is_none());
+    assert_eq!(wanted(&app), Verdict::Shown, "whenever in a call, no game");
     user(
         &mut app,
         UserAction::Overlay(OverlayAction::Set(OverlaySettingChange::ShowWhen(
             ShowWhen::Unfocused,
         ))),
     );
-    scan(&mut app, vec![]);
-    two_scans(&mut app, &[]);
-    assert!(flaxative_core::games::rules::current(&app).is_none());
     assert_eq!(wanted(&app), Verdict::Shown);
 }
 

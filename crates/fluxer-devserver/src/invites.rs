@@ -228,6 +228,11 @@ impl Membership {
         self.invites.retain(|invite| invite.guild != Some(guild));
     }
 
+    /// Whether the user left (or lost) `guild` of `READY`.
+    pub(crate) fn has_left(&self, guild: Snowflake) -> bool {
+        self.left.contains(&guild)
+    }
+
     /// `READY`'s guilds as they are now: without the ones left, with the ones joined.
     pub(crate) fn ready_guilds(&self, guilds: &mut Vec<Value>) {
         guilds.retain(|guild| snowflake(&guild["id"]).is_none_or(|id| !self.left.contains(&id)));

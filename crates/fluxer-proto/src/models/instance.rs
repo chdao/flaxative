@@ -221,6 +221,17 @@ impl WellKnown {
             .unwrap_or(false)
     }
 
+    /// `features.unread_counts`: the server counts unread messages (unread counts spec §5.1).
+    /// Only reported, as [`guild_tags`](Self::guild_tags): the client draws counts and asks
+    /// for them only after a live READY listed `unread_counts`.
+    #[must_use]
+    pub fn unread_counts(&self) -> bool {
+        self.features
+            .get("unread_counts")
+            .and_then(Value::as_bool)
+            .unwrap_or(false)
+    }
+
     /// The instance's stock community (`GuildCommunityUtils.isStockCommunityGuild`): the
     /// community every user joins on a single-community instance, which nobody may delete.
     /// `None` unless `community.single_community` is `true` and

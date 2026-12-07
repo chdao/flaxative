@@ -482,8 +482,14 @@ async fn handshake<S: AsyncRead + AsyncWrite + Unpin>(
                     return None;
                 };
                 let presence = frame.d.as_ref().and_then(|d| d.get("presence"));
+                let flags = frame
+                    .d
+                    .as_ref()
+                    .and_then(|d| d.get("flags"))
+                    .and_then(Value::as_u64)
+                    .unwrap_or(0);
                 let signed_in = (persona, SessionToken::new(token));
-                return identify(peer, world, presence, signed_in).await;
+                return identify(peer, world, presence, flags, signed_in).await;
             }
             Opcode::Resume => {
                 let Some(persona) = world.session_of(token) else {
@@ -526,11 +532,12 @@ async fn handshake<S: AsyncRead + AsyncWrite + Unpin>(
 }
 
 /// A new session of `persona`, signed in with `token`, starting from the IDENTIFY's
-/// `presence`: `READY` (the persona's own).
+/// `presence` and `flags`: `READY` (the persona's own).
 async fn identify<S: AsyncRead + AsyncWrite + Unpin>(
     peer: &mut Peer<S>,
     world: &Arc<World>,
     presence: Option<&Value>,
+    flags: u64,
     (persona, token): (PersonaId, SessionToken),
 ) -> Option<Live> {
     world
@@ -547,6 +554,8 @@ async fn identify<S: AsyncRead + AsyncWrite + Unpin>(
     // Subscribed before READY so that no echo of a send made right after it is lost.
     let broadcasts = world.dispatches.subscribe();
     let mut ready = world.ready_for(persona);
+    // Unread counts: only for a session that identified with the flag.
+    world.count_unread_in_ready(persona, flags, &mut ready);
     let session_id = format!(
         "{}-{id}",
         ready["session_id"].as_str().unwrap_or("devserver")
@@ -695,6 +704,7 @@ async fn session<S: AsyncRead + AsyncWrite + Unpin>(
                     world.remember(&event.d);
                 }
                 world.remember_relationship(&event.t, &event.d);
+                world.remember_for_unread_counts(&event.t, &event.d);
                 live.seq += 1;
                 if !peer.dispatch(live.seq, &event.t, event.d.clone()).await {
                     return None;

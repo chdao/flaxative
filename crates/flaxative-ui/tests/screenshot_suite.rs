@@ -2004,3 +2004,26 @@ fn member_list_ranges_screens_are_in_the_suite_and_described() {
         .collect();
     assert!(missing.is_empty(), "no README row for: {missing:?}");
 }
+
+/// The screens of the unread counts plan (Task 14: the count tab in place of the rail's
+/// pill; spec §11), by golden name.
+const UNREAD_COUNT_SCREENS: [&str; 4] = [
+    "rail_unread_counts",
+    "light_rail_unread_counts",
+    "rail_unread_counts_voice",
+    "rail_unread_counts_accounts",
+];
+
+#[test]
+fn unread_count_screens_are_in_the_suite_and_described() {
+    let missing = not_in_suite(&UNREAD_COUNT_SCREENS);
+    assert!(missing.is_empty(), "no screenshot test: {missing:?}");
+    let missing = missing_references(&UNREAD_COUNT_SCREENS);
+    assert!(missing.is_empty(), "no reference in docs: {missing:?}");
+    let readme = read("docs/screenshots/README.md");
+    let missing: Vec<&str> = UNREAD_COUNT_SCREENS
+        .into_iter()
+        .filter(|screen| !readme.contains(&format!("`{screen}.png`")))
+        .collect();
+    assert!(missing.is_empty(), "no README row for: {missing:?}");
+}

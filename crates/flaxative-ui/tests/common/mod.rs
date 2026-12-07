@@ -9,6 +9,7 @@ pub mod flags;
 pub mod members;
 pub mod name_fonts;
 pub mod personal;
+pub mod unread_counts;
 
 use flaxative_core::persist::LocalSettings;
 use flaxative_core::{ApiResult, App, CoreConfig, CoreEvent, PersistResult, UserAction};

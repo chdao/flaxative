@@ -159,6 +159,7 @@ pub use profile::{
 pub use reaction::{Reaction, ReactionEmoji};
 pub use read_state::{
     AckBody, ReadState, ReadStateAckBulkEntry, ReadStateAckEntry, ReadStatesAck, ReadStatesAckBulk,
+    UNREAD_COUNT_CAP, UnreadCountEntry, UnreadCountsRequest, UnreadCountsResponse,
 };
 pub use relationship::{
     FriendRequestByTag, Relationship, RelationshipNickname, RelationshipPut, RelationshipType,

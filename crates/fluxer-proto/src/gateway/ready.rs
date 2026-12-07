@@ -105,6 +105,10 @@ pub const GATEWAY_FEATURE_NAMEPLATE_SWITCHES: &str = "nameplate_switches_externa
 /// (game icons spec §5.3).
 pub const GATEWAY_FEATURE_GAME_ICONS: &str = "game_icons";
 
+/// The entry of [`ReadyPayload::gateway_features`] that says the server counts unread messages
+/// and puts `unread_count` on READY's read states (unread counts spec §5.1).
+pub const GATEWAY_FEATURE_UNREAD_COUNTS: &str = "unread_counts";
+
 /// Reads a list of strings, skipping what is not one; anything that is not a list is empty.
 fn strings<'de, D: Deserializer<'de>>(deserializer: D) -> Result<Vec<String>, D::Error> {
     Ok(match Value::deserialize(deserializer)? {
@@ -259,6 +263,16 @@ impl ReadyPayload {
         self.gateway_features
             .iter()
             .any(|feature| feature == GATEWAY_FEATURE_NAMEPLATE_SWITCHES)
+    }
+
+    /// Whether this READY lists `unread_counts` (unread counts spec §5.1): the server counts
+    /// unread messages. As [`guild_tags`](Self::guild_tags), only a live READY's answer counts
+    /// (`flaxative_core::Session::unread_counts`).
+    #[must_use]
+    pub fn unread_counts(&self) -> bool {
+        self.gateway_features
+            .iter()
+            .any(|feature| feature == GATEWAY_FEATURE_UNREAD_COUNTS)
     }
 
     /// Replaces every member's user reference (`{"id"}`) with the full user from

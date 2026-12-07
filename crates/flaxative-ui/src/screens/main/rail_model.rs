@@ -232,7 +232,8 @@ impl RailGroup {
     /// button takes their badge: the unread pill when any of them (or a DM) is unread, and
     /// the sum of their mention counts. The DM button's own count already holds the DMs'
     /// mentions (the listed DMs' are among them), so only the guilds' are added. A selected
-    /// guild's bar goes with it.
+    /// guild's bar goes with it. The DM button never takes a number (unread counts spec §8.4,
+    /// §15 D12): what the guilds' count tabs said becomes the plain pill.
     pub fn collapse(&mut self) {
         self.home.unread = self.home.unread
             || self.rail_dms.iter().any(|dm| dm.unread)

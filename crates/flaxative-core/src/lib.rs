@@ -57,6 +57,7 @@ pub mod template_import;
 pub mod time;
 pub mod typing;
 pub mod ui;
+pub mod unread_counts;
 pub mod update;
 pub mod users;
 pub mod voice;
@@ -109,6 +110,7 @@ pub use session::{Auth, Session, SoundboardSupport};
 pub use shell::{ShellAction, ShellCommand, ShellEvent, ShellSettings, ShellState};
 pub use typing::{TypingState, typing_users};
 pub use ui::{MainArea, UiState};
+pub use unread_counts::{ChannelUnread, UnreadCounts, guild_unread_count, unread_count};
 pub use update::{
     UpdateAction, UpdateCommand, UpdateEvent, UpdateSettings, UpdateState, UpdateStatus,
 };

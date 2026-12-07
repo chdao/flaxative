@@ -20480,3 +20480,62 @@ fn member_list_large_offline_matches_golden() {
     let image = render_large_list(&app, Some((601, 200.0)), flaxative_ui::theme::Theme::DARK);
     assert_matches_golden("member_list_large_offline", &image, DEFAULT_TOLERANCE);
 }
+
+// Unread counts plan Task 14: the count tab in place of the rail's pill (spec §8, §11). The
+// worlds are `common::unread_counts`'s; `tests/unread_count_tab.rs` reads the same rails.
+
+/// The rail of a server that counts unread messages: "All Read" (nothing), "Three New" (3),
+/// "Forty Two" (42), "Firehose" (99+), "Pings" (7, the mention badge 2), "Back Room" (one
+/// channel not counted: the plain pill), the selected "Lounge" (its bar, no number) and the
+/// muted "Hushed" (nothing).
+fn rail_unread_counts() -> flaxative_core::ClientSnapshot {
+    common::client_with(vec![common::unread_counts::rail_app(true)], 0)
+}
+
+/// The count tabs on the rail (unread counts spec §8, §11).
+#[test]
+#[ignore = "needs a Vulkan adapter; run by `cargo xtask ci` when FLUXER_SCREENSHOT_TESTS=1"]
+fn rail_unread_counts_matches_golden() {
+    assert_matches_golden(
+        "rail_unread_counts",
+        &render_client(&rail_unread_counts()),
+        DEFAULT_TOLERANCE,
+    );
+}
+
+/// [`rail_unread_counts_matches_golden`] in the Light theme: the same two tokens, so the tab
+/// is dark on light.
+#[test]
+#[ignore = "needs a Vulkan adapter; run by `cargo xtask ci` when FLUXER_SCREENSHOT_TESTS=1"]
+fn light_rail_unread_counts_matches_golden() {
+    assert_matches_golden(
+        "light_rail_unread_counts",
+        &render_client_light(&rail_unread_counts()),
+        DEFAULT_TOLERANCE,
+    );
+}
+
+/// "Voice Night": the count tab (12), the mention badge (3) and the voice badge at once;
+/// "Quiet", read, only the voice badge.
+#[test]
+#[ignore = "needs a Vulkan adapter; run by `cargo xtask ci` when FLUXER_SCREENSHOT_TESTS=1"]
+fn rail_unread_counts_voice_matches_golden() {
+    let client = common::client_with(vec![common::unread_counts::voice_app()], 0);
+    assert_matches_golden(
+        "rail_unread_counts_voice",
+        &render_client(&client),
+        DEFAULT_TOLERANCE,
+    );
+}
+
+/// Three accounts: `fluxer.example` with count tabs, `upstream.example` (no counts) with
+/// plain pills, `third.example` collapsed, its DM button's plain pill.
+#[test]
+#[ignore = "needs a Vulkan adapter; run by `cargo xtask ci` when FLUXER_SCREENSHOT_TESTS=1"]
+fn rail_unread_counts_accounts_matches_golden() {
+    assert_matches_golden(
+        "rail_unread_counts_accounts",
+        &render_client(&common::unread_counts::accounts_client()),
+        DEFAULT_TOLERANCE,
+    );
+}

@@ -92,6 +92,12 @@ pub struct GuildRailItem {
     pub unread: bool,
     /// Unread mentions over the channels the user may view.
     pub mentions: u32,
+    /// How many messages are unread over the channels that make [`unread`](Self::unread)
+    /// (unread counts spec §7.5,
+    /// [`guild_unread_count`](flaxative_core::guild_unread_count)), capped at 100 (drawn
+    /// "99+"): drawn as the count tab in place of the pill. `None` (no capability, a count
+    /// not known, or 0) draws the plain pill.
+    pub unread_count: Option<u32>,
     /// The server cannot load the guild right now.
     pub unavailable: bool,
     /// The rail's voice badge on the guild's icon (`VoiceBadge.tsx`,
@@ -792,6 +798,7 @@ fn guild_item(app: &App, id: Snowflake, selected: bool) -> Option<GuildRailItem>
         mentions: channels.iter().fold(0, |sum, channel| {
             sum.saturating_add(mention_count(app, *channel))
         }),
+        unread_count: flaxative_core::guild_unread_count(app, id),
         unavailable: record.unavailable,
         voice: flaxative_core::selectors::guild_voice_badge(app, id),
         muted: notif_settings::muted_until(app, MuteTarget::Guild(id))

@@ -201,6 +201,18 @@ pub struct Session {
     pub nameplate_switches_advertised: bool,
     /// The gateway session whose READY granted [`nameplate_switches`](Self::nameplate_switches).
     switches_session: Option<String>,
+    /// The server counts unread messages (unread counts spec §5.1): the answer of the **last
+    /// live READY** (`gateway_features` lists `unread_counts`), under the rule of
+    /// [`guild_tags`](Self::guild_tags): never from discovery or a cached READY, kept across a
+    /// disconnect (the rail does not flicker), `false` before the first READY, after a logout
+    /// and when the instance changes. Without it the account draws no number, ignores
+    /// `unread_count` in any payload and sends no unread counts request. There is no probe.
+    /// What sends is [`unread_counts_live`](Self::unread_counts_live).
+    pub unread_counts: bool,
+    /// `features.unread_counts` of the discovery document: only reported.
+    pub unread_counts_advertised: bool,
+    /// The gateway session whose READY granted [`unread_counts`](Self::unread_counts).
+    unread_session: Option<String>,
     /// Whether the instance has the soundboard, the fork server's feature (#1407). At each
     /// `READY`: the discovery document's `features.soundboard` decides when it has the key.
     /// Otherwise the session starts from the last answer for the instance in this app run
@@ -344,6 +356,9 @@ impl Session {
             nameplate_switches: false,
             nameplate_switches_advertised: false,
             switches_session: None,
+            unread_counts: false,
+            unread_counts_advertised: false,
+            unread_session: None,
             soundboard: SoundboardSupport::Unknown,
             soundboard_advertised: None,
             soundboard_probe: None,
@@ -531,6 +546,8 @@ impl Session {
         self.tags_session = None;
         self.nameplate_switches = false;
         self.switches_session = None;
+        self.unread_counts = false;
+        self.unread_session = None;
     }
 
     /// Whether the community banner switches may be sent now (#1541): as
@@ -552,6 +569,17 @@ impl Session {
         self.guild_tags
             && matches!(
                 (&self.gateway, &self.tags_session),
+                (GatewayState::Ready { session_id }, Some(granted)) if session_id == granted
+            )
+    }
+
+    /// Whether an unread counts request may be sent now (unread counts spec §5.1): as
+    /// [`personal_nameplates_live`](Self::personal_nameplates_live), for `unread_counts`.
+    #[must_use]
+    pub fn unread_counts_live(&self) -> bool {
+        self.unread_counts
+            && matches!(
+                (&self.gateway, &self.unread_session),
                 (GatewayState::Ready { session_id }, Some(granted)) if session_id == granted
             )
     }
@@ -698,6 +726,7 @@ impl Session {
         self.flag_banners_advertised = false;
         self.guild_tags_advertised = false;
         self.nameplate_switches_advertised = false;
+        self.unread_counts_advertised = false;
         self.soundboard_advertised = None;
         self.username_sign_in = false;
         self.emails_enabled = false;
@@ -878,6 +907,7 @@ impl Session {
                 self.flag_banners_advertised = well_known.flag_banners();
                 self.guild_tags_advertised = well_known.guild_tags();
                 self.nameplate_switches_advertised = well_known.nameplate_switches();
+                self.unread_counts_advertised = well_known.unread_counts();
                 self.soundboard_advertised = well_known.soundboard();
                 self.registration.policy = Some(well_known.registration());
                 self.guidelines = well_known.community_guidelines();
@@ -1302,6 +1332,8 @@ impl Session {
                     self.nameplate_switches = ready.nameplate_switches();
                     self.switches_session =
                         self.nameplate_switches.then(|| ready.session_id.clone());
+                    self.unread_counts = ready.unread_counts();
+                    self.unread_session = self.unread_counts.then(|| ready.session_id.clone());
                     self.decide_soundboard(effects);
                 }
             }
@@ -2022,6 +2054,7 @@ impl Session {
         self.flag_banners_advertised = false;
         self.guild_tags_advertised = false;
         self.nameplate_switches_advertised = false;
+        self.unread_counts_advertised = false;
         self.soundboard = SoundboardSupport::Unknown;
         self.soundboard_probe = None;
         self.probed_sounds = None;

@@ -112,7 +112,8 @@ pub enum ShowWhen {
     /// "Only while Flaxative is not focused" (spec §18 Q4).
     #[default]
     Unfocused,
-    /// "Whenever I am in a call".
+    /// "Whenever I am in a call". While a game is detected, still only over the game's
+    /// window where the window in front is known (#1553).
     Always,
     /// "Only while a game is running" (Game activity spec §11). Needs detection on; without
     /// it, and until Game activity plan Task 6 gives it its row, as [`Self::Unfocused`].

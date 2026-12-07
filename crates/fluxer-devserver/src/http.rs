@@ -143,6 +143,16 @@ pub(crate) fn router(world: Arc<World>, updates: UpdateFeed) -> Router {
     } else {
         routes
     };
+    // Nor one without unread counts (upstream's): the route is an unknown route (404).
+    let routes = if world
+        .unread_counts
+        .as_ref()
+        .is_some_and(|counts| counts.advertised())
+    {
+        routes.merge(crate::unread_counts::routes())
+    } else {
+        routes
+    };
     // Nor one without game icons: its lookup is an unknown route (404).
     let routes = if serves_game_icons {
         routes.merge(crate::game_icons::routes())
@@ -212,7 +222,10 @@ fn body_kept(method: &str, path: &str) -> bool {
         && path
             .strip_prefix("/api/v1/guilds/")
             .is_some_and(|rest| !rest.is_empty() && rest.bytes().all(|b| b.is_ascii_digit()));
-    guild_patch || path.contains("cosmetics") || path.contains("nameplate")
+    guild_patch
+        || path.contains("cosmetics")
+        || path.contains("nameplate")
+        || path == "/api/v1/read-states/unread-counts"
 }
 
 /// The JSON body of `request` when it is `json` (and kept) and says it holds at most

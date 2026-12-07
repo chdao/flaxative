@@ -222,7 +222,9 @@ Nothing of the Windows back end has ever run. Everything here is a first run.
 - [ ] **5b.** (#1553) With a detected game running and "When" on "Only while a game is
       running": Alt+Tab to a browser hides the panel, back to the game shows it again. The
       log says `overlay: following the front window` once. A game that hangs (Task Manager
-      "Not responding") does not stop the panel from following.
+      "Not responding") does not stop the panel from following. The same with "When" on
+      "Whenever I am in a call" (Alt+Tab to Flaxative hides it there too); with no game
+      detected, in that mode, the panel shows over every window as before.
 - [ ] **6.** Frame rate and pacing (table below). The overlay may move a game from
       independent flip into composition. Note whether PresentMon or the game's own counter
       shows a change.
@@ -256,7 +258,8 @@ Nothing of the Windows back end has ever run. Everything here is a first run.
       from logind's `LockedHint`. Note whether the panel disappears at once or only at the
       next change (#1062).
 - [ ] **5b.** (#1553) With a detected game running (a Proton game included): switching to
-      another window hides the panel, back to the game shows it again.
+      another window hides the panel, back to the game shows it again, in every "When"
+      mode ("Whenever I am in a call" included).
 - [ ] **6.** Frame rate shown / hidden / speaking-only:
 
 | Game, mode | Hidden | Shown | "Only people speaking" |

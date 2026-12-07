@@ -3450,6 +3450,7 @@ pub(crate) async fn perform(
         | ApiRequest::EditGroupDmIcon { .. }
         | ApiRequest::PatchUserGuildSettings { .. }
         | ApiRequest::AckReadStates(_)
+        | ApiRequest::UnreadCounts(_)
         | ApiRequest::SendFriendRequestByTag(_)
         | ApiRequest::SendFriendRequest { .. }
         | ApiRequest::AcceptFriendRequest { .. }
@@ -4090,6 +4091,7 @@ pub async fn perform_chat(client: &ApiClient, req: ApiRequest) -> Result<ApiResu
         | ApiRequest::UploadStreamPreview { .. }
         | ApiRequest::PatchUserGuildSettings { .. }
         | ApiRequest::AckReadStates(_)
+        | ApiRequest::UnreadCounts(_)
         | ApiRequest::SendFriendRequestByTag(_)
         | ApiRequest::SendFriendRequest { .. }
         | ApiRequest::AcceptFriendRequest { .. }
@@ -5811,6 +5813,42 @@ mod tests {
         }
         assert!(!is_own_settings_write(&ApiRequest::FetchUserSettings));
         assert!(!is_own_settings_write(&ApiRequest::PatchMe(Box::default())));
+    }
+
+    /// The unread counts request (unread counts plan, Task 13): a read, sent alongside the
+    /// others, never queued behind a write; its failures reach the store as the planner reads
+    /// them (spec §7.4): a 429 with its wait, a 404 or 405 as itself, a busy 503 as a 503.
+    #[test]
+    fn unread_counts_is_a_plain_read_and_its_failures_keep_their_meaning() {
+        let req = ApiRequest::UnreadCounts(fluxer_proto::models::UnreadCountsRequest {
+            channel_ids: vec![fluxer_proto::Snowflake(1)],
+        });
+        assert!(!is_ordered_write(&req));
+        assert!(!is_own_user_write(&req));
+        assert!(!is_own_settings_write(&req));
+        assert!(!req.needs_personal_nameplates());
+        assert_eq!(
+            core_error(ApiError::RateLimited {
+                retry_after: Duration::from_millis(2_500),
+            }),
+            CoreError::RateLimited {
+                retry_after: Duration::from_millis(2_500),
+            }
+        );
+        for status in [404, 405] {
+            assert!(matches!(
+                core_error(http(status)),
+                CoreError::Http { status: got, .. } if got == status
+            ));
+        }
+        assert!(matches!(
+            core_error(ApiError::Unavailable {
+                retry_after: Duration::from_secs(5),
+                code: None,
+                message: "busy".to_owned(),
+            }),
+            CoreError::Http { status: 503, .. }
+        ));
     }
 
     #[test]

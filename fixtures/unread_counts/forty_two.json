@@ -1,0 +1,121 @@
+{
+  "guild": {
+    "id": "1554245914976059502",
+    "properties": {
+      "id": "1554245914976059502",
+      "name": "Forty Two",
+      "icon": null,
+      "banner": null,
+      "vanity_url_code": null,
+      "owner_id": "1554240000000000002",
+      "system_channel_id": "1554245923565994502",
+      "system_channel_flags": 0,
+      "rules_channel_id": null,
+      "afk_channel_id": null,
+      "afk_timeout": 300,
+      "features": [],
+      "verification_level": 0,
+      "mfa_level": 0,
+      "nsfw_level": 0,
+      "explicit_content_filter": 0,
+      "default_message_notifications": 0
+    },
+    "channels": [
+      {
+        "id": "1554245919271026802",
+        "guild_id": "1554245914976059502",
+        "name": "Text",
+        "topic": null,
+        "type": 4,
+        "position": 0,
+        "parent_id": null,
+        "last_message_id": null,
+        "last_pin_timestamp": null,
+        "permission_overwrites": [],
+        "nsfw": false,
+        "rate_limit_per_user": 0
+      },
+      {
+        "id": "1554245923565994502",
+        "guild_id": "1554245914976059502",
+        "name": "forty-two",
+        "topic": null,
+        "type": 0,
+        "position": 0,
+        "parent_id": "1554245919271026802",
+        "last_message_id": "1554492948480000000",
+        "last_pin_timestamp": null,
+        "permission_overwrites": [],
+        "nsfw": false,
+        "rate_limit_per_user": 0
+      }
+    ],
+    "emojis": [],
+    "stickers": [],
+    "members": [
+      {
+        "user": {
+          "id": "1554240000000000001"
+        },
+        "nick": null,
+        "avatar": null,
+        "roles": [],
+        "joined_at": "2026-10-15T12:00:00.000Z",
+        "mute": false,
+        "deaf": false
+      },
+      {
+        "user": {
+          "id": "1554240000000000002"
+        },
+        "nick": "ada",
+        "avatar": null,
+        "roles": [],
+        "joined_at": "2026-10-15T12:00:00.000Z",
+        "mute": false,
+        "deaf": false
+      },
+      {
+        "user": {
+          "id": "1554240000000000004"
+        },
+        "nick": null,
+        "avatar": null,
+        "roles": [],
+        "joined_at": "2026-10-15T12:00:00.000Z",
+        "mute": false,
+        "deaf": false
+      }
+    ],
+    "member_count": 3,
+    "online_count": 0,
+    "presences": [],
+    "voice_states": [],
+    "roles": [
+      {
+        "id": "1554245914976059502",
+        "name": "@everyone",
+        "color": 0,
+        "position": 0,
+        "hoist_position": null,
+        "permissions": "446676978752",
+        "hoist": false,
+        "mentionable": false,
+        "icon": null,
+        "unicode_emoji": null
+      }
+    ],
+    "joined_at": "2026-11-01T12:00:00.000Z",
+    "unavailable": false
+  },
+  "users": [],
+  "presences": [],
+  "read_states": [
+    {
+      "id": "1554245923565994502",
+      "mention_count": 0,
+      "last_message_id": "1554487663656960000",
+      "last_pin_timestamp": null
+    }
+  ]
+}

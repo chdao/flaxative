@@ -115,6 +115,10 @@ pub(crate) struct Scenario {
     /// routes (`[guild_tags]`, `guild_tags.rs`).
     #[serde(default)]
     pub(crate) guild_tags: Option<crate::guild_tags::GuildTagsConfig>,
+    /// Unread counts (unread counts plan, Task 9): whether the server counts and says so, READY's
+    /// counts, the route's failures, refused channels (`[unread_counts]`, `unread_counts.rs`).
+    #[serde(default)]
+    pub(crate) unread_counts: Option<crate::unread_counts::UnreadCountsConfig>,
     /// "Forgot your password?": how people sign in, whether email is sent, the reset link
     /// (`[recovery]`, `recovery.rs`).
     #[serde(default)]
@@ -338,6 +342,9 @@ pub(crate) struct World {
     pub(crate) cosmetics: crate::cosmetics::Cosmetics,
     /// Community tags (`[guild_tags]`, `guild_tags.rs`); `None` on a server without them.
     pub(crate) guild_tags: Option<std::sync::Arc<crate::guild_tags::GuildTags>>,
+    /// Unread counts (`[unread_counts]`, `unread_counts.rs`); `None` on a scenario without the
+    /// table (no capability, the store's timeline changes as before).
+    pub(crate) unread_counts: Option<std::sync::Arc<crate::unread_counts::UnreadCounts>>,
     /// Whether the server has game icons, their files and the race's clock
     /// (`[activity] game_icons`, `game_icons.rs`).
     pub(crate) game_icons: crate::game_icons::GameIcons,
@@ -709,6 +716,11 @@ impl World {
             crate::guild_tags::announce(&mut well_known, &mut ready);
             tags.decorate(&mut ready);
         }
+        let unread_counts =
+            crate::unread_counts::load(&scenario_path, scenario.unread_counts.as_ref(), &ready)?;
+        if let Some(counts) = &unread_counts {
+            crate::unread_counts::announce(counts, &mut well_known, &mut ready);
+        }
         let default_sounds_failures = scenario
             .voice
             .as_ref()
@@ -891,6 +903,7 @@ impl World {
             soundboard,
             cosmetics: cosmetics.cosmetics,
             guild_tags,
+            unread_counts,
             game_icons,
             default_sounds_failures: AtomicU64::new(default_sounds_failures),
             login_ok,
@@ -1013,6 +1026,9 @@ impl World {
             crate::guild_tags::announce_in_ready(&mut ready);
             tags.decorate(&mut ready);
         }
+        if let Some(counts) = &self.unread_counts {
+            crate::unread_counts::announce_in_ready(counts, &mut ready);
+        }
         ready
     }
 
@@ -1100,6 +1116,15 @@ impl World {
             .as_array()?
             .iter()
             .find(|known| known["id"].as_str() == Some(guild.to_string().as_str()))
+    }
+
+    /// The row of `channel` in the `READY` fixture's `read_states`.
+    pub(crate) fn ready_read_state(&self, channel: Snowflake) -> Option<&Value> {
+        let id = channel.to_string();
+        self.ready["read_states"]
+            .as_array()?
+            .iter()
+            .find(|state| state["id"].as_str() == Some(id.as_str()))
     }
 
     /// A new gateway session id.
@@ -1372,6 +1397,13 @@ fn add_guild(path: &Path, ready: &mut Value) -> Result<(), Error> {
         if let Some(list) = ready[key].as_array_mut() {
             list.extend(extra);
         }
+    }
+    // The guild's notification settings, when the file has some and READY has the key.
+    if let (Some(extra), Some(list)) = (
+        file["user_guild_settings"].as_array(),
+        ready["user_guild_settings"].as_array_mut(),
+    ) {
+        list.extend(extra.iter().cloned());
     }
     Ok(())
 }

@@ -925,6 +925,10 @@ pub enum ApiResult {
         id: EffectId,
         tag: Option<Option<fluxer_proto::models::UserTag>>,
     },
+    /// [`ApiRequest::UnreadCounts`](crate::ApiRequest::UnreadCounts): the counts of the
+    /// channels the server counted. A channel asked for and missing is one the server does
+    /// not count for this user (unknown, not viewable, a DM or a thread); it never says which.
+    UnreadCounts(fluxer_proto::models::UnreadCountsResponse),
 }
 
 /// Something the user did. The UI emits these and nothing else.

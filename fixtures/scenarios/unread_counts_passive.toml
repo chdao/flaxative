@@ -1,0 +1,14 @@
+# Unread counts with a passive community (unread counts plan, Task 9):
+# `flaxative --devserver unread_counts_passive`. The `unread_counts` scenario without counts in
+# READY (`ready_counts = false`: every count comes from `POST /read-states/unread-counts`), and
+# "Big", the 300-member community, as the passive one: while a session has not subscribed to it
+# with op 14 `active: true`, it gets none of Big's messages, only a `PASSIVE_UPDATES` every two
+# seconds after a member of Big has posted in #lobby or #chatter. The client learns of new
+# messages there only through those updates and must ask the route for Big's count.
+extends = "unread_counts"
+
+[unread_counts]
+ready_counts = false
+
+[dailyuse]
+passive_interval_ms = 2000

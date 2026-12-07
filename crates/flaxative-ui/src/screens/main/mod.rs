@@ -104,6 +104,9 @@ use iced::widget::{column, container, mouse_area, row, space, stack};
 use iced::{Fill, Padding, Point, Rectangle};
 
 pub use self::guild_rail::label_id as rail_label_id;
+pub use self::guild_rail::{
+    COUNT_TAB_HEIGHT, COUNT_TAB_MIN_WIDTH, LeftEdge, count_tab_text, count_tab_width, left_edge,
+};
 pub(crate) use self::model::channel_name;
 pub use self::model::{
     ACRONYM_FALLBACK, ACRONYM_MAX_CHARS, BANNER_DEFAULT_ASPECT, BannerLayout, ChannelItem,

@@ -33,7 +33,10 @@ pub use forum::{
     ForumUnreadEntry, ForumUnreadRequest, ForumUnreads, RequestForumUnreads, ThreadMemberListEntry,
     ThreadMemberListUpdate,
 };
-pub use identify::{ClientProperties, Hello, IDENTIFY_FLAGS, Identify, PresenceUpdate, Resume};
+pub use identify::{
+    ClientProperties, Hello, IDENTIFY_FLAG_UNREAD_COUNTS, IDENTIFY_FLAGS, Identify, PresenceUpdate,
+    Resume,
+};
 pub use member_list::{
     GuildMemberListUpdate, GuildSubscription, LazyRequest, MEMBER_LIST_MAX_RANGES,
     MEMBER_LIST_RANGE_MAX_END, MEMBER_LIST_RANGE_ROWS, MemberListGroup, MemberListGroupId,
@@ -43,8 +46,8 @@ pub use opcodes::{CloseCode, Opcode};
 pub use ready::{
     GATEWAY_FEATURE_FLAG_BANNERS, GATEWAY_FEATURE_GAME_ICONS, GATEWAY_FEATURE_GUILD_TAGS,
     GATEWAY_FEATURE_MEMBER_COSMETICS, GATEWAY_FEATURE_NAMEPLATE_SWITCHES,
-    GATEWAY_FEATURE_PERSONAL_NAMEPLATES, GATEWAY_FEATURE_PRESENCE_ACTIVITIES, GuildReadyData,
-    ReadyPayload,
+    GATEWAY_FEATURE_PERSONAL_NAMEPLATES, GATEWAY_FEATURE_PRESENCE_ACTIVITIES,
+    GATEWAY_FEATURE_UNREAD_COUNTS, GuildReadyData, ReadyPayload,
 };
 pub use voice::{
     CallCreate, CallData, CallDelete, CallUpdate, CallVoiceState, GatewayError, GatewayErrorCode,

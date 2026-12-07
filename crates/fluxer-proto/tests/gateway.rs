@@ -273,8 +273,8 @@ fn malformed_known_dispatch_is_error_not_panic() {
 }
 
 #[test]
-fn identify_serializes_flags_14() {
-    assert_eq!(IDENTIFY_FLAGS, 14);
+fn identify_serializes_its_flags() {
+    assert_eq!(IDENTIFY_FLAGS, 14 | (1 << 30));
     let properties = ClientProperties {
         os: "linux".into(),
         os_version: "7.3.0".into(),
@@ -312,7 +312,7 @@ fn identify_serializes_flags_14() {
                 "desktop_os": "linux",
                 "e2ee_capable": false
             },
-            "flags": 14
+            "flags": 1_073_741_838
         }),
         "an absent presence is left out, as the Electron client does"
     );
@@ -320,7 +320,7 @@ fn identify_serializes_flags_14() {
     let frame = Envelope::identify(&identify);
     assert_eq!(frame.op, Opcode::Identify);
     assert_eq!((frame.s, frame.t.as_deref()), (None, None));
-    assert_eq!(frame.d.as_ref().expect("d")["flags"], json!(14));
+    assert_eq!(frame.d.as_ref().expect("d")["flags"], json!(1_073_741_838));
 
     let with_presence = Identify {
         presence: Some(PresenceUpdate {

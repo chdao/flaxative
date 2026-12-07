@@ -1277,9 +1277,24 @@ pub enum ApiRequest {
     /// while READY and `USER_UPDATE` say `null` for a hidden profile). Answered with
     /// [`ApiResult::OwnGuildTag`](crate::ApiResult::OwnGuildTag).
     OwnGuildTag,
+    /// `POST /read-states/unread-counts` (unread counts spec §5.4, the fork only): how many
+    /// messages are unread in 1 to 100 community channels. Sent only while
+    /// [`App::unread_counts_supported`](crate::App::unread_counts_supported) holds; there is
+    /// no probe ([`is_unread_counts`](Self::is_unread_counts)). Answered with
+    /// [`ApiResult::UnreadCounts`](crate::ApiResult::UnreadCounts).
+    UnreadCounts(fluxer_proto::models::UnreadCountsRequest),
 }
 
 impl ApiRequest {
+    /// Whether this is an unread counts request (unread counts spec §5.1): the route the
+    /// server advertises with `unread_counts` in a live READY. The store sends none while
+    /// [`App::unread_counts_supported`](crate::App::unread_counts_supported) is `false`
+    /// (`tests/unread_counts_capability.rs`, `no_unread_count_request_without_capability`).
+    #[must_use]
+    pub fn is_unread_counts(&self) -> bool {
+        matches!(self, Self::UnreadCounts(_))
+    }
+
     /// Whether this is a community tag request (#1530): one of the routes the server
     /// advertises with `guild_tags` in a live READY. None leaves the store unless
     /// [`App::guild_tags_live`](crate::App::guild_tags_live) ([`gate_tags`]).
@@ -1458,6 +1473,7 @@ impl ApiRequest {
             | Self::PurgeNotes { .. }
             | Self::PatchUserGuildSettings { .. }
             | Self::AckReadStates(..)
+            | Self::UnreadCounts(..)
             | Self::SendFriendRequestByTag(..)
             | Self::SendFriendRequest { .. }
             | Self::AcceptFriendRequest { .. }
@@ -1673,6 +1689,7 @@ impl ApiRequest {
             | Self::PurgeNotes { .. }
             | Self::PatchUserGuildSettings { .. }
             | Self::AckReadStates(..)
+            | Self::UnreadCounts(..)
             | Self::SendFriendRequestByTag(..)
             | Self::SendFriendRequest { .. }
             | Self::AcceptFriendRequest { .. }

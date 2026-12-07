@@ -1,0 +1,12 @@
+{
+  "op": 0,
+  "t": "MESSAGE_ACK",
+  "s": 0,
+  "d": {
+    "channel_id": "1554245923565994504",
+    "message_id": "1554576834560000000",
+    "mention_count": 0,
+    "manual": false,
+    "version": "1"
+  }
+}

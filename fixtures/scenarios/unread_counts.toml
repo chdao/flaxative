@@ -1,0 +1,129 @@
+# Unread counts (unread counts plan, Task 9; spec §10): `flaxative --devserver unread_counts`.
+# The daily-use scenario on a server of Charles's fork that counts unread messages and says so
+# (`features.unread_counts` in discovery, `unread_counts` in READY's `gateway_features`). A
+# session that identifies with bit 30 gets `unread_count` and `unread_through` on READY's read
+# states that have something newer than their marker; `POST /read-states/unread-counts`
+# answers the rest. No count is written here: the devserver counts its own messages after each
+# marker, capped at 100 (`unread_counts.rs`).
+#
+# Eight more communities (`fixtures/unread_counts/*.json`, members: the user, ada, grace):
+#   - "All Read"   #all-read      10 messages, read to the end: 0 (its READY row has no count);
+#   - "Three New"  #three-new     20 messages, 3 unread;
+#   - "Forty Two"  #forty-two     60 messages, 42 unread;
+#   - "Firehose"   #firehose     200 messages, 150 unread: counted as 100 ("99+");
+#   - "Pings"      #pings         14 messages, 7 unread, 2 of them mention the user
+#                                 (`mention_count = 2`);
+#   - "Hushed"     #hushed-chat   muted, 5 unread with a mention: READY still counts it;
+#   - "Fresh"      #never-opened  4 messages and no read state: only the route counts it;
+#   - "Back Room"  #front-desk 2 unread, and #staff-only, 6 unread, which the user may not
+#                  view (`refuse`): left out of READY and of the route's answers.
+# "Big" (from daily use) is the passive community: `PASSIVE_UPDATES` only.
+#
+# The timeline: 4 s in, ada posts in #three-new (4); 5 s in, the newest message of #forty-two
+# is deleted (41); 6 s in, another device reads #pings to the end (`MESSAGE_ACK`: 0). The store
+# keeps each change, so a later READY or route call agrees.
+#
+# Variants: `unread_counts_upstream` (not advertised), `unread_counts_passive` (no READY counts,
+# a faster passive sync), `unread_counts_flaky` (the route fails twice).
+
+extends = "dailyuse"
+
+[unread_counts]
+# Discovery and READY say so; false is an upstream server (no keys, the route a 404).
+advertised = true
+# READY's read states carry counts; false leaves them to the route.
+ready_counts = true
+# The first n calls of the route answer 503.
+route_failures = 0
+# Channels the user may not view: never counted.
+refuse = ["staff-only"]
+
+# A list replaces daily use's, so its three histories are repeated here.
+[[messages]]
+channel_id = "1554245923565993984" # #general of "Forked"
+count = 60
+last_id = "1554250000000000001"
+
+[[messages]]
+channel_id = "1554245923565994000" # Big: #lobby
+count = 30
+last_id = "1554250000000000201"
+
+[[messages]]
+channel_id = "1554245923565994001" # Big: #chatter
+count = 30
+last_id = "1554250000000000301"
+
+[[messages]]
+channel_id = "1554245923565994500" # All Read: #all-read
+count = 10
+last_id = "1554409062400000000"
+interval_ms = 30000
+
+[[messages]]
+channel_id = "1554245923565994501" # Three New: #three-new
+count = 20
+last_id = "1554451005440000000"
+interval_ms = 30000
+
+[[messages]]
+channel_id = "1554245923565994502" # Forty Two: #forty-two
+count = 60
+last_id = "1554492948480000000"
+interval_ms = 30000
+
+[[messages]]
+channel_id = "1554245923565994503" # Firehose: #firehose
+count = 200
+last_id = "1554534891520000000"
+interval_ms = 30000
+
+[[messages]]
+channel_id = "1554245923565994504" # Pings: #pings
+count = 14
+last_id = "1554576834560000000"
+interval_ms = 30000
+contents = ["Morning all", "Hey <@1554240000000000001>, got a sec?", "Coffee first", "The build is green", "Lunch?", "<@1554240000000000001> can you review this one?", "Thanks!"]
+
+[[messages]]
+channel_id = "1554245923565994505" # Hushed: #hushed-chat
+count = 12
+last_id = "1554618777600000000"
+interval_ms = 30000
+contents = ["Quiet day", "<@1554240000000000001> look at this", "Nothing new", "Still quiet", "Bye"]
+
+[[messages]]
+channel_id = "1554245923565994506" # Fresh: #never-opened
+count = 4
+last_id = "1554660720640000000"
+interval_ms = 30000
+
+[[messages]]
+channel_id = "1554245923565994507" # Back Room: #front-desk
+count = 10
+last_id = "1554702663680000000"
+interval_ms = 30000
+
+[[messages]]
+channel_id = "1554245923565994508" # Back Room: #staff-only
+count = 10
+last_id = "1554706857984000000"
+interval_ms = 30000
+
+[dailyuse]
+guilds = ["dailyuse/big_guild.json", "unread_counts/all_read.json", "unread_counts/three_new.json", "unread_counts/forty_two.json", "unread_counts/firehose.json", "unread_counts/pings.json", "unread_counts/hushed.json", "unread_counts/fresh.json", "unread_counts/back_room.json"]
+
+[[event]]
+after_ms = 4000
+t = "MESSAGE_CREATE"
+fixture = "unread_counts_message_create.json"
+
+[[event]]
+after_ms = 5000
+t = "MESSAGE_DELETE"
+fixture = "unread_counts_message_delete.json"
+
+[[event]]
+after_ms = 6000
+t = "MESSAGE_ACK"
+fixture = "unread_counts_message_ack.json"

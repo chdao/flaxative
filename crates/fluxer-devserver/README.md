@@ -255,7 +255,8 @@ Every scenario serves the daily-use endpoints (Daily use spec §9), validated an
 ```toml
 [dailyuse]
 history = "dailyuse/history.json"    # under fixtures/: {"messages": [...]}, oldest first
-guilds = ["dailyuse/big_guild.json"] # under fixtures/: {"guild", "users", "presences", "read_states"}
+guilds = ["dailyuse/big_guild.json"] # under fixtures/: {"guild", "users", "presences", "read_states",
+                                     # "user_guild_settings" (optional, added when READY has the key)}
 passive_interval_ms = 30000
 legacy_ack = false
 profiles = ["dailyuse/profile_grace.json"] # under fixtures/: UserProfileResponse, replacing rest/'s
@@ -452,6 +453,25 @@ A server with the fork's game icons (game icons client plan Task 4, spec §8; `s
 `game_icons.toml` (`cargo run -p flaxative -- --devserver game_icons`) extends `activity` with READY `ready_game_icons.json`: ada plays 1000001 with its icon and its cover picture (#1523, `q-cover.webp`, 128 px), grace 1000002 with its icon and no cover (as an older server sends it), linus 1000009 "Example Glider" with its icon and a cover whose file always answers 500 (the client falls back to the icon), hedy a game added by hand (the glyph); its timeline is `activity`'s with ada's icon kept on the three-second update (`presence_update_activity_icon_and_custom_status.json`; Task 9: without it ada fell back to the glyph after 3 s), and the user's own first play of 1000003 meets the race; the step `phone-plays-racer` is the user's phone playing 1000002. `game_icons_faults.toml` extends it with `ready_game_icons_faults.json`, whose members wear the faults (ada big, grace wide, hedy not WebP, linus the race, relay the off-host redirect), and only the second guild on its timeline. `game_icons_hostile.toml` (Task 9) sends, half a second in, presences whose `icon` a client must read as none or fetch only from its media host: ada a path for a hash, grace the source `epic`, hedy extra members around a hash without a file. `game_icons_upstream.toml` is `game_icons` with `game_icons = false`: the same presences, icons included, from a server without the capability (no flag, the key dropped, no lookup, no file). `game_icons_accounts.toml` is `game_icons` with `game_icons_upstream` as its second world (`DevWorlds`, on `localhost`). Tests: `tests/game_icons.rs`; the client's end to end is `apps/flaxative/tests/game_icons_acceptance.rs`.
 
 `activity_groups.toml` (#1536, `cargo run -p flaxative -- --devserver activity_groups`) is `game_icons` with READY `ready_activity_groups.json`, ten more members in "Forked": nine players of "Example Quest" (ada, Quinn to Xavier; a card of six rows and "+3 more"), three of "Example Racer" (grace, Yusuf, Zelda), linus alone on "Example Glider" and hedy alone on "Example Farm" (the one-player card); its timeline is only the second guild's `GUILD_CREATE`, so ada keeps her start. Test: `tests/activity.rs` (`activity_groups_scenario_has_games_of_nine_three_and_one`).
+
+### Unread counts
+
+A server of the fork that counts unread messages (unread counts plan, Task 9; spec §5, §10; `src/unread_counts.rs`). `[unread_counts]` turns it on:
+
+- The capability: `features.unread_counts: true` in discovery and `unread_counts` in READY's `gateway_features`, for every session.
+- READY: only a session whose `IDENTIFY` carries bit 30 (`IDENTIFY_FLAG_UNREAD_COUNTS`) gets `unread_count` and `unread_through`, and only on the read states whose channel has a message newer than the row's marker (at most 100 rows, the newest activity first). The devserver does not leave out muted rows as the fork does, so a client's own rule is what its tests exercise.
+- `POST /read-states/unread-counts {channel_ids}` (1 to 100 ids, else 400): `{unread_counts: [{channel_id, last_message_id, unread_count, unread_through}]}` in request order, each channel once; the marker is the acknowledged read state, else READY's row, else `null` (every message counts). A channel that is unknown, refused, a category, a DM, a thread or in a guild the user left is left out, with no difference between them. 10 calls per 10 s per user, then 429 `RATE_LIMITED` with `Retry-After`. The request log keeps its body. Another persona than the first gets an empty answer.
+- Counts are never written in a scenario: they come from the message store, by the fork's rule (every message newer than the marker, whoever wrote it, capped at 100; `unread_through` the channel's newest message, never below its `last_message_id` in READY, which a delete does not lower, as the fork's `channel_state`; `null` without messages, as for a forum). The timeline's `MESSAGE_DELETE` and `MESSAGE_ACK` change the store as its `MESSAGE_CREATE` does.
+
+```toml
+[unread_counts]
+advertised = true        # false: an upstream server (no feature, no keys, the route a 404)
+ready_counts = true      # false: READY carries no count, the route answers
+route_failures = 0       # the first n calls of the route answer 503
+refuse = ["staff-only"]  # channels (names or ids) the user may not view: never counted
+```
+
+`unread_counts.toml` (`cargo run -p flaxative -- --devserver unread_counts`) extends daily use with eight communities (`fixtures/unread_counts/*.json`): 0, 3, 42 and 150 (counted 100) unread; 7 unread of which 2 mention the user; a muted one with 5 unread and a mention; one whose channel was never read (4 messages, no read state: only the route counts it); one with a refused channel beside a counted one. Its timeline: 4 s in ada posts in #three-new, 5 s in the newest message of #forty-two is deleted, 6 s in another device reads #pings to the end. `unread_counts_upstream.toml` is the same without the capability; `unread_counts_passive.toml` has no READY counts and "Big" syncing every 2 s (`PASSIVE_UPDATES` only); `unread_counts_flaky.toml` has no READY counts and a route that fails its first two calls; `unread_counts_accounts.toml` (Task 15) is `unread_counts` with `unread_counts_upstream` as its second world (`DevWorlds`, on `localhost`). Tests: `tests/unread_counts.rs`; the client's end to end is `apps/flaxative/tests/unread_counts_acceptance.rs`.
 
 ### Large member lists
 

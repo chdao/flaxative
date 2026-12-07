@@ -41,6 +41,7 @@ How lines get their version (nothing to do per release):
 
 ### Highlights
 
+- A community's icon in the community bar shows how many messages are unread there, from 1 to 99 and then 99+, in place of the small white unread mark, on servers that count them; elsewhere nothing changes
 - The member list of a community of any size now scrolls from its first member to its last: members load as you scroll, with grey placeholder rows for a moment where they have not arrived yet (#195)
 - The voice overlay can sit anywhere on the screen: Settings → Voice & video → Overlay has "Horizontal offset" and "Vertical offset" to move it away from its corner (#1059)
 - "Change avatar" and "Change banner" in Settings → Profile offer "Choose a GIF" beside "Upload a file", as in the web app (#1097)
@@ -64,6 +65,7 @@ How lines get their version (nothing to do per release):
 
 ### Fixes
 
+- The voice overlay now also hides while another app's window is in front of a detected game when "When" is "Whenever I am in a call", as in the other modes; with no game detected it still shows in every call (#1553)
 - On Windows and X11 desktops, while a game is detected, the voice overlay hides when another app's window is in front, instead of showing over every window; Wayland desktops are not covered yet (#1553)
 - The voice overlay is sharp on a Wayland desktop scaled to 125 % or 150 %: it is drawn at that scale instead of the next whole one and shrunk (#1061)
 - Previews of text and code files have a copy button, and their "More options" menu offers Download and Wrap text; a CSV file's preview shows its rows as a table (#377)

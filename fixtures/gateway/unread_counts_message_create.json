@@ -1,0 +1,42 @@
+{
+  "op": 0,
+  "t": "MESSAGE_CREATE",
+  "s": 0,
+  "d": {
+    "id": "1554451257098240000",
+    "channel_id": "1554245923565994501",
+    "author": {
+      "id": "1554240000000000002",
+      "username": "ada",
+      "discriminator": "0000",
+      "global_name": "Ada L.",
+      "avatar": "2b7c9e1f0a3d4c56",
+      "avatar_color": 15548997,
+      "bot": false,
+      "system": false,
+      "flags": 0
+    },
+    "type": 0,
+    "flags": 0,
+    "content": "One more thing about the release",
+    "timestamp": "2026-11-13T09:00:00.000Z",
+    "edited_timestamp": null,
+    "pinned": false,
+    "mention_everyone": false,
+    "tts": false,
+    "mentions": [],
+    "mention_roles": [],
+    "embeds": [],
+    "attachments": [],
+    "reactions": [],
+    "guild_id": "1554245914976059501",
+    "member": {
+      "nick": "ada",
+      "avatar": null,
+      "roles": [],
+      "joined_at": "2026-10-15T12:00:00.000Z",
+      "mute": false,
+      "deaf": false
+    }
+  }
+}

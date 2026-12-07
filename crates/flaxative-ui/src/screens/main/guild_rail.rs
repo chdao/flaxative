@@ -21,6 +21,13 @@
 //! says what a press does ("Collapse", "Expand"). A collapsed group is its label and its DM
 //! button, which carries the badge of everything the group hides
 //! ([`RailGroup::collapse`](super::rail_model::RailGroup::collapse)).
+//!
+//! On a server that counts unread messages (unread counts spec §8, a Flaxative and fork
+//! addition), a community that is not selected and whose number is known draws the **count
+//! tab** in place of its pill ([`left_edge`]): the pill's white shape on the same edge, grown
+//! to hold the number ("1" to "99", then "99+", [`count_tab_text`]), ringed in the rail's
+//! colour over the icon. The mention badge stays as it is. The selected community keeps its
+//! bar (spec §15 D7); the DM button and the DMs never take a number (D12).
 
 use iced::widget::tooltip::Position;
 use iced::widget::{
@@ -34,7 +41,7 @@ use super::menus::{self, Target};
 use super::model::{GuildRailItem, HomeItem};
 use super::rail_model::RailModel;
 use crate::Element;
-use crate::theme::fonts::FONT_SANS_MEDIUM;
+use crate::theme::fonts::{FONT_SANS_MEDIUM, FONT_SANS_SEMIBOLD};
 use crate::theme::icons::{self, IconName};
 use crate::theme::{DARK, Theme};
 use crate::widgets::badge;
@@ -55,6 +62,16 @@ const INDICATOR_WIDTH: f32 = 5.6;
 const INDICATOR_SELECTED_HEIGHT: f32 = 40.0;
 /// `resolveGuildListIndicatorHeight`: the pill next to a guild with unread messages.
 const INDICATOR_UNREAD_HEIGHT: f32 = 8.0;
+/// The count tab (unread counts spec §8.1): 16 px high, at least 16 px wide, the text with 4
+/// px on its left and 5 px on its right.
+pub const COUNT_TAB_HEIGHT: f32 = 16.0;
+pub const COUNT_TAB_MIN_WIDTH: f32 = 16.0;
+const COUNT_TAB_PAD_LEFT: f32 = 4.0;
+const COUNT_TAB_PAD_RIGHT: f32 = 5.0;
+/// The count tab's text: 10 px, line height 10 px, semibold.
+const COUNT_TAB_TEXT: f32 = 10.0;
+/// The ring of the rail's colour above, below and to the right of the count tab.
+const COUNT_TAB_RING: f32 = 2.0;
 /// `--guild-list-divider-line-size: 0.125rem`.
 const DIVIDER_HEIGHT: f32 = 2.0;
 /// The divider under the DM button is as wide as two thirds of an item box.
@@ -355,8 +372,7 @@ fn add_account_item<'a>() -> Element<'a, Message> {
         icon_button(glyph.into(), false, 1.0, false).on_press(Message::AddAccount),
         ADD_ACCOUNT,
         None,
-        false,
-        false,
+        LeftEdge::Nothing,
         0,
         None,
         None,
@@ -397,8 +413,8 @@ fn home_item<'a>(home: &HomeItem, mark: Option<HealthMark>) -> Element<'a, Messa
         icon_button(glyph.into(), selected, 1.0, false).on_press(Message::SelectGuild(None)),
         "Direct Messages",
         None,
-        selected,
-        home.unread,
+        // The DM button never takes a number (unread counts spec §15 D12).
+        left_edge(selected, home.unread, None),
         home.mentions,
         None,
         None,
@@ -504,8 +520,7 @@ fn guild_item<'a>(
             .on_press(Message::SelectGuild(Some(guild.id))),
         &guild.name,
         images,
-        guild.selected,
-        guild.unread,
+        left_edge(guild.selected, guild.unread, guild.unread_count),
         guild.mentions,
         guild.voice,
         guild.muted.as_deref(),
@@ -584,8 +599,7 @@ fn dm_item<'a>(
         icon_button(content, false, 1.0, true).on_press(Message::SelectChannel(dm.channel_id)),
         &dm.name,
         images,
-        false,
-        dm.unread,
+        left_edge(false, dm.unread, None),
         dm.mention_count,
         dm.voice,
         None,
@@ -724,16 +738,126 @@ fn icon_button<'a>(
         })
 }
 
+/// What a rail item draws on the rail's left edge (unread counts spec §8.3).
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum LeftEdge {
+    /// The 40 px bar of the selected item.
+    Bar,
+    /// The count tab with this many unread messages (at least 1; 100 and more read "99+").
+    Count(u32),
+    /// The 8 px pill of an item with unread messages.
+    Pill,
+    /// Nothing: read, or muted.
+    Nothing,
+}
+
+/// The left edge of a rail item (unread counts spec §8.3): the bar when it is `selected`
+/// (whatever its count, §15 D7); else the count tab when its number is known and at least
+/// 1; else the pill when it is `unread`; else nothing. The DM button and the DMs pass no
+/// `count`.
+#[must_use]
+pub fn left_edge(selected: bool, unread: bool, count: Option<u32>) -> LeftEdge {
+    match count {
+        _ if selected => LeftEdge::Bar,
+        Some(n) if n > 0 => LeftEdge::Count(n),
+        _ if unread => LeftEdge::Pill,
+        _ => LeftEdge::Nothing,
+    }
+}
+
+/// The count tab's text (unread counts spec §8.1, D6): the number from 1 to 99, "99+" from
+/// 100 on.
+#[must_use]
+pub fn count_tab_text(count: u32) -> String {
+    badge::format_count(count.min(100))
+}
+
+/// The count tab's width for `text` (spec §8.1): the text's advance with 4 px on its left
+/// and 5 px on its right, whole pixels, at least [`COUNT_TAB_MIN_WIDTH`]; the ring is
+/// outside it.
+#[must_use]
+pub fn count_tab_width(text: &str) -> f32 {
+    let advance =
+        crate::widgets::inline_flow::measure_text(text, FONT_SANS_SEMIBOLD, COUNT_TAB_TEXT);
+    (advance + COUNT_TAB_PAD_LEFT + COUNT_TAB_PAD_RIGHT)
+        .ceil()
+        .max(COUNT_TAB_MIN_WIDTH)
+}
+
+/// The count tab for `count` unread messages (unread counts spec §8.1): flush with the
+/// rail's left edge and centred on the slot's `height`, as the pill; square on the left,
+/// fully rounded on the right; `--text-primary` (the pill's white) with the number in the
+/// rail's colour, ringed in the rail's colour above, below and to the right so it reads
+/// where it overlaps the icon. It is not a button: a click goes to the icon.
+fn count_tab<'a>(count: u32, height: f32) -> Element<'a, Message> {
+    let shown = count_tab_text(count);
+    let width = count_tab_width(&shown);
+    let label = text(shown)
+        .size(COUNT_TAB_TEXT)
+        .line_height(Pixels(COUNT_TAB_TEXT))
+        .font(FONT_SANS_SEMIBOLD)
+        .wrapping(text::Wrapping::None)
+        .align_x(Center)
+        .style(|theme: &Theme| text::Style {
+            color: Some(theme.colors().background_secondary),
+        });
+    let tab = container(label)
+        .width(width)
+        .height(COUNT_TAB_HEIGHT)
+        .padding(Padding {
+            left: COUNT_TAB_PAD_LEFT,
+            right: COUNT_TAB_PAD_RIGHT,
+            ..Padding::ZERO
+        })
+        .align_x(Center)
+        .align_y(Center)
+        .style(|theme: &Theme| container::Style {
+            background: Some(theme.colors().text_primary.into()),
+            border: border::rounded(border::right(COUNT_TAB_HEIGHT / 2.0)),
+            ..container::Style::default()
+        });
+    let ringed = container(tab)
+        .padding(Padding {
+            top: COUNT_TAB_RING,
+            right: COUNT_TAB_RING,
+            bottom: COUNT_TAB_RING,
+            left: 0.0,
+        })
+        .style(|theme: &Theme| container::Style {
+            background: Some(theme.colors().background_secondary.into()),
+            border: border::rounded(border::right(COUNT_TAB_HEIGHT / 2.0 + COUNT_TAB_RING)),
+            ..container::Style::default()
+        });
+    container(ringed).center_y(height).into()
+}
+
+/// The bar or the pill on the left edge, `bar_height` high, centred on the slot's `height`.
+fn edge_bar<'a>(bar_height: f32, height: f32) -> Element<'a, Message> {
+    container(
+        container(space())
+            .width(INDICATOR_WIDTH)
+            .height(bar_height)
+            .style(|theme: &Theme| container::Style {
+                background: Some(theme.colors().text_primary.into()),
+                // `border-radius: 0 var(--radius-full) var(--radius-full) 0`
+                border: border::rounded(border::right(INDICATOR_WIDTH)),
+                ..container::Style::default()
+            }),
+    )
+    .center_y(height)
+    .into()
+}
+
 /// One `--guild-list-item-box-size` high row of the rail: the button in the middle with its
-/// tooltip, the indicator on the left edge, the mention badge on the icon's lower right, the
-/// voice badge `voice` on its upper right. A `muted` guild's tooltip has
-/// the filled BellSlash and "Muted" / "Muted until {datetime}" under the name.
+/// tooltip, the `edge` on the left edge (the bar, the count tab, the pill or nothing), the
+/// mention badge on the icon's lower right, the voice badge `voice` on its upper right. A
+/// `muted` guild's tooltip has the filled BellSlash and "Muted" / "Muted until {datetime}"
+/// under the name.
 fn slot<'a>(
     icon: button::Button<'a, Message, Theme>,
     name: &str,
     images: Option<&EmojiImages<'_>>,
-    selected: bool,
-    unread: bool,
+    edge: LeftEdge,
     mentions: u32,
     voice: Option<VoiceBadge>,
     muted: Option<&str>,
@@ -741,27 +865,12 @@ fn slot<'a>(
     let layout = DARK.layout;
     let height = layout.guild_item_box;
 
-    let indicator_height = if selected {
-        Some(INDICATOR_SELECTED_HEIGHT)
-    } else if unread {
-        Some(INDICATOR_UNREAD_HEIGHT)
-    } else {
-        None
+    let indicator = match edge {
+        LeftEdge::Bar => Some(edge_bar(INDICATOR_SELECTED_HEIGHT, height)),
+        LeftEdge::Count(count) => Some(count_tab(count, height)),
+        LeftEdge::Pill => Some(edge_bar(INDICATOR_UNREAD_HEIGHT, height)),
+        LeftEdge::Nothing => None,
     };
-    let indicator = indicator_height.map(|bar_height| {
-        container(
-            container(space())
-                .width(INDICATOR_WIDTH)
-                .height(bar_height)
-                .style(|theme: &Theme| container::Style {
-                    background: Some(theme.colors().text_primary.into()),
-                    // `border-radius: 0 var(--radius-full) var(--radius-full) 0`
-                    border: border::rounded(border::right(INDICATOR_WIDTH)),
-                    ..container::Style::default()
-                }),
-        )
-        .center_y(height)
-    });
 
     // `.guildBadge { inset-inline-end: -0.25rem; bottom: -0.25rem }` from the icon, which is
     // centred in the rail; the box is only 2 px taller than the icon on each side.

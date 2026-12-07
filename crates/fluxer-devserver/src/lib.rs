@@ -45,6 +45,7 @@ mod shell;
 mod social;
 mod sudo;
 mod templates;
+mod unread_counts;
 mod updates;
 mod uploads;
 mod username_helpers;
