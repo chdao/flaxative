@@ -19,6 +19,8 @@ self_deaf = false
 
 [voice.settings]
 auto_gain_control = true
+background_blur_strength = 50
+background_image_id = "none"
 call_layout = "focus"
 camera_resolution = "medium"
 device_audio_monitor = false

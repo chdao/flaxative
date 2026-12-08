@@ -431,7 +431,13 @@ jobs:
       # dir grew to 120 GB in that run (stale artifacts of changed dependencies and features;
       # there is no size cap here as on Linux) and link.exe failed with the disk full
       # (LNK1140/LNK1180). Below 45 GB free the target dirs are dropped and the run is cold.
-      MIN_FREE_GB: "45"
+      # Raised from 45 to 80 after runs 661 and 662: both started warm with 47-49 GB free and
+      # filled R: (run 662: LNK1180; run 661: a test step that never ended), the debug dir at
+      # 120 GB after a day of merges (camera backgrounds, the bio editor) changed most crates.
+      MIN_FREE_GB: "80"
+      # A size cap as on Linux (MAX_TARGET_GB there): above it the target dir goes whatever
+      # the free space, so stale artifacts of changed dependencies cannot pile up for weeks.
+      MAX_TARGET_GB: "60"
       # xtask's `vpk_pack_of_a_tiny_app_passes_check_output` (and the packaging test, with
       # FLUXER_PACKAGE_TESTS=1, off here: release.yaml checks the package it publishes) pack
       # with the real Velopack `vpk` (.NET 8, bootstrapped below; xtask installs the pinned vpk).
@@ -455,6 +461,25 @@ jobs:
       FLUXER_RENDERER_TESTS: ${{ ((github.event_name == 'push' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/textchat' || github.ref == 'refs/heads/parity')) || github.event.inputs.renderer_tests == 'true') && '1' || '0' }}
       BUILD_LOG: ${{ github.workspace }}\ci-windows.log
     steps:
+      # Before anything writes to the disk, as the Linux job's "Free the disk if it is full":
+      # run 663 could not even check out the source because run 662 had left R: at 0 GB free,
+      # and the disk guard in "cargo xtask ci" below runs only after the checkout. With less
+      # than EMERGENCY_FREE_GB free on the target dir's drive, this project's own target dirs
+      # go (nothing else) and the run is cold.
+      - name: Free the disk if it is full
+        shell: powershell
+        env:
+          EMERGENCY_FREE_GB: "20"
+        run: |
+          $drive = (Split-Path -Qualifier $env:CARGO_TARGET_DIR).TrimEnd(':')
+          $freeGb = [math]::Round((Get-PSDrive $drive).Free / 1GB, 1)
+          Write-Host "disk: ${drive}: has $freeGb GB free before the checkout (emergency minimum $env:EMERGENCY_FREE_GB)"
+          if ($freeGb -lt [double]$env:EMERGENCY_FREE_GB) {
+            foreach ($dir in @($env:CARGO_TARGET_DIR, "$($env:CARGO_TARGET_DIR)-xtask")) {
+              if (Test-Path $dir) { cmd /c "rmdir /s /q `"$dir`" 2>&1" | Write-Host; Write-Host "disk: removed $dir" }
+            }
+            Write-Host "disk: ${drive}: has $([math]::Round((Get-PSDrive $drive).Free / 1GB, 1)) GB free now"
+          }
       - name: Bootstrap toolchain (git, rust, cargo-deny, .NET)
         shell: powershell
         run: |
@@ -571,7 +596,12 @@ jobs:
           $drive = (Split-Path -Qualifier $env:CARGO_TARGET_DIR).TrimEnd(':')
           $freeGb = [math]::Round((Get-PSDrive $drive).Free / 1GB, 1)
           "disk: ${drive}: has $freeGb GB free (minimum $env:MIN_FREE_GB)" | Log
-          if ($freeGb -lt [double]$env:MIN_FREE_GB) {
+          $targetGb = 0
+          if (Test-Path $env:CARGO_TARGET_DIR) {
+            $targetGb = [math]::Round(((Get-ChildItem -LiteralPath $env:CARGO_TARGET_DIR -Recurse -Force -File -ErrorAction SilentlyContinue | Measure-Object -Property Length -Sum).Sum) / 1GB, 1)
+          }
+          "disk: $env:CARGO_TARGET_DIR is $targetGb GB (cap $env:MAX_TARGET_GB)" | Log
+          if ($freeGb -lt [double]$env:MIN_FREE_GB -or $targetGb -gt [double]$env:MAX_TARGET_GB) {
             foreach ($dir in @($env:CARGO_TARGET_DIR, "$($env:CARGO_TARGET_DIR)-xtask")) {
               if (Test-Path $dir) { cmd /c "rmdir /s /q `"$dir`" 2>&1" | Log; "disk: removed $dir" | Log }
             }
@@ -665,6 +695,13 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
+          # What the test step was running when it ended (xtask/src/test_runner.rs, RUNNING_FILE):
+          # after a cancelled job the step's own log is gone, and this names the binary that hung.
+          $running = Join-Path $env:CARGO_TARGET_DIR 'xtask-test-logs\running.txt'
+          if (Test-Path -LiteralPath $running) {
+            Write-Host "--- $running ---"
+            Get-Content -LiteralPath $running | ForEach-Object { Write-Host $_ }
+          }
           $kind = if ($env:CI_BUILD_KIND) { $env:CI_BUILD_KIND } else { 'unknown' }
           $report = "$env:TEMP\disk-windows-$kind.txt"
           Remove-Item $report -ErrorAction SilentlyContinue

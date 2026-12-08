@@ -67,14 +67,14 @@ pub use port::{
     VoiceCommand, VoiceEvent, WindowHints,
 };
 pub use settings::{
-    AudioSourceMatch, CallLayout, CameraResolution, CodecPreference, InputLevel, LinuxAudioCapture,
-    LinuxAudioCaptureChange, MAX_AUDIO_SOURCES, MAX_ENCODER_GPU_ID_BYTES, MAX_PTT_KEY_BYTES,
-    MAX_SOUNDBOARD_VOLUME, MAX_VAD_THRESHOLD, NoiseSuppressionBackend, PipCorner,
-    ScreenShareAudioSourceMode, ScreenShareContentHint, ScreenShareEncoderMode,
-    ScreenShareScalabilityMode, ScreenshareResolution, StoredValue, StreamingMode,
-    VIDEO_FRAME_RATE_MAX, VIDEO_FRAME_RATE_MIN, VideoSettings, VoiceProcessingMode,
-    VoiceSettingChange, VoiceSettings, WindowShareAudioMode, capture_config, gate_threshold,
-    gate_threshold_rms, mic_bitrate, stream_output_route,
+    AudioSourceMatch, BLUR_STRENGTH_DEFAULT, BLUR_STRENGTH_MAX, CallLayout, CameraBackground,
+    CameraResolution, CodecPreference, InputLevel, LinuxAudioCapture, LinuxAudioCaptureChange,
+    MAX_AUDIO_SOURCES, MAX_ENCODER_GPU_ID_BYTES, MAX_PTT_KEY_BYTES, MAX_SOUNDBOARD_VOLUME,
+    MAX_VAD_THRESHOLD, NoiseSuppressionBackend, PipCorner, ScreenShareAudioSourceMode,
+    ScreenShareContentHint, ScreenShareEncoderMode, ScreenShareScalabilityMode,
+    ScreenshareResolution, StoredValue, StreamingMode, VIDEO_FRAME_RATE_MAX, VIDEO_FRAME_RATE_MIN,
+    VideoSettings, VoiceProcessingMode, VoiceSettingChange, VoiceSettings, WindowShareAudioMode,
+    capture_config, gate_threshold, gate_threshold_rms, mic_bitrate, stream_output_route,
 };
 pub use soundboard::{
     ActiveEffect, EditState, GuildSounds, MAX_FAVOURITE_SOUNDS, MAX_GUILD_SOUNDS, MAX_SOUND_BYTES,

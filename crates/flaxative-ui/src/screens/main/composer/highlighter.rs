@@ -7,6 +7,10 @@
 //! iced's editor formats text by colour and font only, so underline, strikethrough and
 //! spoilers keep their markers and the plain look; code is the monospace font without the
 //! original's background.
+//!
+//! A bio ([`Flavor::Bio`], #1098 spec §5.9) has no heading, subtext or code-fence look, as a
+//! rendered bio has none of them (`RESTRICTED_USER_BIO_FLAGS`); bold, italic, inline code,
+//! links and the spans keep theirs.
 
 use std::ops::Range;
 
@@ -35,10 +39,22 @@ impl Style {
     }
 }
 
-/// The spans to draw in `--text-link`, by line: `(line, byte range in the line)`.
+/// Which Markdown the text is: what its look follows.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash)]
+pub enum Flavor {
+    /// A message: every format the composer draws.
+    #[default]
+    Message,
+    /// A bio: no heading, subtext or code-fence look.
+    Bio,
+}
+
+/// The spans to draw in `--text-link`, by line: `(line, byte range in the line)`, and the
+/// text's [`Flavor`].
 #[derive(Clone, Debug, Default, PartialEq, Eq)]
 pub struct Settings {
     pub mentions: Vec<(usize, Range<usize>)>,
+    pub flavor: Flavor,
 }
 
 impl Settings {
@@ -57,7 +73,10 @@ impl Settings {
                 .map_or(span.start, |at| span.start - at - 1);
             mentions.push((line, start..start + (span.end - span.start)));
         }
-        Self { mentions }
+        Self {
+            mentions,
+            flavor: Flavor::Message,
+        }
     }
 }
 
@@ -107,7 +126,7 @@ impl iced::advanced::text::Highlighter for Markdown {
             .filter(|(at, _)| *at == index)
             .map(|(_, range)| range.clone())
             .collect();
-        let (spans, after) = line_spans(line, in_fence, &mentions);
+        let (spans, after) = flavored_line_spans(line, in_fence, &mentions, self.settings.flavor);
         self.fence.truncate(index + 1);
         self.fence.push(after);
         self.current = index + 1;
@@ -143,15 +162,29 @@ pub fn to_format(style: &Style, theme: &Theme) -> Format<Font> {
 }
 
 /// The styled ranges of `line` (byte ranges, in order, plain text left out) and whether the
-/// next line starts inside a code fence.
+/// next line starts inside a code fence, for a message.
 #[must_use]
 pub fn line_spans(
     line: &str,
     in_fence: bool,
     mentions: &[Range<usize>],
 ) -> (Vec<(Range<usize>, Style)>, bool) {
+    flavored_line_spans(line, in_fence, mentions, Flavor::Message)
+}
+
+/// [`line_spans`] for a text of `flavor`. A bio never enters a code fence and has no heading
+/// or subtext look.
+#[must_use]
+pub fn flavored_line_spans(
+    line: &str,
+    in_fence: bool,
+    mentions: &[Range<usize>],
+    flavor: Flavor,
+) -> (Vec<(Range<usize>, Style)>, bool) {
+    let message = flavor == Flavor::Message;
+    let in_fence = in_fence && message;
     let mut styles = vec![Style::default(); line.len()];
-    let fence_line = line.trim_start().starts_with("```");
+    let fence_line = message && line.trim_start().starts_with("```");
     let after = if fence_line {
         // A line with an opening and a closing marker leaves the state as it was.
         in_fence ^ (line.matches("```").count() % 2 == 1)
@@ -168,7 +201,10 @@ pub fn line_spans(
     // Block prefixes.
     let trimmed = line.trim_start_matches("> ").trim_start_matches(">>> ");
     let prefix = line.len() - trimmed.len();
-    if trimmed.starts_with("# ") || trimmed.starts_with("## ") || trimmed.starts_with("### ") {
+    if !message {
+        // A bio's block prefixes are plain text.
+    } else if trimmed.starts_with("# ") || trimmed.starts_with("## ") || trimmed.starts_with("### ")
+    {
         for style in &mut styles[prefix..] {
             style.bold = true;
         }

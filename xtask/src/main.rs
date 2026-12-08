@@ -515,26 +515,57 @@ fn exact_names(mut names: Vec<String>) -> Vec<String> {
 
 /// Runs `cmd` with its stdout passed through to stderr line by line (as every step's output
 /// goes) and kept; stderr is inherited.
+///
+/// The pipe is read on a thread that is waited for at most [`PIPE_GRACE`] once `cmd` has
+/// ended: a process `cmd` started and left running (a test's server, a test binary rerun as a
+/// child) holds the pipe open, and reading it to its end would wait for that process too.
 fn run_captured(mut cmd: Command) -> Result<(ExitStatus, String)> {
     let display = format!("{cmd:?}");
     let mut child = cmd
         .stdout(Stdio::piped())
         .spawn()
         .with_context(|| format!("spawn {display}"))?;
-    let mut kept = String::new();
+    let kept = std::sync::Arc::new(std::sync::Mutex::new(String::new()));
     let stdout = child.stdout.take().context("no stdout")?;
-    for line in BufReader::new(stdout).split(b'\n') {
-        let Ok(line) = line else { break };
-        let line = String::from_utf8_lossy(&line);
-        eprintln!("{line}");
-        kept.push_str(&line);
-        kept.push('\n');
-    }
+    let reader = {
+        let kept = std::sync::Arc::clone(&kept);
+        std::thread::spawn(move || {
+            for line in BufReader::new(stdout).split(b'\n') {
+                let Ok(line) = line else { break };
+                let line = String::from_utf8_lossy(&line);
+                eprintln!("{line}");
+                let mut kept = kept
+                    .lock()
+                    .unwrap_or_else(std::sync::PoisonError::into_inner);
+                kept.push_str(&line);
+                kept.push('\n');
+            }
+        })
+    };
     let status = child
         .wait()
         .with_context(|| format!("wait for {display}"))?;
+    let until = std::time::Instant::now() + PIPE_GRACE;
+    while !reader.is_finished() && std::time::Instant::now() < until {
+        std::thread::sleep(std::time::Duration::from_millis(50));
+    }
+    if reader.is_finished() {
+        let _ = reader.join();
+    } else {
+        // Not the command itself: its environment may hold a secret (the LiveKit step's).
+        eprintln!(
+            "    the command ended ({status}), but a process it started still holds its output open: not waiting for it"
+        );
+    }
+    let kept = kept
+        .lock()
+        .unwrap_or_else(std::sync::PoisonError::into_inner)
+        .clone();
     Ok((status, kept))
 }
+
+/// How long [`run_captured`] waits for the end of a command's output once the command ended.
+const PIPE_GRACE: std::time::Duration = std::time::Duration::from_secs(30);
 
 /// The workspace's test binaries, several at a time, then the doctests (`test_runner`).
 ///

@@ -1,0 +1,22 @@
+selfie_segmentation_256x256.onnx
+
+Source: https://huggingface.co/onnx-community/mediapipe_selfie_segmentation (onnx/model.onnx)
+Upstream: Google MediaPipe Selfie Segmentation.
+License: Apache License 2.0.
+SHA-256: 3241ac4ad8aa35bdaf33946776db29f7c283a413aa0b0dacb9483594b4531aad
+
+Tensor interface:
+  input  "pixel_values": float32 [batch, 3, 256, 256], NCHW, RGB, values rescaled to [0, 1] (x / 255), no mean/std normalization.
+  output "alphas":       float32 [batch, 1, 256, 256], single-channel foreground probability mask in [0, 1].
+
+A copy of the Apache License 2.0 is available at https://www.apache.org/licenses/LICENSE-2.0.
+This model is redistributed unmodified under the terms of that license.
+
+In Flaxative
+------------
+
+crates/flaxative-camera-fx/assets/selfie_segmentation_256x256.onnx (462,352 bytes, the SHA-256
+above) is copied byte for byte from the Fluxer fork's web client,
+fluxer_app/src/features/voice/utils/camera-effects/models/selfie_segmentation_256x256.onnx at
+commit ba98441b442f264fb3572d858e324244ec9e97ff, with this notice. It is compiled into the
+program (camera backgrounds: background blur and custom backgrounds); nothing is downloaded.

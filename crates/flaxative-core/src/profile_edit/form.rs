@@ -296,11 +296,17 @@ pub(super) fn on_action(
         }
         ProfileAction::Community(field) => community_reduce::edit(state, field, session, inputs),
         ProfileAction::RetryCommunity => community_reduce::retry(state, session, effects),
+        // The bio's field has its own reducer (`profile_edit::bio`).
+        ProfileAction::Bio(_) => {}
     }
 }
 
 fn on_edit(state: &mut ProfileEdit, field: &ProfileField, session: &Session) {
     let limits = limits(session);
+    if let ProfileField::Bio(text) = field {
+        set_bio(state, &cut_utf16(text, limits.bio_max), session);
+        return;
+    }
     let picked = |slot, file: &Option<FileRef>| match file {
         Some(file) => images::check(file, slot, &limits).map(|()| ImageValue::Picked(file.clone())),
         None => Ok(ImageValue::Server(None)),
@@ -323,7 +329,6 @@ fn on_edit(state: &mut ProfileEdit, field: &ProfileField, session: &Session) {
     match (field, image) {
         (ProfileField::GlobalName(text), _) => draft.global_name = cut_utf16(text, GLOBAL_NAME_MAX),
         (ProfileField::Pronouns(text), _) => draft.pronouns = cut_utf16(text, PRONOUNS_MAX),
-        (ProfileField::Bio(text), _) => draft.bio = cut_utf16(text, limits.bio_max),
         (ProfileField::AccentColor(color), _) => {
             draft.accent_color = color.map(|color| color & 0x00FF_FFFF);
         }
@@ -364,6 +369,16 @@ fn on_edit(state: &mut ProfileEdit, field: &ProfileField, session: &Session) {
             state.notice = None;
         }
         _ => {}
+    }
+}
+
+/// Writes `wire` as the draft's bio (the form built if there is none) and drops the bio's
+/// refusal: an edit of the bio, from `ProfileField::Bio` (cut to the limit first) or from the
+/// bio's rich field (Bio editor plan Task 5, which keeps to the limit itself).
+pub(super) fn set_bio(state: &mut ProfileEdit, wire: &str, session: &Session) {
+    state.errors.bio = None;
+    if let Some(form) = ensure_form(state, session) {
+        wire.clone_into(&mut form.draft.bio);
     }
 }
 

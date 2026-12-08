@@ -15,6 +15,7 @@
 *.ogg binary
 *.m4a binary
 *.wav binary
+*.onnx binary
 
 # Vendored cosmic-text: two published files have CRLF line endings; keep them byte for byte.
 third_party/cosmic-text/sample/crlf.txt -text

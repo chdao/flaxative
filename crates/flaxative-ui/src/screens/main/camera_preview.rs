@@ -6,6 +6,11 @@
 //! +-- Camera preview --------------------------- x -+
 //! | Camera                                          |
 //! | [ Default                                  v ]  |
+//! | Background                                      |
+//! | [ (img) Change background                    ]  |
+//! | Blur strength                              (<-) |  only while "Blur" is chosen;
+//! | ----------------o-----------------------  50%   |  the reset away from 50
+//! | Background effects aren't available ...          |  only while the effect cannot run
 //! | +---------------------------------------------+ |
 //! | |        the picture (16:9, contain),          | |
 //! | |   "Initializing camera..." or "Camera error"  | |
@@ -19,8 +24,24 @@
 //! [`video`](crate::widgets::video) widget on `VideoKey::LocalCamera`, fitted whole and
 //! mirrored as "Mirror camera" says (only on screen: what is sent is never mirrored);
 //! "Initializing camera..." under the spinner covers it until the first frame, and an error
-//! replaces it. The original's background row (blur and backgrounds) is left out (spec §15),
-//! and so are the "Optimizing" / "Finalizing" statuses of its resolution fix (row 12).
+//! replaces it. The "Optimizing" / "Finalizing" statuses of the original's resolution fix
+//! are left out (row 12).
+//!
+//! The Background row (camera backgrounds spec §3.6, §5.2; `CameraPreviewModal.tsx:708-743`)
+//! sits between the device box and the picture, as in the original, in both uses of the
+//! modal and whatever the picture shows: "Background", "Change background" (which opens the
+//! "Choose background" gallery, `BackgroundAction::OpenGallery`), and while "Blur" is chosen
+//! the "Blur strength" slider, 0–100 in steps of 1 with its value as a percentage, which
+//! writes the setting on every change, and the reset to 50. The original hides the row
+//! where its browser cannot run the effect; here it is always shown, and while the runtime
+//! says the effect cannot run (`FxState::Unavailable`, spec §5.5) the line
+//! [`backgrounds::UNAVAILABLE`] is under it.
+//!
+//! The modal is kept inside the window as the original's (`.root { max-height: calc(100svh -
+//! 3rem) }`): in a low window (the slider makes the modal about 674 px high, above the
+//! client's 600 px minimum) the header and the footer stay and the content between them
+//! scrolls (`Modal.Content`, [`modal::card_scrolling`]); in both uses of the modal.
+//!
 //! "Turn on camera" publishes the running capture and closes the modal; it is not there
 //! while the camera is on, nor when the settings' camera test opened the modal (`turn_on`
 //! false), and is disabled, saying why, where the camera may not be turned on (the voice
@@ -32,15 +53,19 @@
 //! `UserAction::DismissVoiceError`; the toasts ("in use" from the shortcut, the camera
 //! disconnected, the camera limit) are shown once each by [`take_toast`].
 
+use flaxative_core::voice::camera::backgrounds::{self, BackgroundAction};
 use flaxative_core::voice::camera::limits::{CameraSurface, TURN_ON_CAMERA, camera_block};
 use flaxative_core::voice::camera::own::{CAMERA_ERROR, preview_error_text};
 use flaxative_core::voice::camera::{NoticeView, OwnCamera, OwnCapture};
+use flaxative_core::voice::settings::{BLUR_STRENGTH_DEFAULT, BLUR_STRENGTH_MAX, CameraBackground};
 use flaxative_core::voice::{DeviceId, VoiceSettingChange};
 use flaxative_core::{App, UserAction};
 use flaxative_video::{FrameBus, VideoKey};
 use iced::widget::text::Wrapping;
 use iced::widget::tooltip::Position;
-use iced::widget::{Space, button, column, container, row, stack, svg, text, toggler};
+use iced::widget::{
+    Column, Space, button, column, container, row, slider, stack, svg, text, toggler,
+};
 use iced::{Center, Color, Fill, Length, Padding, Pixels, border};
 
 use super::call::camera_menu::{self, CAMERA, Devices, MIRROR_CAMERA};
@@ -51,6 +76,7 @@ use crate::theme::icons::{self, IconName};
 use crate::theme::{Theme, palette};
 use crate::widgets::form::{self, Choice};
 use crate::widgets::modal;
+use crate::widgets::slider::{RESET_SLOT, reset_button};
 use crate::widgets::tooltip::tooltip_for;
 use crate::widgets::video::{Fit, video};
 
@@ -92,6 +118,26 @@ const BUTTON_HEIGHT: f32 = 36.0;
 /// The compact `Switch`'s height; it is twice as wide.
 const SWITCH: f32 = 20.0;
 
+/// The Background row's label (`CameraPreviewModal.tsx:717`).
+pub const BACKGROUND: &str = "Background";
+/// The button that opens the gallery (`CameraPreviewModal.tsx:730`).
+pub const CHANGE_BACKGROUND: &str = "Change background";
+/// `BLUR_STRENGTH_DESCRIPTOR` (`CameraPreviewModal.tsx:75-78`): the slider's label.
+pub const BLUR_STRENGTH: &str = "Blur strength";
+/// `RESET_SLIDER_TO_DEFAULT_VALUE_DESCRIPTOR` (`ui/components/Slider.tsx:24-25`): the reset
+/// button's label (`CameraPreviewModal.tsx:737`).
+pub const RESET_SLIDER: &str = "Reset slider to default value";
+/// `.backgroundSection { gap: 0.75rem }`.
+const BACKGROUND_GAP: f32 = 12.0;
+/// `.backgroundLabel`, `.effectStrengthLabel { font-weight: 500; font-size: 0.875rem }`.
+const BACKGROUND_LABEL_SIZE: f32 = 14.0;
+/// `.effectStrengthSlider { gap: 0.25rem }`.
+const SLIDER_GAP: f32 = 4.0;
+/// The value on the slider's right, as the settings' percent sliders show it
+/// (`settings::voice_video::percent_slider`: 48 px, 12 px from the track).
+const VALUE_WIDTH: f32 = 48.0;
+const VALUE_GAP: f32 = 12.0;
+
 /// What the picture area shows.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Picture {
@@ -111,12 +157,36 @@ pub struct TurnOnButton {
     pub tooltip: Option<String>,
 }
 
+/// The Background row: "Background" and "Change background" are always there.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct BackgroundRow {
+    /// "Blur strength", 0–100, while "Blur" is chosen; `None` otherwise.
+    pub slider: Option<u8>,
+    /// The effect cannot run: [`backgrounds::UNAVAILABLE`] under the row.
+    pub unavailable: bool,
+}
+
+impl BackgroundRow {
+    /// The row for the machine's choice and the effect's state.
+    #[must_use]
+    pub fn of(app: &App) -> Self {
+        let video = &app.machine.voice.settings.video;
+        Self {
+            slider: (video.background == CameraBackground::Blur)
+                .then_some(video.background_blur_strength.min(BLUR_STRENGTH_MAX)),
+            unavailable: backgrounds::preview_line(app).is_some(),
+        }
+    }
+}
+
 /// What the modal shows.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct PreviewModel {
     /// The device box: "Default" and each camera, the one in use selected.
     pub devices: Devices,
     pub picture: Picture,
+    /// The Background row, between the device box and the picture.
+    pub background: BackgroundRow,
     /// The footer's "Mirror camera" switch.
     pub mirror: bool,
     /// `None` where the modal has no "Turn on camera".
@@ -152,6 +222,7 @@ pub fn model(app: &App, turn_on: bool) -> Option<PreviewModel> {
     Some(PreviewModel {
         devices: camera_menu::devices(app),
         picture,
+        background: BackgroundRow::of(app),
         mirror,
         turn_on,
     })
@@ -168,6 +239,10 @@ pub enum Message {
     Cancel,
     /// "Turn on camera".
     TurnOn,
+    /// "Change background": the gallery opens over the modal.
+    ChangeBackground,
+    /// The "Blur strength" slider moved, or its reset (to 50) was pressed.
+    BlurStrength(u8),
 }
 
 /// What the store has to hear of `message`.
@@ -187,6 +262,12 @@ pub fn update(message: Message) -> Vec<UserAction> {
             UserAction::Camera(CameraAction::TurnOn),
             UserAction::Camera(CameraAction::ClosePreview),
         ],
+        Message::ChangeBackground => {
+            vec![UserAction::CameraBackground(BackgroundAction::OpenGallery)]
+        }
+        Message::BlurStrength(strength) => vec![UserAction::SetVoiceSetting(
+            VoiceSettingChange::BackgroundBlurStrength(strength.min(BLUR_STRENGTH_MAX)),
+        )],
     }
 }
 
@@ -222,7 +303,12 @@ pub fn over<'a, M: Clone + 'a>(
     ]
     .spacing(8);
 
-    let content = column![device_box, picture(model.picture, frames)].spacing(GAP);
+    let content = column![
+        device_box,
+        background_row(&model.background, wrap.clone()),
+        picture(model.picture, frames),
+    ]
+    .spacing(GAP);
 
     let mirror = model.mirror;
     let on_mirror = wrap.clone();
@@ -250,14 +336,98 @@ pub fn over<'a, M: Clone + 'a>(
     if let Some(turn_on) = &model.turn_on {
         footer.push(turn_on_button(turn_on, wrap(Message::TurnOn)));
     }
-    let card = modal::card(
+    // `Modal.Content` scrolls between the header and the footer when the window is too low
+    // for the whole modal (the Background row with the slider makes it about 674 px high,
+    // above the window's 600 px minimum): the footer's buttons stay in reach.
+    let card = modal::card_scrolling(
         CAMERA_PREVIEW,
         Some(wrap(Message::Cancel)),
         content.into(),
         footer,
         WIDTH,
+        modal::MEDIUM_MIN_HEIGHT,
     );
     modal::over(base, card, wrap(Message::Cancel))
+}
+
+/// `.backgroundSection`: "Background", "Change background" (a primary `Button` as wide as
+/// the content, with the image icon), the "Blur strength" slider while "Blur" is chosen, and
+/// the line of spec §5.5 while the effect cannot run.
+fn background_row<'a, M: Clone + 'a>(
+    row_model: &BackgroundRow,
+    wrap: impl Fn(Message) -> M + Clone + 'a,
+) -> Element<'a, M> {
+    let mut section = Column::new()
+        .spacing(BACKGROUND_GAP)
+        .push(
+            text(BACKGROUND)
+                .size(BACKGROUND_LABEL_SIZE)
+                .font(FONT_SANS_MEDIUM)
+                .style(|theme: &Theme| text::Style {
+                    color: Some(theme.colors().text_primary),
+                }),
+        )
+        .push(
+            primary_with_icon(IconName::ImageFill, CHANGE_BACKGROUND, true)
+                .on_press(wrap(Message::ChangeBackground)),
+        );
+    if let Some(strength) = row_model.slider {
+        section = section.push(blur_strength(strength, wrap));
+    }
+    if row_model.unavailable {
+        section = section.push(
+            text(backgrounds::UNAVAILABLE)
+                .size(BACKGROUND_LABEL_SIZE)
+                .color(ERROR),
+        );
+    }
+    section.into()
+}
+
+/// `CameraEffectStrengthSlider` (`CameraPreviewModal.tsx:313-393`): the label and, away
+/// from 50, the reset button on one line (`.effectStrengthLabelRow`, 24 px), the track from
+/// 0 to 100 in steps of 1 under it with the value as a percentage on its right.
+fn blur_strength<'a, M: Clone + 'a>(
+    strength: u8,
+    wrap: impl Fn(Message) -> M + 'a,
+) -> Element<'a, M> {
+    let mut label_row = row![
+        text(BLUR_STRENGTH)
+            .size(BACKGROUND_LABEL_SIZE)
+            .font(FONT_SANS_MEDIUM)
+            .width(Fill)
+            .style(|theme: &Theme| text::Style {
+                color: Some(theme.colors().text_primary),
+            }),
+    ]
+    .height(RESET_SLOT)
+    .align_y(Center);
+    if strength != BLUR_STRENGTH_DEFAULT {
+        label_row = label_row.push(reset_button(
+            wrap(Message::BlurStrength(BLUR_STRENGTH_DEFAULT)),
+            RESET_SLIDER,
+        ));
+    }
+    let track = slider(0..=BLUR_STRENGTH_MAX, strength, move |value| {
+        wrap(Message::BlurStrength(value))
+    })
+    .step(1u8)
+    .width(Fill)
+    .style(palette::slider::default);
+    column![
+        label_row,
+        row![
+            track,
+            text(format!("{strength}%"))
+                .size(BACKGROUND_LABEL_SIZE)
+                .width(VALUE_WIDTH)
+                .style(palette::text::secondary),
+        ]
+        .spacing(VALUE_GAP)
+        .align_y(Center),
+    ]
+    .spacing(SLIDER_GAP)
+    .into()
 }
 
 /// `.videoContainer`: the picture on black, 16:9, with its status or error over it.
@@ -328,17 +498,21 @@ fn picture<'a, M: 'a>(picture: Picture, frames: Option<&FrameBus>) -> Element<'a
     }
 }
 
-/// "Turn on camera" with the camera icon (`Button` with `leftIcon`); disabled, it does
-/// nothing and its tooltip says why.
-fn turn_on_button<'a, M: Clone + 'a>(turn_on: &TurnOnButton, press: M) -> Element<'a, M> {
+/// A primary `Button` with a 16 px `leftIcon`, 36 px high: as wide as its label, or, `wide`,
+/// as the space it is given with its label in the middle.
+fn primary_with_icon<'a, M: 'a>(
+    icon: IconName,
+    label: &str,
+    wide: bool,
+) -> iced::widget::Button<'a, M, Theme> {
     let label = row![
-        svg(icons::svg(IconName::Camera))
+        svg(icons::svg(icon))
             .width(BUTTON_ICON)
             .height(BUTTON_ICON)
             .style(|theme: &Theme, _| svg::Style {
                 color: Some(palette::button::primary(theme, button::Status::Active).text_color),
             }),
-        text(TURN_ON_CAMERA)
+        text(label.to_owned())
             .size(13)
             .line_height(Pixels(18.0))
             .font(FONT_SANS_SEMIBOLD)
@@ -346,17 +520,28 @@ fn turn_on_button<'a, M: Clone + 'a>(turn_on: &TurnOnButton, press: M) -> Elemen
     ]
     .spacing(BUTTON_GAP)
     .align_y(Center);
-    let face = button(container(label).center_y(Fill))
+    let face = if wide {
+        container(label).center(Fill)
+    } else {
+        container(label).center_y(Fill)
+    };
+    button(face)
         .height(BUTTON_HEIGHT)
-        .width(Length::Shrink)
+        .width(if wide { Length::Fill } else { Length::Shrink })
         .padding(Padding {
             top: 0.0,
             right: 12.0,
             bottom: 0.0,
             left: 12.0,
         })
-        .on_press_maybe(turn_on.enabled.then_some(press))
-        .style(palette::button::primary);
+        .style(palette::button::primary)
+}
+
+/// "Turn on camera" with the camera icon (`Button` with `leftIcon`); disabled, it does
+/// nothing and its tooltip says why.
+fn turn_on_button<'a, M: Clone + 'a>(turn_on: &TurnOnButton, press: M) -> Element<'a, M> {
+    let face = primary_with_icon(IconName::Camera, TURN_ON_CAMERA, false)
+        .on_press_maybe(turn_on.enabled.then_some(press));
     match &turn_on.tooltip {
         Some(reason) => tooltip_for(face, reason, Position::Top).into(),
         None => face.into(),

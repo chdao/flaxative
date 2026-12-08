@@ -60,6 +60,10 @@
 //! `voice_message_rate = 1.0`, the defaults), written always as `volume` and `muted` beside
 //! them are. The files written and the keyring calls are the same.
 //!
+//! Camera backgrounds (#993, plan Task 6) added two voice settings on purpose,
+//! `background_image_id = "none"` and `background_blur_strength = 50`, to both settings files;
+//! nothing else changed.
+//!
 //! `IO_BASELINE_RECORD=1` writes the expected files from the current code and then fails, so
 //! that it is never left on.
 

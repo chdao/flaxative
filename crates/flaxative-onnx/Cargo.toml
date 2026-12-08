@@ -1,0 +1,13 @@
+[package]
+name = "flaxative-onnx"
+description = "The one place Flaxative loads ONNX Runtime: the library's location, the process-wide initialisation and the house session settings, shared by read aloud and camera effects"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+ort.workspace = true
+thiserror.workspace = true

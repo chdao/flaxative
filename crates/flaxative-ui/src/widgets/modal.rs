@@ -5,10 +5,24 @@
 //! [`over`] puts any card over a screen; [`card`] draws the standard one: a header with the
 //! title and the close X, the content, and a footer of buttons on the right. The upload
 //! modals (Text chat 26) and the confirm modals of the message actions use it.
+//! [`card_scrolling`] is the same card kept inside the window as the original's is
+//! (`.root { max-height: calc(100svh - 3rem) }`): the header and the footer stay, the content
+//! between them scrolls (`Modal.Content` is a `Scroller`, `.content { overflow-y: auto }`)
+//! once the card would be taller than the window less [`WINDOW_MARGIN`]; shorter, it is
+//! [`card`] exactly.
 
+use iced::advanced::layout::{self, Layout};
+use iced::advanced::widget::{Operation, Tree};
+use iced::advanced::{Clipboard, Shell, Widget, overlay, renderer};
+use iced::widget::scrollable::{Direction, Scrollbar};
 use iced::widget::text::LineHeight;
-use iced::widget::{Row, button, column, container, mouse_area, opaque, row, space, stack, svg};
-use iced::{Center, Color, Fill, Padding, Pixels, Shadow, Vector, border};
+use iced::widget::{
+    Row, button, column, container, mouse_area, opaque, row, scrollable, space, stack, svg,
+};
+use iced::{
+    Center, Color, Event, Fill, Length, Padding, Pixels, Point, Rectangle, Shadow, Size, Vector,
+    border, mouse,
+};
 
 use crate::Element;
 use crate::theme::Theme;
@@ -36,6 +50,14 @@ const CLOSE_SIZE: f32 = 32.0;
 const CLOSE_ICON: f32 = 24.0;
 /// `.layout.footer { gap: 0.5rem }`.
 const FOOTER_GAP: f32 = 8.0;
+/// `.root.medium { min-height: 25rem }` (its width is 37.5 rem).
+pub const MEDIUM_MIN_HEIGHT: f32 = 400.0;
+/// `.root { max-height: calc(100svh - 3rem) }`: what a [`card_scrolling`] leaves of the
+/// window's height.
+pub const WINDOW_MARGIN: f32 = 48.0;
+/// The scrolling content's scrollbar: the `Scroller`'s thin thumb, in the content's right
+/// padding.
+const SCROLLBAR: f32 = 4.0;
 /// `.description { font-size: 0.875rem; line-height: 1.4 }`, `--text-primary-muted`.
 pub const DESCRIPTION_SIZE: f32 = 14.0;
 pub const DESCRIPTION_LINE: f32 = 19.6;
@@ -90,6 +112,218 @@ pub fn card<'a, M: Clone + 'a>(
         footer.map(Element::from),
         width,
     )
+}
+
+/// [`card`] whose content scrolls between the header and the footer when the card would not
+/// fit the window ([`WINDOW_MARGIN`]); `min_height` is the root's (`.root.medium {
+/// min-height: 25rem }`), the content's area growing to reach it.
+pub fn card_scrolling<'a, M: Clone + 'a>(
+    title: &str,
+    close: Option<M>,
+    content: Element<'a, M>,
+    footer: Vec<Element<'a, M>>,
+    width: f32,
+    min_height: f32,
+) -> Element<'a, M> {
+    let footer: Element<'a, M> = if footer.is_empty() {
+        space().width(Fill).height(0).into()
+    } else {
+        container(Row::with_children(footer).spacing(FOOTER_GAP))
+            .width(Fill)
+            .align_right(Fill)
+            .padding(PADDING)
+            .into()
+    };
+    let body = scrollable(container(content).width(Fill).padding(Padding {
+        top: 0.0,
+        right: PADDING,
+        bottom: PADDING,
+        left: PADDING,
+    }))
+    .direction(Direction::Vertical(
+        Scrollbar::new().width(SCROLLBAR).scroller_width(SCROLLBAR),
+    ))
+    .height(Length::Shrink)
+    .style(palette::scrollable::default);
+    let sections = Sections {
+        parts: [
+            container(header(title, close))
+                .padding(PADDING)
+                .width(Fill)
+                .into(),
+            body.into(),
+            footer,
+        ],
+        min_height,
+    };
+    container(Element::new(sections))
+        .width(width)
+        .style(card_style)
+        .into()
+}
+
+/// A card's header, content and footer, one under the other: the header and the footer
+/// take what they need, the content what is left of the window's height less
+/// [`WINDOW_MARGIN`] (a `Shrink` scrollable scrolls past that); the whole is at least
+/// `min_height` high, the content's area growing.
+struct Sections<'a, M> {
+    parts: [Element<'a, M>; 3],
+    min_height: f32,
+}
+
+impl<M> Widget<M, Theme, iced::Renderer> for Sections<'_, M> {
+    fn children(&self) -> Vec<Tree> {
+        self.parts.iter().map(Tree::new).collect()
+    }
+
+    fn diff(&self, tree: &mut Tree) {
+        tree.diff_children(&self.parts);
+    }
+
+    fn size(&self) -> Size<Length> {
+        Size::new(Length::Fill, Length::Shrink)
+    }
+
+    fn layout(
+        &mut self,
+        tree: &mut Tree,
+        renderer: &iced::Renderer,
+        limits: &layout::Limits,
+    ) -> layout::Node {
+        let max = limits.max();
+        let width = max.width;
+        let tallest = (max.height - WINDOW_MARGIN).max(0.0);
+        let [header, body, footer] = &mut self.parts;
+        let [header_tree, body_tree, footer_tree] = tree.children.as_mut_slice() else {
+            return layout::Node::new(Size::new(width, 0.0));
+        };
+        let part = |height: f32| layout::Limits::new(Size::ZERO, Size::new(width, height));
+        let header = header
+            .as_widget_mut()
+            .layout(header_tree, renderer, &part(tallest));
+        let footer = footer
+            .as_widget_mut()
+            .layout(footer_tree, renderer, &part(tallest));
+        let fixed = header.size().height + footer.size().height;
+        let room = (tallest - fixed).max(0.0);
+        let body = body
+            .as_widget_mut()
+            .layout(body_tree, renderer, &part(room));
+        // `.content { flex: 1 1 auto }`: the content's area grows to the root's minimum.
+        let area = body
+            .size()
+            .height
+            .max((self.min_height - fixed).min(room))
+            .max(0.0);
+        let top = header.size().height;
+        let body = body.move_to(Point::new(0.0, top));
+        let footer = footer.move_to(Point::new(0.0, top + area));
+        layout::Node::with_children(
+            Size::new(width, top + area + footer.size().height),
+            vec![header, body, footer],
+        )
+    }
+
+    fn operate(
+        &mut self,
+        tree: &mut Tree,
+        layout: Layout<'_>,
+        renderer: &iced::Renderer,
+        operation: &mut dyn Operation,
+    ) {
+        operation.container(None, layout.bounds());
+        operation.traverse(&mut |operation| {
+            for ((part, state), layout) in self
+                .parts
+                .iter_mut()
+                .zip(&mut tree.children)
+                .zip(layout.children())
+            {
+                part.as_widget_mut()
+                    .operate(state, layout, renderer, operation);
+            }
+        });
+    }
+
+    fn update(
+        &mut self,
+        tree: &mut Tree,
+        event: &Event,
+        layout: Layout<'_>,
+        cursor: mouse::Cursor,
+        renderer: &iced::Renderer,
+        clipboard: &mut dyn Clipboard,
+        shell: &mut Shell<'_, M>,
+        viewport: &Rectangle,
+    ) {
+        for ((part, state), layout) in self
+            .parts
+            .iter_mut()
+            .zip(&mut tree.children)
+            .zip(layout.children())
+        {
+            part.as_widget_mut().update(
+                state, event, layout, cursor, renderer, clipboard, shell, viewport,
+            );
+        }
+    }
+
+    fn mouse_interaction(
+        &self,
+        tree: &Tree,
+        layout: Layout<'_>,
+        cursor: mouse::Cursor,
+        viewport: &Rectangle,
+        renderer: &iced::Renderer,
+    ) -> mouse::Interaction {
+        self.parts
+            .iter()
+            .zip(&tree.children)
+            .zip(layout.children())
+            .map(|((part, state), layout)| {
+                part.as_widget()
+                    .mouse_interaction(state, layout, cursor, viewport, renderer)
+            })
+            .max()
+            .unwrap_or_default()
+    }
+
+    fn draw(
+        &self,
+        tree: &Tree,
+        renderer: &mut iced::Renderer,
+        theme: &Theme,
+        style: &renderer::Style,
+        layout: Layout<'_>,
+        cursor: mouse::Cursor,
+        viewport: &Rectangle,
+    ) {
+        for ((part, state), layout) in self.parts.iter().zip(&tree.children).zip(layout.children())
+        {
+            if let Some(visible) = layout.bounds().intersection(viewport) {
+                part.as_widget()
+                    .draw(state, renderer, theme, style, layout, cursor, &visible);
+            }
+        }
+    }
+
+    fn overlay<'b>(
+        &'b mut self,
+        tree: &'b mut Tree,
+        layout: Layout<'b>,
+        renderer: &iced::Renderer,
+        viewport: &Rectangle,
+        translation: Vector,
+    ) -> Option<overlay::Element<'b, M, Theme, iced::Renderer>> {
+        overlay::from_children(
+            &mut self.parts,
+            tree,
+            layout,
+            renderer,
+            viewport,
+            translation,
+        )
+    }
 }
 
 /// The standard card with `Modal.Footer stretchButtons`

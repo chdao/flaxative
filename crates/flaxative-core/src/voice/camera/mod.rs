@@ -8,8 +8,10 @@
 //! own camera's machine ([`own`], spec §6.1) with its capture and encoding parameters
 //! ([`params`]) and the rules for turning it on ([`limits`]); Task 8 the remote cameras
 //! (spec §9, §10.2) in [`remote`]; Task 17 the rule that something on screen shows an open
-//! capture, [`indication`] (spec §13.3).
+//! capture, [`indication`] (spec §13.3). Camera backgrounds (their own spec and plan, #993):
+//! the gallery's rules and the ports to the effect, in [`backgrounds`].
 
+pub mod backgrounds;
 pub mod limits;
 pub mod own;
 pub mod params;

@@ -18,6 +18,15 @@
 //!
 //! What this cannot cover (a real camera, a real LiveKit server, an Electron peer, Windows)
 //! is Charles's checklist in `docs/acceptance/camera.md`.
+//!
+//! `camera_backgrounds_end_to_end` (camera backgrounds plan Task 15) walks the backgrounds
+//! the same way, with a fake segmenter (a disc in the middle of the picture) in place of the
+//! model: the preview → "Blur" → "Turn on camera" (the room never gets the pattern's sharp
+//! edge outside the person, and gets the person intact and unmirrored) → a still picture
+//! uploaded while live → a restart on the same profile → the shortcut turns the camera on
+//! with the picture from the room's first frame. Its checklist is
+//! `docs/acceptance/camera-backgrounds.md`. The two scenarios run one after the other
+//! ([`serial`]): both are timed and both read the shared log.
 
 #![cfg(feature = "devserver")]
 
@@ -26,22 +35,26 @@ use std::path::{Path, PathBuf};
 use std::sync::{Arc, Mutex, OnceLock, PoisonError};
 use std::time::{Duration, Instant};
 
+use flaxative::camera_rt::SegmenterFactory;
 use flaxative::shell_rt::{ShellPlatform, TrayFactory};
 use flaxative::{
     AppSnapshot, CameraBackend, CaptureBackend, Config, Handle, Runtime, VoiceBackend,
 };
 use flaxative_audio::{NullControl, NullHost};
+use flaxative_camera_fx::segment::{SegmentError, Segmenter};
 use flaxative_capture::camera::fake::FakeCameraControl;
 use flaxative_capture::camera::{
     CameraChoice, CameraError, CameraTarget as CaptureTarget, default_camera, forbidden,
 };
 use flaxative_capture::fake::FakeCaptureControl;
+use flaxative_core::chat::port::{FileRef, FileSource};
 use flaxative_core::selectors::{voice_channel_participants, voice_status};
 use flaxative_core::shell::tray::CAMERA_ON_SUFFIX;
 use flaxative_core::shell::{
     ShellEvent, ShortcutAction, ShortcutEvent, TrayAction, TrayAvailability, TrayItem, TrayModel,
     WindowRequest,
 };
+use flaxative_core::voice::camera::backgrounds::BackgroundAction;
 use flaxative_core::voice::camera::limits::{
     CameraSurface, NO_CAMERA_PERMISSION, TURN_OFF_CAMERA, TURN_ON_CAMERA, WAITING_FOR_CONNECTION,
     camera_button_on, camera_limit_reached, cameras_off_above,
@@ -55,6 +68,7 @@ use flaxative_core::voice::camera::{
     Indication, NoticeView, OwnCamera, OwnCapture, TileCamera, camera_button, device_hash,
     indication, tile_camera,
 };
+use flaxative_core::voice::settings::CameraBackground;
 use flaxative_core::voice::stream::GoLive;
 use flaxative_core::voice::stream::entitlement::QualityEntitlement;
 use flaxative_core::voice::{
@@ -89,6 +103,12 @@ const ADA_CAMERA: &str = "TR_ada_camera";
 const INTEGRATED: &str = "fake:integrated";
 const USB: &str = "fake:usb";
 const STEP: Duration = Duration::from_secs(30);
+
+/// One scenario at a time: both are timed (sounds, frames) and both read the shared log.
+async fn serial() -> tokio::sync::MutexGuard<'static, ()> {
+    static SERIAL: tokio::sync::Mutex<()> = tokio::sync::Mutex::const_new(());
+    SERIAL.lock().await
+}
 
 /// Everything the process logs, at every level but `trace`, from every thread.
 fn logs() -> &'static Arc<Mutex<Vec<u8>>> {
@@ -133,14 +153,37 @@ struct Rig {
     camera: FakeCameraControl,
     tray: Arc<Mutex<Option<FakeTray>>>,
     record_dir: PathBuf,
-    _dir: tempfile::TempDir,
+    _dir: Option<tempfile::TempDir>,
 }
 
 impl Rig {
     fn start() -> Self {
-        logs();
         let dir = tempfile::tempdir().expect("temp dir");
-        let record_dir = dir.path().join("record");
+        let mut rig = Self::launch(
+            &dir.path().join("home"),
+            dir.path().join("record"),
+            None,
+            false,
+        );
+        rig._dir = Some(dir);
+        rig
+    }
+
+    /// The whole client over the profile under `home`, whose settings file it reads at start
+    /// and writes on every change (`Runtime::with_devserver_settings`), so that a test can
+    /// start it again; recording into `record_dir`, with `segmenter` making the background
+    /// effect's segmenter.
+    fn start_in(home: &Path, record_dir: PathBuf, segmenter: SegmenterFactory) -> Self {
+        Self::launch(home, record_dir, Some(segmenter), true)
+    }
+
+    fn launch(
+        home: &Path,
+        record_dir: PathBuf,
+        segmenter: Option<SegmenterFactory>,
+        keep_settings: bool,
+    ) -> Self {
+        logs();
         let (room, room_control) = FakeRoom::new();
         let (host, audio) = NullHost::new();
         let voice = VoiceBackend::paced_null(room, host, audio.clone());
@@ -162,13 +205,18 @@ impl Rig {
             record: Some(record_dir.clone()),
             ..Config::default()
         };
-        let (events, _applied, handle) =
-            Runtime::new(config, Paths::under(&dir.path().join("home")))
-                .with_voice_backend(voice)
-                .with_capture_backend(CaptureBackend::fake(FakeCaptureControl::new()))
-                .with_camera_backend(CameraBackend::fake(camera.clone()))
-                .with_shell(shell)
-                .start();
+        let mut runtime = Runtime::new(config, Paths::under(home))
+            .with_voice_backend(voice)
+            .with_capture_backend(CaptureBackend::fake(FakeCaptureControl::new()))
+            .with_camera_backend(CameraBackend::fake(camera.clone()))
+            .with_shell(shell);
+        if let Some(segmenter) = segmenter {
+            runtime = runtime.with_segmenter_factory(segmenter);
+        }
+        if keep_settings {
+            runtime = runtime.with_devserver_settings();
+        }
+        let (events, _applied, handle) = runtime.start();
         Self {
             events,
             handle,
@@ -177,7 +225,7 @@ impl Rig {
             camera,
             tray,
             record_dir,
-            _dir: dir,
+            _dir: None,
         }
     }
 
@@ -469,6 +517,7 @@ async fn room_frames_unmirrored(room: &FakeRoomControl, from: usize, more: usize
 
 #[tokio::test(flavor = "multi_thread")]
 async fn camera_session_end_to_end() {
+    let _serial = serial().await;
     let rig = Rig::start();
 
     // ---- login: ada's camera icon, the fake's two cameras listed, none opened --------------
@@ -1211,5 +1260,311 @@ fn real_back_end_refuses_under_the_ci_switch() {
     );
     if cfg!(target_os = "linux") {
         assert_eq!(result, Err(refusal), "refused by the switch");
+    }
+}
+
+// --- Camera backgrounds (camera backgrounds plan Task 15) ------------------------------------
+
+/// A person in the middle of every frame: a disc of radius 80 in the model's 256 × 256
+/// picture, whatever the frame shows (the real model is `the_real_segmenter_runs_end_to_end`
+/// in `camera_backgrounds.rs`, and Charles's eyes).
+struct DiscSegmenter;
+
+impl Segmenter for DiscSegmenter {
+    fn segment(&mut self, _input: &[f32], alphas: &mut [f32]) -> Result<(), SegmentError> {
+        for (i, alpha) in alphas.iter_mut().enumerate() {
+            let (x, y) = ((i % 256) as f32 - 128.0, (i / 256) as f32 - 128.0);
+            *alpha = if x * x + y * y < 80.0 * 80.0 {
+                1.0
+            } else {
+                0.0
+            };
+        }
+        Ok(())
+    }
+}
+
+fn disc_segmenter() -> SegmenterFactory {
+    Arc::new(|| Ok(Box::new(DiscSegmenter) as Box<dyn Segmenter>))
+}
+
+/// The luma at `(x, y)`.
+fn luma_at(frame: &VideoFrame, x: usize, y: usize) -> u8 {
+    let FrameData::I420 {
+        y: plane, strides, ..
+    } = &frame.data
+    else {
+        panic!("camera frames are I420");
+    };
+    plane[y * strides[0] as usize + x]
+}
+
+/// Three places of the camera pattern (`flaxative_video::pattern`'s camera look, at the
+/// frame's size): the left edge of the red marker, where it meets the dark ground (outside
+/// the person); a point of the ground on the right (outside the person); the face's centre
+/// (inside the person). Each as `(x, y)`.
+struct Places {
+    marker_edge: (usize, usize),
+    ground: (usize, usize),
+    face: (usize, usize),
+}
+
+fn places(frame: &VideoFrame) -> Places {
+    let (w, h) = (frame.width as usize, frame.height as usize);
+    let strip = (h / 4).max(1);
+    let body = h - strip;
+    // The marker's rows are [strip + 3/8 body, strip + 5/8 body); the face's centre row is
+    // the same middle row.
+    let row = (2 * strip + body * 3 / 8 + body * 5 / 8) / 2;
+    Places {
+        marker_edge: (w / 16, row),
+        ground: (w * 15 / 16, row),
+        face: (w / 2, strip + body / 2),
+    }
+}
+
+/// The camera pattern's luma of the ground, the marker and the face.
+const GROUND_Y: u8 = 50;
+const MARKER_Y: u8 = 82;
+const FACE_Y: u8 = 170;
+
+/// Whether the marker's left edge is as sharp as the camera drew it (ground to marker within
+/// seven pixels): a raw frame, or the raw room behind the person. A 12 px blur spreads the
+/// step over some fifty pixels; a picture behind the person has no step there at all.
+fn sharp_marker_edge(frame: &VideoFrame) -> bool {
+    let (x, y) = places(frame).marker_edge;
+    let values: Vec<u8> = (x.saturating_sub(3)..=x + 3)
+        .map(|x| luma_at(frame, x, y))
+        .collect();
+    let (low, high) = (
+        values.iter().copied().min().unwrap_or(0),
+        values.iter().copied().max().unwrap_or(0),
+    );
+    high - low >= (MARKER_Y - GROUND_Y) * 2 / 3
+}
+
+/// Whether the person (the disc) is there as the camera drew it: the face's centre.
+fn person_intact(frame: &VideoFrame) -> bool {
+    let (x, y) = places(frame).face;
+    luma_at(frame, x, y).abs_diff(FACE_Y) <= 2
+}
+
+/// The luma of the white picture behind the person (limited-range white).
+const WHITE_Y: u8 = 235;
+
+/// Whether the ground outside the person shows the white picture.
+fn white_behind(frame: &VideoFrame) -> bool {
+    let (x, y) = places(frame).ground;
+    luma_at(frame, x, y) >= WHITE_Y - 10
+}
+
+/// A white picture the user picked, outside the store's folder.
+fn picked_white_png(dir: &Path) -> FileRef {
+    let path = dir.join("white-wall-at-home.png");
+    image::RgbImage::from_pixel(64, 36, image::Rgb([255, 255, 255]))
+        .save_with_format(&path, image::ImageFormat::Png)
+        .expect("write the picture");
+    let size = std::fs::metadata(&path).expect("metadata").len();
+    FileRef {
+        id: 1,
+        source: FileSource::Path(path),
+        name: "white-wall-at-home.png".to_owned(),
+        size,
+        content_type: "image/png".to_owned(),
+    }
+}
+
+/// The background as stored on this machine.
+fn chosen_background(app: &App) -> CameraBackground {
+    app.machine.voice.settings.video.background.clone()
+}
+
+/// The newest frame on the bus under the own camera's key, once `test` accepts it.
+async fn own_frame(rig: &Rig, what: &str, test: impl Fn(&VideoFrame) -> bool) -> VideoFrame {
+    let bus = rig.handle.frame_bus();
+    let mut found = None;
+    poll(what, || {
+        found = bus
+            .get(&VideoKey::LocalCamera)
+            .map(|(_, frame)| frame)
+            .filter(|frame| test(frame));
+        found.is_some()
+    })
+    .await;
+    found.expect("polled until found")
+}
+
+/// Waits until the room has a frame after the first `from` that `test` accepts.
+async fn room_frame(rig: &Rig, from: usize, what: &str, test: impl Fn(&VideoFrame) -> bool) {
+    poll(what, || {
+        rig.room
+            .camera_frames()
+            .get(from..)
+            .is_some_and(|frames| frames.iter().any(&test))
+    })
+    .await;
+}
+
+/// Camera backgrounds end to end (spec §2; `docs/acceptance/camera-backgrounds.md` items 2, 3,
+/// 4, 5 and 8): what the preview shows is what the room gets, never the raw room while a
+/// background is chosen, and the choice and the gallery survive a restart.
+#[tokio::test(flavor = "multi_thread")]
+async fn camera_backgrounds_end_to_end() {
+    let _serial = serial().await;
+    let log_from = logs().lock().unwrap_or_else(PoisonError::into_inner).len();
+    let dir = tempfile::tempdir().expect("temp dir");
+    let home = dir.path().join("home");
+    let picked = dir.path().join("picked");
+    std::fs::create_dir_all(&picked).expect("a folder of the user's");
+
+    let rig = Rig::start_in(&home, dir.path().join("record-1"), disc_segmenter());
+    rig.wait_for("login, READY and the camera list", |app| {
+        logged_in(app) && !app.machine.voice.camera_devices.is_empty()
+    })
+    .await;
+    assert_eq!(chosen_background(&rig.app()), CameraBackground::None);
+    // 480p keeps the effect quick in a debug build.
+    rig.act(UserAction::SetVoiceSetting(
+        VoiceSettingChange::CameraResolution(CameraResolution::Low),
+    ))
+    .await;
+    rig.join(HANGOUT).await;
+
+    // ---- the preview with "No background": the camera as it is ------------------------------
+    rig.camera_action(CameraAction::OpenPreview).await;
+    own_frame(&rig, "the raw preview", sharp_marker_edge).await;
+
+    // ---- "Blur" in the preview: the room behind the person blurred at once ------------------
+    rig.act(UserAction::CameraBackground(BackgroundAction::Select(
+        CameraBackground::Blur,
+    )))
+    .await;
+    rig.wait_for("Blur is chosen", |app| {
+        chosen_background(app) == CameraBackground::Blur
+            && app.machine.voice.settings.video.background_blur_strength == 50
+    })
+    .await;
+    own_frame(&rig, "the blurred preview with the person", |frame| {
+        !sharp_marker_edge(frame) && person_intact(frame)
+    })
+    .await;
+
+    // ---- "Turn on camera": the room gets the same picture, unmirrored -----------------------
+    rig.camera_action(CameraAction::TurnOn).await;
+    rig.wait_for("the camera is live", live).await;
+    room_frame(&rig, 0, "the person reaches the room", person_intact).await;
+    let blurred = rig.room.camera_frames();
+    for frame in &blurred {
+        assert!(
+            !sharp_marker_edge(frame),
+            "no raw frame reaches the room with Blur chosen"
+        );
+    }
+    let last = blurred.last().expect("frames reached the room");
+    assert_eq!(
+        is_mirrored(last),
+        Some(false),
+        "the room gets the blurred camera unmirrored"
+    );
+
+    // ---- a still picture uploaded while live: the room sees it behind the person ------------
+    let from = blurred.len();
+    rig.act(UserAction::CameraBackground(BackgroundAction::Add(
+        picked_white_png(&picked),
+    )))
+    .await;
+    let app = rig
+        .wait_for("the picture is stored and chosen", |app| {
+            matches!(chosen_background(app), CameraBackground::Image(_))
+        })
+        .await;
+    let CameraBackground::Image(id) = chosen_background(&app) else {
+        unreachable!("waited for a custom background");
+    };
+    assert_eq!(app.machine.voice.backgrounds.entries.len(), 1);
+    room_frame(
+        &rig,
+        from,
+        "the picture behind the person in the room",
+        |frame| white_behind(frame) && person_intact(frame),
+    )
+    .await;
+    for frame in &rig.room.camera_frames() {
+        assert!(
+            !sharp_marker_edge(frame),
+            "no raw frame reaches the room while the background changes"
+        );
+    }
+    own_frame(&rig, "the own tile shows the same picture", |frame| {
+        white_behind(frame) && person_intact(frame)
+    })
+    .await;
+
+    rig.camera_action(CameraAction::TurnOff).await;
+    rig.camera_action(CameraAction::ClosePreview).await;
+    rig.closed("turning off").await;
+    rig.handle.shutdown().await;
+
+    // ---- the restart: the choice and the gallery are kept; the shortcut turns the camera on
+    // with the picture from the room's first frame ------------------------------------------
+    let rig = Rig::start_in(&home, dir.path().join("record-2"), disc_segmenter());
+    let app = rig
+        .wait_for("login after the restart", |app| {
+            logged_in(app) && !app.machine.voice.camera_devices.is_empty()
+        })
+        .await;
+    assert_eq!(
+        chosen_background(&app),
+        CameraBackground::Image(id.clone()),
+        "the choice survived the restart"
+    );
+    rig.wait_for("the gallery is listed again", |app| {
+        app.machine
+            .voice
+            .backgrounds
+            .entries
+            .iter()
+            .map(|entry| &entry.id)
+            .eq([&id])
+    })
+    .await;
+    rig.join(HANGOUT).await;
+    rig.shortcut_on().await;
+    room_frame(&rig, 0, "the person in front of the picture", |frame| {
+        white_behind(frame) && person_intact(frame)
+    })
+    .await;
+    let frames = rig.room.camera_frames();
+    assert!(
+        white_behind(&frames[0]),
+        "the room's first frame already has the picture"
+    );
+    for frame in &frames {
+        assert!(
+            !sharp_marker_edge(frame) && white_behind(frame),
+            "every frame after the restart has the picture behind the person"
+        );
+    }
+    rig.shortcut().await;
+    rig.closed("turning off after the restart").await;
+    rig.handle.shutdown().await;
+
+    // ---- the log: no picked file's name, no folder, no background id -----------------------
+    let log = logs()
+        .lock()
+        .unwrap_or_else(PoisonError::into_inner)
+        .clone();
+    let text = String::from_utf8_lossy(&log[log_from..]);
+    assert!(
+        text.contains("camera effects: the segmenter is loaded"),
+        "the test saw the effect's log"
+    );
+    for secret in [
+        "white-wall-at-home",
+        id.0.as_str(),
+        &picked.display().to_string(),
+        &home.display().to_string(),
+    ] {
+        assert!(!text.contains(secret), "the log holds no {secret:?}");
     }
 }

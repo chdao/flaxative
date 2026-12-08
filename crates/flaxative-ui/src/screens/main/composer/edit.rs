@@ -10,7 +10,7 @@ use iced::{Center, Fill, Padding, border};
 use super::highlighter;
 use crate::Element;
 use crate::theme::Theme;
-use crate::widgets::composer::{EDIT_EDITOR_ID, EDIT_HINT, Key, KeyContext, Message, text_area};
+use crate::widgets::composer::{EDIT_EDITOR_ID, EDIT_HINT, Key, KeyContext, Message, Metrics};
 
 /// `.mainWrapperEditing { padding-block: var(--spacing-2) }`.
 const PADDING_Y: f32 = 8.0;
@@ -31,7 +31,7 @@ pub fn view<'a>(
     ctx: KeyContext,
     highlight: highlighter::Settings,
 ) -> Element<'a, Message> {
-    let editor = text_area::<highlighter::Markdown>(
+    let editor = Metrics::CHAT.text_area::<highlighter::Markdown>(
         EDIT_EDITOR_ID,
         content,
         KeyContext {

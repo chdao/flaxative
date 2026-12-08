@@ -466,6 +466,11 @@ pub enum Outcome {
     Client(ClientAction),
     /// "Add an account": as the rail's button (multi-instance spec §6.3).
     AddAccount,
+    /// Settings → Profile's emoji button of "About me": open the emoji picker for the bio
+    /// beside these bounds (window coordinates; Bio editor plan Task 10).
+    BioPicker(iced::Rectangle),
+    /// What Escape does in the window (Escape in "About me" with no popup open).
+    Escape,
 }
 
 impl fmt::Debug for Outcome {
@@ -510,6 +515,8 @@ impl fmt::Debug for Outcome {
             }
             Self::Client(action) => f.debug_tuple("Client").field(action).finish(),
             Self::AddAccount => f.write_str("AddAccount"),
+            Self::BioPicker(bounds) => f.debug_tuple("BioPicker").field(bounds).finish(),
+            Self::Escape => f.write_str("Escape"),
         }
     }
 }
@@ -542,6 +549,8 @@ pub fn update_with(state: &mut State, message: Message, app: &App) -> Outcome {
                 profile::Outcome::KeepGif { gif, name } => Outcome::KeepCroppedGif { gif, name },
                 profile::Outcome::Actions(actions) => Outcome::Actions(actions),
                 profile::Outcome::Download(request) => Outcome::DownloadProfileGif(request),
+                profile::Outcome::BioPicker(bounds) => Outcome::BioPicker(bounds),
+                profile::Outcome::Escape => Outcome::Escape,
             };
         }
         Message::BlockedUsers(message) => {

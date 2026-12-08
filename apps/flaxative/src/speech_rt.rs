@@ -902,27 +902,6 @@ fn espeak_data_dir() -> PathBuf {
     }
 }
 
-/// Where ONNX Runtime's library is: `FLUXER_ORT_DYLIB` in development, else next to the
-/// binary.
-fn ort_library() -> PathBuf {
-    if let Some(path) = std::env::var_os("FLUXER_ORT_DYLIB") {
-        return PathBuf::from(path);
-    }
-    let exe_dir = std::env::current_exe()
-        .ok()
-        .and_then(|exe| exe.parent().map(Path::to_path_buf))
-        .unwrap_or_default();
-    if cfg!(windows) {
-        exe_dir.join("onnxruntime.dll")
-    } else {
-        exe_dir
-            .join("..")
-            .join("lib")
-            .join("flaxative")
-            .join("libonnxruntime.so.1")
-    }
-}
-
 fn espeak() -> Result<&'static flaxative_speech::espeak::Espeak, SynthError> {
     flaxative_speech::espeak::Espeak::init(&espeak_data_dir()).map_err(|error| {
         tracing::warn!(%error, "eSpeak NG is not available");
@@ -966,12 +945,11 @@ impl Backend for RealBackend {
             return Err(NaturalFailure::Runtime);
         }
         if natural.session.is_none() {
-            flaxative_speech::kokoro::session::init_runtime(Some(&ort_library())).map_err(
-                |error| {
+            flaxative_speech::kokoro::session::init_runtime(Some(&flaxative_onnx::library_path()))
+                .map_err(|error| {
                     tracing::warn!(%error, "ONNX Runtime did not load");
                     NaturalFailure::Runtime
-                },
-            )?;
+                })?;
             let session =
                 flaxative_speech::kokoro::session::Session::load(&model).map_err(|error| {
                     tracing::warn!(%error, "the Kokoro session did not load");

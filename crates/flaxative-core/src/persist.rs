@@ -583,6 +583,7 @@ pub(crate) fn reduce(
                 // Watching a stream alone also puts the call view back in focus (#935).
                 UserAction::SetVoiceSetting(_)
                 | UserAction::Camera(crate::voice::camera::CameraAction::SelectDevice(_))
+                | UserAction::CameraBackground(_)
                 | UserAction::WatchStream(_)
                 | UserAction::SetMuteStreamAudio(_)
                 | UserAction::SetInputDevice(_)
@@ -669,6 +670,12 @@ pub(crate) fn reduce(
             token
                 .expose_secret()
                 .clone_into(&mut settings.status_api.token);
+            save_machine = true;
+        }
+        // A background added or removed can change the choice (camera backgrounds spec
+        // §5.3): the new one is chosen, a removed chosen one becomes "No background".
+        CoreEvent::CameraFx(_) if *settings.voice_settings != machine_voice.settings => {
+            (*settings.voice_settings).clone_from(&machine_voice.settings);
             save_machine = true;
         }
         _ => {}

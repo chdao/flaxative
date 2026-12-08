@@ -195,6 +195,7 @@ mod tests {
             "assets/flaxative-ui/syntaxes/README.md",
             "assets/flaxative-ui/avatars/README.md",
             "assets/flaxative-audio/sounds/README.md",
+            "assets/flaxative-camera-fx/NOTICE.txt",
         ] {
             assert!(
                 dests.iter().any(|dest| dest == expected),
@@ -202,9 +203,9 @@ mod tests {
             );
         }
         assert!(
-            !dests
-                .iter()
-                .any(|dest| dest.ends_with(".svgz") || dest.ends_with(".mp3")),
+            !dests.iter().any(|dest| dest.ends_with(".svgz")
+                || dest.ends_with(".mp3")
+                || dest.ends_with(".onnx")),
             "an asset itself was taken for a notice: {dests:#?}"
         );
     }

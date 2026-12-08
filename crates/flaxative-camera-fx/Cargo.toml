@@ -1,0 +1,20 @@
+[package]
+name = "flaxative-camera-fx"
+description = "Camera backgrounds for Flaxative: selfie mask shaping, blur, compositing in I420 and background pictures"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+flaxative-onnx = { path = "../flaxative-onnx" }
+flaxative-video = { path = "../flaxative-video" }
+image.workspace = true
+ort.workspace = true
+thiserror.workspace = true
+
+[dev-dependencies]
+proptest.workspace = true
+sha2.workspace = true

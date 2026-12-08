@@ -206,7 +206,7 @@ Flaxative yet." (spec §14).
 | D9 | Recording voice messages | built in 15 (#1238; `docs/superpowers/specs/2026-12-04-fluxer-native-voice-messages-design.md`, `docs/superpowers/plans/2026-12-04-fluxer-native-voice-messages.md`, `docs/acceptance/voice-messages.md`) |
 | D10 | Search engines, translators, reverse image search | 20 (#1243) |
 | D11 | Guild soundboard tab, forum and media channel settings, guild folders | not user settings: sub-project 10, or 20 for guild folders (#1243) |
-| D12 | Camera backgrounds and blur | 20 (#1243), its own issue #993 |
+| D12 | Camera backgrounds and blur | built (#993; `docs/superpowers/specs/2026-12-06-flaxative-camera-backgrounds-design.md`, `docs/superpowers/plans/2026-12-06-flaxative-camera-backgrounds.md`, `docs/acceptance/camera-backgrounds.md`; `docs/parity/camera.md` rows 10, 20) |
 | D13 | Rebinding every command, keybind sync, message keyboard mode | 19 (#1242; #937) |
 | D14 | Custom title bar, "Use native title bar" | 18 (#1241) |
 | D15 | Custom notification sounds, per-sound volume | 20 (#1243) |
@@ -255,7 +255,7 @@ Reused, not new: "Enter a date as YYYY-MM-DD HH:MM." (the data-request wizard's 
 | 17 Interface language and spellcheck | #1240 |
 | 18 Theme files and sharing | #1241 |
 | 19 Keyboard | #1242 (with #937, #938) |
-| 20 Parity remainder | #1243 (with #142, #993, #994, #1092, #1094, #1095 and the rows' own issues) |
+| 20 Parity remainder | #1243 (with #142, #994, #1092, #1094, #1095 and the rows' own issues; #993, camera backgrounds, built) |
 
 Open issues of this sub-project's own work: #1209 (what is left of the original's
 `.theme-light` component rules: the rules that need a dark-theme change first), #1169 (flaky tests).

@@ -34,6 +34,7 @@ use crate::shell::ShellCommand;
 use crate::shell::ports::ActivationToken;
 use crate::update::UpdateCommand;
 use crate::voice::camera::CameraCommand;
+use crate::voice::camera::backgrounds::CameraFxCommand;
 use crate::voice::moderation::MemberVoiceChange;
 use crate::voice::port::{AudioCommand, CaptureCommand, VoiceCommand};
 use crate::voice::soundboard::{MediaPurpose, SoundBytes};
@@ -104,6 +105,10 @@ pub enum Effect {
     /// Tell the camera capture backend something (Camera spec §5.3). Its answers come back
     /// as [`CoreEvent::Camera`](crate::CoreEvent::Camera).
     Camera(CameraCommand),
+    /// Tell the camera's background effect or the store of background files something
+    /// (camera backgrounds spec §8.3). Its answers come back as
+    /// [`CoreEvent::CameraFx`](crate::CoreEvent::CameraFx).
+    CameraFx(CameraFxCommand),
     /// Tell the overlay runtime something (Overlay spec §5.1, §5.4). Its answers come back
     /// as [`CoreEvent::Overlay`](crate::CoreEvent::Overlay).
     Overlay(OverlayCommand),

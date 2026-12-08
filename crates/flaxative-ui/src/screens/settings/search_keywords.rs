@@ -5,7 +5,8 @@
 //! original whose row has another label here is under this client's label (its `id` is in
 //! the comment above it); keywords that name a value (`{appName}`, `{count, plural …}`) are
 //! left out, and so are the entries of pages this client does not draw (Plutonium,
-//! applications' editors, gift inventory's purchases, the web app's own switches).
+//! applications' editors, gift inventory's purchases, the web app's own switches). A few
+//! entries are this client's own, where the original's index has none; their comment says so.
 //!
 //! `crates/flaxative-ui/tests/settings_search.rs` checks that every label here is a row of the
 //! index, so a renamed row cannot silently lose its keywords.
@@ -147,7 +148,7 @@ pub const KEYWORDS: &[(&str, &[&str])] = &[
     // `profile-display-name`
     ("Display name", &["Global name", "Profile name", "Name"]),
     // `profile-bio`
-    ("About me", &["Description", "Biography"]),
+    ("About me", &["Description", "Biography", "Bio", "About"]),
     // `profile-accent-color`
     ("Accent color", &["Accent", "Color", "Theme color", "Profile color"]),
     // `profile-pronouns`
@@ -174,4 +175,8 @@ pub const KEYWORDS: &[(&str, &[&str])] = &[
     ("Screen share preview behavior", &["Screen share preview", "Picture-in-picture", "PiP", "Stream preview"]),
     // `voice-video-screen-share-encoder-controls`
     ("Screen share encoder controls", &["Encoder path", "Software encoder", "Hardware encoder", "SVC"]),
+    // This client's own (camera backgrounds spec D11): the original's index has no entry for
+    // the button, and Settings has no background row; the button opens "Camera preview",
+    // whose Background row chooses the blur or a background.
+    ("Start camera test and configure effects", &["Background", "Blur", "Virtual background", "Camera effects"]),
 ];

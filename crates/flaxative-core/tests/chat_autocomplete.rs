@@ -469,3 +469,254 @@ fn tts_listed_with_permission_hidden_without() {
     }
     assert!(command_names(&app, TEXT).is_empty());
 }
+
+// --- Emoji completion outside any channel (Bio editor 2; bio editor spec §3.4, §5.6) -------
+
+use flaxative_core::chat::autocomplete::{
+    AutocompleteSection, AutocompleteState, Place, emoji_results, emoji_trigger,
+};
+
+/// A second guild the user is in, beside the `READY` fixture's.
+const OTHER: Snowflake = Snowflake(1_554_245_914_976_059_393);
+const OTHER_TEXT: Snowflake = Snowflake(1_554_245_999_000_000_001);
+const HOME_WAVE: Snowflake = Snowflake(1_554_300_000_000_000_011);
+const OTHER_WAVE: Snowflake = Snowflake(1_554_300_000_000_000_111);
+
+/// Logged in (with or without the `feature_global_expressions` limit), `READY` with an emoji
+/// `smilewave` in the fixture's guild and `smilewave_other` in a second guild.
+fn app_two_guilds(global_expressions: bool) -> App {
+    let mut app = App::new(CoreConfig::new(
+        Url::parse("https://fluxer.forked.io").expect("instance URL"),
+    ));
+    let mut well_known: serde_json::Value =
+        serde_json::from_str(WELL_KNOWN).expect("well_known fixture");
+    if global_expressions {
+        well_known["limits"]["rules"][0]["overrides"]["feature_global_expressions"] = json!(1);
+    }
+    let well_known: WellKnown = serde_json::from_value(well_known).expect("well_known");
+    let login: LoginResponse = serde_json::from_str(LOGIN_OK).expect("login_ok fixture");
+    app.apply(CoreEvent::User(UserAction::SubmitLogin {
+        login: "charles@example.com".to_owned(),
+        password: SecretString::from("correct horse"),
+    }));
+    app.apply(CoreEvent::Api(ApiResult::Discover(well_known)));
+    app.apply(CoreEvent::Api(ApiResult::Login(login)));
+    let frame: serde_json::Value = serde_json::from_str(READY).expect("ready fixture");
+    let mut ready = frame["d"].clone();
+    ready["guilds"][0]["emojis"] =
+        json!([{"id": HOME_WAVE.0.to_string(), "name": "smilewave", "animated": false}]);
+    ready["guilds"][1] = json!({
+        "id": OTHER.0.to_string(),
+        "properties": {
+            "id": OTHER.0.to_string(), "name": "Other", "icon": null, "banner": null,
+            "owner_id": "1554240000000000099", "system_channel_id": null, "features": []
+        },
+        "channels": [{
+            "id": OTHER_TEXT.0.to_string(), "type": 0, "guild_id": OTHER.0.to_string(),
+            "name": "general", "position": 0, "parent_id": null, "permission_overwrites": []
+        }],
+        "emojis": [{"id": OTHER_WAVE.0.to_string(), "name": "smilewave_other", "animated": true}],
+        "stickers": [],
+        "members": [],
+        "member_count": 2,
+        "roles": [{
+            "id": OTHER.0.to_string(), "name": "@everyone", "color": 0, "position": 0,
+            "permissions": "1117184", "hoist": false, "mentionable": false
+        }],
+        "joined_at": "2025-01-01T00:00:00Z",
+        "unavailable": false
+    });
+    let ready: ReadyPayload = serde_json::from_value(ready).expect("ready payload");
+    app.apply(CoreEvent::Gateway(GatewayEvent::Ready(Box::new(ready))));
+    app
+}
+
+fn emoji_items(sections: &[AutocompleteSection]) -> Vec<(EmojiRef, String)> {
+    assert!(
+        sections
+            .iter()
+            .all(|section| section.kind == SectionKind::Emoji),
+        "only the emoji section"
+    );
+    sections
+        .iter()
+        .flat_map(|section| &section.items)
+        .map(|item| match item {
+            AutocompleteItem::Emoji { emoji, name } => (emoji.clone(), name.clone()),
+            other => panic!("not an emoji: {other:?}"),
+        })
+        .collect()
+}
+
+fn custom_names(sections: &[AutocompleteSection]) -> Vec<String> {
+    emoji_items(sections)
+        .into_iter()
+        .filter(|(emoji, _)| matches!(emoji, EmojiRef::Custom { .. }))
+        .map(|(_, name)| name)
+        .collect()
+}
+
+fn has_unicode(sections: &[AutocompleteSection]) -> bool {
+    emoji_items(sections)
+        .iter()
+        .any(|(emoji, _)| matches!(emoji, EmojiRef::Unicode(_)))
+}
+
+#[test]
+fn emoji_trigger_only() {
+    let at_end = |text: &str| emoji_trigger(text, text.len());
+    assert_eq!(at_end(":sm"), Some(("sm".to_owned(), 0..3)));
+    assert_eq!(at_end("hi :sm"), Some(("sm".to_owned(), 3..6)));
+    assert_eq!(at_end("é :Sm_1"), Some(("Sm_1".to_owned(), 3..8)));
+    assert_eq!(emoji_trigger("x :sm y", 5), Some(("sm".to_owned(), 2..5)));
+    for text in [
+        ":s", "@a", "#a", "/a", "/gif x", "/saved", "+:sm", "a:sm", "hi :sm ",
+    ] {
+        assert_eq!(at_end(text), None, "{text:?}");
+    }
+    // A cursor off a character boundary or past the end never panics.
+    assert_eq!(emoji_trigger("é:sm", 1), None);
+    assert_eq!(emoji_trigger(":sm", 99), Some(("sm".to_owned(), 0..3)));
+}
+
+#[test]
+fn anywhere_without_global_expressions_is_unicode_only() {
+    let app = app_two_guilds(false);
+    let sections = emoji_results(&app, Place::Anywhere, "smile");
+    assert!(has_unicode(&sections), "{sections:?}");
+    assert_eq!(custom_names(&sections), Vec::<String>::new());
+    // In the guild's own channel its emoji is still offered: the channel's rules are kept.
+    let in_channel = emoji_results(&app, Place::Channel(TEXT), "smilewave");
+    assert_eq!(custom_names(&in_channel), vec!["smilewave".to_owned()]);
+}
+
+#[test]
+fn anywhere_with_global_expressions_has_every_guilds_emoji() {
+    let mut app = app_two_guilds(true);
+    let mut names = custom_names(&emoji_results(&app, Place::Anywhere, "smilewave"));
+    names.sort();
+    assert_eq!(
+        names,
+        vec!["smilewave".to_owned(), "smilewave_other".to_owned()]
+    );
+
+    // The animated emoji of the other guild keeps its flag and id.
+    let items = emoji_items(&emoji_results(&app, Place::Anywhere, "smilewave_other"));
+    assert!(items.iter().any(|(emoji, _)| *emoji
+        == EmojiRef::Custom {
+            id: OTHER_WAVE,
+            name: "smilewave_other".to_owned(),
+            animated: true,
+        }));
+
+    // Frecency first: the other guild's emoji was used, so it leads.
+    app.chat
+        .expressions
+        .frecency
+        .record(&format!("custom:{OTHER}:{OTHER_WAVE}"), 1_000);
+    let names = custom_names(&emoji_results(&app, Place::Anywhere, "smilewave"));
+    assert_eq!(names[0], "smilewave_other", "{names:?}");
+    let all = emoji_items(&emoji_results(&app, Place::Anywhere, "smile"));
+    assert_eq!(all[0].1, "smilewave_other", "{all:?}");
+}
+
+#[test]
+fn each_preference_switch_removes_its_kind() {
+    let mut app = app_two_guilds(true);
+    let both = emoji_results(&app, Place::Anywhere, "smile");
+    assert!(has_unicode(&both));
+    assert!(!custom_names(&both).is_empty());
+
+    app.chat.settings.autocomplete_custom_emojis = false;
+    let unicode = emoji_results(&app, Place::Anywhere, "smile");
+    assert!(has_unicode(&unicode));
+    assert!(custom_names(&unicode).is_empty(), "{unicode:?}");
+
+    app.chat.settings.autocomplete_custom_emojis = true;
+    app.chat.settings.autocomplete_default_emojis = false;
+    let custom = emoji_results(&app, Place::Anywhere, "smile");
+    assert!(!has_unicode(&custom), "{custom:?}");
+    assert!(!custom_names(&custom).is_empty());
+
+    app.chat.settings.autocomplete_custom_emojis = false;
+    assert_eq!(emoji_results(&app, Place::Anywhere, "smile"), Vec::new());
+}
+
+#[test]
+fn at_most_ten() {
+    let app = app_two_guilds(true);
+    for query in ["sm", "smile", "heart", "a"] {
+        let items = emoji_items(&emoji_results(&app, Place::Anywhere, query));
+        assert!(items.len() <= MAX_RESULTS, "{query}: {}", items.len());
+    }
+    assert_eq!(
+        emoji_items(&emoji_results(&app, Place::Anywhere, "heart")).len(),
+        MAX_RESULTS
+    );
+    // Nothing matches: no section at all.
+    assert_eq!(
+        emoji_results(&app, Place::Anywhere, "zzqqxxnothing"),
+        Vec::new()
+    );
+    // Logged out: nothing.
+    let logged_out = App::new(CoreConfig::new(
+        Url::parse("https://fluxer.forked.io").expect("instance URL"),
+    ));
+    assert_eq!(
+        emoji_results(&logged_out, Place::Anywhere, "smile"),
+        Vec::new()
+    );
+}
+
+#[test]
+fn follow_resets_selection_and_dismissal() {
+    let sm = Some(Trigger::Emoji("sm".to_owned()));
+    let smi = Some(Trigger::Emoji("smi".to_owned()));
+    let mut state = AutocompleteState::default();
+    state.follow(sm.clone());
+    assert_eq!(state.trigger, sm);
+    assert_eq!(state.selected, 0);
+    assert!(!state.dismissed);
+
+    // The same trigger keeps the selection and the dismissal.
+    state.selected = 3;
+    state.dismissed = true;
+    state.follow(sm.clone());
+    assert_eq!((state.selected, state.dismissed), (3, true));
+
+    // A new trigger selects the first result and opens again.
+    state.follow(smi.clone());
+    assert_eq!(state.trigger, smi);
+    assert_eq!((state.selected, state.dismissed), (0, false));
+
+    // No trigger: nothing to complete, nothing selected or dismissed.
+    state.selected = 2;
+    state.dismissed = true;
+    state.follow(None);
+    assert_eq!(state.trigger, None);
+    assert_eq!((state.selected, state.dismissed), (0, false));
+    assert_eq!(state.channel_id, None, "follow never sets a channel");
+}
+
+#[test]
+fn channel_results_are_unchanged() {
+    let app = app_two_guilds(true);
+    // The composer's path and `emoji_results` with the channel agree.
+    for query in ["smile", "smilewave", "heart"] {
+        let composer = results(&app, TEXT, &Trigger::Emoji(query.to_owned()));
+        assert_eq!(
+            composer,
+            emoji_results(&app, Place::Channel(TEXT), query),
+            "{query}"
+        );
+    }
+    // In a channel only that channel's guild's emoji are offered (premium not modelled).
+    let names = custom_names(&emoji_results(&app, Place::Channel(TEXT), "smilewave"));
+    assert_eq!(names, vec!["smilewave".to_owned()]);
+    let names = custom_names(&emoji_results(
+        &app,
+        Place::Channel(OTHER_TEXT),
+        "smilewave",
+    ));
+    assert_eq!(names, vec!["smilewave_other".to_owned()]);
+}

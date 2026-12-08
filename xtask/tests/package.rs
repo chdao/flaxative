@@ -688,6 +688,14 @@ fn assert_licences(licenses: &Path) {
             "assets/flaxative-audio/sounds/README.md",
             "crates/flaxative-audio/assets/sounds/README.md",
         ),
+        (
+            "assets/flaxative-camera-fx/NOTICE.txt",
+            "crates/flaxative-camera-fx/assets/NOTICE.txt",
+        ),
+        (
+            "mediapipe-selfie-segmentation/NOTICE.txt",
+            "packaging/licenses/mediapipe-selfie-segmentation/NOTICE.txt",
+        ),
     ] {
         assert_eq!(
             fs::read(licenses.join(shipped)).unwrap_or_else(|e| panic!("{shipped}: {e}")),

@@ -56,6 +56,7 @@ use crate::selectors::profile::PRODUCT_NAME;
 use crate::shell::ports::{SessionEvent, ShellAction, ShellEvent, WindowRequest};
 use crate::voice::Voice;
 use crate::voice::camera::CameraState;
+use crate::voice::camera::backgrounds::{CameraFxCommand, FxConfig, FxState};
 use crate::voice::camera::limits::{CameraSurface, camera_allowed};
 use crate::voice::camera::params;
 use crate::voice::camera::ports::{
@@ -162,6 +163,9 @@ pub enum CameraNotice {
     Disconnected,
     /// The gateway's `VOICE_CAMERA_USER_LIMIT` (a toast, spec §16 D3).
     CameraLimit,
+    /// The background effect cannot run while the camera is live and the preview closed (a
+    /// toast, once per camera session; camera backgrounds spec §5.5).
+    BackgroundUnavailable,
     /// Turning on from the shortcut found the camera's device being streamed (a toast,
     /// Capture card spec §3).
     DeviceStreamed,
@@ -195,6 +199,9 @@ impl CameraNotice {
             Self::DeviceStreamed => {
                 NoticeView::Toast(crate::voice::stream::device::DEVICE_STREAMED.to_owned())
             }
+            Self::BackgroundUnavailable => {
+                NoticeView::Toast(super::backgrounds::UNAVAILABLE.to_owned())
+            }
         }
     }
 }
@@ -217,6 +224,11 @@ pub(crate) struct OwnLink {
     last_id: CameraId,
     /// The backend said it cannot capture a camera.
     unsupported: bool,
+    /// What the background effect was last configured to, while the capture is open
+    /// (camera backgrounds spec §8.2); `None` while it is closed.
+    fx_sent: Option<FxConfig>,
+    /// The effect was reported unavailable in this camera session: the user was told.
+    fx_noticed: bool,
 }
 
 /// The capture as the store last asked for it.
@@ -431,7 +443,48 @@ impl Voice {
         self.sync_camera_capture(machine, quality, reconfigure, effects);
         self.publish_camera_if_ready(machine, quality, effects);
         self.sync_announced(machine, effects);
+        self.sync_camera_fx(machine, effects);
         self.camera.refresh();
+    }
+
+    /// Tells the background effect what to do while the capture is open, whenever that
+    /// changed (camera backgrounds spec §8.2, §8.3); forgets it, and the session's notice,
+    /// once the capture is closed.
+    fn sync_camera_fx(&mut self, machine: &mut MachineVoice, effects: &mut Effects<'_>) {
+        if self.camera.link.capture == Capture::Closed {
+            self.camera.link.fx_sent = None;
+            self.camera.link.fx_noticed = false;
+            machine.backgrounds.fx = FxState::Off;
+            return;
+        }
+        let wanted = FxConfig::of(&machine.settings.video, &machine.backgrounds);
+        if self.camera.link.fx_sent.as_ref() != Some(&wanted) {
+            self.configure_camera_fx(wanted, effects);
+        }
+    }
+
+    fn configure_camera_fx(&mut self, config: FxConfig, effects: &mut Effects<'_>) {
+        tracing::info!(
+            mode = ?config.mode,
+            strength = config.strength,
+            "voice: camera background configured"
+        );
+        effects.push(Effect::CameraFx(CameraFxCommand::Configure(config.clone())));
+        self.camera.link.fx_sent = Some(config);
+    }
+
+    /// The runtime reported the background effect unavailable: the preview says so under
+    /// its Background row; a live camera with the preview closed gets a toast. Once per
+    /// camera session (spec §5.5).
+    pub(crate) fn camera_fx_unavailable(&mut self) {
+        if self.camera.link.fx_noticed {
+            return;
+        }
+        self.camera.link.fx_noticed = true;
+        tracing::warn!("voice: the camera background effect is unavailable; fully blurred");
+        if self.camera.is_on() && !self.camera.link.preview {
+            self.camera.notice = Some(CameraNotice::BackgroundUnavailable);
+        }
     }
 
     fn on_camera_action(
@@ -757,6 +810,12 @@ impl Voice {
             fps = target.fps,
             restart = restart.is_some(),
             "voice: camera capture starts"
+        );
+        // The effect first: no frame of the new capture may take the raw path when a
+        // background is chosen (camera backgrounds spec §8.2).
+        self.configure_camera_fx(
+            FxConfig::of(&machine.settings.video, &machine.backgrounds),
+            effects,
         );
         effects.push(Effect::Camera(CameraCommand::Start {
             device: device.clone(),

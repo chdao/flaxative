@@ -1046,6 +1046,9 @@ pub fn wanted(model: &MainModel, app: &App, local: &crate::app::Local) -> (Vec<U
         still.extend(super::composer::wanted(app, channel));
         animated.extend(super::composer::wanted_animated(app, channel));
     }
+    // Settings → Profile: "About me"'s completion popup (Bio editor plan Task 10).
+    still.extend(crate::screens::settings::profile::bio_wanted(app));
+    animated.extend(crate::screens::settings::profile::bio_wanted_animated(app));
     // The animated quick reactions of the hover bar and the context menu (#535), in the
     // channel's view and the thread panel's.
     for view in [&local.account.messages, &local.account.threads.panel.chat] {
@@ -1121,6 +1124,10 @@ pub fn wanted(model: &MainModel, app: &App, local: &crate::app::Local) -> (Vec<U
         app,
         &local.account.guild_settings.overview,
     );
+    still.extend(gifs);
+    animated.extend(playing);
+    // "Choose background" → "Choose a GIF"'s previews (camera backgrounds plan Task 14).
+    let (gifs, playing) = super::background_gallery::gif_wanted(app, &local.gallery);
     still.extend(gifs);
     animated.extend(playing);
     // Settings → Profile: "Choose a GIF"'s previews (#1097).

@@ -265,3 +265,13 @@ fn well_known_without_limits_still_parses() {
         assert_eq!(parsed.limits, None, "{broken}");
     }
 }
+
+/// Camera backgrounds (#993): the gallery's limit defaults to one custom background, the
+/// original's `LimitResolver.resolve({key: 'max_custom_backgrounds', fallback: 1})`
+/// (`BackgroundImageGalleryModal.tsx:460`).
+#[test]
+fn max_custom_backgrounds_defaults_to_one() {
+    use fluxer_proto::limits::MAX_CUSTOM_BACKGROUNDS;
+    assert_eq!(MAX_CUSTOM_BACKGROUNDS, "max_custom_backgrounds");
+    assert_eq!(default_limit("max_custom_backgrounds"), Some(1.0));
+}

@@ -1,0 +1,29 @@
+# The bio editor's scenario of `fluxer-devserver` (`flaxative --devserver profile_bio`; Bio editor
+# spec §3.6, §6, §9.3, plan Task 3): the profile scenario with custom emoji the account may use
+# anywhere.
+#
+# The user (charlie) is also in "Studio" (`profile_bio/studio_guild.json`, owned by ada), whose
+# emoji are `wave` (still, 1554247000000000051) and `party` (animated, 1554247000000000052);
+# "Forked" keeps `blobwave` and `partyparrot`. ada is a friend; #general of Forked is a named
+# channel. The saved bio (`profile_bio/profile_charlie.json`) holds Markdown, a mention of ada,
+# `<:wave:…>` and a mention of #general, so the field has each kind of token to show by name.
+#
+# `global_expressions = true` grants `feature_global_expressions` in the limit document's
+# `default` rule: a custom emoji of any of the instance's communities stays in the bio.
+# `PATCH /users/@me` rewrites the bio's custom emoji as the server does
+# (`UserAccountProfileService.ts:151-162`, `EmojiUtils.ts:43-74, 194-198`): outside inline code
+# and code fences, `<:name:id>` and `<a:name:id>` become `:name:` when no community of the
+# scenario has the emoji or the account lacks the grant, after the length is checked. The answer
+# and `USER_UPDATE` carry the bio as stored. `profile_bio_plain.toml` is the same account without
+# the grant.
+
+extends = "profile"
+
+[dailyuse]
+# A list replaces the profile scenario's, so its guilds and profiles are repeated here.
+guilds = ["dailyuse/big_guild.json", "profile_bio/studio_guild.json"]
+profiles = ["dailyuse/profile_grace.json", "profile_bio/profile_charlie.json"]
+
+[profile]
+# `feature_global_expressions`: custom emoji of every community, anywhere (the bio among them).
+global_expressions = true

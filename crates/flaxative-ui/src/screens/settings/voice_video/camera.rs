@@ -83,6 +83,10 @@ pub enum Message {
     StartTest,
     /// The camera test closes: Cancel, Escape, the backdrop.
     CloseTest,
+    /// The camera test's "Change background": the gallery opens over it.
+    ChangeBackground,
+    /// The camera test's "Blur strength" slider, or its reset.
+    BlurStrength(u8),
 }
 
 /// What the camera group shows.
@@ -200,6 +204,12 @@ pub fn update(message: Message, app: &App) -> Vec<UserAction> {
         Message::StartTest => vec![UserAction::Camera(CameraAction::OpenPreview)],
         Message::CloseTest if !app.voice.camera.preview_open() => Vec::new(),
         Message::CloseTest => vec![UserAction::Camera(CameraAction::ClosePreview)],
+        Message::ChangeBackground => {
+            camera_preview::update(camera_preview::Message::ChangeBackground)
+        }
+        Message::BlurStrength(strength) => {
+            camera_preview::update(camera_preview::Message::BlurStrength(strength))
+        }
     }
 }
 
@@ -397,8 +407,9 @@ impl TestState {
 
 /// What a message of Camera 14's "Camera preview" modal, drawn for the camera test
 /// (`camera_preview::model(app, false)`, #991), is on this page: the device box's camera,
-/// "Mirror camera", and Cancel (the X, Escape, the backdrop). The test's modal has no "Turn
-/// on camera"; were one pressed, the test closes.
+/// "Mirror camera", the Background row ("Change background", "Blur strength"), and Cancel
+/// (the X, Escape, the backdrop). The test's modal has no "Turn on camera"; were one pressed,
+/// the test closes.
 #[must_use]
 pub fn from_preview(message: camera_preview::Message) -> Message {
     use camera_preview::Message as Preview;
@@ -406,5 +417,7 @@ pub fn from_preview(message: camera_preview::Message) -> Message {
         Preview::SelectDevice(device) => Message::Device(device),
         Preview::SetMirror(on) => Message::Mirror(on),
         Preview::Cancel | Preview::TurnOn => Message::CloseTest,
+        Preview::ChangeBackground => Message::ChangeBackground,
+        Preview::BlurStrength(strength) => Message::BlurStrength(strength),
     }
 }

@@ -22,6 +22,8 @@ use secrecy::SecretString;
 use serde_json::{Value, json};
 use url::Url;
 
+mod headless;
+
 const WELL_KNOWN: &str = include_str!("../../../fixtures/rest/well_known.json");
 const LOGIN_OK: &str = include_str!("../../../fixtures/rest/login_ok.json");
 const READY: &str = include_str!("../../../fixtures/gateway/textchat_ready.json");
@@ -1014,5 +1016,357 @@ fn ctrl_backspace_and_delete_by_words() {
             .editing
             .map(|editing| editing.text),
         Some("first ".to_owned())
+    );
+}
+
+// --- A form field (Bio editor 7, #1098 spec §5.7, §5.9) ----------------------------------
+
+/// The keys of a form field (spec §5.7): Enter is a new line (the popup's pick while it is
+/// open), Up is the editor's even with nothing typed, Ctrl+U underlines, Ctrl+I wraps in a
+/// blank field, a paste is the editor's text paste, Escape and the word deletions are the
+/// field's as in the composer.
+#[test]
+fn form_keys() {
+    let none = keyboard::Modifiers::empty();
+    let ctrl = keyboard::Modifiers::CTRL;
+    let shift = keyboard::Modifiers::SHIFT;
+    let form = KeyContext {
+        form: true,
+        ..KeyContext::default()
+    };
+    let blank = KeyContext {
+        empty: true,
+        blank: true,
+        ..form
+    };
+    let popup = KeyContext {
+        popup_open: true,
+        ..form
+    };
+    let enter = || named(key::Named::Enter);
+    for ctx in [form, blank] {
+        assert_eq!(
+            text_area::binding(press(enter(), none), &ctx),
+            Some(Binding::Enter)
+        );
+        assert_eq!(
+            text_area::binding(press(enter(), ctrl), &ctx),
+            Some(Binding::Enter)
+        );
+    }
+    assert_eq!(
+        custom(text_area::binding(press(enter(), none), &popup)),
+        Some(Key::PopupSelect)
+    );
+    assert_eq!(
+        custom(text_area::binding(
+            press(named(key::Named::Tab), none),
+            &popup
+        )),
+        Some(Key::PopupSelect)
+    );
+    // Up with nothing typed moves the cursor; it never edits a last message.
+    let up = || press(named(key::Named::ArrowUp), none);
+    assert_eq!(
+        text_area::binding(up(), &blank),
+        Some(Binding::Move(text_editor::Motion::Up))
+    );
+    assert_eq!(custom(text_area::binding(up(), &popup)), Some(Key::PopupUp));
+    assert_eq!(
+        custom(text_area::binding(
+            press(named(key::Named::ArrowDown), none),
+            &popup
+        )),
+        Some(Key::PopupDown)
+    );
+    // Ctrl+U underlines; Ctrl+I wraps in a blank field too; Ctrl+B and Ctrl+Shift+S as in
+    // the composer.
+    for ctx in [form, blank] {
+        assert_eq!(
+            custom(text_area::binding(press(character("u"), ctrl), &ctx)),
+            Some(Key::Wrap(Wrap::Underline))
+        );
+        assert_eq!(
+            custom(text_area::binding(press(character("i"), ctrl), &ctx)),
+            Some(Key::Wrap(Wrap::Italic))
+        );
+        assert_eq!(
+            custom(text_area::binding(press(character("b"), ctrl), &ctx)),
+            Some(Key::Wrap(Wrap::Bold))
+        );
+        assert_eq!(
+            custom(text_area::binding(
+                press(character("S"), ctrl | shift),
+                &ctx
+            )),
+            Some(Key::Wrap(Wrap::Strikethrough))
+        );
+    }
+    // A paste is the editor's: text, never the composer's image paste.
+    for ctx in [form, popup] {
+        assert_eq!(
+            text_area::binding(press(character("v"), ctrl), &ctx),
+            Some(Binding::Paste)
+        );
+        assert_eq!(
+            text_area::binding(press(named(key::Named::Insert), shift), &ctx),
+            Some(Binding::Paste)
+        );
+    }
+    assert_eq!(
+        custom(text_area::binding(
+            press(named(key::Named::Escape), none),
+            &form
+        )),
+        Some(Key::Escape)
+    );
+    assert_eq!(
+        custom(text_area::binding(
+            press(named(key::Named::Backspace), ctrl),
+            &form
+        )),
+        Some(Key::DeleteWordBackward)
+    );
+    assert_eq!(
+        custom(text_area::binding(
+            press(named(key::Named::Delete), ctrl),
+            &form
+        )),
+        Some(Key::DeleteWordForward)
+    );
+    // Nothing in a form sends.
+    for modifiers in [none, ctrl, shift] {
+        for ctx in [form, blank, popup] {
+            assert_ne!(
+                custom(text_area::binding(press(enter(), modifiers), &ctx)),
+                Some(Key::Send)
+            );
+        }
+    }
+}
+
+/// The chat's keys are what they were: Ctrl+U is not a wrap, Enter sends, Up in an empty
+/// composer edits the last message, Ctrl+V is the composer's paste.
+#[test]
+fn chat_keys_are_unchanged() {
+    let none = keyboard::Modifiers::empty();
+    let ctrl = keyboard::Modifiers::CTRL;
+    let chat = KeyContext::default();
+    let empty = KeyContext {
+        empty: true,
+        blank: true,
+        ..chat
+    };
+    assert!(!chat.form);
+    assert_eq!(
+        custom(text_area::binding(press(character("u"), ctrl), &chat)),
+        None
+    );
+    assert_eq!(
+        text_area::binding(press(character("u"), ctrl), &chat),
+        None,
+        "a Ctrl chord never types"
+    );
+    assert_eq!(
+        custom(text_area::binding(
+            press(named(key::Named::Enter), none),
+            &chat
+        )),
+        Some(Key::Send)
+    );
+    assert_eq!(
+        custom(text_area::binding(
+            press(named(key::Named::ArrowUp), none),
+            &empty
+        )),
+        Some(Key::EditLast)
+    );
+    assert_eq!(
+        custom(text_area::binding(press(character("i"), ctrl), &empty)),
+        None
+    );
+    assert_eq!(
+        custom(text_area::binding(press(character("v"), ctrl), &chat)),
+        Some(Key::Paste)
+    );
+}
+
+/// The bio's highlighting (spec §5.9): headings, subtext and code fences are plain; bold,
+/// italic, inline code, links and the spans keep their formats, as a message's do.
+#[test]
+fn bio_flavor_formats() {
+    use flaxative_ui::screens::main::composer::highlighter::{
+        Flavor, Markdown, Settings, Style, flavored_line_spans, line_spans,
+    };
+    use iced::advanced::text::Highlighter as _;
+
+    for line in ["# x", "## x", "### x", "-# x", "> # x", "```", "```rust"] {
+        assert_eq!(
+            flavored_line_spans(line, false, &[], Flavor::Bio),
+            (Vec::new(), false),
+            "{line:?}"
+        );
+        assert_ne!(line_spans(line, false, &[]).0, Vec::new(), "{line:?}");
+    }
+    // A bio never enters a fence: a line after an opening marker is plain.
+    assert_eq!(
+        flavored_line_spans("let x = 1;", true, &[], Flavor::Bio),
+        (Vec::new(), false)
+    );
+
+    let line = "**b** *i* `c` https://x.y @ada";
+    let mention = std::ops::Range { start: 26, end: 30 };
+    let mentions = std::slice::from_ref(&mention);
+    let bio = flavored_line_spans(line, false, mentions, Flavor::Bio);
+    assert_eq!(bio, line_spans(line, false, mentions));
+    let styled: Vec<(&str, Style)> = bio
+        .0
+        .iter()
+        .map(|(range, style)| (&line[range.clone()], *style))
+        .collect();
+    assert_eq!(
+        styled.iter().map(|(text, _)| *text).collect::<Vec<_>>(),
+        ["**b**", "*i*", "`c`", "https://x.y", "@ada"]
+    );
+    assert!(styled[0].1.bold && styled[1].1.italic && styled[2].1.code);
+    assert!(styled[3].1.link && styled[4].1.mention);
+
+    // Through the highlighter: a fence over three lines is plain in a bio, code in a
+    // message.
+    let lines = ["```", "code", "```", "# title"];
+    let run = |flavor: Flavor| {
+        let settings = Settings {
+            flavor,
+            ..Settings::from_spans("", [])
+        };
+        let mut highlighter = Markdown::new(&settings);
+        lines
+            .iter()
+            .map(|line| highlighter.highlight_line(line).count())
+            .collect::<Vec<_>>()
+    };
+    assert_eq!(run(Flavor::Bio), [0, 0, 0, 0]);
+    assert_eq!(run(Flavor::Message), [1, 1, 1, 1]);
+    assert_eq!(Settings::default().flavor, Flavor::Message);
+}
+
+/// A form field's metrics (spec §9.2): 14 px text on 20 px lines, 10 px above and under, a
+/// placeholder that wraps; the chat's are today's constants.
+#[test]
+fn form_metrics() {
+    use flaxative_ui::theme::tokens::DARK;
+    use flaxative_ui::widgets::composer::Metrics;
+
+    assert_eq!(
+        Metrics::FORM,
+        Metrics {
+            size: 14.0,
+            line_height: 20.0,
+            padding_y: 10.0,
+            wrap_placeholder: true,
+        }
+    );
+    assert_eq!(
+        Metrics::CHAT,
+        Metrics {
+            size: text_area::TEXT_SIZE,
+            line_height: DARK.layout.message_line_height,
+            padding_y: text_area::PADDING_Y,
+            wrap_placeholder: false,
+        }
+    );
+}
+
+/// The text box's view state is a widget's now: it tells the store of a change once, keeps
+/// its text through the store's echo of it, and takes a change the store made itself.
+#[test]
+fn mirror_keeps_typing_through_echoes() {
+    use flaxative_ui::widgets::composer::Mirror;
+
+    let mut mirror = Mirror::new("hi", 2);
+    let told = mirror.perform(text_editor::Action::Edit(text_editor::Edit::Insert('!')));
+    assert_eq!(told, Some(("hi!".to_owned(), 3)));
+    // Moving nowhere tells nothing.
+    assert_eq!(
+        mirror.perform(text_editor::Action::Move(text_editor::Motion::End)),
+        None
+    );
+    // A late snapshot of what was there before the echo leaves the box alone.
+    mirror.sync("hi", 2);
+    assert_eq!(mirror.text(), "hi!");
+    mirror.sync("hi!", 3);
+    assert_eq!(mirror.content().text(), "hi!");
+    // The store changes the text itself (a pick, a cut).
+    mirror.expect_change();
+    mirror.sync("hi :wave:", 9);
+    assert_eq!(mirror.text(), "hi :wave:");
+    assert!(!mirror.key_context().empty);
+    assert!(!mirror.key_context().form, "the caller sets the form");
+    // Its `Debug` shows lengths, never the text.
+    let debug = format!("{mirror:?}");
+    assert!(!debug.contains("wave"), "{debug}");
+    assert!(debug.contains("9 bytes"), "{debug}");
+}
+
+/// A form field's text area is laid out in its metrics, and its placeholder wraps over as
+/// many lines as it needs (`--composer-placeholder-white-space: normal`); the chat's stays
+/// on one line (`tests/composer_placeholder.rs`).
+#[test]
+fn form_placeholder_wraps_in_the_form_metrics() {
+    use flaxative_ui::widgets::composer::Metrics;
+    use iced::advanced::text::highlighter::{Format, PlainText};
+    use iced::widget::container;
+    use iced::widget::text_editor::Content;
+
+    const LONG: &str = "Doc, I'm from the future. I came here in a time machine that you invented.";
+    const WIDTH: f32 = 180.0;
+    let form = Metrics::FORM;
+    let mut harness = headless::Harness::new();
+
+    // One line typed: one 20 px line with 10 px above and under.
+    let typed = Content::with_text("hi");
+    let area = form.text_area::<PlainText>(
+        text_area::EDITOR_ID,
+        &typed,
+        KeyContext {
+            form: true,
+            ..KeyContext::default()
+        },
+        false,
+        ((), |(), _| Format::default()),
+    );
+    let boxed = form.with_placeholder(area.into(), &typed, LONG, None);
+    let frame = harness.frame(container(boxed).width(WIDTH));
+    assert!(
+        (frame.node().bounds().height - (20.0 + 2.0 * 10.0)).abs() < 0.01,
+        "{:?}",
+        frame.node().bounds()
+    );
+
+    // Empty, in a 100 px box as the bio's: the placeholder, from where the text starts,
+    // over several 20 px lines (a stack's overlay is as high as the box at most).
+    let empty = Content::new();
+    let area = form
+        .text_area::<PlainText>(
+            text_area::EDITOR_ID,
+            &empty,
+            KeyContext::default(),
+            false,
+            ((), |(), _| Format::default()),
+        )
+        .height(100.0);
+    let boxed = form.with_placeholder(area.into(), &empty, LONG, None);
+    let mut frame = harness.frame(container(boxed).width(WIDTH));
+    let (_, bounds) = harness
+        .placed(&mut frame)
+        .into_iter()
+        .find(|(text, _)| text == LONG)
+        .expect("the whole placeholder, uncut");
+    assert!((bounds.y - 10.0).abs() < 0.01, "{bounds:?}");
+    assert!(bounds.width <= WIDTH + 0.01, "{bounds:?}");
+    assert!(bounds.height >= 2.0 * 20.0 - 0.01, "wraps: {bounds:?}");
+    assert!(
+        (bounds.height / 20.0 - (bounds.height / 20.0).round()).abs() < 0.01,
+        "whole 20 px lines: {bounds:?}"
     );
 }

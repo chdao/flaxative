@@ -1,7 +1,8 @@
 //! Settings → Profile (Profile plan, Task 9; spec §7, §8 "The page" and "The preview"): the
 //! rows in the original's order (`MP/MyProfileTab.tsx:832-976`), the picks of an avatar or a
-//! banner through the shell's dialog, read and crop step, the refused-image alert, the bio's
-//! counter, the accent colour's reset, the two layouts and the preview card.
+//! banner through the shell's dialog, read and crop step, the refused-image alert, the accent
+//! colour's reset, the two layouts and the preview card. "About me" (the rich field, Bio
+//! editor plan Task 10) is `settings_profile_bio.rs`'s.
 //!
 //! The store is a real one (the form's rules are Task 5's): what a message does is checked
 //! as the `UserAction` it becomes, and, applied, as the draft and the effects it leaves.
@@ -401,10 +402,6 @@ fn typing_edits_the_draft_and_sends_nothing() {
             profile::Message::Pronouns("she/her".to_owned()),
             ProfileField::Pronouns("she/her".to_owned()),
         ),
-        (
-            profile::Message::Bio("Line one\nLine two".to_owned()),
-            ProfileField::Bio("Line one\nLine two".to_owned()),
-        ),
     ] {
         let outcome = send(&mut state, message, &app);
         assert!(is_edit(&outcome, &field), "{outcome:?}");
@@ -413,7 +410,7 @@ fn typing_edits_the_draft_and_sends_nothing() {
     let page = flaxative_core::selectors::profile_edit::page(&app);
     assert_eq!(page.global_name, "Ada");
     assert_eq!(page.pronouns, "she/her");
-    assert_eq!(page.bio, "Line one\nLine two");
+    // "About me" is the rich field's: `settings_profile_bio.rs`.
 }
 
 #[test]
@@ -429,21 +426,6 @@ fn display_name_placeholder_is_the_username() {
     let page = flaxative_core::selectors::profile_edit::page(&app);
     assert_eq!(page.global_name, "");
     assert_eq!(profile::display_name_placeholder(&page), USERNAME);
-}
-
-#[test]
-fn counter_counts_utf16() {
-    let mut app = on_profile();
-    let mut state = State::default();
-    // One letter and one astral character: 3 UTF-16 units of the 320.
-    let outcome = send(
-        &mut state,
-        profile::Message::Bio("a\u{1F600}".to_owned()),
-        &app,
-    );
-    apply(&mut app, outcome);
-    let texts = texts(&app, &state);
-    assert!(texts.iter().any(|text| text == "317"), "{texts:?}");
 }
 
 #[test]

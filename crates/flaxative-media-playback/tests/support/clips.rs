@@ -87,6 +87,42 @@ pub fn make_flat_clip(
     encode(spec, Some(2), |_| frame.clone(), space)
 }
 
+/// Encodes flat colours one after the other at `fps`: each `(frames, [Y, Cb, Cr])` of
+/// `segments` (limited range, BT.601), so a player's picture says where in the clip it is
+/// (camera backgrounds plan Task 13: a video background that loops).
+pub fn make_flat_segments(
+    width: u32,
+    height: u32,
+    fps: u32,
+    segments: &[(u32, [u8; 3])],
+) -> Vec<u8> {
+    let frames = segments.iter().map(|(n, _)| n).sum();
+    let mut spec = ClipSpec::video(width, height, fps, frames);
+    // A keyframe at every change of colour is not needed, but keeps seeking simple.
+    spec.gop = segments.iter().map(|(n, _)| *n).min().unwrap_or(fps).max(1);
+    let (cw, ch) = (width.div_ceil(2), height.div_ceil(2));
+    let flat = |[y, u, v]: [u8; 3]| {
+        VideoFrame::i420(
+            width,
+            height,
+            0,
+            vec![y; (width * height) as usize],
+            vec![u; (cw * ch) as usize],
+            vec![v; (cw * ch) as usize],
+        )
+    };
+    let pictures: Vec<VideoFrame> = segments
+        .iter()
+        .flat_map(|&(n, yuv)| std::iter::repeat_n(flat(yuv), n as usize))
+        .collect();
+    encode(
+        spec,
+        Some(2),
+        |n| pictures[n as usize].clone(),
+        ffi::AVCOL_SPC_SMPTE170M,
+    )
+}
+
 /// An in-memory, seekable output for the MP4 muxer.
 #[derive(Default)]
 struct Sink {

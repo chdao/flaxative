@@ -60,6 +60,11 @@ fn gateway(app: &mut App, event: GatewayEvent) {
                 || matches!(effect, flaxative_core::Effect::Shell(
                     flaxative_core::shell::ShellCommand::SetBadge(_)
                 ))
+                // The camera backgrounds' list, asked at login (camera backgrounds plan,
+                // Task 6, `tests/camera_backgrounds.rs`).
+                || matches!(effect, flaxative_core::Effect::CameraFx(
+                    flaxative_core::voice::camera::backgrounds::CameraFxCommand::List
+                ))
         }),
         "unexpected effects: {effects:?}"
     );

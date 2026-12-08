@@ -250,6 +250,7 @@ impl Machine {
             settings: voice_settings,
             devices,
             camera_devices,
+            backgrounds,
             transmit,
             mic_test,
             input_level: _,
@@ -270,6 +271,7 @@ impl Machine {
             && *voice_settings == other.voice.settings
             && *devices == other.voice.devices
             && *camera_devices == other.voice.camera_devices
+            && *backgrounds == other.voice.backgrounds
             && *transmit == other.voice.transmit
             && *mic_test == other.voice.mic_test
             && *owner == other.voice.owner

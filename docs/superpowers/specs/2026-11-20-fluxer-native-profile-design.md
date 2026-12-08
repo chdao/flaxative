@@ -574,7 +574,8 @@ No test needs credentials, a display or the live instance.
 - **D1 — Only changed members are sent**, where the original sends six with every save.
 - **D2 — The avatar's source is the file dialog**, not a modal offering upload or a GIF.
 - **D3 — The banner is not cropped** and animated images are never cropped.
-- **D4 — The bio is plain text** with a rendered preview.
+- **D4 — The bio is plain text** with a rendered preview. Superseded 2026-12-06 by the bio
+  editor design (`2026-12-06-flaxative-bio-editor-design.md`, #1098).
 - **D5 — The guard covers the settings screen's own navigation** (tabs, close, Escape), as
   the original's does, and a dirty draft survives leaving the screen by another route; the
   original's modal cannot be left another way.
@@ -653,7 +654,8 @@ issues of §12. Related and left open: #216, #218 (profile surfaces), #749 (per-
   banners and animated images sent as picked. Alternative: build the 17:6 banner crop now
   (one more task).
 - **Q5 — The bio field.** Recommended: plain text with the rendered preview beside it.
-  Alternative: wait for the composer to be usable inside a form.
+  Alternative: wait for the composer to be usable inside a form. Superseded 2026-12-06 by
+  the bio editor design (`2026-12-06-flaxative-bio-editor-design.md`, #1098).
 - **Q6 — Time zone and badge switches.** Recommended: later; the profile works without
   them. Say so if you want your local time shown to others from the native client now (one
   more task).

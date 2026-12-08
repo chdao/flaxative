@@ -12,11 +12,13 @@
 //! selector above both.
 
 use std::fmt;
+use std::ops::Range;
 
 use fluxer_proto::{Snowflake, UserPrivate};
 
 use crate::App;
 use crate::admin::form::ImageValue;
+use crate::chat::autocomplete::{self, AutocompleteModel, AutocompleteState, Place, Trigger};
 use crate::media_urls::{
     self, AVATAR_SIZE_DEFAULT, Avatar, MediaImage, PROFILE_BANNER_SIZE_POPOUT, default_avatar_index,
 };
@@ -456,6 +458,169 @@ pub fn page(app: &App) -> ProfilePage {
         unclaimed,
         errors: app.profile_edit.errors.clone(),
         badges,
+    }
+}
+
+/// "About me" as the rich field draws it (Bio editor spec §8.2).
+#[derive(Clone, Default, PartialEq, Eq)]
+pub struct BioEditorModel {
+    /// The display text, mentions and custom emoji by name.
+    pub text: String,
+    /// The cursor, a byte offset into `text`.
+    pub cursor: usize,
+    /// The spans' byte ranges in `text`, for the highlighter.
+    pub spans: Vec<Range<usize>>,
+    /// The wire text's length in UTF-16 units, for the counter.
+    pub length: usize,
+    /// The bio's maximum in UTF-16 units of wire text.
+    pub max: usize,
+    /// Shown while the field is empty.
+    pub placeholder: String,
+    /// No input, the emoji button inert (a locked form).
+    pub disabled: bool,
+    /// Drawn at half opacity (a community scope without per-community profiles).
+    pub dimmed: bool,
+    /// The server's refusal under `bio`.
+    pub error: Option<String>,
+    /// The completion popup, while it shows.
+    pub autocomplete: Option<AutocompleteModel>,
+    /// "About me is too long" shows.
+    pub too_long: bool,
+    /// [`BioEditor::revision`](crate::profile_edit::bio::BioEditor::revision): when it
+    /// changes, the text box takes `text` and `cursor` whatever it showed before.
+    pub revision: u64,
+}
+
+impl fmt::Debug for BioEditorModel {
+    /// Lengths, never the texts (the popup as its section count and selection).
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        f.debug_struct("BioEditorModel")
+            .field("text", &TextLen(&self.text))
+            .field("cursor", &self.cursor)
+            .field("spans", &self.spans.len())
+            .field("length", &self.length)
+            .field("max", &self.max)
+            .field("placeholder", &TextLen(&self.placeholder))
+            .field("disabled", &self.disabled)
+            .field("dimmed", &self.dimmed)
+            .field("error", &self.error.as_deref().map(TextLen))
+            .field(
+                "autocomplete",
+                &self
+                    .autocomplete
+                    .as_ref()
+                    .map(|model| (model.sections.len(), model.selected)),
+            )
+            .field("too_long", &self.too_long)
+            .field("revision", &self.revision)
+            .finish()
+    }
+}
+
+/// The bio's long placeholder (`DOC_I_M_FROM_THE_FUTURE_I_CAME_DESCRIPTOR`,
+/// `fork:fluxer_app/src/features/user/utils/UserMessageDescriptors.ts:130`, used by
+/// `MP/MyProfileTab.tsx:956-960`); the same text as `flaxative-ui`'s
+/// `profile::BIO_PLACEHOLDER`, which the plain bio box still shows.
+pub const BIO_PLACEHOLDER: &str = "Doc, I'm from the future. I came here in a time machine that you invented. Now, I need your help to get back to the year 1985.";
+
+/// The bio's rich field (Bio editor spec §8.2, §5.10, §5.11); the empty model while logged
+/// out.
+///
+/// The text, cursor and spans are the editor's ([`ProfileEdit::bio`](crate::profile_edit::
+/// ProfileEdit::bio)); the length is the owner's draft bio, which is the editor's wire text
+/// by the invariant of spec §5.1, counted against
+/// [`bio::limit`](crate::profile_edit::bio::limit). A locked form disables the field and
+/// hides the popup; the popup shows while the editor's `:name` trigger has results and was
+/// not dismissed, its selection clamped to the results.
+///
+/// In a community scope (spec §5.11): the community draft's bio against `min(bio_max, 320)`,
+/// the community form's `bio` refusal, the placeholder the global bio by name when there is
+/// one (else the long one); disabled while the community's profile loads, and disabled and
+/// dimmed without per-community profiles.
+#[must_use]
+pub fn bio_editor(app: &App) -> BioEditorModel {
+    let Some(me) = app.session.user() else {
+        return BioEditorModel::default();
+    };
+    let editor = &app.profile_edit.bio;
+    let max = crate::profile_edit::bio::limit(&app.profile_edit, &app.session);
+    let (length, placeholder, disabled, dimmed, error) =
+        if let ProfileScope::Community(_) = app.profile_edit.scope {
+            let edit = scoped_edit(app);
+            let form = edit.and_then(|edit| edit.form.as_ref());
+            let per_guild = crate::profile_edit::limits::per_guild_profiles(&app.session);
+            let env = crate::profile_edit::bio::Env {
+                users: &app.users,
+                channels: &app.channels,
+                guilds: &app.guilds,
+                expressions: &app.chat.expressions,
+                settings: &app.chat.settings,
+            };
+            let placeholder = non_empty(me.bio.as_deref()).map_or_else(
+                || BIO_PLACEHOLDER.to_owned(),
+                |bio| crate::profile_edit::bio::filled(&bio, &app.session, &env).text,
+            );
+            (
+                form.map_or(0, |form| form.draft.bio.encode_utf16().count()),
+                placeholder,
+                gates(app, me).0.is_some() || form.is_none() || !per_guild,
+                !per_guild,
+                edit.and_then(|edit| edit.errors.bio.clone()),
+            )
+        } else {
+            let page = page(app);
+            (
+                page.bio_length,
+                BIO_PLACEHOLDER.to_owned(),
+                page.locked.is_some(),
+                false,
+                page.errors.bio,
+            )
+        };
+    BioEditorModel {
+        text: editor.field.text.clone(),
+        cursor: editor.field.cursor,
+        spans: editor.field.spans(),
+        length,
+        max,
+        placeholder,
+        disabled,
+        dimmed,
+        error,
+        autocomplete: if disabled {
+            None
+        } else {
+            bio_popup(app, &editor.autocomplete)
+        },
+        too_long: editor.too_long,
+        revision: editor.revision,
+    }
+}
+
+/// The bio's completion popup: only `:name` completes, outside any channel (spec §5.6).
+fn bio_popup(app: &App, state: &AutocompleteState) -> Option<AutocompleteModel> {
+    if state.dismissed {
+        return None;
+    }
+    let Some(Trigger::Emoji(query)) = state.trigger.as_ref() else {
+        return None;
+    };
+    let sections = autocomplete::emoji_results(app, Place::Anywhere, query);
+    let count: usize = sections.iter().map(|section| section.items.len()).sum();
+    (count > 0).then(|| AutocompleteModel {
+        sections,
+        selected: state.selected.min(count - 1),
+    })
+}
+
+/// The counter's tooltip (`fork:fluxer_app/src/features/ui/character_counter/
+/// CharacterCountMessages.ts:5-8`): "{n} characters left", "1 character left".
+#[must_use]
+pub fn characters_left(left: usize) -> String {
+    if left == 1 {
+        "1 character left".to_owned()
+    } else {
+        format!("{left} characters left")
     }
 }
 

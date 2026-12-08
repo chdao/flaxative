@@ -33,14 +33,16 @@ use flaxative_core::shell::settings::{
     InputHookMode, PortalConsent, ShellSettings, StoredKeybinds, StoredNotificationSounds,
 };
 use flaxative_core::update::UpdateSettings;
+use flaxative_core::voice::camera::backgrounds::BackgroundId;
 use flaxative_core::voice::port::DeviceId;
 use flaxative_core::voice::stream::{StreamAudioPref, StreamAudioPrefs};
 use flaxative_core::voice::{
-    AudioSourceMatch, CallLayout, CameraResolution, CodecPreference, EntranceListenerPrefs,
-    LinuxAudioCapture, LocalVoiceState, NoiseSuppressionBackend, ParticipantVolumes, PipCorner,
-    ScreenShareAudioSourceMode, ScreenShareContentHint, ScreenShareEncoderMode,
-    ScreenShareScalabilityMode, ScreenshareResolution, SoundboardPrefs, StoredValue, StreamingMode,
-    TransmitMode, VideoSettings, VoiceProcessingMode, VoiceSettings, WindowShareAudioMode,
+    AudioSourceMatch, CallLayout, CameraBackground, CameraResolution, CodecPreference,
+    EntranceListenerPrefs, LinuxAudioCapture, LocalVoiceState, NoiseSuppressionBackend,
+    ParticipantVolumes, PipCorner, ScreenShareAudioSourceMode, ScreenShareContentHint,
+    ScreenShareEncoderMode, ScreenShareScalabilityMode, ScreenshareResolution, SoundboardPrefs,
+    StoredValue, StreamingMode, TransmitMode, VideoSettings, VoiceProcessingMode, VoiceSettings,
+    WindowShareAudioMode,
 };
 use flaxative_platform::accounts::{
     AccountIdentity, load_client, save_account_local, save_machine,
@@ -165,6 +167,8 @@ pub fn voice_settings() -> VoiceSettings {
             skip_hide_own_camera_confirm: !v.skip_hide_own_camera_confirm,
             device_audio_input: Some("pipewire:capture".to_owned()),
             device_audio_monitor: !v.device_audio_monitor,
+            background: CameraBackground::Image(BackgroundId("0123456789abcdef".to_owned())),
+            background_blur_strength: not(v.background_blur_strength, 73, 74),
         },
         experimental_e2ee: !d.experimental_e2ee,
         disable_stream_previews: !d.disable_stream_previews,

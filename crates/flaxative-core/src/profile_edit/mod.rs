@@ -13,6 +13,7 @@
 //! `Debug` hides the path.
 
 pub mod badges;
+pub mod bio;
 pub mod community;
 pub mod form;
 pub mod images;
@@ -57,6 +58,8 @@ pub struct ProfileEdit {
     pub scope: community::ProfileScope,
     /// The community form of [`scope`](Self::scope)'s community, while it is one.
     pub community: Option<community::CommunityEdit>,
+    /// "About me" as a rich field (Bio editor, #1098; spec §5.1), beside the form's draft.
+    pub bio: bio::BioEditor,
 }
 
 /// A save's refusal field by field (`handleError` of `lib/forms`: the API error's field
@@ -303,6 +306,8 @@ pub enum ProfileAction {
     Community(community::CommunityField),
     /// "Try again" of a community profile that could not be loaded (#1092).
     RetryCommunity,
+    /// The bio's rich field (#1098).
+    Bio(bio::BioAction),
 }
 
 impl fmt::Debug for ProfileAction {
@@ -317,6 +322,7 @@ impl fmt::Debug for ProfileAction {
             Self::SelectScope(scope) => f.debug_tuple("SelectScope").field(scope).finish(),
             Self::Community(field) => f.debug_tuple("Community").field(field).finish(),
             Self::RetryCommunity => f.write_str("RetryCommunity"),
+            Self::Bio(action) => f.debug_tuple("Bio").field(action).finish(),
         }
     }
 }
@@ -444,20 +450,26 @@ impl fmt::Debug for TextLen<'_> {
 /// store drops [`ProfileEdit`] when it is not). `ui` is the settings screen as it was
 /// before the event; `toast` is the client's toast of the settings forms
 /// ([`Admin::toast`](crate::Admin::toast)); `inputs` what the community form needs to know of
-/// the guilds (Community profiles plan Decision 7). Task 5 gives the form its rules
-/// ([`form`]); Task 6 the username modal; Community profiles 6 the community form
-/// ([`community`]).
+/// the guilds (Community profiles plan Decision 7); `bio_env` what the bio's field reads of
+/// the store (Bio editor plan Decision 6). Task 5 gives the form its rules ([`form`]); Task 6
+/// the username modal; Community profiles 6 the community form ([`community`]); Bio editor 5
+/// the bio's field ([`bio`]), whose [`bio::sync`] keeps its invariant after every event.
 pub(crate) fn reduce(
     state: &mut ProfileEdit,
     event: &CoreEvent,
     session: &Session,
     ui: &UiState,
     inputs: &community::reduce::Inputs<'_>,
+    bio_env: &bio::Env<'_>,
     toast: &mut Option<String>,
     effects: &mut Effects<'_>,
 ) {
     use community::reduce as community_reduce;
+    let had_form = state.form.is_some();
     match event {
+        CoreEvent::User(UserAction::Profile(ProfileAction::Bio(action))) => {
+            bio::reduce(state, action, session, bio_env);
+        }
         CoreEvent::User(UserAction::Profile(action)) => {
             form::on_action(state, action, session, ui, inputs, effects);
         }
@@ -534,6 +546,17 @@ pub(crate) fn reduce(
     };
     if badge_event {
         badges::follow(state, effects);
+    }
+    // Opening the tab fills the field afresh even when the bio is the one it already shows:
+    // the names it was filled with may have been learnt since (the original's
+    // `hydrationKey`).
+    if !had_form
+        && state.form.is_some()
+        && matches!(event, CoreEvent::User(UserAction::OpenSettings(_)))
+    {
+        bio::refill(state, session, bio_env);
+    } else {
+        bio::sync(state, session, bio_env);
     }
 }
 

@@ -31,6 +31,7 @@ use super::autocomplete::{self, AutocompleteItem, AutocompleteState, Sources, Tr
 use super::content::{ConvertRules, wire_with};
 use super::expressions::Expressions;
 use super::port::{AutocompleteAction, EmojiRef, FileRef, PickTarget, UploadJobSpec, UploadPath};
+use super::rich_field::{adjust_spans, clamp_boundary, replace};
 use super::settings::ChatSettings;
 use super::state::resolve_limits;
 use super::uploads::{SPOILER_PREFIX, UploadJob, UploadState};
@@ -1429,86 +1430,4 @@ fn needs_mention_confirm(
         rest = &after[close..];
     }
     false
-}
-
-/// The largest character boundary of `text` at or before `at`.
-fn clamp_boundary(text: &str, at: usize) -> usize {
-    let mut at = at.min(text.len());
-    while !text.is_char_boundary(at) {
-        at -= 1;
-    }
-    at
-}
-
-/// Replaces `range` of `text` with `insert`, moving the spans after it and dropping those it
-/// cuts into; `kind` records a span over the inserted text.
-fn replace(
-    text: &mut String,
-    mentions: &mut Vec<MentionSpan>,
-    range: std::ops::Range<usize>,
-    insert: &str,
-    kind: Option<MentionKind>,
-) {
-    let start = clamp_boundary(text, range.start);
-    let end = clamp_boundary(text, range.end.max(start));
-    let mut new = String::with_capacity(text.len() + insert.len());
-    new.push_str(&text[..start]);
-    new.push_str(insert);
-    new.push_str(&text[end..]);
-    adjust_spans(mentions, text, &new);
-    *text = new;
-    if let Some(kind) = kind {
-        let at = mentions
-            .iter()
-            .position(|span| span.start > start)
-            .unwrap_or(mentions.len());
-        mentions.insert(
-            at,
-            MentionSpan {
-                start,
-                end: start + insert.len(),
-                kind,
-            },
-        );
-    }
-}
-
-/// Moves the spans of `old` to where they are in `new`: the one changed region is found from
-/// the common prefix and suffix; spans before it stay, spans after it move, spans it touches
-/// are dropped (the pill was edited).
-fn adjust_spans(mentions: &mut Vec<MentionSpan>, old: &str, new: &str) {
-    if mentions.is_empty() {
-        return;
-    }
-    let prefix: usize = old
-        .chars()
-        .zip(new.chars())
-        .take_while(|(a, b)| a == b)
-        .map(|(a, _)| a.len_utf8())
-        .sum();
-    let max_suffix = old.len().min(new.len()) - prefix;
-    let suffix: usize = old
-        .chars()
-        .rev()
-        .zip(new.chars().rev())
-        .take_while(|(a, b)| a == b)
-        .map(|(a, _)| a.len_utf8())
-        .scan(0, |total, len| {
-            *total += len;
-            (*total <= max_suffix).then_some(len)
-        })
-        .sum();
-    let old_end = old.len() - suffix;
-    let delta = new.len().cast_signed() - old.len().cast_signed();
-    mentions.retain_mut(|span| {
-        if span.end <= prefix {
-            true
-        } else if span.start >= old_end {
-            span.start = span.start.saturating_add_signed(delta);
-            span.end = span.end.saturating_add_signed(delta);
-            true
-        } else {
-            false
-        }
-    });
 }

@@ -22,7 +22,8 @@
 //! owns the draft. A change the store makes itself (an autocomplete pick, a send, an edit
 //! that starts) reaches the text box on the next snapshot ([`State::sync`]), while the
 //! snapshots that only echo what was typed are recognised and leave the box alone, so a
-//! snapshot that arrives late never takes keystrokes back.
+//! snapshot that arrives late never takes keystrokes back (each box is a
+//! [`Mirror`](crate::widgets::composer::Mirror)).
 
 pub mod attachments;
 pub mod autocomplete;
@@ -34,8 +35,6 @@ pub mod plus_menu;
 pub mod reply_bar;
 pub mod status_rail;
 
-use std::collections::VecDeque;
-use std::sync::Arc;
 use std::sync::atomic::{AtomicU64, Ordering};
 use std::time::Instant;
 
@@ -46,7 +45,6 @@ use flaxative_core::selectors::composer::{
 };
 use flaxative_core::{App, UserAction};
 use fluxer_proto::{Permissions, Snowflake};
-use iced::widget::text_editor::{self, Content, Cursor};
 use iced::widget::tooltip::Position;
 use iced::widget::{Row, column, container, row, stack, text};
 use iced::{Fill, Padding, Rectangle, Shadow, border};
@@ -63,9 +61,7 @@ use crate::screens::main::modals::{attachment_edit, drop_overlay, upload_errors}
 use crate::theme::Theme;
 use crate::theme::fonts::{FONT_MONO, FONT_SANS_SEMIBOLD};
 use crate::theme::icons::IconName;
-use crate::widgets::composer::{
-    self as text_area, EDITOR_ID, Key, KeyContext, cursor_offset, in_code_fence, position_of,
-};
+use crate::widgets::composer::{self as text_area, EDITOR_ID, Key, KeyContext, Metrics, Mirror};
 use crate::widgets::tooltip::tooltip_for;
 
 /// Space left and right of the box (`--chat-horizontal-padding-default`).
@@ -330,148 +326,6 @@ fn everyone_confirm(app: &App, channel: Snowflake, guild: Option<Snowflake>) -> 
                 members("online member"),
                 " in this channel. Are you sure you want to do this?".to_owned(),
             ],
-        }
-    }
-}
-
-/// A text box's text and what the store last said about it.
-#[derive(Clone, Debug, Default)]
-struct Mirror {
-    editor: Content,
-    /// The store's text at the last sync.
-    seen: String,
-    /// Texts sent to the store whose echo has not been seen yet.
-    sent: VecDeque<String>,
-    /// The last `(text, cursor)` the store was told.
-    told: (String, usize),
-    /// An action that changes the text in the store (a send, a pick) was sent: the next
-    /// text of the store that differs is that change.
-    expecting: bool,
-}
-
-impl Mirror {
-    fn new(text: &str, cursor: usize) -> Self {
-        let mut mirror = Self {
-            editor: Content::with_text(text),
-            seen: text.to_owned(),
-            sent: VecDeque::new(),
-            told: (text.to_owned(), cursor),
-            expecting: false,
-        };
-        mirror.move_cursor(cursor);
-        mirror
-    }
-
-    fn text(&self) -> String {
-        self.editor.text().replace("\r\n", "\n")
-    }
-
-    fn move_cursor(&mut self, cursor: usize) {
-        let text = self.text();
-        self.editor.move_to(Cursor {
-            position: position_of(&text, cursor),
-            selection: None,
-        });
-    }
-
-    /// Takes the store's `text` (and `cursor`) in, unless it is an echo of what was typed.
-    fn sync(&mut self, text: &str, cursor: usize) {
-        let local = self.text();
-        if text == local {
-            self.sent.clear();
-        } else if self.expecting || text != self.seen && !self.sent.iter().any(|sent| sent == text)
-        {
-            *self = Self::new(text, cursor);
-            return;
-        } else if let Some(at) = self.sent.iter().position(|sent| sent == text) {
-            self.sent.drain(..=at);
-        }
-        text.clone_into(&mut self.seen);
-    }
-
-    /// The store is about to change the text itself: what was typed is all in.
-    fn expect_change(&mut self) {
-        self.sent.clear();
-        self.expecting = true;
-    }
-
-    /// Applies `action`; `Some((text, cursor))` when the store has to hear of it.
-    fn perform(&mut self, action: text_editor::Action) -> Option<(String, usize)> {
-        self.editor.perform(action);
-        self.changed()
-    }
-
-    fn changed(&mut self) -> Option<(String, usize)> {
-        let now = (self.text(), cursor_offset(&self.editor));
-        if now == self.told {
-            return None;
-        }
-        if now.0 != self.told.0 {
-            self.sent.push_back(now.0.clone());
-            // Typing after a send that the store refused: the store's text is this again.
-            self.expecting = false;
-        }
-        self.told.clone_from(&now);
-        Some(now)
-    }
-
-    /// Wraps the selection in `wrap`'s markers; with nothing selected, puts the cursor
-    /// between a pair of them.
-    fn wrap(&mut self, wrap: text_area::Wrap) -> Option<(String, usize)> {
-        match self
-            .editor
-            .selection()
-            .filter(|selection| !selection.is_empty())
-        {
-            Some(selection) => self.paste(&wrap.apply(&selection)),
-            None => {
-                self.paste(&wrap.apply(""));
-                for _ in 0..wrap.marker().len() {
-                    self.editor
-                        .perform(text_editor::Action::Move(text_editor::Motion::Left));
-                }
-                self.changed()
-            }
-        }
-    }
-
-    /// Ctrl+Backspace (Ctrl+Delete with `forward`): the selection goes, or with none the
-    /// text from the cursor to the word boundary Ctrl+Left (Ctrl+Right) moves to, as the
-    /// original's `<textarea>` deletes by words (#617).
-    fn delete_word(&mut self, forward: bool) -> Option<(String, usize)> {
-        let (motion, edit) = if forward {
-            (text_editor::Motion::WordRight, text_editor::Edit::Delete)
-        } else {
-            (text_editor::Motion::WordLeft, text_editor::Edit::Backspace)
-        };
-        if self
-            .editor
-            .selection()
-            .is_none_or(|selection| selection.is_empty())
-        {
-            self.editor.perform(text_editor::Action::Select(motion));
-        }
-        self.perform(text_editor::Action::Edit(edit))
-    }
-
-    fn paste(&mut self, text: &str) -> Option<(String, usize)> {
-        self.perform(text_editor::Action::Edit(text_editor::Edit::Paste(
-            Arc::new(text.to_owned()),
-        )))
-    }
-
-    fn key_context(&self) -> KeyContext {
-        let text = self.text();
-        let cursor = cursor_offset(&self.editor).min(text.len());
-        let mut at = cursor;
-        while !text.is_char_boundary(at) {
-            at -= 1;
-        }
-        KeyContext {
-            empty: text.is_empty(),
-            blank: text.trim().is_empty(),
-            in_fence: in_code_fence(&text[..at]),
-            ..KeyContext::default()
         }
     }
 }
@@ -1315,9 +1169,9 @@ pub fn editor_with<'a>(
     media: Option<&media::State>,
 ) -> Element<'a, Message> {
     let ctx = key_context(state, view);
-    let editor = text_area::text_area::<highlighter::Markdown>(
+    let editor = Metrics::CHAT.text_area::<highlighter::Markdown>(
         id,
-        &state.main.editor,
+        state.main.content(),
         ctx,
         !view.can_send,
         (
@@ -1325,9 +1179,9 @@ pub fn editor_with<'a>(
             highlighter::to_format,
         ),
     );
-    text_area::with_placeholder(
+    Metrics::CHAT.with_placeholder(
         Element::from(editor).map(Message::TextArea),
-        &state.main.editor,
+        state.main.content(),
         &view.placeholder,
         media
             .and_then(|media| media::name_images(app, media))
@@ -1421,7 +1275,7 @@ pub fn edit_box<'a>(
 ) -> Option<Element<'a, text_area::Message>> {
     let (_, mirror) = state.edit.as_ref()?;
     Some(edit::view(
-        &mirror.editor,
+        mirror.content(),
         edit_key_context(state, view),
         highlight(app, view.channel, &mirror.text(), true),
     ))

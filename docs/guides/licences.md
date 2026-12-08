@@ -42,6 +42,11 @@ third-party libraries under their own licences:
 - **Kokoro-82M** (the natural voice's model and voices, `onnx-community/Kokoro-82M-v1.0-ONNX`),
   under Apache-2.0, downloaded at run time from Hugging Face on first use, not shipped. The
   text pipeline follows kokoro-js (Apache-2.0); `licenses/kokoro/NOTICE.txt`.
+- **MediaPipe Selfie Segmentation** (camera backgrounds' person mask; Google's model as
+  `onnx-community/mediapipe_selfie_segmentation` converted it), under Apache-2.0: the
+  462,352-byte model is compiled into the client unmodified, copied from the Fluxer fork's
+  web client (`crates/flaxative-camera-fx/assets/`, never downloaded);
+  `licenses/mediapipe-selfie-segmentation/NOTICE.txt`.
 
 **Mesa** (MIT; `mesa-dist-win`) is used by the Windows CI job only, to draw the renderer
 tests in software. It is not part of any package.

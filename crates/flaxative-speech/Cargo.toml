@@ -10,6 +10,8 @@ repository.workspace = true
 
 [dependencies]
 fancy-regex.workspace = true
+# ONNX Runtime's loader and the house session settings, shared with the camera effect.
+flaxative-onnx = { path = "../flaxative-onnx" }
 ort.workspace = true
 thiserror.workspace = true
 url.workspace = true

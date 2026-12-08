@@ -969,7 +969,7 @@ label = "Bio"
 tags = []
 status = "done"
 owner = "7"
-note = "Settings → Profile (Profile plan; `crates/flaxative-ui/src/screens/settings/profile.rs`, `flaxative_core::profile_edit`, `docs/parity/profile.md`): \"About me\", counter against the account's `max_bio_length`; the preview card renders it; tests `profile_form.rs`, `settings_profile.rs` (`counter_counts_utf16`). Partial: plain text, not the rich composer (#1098)."
+note = "Settings → Profile (Profile plan; Bio editor, #1098; `crates/flaxative-ui/src/screens/settings/profile.rs`, `widgets::rich_field`, `flaxative_core::profile_edit::bio`, `docs/parity/profile.md` Form (16), D4): \"About me\" is the rich field: Markdown highlighted as typed, custom emoji, friends and channels shown by name, `:name` emoji completion, the emoji button and picker, the counter inside the field against the account's `max_bio_length` in UTF-16 units of wire text, \"About me is too long\"; in a community scope the same field against `min(max_bio_length, 320)`. The preview card renders it. Tests `profile_form.rs`, `settings_profile.rs` (`counter_counts_utf16`), `bio_editor.rs`, `settings_profile_bio.rs`, `apps/flaxative/tests/bio_editor_acceptance.rs`; screenshots `settings_profile_bio`, `settings_profile_community_bio`. Differs: emoji are `:name:` text in the field, typing stops at the limit (Bio editor spec §13)."
 
 [[setting]]
 id = "profile-accent-color"
@@ -1333,7 +1333,7 @@ label = "Video"
 tags = ["voice"]
 status = "done"
 owner = "3"
-note = "The camera group (Camera 15: \"Camera\", \"Mirror camera\", \"Start camera test and configure effects\", \"Camera quality\", the \"No camera found\" notice; `voice_video/camera.rs`), the screen sharing group (quality, frame rate, bitrate, the instance and premium notes) and \"Open advanced media settings\" are built. Not built: the macOS camera permission variants of the notice (Camera spec row 18)."
+note = "The camera group (Camera 15: \"Camera\", \"Mirror camera\", \"Start camera test and configure effects\", \"Camera quality\", the \"No camera found\" notice; `voice_video/camera.rs`), the screen sharing group (quality, frame rate, bitrate, the instance and premium notes) and \"Open advanced media settings\" are built. Not built: the macOS camera permission variants of the notice (Camera spec row 18). Camera backgrounds (#993) have no row here, as in the original: \"Start camera test and configure effects\" opens Camera preview, whose Background row holds them (`voice-video-camera-background`, `voice-video-background-blur-strength`); the settings search finds the button under \"Background\", \"Blur\", \"Virtual background\" and \"Camera effects\"."
 
 [[setting]]
 id = "voice-video-camera-device"
@@ -1364,6 +1364,26 @@ tags = ["voice"]
 status = "done"
 owner = "3"
 note = "Built by Camera (sub-project 5), Task 15: 480p / 720p / 1080p (`cameraResolution`, medium by default); 1080p needs premium or `feature_higher_video_quality` as the original (Camera spec §19 Q8). A change while live keeps the old bitrate until the next publish (#997). Kept by hand: the fork's settings index has no entry for it."
+
+[[setting]]
+id = "voice-video-camera-background"
+tab = "voice_video"
+section = "video"
+label = "Background"
+tags = ["voice"]
+status = "done"
+owner = "3"
+note = "Built by Camera backgrounds (#993, plan Tasks 1-15), in Camera preview (the Background row and the \"Choose background\" gallery), not on the settings page, as the original (camera backgrounds spec D11): \"No background\", \"Blur\" or a custom background (a picture, a GIF or WebP animation, an MP4 or WebM video, or a GIF from the GIF picker). Stored on this machine as `background_image_id` (`none`, `blur` or the background's id; an id the gallery does not hold reads as `none` and stays stored); the backgrounds themselves in `data_dir/camera-backgrounds/` with an `index.toml`, at most `max_custom_backgrounds` (fallback 1) added. When the effect cannot run the whole picture is blurred, never the raw camera (spec §5.5). Kept by hand: the fork's settings index has no entry for it."
+
+[[setting]]
+id = "voice-video-background-blur-strength"
+tab = "voice_video"
+section = "video"
+label = "Blur strength"
+tags = ["voice"]
+status = "done"
+owner = "3"
+note = "Built by Camera backgrounds (#993, plan Task 10): the slider under the Background row of Camera preview while \"Blur\" is chosen, 0-100 % in steps of 1, 50 % by default, with \"Reset slider to default value\"; it changes the picture while dragging (a blur of 4 to 20 px, 12 px at 50 %). Stored on this machine as `background_blur_strength` (`backgroundBlurStrength`), clamped on load. Kept by hand: the fork's settings index has no entry for it."
 
 [[setting]]
 id = "notifications-sound-camera-on"

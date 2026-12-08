@@ -173,6 +173,9 @@ pub struct Local {
     /// The camera controls: the camera menu while it is open, the camera toast last shown
     /// (Camera plan, Task 14).
     pub camera: main::call::camera_menu::State,
+    /// "Choose background" over "Camera preview": its context menu, a drag over the window,
+    /// the dialog it asked for, the toast it showed (camera backgrounds plan Task 11).
+    pub gallery: main::background_gallery::State,
     /// Entity images: the loaded ones, what is hovered, the animation clock.
     pub media: main::media::State,
     /// Where the member list was last reported scrolled to (member cosmetics plan Task 24):
@@ -842,6 +845,26 @@ fn screen<'a>(
                 Some(&local.fonts),
             )
             .map(UiMessage::Settings);
+            // "About me"'s emoji picker over the settings (Bio editor plan Task 10); its
+            // messages take the main screen's way, which keeps its scroll, focus and size.
+            let screen = if local.expressions.pick_owner()
+                == Some(main::expressions::PickOwner::Bio)
+            {
+                main::expressions::over(screen, app, &local.expressions, &local.media, |message| {
+                    UiMessage::Main(main::Message::Expressions(message))
+                })
+            } else {
+                screen
+            };
+            // "Choose background" over the camera test's "Camera preview" (camera
+            // backgrounds plan Task 11).
+            let screen = main::background_gallery::layer(
+                screen,
+                app,
+                &local.gallery,
+                &local.media,
+                |message| UiMessage::Main(main::Message::BackgroundGallery(message)),
+            );
             match local.account.menus.toast(local.account.messages.now_unix) {
                 Some(toast) => main::forum::toast_over(screen, toast),
                 None => screen,
@@ -1906,6 +1929,8 @@ impl Shell {
                 // tiles in view.
                 | UiMessage::Settings(settings::Message::Profile(
                     settings::profile::Message::NameStyle(_)
+                        // "About me"'s emoji picker opening (Bio editor plan Task 10).
+                        | settings::profile::Message::BioField(_)
                 ))
                 // The Banners tab's pictures, and the one under the pointer (member
                 // cosmetics plan Task 31).
@@ -1932,6 +1957,9 @@ impl Shell {
         self.local.call.on_screen = self.lifecycle.shown();
         let snapshot = matches!(message, UiMessage::Snapshot(_));
         let task = self.handle(message);
+        // "About me"'s emoji button is lit while the picker is open for it.
+        self.local.settings.profile.bio_picker =
+            self.local.expressions.pick_owner() == Some(main::expressions::PickOwner::Bio);
         let task = if snapshot {
             Task::batch([task, self.follow_front(), self.follow_title_bar()])
         } else {
@@ -2357,6 +2385,13 @@ impl Shell {
                 let left = if self.shown == shown_before {
                     Task::none()
                 } else {
+                    // The bio's picker was the other account's page's.
+                    if self.local.expressions.pick_owner()
+                        == Some(main::expressions::PickOwner::Bio)
+                    {
+                        self.local.expressions.close();
+                        main::expression_buttons(&mut self.local);
+                    }
                     let mut actions = self.local.settings.leave_account();
                     actions.extend(self.local.soundboard.leave_account());
                     // Community settings' Soundboard tab of the account that left: its
@@ -2390,8 +2425,13 @@ impl Shell {
                     self.local.removing_account = None;
                 }
                 self.local.account.messages.now_unix = now_unix();
-                // A new camera toast joins the menus' toast before its clock starts.
-                main::sync_camera(&mut self.local, &self.app);
+                // A new camera toast joins the menus' toast before its clock starts; a
+                // background gallery's toast is then dismissed in the store.
+                let gallery_told: Vec<Task<UiMessage>> =
+                    main::sync_camera(&mut self.local, &self.app)
+                        .into_iter()
+                        .map(|action| self.send(CoreEvent::User(action)))
+                        .collect();
                 self.local
                     .account
                     .menus
@@ -2406,9 +2446,17 @@ impl Shell {
                     .account
                     .threads
                     .sync(&self.app, &self.local.account.messages);
-                // The picker of a thread panel's composer closes with the panel.
+                // The picker of a thread panel's composer closes with the panel; the bio's,
+                // with the profile it was opened for (Bio editor plan Task 12).
+                let bio_picker_left = self.local.expressions.pick_owner()
+                    == Some(main::expressions::PickOwner::Bio)
+                    && !settings::profile::bio_picker_stays(
+                        &self.local.settings.profile,
+                        &self.app,
+                    );
                 if self.local.expressions.is_open()
-                    && !main::expressions::shown(&self.app, &self.local.expressions)
+                    && (bio_picker_left
+                        || !main::expressions::shown(&self.app, &self.local.expressions))
                 {
                     self.local.expressions.close();
                     main::expression_buttons(&mut self.local);
@@ -2513,6 +2561,7 @@ impl Shell {
                     told.into_iter()
                         .chain(settings_told)
                         .chain(sheet_told)
+                        .chain(gallery_told)
                         .chain([fullscreen])
                         .chain(reveal),
                 );
@@ -2688,6 +2737,8 @@ impl Shell {
                 let card_files: Vec<Task<UiMessage>> = self
                     .personal_banner_files()
                     .into_iter()
+                    .chain(self.background_file())
+                    .chain(self.background_gif())
                     .map(|task| self.for_shown(task))
                     .collect();
                 // A cropped group icon is named for the store (Daily use 37a).
@@ -2782,6 +2833,12 @@ impl Shell {
                     .expressions
                     .take_focus()
                     .then(|| operation::focus(main::expressions::SEARCH_ID));
+                // An emoji picked into the bio, the picker closed: typing goes on in the bio.
+                let focus = if self.local.settings.profile.take_bio_focus() {
+                    Some(operation::focus(crate::widgets::rich_field::EDITOR_ID))
+                } else {
+                    focus
+                };
                 // Enter in the new post's title moves to its body (Text chat 46).
                 let forum_focus = self
                     .local
@@ -3104,6 +3161,47 @@ impl Shell {
                 WindowEvent::Escape if main::camera_preview::notice_modal(&self.app).is_some() => {
                     self.send(CoreEvent::User(UserAction::DismissVoiceError))
                 }
+                // "Choose background" over the preview: its confirm or error, its context
+                // menu, then the gallery (camera backgrounds plan Task 11).
+                WindowEvent::Escape
+                    if let Some(notice) = main::background_gallery::notice(&self.app) =>
+                {
+                    use flaxative_core::voice::camera::backgrounds::GalleryNotice;
+                    use main::background_gallery::Message as Gallery;
+                    self.update(UiMessage::Main(main::Message::BackgroundGallery(
+                        if notice == GalleryNotice::ConfirmReplace {
+                            Gallery::CancelReplace
+                        } else {
+                            Gallery::DismissNotice
+                        },
+                    )))
+                }
+                // A GIF's error, then "Choose a GIF" (camera backgrounds plan Task 14).
+                WindowEvent::Escape
+                    if self.local.gallery.gif_failed
+                        && main::background_gallery::model(&self.app).is_some() =>
+                {
+                    self.local.gallery.gif_failed = false;
+                    Task::none()
+                }
+                WindowEvent::Escape
+                    if self.local.gallery.gif.is_some()
+                        && main::background_gallery::model(&self.app).is_some() =>
+                {
+                    self.local.gallery.gif = None;
+                    Task::none()
+                }
+                WindowEvent::Escape
+                    if self.local.gallery.menu.is_some()
+                        && main::background_gallery::model(&self.app).is_some() =>
+                {
+                    self.local.gallery.menu = None;
+                    Task::none()
+                }
+                WindowEvent::Escape if main::background_gallery::model(&self.app).is_some() => self
+                    .update(UiMessage::Main(main::Message::BackgroundGallery(
+                        main::background_gallery::Message::Close,
+                    ))),
                 WindowEvent::Escape if self.app.voice.camera.preview_open() => {
                     self.send(CoreEvent::User(UserAction::Camera(
                         flaxative_core::voice::camera::CameraAction::ClosePreview,
@@ -3134,6 +3232,28 @@ impl Shell {
                     if self.local.account.threads.panel.chat.composer.close_menu() =>
                 {
                     Task::none()
+                }
+                // Settings → Profile: the bio's completion popup, then its emoji picker, before
+                // the rest of the page (#1098 spec §5.8).
+                WindowEvent::Escape
+                    if self.app.ui.settings.is_some()
+                        && settings::profile::bio_popup_open(&self.app) =>
+                {
+                    self.send(CoreEvent::User(UserAction::Profile(
+                        flaxative_core::profile_edit::ProfileAction::Bio(
+                            flaxative_core::profile_edit::bio::BioAction::Autocomplete(
+                                flaxative_core::chat::port::AutocompleteAction::Dismiss,
+                            ),
+                        ),
+                    )))
+                }
+                WindowEvent::Escape
+                    if self.local.expressions.pick_owner()
+                        == Some(main::expressions::PickOwner::Bio) =>
+                {
+                    self.local.expressions.close();
+                    main::expression_buttons(&mut self.local);
+                    operation::focus(crate::widgets::rich_field::EDITOR_ID)
                 }
                 WindowEvent::Escape if self.local.expressions.close() => {
                     main::expression_buttons(&mut self.local);
@@ -3309,6 +3429,18 @@ impl Shell {
                             .map(|action| self.send(CoreEvent::User(action))),
                     )
                 }
+                // "Choose background" takes the first file dropped while it is open
+                // (camera backgrounds plan Task 11); the rest of the drop's files arrive
+                // before its end.
+                WindowEvent::FileDropped(path)
+                    if main::background_gallery::takes_drops(&self.app) =>
+                {
+                    if self.local.gallery.dropped(path) {
+                        Task::done(UiMessage::Window(WindowEvent::DropsEnded))
+                    } else {
+                        Task::none()
+                    }
+                }
                 // Community settings → Soundboard takes a dropped file (#1573).
                 WindowEvent::FileDropped(path)
                     if self.app.ui.settings.is_none()
@@ -3349,6 +3481,11 @@ impl Shell {
                         Task::none()
                     }
                 }
+                // "Drop to upload background" while the gallery is open.
+                WindowEvent::FileHovered if main::background_gallery::takes_drops(&self.app) => {
+                    self.local.gallery.hovered();
+                    Task::none()
+                }
                 // The Soundboard tab's drop zone lights up (#1573).
                 WindowEvent::FileHovered
                     if self.app.ui.settings.is_none()
@@ -3364,6 +3501,7 @@ impl Shell {
                     Task::none()
                 }
                 WindowEvent::FilesHoveredLeft => {
+                    self.local.gallery.left();
                     self.local.account.guild_settings.soundboard.dragging = false;
                     self.local.account.messages.composer.drop.left();
                     Task::none()
@@ -3381,6 +3519,18 @@ impl Shell {
                     self.update(UiMessage::Main(main::Message::Expressions(
                         main::expressions::Message::Modifiers(modifiers),
                     )))
+                }
+                WindowEvent::DropsEnded if let Some(path) = self.local.gallery.take_drop() => {
+                    // Without the service (tests), drops are ignored.
+                    let Some(files) = &self.local_files else {
+                        return Task::none();
+                    };
+                    let named = Task::future(files.describe(vec![path])).map(|files| {
+                        UiMessage::Main(main::Message::BackgroundGallery(
+                            main::background_gallery::Message::Picked(files.into_iter().next()),
+                        ))
+                    });
+                    self.for_shown(named)
                 }
                 WindowEvent::DropsEnded => {
                     let drop = self.drop_files();
@@ -4044,6 +4194,24 @@ impl Shell {
             settings::Outcome::Client(ClientAction::BringToFront(key)) => self.switch_to(key),
             settings::Outcome::Client(action) => self.send_client(ClientEvent::Client(action)),
             settings::Outcome::AddAccount => self.add_account(),
+            // "About me"'s emoji button (Bio editor plan Task 10): the picker's pick-one mode
+            // for the bio, the emoji tab alone, beside the button.
+            settings::Outcome::BioPicker(anchor) => {
+                self.local.expressions.open_pick_one(
+                    main::expressions::PickOwner::Bio,
+                    anchor,
+                    &self.app,
+                );
+                main::expression_buttons(&mut self.local);
+                // The opened picker takes the keyboard focus into its search field.
+                if self.local.expressions.take_focus() {
+                    operation::focus(main::expressions::SEARCH_ID)
+                } else {
+                    Task::none()
+                }
+            }
+            // Escape in "About me" with no popup open is the window's (#1098 spec §5.7).
+            settings::Outcome::Escape => self.update(UiMessage::Window(WindowEvent::Escape)),
             // The settings search (#1252): a row scrolled in and marked, the mark's end.
             settings::Outcome::Reveal(target) => settings::search::reveal(target)
                 .map(|message| UiMessage::Settings(settings::Message::Search(message))),
@@ -4222,6 +4390,49 @@ impl Shell {
             ]))),
             None => text(),
         })
+    }
+
+    /// "Upload" of "Choose background" (camera backgrounds plan Task 11): the open dialog
+    /// filtered to the background types, then the file named for the store.
+    fn background_file(&mut self) -> Option<Task<UiMessage>> {
+        if !self.local.gallery.take_pick_request() {
+            return None;
+        }
+        let (Some(dialogs), Some(files)) = (self.dialogs.as_deref(), self.local_files.clone())
+        else {
+            return None;
+        };
+        let pick = dialogs.pick_filtered(false, main::background_gallery::FILE_FILTER);
+        Some(Task::perform(
+            async move {
+                match pick.await.into_iter().next() {
+                    Some(picked) => files.describe(vec![picked.path]).await.into_iter().next(),
+                    None => None,
+                }
+            },
+            |file| {
+                UiMessage::Main(main::Message::BackgroundGallery(
+                    main::background_gallery::Message::Picked(file),
+                ))
+            },
+        ))
+    }
+
+    /// A GIF picked in "Choose a GIF" of "Choose background" (camera backgrounds plan Task
+    /// 14): downloaded from the media host with the injected loader, kept with the injected
+    /// files, then added as an upload is; or the upload's error.
+    fn background_gif(&mut self) -> Option<Task<UiMessage>> {
+        let request = self.local.gallery.take_download_request()?;
+        let wrap = |message| UiMessage::Main(main::Message::BackgroundGallery(message));
+        Some(
+            match (self.local.media.images.loader(), self.local_files.clone()) {
+                (Some(loader), Some(files)) => Task::perform(
+                    main::background_gallery::download(loader, files, request),
+                    wrap,
+                ),
+                _ => Task::done(wrap(main::background_gallery::Message::GifFailed)),
+            },
+        )
     }
 
     /// Hands the files of a drop to the composer in use (the open channel's, or the thread

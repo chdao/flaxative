@@ -48,7 +48,7 @@ use std::io::{BufRead, BufReader, Read};
 use std::path::{Path, PathBuf};
 use std::process::{Child, Command, ExitStatus, Stdio};
 use std::thread;
-use std::time::{Duration, Instant};
+use std::time::{Duration, Instant, SystemTime};
 
 use anyhow::{Context, Result, bail, ensure};
 
@@ -59,9 +59,14 @@ use anyhow::{Context, Result, bail, ensure};
 pub const JOBS_ENV: &str = "FLUXER_TEST_JOBS";
 /// `0` turns the scheduler off: `cargo test --workspace --no-fail-fast`, as before.
 pub const SCHEDULER_ENV: &str = "FLUXER_TEST_SCHEDULER";
-/// A binary that runs longer than this many minutes is killed and counted as failed (a
-/// hang); default [`DEFAULT_BINARY_TIMEOUT`].
+/// A binary that runs longer than this many minutes is killed, with every process it started,
+/// and counted as failed (a hang); default [`DEFAULT_BINARY_TIMEOUT`].
 pub const TIMEOUT_ENV: &str = "FLUXER_TEST_BINARY_TIMEOUT_MINUTES";
+/// The whole step's limit in minutes, counted from the first binary's start (the build is not
+/// in it): binaries still running then are killed and counted as failed, those not started yet
+/// are not run (failed too), and neither retries, quarantined tests nor doctests start
+/// afterwards. Default [`DEFAULT_STEP_TIMEOUT`]; `0` means no limit.
+pub const STEP_TIMEOUT_ENV: &str = "FLUXER_TEST_STEP_TIMEOUT_MINUTES";
 /// `0` turns off the second run of a failed binary (its first failure then fails the step).
 pub const RETRY_ENV: &str = "FLUXER_TEST_RETRY";
 /// `0` leaves out the renderer tests ([`RENDERER_PACKAGE`]'s integration test binaries);
@@ -74,7 +79,18 @@ pub const RENDERER_ENV: &str = "FLUXER_RENDERER_TESTS";
 /// 607 and 608).
 pub const RENDERER_PACKAGE: &str = "flaxative-ui";
 const DEFAULT_JOBS_CAP: usize = 4;
-const DEFAULT_BINARY_TIMEOUT: Duration = Duration::from_secs(40 * 60);
+/// The slowest binary took 7 minutes (Linux, 4 at a time; run 546) and 2 on Windows: 20 leaves
+/// room and still reports a hang well inside the jobs' own time limits (it was 40 until a
+/// nightly's Windows job hung for hours, run 661).
+const DEFAULT_BINARY_TIMEOUT: Duration = Duration::from_secs(20 * 60);
+const DEFAULT_STEP_TIMEOUT: Duration = Duration::from_secs(60 * 60);
+/// How long a killed binary may take to end before the step stops waiting for it (it is then
+/// left behind, and named so in its failure).
+const KILL_GRACE: Duration = Duration::from_secs(30);
+/// The file in [`LOG_DIR`] that names the binaries running now, each with its start time:
+/// rewritten whenever one starts or ends, so that a step that never ends (a job cancelled by
+/// the runner, whose log is gone) leaves the culprit on disk.
+pub const RUNNING_FILE: &str = "running.txt";
 /// The file in the target directory that keeps the last run's time of each binary in `step`:
 /// one per step, since a binary's time in the pass of the `#[ignore]`d tests says nothing of
 /// its time in the test step. With one file for both, the screenshot step, which runs after
@@ -538,20 +554,30 @@ pub fn run(setup: &Setup<'_>) -> Result<()> {
     let _ = fs::remove_dir_all(&log_dir);
     fs::create_dir_all(&log_dir).with_context(|| format!("create {}", log_dir.display()))?;
     let library_path = library_path(&target_dir, &native_dirs, &(setup.cargo)());
-    let timeout = env::var(TIMEOUT_ENV)
-        .ok()
-        .and_then(|minutes| minutes.trim().parse::<u64>().ok())
-        .map_or(DEFAULT_BINARY_TIMEOUT, |minutes| {
-            Duration::from_secs(minutes * 60)
-        });
+    let timeout = minutes_setting(TIMEOUT_ENV).map_or(DEFAULT_BINARY_TIMEOUT, |minutes| {
+        Duration::from_secs(minutes.max(1) * 60)
+    });
+    let step_limit = match minutes_setting(STEP_TIMEOUT_ENV) {
+        Some(0) => None,
+        Some(minutes) => Some(Duration::from_secs(minutes * 60)),
+        None => Some(DEFAULT_STEP_TIMEOUT),
+    };
+    eprintln!(
+        "    a binary is killed after {} ({TIMEOUT_ENV}); the step's limit: {} ({STEP_TIMEOUT_ENV}); what runs is in {}",
+        duration_words(timeout),
+        step_limit.map_or_else(|| "none".to_owned(), duration_words),
+        log_dir.join(RUNNING_FILE).display()
+    );
+    let started = Instant::now();
     let runner = Runner {
         setup,
         log_dir: &log_dir,
         library_path: &library_path,
         timeout,
+        step_limit: step_limit.map(|limit| (started + limit, limit)),
+        running_file: log_dir.join(RUNNING_FILE),
     };
 
-    let started = Instant::now();
     let base_args: HashMap<String, Vec<String>> = parallel
         .iter()
         .chain(&serial)
@@ -672,6 +698,7 @@ pub fn run(setup: &Setup<'_>) -> Result<()> {
 
     // The doctests, as `cargo test --workspace` ran them after the binaries, retried once.
     eprintln!("==> doctests");
+    // Within what is left of the step's time, and listed in the running file meanwhile.
     let doctests = || {
         let mut doc = (setup.cargo)();
         doc.args(["test", "--workspace", "--doc", "--no-fail-fast"]);
@@ -679,7 +706,7 @@ pub fn run(setup: &Setup<'_>) -> Result<()> {
             doc.arg("--").args(&harness);
         }
         apply_env(&mut doc, setup);
-        status(doc)
+        runner.run_bounded("doctests", doc)
     };
     let mut doc_result = doctests();
     if let Err(error) = &doc_result
@@ -855,6 +882,10 @@ struct Runner<'a> {
     log_dir: &'a Path,
     library_path: &'a (String, OsString),
     timeout: Duration,
+    /// When the step must end ([`STEP_TIMEOUT_ENV`]), and its limit (for the messages).
+    step_limit: Option<(Instant, Duration)>,
+    /// [`RUNNING_FILE`].
+    running_file: PathBuf,
 }
 
 /// One run of a binary: its harness arguments, and a tag that names its log (`retry`,
@@ -867,9 +898,12 @@ struct Job {
 
 struct Running {
     binary: TestBinary,
+    /// `<key>` or `<key> (<tag>)`.
+    label: String,
     child: Child,
     log: PathBuf,
     started: Instant,
+    started_at: SystemTime,
 }
 
 impl Runner<'_> {
@@ -881,8 +915,27 @@ impl Runner<'_> {
         loop {
             while running.len() < jobs {
                 let Some(job) = queue.next() else { break };
+                if let Some(why) = self.step_over() {
+                    eprintln!("     not run {}: {why}", job.binary.key());
+                    outcomes.push(Outcome {
+                        binary: job.binary,
+                        elapsed: Duration::ZERO,
+                        failure: Some(format!("not run: {why}")),
+                        code: None,
+                        log: PathBuf::new(),
+                    });
+                    continue;
+                }
                 match self.spawn(&job) {
-                    Ok(started) => running.push(started),
+                    Ok(started) => {
+                        eprintln!(
+                            "     started {} (pid {})",
+                            started.label,
+                            started.child.id()
+                        );
+                        running.push(started);
+                        self.write_running(&running);
+                    }
                     Err(error) => {
                         eprintln!(
                             "     Running {} failed to start: {error:#}",
@@ -899,29 +952,40 @@ impl Runner<'_> {
                 }
             }
             if running.is_empty() {
+                self.write_running(&running);
                 return Ok(outcomes);
             }
+            let step_over = self.step_over();
             let mut index = 0;
             let mut finished_any = false;
             while index < running.len() {
                 let entry = &mut running[index];
                 let status = entry.child.try_wait().context("poll a test binary")?;
-                let timed_out = status.is_none() && entry.started.elapsed() > self.timeout;
-                if status.is_none() && !timed_out {
+                let elapsed = entry.started.elapsed();
+                // Why it is stopped, if it is still running and out of time.
+                let limit = match (&status, &step_over) {
+                    (Some(_), _) => None,
+                    (None, _) if elapsed > self.timeout => Some(format!(
+                        "killed after {}: hung? ({TIMEOUT_ENV})",
+                        duration_words(self.timeout)
+                    )),
+                    (None, Some(why)) => {
+                        Some(format!("killed after {}: {why}", duration_words(elapsed)))
+                    }
+                    (None, None) => None,
+                };
+                if status.is_none() && limit.is_none() {
                     index += 1;
                     continue;
                 }
                 let mut entry = running.swap_remove(index);
                 let code = status.and_then(|status| status.code());
-                let failure = match status {
-                    Some(status) => failure_of(status),
-                    None => {
-                        let _ = entry.child.kill();
-                        let _ = entry.child.wait();
-                        Some(format!(
-                            "killed after {} minutes: hung? ({TIMEOUT_ENV})",
-                            self.timeout.as_secs() / 60
-                        ))
+                let failure = match (status, limit) {
+                    (Some(status), _) => failure_of(status),
+                    (None, why) => {
+                        let why = why.unwrap_or_default();
+                        eprintln!("     stopping {}: {why}", entry.label);
+                        Some(format!("{why}{}", stop(&mut entry.child)))
                     }
                 };
                 let outcome = Outcome {
@@ -934,9 +998,85 @@ impl Runner<'_> {
                 report(&outcome);
                 outcomes.push(outcome);
                 finished_any = true;
+                self.write_running(&running);
             }
             if !finished_any {
                 thread::sleep(Duration::from_millis(50));
+            }
+        }
+    }
+
+    /// Why nothing more may start: the step's limit was reached.
+    fn step_over(&self) -> Option<String> {
+        let (deadline, limit) = self.step_limit?;
+        (Instant::now() >= deadline).then(|| {
+            format!(
+                "the {} step's {} limit was reached ({STEP_TIMEOUT_ENV})",
+                self.setup.step,
+                duration_words(limit)
+            )
+        })
+    }
+
+    /// Rewrites [`RUNNING_FILE`] with `running`.
+    fn write_running(&self, running: &[Running]) {
+        let now = SystemTime::now();
+        let lines: Vec<RunningLine> = running
+            .iter()
+            .map(|entry| RunningLine {
+                label: entry.label.clone(),
+                pid: entry.child.id(),
+                started_at: entry.started_at,
+                elapsed: entry.started.elapsed(),
+            })
+            .collect();
+        self.write_running_lines(now, &lines);
+    }
+
+    fn write_running_lines(&self, now: SystemTime, lines: &[RunningLine]) {
+        let text = running_text(self.setup.step, now, lines);
+        if let Err(error) = fs::write(&self.running_file, text) {
+            eprintln!(
+                "    could not write {}: {error}",
+                self.running_file.display()
+            );
+        }
+    }
+
+    /// Runs `cmd` (stdio inherited) to its end, or until the step's limit, when it is killed
+    /// with every process it started; listed in [`RUNNING_FILE`] meanwhile as `what`.
+    fn run_bounded(&self, what: &str, mut cmd: Command) -> Result<()> {
+        let display = format!("{cmd:?}");
+        if let Some(why) = self.step_over() {
+            bail!("{what} not run: {why}");
+        }
+        let started = Instant::now();
+        let mut child = cmd.spawn().with_context(|| format!("spawn {display}"))?;
+        eprintln!("     started {what} (pid {})", child.id());
+        self.write_running_lines(
+            SystemTime::now(),
+            &[RunningLine {
+                label: what.to_owned(),
+                pid: child.id(),
+                started_at: SystemTime::now(),
+                elapsed: Duration::ZERO,
+            }],
+        );
+        let deadline = self.step_limit.map(|(deadline, _)| deadline);
+        let status = wait_until(&mut child, deadline);
+        self.write_running_lines(SystemTime::now(), &[]);
+        match status? {
+            Some(status) => {
+                ensure!(status.success(), "{display} exited with {status}");
+                Ok(())
+            }
+            None => {
+                let why = self.step_over().unwrap_or_default();
+                let left = stop(&mut child);
+                bail!(
+                    "{what} killed after {}: {why}{left}",
+                    duration_words(started.elapsed())
+                )
             }
         }
     }
@@ -989,11 +1129,194 @@ impl Runner<'_> {
             .with_context(|| format!("spawn {}", binary.executable.display()))?;
         Ok(Running {
             binary: binary.clone(),
+            label: if job.tag.is_empty() {
+                binary.key()
+            } else {
+                format!("{} ({})", binary.key(), job.tag)
+            },
             child,
             log,
             started: Instant::now(),
+            started_at: SystemTime::now(),
         })
     }
+}
+
+/// A variable's whole number of minutes, when set to one.
+fn minutes_setting(name: &str) -> Option<u64> {
+    env::var(name).ok()?.trim().parse().ok()
+}
+
+/// `40 minutes`, `1 minute`, `12 seconds`: whole minutes from one minute on.
+pub fn duration_words(duration: Duration) -> String {
+    let seconds = duration.as_secs();
+    if seconds >= 60 {
+        plural(
+            usize::try_from(seconds / 60).unwrap_or(usize::MAX),
+            "minute",
+            "minutes",
+        )
+    } else {
+        plural(usize::try_from(seconds).unwrap_or(0), "second", "seconds")
+    }
+}
+
+/// One line of [`RUNNING_FILE`].
+#[derive(Clone, Debug)]
+pub struct RunningLine {
+    pub label: String,
+    pub pid: u32,
+    pub started_at: SystemTime,
+    pub elapsed: Duration,
+}
+
+/// [`RUNNING_FILE`]'s text: when it was written, then one line per running binary.
+pub fn running_text(step: &str, now: SystemTime, running: &[RunningLine]) -> String {
+    let mut out = format!(
+        "# {step} step, written {}: {}\n",
+        utc(now),
+        if running.is_empty() {
+            "nothing running".to_owned()
+        } else {
+            format!("{} running", running.len())
+        }
+    );
+    for line in running {
+        let _ = writeln!(
+            out,
+            "{}\tpid {}\tstarted {}\t{:.0}s ago",
+            line.label,
+            line.pid,
+            utc(line.started_at),
+            line.elapsed.as_secs_f64()
+        );
+    }
+    out
+}
+
+/// `2026-12-07 11:35:02 UTC`.
+fn utc(at: SystemTime) -> String {
+    let at = time::OffsetDateTime::from(at);
+    format!(
+        "{} {:02}:{:02}:{:02} UTC",
+        at.date(),
+        at.hour(),
+        at.minute(),
+        at.second()
+    )
+}
+
+/// Waits for `child` until `deadline` (`None`: for as long as it runs): its status, or `None`
+/// when the deadline came first.
+fn wait_until(child: &mut Child, deadline: Option<Instant>) -> Result<Option<ExitStatus>> {
+    loop {
+        if let Some(status) = child.try_wait().context("poll a child process")? {
+            return Ok(Some(status));
+        }
+        if deadline.is_some_and(|deadline| Instant::now() >= deadline) {
+            return Ok(None);
+        }
+        thread::sleep(Duration::from_millis(50));
+    }
+}
+
+/// Kills `child` and every process it started, then waits at most [`KILL_GRACE`] for it to
+/// end: never forever, as a process that does not end (stuck in the kernel, or a Windows
+/// process whose kill has not completed) would hold the whole step. Returns `""`, or a note
+/// for the failure when it did not end.
+pub fn stop(child: &mut Child) -> String {
+    kill_tree(child);
+    match wait_until(child, Some(Instant::now() + KILL_GRACE)) {
+        Ok(Some(_)) => String::new(),
+        Ok(None) => format!(
+            "; still not ended {} after being killed, left behind (pid {})",
+            duration_words(KILL_GRACE),
+            child.id()
+        ),
+        Err(error) => format!("; could not wait for it after killing it: {error:#}"),
+    }
+}
+
+/// Kills `child` and its descendants. A test that starts processes of its own (a server, a
+/// second run of its own binary) must not leave them running when its binary is killed: on
+/// Windows a process's children outlive it, and keep its files and DLLs in use.
+fn kill_tree(child: &mut Child) {
+    #[cfg(windows)]
+    {
+        // Before the child itself: `/T` finds the descendants through their parent.
+        let taskkill = Command::new("taskkill")
+            .args(["/T", "/F", "/PID", &child.id().to_string()])
+            .stdin(Stdio::null())
+            .stdout(Stdio::null())
+            .stderr(Stdio::null())
+            .spawn();
+        if let Ok(mut taskkill) = taskkill
+            && wait_until(&mut taskkill, Some(Instant::now() + KILL_GRACE))
+                .ok()
+                .flatten()
+                .is_none()
+        {
+            let _ = taskkill.kill();
+        }
+    }
+    #[cfg(target_os = "linux")]
+    {
+        let mut pids = descendants(child.id(), &linux_parents());
+        if !pids.is_empty() {
+            pids.push(child.id());
+            let _ = Command::new("kill")
+                .arg("-KILL")
+                .arg("--")
+                .args(pids.iter().map(u32::to_string))
+                .stdin(Stdio::null())
+                .stdout(Stdio::null())
+                .stderr(Stdio::null())
+                .status();
+        }
+    }
+    let _ = child.kill();
+}
+
+/// Every process's parent, from `/proc/<pid>/stat`.
+#[cfg(target_os = "linux")]
+fn linux_parents() -> Vec<(u32, u32)> {
+    let Ok(entries) = fs::read_dir("/proc") else {
+        return Vec::new();
+    };
+    entries
+        .filter_map(|entry| {
+            let pid: u32 = entry.ok()?.file_name().to_str()?.parse().ok()?;
+            let stat = fs::read_to_string(format!("/proc/{pid}/stat")).ok()?;
+            Some((pid, parent_in_stat(&stat)?))
+        })
+        .collect()
+}
+
+/// The parent pid in a `/proc/<pid>/stat` line: `pid (comm) state ppid ...`, where `comm` may
+/// hold spaces and parentheses.
+#[cfg(any(target_os = "linux", test))]
+pub fn parent_in_stat(stat: &str) -> Option<u32> {
+    let after = &stat[stat.rfind(')')? + 1..];
+    after.split_whitespace().nth(1)?.parse().ok()
+}
+
+/// The descendants of `root` in `(pid, parent)` pairs, nearest first.
+#[cfg(any(target_os = "linux", test))]
+pub fn descendants(root: u32, parents: &[(u32, u32)]) -> Vec<u32> {
+    let mut found = Vec::new();
+    let mut next = vec![root];
+    while let Some(parent) = next.pop() {
+        for &(pid, _) in parents
+            .iter()
+            .filter(|(pid, of)| *of == parent && *pid != root)
+        {
+            if !found.contains(&pid) {
+                found.push(pid);
+                next.push(pid);
+            }
+        }
+    }
+    found
 }
 
 fn failure_of(status: ExitStatus) -> Option<String> {
@@ -1366,5 +1689,212 @@ mod tests {
         for key in SERIAL.iter().chain(IGNORED_ALONE) {
             assert!(key.split_once('/').is_some(), "{key}");
         }
+    }
+
+    #[test]
+    fn durations_read_in_minutes_from_one_minute_on() {
+        assert_eq!(duration_words(Duration::from_secs(40 * 60)), "40 minutes");
+        assert_eq!(duration_words(Duration::from_secs(61)), "1 minute");
+        assert_eq!(duration_words(Duration::from_secs(1)), "1 second");
+        assert_eq!(duration_words(Duration::from_millis(1500)), "1 second");
+    }
+
+    #[test]
+    fn the_running_file_names_each_binary_with_its_start() {
+        let at = SystemTime::UNIX_EPOCH + Duration::from_secs(1_796_643_302);
+        let text = running_text(
+            "test",
+            at + Duration::from_secs(90),
+            &[RunningLine {
+                label: "flaxative/camera_backgrounds (retry)".to_owned(),
+                pid: 4242,
+                started_at: at,
+                elapsed: Duration::from_secs(90),
+            }],
+        );
+        assert_eq!(
+            text,
+            "# test step, written 2026-12-07 11:36:32 UTC: 1 running\n\
+             flaxative/camera_backgrounds (retry)\tpid 4242\tstarted 2026-12-07 11:35:02 UTC\t90s ago\n"
+        );
+        assert_eq!(
+            running_text("test", at, &[]),
+            "# test step, written 2026-12-07 11:35:02 UTC: nothing running\n"
+        );
+    }
+
+    #[test]
+    fn descendants_are_found_through_their_parents() {
+        assert_eq!(
+            parent_in_stat("812 (a (strange) name) S 7 812 812 0 -1"),
+            Some(7)
+        );
+        assert_eq!(parent_in_stat("garbage"), None);
+        // 10 → 11 → 13, 10 → 12; 20 is another tree.
+        let parents = [(11, 10), (12, 10), (13, 11), (20, 1), (10, 1)];
+        let mut found = descendants(10, &parents);
+        found.sort_unstable();
+        assert_eq!(found, [11, 12, 13]);
+        assert!(descendants(20, &parents).is_empty());
+    }
+
+    /// A runner over `dir`, whose "test binaries" are shell scripts.
+    #[cfg(unix)]
+    fn with_runner<T>(
+        dir: &Path,
+        timeout: Duration,
+        step_limit: Option<Duration>,
+        body: impl FnOnce(&Runner<'_>) -> T,
+    ) -> T {
+        let cargo = || Command::new("true");
+        let setup = Setup {
+            cargo: &cargo,
+            test_env: &[],
+            test_env_remove: &[],
+            step: "test",
+            harness_args: &[],
+            jobs: None,
+            alone: &[],
+            quarantine: &[],
+            run_quarantined: &|_| false,
+        };
+        let library_path = ("XTASK_TEST_UNUSED".to_owned(), OsString::new());
+        let runner = Runner {
+            setup: &setup,
+            log_dir: dir,
+            library_path: &library_path,
+            timeout,
+            step_limit: step_limit.map(|limit| (Instant::now() + limit, limit)),
+            running_file: dir.join(RUNNING_FILE),
+        };
+        body(&runner)
+    }
+
+    #[cfg(unix)]
+    fn shell_job(dir: &Path, name: &str, script: &str) -> Job {
+        Job {
+            binary: TestBinary {
+                package: "pkg".to_owned(),
+                version: "0.1.0".to_owned(),
+                kind: "test".to_owned(),
+                name: name.to_owned(),
+                executable: PathBuf::from("/bin/sh"),
+                manifest_path: dir.join("Cargo.toml"),
+            },
+            args: vec!["-c".to_owned(), script.to_owned()],
+            tag: "",
+        }
+    }
+
+    /// The hang of nightly 661: a binary that never ends, and a process it started that holds
+    /// its output open, are both killed at the time limit, and the binary is reported as killed.
+    #[cfg(unix)]
+    #[test]
+    fn a_hung_binary_and_what_it_started_are_killed_at_the_limit() {
+        let dir = tempfile::tempdir().expect("tempdir");
+        let pid_file = dir.path().join("grandchild.pid");
+        let script = format!(
+            "sleep 300 & echo $! > '{}'; echo started; wait",
+            pid_file.display()
+        );
+        let started = Instant::now();
+        let outcomes = with_runner(dir.path(), Duration::from_secs(1), None, |runner| {
+            runner
+                .run_pool(
+                    vec![
+                        shell_job(dir.path(), "hangs", &script),
+                        shell_job(dir.path(), "passes", "echo fine"),
+                    ],
+                    2,
+                )
+                .expect("run")
+        });
+        assert!(
+            started.elapsed() < Duration::from_secs(20),
+            "took {:?}",
+            started.elapsed()
+        );
+        let hung = outcomes
+            .iter()
+            .find(|outcome| outcome.binary.name == "hangs")
+            .expect("the hung binary's outcome");
+        let failure = hung.failure.as_deref().unwrap_or_default();
+        assert!(
+            failure
+                .starts_with("killed after 1 second: hung? (FLUXER_TEST_BINARY_TIMEOUT_MINUTES)"),
+            "{failure}"
+        );
+        assert!(!failure.contains("left behind"), "{failure}");
+        let passed = outcomes
+            .iter()
+            .find(|outcome| outcome.binary.name == "passes")
+            .expect("the other binary's outcome");
+        assert!(passed.failure.is_none(), "{:?}", passed.failure);
+        assert!(
+            fs::read_to_string(&hung.log)
+                .unwrap_or_default()
+                .contains("started")
+        );
+        let running = fs::read_to_string(dir.path().join(RUNNING_FILE)).expect("running file");
+        assert!(running.contains("nothing running"), "{running}");
+        #[cfg(target_os = "linux")]
+        {
+            let grandchild = fs::read_to_string(&pid_file).expect("the grandchild's pid");
+            let stat = format!("/proc/{}/stat", grandchild.trim());
+            let gone = (0..100).any(|_| {
+                // Gone, or a zombie waiting for its new parent to reap it.
+                let alive = fs::read_to_string(&stat)
+                    .is_ok_and(|stat| !stat[stat.rfind(')').unwrap_or(0)..].starts_with(") Z"));
+                if alive {
+                    thread::sleep(Duration::from_millis(50));
+                }
+                !alive
+            });
+            assert!(gone, "the grandchild {} still runs", grandchild.trim());
+        }
+    }
+
+    /// While binaries run, the running file names them; past the step's limit the running ones
+    /// are killed and the others are not started.
+    #[cfg(unix)]
+    #[test]
+    fn past_the_step_limit_nothing_starts_and_the_running_are_killed() {
+        let dir = tempfile::tempdir().expect("tempdir");
+        let running_file = dir.path().join(RUNNING_FILE);
+        let script = format!("cat '{}'; sleep 300", running_file.display());
+        let outcomes = with_runner(
+            dir.path(),
+            Duration::from_secs(600),
+            Some(Duration::from_secs(1)),
+            |runner| {
+                runner
+                    .run_pool(
+                        vec![
+                            shell_job(dir.path(), "slow", &script),
+                            shell_job(dir.path(), "queued", "true"),
+                        ],
+                        1,
+                    )
+                    .expect("run")
+            },
+        );
+        assert_eq!(outcomes.len(), 2);
+        let slow = &outcomes[0];
+        let failure = slow.failure.as_deref().unwrap_or_default();
+        assert!(
+            failure.starts_with("killed after 1 second: the test step's 1 second limit"),
+            "{failure}"
+        );
+        // It read the running file while it ran: it was listed there.
+        let log = fs::read_to_string(&slow.log).unwrap_or_default();
+        assert!(log.contains("1 running"), "{log}");
+        assert!(log.contains("pkg/slow\tpid "), "{log}");
+        assert_eq!(
+            outcomes[1].failure.as_deref(),
+            Some(
+                "not run: the test step's 1 second limit was reached (FLUXER_TEST_STEP_TIMEOUT_MINUTES)"
+            )
+        );
+        assert_eq!(outcomes[1].elapsed, Duration::ZERO);
     }
 }

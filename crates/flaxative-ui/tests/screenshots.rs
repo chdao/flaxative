@@ -59,6 +59,12 @@ fn local_for(app: &App) -> Local {
     local.account.messages.sync(app);
     local.account.threads.sync(app, &local.account.messages);
     common::load_fixture_images(app, &mut local);
+    // "About me"'s text box over the store's bio, as the shell keeps it (Bio editor 10).
+    local
+        .settings
+        .profile
+        .bio
+        .sync(&flaxative_ui::screens::settings::profile::bio_model(app));
     local
 }
 
@@ -10568,6 +10574,327 @@ fn camera_preview_error_matches_golden() {
     assert_matches_golden("camera_preview_error", &image, DEFAULT_TOLERANCE);
 }
 
+/// Camera backgrounds 10: "Camera preview" over the call with the camera test pattern (frame
+/// 2) as its picture, after `setup` changed the background settings or the effect's state.
+fn camera_preview_backgrounds(setup: impl FnOnce(&mut App)) -> (App, Local) {
+    use flaxative_core::voice::camera::CameraAction;
+    use flaxative_video::VideoKey;
+    use flaxative_video::pattern::TestPattern;
+
+    let mut app = in_hangout_call();
+    user(&mut app, UserAction::Camera(CameraAction::OpenPreview));
+    camera_started(&mut app);
+    setup(&mut app);
+    let local = local_for(&app);
+    local.media.frames.publish(
+        VideoKey::LocalCamera,
+        TestPattern::camera(1280, 720).frame(2),
+    );
+    (app, local)
+}
+
+/// "Blur" chosen at 75 %: the "Blur strength" slider under "Change background", "75%" on
+/// its right and the reset button on the label's line.
+fn camera_preview_blurred(app: &mut App) {
+    use flaxative_core::voice::VoiceSettingChange;
+    use flaxative_core::voice::settings::CameraBackground;
+
+    user(
+        app,
+        UserAction::SetVoiceSetting(VoiceSettingChange::CameraBackground(CameraBackground::Blur)),
+    );
+    user(
+        app,
+        UserAction::SetVoiceSetting(VoiceSettingChange::BackgroundBlurStrength(75)),
+    );
+}
+
+/// "Camera preview" with a custom background chosen (one in the gallery): the Background
+/// row is "Background" and "Change background" alone, no slider (`CameraPreviewModal.tsx:
+/// 708-743`).
+#[test]
+#[ignore = "needs a Vulkan adapter; run by `cargo xtask ci` when FLUXER_SCREENSHOT_TESTS=1"]
+fn camera_preview_background_matches_golden() {
+    use flaxative_core::voice::VoiceSettingChange;
+    use flaxative_core::voice::camera::backgrounds::{
+        BackgroundEntry, BackgroundId, CameraFxEvent, MediaKind,
+    };
+    use flaxative_core::voice::settings::CameraBackground;
+
+    let (app, local) = camera_preview_backgrounds(|app| {
+        let id = BackgroundId("0f1e2d3c4b5a6978".to_owned());
+        app.apply(CoreEvent::CameraFx(CameraFxEvent::Listed(vec![
+            BackgroundEntry {
+                id: id.clone(),
+                created_at_ms: 1_764_806_400_000,
+                kind: MediaKind::Static,
+            },
+        ])));
+        user(
+            app,
+            UserAction::SetVoiceSetting(VoiceSettingChange::CameraBackground(
+                CameraBackground::Image(id),
+            )),
+        );
+    });
+    let image = render(view(&app, &local), SIZE);
+    assert_matches_golden("camera_preview_background", &image, DEFAULT_TOLERANCE);
+}
+
+/// "Camera preview" with "Blur" chosen at 75 %: the "Blur strength" slider, "75%" and the
+/// reset button ("Reset slider to default value").
+#[test]
+#[ignore = "needs a Vulkan adapter; run by `cargo xtask ci` when FLUXER_SCREENSHOT_TESTS=1"]
+fn camera_preview_blur_matches_golden() {
+    let (app, local) = camera_preview_backgrounds(camera_preview_blurred);
+    let image = render(view(&app, &local), SIZE);
+    assert_matches_golden("camera_preview_blur", &image, DEFAULT_TOLERANCE);
+}
+
+/// [`camera_preview_blur_matches_golden`] in Light.
+#[test]
+#[ignore = "needs a Vulkan adapter; run by `cargo xtask ci` when FLUXER_SCREENSHOT_TESTS=1"]
+fn light_camera_preview_blur_matches_golden() {
+    let (app, local) = camera_preview_backgrounds(camera_preview_blurred);
+    let image = render_light(&app, &local);
+    assert_matches_golden("light_camera_preview_blur", &image, DEFAULT_TOLERANCE);
+}
+
+/// "Camera preview" with "Blur" chosen and the effect unavailable (spec §5.5): "Background
+/// effects aren't available right now. Your camera is fully blurred until you choose "No
+/// background"." under the slider, in the modal's error red.
+#[test]
+#[ignore = "needs a Vulkan adapter; run by `cargo xtask ci` when FLUXER_SCREENSHOT_TESTS=1"]
+fn camera_preview_effects_unavailable_matches_golden() {
+    use flaxative_core::voice::camera::backgrounds::{CameraFxEvent, FxState};
+
+    let (app, local) = camera_preview_backgrounds(|app| {
+        camera_preview_blurred(app);
+        app.apply(CoreEvent::CameraFx(CameraFxEvent::State(
+            FxState::Unavailable,
+        )));
+    });
+    let image = render(view(&app, &local), SIZE);
+    assert_matches_golden(
+        "camera_preview_effects_unavailable",
+        &image,
+        DEFAULT_TOLERANCE,
+    );
+}
+
+/// [`camera_preview_blur_matches_golden`] in the client's smallest window (800 x 600, the
+/// original's minimum): the modal, taller than that with the slider, keeps 24 px from the
+/// window's top and bottom; its header and its footer ("Mirror camera", "Cancel", "Turn on
+/// camera") stay, the content between them scrolls (`Modal.Content`), the thin scrollbar at
+/// its right.
+#[test]
+#[ignore = "needs a Vulkan adapter; run by `cargo xtask ci` when FLUXER_SCREENSHOT_TESTS=1"]
+fn camera_preview_small_window_matches_golden() {
+    let (app, local) = camera_preview_backgrounds(camera_preview_blurred);
+    let image = render(view(&app, &local), (800, 600));
+    assert_matches_golden("camera_preview_small_window", &image, DEFAULT_TOLERANCE);
+}
+
+/// The custom backgrounds of the gallery's scenes (Camera backgrounds 11): an id and when it
+/// was added, oldest first.
+const GALLERY_BACKGROUNDS: [(&str, u64); 3] = [
+    ("0f1e2d3c4b5a6978", 1_764_633_600_000),
+    ("8796a5b4c3d2e1f0", 1_764_720_000_000),
+    ("13579bdf2468ace0", 1_764_806_400_000),
+];
+
+/// Camera backgrounds 11: "Choose background" over "Camera preview" (the camera test pattern,
+/// frame 2) with the limit `max` and the first `stored` backgrounds of
+/// [`GALLERY_BACKGROUNDS`], each with its thumbnail on the bus (a camera test pattern frame of
+/// its own) when `thumbnails`; then `setup`.
+fn background_gallery_scene(
+    max: u32,
+    stored: usize,
+    thumbnails: bool,
+    setup: impl FnOnce(&mut App),
+) -> (App, Local) {
+    use flaxative_core::voice::camera::backgrounds::{
+        BackgroundAction, BackgroundEntry, BackgroundId, CameraFxEvent, MediaKind,
+    };
+    use flaxative_video::VideoKey;
+    use flaxative_video::pattern::TestPattern;
+
+    let (mut app, local) = camera_preview_backgrounds(|app| {
+        let limits: fluxer_proto::limits::LimitConfig = serde_json::from_value(json!({ "rules": [
+            { "id": "default", "limits": { "max_custom_backgrounds": max } }
+        ] }))
+        .expect("limit document");
+        app.session.limits = Some(Box::new(limits));
+        user(
+            app,
+            UserAction::CameraBackground(BackgroundAction::OpenGallery),
+        );
+        app.apply(CoreEvent::CameraFx(CameraFxEvent::Listed(
+            GALLERY_BACKGROUNDS
+                .iter()
+                .take(stored)
+                .map(|(id, at)| BackgroundEntry {
+                    id: BackgroundId((*id).to_owned()),
+                    created_at_ms: *at,
+                    kind: MediaKind::Static,
+                })
+                .collect(),
+        )));
+    });
+    if thumbnails {
+        for (frame, (id, _)) in (5u32..).zip(GALLERY_BACKGROUNDS.iter().take(stored)) {
+            local.media.frames.publish(
+                VideoKey::CameraBackground {
+                    id: (*id).to_owned(),
+                },
+                TestPattern::camera(320, 180).frame(frame),
+            );
+        }
+    }
+    setup(&mut app);
+    (app, local)
+}
+
+/// The newest custom background of the scenes chosen.
+fn newest_background_chosen(app: &mut App) {
+    use flaxative_core::voice::VoiceSettingChange;
+    use flaxative_core::voice::camera::backgrounds::BackgroundId;
+    use flaxative_core::voice::settings::CameraBackground;
+
+    user(
+        app,
+        UserAction::SetVoiceSetting(VoiceSettingChange::CameraBackground(
+            CameraBackground::Image(BackgroundId(GALLERY_BACKGROUNDS[2].0.to_owned())),
+        )),
+    );
+}
+
+/// "Choose background" at the limit of one with nothing stored, where premium features are
+/// shown: the dashed "Upload custom background" placeholder, "No background" (chosen, with
+/// the check) and "Blur" side by side, "0 / 1 custom backgrounds", "Max size: 10 MB." and the
+/// "Unlock more backgrounds with Plutonium" upsell (`BackgroundImageGalleryModal.tsx:
+/// 795-958, 997-1020`).
+#[test]
+#[ignore = "needs a Vulkan adapter; run by `cargo xtask ci` when FLUXER_SCREENSHOT_TESTS=1"]
+fn background_gallery_one_matches_golden() {
+    let (app, local) = background_gallery_scene(1, 0, true, |app| {
+        app.session.premium_features = true;
+    });
+    let image = render(view(&app, &local), SIZE);
+    assert_matches_golden("background_gallery_one", &image, DEFAULT_TOLERANCE);
+}
+
+/// The limit of one with one background stored and chosen: its thumbnail (a camera test
+/// pattern frame) with the check, over "No background" and "Blur"; "1 / 1 custom
+/// background".
+#[test]
+#[ignore = "needs a Vulkan adapter; run by `cargo xtask ci` when FLUXER_SCREENSHOT_TESTS=1"]
+fn background_gallery_one_set_matches_golden() {
+    use flaxative_core::voice::VoiceSettingChange;
+    use flaxative_core::voice::camera::backgrounds::BackgroundId;
+    use flaxative_core::voice::settings::CameraBackground;
+
+    let (app, local) = background_gallery_scene(1, 1, true, |app| {
+        user(
+            app,
+            UserAction::SetVoiceSetting(VoiceSettingChange::CameraBackground(
+                CameraBackground::Image(BackgroundId(GALLERY_BACKGROUNDS[0].0.to_owned())),
+            )),
+        );
+    });
+    let image = render(view(&app, &local), SIZE);
+    assert_matches_golden("background_gallery_one_set", &image, DEFAULT_TOLERANCE);
+}
+
+/// The grid (limit 15) in a 1280 px window: three columns, "No background", "Blur",
+/// "Upload", then the three stored backgrounds newest first, the newest chosen with the
+/// check; "3 / 15 custom backgrounds" and "Max size: 10 MB." (`BackgroundImageGalleryModal.
+/// tsx:960-981`).
+#[test]
+#[ignore = "needs a Vulkan adapter; run by `cargo xtask ci` when FLUXER_SCREENSHOT_TESTS=1"]
+fn background_gallery_matches_golden() {
+    let (app, local) = background_gallery_scene(15, 3, true, newest_background_chosen);
+    let image = render(view(&app, &local), SIZE);
+    assert_matches_golden("background_gallery", &image, DEFAULT_TOLERANCE);
+}
+
+/// [`background_gallery_matches_golden`] in Light.
+#[test]
+#[ignore = "needs a Vulkan adapter; run by `cargo xtask ci` when FLUXER_SCREENSHOT_TESTS=1"]
+fn light_background_gallery_matches_golden() {
+    let (app, local) = background_gallery_scene(15, 3, true, newest_background_chosen);
+    let image = render_light(&app, &local);
+    assert_matches_golden("light_background_gallery", &image, DEFAULT_TOLERANCE);
+}
+
+/// The grid while files are dragged over the window: "Drop to upload background" with the
+/// bold plus in a dashed frame over the tiles (`.dragOverlay`).
+#[test]
+#[ignore = "needs a Vulkan adapter; run by `cargo xtask ci` when FLUXER_SCREENSHOT_TESTS=1"]
+fn background_gallery_drop_matches_golden() {
+    let (app, mut local) = background_gallery_scene(15, 3, true, newest_background_chosen);
+    local.gallery.hovered();
+    let image = render(view(&app, &local), SIZE);
+    assert_matches_golden("background_gallery_drop", &image, DEFAULT_TOLERANCE);
+}
+
+/// The grid with one stored background whose thumbnail is not on the bus: the warning,
+/// "Failed to load" and "Try again" in its tile (`.errorContainer`).
+#[test]
+#[ignore = "needs a Vulkan adapter; run by `cargo xtask ci` when FLUXER_SCREENSHOT_TESTS=1"]
+fn background_gallery_tile_failed_matches_golden() {
+    let (app, local) = background_gallery_scene(15, 1, false, |_| {});
+    let image = render(view(&app, &local), SIZE);
+    assert_matches_golden("background_gallery_tile_failed", &image, DEFAULT_TOLERANCE);
+}
+
+/// A file added at the limit of one with one stored: "Replace background?", "You can only
+/// have one custom background on the free tier. Picking a new one will replace your
+/// existing background.", "Cancel" and "Replace" over the gallery.
+#[test]
+#[ignore = "needs a Vulkan adapter; run by `cargo xtask ci` when FLUXER_SCREENSHOT_TESTS=1"]
+fn background_replace_confirm_matches_golden() {
+    use flaxative_core::chat::port::{FileRef, FileSource};
+    use flaxative_core::voice::camera::backgrounds::BackgroundAction;
+
+    let (app, local) = background_gallery_scene(1, 1, true, |app| {
+        user(
+            app,
+            UserAction::CameraBackground(BackgroundAction::Add(FileRef {
+                id: 1,
+                source: FileSource::Path(std::path::PathBuf::from("backdrop.png")),
+                name: "backdrop.png".to_owned(),
+                size: 48_000,
+                content_type: "image/png".to_owned(),
+            })),
+        );
+    });
+    let image = render(view(&app, &local), SIZE);
+    assert_matches_golden("background_replace_confirm", &image, DEFAULT_TOLERANCE);
+}
+
+/// Camera backgrounds 14: the grid's GIF provider tile ("Klipy") pressed: "Choose a GIF",
+/// the GIF picker in its select mode, over "Choose background" — the search field "Search
+/// Klipy", then the Favorites, "Trending GIFs" and featured category tiles
+/// (`BackgroundImageGalleryModal.tsx:602-631`, `GifPickerSelectModal.tsx`).
+#[test]
+#[ignore = "needs a Vulkan adapter; run by `cargo xtask ci` when FLUXER_SCREENSHOT_TESTS=1"]
+fn background_gallery_gif_tile_matches_golden() {
+    use flaxative_ui::screens::main::background_gallery::{self, Message};
+
+    let (mut app, mut local) = background_gallery_scene(15, 3, true, newest_background_chosen);
+    app.apply(CoreEvent::Api(ApiResult::GifsFeatured(Box::new(
+        serde_json::from_str(include_str!("../../../fixtures/rest/gifs_featured.json"))
+            .expect("gifs_featured fixture"),
+    ))));
+    for action in background_gallery::update(&mut local.gallery, Message::ChooseGif, &app) {
+        user(&mut app, action);
+    }
+    let local = with_stand_ins(&app, local);
+    let image = render(view(&app, &local), SIZE);
+    assert_matches_golden("background_gallery_gif_tile", &image, DEFAULT_TOLERANCE);
+}
+
 /// The voice panel away from the call (#general shown) with the camera on: the camera
 /// button first in the media row, in `--status-online`.
 #[test]
@@ -10805,6 +11132,12 @@ fn settings_profile_app(banner: bool) -> App {
     ] }))
     .expect("limit document");
     app.session.limits = Some(Box::new(limits));
+    open_profile_tab(&mut app);
+    app
+}
+
+/// Opens Settings → Profile; the badge preview answers as the server would.
+fn open_profile_tab(app: &mut App) {
     let effects = app.apply(CoreEvent::User(UserAction::OpenSettings(Some(
         SettingsTab::MyProfile,
     ))));
@@ -10829,7 +11162,6 @@ fn settings_profile_app(banner: bool) -> App {
             },
         ));
     }
-    app
 }
 
 /// The overlay section alone next to the navigation (it is the last of the page), laid out
@@ -11209,6 +11541,227 @@ fn settings_profile_flash_matches_golden() {
     assert_matches_golden("settings_profile_flash", &image, DEFAULT_TOLERANCE);
 }
 
+// ---- The bio editor (#1098, Bio editor plan Task 10) -------------------------------------
+
+/// The bio scenes' window: tall enough for the whole Profile page, "About me" at the bottom
+/// of the form (the picker opens above its button).
+const BIO_SIZE: (u32, u32) = (1280, 1400);
+
+/// The `profile_bio` scenario's data (Bio editor plan Task 3) over the basic scenario: the
+/// community "Studio" (`fixtures/profile_bio/studio_guild.json`) with its emoji `wave` and
+/// `party`, the saved bio of `fixtures/profile_bio/profile_charlie.json` (Markdown, a
+/// mention of ada, `<:wave:…>` and #general), global expressions granted unless `plain`
+/// (`profile_bio_plain`), the bio's limit the saved bio's wire length and `room` more
+/// (`None`: 320); Settings → Profile open.
+fn settings_profile_bio_app(plain: bool, room: Option<usize>) -> App {
+    let profile: Value = serde_json::from_str(include_str!(
+        "../../../fixtures/profile_bio/profile_charlie.json"
+    ))
+    .expect("profile fixture");
+    let bio = profile["user_profile"]["bio"]
+        .as_str()
+        .expect("a saved bio")
+        .to_owned();
+    let max = room.map_or(320, |room| bio.encode_utf16().count() + room);
+    let mut app = basic_scenario();
+    app.session.unique_usernames = true;
+    let limits: fluxer_proto::limits::LimitConfig = serde_json::from_value(json!({ "rules": [
+        { "id": "default", "limits": {
+            "avatar_max_size": 10 * 1024 * 1024,
+            "feature_animated_avatar": 1,
+            "feature_animated_banner": 1,
+            "feature_global_expressions": u8::from(!plain),
+            "max_bio_length": max
+        } }
+    ] }))
+    .expect("limit document");
+    app.session.limits = Some(Box::new(limits));
+    let studio: Value = serde_json::from_str(include_str!(
+        "../../../fixtures/profile_bio/studio_guild.json"
+    ))
+    .expect("studio fixture");
+    let frame = json!({ "op": 0, "t": "GUILD_CREATE", "s": 9, "d": studio["guild"] });
+    app.apply(CoreEvent::Gateway(dispatch(&frame.to_string())));
+    let mut me = app.session.user().expect("logged in").clone();
+    me.bio = Some(bio);
+    app.apply(CoreEvent::Api(ApiResult::Me(Box::new(me))));
+    open_profile_tab(&mut app);
+    app
+}
+
+/// The view-local state of a bio scene: the text box synced, the emoji pictures loaded.
+fn bio_local(app: &App) -> Local {
+    let mut local = local_for(app);
+    common::load_emoji_images(app, &mut local);
+    local
+}
+
+/// The store hears `action` of the bio's field.
+fn bio_action(app: &mut App, action: flaxative_core::profile_edit::bio::BioAction) {
+    user(
+        app,
+        UserAction::Profile(flaxative_core::profile_edit::ProfileAction::Bio(action)),
+    );
+}
+
+/// The bio scene `app` with the emoji picker open for the bio beside its button, as the
+/// shell opens it.
+fn bio_picker_local(app: &App) -> Local {
+    use flaxative_ui::screens::main::expressions::PickOwner;
+    use flaxative_ui::widgets::rich_field::EMOJI_BUTTON_ID;
+    let mut local = bio_local(app);
+    let button = {
+        let mut harness =
+            headless::Harness::sized(iced::Size::new(BIO_SIZE.0 as f32, BIO_SIZE.1 as f32));
+        let mut frame = harness.frame(view(app, &local));
+        harness.containers(&mut frame, EMOJI_BUTTON_ID)[0]
+    };
+    local.expressions.open_pick_one(PickOwner::Bio, button, app);
+    local.settings.profile.bio_picker = true;
+    common::load_emoji_images(app, &mut local);
+    local
+}
+
+fn render_bio(app: &App, local: &Local, light: bool) -> image::RgbaImage {
+    let mut offscreen = flaxative_ui::testing::Offscreen::wgpu();
+    if light {
+        offscreen = offscreen.with_theme(flaxative_ui::theme::Theme::LIGHT);
+    }
+    offscreen.render(view(app, local), BIO_SIZE)
+}
+
+/// Settings → Profile on the `profile_bio` scenario's saved bio: "About me" is the rich field
+/// (`BioEditor.tsx`), the bio by name (`@ada`, `:wave:`, `#general`) with the bold and the
+/// mention, emoji and channel in the link colour, the smiley button and the counter inside the
+/// border on the right; the preview card renders the same bio.
+#[test]
+#[ignore = "needs a Vulkan adapter; run by `cargo xtask ci` when FLUXER_SCREENSHOT_TESTS=1"]
+fn settings_profile_bio_matches_golden() {
+    let app = settings_profile_bio_app(false, None);
+    let image = render_bio(&app, &bio_local(&app), false);
+    assert_matches_golden("settings_profile_bio", &image, DEFAULT_TOLERANCE);
+}
+
+/// [`settings_profile_bio_matches_golden`] in the Light theme.
+#[test]
+#[ignore = "needs a Vulkan adapter; run by `cargo xtask ci` when FLUXER_SCREENSHOT_TESTS=1"]
+fn light_settings_profile_bio_matches_golden() {
+    let app = settings_profile_bio_app(false, None);
+    let image = render_bio(&app, &bio_local(&app), true);
+    assert_matches_golden("light_settings_profile_bio", &image, DEFAULT_TOLERANCE);
+}
+
+/// `:sm` typed at the end of the bio: the completion popup above the field, as wide as its
+/// box, the second row highlighted (Down once).
+#[test]
+#[ignore = "needs a Vulkan adapter; run by `cargo xtask ci` when FLUXER_SCREENSHOT_TESTS=1"]
+fn settings_profile_bio_autocomplete_matches_golden() {
+    use flaxative_core::chat::port::AutocompleteAction;
+    use flaxative_core::profile_edit::bio::BioAction;
+    let mut app = settings_profile_bio_app(false, None);
+    let text = format!("{} :sm", app.profile_edit.bio.field.text);
+    let cursor = text.len();
+    bio_action(&mut app, BioAction::Edited { text, cursor });
+    bio_action(&mut app, BioAction::Autocomplete(AutocompleteAction::Down));
+    let image = render_bio(&app, &bio_local(&app), false);
+    assert_matches_golden(
+        "settings_profile_bio_autocomplete",
+        &image,
+        DEFAULT_TOLERANCE,
+    );
+}
+
+/// The emoji button pressed: the emoji picker's emoji tab alone over the settings, beside the
+/// button (`place`, above it), Studio's and Forked's emoji usable; the button lit.
+#[test]
+#[ignore = "needs a Vulkan adapter; run by `cargo xtask ci` when FLUXER_SCREENSHOT_TESTS=1"]
+fn settings_profile_bio_picker_matches_golden() {
+    let app = settings_profile_bio_app(false, None);
+    let image = render_bio(&app, &bio_picker_local(&app), false);
+    assert_matches_golden("settings_profile_bio_picker", &image, DEFAULT_TOLERANCE);
+}
+
+/// [`settings_profile_bio_picker_matches_golden`] in the Light theme.
+#[test]
+#[ignore = "needs a Vulkan adapter; run by `cargo xtask ci` when FLUXER_SCREENSHOT_TESTS=1"]
+fn light_settings_profile_bio_picker_matches_golden() {
+    let app = settings_profile_bio_app(false, None);
+    let image = render_bio(&app, &bio_picker_local(&app), true);
+    assert_matches_golden(
+        "light_settings_profile_bio_picker",
+        &image,
+        DEFAULT_TOLERANCE,
+    );
+}
+
+/// The same without global expressions (`profile_bio_plain`) on an instance with premium
+/// features: the communities' custom emoji locked (left out of the grid) and the premium
+/// banner counting them, as the emoji picker shows them outside any channel.
+#[test]
+#[ignore = "needs a Vulkan adapter; run by `cargo xtask ci` when FLUXER_SCREENSHOT_TESTS=1"]
+fn settings_profile_bio_picker_locked_matches_golden() {
+    let mut app = settings_profile_bio_app(true, None);
+    // An instance with premium features: the banner offers what is locked.
+    app.session.premium_features = true;
+    let image = render_bio(&app, &bio_picker_local(&app), false);
+    assert_matches_golden(
+        "settings_profile_bio_picker_locked",
+        &image,
+        DEFAULT_TOLERANCE,
+    );
+}
+
+/// `:wave:` picked with five units left (its wire form is 26): "About me is too long",
+/// "Shorten your about me and try again." over the page, the bio unchanged.
+#[test]
+#[ignore = "needs a Vulkan adapter; run by `cargo xtask ci` when FLUXER_SCREENSHOT_TESTS=1"]
+fn settings_profile_bio_too_long_matches_golden() {
+    use flaxative_core::chat::EmojiRef;
+    use flaxative_core::profile_edit::bio::BioAction;
+    let mut app = settings_profile_bio_app(false, Some(5));
+    bio_action(
+        &mut app,
+        BioAction::Emoji(EmojiRef::Custom {
+            id: Snowflake(1_554_247_000_000_000_051),
+            name: "wave".to_owned(),
+            animated: false,
+        }),
+    );
+    assert!(app.profile_edit.bio.too_long, "the pick did not fit");
+    let image = render_bio(&app, &bio_local(&app), false);
+    assert_matches_golden("settings_profile_bio_too_long", &image, DEFAULT_TOLERANCE);
+}
+
+/// Twelve units left: the counter in the danger colour (`isNearingLimit`, under 50).
+#[test]
+#[ignore = "needs a Vulkan adapter; run by `cargo xtask ci` when FLUXER_SCREENSHOT_TESTS=1"]
+fn settings_profile_bio_near_limit_matches_golden() {
+    let app = settings_profile_bio_app(false, Some(12));
+    let image = render_bio(&app, &bio_local(&app), false);
+    assert_matches_golden("settings_profile_bio_near_limit", &image, DEFAULT_TOLERANCE);
+}
+
+/// The server refused the bio (`fixtures/errors/profile_bio_rate.json`'s message): the border
+/// in the danger colour and the message under the field, above "You can use links, emoji,
+/// and Markdown.".
+#[test]
+#[ignore = "needs a Vulkan adapter; run by `cargo xtask ci` when FLUXER_SCREENSHOT_TESTS=1"]
+fn settings_profile_bio_error_matches_golden() {
+    let refusal: Value = serde_json::from_str(include_str!(
+        "../../../fixtures/errors/profile_bio_rate.json"
+    ))
+    .expect("error fixture");
+    let mut app = settings_profile_bio_app(false, None);
+    app.profile_edit.errors.bio = Some(
+        refusal["errors"][0]["message"]
+            .as_str()
+            .expect("a message")
+            .to_owned(),
+    );
+    let image = render_bio(&app, &bio_local(&app), false);
+    assert_matches_golden("settings_profile_bio_error", &image, DEFAULT_TOLERANCE);
+}
+
 /// "Second Guild" (`guild_create.json`).
 const SECOND_GUILD: Snowflake = Snowflake(1_554_245_914_976_059_393);
 
@@ -11333,6 +11886,15 @@ fn settings_profile_community_failed_matches_golden() {
 /// `guild` chosen and its profile answered: a nickname, pronouns and a bio, the global
 /// avatar and banner (Community profiles 11, #1092).
 fn settings_profile_community_app(guild: Snowflake, per_guild: bool) -> App {
+    settings_profile_community_app_with(guild, per_guild, Some("Here for the builds."))
+}
+
+/// [`settings_profile_community_app`] with the community bio `bio` (none: `null`).
+fn settings_profile_community_app_with(
+    guild: Snowflake,
+    per_guild: bool,
+    bio: Option<&str>,
+) -> App {
     use flaxative_core::profile_edit::ProfileAction;
     use flaxative_core::profile_edit::community::ProfileScope;
     let mut app = settings_profile_type_app();
@@ -11366,7 +11928,7 @@ fn settings_profile_community_app(guild: Snowflake, per_guild: bool) -> App {
             "roles": [],
             "joined_at": "2026-10-02T18:04:11.000Z",
         },
-        "guild_member_profile": { "bio": "Here for the builds.", "pronouns": "they/them",
+        "guild_member_profile": { "bio": bio, "pronouns": "they/them",
                                   "banner": null, "accent_color": null },
     }))
     .expect("profile answer");
@@ -11507,6 +12069,39 @@ fn settings_profile_community_narrow_matches_golden() {
     let image = render(view(&app, &local), (960, 720));
     assert_matches_golden(
         "settings_profile_community_narrow",
+        &image,
+        DEFAULT_TOLERANCE,
+    );
+}
+
+/// Bio editor 12 (#1098 spec §5.11, §11): Forked's "About me" is the rich field of the global
+/// page, in a 1400 px tall window: the community's bio with its Markdown highlighted as typed,
+/// the smiley button and the counter against 320 inside the border; the preview card renders
+/// the bio.
+#[test]
+#[ignore = "needs a Vulkan adapter; run by `cargo xtask ci` when FLUXER_SCREENSHOT_TESTS=1"]
+fn settings_profile_community_bio_matches_golden() {
+    let app = settings_profile_community_app_with(
+        common::GUILD,
+        true,
+        Some("Here for the **builds**, and the `cargo xtask ci` that ~~never~~ fails."),
+    );
+    let image = render_bio(&app, &bio_local(&app), false);
+    assert_matches_golden("settings_profile_community_bio", &image, DEFAULT_TOLERANCE);
+}
+
+/// The same without a community bio: the global bio, by name, as its placeholder
+/// (`MyProfileTab.tsx`'s placeholder in a community scope), in the placeholder's colour.
+#[test]
+#[ignore = "needs a Vulkan adapter; run by `cargo xtask ci` when FLUXER_SCREENSHOT_TESTS=1"]
+fn settings_profile_community_bio_placeholder_matches_golden() {
+    let mut app = settings_profile_community_app_with(common::GUILD, true, None);
+    let mut me = app.session.user().expect("logged in").clone();
+    me.bio = Some("Building **Flaxative**, one golden at a time.".to_owned());
+    app.apply(CoreEvent::Api(ApiResult::Me(Box::new(me))));
+    let image = render_bio(&app, &bio_local(&app), false);
+    assert_matches_golden(
+        "settings_profile_community_bio_placeholder",
         &image,
         DEFAULT_TOLERANCE,
     );

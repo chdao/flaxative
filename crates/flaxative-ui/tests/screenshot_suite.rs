@@ -2005,6 +2005,43 @@ fn member_list_ranges_screens_are_in_the_suite_and_described() {
     assert!(missing.is_empty(), "no README row for: {missing:?}");
 }
 
+/// Camera backgrounds (#993, plan Task 10): the Background row of "Camera preview" with a
+/// custom background chosen, with "Blur" and its slider (Dark and Light), and the line of an
+/// effect that cannot run; then Task 11's gallery: the limit of one empty (with the upsell)
+/// and set, the grid (Dark and Light), the drop target, a tile that failed to load, the
+/// replace confirm; and "Camera preview" in the smallest window, its content scrolling
+/// between the header and the footer; then Task 14's "Choose a GIF" opened from the
+/// gallery's GIF tile. Every picture is the camera test pattern, never a camera.
+const CAMERA_BACKGROUND_SCREENS: [&str; 13] = [
+    "camera_preview_background",
+    "camera_preview_blur",
+    "light_camera_preview_blur",
+    "camera_preview_effects_unavailable",
+    "background_gallery_one",
+    "background_gallery_one_set",
+    "background_gallery",
+    "light_background_gallery",
+    "background_gallery_drop",
+    "background_gallery_tile_failed",
+    "background_replace_confirm",
+    "camera_preview_small_window",
+    "background_gallery_gif_tile",
+];
+
+#[test]
+fn camera_background_screens_are_in_the_suite_and_described() {
+    let missing = not_in_suite(&CAMERA_BACKGROUND_SCREENS);
+    assert!(missing.is_empty(), "no screenshot test: {missing:?}");
+    let readme = read("docs/screenshots/README.md");
+    let missing: Vec<&str> = CAMERA_BACKGROUND_SCREENS
+        .into_iter()
+        .filter(|screen| !readme.contains(&format!("`{screen}.png`")))
+        .collect();
+    assert!(missing.is_empty(), "no README row for: {missing:?}");
+    let missing = missing_references(&CAMERA_BACKGROUND_SCREENS);
+    assert!(missing.is_empty(), "no reference in docs: {missing:?}");
+}
+
 /// The screens of the unread counts plan (Task 14: the count tab in place of the rail's
 /// pill; spec §11), by golden name.
 const UNREAD_COUNT_SCREENS: [&str; 4] = [
@@ -2022,6 +2059,39 @@ fn unread_count_screens_are_in_the_suite_and_described() {
     assert!(missing.is_empty(), "no reference in docs: {missing:?}");
     let readme = read("docs/screenshots/README.md");
     let missing: Vec<&str> = UNREAD_COUNT_SCREENS
+        .into_iter()
+        .filter(|screen| !readme.contains(&format!("`{screen}.png`")))
+        .collect();
+    assert!(missing.is_empty(), "no README row for: {missing:?}");
+}
+
+/// The bio editor's screens (Bio editor plan Task 10; #1098 spec §11), by golden name:
+/// "About me" as the rich field (Dark and Light), its completion popup, the emoji picker over
+/// the settings (Dark and Light, and without global expressions), the "too long" alert, the
+/// counter near the limit and the server's refusal; a community's "About me" as the same field
+/// and its placeholder, the global bio (Task 12).
+const BIO_EDITOR_SCREENS: [&str; 11] = [
+    "settings_profile_bio",
+    "light_settings_profile_bio",
+    "settings_profile_bio_autocomplete",
+    "settings_profile_bio_picker",
+    "light_settings_profile_bio_picker",
+    "settings_profile_bio_picker_locked",
+    "settings_profile_bio_too_long",
+    "settings_profile_bio_near_limit",
+    "settings_profile_bio_error",
+    "settings_profile_community_bio",
+    "settings_profile_community_bio_placeholder",
+];
+
+#[test]
+fn bio_editor_screens_are_in_the_suite_and_described() {
+    let missing = not_in_suite(&BIO_EDITOR_SCREENS);
+    assert!(missing.is_empty(), "no screenshot test: {missing:?}");
+    let missing = missing_references(&BIO_EDITOR_SCREENS);
+    assert!(missing.is_empty(), "no reference in docs: {missing:?}");
+    let readme = read("docs/screenshots/README.md");
+    let missing: Vec<&str> = BIO_EDITOR_SCREENS
         .into_iter()
         .filter(|screen| !readme.contains(&format!("`{screen}.png`")))
         .collect();

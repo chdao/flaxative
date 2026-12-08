@@ -256,6 +256,7 @@ fn engine_event(event: &CoreEvent) -> bool {
         CoreEvent::Audio(_)
         | CoreEvent::Capture(_)
         | CoreEvent::Camera(_)
+        | CoreEvent::CameraFx(_)
         | CoreEvent::Update(_) => true,
         CoreEvent::User(action) => matches!(
             action,

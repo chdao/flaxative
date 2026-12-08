@@ -20,8 +20,11 @@
 //!
 //! The custom status modal (Daily use 32) opens it in its pick-one mode
 //! ([`State::open_pick_one`], `visibleTabs={['emojis']}` with `onEmojiSelect`): the emoji tab
-//! alone, every emoji the user may use anywhere, and the emoji picked goes back to the modal
-//! ([`State::take_picked`]) instead of the store; the picker closes on it.
+//! alone, every emoji the user may use anywhere, and the emoji picked goes back to its
+//! owner ([`State::take_picked`]) instead of the store. The mode names its owner
+//! ([`PickOwner`], Bio editor 8): the custom status modal's pick closes the picker; the
+//! bio's (`BioEditor.tsx:140-162`) keeps it open while Shift is held, and its picker shows
+//! only on Settings → Profile.
 //!
 //! What the user picks becomes `UserAction::{PickEmoji, PickSticker, PickMeme, PickGif}`; the store
 //! decides what a pick does (insert, react, send, pending sticker). Everything else here is
@@ -155,7 +158,7 @@ pub fn tabs(app: &App, target: &PickTarget) -> Vec<Tab> {
 /// The tabs `open` offers: [`tabs`] for its target, the emoji tab alone in the pick-one
 /// mode.
 fn offered(app: &App, open: &Open) -> Vec<Tab> {
-    if open.pick_one {
+    if open.pick_one.is_some() {
         vec![Tab::Emojis]
     } else {
         tabs(app, &open.target)
@@ -234,8 +237,20 @@ pub struct Open {
     pub target: PickTarget,
     /// The button that opened it, in window coordinates.
     pub anchor: Option<Rectangle>,
-    /// Picks one emoji for the custom status modal: `target` and `channel_id` are not used.
-    pub pick_one: bool,
+    /// Picks one emoji for its owner (the pick-one mode): `target` and `channel_id` are not
+    /// used.
+    pub pick_one: Option<PickOwner>,
+}
+
+/// Who the pick-one mode picks an emoji for.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
+pub enum PickOwner {
+    /// The custom status modal's emoji button (Daily use 32): a pick closes the picker, Shift
+    /// or not, and the picker closes with the modal.
+    CustomStatus,
+    /// The bio's emoji button on Settings → Profile (`BioEditor.tsx:140-162`): a pick with
+    /// Shift held leaves the picker open.
+    Bio,
 }
 
 /// An edge or corner the popout is resized from. It grows up and left, away from its
@@ -292,8 +307,8 @@ pub struct State {
     /// The GIFs tab was just shown: the store is to start its default view
     /// ([`State::take_gifs_shown`]).
     gifs_shown: bool,
-    /// The emoji picked in the pick-one mode, for the custom status modal.
-    picked: Option<flaxative_core::chat::EmojiRef>,
+    /// The emoji picked in the pick-one mode, with the owner it was picked for.
+    picked: Option<(PickOwner, flaxative_core::chat::EmojiRef)>,
 }
 
 impl Default for State {
@@ -346,7 +361,8 @@ impl State {
     pub fn toggle(&mut self, channel_id: Snowflake, tab: Tab, anchor: Option<Rectangle>) {
         match &mut self.open {
             Some(open)
-                if open.target == (PickTarget::Composer { channel_id }) && !open.pick_one =>
+                if open.target == (PickTarget::Composer { channel_id })
+                    && open.pick_one.is_none() =>
             {
                 if self.tab == tab {
                     self.close();
@@ -365,7 +381,7 @@ impl State {
                     channel_id,
                     target: PickTarget::Composer { channel_id },
                     anchor,
-                    pick_one: false,
+                    pick_one: None,
                 });
             }
         }
@@ -415,12 +431,12 @@ impl State {
         self.gifs = gifs::State::default();
         self.focus = true;
         self.gifs_shown = matches!(open.target, PickTarget::Composer { .. })
-            && !open.pick_one
+            && open.pick_one.is_none()
             && self.tab == Tab::Gifs;
     }
 
-    /// Opens the emoji tab beside `anchor` to pick one emoji for the custom status modal.
-    pub fn open_pick_one(&mut self, anchor: Rectangle, app: &App) {
+    /// Opens the emoji tab beside `anchor` to pick one emoji for `owner`.
+    pub fn open_pick_one(&mut self, owner: PickOwner, anchor: Rectangle, app: &App) {
         self.picked = None;
         self.adopt_stored_size(app);
         let channel_id = app.ui.selected_channel.unwrap_or(Snowflake(0));
@@ -428,18 +444,25 @@ impl State {
             channel_id,
             target: PickTarget::Composer { channel_id },
             anchor: Some(anchor),
-            pick_one: true,
+            pick_one: Some(owner),
         });
     }
 
-    /// The picker is open in its pick-one mode.
+    /// The picker is open in its pick-one mode, for any owner.
     #[must_use]
     pub fn pick_one(&self) -> bool {
-        self.open.is_some_and(|open| open.pick_one)
+        self.pick_owner().is_some()
     }
 
-    /// The emoji picked in the pick-one mode, once.
-    pub fn take_picked(&mut self) -> Option<flaxative_core::chat::EmojiRef> {
+    /// Who the open picker picks one emoji for; `None` while closed or open for a composer
+    /// or a reaction.
+    #[must_use]
+    pub fn pick_owner(&self) -> Option<PickOwner> {
+        self.open.and_then(|open| open.pick_one)
+    }
+
+    /// The emoji picked in the pick-one mode and its owner, once.
+    pub fn take_picked(&mut self) -> Option<(PickOwner, flaxative_core::chat::EmojiRef)> {
         self.picked.take()
     }
 
@@ -464,7 +487,9 @@ impl State {
     #[must_use]
     pub fn selected_button(&self) -> Option<InputButton> {
         self.open
-            .filter(|open| matches!(open.target, PickTarget::Composer { .. }) && !open.pick_one)
+            .filter(|open| {
+                matches!(open.target, PickTarget::Composer { .. }) && open.pick_one.is_none()
+            })
             .map(|_| self.tab.button())
     }
 
@@ -576,7 +601,7 @@ pub fn emoji_model(app: &App, state: &State) -> EmojiPickerModel {
         &PickerFilter {
             channel_id: state
                 .open
-                .filter(|open| !open.pick_one)
+                .filter(|open| open.pick_one.is_none())
                 .map(|open| open.channel_id),
         },
     )
@@ -686,7 +711,7 @@ fn apply(state: &mut State, message: Message, app: &App) -> Vec<UserAction> {
                 channel_id,
                 target,
                 anchor,
-                pick_one: false,
+                pick_one: None,
             });
             Vec::new()
         }
@@ -876,10 +901,13 @@ fn emoji_message(state: &mut State, message: emoji_grid::Message, app: &App) -> 
             else {
                 return Vec::new();
             };
-            if open.pick_one {
-                // `onEmojiSelect`, then the popout closes.
-                state.picked = Some(cell.emoji.clone());
-                state.close();
+            if let Some(owner) = open.pick_one {
+                // `onEmojiSelect`, then the popout closes; the bio's stays open while Shift is
+                // held (`BioEditor.tsx:140-162`).
+                state.picked = Some((owner, cell.emoji.clone()));
+                if owner == PickOwner::CustomStatus || !state.shift {
+                    state.close();
+                }
                 return Vec::new();
             }
             let keep_open = state.shift;
@@ -1053,8 +1081,12 @@ pub fn wanted_animated(app: &App, state: &State) -> Vec<Url> {
 #[must_use]
 pub fn shown(app: &App, state: &State) -> bool {
     state.open.is_some_and(|open| match open.target {
-        // The pick-one mode belongs to the custom status modal, not to a composer.
-        _ if open.pick_one => true,
+        // The pick-one mode belongs to its owner, not to a composer: the custom status modal's
+        // shows wherever the modal is, the bio's only on Settings → Profile.
+        _ if open.pick_one == Some(PickOwner::CustomStatus) => true,
+        _ if open.pick_one == Some(PickOwner::Bio) => {
+            app.ui.settings == Some(flaxative_core::SettingsTab::MyProfile)
+        }
         PickTarget::Reaction { .. } => true,
         PickTarget::Composer { channel_id } => {
             app.ui.selected_channel == Some(channel_id)

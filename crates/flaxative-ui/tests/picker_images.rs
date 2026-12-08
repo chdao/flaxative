@@ -275,7 +275,7 @@ fn open_for_reaction(app: &App, local: &mut Local) {
             Point::new(900.0, 200.0),
             Size::new(32.0, 32.0),
         )),
-        pick_one: false,
+        pick_one: None,
     });
     let model = expressions::emoji_model(app, &local.expressions);
     let community = model

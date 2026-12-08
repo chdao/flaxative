@@ -904,6 +904,14 @@ impl App {
                 quality,
                 &mut effects,
             );
+            // The camera backgrounds' gallery (camera backgrounds plan, Task 6): before the
+            // own camera, which configures the effect from the choice it may change.
+            self.voice.reduce_camera_backgrounds(
+                &mut Arc::make_mut(&mut self.machine).voice,
+                &event,
+                &self.session,
+                &mut effects,
+            );
             // After the connection and the live room: the camera follows both (Camera
             // plan, Task 5: a stub until Tasks 7 and 8).
             self.voice
@@ -1042,6 +1050,14 @@ impl App {
                 &profile_edit::community::reduce::Inputs {
                     in_guild: &in_guild,
                     may_change_nickname,
+                },
+                // What the bio's rich field reads (Bio editor plan Decision 6).
+                &profile_edit::bio::Env {
+                    users: &self.users,
+                    channels: &self.channels,
+                    guilds: &self.guilds,
+                    expressions: &self.chat.expressions,
+                    settings: &self.chat.settings,
                 },
                 &mut self.admin.toast,
                 &mut effects,

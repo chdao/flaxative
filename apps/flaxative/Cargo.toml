@@ -42,6 +42,9 @@ clap.workspace = true
 fluxer-api = { path = "../../crates/fluxer-api" }
 flaxative-audio = { path = "../../crates/flaxative-audio" }
 flaxative-capture = { path = "../../crates/flaxative-capture" }
+# Camera backgrounds (#993): the selfie segmenter, blur and composite behind the camera's frame
+# seam (`camera_rt::FxStage`).
+flaxative-camera-fx = { path = "../../crates/flaxative-camera-fx" }
 flaxative-core = { path = "../../crates/flaxative-core" }
 fluxer-devserver = { path = "../../crates/fluxer-devserver", optional = true }
 fluxer-gateway = { path = "../../crates/fluxer-gateway" }
@@ -51,6 +54,8 @@ flaxative-media-playback = { path = "../../crates/flaxative-media-playback" }
 flaxative-platform = { path = "../../crates/flaxative-platform" }
 # Read aloud's speech runtime (`speech_rt.rs`): eSpeak NG, Kokoro, WinRT.
 flaxative-speech = { path = "../../crates/flaxative-speech" }
+# Where ONNX Runtime's library is (`library_path`), shared by read aloud and camera effects.
+flaxative-onnx = { path = "../../crates/flaxative-onnx" }
 fluxer-proto = { path = "../../crates/fluxer-proto" }
 flaxative-status-api = { path = "../../crates/flaxative-status-api" }
 flaxative-ui = { path = "../../crates/flaxative-ui" }
@@ -65,12 +70,16 @@ getrandom.workspace = true
 image.workspace = true
 log.workspace = true
 secrecy.workspace = true
+# The index of the camera backgrounds' folder (`camera_backgrounds_rt.rs`, plan Decision 4); the
+# versions `flaxative-platform` already links (no new crate).
+serde.workspace = true
 serde_json.workspace = true
 # `synced_preferences_base_hash` (Settings 14, `settings_rt.rs`); the version `flaxative-platform`
 # already links (no new crate).
 sha2.workspace = true
 thiserror.workspace = true
 time = { workspace = true, features = ["std"] }
+toml.workspace = true
 tokio = { workspace = true, features = ["signal"] }
 tracing.workspace = true
 tracing-appender.workspace = true
@@ -93,6 +102,9 @@ tokio = { workspace = true, features = ["test-util", "net", "io-util"] }
 wiremock.workspace = true
 # Captures the log of the video runtime tests (no signed URL in it).
 tracing-subscriber.workspace = true
+# The video background tests make their clips with the playback tests' encoder
+# (`flaxative-media-playback/tests/support/clips.rs`, the bundled LGPL FFmpeg's MPEG-4 and AAC).
+rsmpeg.workspace = true
 # The shell acceptance test drives the UI's window rules (`flaxative_ui::shell::Lifecycle`)
 # with iced's window ids and events, without a display.
 iced.workspace = true

@@ -577,7 +577,9 @@ jobs:
       # Free space on R: below which CI's debug dir (in the same target dir) is dropped before
       # the package build, as the Linux job's guard: run 623 started after a warm CI run had
       # left 3.9 GB free and died extracting WebRTC. The next CI run then builds cold.
-      MIN_FREE_GB: "30"
+      # Raised from 30 to 50 after run 666: the package build ran out of disk compiling xtask
+      # right after a cold CI run (ci.yaml's guard now keeps its target dir under 60 GB).
+      MIN_FREE_GB: "50"
       RELEASE_ID: ${{ needs.prepare.outputs.release_id }}
       BUILD_LOG: ${{ github.workspace }}\release-windows.log
     outputs:
@@ -701,6 +703,12 @@ jobs:
           if ($freeGb -lt [double]$env:MIN_FREE_GB -and (Test-Path $debugDir)) {
             cmd /c "rmdir /s /q `"$debugDir`" 2>&1" | Log
             "disk: removed $debugDir; ${drive}: has $([math]::Round((Get-PSDrive $drive).Free / 1GB, 1)) GB free" | Log
+          }
+          # Still short (run 666): xtask's own target dir goes too; it rebuilds in a minute.
+          $xtaskDir = "$($env:CARGO_TARGET_DIR)-xtask"
+          if ([math]::Round((Get-PSDrive $drive).Free / 1GB, 1) -lt [double]$env:MIN_FREE_GB -and (Test-Path $xtaskDir)) {
+            cmd /c "rmdir /s /q `"$xtaskDir`" 2>&1" | Log
+            "disk: removed $xtaskDir; ${drive}: has $([math]::Round((Get-PSDrive $drive).Free / 1GB, 1)) GB free" | Log
           }
           Enter-StableSource
           Invoke-Stamper

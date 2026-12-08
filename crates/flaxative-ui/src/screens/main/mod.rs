@@ -46,6 +46,7 @@
 pub mod account_state;
 pub mod add_account;
 pub mod announcements;
+pub mod background_gallery;
 pub mod banner_upload;
 pub mod call;
 pub mod calls;
@@ -270,6 +271,9 @@ pub enum Message {
     Camera(call::camera_menu::Message),
     /// Something happened in "Camera preview".
     CameraPreview(camera_preview::Message),
+    /// Something happened in "Choose background", over "Camera preview" (camera backgrounds
+    /// plan Task 11), here or over the settings' camera test.
+    BackgroundGallery(background_gallery::Message),
     /// The camera's notice modal was closed (its X, the backdrop, Escape).
     CameraNotice,
     /// A user was clicked (a member list row, a message author, a voice participant):
@@ -483,6 +487,7 @@ impl Message {
             | Self::ScreenShare(_)
             | Self::Camera(_)
             | Self::CameraPreview(_)
+            | Self::BackgroundGallery(_)
             | Self::ToggleDevices { .. }
             | Self::DropParticipant { .. }
             | Self::VoiceGameInView { .. }
@@ -1382,10 +1387,25 @@ fn route(local: &mut Local, message: Message, app: &App) -> Vec<UserAction> {
                 local.account.profile_modal.shift_only = modifiers.shift()
                     && !(modifiers.control() || modifiers.alt() || modifiers.logo());
             }
-            let actions = expressions::update(&mut local.expressions, message, app);
-            // The custom status modal's emoji, picked in the pick-one mode (Daily use 32).
-            if let Some(emoji) = local.expressions.take_picked() {
-                modals::custom_status::pick(&mut local.account.status.custom_status, emoji);
+            let mut actions = expressions::update(&mut local.expressions, message, app);
+            // An emoji picked in the pick-one mode goes to its owner: the custom status
+            // modal's (Daily use 32); the bio's is the store's `BioAction::Emoji`, inserted at
+            // the bio's cursor, and the bio takes the focus back once the picker closed (Bio
+            // editor 10).
+            match local.expressions.take_picked() {
+                Some((expressions::PickOwner::CustomStatus, emoji)) => {
+                    modals::custom_status::pick(&mut local.account.status.custom_status, emoji);
+                }
+                Some((expressions::PickOwner::Bio, emoji)) => {
+                    let closed = !local.expressions.is_open();
+                    local.settings.profile.bio_picked(closed);
+                    actions.push(UserAction::Profile(
+                        flaxative_core::profile_edit::ProfileAction::Bio(
+                            flaxative_core::profile_edit::bio::BioAction::Emoji(emoji),
+                        ),
+                    ));
+                }
+                None => {}
             }
             // An emoji picked into a composer changes its text in the store.
             for action in &actions {
@@ -1954,10 +1974,15 @@ fn route(local: &mut Local, message: Message, app: &App) -> Vec<UserAction> {
             let outcome =
                 modals::custom_status::update(&mut local.account.status.custom_status, message);
             if let Some(anchor) = outcome.pick_emoji {
-                local.expressions.open_pick_one(anchor, app);
+                local
+                    .expressions
+                    .open_pick_one(expressions::PickOwner::CustomStatus, anchor, app);
                 expression_buttons(local);
             }
-            if local.account.status.custom_status.is_none() && local.expressions.pick_one() {
+            // The modal's picker closes with it; another owner's stays.
+            if local.account.status.custom_status.is_none()
+                && local.expressions.pick_owner() == Some(expressions::PickOwner::CustomStatus)
+            {
                 local.expressions.close();
             }
             outcome.actions
@@ -2064,6 +2089,9 @@ fn route(local: &mut Local, message: Message, app: &App) -> Vec<UserAction> {
             call::camera_menu::update(&mut local.camera, message, app)
         }
         Message::CameraPreview(message) => camera_preview::update(message),
+        Message::BackgroundGallery(message) => {
+            background_gallery::update(&mut local.gallery, message, app)
+        }
         // The buttons are not there on an instance without the soundboard (#1407).
         Message::Call(call::Message::OpenSoundboard)
         | Message::Voice(voice_panel::Message::OpenSoundboard(_))
@@ -3071,7 +3099,9 @@ pub fn view<'a>(
         ),
         None => alone(screen),
     };
-    let screen = if local.expressions.pick_one() {
+    // The custom status modal's pick-one picker, over the modal; the main screen does not
+    // draw another owner's (the bio's shows over the settings).
+    let screen = if local.expressions.pick_owner() == Some(expressions::PickOwner::CustomStatus) {
         expressions::over(
             screen,
             app,
@@ -3705,9 +3735,13 @@ fn camera_menu_over<'a>(
     }
 }
 
-/// `screen` with "Camera preview" over it while the store's preview is open, and the
-/// camera's notice modal over that.
-fn camera_over<'a>(screen: Element<'a, Message>, local: &Local, app: &App) -> Element<'a, Message> {
+/// `screen` with "Camera preview" over it while the store's preview is open, "Choose
+/// background" over that while it is open, and the camera's notice modal over them.
+fn camera_over<'a>(
+    screen: Element<'a, Message>,
+    local: &'a Local,
+    app: &'a App,
+) -> Element<'a, Message> {
     let screen = match camera_preview::model(app, true) {
         Some(preview) => camera_preview::over(
             screen,
@@ -3717,6 +3751,13 @@ fn camera_over<'a>(screen: Element<'a, Message>, local: &Local, app: &App) -> El
         ),
         None => alone(screen),
     };
+    let screen = background_gallery::layer(
+        screen,
+        app,
+        &local.gallery,
+        &local.media,
+        Message::BackgroundGallery,
+    );
     match camera_preview::notice_modal(app) {
         Some(alert) => modals::voice_refusal::over(screen, &alert, Message::CameraNotice),
         None => alone(screen),
@@ -3726,8 +3767,11 @@ fn camera_over<'a>(screen: Element<'a, Message>, local: &Local, app: &App) -> El
 /// Follows the store after a snapshot: a new camera toast (spec §11), a new attachment toast
 /// (a save's outcome, a copied link: #1211), a new admin toast ("Password changed": #1551)
 /// and "Nickname updated" (#633) show with the menus' toast; the camera menu
-/// closes when the client is no longer in voice.
-pub fn sync_camera(local: &mut Local, app: &App) {
+/// closes when the client is no longer in voice. A toast of the background gallery
+/// (uploaded, replaced, removed: camera backgrounds plan Task 11) shows too, and the store
+/// is told it was shown (the actions answered), so the next one shows even when it says the
+/// same; the gallery's context menu and "Choose a GIF" close with the gallery.
+pub fn sync_camera(local: &mut Local, app: &App) -> Vec<UserAction> {
     local.account.menus.follow_store(app);
     local.account.menus.follow_cosmetics(app);
     local.account.menus.follow_nickname(app);
@@ -3736,6 +3780,18 @@ pub fn sync_camera(local: &mut Local, app: &App) {
     }
     if app.voice.connection == flaxative_core::voice::VoiceConnection::Idle {
         local.camera.menu = None;
+    }
+    if background_gallery::model(app).is_none() {
+        local.gallery.closed();
+    }
+    match background_gallery::take_toast(&mut local.gallery, app) {
+        Some(toast) => {
+            local.account.menus.show_toast(toast);
+            vec![UserAction::CameraBackground(
+                flaxative_core::voice::camera::backgrounds::BackgroundAction::DismissNotice,
+            )]
+        }
+        None => Vec::new(),
     }
 }
 

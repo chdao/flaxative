@@ -160,6 +160,8 @@ is reported as flaky and does not fail the run, and known-flaky tests are quaran
 | `crates/flaxative-video` | video frames, conversions and the `FrameBus` that carries them to the views |
 | `crates/flaxative-mf` | MediaFoundation's H.264 encoder on Windows |
 | `crates/flaxative-media-playback` | video and audio playback with the bundled FFmpeg |
+| `crates/flaxative-camera-fx` | camera backgrounds: the bundled selfie model and its session, mask shaping, blur, compositing, background pictures |
+| `crates/flaxative-onnx` | ONNX Runtime's loader and session settings, shared by read aloud and camera effects |
 | `crates/flaxative-speech` | read aloud: eSpeak NG phonemes and system voice, the Kokoro session, the voice catalogue, WinRT voices |
 | `crates/flaxative-emoji` | Unicode emoji data and the original client's emoji rules |
 | `crates/flaxative-status-api` | the companion-apps status server (`127.0.0.1:21863`) |

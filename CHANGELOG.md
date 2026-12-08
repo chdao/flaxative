@@ -41,6 +41,8 @@ How lines get their version (nothing to do per release):
 
 ### Highlights
 
+- About me in Settings → Profile highlights Markdown as you type, completes emoji after a colon and has an emoji button, as in the web app (#1098)
+- Camera: blur your background or put a picture or a looping video behind you, from Camera preview. (#993)
 - A community's icon in the community bar shows how many messages are unread there, from 1 to 99 and then 99+, in place of the small white unread mark, on servers that count them; elsewhere nothing changes
 - The member list of a community of any size now scrolls from its first member to its last: members load as you scroll, with grey placeholder rows for a moment where they have not arrived yet (#195)
 - The voice overlay can sit anywhere on the screen: Settings → Voice & video → Overlay has "Horizontal offset" and "Vertical offset" to move it away from its corner (#1059)
@@ -236,6 +238,7 @@ How lines get their version (nothing to do per release):
 
 ### Other
 
+- A community profile's About me has the same Markdown highlighting, emoji completion and emoji button as the global one (#1098)
 - Flaxative is free software under the GNU Affero General Public License, version 3 or later, the same licence as Fluxer.
 - In a call, recording a voice message mutes you and shows "Muted while recording"; your mute comes back afterwards. (#1238)
 - Voice messages show their waveform in the player. (#635)

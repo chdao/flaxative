@@ -22,6 +22,7 @@
 use std::sync::Arc;
 
 use flaxative_core::voice::CaptureTarget;
+use flaxative_core::voice::camera::backgrounds::{CameraFxCommand, FxMode};
 use flaxative_core::{
     AccountKey, ApiResult, App, Client, CoreEvent, Effect, Notification, selectors,
 };
@@ -29,6 +30,7 @@ use secrecy::SecretString;
 use tokio::sync::mpsc;
 
 use crate::account_link::{AccountLink, AccountLinks};
+use crate::camera_backgrounds_rt::CameraBackgroundsRuntime;
 use crate::camera_rt::CameraRuntime;
 use crate::capture_rt::CaptureRuntime;
 use crate::desktop_rt::DesktopRuntime;
@@ -70,6 +72,8 @@ pub(crate) struct MachineRuntime {
     pub(crate) paired: Option<PairingLists>,
     /// The camera; closed by the shutdown before anything that can wait, and when dropped.
     pub(crate) camera: CameraRuntime,
+    /// The store of custom camera backgrounds and their thumbnails.
+    pub(crate) backgrounds: CameraBackgroundsRuntime,
     pub(crate) desktop: DesktopRuntime,
     pub(crate) media: MediaRuntime,
     pub(crate) previews: Previews,
@@ -111,6 +115,7 @@ pub(crate) struct MachineParts {
     pub(crate) voice: VoiceRuntime,
     pub(crate) capture: CaptureRuntime,
     pub(crate) camera: CameraRuntime,
+    pub(crate) backgrounds: CameraBackgroundsRuntime,
     pub(crate) desktop: DesktopRuntime,
     pub(crate) media: MediaRuntime,
     pub(crate) previews: Previews,
@@ -135,6 +140,7 @@ impl MachineRuntime {
             voice,
             capture,
             camera,
+            backgrounds,
             desktop,
             media,
             previews,
@@ -154,6 +160,7 @@ impl MachineRuntime {
             capture,
             paired: None,
             camera,
+            backgrounds,
             desktop,
             media,
             previews,
@@ -247,6 +254,18 @@ impl MachineRuntime {
                 .execute_audio(command, self.context.output_volume),
             Effect::Capture(command) => self.capture.execute(command, self.context.share_target),
             Effect::Camera(command) => self.camera.execute(command),
+            // Applied at once, before a `Camera(Start)` that follows it in the same batch
+            // reaches the camera's worker (camera backgrounds spec §8.2).
+            // A custom background's picture is the store's, read on the effect's thread when a
+            // frame first needs it: nothing here waits for the disk.
+            Effect::CameraFx(CameraFxCommand::Configure(config)) => {
+                let background = match (&config.mode, &config.image) {
+                    (FxMode::Custom, Some(id)) => Some(self.backgrounds.source(id)),
+                    _ => None,
+                };
+                self.camera.configure(&config, background);
+            }
+            Effect::CameraFx(command) => self.backgrounds.execute(command),
             Effect::Clipboard(write) => {
                 let Some(link) = self.link(from, links) else {
                     return;

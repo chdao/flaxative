@@ -99,6 +99,8 @@ fn not_a_row(text: &str) -> bool {
         "Can't reach the instance",
         // Sentences in place of rows, or about them.
         "Not available in Flaxative yet.",
+        // "About me"'s placeholder, in the field drawn without its text box (Bio editor 10).
+        flaxative_core::selectors::profile_edit::BIO_PLACEHOLDER,
         // The "Badges" section while its list loads (#1095).
         "Loading…",
         "Other settings",
@@ -1057,8 +1059,12 @@ fn arrow_keys_choose_a_result() {
 #[test]
 fn the_originals_keywords_find_their_rows() {
     let items = search::index(&app_with_everything());
-    // Shown only with a recovery kit or two-factor on.
-    const CONDITIONAL: &[&str] = &["Recovery kit", "Backup codes"];
+    // Shown only with a recovery kit or two-factor on, or with a camera listed.
+    const CONDITIONAL: &[&str] = &[
+        "Recovery kit",
+        "Backup codes",
+        "Start camera test and configure effects",
+    ];
     for (label, keywords) in settings::search_keywords::KEYWORDS {
         assert!(!keywords.is_empty(), "{label}: no keywords");
         if CONDITIONAL.contains(label) {
@@ -1079,6 +1085,22 @@ fn the_originals_keywords_find_their_rows() {
     let found = flaxative_core::settings_search::search(items, "tooltip shortcuts");
     let first = &found.first().expect("a match").found[0].item;
     assert_eq!(first.label, settings::advanced::KEYBOARD_HINTS);
+}
+
+/// Bio editor plan Decision 12 (#1098 spec §12): "About me" is found by "bio", "about",
+/// "biography", "description" and "about me", on the Profile tab.
+#[test]
+fn about_me_is_found_by_bio_and_about() {
+    let items = search::index(&app());
+    for query in ["bio", "about", "biography", "description", "about me"] {
+        let found = flaxative_core::settings_search::search(items.clone(), query);
+        let row = found
+            .iter()
+            .flat_map(|tab| tab.found.iter())
+            .find(|found| found.item.label == settings::profile::ABOUT_ME)
+            .unwrap_or_else(|| panic!("{query:?} finds \"About me\""));
+        assert_eq!(row.item.tab, SettingsTab::MyProfile, "{query}");
+    }
 }
 
 /// Community profiles 10 (#1092; spec §3.6, `MyProfileIndex.ts:208-233`): "Profile type" is
@@ -1131,6 +1153,40 @@ fn profile_type_and_community_nickname_are_found() {
                 Outcome::Action(UserAction::OpenSettings(Some(SettingsTab::MyProfile)))
             ),
             "{label}: {outcome:?}"
+        );
+    }
+}
+
+/// Camera backgrounds 10 (spec D11): Settings has no background row, as the original; the
+/// camera test, which opens "Camera preview" with its Background row, is found by
+/// "background", "blur", "virtual background" and "camera effects" (this client's own
+/// keywords: the original's index has no entry for the button).
+#[test]
+fn searching_background_finds_the_camera_test() {
+    use flaxative_core::voice::DeviceId;
+    use flaxative_core::voice::camera::{CameraDeviceInfo, CameraEvent};
+    use flaxative_ui::screens::settings::voice_video::camera;
+
+    let mut app = app();
+    app.apply(flaxative_core::CoreEvent::Camera(CameraEvent::Devices(
+        vec![CameraDeviceInfo {
+            id: DeviceId("/dev/v4l/by-id/usb-Acme_Webcam-video-index0".to_owned()),
+            name: "Acme Webcam".to_owned(),
+        }],
+    )));
+    assert_eq!(
+        settings::search_keywords::for_label(camera::TEST_LABEL),
+        ["Background", "Blur", "Virtual background", "Camera effects"]
+    );
+    for query in ["background", "blur", "virtual background", "camera effects"] {
+        let found: Vec<String> =
+            flaxative_core::settings_search::search(search::index(&app), query)
+                .into_iter()
+                .flat_map(|tab| tab.found.into_iter().map(|found| found.item.label))
+                .collect();
+        assert!(
+            found.iter().any(|label| label == camera::TEST_LABEL),
+            "{query:?} finds {found:?}"
         );
     }
 }

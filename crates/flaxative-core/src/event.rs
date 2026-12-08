@@ -41,6 +41,7 @@ use crate::profiles::ProfileAnchor;
 use crate::settings::{Private, SettingsAction};
 use crate::shell::{ShellAction, ShellEvent};
 use crate::update::{UpdateAction, UpdateEvent};
+use crate::voice::camera::backgrounds::{BackgroundAction, CameraFxEvent};
 use crate::voice::camera::{CameraAction, CameraEvent};
 use crate::voice::port::{AudioEvent, CaptureEvent, DeviceId, SourceChoice, VoiceEvent};
 use crate::voice::settings::VoiceSettingChange;
@@ -94,6 +95,9 @@ pub enum CoreEvent {
     Shell(ShellEvent),
     /// The camera capture backend reported something (Camera spec §5.3).
     Camera(CameraEvent),
+    /// The camera's background effect or the store of background files reported something
+    /// (camera backgrounds spec §8.3).
+    CameraFx(CameraFxEvent),
     /// The system's offset from UTC, in minutes east, as the runtime reads it on its clock
     /// tick: a change of daylight saving time or of the system's time zone while the client
     /// runs (#1001). The startup load carries the first value
@@ -1912,6 +1916,9 @@ pub enum UserAction {
     /// The camera (Camera spec §5.3): on, off, the preview, the device, which remote
     /// cameras are shown. Camera plan Tasks 7 and 8 give each action its behaviour.
     Camera(CameraAction),
+    /// The preview's Background row and the "Choose background" gallery (camera backgrounds
+    /// spec §5.2, §5.3).
+    CameraBackground(BackgroundAction),
 
     /// The in-game voice overlay (Overlay spec §5.1): its settings, the "Toggle voice
     /// overlay" shortcut, the preview.

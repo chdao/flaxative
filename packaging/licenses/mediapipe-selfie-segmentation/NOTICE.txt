@@ -1,0 +1,13 @@
+MediaPipe Selfie Segmentation in Flaxative
+==========================================
+
+Flaxative's camera backgrounds (background blur and custom backgrounds) run Google's MediaPipe
+Selfie Segmentation model, as converted to ONNX by onnx-community
+(https://huggingface.co/onnx-community/mediapipe_selfie_segmentation, onnx/model.onnx), under
+the Apache License 2.0. The model (selfie_segmentation_256x256.onnx, 462,352 bytes, SHA-256
+3241ac4ad8aa35bdaf33946776db29f7c283a413aa0b0dacb9483594b4531aad) is compiled into the program
+unmodified; it is copied from the Fluxer fork's web client
+(fluxer_app/src/features/voice/utils/camera-effects/models/, commit
+ba98441b442f264fb3572d858e324244ec9e97ff). Nothing is downloaded.
+
+Apache License 2.0: https://www.apache.org/licenses/LICENSE-2.0

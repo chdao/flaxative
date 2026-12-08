@@ -4,13 +4,19 @@
 //!
 //! The text lives in an iced `text_editor::Content` owned by the caller. What a key does
 //! depends on the composer around it ([`KeyContext`]: the autocomplete popup, an empty text,
-//! a code fence before the cursor), which the caller works out when it draws; [`binding`] is
-//! the pure rule, [`text_area`] the widget. The rest of the composer (status rail, reply bar,
-//! buttons, popup) is `screens::main::composer`.
+//! a code fence before the cursor, a form field rather than a channel's composer), which the
+//! caller works out when it draws; [`binding`] is the pure rule, [`text_area`] the widget, and
+//! [`Mirror`] the view state that keeps the box and the store's text apart. The text's size,
+//! line height and padding are a [`Metrics`] value: the chat's ([`Metrics::CHAT`]) or a form
+//! field's ([`Metrics::FORM`], the bio editor, #1098 spec §3.1, §5.7). The rest of the
+//! composer (status rail, reply bar, buttons, popup) is `screens::main::composer`.
+
+use std::collections::VecDeque;
+use std::sync::Arc;
 
 use iced::keyboard::{Key as KeyboardKey, key};
-use iced::widget::text::LineHeight;
-use iced::widget::text_editor::{self, Binding, Content, KeyPress, Motion, TextEditor};
+use iced::widget::text::{LineHeight, Shaping, Wrapping};
+use iced::widget::text_editor::{self, Binding, Content, Cursor, KeyPress, Motion, TextEditor};
 use iced::widget::{container, stack};
 use iced::{Color, Fill, Font, Pixels, border};
 
@@ -30,6 +36,131 @@ pub const TEXT_SIZE: f32 = 16.0;
 /// `--textarea-content-offset`: `(2rem − 1.375rem) / 2` above and under the text, so one
 /// line is as high as a button (`--textarea-button-height`).
 pub const PADDING_Y: f32 = 5.0;
+
+/// The size of a text area's text and the room above and under it.
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct Metrics {
+    /// The text's size.
+    pub size: f32,
+    /// One line's height, in pixels.
+    pub line_height: f32,
+    /// Above and under the text.
+    pub padding_y: f32,
+    /// The placeholder wraps (`white-space: normal`) rather than staying on one line cut
+    /// with an ellipsis.
+    pub wrap_placeholder: bool,
+}
+
+impl Metrics {
+    /// The chat's composer: [`TEXT_SIZE`] on the message line height, [`PADDING_Y`], a
+    /// one-line placeholder.
+    pub const CHAT: Self = Self {
+        size: TEXT_SIZE,
+        line_height: DARK.layout.message_line_height,
+        padding_y: PADDING_Y,
+        wrap_placeholder: false,
+    };
+    /// A form field (the bio editor, `fork:fluxer_app/src/features/user/components/modals/
+    /// tabs/my_profile_tab/BioEditor.module.css`): 0.875 rem on 1.25 rem lines, 10 px above
+    /// and under, the placeholder wrapping (`--composer-placeholder-white-space: normal`).
+    pub const FORM: Self = Self {
+        size: 14.0,
+        line_height: 20.0,
+        padding_y: 10.0,
+        wrap_placeholder: true,
+    };
+
+    /// [`text_area`] with these metrics.
+    pub fn text_area<'a, H: iced::advanced::text::Highlighter>(
+        self,
+        id: &'static str,
+        content: &'a Content,
+        ctx: KeyContext,
+        read_only: bool,
+        highlight: Highlight<H>,
+    ) -> TextEditor<'a, H, Message, Theme> {
+        let editor = iced::widget::text_editor(content)
+            .id(id)
+            .key_binding(move |press| binding(press, &ctx))
+            .font(FONT_SANS)
+            .size(self.size)
+            .line_height(LineHeight::Absolute(Pixels(self.line_height)))
+            .padding([self.padding_y, 0.0])
+            .style(|theme: &Theme, status| text_editor::Style {
+                // The rounded box around the editor is the composer's.
+                background: Color::TRANSPARENT.into(),
+                border: border::width(0),
+                ..palette::text_editor::default(theme, status)
+            });
+        let editor = if read_only {
+            editor
+        } else {
+            editor.on_action(Message::Edit)
+        };
+        let (settings, to_format) = highlight;
+        editor.highlight_with::<H>(settings, to_format)
+    }
+
+    /// [`with_placeholder`] with these metrics: with [`Self::wrap_placeholder`] the
+    /// placeholder wraps over as many lines as it needs (its emoji are the font's glyphs,
+    /// as the text area's own are).
+    pub fn with_placeholder<'a, M: 'a>(
+        self,
+        area: Element<'a, M>,
+        content: &Content,
+        placeholder: &str,
+        images: Option<&crate::widgets::emoji::EmojiImages<'_>>,
+    ) -> Element<'a, M> {
+        self.with_placeholder_at(area, content, placeholder, images, 1.0)
+    }
+
+    /// [`Self::with_placeholder`] with the placeholder at `alpha` of its colour's opacity: a
+    /// dimmed form field's (a community without per-community profiles, #1098 spec §5.10).
+    pub fn with_placeholder_at<'a, M: 'a>(
+        self,
+        area: Element<'a, M>,
+        content: &Content,
+        placeholder: &str,
+        images: Option<&crate::widgets::emoji::EmojiImages<'_>>,
+        alpha: f32,
+    ) -> Element<'a, M> {
+        // Always a stack, so the text area keeps its place in the widget tree (and with it the
+        // keyboard focus) when the text empties or fills.
+        if !content.is_empty() || placeholder.is_empty() {
+            return stack![area, iced::widget::space()].into();
+        }
+        let color = move |theme: &Theme| {
+            palette::text_editor::default(theme, text_editor::Status::Active)
+                .placeholder
+                .scale_alpha(alpha)
+        };
+        let line: Element<'a, M> = if self.wrap_placeholder {
+            iced::widget::text(placeholder.to_owned())
+                .size(self.size)
+                .line_height(LineHeight::Absolute(Pixels(self.line_height)))
+                .font(FONT_SANS)
+                .shaping(Shaping::Advanced)
+                .wrapping(Wrapping::WordOrGlyph)
+                .width(Fill)
+                .style(move |theme: &Theme| iced::widget::text::Style {
+                    color: Some(color(theme)),
+                })
+                .into()
+        } else {
+            emoji_text::name(placeholder, images)
+                .size(self.size)
+                .line_height(self.line_height)
+                .font(FONT_SANS)
+                .width(Fill)
+                .style(move |theme: &Theme| iced::widget::text::Style {
+                    color: Some(color(theme)),
+                })
+                .into()
+        };
+        let line = container(line).padding([self.padding_y, 0.0]).width(Fill);
+        stack![area, line].into()
+    }
+}
 
 /// The footer of the inline edit box (`EditingMessageInput.tsx:337-372`), in pieces: plain
 /// text, the "cancel" link, the separator, plain text, the "save" link.
@@ -77,7 +208,8 @@ pub enum Wrap {
     Bold,
     /// Ctrl+I: `*`.
     Italic,
-    /// `__` (no key: Ctrl+U is the member list's, as in the original, #642).
+    /// Ctrl+U in a form field ([`KeyContext::form`]); no key in a channel's composer, where
+    /// Ctrl+U is the member list's, as in the original (#642).
     Underline,
     /// Ctrl+Shift+S: `~~`.
     Strikethrough,
@@ -121,6 +253,10 @@ pub struct KeyContext {
     pub in_fence: bool,
     /// This is the inline edit box: Up is the editor's.
     pub inline_edit: bool,
+    /// This is a form field (the bio, #1098 spec §5.7), not a channel's composer: Enter is a
+    /// new line and nothing sends, Up is the editor's, Ctrl+U underlines, Ctrl+I wraps even
+    /// in a blank field, a paste is the editor's (text, never an image).
+    pub form: bool,
 }
 
 /// Whether `before_cursor` (the text up to the cursor) leaves the cursor inside a ```` ``` ````
@@ -158,6 +294,7 @@ pub fn binding(press: KeyPress, ctx: &KeyContext) -> Option<Binding<Message>> {
     // attaches a clipboard image or pastes the text in the composer; the inline edit box
     // pastes text only, as the editor does.
     if !ctx.inline_edit
+        && !ctx.form
         && matches!(
             Binding::<Message>::from_key_press(press.clone()),
             Some(Binding::Paste)
@@ -169,7 +306,7 @@ pub fn binding(press: KeyPress, ctx: &KeyContext) -> Option<Binding<Message>> {
         KeyboardKey::Named(key::Named::Enter) => {
             if ctx.popup_open && !modifiers.shift() {
                 custom(Key::PopupSelect)
-            } else if modifiers.shift() || (ctx.in_fence && !modifiers.control()) {
+            } else if ctx.form || modifiers.shift() || (ctx.in_fence && !modifiers.control()) {
                 Some(Binding::Enter)
             } else {
                 custom(Key::Send)
@@ -180,7 +317,9 @@ pub fn binding(press: KeyPress, ctx: &KeyContext) -> Option<Binding<Message>> {
         KeyboardKey::Named(key::Named::ArrowDown) if ctx.popup_open && plain => {
             custom(Key::PopupDown)
         }
-        KeyboardKey::Named(key::Named::ArrowUp) if ctx.empty && !ctx.inline_edit && plain => {
+        KeyboardKey::Named(key::Named::ArrowUp)
+            if ctx.empty && !ctx.inline_edit && !ctx.form && plain =>
+        {
             custom(Key::EditLast)
         }
         KeyboardKey::Named(key::Named::Escape) => custom(Key::Escape),
@@ -189,7 +328,9 @@ pub fn binding(press: KeyPress, ctx: &KeyContext) -> Option<Binding<Message>> {
                 ("b", false) => Some(Wrap::Bold),
                 // From the composer with nothing typed, the original's inbox keybind takes
                 // Ctrl+I before the text area (#641); the inline edit box keeps it.
-                ("i", false) if !ctx.blank || ctx.inline_edit => Some(Wrap::Italic),
+                ("i", false) if !ctx.blank || ctx.inline_edit || ctx.form => Some(Wrap::Italic),
+                // A form field has no member list to open (#1098 spec §5.7).
+                ("u", false) if ctx.form => Some(Wrap::Underline),
                 ("s", true) => Some(Wrap::Strikethrough),
                 _ => None,
             };
@@ -217,8 +358,9 @@ pub type Highlight<H> = (
 );
 
 /// The text area of a composer with `id`: `content`, highlighted by `H` with `settings`, keys
-/// bound for `ctx`. `read_only` (no permission to send) takes no input. Its placeholder is
-/// drawn over it by [`with_placeholder`].
+/// bound for `ctx`, in the chat's [`Metrics::CHAT`] (a form field's is
+/// [`Metrics::text_area`] of [`Metrics::FORM`]). `read_only` (no permission to send) takes no
+/// input. Its placeholder is drawn over it by [`with_placeholder`].
 pub fn text_area<'a, H: iced::advanced::text::Highlighter>(
     id: &'static str,
     content: &'a Content,
@@ -226,28 +368,7 @@ pub fn text_area<'a, H: iced::advanced::text::Highlighter>(
     read_only: bool,
     highlight: Highlight<H>,
 ) -> TextEditor<'a, H, Message, Theme> {
-    let editor = iced::widget::text_editor(content)
-        .id(id)
-        .key_binding(move |press| binding(press, &ctx))
-        .font(FONT_SANS)
-        .size(TEXT_SIZE)
-        .line_height(LineHeight::Absolute(Pixels(
-            DARK.layout.message_line_height,
-        )))
-        .padding([PADDING_Y, 0.0])
-        .style(|theme: &Theme, status| text_editor::Style {
-            // The rounded box around the editor is the composer's.
-            background: Color::TRANSPARENT.into(),
-            border: border::width(0),
-            ..palette::text_editor::default(theme, status)
-        });
-    let editor = if read_only {
-        editor
-    } else {
-        editor.on_action(Message::Edit)
-    };
-    let (settings, to_format) = highlight;
-    editor.highlight_with::<H>(settings, to_format)
+    Metrics::CHAT.text_area(id, content, ctx, read_only, highlight)
 }
 
 /// `area` (a [`text_area`] of `content`) with `placeholder` over it while `content` is empty:
@@ -256,30 +377,189 @@ pub fn text_area<'a, H: iced::advanced::text::Highlighter>(
 /// `ChannelTextarea.module.css`). iced's own placeholder wraps, and the one-line box clipped
 /// it to its first line. The placeholder takes no input: a press goes to the text area. Its
 /// emoji ("Message #💬 general") are drawn as images from `images` (#655): a text input holds
-/// no images, so the placeholder is this overlay, not the input's own.
+/// no images, so the placeholder is this overlay, not the input's own. In the chat's
+/// [`Metrics::CHAT`]; a form field's is [`Metrics::with_placeholder`].
 pub fn with_placeholder<'a, M: 'a>(
     area: Element<'a, M>,
     content: &Content,
     placeholder: &str,
     images: Option<&crate::widgets::emoji::EmojiImages<'_>>,
 ) -> Element<'a, M> {
-    // Always a stack, so the text area keeps its place in the widget tree (and with it the
-    // keyboard focus) when the text empties or fills.
-    if !content.is_empty() || placeholder.is_empty() {
-        return stack![area, iced::widget::space()].into();
+    Metrics::CHAT.with_placeholder(area, content, placeholder, images)
+}
+
+/// A text box's text and what the store last said about it: the view state of a text area
+/// whose text the store owns (the composer's boxes, a form's rich field). A change the store
+/// makes itself (a pick, a send, a cut) reaches the box on the next [`sync`](Self::sync),
+/// while the store's texts that only echo what was typed are recognised and leave the box
+/// alone, so a snapshot that arrives late never takes keystrokes back. Its `Debug` shows
+/// lengths, never the text (a bio's privacy, #1098 spec §7).
+#[derive(Clone, Default)]
+pub struct Mirror {
+    editor: Content,
+    /// The store's text at the last sync.
+    seen: String,
+    /// Texts sent to the store whose echo has not been seen yet.
+    sent: VecDeque<String>,
+    /// The last `(text, cursor)` the store was told.
+    told: (String, usize),
+    /// An action that changes the text in the store (a send, a pick) was sent: the next
+    /// text of the store that differs is that change.
+    expecting: bool,
+}
+
+impl std::fmt::Debug for Mirror {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(
+            f,
+            "Mirror({} bytes, {} unechoed, expecting: {})",
+            self.text().len(),
+            self.sent.len(),
+            self.expecting
+        )
     }
-    let line = emoji_text::name(placeholder, images)
-        .size(TEXT_SIZE)
-        .line_height(DARK.layout.message_line_height)
-        .font(FONT_SANS)
-        .width(Fill)
-        .style(|theme: &Theme| iced::widget::text::Style {
-            color: Some(
-                palette::text_editor::default(theme, text_editor::Status::Active).placeholder,
-            ),
+}
+
+impl Mirror {
+    /// A box holding `text` with the cursor at byte `cursor`, as the store has it.
+    #[must_use]
+    pub fn new(text: &str, cursor: usize) -> Self {
+        let mut mirror = Self {
+            editor: Content::with_text(text),
+            seen: text.to_owned(),
+            sent: VecDeque::new(),
+            told: (text.to_owned(), cursor),
+            expecting: false,
+        };
+        mirror.move_cursor(cursor);
+        mirror
+    }
+
+    /// The text box's content, for [`text_area`].
+    #[must_use]
+    pub fn content(&self) -> &Content {
+        &self.editor
+    }
+
+    /// The box's text (lines joined with `\n`).
+    #[must_use]
+    pub fn text(&self) -> String {
+        self.editor.text().replace("\r\n", "\n")
+    }
+
+    /// Puts the cursor at byte `cursor`, with no selection.
+    pub fn move_cursor(&mut self, cursor: usize) {
+        let text = self.text();
+        self.editor.move_to(Cursor {
+            position: position_of(&text, cursor),
+            selection: None,
         });
-    let line = container(line).padding([PADDING_Y, 0.0]).width(Fill);
-    stack![area, line].into()
+    }
+
+    /// Takes the store's `text` (and `cursor`) in, unless it is an echo of what was typed.
+    pub fn sync(&mut self, text: &str, cursor: usize) {
+        let local = self.text();
+        if text == local {
+            self.sent.clear();
+        } else if self.expecting || text != self.seen && !self.sent.iter().any(|sent| sent == text)
+        {
+            *self = Self::new(text, cursor);
+            return;
+        } else if let Some(at) = self.sent.iter().position(|sent| sent == text) {
+            self.sent.drain(..=at);
+        }
+        text.clone_into(&mut self.seen);
+    }
+
+    /// The store is about to change the text itself: what was typed is all in.
+    pub fn expect_change(&mut self) {
+        self.sent.clear();
+        self.expecting = true;
+    }
+
+    /// Applies `action`; `Some((text, cursor))` when the store has to hear of it.
+    pub fn perform(&mut self, action: text_editor::Action) -> Option<(String, usize)> {
+        self.editor.perform(action);
+        self.changed()
+    }
+
+    fn changed(&mut self) -> Option<(String, usize)> {
+        let now = (self.text(), cursor_offset(&self.editor));
+        if now == self.told {
+            return None;
+        }
+        if now.0 != self.told.0 {
+            self.sent.push_back(now.0.clone());
+            // Typing after a send that the store refused: the store's text is this again.
+            self.expecting = false;
+        }
+        self.told.clone_from(&now);
+        Some(now)
+    }
+
+    /// Wraps the selection in `wrap`'s markers; with nothing selected, puts the cursor
+    /// between a pair of them.
+    pub fn wrap(&mut self, wrap: Wrap) -> Option<(String, usize)> {
+        match self
+            .editor
+            .selection()
+            .filter(|selection| !selection.is_empty())
+        {
+            Some(selection) => self.paste(&wrap.apply(&selection)),
+            None => {
+                self.paste(&wrap.apply(""));
+                for _ in 0..wrap.marker().len() {
+                    self.editor
+                        .perform(text_editor::Action::Move(text_editor::Motion::Left));
+                }
+                self.changed()
+            }
+        }
+    }
+
+    /// Ctrl+Backspace (Ctrl+Delete with `forward`): the selection goes, or with none the
+    /// text from the cursor to the word boundary Ctrl+Left (Ctrl+Right) moves to, as the
+    /// original's `<textarea>` deletes by words (#617).
+    pub fn delete_word(&mut self, forward: bool) -> Option<(String, usize)> {
+        let (motion, edit) = if forward {
+            (text_editor::Motion::WordRight, text_editor::Edit::Delete)
+        } else {
+            (text_editor::Motion::WordLeft, text_editor::Edit::Backspace)
+        };
+        if self
+            .editor
+            .selection()
+            .is_none_or(|selection| selection.is_empty())
+        {
+            self.editor.perform(text_editor::Action::Select(motion));
+        }
+        self.perform(text_editor::Action::Edit(edit))
+    }
+
+    /// Pastes `text` over the selection, or at the cursor.
+    pub fn paste(&mut self, text: &str) -> Option<(String, usize)> {
+        self.perform(text_editor::Action::Edit(text_editor::Edit::Paste(
+            Arc::new(text.to_owned()),
+        )))
+    }
+
+    /// What the keys depend on that the box knows (empty, blank, in a fence); the caller
+    /// adds the rest (the popup, the inline edit box, a form).
+    #[must_use]
+    pub fn key_context(&self) -> KeyContext {
+        let text = self.text();
+        let cursor = cursor_offset(&self.editor).min(text.len());
+        let mut at = cursor;
+        while !text.is_char_boundary(at) {
+            at -= 1;
+        }
+        KeyContext {
+            empty: text.is_empty(),
+            blank: text.trim().is_empty(),
+            in_fence: in_code_fence(&text[..at]),
+            ..KeyContext::default()
+        }
+    }
 }
 
 /// The byte offset of the cursor of `content` in its text (lines joined with `\n`).

@@ -18,8 +18,13 @@
 //!   `USERNAME_ALREADY_TAKEN`;
 //! - the profile (`api/user/services/UserAccountProfileService.ts:60-360`): a changed bio,
 //!   pronouns or accent colour counts against 25 per thirty minutes; a bio longer than the
-//!   account's `max_bio_length` (`bio_max`) is `CONTENT_EXCEEDS_MAX_LENGTH`; an avatar counts
-//!   against `avatar_changes_allowed` per thirty minutes, a banner against 25; any banner
+//!   account's `max_bio_length` (`bio_max`) is `CONTENT_EXCEEDS_MAX_LENGTH`; then the bio's
+//!   custom emoji are rewritten as `sanitizeCustomEmojis` does without a guild
+//!   (`:151-162`, `api/utils/EmojiUtils.ts:43-74, 76-91, 194-198`): outside code fences and
+//!   inline code, `<:name:id>` and `<a:name:id>` become `:name:` when no community of the
+//!   scenario has the emoji or the account lacks `feature_global_expressions`
+//!   (`[profile] global_expressions`); an avatar counts against `avatar_changes_allowed`
+//!   per thirty minutes, a banner against 25; any banner
 //!   without the `banner` grant is `BANNERS_REQUIRE_PREMIUM`; a picture over `avatar_max_size`
 //!   is `IMAGE_SIZE_EXCEEDS_LIMIT`, one the `image` crate cannot read (SVG aside) is
 //!   `INVALID_IMAGE_FORMAT`, a GIF avatar without `animated_avatar` is
@@ -39,9 +44,9 @@
 //!
 //! Differences, deliberate: the hash is not the first eight hex digits of an MD5 (no hashing
 //! crate for it here; a hash is opaque to the client); the avatar colour is not derived from
-//! a new avatar; formats are those the `image` crate reads, plus SVG; the content blocklist,
-//! emoji rewriting of the bio and `PRESENCE_UPDATE` to friends are not served. Rate-limit
-//! counts are taken when a change is applied, not when it is attempted.
+//! a new avatar; formats are those the `image` crate reads, plus SVG; the content blocklist
+//! and `PRESENCE_UPDATE` to friends are not served. Rate-limit counts are taken when a change
+//! is applied, not when it is attempted.
 //!
 //! No value, picture or path is logged; `Debug` of the stored state shows counts only.
 
@@ -62,6 +67,9 @@ use crate::scenario::{Mutable, World};
 
 /// The server's default `avatar_max_size` (`AVATAR_MAX_SIZE`, `LimitConstants.ts`): 10 MiB.
 const AVATAR_MAX_SIZE: u64 = 10 * 1024 * 1024;
+/// The limit that lets an account use every community's expressions everywhere
+/// (`checkUserGlobalExpressions`, `EmojiUtils.ts:111-119`).
+const FEATURE_GLOBAL_EXPRESSIONS: &str = "feature_global_expressions";
 /// `MAX_BIO_LENGTH` (`LimitConstants.ts`).
 const MAX_BIO: usize = 320;
 /// `BASE64_IMAGE_MAX_SIZE` (`LimitConstants.ts`: 100 MiB) as base64 characters
@@ -112,6 +120,10 @@ pub(crate) struct ProfileConfig {
     /// `max_bio_length`, in UTF-16 units.
     #[serde(default = "default_bio_max")]
     pub(crate) bio_max: usize,
+    /// `feature_global_expressions`: a custom emoji of any community stays in the bio (the
+    /// server's default is 0: every custom emoji of the bio becomes `:name:`).
+    #[serde(default)]
+    pub(crate) global_expressions: bool,
     /// Usernames another account holds, beside those of the fixtures' users.
     #[serde(default)]
     pub(crate) taken_usernames: Vec<String>,
@@ -153,6 +165,7 @@ impl Default for ProfileConfig {
             banner: false,
             avatar_max_size: AVATAR_MAX_SIZE,
             bio_max: MAX_BIO,
+            global_expressions: false,
             taken_usernames: Vec::new(),
             username_changes_allowed: USERNAME_CHANGES,
             avatar_changes_allowed: PROFILE_CHANGES,
@@ -349,6 +362,7 @@ pub(crate) fn announce_limits(well_known: &mut Value, config: &ProfileConfig) {
     overrides[FEATURE_ANIMATED_AVATAR] = json!(u8::from(config.animated_avatar));
     overrides[FEATURE_ANIMATED_BANNER] = json!(u8::from(config.banner));
     overrides[MAX_BIO_LENGTH] = json!(config.bio_max);
+    overrides[FEATURE_GLOBAL_EXPRESSIONS] = json!(u8::from(config.global_expressions));
     overrides["avatar_max_size"] = json!(config.avatar_max_size);
     if config.unique_usernames {
         well_known["features"]["tag_style"] = json!("none");
@@ -656,6 +670,102 @@ impl Members {
     }
 }
 
+// ---- the bio's custom emoji -------------------------------------------------------------------
+
+/// `sanitizeCustomEmojis` with no guild (`fluxer_api/src/api/utils/EmojiUtils.ts:43-74`, the
+/// branch without a guild `:194-198`), as `processBioUpdate` calls it for the global bio
+/// (`api/user/services/UserAccountProfileService.ts:151-162`).
+pub(crate) fn rewrite_bio_emoji(
+    bio: &str,
+    known: &dyn Fn(u64) -> bool,
+    global_expressions: bool,
+) -> String {
+    let escaped = escaped_contexts(bio);
+    let mut out = String::with_capacity(bio.len());
+    let mut copied = 0;
+    let mut from = 0;
+    // `CUSTOM_EMOJI_MARKDOWN_REGEX` (`:16`) run with `exec` from left to right; a match that
+    // starts in code is skipped whole (`collectEmojiMatches`, `:93-109`).
+    while let Some(found) = bio[from..].find('<') {
+        let start = from + found;
+        let Some((end, name, id)) = custom_emoji_at(bio, start) else {
+            from = start + 1;
+            continue;
+        };
+        from = end;
+        if escaped.iter().any(|range| range.contains(&start)) {
+            continue;
+        }
+        // `shouldReplaceEmoji` without a guild (`:194-198`): an emoji no community has (an id
+        // past 64 bits is none), or any emoji for an account without the grant.
+        let exists = id.parse::<u64>().is_ok_and(known);
+        if !exists || !global_expressions {
+            out.push_str(&bio[copied..start]);
+            out.push(':');
+            out.push_str(name);
+            out.push(':');
+            copied = end;
+        }
+    }
+    out.push_str(&bio[copied..]);
+    out
+}
+
+/// `/<(a)?:([^:]+):(\d+)>/` at `start` (a `<`): the end of the match, the name and the id.
+/// Nothing in the pattern can backtrack into another split: the name runs to the next `:`, the
+/// id is ASCII digits up to the `>`.
+fn custom_emoji_at(text: &str, start: usize) -> Option<(usize, &str, &str)> {
+    let rest = text.get(start + 1..)?;
+    let rest = rest.strip_prefix('a').unwrap_or(rest);
+    let rest = rest.strip_prefix(':')?;
+    let colon = rest.find(':')?;
+    let (name, rest) = (&rest[..colon], &rest[colon + 1..]);
+    if name.is_empty() {
+        return None;
+    }
+    let digits = rest.bytes().take_while(u8::is_ascii_digit).count();
+    if digits == 0 || rest.as_bytes().get(digits) != Some(&b'>') {
+        return None;
+    }
+    let id = &rest[..digits];
+    let end = text.len() - rest.len() + digits + 1;
+    Some((end, name, id))
+}
+
+/// `parseEscapedContexts` (`EmojiUtils.ts:76-91`): the code fences (```` /```[\s\S]*?```/g ````),
+/// then the inline code spans (`` /`[^`]+`/g ``) that do not start inside a fence, as byte
+/// ranges.
+fn escaped_contexts(text: &str) -> Vec<std::ops::Range<usize>> {
+    let mut contexts = Vec::new();
+    let mut from = 0;
+    while let Some(open) = text[from..].find("```").map(|at| from + at) {
+        // No closing fence after this one means none after any later one either.
+        let Some(close) = text[open + 3..].find("```").map(|at| open + 3 + at) else {
+            break;
+        };
+        contexts.push(open..close + 3);
+        from = close + 3;
+    }
+    let fences = contexts.len();
+    let mut from = 0;
+    while let Some(open) = text[from..].find('`').map(|at| from + at) {
+        let after = open + 1;
+        // `[^`]+` needs a character that is not a backtick, then the closing one.
+        if text.as_bytes().get(after).is_none_or(|byte| *byte == b'`') {
+            from = after;
+            continue;
+        }
+        let Some(close) = text[after..].find('`').map(|at| after + at) else {
+            break;
+        };
+        if !contexts[..fences].iter().any(|fence| fence.contains(&open)) {
+            contexts.push(open..close + 1);
+        }
+        from = close + 1;
+    }
+    contexts
+}
+
 // ---- the services ----------------------------------------------------------------------------
 
 pub(crate) fn rate_limited(counter: Counter, wait: Duration) -> Refused {
@@ -811,6 +921,12 @@ impl World {
                     &format!("Text must not exceed {max} {unit}."),
                 ));
             }
+            // Then `sanitizeCustomEmojis` without a guild (`:151-162`): the stored bio, the
+            // answer and `USER_UPDATE` carry the rewritten text.
+            let bio = bio.map(|text| {
+                let known = |id: u64| self.chat.emoji_animated(Snowflake(id)).is_some();
+                rewrite_bio_emoji(&text, &known, config.global_expressions)
+            });
             change.counted.push(Counter::Bio);
             change.set.push(("bio", json!(bio)));
         }
@@ -1226,5 +1342,114 @@ mod tests {
             clear: Vec::new(),
         });
         assert!(config.check().is_err());
+    }
+
+    /// The emoji of the `profile_bio` scenario's guild.
+    const WAVE: u64 = 1_554_247_000_000_000_051;
+    const PARTY: u64 = 1_554_247_000_000_000_052;
+
+    #[test]
+    fn rewriting_table() {
+        let known = |id: u64| id == WAVE || id == PARTY;
+        // (bio, with global expressions, without)
+        let table: &[(&str, &str, &str)] = &[
+            // Known: kept with the grant, its name without.
+            (
+                "hi <:wave:1554247000000000051>",
+                "hi <:wave:1554247000000000051>",
+                "hi :wave:",
+            ),
+            (
+                "<a:party:1554247000000000052>!",
+                "<a:party:1554247000000000052>!",
+                ":party:!",
+            ),
+            // Unknown: its name either way, still or animated.
+            ("<:gone:1>", ":gone:", ":gone:"),
+            ("<a:gone:2>", ":gone:", ":gone:"),
+            // An id past 64 bits is no emoji of the instance.
+            ("<:big:99999999999999999999999>", ":big:", ":big:"),
+            // The name as written is kept, not the emoji's current one.
+            (
+                "<:hello:1554247000000000051>",
+                "<:hello:1554247000000000051>",
+                ":hello:",
+            ),
+            // Two in a row.
+            (
+                "<:wave:1554247000000000051><:gone:3>",
+                "<:wave:1554247000000000051>:gone:",
+                ":wave::gone:",
+            ),
+            // Inside inline code and a fence: kept.
+            (
+                "`<:gone:1>` <:gone:1>",
+                "`<:gone:1>` :gone:",
+                "`<:gone:1>` :gone:",
+            ),
+            (
+                "```\n<:gone:1>\n``` <:gone:1>",
+                "```\n<:gone:1>\n``` :gone:",
+                "```\n<:gone:1>\n``` :gone:",
+            ),
+            // An unclosed fence or backtick protects nothing.
+            ("``` <:gone:1>", "``` :gone:", "``` :gone:"),
+            ("` <:gone:1>", "` :gone:", "` :gone:"),
+            // An inline span that starts inside a fence is not one.
+            (
+                "```a`b``` <:gone:1>`",
+                "```a`b``` :gone:`",
+                "```a`b``` :gone:`",
+            ),
+            // Not emoji: no name, no id, a letter in the id, no `>`, a stray `a`.
+            (
+                "<::1> <:x:> <:x:1a> <:x:1 <b:x:1> <:a:x:1>",
+                "<::1> <:x:> <:x:1a> <:x:1 <b:x:1> <:a:x:1>",
+                "<::1> <:x:> <:x:1a> <:x:1 <b:x:1> <:a:x:1>",
+            ),
+            // The name is anything up to the next colon, as the server's `[^:]+`.
+            ("<:a b\n😀:1>", ":a b\n😀:", ":a b\n😀:"),
+            ("<<:gone:1>>", "<:gone:>", "<:gone:>"),
+            // Mentions and shortcodes are not touched.
+            (
+                "<@1> <#2> <@&3> :smile:",
+                "<@1> <#2> <@&3> :smile:",
+                "<@1> <#2> <@&3> :smile:",
+            ),
+        ];
+        for (bio, granted, plain) in table {
+            assert_eq!(
+                rewrite_bio_emoji(bio, &known, true),
+                *granted,
+                "{bio:?} granted"
+            );
+            assert_eq!(
+                rewrite_bio_emoji(bio, &known, false),
+                *plain,
+                "{bio:?} not granted"
+            );
+        }
+    }
+
+    #[test]
+    fn rewriting_never_panics_and_never_lengthens() {
+        let known = |id: u64| id == WAVE;
+        let pieces = [
+            "<", ">", ":", "a", "1", "`", "```", "😀", "wave", "<:", "\n", "é",
+        ];
+        // Every sequence of four pieces.
+        let n = pieces.len();
+        for code in 0..n.pow(4) {
+            let mut text = String::new();
+            let mut rest = code;
+            for _ in 0..4 {
+                text.push_str(pieces[rest % n]);
+                rest /= n;
+            }
+            for global in [false, true] {
+                let out = rewrite_bio_emoji(&text, &known, global);
+                assert!(utf16_len(&out) <= utf16_len(&text), "{text:?}");
+            }
+        }
     }
 }

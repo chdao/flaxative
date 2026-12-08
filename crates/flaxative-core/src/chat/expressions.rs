@@ -1437,7 +1437,7 @@ fn unicode_emoji_at(text: &str) -> Option<(usize, &'static str)> {
 
 /// Whether the instance gives the user every guild's expressions everywhere (the
 /// `feature_global_expressions` limit, which premium raises).
-fn global_expressions(session: &Session, guild_features: &BTreeSet<String>) -> bool {
+pub(crate) fn global_expressions(session: &Session, guild_features: &BTreeSet<String>) -> bool {
     session.limits.as_deref().is_some_and(|config| {
         limits::resolve(
             config,

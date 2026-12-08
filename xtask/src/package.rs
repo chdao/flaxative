@@ -810,8 +810,24 @@ pub(crate) fn stage_licenses(
         .with_context(|| format!("write {}", dest.join("ffmpeg/NOTICE.txt").display()))?;
     espeak_ng::stage_licenses(root, dest)?;
     onnxruntime::stage_licenses(root, dest)?;
+    stage_model_notices(root, dest)?;
     let assets = notices::stage(root, dest)?;
     eprintln!("==> xtask package: {assets} licence and provenance files of the bundled assets");
+    Ok(())
+}
+
+/// The notices of the models compiled into the client, copied from `packaging/licenses/` into
+/// `dest`: `mediapipe-selfie-segmentation/NOTICE.txt` (camera backgrounds, #993).
+pub(crate) const MODEL_NOTICES: [&str; 1] = ["mediapipe-selfie-segmentation/NOTICE.txt"];
+
+fn stage_model_notices(root: &Path, dest: &Path) -> Result<()> {
+    for notice in MODEL_NOTICES {
+        let (from, to) = (root.join(LICENSES_DIR).join(notice), dest.join(notice));
+        if let Some(dir) = to.parent() {
+            fs::create_dir_all(dir).with_context(|| format!("create {}", dir.display()))?;
+        }
+        fs::copy(&from, &to).with_context(|| format!("copy {}", from.display()))?;
+    }
     Ok(())
 }
 
@@ -1392,6 +1408,21 @@ mod tests {
     use super::*;
 
     /// #1577: the package fails unless the exe reaches the bundled FFmpeg.
+    #[test]
+    fn model_notices_are_staged() {
+        let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("..");
+        let scratch = tempfile::tempdir().unwrap();
+        stage_model_notices(&root, scratch.path()).unwrap();
+        let notice = fs::read_to_string(
+            scratch
+                .path()
+                .join("mediapipe-selfie-segmentation/NOTICE.txt"),
+        )
+        .unwrap();
+        assert!(notice.contains("MediaPipe Selfie Segmentation"), "{notice}");
+        assert!(notice.contains("Apache License 2.0"), "{notice}");
+    }
+
     #[test]
     fn the_ffmpeg_check_line_must_say_ok() {
         let report = "flaxative 0.1.0\nffmpeg licence: LGPL\nffmpeg check: ok\n";

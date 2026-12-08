@@ -30,6 +30,7 @@ use crate::event::{CoreEvent, SettingsTab, UserAction};
 use crate::machine::MachineVoice;
 use crate::persist::PersistResult;
 use crate::voice::Voice;
+use crate::voice::camera::backgrounds::BackgroundId;
 use crate::voice::port::{
     AudioCommand, AudioDevice, AudioEvent, CaptureConfig, Denoise, DeviceId, GateLevel,
     GateThreshold, VoiceEvent,
@@ -67,6 +68,50 @@ pub const MAX_ENCODER_GPU_ID_BYTES: usize = 128;
 /// The longest [`VideoSettings::device_audio_input`] kept, in bytes (a sound server's node
 /// name or a Windows endpoint id is well under it).
 pub const MAX_DEVICE_AUDIO_INPUT_BYTES: usize = 512;
+/// "Blur strength"'s default (`VoiceSettings.ts:54-56`; camera backgrounds spec §3.1).
+pub const BLUR_STRENGTH_DEFAULT: u8 = 50;
+/// "Blur strength"'s highest value; the lowest is 0.
+pub const BLUR_STRENGTH_MAX: u8 = 100;
+/// The longest custom background id kept, in bytes (the runtime's are 16).
+pub const MAX_BACKGROUND_ID_BYTES: usize = 64;
+
+/// The camera's background (`backgroundImageId`, `VoiceSettings.ts:39-40`; camera
+/// backgrounds spec §5.1): stored as `none`, `blur` or the custom background's id.
+#[derive(Clone, Debug, Default, PartialEq, Eq, Hash)]
+pub enum CameraBackground {
+    /// "No background": the camera as it is.
+    #[default]
+    None,
+    /// "Blur": the background blurred at [`VideoSettings::background_blur_strength`].
+    Blur,
+    /// A custom background of the gallery. One the gallery does not hold reads as
+    /// [`CameraBackground::None`]
+    /// ([`effective_background`](crate::voice::camera::backgrounds::effective_background)).
+    Image(BackgroundId),
+}
+
+impl CameraBackground {
+    /// The value of the settings file.
+    #[must_use]
+    pub fn as_stored(&self) -> &str {
+        match self {
+            Self::None => "none",
+            Self::Blur => "blur",
+            Self::Image(id) => &id.0,
+        }
+    }
+
+    /// The value of the settings file back; an empty or overlong id is "No background".
+    #[must_use]
+    pub fn parse(text: &str) -> Self {
+        match text {
+            "none" => Self::None,
+            "blur" => Self::Blur,
+            id if id.is_empty() || id.len() > MAX_BACKGROUND_ID_BYTES => Self::None,
+            id => Self::Image(BackgroundId(id.to_owned())),
+        }
+    }
+}
 
 /// A microphone can send two channels from this channel bitrate on (the original's
 /// `STEREO_VOICE_MIN_AUDIO_BITRATE_BPS`).
@@ -664,6 +709,11 @@ pub struct VideoSettings {
     /// "Listen to this device" (Capture card spec §5.4, a native addition): a device
     /// share's sound also plays locally. Off by default.
     pub device_audio_monitor: bool,
+    /// The camera's background (camera backgrounds spec §5.1), stored as
+    /// `background_image_id`.
+    pub background: CameraBackground,
+    /// "Blur strength", 0–[`BLUR_STRENGTH_MAX`] (`backgroundBlurStrength`).
+    pub background_blur_strength: u8,
 }
 
 impl Default for VideoSettings {
@@ -704,6 +754,8 @@ impl Default for VideoSettings {
             skip_hide_own_camera_confirm: false,
             device_audio_input: None,
             device_audio_monitor: false,
+            background: CameraBackground::None,
+            background_blur_strength: BLUR_STRENGTH_DEFAULT,
         }
     }
 }
@@ -765,6 +817,12 @@ impl VideoSettings {
                 self.device_audio_input.clone_from(input);
             }
             VoiceSettingChange::DeviceAudioMonitor(on) => self.device_audio_monitor = *on,
+            VoiceSettingChange::CameraBackground(background) => {
+                self.background.clone_from(background);
+            }
+            VoiceSettingChange::BackgroundBlurStrength(strength) => {
+                self.background_blur_strength = *strength;
+            }
             _ => {}
         }
     }
@@ -781,6 +839,12 @@ impl VideoSettings {
         }
         if self.screen_share_bitrate == Some(0) {
             self.screen_share_bitrate = None;
+        }
+        self.background_blur_strength = self.background_blur_strength.min(BLUR_STRENGTH_MAX);
+        if let CameraBackground::Image(id) = &self.background
+            && (id.0.is_empty() || id.0.len() > MAX_BACKGROUND_ID_BYTES)
+        {
+            self.background = CameraBackground::None;
         }
         if self
             .encoder_gpu
@@ -899,6 +963,12 @@ pub enum VoiceSettingChange {
     DeviceAudioMonitor(bool),
     /// "Capture device audio" (`share_device_audio`).
     ShareDeviceAudio(bool),
+    // Camera backgrounds (camera backgrounds spec §5.1): while the camera's capture is open,
+    // each change configures the effect anew.
+    /// A tile of the "Choose background" gallery.
+    CameraBackground(CameraBackground),
+    /// "Blur strength", 0–100; brought into range.
+    BackgroundBlurStrength(u8),
 }
 
 impl std::fmt::Debug for VoiceSettingChange {
@@ -971,6 +1041,8 @@ impl std::fmt::Debug for VoiceSettingChange {
             DeviceAudioInput,
             DeviceAudioMonitor,
             ShareDeviceAudio,
+            CameraBackground,
+            BackgroundBlurStrength,
         )
     }
 }
@@ -1154,6 +1226,11 @@ impl VoiceSettings {
             ),
             ("camera_resolution", text(video.camera_resolution.as_str())),
             ("mirror_camera", StoredValue::Bool(video.mirror_camera)),
+            ("background_image_id", text(video.background.as_stored())),
+            (
+                "background_blur_strength",
+                int(video.background_blur_strength),
+            ),
             (
                 "screenshare_resolution",
                 text(video.screenshare_resolution.as_str()),
@@ -1397,6 +1474,15 @@ impl VoiceSettings {
                 value.text().and_then(CameraResolution::parse),
             ),
             "mirror_camera" => put(&mut video.mirror_camera, value.bool()),
+            "background_image_id" => {
+                video.background = value
+                    .text()
+                    .map_or(CameraBackground::None, CameraBackground::parse);
+            }
+            "background_blur_strength" => put(
+                &mut video.background_blur_strength,
+                value.percent(BLUR_STRENGTH_MAX),
+            ),
             "screenshare_resolution" => put(
                 &mut video.screenshare_resolution,
                 value.text().and_then(ScreenshareResolution::parse),

@@ -417,6 +417,10 @@ pub struct MediaInfo {
     /// The camera back end and the cameras' names (Camera spec §5.5); `None` leaves the
     /// lines out.
     pub camera: Option<CameraInfo>,
+    /// Whether ONNX Runtime's library, which camera background effects need, is where the
+    /// client looks for it (`flaxative_onnx::library_path`); `None` leaves the line out.
+    /// Nothing is loaded to say so.
+    pub onnx_runtime: Option<bool>,
     /// The name of the input a device share's line input has open (Capture card spec §5.2);
     /// `None` when it is closed, as it always is in a `--debug-info` run.
     pub line_input: Option<String>,
@@ -431,8 +435,16 @@ impl MediaInfo {
             decode,
             gpus: Vec::new(),
             camera: None,
+            onnx_runtime: None,
             line_input: None,
         }
+    }
+
+    /// With whether ONNX Runtime's library was found (camera background effects).
+    #[must_use]
+    pub fn with_onnx_runtime(mut self, found: bool) -> Self {
+        self.onnx_runtime = Some(found);
+        self
     }
 
     /// With the line input open on the input named `name`.
@@ -471,6 +483,7 @@ impl MediaInfo {
         Self::new(capture, codecs.encode, codecs.decode)
             .with_gpus(codecs.gpus)
             .with_camera(camera)
+            .with_onnx_runtime(flaxative_onnx::library_path().is_file())
     }
 
     /// The section's lines.
@@ -511,6 +524,14 @@ impl MediaInfo {
             for name in &camera.devices {
                 let _ = writeln!(out, "camera device: {name}");
             }
+        }
+        // Found or missing only: never the library's path (a home directory in development).
+        if let Some(found) = self.onnx_runtime {
+            let _ = writeln!(
+                out,
+                "camera effects: ONNX Runtime {}",
+                if found { "found" } else { "missing" }
+            );
         }
         let mut encode = self.encode.iter().map(|cap| cap.codec);
         let _ = writeln!(out, "encode: {}", names(&mut encode));

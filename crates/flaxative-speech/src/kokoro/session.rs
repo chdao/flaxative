@@ -10,13 +10,12 @@
 use std::path::Path;
 
 use ort::session::Session as OrtSession;
-use ort::session::builder::GraphOptimizationLevel;
 use ort::value::Tensor;
 
 /// The model's output rate.
 pub const SAMPLE_RATE: u32 = 24_000;
-/// Intra-op threads (Charles's cap, spec G4).
-pub const INTRA_THREADS: usize = 2;
+/// Intra-op threads (Charles's cap, spec G4): the shared loader's.
+pub const INTRA_THREADS: usize = flaxative_onnx::INTRA_THREADS;
 /// Rows of a voice table, and its width.
 pub const STYLE_ROWS: usize = 510;
 pub const STYLE_DIM: usize = 256;
@@ -41,29 +40,11 @@ pub enum SessionError {
 /// Loads ONNX Runtime from `library` (`FLUXER_ORT_DYLIB` in tests, the packaged file in the
 /// app), or by its default name when `None`. Idempotent: the first library loaded stays.
 ///
-/// `ort` panics when the library cannot be loaded; that panic is caught here and becomes
-/// [`SessionError::Runtime`], so a missing or broken library never takes the client down.
+/// `flaxative_onnx::init_runtime`, shared with the camera effect: `ort`'s panic on a library
+/// that cannot be loaded is caught there and becomes [`SessionError::Runtime`], so a missing or
+/// broken library never takes the client down.
 pub fn init_runtime(library: Option<&Path>) -> Result<(), SessionError> {
-    if let Some(path) = library
-        && !path.is_file()
-    {
-        return Err(SessionError::Runtime(
-            "the library file is missing".to_owned(),
-        ));
-    }
-    let path = library.map(|path| path.to_string_lossy().into_owned());
-    let attempt = std::panic::catch_unwind(move || {
-        let builder = match path {
-            Some(path) => ort::init_from(path),
-            None => ort::init(),
-        };
-        builder.with_name("flaxative-kokoro").commit().map(|_| ())
-    });
-    match attempt {
-        Ok(Ok(())) => Ok(()),
-        Ok(Err(error)) => Err(SessionError::Runtime(error.to_string())),
-        Err(_) => Err(SessionError::Runtime("the library did not load".to_owned())),
-    }
+    flaxative_onnx::init_runtime(library).map_err(|error| SessionError::Runtime(error.0))
 }
 
 /// A loaded Kokoro model.
@@ -83,19 +64,10 @@ impl std::fmt::Debug for Session {
 impl Session {
     /// Loads `model` (after [`init_runtime`]) with the thread cap.
     pub fn load(model: &Path) -> Result<Session, SessionError> {
-        let model_error = |error: ort::Error| SessionError::Model(error.to_string());
-        let inner = OrtSession::builder()
-            .map_err(model_error)?
-            .with_optimization_level(GraphOptimizationLevel::Level3)
-            .map_err(model_error)?
-            .with_intra_threads(INTRA_THREADS)
-            .map_err(model_error)?
-            .with_inter_threads(1)
-            .map_err(model_error)?
-            .with_intra_op_spinning(false)
-            .map_err(model_error)?
+        let inner = flaxative_onnx::session_builder()
+            .map_err(|error| SessionError::Model(error.0))?
             .commit_from_file(model)
-            .map_err(model_error)?;
+            .map_err(|error| SessionError::Model(error.to_string()))?;
         Ok(Session {
             inner,
             threads: INTRA_THREADS,

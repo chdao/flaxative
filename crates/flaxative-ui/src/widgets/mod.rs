@@ -44,6 +44,8 @@
 //!   message (#946).
 //! - [`text_input`]: the web app's form `Input` with its label and inline error
 //!   (`features/ui/components/form/FormInput.module.css`), and its multi-line `Textarea`.
+//! - [`rich_field`]: a rich form field (the bio editor, #1098): Markdown highlighted as
+//!   typed, emoji completion, an emoji button and the counter inside the border.
 //! - [`rich_text`]: message content drawn from the Markdown AST (Foundation spec §5.2).
 //! - [`reorder`]: drag a row of a vertical list to another place in it (the channel list,
 //!   the roles list; Server administration spec §8).
@@ -97,6 +99,7 @@ pub mod popout;
 pub mod qr;
 pub mod reorder;
 pub mod resizable_split;
+pub mod rich_field;
 pub mod rich_text;
 pub mod round_image;
 // Member list ranges 7 (#195): the placeholder of a member row not loaded yet.

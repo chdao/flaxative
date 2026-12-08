@@ -805,6 +805,7 @@ fn effect_name(effect: &Effect) -> &'static str {
         Effect::Audio(_) => "Audio",
         Effect::Capture(_) => "Capture",
         Effect::Camera(_) => "Camera",
+        Effect::CameraFx(_) => "CameraFx",
         Effect::Upload(_) => "Upload",
         Effect::Clipboard(_) => "Clipboard",
         Effect::OpenFileDialog(_) => "OpenFileDialog",

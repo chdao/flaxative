@@ -8,7 +8,7 @@
 //! The popup's state ([`AutocompleteState`]) lives with the composer, which moves the
 //! selection and applies a pick (`chat::composer`).
 
-use std::collections::HashSet;
+use std::collections::{BTreeSet, HashSet};
 use std::ops::Range;
 
 use flaxative_emoji::{MatchTier, SkinTone, dataset, match_tier, normalize_query, search_with};
@@ -17,10 +17,12 @@ use fluxer_proto::{ChannelType, Permissions, Snowflake};
 
 use super::ChatCtx;
 use super::composer::MentionKind;
-use super::expressions::Expressions;
+use super::expressions::{Expressions, global_expressions};
 use super::port::EmojiRef;
 use super::settings::ChatSettings;
 use crate::app::App;
+use crate::guilds::Guilds;
+use crate::session::Session;
 
 /// At most this many results per kind (the original slices each list to 10).
 pub const MAX_RESULTS: usize = 10;
@@ -36,6 +38,27 @@ pub struct AutocompleteState {
     pub dismissed: bool,
     /// The trigger the popup is for.
     pub trigger: Option<Trigger>,
+}
+
+impl AutocompleteState {
+    /// Follows the trigger text: a new trigger selects the first result and clears
+    /// `dismissed`; the same trigger keeps both. `None` (nothing to complete) also resets them.
+    pub fn follow(&mut self, trigger: Option<Trigger>) {
+        if self.trigger != trigger {
+            self.trigger = trigger;
+            self.selected = 0;
+            self.dismissed = false;
+        }
+    }
+}
+
+/// Where emoji would be used: in a channel's composer, or outside any channel (the profile's
+/// bio), where a custom emoji is usable only with global expressions
+/// ([`usable`](super::expressions::usable) with no channel).
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Place {
+    Channel(Snowflake),
+    Anywhere,
 }
 
 /// What the text before the cursor asks to complete, with the query typed after the trigger.
@@ -209,6 +232,16 @@ pub(crate) fn detect(text: &str, cursor: usize) -> Option<(Trigger, Range<usize>
     None
 }
 
+/// The `:query` before `cursor` and the byte range a pick replaces; nothing for any other
+/// trigger (`@`, `#`, `/` and `+:` complete nothing outside the composer, bio editor spec §5.6).
+#[must_use]
+pub fn emoji_trigger(text: &str, cursor: usize) -> Option<(String, Range<usize>)> {
+    match detect(text, cursor)? {
+        (Trigger::Emoji(query), range) => Some((query, range)),
+        _ => None,
+    }
+}
+
 /// `^\s*\+:([a-z0-9_+~-]*):?$`, any case (`EMOJI_REACTION_REGEX`).
 pub(crate) fn react_query(text: &str) -> Option<&str> {
     let rest = text.trim_start().strip_prefix("+:")?;
@@ -242,6 +275,64 @@ pub fn results(app: &App, channel: Snowflake, trigger: &Trigger) -> Vec<Autocomp
     build(&sources, channel, trigger)
 }
 
+/// The emoji section for `query` in `place`, as the composer's `:` trigger lists it; empty
+/// when nothing matches or while logged out.
+#[must_use]
+pub fn emoji_results(app: &App, place: Place, query: &str) -> Vec<AutocompleteSection> {
+    let Some(ctx) = ChatCtx::of(app) else {
+        return Vec::new();
+    };
+    let items = match place {
+        Place::Channel(_) => {
+            let sources = Sources {
+                ctx: &ctx,
+                expressions: &app.chat.expressions,
+                settings: &app.chat.settings,
+            };
+            emoji(&sources, place, query)
+        }
+        Place::Anywhere => {
+            return emoji_results_anywhere(
+                &app.guilds,
+                &app.chat.expressions,
+                &app.chat.settings,
+                &app.session,
+                query,
+            );
+        }
+    };
+    emoji_section(items)
+}
+
+/// [`emoji_results`] outside any channel, from the parts of the store it reads: the bio
+/// editor's reducer, which has no [`App`], lists the same results as the selector.
+pub(crate) fn emoji_results_anywhere(
+    guilds: &Guilds,
+    expressions: &Expressions,
+    settings: &ChatSettings,
+    session: &Session,
+    query: &str,
+) -> Vec<AutocompleteSection> {
+    if session.user().is_none() {
+        return Vec::new();
+    }
+    let custom = || {
+        custom_emoji_anywhere(guilds, expressions, session)
+            .into_iter()
+            .map(|(guild, emoji)| (Some(guild), emoji))
+            .collect()
+    };
+    emoji_section(emoji_items(custom, expressions, settings, query))
+}
+
+fn emoji_section(items: Vec<AutocompleteItem>) -> Vec<AutocompleteSection> {
+    if items.is_empty() {
+        Vec::new()
+    } else {
+        vec![section(SectionKind::Emoji, items)]
+    }
+}
+
 pub(crate) fn build(
     sources: &Sources<'_>,
     channel: Snowflake,
@@ -254,7 +345,10 @@ pub(crate) fn build(
             channels(sources, channel, q),
         )],
         Trigger::Emoji(q) | Trigger::React(q) => {
-            vec![section(SectionKind::Emoji, emoji(sources, channel, q))]
+            vec![section(
+                SectionKind::Emoji,
+                emoji(sources, Place::Channel(channel), q),
+            )]
         }
         Trigger::Sticker(q) => vec![section(
             SectionKind::Stickers,
@@ -513,19 +607,64 @@ pub(crate) fn usable_custom_emoji(
     else {
         return (None, Vec::new());
     };
-    let emojis = expressions
+    (
+        Some(guild_id),
+        guild_emojis(ctx.guilds, expressions, guild_id),
+    )
+}
+
+/// The custom emoji usable outside any channel: every emoji of every guild the user is in
+/// when the account has global expressions, none otherwise (`ExpressionPermissionUtils.ts:68-106`
+/// with no channel and no guild). A typed `:name:` outside any channel resolves against it.
+pub(crate) fn usable_custom_emoji_anywhere(
+    guilds: &Guilds,
+    expressions: &Expressions,
+    session: &Session,
+) -> Vec<GuildEmoji> {
+    custom_emoji_anywhere(guilds, expressions, session)
+        .into_iter()
+        .map(|(_, emoji)| emoji)
+        .collect()
+}
+
+/// [`usable_custom_emoji_anywhere`] with each emoji's guild, guilds by id.
+fn custom_emoji_anywhere(
+    guilds: &Guilds,
+    expressions: &Expressions,
+    session: &Session,
+) -> Vec<(Snowflake, GuildEmoji)> {
+    if !global_expressions(session, &BTreeSet::new()) {
+        return Vec::new();
+    }
+    let mut ids: Vec<Snowflake> = guilds.by_id.keys().copied().collect();
+    ids.sort_unstable();
+    ids.into_iter()
+        .flat_map(|guild_id| {
+            guild_emojis(guilds, expressions, guild_id)
+                .into_iter()
+                .map(move |emoji| (guild_id, emoji))
+        })
+        .collect()
+}
+
+/// A guild's emoji: the expressions' list, or the guild record's while that is empty.
+fn guild_emojis(
+    guilds: &Guilds,
+    expressions: &Expressions,
+    guild_id: Snowflake,
+) -> Vec<GuildEmoji> {
+    expressions
         .guild_emojis
         .get(&guild_id)
         .filter(|emojis| !emojis.is_empty())
         .cloned()
         .or_else(|| {
-            ctx.guilds
+            guilds
                 .by_id
                 .get(&guild_id)
                 .map(|record| record.guild.emojis.clone())
         })
-        .unwrap_or_default();
-    (Some(guild_id), emojis)
+        .unwrap_or_default()
 }
 
 /// The frecency's "now": the store has no clock, so the newest use stands in for it, and
@@ -540,17 +679,38 @@ fn frecency_now(expressions: &Expressions) -> i64 {
         .unwrap_or(0)
 }
 
-fn emoji(sources: &Sources<'_>, channel_id: Snowflake, q: &str) -> Vec<AutocompleteItem> {
-    let expressions = sources.expressions;
+fn emoji(sources: &Sources<'_>, place: Place, q: &str) -> Vec<AutocompleteItem> {
+    let custom = || match place {
+        Place::Channel(channel_id) => {
+            let (guild, emojis) = usable_custom_emoji(sources.ctx, sources.expressions, channel_id);
+            emojis.into_iter().map(|emoji| (guild, emoji)).collect()
+        }
+        Place::Anywhere => {
+            custom_emoji_anywhere(sources.ctx.guilds, sources.expressions, sources.ctx.session)
+                .into_iter()
+                .map(|(guild, emoji)| (Some(guild), emoji))
+                .collect()
+        }
+    };
+    emoji_items(custom, sources.expressions, sources.settings, q)
+}
+
+/// The emoji results for `q`: the custom emoji `custom` lists (each with its guild, asked for
+/// only when custom emoji are completed) and the Unicode emoji, frecency first.
+fn emoji_items(
+    custom: impl FnOnce() -> Vec<(Option<Snowflake>, GuildEmoji)>,
+    expressions: &Expressions,
+    settings: &ChatSettings,
+    q: &str,
+) -> Vec<AutocompleteItem> {
     let now = frecency_now(expressions);
     let query = normalize_query(q);
     let tone = expressions.skin_tone;
     // (match tier, frecency, name, item)
     let mut found: Vec<(Option<MatchTier>, f64, String, AutocompleteItem)> = Vec::new();
 
-    if sources.settings.autocomplete_custom_emojis {
-        let (guild, emojis) = usable_custom_emoji(sources.ctx, expressions, channel_id);
-        for emoji in emojis {
+    if settings.autocomplete_custom_emojis {
+        for (guild, emoji) in custom() {
             let tier = match_tier(&[emoji.name.as_str()], &[], &query);
             if tier.is_none() && !query.is_empty() {
                 continue;
@@ -571,7 +731,7 @@ fn emoji(sources: &Sources<'_>, channel_id: Snowflake, q: &str) -> Vec<Autocompl
             ));
         }
     }
-    if sources.settings.autocomplete_default_emojis {
+    if settings.autocomplete_default_emojis {
         let score = |name: &str| expressions.frecency.score(&format!("unicode:{name}"), now);
         for emoji in search_with(&query, MAX_RESULTS * 4, |emoji| score(emoji.name())) {
             let names: Vec<&str> = emoji.names().iter().map(String::as_str).collect();

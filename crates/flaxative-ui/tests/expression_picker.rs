@@ -8,11 +8,14 @@
 
 use flaxative_core::chat::PickTarget;
 use flaxative_core::selectors::{EmojiPickerModel, PickerFilter, emoji_picker};
-use flaxative_core::{ApiResult, App, Auth, CoreConfig, CoreEvent, UserAction};
+use flaxative_core::{ApiResult, App, Auth, CoreConfig, CoreEvent, SettingsTab, UserAction};
+use flaxative_ui::Local;
+use flaxative_ui::screens::main;
 use flaxative_ui::screens::main::composer::InputButton;
 use flaxative_ui::screens::main::expressions::{
-    self, DEFAULT_SIZE, Edge, Message, State, Tab, emoji_grid, skin_tone, stickers,
+    self, DEFAULT_SIZE, Edge, Message, PickOwner, State, Tab, emoji_grid, skin_tone, stickers,
 };
+use flaxative_ui::screens::main::modals::custom_status;
 use flaxative_ui::widgets::emoji::{self as emoji_widget, EmojiRef as WidgetEmoji};
 use fluxer_proto::{GatewayEvent, Snowflake};
 use iced::keyboard::Modifiers;
@@ -840,4 +843,215 @@ fn sticker_keys_and_folding() {
         &app,
     );
     assert!(actions.is_empty(), "{actions:?}");
+}
+
+// The pick-one mode's owner (Bio editor plan, Task 8; spec §5.5): the custom status modal
+// and the bio both pick one emoji outside any channel; the bio keeps the picker open with
+// Shift, the custom status modal does not.
+
+/// The first emoji of the open picker that is not locked: (section, item, emoji).
+fn first_usable(app: &App, state: &State) -> (usize, usize, flaxative_core::chat::EmojiRef) {
+    let model = expressions::emoji_model(app, state);
+    model
+        .sections
+        .iter()
+        .enumerate()
+        .find_map(|(section, cells)| {
+            cells
+                .items
+                .iter()
+                .position(|cell| !cell.locked)
+                .map(|item| (section, item, cells.items[item].emoji.clone()))
+        })
+        .expect("an emoji to pick")
+}
+
+fn pick(state: &mut State, app: &App, (section, item): (usize, usize)) -> Vec<UserAction> {
+    expressions::update(
+        state,
+        Message::Emoji(emoji_grid::Message::Pick(section, item)),
+        app,
+    )
+}
+
+#[test]
+fn bio_pick_is_taken_with_its_owner() {
+    let app = app();
+    let mut state = State::default();
+    state.open_pick_one(PickOwner::Bio, anchor(), &app);
+    assert!(state.is_open());
+    assert!(state.pick_one());
+    assert_eq!(state.pick_owner(), Some(PickOwner::Bio));
+    assert_eq!(state.take_picked(), None, "nothing picked yet");
+
+    let (section, item, emoji) = first_usable(&app, &state);
+    let actions = pick(&mut state, &app, (section, item));
+    assert!(actions.is_empty(), "nothing goes to the store: {actions:?}");
+    assert!(!state.is_open(), "a pick without Shift closes the picker");
+    assert_eq!(state.pick_owner(), None);
+    assert!(!state.pick_one());
+    assert_eq!(state.take_picked(), Some((PickOwner::Bio, emoji)));
+    assert_eq!(state.take_picked(), None, "taken once");
+}
+
+#[test]
+fn bio_pick_with_shift_keeps_the_picker_open() {
+    let app = app();
+    let mut state = State::default();
+    state.open_pick_one(PickOwner::Bio, anchor(), &app);
+    let (section, item, emoji) = first_usable(&app, &state);
+
+    let _ = expressions::update(&mut state, Message::Modifiers(Modifiers::SHIFT), &app);
+    let actions = pick(&mut state, &app, (section, item));
+    assert!(actions.is_empty(), "{actions:?}");
+    assert!(state.is_open(), "Shift keeps the bio's picker open");
+    assert_eq!(state.pick_owner(), Some(PickOwner::Bio));
+    assert_eq!(state.take_picked(), Some((PickOwner::Bio, emoji.clone())));
+
+    // A second pick with Shift is taken as well.
+    let _ = pick(&mut state, &app, (section, item));
+    assert!(state.is_open());
+    assert_eq!(state.take_picked(), Some((PickOwner::Bio, emoji.clone())));
+
+    // Shift let go: the next pick closes it.
+    let _ = expressions::update(&mut state, Message::Modifiers(Modifiers::empty()), &app);
+    let _ = pick(&mut state, &app, (section, item));
+    assert!(!state.is_open());
+    assert_eq!(state.take_picked(), Some((PickOwner::Bio, emoji)));
+}
+
+#[test]
+fn custom_status_pick_closes_even_with_shift() {
+    let app = app();
+    let mut state = State::default();
+    state.open_pick_one(PickOwner::CustomStatus, anchor(), &app);
+    assert_eq!(state.pick_owner(), Some(PickOwner::CustomStatus));
+    let (section, item, emoji) = first_usable(&app, &state);
+
+    let _ = expressions::update(&mut state, Message::Modifiers(Modifiers::SHIFT), &app);
+    let actions = pick(&mut state, &app, (section, item));
+    assert!(actions.is_empty(), "{actions:?}");
+    assert!(
+        !state.is_open(),
+        "the custom status modal's pick closes the picker, Shift or not"
+    );
+    assert_eq!(state.take_picked(), Some((PickOwner::CustomStatus, emoji)));
+}
+
+#[test]
+fn a_locked_cell_picks_nothing() {
+    let app = app();
+    for owner in [PickOwner::Bio, PickOwner::CustomStatus] {
+        let mut state = State::default();
+        state.open_pick_one(owner, anchor(), &app);
+        // Outside any channel the guild's two custom emoji need global expressions: they are
+        // locked, so the model leaves them out and counts them (`usable(app, emoji, None)`).
+        let model = expressions::emoji_model(&app, &state);
+        assert_eq!(model.locked_count, 2, "{owner:?}");
+        assert!(
+            model
+                .sections
+                .iter()
+                .flat_map(|section| &section.items)
+                .all(|cell| !cell.locked
+                    && !matches!(&cell.emoji, flaxative_core::chat::EmojiRef::Custom { id, .. } if *id == BLOBWAVE)),
+            "{owner:?}: no locked cell to pick"
+        );
+        // A cell that is not there picks nothing and leaves the picker open.
+        let sections = model.sections.len();
+        let actions = pick(&mut state, &app, (sections, 0));
+        assert!(actions.is_empty(), "{owner:?}: {actions:?}");
+        let actions = pick(&mut state, &app, (0, usize::MAX));
+        assert!(actions.is_empty(), "{owner:?}: {actions:?}");
+        assert!(state.is_open(), "{owner:?}");
+        assert_eq!(state.take_picked(), None, "{owner:?}");
+    }
+}
+
+#[test]
+fn bio_picker_is_shown_only_on_the_profile_tab() {
+    let mut app = app();
+    let mut state = State::default();
+    state.open_pick_one(PickOwner::Bio, anchor(), &app);
+
+    app.ui.settings = None;
+    assert!(
+        !expressions::shown(&app, &state),
+        "not over the main screen"
+    );
+    app.ui.settings = Some(SettingsTab::MyProfile);
+    assert!(expressions::shown(&app, &state), "on Settings → Profile");
+    app.ui.settings = Some(SettingsTab::Appearance);
+    assert!(!expressions::shown(&app, &state), "not on another tab");
+
+    // The custom status modal's picker shows wherever the modal is.
+    let mut state = State::default();
+    state.open_pick_one(PickOwner::CustomStatus, anchor(), &app);
+    for tab in [
+        None,
+        Some(SettingsTab::MyProfile),
+        Some(SettingsTab::Appearance),
+    ] {
+        app.ui.settings = tab;
+        assert!(expressions::shown(&app, &state), "{tab:?}");
+    }
+}
+
+#[test]
+fn pick_one_shows_the_emoji_tab_only() {
+    let app = app();
+    for owner in [PickOwner::Bio, PickOwner::CustomStatus] {
+        let mut state = State::default();
+        // The tab last shown was another one.
+        state.tab = Tab::Stickers;
+        state.open_pick_one(owner, anchor(), &app);
+        assert_eq!(state.offered(&app), vec![Tab::Emojis], "{owner:?}");
+        assert_eq!(state.shown_tab(&app), Tab::Emojis, "{owner:?}");
+        assert_eq!(state.selected_button(), None, "{owner:?}");
+        // Usability is judged outside any channel.
+        let model = expressions::emoji_model(&app, &state);
+        assert_eq!(
+            model,
+            emoji_picker(&app, "", &PickerFilter { channel_id: None }),
+            "{owner:?}"
+        );
+        // The composer's button takes the picker back for the composer.
+        state.toggle(GENERAL, Tab::Emojis, Some(anchor()));
+        assert_eq!(state.pick_owner(), None, "{owner:?}");
+        assert!(state.is_open(), "{owner:?}");
+    }
+}
+
+#[test]
+fn closing_the_status_modal_leaves_a_bio_picker_alone() {
+    let app = app();
+    let mut local = Local::default();
+    local.account.status.custom_status = Some(custom_status::Form::open(&app));
+    local
+        .expressions
+        .open_pick_one(PickOwner::Bio, anchor(), &app);
+    let _ = main::update(
+        &mut local,
+        main::Message::CustomStatus(custom_status::Message::Close),
+        &app,
+    );
+    assert!(
+        local.account.status.custom_status.is_none(),
+        "the modal closed"
+    );
+    assert!(local.expressions.is_open(), "the bio's picker stays");
+    assert_eq!(local.expressions.pick_owner(), Some(PickOwner::Bio));
+
+    // The modal's own picker closes with it, as before.
+    local.account.status.custom_status = Some(custom_status::Form::open(&app));
+    local
+        .expressions
+        .open_pick_one(PickOwner::CustomStatus, anchor(), &app);
+    let _ = main::update(
+        &mut local,
+        main::Message::CustomStatus(custom_status::Message::Close),
+        &app,
+    );
+    assert!(!local.expressions.is_open());
+    assert_eq!(local.expressions.pick_owner(), None);
 }

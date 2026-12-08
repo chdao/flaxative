@@ -654,6 +654,7 @@ impl Session {
             | CoreEvent::SudoToken { .. }
             | CoreEvent::Shell(_)
             | CoreEvent::Camera(_)
+            | CoreEvent::CameraFx(_)
             | CoreEvent::SystemUtcOffset { .. }
             | CoreEvent::Overlay(_)
             | CoreEvent::Games(_)

@@ -31,6 +31,7 @@ pub mod navigation;
 pub mod pins;
 pub mod port;
 pub mod reactions;
+pub mod rich_field;
 pub mod search;
 pub mod settings;
 pub mod state;

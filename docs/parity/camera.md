@@ -53,8 +53,8 @@ picture in them is the camera test pattern, never a camera.
 | Area | Original | Status | Native client |
 | --- | --- | --- | --- |
 | Menu (8) | "Camera" submenu (hint: the device or "Default"; radio rows), "Mirror camera", "Preview camera", "Video settings" (`VoiceSettingsMenus.tsx:562-620`) | done | `ui/call/camera_menu.rs` (14), `widgets/context_menu.rs` `Item::HintedSubmenu`, screenshot `camera_menu`. Each device radio leads with the camera icon (#998) |
-| Preview (9) | "Camera preview": device box, the picture (mirrored with the setting), "Initializing camera..." / "Optimizing camera..." / "Finalizing camera...", "Camera error" + message, "Mirror camera", "Cancel", "Turn on camera" disabled with the cap or permission tooltip (`app/components/modals/CameraPreviewModal.tsx`) | done | `ui/camera_preview.rs` (14); "Turn on camera" keeps the preview's capture (D1); screenshots `camera_preview`, `camera_preview_initializing`, `camera_preview_error`. "Initializing camera..." under the spinner (still, as the client's other spinners; #998). Partial: "Optimizing" / "Finalizing" belong to the background pipeline (D12) |
-| Preview (10) | Background row: "Background", "Change background", "Blur strength" | later (20) | spec §15: segmentation model and ONNX runtime, composite step in `camera_rt`'s `FrameFilter` slot, gallery (#993); the parity remainder (Settings spec §4.2, #1243) |
+| Preview (9) | "Camera preview": device box, the picture (mirrored with the setting), "Initializing camera..." / "Optimizing camera..." / "Finalizing camera...", "Camera error" + message, "Mirror camera", "Cancel", "Turn on camera" disabled with the cap or permission tooltip (`app/components/modals/CameraPreviewModal.tsx`) | done | `ui/camera_preview.rs` (14); "Turn on camera" keeps the preview's capture (D1); screenshots `camera_preview`, `camera_preview_initializing`, `camera_preview_error`. "Initializing camera..." under the spinner (still, as the client's other spinners; #998). "Optimizing camera..." / "Finalizing camera..." are not planned: they belong to row 12's Chromium workaround, not to backgrounds (camera backgrounds spec §1, #993). In a window too low for the modal its content scrolls between the header and the footer (`widgets::modal::card_scrolling`; screenshot `camera_preview_small_window`) |
+| Preview (10) | Background row: "Background", "Change background", "Blur strength" (`CameraPreviewModal.tsx:708-743`); the gallery "Choose background" (`theme/components/modals/BackgroundImageGalleryModal.tsx`) | done | Camera backgrounds (#993; spec `2026-12-06-flaxative-camera-backgrounds-design.md`, plan Tasks 1–15): the row between the device box and the picture, the slider 0–100 % with its reset (`ui/camera_preview.rs`); the gallery in both layouts, upload, drop, the GIF picker, the counter, the upsell, the messages and the replace confirm (`ui/background_gallery.rs`); blur and custom backgrounds (stills, GIF and WebP animations, MP4 and WebM videos) composited on the CPU behind the frame seam (`flaxative-camera-fx`, `camera_rt::FxStage`, `camera_backgrounds_rt`). Screenshots `camera_preview_background`, `camera_preview_blur`, `light_camera_preview_blur`, `camera_preview_effects_unavailable`, `background_gallery_one`, `background_gallery_one_set`, `background_gallery`, `light_background_gallery`, `background_gallery_drop`, `background_gallery_tile_failed`, `background_replace_confirm`, `background_gallery_gif_tile`. Deviations below ("Camera backgrounds"); checklist `docs/acceptance/camera-backgrounds.md` |
 | Preview (11) | "Failed to start camera preview. Check your camera permissions.", "Failed to enable camera." in "Something went wrong" (`CameraPreviewModal.tsx:62,67`) | done | `core/camera/own.rs` strings (7), `ui/camera_preview.rs` `notice_modal` (14) |
 | Preview (12) | 16:9 asked for, the resolution "fix" by toggling the background, skipped on mobile (`CameraPreviewModal.tsx:265`) | not planned | Chromium artefacts; the native capture chooses its mode (`capture/format.rs` `choose`, 6; spec §7.3) |
 
@@ -74,7 +74,7 @@ picture in them is the camera test pattern, never a camera.
 | Settings (17) | Video section: "Camera" device box, "Mirror camera", "Start camera test and configure effects", "Camera quality" (480p / 720p / 1080p; 1080p needs `feature_higher_video_quality`) (`feat/user/components/modals/tabs/UserVideoTab.tsx:102,282,306`) | done | `crates/flaxative-ui/src/screens/settings/voice_video/camera.rs` (15), 1080p as the original (spec §19 Q8); screenshots `settings_video_camera`, `settings_camera_test`; the camera test is Camera 14's "Camera preview" modal without "Turn on camera" (`camera_preview`, #991) |
 | Settings (18) | "No camera found", "Connect a camera and try again."; the permission variants and "Allow camera" | done | `voice_video/camera.rs` (15), screenshot `settings_video_no_camera`; the macOS permission variants are not planned (no macOS build) |
 | Settings (19) | Stored: `videoDeviceId`, `cameraResolution` medium, `mirrorCamera` on, `showMyOwnCamera` on, `showNonVideoParticipants` on, `preferredVideoCodec` auto (`app/state/VoiceSettings.ts:576,616,803`) | done | `flaxative_core::voice::VideoSettings`, `VoiceSettings::video_device` (5), local settings file; `docs/parity/settings.toml` (`voice-video-camera-*`) |
-| Settings (20) | `backgroundImageId`, `backgroundImages`, `backgroundBlurStrength` | later (20) | with the backgrounds of row 10 (#993); the parity remainder (Settings spec §4.2, #1243) |
+| Settings (20) | `backgroundImageId`, `backgroundImages`, `backgroundBlurStrength` | done | Camera backgrounds (#993): `VideoSettings::{background, background_blur_strength}`, stored on this machine as `background_image_id` (`none`, `blur` or an id; an id the gallery does not hold reads as `none` and stays stored) and `background_blur_strength` (0–100, default 50, clamped); the backgrounds themselves in `data_dir/camera-backgrounds/` with an `index.toml` (camera backgrounds spec §5.1, §7); `docs/parity/settings.toml` (`voice-video-camera-background`, `voice-video-background-blur-strength`) |
 
 ## Publish and signalling
 
@@ -163,6 +163,22 @@ picture in them is the camera test pattern, never a camera.
   `picker_devices_only_modal`).
 - D14 — cameras are subscribed from the layout, not from an intersection observer; the
   layout computes what its scroll shows (#998).
+- Camera backgrounds (#993; camera backgrounds spec §17, §18), deliberate:
+  1. A failed effect blurs the whole frame and says so ("Background effects aren't available
+     right now. Your camera is fully blurred until you choose "No background"."); the
+     original sends the raw camera silently (D5).
+  2. The Background row is always shown; the original hides it where the browser cannot run
+     the pipeline.
+  3. Backgrounds above a lowered limit are kept and usable; the original's desktop cache
+     trims to 16 files and its upload evicts the oldest.
+  4. Gallery thumbnails do not animate (D15).
+  5. The file type is decided by the file's bytes at import, not by its name or the type the
+     system reports.
+  6. CPU only; the original prefers WebGPU (D4). The look is its canvas path's (D13).
+  7. At the limit of one, "Replace background?" is asked after the file is picked (or
+     dropped, or the GIF chosen); the original asks before it opens the file dialog or the
+     GIF picker.
+  8. An animation frame's delay over 10 s is clamped to 10 s; the original refuses the file.
 - One new string beyond the spec's two: "Camera capture isn't available on this system.", the
   tooltip of a system without a camera back end (Camera 7; an N edition of Windows without the
   Media Feature Pack, Camera 11).

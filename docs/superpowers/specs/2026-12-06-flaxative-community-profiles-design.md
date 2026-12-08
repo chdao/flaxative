@@ -104,7 +104,8 @@ profile updated". Everyone else sees the change at once, in Flaxative and in the
 - **Editing someone else's community profile.** The server has no such thing; moderators
   change nicknames in the member menu, as today.
 - **The rich bio editor** (emoji picker, mention completion). The community bio is the plain
-  field the global one is (#1098).
+  field the global one is (#1098). Superseded 2026-12-06 by the bio editor design
+  (`2026-12-06-flaxative-bio-editor-design.md`): both are the rich field.
 - **Moving the name banner and name font into Settings → Profile.** They stay in their sheet
   (§5.9, §15 Q2).
 - **A per-community time zone, badges or username.** The original has none.
@@ -690,7 +691,8 @@ and hidden rows; the notice; the save; the preview; the entry points; the deviat
    be clicked, the picture is uploaded and the server drops it.
 4. **The nickname is also greyed while the member is timed out**, with the same footer; the
    original lets the save fail.
-5. **The bio is plain text**, cut at 320 (#1098, §5.3).
+5. **The bio is plain text**, cut at 320 (#1098, §5.3). Superseded 2026-12-06 by the bio
+   editor design (`2026-12-06-flaxative-bio-editor-design.md`): the rich field, cut at 320.
 6. **The form starts from a fresh fetch, and a failed one says so** with "Try again" (§5.2).
 7. **The preview shows the global bio and pronouns where the community's are empty** (§5.8).
    What the original's preview shows there was not established *(unverified)*.
@@ -755,7 +757,8 @@ The plan builds on the recommended answer of each. None blocks the build.
 - **Q11 — The nickname stays in the member menu too.** Recommended: yes; both edit the same
   value.
 - **Q12 — The community bio is plain text** **[our call]**, until #1098 gives the global one
-  an editor; both then change together.
+  an editor; both then change together. Superseded 2026-12-06 by the bio editor design
+  (`2026-12-06-flaxative-bio-editor-design.md`, #1098).
 - **Q13 — A profile is forgotten on any `GUILD_MEMBER_UPDATE`** **[our call]** (§5.7). It
   costs one more request when a popout is opened after a change.
 - **Q14 — His run.** Recommended: he runs `docs/acceptance/community-profiles.md` once on

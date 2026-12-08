@@ -207,8 +207,15 @@ fn me_does_not_touch_the_profile_form() {
     answer.mention_flags = Some(2);
     app.apply(CoreEvent::Api(ApiResult::Me(Box::new(answer))));
 
+    // The state above was built by hand without the bio editor, which the store fills from
+    // the draft after any event (Bio editor 5); the form itself is left alone.
+    assert_eq!(app.profile_edit.bio.wire(), "edited");
     assert_eq!(
-        app.profile_edit, before,
+        ProfileEdit {
+            bio: before.bio.clone(),
+            ..app.profile_edit.clone()
+        },
+        before,
         "`Me` is the mention preference's answer, never the profile save's"
     );
 }

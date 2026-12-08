@@ -19,10 +19,11 @@ runtime. No user text reaches a log, error or `Debug` output of this crate.
   both ends, unknown symbols dropped), `phoneme_string` and `phonemize(espeak, text, accent)`.
   `Accent::{Us, Uk}::espeak_voice()` is `en-us` / `en`. `kokoro::vocab::VOCAB`: the 114
   symbols and the pad.
-- `kokoro::session` (ONNX Runtime through `ort` with `load-dynamic`): `init_runtime(library)`
-  (a missing or broken library is `SessionError::Runtime`, never a panic: `ort`'s own panic is
-  caught), `Session::load(model)` (2 intra-op threads, 1 inter-op, no spinning, level-3 graph
-  optimisation), `intra_threads()`, `synth(tokens, style, speed) -> Vec<f32>` (24 kHz mono,
+- `kokoro::session` (ONNX Runtime through `ort` with `load-dynamic`, loaded by the shared
+  `flaxative-onnx`): `init_runtime(library)` (`flaxative_onnx::init_runtime`; a missing or
+  broken library is `SessionError::Runtime`, never a panic: `ort`'s own panic is caught),
+  `Session::load(model)` (`flaxative_onnx::session_builder()`: 2 intra-op threads, 1 inter-op,
+  no spinning, level-3 graph optimisation), `intra_threads()`, `synth(tokens, style, speed) -> Vec<f32>` (24 kHz mono,
   speed clamped 0.5–2.0); `VoiceTable::{load, from_bytes}` (exactly 522,240 bytes) and
   `style(phonemes)` (row `min(phonemes, 509)`). `SAMPLE_RATE` = 24,000.
 - `assets`: `BASE_URL` (the pinned Hugging Face revision), `MODEL` (q8, 92,361,116 bytes),
@@ -62,4 +63,4 @@ pipeline byte-equal to `fixtures/kokoro/phonemes.json`, written by the fork's Ty
 
 ## Depends on
 
-`fancy-regex` (kokoro-js's look-around regexes), `ort` (`load-dynamic`, no build-time download), `url`, `thiserror`; eSpeak NG (prebuilt, linked) and ONNX Runtime (prebuilt, loaded at run time).
+`fancy-regex` (kokoro-js's look-around regexes), `flaxative-onnx` (ONNX Runtime's loader and session settings, shared with the camera effect), `ort` (`load-dynamic`, no build-time download), `url`, `thiserror`; eSpeak NG (prebuilt, linked) and ONNX Runtime (prebuilt, loaded at run time).

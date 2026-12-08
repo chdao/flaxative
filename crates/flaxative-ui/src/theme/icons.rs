@@ -465,6 +465,22 @@ icons! {
     /// `NativeWindowControls.tsx`); its other buttons are [`IconName::MinusBold`],
     /// [`IconName::CopySimpleBold`] and [`IconName::X`].
     SquareBold => "square-bold",
+    /// "No background" of the "Choose background" gallery, not chosen (`EyeSlashIcon
+    /// weight="regular"`, `BackgroundImageGalleryModal.tsx`); chosen, [`IconName::EyeSlash`].
+    EyeSlashRegular => "eye-slash-regular",
+    /// The gallery's "Blur", not chosen (`SparkleIcon weight="regular"`); chosen,
+    /// [`IconName::Sparkle`].
+    SparkleRegular => "sparkle-regular",
+    /// The gallery's "Upload" tile and its "Upload custom background" placeholder
+    /// (`PlusIcon weight="regular"`).
+    PlusRegular => "plus-regular",
+    /// The gallery's "Replace background" (`ArrowsClockwiseIcon weight="bold"`).
+    ArrowsClockwiseBold => "arrows-clockwise-bold",
+    /// The gallery's GIF provider tile (`GifIcon weight="regular"`,
+    /// `BackgroundImageGalleryModal.tsx`).
+    GifRegular => "gif-regular",
+    /// The gallery's "Replace with a GIF" (`GifIcon weight="bold"`).
+    GifBold => "gif-bold",
 }
 
 /// The icon of a channel row, header or chip (`getIcon`,

@@ -1,0 +1,10 @@
+# `profile_bio.toml` without `feature_global_expressions` (Bio editor spec §6, plan Task 3): the
+# same communities, emoji and saved bio, but `PATCH /users/@me` rewrites every custom emoji of the
+# bio to `:name:` (outside code), as the server does for an account without the grant
+# (`EmojiUtils.ts:194-198`). The client shows the custom emoji locked in the picker and leaves
+# them out of completion.
+
+extends = "profile_bio"
+
+[profile]
+global_expressions = false

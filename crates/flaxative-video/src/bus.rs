@@ -21,7 +21,10 @@ use std::sync::{Arc, Mutex, PoisonError, RwLock};
 use crate::frame::VideoFrame;
 
 /// Which video a frame belongs to.
-#[derive(Clone, Debug, PartialEq, Eq, Hash, PartialOrd, Ord)]
+///
+/// `Debug` prints [`VideoKey::CameraBackground`]'s id as a short hash (camera backgrounds
+/// spec §12: no background id in clear in a log); every other key prints as derived.
+#[derive(Clone, PartialEq, Eq, Hash, PartialOrd, Ord)]
 pub enum VideoKey {
     /// A remote participant's video track, by LiveKit track sid.
     Remote { sid: String },
@@ -40,6 +43,40 @@ pub enum VideoKey {
     /// The capture device selected in the share picker's Devices tab, before it is streamed
     /// (capture card spec §3). Never published to the room.
     DevicePreview,
+    /// A custom camera background's thumbnail in the background gallery, by the background's
+    /// id (camera backgrounds spec §5.3, D15): a still frame published by the runtime's
+    /// background store, never animated and never sent to the room.
+    CameraBackground { id: String },
+}
+
+impl std::fmt::Debug for VideoKey {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        match self {
+            VideoKey::Remote { sid } => f.debug_struct("Remote").field("sid", sid).finish(),
+            VideoKey::LocalCapture => f.write_str("LocalCapture"),
+            VideoKey::Preview { stream_key } => f
+                .debug_struct("Preview")
+                .field("stream_key", stream_key)
+                .finish(),
+            VideoKey::Source { id } => f.debug_struct("Source").field("id", id).finish(),
+            VideoKey::Media { id } => f.debug_struct("Media").field("id", id).finish(),
+            VideoKey::LocalCamera => f.write_str("LocalCamera"),
+            VideoKey::DevicePreview => f.write_str("DevicePreview"),
+            VideoKey::CameraBackground { id } => f
+                .debug_struct("CameraBackground")
+                .field("id", &format_args!("{}", id_hash(id)))
+                .finish(),
+        }
+    }
+}
+
+/// A short, stable stand-in for an id in `Debug` output: FNV-1a 32 as `#xxxxxxxx`, the format
+/// `flaxative_capture::camera::id_hash` gives device ids.
+fn id_hash(id: &str) -> String {
+    let hash = id.bytes().fold(0x811c_9dc5_u32, |hash, byte| {
+        (hash ^ u32::from(byte)).wrapping_mul(0x0100_0193)
+    });
+    format!("#{hash:08x}")
 }
 
 type Entry = Option<Arc<(u64, VideoFrame)>>;
@@ -235,5 +272,56 @@ mod tests {
         bus.remove(&VideoKey::Media { id: 1 });
         assert!(bus.get(&VideoKey::Media { id: 1 }).is_none());
         assert!(bus.get(&VideoKey::Media { id: 2 }).is_some());
+    }
+
+    #[test]
+    fn camera_background_keys_are_distinct_and_removable() {
+        let bus = FrameBus::new();
+        let frame = |n: u8| VideoFrame::i420(2, 2, 0, vec![n; 4], vec![128], vec![128]);
+        let a = VideoKey::CameraBackground {
+            id: "0123456789abcdef".into(),
+        };
+        let b = VideoKey::CameraBackground {
+            id: "fedcba9876543210".into(),
+        };
+        // The same text under another key is another video.
+        let source = VideoKey::Source {
+            id: "0123456789abcdef".into(),
+        };
+        bus.publish(a.clone(), frame(1));
+        bus.publish(b.clone(), frame(2));
+        bus.publish(source.clone(), frame(3));
+        bus.publish(VideoKey::LocalCamera, frame(4));
+        assert_eq!(bus.keys().len(), 4);
+        assert_eq!(bus.get(&a).expect("published").1, frame(1));
+        assert_eq!(bus.get(&b).expect("published").1, frame(2));
+        assert_eq!(bus.get(&source).expect("published").1, frame(3));
+
+        bus.remove(&a);
+        assert!(bus.get(&a).is_none());
+        assert!(bus.generation(&a).is_none());
+        assert_eq!(bus.get(&b).expect("kept").1, frame(2));
+        assert!(bus.get(&source).is_some());
+        assert!(bus.get(&VideoKey::LocalCamera).is_some());
+        assert_eq!(bus.keys().len(), 3);
+    }
+
+    #[test]
+    fn camera_background_key_debug_hides_the_id() {
+        let key = VideoKey::CameraBackground {
+            id: "0123456789abcdef".into(),
+        };
+        let shown = format!("{key:?}");
+        assert!(!shown.contains("0123456789abcdef"), "{shown}");
+        assert_eq!(
+            shown,
+            format!("CameraBackground {{ id: {} }}", id_hash("0123456789abcdef"))
+        );
+        assert_eq!(id_hash(""), "#811c9dc5");
+        assert_eq!(
+            format!("{:?}", VideoKey::Source { id: "x".into() }),
+            "Source { id: \"x\" }"
+        );
+        assert_eq!(format!("{:?}", VideoKey::LocalCamera), "LocalCamera");
     }
 }

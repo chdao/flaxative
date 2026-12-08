@@ -23,6 +23,10 @@ pub struct MachineVoice {
     /// pairing read it, whichever account is shown or in the call (finding 4 of the branch
     /// review).
     pub camera_devices: Vec<crate::voice::camera::CameraDeviceInfo>,
+    /// The custom camera backgrounds and the "Choose background" gallery (camera backgrounds
+    /// spec §8.3): the store of background files is this computer's, as the original's
+    /// device-wide store is.
+    pub backgrounds: crate::voice::camera::backgrounds::Backgrounds,
     /// The push-to-talk key.
     pub transmit: Transmit,
     /// The settings' microphone test is running.

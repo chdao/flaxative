@@ -10,7 +10,8 @@
 //!   (`fork:fluxer_app/src/features/messaging/utils/EmoticonConversionUtils.ts`).
 //! - Nothing inside inline code, a code fence or a bare link is touched; no emoticon inside a
 //!   Markdown link (`[text](url)`, `![alt](url)`) is converted (`findMarkdownLinkEnd`, #347).
-//! - The result is trimmed; its length counts UTF-16 code units, as `String.length`.
+//! - The result is trimmed ([`convert_raw`] is the same without the trim); its length counts
+//!   UTF-16 code units, as `String.length`.
 //! - `allowed_mentions` is sent with a reply only, as `{replied_user}` following the "@ On"
 //!   toggle (`buildMessageCreateRequest` / `shouldIncludeAllowedMentions`,
 //!   `MessageRequestUtils.ts`).
@@ -84,9 +85,17 @@ pub fn utf16_len(text: &str) -> usize {
 }
 
 /// The wire form of `text` with its mention `spans` (byte ranges into `text`; ones that do not
-/// fit are ignored), trimmed.
+/// fit are ignored): [`convert_raw`], trimmed.
 #[must_use]
 pub fn convert(text: &str, spans: &[MentionSpan], rules: &ConvertRules) -> String {
+    convert_raw(text, spans, rules).trim().to_owned()
+}
+
+/// The wire form of `text` with its mention `spans`, as [`convert`] but untrimmed (Bio editor
+/// spec §5.3: the bio's counter and limit see the white space the user typed; trimming stays
+/// with the dirty check and the request).
+#[must_use]
+pub fn convert_raw(text: &str, spans: &[MentionSpan], rules: &ConvertRules) -> String {
     let mut spans: Vec<&MentionSpan> = spans
         .iter()
         .filter(|span| {
@@ -139,7 +148,7 @@ pub fn convert(text: &str, spans: &[MentionSpan], rules: &ConvertRules) -> Strin
         out.push(c);
         i += c.len_utf8();
     }
-    out.trim().to_owned()
+    out
 }
 
 fn span_wire(kind: &MentionKind) -> String {
@@ -164,7 +173,7 @@ pub(crate) fn emoji_wire(emoji: &EmojiRef) -> String {
 
 /// The length of a code fence, code span, existing custom emoji / mention markup or link that
 /// starts at byte `i`, all copied unchanged.
-fn protected_len(text: &str, i: usize) -> Option<usize> {
+pub(crate) fn protected_len(text: &str, i: usize) -> Option<usize> {
     let rest = &text[i..];
     let ticks = rest.bytes().take_while(|b| *b == b'`').count();
     if ticks > 0 {

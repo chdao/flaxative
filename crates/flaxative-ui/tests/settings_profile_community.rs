@@ -4,7 +4,9 @@
 //! image" opening the source picker, the pictures picked through the global page's pipeline
 //! going to the community form, the instance's notice without per-community profiles, the
 //! bio's counter and placeholder, the refusals under their fields, the locked form and the
-//! preview's pictures.
+//! preview's pictures. "About me" is the rich field of the global page (Bio editor plan Task
+//! 12; #1098 spec §5.11): its emoji button, its counter against 320, its dimmed look without
+//! per-community profiles and the global bio as its placeholder.
 //!
 //! The store is a real one: the scope comes from `SelectScope`, the form from the profile
 //! answer the store asked for, and what a message does is checked as the `UserAction` it
@@ -15,6 +17,7 @@ use std::sync::Arc;
 use flaxative_core::admin::form::ImageValue;
 use flaxative_core::chat::port::{FileRef, FileSource};
 use flaxative_core::media_urls::Avatar;
+use flaxative_core::profile_edit::bio::{BioAction, BioOwner};
 use flaxative_core::profile_edit::community::{
     AssetChoice, AssetMode, CommunityField, CommunityFieldErrors, ProfileScope,
 };
@@ -27,10 +30,13 @@ use flaxative_core::{ApiRequest, ApiResult, App, CoreEvent, Effect, SettingsTab,
 use flaxative_ui::screens::main::dms::group_settings::Message as CropMessage;
 use flaxative_ui::screens::main::media;
 use flaxative_ui::screens::settings::{self, Message, Outcome, State, profile};
+use flaxative_ui::theme::Theme;
+use flaxative_ui::widgets::rich_field;
 use fluxer_proto::Snowflake;
 use fluxer_proto::limits::LimitConfig;
 use fluxer_proto::models::UserProfileResponse;
 use iced::keyboard::{self, key};
+use iced::widget::text_editor::{Action, Edit};
 use iced::{Event, Point, Rectangle, Size, mouse};
 use serde_json::{Value, json};
 
@@ -747,27 +753,9 @@ fn not_enabled() {
     );
     let published = type_into_bio(&app);
     assert!(published.is_empty(), "the bio takes nothing: {published:?}");
-    // At half opacity: the page passes `faded` (drawn below) with the field disabled.
-    let field = |faded: bool| -> flaxative_ui::Element<'static, String> {
-        flaxative_ui::widgets::text_input::multiline("", 320, |text| text)
-            .without_counter()
-            .disabled(true)
-            .faded(faded)
-            .into()
-    };
-    let inside = Point::new(6.0, 30.0);
-    let mut harness = Harness::new();
-    let frame = harness.frame(field(true));
-    let faded = harness.draw(&frame, Point::ORIGIN, "community_bio_faded");
-    let frame = harness.frame(field(false));
-    let live = harness.draw(&frame, Point::ORIGIN, "community_bio_live");
-    #[expect(
-        clippy::cast_possible_truncation,
-        clippy::cast_sign_loss,
-        reason = "positions inside the frame"
-    )]
-    let pixel = |pixels: &[u8], at: Point| headless::pixel(pixels, at.x as usize, at.y as usize);
-    assert_ne!(pixel(&faded, inside), pixel(&live, inside));
+    // At half opacity, disabled (the rich field's look, `not_enabled_greys_the_field`).
+    let model = profile::bio_model(&app);
+    assert!(model.dimmed && model.disabled, "{model:?}");
     // The colour field is disabled with the bio.
     assert!(!ready(&app).rights.per_guild);
     // Typed colours and bios do not reach the draft either (the store's rule).
@@ -792,11 +780,12 @@ fn not_enabled() {
 #[test]
 fn bio() {
     let mut app = scoped();
+    // Typing goes through the rich field (`community_bio_is_the_rich_field`).
     let typed = type_into_bio(&app);
     assert!(
         typed
             .iter()
-            .any(|message| matches!(message, Message::Profile(profile::Message::CommunityBio(_)))),
+            .any(|message| matches!(message, Message::Profile(profile::Message::BioField(_)))),
         "{typed:?}"
     );
     let mut state = State::default();
@@ -1036,4 +1025,228 @@ fn debug_hides_the_texts() {
             assert!(!printed.contains(secret), "{printed}");
         }
     }
+}
+
+/// The screen's state following the store, as the shell keeps it after every snapshot.
+fn synced(app: &App) -> State {
+    let mut state = State::default();
+    let _ = settings::sync(&mut state, app);
+    state
+}
+
+/// The bounds of the one container `id` of the page.
+fn container(app: &App, state: &State, id: &'static str) -> Rectangle {
+    let media = media::State::default();
+    let mut harness = Harness::sized(TALL);
+    let mut frame = harness.frame(settings::view_local(app, state, &media));
+    let found = harness.containers(&mut frame, id);
+    assert_eq!(found.len(), 1, "one {id}: {found:?}");
+    found[0]
+}
+
+/// What a click at `at` on the page sends.
+fn click_at(app: &App, state: &State, at: Point) -> Vec<Message> {
+    let media = media::State::default();
+    let mut harness = Harness::sized(TALL);
+    let mut frame = harness.frame(settings::view_local(app, state, &media));
+    harness.click(&mut frame, at, LEFT)
+}
+
+fn paste(text: &str) -> profile::Message {
+    profile::Message::BioField(rich_field::Message::Edit(Action::Edit(Edit::Paste(
+        Arc::new(text.to_owned()),
+    ))))
+}
+
+/// The sum of the red, green and blue of the pixels inside `bounds`.
+fn brightness(pixels: &[u8], bounds: Rectangle) -> u64 {
+    let mut sum = 0;
+    #[expect(
+        clippy::cast_possible_truncation,
+        clippy::cast_sign_loss,
+        reason = "small positive coordinates"
+    )]
+    for y in bounds.y as usize..(bounds.y + bounds.height) as usize {
+        for x in bounds.x as usize..(bounds.x + bounds.width) as usize {
+            let [r, g, b, _] = headless::pixel(pixels, x, y);
+            sum += u64::from(r) + u64::from(g) + u64::from(b);
+        }
+    }
+    sum
+}
+
+/// The community's "About me" is the global page's rich field: the community's bio in the
+/// box, the emoji button opening the picker for the bio, the counter against 320, and an
+/// edit that writes the community draft alone (Bio editor plan Task 12; spec §5.11).
+#[test]
+fn community_bio_is_the_rich_field() {
+    let mut app = scoped();
+    let global_before = selectors::page(&app).bio;
+    let mut state = synced(&app);
+    let model = profile::bio_model(&app);
+    assert_eq!(app.profile_edit.bio.owner, BioOwner::Community(FORKED));
+    assert_eq!(model.max, 320);
+    assert_eq!(model.text, "Community bio");
+    assert!(!model.disabled && !model.dimmed, "{model:?}");
+    assert_eq!(state.profile.bio.text(), "Community bio");
+    // The counter inside the field: 320 less the 13 units of "Community bio".
+    let shown = texts(&app, &state);
+    assert!(shown.iter().any(|text| text == "307"), "{shown:?}");
+    let wrapper = container(&app, &state, rich_field::WRAPPER_ID);
+    let placed = placed(&app, &state, TALL);
+    assert!(wrapper.y > bounds_of(&placed, profile::ABOUT_ME).y);
+    assert!(wrapper.y < bounds_of(&placed, profile::BIO_DESCRIPTION).y);
+    // The emoji button asks the shell for the picker.
+    let button = container(&app, &state, rich_field::EMOJI_BUTTON_ID);
+    let clicked = click_at(&app, &state, button.center());
+    assert_eq!(
+        clicked,
+        [Message::Profile(profile::Message::BioField(
+            rich_field::Message::EmojiButton(button)
+        ))]
+    );
+    let outcome = send(
+        &mut state,
+        profile::Message::BioField(rich_field::Message::EmojiButton(button)),
+        &app,
+    );
+    assert!(
+        matches!(outcome, Outcome::BioPicker(at) if at == button),
+        "{outcome:?}"
+    );
+    // Typing is the bio editor's edit, which writes the community draft only.
+    let outcome = send(&mut state, paste("!"), &app);
+    assert!(
+        matches!(
+            action(&outcome),
+            Some(UserAction::Profile(ProfileAction::Bio(
+                BioAction::Edited { .. }
+            )))
+        ),
+        "{outcome:?}"
+    );
+    apply(&mut app, outcome);
+    let _ = settings::sync(&mut state, &app);
+    assert_eq!(draft(&app).bio.encode_utf16().count(), 14);
+    assert!(draft(&app).bio.contains('!'));
+    assert_eq!(selectors::page(&app).bio, global_before);
+    let shown = texts(&app, &state);
+    assert!(shown.iter().any(|text| text == "306"), "{shown:?}");
+}
+
+/// Without per-community profiles the field is at half opacity, takes no input and its
+/// emoji button is inert (spec §5.10; community profiles spec §5.5).
+#[test]
+fn not_enabled_greys_the_field() {
+    let app = scoped_with(
+        FORKED,
+        false,
+        true,
+        &json!({ "nick": NICK }),
+        &json!({ "bio": "Community bio", "pronouns": null, "banner": null,
+                 "accent_color": null }),
+    );
+    let mut state = synced(&app);
+    let model = profile::bio_model(&app);
+    assert!(model.dimmed && model.disabled, "{model:?}");
+    assert!((rich_field::alpha(&model) - rich_field::DIMMED_ALPHA).abs() < f32::EPSILON);
+    // No input.
+    assert!(matches!(send(&mut state, paste("x"), &app), Outcome::None));
+    assert!(type_into_bio(&app).is_empty());
+    // The button is inert.
+    let button = container(&app, &state, rich_field::EMOJI_BUTTON_ID);
+    assert!(click_at(&app, &state, button.center()).is_empty());
+    assert!(matches!(
+        send(
+            &mut state,
+            profile::Message::BioField(rich_field::Message::EmojiButton(button)),
+            &app,
+        ),
+        Outcome::None
+    ));
+    // Drawn dimmer than the same field with per-community profiles: its label, its text.
+    let texts = rich_field::Texts {
+        label: profile::ABOUT_ME,
+        description: profile::BIO_DESCRIPTION,
+    };
+    let live = flaxative_core::selectors::profile_edit::BioEditorModel {
+        dimmed: false,
+        disabled: false,
+        ..model.clone()
+    };
+    let mut harness = Harness::sized(Size::new(600.0, 400.0));
+    let away = Point::new(5.0, 395.0);
+    let mut frame = harness.frame(rich_field::view(
+        &app,
+        &state.profile.bio,
+        &live,
+        texts,
+        false,
+        None,
+    ));
+    let label = bounds_of(&harness.placed(&mut frame), profile::ABOUT_ME);
+    let input = harness.containers(&mut frame, rich_field::INPUT_ID)[0];
+    let full_pixels = harness.draw(&frame, away, "community_bio_live");
+    let frame = harness.frame(rich_field::view(
+        &app,
+        &state.profile.bio,
+        &model,
+        texts,
+        false,
+        None,
+    ));
+    let dim_pixels = harness.draw(&frame, away, "community_bio_dimmed");
+    for (what, bounds) in [("label", label), ("text", input)] {
+        let full = brightness(&full_pixels, bounds);
+        let dim = brightness(&dim_pixels, bounds);
+        assert!(dim < full, "{what}: dimmed {dim} against {full}");
+    }
+    // No focus border.
+    let theme = Theme::DARK;
+    assert_eq!(
+        rich_field::border_color(&theme, &model, true),
+        theme.colors().background_modifier_accent
+    );
+}
+
+/// An empty community bio shows the global bio, by name, as its placeholder; without a
+/// global bio, the original's long one (spec §5.11).
+#[test]
+fn the_placeholder_is_the_global_bio() {
+    let mut app = scoped_with(
+        FORKED,
+        true,
+        true,
+        &json!({ "nick": NICK }),
+        &json!({ "bio": null, "pronouns": null, "banner": null, "accent_color": null }),
+    );
+    let mut me = app.session.user().expect("logged in").clone();
+    me.bio = None;
+    app.apply(CoreEvent::Api(ApiResult::Me(Box::new(me.clone()))));
+    let state = synced(&app);
+    assert_eq!(
+        profile::bio_model(&app).placeholder,
+        selectors::BIO_PLACEHOLDER
+    );
+    let shown = texts(&app, &state);
+    assert!(
+        shown.iter().any(|text| text == selectors::BIO_PLACEHOLDER),
+        "{shown:?}"
+    );
+    // A global bio with a mention of the user itself: shown by name.
+    me.bio = Some(format!("Global **bio** for <@{}>", ME.0));
+    app.apply(CoreEvent::Api(ApiResult::Me(Box::new(me))));
+    let state = synced(&app);
+    let placeholder = profile::bio_model(&app).placeholder;
+    assert!(
+        placeholder.starts_with("Global **bio** for @"),
+        "{placeholder}"
+    );
+    assert!(!placeholder.contains("<@"), "{placeholder}");
+    let shown = texts(&app, &state);
+    assert!(shown.contains(&placeholder), "{shown:?}");
+    assert!(
+        !shown.iter().any(|text| text == selectors::BIO_PLACEHOLDER),
+        "{shown:?}"
+    );
 }

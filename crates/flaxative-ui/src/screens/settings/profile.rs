@@ -19,8 +19,9 @@
 //!  Accent color
 //!    [#4641D9         ✎]
 //!    Customizes the border and banner color on your profile
-//!  About me                                                         317
-//!    [ multi-line                        ]
+//!  About me
+//!    [ rich field                    ☺  ]
+//!    [                              317 ]
 //!    You can use links, emoji, and Markdown.
 //! ```
 //!
@@ -56,6 +57,12 @@
 //! (`UserAction::CosmeticsEverywhere`); opening the tab has the store fetch what it lists
 //! (`UserAction::OpenCosmeticsPicker`). Without the capability it is not drawn.
 //!
+//! "About me" is the rich field (`widgets::rich_field`, Bio editor plan Task 10; #1098 spec
+//! §5): Markdown highlighted as typed, custom emoji and mentions by name, `:name` completion in
+//! a popup above the field, the counter inside it, and an emoji button that has the shell open
+//! the emoji picker for the bio ([`Outcome::BioPicker`]); its edits, popup keys and picks are
+//! `ProfileAction::Bio`. A pick that does not fit raises "About me is too long" over the page.
+//!
 //! The preview is the profile popout's card over `selectors::profile_edit::preview`, its
 //! buttons inert. When the tab opens, the own profile is fetched once ([`sync`]) for what the
 //! user object does not carry; until it arrives the card shows the user object.
@@ -75,10 +82,13 @@
 //! The community form (Community profiles 11; spec §3.2, §3.3, §5.3–§5.5): "Community
 //! nickname", "Pronouns", the instance's notice without per-community profiles, the avatar's
 //! and the banner's three choices ("Use global profile", "Use custom image", "Don't show"),
-//! "Accent color" and "About me", each edit a `ProfileAction::Community`. "Use custom image"
-//! opens the same source picker, GIF provider and crop steps; the picture that comes back
-//! goes to the form of the scope ([`set_image`]), and its picture to the preview card
-//! ([`pictures`]).
+//! "Accent color", each edit a `ProfileAction::Community`, and "About me", the same rich
+//! field over the community's bio (Bio editor plan Task 12; #1098 spec §5.11): its limit at
+//! most 320, the global bio by name as its placeholder, at half opacity and disabled without
+//! per-community profiles; choosing another profile closes its emoji picker
+//! ([`bio_picker_stays`]). "Use custom image" opens the same source picker, GIF provider and
+//! crop steps; the picture that comes back goes to the form of the scope ([`set_image`]), and
+//! its picture to the preview card ([`pictures`]).
 
 use std::collections::HashMap;
 use std::fmt;
@@ -87,6 +97,7 @@ use std::sync::Arc;
 
 use flaxative_core::admin::form::ImageValue;
 use flaxative_core::chat::port::{FileRef, FileSource};
+use flaxative_core::profile_edit::bio::{BioAction, TOO_LONG_BODY, TOO_LONG_TITLE};
 use flaxative_core::profile_edit::community::{
     AssetChoice, AssetMode, CommunityField, ProfileScope,
 };
@@ -96,12 +107,12 @@ use flaxative_core::profile_edit::{
 };
 use flaxative_core::selectors::profile::ProfileLoad;
 use flaxative_core::selectors::profile_edit::{
-    self, CommunityForm, CommunityPage, ProfilePage, ScopeRow,
+    self, BioEditorModel, CommunityForm, CommunityPage, ProfilePage, ScopeRow,
 };
 use flaxative_core::{App, SettingsTab, UserAction};
 use iced::widget::image::Handle;
 use iced::widget::{Column, column, container, responsive, row, text};
-use iced::{Center, Fill, Length, Pixels, Shrink};
+use iced::{Center, Fill, Length, Pixels, Rectangle, Shrink};
 
 use crate::Element;
 use crate::cosmetic_fonts::LoadedFonts;
@@ -114,10 +125,10 @@ use crate::screens::main::media;
 use crate::screens::main::personal_banner;
 use crate::screens::main::profile_popout::{self, Pictures};
 use crate::theme::Theme;
-use crate::theme::fonts::{FONT_MONO, FONT_SANS_MEDIUM};
+use crate::theme::fonts::FONT_SANS_MEDIUM;
 use crate::theme::palette;
-use crate::widgets::text_input::{error_text, field, multiline, synced};
-use crate::widgets::{button as buttons, color_field, form, modal};
+use crate::widgets::text_input::{error_text, field, synced};
+use crate::widgets::{button as buttons, color_field, form, modal, rich_field};
 use flaxative_core::selectors::cosmetics::personal_card;
 
 /// `PROFILE_CUSTOMIZATION_DESCRIPTOR` (`UserMessageDescriptors.ts:236`): the section's title.
@@ -197,9 +208,6 @@ pub const ACCENT_COLOR_DESCRIPTION: &str = "Customizes the border and banner col
 pub const DEFAULT_ACCENT_COLOR: u32 = 0x0046_41D9;
 /// `ABOUT_ME_DESCRIPTOR` (`UserMessageDescriptors.ts:679`): the bio's label.
 pub const ABOUT_ME: &str = "About me";
-/// `DOC_I_M_FROM_THE_FUTURE_I_CAME_DESCRIPTOR` (`UserMessageDescriptors.ts:130`): the bio's
-/// placeholder.
-pub const BIO_PLACEHOLDER: &str = "Doc, I'm from the future. I came here in a time machine that you invented. Now, I need your help to get back to the year 1985.";
 /// `BioEditor.tsx:289`: the line under the bio.
 pub const BIO_DESCRIPTION: &str = "You can use links, emoji, and Markdown.";
 /// `CROP_AVATAR_TITLE_DESCRIPTOR`, `AVATAR_CROP_DESCRIPTION_DESCRIPTOR` with the avatar's
@@ -279,16 +287,6 @@ const SMALL_BUTTON: f32 = 32.0;
 /// `.description { font-size: 0.875rem }`, `.inputFooter`.
 const NOTE_SIZE: f32 = 14.0;
 const NOTE_LINE_HEIGHT: f32 = 19.0;
-/// `BioEditor.module.css`: `.editor [data-channel-textarea] { min-height: 6.25rem }` (four
-/// 20 px lines and the padding); `.description { margin-top: 0.5rem }`.
-const BIO_ROWS: u16 = 4;
-const BIO_DESCRIPTION_GAP: f32 = 8.0;
-/// `CharacterCounter.module.css`: `.counter { 0.75rem / 1rem }`, in the danger colour under
-/// 50 left (`isNearingLimit`).
-const COUNTER_SIZE: f32 = 12.0;
-const COUNTER_LINE_HEIGHT: f32 = 16.0;
-const COUNTER_NEAR: i64 = 50;
-
 /// A picked file the shell reads ([`Outcome::Read`]) and hands back as [`Message::Read`].
 #[derive(Clone, PartialEq, Eq)]
 pub struct ReadRequest {
@@ -347,10 +345,20 @@ impl fmt::Debug for AvatarCrop {
     }
 }
 
-/// What the page keeps between frames: the crop step, the pictures of the picked files and
-/// whether the own profile was asked for since the tab opened.
+/// What the page keeps between frames: the crop step, the pictures of the picked files,
+/// whether the own profile was asked for since the tab opened, and the bio's text box.
 #[derive(Clone, Debug, Default, PartialEq)]
 pub struct State {
+    /// "About me"'s text box over the store's bio ([`sync`]).
+    pub bio: rich_field::State,
+    /// The emoji picker is open for the bio: its button is lit. The shell keeps it.
+    pub bio_picker: bool,
+    /// The profile whose bio the emoji picker was last opened for: another one chosen in
+    /// "Profile type" closes it ([`bio_picker_stays`]).
+    bio_picker_scope: Option<ProfileScope>,
+    /// An emoji was picked into the bio and the picker closed: the bio's text box takes the
+    /// keyboard focus back ([`State::take_bio_focus`]).
+    bio_focus: bool,
     /// "Crop avatar" or "Crop profile banner", while open.
     pub crop: Option<AvatarCrop>,
     /// The picture of "Save avatar" or "Save banner", until the shell names its file.
@@ -383,6 +391,18 @@ pub struct State {
 }
 
 impl State {
+    /// An emoji picked in the picker goes into the bio: the store's next text is that pick,
+    /// and, when the picker closed with it, the text box takes the focus back.
+    pub fn bio_picked(&mut self, picker_closed: bool) {
+        self.bio.expect_store_change();
+        self.bio_focus |= picker_closed;
+    }
+
+    /// Whether the bio's text box is to take the keyboard focus, once.
+    pub fn take_bio_focus(&mut self) -> bool {
+        std::mem::take(&mut self.bio_focus)
+    }
+
     /// The picture of a picked file, once read.
     #[must_use]
     pub fn preview(&self, file_id: u64) -> Option<&Handle> {
@@ -395,7 +415,13 @@ impl State {
 pub enum Message {
     GlobalName(String),
     Pronouns(String),
+    /// The bio's wire text, whole (`ProfileField::Bio`): the store fills the field from it.
+    /// The page does not send it; scripted edits do.
     Bio(String),
+    /// What the user did in "About me"'s rich field.
+    BioField(rich_field::Message),
+    /// "Close" (its X, its backdrop) on "About me is too long".
+    BioTooLongDismissed,
     /// A colour typed or picked.
     AccentColor(u32),
     /// The colour picker's "Reset": back to the default (`null`).
@@ -472,7 +498,9 @@ pub enum Message {
     Nick(String),
     /// Its pronouns, as typed.
     CommunityPronouns(String),
-    /// Its "About me", as typed.
+    /// Its "About me"'s wire text, whole (`CommunityField::Bio`): the store fills the field
+    /// from it. The page does not send it (its "About me" is [`Message::BioField`], as the
+    /// global one's); scripted edits do.
     CommunityBio(String),
     /// Its accent colour, typed or picked.
     CommunityAccent(u32),
@@ -494,6 +522,8 @@ impl fmt::Debug for Message {
             Self::GlobalName(text) => f.debug_tuple("GlobalName").field(&len(text)).finish(),
             Self::Pronouns(text) => f.debug_tuple("Pronouns").field(&len(text)).finish(),
             Self::Bio(text) => f.debug_tuple("Bio").field(&len(text)).finish(),
+            Self::BioField(message) => f.debug_tuple("BioField").field(message).finish(),
+            Self::BioTooLongDismissed => f.write_str("BioTooLongDismissed"),
             Self::AccentColor(color) => f.debug_tuple("AccentColor").field(color).finish(),
             Self::AccentReset => f.write_str("AccentReset"),
             Self::Change(slot) => f.debug_tuple("Change").field(slot).finish(),
@@ -598,6 +628,12 @@ pub enum Outcome {
     /// Download the GIF chosen in "Choose a GIF" (#1097), keep it as a file and answer with
     /// [`Message::Read`], or with [`Message::GifFailed`].
     Download(GifDownload),
+    /// Open the emoji picker for the bio, beside the emoji button at these bounds (window
+    /// coordinates): `PickOwner::Bio`, the emoji tab alone.
+    BioPicker(Rectangle),
+    /// Escape in the bio's text box with no popup open: what Escape does in the window
+    /// (#1098 spec §5.7, §5.8).
+    Escape,
 }
 
 /// A GIF chosen as the avatar or the banner, for the shell to download
@@ -629,6 +665,8 @@ impl fmt::Debug for Outcome {
             Self::KeepGif { gif, name } => write!(f, "KeepGif(<{} bytes>, {name:?})", gif.len()),
             Self::Actions(actions) => f.debug_tuple("Actions").field(actions).finish(),
             Self::Download(request) => f.debug_tuple("Download").field(request).finish(),
+            Self::BioPicker(bounds) => f.debug_tuple("BioPicker").field(bounds).finish(),
+            Self::Escape => f.write_str("Escape"),
         }
     }
 }
@@ -756,6 +794,8 @@ pub fn update(state: &mut State, message: Message, app: &App) -> Outcome {
         Message::GlobalName(name) => edit(ProfileField::GlobalName(name)),
         Message::Pronouns(pronouns) => edit(ProfileField::Pronouns(pronouns)),
         Message::Bio(bio) => edit(ProfileField::Bio(bio)),
+        Message::BioField(message) => bio_message(state, message, app),
+        Message::BioTooLongDismissed => bio(BioAction::DismissTooLong),
         Message::AccentColor(color) => edit(ProfileField::AccentColor(Some(color))),
         Message::AccentReset => edit(ProfileField::AccentColor(None)),
         Message::Change(ImageSlot::Banner) if !limits.banner => Outcome::None,
@@ -884,6 +924,47 @@ pub fn update(state: &mut State, message: Message, app: &App) -> Outcome {
         .next()
         .map_or(Outcome::None, Outcome::Action),
     }
+}
+
+fn bio(action: BioAction) -> Outcome {
+    Outcome::Action(UserAction::Profile(ProfileAction::Bio(action)))
+}
+
+/// "About me"'s field model, the scope's: the global bio, or in a community scope the
+/// community's (its limit, its placeholder, greyed without per-community profiles; Bio
+/// editor plan Tasks 11 and 12).
+#[must_use]
+pub fn bio_model(app: &App) -> BioEditorModel {
+    profile_edit::bio_editor(app)
+}
+
+/// A message of "About me"'s field: an edit, a popup key or row, and the emoji button
+/// become the store's `BioAction`s or the shell's picker; Escape with no popup open is the
+/// window's.
+fn bio_message(state: &mut State, message: rich_field::Message, app: &App) -> Outcome {
+    let model = bio_model(app);
+    if message == rich_field::Message::Key(crate::widgets::composer::Key::Escape)
+        && model.autocomplete.is_none()
+    {
+        return Outcome::Escape;
+    }
+    match rich_field::update(&mut state.bio, message, &model) {
+        rich_field::Outcome::Nothing => Outcome::None,
+        rich_field::Outcome::Edited { text, cursor } => bio(BioAction::Edited { text, cursor }),
+        rich_field::Outcome::Autocomplete(action) => bio(BioAction::Autocomplete(action)),
+        rich_field::Outcome::OpenPicker(bounds) => {
+            state.bio_picker_scope = Some(app.profile_edit.scope);
+            Outcome::BioPicker(bounds)
+        }
+    }
+}
+
+/// Whether the emoji picker opened for "About me" may stay open: the tab shows, and its
+/// scope is still the one whose bio it was opened for (a community's "About me" is another
+/// field than the global one; Bio editor plan Task 12).
+#[must_use]
+pub fn bio_picker_stays(state: &State, app: &App) -> bool {
+    on_tab(app) && state.bio_picker_scope == Some(app.profile_edit.scope)
 }
 
 /// Whether the source picker offers the GIF provider: the instance has GIFs (the original
@@ -1125,6 +1206,7 @@ fn on_tab(app: &App) -> bool {
 /// store asks for every community's list whichever it names); leaving the tab closes the
 /// crop step and forgets the card's draft; the pictures go with the form. The card's draft
 /// is also forgotten, and its lists asked for again, when the window shows another account.
+/// While the tab shows, "About me"'s text box follows the store's bio editor.
 pub fn sync(state: &mut State, app: &App) -> Vec<UserAction> {
     // The pictures go once no form can hold a picked file (plan Decision 10): a dirty
     // community draft waiting with its scope keeps its own.
@@ -1138,6 +1220,9 @@ pub fn sync(state: &mut State, app: &App) -> Vec<UserAction> {
         state.cropped = None;
     }
     if !on_tab(app) {
+        // The bio's box takes the store's text again when the tab opens (a refill bumps the
+        // editor's revision; a new state takes whatever the store has).
+        state.bio_focus = false;
         state.fetched = false;
         state.crop = None;
         state.crop_error = None;
@@ -1150,6 +1235,8 @@ pub fn sync(state: &mut State, app: &App) -> Vec<UserAction> {
         state.your_banner = personal_banner::State::default();
         return Vec::new();
     }
+    // The bio's text box follows the store (its echo rule and revision, `rich_field`).
+    state.bio.sync(&bio_model(app));
     let Some(me) = app.session.user() else {
         return Vec::new();
     };
@@ -1185,12 +1272,27 @@ pub fn sync(state: &mut State, app: &App) -> Vec<UserAction> {
     actions
 }
 
-/// Whether Escape is the page's: the crop step, the refused-image alert or a confirm of the
-/// "Your banner" card is open.
+/// Whether the bio's completion popup shows on the tab: Escape dismisses it before the
+/// picker and anything else of the page (#1098 spec §5.8).
+#[must_use]
+pub fn bio_popup_open(app: &App) -> bool {
+    on_tab(app) && bio_model(app).autocomplete.is_some()
+}
+
+/// Whether "About me is too long" shows on the tab.
+fn too_long(app: &App) -> bool {
+    on_tab(app) && bio_model(app).too_long
+}
+
+/// Whether Escape is the page's: the bio's popup, "About me is too long", the crop step, the
+/// refused-image alert or a confirm of the "Your banner" card is open. (The bio's picker,
+/// between the popup and the alert, is the shell's.)
 #[must_use]
 pub fn takes_escape(state: &State, app: &App) -> bool {
     on_tab(app)
-        && (state.crop.is_some()
+        && (bio_popup_open(app)
+            || too_long(app)
+            || state.crop.is_some()
             || state.crop_error.is_some()
             || state.source.is_some()
             || state.gif.is_some()
@@ -1200,11 +1302,22 @@ pub fn takes_escape(state: &State, app: &App) -> bool {
             || state.your_banner.confirm().is_some())
 }
 
-/// What Escape closes first: the crop step, then the "Your banner" card's confirm (as in the
-/// sheet; a form whose upload is on its way stays), then the refused-image alert.
+/// What Escape closes first: the bio's popup, "About me is too long", the crop step, then
+/// the "Your banner" card's confirm (as in the sheet; a form whose upload is on its way
+/// stays), then the refused-image alert.
 pub fn escape(state: &mut State, app: &App) -> Option<Vec<UserAction>> {
     if !on_tab(app) {
         return None;
+    }
+    if bio_popup_open(app) {
+        return Some(vec![UserAction::Profile(ProfileAction::Bio(
+            BioAction::Autocomplete(flaxative_core::chat::port::AutocompleteAction::Dismiss),
+        ))]);
+    }
+    if too_long(app) {
+        return Some(vec![UserAction::Profile(ProfileAction::Bio(
+            BioAction::DismissTooLong,
+        ))]);
     }
     if state.crop_error.take().is_some()
         || state.gif_failed.take().is_some()
@@ -1265,6 +1378,7 @@ pub fn display_name_placeholder(page: &ProfilePage) -> &str {
 pub fn covered(app: &App, state: &State) -> bool {
     state.crop.is_some()
         || state.local_time
+        || too_long(app)
         || notice(app).is_some()
         || flaxative_core::selectors::profile_edit::username(app).is_some()
         || crate::screens::main::camera_preview::model(app, false).is_some()
@@ -1348,6 +1462,21 @@ pub fn over<'a, M: Clone + 'a>(
         let card = local_time_modal(&page).map(map);
         return modal::over(screen, card, map(Message::CloseLocalTime));
     }
+    // "About me is too long" (`BioEditor.tsx:29-36, 106-112`): a pick that does not fit.
+    if too_long(app) {
+        let card = modal::card(
+            TOO_LONG_TITLE,
+            Some(map(Message::BioTooLongDismissed)),
+            modal::description(TOO_LONG_BODY.to_owned()),
+            vec![
+                buttons::primary(CLOSE)
+                    .on_press(map(Message::BioTooLongDismissed))
+                    .into(),
+            ],
+            modal::SMALL,
+        );
+        return modal::over(screen, card, map(Message::BioTooLongDismissed));
+    }
     if let Some(notice) = notice(app) {
         let card = modal::card(
             notice.title(),
@@ -1385,6 +1514,31 @@ pub fn gif_over<'a, M: Clone + 'a>(
     }
 }
 
+/// The pictures of "About me"'s completion popup while it shows on the tab (the emoji
+/// picker's are the picker's, `expressions::wanted`).
+#[must_use]
+pub fn bio_wanted(app: &App) -> Vec<url::Url> {
+    bio_popup_model(app)
+        .map(|popup| crate::screens::main::composer::autocomplete::wanted(app, &popup, None))
+        .unwrap_or_default()
+}
+
+/// The animated emoji of "About me"'s completion popup, which play.
+#[must_use]
+pub fn bio_wanted_animated(app: &App) -> Vec<url::Url> {
+    bio_popup_model(app)
+        .map(|popup| crate::screens::main::composer::autocomplete::wanted_animated(app, &popup))
+        .unwrap_or_default()
+}
+
+fn bio_popup_model(app: &App) -> Option<flaxative_core::chat::autocomplete::AutocompleteModel> {
+    if on_tab(app) {
+        bio_model(app).autocomplete
+    } else {
+        None
+    }
+}
+
 /// The previews of "Choose a GIF"'s tiles in view, which load; and those that play.
 #[must_use]
 pub fn gif_wanted(app: &App, state: &State) -> (Vec<url::Url>, Vec<url::Url>) {
@@ -1402,6 +1556,8 @@ pub struct ProfilePanel {
     pub scope: ScopeRow,
     /// `None` in the global scope.
     pub community: Option<CommunityPage>,
+    /// "About me" of the scope.
+    pub bio: BioEditorModel,
 }
 
 /// The panel of the store `app`.
@@ -1411,6 +1567,7 @@ pub fn panel(app: &App) -> ProfilePanel {
         page: profile_edit::page(app),
         scope: profile_edit::scope_row(app),
         community: profile_edit::community(app),
+        bio: bio_model(app),
     }
 }
 
@@ -1438,6 +1595,7 @@ pub fn view<'a>(
             Some(preview(app, state, media)),
             size.width,
             Some(media),
+            Some(BioLive { app, state, media }),
         )
     })
     .height(Shrink)
@@ -1667,7 +1825,17 @@ pub fn name_style<'a>(
 /// life can draw (the card renders the bio with the store's emoji and mentions). The
 /// selector's communities show their acronyms.
 pub fn view_form<'a>(panel: &ProfilePanel) -> Element<'a, Message> {
-    layout(panel, None, 0.0, None)
+    layout(panel, None, 0.0, None, None)
+}
+
+/// What "About me"'s field is drawn with: the store, the page's state (the text box) and the
+/// images, held for the view's whole life. Without them ([`view_form`]) the field shows its
+/// text with no box to type in.
+#[derive(Clone, Copy)]
+struct BioLive<'a> {
+    app: &'a App,
+    state: &'a State,
+    media: &'a media::State,
 }
 
 /// `.container { margin-bottom: 1rem }` (`ProfileTypeSelector.module.css:3-5`): the selector
@@ -1724,9 +1892,10 @@ fn scope_selector<'a>(row: &ScopeRow, media: Option<&media::State>) -> Element<'
 
 /// A community scope's section body (spec §5.2): the spinner alone while its profile loads,
 /// "Your community profile couldn't be loaded." with "Try again", or the community form
-/// beside `preview`.
+/// with `bio` as its "About me" beside `preview`.
 fn community_body<'a>(
     page: &CommunityPage,
+    bio: Element<'a, Message>,
     preview: Option<Element<'a, Message>>,
     width: f32,
 ) -> Element<'a, Message> {
@@ -1746,17 +1915,18 @@ fn community_body<'a>(
         .spacing(BADGE_ITEM_GAP)
         .align_y(Center)
         .into(),
-        CommunityPage::Ready(form) => beside(community_rows(form), preview, width),
+        CommunityPage::Ready(form) => beside(community_rows(form, bio), preview, width),
     }
 }
 
 /// The community form's rows (spec §3.2, §5.3–§5.5; `MyProfileTab.tsx:840-974`): "Community
 /// nickname" where "Display name" is on the global page, "Pronouns", without per-community
 /// profiles the instance's notice, the avatar's and the banner's three choices, "Accent
-/// color" and "About me". Every control is disabled while the account may not edit its
-/// profile (spec §5.11); without per-community profiles "Use custom image", the colour and
-/// the bio are (spec §5.5).
-fn community_rows<'a>(form: &CommunityForm) -> Element<'a, Message> {
+/// color" and "About me" (`bio`: the scope's rich field, [`bio_row`], whose model greys and
+/// disables it as the rest; Bio editor plan Task 12). Every control is disabled while the
+/// account may not edit its profile (spec §5.11); without per-community profiles "Use custom
+/// image", the colour and the bio are (spec §5.5).
+fn community_rows<'a>(form: &CommunityForm, bio: Element<'a, Message>) -> Element<'a, Message> {
     let open = form.locked.is_none();
     let per_guild = form.rights.per_guild;
     let nick = column![
@@ -1799,7 +1969,7 @@ fn community_rows<'a>(form: &CommunityForm) -> Element<'a, Message> {
         .push(mode_row(ImageSlot::Avatar, form))
         .push(mode_row(ImageSlot::Banner, form))
         .push(accent)
-        .push(community_bio_row(form))
+        .push(bio)
         .spacing(ROWS_GAP)
         .width(Fill)
         .into()
@@ -1865,58 +2035,6 @@ fn mode_row<'a>(slot: ImageSlot, form: &CommunityForm) -> Element<'a, Message> {
         .into()
 }
 
-/// "About me" of a community (`MyProfileTab.tsx:948-974`): the characters left of its
-/// maximum (at most 320), the field with the global bio as its placeholder when there is
-/// one; disabled and at half opacity without per-community profiles (spec §5.5).
-fn community_bio_row<'a>(form: &CommunityForm) -> Element<'a, Message> {
-    let per_guild = form.rights.per_guild;
-    let alpha = if per_guild { 1.0 } else { 0.5 };
-    let max = i64::try_from(form.bio_max).unwrap_or(i64::MAX);
-    let used = i64::try_from(form.bio_length).unwrap_or(i64::MAX);
-    let left = max.saturating_sub(used);
-    let counter = text(left.to_string())
-        .font(FONT_MONO)
-        .size(COUNTER_SIZE)
-        .line_height(Pixels(COUNTER_LINE_HEIGHT))
-        .style(move |theme: &Theme| text::Style {
-            color: Some(
-                if left < COUNTER_NEAR {
-                    theme.colors().status_danger
-                } else {
-                    theme.colors().text_tertiary
-                }
-                .scale_alpha(alpha),
-            ),
-        });
-    let title = text(ABOUT_ME)
-        .size(LABEL_SIZE)
-        .line_height(Pixels(LABEL_LINE_HEIGHT))
-        .font(FONT_SANS_MEDIUM)
-        .style(move |theme: &Theme| text::Style {
-            color: Some(theme.colors().text_primary.scale_alpha(alpha)),
-        });
-    let editor = multiline(&form.bio, form.bio_max, Message::CommunityBio)
-        .without_counter()
-        .min_rows(BIO_ROWS)
-        .placeholder(form.bio_placeholder.as_deref().unwrap_or(BIO_PLACEHOLDER))
-        .disabled(form.locked.is_some() || !per_guild)
-        .faded(!per_guild);
-    let line = text(BIO_DESCRIPTION)
-        .size(NOTE_SIZE)
-        .line_height(Pixels(NOTE_LINE_HEIGHT))
-        .style(move |theme: &Theme| text::Style {
-            color: Some(theme.colors().text_secondary.scale_alpha(alpha)),
-        });
-    column![
-        row![container(title).width(Fill), counter].align_y(Center),
-        editor
-    ]
-    .push(form.errors.bio.clone().map(error_text))
-    .push(line)
-    .spacing(BIO_DESCRIPTION_GAP)
-    .into()
-}
-
 /// The preview card: the popout's card for the own user with the draft over it and the
 /// pictures of picked files; what it sends does nothing.
 fn preview<'a>(app: &'a App, state: &State, media: &media::State) -> Element<'a, Message> {
@@ -1967,6 +2085,7 @@ fn layout<'a>(
     preview: Option<Element<'a, Message>>,
     width: f32,
     media: Option<&media::State>,
+    live: Option<BioLive<'a>>,
 ) -> Element<'a, Message> {
     let page = &panel.page;
     // `profileCustomizationDescription`: why the form is disabled, in the description's
@@ -1975,7 +2094,11 @@ fn layout<'a>(
         None => form::section(
             PROFILE_CUSTOMIZATION,
             Some(page.locked.unwrap_or(DESCRIPTION)),
-            Some(beside(rows(page), preview, width)),
+            Some(beside(
+                rows(page, bio_row(&panel.bio, live)),
+                preview,
+                width,
+            )),
         ),
         Some(community) => {
             let (name, locked) = match community {
@@ -2001,7 +2124,12 @@ fn layout<'a>(
             form::section(
                 &customization_title(name.as_deref()),
                 Some(locked.unwrap_or(DESCRIPTION)),
-                Some(community_body(community, preview, width)),
+                Some(community_body(
+                    community,
+                    bio_row(&panel.bio, live),
+                    preview,
+                    width,
+                )),
             )
         }
     };
@@ -2024,9 +2152,9 @@ fn layout<'a>(
     }
 }
 
-/// The form column, in the original's order; every control disabled while the account may
-/// not edit its profile (`isProfileCustomizationLocked`, #1099).
-fn rows<'a>(page: &ProfilePage) -> Element<'a, Message> {
+/// The form column, in the original's order, "About me" (`bio`) last; every control disabled
+/// while the account may not edit its profile (`isProfileCustomizationLocked`, #1099).
+fn rows<'a>(page: &ProfilePage, bio: Element<'a, Message>) -> Element<'a, Message> {
     let open = page.locked.is_none();
     column![
         username_row(page),
@@ -2057,7 +2185,7 @@ fn rows<'a>(page: &ProfilePage) -> Element<'a, Message> {
             )
             .push(page.errors.accent_color.clone().map(error_text))
             .spacing(LABEL_GAP),
-        bio_row(page),
+        bio,
     ]
     .spacing(ROWS_GAP)
     .width(Fill)
@@ -2296,39 +2424,22 @@ fn banner_row<'a>(page: &ProfilePage) -> Element<'a, Message> {
     uploader(BANNER, buttons, after)
 }
 
-/// `BioEditor`: "About me" with the characters left (in UTF-16 units, as the server counts),
-/// the plain multi-line field, and the line under it.
-fn bio_row<'a>(page: &ProfilePage) -> Element<'a, Message> {
-    let max = i64::try_from(page.limits.bio_max).unwrap_or(i64::MAX);
-    let used = i64::try_from(page.bio_length).unwrap_or(i64::MAX);
-    let left = max.saturating_sub(used);
-    let counter = text(left.to_string())
-        .font(FONT_MONO)
-        .size(COUNTER_SIZE)
-        .line_height(Pixels(COUNTER_LINE_HEIGHT))
-        .style(move |theme: &Theme| text::Style {
-            color: Some(if left < COUNTER_NEAR {
-                theme.colors().status_danger
-            } else {
-                theme.colors().text_tertiary
-            }),
-        });
-    // The store cuts the text at the limit in UTF-16 units; the field's own cut (in
-    // characters) only keeps typing from running far past it.
-    let editor = multiline(&page.bio, page.limits.bio_max, Message::Bio)
-        .without_counter()
-        .min_rows(BIO_ROWS)
-        .placeholder(BIO_PLACEHOLDER)
-        .disabled(page.locked.is_some());
-    column![
-        row![container(label(ABOUT_ME)).width(Fill), counter].align_y(Center),
-        editor,
-    ]
-    .push(page.errors.bio.clone().map(error_text))
-    .push(note(BIO_DESCRIPTION))
-    // `.labelContainer` above the field, `.description { margin-top: 0.5rem }` under it.
-    .spacing(BIO_DESCRIPTION_GAP)
-    .into()
+/// `BioEditor` (`MP/my_profile_tab/BioEditor.tsx`): "About me" as the rich field of `model`
+/// (the scope's bio), its completion popup above the box; the emoji button lit while the
+/// picker is open for it. Without `live` the field shows its text and takes no input.
+fn bio_row<'a>(model: &BioEditorModel, live: Option<BioLive<'a>>) -> Element<'a, Message> {
+    let texts = rich_field::Texts {
+        label: ABOUT_ME,
+        description: BIO_DESCRIPTION,
+    };
+    let field = match live {
+        Some(BioLive { app, state, media }) => rich_field::with_popup(
+            rich_field::view(app, &state.bio, model, texts, state.bio_picker, Some(media)),
+            rich_field::popup(app, model, Some(media)),
+        ),
+        None => rich_field::view_static(model, texts),
+    };
+    field.map(Message::BioField)
 }
 
 /// `.artSlot { width: 2.5rem; height: 1.5rem }`, `.art { 1.5rem }`, `.list { gap: 1rem }`,

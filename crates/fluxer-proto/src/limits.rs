@@ -57,6 +57,10 @@ pub const MAX_BIO_LENGTH: &str = "max_bio_length";
 /// `VoiceMessageRecorder.tsx:164-167`).
 pub const MAX_VOICE_MESSAGE_DURATION: &str = "max_voice_message_duration";
 
+/// How many custom camera backgrounds the user may keep (camera backgrounds, #993; the
+/// original's fallback is 1, `BackgroundImageGalleryModal.tsx:460`).
+pub const MAX_CUSTOM_BACKGROUNDS: &str = "max_custom_backgrounds";
+
 /// The traits of a user (`premium`, ...). Matched without regard to case.
 pub type Traits = BTreeSet<String>;
 
@@ -185,6 +189,8 @@ pub fn default_limit(key: &str) -> Option<f64> {
         FEATURE_ANIMATED_AVATAR | FEATURE_ANIMATED_BANNER | FEATURE_PER_GUILD_PROFILES => Some(0.0),
         MAX_BIO_LENGTH => Some(320.0),
         MAX_VOICE_MESSAGE_DURATION => Some(1200.0),
+        // The gallery's `fallback: 1` (`BackgroundImageGalleryModal.tsx:460`).
+        MAX_CUSTOM_BACKGROUNDS => Some(1.0),
         _ => None,
     }
 }

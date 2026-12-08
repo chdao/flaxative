@@ -83,6 +83,11 @@ fn app() -> App {
                 || matches!(effect, flaxative_core::Effect::Shell(
                     flaxative_core::shell::ShellCommand::SetBadge(_)
                 ))
+                // The camera backgrounds' list, asked at login (camera backgrounds plan,
+                // Task 6, `tests/camera_backgrounds.rs`).
+                || matches!(effect, flaxative_core::Effect::CameraFx(
+                    flaxative_core::voice::camera::backgrounds::CameraFxCommand::List
+                ))
         }),
         "{effects:?}"
     );
@@ -1092,6 +1097,13 @@ fn ready_after_a_reconnect_reloads_open_channels() {
         // Every READY is followed by the own presence's op 3 (#1154).
         .filter(|effect| {
             !matches!(effect, Effect::SendGateway(envelope) if envelope.op == fluxer_proto::gateway::Opcode::PresenceUpdate)
+        })
+        // And by the camera backgrounds' list (camera backgrounds plan, Task 6).
+        .filter(|effect| {
+            !matches!(
+                effect,
+                Effect::CameraFx(flaxative_core::voice::camera::backgrounds::CameraFxCommand::List)
+            )
         })
         .map(|effect| match effect {
             Effect::Api {

@@ -41,6 +41,7 @@ pub fn scope(event: &CoreEvent) -> Scope {
         CoreEvent::Audio(_)
         | CoreEvent::Capture(_)
         | CoreEvent::Camera(_)
+        | CoreEvent::CameraFx(_)
         | CoreEvent::Update(_)
         | CoreEvent::Idle(_)
         | CoreEvent::Shell(_)
@@ -115,6 +116,7 @@ pub fn effect_scope(effect: &Effect) -> Scope {
         | Effect::Window(_)
         | Effect::Shell(_)
         | Effect::Camera(_)
+        | Effect::CameraFx(_)
         | Effect::Overlay(_)
         | Effect::Games(_)
         | Effect::Streamer(_)
@@ -415,6 +417,7 @@ fn user_scope(action: &UserAction) -> Scope {
         | UserAction::RevealBlockedGroup { .. }
         | UserAction::Admin(..)
         | UserAction::Camera(..)
+        | UserAction::CameraBackground(..)
         | UserAction::Overlay(..)
         | UserAction::Profile(..)
         | UserAction::FetchProfile { .. }

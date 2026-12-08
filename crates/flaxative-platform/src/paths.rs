@@ -60,6 +60,14 @@ impl Paths {
         self.data_dir.join("natural-voice")
     }
 
+    /// The custom camera backgrounds the user added (camera backgrounds spec §7):
+    /// `data_dir/camera-backgrounds`, data and not cache, so an OS cleaner does not delete the
+    /// user's pictures.
+    #[must_use]
+    pub fn camera_backgrounds_dir(&self) -> PathBuf {
+        self.data_dir.join("camera-backgrounds")
+    }
+
     /// Everything under one directory (`root/config`, `root/data`, `root/cache`,
     /// `root/logs`): for tests and portable installs.
     #[must_use]

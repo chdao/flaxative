@@ -7,7 +7,8 @@
 //! and publishes the state as [`ClientSnapshot`]s and, for the account shown, [`AppSnapshot`]s;
 //! [`VoiceBackend`] is the media room and sound system voice uses (`voice_rt.rs`,
 //! `audio_rt.rs`); [`CaptureBackend`] the screen and stream audio capture of screen share
-//! (`capture_rt.rs`; previews in `preview_rt.rs`); [`CameraBackend`] the camera (`camera_rt.rs`);
+//! (`capture_rt.rs`; previews in `preview_rt.rs`); [`CameraBackend`] the camera (`camera_rt.rs`) and
+//! [`camera_backgrounds_rt`] its store of custom backgrounds;
 //! [`desktop_rt::Desktop`] the clipboard and
 //! file dialogs of text chat and the window's controls, [`upload_rt`] its message sends with
 //! files; [`dailyuse_rt`] the daily-use requests, the idle time and notification icons;
@@ -28,6 +29,8 @@ pub mod admin_rt;
 // The desktop's colour scheme and reduced motion (#1201, #1227).
 pub mod appearance_rt;
 mod audio_rt;
+// The store of custom camera backgrounds (camera backgrounds plan Task 9).
+pub mod camera_backgrounds_rt;
 pub mod camera_rt;
 pub mod capture_rt;
 pub mod config;

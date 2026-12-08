@@ -111,7 +111,7 @@ use crate::account_link::{AccountLink, AccountLinks, LinkPersistence, LinkShared
 use crate::account_rt::AccountScope;
 use crate::admin_rt::{SudoScope, SudoTokens};
 use crate::audio_rt::{Media, Sink};
-use crate::camera_rt::{CameraBackend, CameraRuntime};
+use crate::camera_rt::{CameraBackend, CameraRuntime, SegmenterFactory, ort_segmenter_factory};
 use crate::capture_rt::{CaptureBackend, CaptureRuntime};
 use crate::config::Config;
 use crate::dailyuse_rt::{IdleProbe, IdleSources, InputClock, UtcOffsetSource};
@@ -185,6 +185,9 @@ pub struct Runtime {
     voice: Option<VoiceBackend>,
     capture: Option<CaptureBackend>,
     camera: Option<CameraBackend>,
+    /// The camera background effect's segmenter; `None`: the bundled model on ONNX Runtime
+    /// (`camera_rt::ort_segmenter_factory`).
+    segmenter: Option<SegmenterFactory>,
     desktop: Desktop,
     upload_reader: Option<Arc<dyn UploadReader>>,
     media_http: Option<MediaHttp>,
@@ -503,6 +506,7 @@ impl Runtime {
             voice: None,
             capture: None,
             camera: None,
+            segmenter: None,
             desktop: Desktop::new(),
             upload_reader: None,
             media_http: None,
@@ -873,6 +877,15 @@ impl Runtime {
         self
     }
 
+    /// Makes the camera background effect's segmenter with `factory` instead of loading the
+    /// bundled model on ONNX Runtime (camera backgrounds plan Task 8). For tests, which pass
+    /// a fake segmenter.
+    #[must_use]
+    pub fn with_segmenter_factory(mut self, factory: SegmenterFactory) -> Self {
+        self.segmenter = Some(factory);
+        self
+    }
+
     /// Shows desktop notifications with the notifier `factory` makes. Without it nothing is
     /// shown (`flaxative_platform::SilentNotifier`, #874): the client passes the system's
     /// (`flaxative_platform::system_notifier`), tests a fake.
@@ -969,6 +982,7 @@ impl Runtime {
                 voice: self.voice,
                 capture: self.capture,
                 camera: self.camera,
+                segmenter: self.segmenter,
                 desktop: self.desktop,
                 upload_reader: self.upload_reader,
                 media_http: self.media_http.unwrap_or_default(),
@@ -1084,6 +1098,7 @@ struct Setup {
     voice: Option<VoiceBackend>,
     capture: Option<CaptureBackend>,
     camera: Option<CameraBackend>,
+    segmenter: Option<SegmenterFactory>,
     desktop: Desktop,
     upload_reader: Option<Arc<dyn UploadReader>>,
     media_http: MediaHttp,
@@ -1214,6 +1229,9 @@ pub(crate) struct GatewayLink {
 /// The runtime task.
 async fn run(setup: Setup) {
     let speech_data_dir = setup.paths.data_dir.clone();
+    // The store of custom camera backgrounds (camera backgrounds spec §7): opened at its first
+    // command, on its own thread.
+    let backgrounds_dir = setup.paths.camera_backgrounds_dir();
     let Setup {
         config,
         paths,
@@ -1221,6 +1239,7 @@ async fn run(setup: Setup) {
         voice,
         capture,
         camera,
+        segmenter,
         desktop,
         upload_reader,
         media_http,
@@ -1601,9 +1620,16 @@ async fn run(setup: Setup) {
     };
     let camera = CameraRuntime::start(
         camera,
+        segmenter.unwrap_or_else(ort_segmenter_factory),
         Arc::clone(voice.handle()),
         bus.clone(),
         Arc::clone(&sink),
+    );
+    let backgrounds = crate::camera_backgrounds_rt::CameraBackgroundsRuntime::start(
+        backgrounds_dir,
+        bus.clone(),
+        Arc::clone(&sink),
+        desktop.pasted_images().clone(),
     );
     let upload_reader: Arc<dyn UploadReader> =
         upload_reader.unwrap_or_else(|| Arc::new(FileReader::new(desktop.pasted_images().clone())));
@@ -1678,6 +1704,7 @@ async fn run(setup: Setup) {
             voice,
             capture,
             camera,
+            backgrounds,
             desktop: DesktopRuntime::new(desktop, sink),
             media,
             previews,
