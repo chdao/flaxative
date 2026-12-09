@@ -54,6 +54,7 @@ fn picture<'a>(
                 images: &media.images,
                 endpoints,
                 elapsed: media.elapsed,
+                animate: false,
             };
             emoji::view(&clap(tone), size, &images, false)
         }

@@ -410,7 +410,7 @@ fn body<'a>(
     }
     body = body.push(
         container(
-            emoji_text::name(&model.name, images.as_ref())
+            emoji_text::channel_name(&model.name, images.as_ref())
                 .size(16.0)
                 .line_height(22.0)
                 .font(FONT_SANS_SEMIBOLD)

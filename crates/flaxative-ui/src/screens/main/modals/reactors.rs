@@ -342,6 +342,7 @@ fn emoji_images<'a>(app: &'a App, state: &'a media::State) -> Option<emoji::Emoj
         images: &state.images,
         endpoints,
         elapsed: state.elapsed,
+        animate: false,
     })
 }
 

@@ -292,7 +292,7 @@ impl ChannelCreate {
             }
             ChannelCreateAction::SetName(name) => {
                 if let Some(form) = self.modal.as_mut() {
-                    form.name = name.chars().take(NAME_MAX_CHARS).collect();
+                    form.name = crate::channel_name::truncate(name, NAME_MAX_CHARS);
                     form.name_error = None;
                 }
             }

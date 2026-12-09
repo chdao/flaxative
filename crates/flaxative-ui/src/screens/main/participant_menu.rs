@@ -832,7 +832,14 @@ fn move_targets(
     channels.sort_by_key(|channel| (channel.position.unwrap_or(0), channel.id));
     channels
         .into_iter()
-        .map(|channel| (channel.id, channel.name.clone().unwrap_or_default()))
+        // A menu row is text: a custom emoji is its `:name:`.
+        .map(|channel| {
+            let name = channel.name.as_deref().unwrap_or_default();
+            (
+                channel.id,
+                flaxative_core::channel_name::plain(name).into_owned(),
+            )
+        })
         .collect()
 }
 

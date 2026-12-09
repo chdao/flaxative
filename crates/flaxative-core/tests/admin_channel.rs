@@ -1458,3 +1458,23 @@ fn settings_close_when_channel_deleted() {
     lose(&mut app, Permissions::VIEW_CHANNEL);
     assert!(app.admin.channel_settings.is_none());
 }
+
+/// A custom emoji token travels verbatim in the update (the server keeps it); the 100
+/// character limit never cuts one in half: a token the cut would split goes whole.
+#[test]
+fn a_name_emoji_token_travels_verbatim() {
+    let token = "<a:party:1554247100000000002>";
+    let mut app = app_with(&Setup::default());
+    open(&mut app, C_TEXT);
+    edit(&mut app, FieldEdit::Name(format!("{token} lobby")));
+    let (_, _, request) = one_update(&save(&mut app));
+    assert_eq!(request.name, Some(format!("{token} lobby")));
+
+    let mut app = app_with(&Setup::default());
+    open(&mut app, C_TEXT);
+    edit(
+        &mut app,
+        FieldEdit::Name(format!("{}{token}", "a".repeat(90))),
+    );
+    assert_eq!(settings(&app).overview.draft.name, "a".repeat(90));
+}

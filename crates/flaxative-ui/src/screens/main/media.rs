@@ -1112,6 +1112,14 @@ pub fn wanted(model: &MainModel, app: &App, local: &crate::app::Local) -> (Vec<U
     still.extend(super::forum::wanted(app));
     // The emoji in the names of guilds, channels, threads, forum posts and DMs (#622).
     still.extend(name_emoji(app));
+    // Their animated custom emoji play with "Play animated emoji", as in messages.
+    if animate_emoji(app) {
+        animated.extend(name_emoji_animated(app));
+    }
+    // The open channel name field's suggestions and the name it shows under it.
+    let (field_still, field_animated) = super::channel_name_field::wanted(app);
+    still.extend(field_still);
+    animated.extend(field_animated);
     // The custom status emoji of the user area, the status popout and the member list, and
     // the custom status modal's (Daily use 32).
     let me = app.session.user().map(|me| me.id);
@@ -2100,60 +2108,146 @@ pub(crate) fn near_cards<'a>(
     }
 }
 
-/// The Twemoji images of the Unicode emoji in the names the screen draws (#622): every
-/// guild's, channel's, thread's and forum post's name, and every DM's (the other user's name
-/// for a one-to-one DM), wherever it shows (the sidebar, the header, the thread panel, the
-/// quick switcher, the inbox, search results). Few names have emoji, and the same few emoji
-/// recur, so the set is small.
+/// The images of the emoji in the names the screen draws (#622): the Twemoji of their
+/// Unicode emoji, in every guild's, channel's, thread's and forum post's name, and every DM's
+/// (the other user's name for a one-to-one DM), wherever it shows (the sidebar, the header,
+/// the thread panel, the quick switcher, the inbox, search results); and the still of the
+/// custom emoji of the channels' and threads' names (only those may hold one). Few names
+/// have emoji, and the same few emoji recur, so the set is small.
 #[must_use]
 pub fn name_emoji(app: &App) -> Vec<Url> {
     let flaxative_core::Auth::LoggedIn { endpoints, .. } = &app.session.auth else {
         return Vec::new();
     };
-    let guilds = app
-        .guilds
-        .by_id
-        .values()
-        .map(|guild| std::borrow::Cow::Borrowed(guild.guild.name.as_str()));
+    let names = NameSets::of(app);
+    let mut urls: Vec<Url> = names
+        .other
+        .iter()
+        .flat_map(|name| crate::widgets::emoji_text::wanted(name, endpoints))
+        .chain(
+            names
+                .channels
+                .iter()
+                .flat_map(|name| crate::widgets::emoji_text::channel_wanted(name, endpoints)),
+        )
+        .collect();
+    urls.sort();
+    urls.dedup();
+    urls
+}
+
+/// The animations of the animated custom emoji in the channel names on screen, for while
+/// they play ([`animate_emoji`]): the selected guild's channels and threads (its channel
+/// list, the header, the thread panel) and the channel of the call the user is in (the voice
+/// panel). As message emoji are limited to the messages shown, a name in another guild
+/// shows its still and keeps no animation clock running.
+#[must_use]
+pub fn name_emoji_animated(app: &App) -> Vec<Url> {
+    let flaxative_core::Auth::LoggedIn { endpoints, .. } = &app.session.auth else {
+        return Vec::new();
+    };
+    let Some(guild) = app.ui.selected_guild else {
+        return voice_channel_name(app)
+            .map(|name| crate::widgets::emoji_text::channel_wanted_animated(name, endpoints))
+            .unwrap_or_default();
+    };
     let channels = app
         .channels
         .by_id
         .values()
-        .filter_map(|channel| match channel.guild_id {
-            Some(_) => channel.name.as_deref().map(std::borrow::Cow::Borrowed),
-            None => Some(std::borrow::Cow::Owned(
-                flaxative_core::selectors::sidebar::dm_name(app, channel),
-            )),
-        });
-    // Threads and forum posts are kept apart from the channels (`app.chat.threads`).
+        .filter(|channel| channel.guild_id == Some(guild))
+        .filter_map(|channel| channel.name.as_deref());
     let threads = app
         .chat
         .threads
         .by_id
         .values()
-        .filter_map(|thread| thread.name.as_deref().map(std::borrow::Cow::Borrowed));
-    // The voice regions' flags of the open channel settings (#777 item 4).
-    let regions = app
-        .admin
-        .channel_settings
-        .as_ref()
-        .and_then(|settings| match &settings.regions {
-            flaxative_core::admin::Loadable::Loaded(regions) => Some(regions.as_slice()),
-            _ => None,
-        })
-        .unwrap_or_default()
-        .iter()
-        .map(|region| std::borrow::Cow::Borrowed(region.emoji.as_str()));
-    let mut urls: Vec<Url> = guilds
-        .chain(channels)
+        .filter(|thread| thread.guild_id == Some(guild))
+        .filter_map(|thread| thread.name.as_deref());
+    let mut urls: Vec<Url> = channels
         .chain(threads)
-        .chain(regions)
-        .filter(|name| !name.is_ascii())
-        .flat_map(|name| crate::widgets::emoji_text::wanted(&name, endpoints))
+        .chain(voice_channel_name(app))
+        .filter(|name| name.contains('<'))
+        .flat_map(|name| crate::widgets::emoji_text::channel_wanted_animated(name, endpoints))
         .collect();
     urls.sort();
     urls.dedup();
     urls
+}
+
+/// The name of the guild channel of the call the user is in (or heading for).
+fn voice_channel_name(app: &App) -> Option<&str> {
+    let target = app.voice.connection.target()?;
+    app.channels
+        .by_id
+        .get(&target.channel_id)
+        .filter(|channel| channel.guild_id.is_some())
+        .and_then(|channel| channel.name.as_deref())
+}
+
+/// The names [`name_emoji`] looks into that may hold an emoji: those with a character
+/// outside ASCII or (a channel's) a custom emoji token.
+struct NameSets<'a> {
+    /// The guild channels' and threads' names: their custom emoji tokens are images.
+    channels: Vec<&'a str>,
+    /// The guilds', DMs' and voice regions' names: a token in them is text.
+    other: Vec<std::borrow::Cow<'a, str>>,
+}
+
+impl<'a> NameSets<'a> {
+    fn of(app: &'a App) -> Self {
+        let guilds = app
+            .guilds
+            .by_id
+            .values()
+            .map(|guild| std::borrow::Cow::Borrowed(guild.guild.name.as_str()));
+        let dms = app
+            .channels
+            .by_id
+            .values()
+            .filter(|channel| channel.guild_id.is_none())
+            .map(|channel| {
+                std::borrow::Cow::Owned(flaxative_core::selectors::sidebar::dm_name(app, channel))
+            });
+        // The voice regions' flags of the open channel settings (#777 item 4).
+        let regions = app
+            .admin
+            .channel_settings
+            .as_ref()
+            .and_then(|settings| match &settings.regions {
+                flaxative_core::admin::Loadable::Loaded(regions) => Some(regions.as_slice()),
+                _ => None,
+            })
+            .unwrap_or_default()
+            .iter()
+            .map(|region| std::borrow::Cow::Borrowed(region.emoji.as_str()));
+        let channels = app
+            .channels
+            .by_id
+            .values()
+            .filter(|channel| channel.guild_id.is_some())
+            .filter_map(|channel| channel.name.as_deref());
+        // Threads and forum posts are kept apart from the channels (`app.chat.threads`).
+        let threads = app
+            .chat
+            .threads
+            .by_id
+            .values()
+            .filter_map(|thread| thread.name.as_deref());
+        Self {
+            channels: channels
+                .chain(threads)
+                .filter(|name| {
+                    !name.is_ascii() || flaxative_core::channel_name::has_custom_emoji(name)
+                })
+                .collect(),
+            other: guilds
+                .chain(dms)
+                .chain(regions)
+                .filter(|name| !name.is_ascii())
+                .collect(),
+        }
+    }
 }
 
 /// What names draw their emoji from ([`crate::widgets::emoji_text`]): the loaded images
@@ -2170,6 +2264,7 @@ pub fn name_images<'a>(
         images: &state.images,
         endpoints,
         elapsed: state.elapsed,
+        animate: animate_emoji(app),
     })
 }
 

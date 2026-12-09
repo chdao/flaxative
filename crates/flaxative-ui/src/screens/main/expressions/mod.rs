@@ -237,8 +237,8 @@ pub struct Open {
     pub target: PickTarget,
     /// The button that opened it, in window coordinates.
     pub anchor: Option<Rectangle>,
-    /// Picks one emoji for its owner (the pick-one mode): `target` and `channel_id` are not
-    /// used.
+    /// Picks one emoji for its owner (the pick-one mode): `target` is not used, nor
+    /// `channel_id` but for a channel name's (whose emoji are those usable in it).
     pub pick_one: Option<PickOwner>,
 }
 
@@ -251,6 +251,11 @@ pub enum PickOwner {
     /// The bio's emoji button on Settings → Profile (`BioEditor.tsx:140-162`): a pick with
     /// Shift held leaves the picker open.
     Bio,
+    /// A channel name field's emoji button ([`channel_name_field`](super::channel_name_field)):
+    /// "Create channel"'s or the channel settings' Overview. The emoji usable in the channel
+    /// ([`Open::channel_id`]) show; a pick closes the picker, and the picker closes with the
+    /// field.
+    ChannelName,
 }
 
 /// An edge or corner the popout is resized from. It grows up and left, away from its
@@ -448,6 +453,26 @@ impl State {
         });
     }
 
+    /// Opens the emoji tab beside `anchor` to pick one emoji for a channel name field, with
+    /// the emoji usable in `channel_id` (the channel edited, or one of the community a new
+    /// channel goes in; `None`: every emoji the user may use anywhere).
+    pub fn open_channel_name(
+        &mut self,
+        anchor: Rectangle,
+        channel_id: Option<Snowflake>,
+        app: &App,
+    ) {
+        self.picked = None;
+        self.adopt_stored_size(app);
+        let channel_id = channel_id.unwrap_or(Snowflake(0));
+        self.open_for(Open {
+            channel_id,
+            target: PickTarget::Composer { channel_id },
+            anchor: Some(anchor),
+            pick_one: Some(PickOwner::ChannelName),
+        });
+    }
+
     /// The picker is open in its pick-one mode, for any owner.
     #[must_use]
     pub fn pick_one(&self) -> bool {
@@ -601,7 +626,11 @@ pub fn emoji_model(app: &App, state: &State) -> EmojiPickerModel {
         &PickerFilter {
             channel_id: state
                 .open
-                .filter(|open| open.pick_one.is_none())
+                .filter(|open| match open.pick_one {
+                    None => true,
+                    Some(PickOwner::ChannelName) => open.channel_id != Snowflake(0),
+                    Some(_) => false,
+                })
                 .map(|open| open.channel_id),
         },
     )
@@ -905,7 +934,7 @@ fn emoji_message(state: &mut State, message: emoji_grid::Message, app: &App) -> 
                 // `onEmojiSelect`, then the popout closes; the bio's stays open while Shift is
                 // held (`BioEditor.tsx:140-162`).
                 state.picked = Some((owner, cell.emoji.clone()));
-                if owner == PickOwner::CustomStatus || !state.shift {
+                if owner != PickOwner::Bio || !state.shift {
                     state.close();
                 }
                 return Vec::new();
@@ -1086,6 +1115,10 @@ pub fn shown(app: &App, state: &State) -> bool {
         _ if open.pick_one == Some(PickOwner::CustomStatus) => true,
         _ if open.pick_one == Some(PickOwner::Bio) => {
             app.ui.settings == Some(flaxative_core::SettingsTab::MyProfile)
+        }
+        // A channel name's shows while its field does.
+        _ if open.pick_one == Some(PickOwner::ChannelName) => {
+            super::channel_name_field::open_field(app).is_some()
         }
         PickTarget::Reaction { .. } => true,
         PickTarget::Composer { channel_id } => {

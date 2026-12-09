@@ -204,7 +204,7 @@ fn header<'a, M: Clone + 'a>(
             .style(palette::svg::icon_muted)
     });
     let title = container(
-        emoji_text::name(title, names)
+        emoji_text::channel_name(title, names)
             .size(TITLE_SIZE)
             .line_height(TITLE_LINE)
             .font(FONT_SANS_MEDIUM),

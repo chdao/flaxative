@@ -103,7 +103,11 @@ pub fn row_text(app: &App, item: &AutocompleteItem) -> (String, String) {
         AutocompleteItem::Role { name, .. } => (format!("@{name}"), ROLE_DESCRIPTION.to_owned()),
         AutocompleteItem::Everyone => ("@everyone".to_owned(), EVERYONE_DESCRIPTION.to_owned()),
         AutocompleteItem::Here => ("@here".to_owned(), HERE_DESCRIPTION.to_owned()),
-        AutocompleteItem::Channel { name, .. } => (name.clone(), String::new()),
+        // Text cannot draw a custom emoji: its `:name:` (`item_row` draws the image).
+        AutocompleteItem::Channel { name, .. } => (
+            flaxative_core::channel_name::plain(name).into_owned(),
+            String::new(),
+        ),
         AutocompleteItem::Emoji { emoji, name } => (
             format!(":{name}:"),
             match emoji {
@@ -304,19 +308,31 @@ fn item_row<'a, Message: Clone + 'a>(
     if let Some(icon) = item_icon(app, item, guild, media) {
         content = content.push(icon);
     }
-    content = content.push(
-        container(
-            text(name)
+    // A channel whose name has a custom emoji draws it as an image, as the channel list does.
+    let label: Element<'a, Message> = match (item, media) {
+        (AutocompleteItem::Channel { name: raw, .. }, Some(media))
+            if flaxative_core::channel_name::has_custom_emoji(raw) =>
+        {
+            crate::widgets::emoji_text::channel_name(raw, media::name_images(app, media).as_ref())
                 .size(NAME_SIZE)
-                .line_height(Pixels(20.0))
+                .line_height(20.0)
                 .font(FONT_SANS)
-                .wrapping(text::Wrapping::None)
-                .style(move |theme: &Theme| text::Style {
-                    color: Some(role_color.unwrap_or(theme.colors().text_primary)),
-                }),
-        )
-        .clip(true),
-    );
+                .style(|theme: &Theme| text::Style {
+                    color: Some(theme.colors().text_primary),
+                })
+                .into()
+        }
+        _ => text(name)
+            .size(NAME_SIZE)
+            .line_height(Pixels(20.0))
+            .font(FONT_SANS)
+            .wrapping(text::Wrapping::None)
+            .style(move |theme: &Theme| text::Style {
+                color: Some(role_color.unwrap_or(theme.colors().text_primary)),
+            })
+            .into(),
+    };
+    content = content.push(container(label).clip(true));
     if !description.is_empty() {
         content = content.push(
             container(
@@ -395,6 +411,7 @@ fn item_icon<'a, Message: 'a>(
                 images: &media.images,
                 endpoints,
                 elapsed: media.elapsed,
+                animate: false,
             };
             Some(emoji::view(
                 &to_emoji_ref(picked),

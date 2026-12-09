@@ -3,7 +3,7 @@
 //! `:name:` and Unicode emoji into emoji nodes.
 //!
 //! ```text
-//! let images = EmojiImages { images: &media.images, endpoints: &endpoints, elapsed };
+//! let images = EmojiImages { images: &media.images, endpoints: &endpoints, elapsed, animate };
 //! emoji::view(&EmojiRef::Unicode("👍".into()), INLINE_SIZE, &images, animate)  // in `view`
 //! emoji::url(&emoji, &endpoints, INLINE_SIZE, animate)                         // to request
 //! ```
@@ -57,6 +57,10 @@ pub struct EmojiImages<'a> {
     pub endpoints: &'a Endpoints,
     /// Time since the shell started, for the frame of an animated emoji.
     pub elapsed: Duration,
+    /// Animated custom emoji in names play ([`emoji_text`](super::emoji_text): channel
+    /// names, "Play animated emoji"); what else draws from these images says itself whether
+    /// its emoji play.
+    pub animate: bool,
 }
 
 /// The URL of `emoji` drawn at `size`: the Twemoji SVG, or the custom emoji's WebP at the

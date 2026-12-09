@@ -75,6 +75,7 @@ fn frame_of<'a>(
             images,
             endpoints,
             elapsed: Duration::ZERO,
+            animate: false,
         }),
         animate_emoji: false,
         display: Default::default(),

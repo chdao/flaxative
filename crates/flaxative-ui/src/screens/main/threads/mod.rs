@@ -367,7 +367,7 @@ fn sidebar_row<'a>(
     let selected = model.selected;
     let bright = selected || model.unread || model.mentions > 0;
     let label = container(
-        emoji_text::name(&model.name, names)
+        emoji_text::channel_name(&model.name, names)
             .size(NAME_SIZE)
             .line_height(NAME_LINE)
             .font(FONT_SANS_MEDIUM),

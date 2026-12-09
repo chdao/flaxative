@@ -52,6 +52,7 @@ pub mod call;
 pub mod calls;
 pub mod camera_preview;
 mod cards;
+pub mod channel_name_field;
 pub mod composer;
 pub mod cosmetics_picker;
 pub mod dms;
@@ -467,7 +468,9 @@ impl Message {
                 UserAction::Admin(flaxative_core::AdminAction::MoveChannel(mv))
             }
             Self::InviteAccept(message) => UserAction::Invite(message.into()),
-            Self::ChannelCreate(message) => UserAction::ChannelCreate(message.into()),
+            Self::ChannelCreate(message) => {
+                return message.action().map(UserAction::ChannelCreate);
+            }
             Self::Messages(_)
             | Self::TextSelection(_)
             | Self::Expressions(_)
@@ -1397,6 +1400,10 @@ fn route(local: &mut Local, message: Message, app: &App) -> Vec<UserAction> {
                 Some((expressions::PickOwner::CustomStatus, emoji)) => {
                     modals::custom_status::pick(&mut local.account.status.custom_status, emoji);
                 }
+                // A channel name's goes at the end of the name in the open field.
+                Some((expressions::PickOwner::ChannelName, emoji)) => {
+                    actions.extend(channel_name_field::picked(app, &emoji));
+                }
                 Some((expressions::PickOwner::Bio, emoji)) => {
                     let closed = !local.expressions.is_open();
                     local.settings.profile.bio_picked(closed);
@@ -2254,6 +2261,19 @@ fn route(local: &mut Local, message: Message, app: &App) -> Vec<UserAction> {
         Message::DropParticipant { user_id, from, to } => {
             participant_menu::drop_actions(app, user_id, from, to)
         }
+        // The name field's emoji button, its suggestions and Enter over them (custom emoji
+        // in channel names).
+        Message::ChannelCreate(message) => match modals::channel_create::route(app, message) {
+            modals::channel_create::Routed::Store(action) => {
+                vec![UserAction::ChannelCreate(action)]
+            }
+            modals::channel_create::Routed::Picker { anchor, channel_id } => {
+                local.expressions.open_channel_name(anchor, channel_id, app);
+                expression_buttons(local);
+                Vec::new()
+            }
+            modals::channel_create::Routed::Nothing => Vec::new(),
+        },
         other => other.into_action().into_iter().collect(),
     }
 }
@@ -3100,9 +3120,15 @@ pub fn view<'a>(
         ),
         None => alone(screen),
     };
-    // The custom status modal's pick-one picker, over the modal; the main screen does not
-    // draw another owner's (the bio's shows over the settings).
-    let screen = if local.expressions.pick_owner() == Some(expressions::PickOwner::CustomStatus) {
+    // The custom status modal's pick-one picker, over the modal, and a channel name's over
+    // "Create channel"; the main screen does not draw another owner's (the bio's shows over
+    // the settings, a channel name's over the channel settings too).
+    let picker_here = match local.expressions.pick_owner() {
+        Some(expressions::PickOwner::CustomStatus) => true,
+        Some(expressions::PickOwner::ChannelName) => app.channel_create.modal.is_some(),
+        _ => false,
+    };
+    let screen = if picker_here {
         expressions::over(
             screen,
             app,
@@ -3339,6 +3365,7 @@ fn tag_card_over<'a>(
         images: &local.media.images,
         endpoints,
         elapsed: std::time::Duration::ZERO,
+        animate: false,
     });
     tag_card::over(screen, app, state, images.as_ref(), Message::TagCard)
 }

@@ -766,7 +766,10 @@ pub(crate) fn voice_card<'a>(activity: &VoiceActivity, streaming: bool) -> Eleme
     }
     context = context
         .push(icon(IconName::SpeakerHigh, 16.0))
-        .push(muted(activity.channel_name.clone()));
+        // The card has no emoji images: a custom emoji is its `:name:`.
+        .push(muted(
+            flaxative_core::channel_name::plain(&activity.channel_name).into_owned(),
+        ));
     let context = mouse_area(container(context).clip(true))
         .on_press(Message::Voice {
             guild_id: activity.guild_id,

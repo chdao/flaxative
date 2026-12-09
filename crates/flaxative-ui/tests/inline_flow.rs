@@ -362,6 +362,38 @@ fn channel_pill_with_emoji_is_a_box() {
     assert!(!rich_text::emoji_pill(find("see ")));
 }
 
+/// A custom emoji token makes a box of a channel's mention pill only (a channel's name may
+/// hold one); a user's or a role's name shows the token as text, as the web app does.
+#[test]
+fn only_a_channel_pill_draws_a_custom_emoji() {
+    fn channel(_: Snowflake) -> String {
+        "<:wave:9> lobby".to_owned()
+    }
+    fn user(_: Snowflake) -> String {
+        "<:wave:9> ada".to_owned()
+    }
+    fn role(_: Snowflake) -> String {
+        "<:wave:9> mods".to_owned()
+    }
+    let ctx = RenderCtx {
+        resolve_channel: &channel,
+        resolve_user: &user,
+        resolve_role: &role,
+        ..ctx()
+    };
+    let all = spans(&parse_message("<#2> <@1> <@&3>"), &ctx);
+    let find = |text: &str| {
+        all.iter()
+            .find(|span| span.text == text)
+            .unwrap_or_else(|| panic!("{text:?} in {all:?}"))
+    };
+    let channel_pill = find("#<:wave:9> lobby");
+    assert!(channel_pill.channel);
+    assert!(rich_text::emoji_pill(channel_pill));
+    assert!(!rich_text::emoji_pill(find("@<:wave:9> ada")));
+    assert!(!rich_text::emoji_pill(find("@<:wave:9> mods")));
+}
+
 /// The texts of the devserver's generated history (`fluxer-devserver`'s `DEFAULT_CONTENTS`),
 /// which the `basic` scenario's 120 messages of #general cycle through. Only the spike uses it,
 /// and the spike needs a renderer, which the Windows runner has not got.

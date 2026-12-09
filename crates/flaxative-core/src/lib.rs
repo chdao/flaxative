@@ -11,6 +11,7 @@ pub mod admin;
 pub mod app;
 pub mod browser_signin;
 pub mod channel_create;
+pub mod channel_name;
 pub mod channels;
 pub mod chat;
 pub mod client;

@@ -273,3 +273,67 @@ fn join_index_is_stable() {
     }
     assert_eq!(system::JOIN_MESSAGES.len(), 17);
 }
+
+/// A guild channel's new name and a thread's name are channel names: their custom emoji
+/// tokens are images where drawn (`Part::Channel`) and `:name:` in the text read aloud; a
+/// group DM's new name is text.
+#[test]
+fn channel_names_in_system_messages_are_channel_parts() {
+    let token = "<a:party:1554247100000000002>";
+    let rename = message(
+        1_554_262_300_000_000_000,
+        GRACE,
+        "2026-09-28T23:30:00Z",
+        json!({"type": 4, "content": format!("{token} lobby")}),
+    );
+    let mut app = app_in(Some(GUILD), GENERAL, vec![rename.clone()]);
+    let model = system::model(&app, &rename, Some(GUILD)).expect("a rename");
+    assert!(
+        model.parts.contains(&Part::Channel {
+            name: format!("{token} lobby"),
+            link: None,
+        }),
+        "{:?}",
+        model.parts
+    );
+    assert!(
+        model
+            .text()
+            .ends_with("changed the channel name to :party: lobby.")
+    );
+
+    // The thread's name, a link to it.
+    app.channels.by_id.get_mut(&THREAD).map_or_else(
+        || {
+            let thread = app.chat.threads.by_id.get_mut(&THREAD).expect("the thread");
+            thread.name = Some(format!("{token} checklist"));
+        },
+        |thread| thread.name = Some(format!("{token} checklist")),
+    );
+    let started = system::model(&app, &record_of(&app, THREAD_CREATED).message, Some(GUILD))
+        .expect("thread created");
+    assert!(
+        started
+            .parts
+            .iter()
+            .any(|part| matches!(part, Part::Channel { name, .. } if name.starts_with(token))),
+        "{:?}",
+        started.parts
+    );
+    assert!(
+        started.text().contains(":party: checklist"),
+        "{}",
+        started.text()
+    );
+
+    // In a group DM the new name is text, token and all.
+    let dm_rename = message(
+        1_554_262_300_000_000_001,
+        GRACE,
+        "2026-09-28T23:31:00Z",
+        json!({"type": 4, "content": format!("{token} pals")}),
+    );
+    let dm = system::model(&app, &dm_rename, None).expect("a rename");
+    assert!(dm.parts.contains(&Part::Name(format!("{token} pals"))));
+    assert!(dm.text().contains(token));
+}

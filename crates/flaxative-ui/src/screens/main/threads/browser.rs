@@ -406,7 +406,7 @@ fn row_view<'a>(
                 .style(palette::svg::icon_muted)
         }))
         .push(
-            emoji_text::name(&item.name, names)
+            emoji_text::channel_name(&item.name, names)
                 .size(NAME_SIZE)
                 .line_height(NAME_LINE)
                 .font(FONT_SANS_SEMIBOLD),

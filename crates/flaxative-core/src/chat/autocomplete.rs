@@ -579,7 +579,8 @@ fn channels(sources: &Sources<'_>, channel_id: Snowflake, q: &str) -> Vec<Autoco
         })
         .filter_map(|channel| {
             let name = channel.name.clone()?;
-            let rank = name_rank(&name, &query)?;
+            // A custom emoji matches by its `:name:`, never by its id's digits.
+            let rank = name_rank(&crate::channel_name::plain(&name), &query)?;
             Some((rank, channel.position.unwrap_or(0), channel.id, name))
         })
         .collect();
@@ -883,7 +884,11 @@ pub(crate) fn insertion(
         AutocompleteItem::Everyone => ("@everyone".to_owned(), Some(MentionKind::Everyone)),
         AutocompleteItem::Here => ("@here".to_owned(), Some(MentionKind::Here)),
         AutocompleteItem::Channel { id, name } => {
-            (format!("#{name}"), Some(MentionKind::Channel(*id)))
+            // The composer's text draws no images: a custom emoji is its `:name:`.
+            (
+                format!("#{}", crate::channel_name::plain(name)),
+                Some(MentionKind::Channel(*id)),
+            )
         }
         AutocompleteItem::Emoji { emoji, name } => {
             if matches!(trigger, Trigger::React(_)) {

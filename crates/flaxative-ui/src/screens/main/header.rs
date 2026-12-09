@@ -182,7 +182,7 @@ pub fn view<'a>(
                 .style(palette::svg::icon_muted)
                 .into(),
             };
-            let name = emoji_text::name(name, names)
+            let name = emoji_text::name_of(name, names, dm.is_none())
                 .size(NAME_SIZE)
                 .line_height(NAME_LINE_HEIGHT)
                 .font(FONT_SANS_SEMIBOLD);

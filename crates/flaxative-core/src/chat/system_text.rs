@@ -150,8 +150,15 @@ pub enum Part {
         /// The highest coloured role's colour, `0xRRGGBB`.
         color: Option<u32>,
     },
-    /// A name that is not a link (a channel name, a followed channel).
+    /// A name that is not a link (a group DM's name, a followed channel).
     Name(String),
+    /// A guild channel's or thread's name, which may hold custom emoji tokens
+    /// ([`crate::channel_name`]): drawn with their images, read as `:name:`; a link when the
+    /// thread is known.
+    Channel {
+        name: String,
+        link: Option<Link>,
+    },
     /// `.systemMessageLink`.
     Link {
         label: String,
@@ -160,13 +167,14 @@ pub enum Part {
 }
 
 impl Part {
-    /// The words of the part.
+    /// The words of the part: a channel's custom emoji are their `:name:`.
     #[must_use]
-    pub fn text(&self) -> &str {
+    pub fn text(&self) -> std::borrow::Cow<'_, str> {
         match self {
-            Self::Text(text) | Self::Name(text) => text,
-            Self::User { name, .. } => name,
-            Self::Link { label, .. } => label,
+            Self::Text(text) | Self::Name(text) => std::borrow::Cow::Borrowed(text),
+            Self::User { name, .. } => std::borrow::Cow::Borrowed(name),
+            Self::Link { label, .. } => std::borrow::Cow::Borrowed(label),
+            Self::Channel { name, .. } => crate::channel_name::plain(name),
         }
     }
 }
@@ -281,10 +289,19 @@ pub fn model(app: &App, message: &ProtoMessage, guild: Option<Snowflake>) -> Opt
             let parts = if message.content.is_empty() {
                 vec![author, plain(" changed the channel name.")]
             } else {
+                // A guild channel's name may hold custom emoji; a group DM's is text.
+                let name = if guild.is_some() {
+                    Part::Channel {
+                        name: message.content.clone(),
+                        link: None,
+                    }
+                } else {
+                    Part::Name(message.content.clone())
+                };
                 vec![
                     author,
                     plain(" changed the channel name to "),
-                    Part::Name(message.content.clone()),
+                    name,
                     plain("."),
                 ]
             };
@@ -315,12 +332,9 @@ pub fn model(app: &App, message: &ProtoMessage, guild: Option<Snowflake>) -> Opt
                 .and_then(|channel| channel.name.clone())
                 .filter(|name| !name.is_empty())
                 .unwrap_or_else(|| message.content.clone());
-            let name = match known {
-                Some(id) => Part::Link {
-                    label: name,
-                    link: Link::OpenThread(id),
-                },
-                None => Part::Name(name),
+            let name = Part::Channel {
+                name,
+                link: known.map(Link::OpenThread),
             };
             (
                 SystemIcon::ThreadCreated,

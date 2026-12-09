@@ -79,9 +79,8 @@ pub fn view<'a, M: Clone + 'a>(
         border: border::rounded(DISC / 2.0),
         ..container::Style::default()
     });
-    let heading = container(emoji_text::flow(
-        &model.name,
-        names,
+    let heading = container(emoji_text::flow_pieces(
+        emoji_text::channel_pieces(&model.name, names),
         FONT_SANS_SEMIBOLD,
         HEADING_SIZE,
         HEADING_LINE,

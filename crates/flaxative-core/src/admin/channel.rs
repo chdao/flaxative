@@ -531,7 +531,8 @@ pub fn settings_model(app: &App) -> Option<ChannelSettingsModel> {
     Some(ChannelSettingsModel {
         channel_id: settings.channel_id,
         title: settings.tab.label(),
-        sidebar_title: channel.name.clone().unwrap_or_default(),
+        sidebar_title: crate::channel_name::plain(channel.name.as_deref().unwrap_or_default())
+            .into_owned(),
         nav,
         danger,
         tab: settings.tab,
@@ -856,7 +857,7 @@ fn edit_overview(
     let voice = kind == ChannelType::GuildVoice;
     match edit {
         FieldEdit::Name(name) if manage => {
-            draft.name = name.chars().take(NAME_MAX_CHARS).collect();
+            draft.name = crate::channel_name::truncate(name, NAME_MAX_CHARS);
         }
         FieldEdit::Topic(topic) if manage && text_based(kind) => {
             draft.topic = topic.chars().take(TOPIC_MAX_CHARS).collect();
@@ -1079,7 +1080,7 @@ fn duplicate(
         .duplicate
         .as_mut()
         .filter(|modal| modal.channel_id == channel_id);
-    let name: String = name.chars().take(NAME_MAX_CHARS).collect();
+    let name = crate::channel_name::truncate(name, NAME_MAX_CHARS);
     if name.is_empty() {
         match modal {
             Some(modal) => modal.error = Some(FILL_OUT_THIS_FIELD.to_owned()),

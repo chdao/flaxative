@@ -227,8 +227,8 @@ fn source_button<'a>(
     source: &ForwardSource,
     names: Option<&EmojiImages<'_>>,
 ) -> Element<'a, Message> {
-    let label = |content: String, color: fn(&Theme) -> iced::Color, medium: bool| {
-        let mut label = emoji_text::name(&content, names)
+    let label = |content: String, color: fn(&Theme) -> iced::Color, medium: bool, channel: bool| {
+        let mut label = emoji_text::name_of(&content, names, channel)
             .size(HEADER_SIZE)
             .line_height(HEADER_LINE)
             .style(move |theme: &Theme| text::Style {
@@ -249,21 +249,22 @@ fn source_button<'a>(
                 color: Some(theme.colors().text_secondary),
             })
     };
-    let mut content = row![label(FORWARDED_FROM_TEXT.to_owned(), muted, false)]
+    let mut content = row![label(FORWARDED_FROM_TEXT.to_owned(), muted, false, false)]
         .spacing(SOURCE_GAP)
         .align_y(iced::Center);
     if let Some(guild) = &source.guild {
         content = content
-            .push(label(guild.clone(), primary, true))
+            .push(label(guild.clone(), primary, true, false))
             .push(icon(IconName::CaretRight, HEADER_ICON));
     }
-    if !matches!(
+    let guild_channel = !matches!(
         source.kind,
         ChannelType::Dm | ChannelType::GroupDm | ChannelType::DmPersonalNotes
-    ) {
+    );
+    if guild_channel {
         content = content.push(icon(IconName::Hash, SOURCE_ICON));
     }
-    content = content.push(label(source.channel.clone(), primary, true));
+    content = content.push(label(source.channel.clone(), primary, true, guild_channel));
     button(content)
         .padding(SOURCE_PADDING)
         .style(|theme: &Theme, status| {

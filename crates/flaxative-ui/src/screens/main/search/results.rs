@@ -720,7 +720,7 @@ fn group_header<'a>(
             .into()
     });
     let mut name = column![
-        emoji_text::name(&group.header, names)
+        emoji_text::name_of(&group.header, names, !group.dm)
             .size(CHANNEL_NAME_SIZE)
             .line_height(CHANNEL_NAME_SIZE * 1.3)
             .font(FONT_SANS_SEMIBOLD)

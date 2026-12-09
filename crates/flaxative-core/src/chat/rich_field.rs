@@ -176,7 +176,11 @@ fn token(rest: &str, names: &Names<'_>) -> Option<(usize, String, MentionKind)> 
     if let Some(id) = inner.strip_prefix('#') {
         let id = parse_id(id)?;
         let name = (names.channel)(id)?;
-        return Some((len, format!("#{name}"), MentionKind::Channel(id)));
+        return Some((
+            len,
+            format!("#{}", crate::channel_name::plain(&name)),
+            MentionKind::Channel(id),
+        ));
     }
     let (animated, emoji) = match inner.strip_prefix("a:") {
         Some(emoji) => (true, emoji),

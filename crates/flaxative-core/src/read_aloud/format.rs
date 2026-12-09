@@ -92,8 +92,11 @@ fn role_mention(app: &App, guild: Option<Snowflake>, id: Option<Snowflake>) -> S
 /// `formatChannelMention`: the channel's name, or "unknown channel".
 fn channel_mention(app: &App, id: Option<Snowflake>) -> String {
     id.and_then(|id| app.channels.by_id.get(&id))
-        .and_then(|channel| channel.name.clone())
-        .unwrap_or_else(|| UNKNOWN_CHANNEL.to_owned())
+        .and_then(|channel| channel.name.as_deref())
+        .map_or_else(
+            || UNKNOWN_CHANNEL.to_owned(),
+            |name| crate::channel_name::plain(name).into_owned(),
+        )
 }
 
 /// `formatTimestampForTts`: the style map of `:57-64`, `ShortDateTime` otherwise (`R`

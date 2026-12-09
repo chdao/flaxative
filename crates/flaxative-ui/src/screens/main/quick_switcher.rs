@@ -601,7 +601,7 @@ fn result_row<'a>(
         SwitcherRowKind::TextChannel { .. } | SwitcherRowKind::VoiceChannel { .. }
     );
     let names = media::name_images(app, media);
-    let title = emoji_text::name(&row.title, names.as_ref())
+    let title = emoji_text::name_of(&row.title, names.as_ref(), is_channel)
         .size(TITLE_SIZE)
         .line_height(LINE)
         .font(if highlight {
@@ -631,7 +631,7 @@ fn result_row<'a>(
         };
         primary = primary.push(
             container(
-                emoji_text::name(subtitle, names.as_ref())
+                emoji_text::name_of(subtitle, names.as_ref(), is_channel)
                     .size(size)
                     .line_height(LINE)
                     .font(font)

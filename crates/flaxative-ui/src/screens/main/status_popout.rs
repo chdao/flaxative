@@ -631,6 +631,7 @@ pub fn images<'a>(
         images: &media.images,
         endpoints,
         elapsed: media.elapsed,
+        animate: false,
     })
 }
 

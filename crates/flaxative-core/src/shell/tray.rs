@@ -310,8 +310,16 @@ fn menu(
             // While streaming privacy hides personal information, a private channel's name
             // (a group DM's, often its members' names) is not shown (Settings spec §11).
             .filter(|channel| channel.guild_id.is_some() || !hide_names)
-            .and_then(|channel| channel.name.as_deref())
-            .filter(|name| !name.is_empty());
+            .and_then(|channel| {
+                let name = channel.name.as_deref().filter(|name| !name.is_empty())?;
+                // The menu is text: a guild channel's custom emoji is its `:name:` (a group
+                // DM's name holds none).
+                Some(if channel.guild_id.is_some() {
+                    crate::channel_name::plain(name)
+                } else {
+                    std::borrow::Cow::Borrowed(name)
+                })
+            });
         menu.push(action(
             match channel_name {
                 Some(name) => format!("Disconnect from {FSI}{name}{PDI}"),

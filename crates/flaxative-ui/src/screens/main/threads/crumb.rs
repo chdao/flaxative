@@ -128,7 +128,7 @@ pub fn title<'a>(model: &CrumbModel, names: Option<&EmojiImages<'_>>) -> Element
                     .height(ICON_SIZE)
                     .style(palette::svg::icon_muted),
                 container(
-                    emoji_text::name(name, names)
+                    emoji_text::channel_name(name, names)
                         .size(NAME_SIZE)
                         .line_height(NAME_LINE)
                         .font(FONT_SANS_SEMIBOLD),
@@ -169,7 +169,7 @@ pub fn title<'a>(model: &CrumbModel, names: Option<&EmojiImages<'_>>) -> Element
             .height(ICON_SIZE)
             .style(palette::svg::icon_muted),
         container(
-            emoji_text::name(&header.name, names)
+            emoji_text::channel_name(&header.name, names)
                 .size(NAME_SIZE)
                 .line_height(NAME_LINE)
                 .font(FONT_SANS_SEMIBOLD),

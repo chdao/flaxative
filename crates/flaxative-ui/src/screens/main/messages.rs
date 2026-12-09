@@ -683,6 +683,7 @@ pub fn emoji_images<'a>(
         images: &media.images,
         endpoints,
         elapsed: media.elapsed,
+        animate: crate::screens::main::media::animate_emoji(app),
     })
 }
 

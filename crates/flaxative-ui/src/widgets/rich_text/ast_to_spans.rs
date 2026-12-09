@@ -52,6 +52,10 @@ pub struct SpanModel {
     /// The span is the mention pill of this user: a right press on it opens their menu
     /// (`MentionRenderer.tsx`, Daily use 31).
     pub user: Option<Snowflake>,
+    /// The span is a channel's mention pill: the only pill whose name may hold a custom
+    /// emoji token drawn as its image (`flaxative_core::channel_name`); a user's or a role's
+    /// shows a token as text.
+    pub channel: bool,
 }
 
 /// A vertical piece of a message.
@@ -336,6 +340,7 @@ impl Style {
             hidden: self.hidden,
             emoji: None,
             user: None,
+            channel: false,
         }
     }
 }
@@ -497,6 +502,7 @@ impl Builder<'_> {
                             MentionKind::User { id } => snowflake(id),
                             _ => None,
                         },
+                        channel: matches!(kind, MentionKind::Channel { .. }),
                         ..style.span(text)
                     },
                 ),

@@ -414,7 +414,9 @@ fn open_title(app: &App) -> Option<String> {
         return None;
     }
     let channel = app.channels.by_id.get(&app.ui.selected_channel?)?;
+    // The title draws no images: a custom emoji is its `:name:`.
     let name = main::channel_name(app, channel);
+    let name = flaxative_core::channel_name::plain(&name);
     let name = name.trim();
     if name.is_empty() {
         return None;
@@ -906,6 +908,17 @@ fn screen<'a>(
                     |message| UiMessage::Main(main::Message::Invite(message)),
                 ),
                 None => screen,
+            };
+            // The name field's emoji picker (custom emoji in channel names); its messages take
+            // the main screen's way, as the bio's do.
+            let screen = if local.expressions.pick_owner()
+                == Some(main::expressions::PickOwner::ChannelName)
+            {
+                main::expressions::over(screen, app, &local.expressions, &local.media, |message| {
+                    UiMessage::Main(main::Message::Expressions(message))
+                })
+            } else {
+                screen
             };
             // The menus' toast ("Channel updated", #1551), over the invite modal too.
             match local.account.menus.toast(local.account.messages.now_unix) {
@@ -2961,6 +2974,27 @@ impl Shell {
                         .into_iter()
                         .map(|action| self.send(CoreEvent::User(action))),
                 )
+            }
+            // The Overview's name field's emoji button: the picker's pick-one mode for the
+            // name, with the emoji usable in the channel (custom emoji in channel names).
+            UiMessage::ChannelSettings(entity_settings::channel::Message::Overview(
+                entity_settings::channel::overview::Message::NameEmoji(anchor),
+            )) => {
+                let channel_id = self
+                    .app
+                    .admin
+                    .channel_settings
+                    .as_ref()
+                    .map(|settings| settings.channel_id);
+                self.local
+                    .expressions
+                    .open_channel_name(anchor, channel_id, &self.app);
+                main::expression_buttons(&mut self.local);
+                if self.local.expressions.take_focus() {
+                    operation::focus(main::expressions::SEARCH_ID)
+                } else {
+                    Task::none()
+                }
             }
             UiMessage::ChannelSettings(message) => {
                 let actions = entity_settings::channel::update_with(

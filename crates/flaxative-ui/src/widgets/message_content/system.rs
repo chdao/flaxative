@@ -116,7 +116,13 @@ pub fn icon<'a>(model: &SystemModel) -> Element<'a, Message> {
 }
 
 /// The sentence and its time (`.systemMessageContent`), wrapping word by word.
-pub fn content<'a>(model: &SystemModel, time: &str, full_date: &str) -> Element<'a, Message> {
+/// A channel's or thread's name draws its emoji (custom ones too) from `images`.
+pub fn content<'a>(
+    model: &SystemModel,
+    time: &str,
+    full_date: &str,
+    images: Option<&crate::widgets::emoji::EmojiImages<'_>>,
+) -> Element<'a, Message> {
     let mut pieces: Vec<Element<'a, Message>> = Vec::new();
     let mut space_before = false;
     let push =
@@ -184,6 +190,36 @@ pub fn content<'a>(model: &SystemModel, time: &str, full_date: &str) -> Element<
                     strong(name.clone(), |theme: &Theme| theme.colors().text_primary),
                     space_before,
                 );
+                space_before = false;
+            }
+            Part::Channel { name, link } => {
+                // A name with a custom emoji draws its picture; any other stays the text
+                // every other name of the sentence is.
+                let label: Element<'a, Message> =
+                    if flaxative_core::channel_name::has_custom_emoji(name) {
+                        crate::widgets::emoji_text::channel_name(name, images)
+                            .size(TEXT_SIZE)
+                            .line_height(LINE)
+                            .font(FONT_SANS_MEDIUM)
+                            .style(|theme: &Theme| text::Style {
+                                color: Some(theme.colors().text_primary),
+                            })
+                            .into()
+                    } else {
+                        strong(name.clone(), |theme: &Theme| theme.colors().text_primary)
+                    };
+                let piece = match link {
+                    Some(link) => mouse_area(
+                        button(label)
+                            .padding(0)
+                            .style(|_: &Theme, _| button::Style::default())
+                            .on_press(Message::Link(link.clone())),
+                    )
+                    .interaction(iced::mouse::Interaction::Pointer)
+                    .into(),
+                    None => label,
+                };
+                push(&mut pieces, piece, space_before);
                 space_before = false;
             }
             Part::Link { label, link } => {

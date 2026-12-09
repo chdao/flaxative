@@ -2319,6 +2319,7 @@ fn rich_text_column_named(
             images: &images,
             endpoints: &endpoints,
             elapsed: Duration::ZERO,
+            animate: false,
         }),
         animate_emoji: false,
         display: Default::default(),
@@ -3992,6 +3993,61 @@ fn emoji_names_chip_matches_golden() {
     let local = local_with_emoji(&app);
     let image = render(view(&app, &local), SIZE);
     assert_matches_golden("emoji_names_chip", &image, DEFAULT_TOLERANCE);
+}
+
+/// The textchat scenario's channels renamed with custom emoji tokens (custom emoji in
+/// channel names): #general with a static one after its name, the lobby with the animated
+/// `:partyparrot:` (its still: the window is not focused, so nothing plays) before it,
+/// #announcements with Unicode and custom emoji mixed and too long for its row.
+fn rename_with_custom_emoji(app: &mut App) {
+    const LOBBY: Snowflake = Snowflake(1_554_245_919_271_026_688);
+    const ANNOUNCEMENTS: Snowflake = Snowflake(1_554_245_923_565_993_987);
+    // The scenario's own custom emoji of "Forked".
+    const BLOBWAVE: u64 = 1_554_247_000_000_000_001;
+    const PARTYPARROT: u64 = 1_554_247_000_000_000_002;
+    let mut rename = |id: Snowflake, name: String| {
+        app.channels.by_id.get_mut(&id).expect("a channel").name = Some(name);
+    };
+    rename(TC_GENERAL, format!("general-<:blobwave:{BLOBWAVE}>"));
+    rename(LOBBY, format!("<a:partyparrot:{PARTYPARROT}> Lobby"));
+    rename(
+        ANNOUNCEMENTS,
+        format!(
+            "📢 <:blobwave:{BLOBWAVE}><a:partyparrot:{PARTYPARROT}> announcements and every \
+             release note"
+        ),
+    );
+}
+
+/// The channel list with custom emoji in channel names ([`rename_with_custom_emoji`]): each
+/// token is drawn as the emoji's (stand-in) picture at the text's size, between the text and
+/// beside Unicode emoji; the long name ends with "…" without cutting an emoji. The header's
+/// `general` shows the picture too; the composer's placeholder is text, `:blobwave:`.
+fn custom_emoji_names_scene() -> (App, Local) {
+    let mut app = textchat_general(RELEASE_THREAD);
+    rename_with_custom_emoji(&mut app);
+    let local = local_with_emoji(&app);
+    (app, local)
+}
+
+#[test]
+#[ignore = "needs a Vulkan adapter; run by `cargo xtask ci` when FLUXER_SCREENSHOT_TESTS=1"]
+fn custom_emoji_names_matches_golden() {
+    let (app, local) = custom_emoji_names_scene();
+    let image = render(view(&app, &local), SIZE);
+    assert_matches_golden("custom_emoji_names", &image, DEFAULT_TOLERANCE);
+}
+
+/// [`custom_emoji_names_matches_golden`] in the light theme.
+#[test]
+#[ignore = "needs a Vulkan adapter; run by `cargo xtask ci` when FLUXER_SCREENSHOT_TESTS=1"]
+fn light_custom_emoji_names_matches_golden() {
+    let (app, local) = custom_emoji_names_scene();
+    assert_matches_golden(
+        "light_custom_emoji_names",
+        &render_light(&app, &local),
+        DEFAULT_TOLERANCE,
+    );
 }
 
 /// "Release checklist" opened in full view (Text chat 44): the header's crumb (#general, the

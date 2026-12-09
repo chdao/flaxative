@@ -484,10 +484,14 @@ fn entry_view<'a>(entry: &CardModel, ctx: CardCtx<'_>) -> Element<'a, Message> {
     };
     let names = ctx.names();
     let mut source = column![
-        emoji_text::name(&entry.channel_label, names.as_ref())
-            .size(14.0)
-            .line_height(18.0)
-            .font(FONT_SANS_SEMIBOLD)
+        emoji_text::name_of(
+            &entry.channel_label,
+            names.as_ref(),
+            entry.guild_label.is_some(),
+        )
+        .size(14.0)
+        .line_height(18.0)
+        .font(FONT_SANS_SEMIBOLD)
     ]
     .spacing(2.0);
     if let Some(guild) = &entry.guild_label {

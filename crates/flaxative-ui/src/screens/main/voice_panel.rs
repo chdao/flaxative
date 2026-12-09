@@ -987,13 +987,17 @@ fn channel_line<'a>(
     owner: Option<&CallOwner>,
     images: Option<&crate::widgets::emoji::EmojiImages<'_>>,
 ) -> Element<'a, Message> {
-    let label = match &source.guild {
-        Some(guild) => format!("{} / {guild}", source.channel),
-        None => source.channel.clone(),
+    // The names' emoji as images (#655); only a guild channel's name may hold a custom
+    // emoji (a DM's and the guild's show a token as text).
+    let pieces = match &source.guild {
+        Some(guild) => crate::widgets::emoji_text::joined(
+            crate::widgets::emoji_text::channel_pieces(&source.channel, images),
+            crate::widgets::emoji_text::pieces(&format!(" / {guild}"), images),
+        ),
+        None => crate::widgets::emoji_text::pieces(&source.channel, images),
     };
-    // The names' emoji as images (#655).
     let line = container(
-        crate::widgets::emoji_text::name(&label, images)
+        crate::widgets::emoji_text::EmojiText::new(pieces)
             .size(SOURCE_SIZE)
             .line_height(SOURCE_LINE_HEIGHT)
             .style(|theme: &Theme| text::Style {

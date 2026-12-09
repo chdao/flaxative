@@ -37,7 +37,9 @@
 //! choices, the text, the errors under the fields and whether the request is out. Enter in
 //! a field submits, as the original's form does. The "Private channel" switch and its "Add
 //! members or roles" step are #776 (`ChannelCreateAccessStep.{tsx}`,
-//! `ChannelCreateModal.module.css` `.private*`, `.access*`).
+//! `ChannelCreateModal.module.css` `.private*`, `.access*`). The name field has the emoji
+//! button and the `:name` suggestions of a channel name
+//! ([`channel_name_field`](super::super::channel_name_field)).
 
 use flaxative_core::admin::OverwriteTarget;
 use flaxative_core::channel_create::{
@@ -45,17 +47,18 @@ use flaxative_core::channel_create::{
     NO_MATCHING_MEMBERS_OR_ROLES, PRIVATE_CHANNEL, PRIVATE_CHANNEL_HINT, ROLES,
     SEARCH_MEMBERS_OR_ROLES, TypeOption, create_modal,
 };
+use flaxative_core::chat::EmojiRef;
 use flaxative_core::{App, ChannelCreateAction, user_avatar};
 use fluxer_proto::{ChannelType, Snowflake};
 use iced::widget::text::{LineHeight, Wrapping};
 use iced::widget::{
     Column, button, checkbox, column, container, row, scrollable, space, stack, svg, text, toggler,
 };
-use iced::{Center, Fill, Length, Padding, Pixels, border};
+use iced::{Center, Fill, Length, Padding, Pixels, Rectangle, border};
 
 use crate::Element;
 use crate::screens::entity_settings::guild::roles::{DEFAULT_ROLE_COLOR, rgb};
-use crate::screens::main::media;
+use crate::screens::main::{channel_name_field, media};
 use crate::theme::fonts::{FONT_SANS_MEDIUM, FONT_SANS_SEMIBOLD};
 use crate::theme::icons::{self, IconName};
 use crate::theme::{Theme, palette};
@@ -126,7 +129,7 @@ const ROLE_DOT: f32 = 12.0;
 const MEMBER_AVATAR: f32 = 24.0;
 
 /// What the user did in a create modal, or on a way to open one.
-#[derive(Clone, Debug, PartialEq, Eq)]
+#[derive(Clone, Debug, PartialEq)]
 pub enum Message {
     /// A category's "+" (`parent_id`), or a "Create channel" row.
     Open {
@@ -136,6 +139,11 @@ pub enum Message {
     /// A "Channel type" choice.
     Type(ChannelType),
     Name(String),
+    /// The name field's emoji button, at these bounds (window coordinates): the picker opens
+    /// beside it ([`channel_name_field`]).
+    NameEmoji(Rectangle),
+    /// A suggestion for the `:name` typed in the name field.
+    NameSuggestion(EmojiRef),
     Url(String),
     /// The "Private channel" switch.
     Private(bool),
@@ -145,33 +153,84 @@ pub enum Message {
     SearchAccess(String),
     /// A checkbox of the access step.
     ToggleAccess(OverwriteTarget, bool),
-    /// The primary button, or Enter in a field.
+    /// Enter in the name field: the first suggestion while there are some, else as
+    /// [`Message::Submit`].
+    NameSubmit,
+    /// The primary button, or Enter in another field.
     Submit,
     /// "Cancel", the X, a click beside the card, Escape.
     Close,
 }
 
-impl From<Message> for ChannelCreateAction {
-    fn from(message: Message) -> Self {
-        match message {
-            Message::Open {
+impl Message {
+    /// What the store is told; the name field's emoji button and suggestions need the
+    /// screen ([`super::super::update`]) and tell it nothing here.
+    #[must_use]
+    pub fn action(self) -> Option<ChannelCreateAction> {
+        Some(match self {
+            Self::Open {
                 guild_id,
                 parent_id,
-            } => Self::Open {
+            } => ChannelCreateAction::Open {
                 guild_id,
                 parent_id,
             },
-            Message::Type(kind) => Self::SetType(kind),
-            Message::Name(name) => Self::SetName(name),
-            Message::Url(url) => Self::SetUrl(url),
-            Message::Private(on) => Self::SetPrivate(on),
-            Message::Back => Self::Back,
-            Message::SearchAccess(query) => Self::SearchAccess(query),
-            Message::ToggleAccess(target, on) => Self::ToggleAccess(target, on),
-            Message::Submit => Self::Submit,
-            Message::Close => Self::Close,
-        }
+            Self::Type(kind) => ChannelCreateAction::SetType(kind),
+            Self::Name(name) => ChannelCreateAction::SetName(name),
+            Self::Url(url) => ChannelCreateAction::SetUrl(url),
+            Self::Private(on) => ChannelCreateAction::SetPrivate(on),
+            Self::Back => ChannelCreateAction::Back,
+            Self::SearchAccess(query) => ChannelCreateAction::SearchAccess(query),
+            Self::ToggleAccess(target, on) => ChannelCreateAction::ToggleAccess(target, on),
+            Self::Submit | Self::NameSubmit => ChannelCreateAction::Submit,
+            Self::Close => ChannelCreateAction::Close,
+            Self::NameEmoji(_) | Self::NameSuggestion(_) => return None,
+        })
     }
+}
+
+/// What the name field's emoji button, a suggestion and Enter do with the modal of `app`
+/// open: the button opens the picker (`Some` anchor and the channel whose emoji it shows),
+/// a suggestion (or Enter in the name field while there are some, the first) completes the
+/// `:name` typed;
+/// anything else is the store's.
+#[must_use]
+pub fn route(app: &App, message: Message) -> Routed {
+    let field = channel_name_field::open_field(app);
+    match message {
+        Message::NameEmoji(anchor) => Routed::Picker {
+            anchor,
+            channel_id: match field.map(|(_, place)| place) {
+                Some(flaxative_core::chat::autocomplete::Place::Channel(id)) => Some(id),
+                _ => None,
+            },
+        },
+        Message::NameSuggestion(emoji) => {
+            match field.and_then(|(name, _)| channel_name_field::completed(&name, &emoji)) {
+                Some(name) => Routed::Store(ChannelCreateAction::SetName(name)),
+                None => Routed::Nothing,
+            }
+        }
+        Message::NameSubmit => match channel_name_field::enter_completion(app) {
+            Some(Some(name)) => Routed::Store(ChannelCreateAction::SetName(name)),
+            Some(None) => Routed::Nothing,
+            None => Routed::Store(ChannelCreateAction::Submit),
+        },
+        other => other.action().map_or(Routed::Nothing, Routed::Store),
+    }
+}
+
+/// What [`route`] makes of a message.
+#[derive(Clone, Debug, PartialEq)]
+pub enum Routed {
+    Store(ChannelCreateAction),
+    /// Open the emoji picker beside `anchor` for the name, with the emoji usable in
+    /// `channel_id`.
+    Picker {
+        anchor: Rectangle,
+        channel_id: Option<Snowflake>,
+    },
+    Nothing,
 }
 
 /// The modal the store has open.
@@ -209,7 +268,7 @@ pub fn card<'a>(
             buttons::secondary(model.cancel).on_press(Message::Back),
         ),
         None => (
-            details(model),
+            details(app, media, model),
             buttons::secondary(model.cancel).on_press(Message::Close),
         ),
     };
@@ -222,8 +281,13 @@ pub fn card<'a>(
     )
 }
 
-/// The details step: the type, the name, a link's URL, the private switch.
-fn details<'a>(model: &CreateModalModel) -> Element<'a, Message> {
+/// The details step: the type, the name (with its suggestions and preview), a link's URL,
+/// the private switch.
+fn details<'a>(
+    app: &'a App,
+    media: &'a media::State,
+    model: &CreateModalModel,
+) -> Element<'a, Message> {
     let mut content = Column::new().spacing(CONTENT_GAP);
     if !model.types.is_empty() {
         let options = model
@@ -243,7 +307,22 @@ fn details<'a>(model: &CreateModalModel) -> Element<'a, Message> {
             .spacing(SECTION_GAP),
         );
     }
-    content = content.push(name_field(&model.name, model.name_icon));
+    let suggestions = channel_name_field::open_field(app)
+        .map(|(name, place)| channel_name_field::suggestions(app, place, &name))
+        .unwrap_or_default();
+    let images = media::name_images(app, media);
+    let below = channel_name_field::below(
+        &model.name.value,
+        &suggestions,
+        images.as_ref(),
+        Message::NameSuggestion,
+    );
+    content = content.push(
+        Column::new()
+            .spacing(SECTION_GAP)
+            .push(name_field(&model.name, model.name_icon))
+            .push(below),
+    );
     if let Some(url) = &model.url {
         content = content.push(field(
             url.label,
@@ -499,13 +578,22 @@ fn name_field<'a>(
 ) -> Element<'a, Message> {
     let mut entry = synced(name.placeholder, &name.value)
         .on_input(Message::Name)
-        .on_submit(Message::Submit);
+        .on_submit(Message::NameSubmit)
+        .padding(Padding {
+            top: 10.0,
+            right: channel_name_field::INPUT_RIGHT,
+            bottom: 10.0,
+            left: 16.0,
+        });
     let Some(icon) = icon else {
-        return field(name.label, entry, name.error.clone());
+        return channel_name_field::with_button(
+            field(name.label, entry, name.error.clone()),
+            Message::NameEmoji,
+        );
     };
     entry = entry.padding(Padding {
         top: 10.0,
-        right: 16.0,
+        right: channel_name_field::INPUT_RIGHT,
         bottom: 10.0,
         left: LEFT_ICON_PADDING,
     });
@@ -522,7 +610,10 @@ fn name_field<'a>(
         left: LEFT_ICON_INSET,
         ..Padding::ZERO
     });
-    stack![field(name.label, entry, name.error.clone()), glyph].into()
+    channel_name_field::with_button(
+        stack![field(name.label, entry, name.error.clone()), glyph].into(),
+        Message::NameEmoji,
+    )
 }
 
 /// A "Channel type" option (`RadioGroup` with `optionAlign="center"` and the modal's

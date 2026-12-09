@@ -1297,9 +1297,15 @@ fn system_row<'a>(
     ctx: &RowCtx<'_>,
     spacing: f32,
 ) -> Element<'a, Message> {
-    let mut body = Column::new()
-        .width(Fill)
-        .push(system::content(system, &model.time, &model.full_date).map(Message::System));
+    let mut body = Column::new().width(Fill).push(
+        system::content(
+            system,
+            &model.time,
+            &model.full_date,
+            emoji_images(ctx).as_ref(),
+        )
+        .map(Message::System),
+    );
     if let Some(reactions) = reactions_row(message, ctx) {
         body = body.push(reactions);
     }
@@ -1682,6 +1688,7 @@ pub(crate) fn emoji_images<'c>(ctx: &RowCtx<'c>) -> Option<EmojiImages<'c>> {
         images: &media.images,
         endpoints,
         elapsed: media.elapsed,
+        animate: media::animate_emoji(ctx.app),
     })
 }
 /// `.failedFooter`: "Failed to send — Retry", in `--status-danger`.

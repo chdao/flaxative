@@ -126,6 +126,7 @@ fn user_pill_emoji_are_images() {
             images: &images,
             endpoints: &endpoints,
             elapsed: std::time::Duration::ZERO,
+            animate: false,
         }),
         animate_emoji: false,
         display: Default::default(),

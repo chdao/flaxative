@@ -1020,7 +1020,7 @@ fn category<'a>(
         .style(move |theme: &Theme, _| svg::Style {
             color: Some(palette::channel_item::category(theme).scale_alpha(alpha)),
         }),
-        emoji_text::name(name, names)
+        emoji_text::channel_name(name, names)
             .size(CATEGORY_SIZE)
             .line_height(LABEL_LINE_HEIGHT)
             .font(FONT_SANS_SEMIBOLD)
@@ -1121,7 +1121,7 @@ fn channel_row<'a>(
             ),
         });
     let label = container(
-        emoji_text::name(&channel.name, names)
+        emoji_text::channel_name(&channel.name, names)
             .size(LABEL_SIZE)
             .line_height(LABEL_LINE_HEIGHT)
             .font(FONT_SANS_MEDIUM)

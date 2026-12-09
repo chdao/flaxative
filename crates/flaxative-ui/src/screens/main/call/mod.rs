@@ -751,7 +751,7 @@ pub fn join_view<'a>(
     images: Option<&crate::widgets::emoji::EmojiImages<'_>>,
 ) -> Element<'a, Message> {
     // The name's emoji as images (#655).
-    let title = crate::widgets::emoji_text::name(&join.channel_name, images)
+    let title = crate::widgets::emoji_text::channel_name(&join.channel_name, images)
         .size(TITLE_SIZE)
         .line_height(TITLE_SIZE * 1.3)
         .font(FONT_SANS_SEMIBOLD)

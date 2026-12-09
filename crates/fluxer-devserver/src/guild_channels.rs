@@ -13,7 +13,8 @@
 //!   (`NAME_EMPTY_AFTER_NORMALIZATION`, `STRING_LENGTH_INVALID`); a text, announcement,
 //!   forum or media channel's is then lower case with dashes for spaces and without
 //!   `DISALLOWED_CHARS` (`ChannelNameType`), the guild having no
-//!   `TEXT_CHANNEL_FLEXIBLE_NAMES`;
+//!   `TEXT_CHANNEL_FLEXIBLE_NAMES`; a custom emoji token (`<:name:id>`, `<a:name:id>`) in it
+//!   is kept verbatim (`mapChannelNameText`, the fork's `ChannelNameEmoji.ts`);
 //! - a link channel needs an `http(s)` URL;
 //! - at most [`MAX_GUILD_CHANNELS`] channels in a guild and [`MAX_CHANNELS_PER_CATEGORY`] in
 //!   a category (`MAX_GUILD_CHANNELS`, `MAX_CATEGORY_CHANNELS`);
@@ -293,14 +294,15 @@ pub(crate) fn channel_name(kind: u64, raw: &Value) -> Result<String, Refused> {
     if !TEXT_NAMED.contains(&kind) {
         return Ok(name);
     }
-    let text: String = name
-        .to_lowercase()
-        .split_whitespace()
-        .collect::<Vec<_>>()
-        .join("-")
-        .chars()
-        .filter(|c| !DISALLOWED.contains(*c))
-        .collect();
+    // The text between custom emoji tokens; the tokens as written (`mapChannelNameText`).
+    let mut text = String::with_capacity(name.len());
+    let mut at = 0;
+    for token in custom_emoji_tokens(&name) {
+        text.push_str(&text_named(&name[at..token.start]));
+        text.push_str(&name[token.clone()]);
+        at = token.end;
+    }
+    text.push_str(&text_named(&name[at..]));
     let text = if text.is_empty() {
         "-".to_owned()
     } else {
@@ -310,6 +312,63 @@ pub(crate) fn channel_name(kind: u64, raw: &Value) -> Result<String, Refused> {
         return Err(length_error());
     }
     Ok(text)
+}
+
+/// `ChannelNameType`'s transform of a text: lower case, each run of white space a dash,
+/// without `DISALLOWED_CHARS`.
+fn text_named(text: &str) -> String {
+    let mut out = String::with_capacity(text.len());
+    let mut space = false;
+    for c in text.to_lowercase().chars() {
+        if c.is_whitespace() {
+            if !space {
+                out.push('-');
+            }
+            space = true;
+            continue;
+        }
+        space = false;
+        if !DISALLOWED.contains(c) {
+            out.push(c);
+        }
+    }
+    out
+}
+
+/// The byte ranges of the custom emoji tokens of `name`, left to right
+/// (`<(a)?:([A-Za-z0-9_]{2,32}):([1-9][0-9]{0,19})>`).
+fn custom_emoji_tokens(name: &str) -> Vec<std::ops::Range<usize>> {
+    let token_len = |rest: &str| -> Option<usize> {
+        let body = rest.strip_prefix('<')?;
+        let body = body.strip_prefix("a:").or_else(|| body.strip_prefix(':'))?;
+        let emoji = body
+            .bytes()
+            .take_while(|b| b.is_ascii_alphanumeric() || *b == b'_')
+            .count();
+        if !(2..=32).contains(&emoji) {
+            return None;
+        }
+        let id = body[emoji..].strip_prefix(':')?;
+        let digits = id.bytes().take_while(u8::is_ascii_digit).count();
+        if digits == 0 || digits > 20 || id.starts_with('0') {
+            return None;
+        }
+        id[digits..].strip_prefix('>')?;
+        Some(rest.len() - id.len() + digits + 1)
+    };
+    let mut found = Vec::new();
+    let mut at = 0;
+    while let Some(offset) = name[at..].find('<') {
+        let start = at + offset;
+        match token_len(&name[start..]) {
+            Some(len) => {
+                found.push(start..start + len);
+                at = start + len;
+            }
+            None => at = start + 1,
+        }
+    }
+    found
 }
 
 /// The zero-width and direction characters `stripInvisibles` drops.
@@ -331,6 +390,25 @@ mod tests {
             "board-games"
         );
         assert_eq!(channel_name(GUILD_TEXT, &json!("???")).unwrap(), "-");
+    }
+
+    #[test]
+    fn text_names_keep_custom_emoji_tokens() {
+        assert_eq!(
+            channel_name(
+                GUILD_TEXT,
+                &json!("Party <a:Party_Time:1100000000000000002> Room <:Wave:12>!")
+            )
+            .unwrap(),
+            "party-<a:Party_Time:1100000000000000002>-room-<:Wave:12>"
+        );
+        // A malformed token is text like any other.
+        assert_eq!(channel_name(GUILD_TEXT, &json!("<:W:12>")).unwrap(), "w12");
+        // Other names keep them as they keep everything.
+        assert_eq!(
+            channel_name(GUILD_VOICE, &json!("Hang <:Wave:12> out")).unwrap(),
+            "Hang <:Wave:12> out"
+        );
     }
 
     #[test]

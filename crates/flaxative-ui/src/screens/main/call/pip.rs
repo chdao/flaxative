@@ -131,6 +131,9 @@ pub struct PipModel {
     /// The call's channel, which "Back to call" opens.
     pub channel_id: Snowflake,
     pub channel_name: String,
+    /// The call is in a guild channel, whose name may hold a custom emoji (a DM's shows a
+    /// token as text).
+    pub guild_channel: bool,
     /// The watched stream, as its tile in the call shows it.
     pub stream: StreamTileModel,
     /// The corner the card sits in (`pip_corner`).
@@ -175,6 +178,11 @@ pub fn model(app: &App, state: &State) -> Option<PipModel> {
             .get(&channel_id)
             .and_then(|channel| channel.name.clone())
             .unwrap_or_default(),
+        guild_channel: app
+            .channels
+            .by_id
+            .get(&channel_id)
+            .is_some_and(|channel| channel.guild_id.is_some()),
         stream,
         corner: app.machine.voice.settings.video.pip_corner,
     })
@@ -224,7 +232,7 @@ pub fn card_with<'a>(
             .align_y(Center)
             .push(glyph(IconName::ArrowLeft, BACK_ICON, VOICE_TEXT_STRONG))
             .push(
-                crate::widgets::emoji_text::name(&pip.channel_name, images)
+                crate::widgets::emoji_text::name_of(&pip.channel_name, images, pip.guild_channel)
                     .size(BACK_TEXT)
                     .line_height(BACK_TEXT * 1.2)
                     .font(FONT_SANS_SEMIBOLD)

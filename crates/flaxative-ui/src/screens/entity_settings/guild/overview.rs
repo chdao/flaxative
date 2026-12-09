@@ -1206,11 +1206,15 @@ fn label_of<'c, T: PartialEq>(choices: &'c [Choice<T>], value: &T) -> &'c str {
 /// "None" first, then the guild's channels.
 fn channel_choices(none: &str, channels: &[ChannelChoice]) -> Vec<Choice<Option<Snowflake>>> {
     std::iter::once(Choice::new(None, none))
-        .chain(
-            channels
+        .chain(channels
                 .iter()
-                .map(|channel| Choice::new(Some(channel.id), channel.name.clone())),
-        )
+                // A pick list draws no images: a custom emoji is its `:name:`.
+                .map(|channel| {
+                    Choice::new(
+                        Some(channel.id),
+                        flaxative_core::channel_name::plain(&channel.name).into_owned(),
+                    )
+                }))
         .collect()
 }
 

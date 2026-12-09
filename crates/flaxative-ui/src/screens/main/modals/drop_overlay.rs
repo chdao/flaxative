@@ -205,7 +205,9 @@ fn display_name(app: &App, channel: Snowflake) -> String {
             .map(str::to_owned)
             .unwrap_or_default(),
         _ => match &record.name {
-            Some(name) if !name.is_empty() => format!("#{name}"),
+            Some(name) if !name.is_empty() => {
+                format!("#{}", flaxative_core::channel_name::plain(name))
+            }
             _ => "Unknown channel".to_owned(),
         },
     }

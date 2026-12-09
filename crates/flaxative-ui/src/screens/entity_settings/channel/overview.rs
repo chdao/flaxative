@@ -29,17 +29,21 @@
 //! asks the follower count on save); nothing is sent before "Save changes" on the bar.
 //! Enter in a single-line field saves, as the original's form does. The topic is a plain
 //! multi-line field with its counter (spec §13, §17 Q11): the original's emoji, mention and
-//! channel autocomplete are not built.
+//! channel autocomplete are not built. The name field has the emoji button and the `:name`
+//! suggestions of a channel name ([`channel_name_field`]).
 
+use flaxative_core::App;
 use flaxative_core::UserAction;
 use flaxative_core::admin::channel::{
     ChannelOverviewModel, NAME_MAX_CHARS, SLOWMODE_STOPS, TOPIC_MAX_CHARS, URL_MAX_CHARS,
 };
 use flaxative_core::admin::{AdminAction, ChannelAdminAction, FieldEdit, FormAction};
+use flaxative_core::chat::EmojiRef;
 use iced::widget::{Column, column, container, row, space, text, toggler};
-use iced::{Center, Fill, Padding, Pixels};
+use iced::{Center, Fill, Padding, Pixels, Rectangle};
 
 use crate::Element;
+use crate::screens::main::channel_name_field::{self, Suggestion};
 use crate::theme::fonts::FONT_SANS_MEDIUM;
 use crate::theme::{Theme, palette};
 use crate::widgets::slider;
@@ -78,26 +82,49 @@ const ROW_GAP: f32 = 16.0;
 const ROW_PADDING: f32 = 4.0;
 
 /// What the user did on the Overview.
-#[derive(Clone, Debug, PartialEq, Eq)]
+#[derive(Clone, Debug, PartialEq)]
 pub enum Message {
     Name(String),
+    /// The name field's emoji button, at these bounds (window coordinates): the shell opens
+    /// the picker beside it ([`channel_name_field`]).
+    NameEmoji(Rectangle),
+    /// A suggestion for the `:name` typed in the name field.
+    NameSuggestion(EmojiRef),
     Url(String),
     Topic(String),
     /// Seconds: the stop the slider landed on.
     Slowmode(u32),
     /// The announcement switch.
     Announcement(bool),
-    /// Enter in a single-line field.
+    /// Enter in the name field: the first suggestion while there are some, else as
+    /// [`Message::Submit`].
+    NameSubmit,
+    /// Enter in another single-line field.
     Submit,
     /// The voice settings (Server administration 30).
     Voice(super::voice::Message),
 }
 
-/// What the store is told.
+/// What the store is told. The emoji button is the shell's (it opens the picker); a
+/// suggestion, or Enter in the name field while there are some (the first), completes the
+/// `:name` typed in the name field of `app`'s open settings.
 #[must_use]
-pub fn update(message: Message) -> Vec<UserAction> {
+pub fn update(message: Message, app: &App) -> Vec<UserAction> {
+    let field = channel_name_field::open_field(app);
     let action = match message {
         Message::Name(name) => edit(FieldEdit::Name(name)),
+        Message::NameEmoji(_) => return Vec::new(),
+        Message::NameSuggestion(emoji) => {
+            match field.and_then(|(name, _)| channel_name_field::completed(&name, &emoji)) {
+                Some(name) => edit(FieldEdit::Name(name)),
+                None => return Vec::new(),
+            }
+        }
+        Message::NameSubmit => match channel_name_field::enter_completion(app) {
+            Some(Some(name)) => edit(FieldEdit::Name(name)),
+            Some(None) => return Vec::new(),
+            None => AdminAction::Form(FormAction::Save),
+        },
         Message::Url(url) => edit(FieldEdit::Url(url)),
         Message::Topic(topic) => edit(FieldEdit::Topic(topic)),
         Message::Slowmode(seconds) => edit(FieldEdit::Slowmode(seconds)),
@@ -148,18 +175,41 @@ pub fn slowmode_text(seconds: u32) -> String {
 pub fn view<'a>(
     model: &ChannelOverviewModel,
     images: Option<&crate::widgets::emoji::EmojiImages<'_>>,
+    suggestions: &[Suggestion],
 ) -> Element<'a, Message> {
     let voice = super::voice::group(model, images).map(|group| group.map(Message::Voice));
     let advanced = super::voice::advanced(model).map(|section| section.map(Message::Voice));
     let mut groups: Vec<Element<'a, Message>> = Vec::new();
     if let Some(name) = &model.name {
-        let mut general = Column::new().spacing(GROUP_GAP).push(field(
-            name.label,
-            synced(name.placeholder, &name.value)
-                .on_input(|value: String| Message::Name(capped(value, NAME_MAX_CHARS)))
-                .on_submit(Message::Submit),
-            None,
-        ));
+        let name_field = channel_name_field::with_button(
+            field(
+                name.label,
+                synced(name.placeholder, &name.value)
+                    .on_input({
+                        let current = name.value.clone();
+                        move |value: String| Message::Name(name_edit(&current, value))
+                    })
+                    .on_submit(Message::NameSubmit)
+                    .padding(Padding {
+                        top: 10.0,
+                        right: channel_name_field::INPUT_RIGHT,
+                        bottom: 10.0,
+                        left: 16.0,
+                    }),
+                None,
+            ),
+            Message::NameEmoji,
+        );
+        let mut general =
+            Column::new()
+                .spacing(GROUP_GAP)
+                .push(name_field)
+                .push(channel_name_field::below(
+                    &name.value,
+                    suggestions,
+                    images,
+                    Message::NameSuggestion,
+                ));
         if let Some(url) = &model.url {
             general = general.push(field(
                 URL,
@@ -214,6 +264,22 @@ pub fn view<'a>(
             ..Padding::ZERO
         })
         .into()
+}
+
+/// What the name field takes: `maxLength` cuts what is typed or pasted past it, never inside
+/// a custom emoji token. An edit whose cut would lose one of the emoji already in the name
+/// (a letter typed into a full name before a trailing emoji) is refused, keeping `current`.
+fn name_edit(current: &str, value: String) -> String {
+    use flaxative_core::channel_name::{custom_emoji, truncate};
+    if value.chars().count() <= NAME_MAX_CHARS {
+        return value;
+    }
+    let cut = truncate(&value, NAME_MAX_CHARS);
+    if custom_emoji(&cut).len() < custom_emoji(current).len() {
+        current.to_owned()
+    } else {
+        cut
+    }
 }
 
 /// What the field takes: `maxLength` cuts what is typed or pasted past it.
@@ -292,4 +358,43 @@ fn switch<'a>(
     .spacing(ROW_GAP)
     .align_y(Center)
     .into()
+}
+
+#[cfg(test)]
+mod name_edit_tests {
+    use super::{NAME_MAX_CHARS, name_edit};
+
+    fn full() -> String {
+        let token = "<:wave:9>";
+        format!(
+            "{}{token}",
+            "a".repeat(NAME_MAX_CHARS - token.chars().count())
+        )
+    }
+
+    #[test]
+    fn a_short_edit_is_taken() {
+        assert_eq!(name_edit("ab", "abc".to_owned()), "abc");
+    }
+
+    #[test]
+    fn a_letter_past_a_full_name_is_dropped_and_the_emoji_kept() {
+        let current = full();
+        let typed = format!("{current}x");
+        assert_eq!(name_edit(&current, typed), current);
+    }
+
+    #[test]
+    fn a_letter_before_a_trailing_emoji_in_a_full_name_is_refused() {
+        let current = full();
+        let typed = format!("x{current}");
+        assert_eq!(name_edit(&current, typed), current);
+    }
+
+    #[test]
+    fn a_long_paste_is_cut_never_inside_a_token() {
+        let pasted = format!("{}<:wave:9>", "b".repeat(95));
+        let taken = name_edit("", pasted);
+        assert_eq!(taken, "b".repeat(95));
+    }
 }

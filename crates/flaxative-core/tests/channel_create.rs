@@ -446,6 +446,41 @@ fn validation_before_sending() {
     assert_eq!(body.name, "   ");
 }
 
+/// A custom emoji token travels verbatim in the create request (the server keeps it); the
+/// 100 character limit never cuts one in half: a token the cut would split goes whole.
+#[test]
+fn a_name_emoji_token_travels_verbatim() {
+    let token = "<:wave:1554247100000000001>";
+    let mut app = app();
+    act(
+        &mut app,
+        ChannelCreateAction::Open {
+            guild_id: GUILD,
+            parent_id: None,
+        },
+    );
+    act(
+        &mut app,
+        ChannelCreateAction::SetName(format!("{token} lobby")),
+    );
+    let (_, _, body) = request(&act(&mut app, ChannelCreateAction::Submit));
+    assert_eq!(body.name, format!("{token} lobby"));
+
+    let mut app = self::app();
+    act(
+        &mut app,
+        ChannelCreateAction::OpenCategory { guild_id: GUILD },
+    );
+    act(
+        &mut app,
+        ChannelCreateAction::SetName(format!("{}{token}", "a".repeat(90))),
+    );
+    assert_eq!(
+        create_modal(&app).expect("the modal").name.value,
+        "a".repeat(90)
+    );
+}
+
 /// A voice channel under a category, with the voice defaults; the answer closes the modal
 /// but the channel is only opened once its `CHANNEL_CREATE` is in.
 #[test]

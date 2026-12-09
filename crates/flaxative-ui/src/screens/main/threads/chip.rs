@@ -99,7 +99,7 @@ pub fn view<'a, Message: Clone + 'a>(
     on_press: Message,
 ) -> Element<'a, Message> {
     let name = container(
-        emoji_text::name(&model.name, names)
+        emoji_text::channel_name(&model.name, names)
             .size(NAME_SIZE)
             .line_height(NAME_LINE)
             .font(FONT_SANS_SEMIBOLD),

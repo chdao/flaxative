@@ -90,7 +90,7 @@ fn name_label<'a, Message: Clone + 'a>(
 ) -> Element<'a, Message> {
     let has_emoji = crate::widgets::emoji_text::pieces(label, None)
         .iter()
-        .any(|piece| matches!(piece, crate::widgets::emoji_text::Piece::Emoji { .. }));
+        .any(crate::widgets::emoji_text::Piece::is_emoji);
     if !has_emoji {
         return text(label.to_owned())
             .size(LABEL_SIZE)

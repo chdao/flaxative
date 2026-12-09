@@ -228,7 +228,7 @@ fn title(app: &App, message: &Message, channel: &Channel) -> String {
         .unwrap_or_else(|| UNKNOWN_USER_NAME.to_owned());
     match channel.name.as_deref() {
         Some(name) if channel.guild_id.is_some() && !name.is_empty() => {
-            format!("{author} in #{name}")
+            format!("{author} in #{}", crate::channel_name::plain(name))
         }
         _ => author,
     }
@@ -301,7 +301,7 @@ fn resolve(app: &App, message: &Message, guild: Option<Snowflake>, token: &str) 
     if let Some(channel) = token.strip_prefix('#') {
         let channel = app.channels.by_id.get(&snowflake(channel)?)?;
         let name = channel.name.as_deref().filter(|name| !name.is_empty())?;
-        return Some(format!("#{name}"));
+        return Some(format!("#{}", crate::channel_name::plain(name)));
     }
     let emoji = token
         .strip_prefix("a:")

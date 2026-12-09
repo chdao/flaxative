@@ -946,8 +946,10 @@ fn wants_flow(spans: &[SpanModel]) -> bool {
 }
 
 /// Whether a span is a mention pill (a channel's, a role's, a user's) whose name has Unicode
-/// emoji: with images it is drawn as one box, its emoji as images (#655). A user's box opens
-/// the user's menu and popout as its text run does (#1566).
+/// emoji, or a channel's mention pill whose name has a custom emoji token (only a channel's
+/// name may hold one; a user's or a role's shows the token as text): with images it is drawn
+/// as one box, its emoji as images (#655). A user's box opens the user's menu and popout as
+/// its text run does (#1566).
 #[must_use]
 pub fn emoji_pill(span: &SpanModel) -> bool {
     span.background.is_some()
@@ -956,8 +958,8 @@ pub fn emoji_pill(span: &SpanModel) -> bool {
         && span.emoji.is_none()
         && span.link.is_none()
         && span.spoiler.is_none()
-        && !span.text.is_ascii()
-        && !emoji::unicode_ranges(&span.text).is_empty()
+        && ((span.channel && flaxative_core::channel_name::has_custom_emoji(&span.text))
+            || (!span.text.is_ascii() && !emoji::unicode_ranges(&span.text).is_empty()))
 }
 
 /// A mention pill with emoji in its name ([`emoji_pill`]) as one box of the flow: the fill
@@ -972,13 +974,17 @@ fn emoji_pill_box<'a>(
     let size = draw.metrics.size;
     let line_height = draw.metrics.line_height;
     let font = span_font_on(span, draw.weight);
-    let pieces = emoji_text::pieces(&span.text, Some(images));
+    let pieces = if span.channel {
+        emoji_text::channel_pieces(&span.text, Some(images))
+    } else {
+        emoji_text::pieces(&span.text, Some(images))
+    };
     let emoji_side = emoji_text::emoji_side(size, line_height);
     let content_width: f32 = pieces
         .iter()
         .map(|piece| match piece {
             emoji_text::Piece::Text(text) => inline_flow::measure_text(text, font, size),
-            emoji_text::Piece::Emoji { .. } => emoji_side,
+            emoji_text::Piece::Emoji { .. } | emoji_text::Piece::Custom { .. } => emoji_side,
         })
         .sum();
     let padding = 2.0;

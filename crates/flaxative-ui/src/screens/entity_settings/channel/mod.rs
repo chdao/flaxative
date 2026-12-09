@@ -202,7 +202,12 @@ pub fn view_with<'a>(
     let page: Element<'a, Message> = match &model.page {
         ChannelPage::Overview(overview) => {
             let images = media::name_images(app, media);
-            overview::view(overview, images.as_ref()).map(Message::Overview)
+            let suggestions = crate::screens::main::channel_name_field::open_field(app)
+                .map(|(name, place)| {
+                    crate::screens::main::channel_name_field::suggestions(app, place, &name)
+                })
+                .unwrap_or_default();
+            overview::view(overview, images.as_ref(), &suggestions).map(Message::Overview)
         }
         ChannelPage::Invites => match list_model(app, InviteScope::Channel) {
             Some(list) => invites::view(app, &list, media).map(Message::Invites),
@@ -351,7 +356,7 @@ pub fn update_with(state: &mut State, message: Message, app: &App) -> Vec<UserAc
             channel_id: open,
             confirmed: false,
         })),
-        Message::Overview(message) => overview::update(message),
+        Message::Overview(message) => overview::update(message, app),
         Message::Invites(message) => invites::update(message, open),
         Message::Permissions(message) => permissions::update(&mut state.permissions, message, app),
         Message::Confirm(message) => on_confirm(message, app, open),

@@ -180,7 +180,7 @@ pub fn region_choices(
                     .into_iter()
                     .find_map(|piece| match piece {
                         emoji_text::Piece::Emoji { image, .. } => image,
-                        emoji_text::Piece::Text(_) => None,
+                        emoji_text::Piece::Text(_) | emoji_text::Piece::Custom { .. } => None,
                     })
             });
             choice.keywords(id.clone()).icon(flag)

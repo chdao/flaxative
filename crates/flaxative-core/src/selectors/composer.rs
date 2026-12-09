@@ -175,7 +175,14 @@ fn placeholder(app: &App, channel: &Channel) -> String {
         _ => {
             let name = channel.name.clone().filter(|name| !name.is_empty());
             if channel.guild_id.is_some() {
-                format!("Message #{}", name.as_deref().unwrap_or("channel"))
+                // The placeholder is text: a custom emoji in the name is its `:name:`.
+                format!(
+                    "Message #{}",
+                    name.as_deref().map_or(
+                        std::borrow::Cow::Borrowed("channel"),
+                        crate::channel_name::plain
+                    )
+                )
             } else {
                 format!("Message {}", name.as_deref().unwrap_or("Unknown channel"))
             }
@@ -496,7 +503,7 @@ pub fn composer_context(app: &App, channel: Snowflake) -> ComposerContext {
     let placeholder = match post {
         Some(post) => Some(format!(
             "Send a message in \"{}\"",
-            post.name.as_deref().unwrap_or_default()
+            crate::channel_name::plain(post.name.as_deref().unwrap_or_default())
         )),
         None => disabled.then(|| CANNOT_SEND_PLACEHOLDER.to_owned()),
     };

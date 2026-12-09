@@ -292,6 +292,7 @@ pub fn view<'a>(
             images: &media.images,
             endpoints,
             elapsed: media.elapsed,
+            animate: false,
         });
     let name_line = move |shown: String| {
         text(shown)

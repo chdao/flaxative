@@ -1129,3 +1129,18 @@ fn no_private_channel_name_while_personal_information_is_masked() {
     streaming(&mut app, false);
     assert!(rows(&model(&app)).contains(&named));
 }
+
+/// The menu is text: a community channel's custom emoji is its `:name:`, never the token.
+#[test]
+fn a_channel_custom_emoji_is_its_name_in_the_menu() {
+    let fsi = '\u{2068}';
+    let pdi = '\u{2069}';
+    let mut app = in_voice(Some(FORKED), HANGOUT, LocalVoiceState::default());
+    app.channels.by_id.get_mut(&HANGOUT).expect("Hangout").name =
+        Some("<a:party:42> Hangout".to_owned());
+    let lines = rows(&model(&app));
+    assert!(
+        lines.contains(&format!("Disconnect from {fsi}:party: Hangout{pdi}")),
+        "{lines:?}"
+    );
+}

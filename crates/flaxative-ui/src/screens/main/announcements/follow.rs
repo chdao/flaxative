@@ -177,9 +177,13 @@ fn channel_option(app: &App, channel: Snowflake) -> PickOption {
     let found = app.channels.by_id.get(&channel);
     PickOption {
         id: channel,
+        // A pick list draws no images: a custom emoji is its `:name:`.
         name: found
-            .and_then(|channel| channel.name.clone())
-            .unwrap_or_else(|| UNKNOWN_CHANNEL.to_owned()),
+            .and_then(|channel| channel.name.as_deref())
+            .map_or_else(
+                || UNKNOWN_CHANNEL.to_owned(),
+                |name| flaxative_core::channel_name::plain(name).into_owned(),
+            ),
         detail: found
             .and_then(|channel| channel.parent_id)
             .and_then(|parent| app.channels.by_id.get(&parent))
@@ -218,7 +222,9 @@ pub fn model(app: &App, state: &State) -> FollowModel {
         .channel
         .and_then(|channel| channels.iter().find(|option| option.id == channel).cloned());
     FollowModel {
-        source: source.and_then(|channel| channel.name.clone()),
+        source: source
+            .and_then(|channel| channel.name.as_deref())
+            .map(|name| flaxative_core::channel_name::plain(name).into_owned()),
         source_guild: source
             .and_then(|channel| channel.guild_id)
             .map(|guild| guild_name(app, guild)),

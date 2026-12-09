@@ -1,13 +1,21 @@
 //! One line of text with its Unicode emoji drawn as images, cut with an ellipsis when it
 //! does not fit: the names of channels, threads, forum posts, categories, guilds and DMs
-//! (#622).
+//! (#622). In a channel's name (a channel, thread, forum post or category: the `channel_*`
+//! functions) a custom emoji token (`<:name:id>`, `<a:name:id>`) is drawn as its image too
+//! ([`flaxative_core::channel_name`]); an animated one plays while [`EmojiImages::animate`]
+//! says so ("Play animated emoji"), as in messages. Any other name (a user's, a guild's, a
+//! DM's, a role's) shows a token as the text it is, as the web app does: nobody can dress a
+//! name up as an emoji only channels may hold.
 //!
 //! ```text
 //! emoji_text::name("✅ s̶e̶a̶r̶c̶h̶ ̶b̶o̶x̶", images.as_ref())
 //!     .size(16.0)
 //!     .line_height(20.0)
 //!     .font(FONT_SANS_MEDIUM)
-//! emoji_text::wanted(name, endpoints)      // the Twemoji URLs to request for it
+//! emoji_text::channel_name("<a:party:1> lobby", images.as_ref())   // tokens as images
+//! emoji_text::wanted(name, endpoints)               // the Twemoji to request for a name
+//! emoji_text::channel_wanted(name, endpoints)       // a channel name's, custom stills too
+//! emoji_text::channel_wanted_animated(name, endpoints)  // and its animations
 //! ```
 //!
 //! The original draws these names as plain text (`{channel.name}` in a span with
@@ -17,13 +25,16 @@
 //! ([`emoji`](super::emoji)): the Twemoji image once loaded, the system glyph until then, in a
 //! box of the text's size. The emoji found are those a message finds
 //! ([`emoji::unicode_ranges`]). A name wider than the room it is given is cut where the
-//! rest no longer fits and ends with "…"; an emoji is never cut, and neither is a letter
-//! from its combining marks (the strike-through U+0336 of `s̶`).
+//! rest no longer fits and ends with "…"; an emoji (custom ones too) is never cut, and
+//! neither is a letter from its combining marks (the strike-through U+0336 of `s̶`). Until
+//! its image has loaded, a custom emoji leaves its box empty, as in messages.
 
 use std::hash::{Hash, Hasher};
 use std::ops::Range;
 
-use fluxer_proto::Endpoints;
+use flaxative_core::channel_name;
+use fluxer_proto::{Endpoints, Snowflake};
+use iced::advanced::image::{self as advanced_image, Renderer as _};
 use iced::advanced::layout::{self, Layout};
 use iced::advanced::svg::{Renderer as _, Svg};
 use iced::advanced::text::{self as core_text, Paragraph as _, Renderer as _};
@@ -53,7 +64,7 @@ const EMOJI_EM: f32 = 1.2;
 /// The fallback glyph's size in its box, as [`emoji::view`] draws it.
 const GLYPH_SCALE: f32 = 0.85;
 
-/// A piece of a name: text, or one Unicode emoji.
+/// A piece of a name: text, one Unicode emoji, or one custom emoji.
 #[derive(Clone, Debug, PartialEq)]
 pub enum Piece {
     Text(String),
@@ -63,6 +74,32 @@ pub enum Piece {
         /// The loaded Twemoji image.
         image: Option<Handle>,
     },
+    /// A custom emoji token (`<:name:id>`, `<a:name:id>`).
+    Custom {
+        id: Snowflake,
+        name: String,
+        animated: bool,
+        /// The loaded image: the animation's current frame while it plays, else the still.
+        image: Option<iced::widget::image::Handle>,
+    },
+}
+
+impl Piece {
+    /// Whether the piece is an emoji's box (Unicode or custom), never cut.
+    #[must_use]
+    pub fn is_emoji(&self) -> bool {
+        !matches!(self, Self::Text(_))
+    }
+
+    /// The piece as plain text: a custom emoji is its `:name:`.
+    #[must_use]
+    pub fn plain(&self) -> std::borrow::Cow<'_, str> {
+        match self {
+            Self::Text(text) => std::borrow::Cow::Borrowed(text),
+            Self::Emoji { glyph, .. } => std::borrow::Cow::Borrowed(glyph),
+            Self::Custom { name, .. } => std::borrow::Cow::Owned(format!(":{name}:")),
+        }
+    }
 }
 
 /// A character that ends a bidi paragraph (Unicode bidi class B: line feed, carriage return,
@@ -91,12 +128,86 @@ pub fn one_line(text: &str) -> std::borrow::Cow<'_, str> {
     }
 }
 
-/// `text` cut into text and emoji pieces, each emoji's image looked up in `images`, on one
-/// line ([`one_line`]).
+/// `text` cut into text and Unicode emoji pieces, each emoji's image looked up in `images`,
+/// on one line ([`one_line`]). A custom emoji token stays text: this is a name that is not a
+/// channel's ([`channel_pieces`]).
 #[must_use]
 pub fn pieces(text: &str, images: Option<&EmojiImages<'_>>) -> Vec<Piece> {
     let text = &*one_line(text);
     let mut pieces = Vec::new();
+    unicode_pieces(text, images, &mut pieces);
+    if pieces.is_empty() {
+        pieces.push(Piece::Text(String::new()));
+    }
+    pieces
+}
+
+/// A channel's name (a channel, thread, forum post or category) cut into pieces: its custom
+/// emoji tokens, then the Unicode emoji in the text between them ([`pieces`]).
+#[must_use]
+pub fn channel_pieces(text: &str, images: Option<&EmojiImages<'_>>) -> Vec<Piece> {
+    let text = &*one_line(text);
+    let mut pieces = Vec::new();
+    let mut at = 0;
+    for token in channel_name::custom_emoji(text) {
+        unicode_pieces(&text[at..token.range.start], images, &mut pieces);
+        let image =
+            images.and_then(|images| custom_image(token.id, token.name, token.animated, images));
+        pieces.push(Piece::Custom {
+            id: token.id,
+            name: token.name.to_owned(),
+            animated: token.animated,
+            image,
+        });
+        at = token.range.end;
+    }
+    unicode_pieces(&text[at..], images, &mut pieces);
+    if pieces.is_empty() {
+        pieces.push(Piece::Text(String::new()));
+    }
+    pieces
+}
+
+/// `first` then `then`, one name: the text at their seam joined into one piece, so a name
+/// made of a channel's and another's ([`channel_pieces`], [`pieces`]) is cut as the whole.
+#[must_use]
+pub fn joined(mut first: Vec<Piece>, then: Vec<Piece>) -> Vec<Piece> {
+    for piece in then {
+        match (first.last_mut(), piece) {
+            (Some(Piece::Text(end)), Piece::Text(text)) => end.push_str(&text),
+            (_, piece) => first.push(piece),
+        }
+    }
+    first
+}
+
+/// The image a custom emoji in a name draws: the animation's frame now while it plays
+/// ([`EmojiImages::animate`]) and has loaded, else the still once loaded. Both at the
+/// message rung, so a name shares the pictures messages load.
+fn custom_image(
+    id: Snowflake,
+    name: &str,
+    animated: bool,
+    images: &EmojiImages<'_>,
+) -> Option<iced::widget::image::Handle> {
+    let emoji = EmojiRef::Custom {
+        id,
+        name: name.to_owned(),
+        animated,
+    };
+    let playing = (animated && images.animate)
+        .then(|| emoji::url(&emoji, images.endpoints, 0.0, true))
+        .flatten()
+        .and_then(|url| images.images.picture(&url))
+        .map(|picture| picture.frame_at(images.elapsed).clone());
+    playing.or_else(|| {
+        emoji::url(&emoji, images.endpoints, 0.0, false)
+            .and_then(|url| images.images.get(&url).cloned())
+    })
+}
+
+/// `text`'s text and Unicode emoji pieces, pushed onto `pieces`; nothing for an empty text.
+fn unicode_pieces(text: &str, images: Option<&EmojiImages<'_>>, pieces: &mut Vec<Piece>) {
     let mut at = 0;
     for Range { start, end } in emoji::unicode_ranges(text) {
         if start > at {
@@ -115,13 +226,24 @@ pub fn pieces(text: &str, images: Option<&EmojiImages<'_>>) -> Vec<Piece> {
         pieces.push(Piece::Emoji { glyph, image });
         at = end;
     }
-    if at < text.len() || pieces.is_empty() {
+    if at < text.len() {
         pieces.push(Piece::Text(text[at..].to_owned()));
     }
-    pieces
 }
 
-/// The Twemoji URLs `text`'s emoji are drawn from, for the screen's image requests.
+/// The custom emoji of `text`, as the emoji widget names them.
+fn custom_refs(text: &str) -> impl Iterator<Item = EmojiRef> + '_ {
+    channel_name::custom_emoji(text)
+        .into_iter()
+        .map(|token| EmojiRef::Custom {
+            id: token.id,
+            name: token.name.to_owned(),
+            animated: token.animated,
+        })
+}
+
+/// The images a name's emoji are drawn from ([`name`]), for the screen's image requests:
+/// the Twemoji of its Unicode emoji.
 #[must_use]
 pub fn wanted(text: &str, endpoints: &Endpoints) -> Vec<Url> {
     emoji::unicode_ranges(text)
@@ -137,6 +259,28 @@ pub fn wanted(text: &str, endpoints: &Endpoints) -> Vec<Url> {
         .collect()
 }
 
+/// The images a channel's name's emoji are drawn from ([`channel_name`]): the still of each
+/// custom emoji and the Twemoji of its Unicode emoji (a token holds none).
+#[must_use]
+pub fn channel_wanted(text: &str, endpoints: &Endpoints) -> Vec<Url> {
+    let mut urls: Vec<Url> = custom_refs(text)
+        .filter_map(|emoji| emoji::url(&emoji, endpoints, 0.0, false))
+        .collect();
+    urls.extend(wanted(text, endpoints));
+    urls
+}
+
+/// The animations of a channel's name's animated custom emoji, requested while they are to
+/// play ("Play animated emoji") and the name is on screen; the still shows until one has
+/// loaded.
+#[must_use]
+pub fn channel_wanted_animated(text: &str, endpoints: &Endpoints) -> Vec<Url> {
+    custom_refs(text)
+        .filter(|emoji| matches!(emoji, EmojiRef::Custom { animated: true, .. }))
+        .filter_map(|emoji| emoji::url(&emoji, endpoints, 0.0, true))
+        .collect()
+}
+
 /// What of a name is drawn: in order, at `x`, `width` wide.
 #[derive(Clone, Debug, PartialEq)]
 pub struct Placed {
@@ -149,7 +293,7 @@ pub struct Placed {
 pub enum PlacedKind {
     /// Text (a whole text piece, or the start of one, with the ellipsis when cut there).
     Text(String),
-    /// The emoji of piece `index`.
+    /// The emoji (Unicode or custom) of piece `index`.
     Emoji(usize),
 }
 
@@ -166,7 +310,7 @@ pub fn fit(
         .iter()
         .map(|piece| match piece {
             Piece::Text(text) => measure(text),
-            Piece::Emoji { .. } => emoji,
+            Piece::Emoji { .. } | Piece::Custom { .. } => emoji,
         })
         .collect();
     let mut placed = Vec::with_capacity(pieces.len() + 1);
@@ -176,7 +320,7 @@ pub fn fit(
         for (index, (piece, width)) in pieces.iter().zip(&widths).enumerate() {
             let kind = match piece {
                 Piece::Text(text) => PlacedKind::Text(text.clone()),
-                Piece::Emoji { .. } => PlacedKind::Emoji(index),
+                Piece::Emoji { .. } | Piece::Custom { .. } => PlacedKind::Emoji(index),
             };
             placed.push(Placed {
                 kind,
@@ -194,7 +338,7 @@ pub fn fit(
         if x + width <= avail {
             let kind = match piece {
                 Piece::Text(text) => PlacedKind::Text(text.clone()),
-                Piece::Emoji { .. } => PlacedKind::Emoji(index),
+                Piece::Emoji { .. } | Piece::Custom { .. } => PlacedKind::Emoji(index),
             };
             placed.push(Placed {
                 kind,
@@ -296,6 +440,24 @@ pub fn name<'a>(text: &str, images: Option<&EmojiImages<'_>>) -> EmojiText<'a> {
     EmojiText::new(pieces(text, images))
 }
 
+/// A channel's name (a channel, thread, forum post or category) on one line: [`name`] with
+/// its custom emoji drawn as their images ([`channel_pieces`]).
+#[must_use]
+pub fn channel_name<'a>(text: &str, images: Option<&EmojiImages<'_>>) -> EmojiText<'a> {
+    EmojiText::new(channel_pieces(text, images))
+}
+
+/// [`channel_name`] when `channel` (a guild channel's name), else [`name`]: for a label that
+/// is a channel's or a DM's.
+#[must_use]
+pub fn name_of<'a>(text: &str, images: Option<&EmojiImages<'_>>, channel: bool) -> EmojiText<'a> {
+    if channel {
+        channel_name(text, images)
+    } else {
+        name(text, images)
+    }
+}
+
 /// How far under the baseline the bottom of a wrapped name's emoji sits, in em: about where
 /// a colour emoji glyph's bottom is.
 const FLOW_BASELINE_SHIFT: f32 = 0.2;
@@ -311,8 +473,19 @@ pub fn flow<'a, M: Clone + 'a>(
     line_height: f32,
     color: Option<Color>,
 ) -> InlineFlow<'a, M> {
+    flow_pieces(pieces(text, images), font, size, line_height, color)
+}
+
+/// [`flow`] of pieces already cut ([`channel_pieces`] for a channel's name).
+pub fn flow_pieces<'a, M: Clone + 'a>(
+    pieces: Vec<Piece>,
+    font: Font,
+    size: f32,
+    line_height: f32,
+    color: Option<Color>,
+) -> InlineFlow<'a, M> {
     let side = size * EMOJI_EM;
-    let runs = pieces(text, images)
+    let runs = pieces
         .into_iter()
         .map(|piece| match piece {
             Piece::Text(text) => {
@@ -340,6 +513,17 @@ pub fn flow<'a, M: Clone + 'a>(
                     .center_x(side)
                     .center_y(side)
                     .into(),
+                };
+                Run::boxed(side, side, size * FLOW_BASELINE_SHIFT, content)
+            }
+            Piece::Custom { image, .. } => {
+                let content: Element<'a, M, Theme> = match image {
+                    Some(handle) => iced::widget::image(handle)
+                        .width(side)
+                        .height(side)
+                        .content_fit(iced::ContentFit::Contain)
+                        .into(),
+                    None => iced::widget::Space::new().width(side).height(side).into(),
                 };
                 Run::boxed(side, side, size * FLOW_BASELINE_SHIFT, content)
             }
@@ -431,6 +615,7 @@ impl<'a> EmojiText<'a> {
             match piece {
                 Piece::Text(text) => (0u8, text).hash(&mut hasher),
                 Piece::Emoji { glyph, .. } => (1u8, glyph).hash(&mut hasher),
+                Piece::Custom { id, .. } => (2u8, id.0).hash(&mut hasher),
             }
         }
         hasher.finish()
@@ -503,6 +688,8 @@ impl<Message> Widget<Message, Theme, Renderer> for EmojiText<'_> {
                     PlacedKind::Emoji(index) => match &self.pieces[*index] {
                         Piece::Emoji { glyph, .. } => self.paragraph(glyph, emoji * GLYPH_SCALE),
                         Piece::Text(text) => self.paragraph(text, self.size),
+                        // No glyph: the box stays empty until the image has loaded.
+                        Piece::Custom { .. } => self.paragraph("", self.size),
                     },
                 })
                 .collect();
@@ -519,7 +706,8 @@ impl<Message> Widget<Message, Theme, Renderer> for EmojiText<'_> {
         layout::Node::new(size)
     }
 
-    /// The whole name, as `text` reports its content (tests and accessibility read it).
+    /// The whole name, as `text` reports its content (tests and accessibility read it); a
+    /// custom emoji is its `:name:`.
     fn operate(
         &mut self,
         _tree: &mut Tree,
@@ -527,14 +715,7 @@ impl<Message> Widget<Message, Theme, Renderer> for EmojiText<'_> {
         _renderer: &Renderer,
         operation: &mut dyn iced::advanced::widget::Operation,
     ) {
-        let name: String = self
-            .pieces
-            .iter()
-            .map(|piece| match piece {
-                Piece::Text(text) => text.as_str(),
-                Piece::Emoji { glyph, .. } => glyph.as_str(),
-            })
-            .collect();
+        let name: String = self.pieces.iter().map(Piece::plain).collect();
         operation.text(None, layout.bounds(), &name);
     }
 
@@ -566,11 +747,23 @@ impl<Message> Widget<Message, Theme, Renderer> for EmojiText<'_> {
                     renderer.fill_paragraph(paragraph, Point::new(x, bounds.y), color, clip);
                 }
                 PlacedKind::Emoji(index) => {
+                    let y = bounds.y + (self.line_height - emoji) / 2.0;
                     let image = match &self.pieces[*index] {
                         Piece::Emoji { image, .. } => image.as_ref(),
                         Piece::Text(_) => None,
+                        Piece::Custom { image, .. } => {
+                            if let Some(handle) = image {
+                                draw_custom(
+                                    renderer,
+                                    handle,
+                                    Rectangle::new(Point::new(x, y), Size::new(emoji, emoji)),
+                                    clip,
+                                    self.opacity,
+                                );
+                            }
+                            continue;
+                        }
                     };
-                    let y = bounds.y + (self.line_height - emoji) / 2.0;
                     match image {
                         Some(handle) => renderer.draw_svg(
                             Svg::new(handle.clone()).opacity(self.opacity),
@@ -591,6 +784,34 @@ impl<Message> Widget<Message, Theme, Renderer> for EmojiText<'_> {
             }
         }
     }
+}
+
+/// A custom emoji's image in its box, kept whole (`object-fit: contain`).
+fn draw_custom(
+    renderer: &mut Renderer,
+    handle: &iced::widget::image::Handle,
+    target: Rectangle,
+    clip: Rectangle,
+    opacity: f32,
+) {
+    let target = match renderer.measure_image(handle) {
+        Some(size) if size.width > 0 && size.height > 0 => {
+            let (width, height) = (size.width as f32, size.height as f32);
+            let scale = (target.width / width).min(target.height / height);
+            let fitted = Size::new(width * scale, height * scale);
+            Rectangle::new(
+                Point::new(
+                    target.x + (target.width - fitted.width) / 2.0,
+                    target.y + (target.height - fitted.height) / 2.0,
+                ),
+                fitted,
+            )
+        }
+        _ => target,
+    };
+    let mut image = advanced_image::Image::new(handle.clone());
+    image.opacity = opacity;
+    renderer.draw_image(image, target, clip);
 }
 
 impl<'a, Message: 'a> From<EmojiText<'a>> for Element<'a, Message, Theme> {
@@ -615,6 +836,7 @@ mod tests {
                 PlacedKind::Text(text) => text.clone(),
                 PlacedKind::Emoji(index) => match &pieces[*index] {
                     Piece::Emoji { glyph, .. } => format!("[{glyph}]"),
+                    Piece::Custom { name, .. } => format!("[:{name}:]"),
                     Piece::Text(text) => text.clone(),
                 },
             })
@@ -661,13 +883,7 @@ mod tests {
             '\n', '\r', '\u{1C}', '\u{1D}', '\u{1E}', '\u{85}', '\u{2029}',
         ] {
             let name = format!("Ada{separator}עדה 🎮{separator}");
-            let text: String = pieces(&name, None)
-                .iter()
-                .map(|piece| match piece {
-                    Piece::Text(text) => text.clone(),
-                    Piece::Emoji { glyph, .. } => glyph.clone(),
-                })
-                .collect();
+            let text: String = pieces(&name, None).iter().map(Piece::plain).collect();
             assert_eq!(text, "Ada עדה 🎮 ", "U+{:04X}", u32::from(separator));
         }
         // U+2028 (line separator) is bidi class WS, not a paragraph break: kept.
@@ -714,6 +930,124 @@ mod tests {
         assert_eq!(texts(&placed, &pieces), vec!["…"]);
     }
 
+    /// A made-up custom emoji id.
+    const WAVE: u64 = 1_100_000_000_000_000_001;
+    const PARTY: u64 = 1_100_000_000_000_000_002;
+
+    fn custom(id: u64, name: &str, animated: bool) -> Piece {
+        Piece::Custom {
+            id: Snowflake(id),
+            name: name.to_owned(),
+            animated,
+            image: None,
+        }
+    }
+
+    #[test]
+    fn custom_emoji_tokens_are_pieces() {
+        // Static and animated.
+        assert_eq!(
+            channel_pieces(&format!("<:wave:{WAVE}>hi<a:party:{PARTY}>"), None),
+            vec![
+                custom(WAVE, "wave", false),
+                Piece::Text("hi".to_owned()),
+                custom(PARTY, "party", true),
+            ]
+        );
+        // Mixed with Unicode emoji, on either side.
+        assert_eq!(
+            channel_pieces(&format!("🎮 <a:party:{PARTY}> ✅"), None),
+            vec![
+                Piece::Emoji {
+                    glyph: "🎮".to_owned(),
+                    image: None
+                },
+                Piece::Text(" ".to_owned()),
+                custom(PARTY, "party", true),
+                Piece::Text(" ".to_owned()),
+                Piece::Emoji {
+                    glyph: "✅".to_owned(),
+                    image: None
+                },
+            ]
+        );
+        // Malformed tokens stay text.
+        for name in [
+            "<:w:12>",
+            "<:wave:012>",
+            "<a:wave>",
+            "<:wave:12",
+            "<x:wave:12>",
+        ] {
+            assert_eq!(
+                channel_pieces(name, None),
+                vec![Piece::Text(name.to_owned())],
+                "{name}"
+            );
+        }
+    }
+
+    /// A name that is not a channel's (a user's, a guild's, a DM's, a role's) shows a token
+    /// as text: only channel names may hold custom emoji.
+    #[test]
+    fn other_names_show_tokens_as_text() {
+        let name = format!("<:wave:{WAVE}> Ada");
+        assert_eq!(pieces(&name, None), vec![Piece::Text(name.clone())]);
+        assert_eq!(
+            channel_pieces(&name, None),
+            vec![custom(WAVE, "wave", false), Piece::Text(" Ada".to_owned())]
+        );
+        // Unicode emoji are images in both.
+        assert!(matches!(
+            pieces(&format!("🎮 <:wave:{WAVE}>"), None)[0],
+            Piece::Emoji { .. }
+        ));
+    }
+
+    #[test]
+    fn joined_names_share_their_seam() {
+        assert_eq!(
+            joined(channel_pieces("Hangout", None), pieces(" / Forked", None)),
+            pieces("Hangout / Forked", None)
+        );
+        assert_eq!(
+            joined(
+                channel_pieces(&format!("<:wave:{WAVE}>"), None),
+                pieces(" / Forked", None)
+            ),
+            vec![
+                custom(WAVE, "wave", false),
+                Piece::Text(" / Forked".to_owned())
+            ]
+        );
+    }
+
+    #[test]
+    fn an_ellipsis_never_cuts_a_custom_emoji() {
+        let pieces = channel_pieces(&format!("abc <:wave:{WAVE}><a:party:{PARTY}>"), None);
+        // "abc " is 40, each emoji 19: the first fits with the ellipsis, the second does not.
+        let placed = fit(&pieces, 40.0 + 19.0 + 15.0, 19.0, &mut measure);
+        assert_eq!(texts(&placed, &pieces), vec!["abc ", "[:wave:]", "…"]);
+        // Too narrow for the first: the text keeps the ellipsis, no half emoji.
+        let placed = fit(&pieces, 55.0, 19.0, &mut measure);
+        assert_eq!(texts(&placed, &pieces), vec!["abc…"]);
+        // Room for all: whole.
+        let placed = fit(&pieces, 200.0, 19.0, &mut measure);
+        assert_eq!(
+            texts(&placed, &pieces),
+            vec!["abc ", "[:wave:]", "[:party:]"]
+        );
+    }
+
+    #[test]
+    fn a_custom_emoji_reads_as_its_name() {
+        let name: String = channel_pieces(&format!("<a:party:{PARTY}>-room"), None)
+            .iter()
+            .map(Piece::plain)
+            .collect();
+        assert_eq!(name, ":party:-room");
+    }
+
     #[test]
     fn wanted_lists_the_twemoji() {
         let endpoints = Endpoints {
@@ -733,5 +1067,54 @@ mod tests {
         assert_eq!(urls.len(), 1);
         assert!(urls[0].path().contains("2705"), "{}", urls[0]);
         assert!(wanted("general", &endpoints).is_empty());
+    }
+
+    #[test]
+    fn wanted_lists_custom_emoji_stills_and_animations() {
+        let endpoints = Endpoints {
+            api: String::new(),
+            api_client: String::new(),
+            api_public: String::new(),
+            gateway: String::new(),
+            media: "https://media.example".to_owned(),
+            static_cdn: "https://static.example".to_owned(),
+            webapp: String::new(),
+            upload_relay: None,
+            invite: None,
+            marketing: None,
+            gift: None,
+        };
+        let name = format!("✅ <:wave:{WAVE}> <a:party:{PARTY}>");
+        // A name that is not a channel's asks for the Twemoji only.
+        assert_eq!(wanted(&name, &endpoints).len(), 1);
+        let still = channel_wanted(&name, &endpoints);
+        assert_eq!(still.len(), 3, "{still:?}");
+        assert!(
+            still[0].path().ends_with(&format!("/emojis/{WAVE}.webp")),
+            "{}",
+            still[0]
+        );
+        assert!(
+            still[1].path().ends_with(&format!("/emojis/{PARTY}.webp")),
+            "{}",
+            still[1]
+        );
+        // The still is what messages ask for (not animated).
+        assert!(
+            !still[1]
+                .query()
+                .unwrap_or_default()
+                .contains("animated=true")
+        );
+        let animated = channel_wanted_animated(&name, &endpoints);
+        assert_eq!(animated.len(), 1, "{animated:?}");
+        assert!(animated[0].path().contains(&PARTY.to_string()));
+        assert!(
+            animated[0]
+                .query()
+                .unwrap_or_default()
+                .contains("animated=true")
+        );
+        assert!(channel_wanted_animated("general", &endpoints).is_empty());
     }
 }

@@ -577,7 +577,7 @@ fn override_row<'a>(
             color: Some(theme.colors().text_tertiary),
         });
     // The name's emoji as images (#655).
-    let name = crate::widgets::emoji_text::name(&item.name, names)
+    let name = crate::widgets::emoji_text::channel_name(&item.name, names)
         .size(NAME_SIZE)
         .line_height(NAME_LINE)
         .font(FONT_SANS_MEDIUM)

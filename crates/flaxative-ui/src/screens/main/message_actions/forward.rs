@@ -352,10 +352,14 @@ fn destination_row<'a>(
     };
     // The name's emoji as images (#655).
     let mut lines = Column::new().push(
-        crate::widgets::emoji_text::name(&destination.name, names)
-            .size(NAME_SIZE)
-            .line_height(18.0)
-            .font(FONT_SANS_MEDIUM),
+        crate::widgets::emoji_text::name_of(
+            &destination.name,
+            names,
+            matches!(destination.kind, DestinationKind::Channel),
+        )
+        .size(NAME_SIZE)
+        .line_height(18.0)
+        .font(FONT_SANS_MEDIUM),
     );
     if let Some(detail) = &destination.detail {
         lines = lines.push(

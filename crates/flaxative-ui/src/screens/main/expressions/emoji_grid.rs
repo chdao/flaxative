@@ -1010,6 +1010,7 @@ pub fn view<'a>(
         images: &media.images,
         endpoints,
         elapsed: media.elapsed,
+        animate: false,
     });
     let columns = columns(viewport.width);
     let layout = layout(&model, columns);

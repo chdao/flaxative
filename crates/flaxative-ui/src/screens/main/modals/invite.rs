@@ -581,7 +581,7 @@ fn friends_card<'a>(
             }),
         container(
             // The name's emoji as images (#655).
-            crate::widgets::emoji_text::name(
+            crate::widgets::emoji_text::channel_name(
                 &view.channel_name,
                 media::name_images(app, media).as_ref(),
             )
