@@ -6,5 +6,6 @@
 	"flag": null,
 	"flag_displayed": true,
 	"preset": "ocean",
-	"preset_displayed": true
+	"preset_displayed": true,
+	"personal_presets": []
 }

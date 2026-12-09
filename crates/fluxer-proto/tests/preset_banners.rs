@@ -1,15 +1,15 @@
 //! Preset name banners (spec `docs/superpowers/specs/2026-12-08-flaxative-preset-banners-design.md`
 //! §4, §7.1): the wire types against the shared fixtures of `fixtures/cosmetics/presets/`, vendored
 //! byte for byte from the fork's `packages/constants/fixtures/preset_banners/` (its `SOURCE` names
-//! the commit, on a branch not yet merged), and the capability of READY and discovery.
+//! the commit), and the capability of READY and discovery.
 
 use std::path::PathBuf;
 
 use fluxer_proto::Snowflake;
 use fluxer_proto::gateway::{GATEWAY_FEATURE_PRESET_BANNERS, ReadyPayload};
 use fluxer_proto::models::{
-    FlagCode, GuildMember, MemberCosmetics, MyGuildCosmetics, Patch, PresetCode, SetCosmetics,
-    WellKnown,
+    CosmeticsCatalogue, FlagCode, GuildMember, MemberCosmetics, MyGuildCosmetics, Patch,
+    PresetCode, SetCosmetics, WellKnown,
 };
 use serde::Serialize;
 use serde::de::DeserializeOwned;
@@ -39,6 +39,9 @@ const CODES: [&str; 20] = [
     "gold",
     "pearl",
 ];
+
+/// The fork's personal codes (`PERSONAL_PRESET_BANNER_CODES`, `personal_codes.json`).
+const PERSONAL_CODES: [&str; 1] = ["spacecity"];
 
 fn root() -> PathBuf {
     PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../fixtures")
@@ -126,7 +129,11 @@ fn fixtures_match_source() {
     let mut names: Vec<String> = listed.iter().map(|(_, name)| (*name).to_owned()).collect();
     names.sort();
     assert_eq!(files, names, "every fixture is listed in SOURCE");
-    assert_eq!(files.len(), 8, "the eight files of spec §4.6");
+    assert_eq!(
+        files.len(),
+        9,
+        "the eight files of spec §4.6 and personal_codes.json"
+    );
     for (hash, name) in listed {
         let bytes = std::fs::read(dir.join(name)).expect("read");
         let digest: String = Sha256::digest(&bytes)
@@ -315,6 +322,64 @@ fn wear_request_shapes() {
     assert_eq!(over_flag.without_preset().flag, Patch::Clear);
 }
 
+/// Personal presets (personal presets spec 2026-12-09): the codes the requester may wear, on
+/// their own choices in a community and on the instance catalogue. Absent,
+/// `null` or not a list: none; an entry that is not a code is dropped; none is not written.
+#[test]
+fn personal_presets_are_read_leniently() {
+    let mine: MyGuildCosmetics = parse(json!({
+        "personal_displayed": true, "preset": "spacecity", "preset_displayed": true,
+        "personal_presets": ["spacecity", 7, "Not A Code", null, "zz_future"],
+    }));
+    assert_eq!(mine.preset, Some(code("spacecity")));
+    assert_eq!(
+        mine.personal_presets,
+        [code("spacecity"), code("zz_future")]
+    );
+    assert_eq!(
+        to(&mine)["personal_presets"],
+        json!(["spacecity", "zz_future"])
+    );
+    // `Debug` counts them, never names them.
+    let text = format!("{mine:?}");
+    assert!(
+        !text.contains("spacecity") && text.contains("personal_presets: 2"),
+        "{text}"
+    );
+
+    for absent in [
+        json!({}),
+        json!({"personal_presets": null}),
+        json!({"personal_presets": "spacecity"}),
+    ] {
+        let none: MyGuildCosmetics = parse(absent);
+        assert!(none.personal_presets.is_empty());
+        assert_eq!(to(&none).get("personal_presets"), None);
+    }
+
+    // The catalogue (`GET /cosmetics/catalogue`) lists them too, read the same way.
+    let catalogue: CosmeticsCatalogue = parse(json!({
+        "nameplates": [], "fonts": [],
+        "limits": {"max_guild_nameplates": 20, "upload_max_bytes": 4_194_304},
+        "personal_presets": ["spacecity", 7, "Not A Code"],
+    }));
+    assert_eq!(catalogue.personal_presets, [code("spacecity")]);
+    assert_eq!(to(&catalogue)["personal_presets"], json!(["spacecity"]));
+    for absent in [
+        json!({"nameplates": [], "fonts": []}),
+        json!({"nameplates": [], "fonts": [], "personal_presets": null}),
+        json!({"nameplates": [], "fonts": [], "personal_presets": {"spacecity": true}}),
+    ] {
+        let old: CosmeticsCatalogue = parse(absent);
+        assert!(old.personal_presets.is_empty());
+        assert_eq!(to(&old).get("personal_presets"), None);
+    }
+
+    // The fork's own: an empty list (a user who owns no personal code) reads as none.
+    let fixture: MyGuildCosmetics = parse(presets("my_guild_cosmetics.json"));
+    assert!(fixture.personal_presets.is_empty());
+}
+
 #[test]
 fn my_guild_cosmetics_carries_the_preset() {
     let mine: MyGuildCosmetics = parse(presets("my_guild_cosmetics.json"));
@@ -436,8 +501,23 @@ fn every_server_code_parses() {
     for text in &codes {
         assert_eq!(code(text).as_str(), *text);
     }
-    // The vendored OpenAPI's enum is the same list.
+    // The personal codes (`personal_codes.json`, personal presets spec 2026-12-09) parse too,
+    // apart from the twenty.
+    let personal = presets("personal_codes.json");
+    let personal: Vec<&str> = personal
+        .as_array()
+        .expect("a list")
+        .iter()
+        .map(|value| value.as_str().expect("a string"))
+        .collect();
+    assert_eq!(personal, PERSONAL_CODES);
+    for text in &personal {
+        assert_eq!(code(text).as_str(), *text);
+        assert!(!CODES.contains(text), "{text} is shared too");
+    }
+    // The vendored OpenAPI's enum is the twenty, then the personal ones.
     let spec = read(PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("spec/openapi.json"));
     let schema = &spec["components"]["schemas"]["PresetBannerCodeType"]["enum"];
-    assert_eq!(schema, &json!(CODES));
+    let every: Vec<&str> = CODES.iter().chain(PERSONAL_CODES.iter()).copied().collect();
+    assert_eq!(schema, &json!(every));
 }

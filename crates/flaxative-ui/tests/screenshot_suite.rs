@@ -2112,6 +2112,29 @@ const PRESET_BANNER_SCREENS: [&str; 8] = [
     "light_settings_name_style_presets",
 ];
 
+/// The personal presets screens (personal presets, 2026-12-09): a member list with Space City
+/// worn, and the picker of its owner with it picked, with their Light twins.
+const PERSONAL_PRESET_SCREENS: [&str; 4] = [
+    "member_list_personal_preset",
+    "light_member_list_personal_preset",
+    "cosmetics_picker_personal_preset",
+    "light_cosmetics_picker_personal_preset",
+];
+
+#[test]
+fn personal_preset_screens_are_in_the_suite_and_described() {
+    let missing = not_in_suite(&PERSONAL_PRESET_SCREENS);
+    assert!(missing.is_empty(), "no screenshot test: {missing:?}");
+    let missing = missing_references(&PERSONAL_PRESET_SCREENS);
+    assert!(missing.is_empty(), "no reference in docs: {missing:?}");
+    let readme = read("docs/screenshots/README.md");
+    let missing: Vec<&str> = PERSONAL_PRESET_SCREENS
+        .into_iter()
+        .filter(|screen| !readme.contains(&format!("`{screen}.png`")))
+        .collect();
+    assert!(missing.is_empty(), "no README row for: {missing:?}");
+}
+
 #[test]
 fn preset_banner_screens_are_in_the_suite_and_described() {
     let missing = not_in_suite(&PRESET_BANNER_SCREENS);

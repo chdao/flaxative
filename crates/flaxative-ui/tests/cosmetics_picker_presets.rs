@@ -857,3 +857,135 @@ fn the_samples_move_the_picked_preset() {
     let model = main::model_with(&app, &local.member_list);
     assert!(!media::preset_moving(&model, &app, &local));
 }
+
+/// The sheet open on `app` with the user's own choices in Forked answered, `personal_presets`
+/// as given; its rasters painted.
+fn open_with_personal(app: &mut App, personal: serde_json::Value) -> Local {
+    let mut local = Local::default();
+    community_profile::open_on(
+        &mut local.account.community_profile,
+        &[UserAction::OpenCosmeticsPicker(GUILD)],
+    );
+    let mut effects = Vec::new();
+    for action in community_profile::sync(&mut local.account.community_profile, app) {
+        effects.extend(app.apply(CoreEvent::User(action)));
+    }
+    let id = effects
+        .iter()
+        .find_map(|effect| match effect {
+            Effect::Api {
+                id,
+                req: flaxative_core::ApiRequest::MyGuildCosmetics { .. },
+            } => Some(*id),
+            _ => None,
+        })
+        .expect("GET …/members/@me/cosmetics asked for");
+    let cosmetics: fluxer_proto::models::MyGuildCosmetics =
+        serde_json::from_value(serde_json::json!({
+            "nameplate_id": null, "personal_nameplate_id": null, "name_font_id": null,
+            "personal_displayed": false, "flag": null, "flag_displayed": true,
+            "preset": null, "preset_displayed": true, "personal_presets": personal,
+        }))
+        .expect("mine");
+    app.apply(CoreEvent::Api(
+        flaxative_core::ApiResult::MyGuildCosmetics {
+            id,
+            guild_id: GUILD,
+            cosmetics,
+        },
+    ));
+    let model = main::model_with(app, &local.member_list);
+    main::media::prepare_presets_now(&model, app, &mut local);
+    local
+}
+
+/// The section drawn in a narrow column: every text it shows, where.
+fn section_texts(app: &App, local: &Local) -> Vec<(String, Rectangle)> {
+    let cx = cosmetics_picker::Context {
+        app,
+        guild: Some(GUILD),
+        state: &local.account.community_profile.picker,
+        media: &local.media,
+        fonts: None,
+    };
+    let mut harness = headless::Harness::sized(Size::new(540.0, 2000.0));
+    let mut frame = harness.frame(preset_picker::section(cx).expect("the section"));
+    harness.placed(&mut frame)
+}
+
+/// The tiles the open picker asks rasters for, in order.
+fn tile_codes(app: &App, local: &Local) -> Vec<String> {
+    let model = main::model_with(app, &local.member_list);
+    let tile = preset_picker::tile_texture();
+    media::presets_wanted(&model, app, local)
+        .iter()
+        .filter(|key| (key.1, key.2) == tile)
+        .map(|key| key.0.as_str().to_owned())
+        .collect()
+}
+
+/// A personal banner (personal presets spec 2026-12-09) is not there for a user the server
+/// does not list as its owner: no tile, no "Yours", no raster asked for; the twenty as before.
+#[test]
+fn a_personal_banner_is_hidden_from_everyone_else() {
+    for personal in [
+        serde_json::Value::Null,
+        serde_json::json!([]),
+        serde_json::json!(["zz_future"]),
+    ] {
+        let mut app = app_wearing(true, None, None);
+        let local = open_with_personal(&mut app, personal.clone());
+        let texts = section_texts(&app, &local);
+        assert!(
+            texts
+                .iter()
+                .all(|(text, _)| text != "Space City" && text != preset_picker::YOURS),
+            "{personal}: {texts:?}"
+        );
+        let shared: Vec<String> = flaxative_ui::widgets::preset_banner::catalogue::all()
+            .iter()
+            .map(|recipe| recipe.code.to_owned())
+            .collect();
+        assert_eq!(tile_codes(&app, &local), shared, "{personal}");
+    }
+}
+
+/// Its owner sees it first, on its own line under "Yours", over the twenty; its raster is the
+/// first tile asked for; picking it previews it, and "Save" sends it as any preset.
+#[test]
+fn its_owner_sees_it_first_and_can_wear_it() {
+    let mut app = app_wearing(true, None, None);
+    let mut local = open_with_personal(&mut app, serde_json::json!(["spacecity"]));
+    let codes = tile_codes(&app, &local);
+    assert_eq!(codes.len(), 21);
+    assert_eq!(codes[0], "spacecity");
+    let texts = section_texts(&app, &local);
+    let at = |name: &str| {
+        texts
+            .iter()
+            .find(|(text, _)| text == name)
+            .map(|(_, rect)| *rect)
+            .unwrap_or_else(|| panic!("no {name}: {texts:?}"))
+    };
+    let (yours, space, borealis) = (at(preset_picker::YOURS), at("Space City"), at("Borealis"));
+    assert!(yours.y < space.y && space.y < borealis.y, "{texts:?}");
+    assert!((space.x - borealis.x).abs() < 0.5, "its own line");
+
+    let picker = &mut local.account.community_profile;
+    assert!(
+        community_profile::update(
+            picker,
+            Message::Picker(Pick::PickPreset(Some(code("spacecity")))),
+            &app
+        )
+        .is_empty()
+    );
+    assert_eq!(
+        cosmetics_picker::preview_preset(&app, &picker.picker, Some(GUILD)),
+        Some(code("spacecity"))
+    );
+    let save = community_profile::update(picker, Message::Picker(Pick::Save), &app);
+    let choice = sent(&save);
+    assert_eq!(choice.preset, Patch::Set(code("spacecity")));
+    assert_eq!(body(&choice), serde_json::json!({"preset": "spacecity"}));
+}

@@ -316,7 +316,7 @@ impl Cosmetics {
                         if self.my_guild_requests.remove(id) == Some(*guild_id)
                             && ctx.guilds.by_id.contains_key(guild_id)
                         {
-                            self.my_guild.insert(*guild_id, *cosmetics);
+                            self.my_guild.insert(*guild_id, cosmetics.clone());
                         }
                     }
                     ApiResult::MemberCosmeticsSaved { guild_id, .. } => {
@@ -703,7 +703,7 @@ impl Cosmetics {
                     return;
                 }
                 if ctx.guilds.by_id.contains_key(guild_id) {
-                    self.my_guild.insert(*guild_id, *cosmetics);
+                    self.my_guild.insert(*guild_id, cosmetics.clone());
                 }
             }
             // A save changes the choices there; its member object is a payload like any. The

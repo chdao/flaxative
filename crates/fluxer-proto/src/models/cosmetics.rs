@@ -569,6 +569,16 @@ pub struct CosmeticsCatalogue {
     /// Unreadable or missing limits read as the server's defaults.
     #[serde(default, deserialize_with = "lenient_default")]
     pub limits: CatalogueLimits,
+    /// The personal presets the requester may wear (as [`MyGuildCosmetics::personal_presets`]):
+    /// what Settings → Profile's "Name style" offers, where no community's choices are loaded.
+    /// Empty when absent (a server without personal presets); an entry that is not a code is
+    /// dropped.
+    #[serde(
+        default,
+        deserialize_with = "lenient_vec",
+        skip_serializing_if = "Vec::is_empty"
+    )]
+    pub personal_presets: Vec<PresetCode>,
 }
 
 /// `CosmeticsCatalogueResponse.limits`.
@@ -1171,7 +1181,7 @@ pub struct PersonalNameplates {
 /// Each id that does not parse reads as `None`; an unreadable `personal_displayed` as `false`.
 ///
 /// Its `Debug` says which choices are set, never which banner or font.
-#[derive(Clone, Copy, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[derive(Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
 pub struct MyGuildCosmetics {
     /// The community or instance banner: shown where personal banners are not (the fallback).
     #[serde(default, deserialize_with = "lenient_option")]
@@ -1218,6 +1228,15 @@ pub struct MyGuildCosmetics {
         skip_serializing_if = "Option::is_none"
     )]
     pub preset_displayed: Option<bool>,
+    /// The personal presets the user may wear (personal presets spec 2026-12-09): built-in
+    /// banners the server accepts only from the users it assigns them to. Only ever the
+    /// requester's own; empty when absent, and an entry that is not a code is dropped.
+    #[serde(
+        default,
+        deserialize_with = "lenient_vec",
+        skip_serializing_if = "Vec::is_empty"
+    )]
+    pub personal_presets: Vec<PresetCode>,
 }
 
 impl fmt::Debug for MyGuildCosmetics {
@@ -1231,6 +1250,7 @@ impl fmt::Debug for MyGuildCosmetics {
             .field("flag_displayed", &self.flag_displayed)
             .field("preset", &self.preset.is_some())
             .field("preset_displayed", &self.preset_displayed)
+            .field("personal_presets", &self.personal_presets.len())
             .finish()
     }
 }

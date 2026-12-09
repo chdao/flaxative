@@ -3,8 +3,14 @@
 //! and numbers were chosen for it (spec §5.2, "Licences").
 //!
 //! A recipe is a base (a linear or radial gradient of 2 to 4 stops, written as sRGB hex and
-//! mixed in OKLab), at most three overlays (a pattern from a closed set, its ink and alpha) and
-//! a finish (a satin band and corner shading). [`super::paint`] draws it at any size.
+//! mixed in OKLab), at most three overlays (a pattern from a closed set, its ink and alpha; a
+//! personal recipe up to [`MAX_PERSONAL_OVERLAYS`]) and a finish (a satin band and corner
+//! shading). [`super::paint`] draws it at any size.
+//!
+//! **Personal recipes** ([`personal`], personal presets spec 2026-12-09) are banners the server
+//! accepts only from the users it assigns them to: every member row draws one a member wears
+//! ([`get`] finds them), and the picker offers one only to its owners (the loaded cosmetics'
+//! `personal_presets`). [`all`] stays the twenty shared ones, the server's list.
 //!
 //! Coordinates: `u` runs from the row's left edge (0) to its right edge (1), `v` from its top
 //! (0) to its bottom (1). Lengths (pitches, radii, amplitudes) are in row heights, so a pattern
@@ -16,9 +22,12 @@
 //! 0.19); the detail on the right (the painter fades every overlay in over `u` 0.22 to 0.50,
 //! under the name the row's dimming covers anyway); nothing finer than 1.5 px at the row's size.
 
-/// The picker's three groups, shown in this order.
+/// The picker's groups, shown in this order: the owner's personal recipes first, then the
+/// three shared groups.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
 pub enum Group {
+    /// A personal recipe ([`personal`]): shown only to the users the server assigns it to.
+    Personal,
     Gradient,
     Pattern,
     Tone,
@@ -90,8 +99,13 @@ pub enum Pattern {
         wavelength: f32,
         band: (f32, f32),
     },
-    /// `count` stars of three sizes, scattered over the right of the row.
-    Stars { seed: u32, count: u32 },
+    /// `count` stars of three sizes, scattered over the right of the row between the top and
+    /// bottom `v` of `band`.
+    Stars {
+        seed: u32,
+        count: u32,
+        band: (f32, f32),
+    },
     /// Value noise of two octaves, `scale` row heights across and down: a cloud, or curtains
     /// when it is much taller than wide.
     Cloud { seed: u32, scale: (f32, f32) },
@@ -101,6 +115,30 @@ pub enum Pattern {
     Brush { seed: u32 },
     /// A soft round glow around `centre` (`(u, v)`), fading out over `radius` row heights.
     Glow { centre: (f32, f32), radius: f32 },
+    /// A row of towers standing on the row's bottom edge, from `u = from` to the right edge:
+    /// each 0.18 to 0.32 row heights wide and 0.20 to 0.46 tall, 0.04 to 0.14 apart, topped
+    /// flat, with a dome (a half disc) or with a spire (a triangle 0.12 tall), all by `seed`.
+    Skyline { seed: u32, from: f32 },
+    /// The lit windows of the [`Pattern::Skyline`] of the same `seed` and `from` (the same
+    /// towers): a grid inset from each tower's edges, about half of its windows lit, by `seed`.
+    Windows { seed: u32, from: f32 },
+    /// A planet or a moon: a disc of `radius` row heights around `centre`, given as row heights
+    /// left of the row's right edge and `v` (so it stays on the row's right at every width),
+    /// its ink shading towards `shade` (sRGB hex) from its top to its bottom (`shade` equal to
+    /// the ink: a flat disc).
+    Disc {
+        centre: (f32, f32),
+        radius: f32,
+        shade: u32,
+    },
+    /// The thin elliptical ring of the [`Pattern::Disc`] of the same `centre` and `radius`
+    /// (2.0 times its radius across, 0.42 times tall, turned by `tilt` degrees): its front
+    /// half over the disc, its back half hidden behind it. Draw it after the disc.
+    Ring {
+        centre: (f32, f32),
+        radius: f32,
+        tilt: f32,
+    },
 }
 
 /// A pattern in `ink` (sRGB hex) at `alpha` (0 to 1).
@@ -123,8 +161,10 @@ pub struct Finish {
 pub const MAX_SATIN: f32 = 0.08;
 /// The corner shading's most: 12 % (spec §5.2).
 pub const MAX_CORNER: f32 = 0.12;
-/// The most overlays a recipe has.
+/// The most overlays a shared recipe has.
 pub const MAX_OVERLAYS: usize = 3;
+/// The most overlays a personal recipe ([`Group::Personal`]) has.
+pub const MAX_PERSONAL_OVERLAYS: usize = 6;
 
 /// A built-in banner.
 #[derive(Clone, Copy, Debug, PartialEq)]
@@ -138,6 +178,19 @@ pub struct Recipe {
     pub overlays: &'static [Overlay],
     pub finish: Finish,
     pub motion: MotionKind,
+}
+
+impl Recipe {
+    /// The most overlays this recipe may have: [`MAX_PERSONAL_OVERLAYS`] for a personal one,
+    /// [`MAX_OVERLAYS`] otherwise. The painter draws no more.
+    #[must_use]
+    pub fn max_overlays(&self) -> usize {
+        if self.group == Group::Personal {
+            MAX_PERSONAL_OVERLAYS
+        } else {
+            MAX_OVERLAYS
+        }
+    }
 }
 
 const fn stop(at: f32, color: u32) -> Stop {
@@ -390,7 +443,11 @@ static ALL: [Recipe; 20] = [
                 alpha: 0.5,
             },
             Overlay {
-                pattern: Pattern::Stars { seed: 3, count: 44 },
+                pattern: Pattern::Stars {
+                    seed: 3,
+                    count: 44,
+                    band: (0.06, 0.94),
+                },
                 ink: 0xe6_eaff,
                 alpha: 0.95,
             },
@@ -558,6 +615,82 @@ static ALL: [Recipe; 20] = [
     },
 ];
 
+/// The personal recipes (personal presets spec 2026-12-09), each worn only by the users the
+/// server assigns it to. Their colours come from the owner's own profile banner, toned to the
+/// catalogue's rules.
+static PERSONAL: [Recipe; 1] = [Recipe {
+    code: "spacecity",
+    name: "Space City",
+    group: Group::Personal,
+    // The night sky: a magenta horizon at the bottom, violet, then deep indigo at the top.
+    base: Base::Linear {
+        angle: 90.0,
+        stops: &[
+            stop(0.0, 0x7a_3470),
+            stop(0.35, 0x3c_1a5e),
+            stop(1.0, 0x17_0b30),
+        ],
+    },
+    overlays: &[
+        Overlay {
+            pattern: Pattern::Stars {
+                seed: 41,
+                count: 26,
+                band: (0.06, 0.48),
+            },
+            ink: 0xf0_e2c4,
+            alpha: 0.85,
+        },
+        // The ringed planet: the disc, then its ring (the back half hidden by the disc).
+        Overlay {
+            pattern: Pattern::Disc {
+                centre: (0.55, 0.40),
+                radius: 0.25,
+                shade: 0xa8_5468,
+            },
+            ink: 0xc0_7a52,
+            alpha: 0.95,
+        },
+        Overlay {
+            pattern: Pattern::Ring {
+                centre: (0.55, 0.40),
+                radius: 0.25,
+                tilt: -14.0,
+            },
+            ink: 0xd9_b48a,
+            alpha: 0.9,
+        },
+        // The moon.
+        Overlay {
+            pattern: Pattern::Disc {
+                centre: (1.25, 0.20),
+                radius: 0.055,
+                shade: 0xa8_cbbd,
+            },
+            ink: 0xa8_cbbd,
+            alpha: 0.9,
+        },
+        Overlay {
+            pattern: Pattern::Skyline {
+                seed: 7,
+                from: 0.42,
+            },
+            ink: 0x18_434f,
+            alpha: 0.95,
+        },
+        Overlay {
+            pattern: Pattern::Windows {
+                seed: 7,
+                from: 0.42,
+            },
+            ink: 0xd8_bd6a,
+            alpha: 0.9,
+        },
+    ],
+    finish: SOFT,
+    motion: MotionKind::Twinkle,
+}];
+
 /// The twenty, in the server's list's order (spec §4.1): the gradients, the patterns, the
 /// tones.
 #[must_use]
@@ -565,13 +698,23 @@ pub fn all() -> &'static [Recipe] {
     &ALL
 }
 
-/// The recipe of `code`, when this build has one.
+/// The personal recipes, in the picker's order (shown only to their owners).
 #[must_use]
-pub fn get(code: &str) -> Option<&'static Recipe> {
-    ALL.iter().find(|recipe| recipe.code == code)
+pub fn personal() -> &'static [Recipe] {
+    &PERSONAL
 }
 
-/// The recipes of each group, in the picker's order.
+/// The recipe of `code`, shared or personal, when this build has one: a member row draws any
+/// preset a member wears.
+#[must_use]
+pub fn get(code: &str) -> Option<&'static Recipe> {
+    ALL.iter()
+        .chain(PERSONAL.iter())
+        .find(|recipe| recipe.code == code)
+}
+
+/// The shared recipes of each group, in the picker's order (the personal ones are
+/// [`personal`]).
 #[must_use]
 pub fn groups() -> [(Group, &'static [Recipe]); 3] {
     let (gradients, rest) = ALL.split_at(7);

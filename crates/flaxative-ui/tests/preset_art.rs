@@ -1,6 +1,8 @@
 //! The built-in banners' art (preset banners spec §5.1, §5.2; plan Task 5): every recipe draws
 //! the same bytes every time and no number that is not one, and the catalogue keeps its rules:
 //! muted, nothing that reads as a flag, the detail on the right, gradients that do not band.
+//! The personal recipes (personal presets spec 2026-12-09) keep the same rules, with up to
+//! `MAX_PERSONAL_OVERLAYS` overlays.
 //! That the catalogue is the server's list is `tests/preset_banners.rs`'s
 //! `the_catalogue_is_the_servers_list`.
 //!
@@ -8,13 +10,19 @@
 //! brightness.
 
 use flaxative_ui::widgets::preset_banner::catalogue::{
-    self, Base, Group, MAX_CORNER, MAX_OVERLAYS, MAX_SATIN, MotionKind, Pattern, Recipe,
+    self, Base, Group, MAX_CORNER, MAX_OVERLAYS, MAX_PERSONAL_OVERLAYS, MAX_SATIN, MotionKind,
+    Pattern, Recipe,
 };
 use flaxative_ui::widgets::preset_banner::paint;
 
 /// The sizes a row's texture takes (`flag_banner::texture_for_row`): a plain row, a tall row,
 /// a small one.
 const SIZES: [(u32, u32); 3] = [(464, 80), (464, 120), (320, 64)];
+
+/// Every recipe this build draws: the twenty shared ones, then the personal ones.
+fn every() -> impl Iterator<Item = &'static Recipe> {
+    catalogue::all().iter().chain(catalogue::personal())
+}
 
 fn luma(pixel: &[u8; 4]) -> f32 {
     (0.2126 * f32::from(pixel[0]) + 0.7152 * f32::from(pixel[1]) + 0.0722 * f32::from(pixel[2]))
@@ -50,7 +58,7 @@ fn hue_distance(a: f32, b: f32) -> f32 {
 fn get_finds_every_code_and_nothing_else() {
     // The list itself is the server's: `tests/preset_banners.rs`,
     // `the_catalogue_is_the_servers_list` (the vendored `codes.json`).
-    for code in catalogue::all().iter().map(|recipe| recipe.code) {
+    for code in every().map(|recipe| recipe.code) {
         assert_eq!(catalogue::get(code).map(|recipe| recipe.code), Some(code));
     }
     for other in ["", "Ocean", "ocean ", "zz_future", "rainbow", "CA"] {
@@ -72,13 +80,48 @@ fn the_motion_is_the_specs() {
         .map(|recipe| recipe.code)
         .collect();
     assert_eq!(twinkle, ["starfield"]);
+    // Space City's stars and windows pulse on the hovered row.
+    let personal: Vec<(&str, MotionKind)> = catalogue::personal()
+        .iter()
+        .map(|recipe| (recipe.code, recipe.motion))
+        .collect();
+    assert_eq!(personal, [("spacecity", MotionKind::Twinkle)]);
+}
+
+#[test]
+fn the_personal_recipes_are_apart_from_the_twenty() {
+    assert_eq!(catalogue::all().len(), 20);
+    assert!(
+        catalogue::all()
+            .iter()
+            .all(|recipe| recipe.group != Group::Personal && recipe.max_overlays() == MAX_OVERLAYS)
+    );
+    assert!(!catalogue::personal().is_empty());
+    for recipe in catalogue::personal() {
+        assert_eq!(recipe.group, Group::Personal, "{}", recipe.code);
+        assert_eq!(recipe.max_overlays(), MAX_PERSONAL_OVERLAYS);
+        assert!(
+            catalogue::all()
+                .iter()
+                .all(|shared| shared.code != recipe.code),
+            "{} is shared too",
+            recipe.code
+        );
+        assert!(
+            catalogue::groups()
+                .iter()
+                .all(|(_, recipes)| recipes.iter().all(|shared| shared.code != recipe.code)),
+            "{} in a shared group",
+            recipe.code
+        );
+    }
 }
 
 #[test]
 fn every_recipe_keeps_its_limits() {
-    for recipe in catalogue::all() {
+    for recipe in every() {
         assert!(
-            recipe.overlays.len() <= MAX_OVERLAYS,
+            recipe.overlays.len() <= recipe.max_overlays(),
             "{}: too many overlays",
             recipe.code
         );
@@ -113,7 +156,7 @@ fn every_recipe_keeps_its_limits() {
 
 #[test]
 fn every_recipe_renders_the_same_bytes_twice() {
-    for recipe in catalogue::all() {
+    for recipe in every() {
         for size in SIZES {
             let first = drawn(recipe, size);
             assert_eq!(first.len(), (size.0 * size.1 * 4) as usize);
@@ -137,7 +180,7 @@ fn every_recipe_renders_the_same_bytes_twice() {
 
 #[test]
 fn no_recipe_makes_a_nan() {
-    for recipe in catalogue::all() {
+    for recipe in every() {
         for (width, height) in SIZES {
             let aspect = width as f32 / height as f32;
             for y in 0..height {
@@ -202,7 +245,7 @@ fn a_broken_recipe_draws_nothing() {
 
 #[test]
 fn mean_luma_is_in_range() {
-    for recipe in catalogue::all() {
+    for recipe in every() {
         let pixels = drawn(recipe, (464, 80));
         let lumas: Vec<f32> = pixels.as_chunks::<4>().0.iter().map(luma).collect();
         let mean = lumas.iter().sum::<f32>() / lumas.len() as f32;
@@ -217,7 +260,7 @@ fn mean_luma_is_in_range() {
 
 #[test]
 fn no_stop_is_too_saturated() {
-    for recipe in catalogue::all() {
+    for recipe in every() {
         for colour in colours(recipe) {
             let chroma = paint::chroma(colour);
             assert!(
@@ -231,7 +274,7 @@ fn no_stop_is_too_saturated() {
 
 #[test]
 fn nothing_reads_as_a_flag() {
-    for recipe in catalogue::all() {
+    for recipe in every() {
         // Stripes in one hue family: their ink and every colour of the base under them.
         for overlay in recipe.overlays {
             if let Pattern::Stripes { .. } = overlay.pattern {
@@ -261,10 +304,7 @@ fn nothing_reads_as_a_flag() {
 fn the_left_third_is_quiet() {
     let (width, height) = (464_usize, 80_usize);
     let split = width * 3 / 10;
-    for recipe in catalogue::all()
-        .iter()
-        .filter(|recipe| !recipe.overlays.is_empty())
-    {
+    for recipe in every().filter(|recipe| !recipe.overlays.is_empty()) {
         let pixels = drawn(recipe, (width as u32, height as u32));
         let (mut left, mut right) = (Vec::new(), Vec::new());
         for (i, pixel) in pixels.as_chunks::<4>().0.iter().enumerate() {
@@ -293,9 +333,7 @@ fn gradients_do_not_band() {
     let (width, height) = (464_u32, 80_u32);
     let y = height / 2;
     let aspect = width as f32 / height as f32;
-    for recipe in catalogue::all()
-        .iter()
-        .filter(|recipe| recipe.group == Group::Gradient)
+    for recipe in every().filter(|recipe| matches!(recipe.group, Group::Gradient | Group::Personal))
     {
         let pixels = drawn(recipe, (width, height));
         let row = &pixels[(y * width * 4) as usize..((y + 1) * width * 4) as usize];
@@ -390,17 +428,18 @@ fn a_bad_size_is_refused() {
     assert!(paint::render(recipe, 1024, 1).is_some());
 }
 
-/// The time of all twenty at 464 × 120 (spec §6.2 estimates a millisecond or two each).
+/// The time of all twenty and the personal ones at 464 × 120 (spec §6.2 estimates a millisecond or two each).
 #[test]
 #[ignore = "a timing, not a check: cargo test --release -- --ignored render_is_fast_enough"]
 fn render_is_fast_enough() {
     let started = std::time::Instant::now();
-    for recipe in catalogue::all() {
+    for recipe in every() {
         assert!(paint::render(recipe, 464, 120).is_some());
     }
     let elapsed = started.elapsed();
+    let count = every().count() as u32;
     println!(
-        "twenty presets at 464 x 120: {elapsed:?} ({:?} each)",
-        elapsed / 20
+        "{count} presets at 464 x 120: {elapsed:?} ({:?} each)",
+        elapsed / count
     );
 }

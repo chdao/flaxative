@@ -35,6 +35,17 @@ pub fn server_codes() -> Vec<String> {
     serde_json::from_str(CODES_JSON).expect("codes.json")
 }
 
+/// The server's personal codes (the fork's, vendored:
+/// `fixtures/cosmetics/presets/personal_codes.json`; personal presets spec 2026-12-09).
+pub const PERSONAL_CODES_JSON: &str =
+    include_str!("../../../../fixtures/cosmetics/presets/personal_codes.json");
+
+/// The server's personal codes, in its order.
+#[must_use]
+pub fn server_personal_codes() -> Vec<String> {
+    serde_json::from_str(PERSONAL_CODES_JSON).expect("personal_codes.json")
+}
+
 /// A well-formed code no build has a recipe for (a later server's addition), as the
 /// `cosmetics_presets` scenario's mallory wears.
 pub const UNKNOWN: &str = "zz_future";

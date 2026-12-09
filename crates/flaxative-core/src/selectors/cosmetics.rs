@@ -664,7 +664,7 @@ fn own_cosmetics(app: &App, guild: Snowflake) -> Option<&MemberCosmetics> {
 }
 
 /// The picker's "Built-in banners" section (preset banners spec §7.2): [`picker_presets`].
-#[derive(Clone, Copy, PartialEq, Eq)]
+#[derive(Clone, PartialEq, Eq)]
 pub struct PresetSection {
     /// The section shows: [`App::preset_banners_shown`]. Without it the picker has no
     /// section and sends no preset.
@@ -678,6 +678,9 @@ pub struct PresetSection {
     /// `preset_displayed: false`. When `false` the section says "Built-in banners aren't shown
     /// right now…" and the samples preview the picture banner.
     pub displayed: bool,
+    /// The personal presets the user may wear ([`own_personal_presets`]): the picker offers a
+    /// personal recipe only when its code is here.
+    pub personal: Vec<PresetCode>,
 }
 
 impl std::fmt::Debug for PresetSection {
@@ -688,11 +691,18 @@ impl std::fmt::Debug for PresetSection {
             .field("live", &self.live)
             .field("worn", &self.worn.is_some())
             .field("displayed", &self.displayed)
+            .field("personal", &self.personal.len())
             .finish()
     }
 }
 
 impl PresetSection {
+    /// The user may wear the personal preset `code` ([`PresetSection::personal`]).
+    #[must_use]
+    pub fn owns(&self, code: &str) -> bool {
+        self.personal.iter().any(|owned| owned.as_str() == code)
+    }
+
     /// What the footer's "Remove" sends for the preset: `null` when one is worn here, else
     /// nothing (a server without the capability, or nothing to take off, sees today's body).
     #[must_use]
@@ -721,7 +731,29 @@ pub fn picker_presets(app: &App, guild: Option<Snowflake>) -> PresetSection {
         live: app.preset_banners_live(),
         worn: worn_preset(app, guild),
         displayed: shown && !refused_here,
+        personal: own_personal_presets(app),
     }
+}
+
+/// The personal presets the user may wear (personal presets spec 2026-12-09), as the loaded
+/// cosmetics name them: the instance catalogue (`GET /cosmetics/catalogue`, fetched at every
+/// `READY`) and the user's own choices in any community (each answer lists the requester's own,
+/// whatever the community, so any one is enough). Sorted, each once; empty until one of them
+/// is loaded.
+#[must_use]
+pub fn own_personal_presets(app: &App) -> Vec<PresetCode> {
+    let mut codes: Vec<PresetCode> = app
+        .cosmetics
+        .my_guild
+        .values()
+        .flat_map(|mine| mine.personal_presets.iter().copied())
+        .collect();
+    if let Some(catalogue) = app.cosmetics.catalogue.loaded() {
+        codes.extend(catalogue.personal_presets.iter().copied());
+    }
+    codes.sort_unstable();
+    codes.dedup();
+    codes
 }
 
 /// The `flag` and `preset` parts of a save of `draft` in `guild` (`None`: "Use in all my

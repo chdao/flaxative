@@ -313,7 +313,7 @@ fn sheet_loads_my_guild_cosmetics_once_per_open() {
     app.apply(CoreEvent::Api(ApiResult::MyGuildCosmetics {
         id: asked,
         guild_id: GUILD,
-        cosmetics: mine,
+        cosmetics: mine.clone(),
     }));
     assert_eq!(app.cosmetics.my_guild.get(&GUILD), Some(&mine));
     assert_eq!(
@@ -1368,7 +1368,7 @@ fn my_guild_answer_older_than_a_save_is_dropped() {
     app.apply(CoreEvent::Api(ApiResult::MyGuildCosmetics {
         id: again,
         guild_id: GUILD,
-        cosmetics: fresh,
+        cosmetics: fresh.clone(),
     }));
     assert_eq!(app.cosmetics.my_guild.get(&GUILD), Some(&fresh));
 }
@@ -1406,7 +1406,7 @@ fn my_guild_answer_older_than_everywhere_is_dropped() {
     app.apply(CoreEvent::Api(ApiResult::MyGuildCosmetics {
         id: again,
         guild_id: GUILD,
-        cosmetics: fresh,
+        cosmetics: fresh.clone(),
     }));
     assert_eq!(app.cosmetics.my_guild.get(&GUILD), Some(&fresh));
 }
@@ -1429,7 +1429,7 @@ fn ready_asks_again_for_the_choices_it_forgot() {
     app.apply(CoreEvent::Api(ApiResult::MyGuildCosmetics {
         id: again,
         guild_id: GUILD,
-        cosmetics: fresh,
+        cosmetics: fresh.clone(),
     }));
     assert_eq!(app.cosmetics.my_guild.get(&GUILD), Some(&fresh));
 }
@@ -1506,4 +1506,64 @@ fn switch_draft_dropped_when_a_ready_drops_the_feature() {
         panic!("moderation");
     };
     assert!(moderation.name_banners.expect("shown").on);
+}
+
+/// Personal presets (personal presets spec 2026-12-09): the codes the user may wear, as the
+/// instance catalogue or the user's own choices in a community name them (the server's
+/// `CosmeticsCatalogueResponse` and `MyGuildCosmeticsResponse`), each once, sorted; none until
+/// one of them is loaded. A `READY` forgets the choices; the catalogue stays until its next
+/// answer.
+#[test]
+fn personal_presets_come_from_the_loaded_cosmetics() {
+    use flaxative_core::selectors::cosmetics::{own_personal_presets, picker_presets};
+    let code = |text: &str| fluxer_proto::models::PresetCode::new(text).expect("code");
+    let catalogue = |codes: Value| {
+        ApiResult::CosmeticsCatalogue(
+            serde_json::from_value(json!({
+                "nameplates": [], "fonts": [],
+                "limits": {"max_guild_nameplates": 20, "upload_max_bytes": 4_194_304},
+                "personal_presets": codes,
+            }))
+            .expect("catalogue"),
+        )
+    };
+    let mut app = app();
+    assert!(own_personal_presets(&app).is_empty());
+
+    // The user's own banner list says nothing about them.
+    act(&mut app, UserAction::LoadPersonalNameplates);
+    app.apply(CoreEvent::Api(ApiResult::PersonalNameplates(
+        my_nameplates(),
+    )));
+    assert!(own_personal_presets(&app).is_empty());
+
+    // The instance catalogue (fetched at every `READY`) lists the requester's own.
+    app.apply(CoreEvent::Api(catalogue(json!(["spacecity"]))));
+    assert_eq!(own_personal_presets(&app), [code("spacecity")]);
+
+    // The user's own choices in a community add theirs.
+    let asked = act(&mut app, UserAction::LoadMyGuildCosmetics { guild: GUILD });
+    let id = one(&asked, |req| {
+        matches!(req, ApiRequest::MyGuildCosmetics { .. })
+    });
+    let mut mine: Value = serde_json::from_str(MY_GUILD).expect("fixture");
+    mine["personal_presets"] = json!(["zz_later", "spacecity"]);
+    app.apply(CoreEvent::Api(ApiResult::MyGuildCosmetics {
+        id,
+        guild_id: GUILD,
+        cosmetics: serde_json::from_value(mine).expect("mine"),
+    }));
+    assert_eq!(
+        own_personal_presets(&app),
+        [code("spacecity"), code("zz_later")]
+    );
+    let section = picker_presets(&app, None);
+    assert!(section.owns("spacecity") && !section.owns("ocean"));
+    assert!(!format!("{section:?}").contains("spacecity"));
+
+    // A READY forgets the choices; the catalogue is kept until it answers again.
+    connect(&mut app, "s2", CAPABLE, 0);
+    assert_eq!(own_personal_presets(&app), [code("spacecity")]);
+    app.apply(CoreEvent::Api(catalogue(json!([]))));
+    assert!(own_personal_presets(&app).is_empty());
 }

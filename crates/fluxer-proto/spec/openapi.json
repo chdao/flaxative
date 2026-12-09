@@ -7461,7 +7461,7 @@
 					}
 				},
 				"summary": "Get the cosmetics catalogue",
-				"description": "The instance name banners and name fonts anyone may wear, and the default community banner limits. Fetched when a picker opens or an unknown font id is met; not a capability probe (read features.member_cosmetics in /.well-known/fluxer). There is no event for changes.",
+				"description": "The instance name banners and name fonts anyone may wear, the default community banner limits, and the personal preset codes you may wear (personal_presets). Fetched when a picker opens or an unknown font id is met; not a capability probe (read features.member_cosmetics in /.well-known/fluxer). There is no event for changes.",
 				"security": [{"botToken": []}, {"sessionToken": []}]
 			}
 		},
@@ -10761,7 +10761,7 @@
 					}
 				},
 				"summary": "Get my name banner and font choices in a guild",
-				"description": "Your own choices in this guild, including those the member object does not show: the name banner (the fallback where personal banners are not displayed), the personal banner, the name font, and whether a personal banner is displayed here. Requires guild membership.",
+				"description": "Your own choices in this guild, including those the member object does not show: the name banner (the fallback where personal banners are not displayed), the personal banner, the name font, whether a personal banner is displayed here, and the personal preset codes you may wear (personal_presets). Requires guild membership.",
 				"security": [{"botToken": []}, {"sessionToken": []}],
 				"parameters": [
 					{
@@ -34831,7 +34831,7 @@
 						"anyOf": [{"$ref": "#/components/schemas/FlagBannerCodeType"}, {"type": "null"}]
 					},
 					"preset": {
-						"description": "A built-in name banner that clients draw themselves. It never changes which name banner is reported (nameplate). A member wears at most one of flag and preset: setting one takes the other off, and a request may not set both. null removes it, omit to keep it",
+						"description": "A built-in name banner that clients draw themselves. It never changes which name banner is reported (nameplate). A member wears at most one of flag and preset: setting one takes the other off, and a request may not set both. A personal code is accepted only from a user it is assigned to (personal_presets). null removes it, omit to keep it",
 						"anyOf": [{"$ref": "#/components/schemas/PresetBannerCodeType"}, {"type": "null"}]
 					}
 				}
@@ -39301,6 +39301,11 @@
 					"preset_displayed": {
 						"description": "Whether a built-in name banner is displayed here: member cosmetics and preset banners are both on for you. Absent only from servers without preset banners",
 						"type": "boolean"
+					},
+					"personal_presets": {
+						"description": "The personal preset codes you may wear (built-in banners assigned to you by the instance), empty when none; never anyone else's. Absent only from servers without personal presets",
+						"type": "array",
+						"items": {"$ref": "#/components/schemas/PresetBannerCodeType"}
 					}
 				},
 				"required": ["nameplate_id", "personal_nameplate_id", "name_font_id", "personal_displayed"],
@@ -40417,6 +40422,11 @@
 						"required": ["max_guild_nameplates", "upload_max_bytes"],
 						"additionalProperties": false,
 						"description": "The default community banner limits"
+					},
+					"personal_presets": {
+						"description": "The personal preset codes you may wear (built-in banners assigned to you by the instance), empty when none; never anyone else's. Absent only from servers without personal presets",
+						"type": "array",
+						"items": {"$ref": "#/components/schemas/PresetBannerCodeType"}
 					}
 				},
 				"required": ["nameplates", "fonts", "limits"],
@@ -46772,6 +46782,33 @@
 				"x-enumNames": ["INCOMING", "CHANNEL_FOLLOWER"],
 				"x-enumDescriptions": ["Incoming webhook", "Channel follower webhook"]
 			},
+			"PresetBannerCodeType": {
+				"type": "string",
+				"enum": [
+					"borealis",
+					"sunset",
+					"ocean",
+					"ember",
+					"forest",
+					"dusk",
+					"grape",
+					"carbon",
+					"blueprint",
+					"halftone",
+					"awning",
+					"starfield",
+					"topo",
+					"synthwave",
+					"graphite",
+					"crimson",
+					"cobalt",
+					"emerald",
+					"gold",
+					"pearl",
+					"spacecity"
+				],
+				"description": "A built-in name banner: one of the listed lower-case codes (borealis, sunset, ocean, ...), which clients draw themselves. Clients draw only the codes they have a recipe for. Personal codes (spacecity) are worn only by the users the instance assigns them to"
+			},
 			"CosmeticFontResponse": {
 				"type": "object",
 				"properties": {
@@ -48275,32 +48312,6 @@
 					{"name": "AVATAR_UNSET", "value": "1", "description": "Guild member avatar is unset"},
 					{"name": "BANNER_UNSET", "value": "2", "description": "Guild member banner is unset"}
 				]
-			},
-			"PresetBannerCodeType": {
-				"type": "string",
-				"enum": [
-					"borealis",
-					"sunset",
-					"ocean",
-					"ember",
-					"forest",
-					"dusk",
-					"grape",
-					"carbon",
-					"blueprint",
-					"halftone",
-					"awning",
-					"starfield",
-					"topo",
-					"synthwave",
-					"graphite",
-					"crimson",
-					"cobalt",
-					"emerald",
-					"gold",
-					"pearl"
-				],
-				"description": "A built-in name banner: one of the listed lower-case codes (borealis, sunset, ocean, ...), which clients draw themselves. Clients draw only the codes they have a recipe for"
 			},
 			"FlagBannerCodeType": {
 				"type": "string",

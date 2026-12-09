@@ -1,17 +1,18 @@
 # Vendored byte for byte from the fork, never edited here (as `../flags/`).
 # Source: charles/fluxer, packages/constants/fixtures/preset_banners/
-# Fork commit: d60bd68634716c223d4ec12d7c8cee551c2562ce (the server half of preset name banners
-# rebased on the synced fork, merged as the fork's main and deployed 2026-12-09). The JSON files last
-# changed in fork commit 9ac255628, README.md in d60bd6863.
+# Fork commit: 83b6ec99f0475e0966155ee0ad5d2a7192cee41d (the fork's main after the server half of
+# personal presets, merged as a4d0937cb). README.md, my_guild_cosmetics.json and personal_codes.json
+# last changed in fork commit f0554fee0, the other JSON files in 1754c0969.
 # Re-vendor with `git show <commit>:<path> > <file>` for each file, `cmp` it against the fork's
 # blob, and rewrite the hashes below (`sha256sum`). `crates/fluxer-proto/tests/preset_banners.rs`
 # (`fixtures_match_source`) checks that every file of this directory but SOURCE is listed here and
 # that its SHA-256 matches.
-6eb44b0e9b2ccf61369f92fc08ea268ac9c77d0c535425f83d41186aa708b381  README.md
+74aed4e386101602b36f97118e264938297cf99a269aec21036cdc21d7feb818  README.md
 d56d5a9c37aafb128cb90998730c4b90b01b35016fe9dd13f9bdd50f655ce29e  codes.json
 125e5df2aa5c1ff134f8254d9981be72ad8d1f4841ab20b0c4a7fac064d9219c  discovery_features.json
 6698a4813a94c4223d68d3d356852aca9440bd98b2f7a5432956083938eac88c  member_with_preset.json
-90ff2b81265969d640d2d1fc4e8cf6c17d763c3f78f4efdcf3b176dd9b0f53a6  my_guild_cosmetics.json
+bd3461ca40941e01fbd0ba7898a959ef2b6f194252f4e322c386b75266b7f34e  my_guild_cosmetics.json
+075a1922a5d44e2e3bf4a0f23b53f55ab33db86f4be89532cdc0034337d948d4  personal_codes.json
 59f0603069a3785687c773019f056d5120706d792b79022fa9fc46d02f2fc9d8  ready_gateway_features.json
 d248b73f155dc03ed6cc9c88c67bdb0905cfd51e35f8823e90aa40609fe40c7c  wear_request.json
 c9ce8cfff6006ef8670064860c858d0f7799f83e9b01fa5901c13d2e2af87ab4  wear_response.json

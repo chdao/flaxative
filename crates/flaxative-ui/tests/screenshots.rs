@@ -21245,8 +21245,13 @@ fn light_preset_catalogue_matches_golden() {
 /// client draws, over "Tide"; on a server with flag and preset banners and without personal
 /// banners, as the flag scenes are.
 fn presets_scene_app() -> App {
-    use common::presets::{BANNERS, FLAGS, WEARING, presets_ready};
-    let mut frame = presets_ready(true, &WEARING, &FLAGS, &BANNERS);
+    presets_scene_app_wearing(&common::presets::WEARING)
+}
+
+/// [`presets_scene_app`] with `wearing`'s built-in banners in place of `WEARING`'s.
+fn presets_scene_app_wearing(wearing: &[(u64, &str)]) -> App {
+    use common::presets::{BANNERS, FLAGS, presets_ready};
+    let mut frame = presets_ready(true, wearing, &FLAGS, &BANNERS);
     frame["d"]["gateway_features"] = json!([
         "presence_activities",
         "member_cosmetics",
@@ -21302,6 +21307,15 @@ fn light_member_list_presets_matches_golden() {
 fn presets_sheet(
     messages: Vec<flaxative_ui::screens::main::cosmetics_picker::Message>,
 ) -> (App, Local) {
+    presets_sheet_owning(messages, &[])
+}
+
+/// [`presets_sheet`], the user's own choices in Forked answered with `personal` as their
+/// personal presets when there are any (left unanswered otherwise, as [`presets_sheet`]).
+fn presets_sheet_owning(
+    messages: Vec<flaxative_ui::screens::main::cosmetics_picker::Message>,
+    personal: &[&str],
+) -> (App, Local) {
     use flaxative_ui::screens::main::modals::community_profile::{self, Message};
     let mut app = presets_scene_app();
     app.apply(CoreEvent::User(UserAction::OpenCosmeticsPicker(
@@ -21317,8 +21331,32 @@ fn presets_sheet(
         &mut local.account.community_profile,
         &[UserAction::OpenCosmeticsPicker(common::GUILD)],
     );
+    let mut effects = Vec::new();
     for action in community_profile::sync(&mut local.account.community_profile, &app) {
-        app.apply(CoreEvent::User(action));
+        effects.extend(app.apply(CoreEvent::User(action)));
+    }
+    if !personal.is_empty() {
+        let id = effects
+            .iter()
+            .find_map(|effect| match effect {
+                flaxative_core::Effect::Api {
+                    id,
+                    req: flaxative_core::ApiRequest::MyGuildCosmetics { .. },
+                } => Some(*id),
+                _ => None,
+            })
+            .expect("GET …/members/@me/cosmetics asked for");
+        let cosmetics: fluxer_proto::models::MyGuildCosmetics = serde_json::from_value(json!({
+            "nameplate_id": null, "personal_nameplate_id": null, "name_font_id": null,
+            "personal_displayed": false, "flag": "US-MD", "flag_displayed": true,
+            "preset": null, "preset_displayed": true, "personal_presets": personal,
+        }))
+        .expect("mine");
+        app.apply(CoreEvent::Api(ApiResult::MyGuildCosmetics {
+            id,
+            guild_id: common::GUILD,
+            cosmetics,
+        }));
     }
     for message in messages {
         community_profile::update(
@@ -21362,6 +21400,88 @@ fn light_cosmetics_picker_presets_matches_golden() {
     let (app, local) = cosmetics_picker_presets();
     assert_matches_golden(
         "light_cosmetics_picker_presets",
+        &render_light(&app, &local),
+        DEFAULT_TOLERANCE,
+    );
+}
+
+// --- Personal presets (2026-12-09): Space City ---------------------------------------------
+
+/// The member list of [`member_list_presets_scene`] with grace wearing `spacecity`, a personal
+/// built-in banner, in place of `gold`: drawn on her row for everyone (charlie, the viewer,
+/// owns none), still: the night sky, the ringed planet and the moon, the towers with lit
+/// windows, all on the right of her name.
+fn member_list_personal_preset_scene() -> (App, Local) {
+    let wearing = common::presets::WEARING.map(|(user, code)| {
+        if user == common::GRACE {
+            (user, "spacecity")
+        } else {
+            (user, code)
+        }
+    });
+    let app = presets_scene_app_wearing(&wearing);
+    let mut local = local_for(&app);
+    common::presets::load_presets(&app, &mut local);
+    (app, local)
+}
+
+#[test]
+#[ignore = "needs a Vulkan adapter; run by `cargo xtask ci` when FLUXER_SCREENSHOT_TESTS=1"]
+fn member_list_personal_preset_matches_golden() {
+    let mut offscreen = flaxative_ui::testing::Offscreen::wgpu();
+    let (app, local) = member_list_personal_preset_scene();
+    let image = offscreen.render(view(&app, &local), SIZE);
+    assert_matches_golden("member_list_personal_preset", &image, DEFAULT_TOLERANCE);
+}
+
+/// [`member_list_personal_preset_matches_golden`] in the Light theme: the same art, lightened
+/// towards the left by the layer.
+#[test]
+#[ignore = "needs a Vulkan adapter; run by `cargo xtask ci` when FLUXER_SCREENSHOT_TESTS=1"]
+fn light_member_list_personal_preset_matches_golden() {
+    let (app, local) = member_list_personal_preset_scene();
+    assert_matches_golden(
+        "light_member_list_personal_preset",
+        &render_light(&app, &local),
+        DEFAULT_TOLERANCE,
+    );
+}
+
+/// "Edit community profile" of Forked for an owner of `spacecity` (the user's own choices list
+/// it in `personal_presets`), with it picked: "Built-in banners", then "Yours" and the Space
+/// City tile on its own line (bordered), then the twenty; both sample rows draw `spacecity`
+/// behind charlie's name, still.
+fn cosmetics_picker_personal_preset() -> (App, Local) {
+    use flaxative_ui::screens::main::cosmetics_picker::Message as Pick;
+    presets_sheet_owning(
+        vec![Pick::PickPreset(Some(
+            fluxer_proto::models::PresetCode::new("spacecity").expect("code"),
+        ))],
+        &["spacecity"],
+    )
+}
+
+#[test]
+#[ignore = "needs a Vulkan adapter; run by `cargo xtask ci` when FLUXER_SCREENSHOT_TESTS=1"]
+fn cosmetics_picker_personal_preset_matches_golden() {
+    let mut offscreen = flaxative_ui::testing::Offscreen::wgpu();
+    let (app, local) = cosmetics_picker_personal_preset();
+    let image = offscreen.render(view(&app, &local), SIZE);
+    assert_matches_golden(
+        "cosmetics_picker_personal_preset",
+        &image,
+        DEFAULT_TOLERANCE,
+    );
+}
+
+/// [`cosmetics_picker_personal_preset_matches_golden`] in the Light theme: the same art, the
+/// tiles' scrim and the samples' dimming in the Light surface.
+#[test]
+#[ignore = "needs a Vulkan adapter; run by `cargo xtask ci` when FLUXER_SCREENSHOT_TESTS=1"]
+fn light_cosmetics_picker_personal_preset_matches_golden() {
+    let (app, local) = cosmetics_picker_personal_preset();
+    assert_matches_golden(
+        "light_cosmetics_picker_personal_preset",
         &render_light(&app, &local),
         DEFAULT_TOLERANCE,
     );

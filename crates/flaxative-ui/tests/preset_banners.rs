@@ -82,6 +82,28 @@ fn the_catalogue_is_the_servers_list() {
     assert_eq!(grouped[2], (Group::Tone, codes[14..].to_vec()));
 }
 
+/// The personal recipes are the server's personal list (personal presets spec 2026-12-09): the
+/// codes of the vendored `personal_codes.json`, in its order, each found by `get`, none of
+/// them shared.
+#[test]
+fn the_personal_recipes_are_the_servers_personal_list() {
+    let server = presets::server_personal_codes();
+    let codes: Vec<&str> = catalogue::personal()
+        .iter()
+        .map(|recipe| recipe.code)
+        .collect();
+    assert_eq!(codes, server);
+    let shared = presets::server_codes();
+    for code in &server {
+        assert!(PresetCode::new(code).is_some(), "{code}");
+        assert_eq!(
+            catalogue::get(code).map(|recipe| (recipe.code, recipe.group)),
+            Some((code.as_str(), Group::Personal))
+        );
+        assert!(!shared.contains(code), "{code} is shared too");
+    }
+}
+
 /// The scene's rows: ada, relay, grace and Linus draw their preset, charlie his flag, and
 /// mallory's code without a recipe is `Unknown`: her row draws her picture banner ("Tide"),
 /// and no job is made for it.
@@ -1024,4 +1046,29 @@ fn a_pending_flag_asks_for_the_preset() {
     ));
     let model = main::model_with(&app, &local.member_list);
     assert!(media::presets_wanted(&model, &app, &local).is_empty());
+}
+
+/// A personal banner a member wears (personal presets spec 2026-12-09) draws on their row for
+/// everyone, owner or not: the row's preset is its recipe, painted at the row's size.
+#[test]
+fn a_worn_personal_banner_draws_for_everyone() {
+    let app = presets_app(true, &[(GRACE, "spacecity")], &[], &[]);
+    // The viewer owns no personal banner.
+    assert!(flaxative_core::selectors::cosmetics::own_personal_presets(&app).is_empty());
+    let mut local = Local::default();
+    load_presets(&app, &mut local);
+    let grace = row(&app, GRACE);
+    match member_list::row_preset(&grace, ListKind::Community, &local.media) {
+        Some(Lookup::Ready(banner)) => {
+            assert_eq!(banner.recipe.code, "spacecity");
+            assert_eq!(banner.recipe.group, Group::Personal);
+        }
+        other => panic!("{other:?}"),
+    }
+    let model = main::model_with(&app, &local.member_list);
+    assert!(
+        media::presets_wanted(&model, &app, &local)
+            .iter()
+            .any(|key| key.0 == code("spacecity"))
+    );
 }

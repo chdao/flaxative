@@ -758,6 +758,10 @@ it is sized to its rows; the `theme_swatch_*` goldens are 720x480, one per theme
 | `light_cosmetics_picker_presets_matches_golden` | `light_cosmetics_picker_presets.png` | `cosmetics_picker_presets.png` in the Light theme |
 | `settings_name_style_presets_matches_golden` | `settings_name_style_presets.png` | preset banners 10 (spec §7.2): Settings → Profile's "Name style" card scrolled to its top with `sunset` picked: the sample rows (no community) drawing `sunset`, "Flag" with its Profile hint, "Built-in banners" with its tiles (Sunset's bordered), then "Name banner" |
 | `light_settings_name_style_presets_matches_golden` | `light_settings_name_style_presets.png` | `settings_name_style_presets.png` in the Light theme |
+| `member_list_personal_preset_matches_golden` | `member_list_personal_preset.png` | personal presets (2026-12-09): `member_list_presets.png` with grace wearing `spacecity`, a personal built-in banner, in place of `gold`, drawn for everyone (the viewer owns none), still: a night sky from a magenta horizon to deep indigo, stars, a salmon ringed planet and a mint moon, teal towers with lit windows, all right of her name |
+| `light_member_list_personal_preset_matches_golden` | `light_member_list_personal_preset.png` | `member_list_personal_preset.png` in the Light theme: the same art, lightened towards the left by the layer |
+| `cosmetics_picker_personal_preset_matches_golden` | `cosmetics_picker_personal_preset.png` | personal presets (2026-12-09): "Edit community profile" of Forked for an owner of `spacecity` (`personal_presets` of the user's own choices), with it picked: "Built-in banners", then "Yours" and the Space City tile on its own line (bordered) over the twenty; both sample rows draw `spacecity` behind charlie's name, still |
+| `light_cosmetics_picker_personal_preset_matches_golden` | `light_cosmetics_picker_personal_preset.png` | `cosmetics_picker_personal_preset.png` in the Light theme |
 
 The voice screens (Voice plan, Phase 4) are the rows from `sidebar_voice` on; the
 screen-share screens (Screen share plan, Phase 4: `sidebar_live`, `stream_hover_card`, the
@@ -825,6 +829,11 @@ it needs no server. Task 9's `member_list_presets` and Task 10's `cosmetics_pick
 `settings_name_style_presets`, with their Light twins, run on a server whose live READY listed
 `preset_banners` (`tests/common/presets.rs`). Every other screen runs without the
 capability, so no existing golden changed.
+
+The personal presets screens (2026-12-09) are listed in `PERSONAL_PRESET_SCREENS` of
+`tests/screenshot_suite.rs` (the same three checks): `member_list_personal_preset`, the
+preset member list with grace wearing `spacecity`, and `cosmetics_picker_personal_preset`, the
+picker of its owner with it picked, with their Light twins. No existing golden changed.
 
 The community banner switches screens (#1541) are `guild_settings_moderation_banner_switches`
 and its Light twin, listed in `BANNER_SWITCH_SCREENS` of `tests/screenshot_suite.rs` (the same

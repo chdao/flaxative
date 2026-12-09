@@ -1277,8 +1277,8 @@ pub fn prepare_flags_now(model: &MainModel, app: &App, local: &mut crate::app::L
 }
 
 /// The preset rasters the screen draws (preset banners spec §6.2): the open picker's first
-/// (its samples' preview at a plain row's texture size, then its twenty tiles at the tile's,
-/// `preset_picker::tile_texture`), then the member list's rows in and near its viewport that
+/// (its samples' preview at a plain row's texture size, then its tiles at the tile's,
+/// `preset_picker::tile_texture`: the user's personal ones, then the twenty), then the member list's rows in and near its viewport that
 /// wear a built-in banner and draw no flag, nearest the viewport's middle first, each at its
 /// row's texture size; one key for every row of one code and height. Empty without the
 /// capability (no section shows, no row carries a preset), and no key for a code this build
@@ -1303,7 +1303,8 @@ pub fn presets_wanted(
             keys.push((code, size.0, size.1));
         }
         let size = super::preset_picker::tile_texture();
-        for recipe in catalogue::all() {
+        let section = flaxative_core::selectors::cosmetics::picker_presets(app, guild);
+        for recipe in super::preset_picker::personal_offered(&section).chain(catalogue::all()) {
             if let Some(code) = PresetCode::new(recipe.code) {
                 let key = (code, size.0, size.1);
                 if !keys.contains(&key) {

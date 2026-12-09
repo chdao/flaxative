@@ -367,6 +367,7 @@ fn my_guild_cosmetics_parses() {
             flag_displayed: None,
             preset: None,
             preset_displayed: None,
+            personal_presets: Vec::new(),
         }
     );
     let garbage: MyGuildCosmetics = parse(json!({
@@ -386,6 +387,7 @@ fn my_guild_cosmetics_parses() {
             flag_displayed: None,
             preset: None,
             preset_displayed: None,
+            personal_presets: Vec::new(),
         }
     );
     assert_eq!(parse::<MyGuildCosmetics>(json!({})), garbage);

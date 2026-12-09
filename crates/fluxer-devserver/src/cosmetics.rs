@@ -449,6 +449,8 @@ impl CosmeticsState {
                 .collect(),
             fonts: self.fonts.clone(),
             limits: self.limits,
+            // No personal presets here: the devserver assigns none.
+            personal_presets: Vec::new(),
         }
     }
 

@@ -1171,6 +1171,7 @@ fn two_supported_accounts_with_colliding_guilds_stay_apart() {
                 nameplates: Vec::new(),
                 fonts: Vec::new(),
                 limits: Default::default(),
+                personal_presets: Vec::new(),
             },
         )),
     )));

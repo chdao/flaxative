@@ -11,6 +11,11 @@
 //! [ Graphite ] [ Crimson ] [ Cobalt ] ...
 //! ```
 //!
+//! A personal recipe (personal presets spec 2026-12-09, `catalogue::personal`) shows only to
+//! the users the server assigns it to (the loaded cosmetics' `personal_presets`,
+//! `PresetSection::personal`): first, on its own line under [`YOURS`]. To anyone else it is not
+//! there at all; picking and saving one is as for any preset.
+//!
 //! Open, not folded (spec D13): choosing by eye is the point. The tiles are stills, unmarked,
 //! as every tile is; each is the recipe painted by the client at the tile's texture size
 //! ([`tile_texture`], `media::presets_wanted`), nothing requested. The member wears one of a
@@ -19,7 +24,7 @@
 //! here" off ([`super::cosmetics_picker`]). Shown only on a server with preset banners
 //! (`App::preset_banners_shown`).
 
-use flaxative_core::selectors::cosmetics::picker_presets;
+use flaxative_core::selectors::cosmetics::{PresetSection, picker_presets};
 use fluxer_proto::models::PresetCode;
 use iced::widget::text::Wrapping;
 use iced::widget::{Column, Row, Stack, button, container, image, row, space, text};
@@ -52,6 +57,8 @@ pub const NOT_DISPLAYED: &str =
 /// the rest.
 pub const PRESET_REFUSED: &str = "Built-in banners aren't available to you here.";
 pub const SAVE_WITHOUT_IT: &str = "Save without it";
+/// Over the user's personal built-in banners, before the shared ones.
+pub const YOURS: &str = "Yours";
 
 /// How far the name sits from the tile's left edge.
 const NAME_INSET: f32 = 8.0;
@@ -69,6 +76,14 @@ pub fn tile_texture() -> (u32, u32) {
 #[must_use]
 pub fn names() -> Vec<&'static str> {
     catalogue::all().iter().map(|recipe| recipe.name).collect()
+}
+
+/// The personal recipes `section` offers, in the catalogue's order: those whose code the
+/// loaded cosmetics list as the user's own. None for anyone else.
+pub fn personal_offered(section: &PresetSection) -> impl Iterator<Item = &'static Recipe> + '_ {
+    catalogue::personal()
+        .iter()
+        .filter(|recipe| section.owns(recipe.code))
 }
 
 fn line<'a>(content: &str, style: fn(&Theme) -> text::Style) -> Element<'a, Message> {
@@ -189,6 +204,21 @@ pub fn section<'a>(cx: Context<'_>) -> Option<Element<'a, Message>> {
             ]
             .spacing(8.0)
             .align_y(Center),
+        );
+    }
+    // The user's own first, under their line.
+    let personal: Vec<Element<'a, Message>> = personal_offered(&presets)
+        .filter_map(|recipe| {
+            let selected = chosen.is_some_and(|code| code.as_str() == recipe.code);
+            tile(cx, recipe, selected)
+        })
+        .collect();
+    if !personal.is_empty() {
+        column = column.push(line(YOURS, palette::text::secondary)).push(
+            Row::with_children(personal)
+                .spacing(TILE_GAP)
+                .wrap()
+                .vertical_spacing(TILE_GAP),
         );
     }
     // A new line at each group.

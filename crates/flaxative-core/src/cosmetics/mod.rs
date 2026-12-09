@@ -468,7 +468,7 @@ impl Cosmetics {
 }
 
 /// The catalogue as kept: its first [`CATALOGUE_NAMEPLATES_MAX`] banners and
-/// [`NAME_FONTS_PER_INSTANCE_CEILING`] fonts.
+/// [`NAME_FONTS_PER_INSTANCE_CEILING`] fonts, and its personal presets.
 fn bounded_catalogue(catalogue: &CosmeticsCatalogue) -> CosmeticsCatalogue {
     CosmeticsCatalogue {
         nameplates: catalogue
@@ -484,6 +484,7 @@ fn bounded_catalogue(catalogue: &CosmeticsCatalogue) -> CosmeticsCatalogue {
             .cloned()
             .collect(),
         limits: catalogue.limits,
+        personal_presets: catalogue.personal_presets.clone(),
     }
 }
 
