@@ -141,13 +141,13 @@ impl CaptureBackend {
     /// X11, WGC/DXGI on Windows) and PipeWire or WASAPI process loopback for the sound, and
     /// a second camera back end for capture devices (V4L2, Media Foundation). A backend that
     /// cannot work here fails every start with the reason, which the debug information
-    /// shows. Real capture devices refuse to open under `FLUXER_CAMERA_FORBID`.
+    /// shows. Under `FLUXER_CAMERA_FORBID` no capture device is listed or opened.
     #[must_use]
     pub fn system() -> Self {
         let (screen, screen_name) = system_screen();
         let (audio, audio_name) = system_audio();
         Self::new(screen, audio, screen_name, audio_name)
-            .with_device(capture::camera::default_camera(), SYSTEM_DEVICE_NAME)
+            .with_device(capture::camera::system_camera(), SYSTEM_DEVICE_NAME)
     }
 
     /// The fake backends (feature `capture-fake`): a moving test pattern and a 440 Hz tone,

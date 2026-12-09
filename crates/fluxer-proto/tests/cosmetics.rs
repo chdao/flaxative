@@ -190,6 +190,7 @@ fn patch_serialises_omitted_null_value() {
             name_font_id: Patch::Keep,
             personal_nameplate_id: Patch::Keep,
             flag: fluxer_proto::models::Patch::Keep,
+            preset: fluxer_proto::models::Patch::Keep,
         }),
         json!({"nameplate_id": INSTANCE_PLATE})
     );
@@ -199,6 +200,7 @@ fn patch_serialises_omitted_null_value() {
             name_font_id: Patch::Set(sf(SANS)),
             personal_nameplate_id: Patch::Keep,
             flag: fluxer_proto::models::Patch::Keep,
+            preset: fluxer_proto::models::Patch::Keep,
         }),
         json!({"nameplate_id": null, "name_font_id": SANS})
     );
@@ -208,6 +210,7 @@ fn patch_serialises_omitted_null_value() {
             name_font_id: Patch::Clear,
             personal_nameplate_id: Patch::Keep,
             flag: fluxer_proto::models::Patch::Keep,
+            preset: fluxer_proto::models::Patch::Keep,
         }),
         json!({"name_font_id": null})
     );

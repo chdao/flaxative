@@ -182,6 +182,7 @@ fn wear(nameplate: Snowflake) -> SetCosmetics {
         name_font_id: Patch::Keep,
         personal_nameplate_id: Patch::Keep,
         flag: fluxer_proto::models::Patch::Keep,
+        preset: fluxer_proto::models::Patch::Keep,
     }
 }
 
@@ -271,6 +272,7 @@ fn save_cosmetics_puts_the_choice() {
             saved: true,
             error: None,
             flag_refused: false,
+            preset_refused: false,
         }
     );
 
@@ -301,6 +303,7 @@ fn everywhere_puts_the_choice() {
         name_font_id: Patch::Set(FONT),
         personal_nameplate_id: Patch::Keep,
         flag: fluxer_proto::models::Patch::Keep,
+        preset: fluxer_proto::models::Patch::Keep,
     };
     let (_, req) = only(&user(&mut app, UserAction::CosmeticsEverywhere(choice)));
     assert!(
@@ -1001,6 +1004,7 @@ fn blocked_save_says_the_community_blocks_it() {
             saved: false,
             error: Some(CosmeticsError::Blocked),
             flag_refused: false,
+            preset_refused: false,
         }
     );
 
@@ -1080,6 +1084,7 @@ fn everywhere_reports_applied_and_skipped() {
             saved: true,
             error: None,
             flag_refused: false,
+            preset_refused: false,
         }
     );
     assert!(!app.cosmetics.picker_saving());

@@ -1,0 +1,29 @@
+# Preset name banners (`flaxative --devserver cosmetics_presets`; preset banners spec §7.3): the
+# `cosmetics_flags` scenario on a server that also has preset banners and says so
+# (`features.preset_banners` in the discovery document, `preset_banners` in READY's
+# `gateway_features`). The wear routes take `preset` (a code of the fork's list of twenty, else
+# `INVALID_FORM_BODY` on `preset`; `null` clears), keeping at most one of a flag and a preset
+# (both codes in one request are refused); the reset's `{nameplate: true}` and `{}` take the
+# preset off; `GET …/members/@me/cosmetics` answers `preset` and `preset_displayed`.
+#
+# In "Forked": ada ocean (over her own banner as the fallback), grace gold, linus carbon, and
+# two new members, Bob starfield and mallory `zz_future` (a code no client draws, as a newer
+# server's list might hold; written straight into the store, since the route refuses it) over
+# the picture "Dunes". Zoé keeps her flag, relay her picture. hedy wears ember, but preset
+# banners are off for her (`preset_banners_off_for`), so her payloads carry none.
+#
+# The client draws every preset from the recipes it ships: this server serves no art.
+extends = "cosmetics_flags"
+
+[cosmetics]
+preset_banners = true
+preset_banners_off_for = ["1554240000000000006"] # hedy
+members = "cosmetics/scenario/presets/members.json"
+wearing = "cosmetics/scenario/presets/wearing.json"
+
+# An invite back into "Quiet Room", for joining it again after leaving: the standing choice of
+# "Use in all communities" is worn there as the membership is made.
+[[dailyuse.invite]]
+code = "quietroom"
+channel_id = "1554245923565994010" # #quiet of Quiet Room
+inviter_id = "1554240000000000002" # ada

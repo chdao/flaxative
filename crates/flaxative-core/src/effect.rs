@@ -1927,6 +1927,65 @@ pub(crate) fn gate_flags(effects: &mut Vec<Effect>, live: bool) -> Vec<CoreEvent
     failed
 }
 
+/// The text of the failure a preset request dropped by the gate is answered with (preset
+/// banners spec §7.1).
+pub const PRESETS_NOT_AVAILABLE: &str =
+    "Built-in banners are not available on this connection right now.";
+
+/// Takes the preset part out of `req` unless `live` (preset banners spec §7.1, the rule of
+/// [`strip_flag_fields`] for `preset_banners`): `SetCosmetics.preset` goes. The moderator reset
+/// has no preset part (`nameplate: true` takes a preset off on the server), and no guild
+/// switch exists for presets. Returns whether anything is left to send; a request that never
+/// carried a preset is left as it is, so a server without the feature sees exactly today's
+/// traffic.
+pub fn strip_preset_fields(req: &mut ApiRequest, live: bool) -> bool {
+    use fluxer_proto::models::Patch;
+
+    if live {
+        return true;
+    }
+    match req {
+        ApiRequest::SetMemberCosmetics { choice, .. }
+        | ApiRequest::SetCosmeticsEverywhere(choice) => {
+            if choice.preset.is_keep() {
+                return true;
+            }
+            // A flag `null` beside a preset that is set exists only for the server's one-of
+            // rule; with the preset gone it would take the wearer's flag off, so it goes too.
+            if matches!(choice.preset, Patch::Set(_)) && matches!(choice.flag, Patch::Clear) {
+                choice.flag = Patch::Keep;
+            }
+            *choice = choice.without_preset();
+            !choice.changes_nothing()
+        }
+        _ => true,
+    }
+}
+
+/// As [`gate_flags`], for preset banners ([`strip_preset_fields`], [`PRESETS_NOT_AVAILABLE`]):
+/// run after [`gate_switches`] in `App::run`.
+pub(crate) fn gate_presets(effects: &mut Vec<Effect>, live: bool) -> Vec<CoreEvent> {
+    if live {
+        return Vec::new();
+    }
+    let mut failed = Vec::new();
+    effects.retain_mut(|effect| {
+        let Effect::Api { id, req } = effect else {
+            return true;
+        };
+        let keep = strip_preset_fields(req, false);
+        if !keep {
+            tracing::debug!("a preset banner request was held back: no live capability");
+            failed.push(CoreEvent::EffectFailed {
+                id: *id,
+                error: CoreError::Other(PRESETS_NOT_AVAILABLE.to_owned()),
+            });
+        }
+        keep
+    });
+    failed
+}
+
 /// The text of the failure a community tag request dropped by the gate is answered with.
 pub const TAGS_NOT_AVAILABLE: &str =
     "Community tags are not available on this connection right now.";
@@ -2034,14 +2093,15 @@ pub(crate) fn gate_switches(effects: &mut Vec<Effect>, live: bool) -> Vec<CoreEv
 
 /// Every effect leaving the store passes here (`App::run`): unless `live`, the personal parts
 /// of each request go ([`strip_personal_fields`]) and a request with nothing left is dropped;
-/// `GET …/members/@me/cosmetics` is kept while flag banners are live (`flags_live`).
+/// `GET …/members/@me/cosmetics` is kept while flag or preset banners are live
+/// (`choices_live`: that route also reports `flag` and `preset`).
 /// A dropped request is answered at once as failed ([`PERSONAL_NOT_AVAILABLE`]), so the
 /// reducer that sent it is not left waiting; the returned events are those answers. The log
 /// line names nothing of the request.
 pub(crate) fn gate_personal(
     effects: &mut Vec<Effect>,
     live: bool,
-    flags_live: bool,
+    choices_live: bool,
 ) -> Vec<CoreEvent> {
     if live {
         return Vec::new();
@@ -2051,9 +2111,10 @@ pub(crate) fn gate_personal(
         let Effect::Api { id, req } = effect else {
             return true;
         };
-        // The user's own choices in a community are flag banners' route too (`flag`,
-        // `flag_displayed`): they go with that capability live.
-        if flags_live && matches!(req, ApiRequest::MyGuildCosmetics { .. }) {
+        // The user's own choices in a community are flag and preset banners' route too
+        // (`flag`, `flag_displayed`, `preset`, `preset_displayed`): they go with either
+        // capability live.
+        if choices_live && matches!(req, ApiRequest::MyGuildCosmetics { .. }) {
             return true;
         }
         let keep = strip_personal_fields(req, false);

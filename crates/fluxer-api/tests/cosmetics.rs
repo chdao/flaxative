@@ -202,6 +202,7 @@ async fn set_member_cosmetics_puts_the_patch() {
                 name_font_id: Patch::Clear,
                 personal_nameplate_id: Patch::Keep,
                 flag: fluxer_proto::models::Patch::Keep,
+                preset: fluxer_proto::models::Patch::Keep,
             },
         )
         .await
@@ -230,6 +231,7 @@ async fn set_member_cosmetics_leaves_kept_fields_out() {
                 name_font_id: Patch::Set(FONT),
                 personal_nameplate_id: Patch::Keep,
                 flag: fluxer_proto::models::Patch::Keep,
+                preset: fluxer_proto::models::Patch::Keep,
             },
         )
         .await
@@ -254,6 +256,7 @@ async fn everywhere_expects_202() {
             name_font_id: Patch::Keep,
             personal_nameplate_id: Patch::Keep,
             flag: fluxer_proto::models::Patch::Keep,
+            preset: fluxer_proto::models::Patch::Keep,
         })
         .await
         .expect("accepted");
@@ -411,6 +414,7 @@ async fn blocked_error_maps_to_code() {
                 name_font_id: Patch::Keep,
                 personal_nameplate_id: Patch::Keep,
                 flag: fluxer_proto::models::Patch::Keep,
+                preset: fluxer_proto::models::Patch::Keep,
             },
         )
         .await
@@ -447,6 +451,7 @@ async fn writes_are_not_repeated_after_429() {
             name_font_id: Patch::Keep,
             personal_nameplate_id: Patch::Keep,
             flag: fluxer_proto::models::Patch::Keep,
+            preset: fluxer_proto::models::Patch::Keep,
         })
         .await
         .expect_err("rate limited");
@@ -463,6 +468,7 @@ async fn refused_writes_keep_the_wait_from_the_header_or_the_body() {
         name_font_id: Patch::Keep,
         personal_nameplate_id: Patch::Keep,
         flag: fluxer_proto::models::Patch::Keep,
+        preset: fluxer_proto::models::Patch::Keep,
     };
     for (header_value, body, expected) in [
         (
@@ -530,6 +536,7 @@ async fn a_limit_of_zero_is_missing_permissions_with_the_servers_message() {
             name_font_id: Patch::Keep,
             personal_nameplate_id: Patch::Keep,
             flag: fluxer_proto::models::Patch::Keep,
+            preset: fluxer_proto::models::Patch::Keep,
         })
         .await
         .expect_err("refused");

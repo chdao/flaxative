@@ -198,6 +198,19 @@ impl WellKnown {
             .unwrap_or(false)
     }
 
+    /// `features.preset_banners`: the server has preset name banners (members wear one of the
+    /// fork's built-in banners, drawn by the client; preset banners spec §4.4). Absent, `false`
+    /// or not a boolean: not supported. Only reported, as [`flag_banners`](Self::flag_banners):
+    /// the client shows the section and sends a `preset` only after a live READY listed
+    /// `preset_banners`.
+    #[must_use]
+    pub fn preset_banners(&self) -> bool {
+        self.features
+            .get("preset_banners")
+            .and_then(Value::as_bool)
+            .unwrap_or(false)
+    }
+
     /// `features.guild_tags`: the server has community tags (#1530). Only reported, as
     /// [`flag_banners`](Self::flag_banners): the client shows tag UI and sends tag requests
     /// only after a live READY listed `guild_tags`.

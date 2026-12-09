@@ -300,10 +300,13 @@ pub fn cosmetics_rows(app: &App, guild_id: Snowflake, user_id: Snowflake) -> Vec
         .and_then(|record| record.members.get(&user_id))
         .and_then(|member| member.cosmetics.as_ref())
         .filter(|cosmetics| {
-            // A flag counts only on a server with flag banners (#1528).
+            // A flag counts only on a server with flag banners (#1528), a preset only on one
+            // with preset banners: the reset's `nameplate: true` takes a preset off, so the row
+            // keeps its text (preset banners spec §7.2).
             cosmetics.nameplate.is_some()
                 || cosmetics.name_font.is_some()
                 || (cosmetics.flag.is_some() && app.flag_banners_shown())
+                || (cosmetics.preset.is_some() && app.preset_banners_shown())
         })
     else {
         return rows;

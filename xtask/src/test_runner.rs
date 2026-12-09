@@ -138,8 +138,8 @@ pub const SERIAL: &[&str] = &[
 /// one at a time and alone, besides [`SERIAL`]: those whose ignored tests draw with wgpu on
 /// lavapipe, which takes every core (`screenshots`, `video_widget`, `client_view`,
 /// `flag_banners`), and those whose ignored tests time something (`inline_flow`,
-/// `overlay_spike`, `captcha`, `camera_formats`). Every other binary's ignored tests skip
-/// themselves unless a variable asks for them, so those run [`JOBS_ENV`] at a time: run one
+/// `preset_art`, `overlay_spike`, `captcha`, `camera_formats`). Every other binary's ignored
+/// tests skip themselves unless a variable asks for them, so those run [`JOBS_ENV`] at a time: run one
 /// at a time, the 670 or so binaries that run no test at all took about 75 s of the step.
 /// `ignored_drawing_and_measuring_tests_run_alone` fails for a test binary missing here.
 pub const IGNORED_ALONE: &[&str] = &[
@@ -147,6 +147,7 @@ pub const IGNORED_ALONE: &[&str] = &[
     "flaxative-ui/video_widget",
     "flaxative-ui/client_view",
     "flaxative-ui/flag_banners",
+    "flaxative-ui/preset_art",
     "flaxative-ui/inline_flow",
     "flaxative-ui/overlay_spike",
     "fluxer-api/captcha",

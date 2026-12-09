@@ -219,11 +219,30 @@ pub fn forbidden_by(value: Option<&OsStr>) -> Option<CameraError> {
 }
 
 /// `Some(Unsupported("forbidden by FLUXER_CAMERA_FORBID"))` when the environment forbids
-/// real cameras (spec §5.2). Every real back end calls it first in `start`, before anything
-/// touches a device; listing is not affected (it opens nothing).
+/// real cameras (spec §5.2). Every real back end calls it first in `start` and `modes`,
+/// before anything touches a device. [`default_camera`] still lists under it (listing opens
+/// nothing); the runtime's [`system_camera`] does not even list or watch (#1580).
 #[must_use]
 pub fn forbidden() -> Option<CameraError> {
     forbidden_by(std::env::var_os(FORBID_ENV).as_deref())
+}
+
+/// The runtime's camera back end: [`system_camera_by`] with the environment's
+/// [`FORBID_ENV`].
+#[must_use]
+pub fn system_camera() -> Box<dyn CameraCapturer> {
+    system_camera_by(std::env::var_os(FORBID_ENV).as_deref())
+}
+
+/// [`default_camera`], unless `forbid` (a value of [`FORBID_ENV`], [`forbidden_by`]) forbids
+/// real cameras: then [`crate::Unsupported`] with that reason, which refuses to list and
+/// watch too, so a test run never enumerates the host's cameras (#1580).
+#[must_use]
+pub fn system_camera_by(forbid: Option<&OsStr>) -> Box<dyn CameraCapturer> {
+    match forbidden_by(forbid) {
+        Some(CameraError::Unsupported(reason)) => Box::new(crate::Unsupported::new(reason)),
+        _ => default_camera(),
+    }
 }
 
 /// This OS's camera back end, or [`crate::Unsupported`] with the reason: V4L2 on Linux
@@ -290,5 +309,27 @@ mod tests {
         // FNV-1a 32 of the empty string is the offset basis.
         assert_eq!(id_hash(""), "#811c9dc5");
         assert_eq!(id_hash("a"), "#e40c292c");
+    }
+
+    /// #1580: under the switch the runtime's back end refuses to list and watch, so no test
+    /// run enumerates the host's cameras. The value is passed, the environment untouched.
+    #[test]
+    fn the_system_camera_lists_nothing_under_the_switch() {
+        let refusal = Err(CameraError::Unsupported(format!(
+            "forbidden by {FORBID_ENV}"
+        )));
+        let mut camera = system_camera_by(Some(OsStr::new("1")));
+        assert_eq!(camera.list(), refusal);
+        assert_eq!(camera.watch(Box::new(|| {})), refusal.map(|_: Vec<_>| ()));
+    }
+
+    /// Without the switch (unset, empty or `0`) the system camera is this OS's back end, not
+    /// the stand-in: nothing forbids it. Checked through the decision, without listing.
+    #[test]
+    fn the_system_camera_is_the_real_one_without_the_switch() {
+        for value in [None, Some(OsStr::new("")), Some(OsStr::new("0"))] {
+            assert_eq!(forbidden_by(value), None, "{value:?}");
+            let _camera = system_camera_by(value);
+        }
     }
 }

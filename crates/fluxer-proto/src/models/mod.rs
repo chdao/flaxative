@@ -97,7 +97,7 @@ pub use cosmetics::{
     MyGuildCosmetics, NAMEPLATE_NAME_MAX, NAMEPLATE_NAME_MIN, NameFontRef, Nameplate,
     NameplateBlocklist, NameplateCreate, NameplateFlags, NameplateRef, NameplateRename,
     PERSONAL_NAMEPLATES_CEILING, Patch, PersonalLimits, PersonalNameplate, PersonalNameplates,
-    PersonalUpload, ResetCosmetics, SetCosmetics, server_text,
+    PersonalUpload, PresetCode, ResetCosmetics, SetCosmetics, server_text,
 };
 pub use data_requests::{
     BulkDeleteMyMessagesRequest, FILTER_GUILD_IDS_MAX, FilterScope, GuildFilterMode, Harvest,

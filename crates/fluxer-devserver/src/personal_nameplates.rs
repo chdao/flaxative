@@ -653,6 +653,15 @@ impl World {
             answer["flag"] = json!(worn.and_then(|worn| worn.flag));
             answer["flag_displayed"] = json!(flags & crate::cosmetics::HIDE_FLAGS == 0);
         }
+        // Preset banners: the stored code (`null` for none, or one no longer listed) and
+        // whether presets show for the user.
+        if self.cosmetics.presets_advertised() {
+            answer["preset"] = json!(
+                worn.and_then(|worn| worn.preset)
+                    .filter(crate::cosmetics::known_preset)
+            );
+            answer["preset_displayed"] = json!(mutable.cosmetics.may_wear_preset(user));
+        }
         Ok(answer)
     }
 

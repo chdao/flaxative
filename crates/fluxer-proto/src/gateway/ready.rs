@@ -109,6 +109,11 @@ pub const GATEWAY_FEATURE_GAME_ICONS: &str = "game_icons";
 /// and puts `unread_count` on READY's read states (unread counts spec §5.1).
 pub const GATEWAY_FEATURE_UNREAD_COUNTS: &str = "unread_counts";
 
+/// The entry of [`ReadyPayload::gateway_features`] that says the server has preset name banners
+/// (preset banners spec §4.4): members may wear one of the fork's built-in banners, drawn by the
+/// client. An opt-in the gateway lists only when the API names it.
+pub const GATEWAY_FEATURE_PRESET_BANNERS: &str = "preset_banners";
+
 /// Reads a list of strings, skipping what is not one; anything that is not a list is empty.
 fn strings<'de, D: Deserializer<'de>>(deserializer: D) -> Result<Vec<String>, D::Error> {
     Ok(match Value::deserialize(deserializer)? {
@@ -243,6 +248,18 @@ impl ReadyPayload {
         self.gateway_features
             .iter()
             .any(|feature| feature == GATEWAY_FEATURE_FLAG_BANNERS)
+    }
+
+    /// Whether this READY lists `preset_banners` (preset banners spec §4.4): the server has
+    /// preset name banners. As [`flag_banners`](Self::flag_banners), only a live READY's answer
+    /// counts (`flaxative_core::Session::preset_banners`); discovery's flag
+    /// ([`WellKnown::preset_banners`](crate::models::WellKnown::preset_banners)) is only
+    /// reported.
+    #[must_use]
+    pub fn preset_banners(&self) -> bool {
+        self.gateway_features
+            .iter()
+            .any(|feature| feature == GATEWAY_FEATURE_PRESET_BANNERS)
     }
 
     /// Whether this READY lists `guild_tags` (#1530): the server has community tags. As

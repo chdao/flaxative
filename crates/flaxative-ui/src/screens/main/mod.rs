@@ -75,6 +75,7 @@ pub mod participant_menu;
 pub mod personal_banner;
 pub mod pins;
 pub mod popout_resize;
+pub mod preset_picker;
 pub mod profile_modal;
 pub mod profile_popout;
 pub mod quick_switcher;

@@ -33,6 +33,10 @@
 //!   follows every `GUILD_MEMBER_UPDATE` (`guild_dispatch_member_list.erl`).
 //! - When the user leaves a community (`DELETE /users/@me/guilds/{g}`), every banner of that
 //!   community they wear elsewhere comes off (the fork's `source_left` clearing job).
+//! - Preset name banners (`preset_banners`, preset banners spec §7.3): `preset` on both wear
+//!   routes, at most one of a flag and a preset per member (the fork's row builder), the reset's
+//!   banner part taking it off, `preset` / `preset_displayed` on the GET, and the standing
+//!   choice of flag and preset that "everywhere" writes and a join by invite wears.
 //!
 //! Simplifications: an upload's picture is not converted (the media path draws the banner as
 //! for any other id) and an upload animates only when it is a GIF; deletes, blocks and the
@@ -58,7 +62,8 @@ use fluxer_proto::gateway::GATEWAY_FEATURE_MEMBER_COSMETICS;
 use fluxer_proto::models::{
     AssetHash, CatalogueLimits, CosmeticFont, CosmeticsCatalogue, FlagCode, FontFormat,
     GuildNameplatesUpdate, MemberCosmetics, NAMEPLATE_NAME_MAX, NAMEPLATE_NAME_MIN, NameFontRef,
-    Nameplate, NameplateBlocklist, NameplateRef, Patch, ResetCosmetics, SetCosmetics, UserPartial,
+    Nameplate, NameplateBlocklist, NameplateRef, Patch, PresetCode, ResetCosmetics, SetCosmetics,
+    UserPartial,
 };
 use fluxer_proto::{Permissions, Snowflake};
 use serde::Deserialize;
@@ -127,6 +132,17 @@ pub(crate) struct CosmeticsConfig {
     /// guild objects' `nameplate_flags`).
     #[serde(default)]
     flag_banners: bool,
+    /// The server has preset name banners and says so (preset banners spec §7.3):
+    /// `features.preset_banners`, `preset_banners` in READY, the `preset` of the wear routes
+    /// (one of a flag and a preset, spec §4.3), `nameplate: true` and `{}` taking it off, and
+    /// `preset` / `preset_displayed` on `GET …/members/@me/cosmetics`.
+    #[serde(default)]
+    preset_banners: bool,
+    /// Users for whom preset banners are off (the fork's `feature_preset_banners` at 0 in a
+    /// rule that matches only them): their saves with a preset answer `MISSING_PERMISSIONS`
+    /// (clearing still works) and their payloads carry none.
+    #[serde(default)]
+    preset_banners_off_for: BTreeSet<Snowflake>,
 }
 
 /// The flag codes the fork takes (`FlagBannerCodeType`): the client's list, the same 253.
@@ -136,6 +152,17 @@ fn known_flag(code: &FlagCode) -> bool {
         .filter(|line| !line.starts_with('#'))
         .any(|line| line.split('\t').next() == Some(code.as_str()))
 }
+
+/// The preset banner codes the fork takes (`PRESET_BANNER_CODES`): its `codes.json`, vendored.
+pub(crate) fn known_preset(code: &PresetCode) -> bool {
+    serde_json::from_str::<Vec<String>>(include_str!(
+        "../../../fixtures/cosmetics/presets/codes.json"
+    ))
+    .is_ok_and(|codes| codes.iter().any(|known| known == code.as_str()))
+}
+
+/// The `preset_banners` capability's name, in discovery and READY.
+pub(crate) const PRESET_BANNERS: &str = fluxer_proto::gateway::GATEWAY_FEATURE_PRESET_BANNERS;
 
 /// `HIDE_FLAG_BANNERS`, bit 2 of a guild's `nameplate_flags`.
 pub(crate) const HIDE_FLAGS: u32 = 4;
@@ -258,6 +285,10 @@ struct Wearing {
     /// The member's flag (flag banners).
     #[serde(default)]
     flag: Option<FlagCode>,
+    /// The member's preset banner: stored as written, a code no client draws included (the
+    /// wear routes refuse one; a newer server's list might hold it).
+    #[serde(default)]
+    preset: Option<PresetCode>,
 }
 
 /// A font of the catalogue and its file.
@@ -283,6 +314,8 @@ pub(crate) struct Cosmetics {
     personal: bool,
     /// The server has flag banners and says so (`flag_banners`).
     flags: bool,
+    /// The server has preset banners and says so (`preset_banners`).
+    presets: bool,
 }
 
 /// What changes while the server runs (in [`Mutable`]).
@@ -309,6 +342,21 @@ pub(crate) struct CosmeticsState {
     /// The server has flag banners: a member's flag shows where the community does not hide
     /// them.
     pub(crate) flag_banners: bool,
+    /// The server has preset banners: a member's preset shows unless they are off for them.
+    pub(crate) preset_banners: bool,
+    /// Users for whom preset banners are off.
+    preset_off: BTreeSet<Snowflake>,
+    /// Each user's standing choice of flag and preset (the fork's `user_cosmetics_defaults`,
+    /// #1541, for these two fields only): written by "everywhere", worn in a community the
+    /// user joins later where they wear neither.
+    standing: BTreeMap<Snowflake, Standing>,
+}
+
+/// The flag and preset parts of a user's standing choice: at most one is set.
+#[derive(Clone, Copy, Debug, Default)]
+struct Standing {
+    flag: Option<FlagCode>,
+    preset: Option<PresetCode>,
 }
 
 impl CosmeticsState {
@@ -340,6 +388,12 @@ impl CosmeticsState {
         if !self.flag_banners || flags & HIDE_FLAGS != 0 {
             shown.flag = None;
         }
+        // A preset shows where preset banners are on for its wearer, and never next to a shown
+        // flag (the fork's payload: a row a mixed-version rollout left with both sends the
+        // flag only).
+        if !self.may_wear_preset(user) || shown.flag.is_some() {
+            shown.preset = None;
+        }
         if let Some(plate) = self
             .personal
             .shown_ref(flags, guild, user, |id| self.blocks(guild, id))
@@ -347,6 +401,11 @@ impl CosmeticsState {
             shown.nameplate = Some(plate);
         }
         (!shown.is_empty()).then_some(shown)
+    }
+
+    /// Whether preset banners are on for `user` (`userMayWearPresetBanner`).
+    pub(crate) fn may_wear_preset(&self, user: Snowflake) -> bool {
+        self.preset_banners && !self.preset_off.contains(&user)
     }
 
     /// The upload limit of banners, in bytes.
@@ -475,6 +534,8 @@ pub(crate) fn load(
         );
     }
     state.flag_banners = config.flag_banners;
+    state.preset_banners = config.preset_banners;
+    state.preset_off = config.preset_banners_off_for.clone();
     let personal_config = config.personal.clone().unwrap_or_default();
     state.personal =
         crate::personal_nameplates::PersonalBanners::load(&personal_config).map_err(&invalid)?;
@@ -597,6 +658,7 @@ pub(crate) fn load(
             timeline_started: AtomicBool::new(false),
             personal: state.personal.advertised(),
             flags: config.flag_banners,
+            presets: config.preset_banners,
         },
         state,
     })
@@ -626,6 +688,7 @@ fn resolve(state: &CosmeticsState, entry: &Wearing) -> Result<MemberCosmetics, S
         nameplate,
         name_font,
         flag: entry.flag,
+        preset: entry.preset,
     })
 }
 
@@ -793,6 +856,7 @@ fn generate_large(
             name_font_id: None,
             personal_nameplate_id: None,
             flag: None,
+            preset: None,
         });
     }
     join_guild(ready, config.guild_id, users, members, presences)
@@ -812,6 +876,11 @@ impl Cosmetics {
     /// Whether the server has flag banners and says so.
     pub(crate) fn flags_advertised(&self) -> bool {
         self.flags
+    }
+
+    /// Whether the server has preset banners and says so.
+    pub(crate) fn presets_advertised(&self) -> bool {
+        self.presets
     }
 
     /// Takes in a timeline `GUILD_CREATE` (before its members are stripped): a guild the
@@ -874,6 +943,35 @@ pub(crate) fn announce_flags_in_ready(advertised: bool, ready: &mut Value) {
         .unwrap_or_default();
     if !features.iter().any(|known| known == FLAG_BANNERS) {
         features.push(json!(FLAG_BANNERS));
+    }
+    ready.insert("gateway_features".to_owned(), Value::Array(features));
+}
+
+/// [`announce`] for preset banners: `features.preset_banners` and `preset_banners` in READY's
+/// `gateway_features`, only on a server that has them.
+pub(crate) fn announce_presets(advertised: bool, well_known: &mut Value, ready: &mut Value) {
+    if !advertised {
+        return;
+    }
+    well_known["features"][PRESET_BANNERS] = json!(true);
+    announce_presets_in_ready(advertised, ready);
+}
+
+/// The `READY` half of [`announce_presets`].
+pub(crate) fn announce_presets_in_ready(advertised: bool, ready: &mut Value) {
+    if !advertised {
+        return;
+    }
+    let Some(ready) = ready.as_object_mut() else {
+        return;
+    };
+    let mut features: Vec<Value> = ready
+        .get("gateway_features")
+        .and_then(Value::as_array)
+        .cloned()
+        .unwrap_or_default();
+    if !features.iter().any(|known| known == PRESET_BANNERS) {
+        features.push(json!(PRESET_BANNERS));
     }
     ready.insert("gateway_features".to_owned(), Value::Array(features));
 }
@@ -956,6 +1054,11 @@ fn missing_permissions() -> Refused {
         "MISSING_PERMISSIONS",
         "You don't have the permissions required to perform this action.",
     )
+}
+
+/// `INVALID_FORM_BODY` on `preset`: not a listed code, or beside a flag code.
+fn invalid_preset() -> Refused {
+    Refused::form("preset", "INVALID_FORMAT")
 }
 
 fn invalid_body() -> Refused {
@@ -1209,6 +1312,46 @@ impl World {
         self.refresh_shown(mutable, guild, user)
     }
 
+    /// The signed-in user joined `guild`: a new member row, so nothing worn from an earlier
+    /// membership there; and their standing flag or preset is worn (the fork's
+    /// `wearDefaultOnJoin`, for these two fields; each checked again, so a preset off for them
+    /// or no longer listed is left out). Answers the member's `cosmetics` key, for the
+    /// `GUILD_CREATE` that announces the membership; dispatches nothing.
+    pub(crate) fn cosmetics_joined(
+        &self,
+        mutable: &mut Mutable,
+        guild: Snowflake,
+    ) -> Option<Value> {
+        let user = self.me_id;
+        if !self.cosmetics.advertised {
+            return None;
+        }
+        mutable.cosmetics.personal.take_off(guild, user);
+        let standing = mutable
+            .cosmetics
+            .standing
+            .get(&user)
+            .copied()
+            .unwrap_or_default();
+        let worn = MemberCosmetics {
+            flag: standing
+                .flag
+                .filter(|code| self.cosmetics.flags && known_flag(code)),
+            preset: standing.preset.filter(|code| {
+                self.cosmetics.presets
+                    && known_preset(code)
+                    && mutable.cosmetics.may_wear_preset(user)
+            }),
+            ..MemberCosmetics::default()
+        };
+        self.wear(mutable, guild, user, worn);
+        mutable
+            .cosmetics
+            .shown
+            .get(&(guild, user))
+            .map(|shown| json!(shown))
+    }
+
     /// Takes banner `id` off everyone wearing it (in `only`, or everywhere).
     fn take_off(
         &self,
@@ -1313,6 +1456,14 @@ impl World {
         choice: SetCosmetics,
         blocked_in: Option<Snowflake>,
     ) -> Result<Checked, Refused> {
+        // Preset banners: a flag code and a preset code in one choice are refused whole, on
+        // `preset`, before anything else (`refusesFlagAndPreset`; spec §4.3).
+        if self.cosmetics.presets
+            && matches!(choice.flag, Patch::Set(_))
+            && matches!(choice.preset, Patch::Set(_))
+        {
+            return Err(invalid_preset());
+        }
         let nameplate = match choice.nameplate_id {
             Patch::Keep => Patch::Keep,
             Patch::Clear => Patch::Clear,
@@ -1374,11 +1525,24 @@ impl World {
             }
             other => other,
         };
+        // Preset banners: a code of the fork's list (else `INVALID_FORM_BODY` on `preset`, as
+        // its request schema answers), and the feature on for the user (else
+        // `MISSING_PERMISSIONS`; clearing is always allowed). A server without them reads no
+        // such key.
+        let preset = match choice.preset {
+            _ if !self.cosmetics.presets => Patch::Keep,
+            Patch::Set(code) if !known_preset(&code) => return Err(invalid_preset()),
+            Patch::Set(_) if !mutable.cosmetics.may_wear_preset(user) => {
+                return Err(missing_permissions());
+            }
+            other => other,
+        };
         Ok(Checked {
             nameplate,
             name_font,
             personal,
             flag,
+            preset,
         })
     }
 
@@ -1422,6 +1586,9 @@ impl World {
         let counts = {
             let mut mutable = self.lock();
             let checked = self.check_wear(&mutable, user, choice, None)?;
+            // The standing choice, for communities joined from now on (flag and preset only).
+            let standing = mutable.cosmetics.standing.entry(user).or_default();
+            checked.apply_standing(standing);
             let wanted = match choice.nameplate_id {
                 Patch::Set(id) => Some(id),
                 Patch::Keep | Patch::Clear => None,
@@ -1503,6 +1670,9 @@ impl World {
                 .unwrap_or_default();
             if parts.nameplate {
                 worn.nameplate = None;
+                // A preset banner is a banner: "Reset banner" (and `{}`) takes it off too, no
+                // new field (preset banners spec §4.2).
+                worn.preset = None;
             }
             if parts.name_font {
                 worn.name_font = None;
@@ -1849,6 +2019,8 @@ struct Checked {
     personal: Patch<Snowflake>,
     /// The member's flag (flag banners).
     flag: Patch<FlagCode>,
+    /// The member's preset banner (preset banners).
+    preset: Patch<PresetCode>,
 }
 
 impl Checked {
@@ -1877,7 +2049,38 @@ impl Checked {
             Patch::Clear => current.flag = None,
             Patch::Set(code) => current.flag = Some(code),
         }
+        match self.preset {
+            Patch::Keep => {}
+            Patch::Clear => current.preset = None,
+            Patch::Set(code) => current.preset = Some(code),
+        }
+        // One of flag and preset (the fork's row builder, spec §4.3): a code clears the other;
+        // `null` clears only its own.
+        if matches!(self.flag, Patch::Set(_)) {
+            current.preset = None;
+        }
+        if matches!(self.preset, Patch::Set(_)) {
+            current.flag = None;
+        }
         current
+    }
+
+    /// The flag and preset parts of the choice in a standing choice, by the same rule.
+    fn apply_standing(&self, standing: &mut Standing) {
+        let worn = Self {
+            nameplate: Patch::Keep,
+            name_font: Patch::Keep,
+            personal: Patch::Keep,
+            flag: self.flag,
+            preset: self.preset,
+        }
+        .apply(MemberCosmetics {
+            flag: standing.flag,
+            preset: standing.preset,
+            ..MemberCosmetics::default()
+        });
+        standing.flag = worn.flag;
+        standing.preset = worn.preset;
     }
 }
 
@@ -2074,9 +2277,21 @@ async fn delete_nameplate(
     })())
 }
 
-/// A `SetCosmetics` body; anything that does not read as one is `INVALID_FORM_BODY`.
-fn choice(bytes: &Bytes) -> Result<SetCosmetics, Refused> {
-    serde_json::from_value(body(bytes)?).map_err(|_| invalid_body())
+/// A `SetCosmetics` body; anything that does not read as one is `INVALID_FORM_BODY`. A
+/// `preset` that is not a code is refused on `preset` by a server with preset banners, and
+/// ignored by one without (an unknown key, as an old server reads it).
+fn choice(world: &World, bytes: &Bytes) -> Result<SetCosmetics, Refused> {
+    let mut body = body(bytes)?;
+    if let Some(fields) = body.as_object_mut() {
+        if !world.cosmetics.presets {
+            fields.remove("preset");
+        } else if fields.get("preset").is_some_and(|preset| {
+            !preset.is_null() && preset.as_str().and_then(PresetCode::new).is_none()
+        }) {
+            return Err(invalid_preset());
+        }
+    }
+    serde_json::from_value(body).map_err(|_| invalid_body())
 }
 
 async fn set_my_cosmetics(
@@ -2091,7 +2306,7 @@ async fn set_my_cosmetics(
     };
     answer((|| -> Result<Value, Refused> {
         let guild = path_id(&guild, unknown_guild)?;
-        world.set_my_cosmetics(user, guild, choice(&bytes)?)
+        world.set_my_cosmetics(user, guild, choice(&world, &bytes)?)
     })())
 }
 
@@ -2104,7 +2319,7 @@ async fn set_cosmetics_everywhere(
         Ok(user) => user,
         Err(response) => return response,
     };
-    match choice(&bytes).and_then(|choice| world.set_cosmetics_everywhere(user, choice)) {
+    match choice(&world, &bytes).and_then(|choice| world.set_cosmetics_everywhere(user, choice)) {
         Ok(value) => (StatusCode::ACCEPTED, Json(value)).into_response(),
         Err(refusal) => refused(refusal),
     }

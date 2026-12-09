@@ -70,6 +70,9 @@ pub enum UiMessage {
     BannerDwell,
     /// A flag banner's raster was made off the UI thread (`flag_banner::raster::Job::task`).
     FlagRastered(crate::widgets::flag_banner::raster::Done),
+    /// A built-in banner's raster was painted off the UI thread
+    /// (`preset_banner::raster::Job::task`).
+    PresetRastered(crate::widgets::preset_banner::raster::Done),
     /// The menus' copy toast is over ([`crate::screens::main::menus::State::toast_until`]):
     /// the screen's clock moves on and the toast goes.
     ToastDue,

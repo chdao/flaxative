@@ -13,7 +13,7 @@ use serde::{Deserialize, Serialize};
 use super::{MessageNotifications, NameplateFlags, SystemChannelFlags, present};
 use crate::{ExplicitContentFilter, MfaLevel, Permissions, Snowflake, VerificationLevel};
 
-/// Guild feature names (`GuildFeatures`, `C/GuildConstants.ts:105-141`). [`Guild::features`]
+/// Guild feature names (`GuildFeatures`, `C/GuildConstants.ts`). [`Guild::features`]
 /// keeps the strings as they came, unknown ones included, so a whole-list write never drops a
 /// feature this client does not know.
 ///
@@ -58,9 +58,12 @@ pub mod guild_features {
     /// Members may not open DMs with each other from this community.
     pub const MEMBER_DMS_DISABLED: &str = "MEMBER_DMS_DISABLED";
     pub const PLANNED_JOIN_WAVES: &str = "PLANNED_JOIN_WAVES";
+    /// Stage channels (upstream, 2026-12-08 sync): not used by this client.
+    pub const STAGE_CHANNELS: &str = "STAGE_CHANNELS";
+    pub const STAGE_CHANNELS_DISABLED: &str = "STAGE_CHANNELS_DISABLED";
 
     /// Every name the server knows, in its order.
-    pub const ALL: [&str; 37] = [
+    pub const ALL: [&str; 39] = [
         ANIMATED_ICON,
         ANIMATED_BANNER,
         AUDIO_BITRATE_128_KBPS,
@@ -98,6 +101,8 @@ pub mod guild_features {
         VISITS_ENABLED,
         MEMBER_DMS_DISABLED,
         PLANNED_JOIN_WAVES,
+        STAGE_CHANNELS,
+        STAGE_CHANNELS_DISABLED,
     ];
 
     /// The features a community's managers may switch on and off

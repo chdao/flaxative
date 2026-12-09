@@ -43,12 +43,12 @@ use flaxative_core::App;
 use flaxative_core::cosmetics::CosmeticsError;
 use flaxative_core::selectors::cosmetics::{
     FontOption, NAME_BANNER_FALLBACK, PickerDraft, PickerItem, PickerTitle, RowBanner, RowFont,
-    WearToggle, personal_card, personal_preview, picker_banners, picker_fonts, row_banner,
-    tiles_are_fallback,
+    WearToggle, first_choice_patches, personal_card, personal_preview, picker_banners,
+    picker_fonts, picker_presets, row_banner, tiles_are_fallback, worn_preset,
 };
 use flaxative_core::{Auth, UserAction};
 use fluxer_proto::Snowflake;
-use fluxer_proto::models::{FlagCode, Patch, SetCosmetics};
+use fluxer_proto::models::{FlagCode, Patch, PresetCode, SetCosmetics};
 use iced::widget::text::Wrapping;
 use iced::widget::{Column, Row, button, column, container, image, row, sensor, text};
 use iced::{Center, Fill, Font, Length, Pixels, border};
@@ -87,19 +87,19 @@ pub const NO_COMMUNITIES: &str = "You are not in any community yet.";
 /// A banner tile: 5:1, half the stored 320 px picture.
 pub const TILE_WIDTH: f32 = 160.0;
 pub const TILE_HEIGHT: f32 = 32.0;
-const TILE_GAP: f32 = 8.0;
-const TILE_RADIUS: f32 = 4.0;
-const TILE_NAME_SIZE: f32 = 12.0;
-const TILE_NAME_LINE: f32 = 16.0;
-const TILE_PADDING: f32 = 4.0;
+pub(super) const TILE_GAP: f32 = 8.0;
+pub(super) const TILE_RADIUS: f32 = 4.0;
+pub(super) const TILE_NAME_SIZE: f32 = 12.0;
+pub(super) const TILE_NAME_LINE: f32 = 16.0;
+pub(super) const TILE_PADDING: f32 = 4.0;
 /// The selected tile's or font's border.
 const SELECTED_BORDER: f32 = 2.0;
 const SECTION_TITLE_SIZE: f32 = 14.0;
 const SECTION_TITLE_LINE: f32 = 20.0;
-const SUBTITLE_SIZE: f32 = 12.0;
-const SUBTITLE_LINE: f32 = 16.0;
+pub(super) const SUBTITLE_SIZE: f32 = 12.0;
+pub(super) const SUBTITLE_LINE: f32 = 16.0;
 const SECTION_GAP: f32 = 12.0;
-const ITEMS_GAP: f32 = 6.0;
+pub(super) const ITEMS_GAP: f32 = 6.0;
 const FONT_ROW_PADDING: f32 = 8.0;
 const FONT_NAME_SIZE: f32 = 16.0;
 const FONT_NAME_LINE: f32 = 20.0;
@@ -156,6 +156,21 @@ pub struct State {
     /// The flag draft "Wear it here" replaced when it was turned on (restored when it is
     /// turned off again before a save).
     pub flag_before_wear: Option<Option<Option<FlagCode>>>,
+    /// The "Built-in banners" choice (preset banners spec §7.2): `None` untouched (what the
+    /// user wears shows), `Some(None)` removed, `Some(Some(code))` chosen; sent with "Save" or
+    /// "Use in all communities" as `preset`. Only on a server with preset banners.
+    pub preset: Option<Option<PresetCode>>,
+    /// The preset draft "Wear it here" replaced when it was turned on (restored when it is
+    /// turned off again before a save).
+    pub preset_before_wear: Option<Option<Option<PresetCode>>>,
+    /// The flag and "Wear it here" drafts as they were before the first built-in banner picked
+    /// since the last other first choice (a pick takes the flag off and turns "Wear it here"
+    /// off): "Save without it" gives them back, so that a save refused for its preset does
+    /// not take off what the user never asked to remove.
+    pub before_preset: Option<(Option<Option<FlagCode>>, Option<bool>)>,
+    /// The preset and "Wear it here" drafts as they were before the first flag picked since
+    /// the last other first choice: "Save without the flag" gives them back.
+    pub before_flag: Option<(Option<Option<PresetCode>>, Option<bool>)>,
     /// What the last "Use in all communities" wore that a community may not show: what its
     /// answer's `hidden` counts (#1541).
     pub everywhere_hidden: HiddenKind,
@@ -175,12 +190,22 @@ pub enum HiddenKind {
 }
 
 impl State {
+    /// Forgets what the last flag or built-in banner pick took off ([`State::before_flag`],
+    /// [`State::before_preset`]): another first choice, "Remove" or a saved write makes it
+    /// the draft.
+    pub fn forget_first_choice(&mut self) {
+        self.before_flag = None;
+        self.before_preset = None;
+    }
+
     /// The draft as the store's selectors read it.
     #[must_use]
     pub fn draft(&self) -> PickerDraft {
         PickerDraft {
             banner: self.banner,
             personal: self.personal,
+            flag: self.flag,
+            preset: self.preset,
         }
     }
 }
@@ -219,6 +244,11 @@ pub enum Message {
     FlagClear,
     /// "Save without the flag", after a save refused for the flag (`MISSING_PERMISSIONS`).
     SaveWithoutFlag,
+    /// A built-in banner's tile, or `None` for "Remove built-in banner" (preset banners).
+    PickPreset(Option<PresetCode>),
+    /// "Save without it", after a save refused for its built-in banner
+    /// (`MISSING_PERMISSIONS`).
+    SaveWithoutPreset,
 }
 
 /// What the user wears in a community: banner and font ids.
@@ -379,18 +409,50 @@ pub fn preview_flag(app: &App, state: &State, guild: Option<Snowflake>) -> Optio
     shown_flag(app, state, guild)
 }
 
-/// What the flag draft sends: kept untouched, else set or cleared.
-fn flag_patch(state: &State, app: &App) -> Patch<FlagCode> {
-    match state.flag {
-        Some(flag) if app.flag_banners_shown() => flag.map_or(Patch::Clear, Patch::Set),
-        _ => Patch::Keep,
-    }
-}
-
 /// Whether a write carrying a flag part would leave on a connection that is not live: the
 /// gate would strip it and the rest would read "Saved". It waits, as the personal part does.
 fn flag_waits(app: &App, flag: bool) -> bool {
     flag && !app.flag_banners_live()
+}
+
+/// The built-in banner the picker shows as chosen (preset banners spec §7.2): the draft, else
+/// what is worn in `guild`. `None` without the capability.
+#[must_use]
+pub fn shown_preset(app: &App, state: &State, guild: Option<Snowflake>) -> Option<PresetCode> {
+    if !app.preset_banners_shown() {
+        return None;
+    }
+    state.preset.unwrap_or_else(|| worn_preset(app, guild))
+}
+
+/// The built-in banner the sample rows draw: the one shown as chosen while members see presets
+/// here (not after `preset_displayed: false`: the samples preview the picture banner then), a
+/// flag the samples draw winning (the rows' precedence), and only a code this build has a
+/// recipe for.
+#[must_use]
+pub fn preview_preset(app: &App, state: &State, guild: Option<Snowflake>) -> Option<PresetCode> {
+    if !picker_presets(app, guild).displayed || preview_flag(app, state, guild).is_some() {
+        return None;
+    }
+    shown_preset(app, state, guild)
+        .filter(|code| crate::widgets::preset_banner::catalogue::get(code.as_str()).is_some())
+}
+
+/// The `flag` and `preset` a save of the draft in `guild` sends, by the one first choice rule
+/// (`selectors::cosmetics::first_choice_patches`): a picked preset goes with `flag: null` when
+/// a flag was worn and flags are live.
+fn first_choice(
+    state: &State,
+    app: &App,
+    guild: Option<Snowflake>,
+) -> (Patch<FlagCode>, Patch<PresetCode>) {
+    first_choice_patches(app, guild, &state.draft())
+}
+
+/// Whether a write carrying a preset part would leave on a connection that is not live: the
+/// gate would strip it and the rest would read "Saved". It waits, as a flag part does.
+fn preset_waits(app: &App, preset: bool) -> bool {
+    preset && !app.preset_banners_live()
 }
 
 /// Whether "Remove" in the sheet of `guild` clears the user's own banner there: it is worn
@@ -430,6 +492,9 @@ pub fn draft_choice(state: &State) -> SetCosmetics {
         flag: state
             .flag
             .map_or(Patch::Keep, |flag| flag.map_or(Patch::Clear, Patch::Set)),
+        preset: state.preset.map_or(Patch::Keep, |preset| {
+            preset.map_or(Patch::Clear, Patch::Set)
+        }),
     }
 }
 
@@ -449,9 +514,15 @@ pub fn update(
         // 2026-11-30). A flag picked AFTERWARDS keeps this banner as its fallback.
         Message::Banner(id) => {
             state.banner = Some(id);
+            state.forget_first_choice();
             if shown_flag(app, state, guild).is_some() {
                 state.flag = Some(None);
                 state.flag_before_wear = None;
+            }
+            // A built-in banner likewise (preset banners): it would cover the banner picked.
+            if shown_preset(app, state, guild).is_some() {
+                state.preset = Some(None);
+                state.preset_before_wear = None;
             }
             state.sent = None;
             Vec::new()
@@ -509,8 +580,39 @@ pub fn update(
         // One of a flag, the user's own banner, or neither: a flag turns "Wear it here" off.
         Message::FlagPick(code) => {
             if app.flag_banners_shown() {
+                state.before_preset = None;
+                if state.before_flag.is_none() {
+                    state.before_flag = Some((state.preset, state.personal));
+                }
                 state.flag = Some(Some(code));
                 state.flag_before_wear = None;
+                if wears_personal(state, app, guild).is_some() {
+                    state.personal = Some(false);
+                }
+                // One of a flag and a built-in banner (preset banners spec §7.2).
+                if shown_preset(app, state, guild).is_some() {
+                    state.preset = Some(None);
+                    state.preset_before_wear = None;
+                }
+                state.sent = None;
+            }
+            Vec::new()
+        }
+        // One of a built-in banner, a flag, the user's own banner, or none (preset banners
+        // spec §7.2): a preset takes the flag off and turns "Wear it here" off. The tile
+        // already picked keeps it picked.
+        Message::PickPreset(Some(code)) => {
+            if app.preset_banners_shown() {
+                state.before_flag = None;
+                if state.before_preset.is_none() {
+                    state.before_preset = Some((state.flag, state.personal));
+                }
+                state.preset = Some(Some(code));
+                state.preset_before_wear = None;
+                if shown_flag(app, state, guild).is_some() {
+                    state.flag = Some(None);
+                    state.flag_before_wear = None;
+                }
                 if wears_personal(state, app, guild).is_some() {
                     state.personal = Some(false);
                 }
@@ -518,8 +620,31 @@ pub fn update(
             }
             Vec::new()
         }
+        // "Remove built-in banner".
+        Message::PickPreset(None) => {
+            if app.preset_banners_shown() {
+                state.forget_first_choice();
+                state.preset = Some(None);
+                state.preset_before_wear = None;
+                state.sent = None;
+            }
+            Vec::new()
+        }
+        // What the refused pick took off comes back: the flag, "Wear it here".
+        Message::SaveWithoutPreset => {
+            state.preset = None;
+            if let Some((flag, personal)) = state.before_preset.take() {
+                state.flag = flag;
+                state.personal = personal;
+            }
+            match (guild, state.sent) {
+                (Some(_), Some(Sent::Save)) => update(state, Message::Save, app, guild),
+                _ => update(state, Message::Everywhere, app, guild),
+            }
+        }
         Message::FlagClear => {
             if app.flag_banners_shown() {
+                state.forget_first_choice();
                 state.flag = Some(None);
                 state.flag_before_wear = None;
                 state.sent = None;
@@ -535,7 +660,7 @@ pub fn update(
             }
             let mut choice = draft_choice(state);
             choice.personal_nameplate_id = personal_patch(state, app, Some(guild));
-            choice.flag = flag_patch(state, app);
+            (choice.flag, choice.preset) = first_choice(state, app, Some(guild));
             if keeps(&choice) {
                 return Vec::new();
             }
@@ -555,9 +680,18 @@ pub fn update(
                         .my_guild
                         .get(&guild)
                         .is_some_and(|mine| mine.flag.is_some()));
+            // The built-in banner goes too when one is worn here, displayed or not (preset
+            // banners spec §7.2); a drafted one is dropped from the draft.
+            let presets = picker_presets(app, Some(guild));
+            let preset = presets.remove();
             // Checked before anything changes: a write that would wait changes no draft.
-            if flag_waits(app, stored_flag) {
+            if flag_waits(app, stored_flag) || preset_waits(app, !preset.is_keep()) {
                 return Vec::new();
+            }
+            state.forget_first_choice();
+            if presets.shown {
+                state.preset = Some(None);
+                state.preset_before_wear = None;
             }
             // The user's own banner comes off too when it is worn here: "Remove" takes off
             // what the community shows (personal name banners, Task 8).
@@ -583,11 +717,17 @@ pub fn update(
                     name_font_id: Patch::Clear,
                     personal_nameplate_id: personal,
                     flag,
+                    preset,
                 },
             }]
         }
+        // What the refused pick took off comes back: the preset, "Wear it here".
         Message::SaveWithoutFlag => {
             state.flag = None;
+            if let Some((preset, personal)) = state.before_flag.take() {
+                state.preset = preset;
+                state.personal = personal;
+            }
             match (guild, state.sent) {
                 (Some(_), Some(Sent::Save)) => update(state, Message::Save, app, guild),
                 _ => update(state, Message::Everywhere, app, guild),
@@ -996,6 +1136,7 @@ fn everywhere_choice(state: &State, app: &App, guild: Option<Snowflake>) -> SetC
             } else {
                 patch(shown.banner)
             };
+            let (first_flag, first_preset) = first_choice(state, app, guild);
             SetCosmetics {
                 nameplate_id,
                 name_font_id: patch(shown.font),
@@ -1007,7 +1148,7 @@ fn everywhere_choice(state: &State, app: &App, guild: Option<Snowflake>) -> SetC
                 // wear (the feature off for them) would make the server refuse the whole
                 // write, so an untouched hidden flag is kept as each community has it.
                 flag: match state.flag {
-                    Some(_) => flag_patch(state, app),
+                    Some(_) => first_flag,
                     None => worn_flag(app, guild)
                         .filter(|_| {
                             app.cosmetics
@@ -1017,12 +1158,24 @@ fn everywhere_choice(state: &State, app: &App, guild: Option<Snowflake>) -> SetC
                         })
                         .map_or(Patch::Keep, Patch::Set),
                 },
+                // The built-in banner shown here likewise (preset banners): a stored one goes
+                // along only while members see it.
+                preset: match state.preset {
+                    Some(_) => first_preset,
+                    None => worn_preset(app, guild)
+                        .filter(|_| picker_presets(app, guild).displayed)
+                        .map_or(Patch::Keep, Patch::Set),
+                },
             }
         }
-        None => SetCosmetics {
-            flag: flag_patch(state, app),
-            ..draft_choice(state)
-        },
+        None => {
+            let (flag, preset) = first_choice(state, app, None);
+            SetCosmetics {
+                flag,
+                preset,
+                ..draft_choice(state)
+            }
+        }
     }
 }
 
@@ -1031,14 +1184,16 @@ fn everywhere_choice(state: &State, app: &App, guild: Option<Snowflake>) -> SetC
 /// connection is not live ([`personal_waits`]); `guild` is the sheet's.
 #[must_use]
 pub fn can_save(state: &State, app: &App, guild: Option<Snowflake>) -> bool {
-    let flag = !flag_patch(state, app).is_keep();
+    let (flag, preset) = first_choice(state, app, guild);
     guild.is_some()
         && (!keeps(&SetCosmetics {
-            flag: flag_patch(state, app),
+            flag,
+            preset,
             ..draft_choice(state)
         }) || state.personal.is_some())
         && !personal_waits(app, state.personal.is_some())
-        && !flag_waits(app, flag)
+        && !flag_waits(app, !flag.is_keep())
+        && !preset_waits(app, !preset.is_keep())
 }
 
 /// Whether "Remove" can be sent now: not while it would take off a flag on a connection that
@@ -1053,13 +1208,24 @@ pub fn can_remove(state: &State, app: &App, guild: Snowflake) -> bool {
                 .get(&guild)
                 .is_some_and(|mine| mine.flag.is_some()));
     !flag_waits(app, stored)
+        && !preset_waits(app, !picker_presets(app, Some(guild)).remove().is_keep())
 }
 
 /// The user's own choices in `guild` the "Flag" needs, once per opening of the sheet: on a
 /// server with flag banners (the "Your banner" card asks for them on one with personal
 /// banners; the store asks once either way).
 pub fn sync_flag(state: &mut State, app: &App, guild: Snowflake) -> Vec<UserAction> {
-    if !app.flag_banners_shown() || state.flag_asked == Some(guild) {
+    // A saved write makes the draft what is worn: nothing to give back after it.
+    if state.sent.is_some()
+        && !app.cosmetics.picker_saving()
+        && app.cosmetics.picker.saved
+        && app.cosmetics.picker.error.is_none()
+    {
+        state.forget_first_choice();
+    }
+    // Built-in banners need them too (`preset`, `preset_displayed`).
+    if !(app.flag_banners_shown() || app.preset_banners_shown()) || state.flag_asked == Some(guild)
+    {
         return Vec::new();
     }
     state.flag_asked = Some(guild);
@@ -1074,6 +1240,7 @@ pub fn can_use_everywhere(state: &State, app: &App, guild: Option<Snowflake>) ->
     !keeps(&choice)
         && !personal_waits(app, !choice.personal_nameplate_id.is_keep())
         && !flag_waits(app, !choice.flag.is_keep())
+        && !preset_waits(app, !choice.preset.is_keep())
 }
 
 /// The picture the sample rows draw: the chosen banner's animation, looping, from its first
@@ -1118,6 +1285,45 @@ pub fn sample_flag(
         _ => Motion::Still,
     };
     Some((handle, motion))
+}
+
+/// The built-in banner the sample rows draw (preset banners spec §7.2): its raster once
+/// painted, at the sample rows' texture size; `None` while it has none, or without one to
+/// preview ([`preview_preset`]): the samples then draw the banner. Moving while banners may
+/// animate (the picker's preview plays with no hover, as a flag's does), its recipe moves and
+/// motion can be drawn (`preset_banner::motion::available`); else still.
+#[must_use]
+pub fn sample_preset(
+    cx: Context<'_>,
+) -> Option<(
+    crate::widgets::preset_banner::Banner,
+    crate::widgets::preset_banner::Motion,
+)> {
+    use crate::widgets::preset_banner::{Lookup, Motion, motion};
+    let code = preview_preset(cx.app, cx.state, cx.guild)?;
+    let Lookup::Ready(banner) = cx.media.presets.lookup(&code, sample_preset_texture()) else {
+        return None;
+    };
+    let moving = match cx.media.preview_preset_motion() {
+        Some(since)
+            if motion::moves(banner.recipe)
+                && motion::available()
+                && crate::screens::entity_settings::guild::banners::animation_allowed(cx.app) =>
+        {
+            Motion::Moving { since }
+        }
+        _ => Motion::Still,
+    };
+    Some((banner, moving))
+}
+
+/// The texture size the sample rows' built-in banner is painted at: a plain member row's.
+#[must_use]
+pub fn sample_preset_texture() -> (u32, u32) {
+    crate::widgets::preset_banner::texture_for_row(iced::Size::new(
+        super::member_list::ROW_WIDTH,
+        super::member_list::PLAIN_ROW_HEIGHT,
+    ))
 }
 
 /// The animation the open picker's sample rows play ([`sample_picture`]), for the shell to
@@ -1175,15 +1381,19 @@ pub fn samples<'a>(cx: Context<'_>) -> Element<'a, Message> {
     let avatar = media::user_avatar(cx.app, me, cx.guild);
     let [current, other] = sample_themes(palette::view_theme());
     let around = sample_backdrop(cx.guild, &current);
+    let preset = sample_preset(cx);
     let sample = |theme: Theme| {
         // The banner of the theme the sample row is drawn in.
         let flag = sample_flag(cx, palette::is_light(&theme));
-        super::member_list::sample_row(
+        // A built-in banner when no flag draws (one art for both themes).
+        let preset = if flag.is_none() { preset.clone() } else { None };
+        super::member_list::sample_row_with_preset(
             cx.media.avatar(&avatar, media::Animate::No),
             &name,
             font,
             picture.as_ref(),
             flag.as_ref(),
+            preset.as_ref(),
             theme,
             around,
         )
@@ -1205,7 +1415,7 @@ fn sample_backdrop(guild: Option<Snowflake>, theme: &Theme) -> iced::Color {
     }
 }
 
-fn section_title<'a>(title: &str) -> Element<'a, Message> {
+pub(super) fn section_title<'a>(title: &str) -> Element<'a, Message> {
     text(title.to_owned())
         .size(SECTION_TITLE_SIZE)
         .line_height(Pixels(SECTION_TITLE_LINE))
@@ -1227,7 +1437,7 @@ fn subtitle<'a>(title: &str) -> Element<'a, Message> {
 }
 
 /// The style of a pickable box, its border the brand's when `selected`.
-fn choice_style(selected: bool) -> impl Fn(&Theme, button::Status) -> button::Style {
+pub(super) fn choice_style(selected: bool) -> impl Fn(&Theme, button::Status) -> button::Style {
     move |theme: &Theme, status: button::Status| {
         let colors = theme.colors();
         let background = match status {
@@ -1464,6 +1674,7 @@ pub fn status_line<'a>(app: &App, state: &State) -> Option<Element<'a, Message>>
 pub fn body<'a>(cx: Context<'_>) -> Element<'a, Message> {
     column![samples(cx)]
         .push(super::flag_picker::section(cx))
+        .push(super::preset_picker::section(cx))
         .push(banners(cx))
         .push(fonts(cx))
         .spacing(SECTION_GAP)
@@ -1483,6 +1694,7 @@ pub fn body_with_card<'a, M: 'a>(
     };
     column![samples(cx).map(map), card]
         .push(super::flag_picker::section(cx).map(|section| section.map(map)))
+        .push(super::preset_picker::section(cx).map(|section| section.map(map)))
         .push(banners(cx).map(map))
         .push(fonts(cx).map(map))
         .spacing(SECTION_GAP)

@@ -169,6 +169,17 @@ pub struct State {
     /// When the picker's samples began to wave their flag, and which one.
     flag_preview: Option<Duration>,
     flag_preview_code: Option<fluxer_proto::models::FlagCode>,
+    /// The built-in banners' rasters (preset banners spec §6.2): those of the open picker's
+    /// samples and tiles and of the member list's rows near its viewport, painted on each
+    /// request pass ([`prepare_presets`]), at most `preset_banner::raster::MAX_TEXTURES`
+    /// wanted and `SLACK` more.
+    pub presets: crate::widgets::preset_banner::Cache,
+    /// A built-in banner moves on screen ([`preset_moving`]): the shell ticks the animation
+    /// clock while it does (or a flag waves), and only then.
+    pub preset_moving: bool,
+    /// When the picker's samples began to move their built-in banner, and which one.
+    preset_preview: Option<Duration>,
+    preset_preview_code: Option<fluxer_proto::models::PresetCode>,
 }
 
 /// A hovered reaction pill: its message, its custom emoji, and the clock when the hover
@@ -335,6 +346,44 @@ impl State {
             None => {
                 self.flag_preview = None;
                 self.flag_preview_code = None;
+            }
+        }
+    }
+
+    /// How long the built-in banner of `user`'s member list row has moved (preset banners spec
+    /// §5.3): as a flag waves ([`State::member_flag_wave`]), from the moment the pointer had
+    /// rested on the row for [`BANNER_DWELL`] with the list still, on the animation clock;
+    /// `None` before, and while the row is not hovered.
+    #[must_use]
+    pub fn member_preset_motion(&self, user: Snowflake) -> Option<f32> {
+        self.member_flag_wave(user)
+    }
+
+    /// How long the cosmetics picker's samples have shown their built-in banner moving, on the
+    /// animation clock (the preview's start, [`State::follow_preset_preview`]).
+    #[must_use]
+    pub fn preview_preset_motion(&self) -> Option<f32> {
+        self.preset_preview
+            .map(|since| self.elapsed.saturating_sub(since).as_secs_f32())
+    }
+
+    /// The open cosmetics picker's samples move a built-in banner now (`Some` code) or not: a
+    /// new one starts from the still at the window's clock read by `now`.
+    pub fn follow_preset_preview(
+        &mut self,
+        preset: Option<fluxer_proto::models::PresetCode>,
+        now: impl FnOnce() -> Duration,
+    ) {
+        match preset {
+            Some(code) if self.preset_preview_code == Some(code) => {}
+            Some(code) => {
+                self.elapsed = now();
+                self.preset_preview = Some(self.elapsed);
+                self.preset_preview_code = Some(code);
+            }
+            None => {
+                self.preset_preview = None;
+                self.preset_preview_code = None;
             }
         }
     }
@@ -1227,6 +1276,142 @@ pub fn prepare_flags_now(model: &MainModel, app: &App, local: &mut crate::app::L
     local.media.flags.prepare_now(&keys, tones);
 }
 
+/// The preset rasters the screen draws (preset banners spec §6.2): the open picker's first
+/// (its samples' preview at a plain row's texture size, then its twenty tiles at the tile's,
+/// `preset_picker::tile_texture`), then the member list's rows in and near its viewport that
+/// wear a built-in banner and draw no flag, nearest the viewport's middle first, each at its
+/// row's texture size; one key for every row of one code and height. Empty without the
+/// capability (no section shows, no row carries a preset), and no key for a code this build
+/// has no recipe for (the row draws its picture banner).
+#[must_use]
+pub fn presets_wanted(
+    model: &MainModel,
+    app: &App,
+    local: &crate::app::Local,
+) -> Vec<crate::widgets::preset_banner::raster::Key> {
+    use crate::widgets::preset_banner::{PresetCode, catalogue, texture_for_row};
+    let mut keys = Vec::new();
+    if app.preset_banners_shown()
+        && let Some(guild) = picker_open(app, local)
+    {
+        let state = match guild {
+            Some(_) => &local.account.community_profile.picker,
+            None => &local.settings.profile.name_style,
+        };
+        if let Some(code) = super::cosmetics_picker::preview_preset(app, state, guild) {
+            let size = super::cosmetics_picker::sample_preset_texture();
+            keys.push((code, size.0, size.1));
+        }
+        let size = super::preset_picker::tile_texture();
+        for recipe in catalogue::all() {
+            if let Some(code) = PresetCode::new(recipe.code) {
+                let key = (code, size.0, size.1);
+                if !keys.contains(&key) {
+                    keys.push(key);
+                }
+            }
+        }
+    }
+    for member in near_viewport_by_distance(model, local) {
+        let Some(cosmetics) = member.cosmetics.as_ref() else {
+            continue;
+        };
+        let Some(code) = cosmetics.preset else {
+            continue;
+        };
+        if catalogue::get(code.as_str()).is_none() {
+            continue;
+        }
+        let kind = members_kind(model);
+        // A row whose flag draws needs no preset (spec §7.1's precedence); one whose flag has
+        // no art, or is still pending, falls to the preset (as `member_row` draws it).
+        if matches!(
+            super::member_list::row_flag(member, kind, &local.media),
+            Some(crate::widgets::flag_banner::Lookup::Ready(_))
+        ) {
+            continue;
+        }
+        let size = texture_for_row(iced::Size::new(
+            super::member_list::ROW_WIDTH,
+            super::member_list::row_height(member, kind),
+        ));
+        let key = (code, size.0, size.1);
+        if !keys.contains(&key) {
+            keys.push(key);
+        }
+    }
+    keys
+}
+
+/// The paintings the presets the screen draws ([`presets_wanted`]) need now (the shell calls it
+/// on each request pass and runs each job off the UI thread: `Job::task`). Nothing is painted
+/// here, and nothing is requested.
+pub fn prepare_presets(
+    model: &MainModel,
+    app: &App,
+    local: &mut crate::app::Local,
+) -> Vec<crate::widgets::preset_banner::raster::Job> {
+    let keys = presets_wanted(model, app, local);
+    local.media.presets.prepare(&keys)
+}
+
+/// [`prepare_presets`] with every job run here, as the shell would deliver them (tests and
+/// screenshots, which have no executor).
+pub fn prepare_presets_now(model: &MainModel, app: &App, local: &mut crate::app::Local) {
+    let keys = presets_wanted(model, app, local);
+    local.media.presets.prepare_now(&keys);
+}
+
+/// The built-in banner the open cosmetics picker's samples show, if any.
+#[must_use]
+pub fn picker_preset(
+    app: &App,
+    local: &crate::app::Local,
+) -> Option<fluxer_proto::models::PresetCode> {
+    let guild = picker_open(app, local)?;
+    let state = match guild {
+        Some(_) => &local.account.community_profile.picker,
+        None => &local.settings.profile.name_style,
+    };
+    super::cosmetics_picker::preview_preset(app, state, guild)
+}
+
+/// Whether a built-in banner moves on screen now (preset banners spec §5.3, §6.4): a member
+/// list row near the viewport drawing a preset whose recipe moves and whose raster is ready
+/// (no ready flag before it), hovered and rested on with banners allowed to animate
+/// ([`member_banner_animates`]); or the open picker's samples showing a moving preset while
+/// banners may animate; and only while motion can be drawn
+/// (`preset_banner::motion::available`: the wgpu renderer, its objects and the flags' not
+/// failed, `FLUXER_NO_FLAG_WAVE` not set). The shell runs the animation clock only then (or
+/// while a flag waves, [`flag_waving`]).
+#[must_use]
+pub fn preset_moving(model: &MainModel, app: &App, local: &crate::app::Local) -> bool {
+    use crate::widgets::preset_banner::{Lookup, motion};
+    if !motion::available() {
+        return false;
+    }
+    let state = &local.media;
+    let kind = members_kind(model);
+    let row = near_viewport(model, local).into_iter().any(|member| {
+        member_banner_animates(app, state, member.user_id)
+            && state.member_preset_motion(member.user_id).is_some()
+            && !matches!(
+                super::member_list::row_flag(member, kind, state),
+                Some(crate::widgets::flag_banner::Lookup::Ready(_))
+            )
+            && matches!(
+                super::member_list::row_preset(member, kind, state),
+                Some(Lookup::Ready(banner)) if motion::moves(banner.recipe)
+            )
+    });
+    row || (picker_preset(app, local).is_some_and(|code| {
+        matches!(
+            state.presets.lookup(&code, super::cosmetics_picker::sample_preset_texture()),
+            Lookup::Ready(banner) if motion::moves(banner.recipe)
+        )
+    }) && crate::screens::entity_settings::guild::banners::animation_allowed(app))
+}
+
 /// Whether a flag waves on screen now (flag banners, #1528): a member list row near the
 /// viewport wearing a flag whose raster is ready, hovered and rested on with banners allowed
 /// to animate ([`member_banner_animates`]); or the open picker's samples showing a flag while
@@ -1343,22 +1528,40 @@ pub fn banner_animation_wanted(
 
 /// When the hovered member list row's banner animation becomes due, on the window's
 /// animation clock: its row hovered and animating ([`member_banner_animates`]), its banner
-/// animated, the pointer not yet rested on it for [`BANNER_DWELL`]. The shell wakes then
-/// (the clock stands still while nothing plays) and asks for it. `None` when nothing waits.
+/// animated (or a flag worn, or a ready built-in banner whose recipe moves, drawn with no
+/// ready flag before it, while motion can be drawn: [`preset_moving`]'s row), the pointer
+/// not yet rested on it for [`BANNER_DWELL`]. The shell wakes then (the clock stands still
+/// while nothing plays) and asks for it, or starts the preset's motion. `None` when nothing
+/// waits.
 #[must_use]
 pub fn banner_dwell_due(
     model: &MainModel,
     app: &App,
     local: &crate::app::Local,
 ) -> Option<Duration> {
+    use crate::widgets::preset_banner::{Lookup, motion};
     let state = &local.media;
     let scale = banner_scale(app, state);
+    let kind = members_kind(model);
     near_viewport(model, local).into_iter().find_map(|member| {
         let cosmetics = member.cosmetics.as_ref()?;
         // A flag waves after the same rest (flag banners, #1528), whatever its banner.
         let flag = cosmetics.flag.is_some();
+        // A built-in banner moves after it too (preset banners spec §5.3), as
+        // [`preset_moving`] counts it: ready, moving, no ready flag drawn over it.
+        let preset = cosmetics.preset.is_some()
+            && motion::available()
+            && !matches!(
+                super::member_list::row_flag(member, kind, state),
+                Some(crate::widgets::flag_banner::Lookup::Ready(_))
+            )
+            && matches!(
+                super::member_list::row_preset(member, kind, state),
+                Some(Lookup::Ready(banner)) if motion::moves(banner.recipe)
+            );
         let banner = cosmetics.banner.as_ref();
         if !flag
+            && !preset
             && banner
                 .and_then(|banner| banner.animated_at(scale))
                 .is_none()

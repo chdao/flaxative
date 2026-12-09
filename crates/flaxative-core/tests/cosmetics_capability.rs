@@ -546,6 +546,7 @@ fn cosmetics_variants() -> Vec<ApiRequest> {
         name_font_id: Patch::Clear,
         personal_nameplate_id: Patch::Keep,
         flag: fluxer_proto::models::Patch::Keep,
+        preset: fluxer_proto::models::Patch::Keep,
     };
     vec![
         ApiRequest::CosmeticsCatalogue,
@@ -621,6 +622,7 @@ fn cosmetics_actions() -> Vec<UserAction> {
         name_font_id: Patch::Keep,
         personal_nameplate_id: Patch::Keep,
         flag: fluxer_proto::models::Patch::Keep,
+        preset: fluxer_proto::models::Patch::Keep,
     };
     vec![
         UserAction::SaveCosmetics {
@@ -1126,6 +1128,7 @@ fn two_supported_accounts_with_colliding_guilds_stay_apart() {
                 name_font_id: Patch::Keep,
                 personal_nameplate_id: Patch::Keep,
                 flag: fluxer_proto::models::Patch::Keep,
+                preset: fluxer_proto::models::Patch::Keep,
             },
         },
         UserAction::BlockNameplateHere {

@@ -2309,6 +2309,7 @@ fn spec_contract_cosmetics_types() {
             name_font_id: Patch::Clear,
             personal_nameplate_id: Patch::Keep,
             flag: fluxer_proto::models::Patch::Keep,
+            preset: fluxer_proto::models::Patch::Keep,
         }),
     );
     request(
@@ -2625,6 +2626,7 @@ fn spec_contract_personal_nameplates() {
             name_font_id: Patch::Keep,
             personal_nameplate_id: Patch::Set(id),
             flag: fluxer_proto::models::Patch::Keep,
+            preset: fluxer_proto::models::Patch::Keep,
         }),
     );
     request(

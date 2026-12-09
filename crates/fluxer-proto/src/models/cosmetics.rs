@@ -28,6 +28,15 @@
 //! code, and the client draws the flag from art it has. Advertised as `features.flag_banners`
 //! and READY's `flag_banners`. No `Debug` prints the code (a member's `Debug` would otherwise
 //! name their country).
+//!
+//! Preset name banners (preset banners spec, 2026-12-08): [`PresetCode`],
+//! [`MemberCosmetics::preset`], the `preset` part of [`SetCosmetics`] and
+//! [`MyGuildCosmetics::preset`] / [`MyGuildCosmetics::preset_displayed`]. A preset is one of the
+//! fork's built-in banners (`PRESET_BANNER_CODES`), drawn by the client from a recipe it ships:
+//! the server sends only the code. Advertised as `features.preset_banners` and READY's
+//! `preset_banners`. A member wears at most one of a flag and a preset (the server's rule); the
+//! moderator reset has no preset part (`nameplate: true` and `{}` take it off). No `Debug`
+//! prints the code.
 
 use std::fmt;
 
@@ -371,6 +380,74 @@ impl<'de> Deserialize<'de> for FlagCode {
     }
 }
 
+/// The longest preset code, in bytes (`^[a-z][a-z0-9_]{1,15}$`).
+const PRESET_CODE_MAX: usize = 16;
+
+/// A built-in name banner a member wears (preset banners spec §4.1): 2 to 16 characters,
+/// `^[a-z][a-z0-9_]{1,15}$` (lower case keeps it apart from a [`FlagCode`]). Anything else is
+/// refused when read (and so dropped by the lenient readers). Whether the code is one of the
+/// server's list is the server's check: a well-formed code the client has no recipe for
+/// (`zz_future`) is carried, and draws the fallback banner. It is only ever looked up in a
+/// fixed table, never turned into a path, a URL, a size or a shader parameter.
+///
+/// Sixteen bytes inline, zero-padded (a code is never empty and never holds a zero byte), so it
+/// is `Copy` and a cheap cache key. Its `Debug` is `PresetCode(..)`: it never names the code
+/// (a member's `Debug` would pair the member with a choice), as [`FlagCode`] never does.
+#[derive(Clone, Copy, PartialEq, Eq, Hash, PartialOrd, Ord)]
+pub struct PresetCode {
+    bytes: [u8; PRESET_CODE_MAX],
+}
+
+impl PresetCode {
+    /// `Some` when `text` has the shape of a preset code (see [`PresetCode`]).
+    #[must_use]
+    pub fn new(text: &str) -> Option<PresetCode> {
+        let raw = text.as_bytes();
+        let valid = (2..=PRESET_CODE_MAX).contains(&raw.len())
+            && raw[0].is_ascii_lowercase()
+            && raw[1..]
+                .iter()
+                .all(|&b| b.is_ascii_lowercase() || b.is_ascii_digit() || b == b'_');
+        if !valid {
+            return None;
+        }
+        let mut bytes = [0u8; PRESET_CODE_MAX];
+        bytes[..raw.len()].copy_from_slice(raw);
+        Some(PresetCode { bytes })
+    }
+
+    /// The code, as the server sent it (`ocean`).
+    #[must_use]
+    pub fn as_str(&self) -> &str {
+        let len = self
+            .bytes
+            .iter()
+            .position(|&b| b == 0)
+            .unwrap_or(PRESET_CODE_MAX);
+        // Only ASCII is ever stored (`new`).
+        std::str::from_utf8(&self.bytes[..len]).unwrap_or_default()
+    }
+}
+
+impl fmt::Debug for PresetCode {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        f.write_str("PresetCode(..)")
+    }
+}
+
+impl Serialize for PresetCode {
+    fn serialize<S: Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        serializer.serialize_str(self.as_str())
+    }
+}
+
+impl<'de> Deserialize<'de> for PresetCode {
+    fn deserialize<D: Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        let text = <std::borrow::Cow<'de, str>>::deserialize(deserializer)?;
+        PresetCode::new(&text).ok_or_else(|| de::Error::custom("not a preset code"))
+    }
+}
+
 /// `GuildMember.cosmetics`: what a member wears in that community. The server leaves the key
 /// out when both are `null` and writes both otherwise; each part that does not parse is
 /// `None`.
@@ -390,13 +467,27 @@ pub struct MemberCosmetics {
         skip_serializing_if = "Option::is_none"
     )]
     pub flag: Option<FlagCode>,
+    /// The built-in banner the member wears (preset banners spec §4.2), when listed and allowed:
+    /// absent, `null` or anything that is not a [`PresetCode`] reads as `None`; a well-formed
+    /// code the client has no recipe for is kept. Written only when set, so a member without
+    /// one is written exactly as before. A client whose live READY did not list
+    /// `preset_banners` draws none even when a payload carries one.
+    #[serde(
+        default,
+        deserialize_with = "lenient_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub preset: Option<PresetCode>,
 }
 
 impl MemberCosmetics {
-    /// Neither a banner, a font nor a flag.
+    /// Neither a banner, a font, a flag nor a preset.
     #[must_use]
     pub fn is_empty(&self) -> bool {
-        self.nameplate.is_none() && self.name_font.is_none() && self.flag.is_none()
+        self.nameplate.is_none()
+            && self.name_font.is_none()
+            && self.flag.is_none()
+            && self.preset.is_none()
     }
 }
 
@@ -565,6 +656,12 @@ pub struct SetCosmetics {
     /// strips it otherwise).
     #[serde(default, skip_serializing_if = "Patch::is_keep")]
     pub flag: Patch<FlagCode>,
+    /// The built-in banner to wear (preset banners spec §4.2): set, cleared (`null`) or kept
+    /// (absent). Sent only to a server whose READY on this connection listed `preset_banners`
+    /// (`flaxative_core` strips it otherwise). The server keeps at most one of a flag and a
+    /// preset, and refuses a request that sets both.
+    #[serde(default, skip_serializing_if = "Patch::is_keep")]
+    pub preset: Patch<PresetCode>,
 }
 
 impl SetCosmetics {
@@ -587,6 +684,15 @@ impl SetCosmetics {
         }
     }
 
+    /// The same choice without its preset: what a server without preset banners is sent.
+    #[must_use]
+    pub fn without_preset(self) -> Self {
+        Self {
+            preset: Patch::Keep,
+            ..self
+        }
+    }
+
     /// Nothing is changed: every part is kept.
     #[must_use]
     pub fn changes_nothing(&self) -> bool {
@@ -594,6 +700,7 @@ impl SetCosmetics {
             && self.name_font_id.is_keep()
             && self.personal_nameplate_id.is_keep()
             && self.flag.is_keep()
+            && self.preset.is_keep()
     }
 }
 
@@ -611,6 +718,7 @@ impl fmt::Debug for SetCosmetics {
             .field("name_font_id", &part(self.name_font_id))
             .field("personal_nameplate_id", &part(self.personal_nameplate_id))
             .field("flag", &part(self.flag))
+            .field("preset", &part(self.preset))
             .finish()
     }
 }
@@ -1093,6 +1201,23 @@ pub struct MyGuildCosmetics {
         skip_serializing_if = "Option::is_none"
     )]
     pub flag_displayed: Option<bool>,
+    /// The built-in banner the user chose here (preset banners spec §4.2), shown or not; `None`
+    /// for none, on a server without preset banners, or when it does not parse.
+    #[serde(
+        default,
+        deserialize_with = "lenient_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub preset: Option<PresetCode>,
+    /// Whether a preset is displayed here: member cosmetics and preset banners are both on for
+    /// the user. `None` from a server without preset banners (the key is absent) or when
+    /// unreadable.
+    #[serde(
+        default,
+        deserialize_with = "lenient_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub preset_displayed: Option<bool>,
 }
 
 impl fmt::Debug for MyGuildCosmetics {
@@ -1104,6 +1229,8 @@ impl fmt::Debug for MyGuildCosmetics {
             .field("personal_displayed", &self.personal_displayed)
             .field("flag", &self.flag.is_some())
             .field("flag_displayed", &self.flag_displayed)
+            .field("preset", &self.preset.is_some())
+            .field("preset_displayed", &self.preset_displayed)
             .finish()
     }
 }

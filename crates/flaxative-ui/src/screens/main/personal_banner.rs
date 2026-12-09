@@ -466,6 +466,7 @@ pub fn update(
             if guild.is_some() && wear_enabled(&card) {
                 picker.personal = Some(on);
                 picker.sent = None;
+                picker.forget_first_choice();
                 // One of a flag, the own banner, or neither (flag banners): wearing the
                 // banner takes the flag off.
                 // Turning it off again before a save gives the flag back.
@@ -474,6 +475,13 @@ pub fn update(
                     picker.flag = Some(None);
                 } else if !on && let Some(before) = picker.flag_before_wear.take() {
                     picker.flag = before;
+                }
+                // A built-in banner likewise (preset banners spec §7.2).
+                if on && super::cosmetics_picker::shown_preset(app, picker, guild).is_some() {
+                    picker.preset_before_wear = Some(picker.preset);
+                    picker.preset = Some(None);
+                } else if !on && let Some(before) = picker.preset_before_wear.take() {
+                    picker.preset = before;
                 }
             }
             Vec::new()
@@ -490,6 +498,7 @@ pub fn update(
                         name_font_id: Patch::Keep,
                         personal_nameplate_id: Patch::Set(id),
                         flag: fluxer_proto::models::Patch::Keep,
+                        preset: fluxer_proto::models::Patch::Keep,
                     })]
                 }
                 _ => Vec::new(),

@@ -82,6 +82,11 @@ pub struct PickerOutcome {
     /// The last save carried a flag and was refused with `MISSING_PERMISSIONS` (flag banners
     /// off for the user, or the trait): the picker offers to save without the flag.
     pub flag_refused: bool,
+    /// The last save set a built-in banner and was refused with `MISSING_PERMISSIONS` (preset
+    /// banners off for the user): the picker offers to save without it ("Built-in banners
+    /// aren't available to you here."). A refusal of a save setting a preset is the preset's,
+    /// not the flag's (clearing a flag is always allowed).
+    pub preset_refused: bool,
 }
 
 /// Why a cosmetics write was refused.
@@ -334,6 +339,9 @@ impl Cosmetics {
                 if !choice.flag.is_keep() {
                     self.flag_writes.insert(id);
                 }
+                if matches!(choice.preset, fluxer_proto::models::Patch::Set(_)) {
+                    self.preset_writes.insert(id);
+                }
             }
             UserAction::CosmeticsEverywhere(choice) => {
                 if keeps_everything(choice) {
@@ -345,6 +353,9 @@ impl Cosmetics {
                 self.writes.insert(id, Write::Everywhere);
                 if !choice.flag.is_keep() {
                     self.flag_writes.insert(id);
+                }
+                if matches!(choice.preset, fluxer_proto::models::Patch::Set(_)) {
+                    self.preset_writes.insert(id);
                 }
             }
             UserAction::UploadNameplate { guild, name, file } => {
@@ -482,6 +493,7 @@ impl Cosmetics {
             ApiResult::MemberCosmeticsSaved { id, .. } => {
                 if self.writes.remove(id).is_some() {
                     self.flag_writes.remove(id);
+                    self.preset_writes.remove(id);
                     self.picker = PickerOutcome {
                         saved: true,
                         ..PickerOutcome::default()
@@ -493,6 +505,7 @@ impl Cosmetics {
                     return;
                 }
                 self.flag_writes.remove(id);
+                self.preset_writes.remove(id);
                 self.picker = PickerOutcome {
                     saved: true,
                     ..PickerOutcome::default()
@@ -603,6 +616,7 @@ impl Cosmetics {
             return;
         };
         let carried_flag = self.flag_writes.remove(&id);
+        let carried_preset = self.preset_writes.remove(&id);
         let forbidden = matches!(
             error,
             CoreError::Http { code: Some(code), .. } if code == "MISSING_PERMISSIONS"
@@ -613,7 +627,8 @@ impl Cosmetics {
                 self.picker = PickerOutcome {
                     saved: false,
                     error: Some(error),
-                    flag_refused: carried_flag && forbidden,
+                    flag_refused: carried_flag && forbidden && !carried_preset,
+                    preset_refused: carried_preset && forbidden,
                 };
             }
             Write::Upload(guild) | Write::Rename(guild) | Write::Delete(guild) => {

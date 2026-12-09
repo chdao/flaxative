@@ -72,8 +72,9 @@ pub use client::{
 };
 pub use effect::{
     ApiRequest, Effect, FLAGS_NOT_AVAILABLE, MediaUrls, Notification, PERSONAL_NOT_AVAILABLE,
-    PersistOp, SWITCHES_NOT_AVAILABLE, TAGS_NOT_AVAILABLE, WindowCommand, strip_flag_fields,
-    strip_personal_fields, strip_switch_fields, strip_tag_fields,
+    PRESETS_NOT_AVAILABLE, PersistOp, SWITCHES_NOT_AVAILABLE, TAGS_NOT_AVAILABLE, WindowCommand,
+    strip_flag_fields, strip_personal_fields, strip_preset_fields, strip_switch_fields,
+    strip_tag_fields,
 };
 pub use error::{AuthError, CoreError};
 pub use event::{

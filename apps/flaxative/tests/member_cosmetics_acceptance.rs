@@ -395,6 +395,7 @@ fn choice(banner: Patch<Snowflake>, font: Patch<Snowflake>) -> SetCosmetics {
         name_font_id: font,
         personal_nameplate_id: Patch::Keep,
         flag: fluxer_proto::models::Patch::Keep,
+        preset: fluxer_proto::models::Patch::Keep,
     }
 }
 

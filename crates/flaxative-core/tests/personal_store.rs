@@ -666,6 +666,7 @@ fn save_sends_personal_with_the_community_fields() {
         name_font_id: Patch::Keep,
         personal_nameplate_id: Patch::Set(PERSONAL),
         flag: fluxer_proto::models::Patch::Keep,
+        preset: fluxer_proto::models::Patch::Keep,
     };
     let effects = act(
         &mut app,

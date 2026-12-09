@@ -90,7 +90,7 @@ use crate::widgets::inline_flow::measure_text;
 use crate::widgets::keyed_hover::keyed_hover;
 use crate::widgets::tag_chip::{self, ChipSize};
 use crate::widgets::tooltip::tooltip_for;
-use crate::widgets::{avatar, flag_banner, nameplate, popout};
+use crate::widgets::{avatar, flag_banner, nameplate, popout, preset_banner};
 use flaxative_core::games::groups::{self as play_groups, PlayKey};
 use flaxative_core::games::rules;
 use flaxative_core::menus::UserMenuContext;
@@ -1330,14 +1330,36 @@ fn member_row<'a>(
         game: block.map(|block| block.name.as_str()),
         chip: chip_width,
     };
-    // Until the raster is there (its art loading, on its way, or past the cap), and without
-    // art, the banner: a row never draws nothing for a flag.
-    let banner = match &flag {
+    // Spec §7.1's precedence: a ready flag, else a ready preset, else the banner. Until a
+    // raster is there (its art loading, on its way, or past the cap), and without art or a
+    // recipe, the banner: a row never draws nothing for a flag or a preset.
+    let preset = match &flag {
         Some(flag_banner::Lookup::Ready(_)) => None,
-        Some(flag_banner::Lookup::Pending | flag_banner::Lookup::NoArt) | None => banner,
+        _ => row_preset(member, kind, media),
     };
-    let content: Element<'a, Message> = match (flag, banner) {
-        (Some(flag_banner::Lookup::Ready(handle)), _) => {
+    let banner = match (&flag, &preset) {
+        (Some(flag_banner::Lookup::Ready(_)), _) | (_, Some(preset_banner::Lookup::Ready(_))) => {
+            None
+        }
+        _ => banner,
+    };
+    let content: Element<'a, Message> = match (flag, preset, banner) {
+        (_, Some(preset_banner::Lookup::Ready(raster)), _) => {
+            let motion = row_preset_motion(app, media, member, &raster);
+            let theme = crate::theme::palette::view_theme();
+            Stack::new()
+                .push(content)
+                .push_under(preset_banner::layer(
+                    &raster,
+                    row_size,
+                    text_extent(&lines),
+                    &theme,
+                    opacity,
+                    motion,
+                ))
+                .into()
+        }
+        (Some(flag_banner::Lookup::Ready(handle)), _, _) => {
             let motion = row_motion(app, media, member);
             let theme = crate::theme::palette::view_theme();
             Stack::new()
@@ -1352,7 +1374,7 @@ fn member_row<'a>(
                 ))
                 .into()
         }
-        (_, Some(banner)) => {
+        (_, _, Some(banner)) => {
             // The still frame, or the animation while the row is hovered (Task 27).
             let image = media.member_banner(
                 banner,
@@ -1372,7 +1394,7 @@ fn member_row<'a>(
                 ))
                 .into()
         }
-        (_, None) => content.into(),
+        (_, _, None) => content.into(),
     };
 
     let user_id = member.user_id;
@@ -1417,6 +1439,22 @@ pub fn row_flag(
     Some(media.flags.lookup(&code, size, light))
 }
 
+/// What `member`'s row draws for their built-in banner (preset banners spec §7.1): `None`
+/// without one (or without the capability: the row carries none); else its raster once
+/// painted ([`preset_banner::Lookup::Ready`]), drawn instead of the banner when no flag is; the
+/// banner as before while it is on its way or past the cap (`Pending`) and for a code this
+/// build has no recipe for (`Unknown`).
+#[must_use]
+pub fn row_preset(
+    member: &MemberModel,
+    kind: ListKind,
+    media: &media::State,
+) -> Option<preset_banner::Lookup> {
+    let code = member.cosmetics.as_ref()?.preset?;
+    let size = preset_banner::texture_for_row(Size::new(ROW_WIDTH, row_height(member, kind)));
+    Some(media.presets.lookup(&code, size))
+}
+
 /// How `member`'s flag moves: waving while the row is hovered and rested on with banners
 /// allowed to animate (`media::member_banner_animates`: not under reduced motion, not while
 /// the window is not focused), from the moment the rest ended; else still.
@@ -1427,6 +1465,29 @@ pub fn row_motion(app: &App, media: &media::State, member: &MemberModel) -> flag
         .flatten()
         .map_or(flag_banner::Motion::Still, |since| {
             flag_banner::Motion::Waving { since }
+        })
+}
+
+/// How `member`'s built-in banner `banner` moves (preset banners spec §5.3): as a flag waves
+/// ([`row_motion`]: the row hovered and rested on with banners allowed to animate, not under
+/// reduced motion, not while the window is not focused), from the moment the rest ended, while
+/// its recipe moves at all and motion can be drawn (`preset_banner::motion::available`: the
+/// wgpu renderer, nothing failed, `FLUXER_NO_FLAG_WAVE` not set); else still.
+#[must_use]
+pub fn row_preset_motion(
+    app: &App,
+    media: &media::State,
+    member: &MemberModel,
+    banner: &preset_banner::Banner,
+) -> preset_banner::Motion {
+    if !preset_banner::motion::moves(banner.recipe) || !preset_banner::motion::available() {
+        return preset_banner::Motion::Still;
+    }
+    media::member_banner_animates(app, media, member.user_id)
+        .then(|| media.member_preset_motion(member.user_id))
+        .flatten()
+        .map_or(preset_banner::Motion::Still, |since| {
+            preset_banner::Motion::Moving { since }
         })
 }
 
@@ -1467,6 +1528,21 @@ pub fn sample_row<'a, M: 'a>(
     theme: Theme,
     around: iced::Color,
 ) -> Element<'a, M> {
+    sample_row_with_preset(avatar, name, font, banner, flag, None, theme, around)
+}
+
+/// [`sample_row`] with a built-in banner (preset banners spec §7.2): `preset`'s raster behind
+/// the row ([`preset_banner::layer_on`]) when there is no `flag`, in place of `banner`.
+pub fn sample_row_with_preset<'a, M: 'a>(
+    avatar: avatar::Source,
+    name: &str,
+    font: Font,
+    banner: Option<&iced::widget::image::Handle>,
+    flag: Option<&(flag_banner::Banner, flag_banner::Motion)>,
+    preset: Option<&(preset_banner::Banner, preset_banner::Motion)>,
+    theme: Theme,
+    around: iced::Color,
+) -> Element<'a, M> {
     let backdrop = theme.colors().background_secondary;
     let name_text = text(name.to_owned())
         .size(NAME_SIZE)
@@ -1495,8 +1571,8 @@ pub fn sample_row<'a, M: 'a>(
     };
     let size = Size::new(ROW_WIDTH, PLAIN_ROW_HEIGHT);
     // A flag (flag banners, #1528) instead of the banner when there is one.
-    let under = match flag {
-        Some((handle, motion)) => flag_banner::layer_on(
+    let under = match (flag, preset) {
+        (Some((handle, motion)), _) => flag_banner::layer_on(
             handle,
             size,
             text_extent(&lines),
@@ -1505,7 +1581,16 @@ pub fn sample_row<'a, M: 'a>(
             *motion,
             around,
         ),
-        None => nameplate::layer_on(banner, size, text_extent(&lines), &theme, 1.0, around),
+        (None, Some((raster, motion))) => preset_banner::layer_on(
+            raster,
+            size,
+            text_extent(&lines),
+            &theme,
+            1.0,
+            *motion,
+            around,
+        ),
+        (None, None) => nameplate::layer_on(banner, size, text_extent(&lines), &theme, 1.0, around),
     };
     let row = Stack::new().push(content).push_under(under);
     let surface = container(row)

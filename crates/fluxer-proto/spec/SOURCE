@@ -1,4 +1,4 @@
-fork commit 12cb6bc223d9c636b5b8f990979cf00224e8b94e
-# The fork's main (2026-12-03), after personal name banners (PR 29, merged as 79ed866db) and
-# fix-cosmetics-default (PR 35) merged; byte for byte the document vendored before from 468f3520f
-# (`cmp` against `git show 12cb6bc22:fluxer_api/src/api/openapi/openapi.json`; #1520).
+fork commit d60bd68634716c223d4ec12d7c8cee551c2562ce
+# The fork's main (2026-12-08), after the upstream sync of 2026-12-08 and the server half of
+# preset name banners (rebased onto it as presets-rebased); byte for byte (`cmp` against `git show
+# d60bd6863:fluxer_api/src/api/openapi/openapi.json`).

@@ -235,6 +235,49 @@ art it has and waving live while hovered (#1528; spec
   common other names too.
 - `GET …/members/@me/cosmetics` is read only with personal banners live (see the spec §5).
 
+## Preset banners
+
+Members wear one of twenty built-in name banners (gradients, patterns, plain tones) behind their
+member-list row, drawn by the client from a recipe it ships, moving quietly while hovered; the
+server stores and sends only a code next to `flag` (spec
+`docs/superpowers/specs/2026-12-08-flaxative-preset-banners-design.md`; acceptance
+`docs/acceptance/preset-banners.md`). **Flaxative and fork addition, not in upstream**: needs
+`preset_banners` in READY's `gateway_features` (Charles's fork, merged into `main` at `d60bd6863`
+and deployed 2026-12-09); without it nothing shows and nothing is sent. The web app has no
+preset banners: nothing to match there. No setting of its own ("Show member name styles" covers
+them), so no entry in `settings.toml`.
+
+### Feature list
+
+| Feature | Where | Status |
+| --- | --- | --- |
+| Twenty recipes in three groups, painted on the CPU, the same bytes on every machine | `ui/widgets/preset_banner/{catalogue,paint}.rs` | done (`preset_catalogue`) |
+| A member's preset behind their row, as the picture of the banner layer (its dimming and scrim) | `ui/widgets/preset_banner/{raster,mod}.rs`, `member_list::row_preset` | done (`member_list_presets`) |
+| Row precedence: the flag, else the preset, else the picture banner | `core/selectors/cosmetics.rs` `RowCosmetics::first_choice` | done |
+| The picture banner as fallback for a code without a recipe or a raster not painted yet | `member_list::row_preset` (`Lookup::Unknown`, `Lookup::Pending`) | done |
+| Motion on hover after the dwell (sheen, flow, twinkle; six never move), still under reduced motion, unfocused, the software renderer or `FLUXER_NO_FLAG_WAVE` | `ui/widgets/preset_banner/motion.rs`, `member_list::row_preset_motion` | done |
+| "Built-in banners" in "Edit community profile" and Settings → Profile's "Name style" card | `ui/screens/main/preset_picker.rs` | done (`cosmetics_picker_presets`, `settings_name_style_presets`) |
+| One of a flag, a preset, the own banner, or none; `flag: null` beside a preset | `cosmetics_picker::update`, `core/cosmetics/` | done |
+| "Use in all communities", "Remove", and the moderator reset take it along or off | `cosmetics_picker.rs`, `core/menus/user.rs` | done |
+| The capability from the last live READY; the gate strips `preset` without it | `core/session.rs`, `core/effect.rs` `gate_presets` | done |
+| A community switch, a per-user trait, an admin clear | — | not planned (spec D5, D6; follow-ups) |
+
+### Strings
+
+| String | File |
+| --- | --- |
+| "Built-in banners", "Remove built-in banner", "Drawn by Flaxative. People on other apps see the banner below instead." | `ui/screens/main/preset_picker.rs` `BUILT_IN_BANNERS`, `REMOVE_BUILT_IN_BANNER`, `EXPLANATION` |
+| "Built-in banners aren't shown right now. Members see the banner below instead." | `preset_picker.rs` `NOT_DISPLAYED` |
+| "Built-in banners aren't available to you here.", "Save without it" | `preset_picker.rs` `PRESET_REFUSED`, `SAVE_WITHOUT_IT` |
+| The twenty names ("Borealis" … "Pearl"; `topo` is "Contours") | `ui/widgets/preset_banner/catalogue.rs` |
+| "Built-in banners are not available on this connection right now." | `core/effect.rs` `PRESETS_NOT_AVAILABLE` |
+
+### Deviations
+
+- Picking one of the "Name banner" tiles takes a worn preset off, as it does a flag (the flags'
+  rule of 2026-11-30); the spec only said the tiles keep their meaning as the fallback.
+- English names only (spec D16), as the flag list's country names.
+
 ## Community tags
 
 A community sets a short tag (one to four letters or digits) with a small badge, and a member

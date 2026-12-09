@@ -365,6 +365,8 @@ fn my_guild_cosmetics_parses() {
             personal_displayed: true,
             flag: None,
             flag_displayed: None,
+            preset: None,
+            preset_displayed: None,
         }
     );
     let garbage: MyGuildCosmetics = parse(json!({
@@ -382,6 +384,8 @@ fn my_guild_cosmetics_parses() {
             personal_displayed: false,
             flag: None,
             flag_displayed: None,
+            preset: None,
+            preset_displayed: None,
         }
     );
     assert_eq!(parse::<MyGuildCosmetics>(json!({})), garbage);
@@ -447,6 +451,7 @@ fn debug_prints_no_id_hash_or_url() {
         personal_nameplate_id: Patch::Set(sf(PERSONAL)),
         name_font_id: Patch::Keep,
         flag: fluxer_proto::models::Patch::Keep,
+        preset: fluxer_proto::models::Patch::Keep,
     };
     let printed = [
         format!("{list:?}"),

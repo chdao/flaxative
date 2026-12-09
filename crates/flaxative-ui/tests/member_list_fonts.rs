@@ -296,6 +296,7 @@ fn member(user: u64, name: &str, font: Option<RowFont>) -> MemberModel {
             banner: None,
             font: Some(font),
             flag: None,
+            preset: None,
         }),
     }
 }

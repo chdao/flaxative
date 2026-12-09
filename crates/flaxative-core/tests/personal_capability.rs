@@ -171,6 +171,7 @@ fn personal_choice() -> SetCosmetics {
         name_font_id: Patch::Keep,
         personal_nameplate_id: Patch::Set(PERSONAL),
         flag: fluxer_proto::models::Patch::Keep,
+        preset: fluxer_proto::models::Patch::Keep,
     }
 }
 

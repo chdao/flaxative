@@ -18,7 +18,7 @@
 
 use fluxer_proto::models::{
     CatalogueLimits, CosmeticFont, FlagCode, FontFormat, MemberCosmetics, NameFontRef, Nameplate,
-    NameplateRef, PersonalLimits, PersonalNameplate,
+    NameplateRef, Patch, PersonalLimits, PersonalNameplate, PresetCode,
 };
 use fluxer_proto::{Endpoints, Snowflake};
 use url::Url;
@@ -60,6 +60,51 @@ pub struct RowCosmetics {
     /// fallback for a code without art. `None` unless the account shows flag banners
     /// ([`App::flag_banners_shown`]).
     pub flag: Option<FlagCode>,
+    /// The built-in banner the member wears (preset banners spec §7.1): drawn behind the row
+    /// when there is no flag to draw and the view has a recipe for the code; the banner
+    /// stays as the fallback for a code without one. `None` unless the account shows preset
+    /// banners ([`App::preset_banners_shown`]).
+    pub preset: Option<PresetCode>,
+}
+
+impl RowCosmetics {
+    /// What the row draws first, by the precedence of preset banners spec §7.1: the flag,
+    /// else the preset, else ([`FirstChoice::None`]) the picture banner. Each part is here
+    /// only while its feature is shown, so a flag not shown yields to the preset. The server
+    /// never sends both; this only settles a payload that does. Whether the view has the
+    /// flag's art or the preset's recipe is the view's to check: without them it draws the
+    /// picture banner.
+    #[must_use]
+    pub fn first_choice(&self) -> FirstChoice {
+        match (self.flag, self.preset) {
+            (Some(flag), _) => FirstChoice::Flag(flag),
+            (None, Some(preset)) => FirstChoice::Preset(preset),
+            (None, None) => FirstChoice::None,
+        }
+    }
+}
+
+/// The one first choice a member wears (preset banners spec §7.2): a flag, a built-in banner,
+/// their own banner, or none of them (the community slot's picture banner shows, if any).
+/// Its `Debug` names the kind only.
+#[derive(Clone, Copy, Default, PartialEq, Eq)]
+pub enum FirstChoice {
+    #[default]
+    None,
+    Flag(FlagCode),
+    Preset(PresetCode),
+    OwnBanner,
+}
+
+impl std::fmt::Debug for FirstChoice {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(match self {
+            Self::None => "None",
+            Self::Flag(_) => "Flag(..)",
+            Self::Preset(_) => "Preset(..)",
+            Self::OwnBanner => "OwnBanner",
+        })
+    }
 }
 
 /// A banner's pictures on the account's media host, at the two sizes a view decodes (spec
@@ -237,7 +282,9 @@ fn row_font(endpoints: &Endpoints, font: &NameFontRef) -> Option<RowFont> {
 /// What a member-list row draws for a member wearing `cosmetics`. `None` when they wear
 /// nothing usable, when "Show member name styles" is off, or when the account's server has
 /// no member cosmetics. A flag is kept only while the account shows flag banners
-/// ([`App::flag_banners_shown`]): a payload's flag is otherwise ignored, as on today's client.
+/// ([`App::flag_banners_shown`]), a preset only while it shows preset banners
+/// ([`App::preset_banners_shown`]): a payload's flag or preset is otherwise ignored, as on
+/// today's client.
 #[must_use]
 pub fn row_cosmetics(app: &App, cosmetics: Option<&MemberCosmetics>) -> Option<RowCosmetics> {
     if !app.cosmetics_supported() || !name_styles_shown(app) {
@@ -255,8 +302,10 @@ pub fn row_cosmetics(app: &App, cosmetics: Option<&MemberCosmetics>) -> Option<R
             .as_ref()
             .and_then(|font| row_font(endpoints, font)),
         flag: cosmetics.flag.filter(|_| app.flag_banners_shown()),
+        preset: cosmetics.preset.filter(|_| app.preset_banners_shown()),
     };
-    (row.banner.is_some() || row.font.is_some() || row.flag.is_some()).then_some(row)
+    (row.banner.is_some() || row.font.is_some() || row.flag.is_some() || row.preset.is_some())
+        .then_some(row)
 }
 
 /// The community or instance banner the user chose in `guild` (the community slot):
@@ -501,12 +550,234 @@ pub const NAME_BANNER_FALLBACK: &str = "Name banner — shown here when your own
 
 /// The picker's draft as the selectors read it: what was clicked and not yet saved. `None`
 /// is untouched (what the user chose shows).
+///
+/// The first choice is one of a flag, a built-in banner and the user's own banner (preset
+/// banners spec §7.2): [`pick_flag`](Self::pick_flag), [`pick_preset`](Self::pick_preset) and
+/// [`wear_here`](Self::wear_here) keep it so, and [`first_choice_patches`] says what a save
+/// of the draft sends for the first two.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
 pub struct PickerDraft {
     /// The community slot's tile; `Some(None)` is "None".
     pub banner: Option<Option<Snowflake>>,
     /// "Wear it here".
     pub personal: Option<bool>,
+    /// The "Flag" choice; `Some(None)` is "Remove flag" (or a flag taken off by another first
+    /// choice).
+    pub flag: Option<Option<FlagCode>>,
+    /// The "Built-in banners" choice; `Some(None)` is "Remove built-in banner" (or a preset
+    /// taken off by another first choice).
+    pub preset: Option<Option<PresetCode>>,
+}
+
+impl PickerDraft {
+    /// The first choice the draft picked: a flag, a preset, the user's own banner ("Wear it
+    /// here" on), or [`FirstChoice::None`] when it picked none of them (untouched, or every
+    /// one taken off). What the user wears shows where the draft is untouched.
+    #[must_use]
+    pub fn first_choice(&self) -> FirstChoice {
+        if let Some(Some(flag)) = self.flag {
+            FirstChoice::Flag(flag)
+        } else if let Some(Some(preset)) = self.preset {
+            FirstChoice::Preset(preset)
+        } else if self.personal == Some(true) {
+            FirstChoice::OwnBanner
+        } else {
+            FirstChoice::None
+        }
+    }
+
+    /// A built-in banner, or `None` for "Remove built-in banner". Picking one takes the flag
+    /// off and turns "Wear it here" off (preset banners spec §7.2).
+    pub fn pick_preset(&mut self, code: Option<PresetCode>) {
+        self.preset = Some(code);
+        if code.is_some() {
+            self.flag = Some(None);
+            self.personal = Some(false);
+        }
+    }
+
+    /// A flag, or `None` for "Remove flag". Picking one takes the built-in banner off and
+    /// turns "Wear it here" off.
+    pub fn pick_flag(&mut self, code: Option<FlagCode>) {
+        self.flag = Some(code);
+        if code.is_some() {
+            self.preset = Some(None);
+            self.personal = Some(false);
+        }
+    }
+
+    /// "Wear it here". Turning it on takes the flag and the built-in banner off.
+    pub fn wear_here(&mut self, on: bool) {
+        self.personal = Some(on);
+        if on {
+            self.flag = Some(None);
+            self.preset = Some(None);
+        }
+    }
+}
+
+/// The built-in banner the user wears in `guild` (preset banners spec §7.2), as the store
+/// knows it: their own choice there when the store has heard it (`GET …/members/@me/cosmetics`,
+/// which also knows a preset that is not displayed), else what their member object shows.
+/// `None` without the capability ([`App::preset_banners_shown`]), on the Profile card
+/// (`guild` `None`), or when none.
+#[must_use]
+pub fn worn_preset(app: &App, guild: Option<Snowflake>) -> Option<PresetCode> {
+    let guild = guild?;
+    if !app.preset_banners_shown() {
+        return None;
+    }
+    if let Some(mine) = app.cosmetics.my_guild.get(&guild)
+        && mine.preset_displayed.is_some()
+    {
+        return mine.preset;
+    }
+    own_cosmetics(app, guild)?.preset
+}
+
+/// The flag the user wears in `guild`, by the rule of [`worn_preset`] for flag banners
+/// ([`App::flag_banners_shown`], `flag_displayed`).
+#[must_use]
+pub fn worn_flag(app: &App, guild: Option<Snowflake>) -> Option<FlagCode> {
+    let guild = guild?;
+    if !app.flag_banners_shown() {
+        return None;
+    }
+    if let Some(mine) = app.cosmetics.my_guild.get(&guild)
+        && mine.flag_displayed.is_some()
+    {
+        return mine.flag;
+    }
+    own_cosmetics(app, guild)?.flag
+}
+
+/// The cosmetics of the user's own member object in `guild`.
+fn own_cosmetics(app: &App, guild: Snowflake) -> Option<&MemberCosmetics> {
+    let me = app.session.user()?.id;
+    app.guilds
+        .by_id
+        .get(&guild)?
+        .members
+        .get(&me)?
+        .cosmetics
+        .as_ref()
+}
+
+/// The picker's "Built-in banners" section (preset banners spec §7.2): [`picker_presets`].
+#[derive(Clone, Copy, PartialEq, Eq)]
+pub struct PresetSection {
+    /// The section shows: [`App::preset_banners_shown`]. Without it the picker has no
+    /// section and sends no preset.
+    pub shown: bool,
+    /// [`App::preset_banners_live`]: without it a preset part waits (buttons off, the draft
+    /// kept).
+    pub live: bool,
+    /// The preset worn here ([`worn_preset`]), displayed or not.
+    pub worn: Option<PresetCode>,
+    /// Members see a preset here: the capability is shown and the server did not say
+    /// `preset_displayed: false`. When `false` the section says "Built-in banners aren't shown
+    /// right now…" and the samples preview the picture banner.
+    pub displayed: bool,
+}
+
+impl std::fmt::Debug for PresetSection {
+    /// Names no code.
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.debug_struct("PresetSection")
+            .field("shown", &self.shown)
+            .field("live", &self.live)
+            .field("worn", &self.worn.is_some())
+            .field("displayed", &self.displayed)
+            .finish()
+    }
+}
+
+impl PresetSection {
+    /// What the footer's "Remove" sends for the preset: `null` when one is worn here, else
+    /// nothing (a server without the capability, or nothing to take off, sees today's body).
+    #[must_use]
+    pub fn remove(&self) -> Patch<PresetCode> {
+        if self.shown && self.worn.is_some() {
+            Patch::Clear
+        } else {
+            Patch::Keep
+        }
+    }
+}
+
+/// The "Built-in banners" section of the sheet of `guild` (`None`: the Profile card's "Name
+/// style").
+#[must_use]
+pub fn picker_presets(app: &App, guild: Option<Snowflake>) -> PresetSection {
+    let shown = app.preset_banners_shown();
+    let refused_here = guild.is_some_and(|guild| {
+        app.cosmetics
+            .my_guild
+            .get(&guild)
+            .is_some_and(|mine| mine.preset_displayed == Some(false))
+    });
+    PresetSection {
+        shown,
+        live: app.preset_banners_live(),
+        worn: worn_preset(app, guild),
+        displayed: shown && !refused_here,
+    }
+}
+
+/// The `flag` and `preset` parts of a save of `draft` in `guild` (`None`: "Use in all my
+/// communities" of the Profile card), by the one first choice rule (preset banners spec
+/// §7.2):
+///
+/// - a part the draft did not touch, or whose feature is not shown, is kept (absent);
+/// - a picked flag or preset is set;
+/// - a part taken off is cleared, except beside the other one's pick: there it is cleared
+///   only when one is worn here and its feature is live (the server's one-of rule would
+///   clear it anyway), so a preset save on a server without flag banners carries no flag and
+///   a flag save carries no preset unless one is worn;
+/// - a preset taken off otherwise ("Remove built-in banner", "Wear it here") is cleared only
+///   when one is worn here (on the Profile card, where nothing is known worn, always), so
+///   that a save of someone who never wore a preset is as before.
+#[must_use]
+pub fn first_choice_patches(
+    app: &App,
+    guild: Option<Snowflake>,
+    draft: &PickerDraft,
+) -> (Patch<FlagCode>, Patch<PresetCode>) {
+    let preset_picked = matches!(draft.preset, Some(Some(_)));
+    let flag_picked = matches!(draft.flag, Some(Some(_)));
+    let flag = match draft.flag {
+        Some(_) if !app.flag_banners_shown() => Patch::Keep,
+        None => Patch::Keep,
+        Some(Some(code)) => Patch::Set(code),
+        Some(None) if preset_picked => {
+            if worn_flag(app, guild).is_some() && app.flag_banners_live() {
+                Patch::Clear
+            } else {
+                Patch::Keep
+            }
+        }
+        Some(None) => Patch::Clear,
+    };
+    let preset = match draft.preset {
+        Some(_) if !app.preset_banners_shown() => Patch::Keep,
+        None => Patch::Keep,
+        Some(Some(code)) => Patch::Set(code),
+        Some(None) if flag_picked => {
+            if worn_preset(app, guild).is_some() && app.preset_banners_live() {
+                Patch::Clear
+            } else {
+                Patch::Keep
+            }
+        }
+        Some(None) => {
+            if guild.is_none() || worn_preset(app, guild).is_some() {
+                Patch::Clear
+            } else {
+                Patch::Keep
+            }
+        }
+    };
+    (flag, preset)
 }
 
 /// Where the user's own banner list stands, for the card.

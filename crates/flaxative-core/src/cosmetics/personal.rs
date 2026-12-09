@@ -221,13 +221,14 @@ impl Cosmetics {
             self.personal_writes = self.personal_writes.wrapping_add(1);
         }
         if !ctx.personal {
-            // Flag banners use the user's own choices too (`flag`, `flag_displayed`): without
-            // personal banners, that part alone.
+            // Flag and preset banners use the user's own choices too (`flag`,
+            // `flag_displayed`, `preset`, `preset_displayed`): without personal banners, that
+            // part alone.
             let my_guild = std::mem::take(&mut self.my_guild);
             let requests = std::mem::take(&mut self.my_guild_requests);
             let wanted = std::mem::take(&mut self.my_guild_wanted);
             self.forget_personal();
-            if ctx.flags {
+            if ctx.flags || ctx.presets {
                 self.my_guild = my_guild;
                 self.my_guild_requests = requests;
                 self.my_guild_wanted = wanted;
@@ -273,8 +274,8 @@ impl Cosmetics {
         }
     }
 
-    /// The user's own choices in a community on a server with flag banners and without
-    /// personal ones: asked for, answered, forgotten at a READY and after a save.
+    /// The user's own choices in a community on a server with flag or preset banners and
+    /// without personal ones: asked for, answered, forgotten at a READY and after a save.
     fn reduce_my_guild_only(
         &mut self,
         event: &CoreEvent,
@@ -336,7 +337,7 @@ impl Cosmetics {
             }
             _ => {}
         }
-        if ctx.flags_live {
+        if ctx.flags_live || ctx.presets_live {
             for guild in std::mem::take(&mut self.my_guild_wanted) {
                 self.fetch_my_guild(guild, ctx, effects);
             }
@@ -608,8 +609,9 @@ impl Cosmetics {
         ctx: &CosmeticsCtx<'_>,
         effects: &mut Effects<'_>,
     ) {
-        // Its route is the personal banners' and flag banners' (`flag`, `flag_displayed`).
-        if !ctx.personal_live && !ctx.flags_live {
+        // Its route is the personal, flag and preset banners' (`flag`, `flag_displayed`,
+        // `preset`, `preset_displayed`).
+        if !ctx.personal_live && !ctx.flags_live && !ctx.presets_live {
             self.my_guild_wanted.insert(guild);
             return;
         }

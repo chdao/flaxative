@@ -1263,6 +1263,20 @@ fn real_back_end_refuses_under_the_ci_switch() {
     }
 }
 
+/// #1580: under the same switch the runtime's own back end (`CameraBackend::system()`) does
+/// not even list the host's cameras: it says it is unavailable, so the worker reports
+/// `Failed(Unsupported)` as on a machine with no camera. Skipped without the switch.
+#[test]
+fn system_back_end_lists_nothing_under_the_ci_switch() {
+    if forbidden().is_none() {
+        eprintln!("skipped: FLUXER_CAMERA_FORBID is not set (cargo xtask ci sets it)");
+        return;
+    }
+    let info = CameraBackend::system().info();
+    assert!(info.devices.is_empty(), "no camera listed: {info:?}");
+    assert!(info.backend.contains("forbidden"), "{info:?}");
+}
+
 // --- Camera backgrounds (camera backgrounds plan Task 15) ------------------------------------
 
 /// A person in the middle of every frame: a disc of radius 80 in the model's 256 × 256

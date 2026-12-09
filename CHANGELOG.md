@@ -41,6 +41,7 @@ How lines get their version (nothing to do per release):
 
 ### Highlights
 
+- Twenty built-in name banners to pick from, drawn by the app, on servers that have them.
 - About me in Settings → Profile highlights Markdown as you type, completes emoji after a colon and has an emoji button, as in the web app (#1098)
 - Camera: blur your background or put a picture or a looping video behind you, from Camera preview. (#993)
 - A community's icon in the community bar shows how many messages are unread there, from 1 to 99 and then 99+, in place of the small white unread mark, on servers that count them; elsewhere nothing changes

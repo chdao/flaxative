@@ -106,6 +106,9 @@ pub struct Cosmetics {
     pub picker: PickerOutcome,
     /// The picker's writes on their way that carry a flag (flag banners).
     flag_writes: std::collections::HashSet<crate::ids::EffectId>,
+    /// The picker's writes on their way that set a built-in banner (preset banners): a
+    /// `MISSING_PERMISSIONS` refusal of one is the preset's.
+    preset_writes: std::collections::HashSet<crate::ids::EffectId>,
     /// The last "Use in all communities" the server took.
     pub everywhere: Option<EverywhereResult>,
     /// Why the Banners tab's last upload, rename or delete was refused, by community
@@ -216,6 +219,12 @@ pub(crate) struct CosmeticsCtx<'a> {
     /// [`App::flag_banners_shown`](crate::App::flag_banners_shown): the store keeps the
     /// user's own choices (`GET …/members/@me/cosmetics`) for the "Flag" choice too.
     pub flags: bool,
+    /// [`App::preset_banners_live`](crate::App::preset_banners_live): the user's own choices
+    /// may be asked for on a server with preset banners alone (preset banners spec §4.2).
+    pub presets_live: bool,
+    /// [`App::preset_banners_shown`](crate::App::preset_banners_shown): the store keeps the
+    /// user's own choices for the "Built-in banners" choice too.
+    pub presets: bool,
     /// The account's media endpoints, for the pictures a forget names.
     pub endpoints: Option<&'a fluxer_proto::Endpoints>,
 }

@@ -343,6 +343,7 @@ fn save_remove_and_use_in_all_communities_send_their_actions() {
         name_font_id: Patch::Keep,
         personal_nameplate_id: Patch::Keep,
         flag: fluxer_proto::models::Patch::Keep,
+        preset: fluxer_proto::models::Patch::Keep,
     };
     assert_eq!(
         debug(&actions),
@@ -367,6 +368,7 @@ fn save_remove_and_use_in_all_communities_send_their_actions() {
         name_font_id: Patch::Clear,
         personal_nameplate_id: Patch::Keep,
         flag: fluxer_proto::models::Patch::Keep,
+        preset: fluxer_proto::models::Patch::Keep,
     };
     assert_eq!(
         debug(&actions),
@@ -390,6 +392,7 @@ fn save_remove_and_use_in_all_communities_send_their_actions() {
         name_font_id: Patch::Set(Snowflake(COSMETICS_SANS)),
         personal_nameplate_id: Patch::Keep,
         flag: fluxer_proto::models::Patch::Keep,
+        preset: fluxer_proto::models::Patch::Keep,
     };
     let effects: Vec<Effect> = actions
         .iter()
@@ -464,6 +467,7 @@ fn save_is_clicked_on_the_sheet() {
                 name_font_id: Patch::Keep,
                 personal_nameplate_id: Patch::Keep,
                 flag: fluxer_proto::models::Patch::Keep,
+                preset: fluxer_proto::models::Patch::Keep,
             },
         }])
     );
@@ -622,6 +626,7 @@ fn profile_card_use_in_all_my_communities_calls_everywhere() {
         name_font_id: Patch::Keep,
         personal_nameplate_id: Patch::Keep,
         flag: fluxer_proto::models::Patch::Keep,
+        preset: fluxer_proto::models::Patch::Keep,
     };
     let profile::Outcome::Action(action) = outcome else {
         panic!("not an action: {outcome:?}");

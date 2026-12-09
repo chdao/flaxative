@@ -586,6 +586,7 @@ fn wear_switch_is_a_draft_sent_with_save() {
         name_font_id: Patch::Keep,
         personal_nameplate_id: Patch::Set(Snowflake(MY_BANNER.0)),
         flag: fluxer_proto::models::Patch::Keep,
+        preset: fluxer_proto::models::Patch::Keep,
     };
     assert_eq!(
         debug(&actions),
@@ -871,6 +872,7 @@ fn profile_card_wears_it_everywhere() {
             name_font_id: Patch::Keep,
             personal_nameplate_id: Patch::Set(Snowflake(MY_BANNER.0)),
             flag: fluxer_proto::models::Patch::Keep,
+            preset: fluxer_proto::models::Patch::Keep,
         }))
     );
     // Taken by the store, on its way: a second press (a double click) sends nothing.
@@ -1303,6 +1305,7 @@ fn offline_save_keeps_the_wear_draft_unsent() {
                 name_font_id: Patch::Keep,
                 personal_nameplate_id: Patch::Set(Snowflake(MY_BANNER.0)),
                 flag: fluxer_proto::models::Patch::Keep,
+                preset: fluxer_proto::models::Patch::Keep,
             },
         }])
     );

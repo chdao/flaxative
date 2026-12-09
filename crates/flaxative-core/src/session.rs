@@ -178,6 +178,18 @@ pub struct Session {
     pub flag_banners_advertised: bool,
     /// The gateway session whose READY granted [`flag_banners`](Self::flag_banners).
     flag_session: Option<String>,
+    /// The server has preset name banners (preset banners spec §7.1): the answer of the
+    /// **last live READY** (`gateway_features` lists `preset_banners`), under the rule of
+    /// [`flag_banners`](Self::flag_banners): never from discovery or a cached READY, kept
+    /// across a disconnect (rows do not flicker), `false` before the first READY, after a
+    /// logout and when the instance changes. Without it the client shows no preset section,
+    /// draws no preset (a payload's `preset` is ignored) and sends no `preset`. What sends is
+    /// [`preset_banners_live`](Self::preset_banners_live).
+    pub preset_banners: bool,
+    /// `features.preset_banners` of the discovery document: only reported.
+    pub preset_banners_advertised: bool,
+    /// The gateway session whose READY granted [`preset_banners`](Self::preset_banners).
+    preset_session: Option<String>,
     /// The server has community tags (#1530): the answer of the **last live READY**
     /// (`gateway_features` lists `guild_tags`), under the rule of
     /// [`flag_banners`](Self::flag_banners): never from discovery or a cached READY, kept across
@@ -350,6 +362,9 @@ impl Session {
             flag_banners: false,
             flag_banners_advertised: false,
             flag_session: None,
+            preset_banners: false,
+            preset_banners_advertised: false,
+            preset_session: None,
             guild_tags: false,
             guild_tags_advertised: false,
             tags_session: None,
@@ -542,6 +557,8 @@ impl Session {
         self.personal_session = None;
         self.flag_banners = false;
         self.flag_session = None;
+        self.preset_banners = false;
+        self.preset_session = None;
         self.guild_tags = false;
         self.tags_session = None;
         self.nameplate_switches = false;
@@ -591,6 +608,17 @@ impl Session {
         self.flag_banners
             && matches!(
                 (&self.gateway, &self.flag_session),
+                (GatewayState::Ready { session_id }, Some(granted)) if session_id == granted
+            )
+    }
+
+    /// Whether a preset field may be sent now (preset banners spec §7.1): as
+    /// [`flag_banners_live`](Self::flag_banners_live), for `preset_banners`.
+    #[must_use]
+    pub fn preset_banners_live(&self) -> bool {
+        self.preset_banners
+            && matches!(
+                (&self.gateway, &self.preset_session),
                 (GatewayState::Ready { session_id }, Some(granted)) if session_id == granted
             )
     }
@@ -725,6 +753,7 @@ impl Session {
         self.forget_personal_nameplates();
         self.personal_nameplates_advertised = false;
         self.flag_banners_advertised = false;
+        self.preset_banners_advertised = false;
         self.guild_tags_advertised = false;
         self.nameplate_switches_advertised = false;
         self.unread_counts_advertised = false;
@@ -906,6 +935,7 @@ impl Session {
                 self.game_icons = well_known.game_icons();
                 self.personal_nameplates_advertised = well_known.personal_nameplates();
                 self.flag_banners_advertised = well_known.flag_banners();
+                self.preset_banners_advertised = well_known.preset_banners();
                 self.guild_tags_advertised = well_known.guild_tags();
                 self.nameplate_switches_advertised = well_known.nameplate_switches();
                 self.unread_counts_advertised = well_known.unread_counts();
@@ -1328,6 +1358,8 @@ impl Session {
                         self.personal_nameplates.then(|| ready.session_id.clone());
                     self.flag_banners = ready.flag_banners();
                     self.flag_session = self.flag_banners.then(|| ready.session_id.clone());
+                    self.preset_banners = ready.preset_banners();
+                    self.preset_session = self.preset_banners.then(|| ready.session_id.clone());
                     self.guild_tags = ready.guild_tags();
                     self.tags_session = self.guild_tags.then(|| ready.session_id.clone());
                     self.nameplate_switches = ready.nameplate_switches();
@@ -2053,6 +2085,7 @@ impl Session {
         self.forget_personal_nameplates();
         self.personal_nameplates_advertised = false;
         self.flag_banners_advertised = false;
+        self.preset_banners_advertised = false;
         self.guild_tags_advertised = false;
         self.nameplate_switches_advertised = false;
         self.unread_counts_advertised = false;

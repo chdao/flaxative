@@ -475,6 +475,10 @@ impl World {
                     .ok_or_else(unknown_invite)?;
                 payload["joined_at"] = json!(now_iso());
                 payload["members"] = json!([self.my_member(&[])]);
+                // The standing flag or preset, worn as the membership is made (cosmetics).
+                if let Some(cosmetics) = self.cosmetics_joined(&mut mutable, guild) {
+                    payload["members"][0]["cosmetics"] = cosmetics;
+                }
                 payload["voice_states"] = json!(self.voice.guild_states(guild));
                 payload["presences"] = json!([]);
                 for channel in payload["channels"].as_array().into_iter().flatten() {

@@ -1,0 +1,18 @@
+# Preset name banners across accounts (preset banners plan, Task 12): the `cosmetics_presets`
+# scenario with a second login on the same world and, beside it, a server without preset
+# banners. Tests: `apps/flaxative/tests/preset_banners_acceptance.rs`.
+#
+# - `demo2` / `demo` signs in as "dora" (the `multi` scenario's second persona; her id is
+#   grace's here, so she wears `gold`), a member of "Forked": she sees what `demo` wears there.
+# - `DevWorlds::spawn` also starts `cosmetics_flags` on `localhost`: the fork with flag banners
+#   and without preset banners (the fork before the deploy), for an account beside the first in
+#   one client.
+extends = "cosmetics_presets"
+
+[worlds]
+second = "cosmetics_flags"
+
+[[persona]]
+login = "demo2"
+login_ok = "rest/login_ok_demo2.json"
+ready = "rest/ready_demo2.json"

@@ -21134,3 +21134,290 @@ fn rail_unread_counts_accounts_matches_golden() {
         DEFAULT_TOLERANCE,
     );
 }
+
+// Preset banners 5: the contact sheet of the built-in banners (the art checkpoint, plan
+// Decision 3).
+
+/// The contact sheet's size: two member-list rows side by side with their gap and padding,
+/// two groups of seven rows, and the tones below.
+const PRESET_CATALOGUE_SIZE: (u32, u32) = (552, 540);
+
+/// The twenty built-in banners as member rows in `theme`, in group order: "Gradients" and
+/// "Patterns" side by side, "Tones" below them in two columns of three. Each row is "Charlie"
+/// with the preset's name as its status line, over the preset's raster (drawn by the painter
+/// the client ships) through the picture-banner layer, on the member list's surface.
+fn preset_catalogue_view(
+    theme: flaxative_ui::theme::Theme,
+) -> flaxative_ui::Element<'static, UiMessage> {
+    use flaxative_ui::theme::Theme;
+    use flaxative_ui::theme::fonts::FONT_SANS_SEMIBOLD;
+    use flaxative_ui::theme::palette;
+    use flaxative_ui::widgets::preset_banner::catalogue::{self, Recipe};
+    use iced::widget::{Column, column, container, row, text};
+    use iced::{Fill, Pixels};
+
+    flaxative_ui::testing::load_fonts();
+    let around = theme.colors().background_secondary;
+    let title = |label: &'static str| {
+        container(
+            text(label)
+                .size(14.0)
+                .line_height(Pixels(16.0))
+                .font(FONT_SANS_SEMIBOLD)
+                .style(|theme: &Theme| text::Style {
+                    color: Some(theme.colors().text_primary_muted),
+                }),
+        )
+        .padding(iced::Padding {
+            top: 12.0,
+            right: 8.0,
+            bottom: 4.0,
+            left: 8.0,
+        })
+    };
+    let rows = |recipes: &[Recipe]| {
+        recipes
+            .iter()
+            .fold(Column::new().spacing(4), |rows, recipe| {
+                rows.push(common::presets::preset_row(
+                    recipe,
+                    "Charlie",
+                    recipe.name,
+                    theme,
+                    around,
+                ))
+            })
+    };
+    let [(_, gradients), (_, patterns), (_, tones)] = catalogue::groups();
+    let (tones_left, tones_right) = tones.split_at(3);
+    let sheet = column![
+        row![
+            column![title("Gradients"), rows(gradients)],
+            column![title("Patterns"), rows(patterns)],
+        ]
+        .spacing(24),
+        title("Tones"),
+        row![rows(tones_left), rows(tones_right)].spacing(24),
+    ];
+    let page = container(sheet)
+        .padding(iced::Padding {
+            top: 0.0,
+            right: 16.0,
+            bottom: 16.0,
+            left: 16.0,
+        })
+        .width(Fill)
+        .height(Fill)
+        .style(palette::container::secondary);
+    iced::widget::themer(Some(theme), page).into()
+}
+
+/// The built-in banners' contact sheet in Dark (preset banners spec §5.1, §10): the art
+/// Charles looks at before the picker is built.
+#[test]
+#[ignore = "needs a Vulkan adapter; run by `cargo xtask ci` when FLUXER_SCREENSHOT_TESTS=1"]
+fn preset_catalogue_matches_golden() {
+    let mut offscreen = flaxative_ui::testing::Offscreen::wgpu();
+    let image = offscreen.render(
+        preset_catalogue_view(flaxative_ui::theme::Theme::DARK),
+        PRESET_CATALOGUE_SIZE,
+    );
+    assert_matches_golden("preset_catalogue", &image, DEFAULT_TOLERANCE);
+}
+
+/// [`preset_catalogue_matches_golden`] in Light: the same art, the layer lightening it
+/// towards the left (one art for both themes, spec §5.4).
+#[test]
+#[ignore = "needs a Vulkan adapter; run by `cargo xtask ci` when FLUXER_SCREENSHOT_TESTS=1"]
+fn light_preset_catalogue_matches_golden() {
+    let mut offscreen =
+        flaxative_ui::testing::Offscreen::wgpu().with_theme(flaxative_ui::theme::Theme::LIGHT);
+    let image = offscreen.render(
+        preset_catalogue_view(flaxative_ui::theme::Theme::LIGHT),
+        PRESET_CATALOGUE_SIZE,
+    );
+    assert_matches_golden("light_preset_catalogue", &image, DEFAULT_TOLERANCE);
+}
+
+/// The preset scenes' store (the devserver's `cosmetics_presets` scenario's Forked, as
+/// `common::presets` holds it): ada wears `ocean` over her "Dunes", relay (offline) `starfield`,
+/// grace `gold`, Linus `carbon`, charlie Maryland's flag, and mallory `zz_future`, a code no
+/// client draws, over "Tide"; on a server with flag and preset banners and without personal
+/// banners, as the flag scenes are.
+fn presets_scene_app() -> App {
+    use common::presets::{BANNERS, FLAGS, WEARING, presets_ready};
+    let mut frame = presets_ready(true, &WEARING, &FLAGS, &BANNERS);
+    frame["d"]["gateway_features"] = json!([
+        "presence_activities",
+        "member_cosmetics",
+        "flag_banners",
+        "preset_banners"
+    ]);
+    let mut app = common::personal::app_from(&frame);
+    assert!(app.preset_banners_live());
+    status_clock(&mut app);
+    app
+}
+
+/// The member list with built-in banners, still (no hover): ada's, grace's and Linus's rows
+/// over `ocean`, `gold` and `carbon`, relay's offline row over `starfield` at the offline
+/// rows' opacity, each painted by the client and laid as the picture of the picture-banner
+/// layer (dimmed towards the left, the scrim behind the text, the rounded corners); charlie's
+/// Maryland flag; mallory's unknown code drawn as her picture banner, "Tide".
+fn member_list_presets_scene() -> (App, Local) {
+    let app = presets_scene_app();
+    let mut local = local_for(&app);
+    common::presets::load_presets(&app, &mut local);
+    (app, local)
+}
+
+#[test]
+#[ignore = "needs a Vulkan adapter; run by `cargo xtask ci` when FLUXER_SCREENSHOT_TESTS=1"]
+fn member_list_presets_matches_golden() {
+    // The renderer first: the scrim is measured in the bundled fonts when the view is built.
+    let mut offscreen = flaxative_ui::testing::Offscreen::wgpu();
+    let (app, local) = member_list_presets_scene();
+    let image = offscreen.render(view(&app, &local), SIZE);
+    assert_matches_golden("member_list_presets", &image, DEFAULT_TOLERANCE);
+}
+
+/// [`member_list_presets_matches_golden`] in the Light theme: the same art, lightened towards
+/// the left by the layer (one art for both themes, spec §5.4).
+#[test]
+#[ignore = "needs a Vulkan adapter; run by `cargo xtask ci` when FLUXER_SCREENSHOT_TESTS=1"]
+fn light_member_list_presets_matches_golden() {
+    let (app, local) = member_list_presets_scene();
+    assert_matches_golden(
+        "light_member_list_presets",
+        &render_light(&app, &local),
+        DEFAULT_TOLERANCE,
+    );
+}
+
+// --- Preset banners plan Task 10: the picker's "Built-in banners" ---------------------------
+
+/// "Edit community profile" of Forked on [`presets_scene_app`] with `messages` applied to its
+/// picker, the pictures, the flags' art and the presets' rasters loaded as the shell's request
+/// pass loads them.
+fn presets_sheet(
+    messages: Vec<flaxative_ui::screens::main::cosmetics_picker::Message>,
+) -> (App, Local) {
+    use flaxative_ui::screens::main::modals::community_profile::{self, Message};
+    let mut app = presets_scene_app();
+    app.apply(CoreEvent::User(UserAction::OpenCosmeticsPicker(
+        common::GUILD,
+    )));
+    let catalogue: fluxer_proto::models::CosmeticsCatalogue = serde_json::from_str(include_str!(
+        "../../../fixtures/cosmetics/scenario/catalogue.json"
+    ))
+    .expect("catalogue");
+    app.apply(CoreEvent::Api(ApiResult::CosmeticsCatalogue(catalogue)));
+    let mut local = local_for(&app);
+    community_profile::open_on(
+        &mut local.account.community_profile,
+        &[UserAction::OpenCosmeticsPicker(common::GUILD)],
+    );
+    for action in community_profile::sync(&mut local.account.community_profile, &app) {
+        app.apply(CoreEvent::User(action));
+    }
+    for message in messages {
+        community_profile::update(
+            &mut local.account.community_profile,
+            Message::Picker(message),
+            &app,
+        );
+    }
+    common::load_fixture_images(&app, &mut local);
+    common::presets::load_presets(&app, &mut local);
+    (app, local)
+}
+
+/// The sheet with "Built-in banners" open and `ocean` picked: under "Flag" (charlie's Maryland
+/// flag taken off by the pick: "Choose a flag…"), the title with "Remove built-in banner" at
+/// its right, the line "Drawn by Flaxative. People on other apps see the banner below
+/// instead.", then the twenty tiles, each the client's painting with its name on it over the
+/// tile's scrim, a new line at each group, Ocean's bordered; both sample rows (the window's
+/// theme and the other) draw `ocean` behind charlie's name, still.
+fn cosmetics_picker_presets() -> (App, Local) {
+    use flaxative_ui::screens::main::cosmetics_picker::Message as Pick;
+    presets_sheet(vec![Pick::PickPreset(Some(
+        fluxer_proto::models::PresetCode::new("ocean").expect("code"),
+    ))])
+}
+
+#[test]
+#[ignore = "needs a Vulkan adapter; run by `cargo xtask ci` when FLUXER_SCREENSHOT_TESTS=1"]
+fn cosmetics_picker_presets_matches_golden() {
+    let mut offscreen = flaxative_ui::testing::Offscreen::wgpu();
+    let (app, local) = cosmetics_picker_presets();
+    let image = offscreen.render(view(&app, &local), SIZE);
+    assert_matches_golden("cosmetics_picker_presets", &image, DEFAULT_TOLERANCE);
+}
+
+/// [`cosmetics_picker_presets_matches_golden`] in the Light theme: the same art, the tiles'
+/// scrim and the samples' dimming in the Light surface.
+#[test]
+#[ignore = "needs a Vulkan adapter; run by `cargo xtask ci` when FLUXER_SCREENSHOT_TESTS=1"]
+fn light_cosmetics_picker_presets_matches_golden() {
+    let (app, local) = cosmetics_picker_presets();
+    assert_matches_golden(
+        "light_cosmetics_picker_presets",
+        &render_light(&app, &local),
+        DEFAULT_TOLERANCE,
+    );
+}
+
+/// Settings → Profile's "Name style" card on [`presets_scene_app`], scrolled to its top, with
+/// `sunset` picked: the sample rows (charlie's own name, no community) drawing `sunset`,
+/// "Flag" with its Profile hint, then "Built-in banners" with "Remove built-in banner", its
+/// line and the twenty tiles, Sunset's bordered, then "Name banner".
+fn settings_name_style_presets() -> (App, Local) {
+    use flaxative_ui::screens::main::cosmetics_picker::{self, Message as Pick};
+    let mut app = presets_scene_app();
+    let catalogue: fluxer_proto::models::CosmeticsCatalogue = serde_json::from_str(include_str!(
+        "../../../fixtures/cosmetics/scenario/catalogue.json"
+    ))
+    .expect("catalogue");
+    app.apply(CoreEvent::Api(ApiResult::CosmeticsCatalogue(catalogue)));
+    user(
+        &mut app,
+        UserAction::OpenSettings(Some(SettingsTab::MyProfile)),
+    );
+    let mut local = local_for(&app);
+    for action in flaxative_ui::screens::settings::profile::sync(&mut local.settings.profile, &app)
+    {
+        app.apply(CoreEvent::User(action));
+    }
+    cosmetics_picker::update(
+        &mut local.settings.profile.name_style,
+        Pick::PickPreset(Some(
+            fluxer_proto::models::PresetCode::new("sunset").expect("code"),
+        )),
+        &app,
+        None,
+    );
+    common::load_fixture_images(&app, &mut local);
+    common::presets::load_presets(&app, &mut local);
+    (app, local)
+}
+
+#[test]
+#[ignore = "needs a Vulkan adapter; run by `cargo xtask ci` when FLUXER_SCREENSHOT_TESTS=1"]
+fn settings_name_style_presets_matches_golden() {
+    let (app, local) = settings_name_style_presets();
+    let image = render_name_style(&app, &local, false);
+    assert_matches_golden("settings_name_style_presets", &image, DEFAULT_TOLERANCE);
+}
+
+/// [`settings_name_style_presets_matches_golden`] in the Light theme.
+#[test]
+#[ignore = "needs a Vulkan adapter; run by `cargo xtask ci` when FLUXER_SCREENSHOT_TESTS=1"]
+fn light_settings_name_style_presets_matches_golden() {
+    let (app, local) = settings_name_style_presets();
+    let image = render_name_style(&app, &local, true);
+    assert_matches_golden(
+        "light_settings_name_style_presets",
+        &image,
+        DEFAULT_TOLERANCE,
+    );
+}

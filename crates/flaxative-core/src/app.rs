@@ -1280,6 +1280,8 @@ impl App {
                 personal_live: self.personal_nameplates_live(),
                 flags_live: self.flag_banners_live(),
                 flags: self.flag_banners_shown(),
+                presets_live: self.preset_banners_live(),
+                presets: self.preset_banners_shown(),
                 endpoints: match &self.session.auth {
                     crate::session::Auth::LoggedIn { endpoints, .. } => Some(endpoints),
                     _ => None,
@@ -1738,7 +1740,7 @@ impl App {
         follow_ups.extend(crate::effect::gate_personal(
             &mut effects,
             live,
-            self.flag_banners_live(),
+            self.flag_banners_live() || self.preset_banners_live(),
         ));
         // Nor any flag (#1528), under the same rule.
         let live = self.flag_banners_live();
@@ -1749,6 +1751,9 @@ impl App {
         // Nor either community banner switch (#1541).
         let live = self.session.nameplate_switches_live();
         follow_ups.extend(crate::effect::gate_switches(&mut effects, live));
+        // Nor any preset (preset banners spec §7.1).
+        let live = self.preset_banners_live();
+        follow_ups.extend(crate::effect::gate_presets(&mut effects, live));
         (effects, follow_ups)
     }
 }
@@ -1981,6 +1986,23 @@ impl App {
     #[must_use]
     pub fn flag_banners_live(&self) -> bool {
         self.session.flag_banners_live() && self.cosmetics_supported()
+    }
+
+    /// Whether this account shows preset name banners (preset banners spec §7.1): the last
+    /// live READY listed `preset_banners`
+    /// ([`Session::preset_banners`](crate::Session::preset_banners)), on a server with member
+    /// cosmetics. Without it no preset section shows and no row draws a preset.
+    #[must_use]
+    pub fn preset_banners_shown(&self) -> bool {
+        self.session.preset_banners && self.cosmetics_supported()
+    }
+
+    /// Whether this account may send a preset now:
+    /// [`Session::preset_banners_live`](crate::Session::preset_banners_live) and member
+    /// cosmetics. Every effect leaving the store is held to it.
+    #[must_use]
+    pub fn preset_banners_live(&self) -> bool {
+        self.session.preset_banners_live() && self.cosmetics_supported()
     }
 
     /// Whether this account shows community tags (#1530): the last live READY listed

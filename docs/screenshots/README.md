@@ -750,6 +750,14 @@ it is sized to its rows; the `theme_swatch_*` goldens are 720x480, one per theme
 | `light_rail_unread_counts_matches_golden` | `light_rail_unread_counts.png` | `rail_unread_counts.png` in the Light theme: the same two tokens, so the tab is dark with light digits |
 | `rail_unread_counts_voice_matches_golden` | `rail_unread_counts_voice.png` | unread counts Task 14: "Voice Night" with the count tab "12", the mention badge "3" and the green voice badge at once; "Quiet", read, with the voice badge only |
 | `rail_unread_counts_accounts_matches_golden` | `rail_unread_counts_accounts.png` | unread counts Task 14: three accounts: `fluxer.example` in front with the tabs "3" and "99+" beside the selected Lounge's bar; `upstream.example`, a server without counts, with plain pills (Pings with its mention badge "2"); `third.example` collapsed, its DM button carrying the plain pill of what it hides, never a number |
+| `preset_catalogue_matches_golden` | `preset_catalogue.png` | preset banners 5, the art checkpoint: the twenty built-in banners (spec §5.1) as member rows ("Charlie", the preset's name as the status line) in group order, Gradients and Patterns side by side, Tones below in two columns, each drawn by the client's painter from its recipe (no picture file) and laid as the picture of the picture-banner layer: dimmed towards the left, the scrim behind the text, the rounded corners |
+| `light_preset_catalogue_matches_golden` | `light_preset_catalogue.png` | `preset_catalogue.png` in the Light theme: the same art, lightened towards the left by the layer |
+| `member_list_presets_matches_golden` | `member_list_presets.png` | preset banners 9 (spec §6.3, §7.1): the `cosmetics_presets` scenario's Forked, still (no hover): ada, grace and Linus over `ocean`, `gold` and `carbon`, relay's offline row over `starfield` at the offline rows' opacity, each painted by the client from its recipe and laid as the picture of the picture-banner layer (dimmed towards the left, the scrim behind the text, the rounded corners); charlie's Maryland flag; mallory's `zz_future`, a code this build has no recipe for, drawn as her picture banner "Tide" |
+| `light_member_list_presets_matches_golden` | `light_member_list_presets.png` | `member_list_presets.png` in the Light theme: the same art, lightened towards the left by the layer |
+| `cosmetics_picker_presets_matches_golden` | `cosmetics_picker_presets.png` | preset banners 10 (spec §7.2): "Edit community profile" of Forked with `ocean` picked: "Flag" back to "Choose a flag…" (charlie's Maryland flag taken off by the pick), then "Built-in banners" with "Remove built-in banner" at its right and the line "Drawn by Flaxative. People on other apps see the banner below instead.", the twenty tiles (each the client's painting with its name on it over the tile's scrim, a new line at each group, Ocean's bordered), then "Name banner"; both sample rows draw `ocean` behind charlie's name, still |
+| `light_cosmetics_picker_presets_matches_golden` | `light_cosmetics_picker_presets.png` | `cosmetics_picker_presets.png` in the Light theme |
+| `settings_name_style_presets_matches_golden` | `settings_name_style_presets.png` | preset banners 10 (spec §7.2): Settings → Profile's "Name style" card scrolled to its top with `sunset` picked: the sample rows (no community) drawing `sunset`, "Flag" with its Profile hint, "Built-in banners" with its tiles (Sunset's bordered), then "Name banner" |
+| `light_settings_name_style_presets_matches_golden` | `light_settings_name_style_presets.png` | `settings_name_style_presets.png` in the Light theme |
 
 The voice screens (Voice plan, Phase 4) are the rows from `sidebar_voice` on; the
 screen-share screens (Screen share plan, Phase 4: `sidebar_live`, `stream_hover_card`, the
@@ -808,6 +816,15 @@ The flag banners screens (#1528) are the rows from `member_list_flags` to
 `flag_banners` (`tests/common/flags.rs`); every other screen runs without it, so no existing
 golden changed. Every flag in them is the client's bundled art (lipis/flag-icons; Quebec's and
 Maryland's from Wikimedia Commons), as on any server.
+
+The preset banners screens (preset banners plan) are listed in `PRESET_BANNER_SCREENS` of
+`tests/screenshot_suite.rs` (the same three checks). Task 5's contact sheet,
+`preset_catalogue` and its Light twin, draws the twenty recipes of
+`crates/flaxative-ui/src/widgets/preset_banner/catalogue.rs` through `tests/common/presets.rs`;
+it needs no server. Task 9's `member_list_presets` and Task 10's `cosmetics_picker_presets` and
+`settings_name_style_presets`, with their Light twins, run on a server whose live READY listed
+`preset_banners` (`tests/common/presets.rs`). Every other screen runs without the
+capability, so no existing golden changed.
 
 The community banner switches screens (#1541) are `guild_settings_moderation_banner_switches`
 and its Light twin, listed in `BANNER_SWITCH_SCREENS` of `tests/screenshot_suite.rs` (the same

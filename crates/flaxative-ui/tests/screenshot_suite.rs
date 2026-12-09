@@ -2097,3 +2097,31 @@ fn bio_editor_screens_are_in_the_suite_and_described() {
         .collect();
     assert!(missing.is_empty(), "no README row for: {missing:?}");
 }
+
+/// The preset banners screens (preset banners plan), by golden name: Task 5's contact sheet of
+/// the twenty recipes and Task 9's member list, in Dark and Light. Every other screen runs
+/// without the capability, so no existing golden changed.
+const PRESET_BANNER_SCREENS: [&str; 8] = [
+    "preset_catalogue",
+    "light_preset_catalogue",
+    "member_list_presets",
+    "light_member_list_presets",
+    "cosmetics_picker_presets",
+    "light_cosmetics_picker_presets",
+    "settings_name_style_presets",
+    "light_settings_name_style_presets",
+];
+
+#[test]
+fn preset_banner_screens_are_in_the_suite_and_described() {
+    let missing = not_in_suite(&PRESET_BANNER_SCREENS);
+    assert!(missing.is_empty(), "no screenshot test: {missing:?}");
+    let missing = missing_references(&PRESET_BANNER_SCREENS);
+    assert!(missing.is_empty(), "no reference in docs: {missing:?}");
+    let readme = read("docs/screenshots/README.md");
+    let missing: Vec<&str> = PRESET_BANNER_SCREENS
+        .into_iter()
+        .filter(|screen| !readme.contains(&format!("`{screen}.png`")))
+        .collect();
+    assert!(missing.is_empty(), "no README row for: {missing:?}");
+}

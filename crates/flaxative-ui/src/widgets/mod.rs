@@ -32,6 +32,8 @@
 //! - [`form`]: the rows of a settings form (section, labelled value, switch, radios,
 //!   dropdown, searchable select), shared by the user and the community settings.
 //! - [`context_menu`]: the right-click menu (`features/ui/action_menu/ContextMenu.module.css`).
+//! - [`preset_banner`]: the built-in name banners (gradients, patterns, tones), drawn by the
+//!   client from recipes it ships (preset banners).
 //! - [`qr`]: a QR code drawn as quads, never an image (the two-factor set-up).
 //! - [`modal`]: a card over a dimmed backdrop, closed by the backdrop and Escape
 //!   (`features/app/components/dialogs/Modal.module.css`).
@@ -95,6 +97,8 @@ pub mod message_row;
 pub mod modal;
 pub mod nameplate;
 pub mod popout;
+// Preset banners 5: the built-in banners' recipes and their painter.
+pub mod preset_banner;
 // The two-factor set-up's QR code (Settings plan Task 16).
 pub mod qr;
 pub mod reorder;

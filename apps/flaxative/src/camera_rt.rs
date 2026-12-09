@@ -133,12 +133,12 @@ impl CameraBackend {
         }
     }
 
-    /// This OS's back end (`flaxative_capture::camera::default_camera`): V4L2 on Linux, Media
+    /// This OS's back end (`flaxative_capture::camera::system_camera`): V4L2 on Linux, Media
     /// Foundation on Windows, or one that says why it cannot capture. Making it opens
-    /// nothing.
+    /// nothing. Under `FLUXER_CAMERA_FORBID` it lists no camera (#1580).
     #[must_use]
     pub fn system() -> Self {
-        Self::new(capture::camera::default_camera(), SYSTEM_NAME)
+        Self::new(capture::camera::system_camera(), SYSTEM_NAME)
     }
 
     /// The fake camera (feature `capture-fake`): the camera test pattern from the devices

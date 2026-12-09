@@ -399,6 +399,7 @@ fn preview_follows_the_server_rule() {
     let draft = |banner: Option<Option<Snowflake>>, personal: Option<bool>| PickerDraft {
         banner,
         personal,
+        ..PickerDraft::default()
     };
 
     // The personal draft, shown here.

@@ -710,6 +710,11 @@ impl World {
             &mut well_known,
             &mut ready,
         );
+        crate::cosmetics::announce_presets(
+            cosmetics.cosmetics.presets_advertised(),
+            &mut well_known,
+            &mut ready,
+        );
         let guild_tags =
             crate::guild_tags::load(fixtures_dir, scenario.guild_tags.as_ref(), me_id)?;
         if let Some(tags) = &guild_tags {
@@ -1021,6 +1026,10 @@ impl World {
             &mut ready,
         );
         crate::cosmetics::announce_flags_in_ready(self.cosmetics.flags_advertised(), &mut ready);
+        crate::cosmetics::announce_presets_in_ready(
+            self.cosmetics.presets_advertised(),
+            &mut ready,
+        );
         self.personal_ready_flags(&mut ready);
         if let Some(tags) = &self.guild_tags {
             crate::guild_tags::announce_in_ready(&mut ready);

@@ -1925,6 +1925,8 @@ impl Shell {
                 | UiMessage::BannerDwell
                 // A flag's raster arrived: whether it waves, and the next jobs.
                 | UiMessage::FlagRastered(_)
+                // A preset's raster arrived: the next jobs.
+                | UiMessage::PresetRastered(_)
                 // The "Name style" card's picks (its preview plays the banner picked) and
                 // tiles in view.
                 | UiMessage::Settings(settings::Message::Profile(
@@ -2155,6 +2157,12 @@ impl Shell {
                 .into_iter()
                 .map(|job| job.task().map(UiMessage::FlagRastered)),
         );
+        // The built-in banners' rasters (preset banners spec §6.2), painted off the UI thread.
+        tasks.extend(
+            main::media::prepare_presets(&model, &self.app, &mut self.local)
+                .into_iter()
+                .map(|job| job.task().map(UiMessage::PresetRastered)),
+        );
         let preview_flag = main::media::picker_flag(&self.app, &self.local).filter(|_| {
             crate::screens::entity_settings::guild::banners::animation_allowed(&self.app)
         });
@@ -2162,6 +2170,15 @@ impl Shell {
             .media
             .follow_flag_preview(preview_flag, || started.elapsed());
         self.local.media.flag_waving = main::media::flag_waving(&model, &self.app, &self.local);
+        // The picker's built-in banner's motion starts from the still, and whether a preset
+        // moves (the clock runs then too; preset banners spec §6.4).
+        let preview_preset = main::media::picker_preset(&self.app, &self.local).filter(|_| {
+            crate::screens::entity_settings::guild::banners::animation_allowed(&self.app)
+        });
+        self.local
+            .media
+            .follow_preset_preview(preview_preset, || started.elapsed());
+        self.local.media.preset_moving = main::media::preset_moving(&model, &self.app, &self.local);
         // The hovered row's banner waiting for the pointer to rest: the shell wakes then.
         self.local.media.dwell_due = main::media::banner_dwell_due(&model, &self.app, &self.local);
         let mut animated = animated;
@@ -2266,6 +2283,10 @@ impl Shell {
             }
             UiMessage::FlagRastered(done) => {
                 self.local.media.flags.finish(done);
+                Task::none()
+            }
+            UiMessage::PresetRastered(done) => {
+                self.local.media.presets.finish(done);
                 Task::none()
             }
             UiMessage::BannerDwell => {
@@ -3724,6 +3745,7 @@ impl Shell {
         self.lifecycle.shown()
             && (media.images.any_animated(media.playing.iter())
                 || media.flag_waving
+                || media.preset_moving
                 || media.videos.needs_clock(&self.app)
                 || main::update_button::spinning(&self.app)
                 || (startup::shown(&self.app) && !main::media::reduced_motion(&self.app))

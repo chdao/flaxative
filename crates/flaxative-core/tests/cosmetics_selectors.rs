@@ -238,6 +238,7 @@ fn maya_row(app: &App) -> RowCosmetics {
             format: FontFormat::Ttf,
         }),
         flag: None,
+        preset: None,
     }
 }
 

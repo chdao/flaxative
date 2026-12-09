@@ -1,0 +1,10 @@
+# Preset banners off for the signed-in user (the fork's `feature_preset_banners` at 0 in a rule
+# that matches only them; preset banners spec §4.5): `cosmetics_flags` on a server that has
+# preset banners and says so, where the user's saves with a preset answer
+# `MISSING_PERMISSIONS` (clearing still works) and `GET …/members/@me/cosmetics` answers
+# `preset_displayed: false`. Tests: `crates/fluxer-devserver/tests/preset_banners.rs`.
+extends = "cosmetics_flags"
+
+[cosmetics]
+preset_banners = true
+preset_banners_off_for = ["1554240000000000001"] # charlie, the signed-in user
