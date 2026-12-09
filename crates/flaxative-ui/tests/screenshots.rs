@@ -6831,6 +6831,44 @@ fn channel_create_matches_golden() {
     assert_matches_golden("channel_create", &image, DEFAULT_TOLERANCE);
 }
 
+/// "Create channel" as [`channel_create_matches_golden`] with a custom emoji in the name
+/// (`game-night <:wave:…>`, a made-up `:wave:` of Forked): the input shows it as
+/// `game-night :wave:`, the line under the field draws the emoji's (stand-in) picture.
+#[test]
+#[ignore = "needs a Vulkan adapter; run by `cargo xtask ci` when FLUXER_SCREENSHOT_TESTS=1"]
+fn channel_create_custom_emoji_matches_golden() {
+    use flaxative_core::ChannelCreateAction;
+
+    const WAVE: u64 = 1_554_247_100_000_000_001;
+    let mut app = dailyuse_scenario();
+    common::dailyuse::grant_manage_channels(&mut app);
+    let emojis = fluxer_proto::GatewayEvent::from_dispatch(
+        "GUILD_EMOJIS_UPDATE",
+        serde_json::json!({
+            "guild_id": common::GUILD.0.to_string(),
+            "emojis": [{"id": WAVE.to_string(), "name": "wave", "animated": false, "nsfw": false}],
+        }),
+    )
+    .expect("an emoji update");
+    app.apply(CoreEvent::Gateway(emojis));
+    user(
+        &mut app,
+        UserAction::ChannelCreate(ChannelCreateAction::Open {
+            guild_id: common::GUILD,
+            parent_id: Some(common::dailyuse::LOBBY),
+        }),
+    );
+    user(
+        &mut app,
+        UserAction::ChannelCreate(ChannelCreateAction::SetName(format!(
+            "game-night <:wave:{WAVE}>"
+        ))),
+    );
+    let local = local_with_emoji(&app);
+    let image = render(view(&app, &local), SIZE);
+    assert_matches_golden("channel_create_custom_emoji", &image, DEFAULT_TOLERANCE);
+}
+
 /// "Create category" from Forked's guild menu with "Events" typed (`CategoryCreateModal.tsx`):
 /// the title, "Name", Cancel and "Create category".
 #[test]

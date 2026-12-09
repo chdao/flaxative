@@ -42,6 +42,8 @@ How lines get their version (nothing to do per release):
 ### Highlights
 
 - Twenty built-in name banners to pick from, drawn by the app, on servers that have them.
+- Channel, thread, forum and category names can show custom emoji, animated ones included: add them in the channel's settings with the emoji button or by typing :name:, as in the web app
+- A built-in name banner can belong to one member only: only they can wear it, and it appears under "Yours" in their name style picker; everyone else sees it on their rows
 - About me in Settings → Profile highlights Markdown as you type, completes emoji after a colon and has an emoji button, as in the web app (#1098)
 - Camera: blur your background or put a picture or a looping video behind you, from Camera preview. (#993)
 - A community's icon in the community bar shows how many messages are unread there, from 1 to 99 and then 99+, in place of the small white unread mark, on servers that count them; elsewhere nothing changes
@@ -68,6 +70,7 @@ How lines get their version (nothing to do per release):
 
 ### Fixes
 
+- The channel name field shows a custom emoji as :name: instead of its code; it still appears as the emoji in the channel list
 - The voice overlay now also hides while another app's window is in front of a detected game when "When" is "Whenever I am in a call", as in the other modes; with no game detected it still shows in every call (#1553)
 - On Windows and X11 desktops, while a game is detected, the voice overlay hides when another app's window is in front, instead of showing over every window; Wayland desktops are not covered yet (#1553)
 - The voice overlay is sharp on a Wayland desktop scaled to 125 % or 150 %: it is drawn at that scale instead of the next whole one and shrunk (#1061)

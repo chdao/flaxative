@@ -801,6 +801,10 @@ impl App {
             );
         }
 
+        // A channel name's typed `:name:`s become their emoji's tokens before the create
+        // modal or the channel settings send it (below).
+        crate::channel_name::resolve_before_submit(self, &event);
+
         // Messages, typing and read markers belong to an account: they are reduced only
         // while one is logged in and forgotten as soon as it is not.
         if let Some(me) = self.session.user() {

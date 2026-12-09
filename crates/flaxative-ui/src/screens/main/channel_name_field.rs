@@ -10,18 +10,30 @@
 //! lobby (pp)                                      the name as the channel list draws it
 //! ```
 //!
+//! The input shows and edits the name's plain form: a custom emoji is its `:name:`
+//! (`General Zod :PlantRub:`), while the name saved keeps its token (`<:name:id>`,
+//! `<a:name:id>`). Each emoji of the name, and each one picked or completed, is pinned to
+//! its `:name:` in the text, so it keeps its own id, even beside another emoji of the same
+//! name; an edit drops only the pins it touches. A `:name:` no pin covers takes the k-th
+//! token of that name the field knows (the name it opened with, then picks), else the last
+//! ([`EmojiNames`]); on save a `:name:` still text is looked up among the channel's
+//! community's custom emoji, exact name, lowest id
+//! ([`flaxative_core::channel_name::resolve`]), as the server does.
+//! A Unicode emoji is its characters.
+//!
 //! The button opens the expression picker's emoji tab in its pick-one mode
 //! ([`PickOwner::ChannelName`](super::expressions::PickOwner)), with the emoji usable in the
 //! channel (the community's own, animated ones too); a pick goes at the end of the name (the
 //! field's cursor is not known outside the field). Typing `:name` at the end of the name
-//! offers the matching emoji, as the composer does; a click on one, or Enter, puts it in
-//! place of the `:name` (Enter in this field only; a pick that would pass the 100
-//! characters a name may hold changes nothing). A custom emoji goes in as its token (`<:name:id>`, `<a:name:id>`), a
-//! Unicode emoji as its characters ([`flaxative_core::channel_name`]). The input cannot draw
-//! images, so while the name holds a custom emoji a line under the field shows it as the
-//! channel list will.
+//! offers the matching emoji, as the composer does; a click on one, or Enter, puts its
+//! `:name:` in place of the `:name` typed (Enter in this field only). The 100 characters a
+//! name may hold count the name saved, tokens and all: a pick that would pass them changes
+//! nothing, and an edit past them is cut, never inside a token
+//! ([`flaxative_core::channel_name::truncate`]). The input cannot draw images, so while the
+//! name holds a custom emoji a line under the field shows it as the channel list will.
 
 use flaxative_core::App;
+use flaxative_core::channel_name::{self, EmojiNames};
 use flaxative_core::chat::EmojiRef;
 use flaxative_core::chat::autocomplete::{AutocompleteItem, Place, emoji_results};
 use fluxer_proto::Snowflake;
@@ -66,30 +78,60 @@ pub struct Suggestion {
     pub name: String,
 }
 
-/// Where the field's emoji are usable: the channel itself, else (a new channel) the first
-/// channel of the community (`emojiContextChannelId`), else anywhere.
+/// Where the field's emoji are usable ([`channel_name::place`]).
 #[must_use]
 pub fn place(app: &App, channel: Option<Snowflake>, guild: Option<Snowflake>) -> Place {
-    if let Some(channel) = channel {
-        return Place::Channel(channel);
-    }
-    guild
-        .and_then(|guild| {
-            app.channels
-                .by_id
-                .values()
-                .filter(|channel| channel.guild_id == Some(guild))
-                .map(|channel| channel.id)
-                .min()
-        })
-        .map_or(Place::Anywhere, Place::Channel)
+    channel_name::place(app, channel, guild)
 }
 
-/// The emoji offered for the `:name` at the end of `value`, at most [`MAX_SUGGESTIONS`]; none
-/// while nothing is typed to complete.
+/// The open name field: the name as saved, the custom emoji it knows by name and where its
+/// emoji are usable.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct OpenField {
+    /// The name as it is saved, custom emoji as their tokens.
+    pub stored: String,
+    pub names: EmojiNames,
+    pub place: Place,
+}
+
+impl OpenField {
+    /// What the input shows: the name with each custom emoji as its `:name:`.
+    #[must_use]
+    pub fn text(&self) -> String {
+        channel_name::plain(&self.stored).into_owned()
+    }
+
+    /// The name saved for `text` typed in the input ([`edited`]).
+    #[must_use]
+    pub fn edited(&self, text: &str) -> String {
+        edited(&self.stored, &self.names, text)
+    }
+}
+
+/// The name saved for `text` typed in the input over the name `current` (as saved): each
+/// `:name:` that `names` knows becomes its token, then the limit applies to that, as
+/// `maxLength` would to the name saved: what passes it is cut, never inside a token, and an
+/// edit whose cut would lose one of the emoji already in the name (a letter typed into a
+/// full name before a trailing emoji) is refused, keeping `current`.
 #[must_use]
-pub fn suggestions(app: &App, place: Place, value: &str) -> Vec<Suggestion> {
-    let Some((query, _)) = flaxative_core::channel_name::emoji_query(value) else {
+pub fn edited(current: &str, names: &EmojiNames, text: &str) -> String {
+    let value = channel_name::stored(current, text, names);
+    if value.chars().count() <= channel_name::MAX_CHARS {
+        return value;
+    }
+    let cut = channel_name::truncate(&value, channel_name::MAX_CHARS);
+    if channel_name::custom_emoji(&cut).len() < channel_name::custom_emoji(current).len() {
+        current.to_owned()
+    } else {
+        cut
+    }
+}
+
+/// The emoji offered for the `:name` at the end of `text` (what the input shows), at most
+/// [`MAX_SUGGESTIONS`]; none while nothing is typed to complete.
+#[must_use]
+pub fn suggestions(app: &App, place: Place, text: &str) -> Vec<Suggestion> {
+    let Some((query, _)) = channel_name::emoji_query(text) else {
         return Vec::new();
     };
     emoji_results(app, place, &query)
@@ -103,15 +145,24 @@ pub fn suggestions(app: &App, place: Place, value: &str) -> Vec<Suggestion> {
         .collect()
 }
 
-/// The name with `emoji` in place of the `:name` typed, or at its end when nothing is typed
-/// to complete: what a suggestion (or Enter on the first) makes of the name. `None` when
-/// that would pass the longest name ([`flaxative_core::channel_name::MAX_CHARS`]): the
-/// field stays as it was rather than have the store cut the token.
+/// The name saved with `emoji` in place of the `:name` typed in `field`, or at its end when
+/// nothing is typed to complete: what a suggestion (or Enter on the first) makes of the
+/// name. The input then shows the emoji's `:name:`, and the field knows it by that name.
+/// `None` when the name saved would pass the longest name
+/// ([`flaxative_core::channel_name::MAX_CHARS`]): the field stays as it was rather than have
+/// the store cut the token.
 #[must_use]
-pub fn completed(value: &str, emoji: &EmojiRef) -> Option<String> {
-    let name = flaxative_core::channel_name::complete(value, emoji)
-        .unwrap_or_else(|| flaxative_core::channel_name::append(value, emoji));
-    flaxative_core::channel_name::fits(&name).then_some(name)
+pub fn completed(field: &OpenField, emoji: &EmojiRef) -> Option<String> {
+    let text = field.text();
+    let at = channel_name::emoji_query(&text).map_or(text.len()..text.len(), |(_, range)| range);
+    with_emoji(field, emoji, at)
+}
+
+/// The name saved with `emoji` put in the input's text at `at` (pinned there, so it keeps
+/// its id beside another of the same name). `None` past the longest name.
+fn with_emoji(field: &OpenField, emoji: &EmojiRef, at: std::ops::Range<usize>) -> Option<String> {
+    let name = channel_name::insert(&field.stored, &field.names, at, emoji);
+    channel_name::fits(&name).then_some(name)
 }
 
 /// The emoji button: the smiley, lit when hovered, that reports its bounds when pressed.
@@ -148,15 +199,16 @@ pub fn with_button<'a, M: 'a>(
     stack![field, button].into()
 }
 
-/// Under the field: the suggestions for the `:name` typed, then, while the name holds a
-/// custom emoji, the name as the channel list draws it. Nothing when there is neither.
+/// Under the field: the suggestions for the `:name` typed, then, while the name `value` (as
+/// saved) holds a custom emoji, the name as the channel list draws it. Nothing when there is
+/// neither.
 pub fn below<'a, M: Clone + 'a>(
     value: &str,
     suggestions: &[Suggestion],
     images: Option<&EmojiImages<'_>>,
     on_pick: impl Fn(EmojiRef) -> M + 'a,
 ) -> Option<Element<'a, M>> {
-    let preview = flaxative_core::channel_name::has_custom_emoji(value);
+    let preview = channel_name::has_custom_emoji(value);
     if suggestions.is_empty() && !preview {
         return None;
     }
@@ -250,13 +302,17 @@ fn suggestion_row<'a, M: Clone + 'a>(
 }
 
 /// The open name field: the create modal's (on its details step) or the channel settings'
-/// Overview's, with where its emoji are usable. `None` while neither shows.
+/// Overview's. `None` while neither shows.
 #[must_use]
-pub fn open_field(app: &App) -> Option<(String, Place)> {
+pub fn open_field(app: &App) -> Option<OpenField> {
     if let Some(form) = app.channel_create.modal.as_ref() {
         let details = flaxative_core::channel_create::create_modal(app)
             .is_some_and(|model| model.access.is_none());
-        return details.then(|| (form.name.clone(), place(app, None, Some(form.guild_id))));
+        return details.then(|| OpenField {
+            stored: form.name.clone(),
+            names: form.name_emoji.clone(),
+            place: place(app, None, Some(form.guild_id)),
+        });
     }
     let settings = app.admin.channel_settings.as_ref()?;
     let model = crate::screens::entity_settings::channel::model(app)?;
@@ -264,25 +320,27 @@ pub fn open_field(app: &App) -> Option<(String, Place)> {
         return None;
     };
     let name = overview.name.as_ref()?;
-    Some((
-        name.value.clone(),
-        place(app, Some(settings.channel_id), None),
-    ))
+    Some(OpenField {
+        stored: name.value.clone(),
+        names: settings.name_emoji(),
+        place: place(app, Some(settings.channel_id), None),
+    })
 }
 
 /// What an emoji picked for the open field ([`open_field`]) tells the store: the name with
-/// the emoji at its end, in the create modal or in the channel settings' draft. Nothing
-/// while neither field shows, or when the emoji would pass the longest name.
+/// the emoji's `:name:` at the end of the input's text, in the create modal or in the
+/// channel settings' draft. Nothing while neither field shows, or when the emoji would pass
+/// the longest name.
 #[must_use]
 pub fn picked(app: &App, emoji: &EmojiRef) -> Vec<flaxative_core::UserAction> {
-    let Some((name, _)) = open_field(app) else {
+    let Some(field) = open_field(app) else {
         return Vec::new();
     };
-    let name = flaxative_core::channel_name::append(&name, emoji);
-    if !flaxative_core::channel_name::fits(&name) {
-        return Vec::new();
+    let end = field.text().len();
+    match with_emoji(&field, emoji, end..end) {
+        Some(name) => vec![set_name(app, name)],
+        None => Vec::new(),
     }
-    vec![set_name(app, name)]
 }
 
 /// What Enter in the open field ([`open_field`]) completes: the name with the first
@@ -290,9 +348,11 @@ pub fn picked(app: &App, emoji: &EmojiRef) -> Vec<flaxative_core::UserAction> {
 /// when the first would pass the longest name (Enter then changes nothing).
 #[must_use]
 pub fn enter_completion(app: &App) -> Option<Option<String>> {
-    let (name, place) = open_field(app)?;
-    let first = suggestions(app, place, &name).into_iter().next()?;
-    Some(completed(&name, &first.emoji))
+    let field = open_field(app)?;
+    let first = suggestions(app, field.place, &field.text())
+        .into_iter()
+        .next()?;
+    Some(completed(&field, &first.emoji))
 }
 
 /// The action that makes `name` the open field's name.
@@ -316,17 +376,17 @@ pub fn wanted(app: &App) -> (Vec<url::Url>, Vec<url::Url>) {
     let flaxative_core::Auth::LoggedIn { endpoints, .. } = &app.session.auth else {
         return (Vec::new(), Vec::new());
     };
-    let Some((value, place)) = open_field(app) else {
+    let Some(field) = open_field(app) else {
         return (Vec::new(), Vec::new());
     };
     let play = media::animate_emoji(app);
-    let mut still = emoji_text::channel_wanted(&value, endpoints);
+    let mut still = emoji_text::channel_wanted(&field.stored, endpoints);
     let mut animated = if play {
-        emoji_text::channel_wanted_animated(&value, endpoints)
+        emoji_text::channel_wanted_animated(&field.stored, endpoints)
     } else {
         Vec::new()
     };
-    for suggestion in suggestions(app, place, &value) {
+    for suggestion in suggestions(app, field.place, &field.text()) {
         let emoji = widget_emoji(&suggestion.emoji);
         still.extend(emoji::url(&emoji, endpoints, SUGGESTION_EMOJI, false));
         if play && matches!(emoji, emoji::EmojiRef::Custom { animated: true, .. }) {
@@ -345,5 +405,58 @@ fn widget_emoji(emoji: &EmojiRef) -> emoji::EmojiRef {
             name: name.clone(),
             animated: *animated,
         },
+    }
+}
+
+#[cfg(test)]
+mod edited_tests {
+    use flaxative_core::channel_name::{EmojiNames, MAX_CHARS};
+
+    use super::edited;
+
+    const TOKEN: &str = "<:wave:9>";
+
+    /// A name (as saved) of exactly 100 characters ending with the token.
+    fn full() -> String {
+        format!("{}{TOKEN}", "a".repeat(MAX_CHARS - TOKEN.chars().count()))
+    }
+
+    fn names() -> EmojiNames {
+        EmojiNames::of(TOKEN)
+    }
+
+    #[test]
+    fn same_named_emoji_keep_their_ids_through_an_edit() {
+        let current = "<:ab:1> <:ab:2>";
+        let names = EmojiNames::of(current);
+        assert_eq!(edited(current, &names, ":ab: x :ab:"), "<:ab:1> x <:ab:2>");
+    }
+
+    #[test]
+    fn a_short_edit_is_taken() {
+        assert_eq!(edited("ab", &names(), "abc"), "abc");
+        // A known `:name:` is its token.
+        assert_eq!(edited("ab", &names(), "ab :wave:"), format!("ab {TOKEN}"));
+    }
+
+    #[test]
+    fn a_letter_past_a_full_name_is_dropped_and_the_emoji_kept() {
+        let current = full();
+        // The input shows the plain form; the limit counts the token.
+        let typed = format!("{}:wave:x", "a".repeat(MAX_CHARS - TOKEN.chars().count()));
+        assert_eq!(edited(&current, &names(), &typed), current);
+    }
+
+    #[test]
+    fn a_letter_before_a_trailing_emoji_in_a_full_name_is_refused() {
+        let current = full();
+        let typed = format!("x{}:wave:", "a".repeat(MAX_CHARS - TOKEN.chars().count()));
+        assert_eq!(edited(&current, &names(), &typed), current);
+    }
+
+    #[test]
+    fn a_long_paste_is_cut_never_inside_a_token() {
+        let pasted = format!("{}:wave:", "b".repeat(95));
+        assert_eq!(edited("", &names(), &pasted), "b".repeat(95));
     }
 }

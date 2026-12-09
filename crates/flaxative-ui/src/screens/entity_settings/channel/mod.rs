@@ -203,8 +203,12 @@ pub fn view_with<'a>(
         ChannelPage::Overview(overview) => {
             let images = media::name_images(app, media);
             let suggestions = crate::screens::main::channel_name_field::open_field(app)
-                .map(|(name, place)| {
-                    crate::screens::main::channel_name_field::suggestions(app, place, &name)
+                .map(|field| {
+                    crate::screens::main::channel_name_field::suggestions(
+                        app,
+                        field.place,
+                        &field.text(),
+                    )
                 })
                 .unwrap_or_default();
             overview::view(overview, images.as_ref(), &suggestions).map(Message::Overview)

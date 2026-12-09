@@ -146,6 +146,9 @@ pub struct ChannelSettings {
     pub flash: u32,
     /// The voice regions a voice channel offers, for a user with UPDATE_RTC_REGION.
     pub regions: Loadable<Vec<RtcRegion>>,
+    /// The custom emoji the name field learnt by name from the names put in it (picks,
+    /// completions); [`ChannelSettings::name_emoji`] adds the saved name's.
+    pub learnt_name_emoji: crate::channel_name::EmojiNames,
 }
 
 impl ChannelSettings {
@@ -160,7 +163,16 @@ impl ChannelSettings {
             invites: Loadable::Idle,
             flash: 0,
             regions: Loadable::Idle,
+            learnt_name_emoji: crate::channel_name::EmojiNames::default(),
         }
+    }
+
+    /// The custom emoji the name field knows by name: the saved name's tokens, with those
+    /// put in the field since over them ([`crate::channel_name`]).
+    #[must_use]
+    pub fn name_emoji(&self) -> crate::channel_name::EmojiNames {
+        crate::channel_name::EmojiNames::of(&self.overview.server.name)
+            .with(&self.learnt_name_emoji)
     }
 }
 
@@ -837,7 +849,14 @@ fn on_form(admin: &mut Admin, action: &FormAction, ctx: &AdminCtx<'_>, effects: 
         return;
     };
     match action {
-        FormAction::Edit(edit) => edit_overview(&mut settings.overview.draft, edit, channel, ctx),
+        FormAction::Edit(edit) => {
+            edit_overview(&mut settings.overview.draft, edit, channel, ctx);
+            if matches!(edit, FieldEdit::Name(_)) {
+                settings
+                    .learnt_name_emoji
+                    .learn(&settings.overview.draft.name);
+            }
+        }
         FormAction::Reset => settings.overview.reset(),
         FormAction::Save => save(admin, ctx, effects),
     }

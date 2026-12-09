@@ -200,13 +200,17 @@ pub fn route(app: &App, message: Message) -> Routed {
     match message {
         Message::NameEmoji(anchor) => Routed::Picker {
             anchor,
-            channel_id: match field.map(|(_, place)| place) {
+            channel_id: match field.map(|field| field.place) {
                 Some(flaxative_core::chat::autocomplete::Place::Channel(id)) => Some(id),
                 _ => None,
             },
         },
+        Message::Name(text) => Routed::Store(ChannelCreateAction::SetName(match &field {
+            Some(field) => field.edited(&text),
+            None => text,
+        })),
         Message::NameSuggestion(emoji) => {
-            match field.and_then(|(name, _)| channel_name_field::completed(&name, &emoji)) {
+            match field.and_then(|field| channel_name_field::completed(&field, &emoji)) {
                 Some(name) => Routed::Store(ChannelCreateAction::SetName(name)),
                 None => Routed::Nothing,
             }
@@ -308,7 +312,7 @@ fn details<'a>(
         );
     }
     let suggestions = channel_name_field::open_field(app)
-        .map(|(name, place)| channel_name_field::suggestions(app, place, &name))
+        .map(|field| channel_name_field::suggestions(app, field.place, &field.text()))
         .unwrap_or_default();
     let images = media::name_images(app, media);
     let below = channel_name_field::below(
@@ -576,15 +580,18 @@ fn name_field<'a>(
     name: &FieldModel,
     icon: Option<flaxative_core::selectors::sidebar::ChannelIcon>,
 ) -> Element<'a, Message> {
-    let mut entry = synced(name.placeholder, &name.value)
-        .on_input(Message::Name)
-        .on_submit(Message::NameSubmit)
-        .padding(Padding {
-            top: 10.0,
-            right: channel_name_field::INPUT_RIGHT,
-            bottom: 10.0,
-            left: 16.0,
-        });
+    let mut entry = synced(
+        name.placeholder,
+        &flaxative_core::channel_name::plain(&name.value),
+    )
+    .on_input(Message::Name)
+    .on_submit(Message::NameSubmit)
+    .padding(Padding {
+        top: 10.0,
+        right: channel_name_field::INPUT_RIGHT,
+        bottom: 10.0,
+        left: 16.0,
+    });
     let Some(icon) = icon else {
         return channel_name_field::with_button(
             field(name.label, entry, name.error.clone()),

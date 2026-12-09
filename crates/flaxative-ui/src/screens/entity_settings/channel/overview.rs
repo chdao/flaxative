@@ -35,7 +35,7 @@
 use flaxative_core::App;
 use flaxative_core::UserAction;
 use flaxative_core::admin::channel::{
-    ChannelOverviewModel, NAME_MAX_CHARS, SLOWMODE_STOPS, TOPIC_MAX_CHARS, URL_MAX_CHARS,
+    ChannelOverviewModel, SLOWMODE_STOPS, TOPIC_MAX_CHARS, URL_MAX_CHARS,
 };
 use flaxative_core::admin::{AdminAction, ChannelAdminAction, FieldEdit, FormAction};
 use flaxative_core::chat::EmojiRef;
@@ -84,6 +84,7 @@ const ROW_PADDING: f32 = 4.0;
 /// What the user did on the Overview.
 #[derive(Clone, Debug, PartialEq)]
 pub enum Message {
+    /// The name field's text: custom emoji as `:name:` ([`channel_name_field`]).
     Name(String),
     /// The name field's emoji button, at these bounds (window coordinates): the shell opens
     /// the picker beside it ([`channel_name_field`]).
@@ -112,10 +113,13 @@ pub enum Message {
 pub fn update(message: Message, app: &App) -> Vec<UserAction> {
     let field = channel_name_field::open_field(app);
     let action = match message {
-        Message::Name(name) => edit(FieldEdit::Name(name)),
+        Message::Name(text) => edit(FieldEdit::Name(match &field {
+            Some(field) => field.edited(&text),
+            None => text,
+        })),
         Message::NameEmoji(_) => return Vec::new(),
         Message::NameSuggestion(emoji) => {
-            match field.and_then(|(name, _)| channel_name_field::completed(&name, &emoji)) {
+            match field.and_then(|field| channel_name_field::completed(&field, &emoji)) {
                 Some(name) => edit(FieldEdit::Name(name)),
                 None => return Vec::new(),
             }
@@ -184,18 +188,18 @@ pub fn view<'a>(
         let name_field = channel_name_field::with_button(
             field(
                 name.label,
-                synced(name.placeholder, &name.value)
-                    .on_input({
-                        let current = name.value.clone();
-                        move |value: String| Message::Name(name_edit(&current, value))
-                    })
-                    .on_submit(Message::NameSubmit)
-                    .padding(Padding {
-                        top: 10.0,
-                        right: channel_name_field::INPUT_RIGHT,
-                        bottom: 10.0,
-                        left: 16.0,
-                    }),
+                synced(
+                    name.placeholder,
+                    &flaxative_core::channel_name::plain(&name.value),
+                )
+                .on_input(Message::Name)
+                .on_submit(Message::NameSubmit)
+                .padding(Padding {
+                    top: 10.0,
+                    right: channel_name_field::INPUT_RIGHT,
+                    bottom: 10.0,
+                    left: 16.0,
+                }),
                 None,
             ),
             Message::NameEmoji,
@@ -264,22 +268,6 @@ pub fn view<'a>(
             ..Padding::ZERO
         })
         .into()
-}
-
-/// What the name field takes: `maxLength` cuts what is typed or pasted past it, never inside
-/// a custom emoji token. An edit whose cut would lose one of the emoji already in the name
-/// (a letter typed into a full name before a trailing emoji) is refused, keeping `current`.
-fn name_edit(current: &str, value: String) -> String {
-    use flaxative_core::channel_name::{custom_emoji, truncate};
-    if value.chars().count() <= NAME_MAX_CHARS {
-        return value;
-    }
-    let cut = truncate(&value, NAME_MAX_CHARS);
-    if custom_emoji(&cut).len() < custom_emoji(current).len() {
-        current.to_owned()
-    } else {
-        cut
-    }
 }
 
 /// What the field takes: `maxLength` cuts what is typed or pasted past it.
@@ -358,43 +346,4 @@ fn switch<'a>(
     .spacing(ROW_GAP)
     .align_y(Center)
     .into()
-}
-
-#[cfg(test)]
-mod name_edit_tests {
-    use super::{NAME_MAX_CHARS, name_edit};
-
-    fn full() -> String {
-        let token = "<:wave:9>";
-        format!(
-            "{}{token}",
-            "a".repeat(NAME_MAX_CHARS - token.chars().count())
-        )
-    }
-
-    #[test]
-    fn a_short_edit_is_taken() {
-        assert_eq!(name_edit("ab", "abc".to_owned()), "abc");
-    }
-
-    #[test]
-    fn a_letter_past_a_full_name_is_dropped_and_the_emoji_kept() {
-        let current = full();
-        let typed = format!("{current}x");
-        assert_eq!(name_edit(&current, typed), current);
-    }
-
-    #[test]
-    fn a_letter_before_a_trailing_emoji_in_a_full_name_is_refused() {
-        let current = full();
-        let typed = format!("x{current}");
-        assert_eq!(name_edit(&current, typed), current);
-    }
-
-    #[test]
-    fn a_long_paste_is_cut_never_inside_a_token() {
-        let pasted = format!("{}<:wave:9>", "b".repeat(95));
-        let taken = name_edit("", pasted);
-        assert_eq!(taken, "b".repeat(95));
-    }
 }

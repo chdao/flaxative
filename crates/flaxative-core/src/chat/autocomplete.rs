@@ -649,7 +649,7 @@ fn custom_emoji_anywhere(
 }
 
 /// A guild's emoji: the expressions' list, or the guild record's while that is empty.
-fn guild_emojis(
+pub(crate) fn guild_emojis(
     guilds: &Guilds,
     expressions: &Expressions,
     guild_id: Snowflake,

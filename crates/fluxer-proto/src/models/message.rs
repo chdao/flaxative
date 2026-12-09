@@ -194,7 +194,10 @@ pub struct MessageSnapshot {
 
 /// The thread started from a message, as the message carries it (`ThreadChannelResponse`,
 /// built by the fork's `ThreadMappers.ts:58-92`), with the viewer's own membership.
+/// As a [`Channel`](super::Channel), its `rich_name` (the name with its custom emoji tokens,
+/// sent only when it holds one) is read into `name`.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[serde(remote = "Self")]
 pub struct MessageThread {
     /// The thread's channel id; equal to the starter message's id.
     pub id: Snowflake,
@@ -206,8 +209,13 @@ pub struct MessageThread {
     pub parent_id: Option<Snowflake>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub owner_id: Option<Snowflake>,
+    /// The name to show: the server's `rich_name` when it sent one, else its `name`.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub name: Option<String>,
+    /// The name with its custom emoji as tokens, as the server sent it: only when the name
+    /// holds one.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub rich_name: Option<String>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub last_message_id: Option<Snowflake>,
     #[serde(
@@ -264,6 +272,45 @@ pub struct MessageThread {
         skip_serializing_if = "Option::is_none"
     )]
     pub member: Option<super::ThreadMember>,
+}
+
+impl<'de> Deserialize<'de> for MessageThread {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        // The derived (remote = "Self") reader, then the rich name over the plain one.
+        let mut thread = Self::deserialize(deserializer)?;
+        if let Some(rich) = &thread.rich_name {
+            thread.name = Some(rich.clone());
+        }
+        Ok(thread)
+    }
+}
+
+impl Serialize for MessageThread {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        Self::serialize(self, serializer)
+    }
+}
+
+#[cfg(test)]
+mod thread_rich_name_tests {
+    use super::MessageThread;
+
+    #[test]
+    fn a_message_thread_reads_its_rich_name() {
+        let read = |json: serde_json::Value| -> MessageThread {
+            serde_json::from_value(json).expect("a thread")
+        };
+        let thread = read(serde_json::json!({
+            "id": "5", "type": 11, "name": "plan :ab:", "rich_name": "plan <:ab:7>",
+        }));
+        assert_eq!(thread.name.as_deref(), Some("plan <:ab:7>"));
+        assert_eq!(thread.rich_name.as_deref(), Some("plan <:ab:7>"));
+        let again = read(serde_json::to_value(&thread).expect("written"));
+        assert_eq!(again, thread);
+        let thread = read(serde_json::json!({"id": "5", "type": 11, "name": "plan :ab:"}));
+        assert_eq!(thread.name.as_deref(), Some("plan :ab:"));
+        assert_eq!(thread.rich_name, None);
+    }
 }
 
 /// `thread_metadata` of a [`MessageThread`] (`ThreadMetadataResponse`, the fork's

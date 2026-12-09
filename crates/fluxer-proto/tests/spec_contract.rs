@@ -119,8 +119,9 @@ const CONTRACTS: &[Contract] = &[
         not_in_spec: &["joined_at", "unavailable"]),
     contract!(Channel => "ChannelResponse",
         fixture: ("channel_text.json", ""),
-        // `THREAD_CREATE` only (`ThreadDispatch.ts:26-39`); never written.
-        not_modelled: &[], not_in_spec: &["newly_created"]),
+        // `THREAD_CREATE` only (`ThreadDispatch.ts:26-39`); never written. `rich_name`: the
+        // fork's name with its custom emoji tokens, not in this spec snapshot yet.
+        not_modelled: &[], not_in_spec: &["newly_created", "rich_name"]),
     contract!(Message => "MessageResponseSchema",
         fixture: ("message_default.json", ""),
         not_modelled: &[], not_in_spec: &[]),
@@ -175,10 +176,10 @@ const CONTRACTS: &[Contract] = &[
     // Channel types (spec §18.3).
     contract!(Channel => "ChannelResponse",
         fixture: ("channel_forum.json", ""),
-        not_modelled: &[], not_in_spec: &["newly_created"]),
+        not_modelled: &[], not_in_spec: &["newly_created", "rich_name"]),
     contract!(Channel => "ThreadChannelResponse",
         fixture: ("thread_private.json", ""),
-        not_modelled: &[], not_in_spec: &["newly_created"]),
+        not_modelled: &[], not_in_spec: &["newly_created", "rich_name"]),
     contract!(ForumTag => "ForumTagResponse",
         fixture: ("channel_forum.json", "/available_tags/0"),
         not_modelled: &[], not_in_spec: &[]),

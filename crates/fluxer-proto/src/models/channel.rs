@@ -20,14 +20,28 @@ use crate::{ChannelType, Permissions, Snowflake, Timestamp};
 /// leniently (a value that does not parse costs that field) and left out while empty.
 /// A thread (types 10–12) has `parent_id` (its channel), `owner_id` (who started it) and the
 /// thread fields (`ThreadChannelFields`, `S/channel/ThreadSchemas.ts:62-79`).
+///
+/// A name with custom emoji comes twice: `name` in plain text (`General Zod :PlantRub:`, what
+/// older clients show) and `rich_name` with the emoji's tokens
+/// (`General Zod <a:PlantRub:1561987686485458968>`), sent only when the name holds one.
+/// Read, [`Channel::name`] is the rich name when there is one, else the plain one, so every
+/// place that draws or reads a channel's name sees its emoji; a later update without
+/// `rich_name` (the emoji taken out) replaces the channel whole, emoji gone.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[serde(remote = "Self")]
 pub struct Channel {
     pub id: Snowflake,
     /// Absent for DMs and group DMs.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub guild_id: Option<Snowflake>,
+    /// The name to show: the server's `rich_name` (custom emoji as their tokens) when it
+    /// sent one, else its `name`.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub name: Option<String>,
+    /// The name with its custom emoji as tokens, as the server sent it: only when the name
+    /// holds one.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub rich_name: Option<String>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub topic: Option<String>,
     #[serde(rename = "type")]
@@ -222,6 +236,23 @@ pub struct Channel {
     /// (`ThreadDispatch.ts:26-39`). Read, never written.
     #[serde(default, deserialize_with = "lenient_default", skip_serializing)]
     pub newly_created: bool,
+}
+
+impl<'de> Deserialize<'de> for Channel {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        // The derived (remote = "Self") reader, then the rich name over the plain one.
+        let mut channel = Self::deserialize(deserializer)?;
+        if let Some(rich) = &channel.rich_name {
+            channel.name = Some(rich.clone());
+        }
+        Ok(channel)
+    }
+}
+
+impl Serialize for Channel {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        Self::serialize(self, serializer)
+    }
 }
 
 /// A per-role or per-member permission override on a channel (`ChannelOverwriteResponse`).
@@ -421,4 +452,43 @@ pub struct CrosspostSourceGuild {
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
 pub struct PurgeResult {
     pub deleted_count: u64,
+}
+
+#[cfg(test)]
+mod rich_name_tests {
+    use super::Channel;
+
+    fn read(json: serde_json::Value) -> Channel {
+        serde_json::from_value(json).expect("a channel")
+    }
+
+    #[test]
+    fn the_rich_name_is_the_name_shown() {
+        let channel = read(serde_json::json!({
+            "id": "1", "type": 0, "guild_id": "2",
+            "name": "General Zod :PlantRub:",
+            "rich_name": "General Zod <a:PlantRub:1561987686485458968>",
+        }));
+        assert_eq!(
+            channel.name.as_deref(),
+            Some("General Zod <a:PlantRub:1561987686485458968>")
+        );
+        assert_eq!(channel.rich_name, channel.name);
+        // Written and read back (the cache), the same.
+        let again = read(serde_json::to_value(&channel).expect("written"));
+        assert_eq!(again, channel);
+    }
+
+    #[test]
+    fn without_a_rich_name_the_plain_name_is_shown() {
+        let channel = read(serde_json::json!({
+            "id": "1", "type": 0, "name": "general :word:",
+        }));
+        assert_eq!(channel.name.as_deref(), Some("general :word:"));
+        assert_eq!(channel.rich_name, None);
+        let written = serde_json::to_value(&channel).expect("written");
+        assert!(written.get("rich_name").is_none(), "{written}");
+        // A DM has no name at all.
+        assert_eq!(read(serde_json::json!({"id": "3", "type": 1})).name, None);
+    }
 }

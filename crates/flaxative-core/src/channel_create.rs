@@ -120,7 +120,11 @@ pub struct CreateForm {
     pub kind: CreateKind,
     /// The "Channel type" chosen ([`ChannelType::GuildCategory`] for a category).
     pub channel_type: ChannelType,
+    /// The name as it is saved: custom emoji as their tokens (the field shows them as
+    /// `:name:`, [`crate::channel_name`]).
     pub name: String,
+    /// The custom emoji the name field knows by name: those picked or completed in it.
+    pub name_emoji: crate::channel_name::EmojiNames,
     /// A link channel's URL.
     pub url: String,
     /// Under the name: the browser's check, or the server's refusal.
@@ -293,6 +297,7 @@ impl ChannelCreate {
             ChannelCreateAction::SetName(name) => {
                 if let Some(form) = self.modal.as_mut() {
                     form.name = crate::channel_name::truncate(name, NAME_MAX_CHARS);
+                    form.name_emoji.learn(&form.name);
                     form.name_error = None;
                 }
             }
@@ -424,6 +429,7 @@ impl CreateForm {
                 CreateKind::Category => ChannelType::GuildCategory,
             },
             name: String::new(),
+            name_emoji: crate::channel_name::EmojiNames::default(),
             url: String::new(),
             name_error: None,
             url_error: None,

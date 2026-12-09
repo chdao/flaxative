@@ -1061,6 +1061,7 @@ fn channel_of(thread: &MessageThread) -> Channel {
         id: thread.id,
         guild_id: thread.guild_id,
         name: thread.name.clone(),
+        rich_name: thread.rich_name.clone(),
         topic: None,
         r#type: thread.r#type,
         position: None,
