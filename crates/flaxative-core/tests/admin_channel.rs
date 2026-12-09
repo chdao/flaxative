@@ -453,11 +453,23 @@ fn overview_fields_by_type() {
         Some("https://docs.example.com")
     );
 
-    // Forum channels have no Overview until sub-project 10: the Permissions tab opens.
+    // A forum opens on its Overview (`ForumOverviewTab`): the name, the post guidelines
+    // and the post slowmode; Overview and Permissions in the sidebar.
     let mut app = app_with(&Setup::default());
     open(&mut app, C_FORUM);
-    assert_eq!(settings(&app).tab, ChannelTab::Permissions);
-    assert_eq!(model_tab(&app), ChannelTab::Permissions);
+    assert_eq!(settings(&app).tab, ChannelTab::Overview);
+    assert_eq!(model_tab(&app), ChannelTab::Overview);
+    assert_eq!(
+        channel::settings_model(&app).expect("model").nav,
+        vec![ChannelTab::Overview, ChannelTab::Permissions]
+    );
+    let page = overview(&app);
+    assert!(page.name.is_some());
+    assert!(page.topic.is_some());
+    assert!(page.slowmode.is_some());
+    assert_eq!(page.announcement, None);
+    assert_eq!(page.url, None);
+    assert!(page.voice.is_none());
 }
 
 fn model_tab(app: &App) -> ChannelTab {

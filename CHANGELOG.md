@@ -70,6 +70,7 @@ How lines get their version (nothing to do per release):
 
 ### Fixes
 
+- Forum and media channels' settings now have an Overview tab with the name field, post guidelines and post slowmode, so they can be renamed; their Permissions tab shows Create posts, Send messages in posts, Manage posts and the other message permissions
 - The channel name field shows a custom emoji as :name: instead of its code; it still appears as the emoji in the channel list
 - The voice overlay now also hides while another app's window is in front of a detected game when "When" is "Whenever I am in a call", as in the other modes; with no game detected it still shows in every call (#1553)
 - On Windows and X11 desktops, while a game is detected, the voice overlay hides when another app's window is in front, instead of showing over every window; Wayland desktops are not covered yet (#1553)

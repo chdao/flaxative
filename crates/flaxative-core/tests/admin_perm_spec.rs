@@ -461,6 +461,22 @@ fn channel_groups_by_type() {
         Permissions::MANAGE_THREADS,
     ];
 
+    // A forum's (`generateForumPermissionSpec`): Create posts (SEND_MESSAGES), Send
+    // messages in posts, Manage posts, then the rest of a text channel's.
+    let forum: Vec<Permissions> = [
+        Permissions::SEND_MESSAGES,
+        Permissions::SEND_MESSAGES_IN_THREADS,
+        Permissions::MANAGE_THREADS,
+    ]
+    .into_iter()
+    .chain(
+        messages
+            .iter()
+            .copied()
+            .filter(|flag| *flag != Permissions::SEND_MESSAGES),
+    )
+    .collect();
+
     // (channel, its name, threads active, expected groups as (title, flags)).
     type Row = (
         Snowflake,
@@ -552,10 +568,30 @@ fn channel_groups_by_type() {
                 (AUDIO_VIDEO, AUDIO.to_vec()),
             ]),
         ),
-        (C_FORUM, "forum", false, common()),
-        (C_FORUM, "forum, threads", true, common()),
-        (C_MEDIA, "media", false, common()),
-        (C_MEDIA, "media, threads", true, common()),
+        (
+            C_FORUM,
+            "forum",
+            false,
+            plus(vec![(MESSAGES_MEDIA, with(&[]))]),
+        ),
+        (
+            C_FORUM,
+            "forum, threads",
+            true,
+            plus(vec![(MESSAGES_MEDIA, forum.clone())]),
+        ),
+        (
+            C_MEDIA,
+            "media",
+            false,
+            plus(vec![(MESSAGES_MEDIA, with(&[]))]),
+        ),
+        (
+            C_MEDIA,
+            "media, threads",
+            true,
+            plus(vec![(MESSAGES_MEDIA, forum.clone())]),
+        ),
     ];
     for (channel_id, name, threads, expected) in rows {
         let app = Setup {
@@ -594,6 +630,35 @@ fn channel_groups_by_type() {
     assert_eq!(
         group(&voice, AUDIO_VIDEO).permissions[0].description,
         "Join this voice channel and hear others. Denying it along with View channel for @everyone makes the channel private."
+    );
+
+    // A forum's posts rows are relabelled.
+    let app = Setup {
+        threads: true,
+        ..Setup::owner()
+    }
+    .app();
+    let forum = perm_spec::channel(&app, C_FORUM);
+    let posts: Vec<(&str, &str)> = group(&forum, MESSAGES_MEDIA).permissions[..3]
+        .iter()
+        .map(|row| (row.title, row.description))
+        .collect();
+    assert_eq!(
+        posts,
+        [
+            (
+                "Create posts",
+                "Allows members to create posts in this channel."
+            ),
+            (
+                "Send messages in posts",
+                "Allows members to send messages in posts."
+            ),
+            (
+                "Manage posts",
+                "Allows members to rename, close, lock, pin and delete posts, and to edit their tags."
+            ),
+        ]
     );
 
     // Unknown channels, and channels that are no guild's, have none.

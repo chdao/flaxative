@@ -21,6 +21,11 @@
 //! Advanced                               >      (voice::advanced)
 //! ```
 //!
+//! A forum or media channel's Overview (`ForumOverviewTab.tsx`) is its name with the post
+//! guidelines (the `topic`, up to 4,096 characters) under it, then the post slowmode; the
+//! tags, default reaction, sort order and layout, thread defaults and age restriction of
+//! the original are not built.
+//!
 //! The groups are `.settingsGroup`: 0.75 rem between their rows, 1.5 rem above and below,
 //! a `--background-modifier-accent` line above all but the first. What the fields show is
 //! the store's ([`ChannelOverviewModel`]): a field is drawn when the store gives it, which
@@ -35,10 +40,11 @@
 use flaxative_core::App;
 use flaxative_core::UserAction;
 use flaxative_core::admin::channel::{
-    ChannelOverviewModel, SLOWMODE_STOPS, TOPIC_MAX_CHARS, URL_MAX_CHARS,
+    ChannelOverviewModel, SLOWMODE_STOPS, URL_MAX_CHARS, topic_max_chars,
 };
 use flaxative_core::admin::{AdminAction, ChannelAdminAction, FieldEdit, FormAction};
 use flaxative_core::chat::EmojiRef;
+use fluxer_proto::ChannelType;
 use iced::widget::{Column, column, container, row, space, text, toggler};
 use iced::{Center, Fill, Padding, Pixels, Rectangle};
 
@@ -61,6 +67,11 @@ pub const SLOWMODE: &str = "Slowmode";
 pub const SLOWMODE_DESCRIPTION: &str =
     "Wait between messages. Members with \"Bypass slowmode\" can bypass this.";
 pub const OFF: &str = "Off";
+/// A forum or media channel's topic and slowmode (`ForumMessageDescriptors.ts`:
+/// `GUIDELINES_DESCRIPTOR`, `GUIDELINES_PLACEHOLDER_DESCRIPTOR`, `POST_SLOWMODE_DESCRIPTOR`).
+pub const GUIDELINES: &str = "Post guidelines";
+pub const GUIDELINES_PLACEHOLDER: &str = "Let people know how to post in this forum";
+pub const POST_SLOWMODE: &str = "Slowmode for creating posts";
 /// `ANNOUNCEMENT_CHANNEL_DESCRIPTOR` and `ANNOUNCEMENT_CHANNEL_SWITCH_DESCRIPTION_DESCRIPTOR`.
 pub const ANNOUNCEMENT_CHANNEL: &str = "Announcement channel";
 pub const ANNOUNCEMENT_DESCRIPTION: &str =
@@ -183,6 +194,23 @@ pub fn view<'a>(
 ) -> Element<'a, Message> {
     let voice = super::voice::group(model, images).map(|group| group.map(Message::Voice));
     let advanced = super::voice::advanced(model).map(|section| section.map(Message::Voice));
+    // A forum or media channel (`ForumOverviewTab`): the guidelines under the name, the
+    // post slowmode in the next group.
+    let forum = matches!(
+        model.kind,
+        ChannelType::GuildForum | ChannelType::GuildMedia
+    );
+    let topic_field = |topic: &str| -> Element<'a, Message> {
+        let (label, placeholder) = if forum {
+            (GUIDELINES, GUIDELINES_PLACEHOLDER)
+        } else {
+            (TOPIC, TOPIC_PLACEHOLDER)
+        };
+        text_input::multiline(topic, topic_max_chars(model.kind), Message::Topic)
+            .label(label)
+            .placeholder(placeholder)
+            .into()
+    };
     let mut groups: Vec<Element<'a, Message>> = Vec::new();
     if let Some(name) = &model.name {
         let name_field = channel_name_field::with_button(
@@ -223,21 +251,23 @@ pub fn view<'a>(
                 None,
             ));
         }
+        if forum && let Some(topic) = &model.topic {
+            general = general.push(topic_field(topic));
+        }
         groups.push(general.into());
     }
     let mut messaging = Column::new().spacing(GROUP_GAP);
     let mut any = false;
-    if let Some(topic) = &model.topic {
+    if !forum && let Some(topic) = &model.topic {
         any = true;
-        messaging = messaging.push(
-            text_input::multiline(topic, TOPIC_MAX_CHARS, Message::Topic)
-                .label(TOPIC)
-                .placeholder(TOPIC_PLACEHOLDER),
-        );
+        messaging = messaging.push(topic_field(topic));
     }
     if let Some(seconds) = model.slowmode {
         any = true;
-        messaging = messaging.push(slowmode(seconds));
+        messaging = messaging.push(slowmode(
+            if forum { POST_SLOWMODE } else { SLOWMODE },
+            seconds,
+        ));
     }
     if let Some(on) = model.announcement {
         any = true;
@@ -301,9 +331,9 @@ fn settings_group<'a>(content: Element<'a, Message>, first: bool) -> Element<'a,
 
 /// `SlowmodeControl` in a stacked `SettingsControlRow`: the label and description over the
 /// slider of the 14 stops, its value in words on the right.
-fn slowmode<'a>(seconds: u32) -> Element<'a, Message> {
+fn slowmode<'a>(label: &str, seconds: u32) -> Element<'a, Message> {
     column![
-        control_text(SLOWMODE, SLOWMODE_DESCRIPTION),
+        control_text(label, SLOWMODE_DESCRIPTION),
         slider::stops(seconds, &SLOWMODE_STOPS, slowmode_text, Message::Slowmode),
     ]
     .spacing(STACKED_GAP)

@@ -700,10 +700,17 @@ fn channel_tabs_by_type_and_permission() {
             "category",
             [vec![Overview], vec![Perms], vec![Overview, Perms], vec![]],
         ),
-        // Forum and media: no Invites (thread-only), no Overview until sub-project 10
-        // (spec §17 Q9).
-        (C_FORUM, "forum", [vec![], vec![Perms], vec![Perms], vec![]]),
-        (C_MEDIA, "media", [vec![], vec![Perms], vec![Perms], vec![]]),
+        // Forum and media: Overview and Permissions; their Invites tab is not built.
+        (
+            C_FORUM,
+            "forum",
+            [vec![Overview], vec![Perms], vec![Overview, Perms], vec![]],
+        ),
+        (
+            C_MEDIA,
+            "media",
+            [vec![Overview], vec![Perms], vec![Overview, Perms], vec![]],
+        ),
     ];
     let grants = [manage_channels, manage_roles, both, region];
     for (column, permissions) in grants.into_iter().enumerate() {

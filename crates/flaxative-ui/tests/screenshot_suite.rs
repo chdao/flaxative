@@ -244,7 +244,7 @@ const DAILYUSE_SCREENS: [&str; 60] = [
 
 /// The screens of the Server administration plan: its UI primitives (Tasks 6 to 8) and its
 /// Phase 3 (Tasks 23 to 33), by golden name.
-const SERVERADMIN_SCREENS: [&str; 62] = [
+const SERVERADMIN_SCREENS: [&str; 63] = [
     // 6: the reorder widget.
     "reorder_dragging_gap",
     "reorder_dragging_onto",
@@ -299,6 +299,7 @@ const SERVERADMIN_SCREENS: [&str; 62] = [
     "channel_settings_overview_text",
     "channel_settings_overview_category",
     "channel_settings_overview_link",
+    "channel_settings_overview_forum",
     "duplicate_channel_modal",
     "announcement_off_confirm",
     // 30: voice channel Overview and the channel Invites tab.

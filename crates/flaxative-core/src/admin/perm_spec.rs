@@ -703,8 +703,9 @@ pub(crate) fn guild_listed(threads_active: bool, soundboard: bool) -> Permission
 /// bits on text and category channels, and on announcement channels without
 /// CREATE_PRIVATE_THREADS, when threads are active); voice channels and categories add
 /// Audio & video (with the soundboard's bits only on an instance that has the soundboard,
-/// #1407). Forum and media channels keep the two common groups until sub-project 10
-/// builds their relabelled group (plan, Task 10). Threads, DMs and unknown channels have
+/// #1407). Forum and media channels add their Messages & media with the post relabels
+/// ([`forum_group`]) where threads are active, a text channel's without the thread bits
+/// where not. Threads, DMs and unknown channels have
 /// none.
 #[must_use]
 pub fn channel(app: &App, channel_id: Snowflake) -> Vec<PermissionGroup> {
@@ -764,8 +765,61 @@ pub(crate) fn channel_with(
             groups.push(audio());
             groups
         }
-        ChannelType::GuildForum | ChannelType::GuildMedia => common(),
+        // `generateForumPermissionSpec` where threads are active; a text channel's
+        // Messages & media without the thread bits where they are not.
+        ChannelType::GuildForum | ChannelType::GuildMedia => {
+            let mut groups = common();
+            groups.push(if threads {
+                forum_group(scope)
+            } else {
+                messages()
+            });
+            groups
+        }
         _ => Vec::new(),
+    }
+}
+
+/// `CREATE_POSTS_PERMISSION_DESCRIPTOR` and the other forum relabels
+/// (`ForumMessageDescriptors.ts`).
+pub const CREATE_POSTS: &str = "Create posts";
+pub const CREATE_POSTS_DESCRIPTION: &str = "Allows members to create posts in this channel.";
+pub const SEND_MESSAGES_IN_POSTS: &str = "Send messages in posts";
+pub const SEND_MESSAGES_IN_POSTS_DESCRIPTION: &str = "Allows members to send messages in posts.";
+pub const MANAGE_POSTS: &str = "Manage posts";
+pub const MANAGE_POSTS_DESCRIPTION: &str =
+    "Allows members to rename, close, lock, pin and delete posts, and to edit their tags.";
+
+/// A forum or media channel's Messages & media (`generateForumPermissionSpec`): Send
+/// messages as "Create posts", then "Send messages in posts" and "Manage posts" (the thread
+/// bits), then the rest of a text channel's.
+fn forum_group(scope: PermissionScope) -> PermissionGroup {
+    let relabelled = |permission, title, description| PermissionRow {
+        permission,
+        title,
+        description,
+    };
+    let mut permissions = vec![
+        relabelled(
+            Permissions::SEND_MESSAGES,
+            CREATE_POSTS,
+            CREATE_POSTS_DESCRIPTION,
+        ),
+        relabelled(
+            Permissions::SEND_MESSAGES_IN_THREADS,
+            SEND_MESSAGES_IN_POSTS,
+            SEND_MESSAGES_IN_POSTS_DESCRIPTION,
+        ),
+        relabelled(
+            Permissions::MANAGE_THREADS,
+            MANAGE_POSTS,
+            MANAGE_POSTS_DESCRIPTION,
+        ),
+    ];
+    permissions.extend(rows(&CHANNEL_TEXT[1..], scope));
+    PermissionGroup {
+        title: MESSAGES_AND_MEDIA,
+        permissions,
     }
 }
 

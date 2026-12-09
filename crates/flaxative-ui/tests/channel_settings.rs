@@ -38,6 +38,8 @@ const GENERAL: Snowflake = Snowflake(1_554_245_923_565_993_984);
 const RELEASES: Snowflake = Snowflake(1_554_245_923_565_993_990);
 const DOCS: Snowflake = Snowflake(1_554_245_923_565_993_993);
 const HANGOUT: Snowflake = Snowflake(1_554_245_923_565_993_994);
+const IDEAS: Snowflake = Snowflake(1_554_245_923_565_993_991);
+const GALLERY: Snowflake = Snowflake(1_554_245_923_565_993_992);
 
 /// Logged in as the owner of "Forked", #general open, no settings yet.
 fn logged_in() -> App {
@@ -407,6 +409,107 @@ fn announcement_switch_emits_action() {
         channel::escape(&app),
         [UserAction::Admin(AdminAction::CloseSettings)]
     );
+}
+
+/// The PATCH `effects` sent for `channel_id`.
+fn patch_of(
+    effects: &[Effect],
+    channel_id: Snowflake,
+) -> fluxer_proto::models::ChannelUpdateRequest {
+    effects
+        .iter()
+        .find_map(|effect| match effect {
+            Effect::Api {
+                req:
+                    ApiRequest::UpdateChannel {
+                        channel_id: id,
+                        request,
+                    },
+                ..
+            } if *id == channel_id => Some((**request).clone()),
+            _ => None,
+        })
+        .unwrap_or_else(|| panic!("the PATCH: {effects:?}"))
+}
+
+#[test]
+fn every_channel_kind_can_be_renamed() {
+    // Forum, media, voice, link and category channels, as their manager: the settings open
+    // on the Overview, with the name field, and a new name saves as the PATCH's name.
+    for (channel_id, label) in [
+        (IDEAS, "Channel name"),
+        (GALLERY, "Channel name"),
+        (HANGOUT, "Channel name"),
+        (DOCS, "Channel name"),
+        (LOBBY, "Category name"),
+    ] {
+        let mut app = settings_of(channel_id);
+        let model = channel::model(&app).expect("open");
+        assert!(
+            model.nav.contains(&ChannelTab::Overview),
+            "{channel_id:?}: {:?}",
+            model.nav
+        );
+        assert_eq!(model.tab, ChannelTab::Overview, "{channel_id:?}");
+        let texts = texts_of(&app);
+        assert!(has(&texts, label), "{channel_id:?}: {texts:?}");
+        apply(
+            &mut app,
+            vec![UserAction::Admin(AdminAction::Form(FormAction::Edit(
+                FieldEdit::Name("renamed".to_owned()),
+            )))],
+        );
+        let effects = apply(
+            &mut app,
+            vec![UserAction::Admin(AdminAction::Form(FormAction::Save))],
+        );
+        let request = patch_of(&effects, channel_id);
+        assert_eq!(request.name.as_deref(), Some("renamed"), "{channel_id:?}");
+        assert_eq!(request.topic, None, "{channel_id:?}");
+    }
+}
+
+#[test]
+fn forum_overview_fields() {
+    // A forum (`ForumOverviewTab`): its name, the post guidelines and the post slowmode;
+    // no announcement switch, URL or voice settings.
+    let mut app = settings_of(IDEAS);
+    let texts = texts_of(&app);
+    for shown in [
+        "Channel name",
+        "Post guidelines",
+        "Slowmode for creating posts",
+    ] {
+        assert!(has(&texts, shown), "{shown}: {texts:?}");
+    }
+    for gone in [
+        overview::TOPIC,
+        overview::SLOWMODE,
+        overview::URL,
+        overview::ANNOUNCEMENT_CHANNEL,
+    ] {
+        assert!(!has(&texts, gone), "{gone}: {texts:?}");
+    }
+    // The guidelines take 4,096 characters, past a channel topic's 1,024.
+    let long = "g".repeat(5000);
+    apply(
+        &mut app,
+        vec![
+            UserAction::Admin(AdminAction::Form(FormAction::Edit(FieldEdit::Topic(long)))),
+            UserAction::Admin(AdminAction::Form(FormAction::Edit(FieldEdit::Slowmode(60)))),
+        ],
+    );
+    let effects = apply(
+        &mut app,
+        vec![UserAction::Admin(AdminAction::Form(FormAction::Save))],
+    );
+    let request = patch_of(&effects, IDEAS);
+    assert_eq!(
+        request.topic.flatten().map(|topic| topic.chars().count()),
+        Some(fluxer_proto::models::forum::FORUM_TOPIC_MAX)
+    );
+    assert_eq!(request.rate_limit_per_user, Some(60));
+    assert_eq!(request.name, None);
 }
 
 #[test]

@@ -377,9 +377,11 @@ pub struct ChannelOverviewModel {
     pub name: Option<NameField>,
     /// A link channel's URL.
     pub url: Option<String>,
-    /// Text, announcement and voice channels.
+    /// Text, announcement and voice channels; a forum or media channel's post guidelines
+    /// (at most [`topic_max_chars`]).
     pub topic: Option<String>,
-    /// Seconds, one of [`SLOWMODE_STOPS`]; text, announcement and voice channels.
+    /// Seconds, one of [`SLOWMODE_STOPS`]; text, announcement and voice channels, and a
+    /// forum or media channel's post slowmode.
     pub slowmode: Option<u32>,
     /// Text and announcement channels: whether it is an announcement channel.
     pub announcement: Option<bool>,
@@ -488,6 +490,28 @@ fn text_based(kind: ChannelType) -> bool {
     )
 }
 
+/// `THREAD_ONLY_CHANNEL_TYPES`: forum and media channels, whose Overview is
+/// `ForumOverviewTab`'s name, post guidelines (the `topic`) and post slowmode.
+fn thread_only(kind: ChannelType) -> bool {
+    matches!(kind, ChannelType::GuildForum | ChannelType::GuildMedia)
+}
+
+/// The channels whose Overview has the topic (a forum's post guidelines) and slowmode.
+fn has_topic(kind: ChannelType) -> bool {
+    text_based(kind) || thread_only(kind)
+}
+
+/// The characters the topic of a `kind` channel takes: a forum's guidelines take
+/// `FORUM_TOPIC_MAX_LENGTH`.
+#[must_use]
+pub fn topic_max_chars(kind: ChannelType) -> usize {
+    if thread_only(kind) {
+        fluxer_proto::models::forum::FORUM_TOPIC_MAX
+    } else {
+        TOPIC_MAX_CHARS
+    }
+}
+
 /// `ANNOUNCEMENT_CONVERTIBLE_CHANNEL_TYPES`.
 fn convertible(kind: ChannelType) -> bool {
     matches!(
@@ -581,8 +605,8 @@ fn overview_model(
             value: draft.name.clone(),
         }),
         url: (manage && kind == ChannelType::GuildLink).then(|| draft.url.clone()),
-        topic: (manage && text_based(kind)).then(|| draft.topic.clone()),
-        slowmode: (manage && text_based(kind)).then_some(draft.slowmode),
+        topic: (manage && has_topic(kind)).then(|| draft.topic.clone()),
+        slowmode: (manage && has_topic(kind)).then_some(draft.slowmode),
         announcement: (manage && convertible(kind)).then_some(draft.announcement),
         voice: (manage && voice).then(|| VoiceModel {
             bitrate: draft.bitrate,
@@ -878,10 +902,10 @@ fn edit_overview(
         FieldEdit::Name(name) if manage => {
             draft.name = crate::channel_name::truncate(name, NAME_MAX_CHARS);
         }
-        FieldEdit::Topic(topic) if manage && text_based(kind) => {
-            draft.topic = topic.chars().take(TOPIC_MAX_CHARS).collect();
+        FieldEdit::Topic(topic) if manage && has_topic(kind) => {
+            draft.topic = topic.chars().take(topic_max_chars(kind)).collect();
         }
-        FieldEdit::Slowmode(seconds) if manage && text_based(kind) => {
+        FieldEdit::Slowmode(seconds) if manage && has_topic(kind) => {
             draft.slowmode = snap_slowmode(*seconds);
         }
         FieldEdit::Url(url) if manage && kind == ChannelType::GuildLink => {
@@ -922,7 +946,7 @@ fn overview_request(
         if draft.name != server.name {
             request.name = Some(draft.name.clone());
         }
-        if text_based(kind) {
+        if has_topic(kind) {
             if draft.topic != server.topic {
                 // The server refuses "": an empty topic is `null`.
                 request.topic = Some((!draft.topic.is_empty()).then(|| draft.topic.clone()));

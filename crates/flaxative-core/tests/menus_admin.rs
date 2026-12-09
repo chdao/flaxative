@@ -288,9 +288,9 @@ fn channel_menu_admin_rows() {
             CATEGORY,
             &["edit-category", "delete-category"],
         ),
-        // A forum's settings have only the Permissions tab (MANAGE_ROLES) until sub-project
-        // 10; threads are not active here, so it cannot be duplicated either.
-        ("manage", manage, FORUM, &["delete-channel"]),
+        // A forum's settings open on its Overview with MANAGE_CHANNELS; threads are not
+        // active here, so it cannot be duplicated.
+        ("manage", manage, FORUM, &["edit-channel", "delete-channel"]),
         ("rtc only", rtc, TEXT, &[]),
         // UPDATE_RTC_REGION opens a voice channel's Overview (the region alone).
         ("rtc only", rtc, VOICE, &["edit-channel"]),

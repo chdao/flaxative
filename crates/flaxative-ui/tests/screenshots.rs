@@ -8773,6 +8773,18 @@ fn channel_settings_overview_link_matches_golden() {
     assert_matches_golden("channel_settings_overview_link", &image, DEFAULT_TOLERANCE);
 }
 
+/// The settings of the forum "ideas" (`ForumOverviewTab.tsx`): "Channel name", "Post
+/// guidelines" with its 4,096 counter, "Slowmode for creating posts"; Overview and
+/// Permissions in the sidebar, "Delete channel".
+#[test]
+#[ignore = "needs a Vulkan adapter; run by `cargo xtask ci` when FLUXER_SCREENSHOT_TESTS=1"]
+fn channel_settings_overview_forum_matches_golden() {
+    let app = serveradmin_channel_settings(1_554_245_923_565_993_991);
+    let local = local_for(&app);
+    let image = render(view(&app, &local), SIZE);
+    assert_matches_golden("channel_settings_overview_forum", &image, DEFAULT_TOLERANCE);
+}
+
 /// The settings of the voice channel "Hangout" (Server administration 30;
 /// `CT/channel_overview_tab/{VoiceSettings,RtcRegionSelect}.tsx`, `Slider.module.css`):
 /// the name, topic and slowmode, then "Voice quality" at 64 kbps (markers 8, 64, 96),

@@ -348,8 +348,10 @@ pub fn can_delete_guild(app: &App, guild_id: Snowflake) -> bool {
 /// (`ChannelSettingsModalUtils.getAvailableTabs`), each by the user's permissions in that
 /// channel: Overview (MANAGE_CHANNELS, or UPDATE_RTC_REGION on a voice channel),
 /// Permissions (MANAGE_ROLES), Invites (MANAGE_CHANNELS). A category has Overview and
-/// Permissions; forum and media channels have no Invites and, until sub-project 10, no
-/// Overview (spec §17 Q9). Webhooks are sub-project 10's. Threads, DMs and unknown channels
+/// Permissions; so do forum and media channels, whose Overview is the minimal one of spec
+/// §17 Q9's alternative (name, guidelines, post slowmode): without it they could not be
+/// renamed. Their Invites tab (the original's) is not built yet. Webhooks are sub-project
+/// 10's. Threads, DMs and unknown channels
 /// have none.
 #[must_use]
 pub fn channel_tabs(app: &App, channel_id: Snowflake) -> Vec<ChannelTab> {
@@ -381,8 +383,9 @@ pub(crate) fn channel_tabs_with(
             ChannelTab::Permissions,
             ChannelTab::Invites,
         ],
-        ChannelType::GuildCategory => &[ChannelTab::Overview, ChannelTab::Permissions],
-        ChannelType::GuildForum | ChannelType::GuildMedia => &[ChannelTab::Permissions],
+        ChannelType::GuildCategory | ChannelType::GuildForum | ChannelType::GuildMedia => {
+            &[ChannelTab::Overview, ChannelTab::Permissions]
+        }
         _ => &[],
     };
     let mine = guilds.permissions_in(me, channel);
