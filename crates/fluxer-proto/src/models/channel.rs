@@ -9,7 +9,7 @@ use super::{
     ThreadMember, UserPartial, is_false, null_to_default,
 };
 use crate::lenient::{lenient_default, lenient_option, lenient_vec};
-use crate::{ChannelType, Permissions, Snowflake, Timestamp};
+use crate::{ChannelType, ContentWarningLevel, Permissions, Snowflake, Timestamp};
 
 /// A guild channel, DM, group DM or thread (`ChannelResponse`, `ThreadChannelResponse`). Of the
 /// voice settings the bitrate, user limit, connection limit and region are modelled (`rtc_p2p`
@@ -75,6 +75,32 @@ pub struct Channel {
         skip_serializing_if = "is_false"
     )]
     pub nsfw: bool,
+    /// Guild channels and categories: the channel's own 18+ setting (`nsfw_override`,
+    /// `S/channel/ChannelSchemas.ts:103-108`): `Some(true)` 18+, `Some(false)` not 18+, `None`
+    /// (absent or `null`) the same as its category, then the community.
+    #[serde(
+        default,
+        deserialize_with = "lenient_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub nsfw_override: Option<bool>,
+    /// Guild channels and categories: whether the channel shows a content warning of its own
+    /// (`content_warning_level`, `:109-111`); `Inherit` follows the category, then the
+    /// community.
+    #[serde(
+        default,
+        deserialize_with = "lenient_default",
+        skip_serializing_if = "is_inherit"
+    )]
+    pub content_warning_level: ContentWarningLevel,
+    /// The text of the channel's own content warning (at most 200 characters, `:112-116`);
+    /// `None` shows the default text.
+    #[serde(
+        default,
+        deserialize_with = "lenient_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub content_warning_text: Option<String>,
     /// Slowmode interval in seconds.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub rate_limit_per_user: Option<u32>,
@@ -394,6 +420,10 @@ fn user_limit<'de, D: serde::Deserializer<'de>>(deserializer: D) -> Result<Optio
 )]
 fn is_zero(value: &u32) -> bool {
     *value == 0
+}
+
+fn is_inherit(level: &ContentWarningLevel) -> bool {
+    *level == ContentWarningLevel::Inherit
 }
 
 /// `POST /channels/{announcement}/followers` (`ChannelFollowRequest`,

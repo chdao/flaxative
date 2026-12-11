@@ -14,6 +14,7 @@ pub(crate) mod reduce;
 
 use std::fmt;
 
+use flaxative_i18n::msg;
 use fluxer_proto::Snowflake;
 
 use super::{ImageNotice, TextLen};
@@ -22,7 +23,7 @@ use crate::chat::port::FileRef;
 use crate::ids::EffectId;
 
 /// The toast of a community save (`MyProfileTab.tsx:93-96`).
-pub const COMMUNITY_PROFILE_UPDATED: &str = "Community profile updated";
+pub const COMMUNITY_PROFILE_UPDATED: &str = msg!("Community profile updated");
 
 /// Which profile Settings → Profile edits (spec §5.1): the global one, or the user's profile
 /// in one community.

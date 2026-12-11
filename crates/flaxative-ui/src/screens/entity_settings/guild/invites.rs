@@ -17,6 +17,7 @@ use flaxative_core::admin::invites::InviteListModel;
 use flaxative_core::admin::{AdminAction, InviteListAction};
 use flaxative_core::selectors::profile::PRODUCT_NAME;
 use flaxative_core::{App, UserAction};
+use flaxative_i18n::{msg, t, tf};
 use fluxer_proto::Snowflake;
 use fluxer_proto::models::guild_features;
 use iced::widget::text::LineHeight;
@@ -31,9 +32,9 @@ use crate::theme::{Theme, palette};
 use crate::widgets::button as buttons;
 
 /// `DisableInvitesButton.tsx`.
-pub const PAUSE_INVITES: &str = "Pause invites";
-pub const ENABLE_INVITES: &str = "Enable invites";
-pub const INVITES_PAUSED: &str = "Invites are paused for this community.";
+pub const PAUSE_INVITES: &str = msg!("Pause invites");
+pub const ENABLE_INVITES: &str = msg!("Enable invites");
+pub const INVITES_PAUSED: &str = msg!("Invites are paused for this community.");
 
 /// `.container { gap: 1rem }`; `.title { margin-bottom: 0.5rem; font-size: 1.25rem;
 /// line-height: 1.75rem }`; `.subtitle { font-size: 0.875rem; line-height: 1.25rem }`.
@@ -110,11 +111,11 @@ pub fn view<'a>(
 /// (Server administration 30).
 pub(crate) fn pause<'a>(app: &App, model: &InviteListModel) -> Element<'a, Message> {
     let paused = model.paused;
-    let label = if paused {
+    let label = t(if paused {
         ENABLE_INVITES
     } else {
         PAUSE_INVITES
-    };
+    });
     let button = buttons::secondary(label)
         .height(SMALL_BUTTON)
         .padding([6, 12])
@@ -138,11 +139,14 @@ pub(crate) fn pause<'a>(app: &App, model: &InviteListModel) -> Element<'a, Messa
                 .any(|feature| feature == guild_features::RAID_DETECTED)
         });
         let notice = if raid {
-            format!(
-                "Invites are paused because {PRODUCT_NAME} detected a potential raid. New users can't join right now."
+            tf!(
+                msg!(
+                    "Invites are paused because {productName} detected a potential raid. New users can't join right now."
+                ),
+                productName = PRODUCT_NAME
             )
         } else {
-            INVITES_PAUSED.to_owned()
+            t(INVITES_PAUSED).to_owned()
         };
         line = line.push(
             text(notice)

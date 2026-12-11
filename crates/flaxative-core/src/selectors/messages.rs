@@ -2,6 +2,7 @@
 //! new-messages divider, the message jumped to and the groups of messages from blocked
 //! users.
 
+use flaxative_i18n::tf;
 use fluxer_proto::{Message, MessageFlags, MessageType, Snowflake, Timestamp};
 use time::{Date, UtcOffset};
 
@@ -106,11 +107,10 @@ pub enum MessageListItem<'a> {
 /// `feat/channel/components/BlockedMessageGroups.tsx:28-32`).
 #[must_use]
 pub fn blocked_group_label(count: usize) -> String {
-    if count == 1 {
-        "1 blocked message".to_owned()
-    } else {
-        format!("{count} blocked messages")
-    }
+    tf!(
+        "{count, plural, one {# blocked message} other {# blocked messages}}",
+        count = count
+    )
 }
 
 /// The message list of `channel`: [`timeline`] with the messages of blocked users collapsed,

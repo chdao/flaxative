@@ -29,6 +29,7 @@ use std::f32::consts::PI;
 
 use flaxative_core::media_urls::default_avatar_index;
 use flaxative_core::{AccountKey, App, ClientSnapshot};
+use flaxative_i18n::{msg, t, tc};
 use fluxer_proto::{ChannelType, Snowflake};
 use iced::gradient::Linear;
 use iced::widget::text::Wrapping;
@@ -48,12 +49,12 @@ use crate::theme::palette;
 use crate::widgets::avatar;
 
 /// `INCOMING_CALL_DESCRIPTOR`: the card's header.
-pub const INCOMING_CALL: &str = "Incoming call";
+pub const INCOMING_CALL: &str = msg!("Incoming call");
 /// `VOICE_CALL_DESCRIPTOR`: under the caller's name.
-pub const VOICE_CALL: &str = "Voice call";
+pub const VOICE_CALL: &str = msg!("Voice call");
 /// `INCOMING_CALL_ACCEPT_ACTION_DESCRIPTOR`, `INCOMING_CALL_REJECT_ACTION_DESCRIPTOR`.
-pub const ACCEPT: &str = "Accept";
-pub const REJECT: &str = "Reject";
+pub const ACCEPT: &str = msg!(ctx: "incoming-call-action", "Accept");
+pub const REJECT: &str = msg!("Reject");
 
 /// `INCOMING_CALL_OVERLAY_WIDTH` × `INCOMING_CALL_OVERLAY_HEIGHT`: the box the original
 /// centres in the window; the card is at its top.
@@ -150,7 +151,7 @@ pub fn model(app: &App) -> Option<IncomingModel> {
     let caller = channel
         .map(|channel| channel_name(app, channel))
         .filter(|name| !name.is_empty())
-        .unwrap_or_else(|| INCOMING_CALL.to_owned());
+        .unwrap_or_else(|| t(INCOMING_CALL).to_owned());
     Some(IncomingModel {
         channel_id,
         caller,
@@ -210,11 +211,11 @@ pub fn over<'a, M: 'a>(
 #[must_use]
 pub fn header_text(account: Option<&str>) -> String {
     match account {
-        None => INCOMING_CALL.to_owned(),
+        None => t(INCOMING_CALL).to_owned(),
         Some(label) => {
             let room = OVERLAY_WIDTH - PADDING.left - PADDING.right - HEADER_ICON - HEADER_GAP;
             crate::screens::main::status_popout::ellipsize(
-                &format!("{INCOMING_CALL} · {label}"),
+                &format!("{} · {label}", t(INCOMING_CALL)),
                 room,
                 HEADER_SIZE,
             )
@@ -269,7 +270,7 @@ pub fn view<'a>(
         .color(TEXT_PRIMARY);
     // `white-space: nowrap; overflow: hidden`: a long name is cut at the card's edge.
     let name = container(name).width(Fill).center_x(Fill).clip(true);
-    let subtitle = text(VOICE_CALL)
+    let subtitle = text(t(VOICE_CALL))
         .size(SUBTITLE_SIZE)
         .line_height(Pixels(SUBTITLE_SIZE * 1.4))
         .color(TEXT_SECONDARY);
@@ -343,9 +344,9 @@ enum Action {
 /// A round button with its label under it.
 fn action<'a>(kind: Action, message: Message) -> Element<'a, Message> {
     let (label, rotation) = match kind {
-        Action::Accept => (ACCEPT, 0.0),
+        Action::Accept => (tc("incoming-call-action", ACCEPT), 0.0),
         // `.circleButtonIconRotated { transform: rotate(135deg) }`.
-        Action::Reject => (REJECT, PI * 0.75),
+        Action::Reject => (t(REJECT), PI * 0.75),
     };
     let glyph = svg(icons::svg(IconName::Phone))
         .width(CIRCLE_ICON)

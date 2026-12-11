@@ -33,6 +33,7 @@ use flaxative_core::report::{
     self, BlockOffer, ReportBody, ReportItemView, ReportModalModel, ReportOptionView,
 };
 use flaxative_core::{App, ReportAction, UserAction};
+use flaxative_i18n::{Part, msg, t, t_rich};
 use iced::widget::text::{LineHeight, Span};
 use iced::widget::{
     Column, Space, button, checkbox, column, container, mouse_area, row, scrollable, space, span,
@@ -220,13 +221,15 @@ fn body<'a>(
             .height(128)
             .center(Fill)
             .into(),
-        ReportBody::LoadFailed { text: note } => {
-            container(secondary_text((*note).to_owned(), BODY_SIZE, BODY_LINE).align_x(Center))
-                .width(Fill)
-                .padding([16, 0])
-                .center_x(Fill)
-                .into()
-        }
+        ReportBody::LoadFailed { text: note } => container(super::centre_lines(secondary_text(
+            (*note).to_owned(),
+            BODY_SIZE,
+            BODY_LINE,
+        )))
+        .width(Fill)
+        .padding([16, 0])
+        .center_x(Fill)
+        .into(),
         ReportBody::Screen {
             preview: with_preview,
             options_heading,
@@ -307,7 +310,7 @@ fn footer<'a>(model: &ReportModalModel) -> Option<Element<'a, Message>> {
         buttons.push(stretched(buttons::primary(retry).on_press(Message::Retry)));
     } else {
         if model.back {
-            let back = buttons::secondary(report::BACK);
+            let back = buttons::secondary(t(report::BACK));
             buttons.push(stretched(if model.submitting {
                 back
             } else {
@@ -315,7 +318,7 @@ fn footer<'a>(model: &ReportModalModel) -> Option<Element<'a, Message>> {
             }));
         }
         if let Some(enabled) = model.next {
-            let next = buttons::primary(report::NEXT);
+            let next = buttons::primary(t(report::NEXT));
             buttons.push(stretched(if enabled {
                 next.on_press(Message::Next)
             } else {
@@ -484,18 +487,20 @@ fn banner<'a>(note: String) -> Element<'a, Message> {
     .into()
 }
 
-/// The summary's good-faith statement, with the guidelines link when there is one.
+/// The summary's good-faith statement, with the guidelines link when there is one: then the
+/// original's one message, its link in `<0>` (`disclaimer` is the store's text without it).
 fn disclaimer_text<'a>(disclaimer: &'static str, link: bool) -> Element<'a, Message> {
-    let mut spans: Vec<Span<'a, Message>> = vec![span(disclaimer)];
-    if link {
-        spans.push(span(" "));
-        spans.push(
-            span(report::GUIDELINES_LINK)
-                .link(Message::Guidelines)
-                .underline(true),
-        );
-        spans.push(span("."));
-    }
+    let spans: Vec<Span<'a, Message>> = if link {
+        t_rich(DISCLAIMER_WITH_GUIDELINES, &[])
+            .into_iter()
+            .map(|part| match part {
+                Part::Text(text) => span(text),
+                Part::Tag(_, inner) => span(flat(&inner)).link(Message::Guidelines).underline(true),
+            })
+            .collect()
+    } else {
+        vec![span(disclaimer)]
+    };
     let rich: iced::widget::text::Rich<'a, Message, Message, Theme> =
         iced::widget::rich_text(spans)
             .on_link_click(std::convert::identity)
@@ -505,6 +510,24 @@ fn disclaimer_text<'a>(disclaimer: &'static str, link: bool) -> Element<'a, Mess
                 color: Some(theme.colors().text_secondary),
             });
     rich.into()
+}
+
+/// The original's good-faith statement of the summary screen, the link to the community
+/// guidelines in `<0>`.
+const DISCLAIMER_WITH_GUIDELINES: &str = msg!(
+    "Only report what you honestly believe breaks the rules. Misusing reports goes against our <0>community guidelines</0>."
+);
+
+/// The text of rendered parts, the tags left out and their text kept.
+fn flat(parts: &[Part]) -> String {
+    let mut out = String::new();
+    for part in parts {
+        match part {
+            Part::Text(text) => out.push_str(text),
+            Part::Tag(_, inner) => out.push_str(&flat(inner)),
+        }
+    }
+    out
 }
 
 /// `TimelineList ordered`: a brand dot before each answer, joined by a line.

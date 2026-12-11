@@ -7,8 +7,12 @@
 //! (the video widget's uploads), on either renderer. They live in [`crate::offscreen`], which
 //! the in-game overlay also draws with, and are re-exported here.
 //!
+//! In text mode ([`ledger`], `FLUXER_TEXT_LEDGER=1`) the same tests record the texts of each
+//! scene instead and compare them with `fixtures/golden-text/<name>.txt`: the text ledger.
+//!
 //! This is the one module of the crate that touches the file system (it reads and writes
-//! golden images), and only tests call it; nothing the application runs reaches it.
+//! golden images and the text ledger), and only tests call it; nothing the application runs
+//! reaches it.
 
 use std::env;
 use std::fmt;
@@ -16,7 +20,18 @@ use std::path::{Path, PathBuf};
 
 use image::{Rgba, RgbaImage};
 
-pub use crate::offscreen::{Offscreen, load_fonts, render, render_with_cursor};
+pub mod ledger;
+
+pub use crate::offscreen::{Offscreen, render, render_with_cursor};
+
+/// Registers the bundled fonts with iced's font system, once per process
+/// ([`crate::offscreen::load_fonts`]); a test calls it before it builds a view. In the
+/// pseudo-locale run of the text ledger ([`ledger::enter`]) it also makes the pseudo-locale
+/// the process's language, so the views built after it are in that language.
+pub fn load_fonts() {
+    ledger::enter();
+    crate::offscreen::load_fonts();
+}
 
 /// Loads a member name font as a running client would (member cosmetics plan Task 29):
 /// [`LoadedFonts::loaded`](crate::cosmetic_fonts::LoadedFonts::loaded) for `row`, then, where
@@ -253,13 +268,25 @@ fn save(image: &RgbaImage, dir: &Path, file: &str) -> String {
 /// With `UPDATE_GOLDEN=1` the image is written as the golden image instead, and the
 /// assertion passes: look at the result before committing it.
 ///
+/// In the text ledger's modes ([`ledger::mode`]) `image` is a frame laid out for its texts:
+/// they are compared with (or, with `UPDATE_TEXT_LEDGER=1`, written to)
+/// `fixtures/golden-text/<name>.txt` ([`ledger::assert_matches_ledger`]), or in the
+/// pseudo-locale written for `cargo xtask i18n coverage` ([`ledger::write_pseudo`]); no PNG
+/// is read or written and `tolerance` is unused.
+///
 /// # Panics
 ///
 /// When the golden image is missing or unreadable, when the sizes differ, or when more than
 /// `tolerance` percent of the pixels differ. For the last two the image and (same size
 /// only) a difference image are written to `FLUXER_SCREENSHOT_OUT` and named in the message.
 pub fn assert_matches_golden(name: &str, image: &RgbaImage, tolerance: f32) {
-    assert_matches_golden_in(&golden_dir(), name, image, tolerance, update_requested());
+    match ledger::mode() {
+        ledger::Mode::Pixels => {
+            assert_matches_golden_in(&golden_dir(), name, image, tolerance, update_requested());
+        }
+        ledger::Mode::Text { update } => ledger::assert_matches_ledger(name, image, update),
+        ledger::Mode::Pseudo => ledger::write_pseudo(name, image),
+    }
 }
 
 fn update_requested() -> bool {

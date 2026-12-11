@@ -1,0 +1,44 @@
+2
+Lobby
+general
+2
+Release checklist
+announcements
+releases
+ideas
+gallery
+Docs
+Hangout
+Small room
+02
+02
+Grace H.
+Linus
+Quiet corner
+off-topic
+Archive
+Forked
+Charlie
+Online
+general
+Say hello
+Search messages
+
+Message #general
+Moderators — 1
+Charlie
+Online — 1
+ada
+Offline — 4
+Grace H.
+Linus
+mallory
+relay
+Import a template
+Paste a Discord template link to import its structure into a new community.
+Template link
+https://example.com/flaxdemo
+Enter a valid Discord template URL or code.
+Next asks Discord for this template's public outline once. Discord sees your IP address, as any website does. No account data is sent. You'll see what will be created before anything is.
+Back
+Next

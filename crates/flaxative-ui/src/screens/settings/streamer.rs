@@ -31,6 +31,7 @@ use flaxative_core::games::Reason;
 use flaxative_core::settings::streamer;
 use flaxative_core::settings::{LocalChange, SettingsAction, StreamerKey, StreamerLocal};
 use flaxative_core::{App, SettingsTab, UserAction};
+use flaxative_i18n::{Direction, msg, t};
 use iced::widget::{Column, column, container, svg, text};
 use iced::{Center, Fill, Padding, Pixels, border};
 
@@ -44,41 +45,44 @@ use crate::widgets::button as buttons;
 
 /// `STREAMER_MODE_DESCRIPTOR` (`user/utils/UserMessageDescriptors.ts:149-152`): the section's
 /// title.
-pub const SECTION: &str = "Streaming privacy";
+pub const SECTION: &str = msg!("Streaming privacy");
 /// `ENABLE_STREAMER_MODE_DESCRIPTOR` (`StreamerModeTab.tsx:11-14`).
-pub const ENABLE: &str = "Turn on streaming privacy";
+pub const ENABLE: &str = msg!("Turn on streaming privacy");
 /// `STREAMER_MODE_HIDES_YOUR_PERSONAL_INFO_DESCRIPTOR` (`StreamerModeTab.tsx:15-18`).
-pub const ENABLE_DESCRIPTION: &str = "Mask private details before sharing your screen or stream.";
+pub const ENABLE_DESCRIPTION: &str =
+    msg!("Mask private details before sharing your screen or stream.");
 /// `AUTOMATICALLY_ENABLE_STREAMER_MODE_DESCRIPTOR` (`StreamerModeTab.tsx:19-22`).
-pub const AUTO_ENABLE: &str = "Turn on automatically when OBS or XSplit is detected";
+pub const AUTO_ENABLE: &str = msg!("Turn on automatically when OBS or XSplit is detected");
 /// New (the original's row has no description): what turning it on lets Flaxative read
 /// (spec §11, §15 D6).
-pub const AUTO_ENABLE_DESCRIPTION: &str = "While this is on, Flaxative reads the names of the \
+pub const AUTO_ENABLE_DESCRIPTION: &str = msg!(
+    "While this is on, Flaxative reads the names of the \
      programs running on this computer every 15 seconds to look for OBS or XSplit. It is off \
-     until you turn it on.";
+     until you turn it on."
+);
 /// `IF_STREAMER_MODE_IS_ENABLED_DESCRIPTOR` (`StreamerModeTab.tsx:23-26`): the legend over
 /// the four masks.
-pub const WHEN_ON: &str = "When streaming privacy is on";
+pub const WHEN_ON: &str = msg!("When streaming privacy is on");
 /// `HIDE_PERSONAL_INFORMATION_DESCRIPTOR` (`StreamerModeTab.tsx:27-30`).
 pub const HIDE_PERSONAL_INFORMATION: &str =
-    "Mask private account details like email, linked accounts, and notes";
+    msg!("Mask private account details like email, linked accounts, and notes");
 /// `HIDE_INVITE_LINKS_DESCRIPTOR` (`StreamerModeTab.tsx:31-34`).
-pub const HIDE_INVITE_LINKS: &str = "Mask community invite links";
+pub const HIDE_INVITE_LINKS: &str = msg!("Mask community invite links");
 /// `DISABLE_ALL_SOUND_EFFECTS_DESCRIPTOR` (`StreamerModeTab.tsx:35-38`).
-pub const DISABLE_SOUNDS: &str = "Mute app sound effects";
+pub const DISABLE_SOUNDS: &str = msg!("Mute app sound effects");
 /// `DISABLE_NOTIFICATIONS_DESCRIPTOR` (`StreamerModeTab.tsx:39-42`).
-pub const DISABLE_NOTIFICATIONS: &str = "Pause notifications";
+pub const DISABLE_NOTIFICATIONS: &str = msg!("Pause notifications");
 
 /// `STREAMER_MODE_ENABLED_DESCRIPTOR` (`streamer_mode/components/StreamerModeGate.tsx:11-14`):
 /// the gate's pill.
-pub const GATE_PILL: &str = "Streaming privacy on";
+pub const GATE_PILL: &str = msg!("Streaming privacy on");
 /// `SENSITIVE_SETTINGS_HIDDEN_DESCRIPTOR` (`StreamerModeGate.tsx:15-18`).
-pub const GATE_TITLE: &str = "Account and security details are hidden";
+pub const GATE_TITLE: &str = msg!("Account and security details are hidden");
 /// `TURN_OFF_STREAMER_MODE_TO_VIEW_DESCRIPTOR` (`StreamerModeGate.tsx:19-22`).
 pub const GATE_TEXT: &str =
-    "Turn off streaming privacy before viewing login or account security details.";
+    msg!("Turn off streaming privacy before viewing login or account security details.");
 /// `GO_TO_STREAMER_MODE_SETTINGS_DESCRIPTOR` (`StreamerModeGate.tsx:23-26`).
-pub const GATE_BUTTON: &str = "Open streaming privacy settings";
+pub const GATE_BUTTON: &str = msg!("Open streaming privacy settings");
 
 /// `.screen { min-height: min(32.5rem, 70vh); padding: var(--spacing-8) var(--spacing-4) }`.
 const GATE_MIN_HEIGHT: f32 = 520.0;
@@ -162,14 +166,21 @@ pub fn gated(app: &App, tab: SettingsTab) -> bool {
 /// Why "Turn on automatically" finds nothing (new strings, after the game detection
 /// sentences of `flaxative_core::games::Reason::sentence`).
 #[must_use]
-pub const fn unavailable_sentence(reason: Reason) -> &'static str {
-    match reason {
-        Reason::Forbidden => "Detection is turned off for this run of Flaxative.",
-        Reason::Off => "Detection is turned off by the --no-games option.",
-        Reason::Sandboxed | Reason::NoProc => reason.sentence(),
-        Reason::Unsupported => "Detection is not available on this system.",
-        Reason::Failed => "Detection stopped after an error. Turn it off and on again to retry.",
+pub fn unavailable_sentence(reason: Reason) -> &'static str {
+    // `Reason::sentence` comes translated.
+    if matches!(reason, Reason::Sandboxed | Reason::NoProc) {
+        return reason.sentence();
     }
+    t(match reason {
+        Reason::Forbidden => msg!("Detection is turned off for this run of Flaxative."),
+        Reason::Off => msg!("Detection is turned off by the --no-games option."),
+        Reason::Sandboxed | Reason::NoProc | Reason::Unsupported => {
+            msg!("Detection is not available on this system.")
+        }
+        Reason::Failed => {
+            msg!("Detection stopped after an error. Turn it off and on again to retry.")
+        }
+    })
 }
 
 /// Draws the section.
@@ -178,8 +189,8 @@ pub fn view<'a>(model: &StreamerModel) -> Element<'a, Message> {
     let set = |key: StreamerKey| move |on| Message::Set(key, on);
     let switches = model.switches;
     let mut auto = Column::new().spacing(spacing.s2).push(switch(
-        AUTO_ENABLE,
-        Some(AUTO_ENABLE_DESCRIPTION),
+        t(AUTO_ENABLE),
+        Some(t(AUTO_ENABLE_DESCRIPTION)),
         switches.auto_enable,
         set(StreamerKey::AutoEnable),
     ));
@@ -193,7 +204,7 @@ pub fn view<'a>(model: &StreamerModel) -> Element<'a, Message> {
     // `.behaviorLegend { padding: var(--spacing-4) 0 var(--spacing-3) }`, inside the
     // container's `gap: var(--spacing-3)`.
     let legend = container(
-        text(WHEN_ON)
+        text(t(WHEN_ON))
             .size(LEGEND_SIZE)
             .line_height(1.3)
             .font(FONT_SANS_SEMIBOLD),
@@ -204,25 +215,25 @@ pub fn view<'a>(model: &StreamerModel) -> Element<'a, Message> {
     });
     let behaviour = column![
         switch(
-            HIDE_PERSONAL_INFORMATION,
+            t(HIDE_PERSONAL_INFORMATION),
             None,
             switches.hide_personal_information,
             set(StreamerKey::HidePersonalInformation),
         ),
         switch(
-            HIDE_INVITE_LINKS,
+            t(HIDE_INVITE_LINKS),
             None,
             switches.hide_invite_links,
             set(StreamerKey::HideInviteLinks),
         ),
         switch(
-            DISABLE_SOUNDS,
+            t(DISABLE_SOUNDS),
             None,
             switches.disable_sounds,
             set(StreamerKey::DisableSounds),
         ),
         switch(
-            DISABLE_NOTIFICATIONS,
+            t(DISABLE_NOTIFICATIONS),
             None,
             switches.disable_notifications,
             set(StreamerKey::DisableNotifications),
@@ -231,8 +242,8 @@ pub fn view<'a>(model: &StreamerModel) -> Element<'a, Message> {
     .spacing(spacing.s3);
     let content = column![
         switch(
-            ENABLE,
-            Some(ENABLE_DESCRIPTION),
+            t(ENABLE),
+            Some(t(ENABLE_DESCRIPTION)),
             switches.enabled,
             set(StreamerKey::Enabled),
         ),
@@ -241,7 +252,7 @@ pub fn view<'a>(model: &StreamerModel) -> Element<'a, Message> {
         behaviour,
     ]
     .spacing(spacing.s3);
-    section(SECTION, None, Some(content.into()))
+    section(t(SECTION), None, Some(content.into()))
 }
 
 /// `StreamerModeGate`: the eye mark, "Streaming privacy on", the headline, the sentence and
@@ -264,7 +275,7 @@ pub fn gate_view<'a>() -> Element<'a, Message> {
         ..container::Style::default()
     });
     let pill = container(
-        text(GATE_PILL)
+        text(t(GATE_PILL))
             .size(PILL_SIZE)
             .line_height(Pixels(PILL_LINE))
             .font(FONT_SANS_SEMIBOLD),
@@ -281,17 +292,19 @@ pub fn gate_view<'a>() -> Element<'a, Message> {
     let panel = column![
         mark,
         pill,
-        text(GATE_TITLE)
-            .size(HEADLINE_SIZE)
-            .line_height(1.3)
-            .font(FONT_SANS_BOLD)
-            .align_x(Center),
-        text(GATE_TEXT)
-            .size(SUPPORTING_SIZE)
-            .line_height(1.4)
-            .align_x(Center)
-            .style(palette::text::secondary),
-        buttons::primary(GATE_BUTTON)
+        centred(
+            text(t(GATE_TITLE))
+                .size(HEADLINE_SIZE)
+                .line_height(1.3)
+                .font(FONT_SANS_BOLD)
+        ),
+        centred(
+            text(t(GATE_TEXT))
+                .size(SUPPORTING_SIZE)
+                .line_height(1.4)
+                .style(palette::text::secondary)
+        ),
+        buttons::primary(t(GATE_BUTTON))
             .width(iced::Length::Shrink)
             .on_press(Message::OpenSettings),
     ]
@@ -303,4 +316,15 @@ pub fn gate_view<'a>() -> Element<'a, Message> {
         .center_y(GATE_MIN_HEIGHT)
         .padding([spacing.s8, spacing.s4])
         .into()
+}
+
+/// `label` with its lines centred: the text's own alignment in a left-to-right language,
+/// exactly as before; in a right-to-left one iced's default alignment, the column centring
+/// the text, since `align_x(Center)` on a one-line right-to-left text draws nothing in iced
+/// 0.14 (i18n plan Task 9, as [`crate::theme::fonts::align_start`]).
+fn centred<'a>(label: iced::widget::Text<'a, Theme>) -> Element<'a, Message> {
+    match flaxative_i18n::direction() {
+        Direction::Ltr => label.align_x(Center).into(),
+        Direction::Rtl => label.into(),
+    }
 }

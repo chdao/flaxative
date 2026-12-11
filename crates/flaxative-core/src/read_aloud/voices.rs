@@ -2,6 +2,8 @@
 //! accent): ids, names and accents. The assets (URLs, sizes, SHA-256s) are
 //! `flaxative-speech::assets`, keyed by the same ids (read aloud Decision 3).
 
+use flaxative_i18n::{msg, t};
+
 /// The English accent of a narrator voice, and of an English speech locale.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
 pub enum Accent {
@@ -102,8 +104,8 @@ impl NarratorVoice {
     #[must_use]
     pub fn label(self) -> String {
         let accent = match self.accent() {
-            Accent::Us => "English (United States)",
-            Accent::Uk => "English (United Kingdom)",
+            Accent::Us => t(msg!("English (United States)")),
+            Accent::Uk => t(msg!("English (United Kingdom)")),
         };
         format!("{} · {accent}", self.name())
     }

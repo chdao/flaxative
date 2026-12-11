@@ -1,0 +1,4 @@
+# The source ratchet (i18n plan, Task 3; spec §10): per file, the number of text-like string
+# literals in non-test code that are neither marked (`msg!`, `tf!`) nor listed in
+# `not-text.toml`. Counts only go down; a migration task ends with its files gone from here.
+# Written by `cargo xtask i18n check --update`; checked by `cargo xtask i18n check`.

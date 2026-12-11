@@ -10,6 +10,7 @@
 
 use flaxative_core::App;
 use flaxative_core::selectors::meme_picker;
+use flaxative_i18n::{msg, t};
 use fluxer_proto::Snowflake;
 use fluxer_proto::models::FavoriteMeme;
 use iced::widget::scrollable::{Direction, Scrollbar};
@@ -33,13 +34,13 @@ pub const GAP: f32 = 8.0;
 pub const MAX_COLUMNS: usize = 8;
 
 /// `SEARCH_SAVED_MEDIA_DESCRIPTOR`.
-pub const PLACEHOLDER: &str = "Search saved media";
+pub const PLACEHOLDER: &str = msg!("Search saved media");
 /// `NO_SAVED_MEDIA_DESCRIPTOR` and its hint.
-pub const NO_MEDIA: &str = "No saved media";
-pub const NO_MEDIA_HINT: &str = "Save some media from messages to get started!";
+pub const NO_MEDIA: &str = msg!("No saved media");
+pub const NO_MEDIA_HINT: &str = msg!("Save some media from messages to get started!");
 /// `NO_RESULTS_DESCRIPTOR` and its hint.
-pub const NO_RESULTS: &str = "No results";
-pub const NO_RESULTS_HINT: &str = "Try a different search term or filter";
+pub const NO_RESULTS: &str = msg!("No results");
+pub const NO_RESULTS_HINT: &str = msg!("Try a different search term or filter");
 
 /// A filter pill (`ContentType`).
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash)]
@@ -56,14 +57,14 @@ impl Filter {
     pub const ALL: [Self; 5] = [Self::All, Self::Image, Self::Video, Self::Audio, Self::Gif];
 
     #[must_use]
-    pub const fn label(self) -> &'static str {
-        match self {
-            Self::All => "All",
-            Self::Image => "Images",
-            Self::Video => "Videos",
-            Self::Audio => "Audio",
-            Self::Gif => "GIFs",
-        }
+    pub fn label(self) -> &'static str {
+        t(match self {
+            Self::All => msg!("All"),
+            Self::Image => msg!("Images"),
+            Self::Video => msg!("Videos"),
+            Self::Audio => msg!("Audio"),
+            Self::Gif => msg!("GIFs"),
+        })
     }
 
     const fn icon(self) -> Option<IconName> {
@@ -278,7 +279,7 @@ pub fn header(state: &State) -> Element<'_, Message> {
         );
     }
     column![
-        search_field(PLACEHOLDER, &state.query, Message::Query),
+        search_field(t(PLACEHOLDER), &state.query, Message::Query),
         pills
     ]
     .spacing(12.0)
@@ -294,11 +295,11 @@ pub fn view<'a>(
     size: Size,
 ) -> Element<'a, Message> {
     if app.chat.expressions.memes.is_empty() {
-        return empty_state(NO_MEDIA, Some(NO_MEDIA_HINT));
+        return empty_state(t(NO_MEDIA), Some(t(NO_MEDIA_HINT)));
     }
     let memes = filtered(app, state);
     if memes.is_empty() {
-        return empty_state(NO_RESULTS, Some(NO_RESULTS_HINT));
+        return empty_state(t(NO_RESULTS), Some(t(NO_RESULTS_HINT)));
     }
     let (tiles, _) = masonry(&memes, size.width);
     let lanes = columns(size.width);

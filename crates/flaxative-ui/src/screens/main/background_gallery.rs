@@ -74,6 +74,7 @@ use flaxative_core::voice::camera::backgrounds::{
 };
 use flaxative_core::voice::settings::CameraBackground;
 use flaxative_core::{App, SettingsTab, UserAction};
+use flaxative_i18n::{msg, t, tf};
 use flaxative_video::{FrameBus, VideoKey};
 use iced::advanced::layout;
 use iced::advanced::widget::{Operation, Tree, tree};
@@ -93,12 +94,14 @@ use super::camera_preview::CANCEL;
 use super::expressions::gifs;
 use super::media;
 use super::message_actions::confirm::SOMETHING_WENT_WRONG;
+use super::modals::centre_lines;
 use super::modals::upload_errors::ErrorModal;
 use super::modals::voice_refusal;
 use crate::Element;
 use crate::files::{FileFilter, LocalFiles};
 use crate::images::ImageLoader;
 use crate::screens::entity_settings::guild::overview;
+use crate::screens::login::centred;
 use crate::screens::settings::voice_video::screenshare::PREMIUM_PRODUCT;
 use crate::theme::fonts::{FONT_SANS_MEDIUM, FONT_SANS_SEMIBOLD};
 use crate::theme::icons::{self, IconName};
@@ -111,48 +114,66 @@ use crate::widgets::tooltip::tooltip_for;
 use crate::widgets::video::{Fit, video};
 
 /// `CHOOSE_BACKGROUND_DESCRIPTOR` (`BackgroundImageGalleryModal.tsx:128`): the title.
-pub const CHOOSE_BACKGROUND: &str = "Choose background";
+pub const CHOOSE_BACKGROUND: &str = msg!("Choose background");
 /// `NO_BACKGROUND_DESCRIPTOR` (`BackgroundImageGalleryModal.tsx:69`).
-pub const NO_BACKGROUND: &str = "No background";
+pub const NO_BACKGROUND: &str = msg!("No background");
 /// `BLUR_DESCRIPTOR` (`BackgroundImageGalleryModal.tsx:77`).
-pub const BLUR: &str = "Blur";
+pub const BLUR: &str = msg!("Blur");
 /// `UPLOAD_DESCRIPTOR` (`BackgroundImageGalleryModal.tsx:85`): the grid's upload tile.
-pub const UPLOAD: &str = "Upload";
+pub const UPLOAD: &str = msg!("Upload");
 /// `REPLACE_DESCRIPTOR` (`BackgroundImageGalleryModal.tsx:81`): the upload tile at the limit
 /// of one with one stored, and the confirm's button.
 pub const REPLACE: &str = REPLACE_BUTTON;
 /// `UPLOAD_CUSTOM_BACKGROUND_DESCRIPTOR` (`BackgroundImageGalleryModal.tsx:140, 924`).
-pub const UPLOAD_CUSTOM_BACKGROUND: &str = "Upload custom background";
+pub const UPLOAD_CUSTOM_BACKGROUND: &str = msg!("Upload custom background");
 /// `REPLACE_BACKGROUND_2_DESCRIPTOR` (`BackgroundImageGalleryModal.tsx:136`).
-pub const REPLACE_BACKGROUND: &str = "Replace background";
+pub const REPLACE_BACKGROUND: &str = msg!("Replace background");
 /// `REMOVE_BACKGROUND_DESCRIPTOR` (`BackgroundImageGalleryModal.tsx:64`).
-pub const REMOVE_BACKGROUND: &str = "Remove background";
+pub const REMOVE_BACKGROUND: &str = msg!("Remove background");
 /// `MAX_BACKGROUND_SIZE_DESCRIPTOR` (`BackgroundImageGalleryModal.tsx:57`), with the
-/// original's `formatFileSize` of 10 MiB.
+/// original's `formatFileSize` of 10 MiB, in English ([`max_size`] draws it in the interface
+/// language).
 pub const MAX_SIZE: &str = "Max size: 10 MB.";
+/// [`MAX_SIZE`]'s message, with [`MAX_SIZE_LABEL`].
+const MAX_SIZE_MESSAGE: &str = msg!("Max size: {BACKGROUND_MEDIA_MAX_SIZE_LABEL}.");
+/// The original's `formatFileSize` of 10 MiB, in [`MAX_SIZE_MESSAGE`].
+const MAX_SIZE_LABEL: &str = "10 MB";
+
+/// "Max size: 10 MB.", in the interface language.
+#[must_use]
+pub fn max_size() -> String {
+    tf!(
+        MAX_SIZE_MESSAGE,
+        BACKGROUND_MEDIA_MAX_SIZE_LABEL = MAX_SIZE_LABEL
+    )
+}
 /// `BackgroundImageGalleryModal.tsx:790`.
-pub const DROP_TO_UPLOAD: &str = "Drop to upload background";
+pub const DROP_TO_UPLOAD: &str = msg!("Drop to upload background");
 /// `BackgroundImageGalleryModal.tsx:312`.
-pub const FAILED_TO_LOAD: &str = "Failed to load";
+pub const FAILED_TO_LOAD: &str = msg!("Failed to load");
 /// `TRY_AGAIN_DESCRIPTOR` (`i18n/utils/CommonMessageDescriptors.ts:75`).
-pub const TRY_AGAIN: &str = "Try again";
+pub const TRY_AGAIN: &str = msg!("Try again");
 /// `BackgroundImageGalleryModal.tsx:1007-1009`: the upsell's text.
-pub const UPSELL_DESCRIPTION: &str = "Upgrade to store up to 15 custom backgrounds and unlock \
-                                      HD video quality, higher frame rates, and more.";
+pub const UPSELL_DESCRIPTION: &str = msg!(
+    "Upgrade to store up to 15 custom backgrounds and unlock HD video quality, higher frame rates, and more."
+);
 
 /// `REPLACE_WITH_A_GIF_DESCRIPTOR` (`BackgroundImageGalleryModal.tsx:154`): the GIF button
 /// of the custom background at the limit of one.
-pub const REPLACE_WITH_A_GIF: &str = "Replace with a GIF";
+pub const REPLACE_WITH_A_GIF: &str = msg!("Replace with a GIF");
 /// `CHOOSE_A_GIF_DESCRIPTOR` (`BackgroundImageGalleryModal.tsx:145`): the GIF picker's title.
 pub const CHOOSE_A_GIF: &str = overview::CHOOSE_A_GIF;
 /// The GIF's file type for the store (`keep_downloaded`).
 const GIF_TYPE: &str = "image/gif";
 
 /// `OR_PICK_A_GIF_FROM_PROVIDER_DESCRIPTOR` (`BackgroundImageGalleryModal.tsx:149`): the
-/// link under "Upload custom background".
+/// link under "Upload custom background", in the interface language.
 #[must_use]
 pub fn or_pick_a_gif(provider: &str) -> String {
-    format!("or pick a GIF from {provider}")
+    tf!(
+        "or pick a GIF from {gifProviderName}",
+        gifProviderName = provider
+    )
 }
 
 /// The instance's GIF provider by name (`RuntimeConfig.gifProviderDisplayName`, "GIFs" when
@@ -172,32 +193,36 @@ pub fn gif_provider(app: &App) -> Option<String> {
 pub const ACCEPTED_EXTENSIONS: [&str; 7] = ["jpg", "jpeg", "png", "gif", "webp", "mp4", "webm"];
 /// The open dialog's filter for "Upload".
 pub const FILE_FILTER: FileFilter = FileFilter {
-    name: "Backgrounds",
+    name: msg!("Backgrounds"),
     extensions: &ACCEPTED_EXTENSIONS,
 };
 
-/// `UNLOCK_MORE_BACKGROUNDS_DESCRIPTOR` (`BackgroundImageGalleryModal.tsx:73`).
+/// `UNLOCK_MORE_BACKGROUNDS_DESCRIPTOR` (`BackgroundImageGalleryModal.tsx:73`), in the
+/// interface language.
 #[must_use]
 pub fn unlock_more(product: &str) -> String {
-    format!("Unlock more backgrounds with {product}")
+    tf!(
+        "Unlock more backgrounds with {premiumProductName}",
+        premiumProductName = product
+    )
 }
 
-/// `GET_PREMIUM_DESCRIPTOR` (`i18n/utils/CommonMessageDescriptors.ts:815`).
+/// `GET_PREMIUM_DESCRIPTOR` (`i18n/utils/CommonMessageDescriptors.ts:815`), in the interface
+/// language.
 #[must_use]
 pub fn get_premium(product: &str) -> String {
-    format!("Get {product}")
+    tf!("Get {premiumProductName}", premiumProductName = product)
 }
 
 /// `CUSTOM_BACKGROUND(S)_DESCRIPTOR` (`BackgroundImageGalleryModal.tsx:144-155`): "1 / 15
-/// custom background", "3 / 15 custom backgrounds".
+/// custom background", "3 / 15 custom backgrounds"; in the interface language.
 #[must_use]
 pub fn counter(count: u32, max: u32) -> String {
-    let noun = if count == 1 {
-        "custom background"
-    } else {
-        "custom backgrounds"
-    };
-    format!("{count} / {max} {noun}")
+    tf!(
+        "{backgroundCount} / {maxBackgroundImages} {backgroundCount, plural, one {custom background} other {custom backgrounds}}",
+        backgroundCount = count,
+        maxBackgroundImages = max
+    )
 }
 
 /// `.root.medium { width: 37.5rem }`.
@@ -745,7 +770,7 @@ pub fn over<'a, M: Clone + 'a>(
         let close = on(Message::Close);
         // `Modal.Root size="medium"`; its content scrolls under the header.
         let card = modal::card_scrolling(
-            CHOOSE_BACKGROUND,
+            t(CHOOSE_BACKGROUND),
             Some(close.clone()),
             content(&gallery, columns(window.width), bus.as_ref(), on.clone()),
             Vec::new(),
@@ -763,7 +788,7 @@ pub fn over<'a, M: Clone + 'a>(
             screen,
             Menu {
                 items: vec![Item::Action {
-                    label: REMOVE_BACKGROUND.to_owned(),
+                    label: t(REMOVE_BACKGROUND).to_owned(),
                     on_press: remove,
                     danger: true,
                     hint: None,
@@ -794,7 +819,7 @@ pub fn notice_over<'a, M: Clone + 'a>(
         GalleryNotice::Error(message) => voice_refusal::over(
             base,
             &ErrorModal {
-                title: SOMETHING_WENT_WRONG.to_owned(),
+                title: t(SOMETHING_WENT_WRONG).to_owned(),
                 description: message.clone(),
             },
             wrap(Message::DismissNotice),
@@ -802,12 +827,14 @@ pub fn notice_over<'a, M: Clone + 'a>(
         GalleryNotice::ConfirmReplace => {
             let cancel = wrap(Message::CancelReplace);
             let card = modal::card(
-                REPLACE_TITLE,
+                t(REPLACE_TITLE),
                 Some(cancel.clone()),
-                modal::description(REPLACE_BODY.to_owned()),
+                modal::description(t(REPLACE_BODY).to_owned()),
                 vec![
-                    buttons::secondary(CANCEL).on_press(cancel.clone()).into(),
-                    buttons::primary(REPLACE)
+                    buttons::secondary(t(CANCEL))
+                        .on_press(cancel.clone())
+                        .into(),
+                    buttons::primary(t(REPLACE))
                         .width(Length::Shrink)
                         .on_press(wrap(Message::ConfirmReplace))
                         .into(),
@@ -830,8 +857,8 @@ pub fn gif_failed_over<'a, M: Clone + 'a>(
     voice_refusal::over(
         base,
         &ErrorModal {
-            title: SOMETHING_WENT_WRONG.to_owned(),
-            description: ADD_FAILED.to_owned(),
+            title: t(SOMETHING_WENT_WRONG).to_owned(),
+            description: t(ADD_FAILED).to_owned(),
         },
         wrap(Message::DismissGifFailed),
     )
@@ -866,20 +893,12 @@ fn content<'a, M: Clone + 'a>(
     let mut section = Column::new()
         .spacing(SECTION_GAP)
         .push(tiles)
-        .push(
+        .push(centred(
             text(counter(model.count, model.max))
                 .size(STATS_SIZE)
-                .width(Fill)
-                .align_x(Center)
                 .style(muted),
-        )
-        .push(
-            text(MAX_SIZE)
-                .size(INFO_SIZE)
-                .width(Fill)
-                .align_x(Center)
-                .style(muted),
-        );
+        ))
+        .push(centred(text(max_size()).size(INFO_SIZE).style(muted)));
     if let Some(product) = &model.upsell {
         section = section.push(upsell(product, wrap(Message::GetPremium)));
     }
@@ -937,7 +956,7 @@ fn tile_view<'a, M: Clone + 'a>(
             } else {
                 IconName::EyeSlashRegular
             },
-            NO_BACKGROUND,
+            t(NO_BACKGROUND),
             model.selected == CameraBackground::None,
             width,
             height,
@@ -949,7 +968,7 @@ fn tile_view<'a, M: Clone + 'a>(
             } else {
                 IconName::SparkleRegular
             },
-            BLUR,
+            t(BLUR),
             model.selected == CameraBackground::Blur,
             width,
             height,
@@ -957,7 +976,7 @@ fn tile_view<'a, M: Clone + 'a>(
         ),
         Tile::Upload { replace } => built_in(
             IconName::PlusRegular,
-            if *replace { REPLACE } else { UPLOAD },
+            if *replace { t(REPLACE) } else { t(UPLOAD) },
             false,
             width,
             height,
@@ -985,7 +1004,7 @@ fn tile_view<'a, M: Clone + 'a>(
                     hover_veil(width, height, true),
                     container(action_button(
                         IconName::TrashBold,
-                        REMOVE_BACKGROUND,
+                        t(REMOVE_BACKGROUND),
                         wrap(Message::Remove(id.clone())),
                     ))
                     .width(width)
@@ -1044,7 +1063,7 @@ fn custom_face<'a, M: Clone + 'a>(
 /// `.errorContainer`: the warning, "Failed to load" and "Try again".
 fn failed<'a, M: Clone + 'a>(width: f32, height: f32, retry: M) -> Element<'a, M> {
     let again = button(
-        text(TRY_AGAIN)
+        text(t(TRY_AGAIN))
             .size(ERROR_TEXT_SIZE)
             .style(|theme: &Theme| text::Style {
                 color: Some(theme.colors().text_primary),
@@ -1081,10 +1100,7 @@ fn failed<'a, M: Clone + 'a>(width: f32, height: f32, retry: M) -> Element<'a, M
                 .style(|theme: &Theme, _| svg::Style {
                     color: Some(theme.colors().status_danger),
                 }),
-            text(FAILED_TO_LOAD)
-                .size(ERROR_TEXT_SIZE)
-                .align_x(Center)
-                .style(muted),
+            centre_lines(text(t(FAILED_TO_LOAD)).size(ERROR_TEXT_SIZE).style(muted)),
             again,
         ]
         .spacing(ERROR_GAP)
@@ -1114,19 +1130,19 @@ fn single_custom<'a, M: Clone + 'a>(
     // background".
     let mut actions = Row::new().spacing(ACTION_GAP).push(action_button(
         IconName::ArrowsClockwiseBold,
-        REPLACE_BACKGROUND,
+        t(REPLACE_BACKGROUND),
         wrap(Message::Upload),
     ));
     if model.gif_provider.is_some() {
         actions = actions.push(action_button(
             IconName::GifBold,
-            REPLACE_WITH_A_GIF,
+            t(REPLACE_WITH_A_GIF),
             wrap(Message::ChooseGif),
         ));
     }
     let actions = actions.push(action_button(
         IconName::TrashBold,
-        REMOVE_BACKGROUND,
+        t(REMOVE_BACKGROUND),
         wrap(Message::Remove(id.clone())),
     ));
     let top = stack![
@@ -1152,11 +1168,12 @@ fn upload_placeholder<'a, M: Clone + 'a>(
     upload: M,
     gif: M,
 ) -> Element<'a, M> {
-    let title = text(UPLOAD_CUSTOM_BACKGROUND)
-        .size(NAME_SIZE)
-        .font(FONT_SANS_MEDIUM)
-        .align_x(Center)
-        .style(primary_text);
+    let title = centre_lines(
+        text(t(UPLOAD_CUSTOM_BACKGROUND))
+            .size(NAME_SIZE)
+            .font(FONT_SANS_MEDIUM)
+            .style(primary_text),
+    );
     let words: Element<'a, M> = match provider {
         Some(provider) => column![title, space().height(GIF_LINK_GAP), gif_link(provider, gif)]
             .align_x(Center)
@@ -1411,7 +1428,7 @@ fn upsell<'a, M: Clone + 'a>(product: &str, get: M) -> Element<'a, M> {
         column![
             header,
             space().height(UPSELL_TITLE_GAP),
-            text(UPSELL_DESCRIPTION).size(NAME_SIZE).style(muted),
+            text(t(UPSELL_DESCRIPTION)).size(NAME_SIZE).style(muted),
             space().height(UPSELL_DESC_GAP),
             get,
         ]
@@ -1442,7 +1459,7 @@ fn drop_target<'a, M: 'a>() -> Element<'a, M> {
             .style(|theme: &Theme, _| svg::Style {
                 color: Some(theme.colors().brand_primary_foreground),
             }),
-        text(DROP_TO_UPLOAD)
+        text(t(DROP_TO_UPLOAD))
             .size(DRAG_TEXT_SIZE)
             .font(FONT_SANS_MEDIUM)
             .style(|theme: &Theme| text::Style {

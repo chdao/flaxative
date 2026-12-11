@@ -1,0 +1,26 @@
+Search settings…
+YOUR ACCOUNT
+Profile
+Account
+Accounts
+Privacy
+Connections
+Authorized apps
+Blocked users
+Devices
+APP SETTINGS
+Appearance
+Themes
+Notifications
+Chat
+Voice & video
+Accessibility
+Language
+Shortcuts
+Desktop app
+Advanced
+DEVELOPER
+Applications
+Window
+Use the system title bar
+Let the desktop draw the window's title bar and buttons instead of the app. On by default under tiling window managers.

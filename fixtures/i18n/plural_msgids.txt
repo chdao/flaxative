@@ -1,0 +1,190 @@
+# Every msgid with a `plural` argument in the original's catalogue
+# (fluxer_app/src/features/i18n/locales/en-US/messages.po of the fork at commit 92fbde20e,
+# AGPL-3.0-or-later), one per line, sorted, unchanged. Read by flaxative-i18n's
+# `every_plural_message_of_the_original_parses`. Lines starting with `#` are comments.
+Added {length, plural, one {# local file reference} other {# local file references}}.
+All except {count, plural, one {# community} other {# communities}}
+Allowed up to {count, plural, one {# connection} other {# connections}} per member
+Audio and video go directly between participants, up to {maxParticipants, plural, one {# person} other {# people}}. Everyone agrees before joining and can see each other's IP address.
+Create the group DM with the remaining {addableCount, plural, one {# recipient} other {# recipients}} and skip the others?
+Deliver my certificate now. If I have a billing address in Brazil or pay in reais, I can still withdraw within {days, plural, one {# day} other {# days}} of delivery and get a full refund.
+Deliver my certificates now. If I have a billing address in Brazil or pay in reais, I can still withdraw from each pass within {days, plural, one {# day} other {# days}} of delivery and get a full refund.
+Fluxer won't load {count, plural, one {# file} other {# files}} that this theme links to on other sites.
+Found {resultCount, plural, one {# result} other {# results}} in {categoryCount, plural, one {# category} other {# categories}}
+If you have a billing address in Brazil or pay in reais, you can withdraw from each pass within {days, plural, one {# day} other {# days}} of delivery and get a full refund.
+If you have a billing address in Brazil or pay in reais, you can withdraw within {days, plural, one {# day} other {# days}} of delivery and get a full refund.
+Import complete. Added {importedCount, plural, one {# GIF} other {# GIFs}}, skipped {skippedCount, number} (duplicates or over the limit).
+Import complete. Added {importedCount, plural, one {# GIF} other {# GIFs}}.
+Imported {length, plural, one {# theme file} other {# theme files}}.
+Imported {themes, plural, one {# theme} other {# themes}} and {assets, plural, one {# asset} other {# assets}}.
+Incorrect PIN. {retriesRemaining, plural, one {# attempt} other {# attempts}} left before the security key locks.
+Limited the channel to {count, plural, one {# user} other {# users}}
+Linked {length, plural, one {# theme file} other {# theme files}}. Changes you save to them apply right away.
+Only {count, plural, one {# community} other {# communities}}
+Purged {deletedCount, plural, one {# message} other {# messages}} from personal notes
+Revoke {appCount, plural, one {# app} other {# apps}}
+Selection must be at least {seconds, plural, one {# second} other {# seconds}}.
+Show chat with {count, plural, one {# unread message} other {# unread messages}}
+Showing {displayedCount, number} of {totalCount, plural, one {# total member} other {# total members}}
+Sign out {deviceCount, plural, one {# device} other {# devices}}
+Slow down! You can play another sound in {seconds, plural, one {# second} other {# seconds}}.
+Slowmode is on. Wait {minutes, plural, one {# minute} other {# minutes}} and {seconds, plural, one {# second} other {# seconds}} before sending another.
+Slowmode is on. Wait {minutes, plural, one {# minute} other {# minutes}} before sending another.
+Slowmode is on. Wait {seconds, plural, one {# second} other {# seconds}} before sending another.
+This will notify <0>{memberCount, plural, one {# member} other {# members}}</0> in this channel. Are you sure you want to do this?
+This will notify <0>{memberCount, plural, one {# member} other {# members}}</0> with the <1>{roleLabel}</1> role in this channel. Are you sure you want to do this?
+This will notify <0>{memberCount, plural, one {# member} other {# members}}</0> with this role in this channel. Are you sure you want to do this?
+This will notify up to <0>{memberCount, plural, one {# online member} other {# online members}}</0> in this channel. Are you sure you want to do this?
+This will revoke access for the selected {appCount, plural, one {application} other {applications}}. They will no longer be able to access your account.
+This will sign out the selected {sessionCount, plural, one {device} other {devices}} from your account. You will need to sign in again on each device.
+Too many attempts from your network. Try again in {minutes, plural, one {# minute} other {# minutes}}.
+Unlock {lockedEmojiCount, plural, one {# custom emoji} other {# custom emojis}} from {communityCount, plural, one {# community} other {# communities}} with {PREMIUM_PRODUCT_NAME}.
+Unlock {lockedStickerCount, plural, one {# sticker} other {# stickers}} from {stickerCommunityCount, plural, one {# community} other {# communities}} with {PREMIUM_PRODUCT_NAME}.
+Unread messages on {accountCount, plural, one {# other account} other {# other accounts}}
+Up to {maxParticipants, plural, one {# person} other {# people}}.
+Uploaded {length, plural, one {# theme asset} other {# theme assets}}.
+Uploading {count, plural, one {# file} other {# files}}
+View downloads. {count, plural, one {# download in progress} other {# downloads in progress}}
+You can start another thread in {seconds, plural, one {# second} other {# seconds}}.
+You have {count, plural, one {# bookmark} other {# bookmarks}}, the most you can have for free. With {premiumProductName} you can have up to {premiumCount, plural, one {# bookmark} other {# bookmarks}}, or you can remove one to add another.
+You have {count, plural, one {# bookmark} other {# bookmarks}}, the most your instance admin allows. Remove one to add another.
+You have {count, plural, one {# saved media item} other {# saved media items}}, the most you can have for free. With {premiumProductName} you can have up to {premiumCount, plural, one {# saved media item} other {# saved media items}}.
+You have {count, plural, one {# saved media item} other {# saved media items}}, the most your instance admin allows.
+You're at {count, plural, one {# bookmark} other {# bookmarks}}. Remove one to add another.
+Your community needs at least {minMemberCount, plural, one {# member} other {# members}} before it can be listed in Explore.
+{0, plural, one {# member} other {# members}}
+{actor} deleted {count, plural, one {# message} other {# messages}}
+{actor} deleted {count, plural, one {# message} other {# messages}} in {channel}
+{additionalCount, plural, one {And # other call} other {And # other calls}}
+{appCount, plural, one {# app selected for access revocation} other {# apps selected for access revocation}}
+{backgroundCount} / {maxBackgroundImages} {backgroundCount, plural, one {custom background} other {custom backgrounds}}
+{categoryLabel}, {count, plural, one {# community} other {# communities}}
+{channelHeading}, {mentionCount, plural, one {# mention} other {# mentions}}
+{count, plural, =0 {Matches nothing in the app right now} one {Matches # element in the app right now} other {Matches # elements in the app right now}}
+{count, plural, =0 {∞ No limit} one {# participant} other {# participants}}
+{count, plural, =1 {Bought {date}} other {# passes, bought {date}}}
+{count, plural, one {# Operator Pass} other {# Operator Passes}}
+{count, plural, one {# active override} other {# active overrides}}
+{count, plural, one {# active subscription} other {# active subscriptions}}
+{count, plural, one {# attachment} other {# attachments}}
+{count, plural, one {# badge matches} other {# badges match}}
+{count, plural, one {# blocked message} other {# blocked messages}}
+{count, plural, one {# changed} other {# changed}}
+{count, plural, one {# channel follows} other {# channels follow}} this channel. Converting it to a text channel removes those follows.
+{count, plural, one {# character selected} other {# characters selected}}
+{count, plural, one {# community found} other {# communities found}}
+{count, plural, one {# community has its own setting} other {# communities have their own setting}}
+{count, plural, one {# community is temporarily unavailable due to a flux capacitor malfunction.} other {# communities are temporarily unavailable due to a flux capacitor malfunction.}}
+{count, plural, one {# connection} other {# connections}}
+{count, plural, one {# error} other {# errors}}
+{count, plural, one {# file} other {# files}}
+{count, plural, one {# gift} other {# gifts}}
+{count, plural, one {# image} other {# images}}
+{count, plural, one {# matching post} other {# matching posts}}
+{count, plural, one {# member} other {# members}}
+{count, plural, one {# message} other {# messages}}
+{count, plural, one {# more in {accountName}} other {# more in {accountName}}}
+{count, plural, one {# more permission} other {# more permissions}}
+{count, plural, one {# mutual community} other {# mutual communities}}
+{count, plural, one {# new message} other {# new messages}}
+{count, plural, one {# new} other {# new}}
+{count, plural, one {# other} other {# others}}
+{count, plural, one {# participant in call} other {# participants in call}}
+{count, plural, one {# potential spammer message} other {# potential spammer messages}}
+{count, plural, one {# reaction} other {# reactions}}
+{count, plural, one {# reactor} other {# reactors}}
+{count, plural, one {# second} other {# seconds}}
+{count, plural, one {# space} other {# spaces}}
+{count, plural, one {# suggestion available} other {# suggestions available}}
+{count, plural, one {# video} other {# videos}}
+{count, plural, one {# warning} other {# warnings}}
+{count, plural, one {#d} other {#d}}
+{count, plural, one {#h} other {#h}}
+{count, plural, one {#mo} other {#mo}}
+{count, plural, one {#m} other {#m}}
+{count, plural, one {#w} other {#w}}
+{count, plural, one {#y} other {#y}}
+{count, plural, one {+# more badge, show all} other {+# more badges, show all}}
+{count, plural, one {... (# line left)} other {... (# lines left)}}
+{count, plural, one {... (# row left)} other {... (# rows left)}}
+{count, plural, one {Certificate No. {numbers}} other {Certificate Nos. {numbers}}}
+{count, plural, one {Collapse (# line)} other {Collapse (# lines)}}
+{count, plural, one {Collapse (# row)} other {Collapse (# rows)}}
+{count, plural, one {Expand # other device} other {Expand # other devices}}
+{count, plural, one {Expand (# line)} other {Expand (# lines)}}
+{count, plural, one {Expand (# row)} other {Expand (# rows)}}
+{count, plural, one {Group DM · # member} other {Group DM · # members}}
+{count, plural, one {Hide # device} other {Hide # devices}}
+{count, plural, one {In call} other {# in call}}
+{count, plural, one {Join video call (# participant)} other {Join video call (# participants)}}
+{count, plural, one {Keep watching # stream and add this one} other {Keep watching # streams and add this one}}
+{count, plural, one {Revoke # app} other {Revoke # apps}}
+{count, plural, one {Show # device} other {Show # devices}}
+{count, plural, one {Sign out # device} other {Sign out # devices}}
+{count, plural, one {The invite was limited to # use} other {The invite was limited to # uses}}
+{count, plural, one {The invite was used # time} other {The invite was used # times}}
+{count, plural, one {Uploading # emoji. This may take a little while.} other {Uploading # emojis. This may take a little while.}}
+{count, plural, one {You can only upload # file at a time. Try again with fewer files.} other {You can only upload # files at a time. Try again with fewer files.}}
+{count, plural, one {You have a new gift code waiting in your gift inventory.} other {You have # new gift codes waiting in your gift inventory.}}
+{count, plural, one {You're already connected to this voice channel from # other device. What would you like to do?} other {You're already connected to this voice channel from # other devices. What would you like to do?}}
+{count, plural, one {You're already using the one allowed connection for this voice channel. Switch to this device or cancel.} other {You're already using all # allowed connections for this voice channel. Switch to this device or cancel.}}
+{count, plural, one {You're at the cap of # saved media item. Remove one to add another.} other {You're at the cap of # saved media items. Remove one to add another.}}
+{count, plural, one {You're in # community, the most you can join. Leave a community before joining another one.} other {You're in # communities, the most you can join. Leave a community before joining another one.}}
+{count, plural, one {{authorName} sent an attachment} other {{authorName} sent # attachments}}
+{count, plural, one {{countLabel} day} other {{countLabel} days}}
+{count, plural, one {{countLabel} hour} other {{countLabel} hours}}
+{count, plural, one {{countLabel} minute} other {{countLabel} minutes}}
+{count, plural, one {{countLabel} month} other {{countLabel} months}}
+{count, plural, one {{countLabel} week} other {{countLabel} weeks}}
+{count, plural, one {{countLabel} year} other {{countLabel} years}}
+{days, plural, one {# day} other {# days}}
+{days, plural, one {Your invite link expires in # day.} other {Your invite link expires in # days.}}
+{displayedIncomingFriendRequestCount, plural, one {# friend request} other {# friend requests}}
+{displayedUnreadDmCount, plural, one {# unread DM} other {# unread DMs}}
+{durationQuantity, plural, one {# day} other {# days}} of {premiumProductName}
+{durationQuantity, plural, one {# month} other {# months}} of {premiumProductName}
+{durationQuantity, plural, one {# week} other {# weeks}} of {premiumProductName}
+{durationQuantity, plural, one {# year} other {# years}} of {premiumProductName}
+{formattedMemberCount} {memberCount, plural, one {member} other {members}}
+{hiddenConnectionCount, plural, one {Expand # other device} other {Expand # other devices}}
+{hours, plural, one {# hour ago} other {# hours ago}}
+{hours, plural, one {# hour} other {# hours}}
+{hours, plural, one {# hour} other {# hours}} and {minutes, plural, one {# minute} other {# minutes}}
+{hours, plural, one {# hour} other {# hours}} {minutes, plural, one {# minute} other {# minutes}}
+{hours, plural, one {Your invite link expires in # hour.} other {Your invite link expires in # hours.}}
+{imageCount, plural, one {# image} other {# images}}, {videoCount, plural, one {# video} other {# videos}}
+{length, plural, one {# app} other {# apps}}
+{length, plural, one {# attachment} other {# attachments}}
+{length, plural, one {# channel} other {# channels}}
+{length, plural, one {# embed} other {# embeds}}
+{length, plural, one {# sticker} other {# stickers}}
+{length, plural, one {# type} other {# types}}
+{length, plural, one {# user} other {# users}}
+{length, plural, one {# watching} other {# watching}}
+{lines, plural, one {# line} other {# lines}} and {characters, plural, one {# character} other {# characters}}
+{lines, plural, one {# line} other {# lines}} of quick CSS.
+{matchCount, plural, one {# match} other {# matches}}
+{memberCount} {rawMemberCount, plural, one {member} other {members}}
+{mentionCount, plural, one {# mention} other {# mentions}}
+{mentionCount, plural, one {# mention} other {# mentions}} on {accountCount, plural, one {# other account} other {# other accounts}}
+{minutes, plural, one {# minute ago} other {# minutes ago}}
+{minutes, plural, one {# minute} other {# minutes}}
+{minutes, plural, one {# minute} other {# minutes}} and {seconds, plural, one {# second} other {# seconds}}
+{minutes, plural, one {Too many wrong setup tokens were tried from your network. Try again in # minute.} other {Too many wrong setup tokens were tried from your network. Try again in # minutes.}}
+{minutes, plural, one {Your invite link expires in # minute.} other {Your invite link expires in # minutes.}}
+{months, plural, one {# month} other {# months}}
+{reactorCount, plural, one {{emojiName} reacted by {reactors}} other {{emojiName} reacted by {reactors}}}
+{remaining, plural, one {# character left} other {# characters left}}
+{remaining, plural, one {# character left} other {# characters left}}. Get {premiumProductName} to write up to {premiumMaxLength, plural, one {# character} other {# characters}}.
+{remaining, plural, one {+# more} other {+# more}}
+{renderedMemberCount} {memberCount, plural, one {member} other {members}}
+{resultCount, plural, one {# result available} other {# results available}}
+{resultCount, plural, one {# result} other {# results}}
+{seconds, plural, one {# second} other {# seconds}}
+{seconds, plural, one {Your invite link expires in # second.} other {Your invite link expires in # seconds.}}
+{textChannelCount, plural, one {# text channel} other {# text channels}}, {forumChannelCount, plural, one {# forum channel} other {# forum channels}}, {voiceChannelCount, plural, one {# voice channel} other {# voice channels}}, {categoryCount, plural, one {# category} other {# categories}}, {roleCount, plural, one {# role} other {# roles}}
+{textChannelCount, plural, one {# text channel} other {# text channels}}, {voiceChannelCount, plural, one {# voice channel} other {# voice channels}}, {categoryCount, plural, one {# category} other {# categories}}, {roleCount, plural, one {# role} other {# roles}}
+{total, plural, one {# result} other {# results}}
+{unreadCount, plural, one {# new message} other {# new messages}} since {compactTime}
+{unreadCount, plural, one {# new} other {# new}} since {shortTime}
+{unreadCount, plural, one {# unread} other {# unread}}

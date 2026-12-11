@@ -27,6 +27,7 @@
 use flaxative_core::App;
 use flaxative_core::selectors::members::display_name;
 use flaxative_core::selectors::voice::is_speaking;
+use flaxative_i18n::{msg, t, tc, tf};
 use fluxer_proto::{ChannelType, Snowflake};
 use iced::widget::text::Wrapping;
 use iced::widget::{Row, Stack, button, column, container, row, svg, text};
@@ -45,15 +46,15 @@ use crate::widgets::speaking_ring::speaking_ring;
 
 /// The header button's tooltips (`START_VOICE_CALL_DESCRIPTOR`, `JOIN_VOICE_CALL_DESCRIPTOR`,
 /// `LEAVE_VOICE_CALL_DESCRIPTOR`).
-pub const START_VOICE_CALL: &str = "Start voice call";
-pub const JOIN_VOICE_CALL: &str = "Join voice call";
-pub const LEAVE_VOICE_CALL: &str = "Leave voice call";
+pub const START_VOICE_CALL: &str = msg!("Start voice call");
+pub const JOIN_VOICE_CALL: &str = msg!("Join voice call");
+pub const LEAVE_VOICE_CALL: &str = msg!("Leave voice call");
 /// The video call button's tooltips (`START_VIDEO_CALL_DESCRIPTOR`,
 /// `JOIN_VIDEO_CALL_DESCRIPTOR`); with participants, [`join_video_call_with`].
-pub const START_VIDEO_CALL: &str = "Start video call";
-pub const JOIN_VIDEO_CALL: &str = "Join video call";
+pub const START_VIDEO_CALL: &str = msg!("Start video call");
+pub const JOIN_VIDEO_CALL: &str = msg!("Join video call");
 /// `JOIN_CALL_DESCRIPTOR`: the row's button while not in the call.
-pub const JOIN_CALL: &str = "Join call";
+pub const JOIN_CALL: &str = msg!("Join call");
 
 /// `CALL_AVATAR_DEFAULT_SIZE` and the default gap.
 pub const AVATAR: f32 = 64.0;
@@ -91,11 +92,12 @@ pub struct CallButtonModel {
 /// "Join video call (# participant)" / "(# participants)" (`CallButtons.tsx:145-151`).
 #[must_use]
 pub fn join_video_call_with(participants: usize) -> String {
-    if participants == 1 {
-        format!("{JOIN_VIDEO_CALL} (1 participant)")
-    } else {
-        format!("{JOIN_VIDEO_CALL} ({participants} participants)")
-    }
+    tf!(
+        msg!(
+            "{count, plural, one {Join video call (# participant)} other {Join video call (# participants)}}"
+        ),
+        count = participants
+    )
 }
 
 /// One avatar of the row.
@@ -171,7 +173,7 @@ pub fn button_model(app: &App) -> Option<CallButtonModel> {
     };
     Some(CallButtonModel {
         icon: IconName::Phone,
-        label: label.to_owned(),
+        label: t(label).to_owned(),
         in_call,
         message,
     })
@@ -192,7 +194,7 @@ pub fn video_button_model(app: &App) -> Option<CallButtonModel> {
         } else {
             TURN_ON_CAMERA
         };
-        (label.to_owned(), camera_on, Message::ToggleCamera)
+        (t(label).to_owned(), camera_on, Message::ToggleCamera)
     } else {
         let participants = in_the_call(app, channel_id).len();
         if participants > 0 {
@@ -203,13 +205,13 @@ pub fn video_button_model(app: &App) -> Option<CallButtonModel> {
             )
         } else if call_of(app, channel_id).is_some() {
             (
-                JOIN_VIDEO_CALL.to_owned(),
+                t(JOIN_VIDEO_CALL).to_owned(),
                 false,
                 Message::Accept(channel_id),
             )
         } else {
             (
-                START_VIDEO_CALL.to_owned(),
+                t(START_VIDEO_CALL).to_owned(),
                 false,
                 Message::Start(channel_id),
             )
@@ -318,13 +320,13 @@ pub fn row_view<'a>(
         Some(controls) => controls_view(channel_id, controls),
         None if model.incoming => row![
             row_button(
-                ACCEPT,
+                tc("incoming-call-action", ACCEPT),
                 IconName::Phone,
                 Message::Accept(channel_id),
                 palette::button::secondary
             ),
             row_button(
-                REJECT,
+                t(REJECT),
                 IconName::X,
                 Message::Decline(channel_id),
                 palette::button::danger
@@ -333,7 +335,7 @@ pub fn row_view<'a>(
         .spacing(CONTROLS_GAP)
         .into(),
         None => row_button(
-            JOIN_CALL,
+            t(JOIN_CALL),
             IconName::Phone,
             Message::Accept(channel_id),
             palette::button::secondary,

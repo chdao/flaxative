@@ -46,6 +46,7 @@ use flaxative_core::selectors::profile::PRODUCT_NAME;
 use flaxative_core::selectors::{EntranceSettingsModel, ScopeTile, entrance_settings};
 use flaxative_core::voice::{EntranceError, MAX_SOUND_BYTES, SoundBytes};
 use flaxative_core::{App, MediaImage, SettingsTab, UserAction};
+use flaxative_i18n::{msg, t, tf};
 use fluxer_proto::models::soundboard::{ENTRANCE_SOUND_MAX_BYTES, ENTRANCE_SOUND_MAX_PER_USER};
 use fluxer_proto::{EntranceSoundScope, Snowflake};
 use iced::widget::{Column, button, column, container, row, space, stack, svg, text};
@@ -62,30 +63,30 @@ use crate::theme::icons::{self, IconName};
 use crate::theme::{DARK, Theme, palette};
 
 /// The section's title (`ENTRANCE_SOUND_DESCRIPTOR`).
-pub const TITLE: &str = "Entrance sound";
-pub const APPLIES_TO: &str = "Applies to";
-pub const COMMUNITY_OVERRIDES: &str = "Community overrides";
-pub const SOUND_FOR_THIS_SCOPE: &str = "Sound for this scope";
+pub const TITLE: &str = msg!("Entrance sound");
+pub const APPLIES_TO: &str = msg!("Applies to");
+pub const COMMUNITY_OVERRIDES: &str = msg!("Community overrides");
+pub const SOUND_FOR_THIS_SCOPE: &str = msg!("Sound for this scope");
 /// `SUMMARY_NONE_DESCRIPTOR`: the dropdown's first entry.
-pub const NONE: &str = "None";
-pub const PREVIEW_SOUND: &str = "Preview sound";
-pub const SET_HERE: &str = "Set here";
-pub const INHERITED: &str = "Inherited";
-pub const NO_SOUND_SET_HERE: &str = "No entrance sound set here";
-pub const UPLOAD_NEW: &str = "Upload new";
-pub const ACTIVE_HERE: &str = "Active here";
-pub const DELETE_FROM_LIBRARY: &str = "Delete from library";
-pub const NOT_ENABLED: &str = "Custom entrance sounds are not enabled on this instance.";
-pub const SAVED: &str = "Entrance sound saved";
-pub const REMOVED: &str = "Entrance sound removed";
-pub const COULD_NOT_SAVE: &str = "Couldn't save entrance sound";
-pub const COULD_NOT_REMOVE: &str = "Couldn't remove entrance sound";
+pub const NONE: &str = msg!("None");
+pub const PREVIEW_SOUND: &str = msg!("Preview sound");
+pub const SET_HERE: &str = msg!("Set here");
+pub const INHERITED: &str = msg!("Inherited");
+pub const NO_SOUND_SET_HERE: &str = msg!("No entrance sound set here");
+pub const UPLOAD_NEW: &str = msg!("Upload new");
+pub const ACTIVE_HERE: &str = msg!("Active here");
+pub const DELETE_FROM_LIBRARY: &str = msg!("Delete from library");
+pub const NOT_ENABLED: &str = msg!("Custom entrance sounds are not enabled on this instance.");
+pub const SAVED: &str = msg!("Entrance sound saved");
+pub const REMOVED: &str = msg!("Entrance sound removed");
+pub const COULD_NOT_SAVE: &str = msg!("Couldn't save entrance sound");
+pub const COULD_NOT_REMOVE: &str = msg!("Couldn't remove entrance sound");
 /// `TRY_AGAIN_IN_A_MOMENT_DESCRIPTOR`.
-pub const TRY_AGAIN: &str = "Try again in a moment.";
+pub const TRY_AGAIN: &str = msg!("Try again in a moment.");
 /// `INVALID_AUDIO_FILE_DESCRIPTOR` and `ENTRANCE_SOUND_INVALID_FORMAT_DESCRIPTOR`.
-pub const INVALID_AUDIO_FILE: &str = "Invalid audio file";
-pub const UNSUPPORTED_AUDIO_FILE: &str = "Unsupported audio file.";
-pub const UNKNOWN_COMMUNITY: &str = "Unknown community";
+pub const INVALID_AUDIO_FILE: &str = msg!("Invalid audio file");
+pub const UNSUPPORTED_AUDIO_FILE: &str = msg!("Unsupported audio file.");
+pub const UNKNOWN_COMMUNITY: &str = msg!("Unknown community");
 
 /// The largest file read for the trimmer: as for a soundboard sound; the trimmer cuts it
 /// down to an entrance sound.
@@ -99,9 +100,9 @@ const CONTENT_TYPES: [&str; 4] = ["audio/mpeg", "audio/ogg", "audio/mp4", "audio
 /// "Library full ({max} sounds max). Delete one before adding another."
 #[must_use]
 pub fn library_full() -> String {
-    format!(
-        "Library full ({ENTRANCE_SOUND_MAX_PER_USER} sounds max). Delete one before adding \
-         another."
+    tf!(
+        msg!("Library full ({max} sounds max). Delete one before adding another."),
+        max = ENTRANCE_SOUND_MAX_PER_USER
     )
 }
 
@@ -114,46 +115,50 @@ pub fn duration_label(duration: Duration) -> String {
 /// `getScopeLabel`.
 fn scope_label(app: &App, scope: &EntranceSoundScope) -> String {
     match scope {
-        EntranceSoundScope::Global => "All communities and DMs".to_owned(),
-        EntranceSoundScope::Guilds => "All communities".to_owned(),
-        EntranceSoundScope::Dms => "Direct messages".to_owned(),
+        EntranceSoundScope::Global => t(msg!("All communities and DMs")).to_owned(),
+        EntranceSoundScope::Guilds => t(msg!("All communities")).to_owned(),
+        EntranceSoundScope::Dms => t(msg!("Direct messages")).to_owned(),
         EntranceSoundScope::Guild(guild_id) => app
             .guilds
             .by_id
             .get(guild_id)
             .map(|record| record.guild.name.clone())
             .filter(|name| !name.is_empty())
-            .unwrap_or_else(|| UNKNOWN_COMMUNITY.to_owned()),
+            .unwrap_or_else(|| t(UNKNOWN_COMMUNITY).to_owned()),
     }
 }
 
 /// `getScopeDescription`: under a tile's label.
 fn scope_description(scope: &EntranceSoundScope) -> &'static str {
-    match scope {
+    t(match scope {
         EntranceSoundScope::Global => {
-            "Used by default unless a community or DM sound overrides it."
+            msg!("Used by default unless a community or DM sound overrides it.")
         }
-        EntranceSoundScope::Guilds => "Used in communities that do not have their own sound.",
-        EntranceSoundScope::Dms => "Used for all direct-message calls.",
-        EntranceSoundScope::Guild(_) => "Used only in this community.",
-    }
+        EntranceSoundScope::Guilds => msg!("Used in communities that do not have their own sound."),
+        EntranceSoundScope::Dms => msg!("Used for all direct-message calls."),
+        EntranceSoundScope::Guild(_) => msg!("Used only in this community."),
+    })
 }
 
 /// `getScopeHint`: under "Applies to", for the chosen scope.
 fn scope_hint(scope: &EntranceSoundScope) -> String {
     match scope {
-        EntranceSoundScope::Global => "Your fallback entrance sound for all communities and \
-                                       direct messages. More specific settings override it."
-            .to_owned(),
+        EntranceSoundScope::Global => t(msg!(
+            "Your fallback entrance sound for all communities and direct messages. More specific settings override it."
+        ))
+        .to_owned(),
         EntranceSoundScope::Guilds => {
-            "Used in communities that do not have their own sound set.".to_owned()
+            t(msg!("Used in communities that do not have their own sound set.")).to_owned()
         }
-        EntranceSoundScope::Dms => "Used in direct-message calls. If you do not set one, your \
-                                    global sound is used instead."
-            .to_owned(),
-        EntranceSoundScope::Guild(_) => format!(
-            "Used in this community. If you do not set one, {PRODUCT_NAME} falls back to your \
-             community default, then your global default."
+        EntranceSoundScope::Dms => t(msg!(
+            "Used in direct-message calls. If you do not set one, your global sound is used instead."
+        ))
+        .to_owned(),
+        EntranceSoundScope::Guild(_) => tf!(
+            msg!(
+                "Used in this community. If you do not set one, {productName} falls back to your community default, then your global default."
+            ),
+            productName = PRODUCT_NAME
         ),
     }
 }
@@ -416,7 +421,7 @@ pub fn update(state: &mut EntranceViewState, message: Message, app: &App) -> Out
                 return Outcome::None;
             };
             if !is_audio_file(&file) {
-                state.file_error = Some(UNSUPPORTED_AUDIO_FILE.to_owned());
+                state.file_error = Some(t(UNSUPPORTED_AUDIO_FILE).to_owned());
                 return Outcome::None;
             }
             if usize::try_from(file.size).map_or(true, |size| size > MAX_SOURCE_BYTES) {
@@ -451,7 +456,7 @@ pub fn update(state: &mut EntranceViewState, message: Message, app: &App) -> Out
                 }
                 Err(FileError::TooLarge) => state.file_error = Some(too_large(MAX_SOURCE_BYTES)),
                 Err(FileError::Unsupported) => {
-                    state.file_error = Some(UNSUPPORTED_AUDIO_FILE.to_owned());
+                    state.file_error = Some(t(UNSUPPORTED_AUDIO_FILE).to_owned());
                 }
                 Err(FileError::Io(message)) => state.file_error = Some(message),
             }
@@ -495,9 +500,9 @@ pub fn update(state: &mut EntranceViewState, message: Message, app: &App) -> Out
 
 /// `ENTRANCE_SOUND_TOO_LARGE_DESCRIPTOR`.
 fn too_large(limit: usize) -> String {
-    format!(
-        "Entrance sound files must be {} or less.",
-        trimmer::size_limit(limit)
+    tf!(
+        msg!("Entrance sound files must be {limit} or less."),
+        limit = trimmer::size_limit(limit)
     )
 }
 
@@ -530,7 +535,7 @@ pub struct SoundCard {
     pub sound_id: Snowflake,
     pub name: String,
     pub duration: String,
-    /// "Set here" or "Inherited".
+    /// "Set here" or "Inherited", in English (the view compares it and translates it).
     pub badge: &'static str,
     /// "Inherited from {label}" when it is not the scope's own.
     pub inherited_from: Option<String>,
@@ -595,7 +600,7 @@ pub fn model(app: &App, state: &EntranceViewState) -> EntranceSectionModel {
     let settings = entrance_settings(app, &scope, current_guild(app));
     let library = &app.voice.entrance_library;
     let file_message = state.file_error.as_ref().map(|detail| StatusMessage {
-        text: INVALID_AUDIO_FILE.to_owned(),
+        text: t(INVALID_AUDIO_FILE).to_owned(),
         detail: Some(detail.clone()),
         error: true,
     });
@@ -618,7 +623,7 @@ pub fn model(app: &App, state: &EntranceViewState) -> EntranceSectionModel {
     if !settings.enabled {
         return EntranceSectionModel {
             enabled: false,
-            notice: Some(NOT_ENABLED),
+            notice: Some(t(NOT_ENABLED)),
             scope,
             scope_hint: String::new(),
             tiles: Vec::new(),
@@ -640,13 +645,13 @@ pub fn model(app: &App, state: &EntranceViewState) -> EntranceSectionModel {
     let confirm = state.confirm.and_then(|sound_id| {
         let row = settings.library.iter().find(|row| row.id == sound_id)?;
         Some(confirm::Confirm {
-            title: DELETE_FROM_LIBRARY.to_owned(),
-            body: format!(
-                "Delete {} from your library? It stops playing wherever it is selected.",
-                row.name
+            title: t(DELETE_FROM_LIBRARY).to_owned(),
+            body: tf!(
+                msg!("Delete {name} from your library? It stops playing wherever it is selected."),
+                name = row.name
             ),
-            confirm: confirm::DELETE.to_owned(),
-            cancel: confirm::CANCEL.to_owned(),
+            confirm: t(confirm::DELETE).to_owned(),
+            cancel: t(confirm::CANCEL).to_owned(),
             danger: true,
         })
     });
@@ -662,7 +667,7 @@ pub fn model(app: &App, state: &EntranceViewState) -> EntranceSectionModel {
         community_overrides,
         ..
     } = settings;
-    let mut choices = vec![Choice::new(None, NONE)];
+    let mut choices = vec![Choice::new(None, t(NONE))];
     choices.extend(rows.iter().map(|row| {
         Choice::new(
             Some(row.id),
@@ -678,8 +683,12 @@ pub fn model(app: &App, state: &EntranceViewState) -> EntranceSectionModel {
         } else {
             INHERITED
         },
-        inherited_from: inherited_from
-            .map(|from| format!("Inherited from {}", scope_label(app, &from))),
+        inherited_from: inherited_from.map(|from| {
+            tf!(
+                msg!("Inherited from {inheritedFromLabel}"),
+                inheritedFromLabel = scope_label(app, &from)
+            )
+        }),
     });
     EntranceSectionModel {
         enabled: true,
@@ -693,14 +702,14 @@ pub fn model(app: &App, state: &EntranceViewState) -> EntranceSectionModel {
         card,
         can_upload: !library_full,
         upload_blocked: library_full.then(library_full_message),
-        library_count: format!("Library: {count} of {max}"),
+        library_count: tf!(msg!("Library: {count} of {max}"), count = count, max = max),
         library: rows
             .into_iter()
             .map(|row| LibraryRow {
                 id: row.id,
                 name: row.name,
                 detail: if row.active_here {
-                    format!("{} · {ACTIVE_HERE}", duration_label(row.duration))
+                    format!("{} · {}", duration_label(row.duration), t(ACTIVE_HERE))
                 } else {
                     duration_label(row.duration)
                 },
@@ -732,7 +741,7 @@ fn tile(app: &App, scope_tile: &ScopeTile, chosen: &EntranceSoundScope) -> Tile 
                 scope_tile
                     .guild_name
                     .as_deref()
-                    .unwrap_or(UNKNOWN_COMMUNITY),
+                    .unwrap_or(t(UNKNOWN_COMMUNITY)),
             ),
         },
     };
@@ -750,27 +759,27 @@ fn tile(app: &App, scope_tile: &ScopeTile, chosen: &EntranceSoundScope) -> Tile 
 fn status_message(change: Change, error: Option<&EntranceError>) -> StatusMessage {
     let Some(error) = error else {
         return StatusMessage {
-            text: match change {
+            text: t(match change {
                 Change::Save => SAVED,
                 Change::Remove => REMOVED,
-            }
+            })
             .to_owned(),
             detail: None,
             error: false,
         };
     };
     let detail = match error {
-        EntranceError::NotEnabled => NOT_ENABLED.to_owned(),
+        EntranceError::NotEnabled => t(NOT_ENABLED).to_owned(),
         EntranceError::LibraryFull => library_full(),
         EntranceError::TooLarge => too_large(ENTRANCE_SOUND_MAX_BYTES),
-        EntranceError::InvalidFormat => UNSUPPORTED_AUDIO_FILE.to_owned(),
-        _ => TRY_AGAIN.to_owned(),
+        EntranceError::InvalidFormat => t(UNSUPPORTED_AUDIO_FILE).to_owned(),
+        _ => t(TRY_AGAIN).to_owned(),
     };
     StatusMessage {
-        text: match change {
+        text: t(match change {
             Change::Save => COULD_NOT_SAVE,
             Change::Remove => COULD_NOT_REMOVE,
-        }
+        })
         .to_owned(),
         detail: Some(detail),
         error: true,
@@ -823,7 +832,7 @@ fn boxed<'a>(
 pub fn view<'a>(model: &EntranceSectionModel, images: Option<&Images>) -> Element<'a, Message> {
     if let Some(notice) = model.notice {
         return section(
-            TITLE,
+            t(TITLE),
             None,
             Some(
                 text(notice)
@@ -837,14 +846,14 @@ pub fn view<'a>(model: &EntranceSectionModel, images: Option<&Images>) -> Elemen
     let spacing = DARK.spacing;
     let mut content = Column::new().spacing(10.0).push(scopes(model, images));
     content = content.push(control_row(
-        SOUND_FOR_THIS_SCOPE,
+        t(SOUND_FOR_THIS_SCOPE),
         None,
         dropdown(&model.choices, &model.selected, 260.0, Message::SetSound),
     ));
     content = content.push(match &model.card {
         Some(card) => sound_card(card, model.previewing),
         None => boxed(
-            text(NO_SOUND_SET_HERE)
+            text(t(NO_SOUND_SET_HERE))
                 .size(SMALL)
                 .font(FONT_SANS_MEDIUM)
                 .style(palette::text::secondary),
@@ -853,7 +862,7 @@ pub fn view<'a>(model: &EntranceSectionModel, images: Option<&Images>) -> Elemen
         ),
     });
     // `.actionButton { align-self: flex-start }`: as wide as its label.
-    let upload = crate::widgets::button::primary(UPLOAD_NEW)
+    let upload = crate::widgets::button::primary(t(UPLOAD_NEW))
         .width(UPLOAD_WIDTH)
         .on_press_maybe(model.can_upload.then_some(Message::Upload));
     content = content.push(
@@ -904,13 +913,13 @@ pub fn view<'a>(model: &EntranceSectionModel, images: Option<&Images>) -> Elemen
             .spacing(6.0),
         );
     }
-    section(TITLE, None, Some(content.into()))
+    section(t(TITLE), None, Some(content.into()))
 }
 
 /// "Applies to": the hint, the tiles and the community overrides.
 fn scopes<'a>(model: &EntranceSectionModel, images: Option<&Images>) -> Element<'a, Message> {
     let header = column![
-        text(APPLIES_TO).size(SMALL).font(FONT_SANS_SEMIBOLD),
+        text(t(APPLIES_TO)).size(SMALL).font(FONT_SANS_SEMIBOLD),
         text(model.scope_hint.clone())
             .size(SMALL)
             .line_height(Pixels(20.0))
@@ -929,7 +938,7 @@ fn scopes<'a>(model: &EntranceSectionModel, images: Option<&Images>) -> Element<
     if !model.community_overrides.is_empty() {
         content = content.push(
             column![
-                text(COMMUNITY_OVERRIDES)
+                text(t(COMMUNITY_OVERRIDES))
                     .size(TINY)
                     .font(FONT_SANS_SEMIBOLD)
                     .style(palette::text::secondary),
@@ -1126,7 +1135,7 @@ fn preview_button<'a>(sound_id: Snowflake, previewing: bool) -> Element<'a, Mess
         });
     iced::widget::tooltip(
         button,
-        container(text(PREVIEW_SOUND).size(TINY))
+        container(text(t(PREVIEW_SOUND)).size(TINY))
             .padding([4.0, 8.0])
             .style(palette::container::primary),
         iced::widget::tooltip::Position::Top,
@@ -1153,7 +1162,7 @@ fn sound_info<'a>(name: &str, detail: &str) -> Element<'a, Message> {
 /// The resolved sound: preview, name and duration, the badge and where it comes from.
 fn sound_card<'a>(card: &SoundCard, previewing: bool) -> Element<'a, Message> {
     let direct = card.badge == SET_HERE;
-    let badge = container(text(card.badge).size(TINY).font(FONT_SANS_SEMIBOLD))
+    let badge = container(text(t(card.badge)).size(TINY).font(FONT_SANS_SEMIBOLD))
         .padding([3.0, 8.0])
         .style(move |theme: &Theme| {
             let colors = theme.colors();
@@ -1209,7 +1218,7 @@ fn library_row<'a>(row: &LibraryRow, previewing: bool) -> Element<'a, Message> {
     .style(palette::button::ghost);
     let delete = iced::widget::tooltip(
         delete,
-        container(text(DELETE_FROM_LIBRARY).size(TINY))
+        container(text(t(DELETE_FROM_LIBRARY)).size(TINY))
             .padding([4.0, 8.0])
             .style(palette::container::primary),
         iced::widget::tooltip::Position::Top,

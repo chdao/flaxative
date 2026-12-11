@@ -31,6 +31,7 @@
 
 use flaxative_core::admin::perm_spec::{self, PermissionScope};
 use flaxative_core::admin::roles::{CLEAR_PERMISSIONS, DELETE_ROLE, RoleEditorModel};
+use flaxative_i18n::{msg, t, tf};
 use fluxer_proto::Permissions;
 use iced::widget::text::Wrapping;
 use iced::widget::{Column, button, column, container, row, space, svg, text, toggler};
@@ -49,32 +50,35 @@ use crate::widgets::form;
 use crate::widgets::text_input::{field, synced};
 
 /// `CONFIGURE_ROLE_SETTINGS…`: under the title.
-pub const CONFIGURE: &str = "Configure role settings and permissions";
+pub const CONFIGURE: &str = msg!("Configure role settings and permissions");
 /// The section subtitle (`.sectionSubtitle`, drawn uppercase).
-pub const DISPLAY: &str = "Display";
+pub const DISPLAY: &str = msg!("Display");
 /// `ROLE_NAME_DESCRIPTOR`.
-pub const ROLE_NAME: &str = "Role name";
+pub const ROLE_NAME: &str = msg!("Role name");
 /// `SHOW_THIS_ROLE_SEPARATELY_DESCRIPTOR` and its helper text.
-pub const SHOW_SEPARATELY: &str = "Show this role separately";
+pub const SHOW_SEPARATELY: &str = msg!("Show this role separately");
 pub const SHOW_SEPARATELY_DESCRIPTION: &str =
-    "Lists members with this role in their own section in the member list.";
+    msg!("Lists members with this role in their own section in the member list.");
 /// `ALLOW_MENTIONS_FOR_THIS_ROLE_DESCRIPTOR`; its helper text is [`allow_mentions_description`].
-pub const ALLOW_MENTIONS: &str = "Allow mentions for this role";
+pub const ALLOW_MENTIONS: &str = msg!("Allow mentions for this role");
 
-/// The editor's title: `Edit "{name}"`.
+/// The editor's title: `Edit "{name}"` (the original's `Edit "{0}"`).
 #[must_use]
 pub fn title(name: &str) -> String {
-    format!("Edit \"{name}\"")
+    tf!(msg!("Edit \"{0}\""), 0 = name)
 }
 
 /// `MEMBERS_WITH_THE_PERMISSION_CAN_ALWAYS_MENTION_ROLES_DESCRIPTOR` with the Mention
-/// Everyone permission's title.
+/// Everyone permission's title (the core's, in the interface language).
 #[must_use]
 pub fn allow_mentions_description() -> String {
     let label =
         perm_spec::title(Permissions::MENTION_EVERYONE, PermissionScope::Guild).unwrap_or("");
-    format!(
-        "Members with the \"{label}\" permission can always mention roles, regardless of this setting."
+    tf!(
+        msg!(
+            "Members with the \"{mentionEveryonePermissionLabel}\" permission can always mention roles, regardless of this setting."
+        ),
+        mentionEveryonePermissionLabel = label
     )
 }
 
@@ -118,7 +122,7 @@ pub fn view<'a>(editor: &RoleEditorModel) -> Element<'a, Message> {
             ..Padding::ZERO
         })
         .clip(true),
-        text(CONFIGURE)
+        text(t(CONFIGURE))
             .size(SUBTLE_SIZE)
             .style(palette::text::muted),
     ]
@@ -130,10 +134,10 @@ pub fn view<'a>(editor: &RoleEditorModel) -> Element<'a, Message> {
         .spacing(SECTION_ROW_GAP)
         .align_y(Center);
 
-    let display_subtitle = subtitle(DISPLAY);
+    let display_subtitle = subtitle(t(DISPLAY));
 
     let color: Element<'a, Message> = color_field::view(editor.color, Message::Color)
-        .label(ROLE_COLOR)
+        .label(t(ROLE_COLOR))
         .disabled(!edit)
         .into();
     let display = if editor.is_everyone {
@@ -142,7 +146,7 @@ pub fn view<'a>(editor: &RoleEditorModel) -> Element<'a, Message> {
         let name = synced("", &editor.name)
             .on_input_maybe(edit.then_some(Message::Name as fn(String) -> Message));
         row![
-            container(field(ROLE_NAME, name, None)).width(Fill),
+            container(field(t(ROLE_NAME), name, None)).width(Fill),
             container(color).width(COLOR_WIDTH),
         ]
         .spacing(DISPLAY_GAP)
@@ -159,13 +163,13 @@ pub fn view<'a>(editor: &RoleEditorModel) -> Element<'a, Message> {
             container(
                 column![
                     switch(
-                        SHOW_SEPARATELY,
-                        SHOW_SEPARATELY_DESCRIPTION.to_owned(),
+                        t(SHOW_SEPARATELY),
+                        t(SHOW_SEPARATELY_DESCRIPTION).to_owned(),
                         editor.hoist,
                         edit.then_some(Message::Hoist as fn(bool) -> Message),
                     ),
                     switch(
-                        ALLOW_MENTIONS,
+                        t(ALLOW_MENTIONS),
                         allow_mentions_description(),
                         editor.mentionable,
                         edit.then_some(Message::Mentionable as fn(bool) -> Message),
@@ -182,9 +186,9 @@ pub fn view<'a>(editor: &RoleEditorModel) -> Element<'a, Message> {
     }
     page = page
         .push(clear_row(edit))
-        .push(subtitle(PERMISSIONS))
+        .push(subtitle(t(PERMISSIONS)))
         .push(permission_list::search(
-            SEARCH_PERMISSIONS,
+            t(SEARCH_PERMISSIONS),
             &editor.search,
             Message::SearchPermissions,
         ))
@@ -219,7 +223,7 @@ fn subtitle<'a>(label: &str) -> Element<'a, Message> {
 /// `.permHeaderRow`: the help text (`.permHelp`, `--text-primary-muted`) and "Clear
 /// permissions" (`Button small` secondary), disabled for a role the user may not edit.
 fn clear_row<'a>(enabled: bool) -> Element<'a, Message> {
-    let help = text(CLEAR_HELP)
+    let help = text(t(CLEAR_HELP))
         .size(SUBTLE_SIZE)
         .style(|theme: &Theme| text::Style {
             color: Some(theme.colors().text_primary_muted),
@@ -227,7 +231,7 @@ fn clear_row<'a>(enabled: bool) -> Element<'a, Message> {
         .width(Fill);
     let button = button(
         container(
-            text(CLEAR_PERMISSIONS)
+            text(t(CLEAR_PERMISSIONS))
                 .size(BUTTON_LABEL_SIZE)
                 .line_height(Pixels(18.0))
                 .font(FONT_SANS_SEMIBOLD)
@@ -298,7 +302,7 @@ fn delete_button<'a>(enabled: bool) -> Element<'a, Message> {
             .style(|theme: &Theme, _| svg::Style {
                 color: Some(theme.colors().text_primary),
             }),
-        text(DELETE_ROLE)
+        text(t(DELETE_ROLE))
             .size(BUTTON_LABEL_SIZE)
             .line_height(Pixels(18.0))
             .font(FONT_SANS_SEMIBOLD)

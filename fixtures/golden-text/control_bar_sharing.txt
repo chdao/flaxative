@@ -1,0 +1,46 @@
+1
+staff
+Lobby
+general
+1
+news
+Hangout
+ada
+(2)
+Charlie
+LIVE
+relay
+Forked
+In voice chat
+Hangout / Forked
+Charlie
+Online
+Hangout
+Search messages
+ada
+ada
+Charlie
+720p 30 FPS
+LIVE
+Charlie
+relay
+Moderators — 1
+Charlie
+Online — 1
+ada
+heads down
+Offline — 1
+relay
+Stop streaming
+Change stream
+Stream quality
+Share stream audio
+Audio sources: Entire system
+Audio settings
+Screen share settings
+Frame rate
+15 FPS
+30 FPS
+Resolution
+480p
+720p

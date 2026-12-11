@@ -16,22 +16,26 @@ use flaxative_core::menus::user::{
     BLOCK_NAMEPLATE_HERE, BLOCK_PERSONAL_NAMEPLATE_HERE, RESET_MEMBER_COSMETICS,
 };
 use flaxative_core::{App, UserAction};
+use flaxative_i18n::{msg, t, tf};
 use fluxer_proto::Snowflake;
 
 use crate::screens::main::message_actions::confirm::{ConfirmModel, Kind};
 
 /// "Block this banner here"'s confirm: its question and its button.
-pub const BLOCK_CONFIRM_BODY: &str = "Block this banner in this community? Everyone wearing it here loses it, and unblocking it later does not give it back.";
-pub const BLOCK_CONFIRM_BUTTON: &str = "Block banner";
+pub const BLOCK_CONFIRM_BODY: &str = msg!(
+    "Block this banner in this community? Everyone wearing it here loses it, and unblocking it later does not give it back."
+);
+pub const BLOCK_CONFIRM_BUTTON: &str = msg!("Block banner");
 /// The question of "Block this member's banner here", a member's own banner (personal name
 /// banners spec §8.3, word for word): the block holds the banner's id, so it holds through
 /// any picture its owner uploads in its place.
 pub const BLOCK_PERSONAL_CONFIRM_BODY: &str =
-    "Their own banner is blocked here, and so is any picture they upload in its place.";
+    msg!("Their own banner is blocked here, and so is any picture they upload in its place.");
 /// "Reset banner and font"'s confirm.
-pub const RESET_CONFIRM_BODY: &str =
-    "Take this member's banner and name font off in this community? They can choose them again.";
-pub const RESET_CONFIRM_BUTTON: &str = "Reset";
+pub const RESET_CONFIRM_BODY: &str = msg!(
+    "Take this member's banner and name font off in this community? They can choose them again."
+);
+pub const RESET_CONFIRM_BUTTON: &str = msg!("Reset");
 
 /// The longest banner or member name a confirm quotes, in characters.
 const CONFIRM_NAME_MAX: usize = 64;
@@ -48,10 +52,13 @@ fn confirm_name(name: Option<&str>) -> Option<String> {
 #[must_use]
 pub fn block_confirm_body(banner: Option<&str>) -> String {
     match confirm_name(banner) {
-        Some(banner) => format!(
-            "Block the banner \u{201c}{banner}\u{201d} in this community? Everyone wearing it here loses it, and unblocking it later does not give it back."
+        Some(banner) => tf!(
+            msg!(
+                "Block the banner \u{201c}{banner}\u{201d} in this community? Everyone wearing it here loses it, and unblocking it later does not give it back."
+            ),
+            banner = banner
         ),
-        None => BLOCK_CONFIRM_BODY.to_owned(),
+        None => t(BLOCK_CONFIRM_BODY).to_owned(),
     }
 }
 
@@ -60,26 +67,35 @@ pub fn block_confirm_body(banner: Option<&str>) -> String {
 #[must_use]
 pub fn reset_confirm_body(member: Option<&str>) -> String {
     match confirm_name(member) {
-        Some(member) => format!(
-            "Take {member}'s banner and name font off in this community? They can choose them again."
+        Some(member) => tf!(
+            msg!(
+                "Take {member}'s banner and name font off in this community? They can choose them again."
+            ),
+            member = member
         ),
-        None => RESET_CONFIRM_BODY.to_owned(),
+        None => t(RESET_CONFIRM_BODY).to_owned(),
     }
 }
 /// The toasts once the store's write is done.
-pub const BLOCKED_TOAST: &str = "Banner blocked in this community.";
-pub const RESET_TOAST: &str = "Banner and font reset.";
+pub const BLOCKED_TOAST: &str = msg!("Banner blocked in this community.");
+pub const RESET_TOAST: &str = msg!("Banner and font reset.");
 
 /// The toast of a refused block, with the reason.
 #[must_use]
 pub fn block_refused(reason: &str) -> String {
-    format!("Could not block the banner: {reason}")
+    tf!(
+        msg!("Could not block the banner: {reason}"),
+        reason = reason
+    )
 }
 
 /// The toast of a refused reset, with the reason.
 #[must_use]
 pub fn reset_refused(reason: &str) -> String {
-    format!("Could not reset the banner and font: {reason}")
+    tf!(
+        msg!("Could not reset the banner and font: {reason}"),
+        reason = reason
+    )
 }
 
 /// A cosmetics row of the member menu that asks first.
@@ -165,7 +181,7 @@ pub fn confirm_model(state: &super::State, app: &App) -> Option<ConfirmModel> {
     let (title, body, primary) = match state.cosmetics_confirm? {
         Asked::Block { guild, nameplate } if personal_banner_in(app, guild, nameplate) => (
             BLOCK_PERSONAL_NAMEPLATE_HERE,
-            BLOCK_PERSONAL_CONFIRM_BODY.to_owned(),
+            t(BLOCK_PERSONAL_CONFIRM_BODY).to_owned(),
             BLOCK_CONFIRM_BUTTON,
         ),
         Asked::Block { nameplate, .. } => (
@@ -189,9 +205,9 @@ pub fn confirm_model(state: &super::State, app: &App) -> Option<ConfirmModel> {
     Some(ConfirmModel {
         kind: Kind::Cosmetics,
         message: None,
-        title: title.to_owned(),
+        title: t(title).to_owned(),
         body,
-        primary: primary.to_owned(),
+        primary: t(primary).to_owned(),
         danger: true,
         shift_tip: false,
         preview: false,
@@ -268,10 +284,10 @@ pub fn follow(pending: &mut Option<Pending>, app: &App) -> Option<String> {
         Some(true) => {
             *pending = None;
             Some(
-                match asked {
+                t(match asked {
                     Asked::Block { .. } => BLOCKED_TOAST,
                     Asked::Reset { .. } => RESET_TOAST,
-                }
+                })
                 .to_owned(),
             )
         }

@@ -20,6 +20,7 @@ use std::time::Instant;
 use flaxative_core::chat::{FileDialog, ForumAction};
 use flaxative_core::selectors::{ForumComposerModel, forum_view};
 use flaxative_core::{App, UserAction};
+use flaxative_i18n::{msg, t};
 use fluxer_proto::Snowflake;
 use iced::widget::tooltip::Position;
 use iced::widget::{Row, button, column, container, row, space, text, text_input};
@@ -38,7 +39,7 @@ use crate::widgets::rich_text;
 use crate::widgets::tooltip::tooltip_for;
 
 /// `POST_TITLE_PLACEHOLDER_DESCRIPTOR`.
-pub const TITLE_PLACEHOLDER: &str = "Give your post a title";
+pub const TITLE_PLACEHOLDER: &str = msg!("Give your post a title");
 /// `THREAD_NAME_MAX_LENGTH`.
 pub const TITLE_MAX: usize = 100;
 /// The title's widget id.
@@ -46,17 +47,17 @@ pub const TITLE_ID: &str = "forum-post-title";
 /// The body's widget id: the composer's, so the keys typed with nothing focused land in it.
 pub const BODY_ID: &str = EDITOR_ID;
 /// `ATTACH_MEDIA_DESCRIPTOR`.
-pub const ATTACH: &str = "Add images or files";
+pub const ATTACH: &str = msg!("Add images or files");
 /// `ADD_EMOJI_DESCRIPTOR`.
-pub const ADD_EMOJI: &str = "Add emoji";
+pub const ADD_EMOJI: &str = msg!("Add emoji");
 /// `PREVIEW_DESCRIPTOR`.
-pub const PREVIEW: &str = "Preview";
+pub const PREVIEW: &str = msg!("Preview");
 /// `EDIT_DESCRIPTOR`.
-pub const EDIT: &str = "Edit";
+pub const EDIT: &str = msg!("Edit");
 /// `PREVIEW_EMPTY_DESCRIPTOR`.
-pub const PREVIEW_EMPTY: &str = "Nothing to preview yet.";
+pub const PREVIEW_EMPTY: &str = msg!("Nothing to preview yet.");
 /// `POST_DESCRIPTOR`.
-pub const POST: &str = "Post";
+pub const POST: &str = msg!("Post");
 
 /// `.composerCard { border-radius: 0.5rem; gap: 0.5rem }`.
 const CARD_RADIUS: f32 = 8.0;
@@ -193,7 +194,7 @@ pub fn body_view(app: &App, forum: Snowflake, model: &ForumComposerModel) -> Com
 /// The preview toggle's tooltip: what a click does.
 #[must_use]
 pub fn preview_label(preview: bool) -> &'static str {
-    if preview { EDIT } else { PREVIEW }
+    t(if preview { EDIT } else { PREVIEW })
 }
 
 /// The body's text for the preview; `None` when it has nothing to show ("Nothing to
@@ -331,7 +332,7 @@ pub fn view<'a>(
     forum: Snowflake,
 ) -> Element<'a, Message> {
     let head = row![
-        crate::widgets::text_input::synced_plain(TITLE_PLACEHOLDER, &model.title)
+        crate::widgets::text_input::synced_plain(t(TITLE_PLACEHOLDER), &model.title)
             .id(TITLE_ID)
             .on_input(Message::Title)
             .on_submit(Message::TitleSubmit)
@@ -351,7 +352,7 @@ pub fn view<'a>(
         icon_button(
             IconName::X,
             18.0,
-            toolbar::DISCARD_POST,
+            t(toolbar::DISCARD_POST),
             Some(Message::Discard),
             false
         ),
@@ -430,7 +431,7 @@ pub fn view<'a>(
 
 /// `.composerPreview`: "Preview" over the body as Markdown, or "Nothing to preview yet."
 fn preview<'a>(app: &'a App, forum: Snowflake) -> Element<'a, Message> {
-    let label = text(PREVIEW)
+    let label = text(t(PREVIEW))
         .size(12)
         .line_height(Pixels(16.0))
         .font(FONT_SANS_SEMIBOLD)
@@ -439,7 +440,7 @@ fn preview<'a>(app: &'a App, forum: Snowflake) -> Element<'a, Message> {
         });
     let content: Element<'a, Message> = match preview_text(app, forum) {
         Some(source) => markdown(app, &source),
-        None => composer_tags::hint(PREVIEW_EMPTY.to_owned()),
+        None => composer_tags::hint(t(PREVIEW_EMPTY).to_owned()),
     };
     let inner = column![label, content].spacing(6);
     // `.composerPreview { min-height: 3rem }`, its padding included.
@@ -518,12 +519,12 @@ fn bar<'a>(
         .push(icon_button(
             IconName::ImageSquareBold,
             20.0,
-            ATTACH,
+            t(ATTACH),
             Some(Message::Attach),
             false,
         ))
         .push(crate::widgets::popout::trigger(
-            icon_button(IconName::SmileyBold, 20.0, ADD_EMOJI, None, false),
+            icon_button(IconName::SmileyBold, 20.0, t(ADD_EMOJI), None, false),
             Message::Emoji,
         ));
     if !model.tags.is_empty() {
@@ -619,7 +620,7 @@ fn icon_button<'a>(
 fn post_button<'a>(enabled: bool) -> Element<'a, Message> {
     button(
         container(
-            text(POST)
+            text(t(POST))
                 .size(13)
                 .line_height(Pixels(18.0))
                 .font(FONT_SANS_SEMIBOLD),

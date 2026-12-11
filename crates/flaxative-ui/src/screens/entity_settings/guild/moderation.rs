@@ -54,6 +54,7 @@ use flaxative_core::admin::{AdminAction, FieldEdit, FormAction};
 use flaxative_core::channel_create::UNEXPECTED_ERROR;
 use flaxative_core::cosmetics::{CosmeticsError, GuildNameplates, permissions};
 use flaxative_core::{App, UserAction};
+use flaxative_i18n::{msg, t};
 use fluxer_proto::{ExplicitContentFilter, Snowflake, VerificationLevel};
 use iced::widget::text::LineHeight;
 use iced::widget::{Column, button, column, container, row, space, text, toggler};
@@ -65,49 +66,70 @@ use crate::theme::{Theme, palette};
 use crate::widgets::tooltip::tooltip_for;
 
 /// The section titles and descriptions.
-pub const MEMBER_VERIFICATION: &str = "Member verification";
-pub const MEMBER_VERIFICATION_DESCRIPTION: &str = "Choose what members must have before they can post or DM community members. Members with roles can bypass these checks. For public spaces, we recommend enabling verification.";
-pub const VERIFICATION_DISCOVERY: &str = "Communities listed in Explore need at least email verification. You can't pick \"None\" while your community is listed in Explore.";
-pub const CONTENT_FILTERING: &str = "Content filtering";
-pub const CONTENT_FILTERING_DESCRIPTION: &str =
-    "Automatically screen messages for explicit content in channels not marked for mature content.";
-pub const CONTENT_FILTER_DISCOVERY: &str = "Communities listed in Explore must scan messages from all members. You can't change this setting while your community is listed in Explore.";
-pub const TWO_FACTOR_REQUIREMENT: &str = "2FA requirement";
-pub const TWO_FACTOR_DESCRIPTION: &str = "Require two-factor authentication for moderators before they can ban, kick, time out, or remove messages.";
-pub const REQUIRE_TWO_FACTOR: &str = "Require 2FA for moderation actions";
+pub const MEMBER_VERIFICATION: &str = msg!("Member verification");
+pub const MEMBER_VERIFICATION_DESCRIPTION: &str = msg!(
+    "Choose what members must have before they can post or DM community members. Members with roles can bypass these checks. For public spaces, we recommend enabling verification."
+);
+pub const VERIFICATION_DISCOVERY: &str = msg!(
+    "Communities listed in Explore need at least email verification. You can't pick \"None\" while your community is listed in Explore."
+);
+pub const CONTENT_FILTERING: &str = msg!("Content filtering");
+pub const CONTENT_FILTERING_DESCRIPTION: &str = msg!(
+    "Automatically screen messages for explicit content in channels not marked for mature content."
+);
+pub const CONTENT_FILTER_DISCOVERY: &str = msg!(
+    "Communities listed in Explore must scan messages from all members. You can't change this setting while your community is listed in Explore."
+);
+pub const TWO_FACTOR_REQUIREMENT: &str = msg!("2FA requirement");
+pub const TWO_FACTOR_DESCRIPTION: &str = msg!(
+    "Require two-factor authentication for moderators before they can ban, kick, time out, or remove messages."
+);
+pub const REQUIRE_TWO_FACTOR: &str = msg!("Require 2FA for moderation actions");
 /// Personal name banners: the group above the blocked banners, its switch and its description
 /// (spec §8.3, word for word).
-pub const NAME_BANNERS: &str = "Name banners";
-pub const SHOW_PERSONAL_BANNERS: &str = "Show members' own banners";
+pub const NAME_BANNERS: &str = msg!("Name banners");
+pub const SHOW_PERSONAL_BANNERS: &str = msg!("Show members' own banners");
 /// Why the switch is off for edits while the connection is not live (its tooltip; a new
 /// string, review nit of personal name banners).
-pub const NAME_BANNERS_NOT_LIVE: &str = "You can change this once you're connected again.";
+pub const NAME_BANNERS_NOT_LIVE: &str = msg!("You can change this once you're connected again.");
 /// The flag banners switch (flag banners, #1528; new strings), the second row of "Name
 /// banners": bit 2 of `nameplate_flags`, inverted.
-pub const SHOW_FLAG_BANNERS: &str = "Show flag banners";
-pub const SHOW_FLAG_BANNERS_DESCRIPTION: &str = "Members can wear the flag of a country or region behind their name. Turn this off to show their banner instead here. Choices are kept.";
+pub const SHOW_FLAG_BANNERS: &str = msg!("Show flag banners");
+pub const SHOW_FLAG_BANNERS_DESCRIPTION: &str = msg!(
+    "Members can wear the flag of a country or region behind their name. Turn this off to show their banner instead here. Choices are kept."
+);
 /// "Show banners from other communities" (#1541, bit 1 of `nameplate_flags`, inverted).
-pub const SHOW_EXTERNAL_BANNERS: &str = "Show banners from other communities";
-pub const SHOW_EXTERNAL_BANNERS_DESCRIPTION: &str = "Members can wear a banner from another community they belong to. Turn this off to show no banner from other communities here. Choices are kept.";
+pub const SHOW_EXTERNAL_BANNERS: &str = msg!("Show banners from other communities");
+pub const SHOW_EXTERNAL_BANNERS_DESCRIPTION: &str = msg!(
+    "Members can wear a banner from another community they belong to. Turn this off to show no banner from other communities here. Choices are kept."
+);
 /// "Members may wear this community's banners in other communities" (#1541, bit 4, inverted).
-pub const SHARE_BANNERS: &str = "Let members wear this community's banners elsewhere";
-pub const SHARE_BANNERS_DESCRIPTION: &str = "Members can wear this community's banners in their other communities, where people outside it see the picture. Turning this off takes them off everywhere else.";
+pub const SHARE_BANNERS: &str = msg!("Let members wear this community's banners elsewhere");
+pub const SHARE_BANNERS_DESCRIPTION: &str = msg!(
+    "Members can wear this community's banners in their other communities, where people outside it see the picture. Turning this off takes them off everywhere else."
+);
 /// The community tags switch (#1530; new strings): bit 3 of `nameplate_flags`, inverted, under
 /// its own heading.
-pub const COMMUNITY_TAGS: &str = "Community tags";
-pub const SHOW_OTHER_TAGS: &str = "Show other communities' tags";
-pub const SHOW_OTHER_TAGS_DESCRIPTION: &str = "Members can wear the tag of another community after their name. Turn this off to show only this community's tag here. Choices are kept.";
-pub const SHOW_PERSONAL_BANNERS_DESCRIPTION: &str = "Members can upload a banner of their own and wear it in every community that shows them. Turn this off to show only instance and community banners here. Choices are kept.";
+pub const COMMUNITY_TAGS: &str = msg!("Community tags");
+pub const SHOW_OTHER_TAGS: &str = msg!("Show other communities' tags");
+pub const SHOW_OTHER_TAGS_DESCRIPTION: &str = msg!(
+    "Members can wear the tag of another community after their name. Turn this off to show only this community's tag here. Choices are kept."
+);
+pub const SHOW_PERSONAL_BANNERS_DESCRIPTION: &str = msg!(
+    "Members can upload a banner of their own and wear it in every community that shows them. Turn this off to show only instance and community banners here. Choices are kept."
+);
 /// Member cosmetics: the blocked banners' section (its title is the spec's), its empty
 /// state, and each row's button.
-pub const BLOCKED_BANNERS: &str = "Banners from other communities";
-pub const BLOCKED_BANNERS_DESCRIPTION: &str = "Members can't wear these banners here, and anyone wearing one here loses it. To block a banner, right-click a member who wears it and choose \"Block this banner here\".";
-pub const NO_BLOCKED_BANNERS: &str = "No banners are blocked.";
-pub const REMOVE_BLOCKED_BANNER: &str = "Remove";
+pub const BLOCKED_BANNERS: &str = msg!("Banners from other communities");
+pub const BLOCKED_BANNERS_DESCRIPTION: &str = msg!(
+    "Members can't wear these banners here, and anyone wearing one here loses it. To block a banner, right-click a member who wears it and choose \"Block this banner here\"."
+);
+pub const NO_BLOCKED_BANNERS: &str = msg!("No banners are blocked.");
+pub const REMOVE_BLOCKED_BANNER: &str = msg!("Remove");
 /// A blocked banner no list of the store names (its id under it, muted).
 pub const UNKNOWN_BANNER: &str = flaxative_core::selectors::cosmetics::UNKNOWN_BANNER;
 /// What a refused reset or blocklist change says, beside the server's own message.
-pub const BLOCKED_ERROR: &str = "This community blocks that banner.";
+pub const BLOCKED_ERROR: &str = msg!("This community blocks that banner.");
 pub const UNKNOWN_ERROR: &str = crate::screens::main::cosmetics_picker::UNKNOWN_SAVE;
 /// A 429 that named no wait; one that did says how long ([`cosmetics_picker::rate_limited_text`](crate::screens::main::cosmetics_picker::rate_limited_text)).
 pub const RATE_LIMITED_ERROR: &str = crate::screens::main::cosmetics_picker::RATE_LIMITED_SAVE;
@@ -116,26 +138,28 @@ pub const RATE_LIMITED_ERROR: &str = crate::screens::main::cosmetics_picker::RAT
 pub const VERIFICATION_LEVELS: [(VerificationLevel, &str, &str, Option<Color>); 4] = [
     (
         VerificationLevel::None,
-        "None",
-        "No verification is required.",
+        msg!("None"),
+        msg!("No verification is required."),
         None,
     ),
     (
         VerificationLevel::Low,
-        "Low",
-        "Requires a verified email address.",
+        msg!("Low"),
+        msg!("Requires a verified email address."),
         Some(GREEN),
     ),
     (
         VerificationLevel::Medium,
-        "Medium",
-        "Requires a verified email address and an account that's at least 5 minutes old.",
+        msg!("Medium"),
+        msg!("Requires a verified email address and an account that's at least 5 minutes old."),
         Some(AMBER),
     ),
     (
         VerificationLevel::High,
-        "High",
-        "Requires everything in medium, plus being a member of the community for at least 10 minutes.",
+        msg!("High"),
+        msg!(
+            "Requires everything in medium, plus being a member of the community for at least 10 minutes."
+        ),
         Some(ORANGE),
     ),
 ];
@@ -144,20 +168,20 @@ pub const VERIFICATION_LEVELS: [(VerificationLevel, &str, &str, Option<Color>); 
 pub const CONTENT_FILTERS: [(ExplicitContentFilter, &str, &str, Option<Color>); 3] = [
     (
         ExplicitContentFilter::Disabled,
-        "Off",
-        "Let the community self-moderate",
+        msg!("Off"),
+        msg!("Let the community self-moderate"),
         None,
     ),
     (
         ExplicitContentFilter::MembersWithoutRoles,
-        "Filter members without roles",
-        "Suggested for most communities",
+        msg!("Filter members without roles"),
+        msg!("Suggested for most communities"),
         Some(AMBER),
     ),
     (
         ExplicitContentFilter::AllMembers,
-        "Filter everyone",
-        "Maximum protection for family-friendly spaces",
+        msg!("Filter everyone"),
+        msg!("Maximum protection for family-friendly spaces"),
         Some(RED),
     ),
 ];
@@ -346,17 +370,19 @@ pub fn banner_name(app: &App, id: Snowflake) -> Option<String> {
 #[must_use]
 pub fn error_text(error: &CosmeticsError, now: fluxer_proto::Timestamp) -> String {
     match error {
-        CosmeticsError::Blocked => BLOCKED_ERROR.to_owned(),
-        CosmeticsError::Unknown => UNKNOWN_ERROR.to_owned(),
+        CosmeticsError::Blocked => t(BLOCKED_ERROR).to_owned(),
+        CosmeticsError::Unknown => t(UNKNOWN_ERROR).to_owned(),
         CosmeticsError::RateLimited { .. } => {
             crate::screens::main::cosmetics_picker::rate_limited_text(error.retry_in(now))
         }
         CosmeticsError::Other(message) if !message.trim().is_empty() => message.clone(),
-        CosmeticsError::Other(_) => UNEXPECTED_ERROR.to_owned(),
+        CosmeticsError::Other(_) => t(UNEXPECTED_ERROR).to_owned(),
         // Only the personal banner requests answer these (personal name banners).
-        CosmeticsError::MaxPersonal => flaxative_core::cosmetics::personal::PERSONAL_MAX.to_owned(),
+        CosmeticsError::MaxPersonal => {
+            t(flaxative_core::cosmetics::personal::PERSONAL_MAX).to_owned()
+        }
         CosmeticsError::Busy { .. } => {
-            flaxative_core::cosmetics::personal::PERSONAL_BUSY.to_owned()
+            t(flaxative_core::cosmetics::personal::PERSONAL_BUSY).to_owned()
         }
     }
 }
@@ -412,8 +438,8 @@ pub fn view<'a>(
         |group, &(value, name, helper, color)| {
             let enabled = !(discoverable && value == VerificationLevel::None);
             group.push(option(
-                name,
-                helper,
+                t(name),
+                t(helper),
                 color,
                 model.verification_level == value,
                 enabled.then_some(Message::Verification(value)),
@@ -424,8 +450,8 @@ pub fn view<'a>(
         Column::new().spacing(OPTIONS_GAP),
         |group, &(value, name, helper, color)| {
             group.push(option(
-                name,
-                helper,
+                t(name),
+                t(helper),
                 color,
                 model.explicit_content_filter == value,
                 (!discoverable).then_some(Message::ContentFilter(value)),
@@ -435,21 +461,21 @@ pub fn view<'a>(
     let mut page = Column::new()
         .spacing(SECTIONS_GAP)
         .push(section(
-            MEMBER_VERIFICATION,
-            &[MEMBER_VERIFICATION_DESCRIPTION],
-            discoverable.then_some(VERIFICATION_DISCOVERY),
+            t(MEMBER_VERIFICATION),
+            &[t(MEMBER_VERIFICATION_DESCRIPTION)],
+            discoverable.then(|| t(VERIFICATION_DISCOVERY)),
             verification.into(),
         ))
         .push(section(
-            CONTENT_FILTERING,
-            &[CONTENT_FILTERING_DESCRIPTION],
-            discoverable.then_some(CONTENT_FILTER_DISCOVERY),
+            t(CONTENT_FILTERING),
+            &[t(CONTENT_FILTERING_DESCRIPTION)],
+            discoverable.then(|| t(CONTENT_FILTER_DISCOVERY)),
             filters.into(),
         ));
     if let Some(switch) = &model.two_factor {
         page = page.push(section(
-            TWO_FACTOR_REQUIREMENT,
-            &[TWO_FACTOR_DESCRIPTION],
+            t(TWO_FACTOR_REQUIREMENT),
+            &[t(TWO_FACTOR_DESCRIPTION)],
             None,
             two_factor(switch.on, switch.disabled),
         ));
@@ -460,8 +486,8 @@ pub fn view<'a>(
     let switches: Vec<Element<'a, Message>> = [
         model.name_banners.map(|switch| {
             name_banners(
-                SHOW_PERSONAL_BANNERS,
-                SHOW_PERSONAL_BANNERS_DESCRIPTION,
+                t(SHOW_PERSONAL_BANNERS),
+                t(SHOW_PERSONAL_BANNERS_DESCRIPTION),
                 switch.on,
                 switch.live,
                 Message::ShowPersonalBanners,
@@ -469,8 +495,8 @@ pub fn view<'a>(
         }),
         model.flag_banners.map(|switch| {
             name_banners(
-                SHOW_FLAG_BANNERS,
-                SHOW_FLAG_BANNERS_DESCRIPTION,
+                t(SHOW_FLAG_BANNERS),
+                t(SHOW_FLAG_BANNERS_DESCRIPTION),
                 switch.on,
                 switch.live,
                 Message::ShowFlagBanners,
@@ -478,8 +504,8 @@ pub fn view<'a>(
         }),
         model.external_banners.map(|switch| {
             name_banners(
-                SHOW_EXTERNAL_BANNERS,
-                SHOW_EXTERNAL_BANNERS_DESCRIPTION,
+                t(SHOW_EXTERNAL_BANNERS),
+                t(SHOW_EXTERNAL_BANNERS_DESCRIPTION),
                 switch.on,
                 switch.live,
                 Message::ShowExternalBanners,
@@ -487,8 +513,8 @@ pub fn view<'a>(
         }),
         model.share_banners.map(|switch| {
             name_banners(
-                SHARE_BANNERS,
-                SHARE_BANNERS_DESCRIPTION,
+                t(SHARE_BANNERS),
+                t(SHARE_BANNERS_DESCRIPTION),
                 switch.on,
                 switch.live,
                 Message::ShareBanners,
@@ -500,7 +526,7 @@ pub fn view<'a>(
     .collect();
     if !switches.is_empty() {
         page = page.push(section(
-            NAME_BANNERS,
+            t(NAME_BANNERS),
             &[],
             None,
             iced::widget::Column::with_children(switches)
@@ -511,12 +537,12 @@ pub fn view<'a>(
     // "Community tags" (#1530), only on a server with them.
     if let Some(switch) = model.other_tags {
         page = page.push(section(
-            COMMUNITY_TAGS,
+            t(COMMUNITY_TAGS),
             &[],
             None,
             name_banners(
-                SHOW_OTHER_TAGS,
-                SHOW_OTHER_TAGS_DESCRIPTION,
+                t(SHOW_OTHER_TAGS),
+                t(SHOW_OTHER_TAGS_DESCRIPTION),
                 switch.on,
                 switch.live,
                 Message::ShowOtherTags,
@@ -525,8 +551,8 @@ pub fn view<'a>(
     }
     if let Some(blocked) = blocked {
         page = page.push(section(
-            BLOCKED_BANNERS,
-            &[BLOCKED_BANNERS_DESCRIPTION],
+            t(BLOCKED_BANNERS),
+            &[t(BLOCKED_BANNERS_DESCRIPTION)],
             None,
             blocked_list(app, blocked, media),
         ));
@@ -544,7 +570,7 @@ fn blocked_list<'a>(
     let scale = crate::screens::main::media::banner_scale(app, media);
     let mut list = Column::new().spacing(OPTIONS_GAP);
     if blocked.rows.is_empty() {
-        list = list.push(description_text(NO_BLOCKED_BANNERS, false));
+        list = list.push(description_text(t(NO_BLOCKED_BANNERS), false));
     }
     for banner in &blocked.rows {
         let id = banner.id.to_string();
@@ -553,7 +579,7 @@ fn blocked_list<'a>(
                 banner
                     .name
                     .clone()
-                    .unwrap_or_else(|| UNKNOWN_BANNER.to_owned()),
+                    .unwrap_or_else(|| t(UNKNOWN_BANNER).to_owned()),
             )
             .size(LABEL_SIZE)
             .line_height(LineHeight::Relative(1.4))
@@ -579,7 +605,7 @@ fn blocked_list<'a>(
             row![
                 blocked_still(picture),
                 label,
-                crate::widgets::button::secondary(REMOVE_BLOCKED_BANNER)
+                crate::widgets::button::secondary(t(REMOVE_BLOCKED_BANNER))
                     .on_press(Message::Unblock(banner.id)),
             ]
             .spacing(OPTION_GAP)
@@ -806,7 +832,7 @@ fn name_banners<'a>(
     } else {
         tooltip_for(
             line,
-            NAME_BANNERS_NOT_LIVE,
+            t(NAME_BANNERS_NOT_LIVE),
             iced::widget::tooltip::Position::Top,
         )
         .into()
@@ -824,7 +850,7 @@ fn two_factor<'a>(on: bool, disabled: Option<&'static str>) -> Element<'a, Messa
         switch = switch.on_toggle(Message::RequireTwoFactor);
     }
     let line = row![
-        text(REQUIRE_TWO_FACTOR)
+        text(t(REQUIRE_TWO_FACTOR))
             .size(crate::widgets::form::BODY_SIZE)
             .line_height(Pixels(crate::widgets::form::BODY_LINE_HEIGHT))
             .font(FONT_SANS_MEDIUM)

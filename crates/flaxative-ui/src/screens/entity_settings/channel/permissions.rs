@@ -41,6 +41,7 @@ use flaxative_core::admin::perm_spec::PermissionScope;
 use flaxative_core::admin::{AdminAction, OverwriteAction, OverwriteTarget, TriState};
 use flaxative_core::menus::{MenuItemKind, MenuModel, MenuRow};
 use flaxative_core::{App, Avatar, UserAction, user_avatar};
+use flaxative_i18n::{Arg, Part, msg, t, t_rich};
 use fluxer_proto::{Permissions, Snowflake};
 use iced::widget::text::Wrapping;
 use iced::widget::{Column, button, column, container, row, scrollable, space, svg, text};
@@ -67,9 +68,15 @@ use crate::widgets::tri_state::{self, TriState as Buttons};
 pub const BACK_TO_SETTINGS: &str = roles::BACK_TO_SETTINGS;
 /// `BACK_TO_OVERRIDES_DESCRIPTOR` (`DesktopChannelSettingsView.tsx`): above the tabs while
 /// the Permissions tab is open, back to the list.
-pub const BACK_TO_OVERRIDES: &str = "Back to overrides";
-/// The sync banner's words before the category's name (`SyncWithParentBanner.tsx`), which
-/// follows in bold, then a full stop.
+pub const BACK_TO_OVERRIDES: &str = msg!("Back to overrides");
+/// The sync banner's sentence (`SyncWithParentBanner.tsx`): the category's name (`{0}`) in
+/// bold inside its tag.
+pub const SYNCED_SENTENCE: &str =
+    msg!("This channel is synced with the parent category <0>{0}</0>.");
+pub const NOT_SYNCED_SENTENCE: &str =
+    msg!("This channel is not synced with the parent category <0>{0}</0>.");
+/// The banner's words before the category's name in English, as drawn: the first piece of
+/// [`SYNCED_SENTENCE`] and [`NOT_SYNCED_SENTENCE`] (not text of their own).
 pub const SYNCED: &str = "This channel is synced with the parent category";
 pub const NOT_SYNCED: &str = "This channel is not synced with the parent category";
 
@@ -364,14 +371,14 @@ pub fn sidebar<'a>(
         })
     };
     let back = inset(sidebar_button(
-        BACK_TO_SETTINGS,
+        t(BACK_TO_SETTINGS),
         Some(IconName::ArrowLeftFill),
         None,
         BUTTON_HEIGHT,
         Some(Message::BackToSettings),
     ));
     let title = container(
-        text(ACCESS_OVERRIDES.to_uppercase())
+        text(t(ACCESS_OVERRIDES).to_uppercase())
             .size(TITLE_SIZE)
             .font(FONT_SANS_SEMIBOLD)
             .style(|theme: &Theme| text::Style {
@@ -415,7 +422,7 @@ fn add_button<'a>(enabled: bool) -> Element<'a, Message> {
             .style(|theme: &Theme, _| svg::Style {
                 color: Some(theme.colors().text_primary),
             }),
-        text(ADD_OVERRIDE)
+        text(t(ADD_OVERRIDE))
             .size(BUTTON_LABEL_SIZE)
             .line_height(Pixels(18.0))
             .font(FONT_SANS_SEMIBOLD)
@@ -444,7 +451,7 @@ fn add_button<'a>(enabled: bool) -> Element<'a, Message> {
 pub fn dismissed_sidebar<'a, M: Clone + 'a>(tabs: Element<'a, M>, on_back: M) -> Element<'a, M> {
     let content = column![
         container(sidebar_button(
-            BACK_TO_OVERRIDES,
+            t(BACK_TO_OVERRIDES),
             None,
             Some(IconName::ArrowRightFill),
             BUTTON_HEIGHT,
@@ -552,19 +559,19 @@ fn banner<'a>(sync: SyncState, category: &str, can_edit: bool) -> Element<'a, Me
             theme.colors().status_idle
         }),
     };
-    let words = row![
-        text(if synced { SYNCED } else { NOT_SYNCED })
-            .size(BANNER_SIZE)
-            .style(color),
-        row![
-            text(category.to_owned())
-                .size(BANNER_SIZE)
-                .font(FONT_SANS_SEMIBOLD)
-                .wrapping(Wrapping::None)
-                .style(color),
-            text(".").size(BANNER_SIZE).style(color),
-        ],
-    ]
+    let (before, name, after) = banner_pieces(synced, category);
+    let words = row![]
+        .push((!before.is_empty()).then(|| text(before).size(BANNER_SIZE).style(color)))
+        .push(
+            row![
+                text(name)
+                    .size(BANNER_SIZE)
+                    .font(FONT_SANS_SEMIBOLD)
+                    .wrapping(Wrapping::None)
+                    .style(color),
+            ]
+            .push((!after.is_empty()).then(|| text(after).size(BANNER_SIZE).style(color))),
+        )
     // The words before the name end in a space (`{' '}`).
     .spacing(4)
     .width(Fill)
@@ -572,7 +579,7 @@ fn banner<'a>(sync: SyncState, category: &str, can_edit: bool) -> Element<'a, Me
     let sync_button = (!synced).then(|| {
         button(
             container(
-                text(SYNC_WITH_CATEGORY)
+                text(t(SYNC_WITH_CATEGORY))
                     .size(BUTTON_LABEL_SIZE)
                     .line_height(Pixels(18.0))
                     .font(FONT_SANS_SEMIBOLD)
@@ -608,6 +615,38 @@ fn banner<'a>(sync: SyncState, category: &str, can_edit: bool) -> Element<'a, Me
     .into()
 }
 
+/// The banner's sentence in three pieces: the words before the category's name (the space
+/// before the name is the row's spacing, as `{' '}` was), the name inside the tag, and what
+/// follows it (the full stop in English).
+fn banner_pieces(synced: bool, category: &str) -> (String, String, String) {
+    fn flat(parts: &[Part], out: &mut String) {
+        for part in parts {
+            match part {
+                Part::Text(text) => out.push_str(text),
+                Part::Tag(_, inner) => flat(inner, out),
+            }
+        }
+    }
+    let source = if synced {
+        SYNCED_SENTENCE
+    } else {
+        NOT_SYNCED_SENTENCE
+    };
+    let (mut before, mut name, mut after) = (String::new(), String::new(), String::new());
+    let mut seen_tag = false;
+    for part in t_rich(source, &[("0", Arg::Text(category))]) {
+        match part {
+            Part::Tag(_, inner) if !seen_tag => {
+                seen_tag = true;
+                flat(&inner, &mut name);
+            }
+            Part::Text(text) if !seen_tag => before.push_str(&text),
+            part => flat(std::slice::from_ref(&part), &mut after),
+        }
+    }
+    (before.trim_end().to_owned(), name, after)
+}
+
 /// `PermissionEditorPanel`: the title and subtitle with "Remove override", the set-all row,
 /// the search, the groups.
 fn editor_view<'a>(editor: &OverwriteEditorModel, can_edit: bool) -> Element<'a, Message> {
@@ -638,7 +677,7 @@ fn editor_view<'a>(editor: &OverwriteEditorModel, can_edit: bool) -> Element<'a,
 
     let set_all_disabled = (!(can_edit && editor.set_all_enabled)).then_some("");
     let set_all = row![
-        text(SET_ALL_HINT)
+        text(t(SET_ALL_HINT))
             .size(SUBTLE_SIZE)
             .style(|theme: &Theme| text::Style {
                 color: Some(theme.colors().text_primary_muted),
@@ -652,7 +691,7 @@ fn editor_view<'a>(editor: &OverwriteEditorModel, can_edit: bool) -> Element<'a,
     .align_y(Center);
 
     let search = container(permission_list::search(
-        SEARCH_PERMISSIONS,
+        t(SEARCH_PERMISSIONS),
         &editor.search,
         Message::Search,
     ))
@@ -728,7 +767,7 @@ fn remove_button<'a>(enabled: bool) -> Element<'a, Message> {
             .style(|theme: &Theme, _| svg::Style {
                 color: Some(theme.colors().text_primary),
             }),
-        text(REMOVE_OVERRIDE)
+        text(t(REMOVE_OVERRIDE))
             .size(BUTTON_LABEL_SIZE)
             .line_height(Pixels(18.0))
             .font(FONT_SANS_SEMIBOLD)
@@ -777,7 +816,7 @@ fn menu_items<'a, M: 'a>(model: &MenuModel, wrap: &impl Fn(Message) -> M) -> Vec
 
 /// Whether the store holds the refusal of a save or a sync of this tab.
 fn update_failed(app: &App) -> bool {
-    overwrites::model(app).is_some() && app.admin.error.as_deref() == Some(UPDATE_FAILED)
+    overwrites::model(app).is_some() && app.admin.error.as_deref() == Some(t(UPDATE_FAILED))
 }
 
 /// `base` with what floats over the tab: the add popout under "Add override", the open row
@@ -841,9 +880,9 @@ pub fn over<'a, M: Clone + 'a>(
         let alert = confirm::ConfirmModel {
             kind: confirm::Kind::Error,
             message: None,
-            title: UPDATE_FAILED.to_owned(),
-            body: TRY_AGAIN.to_owned(),
-            primary: confirm::CLOSE.to_owned(),
+            title: t(UPDATE_FAILED).to_owned(),
+            body: t(TRY_AGAIN).to_owned(),
+            primary: t(confirm::CLOSE).to_owned(),
             danger: false,
             shift_tip: false,
             preview: false,

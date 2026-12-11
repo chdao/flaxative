@@ -12,6 +12,7 @@
 //! cosmetics Task 30), which leads to that page. The channel list's menu is
 //! `AM/ChannelListContextMenu.tsx`.
 
+use flaxative_i18n::{msg, t};
 use fluxer_proto::Snowflake;
 
 use super::{MenuItem, MenuItemId, MenuItemKind, MenuModel, mute};
@@ -31,7 +32,7 @@ pub fn guild(app: &App, guild_id: Snowflake) -> MenuModel {
     if read_state::guild_has_unread(app, guild_id) {
         quick.push(MenuItem::action(
             "mark-read",
-            "Mark as read",
+            t(msg!("Mark as read")),
             UserAction::MarkGuildRead(guild_id),
         ));
     }
@@ -39,7 +40,7 @@ pub fn guild(app: &App, guild_id: Snowflake) -> MenuModel {
     if let Some(channel_id) = invites::invite_channel(app, guild_id) {
         quick.push(MenuItem::action(
             "invite-members",
-            "Invite members",
+            t(msg!("Invite members")),
             UserAction::Invite(InviteAction::Create { channel_id }),
         ));
     }
@@ -52,12 +53,12 @@ pub fn guild(app: &App, guild_id: Snowflake) -> MenuModel {
     let settings = vec![
         MenuItem::action(
             "notification-settings",
-            "Notification settings",
+            t(msg!("Notification settings")),
             UserAction::OpenNotificationSettings { guild_id },
         ),
         MenuItem::action(
             "edit-community-profile",
-            EDIT_COMMUNITY_PROFILE,
+            t(EDIT_COMMUNITY_PROFILE),
             if app.cosmetics_supported() {
                 UserAction::OpenCosmeticsPicker(guild_id)
             } else {
@@ -73,7 +74,7 @@ pub fn guild(app: &App, guild_id: Snowflake) -> MenuModel {
         danger.push(
             MenuItem::action(
                 "leave-community",
-                "Leave community",
+                t(msg!("Leave community")),
                 UserAction::LeaveGuild {
                     guild_id,
                     confirmed: false,
@@ -85,14 +86,14 @@ pub fn guild(app: &App, guild_id: Snowflake) -> MenuModel {
 
     let ids = vec![MenuItem::action(
         "copy-community-id",
-        "Copy community ID",
+        t(msg!("Copy community ID")),
         UserAction::CopyId(IdKind::Guild, guild_id),
     )];
 
     let mute = vec![mute::item(
         app,
         MuteTarget::Guild(guild_id),
-        "Mute community",
+        mute::MUTE_COMMUNITY,
     )];
 
     // `debugItems`: "Debug community" in its own group in developer mode (#1243).
@@ -123,7 +124,7 @@ pub fn channel_list(app: &App, guild_id: Snowflake) -> MenuModel {
         .map(|channel_id| {
             MenuItem::action(
                 "invite-people",
-                "Invite people",
+                t(msg!("Invite people")),
                 UserAction::Invite(InviteAction::Create { channel_id }),
             )
         })
@@ -141,10 +142,10 @@ pub fn channel_list(app: &App, guild_id: Snowflake) -> MenuModel {
 /// `EDIT_COMMUNITY_PROFILE_DESCRIPTOR` (`GuildMenuData.tsx:98`): the row that opens the
 /// community's profile in Settings → Profile, or, with member cosmetics, the sheet of its name
 /// banner and name font (member cosmetics plan Task 30; Community profiles spec §5.9).
-pub const EDIT_COMMUNITY_PROFILE: &str = "Edit community profile";
+pub const EDIT_COMMUNITY_PROFILE: &str = msg!("Edit community profile");
 
 /// `GUILD_SETTINGS_LABEL_DESCRIPTOR` (`GuildSettingsConstants.ts:237`).
-pub const COMMUNITY_SETTINGS: &str = "Community settings";
+pub const COMMUNITY_SETTINGS: &str = msg!("Community settings");
 
 /// "Community settings ▸" (`GuildMenuData.tsx:355-385`): one row per tab
 /// [`perms::settings_tabs`] lets the user open, by its label, each opening the settings on
@@ -171,7 +172,7 @@ fn community_settings(app: &App, guild_id: Snowflake) -> Option<MenuItem> {
         .collect();
     Some(MenuItem {
         id: MenuItemId::COMMUNITY_SETTINGS,
-        label: COMMUNITY_SETTINGS.to_owned(),
+        label: t(COMMUNITY_SETTINGS).to_owned(),
         kind: MenuItemKind::Submenu {
             items,
             on_press: Some(UserAction::Admin(AdminAction::OpenGuildSettings {
@@ -207,7 +208,7 @@ fn create_rows(app: &App, guild_id: Snowflake) -> Vec<MenuItem> {
     vec![
         MenuItem::action(
             "create-channel",
-            channel_create::CREATE_CHANNEL,
+            t(channel_create::CREATE_CHANNEL),
             UserAction::ChannelCreate(ChannelCreateAction::Open {
                 guild_id,
                 parent_id: None,
@@ -215,7 +216,7 @@ fn create_rows(app: &App, guild_id: Snowflake) -> Vec<MenuItem> {
         ),
         MenuItem::action(
             "create-category",
-            channel_create::CREATE_CATEGORY,
+            t(channel_create::CREATE_CATEGORY),
             UserAction::ChannelCreate(ChannelCreateAction::OpenCategory { guild_id }),
         ),
     ]
@@ -226,7 +227,7 @@ fn hide_muted_row(app: &App, guild_id: Snowflake) -> MenuItem {
     let hidden = notif_settings::hides_muted_channels(app, guild_id);
     MenuItem {
         id: "hide-muted-channels".into(),
-        label: "Hide muted channels".to_owned(),
+        label: t(msg!("Hide muted channels")).to_owned(),
         kind: MenuItemKind::Toggle {
             checked: hidden,
             action: UserAction::SetHideMutedChannels {

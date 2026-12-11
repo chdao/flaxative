@@ -14,6 +14,7 @@ use std::collections::HashMap;
 use std::time::Duration;
 
 use flaxative_core::media_urls::embed_proxy;
+use flaxative_i18n::{msg, t};
 use fluxer_proto::EmbedType;
 use fluxer_proto::models::{AttachmentFlags, Embed, EmbedMedia};
 use iced::widget::image::Handle;
@@ -486,6 +487,9 @@ pub fn duration_label(seconds: Option<f64>) -> Option<String> {
     Some(format!("{}:{:02}", total / 60, total % 60))
 }
 
+/// The title of an audio embed without one.
+const AUDIO: &str = msg!("Audio");
+
 /// The audio card: a music icon, the title and the duration; a click opens the clip.
 fn audio<'a>(model: &MediaModel<'_>) -> Element<'a, Message> {
     let glyph = svg(icons::svg(IconName::MusicNotes))
@@ -494,7 +498,7 @@ fn audio<'a>(model: &MediaModel<'_>) -> Element<'a, Message> {
         .style(|theme: &Theme, _| svg::Style {
             color: Some(theme.colors().text_tertiary),
         });
-    let title = text(model.title.clone().unwrap_or_else(|| "Audio".to_owned()))
+    let title = text(model.title.clone().unwrap_or_else(|| t(AUDIO).to_owned()))
         .size(14)
         .line_height(LineHeight::Absolute(Pixels(18.0)))
         .font(FONT_SANS_SEMIBOLD)

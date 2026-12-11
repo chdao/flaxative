@@ -1,0 +1,49 @@
+ideas
+Overview
+Permissions
+Invites
+Delete channel
+Overview
+Channel name
+ideas
+Post guidelines
+75/4,096
+Tags
+Tags help people find posts. You can add up to 20 tags.
+Bug
+Feature
+Design
+Announcement
+Add tag
+Require people to select tags when posting
+Default reaction
+Shown on every post so people can react with one click.
+Remove
+Default sort order
+Default layout
+Slowmode for creating posts
+Wait between messages. Members with "Bypass slowmode" can bypass this.
+Off
+Default hide after inactivity
+New threads will stop showing in the channel list after this period of inactivity.
+Default thread slowmode
+Wait between messages. Members with "Bypass slowmode" can bypass this.
+Off
+Age restriction
+Who can open this channel
+Not 18+ right now. Changes when the community setting changes.
+Members see an 18+ notice before they open it. Members under 18 can't open it.
+Members of any age can open it.
+Content warning
+A notice members see once before they open a channel. Anyone can continue, including members under 18.
+Show a content warning
+Edit tag
+Tag name
+Bug
+Emoji
+Remove
+Only moderators can use this tag
+Members who can manage posts can add or remove it.
+Delete tag
+Cancel
+Save

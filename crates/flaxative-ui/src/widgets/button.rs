@@ -6,7 +6,7 @@
 //! without it is disabled and drawn at half opacity, like the web app's) and `.width(..)`.
 
 use iced::widget::{Button, button, text};
-use iced::{Center, Length, Padding};
+use iced::{Center, Padding};
 
 use crate::theme::Theme;
 use crate::theme::fonts::FONT_SANS_SEMIBOLD;
@@ -29,15 +29,15 @@ const PADDING: Padding = Padding {
 };
 
 fn labelled<'a, Message: 'a>(label: &str) -> Button<'a, Message, Theme> {
-    button(
+    // Centred without the text's own `align_x(Center)` in a right-to-left language, where it
+    // draws nothing (`fonts::centred`).
+    button(crate::theme::fonts::centred(
         text(label.to_owned())
             .size(LABEL_SIZE)
             .line_height(iced::Pixels(LABEL_LINE_HEIGHT))
             .font(FONT_SANS_SEMIBOLD)
-            .width(Length::Fill)
-            .align_x(Center)
             .align_y(Center),
-    )
+    ))
     .height(HEIGHT)
     .width(MIN_WIDTH)
     .padding(PADDING)
@@ -56,17 +56,19 @@ pub fn secondary<'a, Message: 'a>(label: &str) -> Button<'a, Message, Theme> {
 /// A text-only button, for the quiet links under a form ("Back to sign-in"): 14 px,
 /// `--text-tertiary`, `--text-primary` when hovered.
 pub fn link<'a, Message: 'a>(label: &str) -> Button<'a, Message, Theme> {
-    button(text(label.to_owned()).size(14.0).align_x(Center))
-        .padding(0)
-        .style(|theme: &Theme, status| {
-            let colors = theme.colors();
-            button::Style {
-                background: None,
-                text_color: match status {
-                    button::Status::Hovered | button::Status::Pressed => colors.text_primary,
-                    button::Status::Active | button::Status::Disabled => colors.text_tertiary,
-                },
-                ..button::Style::default()
-            }
-        })
+    button(crate::theme::fonts::centre_lines(
+        text(label.to_owned()).size(14.0),
+    ))
+    .padding(0)
+    .style(|theme: &Theme, status| {
+        let colors = theme.colors();
+        button::Style {
+            background: None,
+            text_color: match status {
+                button::Status::Hovered | button::Status::Pressed => colors.text_primary,
+                button::Status::Active | button::Status::Disabled => colors.text_tertiary,
+            },
+            ..button::Style::default()
+        }
+    })
 }

@@ -17,6 +17,13 @@ preview = []
 # Decodes ThumbHash placeholders (`images::placeholder_from_thumbhash`): pure computation.
 base64.workspace = true
 flaxative-core = { path = "../flaxative-core" }
+# The interface language. The text ledger's pseudo-locale run (`testing::ledger`) reads and
+# sets it; the views read it as their strings are migrated (i18n plan Tasks 9 to 28).
+flaxative-i18n = { path = "../flaxative-i18n" }
+# The original's table of spellcheck languages (tags and native names) that Settings → Language
+# → Spellcheck lists (i18n plan Task 34). Data only here: the UI never parses a dictionary or
+# checks a word itself (`spell::Speller` does, off the UI thread).
+flaxative-spell = { path = "../flaxative-spell" }
 # The emoji dataset behind the parser's emoji context, and the jumbo rule (Text chat 8).
 flaxative-emoji = { path = "../flaxative-emoji" }
 # The ids and enums of the models the screens show.
@@ -34,6 +41,9 @@ secrecy.workspace = true
 # once per size to a texture. The renderer iced's `svg` feature already brings (same version,
 # already in the lock file through iced and `flaxative-platform`; no new crate).
 resvg.workspace = true
+# The script type of cosmic-text's glyph fallback (`theme::fonts::ScriptFallback`): the version
+# cosmic-text already brings (no new crate).
+unicode-script.workspace = true
 # The two-factor set-up QR code (`widgets::qr`, Settings 16): the modules only, drawn as quads.
 qrcode.workspace = true
 # Code-block syntax highlighting (Text chat 9), see README "Code highlighting".
@@ -56,11 +66,16 @@ thumbhash.workspace = true
 syntect = { workspace = true, features = ["yaml-load"] }
 
 [dev-dependencies]
+# The pseudo-locale, for the text ledger's `FLAXATIVE_I18N_PSEUDO=1` run (i18n plan Decision
+# 4): test builds only, so a release build has no such language.
+flaxative-i18n = { path = "../flaxative-i18n", features = ["pseudo"] }
 # The fixture pictures the devserver serves, for screenshots with images loaded.
 fluxer-devserver = { path = "../fluxer-devserver" }
 # Any overlay frame renders (`tests/overlay_content.rs`); already in the tree for the core.
 proptest.workspace = true
 serde_json.workspace = true
+# Reads `tools/i18n/ledger-skip.toml` (`tests/text_ledger.rs`).
+toml.workspace = true
 uuid.workspace = true
 
 # Settings plan Task 11: an opt-in test of the real window, which needs the main thread

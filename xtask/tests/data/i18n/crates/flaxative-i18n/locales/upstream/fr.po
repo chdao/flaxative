@@ -1,0 +1,9 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "Time format"
+msgstr "Format de l’heure"
+
+msgid "Welcome back, {name}!"
+msgstr "Bon retour, {name} !"

@@ -22,6 +22,7 @@
 //! `confirmed: false`: whether they ask first, and whether Shift may skip it, is
 //! [`social::confirm_rule`](crate::social::confirm_rule)'s.
 
+use flaxative_i18n::{msg, t, tf};
 use fluxer_proto::models::RelationshipType;
 use fluxer_proto::{Channel, ChannelType, Permissions, Snowflake, UserPartial};
 
@@ -41,27 +42,27 @@ use crate::{chat, invites, read_state, social};
 const FRIENDLY_BOT: u64 = 1 << 4;
 
 /// `CHANGE_NICKNAME_DESCRIPTOR` (`CommonMessageDescriptors.ts:480`).
-pub const CHANGE_NICKNAME: &str = "Change nickname";
+pub const CHANGE_NICKNAME: &str = msg!("Change nickname");
 /// `TRANSFER_OWNERSHIP_DESCRIPTOR` (`CommonMessageDescriptors.ts:371`).
-pub const TRANSFER_OWNERSHIP: &str = "Transfer ownership";
+pub const TRANSFER_OWNERSHIP: &str = msg!("Transfer ownership");
 /// `TIMEOUT_DESCRIPTOR` (`ModerationMessageDescriptors.ts:19`).
-pub const TIMEOUT: &str = "Timeout";
+pub const TIMEOUT: &str = msg!("Timeout");
 /// `REMOVE_TIMEOUT_DESCRIPTOR` (`ModerationMessageDescriptors.ts:10`).
-pub const REMOVE_TIMEOUT: &str = "Remove timeout";
+pub const REMOVE_TIMEOUT: &str = msg!("Remove timeout");
 /// `KICK_MEMBER_DESCRIPTOR` (`CommonMessageDescriptors.ts:699`).
-pub const KICK_MEMBER: &str = "Kick member";
+pub const KICK_MEMBER: &str = msg!("Kick member");
 /// `BAN_MEMBER_DESCRIPTOR` (`GuildMemberContextMenu.tsx:63`).
-pub const BAN_MEMBER: &str = "Ban member";
+pub const BAN_MEMBER: &str = msg!("Ban member");
 /// Member cosmetics (spec §5.8; the plan's strings): block the member's banner from another
 /// community here, and take the member's banner and font off here.
-pub const BLOCK_NAMEPLATE_HERE: &str = "Block this banner here";
-pub const RESET_MEMBER_COSMETICS: &str = "Reset banner and font";
+pub const BLOCK_NAMEPLATE_HERE: &str = msg!("Block this banner here");
+pub const RESET_MEMBER_COSMETICS: &str = msg!("Reset banner and font");
 /// New string (flag banners, #1528): "Reset banner and font" on a member who wears a flag, on
 /// a server with flag banners: the reset takes the flag off too.
-pub const RESET_MEMBER_COSMETICS_FLAG: &str = "Reset banner, font and flag";
+pub const RESET_MEMBER_COSMETICS_FLAG: &str = msg!("Reset banner, font and flag");
 /// "Block this banner here" for a member's own banner (personal name banners spec §8.3, word
 /// for word): the same row and action, worded for what it blocks.
-pub const BLOCK_PERSONAL_NAMEPLATE_HERE: &str = "Block this member's banner here";
+pub const BLOCK_PERSONAL_NAMEPLATE_HERE: &str = msg!("Block this member's banner here");
 
 /// Where a user's menu was opened: a member row, a message author, a mention, a voice
 /// participant.
@@ -196,7 +197,7 @@ pub fn change_nickname(app: &App, guild_id: Snowflake, user_id: Snowflake) -> Op
         .then(|| {
             MenuItem::action(
                 MenuItemId::CHANGE_NICKNAME,
-                CHANGE_NICKNAME,
+                t(CHANGE_NICKNAME),
                 member_action(MemberAction::OpenNickname { guild_id, user_id }),
             )
         })
@@ -213,7 +214,7 @@ pub fn moderation_rows(app: &App, guild_id: Snowflake, user_id: Snowflake) -> Ve
         rows.push(
             MenuItem::action(
                 MenuItemId::TRANSFER_OWNERSHIP,
-                TRANSFER_OWNERSHIP,
+                t(TRANSFER_OWNERSHIP),
                 member_action(MemberAction::OpenTransfer { guild_id, user_id }),
             )
             .with_danger(),
@@ -224,7 +225,7 @@ pub fn moderation_rows(app: &App, guild_id: Snowflake, user_id: Snowflake) -> Ve
         TimeoutCap::Timeout => rows.push(
             MenuItem::action(
                 MenuItemId::TIMEOUT_MEMBER,
-                TIMEOUT,
+                t(TIMEOUT),
                 member_action(MemberAction::OpenTimeout { guild_id, user_id }),
             )
             .with_danger(),
@@ -232,7 +233,7 @@ pub fn moderation_rows(app: &App, guild_id: Snowflake, user_id: Snowflake) -> Ve
         // `danger={!isTimedOut}`.
         TimeoutCap::Remove => rows.push(MenuItem::action(
             MenuItemId::REMOVE_TIMEOUT,
-            REMOVE_TIMEOUT,
+            t(REMOVE_TIMEOUT),
             member_action(MemberAction::RemoveTimeout {
                 guild_id,
                 user_id,
@@ -244,7 +245,7 @@ pub fn moderation_rows(app: &App, guild_id: Snowflake, user_id: Snowflake) -> Ve
         rows.push(
             MenuItem::action(
                 MenuItemId::KICK_MEMBER,
-                KICK_MEMBER,
+                t(KICK_MEMBER),
                 member_action(MemberAction::Kick {
                     guild_id,
                     user_id,
@@ -258,7 +259,7 @@ pub fn moderation_rows(app: &App, guild_id: Snowflake, user_id: Snowflake) -> Ve
         rows.push(
             MenuItem::action(
                 MenuItemId::BAN_MEMBER,
-                BAN_MEMBER,
+                t(BAN_MEMBER),
                 member_action(MemberAction::OpenBan { guild_id, user_id }),
             )
             .with_danger(),
@@ -325,7 +326,7 @@ pub fn cosmetics_rows(app: &App, guild_id: Snowflake, user_id: Snowflake) -> Vec
         };
         rows.push(MenuItem::action(
             "block-nameplate-here",
-            label,
+            t(label),
             UserAction::BlockNameplateHere {
                 guild: guild_id,
                 nameplate: nameplate.id,
@@ -344,7 +345,7 @@ pub fn cosmetics_rows(app: &App, guild_id: Snowflake, user_id: Snowflake) -> Vec
         };
         rows.push(MenuItem::action(
             "reset-member-cosmetics",
-            label,
+            t(label),
             UserAction::ResetMemberCosmetics {
                 guild: guild_id,
                 user: user_id,
@@ -400,7 +401,7 @@ fn default_menu(
         owner.push(
             MenuItem::action(
                 "remove-from-group",
-                "Remove from group",
+                t(msg!("Remove from group")),
                 UserAction::RemoveRecipient {
                     channel_id: channel.id,
                     user_id: target.id,
@@ -438,7 +439,7 @@ fn dm_user_menu(
     if read_state::has_unread_messages(app, channel.id) {
         mark_read.push(MenuItem::action(
             "mark-read",
-            "Mark as read",
+            t(msg!("Mark as read")),
             UserAction::MarkRead(channel.id),
         ));
     }
@@ -525,7 +526,7 @@ fn can_send(app: &App, channel: &Channel) -> bool {
 pub(super) fn view_profile(user_id: Snowflake, guild_id: Option<Snowflake>) -> MenuItem {
     MenuItem::action(
         "view-profile",
-        "View profile",
+        t(msg!("View profile")),
         UserAction::OpenProfileModal {
             user_id,
             guild_id,
@@ -536,13 +537,17 @@ pub(super) fn view_profile(user_id: Snowflake, guild_id: Option<Snowflake>) -> M
 
 /// "Add note": the profile, with its note (`openUserProfile(id, undefined, true)`).
 pub(super) fn add_note(user_id: Snowflake) -> MenuItem {
-    MenuItem::action("add-note", "Add note", UserAction::AddNote { user_id })
+    MenuItem::action(
+        "add-note",
+        t(msg!("Add note")),
+        UserAction::AddNote { user_id },
+    )
 }
 
 fn mention(user_id: Snowflake) -> MenuItem {
     MenuItem::action(
         "mention",
-        "Mention",
+        t(msg!("Mention")),
         UserAction::MentionUser {
             user_id,
             channel_id: None,
@@ -558,9 +563,9 @@ fn message_user(target: &Target<'_>) -> MenuItem {
         confirmed: false,
     };
     if target.blocked() {
-        MenuItem::action("open-dm", "Open DM", action)
+        MenuItem::action("open-dm", t(msg!("Open DM")), action)
     } else {
-        MenuItem::action("message", "Message", action)
+        MenuItem::action("message", t(msg!("Message")), action)
     }
 }
 
@@ -577,7 +582,7 @@ fn start_voice_call(app: &App, target: &Target<'_>) -> Option<MenuItem> {
     }
     Some(MenuItem::action(
         "start-voice-call",
-        "Start voice call",
+        t(msg!("Start voice call")),
         UserAction::StartCall(dm),
     ))
 }
@@ -606,7 +611,7 @@ fn change_friend_nickname(app: &App, target: &Target<'_>) -> Option<MenuItem> {
 pub(super) fn change_friend_nickname_row(app: &App, user_id: Snowflake) -> MenuItem {
     MenuItem::action(
         "change-friend-nickname",
-        "Change friend nickname",
+        t(msg!("Change friend nickname")),
         UserAction::Friend {
             action: FriendAction::SetNickname(
                 user_id,
@@ -626,24 +631,24 @@ fn relationship_rows(target: &Target<'_>) -> Vec<MenuItem> {
     match target.relationship {
         Some(RelationshipType::Friend) => vec![friend_row(
             "remove-friend",
-            "Remove friend",
+            t(msg!("Remove friend")),
             FriendAction::Remove(user),
         )],
         Some(RelationshipType::IncomingRequest) => vec![
             friend_row(
                 "accept-friend-request",
-                "Accept friend request",
+                t(msg!("Accept friend request")),
                 FriendAction::Accept(user),
             ),
             friend_row(
                 "ignore-friend-request",
-                "Ignore friend request",
+                t(msg!("Ignore friend request")),
                 FriendAction::Ignore(user),
             ),
         ],
         Some(RelationshipType::OutgoingRequest) => vec![MenuItem {
             id: "friend-request-sent".into(),
-            label: "Friend request sent".to_owned(),
+            label: t(msg!("Friend request sent")).to_owned(),
             kind: MenuItemKind::Disabled,
             danger: false,
             hint: None,
@@ -652,7 +657,7 @@ fn relationship_rows(target: &Target<'_>) -> Vec<MenuItem> {
         Some(RelationshipType::Unknown(_)) | None => {
             vec![friend_row(
                 "add-friend",
-                "Add friend",
+                t(msg!("Add friend")),
                 FriendAction::Send(user),
             )]
         }
@@ -675,9 +680,13 @@ pub(super) fn friend_row(id: &'static str, label: &str, action: FriendAction) ->
 /// "Block" (red) or "Unblock".
 pub(super) fn block_row(user_id: Snowflake, blocked: bool) -> MenuItem {
     if blocked {
-        friend_row("unblock", "Unblock", FriendAction::Unblock(user_id))
+        friend_row(
+            "unblock",
+            t(msg!("Unblock")),
+            FriendAction::Unblock(user_id),
+        )
     } else {
-        friend_row("block", "Block", FriendAction::Block(user_id)).with_danger()
+        friend_row("block", t(msg!("Block")), FriendAction::Block(user_id)).with_danger()
     }
 }
 
@@ -689,7 +698,7 @@ pub(super) fn friendly_bot(user: &UserPartial) -> bool {
 fn report_message(channel_id: Snowflake, message_id: Snowflake) -> MenuItem {
     MenuItem::action(
         "report-message",
-        "Report message",
+        t(msg!("Report message")),
         UserAction::Report(ReportAction::Open {
             channel_id,
             message_id,
@@ -738,7 +747,7 @@ pub(super) fn advanced(
 pub(super) fn copy_user_id(user_id: Snowflake) -> MenuItem {
     MenuItem::action(
         "copy-user-id",
-        "Copy user ID",
+        t(msg!("Copy user ID")),
         UserAction::CopyId(IdKind::User, user_id),
     )
 }
@@ -747,7 +756,7 @@ pub(super) fn copy_user_id(user_id: Snowflake) -> MenuItem {
 pub(super) fn close_dm(channel_id: Snowflake) -> MenuItem {
     MenuItem::action(
         "close-dm",
-        "Close DM",
+        t(msg!("Close DM")),
         UserAction::CloseDm {
             channel_id,
             confirmed: false,
@@ -810,7 +819,7 @@ pub(super) fn invite_to_community(app: &App, user_id: Snowflake) -> Option<MenuI
         .collect();
     Some(MenuItem {
         id: "invite-to-community".into(),
-        label: "Invite to community".to_owned(),
+        label: t(msg!("Invite to community")).to_owned(),
         kind: MenuItemKind::Submenu {
             items,
             on_press: None,
@@ -862,28 +871,28 @@ pub fn relationship_button(app: &App, user_id: Snowflake) -> Option<Relationship
     let (kind, label, action) = match target.relationship {
         Some(RelationshipType::Friend) => (
             RelationshipButtonKind::RemoveFriend,
-            "Remove friend",
+            t(msg!("Remove friend")),
             FriendAction::Remove(user_id),
         ),
         Some(RelationshipType::Blocked) => (
             RelationshipButtonKind::Unblock,
-            "Unblock user",
+            t(msg!("Unblock user")),
             FriendAction::Unblock(user_id),
         ),
         Some(RelationshipType::IncomingRequest) => (
             RelationshipButtonKind::Accept,
-            "Accept friend request",
+            t(msg!("Accept friend request")),
             FriendAction::Accept(user_id),
         ),
         Some(RelationshipType::OutgoingRequest) => (
             RelationshipButtonKind::Cancel,
-            "Cancel friend request",
+            t(msg!("Cancel friend request")),
             FriendAction::Cancel(user_id),
         ),
         Some(RelationshipType::Unknown(_)) => return None,
         None => (
             RelationshipButtonKind::SendRequest,
-            "Send friend request",
+            t(msg!("Send friend request")),
             FriendAction::Send(user_id),
         ),
     };
@@ -916,13 +925,13 @@ pub fn profile_more(app: &App, user_id: Snowflake) -> MenuModel {
             vec![if modal.global {
                 MenuItem::action(
                     "view-community-profile",
-                    "View community profile",
+                    t(msg!("View community profile")),
                     UserAction::ShowGlobalProfile(false),
                 )
             } else {
                 MenuItem::action(
                     "view-global-profile",
-                    "View global profile",
+                    t(msg!("View global profile")),
                     UserAction::ShowGlobalProfile(true),
                 )
             }]
@@ -936,14 +945,18 @@ pub fn profile_more(app: &App, user_id: Snowflake) -> MenuModel {
         && let Some(voice) = start_voice_call(app, &target)
         && let MenuItemKind::Action(start) = &voice.kind
     {
-        let video = MenuItem::action("start-video-call", "Start video call", start.clone());
+        let video = MenuItem::action(
+            "start-video-call",
+            t(msg!("Start video call")),
+            start.clone(),
+        );
         calls.push(voice);
         calls.push(video);
     }
     let copies = vec![
         MenuItem::action(
             "copy-username",
-            "Copy username",
+            t(msg!("Copy username")),
             UserAction::CopyUsername(user_id),
         ),
         copy_user_id(user_id),
@@ -952,7 +965,7 @@ pub fn profile_more(app: &App, user_id: Snowflake) -> MenuModel {
         vec![
             friend_row(
                 "remove-friend",
-                "Remove friend",
+                t(msg!("Remove friend")),
                 FriendAction::Remove(user_id),
             )
             .with_danger(),
@@ -995,9 +1008,13 @@ pub fn manage_roles(app: &App, guild_id: Snowflake, user_id: Snowflake) -> MenuM
     let rows = if checks.is_empty() {
         vec![MenuItem::action(
             "open-roles-settings",
-            format!(
-                "{NO_ROLES_YET} {} > Roles",
-                super::guild::COMMUNITY_SETTINGS
+            tf!(
+                "No roles yet. Add roles in {rolesSettingsPath}",
+                rolesSettingsPath = format!(
+                    "{} > {}",
+                    t(super::guild::COMMUNITY_SETTINGS),
+                    crate::admin::GuildTab::Roles.label()
+                )
             ),
             UserAction::Admin(AdminAction::OpenGuildSettings {
                 guild_id,
@@ -1031,10 +1048,6 @@ pub fn manage_roles(app: &App, guild_id: Snowflake, user_id: Snowflake) -> MenuM
     };
     MenuModel { groups: vec![rows] }
 }
-
-/// The start of the add-role menu's row in a guild without roles
-/// (`NO_ROLES_YET_ADD_ROLES_IN_DESCRIPTOR`).
-const NO_ROLES_YET: &str = "No roles yet. Add roles in";
 
 /// "Roles ▸" (`ManageRolesMenuItem`). With MANAGE_ROLES ([`perms::ModerationCaps::roles`]):
 /// every role but @everyone, highest first, as checkboxes ([`members::roles_menu`]), each
@@ -1091,7 +1104,7 @@ fn roles(app: &App, guild_id: Snowflake, user_id: Snowflake) -> Option<MenuItem>
     }
     Some(MenuItem {
         id: MenuItemId::ROLES,
-        label: "Roles".to_owned(),
+        label: t(msg!("Roles")).to_owned(),
         kind: MenuItemKind::Submenu {
             items,
             on_press: None,

@@ -23,6 +23,7 @@
 
 use flaxative_core::voice::{PipCorner, VoiceConnection, VoiceSettingChange};
 use flaxative_core::{App, UserAction};
+use flaxative_i18n::{msg, t};
 use flaxative_video::FrameBus;
 use fluxer_proto::Snowflake;
 use fluxer_proto::stream::StreamKey;
@@ -45,9 +46,9 @@ use crate::widgets::video::{Fit, video};
 
 /// `BACK_TO_CALL_DESCRIPTOR`: what the header's button does (its label is the channel's
 /// name).
-pub const BACK_TO_CALL: &str = "Back to call";
+pub const BACK_TO_CALL: &str = msg!("Back to call");
 /// `DISABLE_SCREEN_SHARE_PIP_DESCRIPTOR`.
-pub const DISABLE_POPOUTS: &str = "Disable screen share picture-in-picture popouts";
+pub const DISABLE_POPOUTS: &str = msg!("Disable screen share picture-in-picture popouts");
 
 /// `PIP_DEFAULT_WIDTH`, 16:9; at least 240 px, at most 70 % of the window.
 const WIDTH: f32 = 320.0;
@@ -269,14 +270,14 @@ pub fn card_with<'a>(
             .push(
                 container(crate::widgets::tooltip::tooltip_for(
                     back,
-                    BACK_TO_CALL,
+                    t(BACK_TO_CALL),
                     iced::widget::tooltip::Position::Bottom,
                 ))
                 .width(Fill),
             )
             .push(crate::widgets::tooltip::tooltip_for(
                 expand,
-                ENTER_FULLSCREEN,
+                t(ENTER_FULLSCREEN),
                 iced::widget::tooltip::Position::Bottom,
             )),
     )
@@ -376,7 +377,7 @@ pub fn over<'a, M: Clone + 'a>(
             screen,
             Menu {
                 items: vec![Item::Action {
-                    label: DISABLE_POPOUTS.to_owned(),
+                    label: t(DISABLE_POPOUTS).to_owned(),
                     on_press: map(Message::DisablePopouts),
                     danger: false,
                     hint: None,

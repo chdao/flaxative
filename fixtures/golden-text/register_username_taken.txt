@@ -1,0 +1,15 @@
+Create an account
+Instance
+https://fluxer.forked.io/
+Display name (optional)
+What should people call you?
+Username
+charlie
+This username is already taken
+Password
+••••••••••••••••••••••••••••
+Confirm password
+••••••••••••••••••••••••••••
+Create account
+Already have an account?
+Sign in

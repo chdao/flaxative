@@ -8,6 +8,7 @@
 //! own.
 
 use flaxative_core::App;
+use flaxative_i18n::{msg, t, tf};
 use fluxer_markdown_parser::Node;
 use fluxer_proto::{ChannelType, Message as ProtoMessage, Snowflake};
 use iced::widget::text::LineHeight;
@@ -24,9 +25,10 @@ use crate::widgets::message_row::{self, RowCtx};
 use crate::widgets::rich_text;
 
 /// The header's label.
-pub const FORWARDED_TEXT: &str = "Forwarded";
-/// The source button's label.
-pub const FORWARDED_FROM_TEXT: &str = "Forwarded from";
+pub const FORWARDED_TEXT: &str = msg!("Forwarded");
+/// The source button's label (the client's own: the original's `<0>Forwarded from</0>{sourceInfo}`
+/// joins the source as text).
+pub const FORWARDED_FROM_TEXT: &str = msg!("Forwarded from");
 
 /// `.forwardedBar { width: 0.25rem; border-radius: 0.25rem; margin-inline-end: 0.75rem }`.
 const BAR_WIDTH: f32 = 4.0;
@@ -138,7 +140,7 @@ pub fn view<'a>(model: &ForwardModel, nodes: &[Node], ctx: &RowCtx<'_>) -> Eleme
             .style(|theme: &Theme, _| svg::Style {
                 color: Some(theme.colors().text_chat_muted),
             }),
-        text(FORWARDED_TEXT)
+        text(t(FORWARDED_TEXT))
             .size(HEADER_SIZE)
             .line_height(LineHeight::Absolute(Pixels(HEADER_LINE)))
             .font(FONT_SANS_ITALIC)
@@ -207,18 +209,27 @@ pub fn view<'a>(model: &ForwardModel, nodes: &[Node], ctx: &RowCtx<'_>) -> Eleme
     .into()
 }
 
-/// One line per kind of media the snapshot has, until Text chat 22 and 23 draw them.
+/// One line per kind of media the snapshot has, until Text chat 22 and 23 draw them; in the
+/// interface language.
 fn placeholders(model: &ForwardModel) -> Vec<String> {
-    let mut lines = Vec::new();
-    let mut add = |count: usize, one: &str, many: &str| match count {
-        0 => {}
-        1 => lines.push(one.to_owned()),
-        n => lines.push(format!("[{n} {many}]")),
-    };
-    add(model.attachments, "[1 attachment]", "attachments");
-    add(model.embeds, "[embed]", "embeds");
-    add(model.stickers, "[sticker]", "stickers");
-    lines
+    [
+        (
+            model.attachments,
+            msg!("{count, plural, =1 {[1 attachment]} other {[# attachments]}}"),
+        ),
+        (
+            model.embeds,
+            msg!("{count, plural, =1 {[embed]} other {[# embeds]}}"),
+        ),
+        (
+            model.stickers,
+            msg!("{count, plural, =1 {[sticker]} other {[# stickers]}}"),
+        ),
+    ]
+    .into_iter()
+    .filter(|(count, _)| *count > 0)
+    .map(|(count, message)| tf!(message, count = count))
+    .collect()
 }
 
 /// `.forwardedSourceButton`: "Forwarded from", then the guild and the channel (or the DM).
@@ -249,9 +260,14 @@ fn source_button<'a>(
                 color: Some(theme.colors().text_secondary),
             })
     };
-    let mut content = row![label(FORWARDED_FROM_TEXT.to_owned(), muted, false, false)]
-        .spacing(SOURCE_GAP)
-        .align_y(iced::Center);
+    let mut content = row![label(
+        t(FORWARDED_FROM_TEXT).to_owned(),
+        muted,
+        false,
+        false
+    )]
+    .spacing(SOURCE_GAP)
+    .align_y(iced::Center);
     if let Some(guild) = &source.guild {
         content = content
             .push(label(guild.clone(), primary, true, false))
@@ -292,4 +308,31 @@ fn source_button<'a>(
             message_id: source.message_id,
         })
         .into()
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    /// The placeholders' English, as before they were plural messages (i18n plan Task 22).
+    #[test]
+    fn placeholders_read_as_before() {
+        let model = |attachments, embeds, stickers| ForwardModel {
+            content: String::new(),
+            edited: false,
+            attachments,
+            embeds,
+            stickers,
+            source: None,
+        };
+        assert!(placeholders(&model(0, 0, 0)).is_empty());
+        assert_eq!(
+            placeholders(&model(1, 1, 1)),
+            ["[1 attachment]", "[embed]", "[sticker]"]
+        );
+        assert_eq!(
+            placeholders(&model(3, 2, 4)),
+            ["[3 attachments]", "[2 embeds]", "[4 stickers]"]
+        );
+    }
 }

@@ -91,6 +91,11 @@ pub struct Machine {
     /// Read aloud's machine-wide speaker (read aloud plan Task 12): what plays and waits, and
     /// the natural voice's state.
     pub read_aloud: crate::read_aloud::machine::ReadAloud,
+    /// The system's locale as the runtime last reported it
+    /// ([`LanguageAction::SystemLocale`](crate::language::LanguageAction::SystemLocale)), a
+    /// BCP 47 tag; `None` until it does. "System format" and, while the machine never chose a
+    /// language, the language follow it (i18n spec §3.4, §5.5).
+    pub system_locale: Option<String>,
 }
 
 /// Where the window's appearance comes from (plan decision 11): the appearance account and
@@ -212,6 +217,7 @@ impl Default for Machine {
             idle_for: Duration::ZERO,
             appearance: AppearanceSource::default(),
             read_aloud: crate::read_aloud::machine::ReadAloud::default(),
+            system_locale: None,
         }
     }
 }
@@ -244,6 +250,7 @@ impl Machine {
             appearance,
             // Only the shown store reads it (the message menu, Accessibility).
             read_aloud: _,
+            system_locale,
         } = self;
         let MachineVoice {
             local,
@@ -284,6 +291,7 @@ impl Machine {
             && *accounts == other.accounts
             && *idle_for == other.idle_for
             && *appearance == other.appearance
+            && *system_locale == other.system_locale
     }
 
     /// The system's offset from UTC now: every time and date the client shows is in it

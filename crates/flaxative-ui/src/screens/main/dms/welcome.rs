@@ -16,6 +16,7 @@
 //! profile mutuals yet.
 
 use flaxative_core::selectors::DmWelcome;
+use flaxative_i18n::{Arg, Part, msg, t, t_rich};
 use fluxer_proto::Snowflake;
 use iced::widget::text::{Rich, Span, Wrapping};
 use iced::widget::{button, column, container, row, svg, text};
@@ -30,9 +31,9 @@ use crate::theme::{Theme, palette};
 use crate::widgets::avatar;
 
 /// "Edit group" (`GroupDMWelcomeSection.tsx`).
-pub const EDIT_GROUP: &str = "Edit group";
+pub const EDIT_GROUP: &str = msg!("Edit group");
 /// The personal notes' line (`PersonalNotesWelcomeSection.tsx:65`).
-pub const PERSONAL_NOTES: &str = "Your private space for thoughts and reminders";
+pub const PERSONAL_NOTES: &str = msg!("Your private space for thoughts and reminders");
 
 /// The avatar: 80 px.
 pub const AVATAR: f32 = 80.0;
@@ -69,21 +70,38 @@ pub const HEIGHT: f32 = PADDING.top
     + crate::widgets::button::HEIGHT
     + PADDING.bottom;
 
-/// The welcome line, as runs of text and whether each is bold.
+/// The welcome line, as runs of text and whether each is bold: one message of the interface
+/// language, the name (its tag) in bold.
 #[must_use]
 pub fn sentence(welcome: &DmWelcome) -> Vec<(String, bool)> {
-    match welcome {
-        DmWelcome::Dm { name, .. } => vec![
-            ("Say hi to ".to_owned(), false),
-            (name.clone(), true),
-            (". Your DM starts here.".to_owned(), false),
-        ],
-        DmWelcome::Group { name, .. } => vec![
-            ("Welcome to ".to_owned(), false),
-            (name.clone(), true),
-            (". Add friends to get the group going.".to_owned(), false),
-        ],
-        DmWelcome::PersonalNotes => vec![(PERSONAL_NOTES.to_owned(), false)],
+    let (message, name) = match welcome {
+        DmWelcome::Dm { name, .. } => (
+            msg!("Say hi to <0>{displayName}</0>. Your DM starts here."),
+            name,
+        ),
+        DmWelcome::Group { name, .. } => (
+            msg!("Welcome to <0>{displayName}</0>. Add friends to get the group going."),
+            name,
+        ),
+        DmWelcome::PersonalNotes => return vec![(t(PERSONAL_NOTES).to_owned(), false)],
+    };
+    let mut runs = Vec::new();
+    runs_of(
+        &t_rich(message, &[("displayName", Arg::Text(name))]),
+        false,
+        &mut runs,
+    );
+    runs
+}
+
+/// The runs of rendered parts: a tag's text is bold.
+fn runs_of(parts: &[Part], bold: bool, runs: &mut Vec<(String, bool)>) {
+    for part in parts {
+        match part {
+            Part::Text(text) if !text.is_empty() => runs.push((text.clone(), bold)),
+            Part::Text(_) => {}
+            Part::Tag(_, inner) => runs_of(inner, true, runs),
+        }
     }
 }
 
@@ -145,21 +163,25 @@ pub fn view<'a>(
     let line = Rich::with_spans(spans)
         .size(TEXT_SIZE)
         .line_height(Pixels(TEXT_LINE_HEIGHT))
-        .wrapping(Wrapping::WordOrGlyph)
-        .align_x(Center)
-        .width(Fill);
+        .wrapping(Wrapping::WordOrGlyph);
+    // `align_x(Center)` on a one-line right-to-left text draws nothing in iced 0.14 (i18n
+    // plan Task 9): there the container centres the line.
+    let line: Element<'a, Message> = match flaxative_i18n::direction() {
+        flaxative_i18n::Direction::Ltr => line.align_x(Center).width(Fill).into(),
+        flaxative_i18n::Direction::Rtl => container(line).center_x(Fill).into(),
+    };
     let actions = match welcome {
         DmWelcome::Group { can_add, .. } => Some(
             row![action(
                 IconName::NotePencilBold,
-                EDIT_GROUP,
+                t(EDIT_GROUP),
                 false,
                 Message::EditGroup(channel_id),
             )]
             .push(can_add.then(|| {
                 action(
                     IconName::UserPlusBold,
-                    ADD_FRIENDS_TO_GROUP,
+                    t(ADD_FRIENDS_TO_GROUP),
                     true,
                     Message::AddFriends(channel_id),
                 )

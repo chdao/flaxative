@@ -1,0 +1,59 @@
+# A test catalogue for flaxative-i18n's tests: entries copied unchanged (comments and source
+# references left out) from the original's French catalogue,
+# fluxer_app/src/features/i18n/locales/fr/messages.po of the fork at commit 92fbde20e.
+# AGPL-3.0-or-later, like the rest of the fork.
+msgid ""
+msgstr ""
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: @lingui/cli\n"
+
+msgid "(edited)"
+msgstr "(modifié)"
+
+msgid "\"{label}\" was saved but could not be loaded back."
+msgstr "« {label} » a été enregistré mais n’a pas pu être rechargé."
+
+msgid "Accept"
+msgstr "Accepter"
+
+msgctxt "incoming-call-action"
+msgid "Accept"
+msgstr "Répondre"
+
+msgid "Appends ¯\\_(ツ)_/¯ to your message."
+msgstr "Ajoute ¯\\_(ツ)_/¯ à votre message."
+
+msgid "Delete"
+msgstr "Supprimer"
+
+msgctxt "keyboard-key-name"
+msgid "Delete"
+msgstr "Suppr"
+
+msgid "Home"
+msgstr "Accueil"
+
+msgctxt "keyboard-key-name"
+msgid "Home"
+msgstr "Début"
+
+msgid "Language"
+msgstr "Langue"
+
+msgid "New"
+msgstr "Nouveau"
+
+msgctxt "forum-card-footer"
+msgid "New"
+msgstr ""
+
+msgctxt "navigation-badge"
+msgid "New"
+msgstr "Nouveau"
+
+msgid "Settings"
+msgstr "Réglages"
+

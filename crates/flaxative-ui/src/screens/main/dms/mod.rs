@@ -27,6 +27,7 @@ use flaxative_core::selectors::members::{display_name, status_of};
 use flaxative_core::selectors::{DmAvatar, DmRowModel, dm_list, dm_row};
 use flaxative_core::settings::accessibility::DmPreviewText;
 use flaxative_core::{App, UserAction};
+use flaxative_i18n::{msg, t};
 use fluxer_proto::models::RelationshipType;
 use fluxer_proto::{ChannelType, Snowflake, UserStatus};
 use iced::widget::text::Wrapping;
@@ -48,18 +49,18 @@ use crate::widgets::tag_chip::{self, ChipSize};
 use crate::widgets::{avatar, group_avatar};
 
 /// `CREATE_DM_DESCRIPTOR` (the "+" of the section header, `DirectMessageList.tsx:98-101`).
-pub const CREATE_DM: &str = "Create DM";
+pub const CREATE_DM: &str = msg!("Create DM");
 /// The DM list's section header (`DirectMessageList.tsx:649`).
-pub const DIRECT_MESSAGES: &str = "Direct messages";
+pub const DIRECT_MESSAGES: &str = msg!("Direct messages");
 /// `PINNED_MESSAGES_DESCRIPTOR` (`ChannelPinsButton.tsx:24`).
-pub const PINNED_MESSAGES: &str = "Pinned messages";
+pub const PINNED_MESSAGES: &str = msg!("Pinned messages");
 /// `CREATE_GROUP_DM_DESCRIPTOR` and `ADD_FRIENDS_TO_GROUP_DESCRIPTOR`
 /// (`channel_header/shared.ts:48-53`).
-pub const CREATE_GROUP_DM: &str = "Create group DM";
-pub const ADD_FRIENDS_TO_GROUP: &str = "Add friends to group";
+pub const CREATE_GROUP_DM: &str = msg!("Create group DM");
+pub const ADD_FRIENDS_TO_GROUP: &str = msg!("Add friends to group");
 /// `ONLINE_DESCRIPTOR` and `OFFLINE_DESCRIPTOR` of the group DM member list.
-pub const ONLINE: &str = "Online";
-pub const OFFLINE: &str = "Offline";
+pub const ONLINE: &str = msg!("Online");
+pub const OFFLINE: &str = msg!("Offline");
 
 /// `.dmItem { height: 2.625rem }`.
 pub const ROW_HEIGHT: f32 = 42.0;
@@ -526,7 +527,7 @@ fn list_by<'a>(
     names: Option<&EmojiImages<'_>>,
 ) -> Element<'a, super::Message> {
     let header = row![
-        text(DIRECT_MESSAGES)
+        text(t(DIRECT_MESSAGES))
             .size(HEADER_SIZE)
             .line_height(Pixels(HEADER_LINE_HEIGHT))
             .font(FONT_SANS_MEDIUM)
@@ -553,7 +554,7 @@ fn list_by<'a>(
             .height(CREATE_BUTTON)
             .on_press(super::Message::Dms(Message::CreateDm))
             .style(|_theme: &Theme, _status| button::Style::default()),
-            CREATE_DM,
+            t(CREATE_DM),
             iced::widget::tooltip::Position::Top,
         ),
     ]
@@ -854,11 +855,11 @@ fn preview_markdown<'a>(
     let resolve_user = |id: Snowflake| display_name(app, id, None);
     let resolve_channel = |id: Snowflake| {
         app.channels.by_id.get(&id).map_or_else(
-            || "unknown-channel".to_owned(),
+            || t(msg!("unknown-channel")).to_owned(),
             flaxative_core::channels::name_or_type_label,
         )
     };
-    let resolve_role = |_: Snowflake| "unknown-role".to_owned();
+    let resolve_role = |_: Snowflake| t(msg!("unknown-role")).to_owned();
     let resolve_role_color = |_: Snowflake| None;
     let revealed = std::collections::BTreeSet::new();
     let ctx = rich_text::RenderCtx {
@@ -1068,7 +1069,7 @@ pub fn member_groups(app: &App, channel_id: Snowflake) -> Vec<MemberGroupModel> 
         .map(|(label, mut members)| {
             members.sort_by_key(|member| member.name.to_lowercase());
             MemberGroupModel {
-                label: label.to_owned(),
+                label: t(label).to_owned(),
                 count: members.len() as u64,
                 members,
                 icon: None,
@@ -1137,7 +1138,7 @@ fn friends_entry<'a>(selected: bool, pending: u32) -> Element<'a, super::Message
         border: border::rounded(FRIENDS_DISC / 2.0),
         ..container::Style::default()
     });
-    let label = text(super::friends::FRIENDS)
+    let label = text(t(super::friends::FRIENDS))
         .size(NAME_SIZE)
         .line_height(Pixels(NAME_LINE_HEIGHT))
         .font(FONT_SANS_MEDIUM)

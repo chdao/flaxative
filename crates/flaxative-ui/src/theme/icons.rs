@@ -423,6 +423,9 @@ icons! {
     Timer => "timer-fill",
     /// A domain connection's globe (`GlobeSimpleIcon`, Daily use 38).
     GlobeSimple => "globe-simple-fill",
+    /// A language without a flag in the Language page's picker (`TranslateIcon`,
+    /// `LanguageTab.tsx:renderLanguageMark`).
+    Translate => "translate-fill",
     /// The voice activity card's chevron between the community and the channel.
     CaretRightFill => "caret-right-fill",
     /// A Bluesky connection (`BlueskyIcon`, the fork's own; drawn in its own colour).
@@ -481,6 +484,12 @@ icons! {
     GifRegular => "gif-regular",
     /// The gallery's "Replace with a GIF" (`GifIcon weight="bold"`).
     GifBold => "gif-bold",
+    /// The text boxes' menu "Cut" (`ScissorsIcon`, `TextareaContextMenu.tsx`).
+    Scissors => "scissors-fill",
+    /// The text boxes' menu "Paste" (`ClipboardTextIcon`).
+    ClipboardText => "clipboard-text-fill",
+    /// The text boxes' menu "Select all" (`SelectionIcon`).
+    Selection => "selection-fill",
 }
 
 /// The icon of a channel row, header or chip (`getIcon`,

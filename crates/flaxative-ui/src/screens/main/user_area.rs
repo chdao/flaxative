@@ -20,6 +20,7 @@ use flaxative_core::App;
 use flaxative_core::games::rules::Why;
 use flaxative_core::presence::CustomStatusView;
 use flaxative_core::voice::effective_mute;
+use flaxative_i18n::{msg, t};
 use fluxer_proto::Endpoints;
 use iced::widget::text::Wrapping;
 use iced::widget::tooltip::Position;
@@ -40,22 +41,22 @@ use crate::widgets::tag_chip::{self, ChipSize};
 use crate::widgets::tooltip::tooltip_for;
 use crate::widgets::{avatar, popout};
 
-pub const MUTE_MICROPHONE: &str = "Mute microphone";
-pub const UNMUTE_MICROPHONE: &str = "Unmute microphone";
-pub const DEAFEN: &str = "Deafen yourself";
-pub const UNDEAFEN: &str = "Undeafen yourself";
-pub const MUTED_BY_MODERATORS: &str = "Muted by moderators";
-pub const DEAFENED_BY_MODERATORS: &str = "You were deafened by moderators";
-pub const NO_SPEAK_PERMISSION: &str = "You can't speak in this channel";
-pub const USER_SETTINGS: &str = "User Settings";
+pub const MUTE_MICROPHONE: &str = msg!("Mute microphone");
+pub const UNMUTE_MICROPHONE: &str = msg!("Unmute microphone");
+pub const DEAFEN: &str = msg!("Deafen yourself");
+pub const UNDEAFEN: &str = msg!("Undeafen yourself");
+pub const MUTED_BY_MODERATORS: &str = msg!("Muted by moderators");
+pub const DEAFENED_BY_MODERATORS: &str = msg!("You were deafened by moderators");
+pub const NO_SPEAK_PERMISSION: &str = msg!("You can't speak in this channel");
+pub const USER_SETTINGS: &str = msg!("User Settings");
 /// Why the own game is not shown to others (Game activity spec §9.3): sharing is off, or the
 /// game is hidden.
-pub const ONLY_YOU: &str = "Only you can see this";
+pub const ONLY_YOU: &str = msg!("Only you can see this");
 /// The user is invisible.
-pub const NOT_WHILE_INVISIBLE: &str = "Not shown while you are invisible";
+pub const NOT_WHILE_INVISIBLE: &str = msg!("Not shown while you are invisible");
 /// The server does not take `activities`.
 pub const UNSUPPORTED_SERVER: &str =
-    "Only you can see this — this server does not support game activity";
+    msg!("Only you can see this — this server does not support game activity");
 
 /// `.controlButton { height: 2rem; width: 2rem }`, `.controlIcon { 1.25rem }`.
 const CONTROL_BUTTON: f32 = 32.0;
@@ -103,7 +104,7 @@ pub struct ControlsModel {
 }
 
 /// The settings button's shortcut (`system_toggle_settings`, `UserArea.tsx:433-436`).
-pub const SETTINGS_KEYS: &[&str] = &["Ctrl", ","];
+pub const SETTINGS_KEYS: &[&str] = &[super::header::CTRL, ","];
 
 /// The own activity line (Game activity spec §9.3): the game the client detects (never what
 /// the server says), the time played, and why others do not see it, when they do not. Its
@@ -326,6 +327,7 @@ pub fn view<'a>(
         .own_line
         .as_ref()
         .and_then(|line| line.note)
+        .map(t)
         .map(|note| {
             // Cut where the area ends; the whole reason in its tooltip.
             let line = iced::widget::responsive(move |bounds| {
@@ -374,13 +376,14 @@ pub fn view<'a>(
     .on_press(Message::OpenSettings)
     .style(palette::button::ghost);
 
+    let settings_keys = super::header::key_caps(SETTINGS_KEYS);
     let buttons = row![
         switch(&controls.mic, Message::ToggleSelfMute),
         switch(&controls.deafen, Message::ToggleSelfDeaf),
         crate::widgets::tooltip::tooltip_with_keybind(
             gear,
-            USER_SETTINGS,
-            crate::widgets::tooltip::shown_keys(SETTINGS_KEYS, controls.keyboard_hints),
+            t(USER_SETTINGS),
+            crate::widgets::tooltip::shown_keys(&settings_keys, controls.keyboard_hints),
             Position::Top,
         ),
     ]
@@ -488,7 +491,7 @@ fn switch<'a>(control: &ControlModel, message: Message) -> Element<'a, Message> 
         .on_press_maybe((!locked).then_some(message))
         .style(move |theme: &Theme, status| switch_style(theme, status, active));
     let button = mouse_area(button).on_right_press(Message::OpenVoiceSettings);
-    tooltip_for(button, control.tooltip, Position::Top).into()
+    tooltip_for(button, t(control.tooltip), Position::Top).into()
 }
 
 /// `.controlButton`; `.active` is in `--control-button-danger-text`, `.disabled` at half

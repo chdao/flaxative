@@ -9,6 +9,7 @@
 
 use flaxative_core::guild_tags::{CardAction, CardModel, card_model};
 use flaxative_core::{App, InviteAction, UserAction};
+use flaxative_i18n::{msg, t};
 use fluxer_proto::Snowflake;
 use iced::widget::text::{LineHeight, Wrapping};
 use iced::widget::{Column, container, image, row, text};
@@ -24,15 +25,15 @@ use crate::widgets::emoji::EmojiImages;
 use crate::widgets::tag_chip::{self, ChipSize};
 
 /// "Go to community".
-pub const GO_TO: &str = "Go to community";
+pub const GO_TO: &str = msg!("Go to community");
 /// "Join".
-pub const JOIN: &str = "Join";
+pub const JOIN: &str = msg!("Join");
 /// The card of a community that has no tag (any more).
-pub const NOT_FOUND: &str = "This community no longer has a tag.";
+pub const NOT_FOUND: &str = msg!("This community no longer has a tag.");
 /// The card that could not be loaded.
-pub const FAILED: &str = "Couldn't load this tag. Try again in a moment.";
+pub const FAILED: &str = msg!("Couldn't load this tag. Try again in a moment.");
 /// While it loads.
-pub const LOADING: &str = "Loading…";
+pub const LOADING: &str = msg!("Loading…");
 
 /// The card's width.
 pub const WIDTH: f32 = 260.0;
@@ -92,9 +93,9 @@ pub fn view<'a>(model: &CardModel, images: Option<&EmojiImages<'_>>) -> Element<
             .into()
     };
     let body: Element<'a, Message> = match model {
-        CardModel::Loading => notice(LOADING),
-        CardModel::NotFound => notice(NOT_FOUND),
-        CardModel::Failed => notice(FAILED),
+        CardModel::Loading => notice(t(LOADING)),
+        CardModel::NotFound => notice(t(NOT_FOUND)),
+        CardModel::Failed => notice(t(FAILED)),
         CardModel::Ready(card) => {
             let picture = card
                 .icon
@@ -151,7 +152,7 @@ pub fn view<'a>(model: &CardModel, images: Option<&EmojiImages<'_>>) -> Element<
                     CardAction::GoTo(guild) => (GO_TO, Message::GoTo(*guild)),
                     CardAction::Join(code) => (JOIN, Message::Join(code.clone())),
                 };
-                column = column.push(buttons::primary(label).width(Fill).on_press(message));
+                column = column.push(buttons::primary(t(label)).width(Fill).on_press(message));
             }
             column.into()
         }

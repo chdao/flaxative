@@ -124,10 +124,26 @@ impl Metrics {
         images: Option<&crate::widgets::emoji::EmojiImages<'_>>,
         alpha: f32,
     ) -> Element<'a, M> {
+        self.with_placeholder_marked(area, content, placeholder, images, alpha, None)
+    }
+
+    /// [`Self::with_placeholder_at`] with `marks` (the misspelled words' squiggles,
+    /// `widgets::squiggles`) over the text while it is not empty: the layer goes where the
+    /// placeholder goes, so the text area keeps its place in the widget tree.
+    pub fn with_placeholder_marked<'a, M: 'a>(
+        self,
+        area: Element<'a, M>,
+        content: &Content,
+        placeholder: &str,
+        images: Option<&crate::widgets::emoji::EmojiImages<'_>>,
+        alpha: f32,
+        marks: Option<Element<'a, M>>,
+    ) -> Element<'a, M> {
         // Always a stack, so the text area keeps its place in the widget tree (and with it the
         // keyboard focus) when the text empties or fills.
         if !content.is_empty() || placeholder.is_empty() {
-            return stack![area, iced::widget::space()].into();
+            let over = marks.unwrap_or_else(|| iced::widget::space().into());
+            return stack![area, over].into();
         }
         let color = move |theme: &Theme| {
             palette::text_editor::default(theme, text_editor::Status::Active)
@@ -173,6 +189,13 @@ pub enum Message {
     Edit(text_editor::Action),
     /// A key the composer handles itself.
     Key(Key),
+    /// A right press (`screens::main::composer::context_menu::right_press`): the pointer at
+    /// `anchor` in the window, at `at` in the text (relative to its top left, as the editor
+    /// takes a click). The text boxes' context menu opens there (i18n spec §8.6).
+    Menu {
+        anchor: iced::Point,
+        at: iced::Point,
+    },
 }
 
 /// The keys the composer handles itself; the rest is the editor's.
@@ -406,16 +429,19 @@ pub struct Mirror {
     /// An action that changes the text in the store (a send, a pick) was sent: the next
     /// text of the store that differs is that change.
     expecting: bool,
+    /// The misspelled words of the text and when to check it again (i18n spec §8.5).
+    marks: crate::spell::Marks,
 }
 
 impl std::fmt::Debug for Mirror {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         write!(
             f,
-            "Mirror({} bytes, {} unechoed, expecting: {})",
+            "Mirror({} bytes, {} unechoed, expecting: {}, {:?})",
             self.text().len(),
             self.sent.len(),
-            self.expecting
+            self.expecting,
+            self.marks
         )
     }
 }
@@ -430,6 +456,7 @@ impl Mirror {
             sent: VecDeque::new(),
             told: (text.to_owned(), cursor),
             expecting: false,
+            marks: crate::spell::Marks::default(),
         };
         mirror.move_cursor(cursor);
         mirror
@@ -463,7 +490,11 @@ impl Mirror {
             self.sent.clear();
         } else if self.expecting || text != self.seen && !self.sent.iter().any(|sent| sent == text)
         {
+            // The box's marks follow the store's change, as they follow an edit.
+            let mut marks = std::mem::take(&mut self.marks);
+            marks.replaced(&local, text);
             *self = Self::new(text, cursor);
+            self.marks = marks;
             return;
         } else if let Some(at) = self.sent.iter().position(|sent| sent == text) {
             self.sent.drain(..=at);
@@ -488,7 +519,10 @@ impl Mirror {
         if now == self.told {
             return None;
         }
-        if now.0 != self.told.0 {
+        if now.0 == self.told.0 {
+            self.marks.moved();
+        } else {
+            self.marks.edited(&self.told.0, &now.0);
             self.sent.push_back(now.0.clone());
             // Typing after a send that the store refused: the store's text is this again.
             self.expecting = false;
@@ -543,6 +577,80 @@ impl Mirror {
         )))
     }
 
+    /// A right press at `at` (relative to the text's top left): the cursor goes where the
+    /// editor puts it for a click, unless the press is inside the selection, which stays.
+    /// Returns the byte offset under the pointer and what the store has to hear.
+    pub fn right_click(&mut self, at: iced::Point) -> (usize, Option<(String, usize)>) {
+        let before = self.editor.cursor();
+        let selection = self.selection_range();
+        self.editor.perform(text_editor::Action::Click(at));
+        let offset = self.cursor();
+        if selection.is_some_and(|range| range.start <= offset && offset <= range.end) {
+            self.editor.move_to(before);
+        }
+        (offset, self.changed())
+    }
+
+    /// The selection, as byte offsets into [`Self::text`]; `None` without one.
+    #[must_use]
+    pub fn selection_range(&self) -> Option<std::ops::Range<usize>> {
+        let cursor = self.editor.cursor();
+        let other = cursor.selection?;
+        let text = self.text();
+        let (a, b) = (offset_of(&text, cursor.position), offset_of(&text, other));
+        (a != b).then(|| a.min(b)..a.max(b))
+    }
+
+    /// The selected text, if any.
+    #[must_use]
+    pub fn selected(&self) -> Option<String> {
+        let range = self.selection_range()?;
+        self.text().get(range).map(str::to_owned)
+    }
+
+    /// Replaces the bytes `range` of the text with `with`, the cursor after it.
+    pub fn replace(
+        &mut self,
+        range: std::ops::Range<usize>,
+        with: &str,
+    ) -> Option<(String, usize)> {
+        let text = self.text();
+        text.get(range.clone())?;
+        self.editor.move_to(Cursor {
+            position: position_of(&text, range.end),
+            selection: (range.start != range.end).then(|| position_of(&text, range.start)),
+        });
+        self.paste(with)
+    }
+
+    /// Deletes the selection; `None` (and nothing deleted) without one.
+    pub fn delete_selection(&mut self) -> Option<(String, usize)> {
+        self.selection_range()?;
+        self.perform(text_editor::Action::Edit(text_editor::Edit::Delete))
+    }
+
+    /// Selects the whole text.
+    pub fn select_all(&mut self) -> Option<(String, usize)> {
+        self.perform(text_editor::Action::SelectAll)
+    }
+
+    /// The misspelled words of the text and when to check it again.
+    #[must_use]
+    pub fn marks(&self) -> &crate::spell::Marks {
+        &self.marks
+    }
+
+    /// [`Self::marks`], to poll them and take an answer in.
+    pub fn marks_mut(&mut self) -> &mut crate::spell::Marks {
+        &mut self.marks
+    }
+
+    /// The byte offset of the cursor in [`Self::text`].
+    #[must_use]
+    pub fn cursor(&self) -> usize {
+        cursor_offset(&self.editor)
+    }
+
     /// What the keys depend on that the box knows (empty, blank, in a fence); the caller
     /// adds the rest (the popup, the inline edit box, a form).
     #[must_use]
@@ -576,6 +684,23 @@ pub fn cursor_offset(content: &Content) -> usize {
         last_len = line.text.len() + 1;
     }
     offset.saturating_sub(last_len.min(1))
+}
+
+/// The byte offset in `text` of the cursor position `position`.
+#[must_use]
+pub fn offset_of(text: &str, position: text_editor::Position) -> usize {
+    let mut offset = 0;
+    for (index, line) in text.split('\n').enumerate() {
+        if index == position.line {
+            let mut column = position.column.min(line.len());
+            while !line.is_char_boundary(column) {
+                column -= 1;
+            }
+            return offset + column;
+        }
+        offset += line.len() + 1;
+    }
+    text.len()
 }
 
 /// The cursor position of byte offset `offset` in `text`.

@@ -6,6 +6,7 @@
 use flaxative_core::App;
 use flaxative_core::chat::search::{Suggestion, SuggestionKind};
 use flaxative_core::selectors::search_suggestions;
+use flaxative_i18n::{msg, t};
 use iced::widget::text::Wrapping;
 use iced::widget::{Column, button, container, row, scrollable, space, svg, text};
 use iced::{Border, Center, Fill, Padding, Pixels};
@@ -39,7 +40,7 @@ const DETAIL_SIZE: f32 = 13.0;
 /// `.popoutSectionHeader`: 0.75 rem semibold, uppercase.
 const HEADER_SIZE: f32 = 12.0;
 /// `CLEAR_DESCRIPTOR`: the recent searches' "Clear" (#395).
-pub const CLEAR: &str = "Clear";
+pub const CLEAR: &str = msg!("Clear");
 /// Its trash icon (`size={remFromPx(10)}`).
 const CLEAR_ICON: f32 = 10.0;
 
@@ -52,17 +53,17 @@ pub struct SectionModel {
     pub items: Vec<Suggestion>,
 }
 
-/// The header of a section.
+/// The header of a section, in the interface language.
 #[must_use]
 pub fn title(kind: SuggestionKind) -> &'static str {
-    match kind {
-        SuggestionKind::Filters => "Search filters",
-        SuggestionKind::Recent => "Recent searches",
-        SuggestionKind::Users => "Users",
-        SuggestionKind::Channels => "Channels",
-        SuggestionKind::Dates => "Date options",
-        SuggestionKind::Values => "Values",
-    }
+    t(match kind {
+        SuggestionKind::Filters => msg!("Search filters"),
+        SuggestionKind::Recent => msg!("Recent searches"),
+        SuggestionKind::Users => msg!("Users"),
+        SuggestionKind::Channels => msg!("Channels"),
+        SuggestionKind::Dates => msg!("Date options"),
+        SuggestionKind::Values => msg!("Values"),
+    })
 }
 
 /// The popout for `text`, with the cursor at its end (the text box does not report where its
@@ -164,7 +165,7 @@ fn clear_button<'a>() -> Element<'a, Message> {
                 .style(|theme: &Theme, _| svg::Style {
                     color: Some(theme.colors().text_tertiary),
                 }),
-            text(CLEAR).size(HEADER_SIZE).font(FONT_SANS_SEMIBOLD),
+            text(t(CLEAR)).size(HEADER_SIZE).font(FONT_SANS_SEMIBOLD),
         ]
         .spacing(4.0)
         .align_y(Center),

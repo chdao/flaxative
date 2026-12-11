@@ -37,6 +37,7 @@ use std::time::Duration;
 use flaxative_core::selectors::can_manage_sound;
 use flaxative_core::voice::SoundboardBlock;
 use flaxative_core::{App, UserAction};
+use flaxative_i18n::{msg, t, tf};
 use fluxer_proto::{Endpoints, Snowflake};
 use iced::widget::image::Handle;
 use iced::widget::{container, image, svg, text};
@@ -49,38 +50,38 @@ use crate::theme::Theme;
 use crate::widgets::emoji::EmojiRef;
 
 /// The search field's placeholder.
-pub const SEARCH_SOUNDS: &str = "Search sounds";
-pub const FAVOURITES: &str = "Favorites";
-pub const DEFAULT_SOUNDS: &str = "Default sounds";
-pub const NO_SOUNDS_FOUND: &str = "No sounds match your search.";
-pub const NO_COMMUNITY_SOUNDS: &str = "This community has no sounds yet.";
-pub const UPLOAD_SOUND: &str = "Upload a sound";
-pub const COULD_NOT_LOAD_SOUNDS: &str = "Couldn't load sounds.";
-pub const TRY_AGAIN: &str = "Try again";
-pub const SOUND_UNAVAILABLE: &str = "This sound is unavailable.";
-pub const ADD_TO_FAVOURITES: &str = "Add to favorites";
-pub const REMOVE_FROM_FAVOURITES: &str = "Remove from favorites";
-pub const EDIT_SOUND: &str = "Edit sound";
-pub const DELETE_SOUND: &str = "Delete sound";
+pub const SEARCH_SOUNDS: &str = msg!("Search sounds");
+pub const FAVOURITES: &str = msg!("Favorites");
+pub const DEFAULT_SOUNDS: &str = msg!("Default sounds");
+pub const NO_SOUNDS_FOUND: &str = msg!("No sounds match your search.");
+pub const NO_COMMUNITY_SOUNDS: &str = msg!("This community has no sounds yet.");
+pub const UPLOAD_SOUND: &str = msg!("Upload a sound");
+pub const COULD_NOT_LOAD_SOUNDS: &str = msg!("Couldn't load sounds.");
+pub const TRY_AGAIN: &str = msg!("Try again");
+pub const SOUND_UNAVAILABLE: &str = msg!("This sound is unavailable.");
+pub const ADD_TO_FAVOURITES: &str = msg!("Add to favorites");
+pub const REMOVE_FROM_FAVOURITES: &str = msg!("Remove from favorites");
+pub const EDIT_SOUND: &str = msg!("Edit sound");
+pub const DELETE_SOUND: &str = msg!("Delete sound");
 pub const NO_SOUNDBOARD_PERMISSION: &str =
-    "You don't have permission to use the soundboard in this channel.";
+    msg!("You don't have permission to use the soundboard in this channel.");
 pub const NO_SPEAK_PERMISSION: &str =
-    "You can't play sounds because you don't have permission to speak in this channel.";
-pub const MUTED: &str = "Unmute to play sounds.";
-pub const DEAFENED: &str = "Undeafen to play sounds.";
+    msg!("You can't play sounds because you don't have permission to speak in this channel.");
+pub const MUTED: &str = msg!("Unmute to play sounds.");
+pub const DEAFENED: &str = msg!("Undeafen to play sounds.");
 /// Not in the original, whose popout only exists in a call.
-pub const NOT_CONNECTED: &str = "Join a voice channel to play sounds.";
+pub const NOT_CONNECTED: &str = msg!("Join a voice channel to play sounds.");
 /// Not in the original: the instance has no soundboard (#1407). The popout closes then, so
 /// this is only a fallback.
-pub const UNAVAILABLE: &str = "This instance has no soundboard.";
+pub const UNAVAILABLE: &str = msg!("This instance has no soundboard.");
 pub const SOUNDBOARD_SOUNDS_OFF: &str =
-    "Soundboard sounds are turned off, so you won't hear sounds others play.";
-pub const COULD_NOT_PLAY_SOUND: &str = "Couldn't play that sound. Try again.";
+    msg!("Soundboard sounds are turned off, so you won't hear sounds others play.");
+pub const COULD_NOT_PLAY_SOUND: &str = msg!("Couldn't play that sound. Try again.");
 
 /// The tooltip of a tile's preview button.
 #[must_use]
 pub fn preview_label(name: &str) -> String {
-    format!("Preview {name}")
+    tf!(msg!("Preview {name}"), name = name)
 }
 
 /// Why no sound can be played, in the original's words. A cooldown says how long it has
@@ -88,17 +89,21 @@ pub fn preview_label(name: &str) -> String {
 #[must_use]
 pub fn block_notice(block: SoundboardBlock, cooldown: Option<Duration>) -> String {
     match block {
-        SoundboardBlock::Unavailable => UNAVAILABLE.to_owned(),
-        SoundboardBlock::NotConnected => NOT_CONNECTED.to_owned(),
-        SoundboardBlock::Permission => NO_SOUNDBOARD_PERMISSION.to_owned(),
-        SoundboardBlock::Speak => NO_SPEAK_PERMISSION.to_owned(),
-        SoundboardBlock::Deafened => DEAFENED.to_owned(),
-        SoundboardBlock::Muted => MUTED.to_owned(),
+        SoundboardBlock::Unavailable => t(UNAVAILABLE).to_owned(),
+        SoundboardBlock::NotConnected => t(NOT_CONNECTED).to_owned(),
+        SoundboardBlock::Permission => t(NO_SOUNDBOARD_PERMISSION).to_owned(),
+        SoundboardBlock::Speak => t(NO_SPEAK_PERMISSION).to_owned(),
+        SoundboardBlock::Deafened => t(DEAFENED).to_owned(),
+        SoundboardBlock::Muted => t(MUTED).to_owned(),
         SoundboardBlock::Cooldown => {
             let millis = cooldown.unwrap_or_default().as_millis();
             let seconds = millis.div_ceil(1000).max(1);
-            let unit = if seconds == 1 { "second" } else { "seconds" };
-            format!("Slow down! You can play another sound in {seconds} {unit}.")
+            tf!(
+                msg!(
+                    "Slow down! You can play another sound in {seconds, plural, one {# second} other {# seconds}}."
+                ),
+                seconds = seconds
+            )
         }
     }
 }

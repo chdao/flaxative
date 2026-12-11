@@ -1,0 +1,48 @@
+Primary
+Secondary
+Muted
+Link
+Danger
+Secondary
+Secondary
+Muted
+Link
+Danger
+Secondary alt
+Secondary
+Muted
+Link
+Danger
+Tertiary
+Secondary
+Muted
+Link
+Danger
+Header
+Secondary
+Muted
+Link
+Danger
+Primary
+Secondary
+Danger
+Ghost
+Disabled
+Disabled
+A value
+Placeholder
+Disabled
+Checked
+Unchecked
+Scrolled line 1
+Scrolled line 2
+Scrolled line 3
+Scrolled line 4
+Scrolled line 5
+Scrolled line 6
+Scrolled line 7
+Scrolled line 8
+Scrolled line 9
+Scrolled line 10
+Scrolled line 11
+Scrolled line 12

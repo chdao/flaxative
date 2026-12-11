@@ -44,6 +44,10 @@ searches are written to `settings.toml`'s `[chat]` table since Daily use 7 (#371
 | Composer | Up on an empty composer edits the last editable message | done | `composer/mod.rs`, `UserAction::EditLastMessage` |
 | Composer | A printable key while unfocused focuses the composer | done | `app.rs` |
 | Composer | Escape ladder: inline edit → pending sticker → attachments → reply | done | `flaxative-core/src/chat/composer.rs` |
+| Composer | Right-click menu (`TextareaContextMenu.tsx`): up to 6 corrections of a misspelled word and "Add to dictionary", "Remove from dictionary" on a personal word, "Cut", "Copy", "Paste", "Select all", the "Spellcheck" submenu ("Enabled", "Detect while typing", the languages, "{productName} spellcheck settings…"), in the composer and the inline edit box | done | `composer/context_menu.rs` (i18n Task 33, #1240); screenshots `composer_context_menu_suggestions`, `composer_context_menu_spellcheck`. Corrections come from the `Speller` off the UI thread; the menu shows dots in their place until they do. Partial: the languages are rows of the Spellcheck submenu under a "Languages" heading, not a third card (the context menu widget has one level of submenu); "{productName} spellcheck settings…" opens Settings → Language at its top |
+| Composer | Right-click menu: "Undo" and "Redo" | not planned | iced's text editor keeps no edit history (i18n spec §8.6, §13) |
+| Composer | Right-click menu: the three spellcheck engines ("Recommended", "In-app dictionaries", "Operating system") | not planned | one engine (`flaxative-spell`); the engine choice is never drawn and `engine` is never written (i18n spec §8.2, §13) |
+| Composer | Right-click menu: "Show send button" | later (20) | a setting of the parity remainder (Settings spec §4.2, #1243; i18n spec §8.6) |
 | Composer | Floating formatting toolbar on selection | later (20) | shortcuts only (spec §15); the parity remainder (Settings spec §4.2, #1243) |
 | Autocomplete | `@` members (recent speakers first), `@everyone` / `@here` when allowed, mentionable roles; 10 per kind | done | `composer/autocomplete.rs`, `flaxative-core/src/chat/autocomplete.rs`; screenshot `composer_autocomplete_mentions`. Recent speakers lead only an empty query; a typed one ranks by match (#347) |
 | Autocomplete | `#` channels, `:` emoji (≥2 chars), `+:name` reaction | done | screenshot `composer_autocomplete_emoji` |
@@ -194,7 +198,7 @@ The per-setting statuses are in `docs/parity/settings.toml`; this is the screen-
 | Settings | Links: "Trust all external links" | done | The per-host trust of the external link warning (Text chat 43); the switch in Advanced → Chat, over the synced trusted domains (Daily use 22c, 37c; #417) |
 | Settings | Search engines, translators, reverse image search | later (20) | spec §17 Q5; the parity remainder (Settings spec §4.2, #1243) |
 | Settings | Advanced → chat controls (action bar, media buttons, autocomplete sources, input buttons, double-click, hide muted channels, keep attachments, scroll on send, auto-send GIFs, GIF favourites as saved media, upload before sending, skip "Mark all as read" confirm) | done | `screens/settings/advanced_chat.rs`; screenshot `settings_advanced_chat`. Partial: hide muted channels is stored only, channel muting is sub-project 6/7 (#318) |
-| Settings | Spellcheck | later (17) | spec §1; interface language and spellcheck (Settings spec §4.2, #1240) |
+| Settings | Spellcheck | done | Settings → Language → Spellcheck (i18n Task 34, #1240); squiggles in the composer, the forum body and the inline edit box (Task 31), the context menu (Task 33); screenshots `composer_misspelled`, `edit_box_misspelled`, `settings_spellcheck_manual` |
 
 ## Channel types (spec §18.2)
 

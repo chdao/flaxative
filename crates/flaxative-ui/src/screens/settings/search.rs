@@ -33,6 +33,7 @@ use std::time::Duration;
 use flaxative_core::settings_search::{self, SearchItem, TabMatches};
 use flaxative_core::settings_tabs::TABS;
 use flaxative_core::{App, Dir, SettingsTab};
+use flaxative_i18n::{Part, msg, t, t_rich, tc, tf};
 use iced::advanced::widget::operation::scrollable::AbsoluteOffset;
 use iced::advanced::widget::operation::{Operation, Outcome as OperationOutcome, Scrollable};
 use iced::widget::text::Wrapping;
@@ -44,7 +45,7 @@ use iced::{Border, Center, Fill, Padding, Pixels, Rectangle, Task, Vector, borde
 use super::{
     Panel, accessibility, account, accounts, advanced, advanced_chat, advanced_media, appearance,
     chat, companion_apps, devices, game_activity, keybinds, language, notifications, privacy,
-    profile, security, streamer, themes, voice_video,
+    profile, security, spellcheck, streamer, themes, voice_video,
 };
 use crate::Element;
 use crate::theme::fonts::{FONT_SANS_MEDIUM, FONT_SANS_SEMIBOLD};
@@ -57,45 +58,38 @@ pub const INPUT_ID: &str = "settings-search";
 pub const PAGE_ID: &str = "settings-page";
 
 /// `SEARCH_SETTINGS_PLACEHOLDER_DESCRIPTOR` (`CommonMessageDescriptors.ts:135-138`).
-pub const PLACEHOLDER: &str = "Search settings…";
+pub const PLACEHOLDER: &str = msg!("Search settings…");
 /// `CLEAR_SEARCH_DESCRIPTOR` (`CommonMessageDescriptors.ts:527-530`): the clear button's
 /// name.
-pub const CLEAR_SEARCH: &str = "Clear search";
+pub const CLEAR_SEARCH: &str = msg!("Clear search");
 /// `SEARCH_RESULTS_DESCRIPTOR` (`DesktopSettingsView.tsx:116-119`): the page's title.
-pub const SEARCH_RESULTS: &str = "Search results";
+pub const SEARCH_RESULTS: &str = msg!("Search results");
 /// `DesktopSettingsView.tsx:614`, `AllSettingsRenderer.tsx:254`.
-pub const NO_SETTINGS_FOUND: &str = "No settings found";
+pub const NO_SETTINGS_FOUND: &str = msg!("No settings found");
 /// `AllSettingsRenderer.tsx:257`.
 pub const TRY_SEARCHING: &str =
-    "Try searching for something like \"theme\", \"notifications\", or \"privacy\"";
+    msg!("Try searching for something like \"theme\", \"notifications\", or \"privacy\"");
 
 /// How long a row opened from the results stays marked (a Flaxative addition).
 pub const MARK_SECONDS: u64 = 2;
 
+/// `AllSettingsRenderer.tsx:272-282`.
+const FOUND: &str = msg!(
+    "Found {resultCount, plural, one {# result} other {# results}} in {categoryCount, plural, one {# category} other {# categories}}"
+);
+/// `AllSettingsRenderer.tsx:147-152`.
+const MATCHES: &str = msg!("{matchCount, plural, one {# match} other {# matches}}");
+
 /// `AllSettingsRenderer.tsx:272-282`: "Found {n} result(s) in {m} categor(y|ies)".
 #[must_use]
 pub fn found_line(results: usize, categories: usize) -> String {
-    let results = if results == 1 {
-        "1 result".to_owned()
-    } else {
-        format!("{results} results")
-    };
-    let categories = if categories == 1 {
-        "1 category".to_owned()
-    } else {
-        format!("{categories} categories")
-    };
-    format!("Found {results} in {categories}")
+    tf!(FOUND, resultCount = results, categoryCount = categories)
 }
 
 /// `AllSettingsRenderer.tsx:147-152`: "# match", "# matches".
 #[must_use]
 pub fn match_count(count: usize) -> String {
-    if count == 1 {
-        "1 match".to_owned()
-    } else {
-        format!("{count} matches")
-    }
+    tf!(MATCHES, matchCount = count)
 }
 
 // ---------------------------------------------------------------------------------------
@@ -104,8 +98,50 @@ pub fn match_count(count: usize) -> String {
 /// Every row the search can find in `app`: for each tab the navigation lists, the tab, then
 /// the headings and rows of its panels, in page order. Nothing of a tab that is the
 /// streaming privacy gate.
+///
+/// A row's label, section and description are the page's text in the interface language, so
+/// that the results show them and [`locate`] finds them; its keywords are its choices' names
+/// and the original's keywords ([`super::search_keywords`], keyed by the row's English label),
+/// translated. Outside English a row is found by its English label and keywords too (i18n
+/// spec D14, §5.6): the rows are built a second time in English, and each row takes the
+/// English label and keywords of its twin that it does not hold already.
 #[must_use]
 pub fn index(app: &App) -> Vec<SearchItem> {
+    let mut items = rows(app);
+    let english = (flaxative_i18n::language() != flaxative_i18n::SOURCE)
+        .then(|| flaxative_i18n::with_language(flaxative_i18n::SOURCE, || rows(app)))
+        // The same rows in the same order, whatever the language; never pair other rows.
+        .filter(|english| english.len() == items.len());
+    match english {
+        None => {
+            // The original's own keywords for the rows it has too (#1280).
+            for item in &mut items {
+                let keywords = super::search_keywords::for_label(&item.label);
+                item.keywords
+                    .extend(keywords.iter().map(|keyword| t(keyword).to_owned()));
+            }
+        }
+        Some(english) => {
+            for (item, source) in items.iter_mut().zip(english) {
+                let keywords = super::search_keywords::for_label(&source.label);
+                item.keywords
+                    .extend(keywords.iter().map(|keyword| t(keyword).to_owned()));
+                let sources = std::iter::once(source.label)
+                    .chain(source.keywords)
+                    .chain(keywords.iter().map(|keyword| (*keyword).to_owned()));
+                for text in sources {
+                    if text != item.label && !item.keywords.contains(&text) {
+                        item.keywords.push(text);
+                    }
+                }
+            }
+        }
+    }
+    items
+}
+
+/// The rows of [`index`] in the current language, without the original's keywords.
+fn rows(app: &App) -> Vec<SearchItem> {
     let mut items = Vec::new();
     for tab in TABS {
         if !tab.listed(app) || streamer::gated(app, tab) {
@@ -122,16 +158,16 @@ pub fn index(app: &App) -> Vec<SearchItem> {
             );
         }
     }
-    // The original's own keywords for the rows it has too (#1280).
-    for item in &mut items {
-        let keywords = super::search_keywords::for_label(&item.label);
-        item.keywords
-            .extend(keywords.iter().map(|keyword| (*keyword).to_owned()));
-    }
     items
 }
 
-/// The rows of one tab as they are added.
+/// The texts of `sources` in the interface language: keywords written in English.
+fn translated(sources: &[&'static str]) -> impl Iterator<Item = &'static str> {
+    sources.iter().map(|source| t(source))
+}
+
+/// The rows of one tab as they are added. Every text given is the page's, in the interface
+/// language.
 struct Rows<'i> {
     tab: SettingsTab,
     items: &'i mut Vec<SearchItem>,
@@ -208,64 +244,73 @@ fn panel_items(rows: &mut Rows<'_>, panel: &Panel) {
     match panel {
         Panel::Account(model) => {
             let page = &model.page;
-            let mut section = rows.heading(account::SIGN_IN_DETAILS, None);
+            let mut section = rows.heading(t(account::SIGN_IN_DETAILS), None);
             section
-                .row_if(!page.username_sign_in, account::EMAIL_ADDRESS, None)
-                .row(account::PASSWORD, page.password_sentence)
+                .row_if(!page.username_sign_in, t(account::EMAIL_ADDRESS), None)
+                .row(t(account::PASSWORD), page.password_sentence.map(t))
                 .row_if(
                     page.kit.is_some(),
-                    account::RECOVERY_KIT,
-                    Some(account::KIT_PURPOSE),
+                    t(account::RECOVERY_KIT),
+                    Some(t(account::KIT_PURPOSE)),
                 )
-                .row(account::LOG_OUT, None);
+                .row(t(account::LOG_OUT), None);
         }
         Panel::Security(model) => {
-            let mut section = rows.heading(security::SECURITY, None);
+            let mut section = rows.heading(t(security::SECURITY), None);
             section
                 .row(
-                    security::TWO_FACTOR_AUTHENTICATION,
-                    Some(security::TWO_FACTOR_DESCRIPTION),
+                    t(security::TWO_FACTOR_AUTHENTICATION),
+                    Some(t(security::TWO_FACTOR_DESCRIPTION)),
                 )
                 .row(
-                    security::AUTHENTICATOR_APP,
-                    Some(if model.totp_on {
+                    t(security::AUTHENTICATOR_APP),
+                    Some(t(if model.totp_on {
                         security::AUTHENTICATOR_ON
                     } else {
                         security::AUTHENTICATOR_OFF
-                    }),
+                    })),
                 )
                 .row_if(
                     model.backup_codes,
-                    security::BACKUP_CODES,
-                    Some(security::BACKUP_CODES_DESCRIPTION),
-                )
-                .row(security::PASSKEYS, Some(security::PASSKEYS_DESCRIPTION))
-                .row(
-                    security::APPS_AND_DEVICES,
-                    Some(security::APPS_AND_DEVICES_DESCRIPTION),
+                    t(security::BACKUP_CODES),
+                    Some(t(security::BACKUP_CODES_DESCRIPTION)),
                 )
                 .row(
-                    security::AUTHORIZED_APPS,
-                    Some(security::AUTHORIZED_APPS_DESCRIPTION),
+                    t(security::PASSKEYS),
+                    Some(t(security::PASSKEYS_DESCRIPTION)),
                 )
-                .row(security::DEVICES, Some(security::DEVICES_DESCRIPTION));
+                .row(
+                    t(security::APPS_AND_DEVICES),
+                    Some(t(security::APPS_AND_DEVICES_DESCRIPTION)),
+                )
+                .row(
+                    t(security::AUTHORIZED_APPS),
+                    Some(t(security::AUTHORIZED_APPS_DESCRIPTION)),
+                )
+                .row(t(security::DEVICES), Some(t(security::DEVICES_DESCRIPTION)));
         }
         Panel::DangerZone => {
-            rows.heading(account::DANGER_ZONE, None)
-                .row(account::DISABLE_ACCOUNT, Some(account::DISABLE_DESCRIPTION))
-                .row(account::DELETE_ACCOUNT, Some(account::DELETE_DESCRIPTION));
+            rows.heading(t(account::DANGER_ZONE), None)
+                .row(
+                    t(account::DISABLE_ACCOUNT),
+                    Some(t(account::DISABLE_DESCRIPTION)),
+                )
+                .row(
+                    t(account::DELETE_ACCOUNT),
+                    Some(t(account::DELETE_DESCRIPTION)),
+                );
         }
         Panel::BlockedUsers(model) => {
             rows.heading(model.title, None);
         }
         Panel::Devices(model) => {
             if model.current.is_some() {
-                rows.heading(devices::CURRENT_DEVICE, None);
+                rows.heading(t(devices::CURRENT_DEVICE), None);
             }
             if !model.others.is_empty() {
-                rows.heading(devices::OTHER_DEVICES, None).row_if(
+                rows.heading(t(devices::OTHER_DEVICES), None).row_if(
                     model.sign_out_all,
-                    devices::SIGN_OUT_ALL_OTHER_DEVICES,
+                    t(devices::SIGN_OUT_ALL_OTHER_DEVICES),
                     None,
                 );
             }
@@ -275,72 +320,144 @@ fn panel_items(rows: &mut Rows<'_>, panel: &Panel) {
         // The list of accounts, then "Add an account", which is found (multi-instance plan
         // Task 22); the rows are the accounts, not settings.
         Panel::Accounts(_) => {
-            rows.heading_with(accounts::ADD_AN_ACCOUNT, std::iter::empty::<&str>());
+            rows.heading_with(t(accounts::ADD_AN_ACCOUNT), std::iter::empty::<&str>());
         }
         Panel::Profile(_) => {
             // "Community nickname" is the community form's (Community profiles 10, #1092;
             // `MyProfileIndex.ts:208-233`): found in either scope, as in the original.
-            rows.heading(profile::PROFILE_CUSTOMIZATION, Some(profile::DESCRIPTION))
-                .row(
-                    profile::PROFILE_TYPE,
-                    Some(profile::PROFILE_TYPE_DESCRIPTION),
-                )
-                .row(profile::USERNAME, None)
-                .row(profile::DISPLAY_NAME, None)
-                .row(
-                    profile::COMMUNITY_NICKNAME,
-                    Some(profile::COMMUNITY_NICKNAME_DESCRIPTION),
-                )
-                .row(profile::PRONOUNS, None)
-                .row(
-                    profile::PROFILE_LOCAL_TIME,
-                    Some(profile::LOCAL_TIME_SUMMARY),
-                )
-                .row(profile::AVATAR, None)
-                .row(profile::BANNER, None)
-                .row(
-                    profile::ACCENT_COLOR,
-                    Some(profile::ACCENT_COLOR_DESCRIPTION),
-                )
-                .row(profile::ABOUT_ME, Some(profile::BIO_DESCRIPTION));
+            rows.heading(
+                t(profile::PROFILE_CUSTOMIZATION),
+                Some(t(profile::DESCRIPTION)),
+            )
+            .row(
+                t(profile::PROFILE_TYPE),
+                Some(t(profile::PROFILE_TYPE_DESCRIPTION)),
+            )
+            .row(t(profile::USERNAME), None)
+            .row(t(profile::DISPLAY_NAME), None)
+            .row(
+                t(profile::COMMUNITY_NICKNAME),
+                Some(t(profile::COMMUNITY_NICKNAME_DESCRIPTION)),
+            )
+            .row(t(profile::PRONOUNS), None)
+            .row(
+                t(profile::PROFILE_LOCAL_TIME),
+                Some(t(profile::LOCAL_TIME_SUMMARY)),
+            )
+            .row(t(profile::AVATAR), None)
+            .row(t(profile::BANNER), None)
+            .row(
+                t(profile::ACCENT_COLOR),
+                Some(t(profile::ACCENT_COLOR_DESCRIPTION)),
+            )
+            .row(t(profile::ABOUT_ME), Some(t(profile::BIO_DESCRIPTION)));
         }
         // The switches are the badges held, not settings of their own.
         Panel::ProfileBadges(_) => {
+            use flaxative_core::selectors::profile_edit;
             rows.heading(
-                flaxative_core::selectors::profile_edit::BADGES,
-                Some(flaxative_core::selectors::profile_edit::BADGES_DESCRIPTION),
+                t(profile_edit::BADGES),
+                Some(t(profile_edit::BADGES_DESCRIPTION)),
             );
         }
         Panel::Appearance(panel) => appearance_items(rows, panel),
         Panel::StreamingPrivacy(_) => {
-            rows.heading(streamer::SECTION, None)
-                .row(streamer::ENABLE, Some(streamer::ENABLE_DESCRIPTION))
+            rows.heading(t(streamer::SECTION), None)
+                .row(t(streamer::ENABLE), Some(t(streamer::ENABLE_DESCRIPTION)))
                 .row(
-                    streamer::AUTO_ENABLE,
-                    Some(streamer::AUTO_ENABLE_DESCRIPTION),
+                    t(streamer::AUTO_ENABLE),
+                    Some(t(streamer::AUTO_ENABLE_DESCRIPTION)),
                 )
-                .sub(streamer::WHEN_ON, None)
-                .row(streamer::HIDE_PERSONAL_INFORMATION, None)
-                .row(streamer::HIDE_INVITE_LINKS, None)
-                .row(streamer::DISABLE_SOUNDS, None)
-                .row(streamer::DISABLE_NOTIFICATIONS, None);
+                .sub(t(streamer::WHEN_ON), None)
+                .row(t(streamer::HIDE_PERSONAL_INFORMATION), None)
+                .row(t(streamer::HIDE_INVITE_LINKS), None)
+                .row(t(streamer::DISABLE_SOUNDS), None)
+                .row(t(streamer::DISABLE_NOTIFICATIONS), None);
         }
         Panel::Themes(_) => {
-            rows.heading(themes::BASE_THEME, None)
-                .row(themes::SYNC_THEME, Some(themes::SYNC_THEME_DESCRIPTION));
+            rows.heading(t(themes::BASE_THEME), None).row(
+                t(themes::SYNC_THEME),
+                Some(t(themes::SYNC_THEME_DESCRIPTION)),
+            );
+        }
+        // Each heading is its row; the languages are found by their names (i18n plan Task 10).
+        Panel::LanguagePickers(model) => {
+            if let Some(interface) = &model.interface_language {
+                rows.heading_with(
+                    t(language::INTERFACE_LANGUAGE),
+                    interface
+                        .options
+                        .iter()
+                        .flat_map(|option| [option.native_name, option.name]),
+                );
+            }
+            // The formats' names and samples, as the time formats' (the field shows one).
+            rows.items.push(
+                SearchItem::new(
+                    rows.tab,
+                    Some(t(language::REGIONAL_FORMAT)),
+                    t(language::REGIONAL_FORMAT),
+                )
+                .described(t(language::REGIONAL_FORMAT_HELP))
+                .with_keywords(
+                    model
+                        .regional_options
+                        .iter()
+                        .flat_map(|option| [option.name.as_str(), option.sample.as_str()]),
+                ),
+            );
+        }
+        // i18n plan Task 34: the rows drawn; the grid's languages found by their native names
+        // and tags.
+        Panel::Spellcheck(model) => {
+            rows.heading(t(spellcheck::SPELLCHECK), None)
+                .row(t(spellcheck::ENABLE_SPELLCHECK), None);
+            if model.enabled {
+                let grid = if model.auto_detect {
+                    Vec::new()
+                } else {
+                    spellcheck::grid(model, &[])
+                };
+                rows.heading_with(
+                    t(spellcheck::LANGUAGES),
+                    grid.iter().flat_map(|row| [row.native_name, row.tag]),
+                );
+                let mut detect = SearchItem::new(
+                    rows.tab,
+                    Some(t(spellcheck::LANGUAGES)),
+                    t(spellcheck::DETECT_WHILE_TYPING),
+                );
+                if !model.auto_detect {
+                    detect = detect.described(t(spellcheck::PICK_DICTIONARIES));
+                }
+                rows.items.push(detect);
+                // The field and its button, the empty line or the words.
+                let empty = model
+                    .words
+                    .is_empty()
+                    .then_some(spellcheck::NO_PERSONAL_WORDS);
+                rows.heading_with(
+                    t(spellcheck::PERSONAL_DICTIONARY),
+                    [t(spellcheck::ADD_A_WORD), t(spellcheck::ADD)]
+                        .into_iter()
+                        .chain(empty.map(t))
+                        .chain(model.words.iter().map(String::as_str)),
+                );
+            }
         }
         // The two headings are their rows: their choices are found with them.
         Panel::Language(model) => {
-            let names = |label: &str, sample: &str| [label.to_owned(), sample.to_owned()];
+            let names =
+                |label: &'static str, sample: &str| [t(label).to_owned(), sample.to_owned()];
             rows.heading_with(
-                language::TIME_FORMAT,
+                t(language::TIME_FORMAT),
                 model
                     .time_choices
                     .iter()
                     .flat_map(|choice| names(choice.label, &choice.sample)),
             );
             rows.heading_with(
-                language::DATE_FORMAT,
+                t(language::DATE_FORMAT),
                 model
                     .date_choices
                     .iter()
@@ -349,17 +466,21 @@ fn panel_items(rows: &mut Rows<'_>, panel: &Panel) {
         }
         Panel::Notifications(model) => notification_items(rows, model),
         Panel::CompanionApps(model) => {
-            rows.heading(companion_apps::TITLE, Some(companion_apps::DESCRIPTION))
-                .row(companion_apps::ENABLE, None)
-                .row_if(
-                    model.enabled,
-                    flaxative_core::shell::companion::CONTROL_SWITCH,
-                    None,
-                )
-                .row_if(model.enabled, companion_apps::CONNECTION_URL, None);
+            rows.heading(
+                t(companion_apps::TITLE),
+                Some(t(companion_apps::DESCRIPTION)),
+            )
+            .row(t(companion_apps::ENABLE), None)
+            .row_if(
+                model.enabled,
+                t(flaxative_core::shell::companion::CONTROL_SWITCH),
+                None,
+            )
+            .row_if(model.enabled, t(companion_apps::CONNECTION_URL), None);
         }
         Panel::Desktop(model) => {
             for section in &model.sections {
+                // The model's texts come translated (as the page draws them).
                 let mut heading = rows.heading(section.title, None);
                 for desktop_row in &section.rows {
                     heading.with(desktop_row.label, desktop_row.description, desktop_row.note);
@@ -369,166 +490,188 @@ fn panel_items(rows: &mut Rows<'_>, panel: &Panel) {
         Panel::VoiceVideo(model) => voice_items(rows, model),
         Panel::ScreenShare(model) => {
             use voice_video::{camera, screenshare};
-            let mut section = rows.heading(screenshare::TITLE, None);
+            let mut section = rows.heading(t(screenshare::TITLE), None);
             section
-                .row_if(model.camera.devices.is_some(), camera::CAMERA_LABEL, None)
-                .row_if(model.camera.devices.is_some(), camera::TEST_LABEL, None)
-                .row(camera::MIRROR_LABEL, None)
-                .row(camera::QUALITY_LABEL, None)
-                .row(screenshare::QUALITY_LABEL, None)
-                .row(screenshare::FRAME_RATE_LABEL, None)
+                .row_if(
+                    model.camera.devices.is_some(),
+                    t(camera::CAMERA_LABEL),
+                    None,
+                )
+                .row_if(model.camera.devices.is_some(), t(camera::TEST_LABEL), None)
+                .row(t(camera::MIRROR_LABEL), None)
+                .row(t(camera::QUALITY_LABEL), None)
+                .row(t(screenshare::QUALITY_LABEL), None)
+                .row(t(screenshare::FRAME_RATE_LABEL), None)
                 .row_if(
                     model.bitrates.is_some(),
-                    screenshare::BITRATE_LABEL,
-                    Some(screenshare::BITRATE_DESCRIPTION),
+                    t(screenshare::BITRATE_LABEL),
+                    Some(t(screenshare::BITRATE_DESCRIPTION)),
                 )
-                .row(screenshare::ADVANCED_LABEL, None)
-                .row(screenshare::OPEN_ADVANCED, None);
+                .row(t(screenshare::ADVANCED_LABEL), None)
+                .row(t(screenshare::OPEN_ADVANCED), None);
         }
         Panel::Overlay(model) => {
             use voice_video::overlay as o;
-            let mut section = rows.heading(o::TITLE, None);
+            let mut section = rows.heading(t(o::TITLE), None);
             section
-                .row(o::ENABLE_LABEL, Some(o::ENABLE_DESCRIPTION))
-                .row(o::POSITION_LABEL, None)
-                .row(o::SIZE_LABEL, None)
-                .row(o::OPACITY_LABEL, None)
-                .row(o::OFFSET_X_LABEL, None)
-                .row(o::OFFSET_Y_LABEL, None)
-                .row_if(model.displays.is_some(), o::DISPLAY_LABEL, None)
-                .row(o::LIST_LABEL, None)
-                .row(o::WHEN_LABEL, None)
-                .row(o::SHOW_SELF_LABEL, None)
-                .row(o::MEDIA_MARKS_LABEL, None)
-                .row(o::NOTES_LABEL, None)
-                .row(o::CAPTURES_LABEL, Some(model.capture_description))
-                .row(o::PREVIEW_LABEL, None);
+                .row(t(o::ENABLE_LABEL), Some(t(o::ENABLE_DESCRIPTION)))
+                .row(t(o::POSITION_LABEL), None)
+                .row(t(o::SIZE_LABEL), None)
+                .row(t(o::OPACITY_LABEL), None)
+                .row(t(o::OFFSET_X_LABEL), None)
+                .row(t(o::OFFSET_Y_LABEL), None)
+                .row_if(
+                    model.displays.is_some(),
+                    tc(o::DISPLAY_CONTEXT, o::DISPLAY_LABEL),
+                    None,
+                )
+                .row(t(o::LIST_LABEL), None)
+                .row(t(o::WHEN_LABEL), None)
+                .row(t(o::SHOW_SELF_LABEL), None)
+                .row(t(o::MEDIA_MARKS_LABEL), None)
+                .row(t(o::NOTES_LABEL), None)
+                .row(t(o::CAPTURES_LABEL), Some(t(model.capture_description)))
+                .row(t(o::PREVIEW_LABEL), None);
         }
         Panel::Experimental(_) => {
             rows.heading(
-                advanced::EXPERIMENTAL,
-                Some(advanced::EXPERIMENTAL_DESCRIPTION),
+                t(advanced::EXPERIMENTAL),
+                Some(t(advanced::EXPERIMENTAL_DESCRIPTION)),
             )
-            .row(advanced::E2EE_LABEL, Some(advanced::E2EE_DESCRIPTION));
+            .row(t(advanced::E2EE_LABEL), Some(t(advanced::E2EE_DESCRIPTION)));
         }
         Panel::AdvancedRows(advanced::RowsSection::Appearance(_)) => {
-            rows.heading(advanced::APPEARANCE, None)
+            rows.heading(t(advanced::APPEARANCE), None)
                 .row(
-                    advanced::KEYBOARD_HINTS,
-                    Some(advanced::KEYBOARD_HINTS_DESCRIPTION),
+                    t(advanced::KEYBOARD_HINTS),
+                    Some(t(advanced::KEYBOARD_HINTS_DESCRIPTION)),
                 )
                 .row(
-                    advanced::VOICE_JOIN_BEHAVIOR,
-                    Some(advanced::VOICE_JOIN_BEHAVIOR_DESCRIPTION),
+                    t(advanced::VOICE_JOIN_BEHAVIOR),
+                    Some(t(advanced::VOICE_JOIN_BEHAVIOR_DESCRIPTION)),
                 )
-                .row(advanced::REQUIRE_DOUBLE_CLICK, None)
-                .row(advanced::CONFIRM_BEFORE_JOINING, None);
+                .row(t(advanced::REQUIRE_DOUBLE_CLICK), None)
+                .row(t(advanced::CONFIRM_BEFORE_JOINING), None);
         }
         Panel::AdvancedRows(advanced::RowsSection::Developer { .. }) => {
-            rows.heading(advanced::DEVELOPER, None).row(
-                advanced::DEVELOPER_MODE,
-                Some(advanced::DEVELOPER_MODE_DESCRIPTION),
+            rows.heading(t(advanced::DEVELOPER), None).row(
+                t(advanced::DEVELOPER_MODE),
+                Some(t(advanced::DEVELOPER_MODE_DESCRIPTION)),
             );
         }
         Panel::AdvancedMedia(_) => {
             use advanced_media as m;
-            rows.heading(m::TITLE, None)
-                .row(m::CODEC_LABEL, Some(m::CODEC_DESCRIPTION))
-                .row(m::AV1_LABEL, Some(m::AV1_DESCRIPTION))
-                .row(m::HEVC_LABEL, Some(m::OPT_IN_DESCRIPTION))
-                .row(m::PREVIEW_LABEL, Some(m::PREVIEW_DESCRIPTION))
-                .row(m::PAUSE_PREVIEW_LABEL, None)
-                .row(m::DISABLE_POPOUT_LABEL, None)
-                .row(m::HIDE_PREVIEW_LABEL, None)
-                .row(m::ENCODER_LABEL, Some(m::ENCODER_DESCRIPTION));
+            rows.heading(t(m::TITLE), None)
+                .row(t(m::CODEC_LABEL), Some(t(m::CODEC_DESCRIPTION)))
+                .row(t(m::AV1_LABEL), Some(t(m::AV1_DESCRIPTION)))
+                .row(t(m::HEVC_LABEL), Some(t(m::OPT_IN_DESCRIPTION)))
+                .row(t(m::PREVIEW_LABEL), Some(t(m::PREVIEW_DESCRIPTION)))
+                .row(t(m::PAUSE_PREVIEW_LABEL), None)
+                .row(t(m::DISABLE_POPOUT_LABEL), None)
+                .row(t(m::HIDE_PREVIEW_LABEL), None)
+                .row(t(m::ENCODER_LABEL), Some(t(m::ENCODER_DESCRIPTION)));
         }
         Panel::AdvancedChat(model) => {
-            let mut section = rows.heading(advanced_chat::TITLE, None);
+            let mut section = rows.heading(t(advanced_chat::TITLE), None);
             for chat_row in &model.rows {
                 match chat_row {
                     advanced_chat::Row::Switch {
                         switch,
                         description,
-                    } => section.row(switch.label, Some(description)),
+                    } => section.row(t(switch.label), Some(t(description))),
                     advanced_chat::Row::Configure(group) => {
-                        section.row(group.label(), Some(group.description()))
+                        section.row(t(group.label()), Some(t(group.description())))
                     }
                     advanced_chat::Row::Setting { row, .. } => {
-                        section.row(row.label(), Some(row.description()))
+                        section.row(t(row.label()), Some(t(row.description())))
                     }
                 };
             }
         }
         Panel::Updates(model) => {
-            let mut section = rows.heading(advanced::UPDATES, None);
+            let mut section = rows.heading(t(advanced::UPDATES), None);
             if !model.development_build {
                 section
                     .with(
-                        advanced::UPDATE_CHANNEL,
+                        t(advanced::UPDATE_CHANNEL),
                         None,
-                        [advanced::NIGHTLY_DESCRIPTION, advanced::STABLE_DESCRIPTION],
+                        translated(&[advanced::NIGHTLY_DESCRIPTION, advanced::STABLE_DESCRIPTION]),
                     )
-                    .row(advanced::INSTALL_ON_QUIT, None)
-                    .row(advanced::CHECK_FOR_UPDATES, None);
+                    .row(t(advanced::INSTALL_ON_QUIT), None)
+                    .row(t(advanced::CHECK_FOR_UPDATES), None);
             }
             section.row_if(
                 model.install_location.is_some(),
-                advanced::INSTALL_LOCATION,
+                t(advanced::INSTALL_LOCATION),
                 None,
             );
         }
         Panel::ChatDisplay(_) => {
-            rows.heading(chat::DISPLAY, None)
-                .sub(chat::MEDIA_DISPLAY, None)
-                .row(chat::INLINE_EMBED_MEDIA, None)
-                .row(chat::INLINE_ATTACHMENT_MEDIA, None)
-                .sub(chat::LINK_PREVIEWS, None)
-                .row(chat::RENDER_EMBEDS, None)
-                .sub(chat::REACTIONS, None)
-                .row(chat::RENDER_REACTIONS, None);
+            rows.heading(tc(chat::SECTION_CONTEXT, chat::DISPLAY), None)
+                .sub(t(chat::MEDIA_DISPLAY), None)
+                .row(t(chat::INLINE_EMBED_MEDIA), None)
+                .row(
+                    &tf!(chat::UPLOADED_DIRECTLY_TO, productName = chat::PRODUCT_NAME),
+                    None,
+                )
+                .sub(t(chat::LINK_PREVIEWS), None)
+                .row(t(chat::RENDER_EMBEDS), None)
+                .sub(t(chat::REACTIONS), None)
+                .row(t(chat::RENDER_REACTIONS), None);
             rows.heading_with(
-                chat::SPOILER_CONTENT,
+                t(chat::SPOILER_CONTENT),
                 chat::SPOILER_OPTIONS
                     .iter()
-                    .flat_map(|(_, name, description)| [*name, *description]),
+                    .flat_map(|(value, name, description)| {
+                        [
+                            t(name).to_owned(),
+                            chat::spoiler_description(*value, description),
+                        ]
+                    }),
             );
         }
         Panel::ChatInput(_) => {
-            rows.heading(chat::INPUT, None)
-                .row(chat::CONVERT_EMOTICONS, None);
+            rows.heading(tc(chat::SECTION_CONTEXT, chat::INPUT), None)
+                .row(t(chat::CONVERT_EMOTICONS), None);
         }
         Panel::Keybinds(model) => {
-            let mut section = rows.heading(keybinds::CUSTOM_TITLE, Some(keybinds::CUSTOM_SUBTITLE));
+            let mut section = rows.heading(
+                t(keybinds::CUSTOM_TITLE),
+                Some(t(keybinds::CUSTOM_SUBTITLE)),
+            );
             for keybind in &model.rows {
-                section.row(keybind.label, None);
+                section.row(t(keybind.label), None);
             }
         }
         Panel::DefaultShortcuts(model) => {
             for defaults in &model.sections {
-                let mut section = rows.heading(defaults.title, None);
+                let mut section = rows.heading(t(defaults.title), None);
                 for default_row in &defaults.rows {
-                    section.row(default_row.label, None);
+                    section.row(t(default_row.label), None);
                 }
             }
         }
         Panel::GameActivity(model) => {
             use game_activity as g;
-            rows.heading(model.title, None)
-                .row(g::DETECT_LABEL, Some(g::DETECT_DESCRIPTION))
-                .row(g::SHARE_LABEL, Some(model.share_description))
-                .row(g::ELAPSED_LABEL, None)
-                .row_if(model.now.is_some(), g::NOW_LABEL, None)
-                .row(g::GAMES_LABEL, None)
-                .row(g::ADD_GAME, None)
-                .row(g::STREAM_BUTTON_LABEL, Some(g::STREAM_BUTTON_DESCRIPTION))
-                .row(g::STREAM_WITH_LABEL, None);
+            rows.heading(t(model.title), None)
+                .row(t(g::DETECT_LABEL), Some(t(g::DETECT_DESCRIPTION)))
+                .row(t(g::SHARE_LABEL), Some(t(model.share_description)))
+                .row(t(g::ELAPSED_LABEL), None)
+                .row_if(model.now.is_some(), t(g::NOW_LABEL), None)
+                .row(t(g::GAMES_LABEL), None)
+                .row(t(g::ADD_GAME), None)
+                .row(
+                    t(g::STREAM_BUTTON_LABEL),
+                    Some(t(g::STREAM_BUTTON_DESCRIPTION)),
+                )
+                .row(t(g::STREAM_WITH_LABEL), None);
         }
         Panel::Privacy(panel) => privacy_items(rows, panel),
         Panel::Accessibility(panel) => accessibility_items(rows, *panel),
         // Its heading only: the sentence under it is the same everywhere.
         Panel::Placeholder { section, .. } => {
             if let Some(section) = section {
-                rows.heading(section, None);
+                rows.heading(t(section), None);
             }
         }
     }
@@ -538,37 +681,41 @@ fn appearance_items(rows: &mut Rows<'_>, panel: &appearance::AppearancePanel) {
     use appearance::AppearancePanel;
     match panel {
         AppearancePanel::Theme => {
-            rows.heading(appearance::THEME, Some(appearance::THEMES_LINK_BEFORE));
+            rows.heading(
+                t(appearance::THEME),
+                Some(t(appearance::THEMES_LINK_BEFORE)),
+            );
         }
         AppearancePanel::Zoom { .. } => {
-            rows.heading(appearance::APP_ZOOM_LEVEL, None);
+            rows.heading(t(appearance::APP_ZOOM_LEVEL), None);
         }
         AppearancePanel::Messages(page) => {
-            rows.heading(appearance::MESSAGES, None)
-                .row(appearance::CHAT_FONT_SIZE, None)
-                .row(appearance::SPACE_BETWEEN_MESSAGE_GROUPS, None)
-                .row(appearance::COMFY, Some(appearance::COMFY_DESCRIPTION))
-                .row(appearance::DENSE, Some(appearance::DENSE_DESCRIPTION))
+            rows.heading(t(appearance::MESSAGES), None)
+                .row(t(appearance::CHAT_FONT_SIZE), None)
+                .row(t(appearance::SPACE_BETWEEN_MESSAGE_GROUPS), None)
+                .row(t(appearance::COMFY), Some(t(appearance::COMFY_DESCRIPTION)))
+                .row(t(appearance::DENSE), Some(t(appearance::DENSE_DESCRIPTION)))
                 .row_if(
                     page.hide_avatars.is_some(),
-                    appearance::HIDE_USER_AVATARS,
+                    t(appearance::HIDE_USER_AVATARS),
                     None,
                 );
         }
         AppearancePanel::ChannelList { .. } => {
-            rows.heading(appearance::CHANNEL_LIST, None)
-                .row(appearance::SHOW_FADED_UNREAD, None);
+            rows.heading(t(appearance::CHANNEL_LIST), None)
+                .row(t(appearance::SHOW_FADED_UNREAD), None);
         }
         AppearancePanel::Window { .. } => {
-            rows.heading(appearance::WINDOW, None).with(
-                appearance::USE_SYSTEM_TITLE_BAR,
-                Some(appearance::USE_SYSTEM_TITLE_BAR_DESCRIPTION),
-                [
-                    "title bar",
-                    "decorations",
-                    "window buttons",
-                    "native title bar",
-                ],
+            // The keywords are this client's own.
+            rows.heading(t(appearance::WINDOW), None).with(
+                t(appearance::USE_SYSTEM_TITLE_BAR),
+                Some(t(appearance::USE_SYSTEM_TITLE_BAR_DESCRIPTION)),
+                translated(&[
+                    msg!("title bar"),
+                    msg!("decorations"),
+                    msg!("window buttons"),
+                    msg!("native title bar"),
+                ]),
             );
         }
     }
@@ -606,97 +753,117 @@ fn notification_items(rows: &mut Rows<'_>, model: &notifications::NotificationsM
         // Read aloud (Task 15).
         NotificationsModel::TextToSpeech(_) => {
             use notifications as n;
-            rows.heading(n::TEXT_TO_SPEECH_TITLE, None)
-                .row(n::ENABLE_TTS, Some(n::ENABLE_TTS_DESCRIPTION))
-                .row(n::ADJUST_SPEED, Some(n::ACCESSIBILITY_LINK))
+            let (adjust_speed, accessibility_link) = adjust_speed_callout();
+            rows.heading(t(n::TEXT_TO_SPEECH_TITLE), None)
+                .row(t(n::ENABLE_TTS), Some(t(n::ENABLE_TTS_DESCRIPTION)))
+                .row(&adjust_speed, Some(&accessibility_link))
                 .with(
-                    n::AUTOMATIC_NARRATION,
-                    Some(n::AUTOMATIC_NARRATION_DESCRIPTION),
-                    [
+                    t(n::AUTOMATIC_NARRATION),
+                    Some(t(n::AUTOMATIC_NARRATION_DESCRIPTION)),
+                    translated(&[
                         n::EVERY_CHANNEL,
                         n::EVERY_CHANNEL_DESCRIPTION,
                         n::ACTIVE_CHANNEL_ONLY,
                         n::ACTIVE_CHANNEL_ONLY_DESCRIPTION,
                         n::NEVER_AUTOMATICALLY,
                         n::NEVER_AUTOMATICALLY_DESCRIPTION,
-                    ],
+                    ]),
                 );
         }
     }
 }
 
+/// The callout of the text-to-speech section as it draws it, one message with the link as
+/// its tag (`ADJUST_SPEED_SENTENCE`): the words before the link, and the link.
+fn adjust_speed_callout() -> (String, String) {
+    use notifications as n;
+    let mut words = String::new();
+    let mut link = String::new();
+    for part in t_rich(n::ADJUST_SPEED_SENTENCE, &[]) {
+        match part {
+            Part::Text(plain) if words.is_empty() => plain.trim().clone_into(&mut words),
+            Part::Tag(_, inner) if link.is_empty() => link = notifications::plain_text(&inner),
+            Part::Text(_) | Part::Tag(..) => {}
+        }
+    }
+    if words.is_empty() {
+        t(n::ADJUST_SPEED).clone_into(&mut words);
+    }
+    (words, link)
+}
+
 fn voice_items(rows: &mut Rows<'_>, model: &voice_video::VoiceVideoModel) {
     use voice_video::{devices, entrance, mic_test, processing, soundboard};
-    rows.heading(devices::TITLE, None)
-        .row(devices::INPUT_DEVICE, None)
-        .row(devices::OUTPUT_DEVICE, None)
+    rows.heading(t(devices::TITLE), None)
+        .row(t(devices::INPUT_DEVICE), None)
+        .row(t(devices::OUTPUT_DEVICE), None)
         .row(
-            devices::SOUNDS_OUTPUT_LABEL,
-            Some(devices::SOUNDS_OUTPUT_HELP),
+            t(devices::SOUNDS_OUTPUT_LABEL),
+            Some(t(devices::SOUNDS_OUTPUT_HELP)),
         );
-    rows.heading(voice_video::VOLUME, None)
-        .row(voice_video::INPUT_VOLUME, None)
-        .row(voice_video::OUTPUT_VOLUME, None);
+    rows.heading(t(voice_video::VOLUME), None)
+        .row(t(voice_video::INPUT_VOLUME), None)
+        .row(t(voice_video::OUTPUT_VOLUME), None);
     let processing_model = &model.processing;
-    let mut section = rows.heading(processing::TITLE, None);
+    let mut section = rows.heading(t(processing::TITLE), None);
     for &mode in flaxative_core::voice::VoiceProcessingMode::ALL {
-        let (name, description) = processing::profile_text(mode);
+        let (name, description) = processing::profile_text_shown(mode);
         section.row(name, Some(description));
     }
     if let Some(ptt) = &processing_model.ptt {
-        section.row(processing::PUSH_TO_TALK, None);
+        section.row(t(processing::PUSH_TO_TALK), None);
         if ptt.details.is_some() {
-            section.row(processing::SHORTCUT, None).row(
-                processing::RELEASE_DELAY,
-                Some(processing::RELEASE_DELAY_DESCRIPTION),
+            section.row(t(processing::SHORTCUT), None).row(
+                t(processing::RELEASE_DELAY),
+                Some(t(processing::RELEASE_DELAY_DESCRIPTION)),
             );
         }
     }
     section.row_if(
         processing_model.studio_stereo.is_some(),
-        processing::STEREO_MICROPHONE,
-        Some(processing::STEREO_MICROPHONE_DESCRIPTION),
+        t(processing::STEREO_MICROPHONE),
+        Some(t(processing::STEREO_MICROPHONE_DESCRIPTION)),
     );
     if let Some(custom) = &processing_model.custom {
         section.with(
-            processing::AUTO_THRESHOLD,
+            t(processing::AUTO_THRESHOLD),
             None,
-            processing::THRESHOLD_KEYWORDS,
+            translated(&processing::THRESHOLD_KEYWORDS),
         );
         if custom.vad_threshold.is_some() {
             section.with(
-                processing::ACTIVITY_THRESHOLD,
+                t(processing::ACTIVITY_THRESHOLD),
                 None,
-                processing::THRESHOLD_KEYWORDS,
+                translated(&processing::THRESHOLD_KEYWORDS),
             );
         }
         section
-            .row(processing::NOISE_SUPPRESSION, None)
-            .row(processing::ECHO_CANCELLATION, None)
+            .row(t(processing::NOISE_SUPPRESSION), None)
+            .row(t(processing::ECHO_CANCELLATION), None)
             .row(
-                processing::STEREO_MICROPHONE,
-                Some(processing::STEREO_MICROPHONE_DESCRIPTION),
+                t(processing::STEREO_MICROPHONE),
+                Some(t(processing::STEREO_MICROPHONE_DESCRIPTION)),
             );
     }
     section.row_if(
         processing_model.auto_gain.is_some(),
-        processing::AUTO_GAIN,
-        Some(processing::AUTO_GAIN_DESCRIPTION),
+        t(processing::AUTO_GAIN),
+        Some(t(processing::AUTO_GAIN_DESCRIPTION)),
     );
-    rows.heading_with(mic_test::TITLE, mic_test::KEYWORDS);
-    rows.heading(entrance::TITLE, None);
+    rows.heading_with(t(mic_test::TITLE), translated(&mic_test::KEYWORDS));
+    rows.heading(t(entrance::TITLE), None);
     // Only on an instance that has the soundboard, as the page (#1407).
     if model.soundboard.is_some() {
-        rows.heading(soundboard::TITLE, None)
+        rows.heading(t(soundboard::TITLE), None)
             .row(
-                soundboard::PLAY_SOUNDS,
-                Some(soundboard::PLAY_SOUNDS_DESCRIPTION),
+                t(soundboard::PLAY_SOUNDS),
+                Some(t(soundboard::PLAY_SOUNDS_DESCRIPTION)),
             )
-            .row(soundboard::VOLUME, None);
+            .row(t(soundboard::VOLUME), None);
     }
-    rows.heading(soundboard::CHANNELS_TITLE, None).row(
-        soundboard::CONNECTION_IDS,
-        Some(soundboard::CONNECTION_IDS_DESCRIPTION),
+    rows.heading(t(soundboard::CHANNELS_TITLE), None).row(
+        t(soundboard::CONNECTION_IDS),
+        Some(t(soundboard::CONNECTION_IDS_DESCRIPTION)),
     );
 }
 
@@ -705,54 +872,66 @@ fn privacy_items(rows: &mut Rows<'_>, panel: &privacy::PrivacyPanel) {
     use privacy::PrivacyPanel;
     match panel {
         PrivacyPanel::Profile { .. } => {
-            rows.heading(p::PROFILE_PRIVACY, None).with(
-                p::WHO_CAN_SEE_YOUR_PROFILE,
+            rows.heading(t(p::PROFILE_PRIVACY), None).with(
+                t(p::WHO_CAN_SEE_YOUR_PROFILE),
                 None,
-                [
+                translated(&[
                     p::ALL_COMMUNITIES,
                     p::ALL_COMMUNITIES_DESCRIPTION,
                     p::SMALL_COMMUNITIES,
                     p::SMALL_COMMUNITIES_DESCRIPTION,
                     p::FRIENDS_ONLY,
                     p::FRIENDS_ONLY_DESCRIPTION,
-                ],
+                ]),
             );
         }
         PrivacyPanel::Connections { .. } => {
-            rows.heading(p::FRIENDS_AND_DIRECT_MESSAGES, None)
-                .row(p::FRIEND_REQUESTS, Some(p::FRIEND_REQUESTS_DESCRIPTION))
-                .row(p::EVERYONE, Some(p::EVERYONE_DESCRIPTION))
+            rows.heading(t(p::FRIENDS_AND_DIRECT_MESSAGES), None)
                 .row(
-                    p::FRIENDS_OF_FRIENDS,
-                    Some(p::FRIENDS_OF_FRIENDS_DESCRIPTION),
+                    t(p::FRIEND_REQUESTS),
+                    Some(t(p::FRIEND_REQUESTS_DESCRIPTION)),
                 )
-                .row(p::COMMUNITY_MEMBERS, Some(p::COMMUNITY_MEMBERS_DESCRIPTION))
-                .row(p::DIRECT_MESSAGES, Some(p::DIRECT_MESSAGES_DESCRIPTION))
-                .row(p::ALLOW_MEMBER_DMS, Some(p::ALLOW_MEMBER_DMS_DESCRIPTION))
-                .row(p::ALLOW_BOT_DMS, Some(p::ALLOW_BOT_DMS_DESCRIPTION));
+                .row(t(p::EVERYONE), Some(t(p::EVERYONE_DESCRIPTION)))
+                .row(
+                    t(p::FRIENDS_OF_FRIENDS),
+                    Some(t(p::FRIENDS_OF_FRIENDS_DESCRIPTION)),
+                )
+                .row(
+                    t(p::COMMUNITY_MEMBERS),
+                    Some(t(p::COMMUNITY_MEMBERS_DESCRIPTION)),
+                )
+                .row(
+                    t(p::DIRECT_MESSAGES),
+                    Some(t(p::DIRECT_MESSAGES_DESCRIPTION)),
+                )
+                .row(
+                    t(p::ALLOW_MEMBER_DMS),
+                    Some(t(p::ALLOW_MEMBER_DMS_DESCRIPTION)),
+                )
+                .row(t(p::ALLOW_BOT_DMS), Some(t(p::ALLOW_BOT_DMS_DESCRIPTION)));
         }
         PrivacyPanel::Communication { .. } => {
-            rows.heading(p::COMMUNICATION, None)
-                .row(p::INCOMING_CALLS, Some(p::INCOMING_CALLS_DESCRIPTION))
-                .row(p::ALLOWED_CALLERS, None)
-                .row(p::CALLS_SILENTLY, Some(p::CALLS_SILENTLY_DESCRIPTION))
-                .row(p::GROUP_CHATS, Some(p::GROUP_CHATS_DESCRIPTION))
-                .row(p::ALLOWED_INVITES, None);
+            rows.heading(t(p::COMMUNICATION), None)
+                .row(t(p::INCOMING_CALLS), Some(t(p::INCOMING_CALLS_DESCRIPTION)))
+                .row(t(p::ALLOWED_CALLERS), None)
+                .row(t(p::CALLS_SILENTLY), Some(t(p::CALLS_SILENTLY_DESCRIPTION)))
+                .row(t(p::GROUP_CHATS), Some(t(p::GROUP_CHATS_DESCRIPTION)))
+                .row(t(p::ALLOWED_INVITES), None);
         }
         PrivacyPanel::Activity { .. } => {
-            rows.heading(p::ACTIVITY_SHARING, None).row(
-                p::SHARE_VOICE_ACTIVITY,
-                Some(p::SHARE_VOICE_ACTIVITY_DESCRIPTION),
+            rows.heading(t(p::ACTIVITY_SHARING), None).row(
+                t(p::SHARE_VOICE_ACTIVITY),
+                Some(t(p::SHARE_VOICE_ACTIVITY_DESCRIPTION)),
             );
         }
         PrivacyPanel::Export { downloadable, .. } => {
-            rows.heading(p::DATA_EXPORT, Some(p::EXPORT_DESCRIPTION))
-                .row(p::EXPORT_MY_DATA, None)
-                .row_if(*downloadable, p::DOWNLOAD_EXPORT, None);
+            rows.heading(t(p::DATA_EXPORT), Some(t(p::EXPORT_DESCRIPTION)))
+                .row(t(p::EXPORT_MY_DATA), None)
+                .row_if(*downloadable, t(p::DOWNLOAD_EXPORT), None);
         }
         PrivacyPanel::Deletion => {
-            rows.heading(p::DATA_DELETION, Some(p::DELETE_DESCRIPTION))
-                .row(p::DELETE_MY_MESSAGES, None);
+            rows.heading(t(p::DATA_DELETION), Some(t(p::DELETE_DESCRIPTION)))
+                .row(t(p::DELETE_MY_MESSAGES), None);
         }
     }
 }
@@ -763,94 +942,97 @@ fn accessibility_items(rows: &mut Rows<'_>, panel: accessibility::AccessibilityP
     match panel {
         // Read aloud (Task 15).
         AccessibilityPanel::Tts(tts) => {
-            rows.heading(a::TEXT_TO_SPEECH, None)
+            rows.heading(t(a::TEXT_TO_SPEECH), None)
                 .row(
-                    a::SPEECH_PLAYBACK_SPEED,
-                    Some(a::SPEECH_PLAYBACK_SPEED_DESCRIPTION),
+                    t(a::SPEECH_PLAYBACK_SPEED),
+                    Some(t(a::SPEECH_PLAYBACK_SPEED_DESCRIPTION)),
                 )
-                .row(a::NATURAL_VOICE, Some(a::NATURAL_VOICE_DESCRIPTION))
-                .row_if(tts.narrator.is_some(), a::NARRATOR_VOICE, None)
+                .row(t(a::NATURAL_VOICE), Some(t(a::NATURAL_VOICE_DESCRIPTION)))
+                .row_if(tts.narrator.is_some(), t(a::NARRATOR_VOICE), None)
                 .row(
-                    if tts.sample_playing {
+                    t(if tts.sample_playing {
                         a::SILENCE_SAMPLE
                     } else {
                         a::PLAY_SAMPLE
-                    },
-                    Some(a::SAMPLE_DESCRIPTION),
+                    }),
+                    Some(t(a::SAMPLE_DESCRIPTION)),
                 );
         }
         AccessibilityPanel::Visual(visual) => {
-            rows.heading(a::VISUAL, None)
-                .row(a::SATURATION, None)
-                .row(a::ALWAYS_UNDERLINE_LINKS, None)
-                .row(a::DIM_STRIKETHROUGH_TEXT, None)
+            rows.heading(t(a::VISUAL), None)
+                .row(t(a::SATURATION), None)
+                .row(t(a::ALWAYS_UNDERLINE_LINKS), None)
+                .row(t(a::DIM_STRIKETHROUGH_TEXT), None)
                 .row(
-                    a::SHOW_MEMBER_NAME_STYLES,
-                    Some(a::SHOW_MEMBER_NAME_STYLES_DESCRIPTION),
+                    t(a::SHOW_MEMBER_NAME_STYLES),
+                    Some(t(a::SHOW_MEMBER_NAME_STYLES_DESCRIPTION)),
                 )
                 .row_if(
                     visual.show_community_tags.is_some(),
-                    a::SHOW_COMMUNITY_TAGS,
-                    Some(a::SHOW_COMMUNITY_TAGS_DESCRIPTION),
+                    t(a::SHOW_COMMUNITY_TAGS),
+                    Some(t(a::SHOW_COMMUNITY_TAGS_DESCRIPTION)),
                 )
                 .with(
-                    a::DM_MESSAGE_PREVIEWS,
+                    t(a::DM_MESSAGE_PREVIEWS),
                     None,
-                    [
+                    translated(&[
                         a::ALL_MESSAGES,
                         a::ALL_MESSAGES_DESCRIPTION,
                         a::UNREAD_DMS_ONLY,
                         a::UNREAD_DMS_ONLY_DESCRIPTION,
                         a::NONE,
                         a::NONE_DESCRIPTION,
-                    ],
+                    ]),
                 );
         }
         AccessibilityPanel::Keyboard(_) => {
-            rows.heading(a::KEYBOARD, None)
-                .row(a::SHOW_FOCUS_RING, None)
-                .row(a::CONFIRM_BEFORE_STARTING_CALLS, None);
+            rows.heading(t(a::KEYBOARD), None)
+                .row(t(a::SHOW_FOCUS_RING), None)
+                .row(t(a::CONFIRM_BEFORE_STARTING_CALLS), None);
         }
         AccessibilityPanel::Animation(model) => {
-            rows.heading(a::ANIMATION, None)
-                .row(a::PLAY_ANIMATED_EMOJIS, model.emoji_description)
-                .row(a::AUTOPLAY_GIFS, model.gif_description)
+            rows.heading(t(a::ANIMATION), None)
+                .row(t(a::PLAY_ANIMATED_EMOJIS), model.emoji_description.map(t))
+                .row(t(a::AUTOPLAY_GIFS), model.gif_description.map(t))
                 .row(
-                    a::PLAY_GIFS_IN_PICKER,
-                    Some(a::PLAY_GIFS_IN_PICKER_DESCRIPTION),
+                    t(a::PLAY_GIFS_IN_PICKER),
+                    Some(t(a::PLAY_GIFS_IN_PICKER_DESCRIPTION)),
                 )
                 .with(
-                    a::STICKER_ANIMATIONS,
-                    model.sticker_description,
-                    [
+                    t(a::STICKER_ANIMATIONS),
+                    model.sticker_description.map(t),
+                    translated(&[
                         a::ALWAYS_ANIMATE,
                         a::ALWAYS_ANIMATE_DESCRIPTION,
                         a::ANIMATE_ON_INTERACTION,
                         a::ANIMATE_ON_INTERACTION_DESCRIPTION,
                         a::NEVER_ANIMATE,
                         a::NEVER_ANIMATE_DESCRIPTION,
-                    ],
+                    ]),
                 );
         }
         AccessibilityPanel::Motion(model) => {
-            rows.heading(a::MOTION, None)
+            rows.heading(t(a::MOTION), None)
                 .row(
-                    a::SYNC_REDUCED_MOTION,
-                    Some(if model.sync_available {
+                    t(a::SYNC_REDUCED_MOTION),
+                    Some(t(if model.sync_available {
                         a::SYNC_REDUCED_MOTION_DESCRIPTION
                     } else {
                         a::SYNC_UNAVAILABLE
-                    }),
+                    })),
                 )
                 .row(
-                    a::REDUCE_MOTION,
-                    Some(if model.sync {
+                    t(a::REDUCE_MOTION),
+                    Some(t(if model.sync {
                         a::REDUCE_MOTION_SYSTEM
                     } else {
                         a::REDUCE_MOTION_MANUAL
-                    }),
+                    })),
                 )
-                .row(a::STAY_INTERACTIVE, Some(a::STAY_INTERACTIVE_DESCRIPTION));
+                .row(
+                    t(a::STAY_INTERACTIVE),
+                    Some(t(a::STAY_INTERACTIVE_DESCRIPTION)),
+                );
         }
     }
 }
@@ -1249,7 +1431,7 @@ pub fn field<'a>(state: &State) -> Element<'a, super::Message> {
     let search = |message| super::Message::Search(message);
     let query = state.query.as_str();
     let clearable = state.clearable();
-    let input = text_input(PLACEHOLDER, query)
+    let input = text_input(t(PLACEHOLDER), query)
         .id(INPUT_ID)
         .on_input(move |query| search(Message::Query(query)))
         .on_submit_maybe(state.chosen().map(|row| search(Message::Open(row))))
@@ -1385,7 +1567,7 @@ pub fn filter_nav(groups: &[super::NavGroup], state: &State) -> Vec<super::NavGr
 /// line-height: 1.25rem; color: var(--text-tertiary) }`.
 pub fn nav_no_results<'a>() -> Element<'a, super::Message> {
     container(
-        text(NO_SETTINGS_FOUND)
+        text(t(NO_SETTINGS_FOUND))
             .size(14)
             .line_height(Pixels(20.0))
             .style(palette::text::muted),
@@ -1430,15 +1612,16 @@ pub fn results<'a>(state: &State) -> Element<'a, super::Message> {
     if state.results.is_empty() {
         return container(
             column![
-                text(NO_SETTINGS_FOUND)
+                text(t(NO_SETTINGS_FOUND))
                     .size(EMPTY_TITLE_SIZE)
                     .line_height(Pixels(EMPTY_TITLE_LINE_HEIGHT))
                     .font(FONT_SANS_SEMIBOLD),
-                text(TRY_SEARCHING)
-                    .size(14)
-                    .line_height(1.5)
-                    .style(palette::text::secondary)
-                    .align_x(Center),
+                crate::theme::fonts::centre_lines(
+                    text(t(TRY_SEARCHING))
+                        .size(14)
+                        .line_height(1.5)
+                        .style(palette::text::secondary)
+                ),
             ]
             .spacing(spacing.s2)
             .align_x(Center)

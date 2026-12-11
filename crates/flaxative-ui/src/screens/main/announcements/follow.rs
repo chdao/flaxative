@@ -14,12 +14,14 @@
 
 use flaxative_core::selectors::{can_follow, follow_targets};
 use flaxative_core::{App, UserAction};
+use flaxative_i18n::{msg, t};
 use fluxer_proto::{ChannelType, Snowflake};
 use iced::widget::text::{LineHeight, Wrapping};
 use iced::widget::{Column, button, column, container, row, space, svg, text};
 use iced::{Center, Fill, Padding, Pixels, border};
 
 use crate::Element;
+use crate::screens::login::centred;
 use crate::screens::main::acronym;
 use crate::screens::main::message_actions::confirm::{self, card_style};
 use crate::theme::fonts::{FONT_SANS_BOLD, FONT_SANS_MEDIUM, FONT_SANS_SEMIBOLD};
@@ -29,29 +31,31 @@ use crate::theme::{Theme, palette};
 use crate::widgets::button as buttons;
 
 /// `FOLLOW_DESCRIPTOR`: the header button and the modal's button.
-pub const FOLLOW: &str = "Follow";
+pub const FOLLOW: &str = msg!("Follow");
 /// `FOLLOW_CHANNEL_DESCRIPTOR`: the header button's accessible name.
-pub const FOLLOW_CHANNEL: &str = "Follow channel";
+pub const FOLLOW_CHANNEL: &str = msg!("Follow channel");
 /// `FOLLOW_CHANNEL_TITLE_DESCRIPTOR`.
-pub const TITLE: &str = "Follow this channel";
+pub const TITLE: &str = msg!("Follow this channel");
 /// The line under the title.
-pub const DESCRIPTION: &str = "Choose where its published messages should go. You can unfollow \
-                               any time in Community settings → Webhooks.";
+pub const DESCRIPTION: &str = msg!(
+    "Choose where its published messages should go. You can unfollow any time in Community \
+     settings → Webhooks."
+);
 /// `SEND_TO_LABEL_DESCRIPTOR`.
-pub const COMMUNITY: &str = "Community";
+pub const COMMUNITY: &str = msg!("Community");
 /// `SELECT_CHANNEL_LABEL_DESCRIPTOR`.
-pub const CHANNEL: &str = "Channel";
+pub const CHANNEL: &str = msg!("Channel");
 /// `SELECT_A_COMMUNITY_DESCRIPTOR`.
-pub const SELECT_COMMUNITY: &str = "Select a community";
+pub const SELECT_COMMUNITY: &str = msg!("Select a community");
 /// `SELECT_A_CHANNEL_DESCRIPTOR`.
-pub const SELECT_CHANNEL: &str = "Select a channel";
+pub const SELECT_CHANNEL: &str = msg!("Select a channel");
 /// The footnote under the pickers.
-pub const HINT: &str = "Communities and channels where you can't manage webhooks are hidden.";
+pub const HINT: &str = msg!("Communities and channels where you can't manage webhooks are hidden.");
 /// The empty state when the user may add a webhook nowhere.
 pub const EMPTY: &str =
-    "You can't manage webhooks in any community. Ask an admin to follow this channel.";
+    msg!("You can't manage webhooks in any community. Ask an admin to follow this channel.");
 /// `UNKNOWN_CHANNEL_DESCRIPTOR`.
-const UNKNOWN_CHANNEL: &str = "Unknown channel";
+const UNKNOWN_CHANNEL: &str = msg!("Unknown channel");
 
 /// `.root.small { width: 27.5rem }`.
 const WIDTH: f32 = confirm::WIDTH;
@@ -181,7 +185,7 @@ fn channel_option(app: &App, channel: Snowflake) -> PickOption {
         name: found
             .and_then(|channel| channel.name.as_deref())
             .map_or_else(
-                || UNKNOWN_CHANNEL.to_owned(),
+                || t(UNKNOWN_CHANNEL).to_owned(),
                 |name| flaxative_core::channel_name::plain(name).into_owned(),
             ),
         detail: found
@@ -286,7 +290,7 @@ pub fn update(state: &mut Option<State>, message: Message, app: &App) -> Vec<Use
 /// fitContent`), after the channel's name.
 pub fn header_button<'a, M: Clone + 'a>(on_press: M) -> Element<'a, M> {
     button(
-        text(FOLLOW)
+        text(t(FOLLOW))
             .size(13.0)
             .line_height(LineHeight::Absolute(Pixels(16.0)))
             .font(FONT_SANS_SEMIBOLD),
@@ -325,43 +329,37 @@ pub fn over<'a, M: Clone + 'a>(
 pub fn view<'a>(model: &FollowModel) -> Element<'a, Message> {
     let mut content = Column::new().spacing(DARK.spacing.s4).push(
         column![
-            text(TITLE)
-                .size(TITLE_SIZE)
-                .line_height(LineHeight::Absolute(Pixels(TITLE_LINE)))
-                .font(FONT_SANS_BOLD)
-                .width(Fill)
-                .align_x(Center),
-            text(DESCRIPTION)
-                .size(BODY_SIZE)
-                .line_height(LineHeight::Absolute(Pixels(BODY_LINE)))
-                .width(Fill)
-                .align_x(Center)
-                .style(muted),
+            centred(
+                text(t(TITLE))
+                    .size(TITLE_SIZE)
+                    .line_height(LineHeight::Absolute(Pixels(TITLE_LINE)))
+                    .font(FONT_SANS_BOLD)
+            ),
+            centred(
+                text(t(DESCRIPTION))
+                    .size(BODY_SIZE)
+                    .line_height(LineHeight::Absolute(Pixels(BODY_LINE)))
+                    .style(muted)
+            ),
         ]
         .spacing(DARK.spacing.s2),
     );
     if model.empty {
         content = content.push(
-            container(
-                text(EMPTY)
-                    .size(BODY_SIZE)
-                    .width(Fill)
-                    .align_x(Center)
-                    .style(muted),
-            )
-            .padding(DARK.spacing.s4)
-            .width(Fill)
-            .style(|theme: &Theme| container::Style {
-                background: Some(theme.colors().background_tertiary.into()),
-                border: border::rounded(DARK.radii.lg),
-                ..container::Style::default()
-            }),
+            container(centred(text(t(EMPTY)).size(BODY_SIZE).style(muted)))
+                .padding(DARK.spacing.s4)
+                .width(Fill)
+                .style(|theme: &Theme| container::Style {
+                    background: Some(theme.colors().background_tertiary.into()),
+                    border: border::rounded(DARK.radii.lg),
+                    ..container::Style::default()
+                }),
         );
     } else {
         content = content
             .push(picker(
-                COMMUNITY,
-                SELECT_COMMUNITY,
+                t(COMMUNITY),
+                t(SELECT_COMMUNITY),
                 model.guild.as_ref(),
                 &model.guilds,
                 Picker::Community,
@@ -369,8 +367,8 @@ pub fn view<'a>(model: &FollowModel) -> Element<'a, Message> {
                 true,
             ))
             .push(picker(
-                CHANNEL,
-                SELECT_CHANNEL,
+                t(CHANNEL),
+                t(SELECT_CHANNEL),
                 model.channel.as_ref(),
                 &model.channels,
                 Picker::Channel,
@@ -378,13 +376,13 @@ pub fn view<'a>(model: &FollowModel) -> Element<'a, Message> {
                 model.guild.is_some(),
             ))
             .push(
-                text(HINT)
+                text(t(HINT))
                     .size(HINT_SIZE)
                     .line_height(LineHeight::Absolute(Pixels(HINT_LINE)))
                     .style(muted),
             );
     }
-    let submit = buttons::primary(FOLLOW);
+    let submit = buttons::primary(t(FOLLOW));
     let submit = if model.can_submit {
         submit.on_press(Message::Submit)
     } else {
@@ -392,7 +390,7 @@ pub fn view<'a>(model: &FollowModel) -> Element<'a, Message> {
     };
     let footer = row![
         space().width(Fill),
-        buttons::secondary(confirm::CANCEL).on_press(Message::Cancel),
+        buttons::secondary(t(confirm::CANCEL)).on_press(Message::Cancel),
         submit,
     ]
     .spacing(DARK.spacing.s2);

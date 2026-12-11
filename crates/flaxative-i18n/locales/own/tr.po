@@ -1,0 +1,2752 @@
+# Machine translated for Flaxative, not reviewed by a native speaker.
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: tr\n"
+
+msgid " - Camera on"
+msgstr " - Kamera açık"
+
+msgid "\"Themes\""
+msgstr "\"Temalar\""
+
+msgid "#000000, rgb(...), red"
+msgstr "#000000, rgb(...), red"
+
+msgid "+{count} more"
+msgstr "+{count} daha"
+
+msgid "1 to 4 letters or digits."
+msgstr "1 ile 4 arası harf veya rakam."
+
+msgid "3 Billion Devices Run Fluxer."
+msgstr "3 Milyar Cihazda Fluxer Çalışıyor."
+
+msgid "9/10 dentists recommend Fluxer."
+msgstr "Her 10 diş hekiminden 9’u Fluxer’ı öneriyor."
+
+msgid "A hardware encoder was expected for this codec."
+msgstr "Bu kodek için bir donanım kodlayıcı bekleniyordu."
+
+msgid "A small panel shows who is in your call and who is talking while another app is in front."
+msgstr "Başka bir uygulama öndeyken küçük bir panel, aramanızda kimlerin olduğunu ve kimin konuştuğunu gösterir."
+
+msgid "A tag has at most 4 characters."
+msgstr "Bir etiket en fazla 4 karakter olabilir."
+
+msgid "AV1 (turned off in settings)"
+msgstr "AV1 (ayarlarda kapalı)"
+
+msgid "Add Reaction"
+msgstr "Tepki ekle"
+
+msgid "Add a game"
+msgstr "Oyun ekle"
+
+msgid "Add a shortcut"
+msgstr "Kısayol ekle"
+
+msgid "Add passkeys in the web app."
+msgstr "Geçiş anahtarlarını web uygulamasında ekleyin."
+
+msgid "Add shortcut"
+msgstr "Kısayol ekle"
+
+msgid "Added"
+msgstr "Eklendi"
+
+msgid "Adjust each setting yourself: noise suppression, echo cancellation, and gain."
+msgstr "Her ayarı kendiniz düzenleyin: gürültü engelleme, yankı engelleme ve kazanç."
+
+msgid "Adjust playback speed in"
+msgstr "Oynatma hızını şuradan ayarlayın:"
+
+msgid "Admins paused invites — you can't join right now."
+msgstr "Yöneticiler davetleri duraklattı — şu anda katılamazsınız."
+
+msgid "After careful consideration, we have decided we did, in fact, need loading lines."
+msgstr "Uzun uzun düşündükten sonra, yükleme satırlarına gerçekten ihtiyacımız olduğuna karar verdik."
+
+msgid "Albanian (Albania)"
+msgstr "Arnavutça (Arnavutluk)"
+
+msgid "Always show spoiler content in channels where you have the \"Manage messages\" permission"
+msgstr "\"Mesajları yönet\" iznine sahip olduğunuz kanallarda spoiler içeriğini her zaman göster"
+
+msgid "American English"
+msgstr "Amerikan İngilizcesi"
+
+msgid "Animated"
+msgstr "Hareketli"
+
+msgid "Animated avatars (GIF, APNG, WebP) are not available on this instance. Upload a static image instead."
+msgstr "Hareketli avatarlar (GIF, APNG, WebP) bu sunucuda kullanılamıyor. Bunun yerine sabit bir resim yükleyin."
+
+msgid "Another {productName} window is installing the update."
+msgstr "Başka bir {productName} penceresi güncellemeyi yüklüyor."
+
+msgid "Any value from 60 to 63072000 seconds."
+msgstr "60 ile 63072000 saniye arasında herhangi bir değer."
+
+msgid "Approve only on {host}. If the page is on another address, cancel."
+msgstr "Yalnızca {host} üzerinde onaylayın. Sayfa başka bir adresteyse iptal edin."
+
+msgctxt "calendar-month-short"
+msgid "Apr"
+msgstr "Nis"
+
+msgctxt "calendar-month"
+msgid "April"
+msgstr "Nisan"
+
+msgid "Arabic (Egypt)"
+msgstr "Arapça (Mısır)"
+
+msgid "Arabic (Saudi Arabia)"
+msgstr "Arapça (Suudi Arabistan)"
+
+msgid "Arabic (United Arab Emirates)"
+msgstr "Arapça (Birleşik Arap Emirlikleri)"
+
+msgid "Archived"
+msgstr "Arşivlendi"
+
+msgid "Archived posts are hidden. Start a new post, or show them below."
+msgstr "Arşivlenen gönderiler gizlidir. Yeni bir gönderi başlatın veya aşağıda gösterin."
+
+msgid "Are you sure you want to revoke the ban for {username}? They will be able to rejoin the community."
+msgstr "{username} için yasağı kaldırmak istediğinizden emin misiniz? Topluluğa yeniden katılabilecek."
+
+msgid "Aren't you supposed to be sleeping?"
+msgstr "Senin uyuyor olman gerekmiyor muydu?"
+
+msgid "Asking the instance for a code…"
+msgstr "Sunucudan kod isteniyor…"
+
+msgid "Asking {host} for a sign-in code…"
+msgstr "{host} adresinden giriş kodu isteniyor…"
+
+msgctxt "calendar-month-short"
+msgid "Aug"
+msgstr "Ağu"
+
+msgctxt "calendar-month"
+msgid "August"
+msgstr "Ağustos"
+
+msgid "Australian English"
+msgstr "Avustralya İngilizcesi"
+
+msgid "Austrian German"
+msgstr "Avusturya Almancası"
+
+msgid "Automatic uses the GPU your display is on, then another GPU (discrete before integrated), then the software encoder. A GPU picked here is tried alone, then the software encoder."
+msgstr "Otomatik, önce ekranınızın bağlı olduğu GPU’yu, sonra başka bir GPU’yu (harici, dahiliden önce), ardından yazılım kodlayıcıyı kullanır. Burada seçilen bir GPU tek başına denenir, ardından yazılım kodlayıcı."
+
+msgid "Automatically play GIFs when Fluxer is focused"
+msgstr "Fluxer odaktayken GIF’leri otomatik oynat"
+
+msgid "Automatically screen messages for explicit content in channels not marked for mature content."
+msgstr "Yetişkin içerik olarak işaretlenmemiş kanallardaki mesajları müstehcen içerik için otomatik tara."
+
+msgid "Awning"
+msgstr "Tente"
+
+msgid "Background effects aren't available right now. Your camera is fully blurred until you choose \"No background\"."
+msgstr "Arka plan efektleri şu anda kullanılamıyor. \"Arka plan yok\" seçeneğini seçene kadar kameranız tamamen bulanıklaştırılır."
+
+msgid "Background image is too large. Choose a file smaller than 10 MB."
+msgstr "Arka plan resmi çok büyük. 10 MB’tan küçük bir dosya seçin."
+
+msgid "Backgrounds"
+msgstr "Arka planlar"
+
+msgid "Badge"
+msgstr "Rozet"
+
+msgid "Bangla (Bangladesh)"
+msgstr "Bengalce (Bangladeş)"
+
+msgid "Bangla (India)"
+msgstr "Bengalce (Hindistan)"
+
+msgid "Banner and font reset."
+msgstr "Afiş ve yazı tipi sıfırlandı."
+
+msgid "Banner blocked in this community."
+msgstr "Afiş bu toplulukta engellendi."
+
+msgid "Banner file is too large. Choose a file smaller than {0}."
+msgstr "Afiş dosyası çok büyük. {0} boyutundan küçük bir dosya seçin."
+
+msgid "Banner name"
+msgstr "Afiş adı"
+
+msgid "Banners"
+msgstr "Afişler"
+
+msgid "Banners behind names and custom name fonts in the member list."
+msgstr "Üye listesinde adların arkasındaki afişler ve özel ad yazı tipleri."
+
+msgid "Banners from other communities"
+msgstr "Diğer topluluklardan afişler"
+
+msgid "Bans"
+msgstr "Yasaklar"
+
+msgid "Belarusian (Belarus)"
+msgstr "Belarusça (Belarus)"
+
+msgid "Block banner"
+msgstr "Afişi engelle"
+
+msgid "Block the banner “{banner}” in this community? Everyone wearing it here loses it, and unblocking it later does not give it back."
+msgstr "“{banner}” afişi bu toplulukta engellensin mi? Burada onu takan herkes kaybeder ve daha sonra engeli kaldırmak afişi geri vermez."
+
+msgid "Block this banner here"
+msgstr "Bu afişi burada engelle"
+
+msgid "Block this banner in this community? Everyone wearing it here loses it, and unblocking it later does not give it back."
+msgstr "Bu afiş bu toplulukta engellensin mi? Burada onu takan herkes kaybeder ve daha sonra engeli kaldırmak afişi geri vermez."
+
+msgid "Block this member's banner here"
+msgstr "Bu üyenin afişini burada engelle"
+
+msgid "Blueprint"
+msgstr "Plan"
+
+msgid "Borealis"
+msgstr "Kuzey Işıkları"
+
+msgid "Bottom left"
+msgstr "Sol alt"
+
+msgid "Bottom right"
+msgstr "Sağ alt"
+
+msgid "Brazilian Portuguese"
+msgstr "Brezilya Portekizcesi"
+
+msgid "British English"
+msgstr "İngiliz İngilizcesi"
+
+msgid "Browse…"
+msgstr "Gözat…"
+
+msgid "Built-in banners"
+msgstr "Yerleşik afişler"
+
+msgid "Built-in banners are not available on this connection right now."
+msgstr "Yerleşik afişler şu anda bu bağlantıda kullanılamıyor."
+
+msgid "Built-in banners aren't available to you here."
+msgstr "Yerleşik afişler burada sizin için kullanılamıyor."
+
+msgid "Built-in banners aren't shown right now. Members see the banner below instead."
+msgstr "Yerleşik afişler şu anda gösterilmiyor. Üyeler bunun yerine aşağıdaki afişi görür."
+
+msgid "Built-in shortcuts"
+msgstr "Yerleşik kısayollar"
+
+msgid "Bulgarian (Bulgaria)"
+msgstr "Bulgarca (Bulgaristan)"
+
+msgid "Camera capture isn't available on this system."
+msgstr "Kamera yakalama bu sistemde kullanılamıyor."
+
+msgid "Camera limit reached — up to {voiceChannelCameraUserLimit} people can share video in this channel."
+msgstr "Kamera sınırına ulaşıldı — bu kanalda en fazla {voiceChannelCameraUserLimit} kişi video paylaşabilir."
+
+msgid "Can't reach the instance"
+msgstr "Sunucuya ulaşılamıyor"
+
+msgid "Canadian English"
+msgstr "Kanada İngilizcesi"
+
+msgid "Canadian French"
+msgstr "Kanada Fransızcası"
+
+msgid "Cancelled: a browser sign-in was started on another account."
+msgstr "İptal edildi: başka bir hesapta tarayıcıyla giriş başlatıldı."
+
+msgid "Captured"
+msgstr "Yakalanan"
+
+msgid "Carbon"
+msgstr "Karbon"
+
+msgid "Catalan (Spain)"
+msgstr "Katalanca (İspanya)"
+
+msgid "Change in Shortcuts"
+msgstr "Kısayollar’da değiştir"
+
+msgid "Change your password in the web app."
+msgstr "Şifrenizi web uygulamasında değiştirin."
+
+msgid "Change…"
+msgstr "Değiştir…"
+
+msgid "Channels with threads can't be converted to announcement channels."
+msgstr "Alt başlıkları olan kanallar duyuru kanallarına dönüştürülemez."
+
+msgid "Chat shortcuts"
+msgstr "Sohbet kısayolları"
+
+msgid "Checking the code…"
+msgstr "Kod kontrol ediliyor…"
+
+msgid "Chinese (China)"
+msgstr "Çince (Çin)"
+
+msgid "Chinese (Hong Kong SAR China)"
+msgstr "Çince (Hong Kong ÖİB Çin)"
+
+msgid "Chinese (Taiwan)"
+msgstr "Çince (Tayvan)"
+
+msgid "Choose a flag…"
+msgstr "Bir bayrak seçin…"
+
+msgid "Choose a sound file."
+msgstr "Bir ses dosyası seçin."
+
+msgid "Choose the time zone Fluxer uses to calculate your UTC offset for profile local time."
+msgstr "Fluxer’ın profil yerel saatiniz için UTC farkınızı hesaplarken kullanacağı saat dilimini seçin."
+
+msgid "Cobalt"
+msgstr "Kobalt"
+
+msgid "Communities listed in Explore must scan messages from all members. You can't change this setting while your community is listed in Explore."
+msgstr "Keşfet’te listelenen toplulukların tüm üyelerin mesajlarını taraması gerekir. Topluluğunuz Keşfet’te listelendiği sürece bu ayarı değiştiremezsiniz."
+
+msgid "Community tag"
+msgstr "Topluluk etiketi"
+
+msgid "Community tags"
+msgstr "Topluluk etiketleri"
+
+msgid "Community tags are not available on this connection right now."
+msgstr "Topluluk etiketleri şu anda bu bağlantıda kullanılamıyor."
+
+msgid "Congratulations! This is the special rare loading screen message!"
+msgstr "Tebrikler! Bu, özel ve nadir yükleme ekranı mesajı!"
+
+msgid "Connecting"
+msgstr "Bağlanıyor"
+
+msgid "Connecting to irc.fluxer.com:6667..."
+msgstr "irc.fluxer.com:6667 adresine bağlanılıyor..."
+
+msgid "Connection issues with {host}?"
+msgstr "{host} ile bağlantı sorunları mı var?"
+
+msgid "Contacting the instance…"
+msgstr "Sunucuyla iletişim kuruluyor…"
+
+msgid "Contours"
+msgstr "Kontur"
+
+msgid "Copies are cleared from the clipboard after 60 seconds."
+msgstr "Kopyalar 60 saniye sonra panodan silinir."
+
+msgid "Could not block the banner: {reason}"
+msgstr "Afiş engellenemedi: {reason}"
+
+msgid "Could not open the stream's audio device."
+msgstr "Yayının ses cihazı açılamadı."
+
+msgid "Could not reach the instance: {detail}"
+msgstr "Sunucuya ulaşılamadı: {detail}"
+
+msgid "Could not reset the banner and font: {reason}"
+msgstr "Afiş ve yazı tipi sıfırlanamadı: {reason}"
+
+msgid "Could not save:"
+msgstr "Kaydedilemedi:"
+
+msgid "Couldn't change nickname"
+msgstr "Takma ad değiştirilemedi"
+
+msgid "Couldn't download the update"
+msgstr "Güncelleme indirilemedi"
+
+msgid "Couldn't download. Try again."
+msgstr "İndirilemedi. Tekrar deneyin."
+
+msgid "Couldn't install the update"
+msgstr "Güncelleme yüklenemedi"
+
+msgid "Couldn't load this tag. Try again in a moment."
+msgstr "Bu etiket yüklenemedi. Birazdan tekrar deneyin."
+
+msgid "Couldn't start signing in with your browser: could not reach the instance ({detail})."
+msgstr "Tarayıcınızla giriş başlatılamadı: sunucuya ulaşılamadı ({detail})."
+
+msgid "Couldn't start signing in with your browser: {detail}"
+msgstr "Tarayıcınızla giriş başlatılamadı: {detail}"
+
+msgid "Create an invite that never expires (Invites) to offer \"Join\" on the tag card."
+msgstr "Etiket kartında \"Katıl\" seçeneğini sunmak için süresi dolmayan bir davet oluşturun (Davetler)."
+
+msgid "Create events"
+msgstr "Etkinlik oluştur"
+
+msgid "Create polls"
+msgstr "Anket oluştur"
+
+msgid "Creating the account…"
+msgstr "Hesap oluşturuluyor…"
+
+msgid "Creating the community and everything in it…"
+msgstr "Topluluk ve içindeki her şey oluşturuluyor…"
+
+msgid "Crimson"
+msgstr "Kızıl"
+
+msgid "Croatian (Croatia)"
+msgstr "Hırvatça (Hırvatistan)"
+
+msgid "Cropping animated {format} files isn't supported yet. The original image will be used."
+msgstr "Hareketli {format} dosyalarını kırpmak henüz desteklenmiyor. Orijinal resim kullanılacak."
+
+msgid "Current version {version} ({channel})"
+msgstr "Geçerli sürüm {version} ({channel})"
+
+msgid "Custom shortcuts"
+msgstr "Özel kısayollar"
+
+msgid "Custom themes are not available in Flaxative yet."
+msgstr "Özel temalar henüz Flaxative’de kullanılamıyor."
+
+msgid "Cut to 5:1 from the middle, as members will see it."
+msgstr "Üyelerin göreceği gibi ortadan 5:1 oranında kırpıldı."
+
+msgid "Czech (Czechia)"
+msgstr "Çekçe (Çekya)"
+
+msgid "Danish (Denmark)"
+msgstr "Danca (Danimarka)"
+
+msgid "Deafen shortcut"
+msgstr "Sağırlaştırma kısayolu"
+
+msgctxt "calendar-month-short"
+msgid "Dec"
+msgstr "Ara"
+
+msgctxt "calendar-month"
+msgid "December"
+msgstr "Aralık"
+
+msgid "Decoder"
+msgstr "Kod çözücü"
+
+msgid "Default shortcuts"
+msgstr "Varsayılan kısayollar"
+
+msgid "Delete this banner? Everyone wearing it loses it."
+msgstr "Bu afiş silinsin mi? Onu takan herkes kaybeder."
+
+msgid "Delete user"
+msgstr "Kullanıcıyı sil"
+
+msgid "Delete your banner? It comes off in every community where you wear it."
+msgstr "Afişiniz silinsin mi? Taktığınız her toplulukta kaldırılır."
+
+msgid "Delete {name} from your library? It stops playing wherever it is selected."
+msgstr "{name} kitaplığınızdan silinsin mi? Seçili olduğu her yerde çalmayı bırakır."
+
+msgid "Detect the games I run"
+msgstr "Çalıştırdığım oyunları algıla"
+
+msgid "Detection is not available on this system."
+msgstr "Algılama bu sistemde kullanılamıyor."
+
+msgid "Detection is turned off by the --no-games option."
+msgstr "Algılama --no-games seçeneğiyle kapatıldı."
+
+msgid "Detection is turned off for this run of Flaxative."
+msgstr "Algılama Flaxative’in bu çalıştırması için kapalı."
+
+msgid "Detection stopped after an error. Turn it off and on again to retry."
+msgstr "Algılama bir hatadan sonra durdu. Yeniden denemek için kapatıp tekrar açın."
+
+msgid "Development {product} ({commit})"
+msgstr "Geliştirme {product} ({commit})"
+
+msgid "Did you know that Fluxer spelled backwards makes no sense? Why would you do that?"
+msgstr "Fluxer’ın tersten yazılınca hiçbir anlam ifade etmediğini biliyor muydunuz? Bunu neden yapasınız ki?"
+
+msgid "Direct Messages"
+msgstr "Direkt mesajlar"
+
+msgid "Don't show {name}"
+msgstr "{name} gösterme"
+
+msgid "Download manually"
+msgstr "Elle indir"
+
+msgid "Downloading {version}…"
+msgstr "{version} indiriliyor…"
+
+msgid "Downloading {version}… {percent}%"
+msgstr "{version} indiriliyor… %{percent}"
+
+msgid "Downloading… {percent}%"
+msgstr "İndiriliyor… %{percent}"
+
+msgid "Drag to reposition your avatar and use the scroll wheel or pinch to zoom. The recommended minimum size is 256×256 pixels."
+msgstr "Avatarınızı yeniden konumlandırmak için sürükleyin, yakınlaştırmak için kaydırma tekerleğini kullanın veya iki parmakla sıkıştırın. Önerilen en küçük boyut 256×256 pikseldir."
+
+msgid "Drag to reposition your banner and use the scroll wheel or pinch to zoom. The recommended minimum size is 680×240 pixels (17:6)."
+msgstr "Afişinizi yeniden konumlandırmak için sürükleyin, yakınlaştırmak için kaydırma tekerleğini kullanın veya iki parmakla sıkıştırın. Önerilen en küçük boyut 680×240 pikseldir (17:6)."
+
+msgid "Drag to reposition your banner and use the scroll wheel or pinch to zoom. The recommended minimum size is 960×540 pixels (16:9)."
+msgstr "Afişinizi yeniden konumlandırmak için sürükleyin, yakınlaştırmak için kaydırma tekerleğini kullanın veya iki parmakla sıkıştırın. Önerilen en küçük boyut 960×540 pikseldir (16:9)."
+
+msgid "Drag to reposition your community icon and use the scroll wheel or pinch to zoom. The recommended minimum size is 256×256 pixels."
+msgstr "Topluluk simgenizi yeniden konumlandırmak için sürükleyin, yakınlaştırmak için kaydırma tekerleğini kullanın veya iki parmakla sıkıştırın. Önerilen en küçük boyut 256×256 pikseldir."
+
+msgid "Drag to reposition your group icon and use the scroll wheel or pinch to zoom. The recommended minimum size is 256×256 pixels."
+msgstr "Grup simgenizi yeniden konumlandırmak için sürükleyin, yakınlaştırmak için kaydırma tekerleğini kullanın veya iki parmakla sıkıştırın. Önerilen en küçük boyut 256×256 pikseldir."
+
+msgid "Draw the unread badge on the Flaxative taskbar button in dark gray instead of red."
+msgstr "Flaxative görev çubuğu düğmesindeki okunmamış rozetini kırmızı yerine koyu griyle çiz."
+
+msgid "Drawn by Flaxative. People on other apps see the banner below instead."
+msgstr "Flaxative tarafından çizilir. Diğer uygulamaları kullananlar bunun yerine aşağıdaki afişi görür."
+
+msgid "Dusk"
+msgstr "Alacakaranlık"
+
+msgid "Dutch (Netherlands)"
+msgstr "Felemenkçe (Hollanda)"
+
+msgid "Each key can run only one system-wide shortcut."
+msgstr "Her tuş yalnızca bir sistem geneli kısayolu çalıştırabilir."
+
+msgid "Edit in Profile settings"
+msgstr "Profil ayarlarında düzenle"
+
+msgid "Edit shortcut"
+msgstr "Kısayolu düzenle"
+
+msgid "Email or username"
+msgstr "E-posta veya kullanıcı adı"
+
+msgid "Ember"
+msgstr "Kor"
+
+msgid "Emerald"
+msgstr "Zümrüt"
+
+msgid "Encoder"
+msgstr "Kodlayıcı"
+
+msgid "Encoder preference for new screen shares. Prefer hardware uses the GPU's encoder once it has passed a self-test (experimental); Automatic uses software for now."
+msgstr "Yeni ekran paylaşımları için kodlayıcı tercihi. Donanımı tercih et, kendi kendine testi geçtikten sonra GPU’nun kodlayıcısını kullanır (deneysel); Otomatik şimdilik yazılım kullanır."
+
+msgid "Encoding GPU"
+msgstr "Kodlama GPU’su"
+
+msgid "End-to-end encrypted voice"
+msgstr "Uçtan uca şifreli ses"
+
+msgid "English (India)"
+msgstr "İngilizce (Hindistan)"
+
+msgid "English (Ireland)"
+msgstr "İngilizce (İrlanda)"
+
+msgid "English (New Zealand)"
+msgstr "İngilizce (Yeni Zelanda)"
+
+msgid "English (Philippines)"
+msgstr "İngilizce (Filipinler)"
+
+msgid "English (Singapore)"
+msgstr "İngilizce (Singapur)"
+
+msgid "English (South Africa)"
+msgstr "İngilizce (Güney Afrika)"
+
+msgid "English (United Kingdom)"
+msgstr "İngilizce (Birleşik Krallık)"
+
+msgid "English (United States)"
+msgstr "İngilizce (Amerika Birleşik Devletleri)"
+
+msgid "Enter 1 to 4 letters or digits."
+msgstr "1 ile 4 arası harf veya rakam girin."
+
+msgid "Enter a date as YYYY-MM-DD HH:MM."
+msgstr "Tarihi YYYY-AA-GG SS:DD biçiminde girin."
+
+msgid "Enter a valid username (Username#0000)."
+msgstr "Geçerli bir kullanıcı adı girin (KullanıcıAdı#0000)."
+
+msgid "Enter the 6-digit code from your authenticator app or a backup code."
+msgstr "Kimlik doğrulayıcı uygulamanızdaki 6 haneli kodu veya bir yedek kodu girin."
+
+msgid "Enter the 6-digit code from your authenticator app or one of your backup codes."
+msgstr "Kimlik doğrulayıcı uygulamanızdaki 6 haneli kodu veya yedek kodlarınızdan birini girin."
+
+msgid "Enter the 6-digit code from your authenticator app."
+msgstr "Kimlik doğrulayıcı uygulamanızdaki 6 haneli kodu girin."
+
+msgid "Enter the address of a Fluxer instance, like https://your-instance.example."
+msgstr "Bir Fluxer sunucusunun adresini girin, örneğin https://your-instance.example."
+
+msgid "Estonian (Estonia)"
+msgstr "Estonca (Estonya)"
+
+msgid "European Portuguese"
+msgstr "Avrupa Portekizcesi"
+
+msgid "European Spanish"
+msgstr "Avrupa İspanyolcası"
+
+msgid "Every build that passes CI. Changes often and may break."
+msgstr "CI’dan geçen her derleme. Sık değişir ve bozulabilir."
+
+msgid "Every day I'm fluxin' it."
+msgstr "Her gün flux’lıyorum."
+
+msgid "Every sound except voices: streams, call and notification sounds, soundboard, videos."
+msgstr "Sesler dışındaki her şey: yayınlar, arama ve bildirim sesleri, ses paneli, videolar."
+
+msgid "Everyone in the call"
+msgstr "Aramadaki herkes"
+
+msgid "Everyone who joins will have: {permissions}"
+msgstr "Katılan herkes şunlara sahip olacak: {permissions}"
+
+msgid "Everything is in flux."
+msgstr "Her şey akış hâlinde."
+
+msgid "Experimental on GNOME"
+msgstr "GNOME’da deneysel"
+
+msgid "Failed to send"
+msgstr "Gönderilemedi"
+
+msgid "Features of this client that are not finished. They may not work with other clients."
+msgstr "Bu istemcinin bitmemiş özellikleri. Diğer istemcilerle çalışmayabilirler."
+
+msgctxt "calendar-month-short"
+msgid "Feb"
+msgstr "Şub"
+
+msgctxt "calendar-month"
+msgid "February"
+msgstr "Şubat"
+
+msgid "Feel that? That's Fluxer."
+msgstr "Bunu hissettin mi? İşte bu Fluxer."
+
+msgid "Filipino (Philippines)"
+msgstr "Filipince (Filipinler)"
+
+msgid "Finnish (Finland)"
+msgstr "Fince (Finlandiya)"
+
+msgid "Flag"
+msgstr "Bayrak"
+
+msgid "Flag banners are not available on this connection right now."
+msgstr "Bayrak afişleri şu anda bu bağlantıda kullanılamıyor."
+
+msgid "Flags aren't available on your account right now, so this wasn't saved."
+msgstr "Bayraklar şu anda hesabınızda kullanılamıyor, bu yüzden bu kaydedilmedi."
+
+msgid "Flaxative looks at the programs you are running on this computer to see whether one is a game. Nothing leaves this computer unless the next switch is on."
+msgstr "Flaxative, bu bilgisayarda çalıştırdığınız programlara bakarak birinin oyun olup olmadığını anlar. Sonraki anahtar açık olmadıkça hiçbir şey bu bilgisayardan dışarı çıkmaz."
+
+msgid "Flaxative runs in a sandbox (Flatpak or Snap) and cannot see the programs you run."
+msgstr "Flaxative bir korumalı alanda (Flatpak veya Snap) çalışıyor ve çalıştırdığınız programları göremiyor."
+
+msgid "Flemish"
+msgstr "Flamanca"
+
+msgid "Flux capacitors use 99.99% less water than your typical AI data center!"
+msgstr "Flux kapasitörleri, tipik bir yapay zekâ veri merkezinden %99,99 daha az su kullanır!"
+
+msgid "Fluxer Plutonium"
+msgstr "Fluxer Plutonium"
+
+msgid "Fluxer is 100% powered by flux capacitors. And furries. We don't forget about the furries."
+msgstr "Fluxer %100 flux kapasitörleriyle çalışır. Bir de furry’lerle. Furry’leri asla unutmayız."
+
+msgid "For this shortcut, use a single key without Ctrl, Alt or Shift. With a combination, let go of the main key first or the shortcut can stay active."
+msgstr "Bu kısayol için Ctrl, Alt veya Shift olmadan tek bir tuş kullanın. Bir kombinasyonla, önce ana tuşu bırakın; yoksa kısayol etkin kalabilir."
+
+msgid "Forest"
+msgstr "Orman"
+
+msgid "Forwarded from"
+msgstr "Şuradan iletildi:"
+
+msgctxt "calendar-weekday-short"
+msgid "Fr"
+msgstr "Cu"
+
+msgid "Frames dropped"
+msgstr "Düşen kareler"
+
+msgid "Freezes"
+msgstr "Donmalar"
+
+msgid "French (Belgium)"
+msgstr "Fransızca (Belçika)"
+
+msgid "French (France)"
+msgstr "Fransızca (Fransa)"
+
+msgid "Friends & direct messages"
+msgstr "Arkadaşlar ve direkt mesajlar"
+
+msgid "Game activity"
+msgstr "Oyun etkinliği"
+
+msgid "Game activity settings"
+msgstr "Oyun etkinliği ayarları"
+
+msgid "Game consoles: turn off HDCP in the console's settings, or the picture stays black."
+msgstr "Oyun konsolları: konsolun ayarlarından HDCP’yi kapatın, aksi hâlde görüntü siyah kalır."
+
+msgid "Game detection is not available on this system."
+msgstr "Oyun algılama bu sistemde kullanılamıyor."
+
+msgid "Game detection is turned off by the --no-games option."
+msgstr "Oyun algılama --no-games seçeneğiyle kapatıldı."
+
+msgid "Game detection is turned off for this run of Flaxative."
+msgstr "Oyun algılama Flaxative’in bu çalıştırması için kapalı."
+
+msgid "Game detection stopped after an error. Turn it off and on again to retry."
+msgstr "Oyun algılama bir hatadan sonra durdu. Yeniden denemek için kapatıp tekrar açın."
+
+msgid "Games"
+msgstr "Oyunlar"
+
+msgid "Games you play or add appear here."
+msgstr "Oynadığınız veya eklediğiniz oyunlar burada görünür."
+
+msgid "Gaming preset"
+msgstr "Oyun hazır ayarı"
+
+msgid "German (Germany)"
+msgstr "Almanca (Almanya)"
+
+msgid "Get Plutonium to customize your tag or keep it when changing your username"
+msgstr "Etiketinizi özelleştirmek veya kullanıcı adınızı değiştirirken korumak için Plutonium edinin"
+
+msgid "Global shortcut"
+msgstr "Genel kısayol"
+
+msgid "Gold"
+msgstr "Altın"
+
+msgid "Grape"
+msgstr "Üzüm"
+
+msgid "Graphite"
+msgstr "Grafit"
+
+msgid "Greek (Greece)"
+msgstr "Yunanca (Yunanistan)"
+
+msgid "Halftone"
+msgstr "Yarım ton"
+
+msgid "Happy new year 1999!"
+msgstr "Mutlu yıllar 1999!"
+
+msgid "Hardware encoder unavailable"
+msgstr "Donanım kodlayıcı kullanılamıyor"
+
+msgid "Have you considered touching grass while you wait?"
+msgstr "Beklerken biraz dışarı çıkıp çimlere dokunmayı düşündün mü?"
+
+msgid "Heating up the engine."
+msgstr "Motor ısınıyor."
+
+msgid "Hebrew (Israel)"
+msgstr "İbranice (İsrail)"
+
+msgid "Hi! I'm a loading screen!"
+msgstr "Merhaba! Ben bir yükleme ekranıyım!"
+
+msgid "Hide when you got your Operator Pass"
+msgstr "Operator Pass’i ne zaman aldığınızı gizle"
+
+msgid "Hindi (India)"
+msgstr "Hintçe (Hindistan)"
+
+msgid "Holding Shift, Ctrl or Alt blocks this shortcut. Add alternates in your system settings."
+msgstr "Shift, Ctrl veya Alt’ı basılı tutmak bu kısayolu engeller. Sistem ayarlarınızdan alternatifler ekleyin."
+
+msgid "Horizontal offset"
+msgstr "Yatay kaydırma"
+
+msgid "Hungarian (Hungary)"
+msgstr "Macarca (Macaristan)"
+
+msgid "Hyprland has no shortcut dialog. Add the lines for your Hyprland version to your Hyprland config and replace KEY with the key you want."
+msgstr "Hyprland’in kısayol iletişim kutusu yok. Hyprland sürümünüze ait satırları Hyprland yapılandırmanıza ekleyin ve KEY yerine istediğiniz tuşu yazın."
+
+msgid "Hyprland has no shortcut dialog. Bind the keys in your Hyprland config."
+msgstr "Hyprland’in kısayol iletişim kutusu yok. Tuşları Hyprland yapılandırmanızda atayın."
+
+msgid "I am the one who fluxes."
+msgstr "Flux’layan benim."
+
+msgid "I am the word"
+msgstr "Kelime benim"
+
+msgid "I have a reset link"
+msgstr "Sıfırlama bağlantım var"
+
+msgid "I have a reset link from an admin"
+msgstr "Bir yöneticiden aldığım sıfırlama bağlantım var"
+
+msgid "Icelandic (Iceland)"
+msgstr "İzlandaca (İzlanda)"
+
+msgid "If it smells like chicken, you're holding the soldering iron wrong."
+msgstr "Tavuk gibi kokuyorsa, havyayı yanlış tutuyorsun."
+
+msgid "If no browser opened, enter the code at:"
+msgstr "Tarayıcı açılmadıysa kodu şu adreste girin:"
+
+msgid "If you already have a reset link, from the email or from an admin, paste it here."
+msgstr "E-postadan veya bir yöneticiden aldığınız bir sıfırlama bağlantınız varsa buraya yapıştırın."
+
+msgid "If you want to export your data or delete your messages first, please visit User settings > Privacy before proceeding."
+msgstr "Önce verilerinizi dışa aktarmak veya mesajlarınızı silmek istiyorsanız, devam etmeden önce lütfen Kullanıcı ayarları > Gizlilik bölümünü ziyaret edin."
+
+msgid "Import a template"
+msgstr "Şablon içe aktar"
+
+msgid "In use as your camera"
+msgstr "Kameranız olarak kullanılıyor"
+
+msgid "Indonesian (Indonesia)"
+msgstr "Endonezce (Endonezya)"
+
+msgid "Install a font for this language to see it correctly."
+msgstr "Doğru görmek için bu dile ait bir yazı tipi yükleyin."
+
+msgid "Install it from the downloaded file to update {productName}."
+msgstr "{productName} uygulamasını güncellemek için indirilen dosyadan yükleyin."
+
+msgid "Install location"
+msgstr "Kurulum konumu"
+
+msgid "Install updates automatically when quitting"
+msgstr "Çıkarken güncellemeleri otomatik yükle"
+
+msgid "Installed"
+msgstr "Yüklü"
+
+msgid "Installing Fluxer on the nearest smart fridge..."
+msgstr "Fluxer en yakın akıllı buzdolabına yükleniyor..."
+
+msgid "Installing the update…"
+msgstr "Güncelleme yükleniyor…"
+
+msgid "Instance: {host}"
+msgstr "Sunucu: {host}"
+
+msgid "Invalid JSON. Paste the full response from the link above."
+msgstr "Geçersiz JSON. Yukarıdaki bağlantıdan gelen yanıtın tamamını yapıştırın."
+
+msgid "Invalid code."
+msgstr "Geçersiz kod."
+
+msgid "Invalid login or password."
+msgstr "Geçersiz giriş bilgisi veya şifre."
+
+msgid "Invalid or expired code."
+msgstr "Geçersiz veya süresi dolmuş kod."
+
+msgid "Is Fluxer an instrument? No, Fluxer is a communication platform."
+msgstr "Fluxer bir müzik aleti mi? Hayır, Fluxer bir iletişim platformu."
+
+msgid "Is Fluxer loading? Why are you asking me? I'm just a loading screen!"
+msgstr "Fluxer yükleniyor mu? Bana neden soruyorsun? Ben sadece bir yükleme ekranıyım!"
+
+msgid "Is this thing on?"
+msgstr "Bu şey açık mı?"
+
+msgid "Italian (Italy)"
+msgstr "İtalyanca (İtalya)"
+
+msgid "Italian (Switzerland)"
+msgstr "İtalyanca (İsviçre)"
+
+msgctxt "calendar-month-short"
+msgid "Jan"
+msgstr "Oca"
+
+msgctxt "calendar-month"
+msgid "January"
+msgstr "Ocak"
+
+msgid "Japanese (Japan)"
+msgstr "Japonca (Japonya)"
+
+msgid "Join a voice channel to play sounds."
+msgstr "Ses çalmak için bir sesli kanala katılın."
+
+msgid "Join this voice channel and hear others. Denying it along with View channel for @everyone makes the channel private."
+msgstr "Bu sesli kanala katılma ve diğerlerini duyma. @everyone için Kanalı görüntüle ile birlikte reddedilirse kanal özel olur."
+
+msgid "Join voice channels that require end-to-end encryption. Whether others hear you has not been verified with the other Fluxer apps. Changing this reconnects to the server."
+msgstr "Uçtan uca şifreleme gerektiren sesli kanallara katıl. Diğerlerinin sizi duyup duymadığı diğer Fluxer uygulamalarıyla doğrulanmadı. Bunu değiştirmek sunucuya yeniden bağlanır."
+
+msgid "Joined Fluxer"
+msgstr "Fluxer’a katıldı"
+
+msgctxt "calendar-month-short"
+msgid "Jul"
+msgstr "Tem"
+
+msgctxt "calendar-month"
+msgid "July"
+msgstr "Temmuz"
+
+msgctxt "calendar-month-short"
+msgid "Jun"
+msgstr "Haz"
+
+msgctxt "calendar-month"
+msgid "June"
+msgstr "Haziran"
+
+msgid "Keyboard access couldn't start. Shortcuts only work while {productName} is focused."
+msgstr "Klavye erişimi başlatılamadı. Kısayollar yalnızca {productName} odaktayken çalışır."
+
+msgid "Korean (South Korea)"
+msgstr "Korece (Güney Kore)"
+
+msgid "Latin American Spanish"
+msgstr "Latin Amerika İspanyolcası"
+
+msgid "Latvian (Latvia)"
+msgstr "Letonca (Letonya)"
+
+msgid "Launch Flaxative at login"
+msgstr "Girişte Flaxative’i başlat"
+
+msgid "Layer received"
+msgstr "Alınan katman"
+
+msgid "Layers"
+msgstr "Katmanlar"
+
+msgid "Left out"
+msgstr "Dışarıda kalanlar"
+
+msgid "Let companion apps control your voice"
+msgstr "Yardımcı uygulamaların sesinizi kontrol etmesine izin ver"
+
+msgid "Let members wear this community's banners elsewhere"
+msgstr "Üyelerin bu topluluğun afişlerini başka yerlerde takmasına izin ver"
+
+msgid "Let the desktop draw the window's title bar and buttons instead of the app. On by default under tiling window managers."
+msgstr "Pencerenin başlık çubuğunu ve düğmelerini uygulama yerine masaüstü çizsin. Döşemeli pencere yöneticilerinde varsayılan olarak açık."
+
+msgid "Lets {productName} read your keyboard directly. Turn this off to set up shortcuts through your desktop instead."
+msgstr "{productName} uygulamasının klavyenizi doğrudan okumasını sağlar. Kısayolları masaüstünüz üzerinden ayarlamak için bunu kapatın."
+
+msgid "Listen to this device"
+msgstr "Bu cihazı dinle"
+
+msgid "Lithuanian (Lithuania)"
+msgstr "Litvanca (Litvanya)"
+
+msgid "Loading invites…"
+msgstr "Davetler yükleniyor…"
+
+msgid "Log in"
+msgstr "Giriş yap"
+
+msgid "Logging in…"
+msgstr "Giriş yapılıyor…"
+
+msgid "Login failed: {detail}"
+msgstr "Giriş başarısız: {detail}"
+
+msgid "Malay (Malaysia)"
+msgstr "Malayca (Malezya)"
+
+msgid "Manage events"
+msgstr "Etkinlikleri yönet"
+
+msgctxt "calendar-month-short"
+msgid "Mar"
+msgstr "Mar"
+
+msgctxt "calendar-month"
+msgid "March"
+msgstr "Mart"
+
+msgctxt "calendar-month"
+msgid "May"
+msgstr "Mayıs"
+
+msgctxt "calendar-month-short"
+msgid "May"
+msgstr "May"
+
+msgid "May cause compatibility issues for viewers. We’re working on improving this."
+msgstr "İzleyiciler için uyumluluk sorunlarına yol açabilir. Bunu iyileştirmek için çalışıyoruz."
+
+msgid "Member wasn't found in this community."
+msgstr "Üye bu toplulukta bulunamadı."
+
+msgid "Members can upload a banner of their own and wear it in every community that shows them. Turn this off to show only instance and community banners here. Choices are kept."
+msgstr "Üyeler kendi afişlerini yükleyip onları gösteren her toplulukta takabilir. Burada yalnızca sunucu ve topluluk afişlerini göstermek için bunu kapatın. Seçimler korunur."
+
+msgid "Members can wear a banner from another community they belong to. Turn this off to show no banner from other communities here. Choices are kept."
+msgstr "Üyeler, üyesi oldukları başka bir topluluğun afişini takabilir. Burada diğer topluluklardan hiçbir afiş göstermemek için bunu kapatın. Seçimler korunur."
+
+msgid "Members can wear the flag of a country or region behind their name. Turn this off to show their banner instead here. Choices are kept."
+msgstr "Üyeler adlarının arkasında bir ülkenin veya bölgenin bayrağını taşıyabilir. Burada bunun yerine afişlerini göstermek için bunu kapatın. Seçimler korunur."
+
+msgid "Members can wear the tag of another community after their name. Turn this off to show only this community's tag here. Choices are kept."
+msgstr "Üyeler adlarının yanında başka bir topluluğun etiketini taşıyabilir. Burada yalnızca bu topluluğun etiketini göstermek için bunu kapatın. Seçimler korunur."
+
+msgid "Members can wear this community's banners behind their name in the member list, here and in the other communities they are in. Banners are cut to 5:1 from the middle."
+msgstr "Üyeler bu topluluğun afişlerini üye listesinde adlarının arkasında, burada ve bulundukları diğer topluluklarda takabilir. Afişler ortadan 5:1 oranında kırpılır."
+
+msgid "Members can wear this community's banners in their other communities, where people outside it see the picture. Turning this off takes them off everywhere else."
+msgstr "Üyeler bu topluluğun afişlerini diğer topluluklarında takabilir; oradaki dışarıdan kişiler resmi görür. Bunu kapatmak afişleri diğer her yerden kaldırır."
+
+msgid "Members can wear this community's tag after their name, in every community and in direct messages."
+msgstr "Üyeler bu topluluğun etiketini her toplulukta ve direkt mesajlarda adlarının yanında taşıyabilir."
+
+msgid "Members can't wear these banners here, and anyone wearing one here loses it. To block a banner, right-click a member who wears it and choose \"Block this banner here\"."
+msgstr "Üyeler bu afişleri burada takamaz ve burada birini takan herkes onu kaybeder. Bir afişi engellemek için onu takan bir üyeye sağ tıklayıp \"Bu afişi burada engelle\" seçeneğini seçin."
+
+msgid "Members with \"Pin messages\" can pin messages for everyone."
+msgstr "\"Mesajları sabitle\" iznine sahip üyeler mesajları herkes için sabitleyebilir."
+
+msgid "Mention @everyone?"
+msgstr "@everyone’dan bahsedilsin mi?"
+
+msgid "Mention @here?"
+msgstr "@here’dan bahsedilsin mi?"
+
+msgid "Message shortcuts"
+msgstr "Mesaj kısayolları"
+
+msgid "Mexican Spanish"
+msgstr "Meksika İspanyolcası"
+
+msgid "Mic sensitivity"
+msgstr "Mikrofon hassasiyeti"
+
+msgctxt "calendar-weekday-short"
+msgid "Mo"
+msgstr "Pt"
+
+msgid "Muted while recording"
+msgstr "Kayıt sırasında sessizde"
+
+msgid "Muted, {audio}"
+msgstr "Sessizde, {audio}"
+
+msgid "My current stream settings"
+msgstr "Geçerli yayın ayarlarım"
+
+msgid "Name banner"
+msgstr "Ad afişi"
+
+msgid "Name banner — shown here when your own banner isn't"
+msgstr "Ad afişi — kendi afişiniz gösterilmediğinde burada gösterilir"
+
+msgid "Name banners"
+msgstr "Ad afişleri"
+
+msgid "Name font"
+msgstr "Ad yazı tipi"
+
+msgid "Name style"
+msgstr "Ad stili"
+
+msgid "Name to show"
+msgstr "Gösterilecek ad"
+
+msgid "Name your banner"
+msgstr "Afişinize ad verin"
+
+msgid "Navigation shortcuts"
+msgstr "Gezinme kısayolları"
+
+msgid "Needs game detection (Privacy & safety → Game activity)"
+msgstr "Oyun algılama gerekir (Gizlilik ve güvenlik → Oyun etkinliği)"
+
+msgid "New: show the game you're playing"
+msgstr "Yeni: oynadığınız oyunu gösterin"
+
+msgid "Next asks {theOtherPlatform} for this template's public outline once. {theOtherPlatform} sees your IP address, as any website does. No account data is sent. You'll see what will be created before anything is."
+msgstr "İleri’ye basınca bu şablonun herkese açık taslağı {theOtherPlatform} platformundan bir kez istenir. {theOtherPlatform}, her web sitesi gibi IP adresinizi görür. Hiçbir hesap verisi gönderilmez. Herhangi bir şey oluşturulmadan önce neyin oluşturulacağını görürsünüz."
+
+msgid "Nickname, avatar, banner, bio, pronouns and accent color"
+msgstr "Takma ad, avatar, afiş, biyografi, zamirler ve vurgu rengi"
+
+msgid "Nightly"
+msgstr "Gecelik"
+
+msgid "No Notifications"
+msgstr "Bildirim yok"
+
+msgid "No badge"
+msgstr "Rozet yok"
+
+msgid "No banners are blocked."
+msgstr "Hiçbir afiş engellenmedi."
+
+msgid "No country or region matches."
+msgstr "Eşleşen ülke veya bölge yok."
+
+msgid "No data available"
+msgstr "Veri yok"
+
+msgid "No game detected"
+msgstr "Oyun algılanmadı"
+
+msgid "No invisible or formatting characters."
+msgstr "Görünmez veya biçimlendirme karakterleri olmamalı."
+
+msgid "No invite"
+msgstr "Davet yok"
+
+msgid "No keycaps, circled letters or struck-through letters."
+msgstr "Tuş başlıkları, daire içindeki harfler veya üstü çizili harfler olmamalı."
+
+msgid "No picture from this device. Check that the source is on and that HDCP is off."
+msgstr "Bu cihazdan görüntü yok. Kaynağın açık ve HDCP’nin kapalı olduğunu kontrol edin."
+
+msgid "No running program matches."
+msgstr "Eşleşen çalışan program yok."
+
+msgid "No running programs to add."
+msgstr "Eklenecek çalışan program yok."
+
+msgid "No shortcut is set to work system-wide."
+msgstr "Sistem genelinde çalışacak hiçbir kısayol ayarlanmadı."
+
+msgid "No shortcut set"
+msgstr "Kısayol ayarlanmadı"
+
+msgid "No soldering skills required!"
+msgstr "Lehim becerisi gerekmez!"
+
+msgid "No stable release yet"
+msgstr "Henüz kararlı sürüm yok"
+
+msgid "No thanks"
+msgstr "Hayır, teşekkürler"
+
+msgid "None of your communities has a tag yet."
+msgstr "Topluluklarınızın hiçbirinin henüz etiketi yok."
+
+msgid "Norwegian Bokmål (Norway)"
+msgstr "Norveççe Bokmål (Norveç)"
+
+msgid "Not available in Flaxative yet."
+msgstr "Henüz Flaxative’de kullanılamıyor."
+
+msgid "Not available in a development build."
+msgstr "Geliştirme derlemesinde kullanılamaz."
+
+msgid "Not shown over games in exclusive fullscreen. Use borderless or windowed mode."
+msgstr "Özel tam ekrandaki oyunların üzerinde gösterilmez. Kenarlıksız veya pencere modunu kullanın."
+
+msgid "Not shown while you are invisible"
+msgstr "Görünmezken gösterilmez"
+
+msgctxt "calendar-month-short"
+msgid "Nov"
+msgstr "Kas"
+
+msgctxt "calendar-month"
+msgid "November"
+msgstr "Kasım"
+
+msgid "Now"
+msgstr "Şimdi"
+
+msgid "Now supports sending messages over the Internet!"
+msgstr "Artık mesajları İnternet üzerinden göndermeyi destekliyor!"
+
+msgid "Nu är det dags för en fika."
+msgstr "Nu är det dags för en fika."
+
+msgid "Ocean"
+msgstr "Okyanus"
+
+msgctxt "calendar-month-short"
+msgid "Oct"
+msgstr "Eki"
+
+msgctxt "calendar-month"
+msgid "October"
+msgstr "Ekim"
+
+msgid "Offer 'Stream <game>' while I'm in a voice channel"
+msgstr "Sesli kanaldayken ’<game> yayınla’ seçeneğini sun"
+
+msgid "On KDE Plasma, push-to-talk through your desktop can let go when you press another key. For dependable push-to-talk, turn on direct input device access."
+msgstr "KDE Plasma’da masaüstünüz üzerinden bas konuş, başka bir tuşa bastığınızda bırakılabilir. Güvenilir bas konuş için doğrudan giriş cihazı erişimini açın."
+
+msgid "On, {audio}"
+msgstr "Açık, {audio}"
+
+msgid "On, {bitrate}, {audio}"
+msgstr "Açık, {bitrate}, {audio}"
+
+msgid "One account's saved data could not be read, so its drafts and preferences won't be saved this time. Everything else is saved. Flaxative will try again the next time it starts."
+msgstr "Bir hesabın kayıtlı verileri okunamadı, bu yüzden taslakları ve tercihleri bu sefer kaydedilmeyecek. Diğer her şey kaydedilir. Flaxative bir sonraki başlatılışında yeniden deneyecek."
+
+msgid "One or more files you're trying to upload exceed the maximum size limit of {maxSizeFormatted} per file. This limit is configured by your instance administrator."
+msgstr "Yüklemeye çalıştığınız bir veya daha fazla dosya, dosya başına {maxSizeFormatted} olan en büyük boyut sınırını aşıyor. Bu sınır sunucu yöneticiniz tarafından belirlenir."
+
+msgid "Only available for an installed build."
+msgstr "Yalnızca kurulu bir derlemede kullanılabilir."
+
+msgid "Only letters and digits (no spaces, punctuation or emoji)."
+msgstr "Yalnızca harf ve rakam (boşluk, noktalama veya emoji olmadan)."
+
+msgid "Only people speaking"
+msgstr "Yalnızca konuşanlar"
+
+msgid "Only report what you honestly believe breaks the rules. Misusing reports goes against our"
+msgstr "Yalnızca kuralları gerçekten çiğnediğine inandığınız şeyleri bildirin. Bildirimleri kötüye kullanmak şuna aykırıdır:"
+
+msgid "Only while Flaxative is not focused"
+msgstr "Yalnızca Flaxative odakta değilken"
+
+msgid "Only while a game is running"
+msgstr "Yalnızca bir oyun çalışırken"
+
+msgid "Only you can see this"
+msgstr "Bunu yalnızca siz görebilirsiniz"
+
+msgid "Only you can see this — this server does not support game activity"
+msgstr "Bunu yalnızca siz görebilirsiniz — bu sunucu oyun etkinliğini desteklemiyor"
+
+msgid "Open folder"
+msgstr "Klasörü aç"
+
+msgid "Open template document"
+msgstr "Şablon belgesini aç"
+
+msgid "Open the set-up again: the secret is gone."
+msgstr "Kurulumu yeniden açın: gizli anahtar artık yok."
+
+msgid "Opens your system's screen sharing dialog"
+msgstr "Sisteminizin ekran paylaşımı iletişim kutusunu açar"
+
+msgid "Other people can only see your current UTC offset when you choose to share profile local time. They do not see your exact time zone identifier, such as America/New_York. Fluxer stores that identifier only so the offset can update automatically when daylight saving time changes."
+msgstr "Diğer kişiler, profil yerel saatini paylaşmayı seçtiğinizde yalnızca geçerli UTC farkınızı görebilir. America/New_York gibi tam saat dilimi tanımlayıcınızı görmezler. Fluxer bu tanımlayıcıyı yalnızca yaz saati değiştiğinde farkın otomatik güncellenebilmesi için saklar."
+
+msgid "Other settings"
+msgstr "Diğer ayarlar"
+
+msgid "Others see 'Playing <game>' and since when. For Steam games, Flaxative also tells the server which Steam game it is, so its icon can be shown. Nothing else is sent."
+msgstr "Diğerleri ’<game> oynuyor’ ifadesini ve ne zamandan beri oynadığınızı görür. Steam oyunları için Flaxative, simgesinin gösterilebilmesi amacıyla sunucuya bunun hangi Steam oyunu olduğunu da bildirir. Başka hiçbir şey gönderilmez."
+
+msgid "Others see 'Playing <game>' and since when. Nothing else is sent."
+msgstr "Diğerleri ’<game> oynuyor’ ifadesini ve ne zamandan beri oynadığınızı görür. Başka hiçbir şey gönderilmez."
+
+msgid "Overlay"
+msgstr "Oyun içi katman"
+
+msgid "Packets lost"
+msgstr "Kaybolan paketler"
+
+msgid "Paste a {theOtherPlatform} template link to import its structure into a new community."
+msgstr "Yapısını yeni bir topluluğa aktarmak için bir {theOtherPlatform} şablon bağlantısı yapıştırın."
+
+msgid "Paste from clipboard"
+msgstr "Panodan yapıştır"
+
+msgid "Paste the password reset link an admin of this instance gave you."
+msgstr "Bu sunucunun bir yöneticisinin size verdiği şifre sıfırlama bağlantısını yapıştırın."
+
+msgid "Path to an MP3, OGG, M4A or WAV file, or drop one here"
+msgstr "Bir MP3, OGG, M4A veya WAV dosyasının yolu ya da buraya bir dosya bırakın"
+
+msgid "Pause preview when Fluxer isn’t focused"
+msgstr "Fluxer odakta değilken önizlemeyi duraklat"
+
+msgid "Pearl"
+msgstr "İnci"
+
+msgid "People using the web app don't see game activity yet."
+msgstr "Web uygulamasını kullananlar henüz oyun etkinliğini görmüyor."
+
+msgid "People who already loaded it may still have a copy."
+msgstr "Zaten yüklemiş olan kişilerde hâlâ bir kopyası olabilir."
+
+msgid "Permissions Fluxer doesn't have: {listed}"
+msgstr "Fluxer’da olmayan izinler: {listed}"
+
+msgid "Personal Notes"
+msgstr "Kişisel notlar"
+
+msgid "Personal name banners are not available on this connection right now."
+msgstr "Kişisel ad afişleri şu anda bu bağlantıda kullanılamıyor."
+
+msgid "Pick a date after the after date."
+msgstr "Başlangıç tarihinden sonraki bir tarih seçin."
+
+msgid "Pick a program that is running now. Flaxative shows it as a game whenever it runs."
+msgstr "Şu anda çalışan bir program seçin. Flaxative, o program her çalıştığında onu oyun olarak gösterir."
+
+msgid "Playing"
+msgstr "Oynuyor"
+
+msgid "Playing {name}"
+msgstr "{name} oynuyor"
+
+msgid "Please do not the Fluxer."
+msgstr "Lütfen Fluxer’ı yapmayın."
+
+msgid "Please enjoy this loading quote while you wait."
+msgstr "Beklerken lütfen bu yükleme sözünün tadını çıkarın."
+
+msgid "Please enter a URL."
+msgstr "Lütfen bir URL girin."
+
+msgid "Please fill out this field."
+msgstr "Lütfen bu alanı doldurun."
+
+msgid "Polish (Poland)"
+msgstr "Lehçe (Polonya)"
+
+msgid "Pong!"
+msgstr "Pong!"
+
+msgid "Posts show up here once they are archived."
+msgstr "Gönderiler arşivlendikten sonra burada görünür."
+
+msgid "Prefer hardware (experimental)"
+msgstr "Donanımı tercih et (deneysel)"
+
+msgid "Press a key or mouse button to bind. Escape cancels."
+msgstr "Atamak için bir tuşa veya fare düğmesine basın. Escape iptal eder."
+
+msgid "Press a shortcut…"
+msgstr "Bir kısayola basın…"
+
+msgid "Preview of your banner, cut to 5:1 from the middle"
+msgstr "Afişinizin önizlemesi, ortadan 5:1 oranında kırpılmış"
+
+msgid "Push-to-talk only works while {productName} is focused because your desktop didn't set up system-wide shortcuts."
+msgstr "Masaüstünüz sistem geneli kısayolları ayarlamadığı için bas konuş yalnızca {productName} odaktayken çalışır."
+
+msgid "Push-to-talk only works while {productName} is focused until you set up system-wide shortcuts."
+msgstr "Sistem geneli kısayolları ayarlayana kadar bas konuş yalnızca {productName} odaktayken çalışır."
+
+msgid "Quality limit"
+msgstr "Kalite sınırı"
+
+msgid "Read messages aloud with a lifelike voice that runs on this device. The voice model (92 MB) downloads the first time it is needed."
+msgstr "Mesajları bu cihazda çalışan gerçekçi bir sesle yüksek sesle okur. Ses modeli (92 MB) ilk gerektiğinde indirilir."
+
+msgid "Reading the picture…"
+msgstr "Resim okunuyor…"
+
+msgid "Reading the statistics…"
+msgstr "İstatistikler okunuyor…"
+
+msgid "Recipients will be taken to"
+msgstr "Alıcılar şuraya yönlendirilecek:"
+
+msgid "Registration is currently closed. Use a registration link from an admin to create an account."
+msgstr "Kayıt şu anda kapalı. Hesap oluşturmak için bir yöneticiden aldığınız kayıt bağlantısını kullanın."
+
+msgid "Reject"
+msgstr "Reddet"
+
+msgid "Releases marked stable by hand."
+msgstr "Elle kararlı olarak işaretlenen sürümler."
+
+msgid "Remember to hydrate! Or don't, I'm not the boss of you."
+msgstr "Su içmeyi unutma! Ya da içme, senin patronun değilim."
+
+msgid "Remove account"
+msgstr "Hesabı kaldır"
+
+msgid "Remove built-in banner"
+msgstr "Yerleşik afişi kaldır"
+
+msgid "Remove flag"
+msgstr "Bayrağı kaldır"
+
+msgid "Remove tag"
+msgstr "Etiketi kaldır"
+
+msgid "Remove the followed channels posting here before converting it to an announcement channel."
+msgstr "Bunu bir duyuru kanalına dönüştürmeden önce buraya gönderi yapan takip edilen kanalları kaldırın."
+
+msgid "Remove these from @everyone"
+msgstr "Bunları @everyone’dan kaldır"
+
+msgid "Remove this account"
+msgstr "Bu hesabı kaldır"
+
+msgid "Remove when you first bought {product} from your badge"
+msgstr "{product} ürününü ilk ne zaman satın aldığınızı rozetinizden kaldır"
+
+msgid "Remove {name}"
+msgstr "{name} kaldır"
+
+msgid "Removed Herobrine."
+msgstr "Herobrine kaldırıldı."
+
+msgid "Replace…"
+msgstr "Değiştir…"
+
+msgid "Replacing…"
+msgstr "Değiştiriliyor…"
+
+msgid "Requires Plutonium"
+msgstr "Plutonium gerektirir"
+
+msgid "Reset banner and font"
+msgstr "Afişi ve yazı tipini sıfırla"
+
+msgid "Reset banner, font and flag"
+msgstr "Afişi, yazı tipini ve bayrağı sıfırla"
+
+msgid "Resetting your password…"
+msgstr "Şifreniz sıfırlanıyor…"
+
+msgid "Restart"
+msgstr "Yeniden başlat"
+
+msgid "Restart to update?"
+msgstr "Güncellemek için yeniden başlatılsın mı?"
+
+msgid "Revoked ban for {username}"
+msgstr "{username} için yasak kaldırıldı"
+
+msgid "Roles with Administrator: {roles}"
+msgstr "Yönetici yetkisine sahip roller: {roles}"
+
+msgid "Romanian (Romania)"
+msgstr "Rumence (Romanya)"
+
+msgid "Round trip"
+msgstr "Gidiş-dönüş"
+
+msgid "Run the installer once to install {productName}; after that it updates itself."
+msgstr "{productName} uygulamasını kurmak için yükleyiciyi bir kez çalıştırın; sonrasında kendini günceller."
+
+msgid "Russian (Russia)"
+msgstr "Rusça (Rusya)"
+
+msgctxt "calendar-weekday-short"
+msgid "Sa"
+msgstr "Ct"
+
+msgid "Same as output device"
+msgstr "Çıkış cihazıyla aynı"
+
+msgid "Save without it"
+msgstr "Onsuz kaydet"
+
+msgid "Save without the flag"
+msgstr "Bayrak olmadan kaydet"
+
+msgid "Saved to Downloads:"
+msgstr "İndirilenler’e kaydedildi:"
+
+msgid "Saved:"
+msgstr "Kaydedildi:"
+
+msgid "Search countries and regions"
+msgstr "Ülke ve bölge ara"
+
+msgid "Search emoji"
+msgstr "Emoji ara"
+
+msgid "Search running programs"
+msgstr "Çalışan programlarda ara"
+
+msgid "See this channel. Denying it for @everyone makes the channel private."
+msgstr "Bu kanalı görme. @everyone için reddedilirse kanal özel olur."
+
+msgid "Send voice messages"
+msgstr "Sesli mesaj gönder"
+
+msgid "Sensitivity"
+msgstr "Hassasiyet"
+
+msgctxt "calendar-month-short"
+msgid "Sep"
+msgstr "Eyl"
+
+msgctxt "calendar-month"
+msgid "September"
+msgstr "Eylül"
+
+msgid "Serbian (Serbia)"
+msgstr "Sırpça (Sırbistan)"
+
+msgid "Set voice channel status"
+msgstr "Sesli kanal durumunu ayarla"
+
+msgid "Set your time zone once so Fluxer can keep your UTC offset current when daylight saving time changes. Other people can only see your UTC offset, not your exact time zone identifier."
+msgstr "Fluxer’ın yaz saati değiştiğinde UTC farkınızı güncel tutabilmesi için saat diliminizi bir kez ayarlayın. Diğer kişiler tam saat dilimi tanımlayıcınızı değil, yalnızca UTC farkınızı görebilir."
+
+msgid "Share a capture device…"
+msgstr "Bir yakalama cihazı paylaş…"
+
+msgid "Sharp text at 720p, up to 30 FPS"
+msgstr "720p’de keskin metin, en fazla 30 FPS"
+
+msgid "Sharp text at up to 4K, up to 15 FPS"
+msgstr "4K’ya kadar keskin metin, en fazla 15 FPS"
+
+msgid "Shortcut badges"
+msgstr "Kısayol rozetleri"
+
+msgid "Shortcut conflicts"
+msgstr "Kısayol çakışmaları"
+
+msgid "Shortcuts are paused while recording."
+msgstr "Kayıt sırasında kısayollar duraklatılır."
+
+msgid "Shortcuts don't reach a window running as administrator unless Flaxative runs as administrator too."
+msgstr "Flaxative da yönetici olarak çalışmadıkça kısayollar yönetici olarak çalışan bir pencereye ulaşmaz."
+
+msgid "Show"
+msgstr "Göster"
+
+msgid "Show a preview"
+msgstr "Önizleme göster"
+
+msgid "Show a voice overlay over games"
+msgstr "Oyunların üzerinde ses katmanı göster"
+
+msgid "Show all ({count})"
+msgstr "Tümünü göster ({count})"
+
+msgid "Show all changes"
+msgstr "Tüm değişiklikleri göster"
+
+msgid "Show archived posts"
+msgstr "Arşivlenen gönderileri göster"
+
+msgid "Show as activity"
+msgstr "Etkinlik olarak göster"
+
+msgid "Show banners from other communities"
+msgstr "Diğer toplulukların afişlerini göster"
+
+msgid "Show camera and stream marks"
+msgstr "Kamera ve yayın işaretlerini göster"
+
+msgid "Show community tags"
+msgstr "Topluluk etiketlerini göster"
+
+msgid "Show fewer changes"
+msgstr "Daha az değişiklik göster"
+
+msgid "Show flag banners"
+msgstr "Bayrak afişlerini göster"
+
+msgid "Show how long I've been playing"
+msgstr "Ne kadar süredir oynadığımı göster"
+
+msgid "Show in screen captures"
+msgstr "Ekran görüntülerinde göster"
+
+msgid "Show keyboard shortcuts list"
+msgstr "Klavye kısayolları listesini göster"
+
+msgid "Show large"
+msgstr "Büyük göster"
+
+msgid "Show less"
+msgstr "Daha az göster"
+
+msgid "Show member name styles"
+msgstr "Üye ad stillerini göster"
+
+msgid "Show members' own banners"
+msgstr "Üyelerin kendi afişlerini göster"
+
+msgid "Show myself"
+msgstr "Kendimi göster"
+
+msgid "Show other communities' tags"
+msgstr "Diğer toplulukların etiketlerini göster"
+
+msgid "Show the ID of each voice connection next to people in calls and in voice channels. With it off, each device is named by its type instead."
+msgstr "Aramalarda ve sesli kanallarda kişilerin yanında her ses bağlantısının kimliğini göster. Kapalıyken her cihaz bunun yerine türüne göre adlandırılır."
+
+msgid "Show the full-color Flaxative icon instead of a monochrome one that matches your taskbar."
+msgstr "Görev çubuğunuza uyan tek renkli simge yerine tam renkli Flaxative simgesini göster."
+
+msgid "Show what I'm playing to others"
+msgstr "Oynadığım oyunu başkalarına göster"
+
+msgid "Show when someone joins or leaves"
+msgstr "Biri katıldığında veya ayrıldığında göster"
+
+msgid "Showing or sharing video"
+msgstr "Video gösterme veya paylaşma"
+
+msgid "Showing {displayed} of {totalCount, plural, one {{total} total member} other {{total} total members}}"
+msgstr "{displayed} / {totalCount, plural, one {toplam {total} üye} other {toplam {total} üye}} gösteriliyor"
+
+msgid "Sign in at {host} in your browser and approve this app. Check that the page shows this code:"
+msgstr "{host} adresinde tarayıcınızda giriş yapın ve bu uygulamayı onaylayın. Sayfanın bu kodu gösterdiğini kontrol edin:"
+
+msgid "Skip the system leave notice — nobody gets pinged."
+msgstr "Sistem ayrılma bildirimini atla — kimseye bildirim gitmez."
+
+msgid "Slovak (Slovakia)"
+msgstr "Slovakça (Slovakya)"
+
+msgid "Slovenian (Slovenia)"
+msgstr "Slovence (Slovenya)"
+
+msgid "Slow down — wait a moment before trying again."
+msgstr "Yavaş — tekrar denemeden önce biraz bekleyin."
+
+msgid "Slow mode lowered to 6 hours in {count, plural, one {# channel} other {# channels}}"
+msgstr "Yavaş mod {count, plural, one {# kanalda} other {# kanalda}} 6 saate düşürüldü"
+
+msgid "Smooth 30 FPS at up to 720p"
+msgstr "En fazla 720p’de akıcı 30 FPS"
+
+msgid "Smooth 60 FPS at up to 1440p"
+msgstr "En fazla 1440p’de akıcı 60 FPS"
+
+msgid "Some name fonts are off for now: Flaxative did not close properly the last two times it showed them."
+msgstr "Bazı ad yazı tipleri şimdilik kapalı: Flaxative, onları gösterdiği son iki seferde düzgün kapanmadı."
+
+msgid "Sound file"
+msgstr "Ses dosyası"
+
+msgid "Sound file must be {size} MB or smaller."
+msgstr "Ses dosyası en fazla {size} MB olmalıdır."
+
+msgid "Sound must be an MP3, OGG, M4A or WAV file."
+msgstr "Ses bir MP3, OGG, M4A veya WAV dosyası olmalıdır."
+
+msgid "Sound name must be between {min} and {max} characters."
+msgstr "Ses adı {min} ile {max} karakter arasında olmalıdır."
+
+msgid "Sound uploaded."
+msgstr "Ses yüklendi."
+
+msgid "Sounds and streams output device"
+msgstr "Sesler ve yayınlar için çıkış cihazı"
+
+msgid "Space City"
+msgstr "Space City"
+
+msgid "Spanish (Argentina)"
+msgstr "İspanyolca (Arjantin)"
+
+msgid "Spanish (Chile)"
+msgstr "İspanyolca (Şili)"
+
+msgid "Spanish (Colombia)"
+msgstr "İspanyolca (Kolombiya)"
+
+msgid "Spanish (United States)"
+msgstr "İspanyolca (Amerika Birleşik Devletleri)"
+
+msgid "Speak"
+msgstr "Konuş"
+
+msgid "Speak now. Press Stop when you are done — you can trim afterwards."
+msgstr "Şimdi konuşun. Bitirdiğinizde Durdur’a basın — sonradan kırpabilirsiniz."
+
+msgid "Stable"
+msgstr "Kararlı"
+
+msgid "Stable ({0})"
+msgstr "Kararlı ({0})"
+
+msgid "Starfield"
+msgstr "Yıldız alanı"
+
+msgid "Steam app {id}"
+msgstr "Steam uygulaması {id}"
+
+msgid "Stop showing games"
+msgstr "Oyunları göstermeyi durdur"
+
+msgid "Stream button"
+msgstr "Yayın düğmesi"
+
+msgid "Stream details"
+msgstr "Yayın ayrıntıları"
+
+msgid "Stream hidden"
+msgstr "Yayın gizlendi"
+
+msgid "Stream the game I'm playing"
+msgstr "Oynadığım oyunu yayınla"
+
+msgid "Stream with"
+msgstr "Şununla yayınla"
+
+msgid "Stream {name}"
+msgstr "{name} yayınla"
+
+msgid "Streaming privacy is on."
+msgstr "Yayın gizliliği açık."
+
+msgid "String length must be between 1 and 100 characters."
+msgstr "Metin uzunluğu 1 ile 100 karakter arasında olmalıdır."
+
+msgid "String length must be between 8 and 256 characters."
+msgstr "Metin uzunluğu 8 ile 256 karakter arasında olmalıdır."
+
+msgctxt "calendar-weekday-short"
+msgid "Su"
+msgstr "Pa"
+
+msgid "Sunset"
+msgstr "Gün batımı"
+
+msgid "Suppress @everyone and @here"
+msgstr "@everyone ve @here’ı bastır"
+
+msgid "Swedish (Finland)"
+msgstr "İsveççe (Finlandiya)"
+
+msgid "Swedish (Sweden)"
+msgstr "İsveççe (İsveç)"
+
+msgid "Swiss French"
+msgstr "İsviçre Fransızcası"
+
+msgid "Swiss High German"
+msgstr "İsviçre Yüksek Almancası"
+
+msgid "Switch to"
+msgstr "Geç"
+
+msgid "Sync shortcuts"
+msgstr "Kısayolları eşitle"
+
+msgid "Synthwave"
+msgstr "Synthwave"
+
+msgid "System-wide shortcuts"
+msgstr "Sistem geneli kısayollar"
+
+msgid "System-wide shortcuts are on."
+msgstr "Sistem geneli kısayollar açık."
+
+msgid "System-wide shortcuts could not be set up."
+msgstr "Sistem geneli kısayollar ayarlanamadı."
+
+msgid "Tag text"
+msgstr "Etiket metni"
+
+msgid "Take this member's banner and name font off in this community? They can choose them again."
+msgstr "Bu üyenin afişi ve ad yazı tipi bu toplulukta kaldırılsın mı? Onları yeniden seçebilirler."
+
+msgid "Take {member}'s banner and name font off in this community? They can choose them again."
+msgstr "{member} adlı üyenin afişi ve ad yazı tipi bu toplulukta kaldırılsın mı? Onları yeniden seçebilirler."
+
+msgid "Template link"
+msgstr "Şablon bağlantısı"
+
+msgid "Templates hold no messages, members, emoji, stickers or server icon."
+msgstr "Şablonlar mesaj, üye, emoji, çıkartma veya sunucu simgesi içermez."
+
+msgctxt "calendar-weekday-short"
+msgid "Th"
+msgstr "Pe"
+
+msgid "Thai (Thailand)"
+msgstr "Tayca (Tayland)"
+
+msgid "That badge isn't a single emoji. Pick another one."
+msgstr "Bu rozet tek bir emoji değil. Başka bir tane seçin."
+
+msgid "That banner is no longer available."
+msgstr "Bu afiş artık kullanılamıyor."
+
+msgid "That banner or font is no longer available."
+msgstr "Bu afiş veya yazı tipi artık kullanılamıyor."
+
+msgid "That community has no tag any more."
+msgstr "Bu topluluğun artık etiketi yok."
+
+msgid "That emoji isn't one of this community's any more. Pick another badge."
+msgstr "Bu emoji artık bu topluluğa ait değil. Başka bir rozet seçin."
+
+msgid "The URL includes your access token. Regenerating the token disconnects apps that use the current one."
+msgstr "URL erişim belirtecinizi içerir. Belirteci yeniden oluşturmak, geçerli belirteci kullanan uygulamaların bağlantısını keser."
+
+msgid "The community was created, but Flaxative couldn't check that everything in the template is in it."
+msgstr "Topluluk oluşturuldu, ancak Flaxative şablondaki her şeyin içinde olup olmadığını kontrol edemedi."
+
+msgid "The community was created, but not everything in the template is in it: {channels} of {expectedChannels} channels and {roles} of {expectedRoles} roles (@everyone included)."
+msgstr "Topluluk oluşturuldu, ancak şablondaki her şey içinde değil: {expectedChannels} kanaldan {channels} tanesi ve {expectedRoles} rolden {roles} tanesi (@everyone dahil)."
+
+msgid "The community wasn't created: {reason} Nothing was created, so you can try again."
+msgstr "Topluluk oluşturulmadı: {reason} Hiçbir şey oluşturulmadı, bu yüzden tekrar deneyebilirsiniz."
+
+msgid "The download did not match the release and was deleted."
+msgstr "İndirilen dosya sürümle eşleşmedi ve silindi."
+
+msgid "The encoder of the GPU picked under Encoding GPU couldn't start for this screen share, so it uses the software encoder."
+msgstr "Kodlama GPU’su altında seçilen GPU’nun kodlayıcısı bu ekran paylaşımı için başlatılamadı, bu yüzden yazılım kodlayıcı kullanılıyor."
+
+msgid "The game's name"
+msgstr "Oyunun adı"
+
+msgid "The hardware encoder couldn't start for this screen share, so it uses the software encoder. Prefer hardware works like Automatic for now."
+msgstr "Donanım kodlayıcı bu ekran paylaşımı için başlatılamadı, bu yüzden yazılım kodlayıcı kullanılıyor. Donanımı tercih et şimdilik Otomatik gibi çalışır."
+
+msgid "The hardware encoder failed its check or stopped working, so this screen share uses another encoder (the software encoder if no other works). To always use the software encoder, set Encoder path to Prefer software under Settings → Advanced → Media → Screen share encoder controls."
+msgstr "Donanım kodlayıcı kontrolünü geçemedi veya çalışmayı durdurdu, bu yüzden bu ekran paylaşımı başka bir kodlayıcı kullanıyor (başka hiçbiri çalışmazsa yazılım kodlayıcı). Her zaman yazılım kodlayıcıyı kullanmak için Ayarlar → Gelişmiş → Medya → Ekran paylaşımı kodlayıcı ayarları altında Kodlayıcı yolunu Yazılımı tercih et olarak ayarlayın."
+
+msgid "The hardware encoder was given up: {reason}."
+msgstr "Donanım kodlayıcıdan vazgeçildi: {reason}."
+
+msgid "The instance's answer to the browser sign-in was not understood."
+msgstr "Sunucunun tarayıcıyla girişe verdiği yanıt anlaşılamadı."
+
+msgid "The language changed on this device, but your account could not be updated."
+msgstr "Dil bu cihazda değişti, ancak hesabınız güncellenemedi."
+
+msgid "The name must be between 2 and 32 characters."
+msgstr "Ad 2 ile 32 karakter arasında olmalıdır."
+
+msgid "The natural voice couldn't start on this device."
+msgstr "Doğal ses bu cihazda başlatılamadı."
+
+msgid "The overlay could not start."
+msgstr "Katman başlatılamadı."
+
+msgid "The overlay does not work in a gamescope session (Steam Deck Game Mode) yet."
+msgstr "Katman henüz gamescope oturumunda (Steam Deck Oyun Modu) çalışmıyor."
+
+msgid "The overlay is not available on GNOME."
+msgstr "Katman GNOME’da kullanılamıyor."
+
+msgid "The overlay is turned off by the --no-overlay option."
+msgstr "Katman --no-overlay seçeneğiyle kapatıldı."
+
+msgid "The overlay is turned off for this run of Flaxative."
+msgstr "Katman Flaxative’in bu çalıştırması için kapalı."
+
+msgid "The overlay stopped after an error: {reason}. Turn it off and on again to retry."
+msgstr "Katman bir hatadan sonra durdu: {reason}. Yeniden denemek için kapatıp tekrar açın."
+
+msgid "The overlay stopped after an internal error."
+msgstr "Katman bir iç hatadan sonra durdu."
+
+msgid "The real Fluxer was the friends we made along the way."
+msgstr "Asıl Fluxer, yol boyunca edindiğimiz arkadaşlardı."
+
+msgid "The server didn't answer, so the community may or may not have been created. Check your community list before trying again."
+msgstr "Sunucu yanıt vermedi, bu yüzden topluluk oluşturulmuş da olabilir, oluşturulmamış da. Tekrar denemeden önce topluluk listenizi kontrol edin."
+
+msgid "The server refused this tag. Check the text, and pick an invite that never expires and has no use limit."
+msgstr "Sunucu bu etiketi reddetti. Metni kontrol edin ve süresi dolmayan, kullanım sınırı olmayan bir davet seçin."
+
+msgid "The sign-in request expired before your browser approved it. Start again."
+msgstr "Giriş isteğinin süresi, tarayıcınız onu onaylamadan doldu. Yeniden başlayın."
+
+msgid "The small community tag after members' names, everywhere they are shown."
+msgstr "Üyelerin adlarından sonra, gösterildikleri her yerde görünen küçük topluluk etiketi."
+
+msgid "The stream's audio device was disconnected."
+msgstr "Yayının ses cihazının bağlantısı kesildi."
+
+msgid "The tag card shows \"Join\" with this invite."
+msgstr "Etiket kartı bu davetle \"Katıl\" seçeneğini gösterir."
+
+msgid "The update could not be downloaded. Try again from the update button when your connection is stable."
+msgstr "Güncelleme indirilemedi. Bağlantınız kararlı olduğunda güncelleme düğmesinden tekrar deneyin."
+
+msgid "The username {tag} is already taken. Continuing will reroll your tag automatically."
+msgstr "{tag} kullanıcı adı zaten alınmış. Devam ederseniz etiketiniz otomatik olarak yeniden oluşturulur."
+
+msgid "The window follows {label}."
+msgstr "Pencere {label} ögesini takip ediyor."
+
+msgid "The {channel} channel is at {latest}; you stay on {current} until it passes it."
+msgstr "{channel} kanalı {latest} sürümünde; onu geçene kadar {current} sürümünde kalırsınız."
+
+msgid "Their own banner is blocked here, and so is any picture they upload in its place."
+msgstr "Kendi afişleri burada engellendi, onun yerine yükledikleri her resim de öyle."
+
+msgid "There are no active posts"
+msgstr "Etkin gönderi yok"
+
+msgid "There are no archived posts"
+msgstr "Arşivlenmiş gönderi yok"
+
+msgid "There is no cloud... only other people's computers."
+msgstr "Bulut diye bir şey yok... sadece başkalarının bilgisayarları var."
+
+msgid "There isn't enough free disk space to download the voice model, so your system voice is used for now."
+msgstr "Ses modelini indirmek için yeterli boş disk alanı yok, bu yüzden şimdilik sistem sesiniz kullanılıyor."
+
+msgid "These banner settings are not available on this connection right now."
+msgstr "Bu afiş ayarları şu anda bu bağlantıda kullanılamıyor."
+
+msgid "This account's second factor ({methods}) is one this app cannot ask for here. Sign in with your browser instead: select “Sign in with your browser” below."
+msgstr "Bu hesabın ikinci aşaması ({methods}) bu uygulamanın burada isteyemeyeceği bir yöntem. Bunun yerine tarayıcınızla giriş yapın: aşağıdan “Tarayıcınızla giriş yapın” seçeneğini seçin."
+
+msgid "This account's second factor is a passkey or security key, which this app cannot use here. Recover the account in the web app, in your browser; then sign in here with “Sign in with your browser”."
+msgstr "Bu hesabın ikinci aşaması, bu uygulamanın burada kullanamayacağı bir geçiş anahtarı veya güvenlik anahtarı. Hesabı tarayıcınızda web uygulamasından kurtarın; ardından burada “Tarayıcınızla giriş yapın” ile giriş yapın."
+
+msgid "This account's second factor is a passkey or security key, which this app cannot use here. Sign in with your browser instead: select “Sign in with your browser” below, and your browser will ask for your passkey."
+msgstr "Bu hesabın ikinci aşaması, bu uygulamanın burada kullanamayacağı bir geçiş anahtarı veya güvenlik anahtarı. Bunun yerine tarayıcınızla giriş yapın: aşağıdan “Tarayıcınızla giriş yapın” seçeneğini seçin; tarayıcınız geçiş anahtarınızı isteyecektir."
+
+msgid "This app stopped checking whether your browser approved the sign-in. Your code still works. {stalled}"
+msgstr "Bu uygulama, tarayıcınızın girişi onaylayıp onaylamadığını kontrol etmeyi bıraktı. Kodunuz hâlâ geçerli. {stalled}"
+
+msgid "This category already contains the maximum of 50 channels."
+msgstr "Bu kategori zaten en fazla 50 kanal içeriyor."
+
+msgid "This channel requires end-to-end encryption, which is experimental in this client. Enable it in Advanced settings."
+msgstr "Bu kanal, bu istemcide deneysel olan uçtan uca şifreleme gerektiriyor. Gelişmiş ayarlardan etkinleştirin."
+
+msgid "This community"
+msgstr "Bu topluluk"
+
+msgid "This community already has {count, plural, one {# sound} other {# sounds}}."
+msgstr "Bu toplulukta zaten {count, plural, one {# ses} other {# ses}} var."
+
+msgid "This community blocks that banner."
+msgstr "Bu topluluk o afişi engelliyor."
+
+msgid "This community blocks this banner."
+msgstr "Bu topluluk bu afişi engelliyor."
+
+msgid "This community blocks your banner."
+msgstr "Bu topluluk afişinizi engelliyor."
+
+msgid "This community has no banners yet."
+msgstr "Bu topluluğun henüz afişi yok."
+
+msgid "This community has reached its maximum member limit and is not accepting new members at this time."
+msgstr "Bu topluluk en fazla üye sınırına ulaştı ve şu anda yeni üye kabul etmiyor."
+
+msgid "This community is not available."
+msgstr "Bu topluluk kullanılamıyor."
+
+msgid "This community no longer has a tag."
+msgstr "Bu topluluğun artık etiketi yok."
+
+msgid "This community's banners could not be loaded."
+msgstr "Bu topluluğun afişleri yüklenemedi."
+
+msgid "This copy of {productName} was not started from an AppImage, so it can't update itself. Use the downloaded AppImage instead."
+msgstr "{productName} uygulamasının bu kopyası bir AppImage’dan başlatılmadı, bu yüzden kendini güncelleyemez. Bunun yerine indirilen AppImage’ı kullanın."
+
+msgid "This desktop doesn't offer system-wide shortcuts. Push-to-talk only works while {productName} is focused."
+msgstr "Bu masaüstü sistem geneli kısayollar sunmuyor. Bas konuş yalnızca {productName} odaktayken çalışır."
+
+msgid "This desktop doesn't offer system-wide shortcuts. Shortcuts still work while {productName} is focused."
+msgstr "Bu masaüstü sistem geneli kısayollar sunmuyor. Kısayollar {productName} odaktayken çalışmaya devam eder."
+
+msgid "This desktop offers no way to show a window above a game."
+msgstr "Bu masaüstü, bir pencereyi oyunun üzerinde göstermenin bir yolunu sunmuyor."
+
+msgid "This device has no video format Flaxative can read."
+msgstr "Bu cihazda Flaxative’in okuyabileceği bir video biçimi yok."
+
+msgid "This device is being streamed. Stop the stream to use it as your camera."
+msgstr "Bu cihaz yayınlanıyor. Kameranız olarak kullanmak için yayını durdurun."
+
+msgid "This feature cannot be toggled."
+msgstr "Bu özellik açılıp kapatılamaz."
+
+msgid "This file is longer than 10 minutes. Only its first 10 minutes can be trimmed."
+msgstr "Bu dosya 10 dakikadan uzun. Yalnızca ilk 10 dakikası kırpılabilir."
+
+msgid "This image could not be loaded."
+msgstr "Bu resim yüklenemedi."
+
+msgid "This instance asked for a captcha check that the client could not complete. Try again; if it keeps failing, the instance may use a captcha this client does not support."
+msgstr "Bu sunucu, istemcinin tamamlayamadığı bir captcha doğrulaması istedi. Tekrar deneyin; başarısız olmaya devam ederse sunucu bu istemcinin desteklemediği bir captcha kullanıyor olabilir."
+
+msgid "This instance does not offer signing in with a browser."
+msgstr "Bu sunucu tarayıcıyla giriş sunmuyor."
+
+msgid "This instance does not publish a web address this app can open, so sign-in cannot be handed to a browser."
+msgstr "Bu sunucu, bu uygulamanın açabileceği bir web adresi yayınlamıyor, bu yüzden giriş bir tarayıcıya devredilemez."
+
+msgid "This instance has no soundboard."
+msgstr "Bu sunucuda ses paneli yok."
+
+msgid "This instance says its API is at {api}, not at the address this app talks to, so sign-in cannot be handed to a browser safely. Instances that serve their API on a separate address are not supported for browser sign-in."
+msgstr "Bu sunucu, API’sinin bu uygulamanın iletişim kurduğu adreste değil {api} adresinde olduğunu söylüyor, bu yüzden giriş bir tarayıcıya güvenle devredilemez. API’sini ayrı bir adreste sunan sunucular tarayıcıyla giriş için desteklenmiyor."
+
+msgid "This instance's browser sign-in is too old to be used safely. Ask its administrator to update it."
+msgstr "Bu sunucunun tarayıcıyla giriş özelliği güvenle kullanılamayacak kadar eski. Yöneticisinden güncellemesini isteyin."
+
+msgid "This instance's web app at {host} could not be confirmed as this instance's, so sign-in cannot be handed to a browser. For an administrator: {host} must serve the instance's discovery document (/api/.well-known/fluxer) naming this instance's API."
+msgstr "{host} adresindeki web uygulamasının bu sunucuya ait olduğu doğrulanamadı, bu yüzden giriş bir tarayıcıya devredilemez. Yöneticiler için: {host}, bu sunucunun API’sini belirten keşif belgesini (/api/.well-known/fluxer) sunmalıdır."
+
+msgid "This is a development build. It does not update itself."
+msgstr "Bu bir geliştirme derlemesi. Kendini güncellemez."
+
+msgid "This is a new login location. The instance sent you an e-mail: open the link in it to authorize this IP address, then log in again."
+msgstr "Bu yeni bir giriş konumu. Sunucu size bir e-posta gönderdi: bu IP adresini yetkilendirmek için içindeki bağlantıyı açın, ardından tekrar giriş yapın."
+
+msgid "This isn't a password reset link. Paste the whole link."
+msgstr "Bu bir şifre sıfırlama bağlantısı değil. Bağlantının tamamını yapıştırın."
+
+msgid "This picture has no preview. It can still be uploaded."
+msgstr "Bu resmin önizlemesi yok. Yine de yüklenebilir."
+
+msgid "This reset link is for another instance ({host}). Open it on that instance's sign-in screen."
+msgstr "Bu sıfırlama bağlantısı başka bir sunucu için ({host}). Onu o sunucunun giriş ekranında açın."
+
+msgid "This server does not support game activity. Games are still detected for the stream button and the overlay."
+msgstr "Bu sunucu oyun etkinliğini desteklemiyor. Oyunlar yayın düğmesi ve katman için yine de algılanır."
+
+msgid "This system does not let Flaxative see the programs you run."
+msgstr "Bu sistem, Flaxative’in çalıştırdığınız programları görmesine izin vermiyor."
+
+msgid "This version of {productName} is too old to update itself. Install the new version from the downloaded file."
+msgstr "{productName} uygulamasının bu sürümü kendini güncellemek için çok eski. Yeni sürümü indirilen dosyadan yükleyin."
+
+msgid "This voice channel has reached its user limit. Try again later or join a different channel."
+msgstr "Bu sesli kanal kullanıcı sınırına ulaştı. Daha sonra tekrar deneyin veya başka bir kanala katılın."
+
+msgid "This will remove the saved session for this account, and the drafts and other settings this computer keeps for it."
+msgstr "Bu işlem, bu hesabın kayıtlı oturumunu ve bu bilgisayarın onun için sakladığı taslakları ve diğer ayarları kaldırır."
+
+msgid "This will revoke access for the selected {appCount, plural, one {application} other {applications}}. They will no longer be able to access your account."
+msgstr "Bu işlem seçili {appCount, plural, one {uygulamanın} other {uygulamaların}} erişimini iptal edecek. Artık hesabınıza erişemeyecekler."
+
+msgid "This {theOtherPlatform} template is too large to import."
+msgstr "Bu {theOtherPlatform} şablonu içe aktarılamayacak kadar büyük."
+
+msgid "Timeout can't be longer than 365 days from now."
+msgstr "Zaman aşımı şu andan itibaren 365 günden uzun olamaz."
+
+msgid "To connect or not to connect, that is the question."
+msgstr "Bağlanmak ya da bağlanmamak, işte bütün mesele bu."
+
+msgid "To transfer ownership, go to Community settings > Overview and use the transfer ownership option."
+msgstr "Sahipliği devretmek için Topluluk ayarları > Genel bakış bölümüne gidin ve sahipliği devretme seçeneğini kullanın."
+
+msgid "Today"
+msgstr "Bugün"
+
+msgid "Toggle voice overlay"
+msgstr "Ses katmanını aç/kapat"
+
+msgid "Toggle with {shortcut}"
+msgstr "{shortcut} ile aç/kapat"
+
+msgid "Too many accents on one letter."
+msgstr "Bir harfte çok fazla aksan var."
+
+msgid "Too many sign-in attempts. Try again in a few minutes."
+msgstr "Çok fazla giriş denemesi. Birkaç dakika sonra tekrar deneyin."
+
+msgid "Tooltip shortcuts"
+msgstr "Araç ipucu kısayolları"
+
+msgid "Top left"
+msgstr "Sol üst"
+
+msgid "Top right"
+msgstr "Sağ üst"
+
+msgctxt "calendar-weekday-short"
+msgid "Tu"
+msgstr "Sa"
+
+msgid "Turkish (Türkiye)"
+msgstr "Türkçe (Türkiye)"
+
+msgid "Turned off in Windows settings."
+msgstr "Windows ayarlarında kapalı."
+
+msgid "Turned off in your desktop's autostart settings."
+msgstr "Masaüstünüzün otomatik başlatma ayarlarında kapalı."
+
+msgid "Two-factor authentication is required."
+msgstr "İki aşamalı kimlik doğrulama gerekli."
+
+msgid "Ukrainian (Ukraine)"
+msgstr "Ukraynaca (Ukrayna)"
+
+msgid "Unable to decrypt loading quote."
+msgstr "Yükleme sözünün şifresi çözülemedi."
+
+msgid "Unavailable"
+msgstr "Kullanılamıyor"
+
+msgid "Unfortunately, it doesn't run on regular unleaded gasoline. It requires something with a little more kick. Plutonium."
+msgstr "Ne yazık ki normal kurşunsuz benzinle çalışmıyor. Biraz daha güçlü bir şeye ihtiyacı var. Plutonium."
+
+msgid "Unknown User"
+msgstr "Bilinmeyen kullanıcı"
+
+msgid "Unknown banner"
+msgstr "Bilinmeyen afiş"
+
+msgid "Update channel"
+msgstr "Güncelleme kanalı"
+
+msgid "Update failed"
+msgstr "Güncelleme başarısız"
+
+msgid "Update {appName} now"
+msgstr "{appName} uygulamasını şimdi güncelle"
+
+msgid "Updates are not available on this platform."
+msgstr "Güncellemeler bu platformda kullanılamıyor."
+
+msgid "Updates download in the background and install when you quit {productName}. Off: they download and install only when you click the update button."
+msgstr "Güncellemeler arka planda indirilir ve {productName} uygulamasından çıktığınızda yüklenir. Kapalı: yalnızca güncelleme düğmesine tıkladığınızda indirilir ve yüklenir."
+
+msgid "Updating… {percent}%"
+msgstr "Güncelleniyor… %{percent}"
+
+msgid "Upload banner…"
+msgstr "Afiş yükle…"
+
+msgid "Uploading..."
+msgstr "Yükleniyor..."
+
+msgid "Uploading…"
+msgstr "Yükleniyor…"
+
+msgid "Use @everyone/@here and @roles"
+msgstr "@everyone/@here ve @rolleri kullan"
+
+msgid "Use activities"
+msgstr "Etkinlikleri kullan"
+
+msgid "Use application commands"
+msgstr "Uygulama komutlarını kullan"
+
+msgid "Use external apps"
+msgstr "Harici uygulamaları kullan"
+
+msgid "Use headphones, or your microphone will pick it up."
+msgstr "Kulaklık kullanın, yoksa mikrofonunuz bunu algılar."
+
+msgid "Use in all communities"
+msgstr "Tüm topluluklarda kullan"
+
+msgid "Use in all my communities"
+msgstr "Tüm topluluklarımda kullan"
+
+msgid "Use the system title bar"
+msgstr "Sistem başlık çubuğunu kullan"
+
+msgid "Used when your GPU encodes AV1 and every viewer can play it."
+msgstr "GPU’nuz AV1 kodladığında ve her izleyici bunu oynatabildiğinde kullanılır."
+
+msgid "User Settings"
+msgstr "Kullanıcı ayarları"
+
+msgid "User starts streaming"
+msgstr "Kullanıcı yayına başlar"
+
+msgid "User stops streaming"
+msgstr "Kullanıcı yayını durdurur"
+
+msgid "Username must be 32 characters or fewer"
+msgstr "Kullanıcı adı en fazla 32 karakter olmalıdır"
+
+msgid "Version {version} is available"
+msgstr "{version} sürümü kullanılabilir"
+
+msgid "Version {version} is ready: restart to update"
+msgstr "{version} sürümü hazır: güncellemek için yeniden başlatın"
+
+msgid "Vertical offset"
+msgstr "Dikey kaydırma"
+
+msgid "Vietnamese (Vietnam)"
+msgstr "Vietnamca (Vietnam)"
+
+msgid "View monetization analytics"
+msgstr "Gelir analizlerini görüntüle"
+
+msgid "View server insights"
+msgstr "Sunucu istatistiklerini görüntüle"
+
+msgid "Virtual background"
+msgstr "Sanal arka plan"
+
+msgid "Voice and video shortcuts"
+msgstr "Ses ve video kısayolları"
+
+msgid "Voice detection"
+msgstr "Ses algılama"
+
+msgid "Wait between messages. Members with \"Bypass slowmode\" can bypass this."
+msgstr "Mesajlar arasında bekleyin. \"Yavaş modu atla\" iznine sahip üyeler bunu atlayabilir."
+
+msgid "Wait, hold on, I'm not ready yet!"
+msgstr "Dur, bekle, henüz hazır değilim!"
+
+msgid "Waiting for your browser…"
+msgstr "Tarayıcınız bekleniyor…"
+
+msgctxt "calendar-weekday-short"
+msgid "We"
+msgstr "Ça"
+
+msgid "Wear it here"
+msgstr "Burada tak"
+
+msgid "Wear the tag of one of your communities after your name, everywhere."
+msgstr "Topluluklarınızdan birinin etiketini her yerde adınızın yanında taşıyın."
+
+msgid "Welcome back to 2015!"
+msgstr "2015’e tekrar hoş geldiniz!"
+
+msgid "What's new in {installed}"
+msgstr "{installed} sürümündeki yenilikler"
+
+msgid "When"
+msgstr "Ne zaman"
+
+msgid "When off, the overlay hides while you share a screen from Flaxative; on Wayland, during every share, since the system picker does not say whether you chose a screen or a window. When on, it stays, and viewers of a whole-screen share see it; window shares never include it. On Linux, other apps that record your whole screen will include the overlay."
+msgstr "Kapalıyken katman, Flaxative’den ekran paylaşırken gizlenir; Wayland’de ise sistem seçicisi ekranı mı yoksa pencereyi mi seçtiğinizi bildirmediği için her paylaşım sırasında gizlenir. Açıkken görünür kalır ve tüm ekran paylaşımını izleyenler onu görür; pencere paylaşımları onu hiçbir zaman içermez. Linux’ta tüm ekranınızı kaydeden diğer uygulamalar katmanı da içerir."
+
+msgid "When off, the overlay hides while you share your screen from Flaxative. Other apps that record your screen will include it."
+msgstr "Kapalıyken katman, Flaxative’den ekranınızı paylaşırken gizlenir. Ekranınızı kaydeden diğer uygulamalar onu içerir."
+
+msgid "When off, the overlay is left out of screenshots, recordings and screen shares, Flaxative's and other apps'."
+msgstr "Kapalıyken katman ekran görüntülerine, kayıtlara ve ekran paylaşımlarına dahil edilmez; hem Flaxative’inkilere hem de diğer uygulamalarınkilere."
+
+msgid "When uploaded directly to Fluxer"
+msgstr "Doğrudan Fluxer’a yüklendiğinde"
+
+msgid "Whenever I am in a call"
+msgstr "Bir aramada olduğum her zaman"
+
+msgid "While push-to-talk is on, your shortcut controls your microphone, so the mute button is disabled."
+msgstr "Bas konuş açıkken mikrofonunuzu kısayolunuz kontrol eder, bu yüzden sessize alma düğmesi devre dışıdır."
+
+msgid "While this is on, Flaxative reads the names of the programs running on this computer every 15 seconds to look for OBS or XSplit. It is off until you turn it on."
+msgstr "Bu açıkken Flaxative, OBS veya XSplit’i aramak için her 15 saniyede bir bu bilgisayarda çalışan programların adlarını okur. Siz açana kadar kapalıdır."
+
+msgid "Worn by {count}"
+msgstr "{count} kişi takıyor"
+
+msgid "Ya like Jazz?"
+msgstr "Caz sever misin?"
+
+msgid "Yesterday"
+msgstr "Dün"
+
+msgid "You are about to transfer ownership of this community to {name}. This action is irreversible and you will lose all owner privileges."
+msgstr "Bu topluluğun sahipliğini {name} adlı kişiye devretmek üzeresiniz. Bu işlem geri alınamaz ve tüm sahip ayrıcalıklarınızı kaybedersiniz."
+
+msgid "You are not in any community yet."
+msgstr "Henüz hiçbir toplulukta değilsiniz."
+
+msgid "You can change this once you're connected again."
+msgstr "Yeniden bağlandığınızda bunu değiştirebilirsiniz."
+
+msgid "You can pick a dark or light theme and change colors and quick CSS in "
+msgstr "Koyu veya açık bir tema seçebilir, renkleri ve hızlı CSS’i şuradan değiştirebilirsiniz:"
+
+msgid "You can try again now."
+msgstr "Şimdi tekrar deneyebilirsiniz."
+
+msgid "You can't wear a community tag on this instance."
+msgstr "Bu sunucuda topluluk etiketi taşıyamazsınız."
+
+msgid "You don't have the permissions required to perform this action."
+msgstr "Bu işlemi gerçekleştirmek için gerekli izinlere sahip değilsiniz."
+
+msgid "You must enable 2FA on your account before requiring it for moderators."
+msgstr "Moderatörler için zorunlu kılmadan önce hesabınızda 2FA’yı etkinleştirmeniz gerekir."
+
+msgid "You need Manage Community to change its tag."
+msgstr "Etiketini değiştirmek için Topluluğu yönet iznine ihtiyacınız var."
+
+msgid "You need the \"Manage channels\" permission to edit these permissions."
+msgstr "Bu izinleri düzenlemek için \"Kanalları yönet\" iznine ihtiyacınız var."
+
+msgid "You need the \"Manage roles\" permission to edit these permissions"
+msgstr "Bu izinleri düzenlemek için \"Rolleri yönet\" iznine ihtiyacınız var"
+
+msgid "You need the \"Manage roles\" permission to edit these permissions."
+msgstr "Bu izinleri düzenlemek için \"Rolleri yönet\" iznine ihtiyacınız var."
+
+msgid "You need two-factor authentication enabled to perform this action."
+msgstr "Bu işlemi gerçekleştirmek için iki aşamalı kimlik doğrulamanın etkin olması gerekir."
+
+msgid "You're doing that too often. Try again in a moment."
+msgstr "Bunu çok sık yapıyorsunuz. Birazdan tekrar deneyin."
+
+msgid "You're doing that too often. Try again {when}."
+msgstr "Bunu çok sık yapıyorsunuz. Tekrar deneyin: {when}."
+
+msgid "You're not a member of that community any more."
+msgstr "Artık o topluluğun üyesi değilsiniz."
+
+msgid "You're up to date"
+msgstr "Güncelsiniz"
+
+msgid "You're up to date — {current}"
+msgstr "Güncelsiniz — {current}"
+
+msgid "You've reached the end"
+msgstr "Sona ulaştınız"
+
+msgid "You've reached the maximum number of communities you can join ({maxCount, plural, one {{max} community} other {{max} communities}}). Leave a community before joining another one."
+msgstr "Katılabileceğiniz en fazla topluluk sayısına ulaştınız ({maxCount, plural, one {{max} topluluk} other {{max} topluluk}}). Başka birine katılmadan önce bir topluluktan ayrılın."
+
+msgid "You've reached the maximum number of personal name banners."
+msgstr "En fazla kişisel ad afişi sayısına ulaştınız."
+
+msgid "You've reached the maximum of {maxChannels} category channels."
+msgstr "En fazla {maxChannels} kategori kanalı sınırına ulaştınız."
+
+msgid "You've reached the maximum of {maxChannels} community channels."
+msgstr "En fazla {maxChannels} topluluk kanalı sınırına ulaştınız."
+
+msgid "You've reached the maximum of {maxRoles} community roles."
+msgstr "En fazla {maxRoles} topluluk rolü sınırına ulaştınız."
+
+msgid "You've reached the maximum of {max} backgrounds. Remove one to add a new background."
+msgstr "En fazla {max} arka plan sınırına ulaştınız. Yeni bir arka plan eklemek için birini kaldırın."
+
+msgid "You've reached this voice channel's connection limit."
+msgstr "Bu sesli kanalın bağlantı sınırına ulaştınız."
+
+msgid "Your banner"
+msgstr "Afişiniz"
+
+msgid "Your banner could not be loaded."
+msgstr "Afişiniz yüklenemedi."
+
+msgid "Your banner, animated"
+msgstr "Afişiniz, hareketli"
+
+msgid "Your camera is being used by another app. Close it and try again."
+msgstr "Kameranız başka bir uygulama tarafından kullanılıyor. O uygulamayı kapatıp tekrar deneyin."
+
+msgid "Your camera was disconnected."
+msgstr "Kameranızın bağlantısı kesildi."
+
+msgid "Your community profile couldn't be loaded."
+msgstr "Topluluk profiliniz yüklenemedi."
+
+msgid "Your desktop didn't set up system-wide shortcuts."
+msgstr "Masaüstünüz sistem geneli kısayolları ayarlamadı."
+
+msgid "Your desktop does not report a reduced motion preference, so use the switch below."
+msgstr "Masaüstünüz azaltılmış hareket tercihini bildirmiyor, bu yüzden aşağıdaki anahtarı kullanın."
+
+msgid "Your desktop has no system tray. On GNOME, install the AppIndicator extension."
+msgstr "Masaüstünüzde sistem tepsisi yok. GNOME’da AppIndicator uzantısını yükleyin."
+
+msgid "Your desktop runs these shortcuts even while {productName} is not focused."
+msgstr "Masaüstünüz bu kısayolları {productName} odakta değilken bile çalıştırır."
+
+msgid "Your flag shows where communities show flag banners."
+msgstr "Bayrağınız, bayrak afişlerini gösteren topluluklarda görünür."
+
+msgid "Your instance doesn't allow personal banners on your account right now. It isn't shown anywhere."
+msgstr "Sunucunuz şu anda hesabınızda kişisel afişlere izin vermiyor. Hiçbir yerde gösterilmiyor."
+
+msgid "Your new banner replaces this one in every community where you wear it."
+msgstr "Yeni afişiniz, taktığınız her toplulukta bunun yerini alır."
+
+msgid "Your odds of landing on this particular loading quote were 1 in 40."
+msgstr "Bu yükleme sözüne denk gelme ihtimalin 40’ta 1’di."
+
+msgid "Your old banner is still being removed. Try again in a moment."
+msgstr "Eski afişiniz hâlâ kaldırılıyor. Birazdan tekrar deneyin."
+
+msgid "Your password was changed. This account signs in with a security key, which this app cannot use yet: sign in with your new password in the web app, or on a device where your security key works."
+msgstr "Şifreniz değiştirildi. Bu hesap, bu uygulamanın henüz kullanamadığı bir güvenlik anahtarıyla giriş yapıyor: yeni şifrenizle web uygulamasında veya güvenlik anahtarınızın çalıştığı bir cihazda giriş yapın."
+
+msgid "Your screen share stops and does not come back by itself: share again after the restart."
+msgstr "Ekran paylaşımınız durur ve kendiliğinden geri gelmez: yeniden başlattıktan sonra tekrar paylaşın."
+
+msgid "Your session has expired. Log in again."
+msgstr "Oturumunuzun süresi doldu. Tekrar giriş yapın."
+
+msgid "Your settings could not be read or updated, so nothing you change now will be saved, and if you sign in again you will have to sign in at the next start too. Flaxative will try again the next time it starts."
+msgstr "Ayarlarınız okunamadı veya güncellenemedi, bu yüzden şimdi yaptığınız hiçbir değişiklik kaydedilmeyecek ve yeniden giriş yaparsanız bir sonraki başlatmada da giriş yapmanız gerekecek. Flaxative bir sonraki başlatılışında yeniden deneyecek."
+
+msgid "Your settings file could not be read, so changes to settings and to your list of accounts won't be saved this time, and an account you add won't be kept. Flaxative will try again the next time it starts."
+msgstr "Ayarlar dosyanız okunamadı, bu yüzden ayarlarda ve hesap listenizde yapılan değişiklikler bu sefer kaydedilmeyecek ve eklediğiniz bir hesap saklanmayacak. Flaxative bir sonraki başlatılışında yeniden deneyecek."
+
+msgid "Yours"
+msgstr "Sizinkiler"
+
+msgid "[system message]"
+msgstr "[sistem mesajı]"
+
+msgid "a hostname, e.g. example.com"
+msgstr "bir ana bilgisayar adı, ör. example.com"
+
+msgid "asc or desc"
+msgstr "asc veya desc"
+
+msgid "community guidelines"
+msgstr "topluluk kuralları"
+
+msgid "decorations"
+msgstr "pencere süslemeleri"
+
+msgid "discrete"
+msgstr "harici"
+
+msgid "embed"
+msgstr "yerleştirme"
+
+msgid "exclude a hostname, e.g. example.com"
+msgstr "bir ana bilgisayar adını hariç tut, ör. example.com"
+
+msgid "exclude image, video, link, file, embed, sound, poll, sticker, or forward"
+msgstr "image, video, link, file, embed, sound, poll, sticker veya forward hariç tut"
+
+msgid "from <0>{guildName}</0>"
+msgstr "<0>{guildName}</0> topluluğundan"
+
+msgid "image, video, link, file, embed, sound, poll, sticker, or forward"
+msgstr "image, video, link, file, embed, sound, poll, sticker veya forward"
+
+msgid "in a few seconds"
+msgstr "birkaç saniye içinde"
+
+msgid "integrated"
+msgstr "dahili"
+
+msgid "irreversible"
+msgstr "geri alınamaz"
+
+msgid "native title bar"
+msgstr "yerel başlık çubuğu"
+
+msgid "now"
+msgstr "şimdi"
+
+msgid "the call"
+msgstr "arama"
+
+msgid "the instance advertises an unusable gateway URL: {0}"
+msgstr "sunucu kullanılamaz bir ağ geçidi URL’si bildiriyor: {0}"
+
+msgid "the instance's endpoints are not known"
+msgstr "sunucunun uç noktaları bilinmiyor"
+
+msgid "timestamp or relevance"
+msgstr "timestamp veya relevance"
+
+msgid "title bar"
+msgstr "başlık çubuğu"
+
+msgid "today"
+msgstr "bugün"
+
+msgid "tomorrow"
+msgstr "yarın"
+
+msgid "too many requests right now."
+msgstr "şu anda çok fazla istek var."
+
+msgid "true or false"
+msgstr "true veya false"
+
+msgid "unknown type"
+msgstr "bilinmeyen tür"
+
+msgid "user, bot, or webhook"
+msgstr "user, bot veya webhook"
+
+msgid "whole system"
+msgstr "tüm sistem"
+
+msgid "window buttons"
+msgstr "pencere düğmeleri"
+
+msgid "{appName} - Unread messages"
+msgstr "{appName} - Okunmamış mesajlar"
+
+msgid "{appName} - Unread messages: {count}"
+msgstr "{appName} - Okunmamış mesajlar: {count}"
+
+msgid "{author} in #{name}"
+msgstr "#{name} kanalında {author}"
+
+msgid "{author}: "
+msgstr "{author}:"
+
+msgid "{channel} {product} {version} ({commit})"
+msgstr "{channel} {product} {version} ({commit})"
+
+msgid "{codec} (software encoder)"
+msgstr "{codec} (yazılım kodlayıcı)"
+
+msgid "{community} doesn't show flag banners. Members here see the banner below instead."
+msgstr "{community} bayrak afişlerini göstermiyor. Buradaki üyeler bunun yerine aşağıdaki afişi görür."
+
+msgid "{community} doesn't show members' own banners. Members here see the banner below instead."
+msgstr "{community} üyelerin kendi afişlerini göstermiyor. Buradaki üyeler bunun yerine aşağıdaki afişi görür."
+
+msgid "{count, plural, =0 {No one is in voice} one {# person is in voice} other {# people are in voice}}"
+msgstr "{count, plural, =0 {Seste kimse yok} one {Seste # kişi var} other {Seste # kişi var}}"
+
+msgid "{count, plural, =1 {[1 attachment]} other {[# attachments]}}"
+msgstr "{count, plural, =1 {[1 ek]} other {[# ek]}}"
+
+msgid "{count, plural, =1 {[embed]} other {[# embeds]}}"
+msgstr "{count, plural, =1 {[yerleştirme]} other {[# yerleştirme]}}"
+
+msgid "{count, plural, =1 {[sticker]} other {[# stickers]}}"
+msgstr "{count, plural, =1 {[çıkartma]} other {[# çıkartma]}}"
+
+msgid "{count, plural, one {# application} other {# applications}}"
+msgstr "{count, plural, one {# uygulama} other {# uygulama}}"
+
+msgid "{count, plural, one {# channel permission} other {# channel permissions}} for roles the template doesn't have"
+msgstr "Şablonda olmayan roller için {count, plural, one {# kanal izni} other {# kanal izni}}"
+
+msgid "{count, plural, one {# channel permission} other {# channel permissions}} for single members"
+msgstr "Tek tek üyeler için {count, plural, one {# kanal izni} other {# kanal izni}}"
+
+msgid "{count, plural, one {# channel permission} other {# channel permissions}} past the limit of one channel"
+msgstr "Tek kanal sınırını aşan {count, plural, one {# kanal izni} other {# kanal izni}}"
+
+msgid "{count, plural, one {# channel} other {# channels}} of a type Fluxer doesn't have: {listed}"
+msgstr "Fluxer’da olmayan türde {count, plural, one {# kanal} other {# kanal}}: {listed}"
+
+msgid "{count, plural, one {# channel} other {# channels}} past Fluxer's limit of {limit}"
+msgstr "Fluxer’ın {limit} sınırını aşan {count, plural, one {# kanal} other {# kanal}}"
+
+msgid "{count, plural, one {# channel} other {# channels}} placed outside any category"
+msgstr "Herhangi bir kategorinin dışına yerleştirilmiş {count, plural, one {# kanal} other {# kanal}}"
+
+msgid "{count, plural, one {# community blocks this banner and was skipped.} other {# communities block this banner and were skipped.}}"
+msgstr "{count, plural, one {# topluluk bu afişi engelliyor ve atlandı.} other {# topluluk bu afişi engelliyor ve atlandı.}}"
+
+msgid "{count, plural, one {# day ago} other {# days ago}}"
+msgstr "{count, plural, one {# gün önce} other {# gün önce}}"
+
+msgid "{count, plural, one {# doesn't show banners from other communities.} other {# don't show banners from other communities.}}"
+msgstr "{count, plural, one {# topluluk diğer toplulukların afişlerini göstermiyor.} other {# topluluk diğer toplulukların afişlerini göstermiyor.}}"
+
+msgid "{count, plural, one {# doesn't show members' own banners; your banner below shows there.} other {# don't show members' own banners; your banner below shows there.}}"
+msgstr "{count, plural, one {# topluluk üyelerin kendi afişlerini göstermiyor; orada aşağıdaki afişiniz görünür.} other {# topluluk üyelerin kendi afişlerini göstermiyor; orada aşağıdaki afişiniz görünür.}}"
+
+msgid "{count, plural, one {# entry} other {# entries}} that couldn't be read"
+msgstr "Okunamayan {count, plural, one {# girdi} other {# girdi}}"
+
+msgid "{count, plural, one {# month ago} other {# months ago}}"
+msgstr "{count, plural, one {# ay önce} other {# ay önce}}"
+
+msgid "{count, plural, one {# name} other {# names}} shortened to 100 characters"
+msgstr "100 karaktere kısaltılan {count, plural, one {# ad} other {# ad}}"
+
+msgid "{count, plural, one {# permission value} other {# permission values}} that couldn't be read (read as none)"
+msgstr "Okunamayan {count, plural, one {# izin değeri} other {# izin değeri}} (hiç yok olarak okundu)"
+
+msgid "{count, plural, one {# role} other {# roles}} past Fluxer's limit of {limit}"
+msgstr "Fluxer’ın {limit} sınırını aşan {count, plural, one {# rol} other {# rol}}"
+
+msgid "{count, plural, one {# second ago} other {# seconds ago}}"
+msgstr "{count, plural, one {# saniye önce} other {# saniye önce}}"
+
+msgid "{count, plural, one {# stage channel} other {# stage channels}} will be created as voice channels"
+msgstr "{count, plural, one {# sahne kanalı} other {# sahne kanalı}} sesli kanal olarak oluşturulacak"
+
+msgid "{count, plural, one {# topic} other {# topics}} shortened"
+msgstr "{count, plural, one {# konu} other {# konu}} kısaltıldı"
+
+msgid "{count, plural, one {# unknown permission} other {# unknown permissions}}"
+msgstr "{count, plural, one {# bilinmeyen izin} other {# bilinmeyen izin}}"
+
+msgid "{count, plural, one {# week ago} other {# weeks ago}}"
+msgstr "{count, plural, one {# hafta önce} other {# hafta önce}}"
+
+msgid "{count, plural, one {# year ago} other {# years ago}}"
+msgstr "{count, plural, one {# yıl önce} other {# yıl önce}}"
+
+msgid "{count, plural, one {Applied in # community.} other {Applied in # communities.}}"
+msgstr "{count, plural, one {# toplulukta uygulandı.} other {# toplulukta uygulandı.}}"
+
+msgid "{count, plural, one {For # day} other {For # days}}"
+msgstr "{count, plural, one {# gün boyunca} other {# gün boyunca}}"
+
+msgid "{count, plural, one {For # hour} other {For # hours}}"
+msgstr "{count, plural, one {# saat boyunca} other {# saat boyunca}}"
+
+msgid "{count, plural, one {For # minute} other {For # minutes}}"
+msgstr "{count, plural, one {# dakika boyunca} other {# dakika boyunca}}"
+
+msgid "{count, plural, one {Not applied: # community blocks this banner.} other {Not applied: # communities block this banner.}}"
+msgstr "{count, plural, one {Uygulanmadı: # topluluk bu afişi engelliyor.} other {Uygulanmadı: # topluluk bu afişi engelliyor.}}"
+
+msgid "{count, plural, one {in # day} other {in # days}}"
+msgstr "{count, plural, one {# gün içinde} other {# gün içinde}}"
+
+msgid "{count, plural, one {in # month} other {in # months}}"
+msgstr "{count, plural, one {# ay içinde} other {# ay içinde}}"
+
+msgid "{count, plural, one {in # week} other {in # weeks}}"
+msgstr "{count, plural, one {# hafta içinde} other {# hafta içinde}}"
+
+msgid "{count, plural, one {in # year} other {in # years}}"
+msgstr "{count, plural, one {# yıl içinde} other {# yıl içinde}}"
+
+msgid "{count} simulcast: {sizes}"
+msgstr "{count} simulcast: {sizes}"
+
+msgid "{days, plural, one {Your invite link expires in {formatted} day.} other {Your invite link expires in {formatted} days.}}"
+msgstr "{days, plural, one {Davet bağlantınızın süresi {formatted} gün içinde doluyor.} other {Davet bağlantınızın süresi {formatted} gün içinde doluyor.}}"
+
+msgid "{formatted} {count, plural, one {character} other {characters}} pasted"
+msgstr "{formatted} {count, plural, one {karakter} other {karakter}} yapıştırıldı"
+
+msgid "{hours, plural, one {Your invite link expires in {formatted} hour.} other {Your invite link expires in {formatted} hours.}}"
+msgstr "{hours, plural, one {Davet bağlantınızın süresi {formatted} saat içinde doluyor.} other {Davet bağlantınızın süresi {formatted} saat içinde doluyor.}}"
+
+msgid "{hours, plural, one {in # hour} other {in # hours}}"
+msgstr "{hours, plural, one {# saat içinde} other {# saat içinde}}"
+
+msgid "{hours} hr"
+msgstr "{hours} sa"
+
+msgid "{hours} hr {minutes} min"
+msgstr "{hours} sa {minutes} dk"
+
+msgid "{minutes, plural, one {Your invite link expires in {formatted} minute.} other {Your invite link expires in {formatted} minutes.}}"
+msgstr "{minutes, plural, one {Davet bağlantınızın süresi {formatted} dakika içinde doluyor.} other {Davet bağlantınızın süresi {formatted} dakika içinde doluyor.}}"
+
+msgid "{minutes, plural, one {in # minute} other {in # minutes}}"
+msgstr "{minutes, plural, one {# dakika içinde} other {# dakika içinde}}"
+
+msgid "{minutes} min"
+msgstr "{minutes} dk"
+
+msgid "{minutes} min {rest} sec"
+msgstr "{minutes} dk {rest} sn"
+
+msgid "{names} and {remainingCount} more"
+msgstr "{names} ve {remainingCount} kişi daha"
+
+msgid "{name} ({kind})"
+msgstr "{name} ({kind})"
+
+msgid "{name} ({kind}, display)"
+msgstr "{name} ({kind}, ekran)"
+
+msgid "{name} joined"
+msgstr "{name} katıldı"
+
+msgid "{name} left"
+msgstr "{name} ayrıldı"
+
+msgid "{name}, hardware"
+msgstr "{name}, donanım"
+
+msgid "{name}, software"
+msgstr "{name}, yazılım"
+
+msgid "{number} of {cap}"
+msgstr "{number} / {cap}"
+
+msgid "{productName} can ask your desktop to run its shortcuts while {productName} is not focused. Your desktop asks you to confirm and lets you pick the keys."
+msgstr "{productName}, odakta değilken kısayollarını çalıştırmak için masaüstünüzden izin isteyebilir. Masaüstünüz onaylamanızı ister ve tuşları seçmenize izin verir."
+
+msgid "{productName} can no longer read your keyboard, so it listens for shortcuts through X11 instead."
+msgstr "{productName} artık klavyenizi okuyamıyor, bu yüzden kısayolları bunun yerine X11 üzerinden dinliyor."
+
+msgid "{productName} can no longer read your keyboard, so your desktop's shortcuts are used instead."
+msgstr "{productName} artık klavyenizi okuyamıyor, bu yüzden bunun yerine masaüstünüzün kısayolları kullanılıyor."
+
+msgid "{productName} can no longer read your keyboard. Shortcuts only work while {productName} is focused."
+msgstr "{productName} artık klavyenizi okuyamıyor. Kısayollar yalnızca {productName} odaktayken çalışır."
+
+msgid "{productName} can register its shortcuts with Hyprland so they run while {productName} is not focused. You then bind the keys in your Hyprland config."
+msgstr "{productName}, kısayollarını Hyprland’e kaydedebilir; böylece {productName} odakta değilken de çalışırlar. Ardından tuşları Hyprland yapılandırmanızda atarsınız."
+
+msgid "{productName} can't replace itself where it is. Replace it with the downloaded file."
+msgstr "{productName} bulunduğu yerde kendini değiştiremiyor. Onu indirilen dosyayla değiştirin."
+
+msgid "{productName} could not install the update. Try again from the update button."
+msgstr "{productName} güncellemeyi yükleyemedi. Güncelleme düğmesinden tekrar deneyin."
+
+msgid "{productName} could not reach the update service. Check your connection and try again."
+msgstr "{productName} güncelleme hizmetine ulaşamadı. Bağlantınızı kontrol edip tekrar deneyin."
+
+msgid "{productName} registered its shortcuts with Hyprland. Bind them in your Hyprland config to use them while {productName} is not focused."
+msgstr "{productName} kısayollarını Hyprland’e kaydetti. {productName} odakta değilken kullanmak için onları Hyprland yapılandırmanızda atayın."
+
+msgid "{productName} restarts on {version} and puts you back in {channel}."
+msgstr "{productName}, {version} sürümüyle yeniden başlar ve sizi {channel} kanalına geri koyar."
+
+msgid "{productName} spotted a possible raid here. Invites are paused — try again later."
+msgstr "{productName} burada olası bir baskın tespit etti. Davetler duraklatıldı — daha sonra tekrar deneyin."
+
+msgid "{productName} {version} is downloaded"
+msgstr "{productName} {version} indirildi"
+
+msgid "{received} of {published}"
+msgstr "{received} / {published}"
+
+msgid "{remaining} characters left"
+msgstr "{remaining} karakter kaldı"
+
+msgid "{requestedLabel} could not start: {reason}. Using {effectiveLabel} instead."
+msgstr "{requestedLabel} başlatılamadı: {reason}. Bunun yerine {effectiveLabel} kullanılıyor."
+
+msgid "{resolvedName}'s Group"
+msgstr "{resolvedName} adlı kişinin grubu"
+
+msgid "{seconds, plural, one {# second ago} other {# seconds ago}}"
+msgstr "{seconds, plural, one {# saniye önce} other {# saniye önce}}"
+
+msgid "{seconds, plural, one {Your invite link expires in {formatted} second.} other {Your invite link expires in {formatted} seconds.}}"
+msgstr "{seconds, plural, one {Davet bağlantınızın süresi {formatted} saniye içinde doluyor.} other {Davet bağlantınızın süresi {formatted} saniye içinde doluyor.}}"
+
+msgid "{seconds, plural, one {in # second} other {in # seconds}}"
+msgstr "{seconds, plural, one {# saniye içinde} other {# saniye içinde}}"
+
+msgid "{seconds, plural, other {Too many sign-in attempts. Try again in # seconds.}}"
+msgstr "{seconds, plural, other {Çok fazla giriş denemesi. # saniye sonra tekrar deneyin.}}"
+
+msgid "{seconds, plural, other {You're doing that too often. Try again in # seconds.}}"
+msgstr "{seconds, plural, other {Bunu çok sık yapıyorsunuz. # saniye sonra tekrar deneyin.}}"
+
+msgid "{seconds} sec"
+msgstr "{seconds} sn"
+
+msgid "{sent} of {total}"
+msgstr "{sent} / {total}"
+
+msgid "{size}, {decoded} decoded of {received} received"
+msgstr "{size}, {received} alınandan {decoded} çözüldü"
+
+msgid "{tooltip} — click to install {version} now"
+msgstr "{tooltip} — {version} sürümünü şimdi yüklemek için tıklayın"
+
+msgid "∞ No limit"
+msgstr "∞ Sınır yok"

@@ -23,6 +23,7 @@ use crate::screens::main::stream_hover::{hover_target, placed};
 use crate::widgets::popout;
 
 use flaxative_core::selectors::Spectator;
+use flaxative_i18n::{msg, tf};
 use iced::widget::text::Wrapping;
 use iced::widget::{Column, Row, container, scrollable, space, stack, svg, text};
 use iced::{Center, Fill, Length, Padding, Pixels, Shadow, Vector, border};
@@ -37,13 +38,16 @@ use crate::theme::palette;
 /// `SPECTATORS_WITH_COUNT_DESCRIPTOR`.
 #[must_use]
 pub fn title(count: usize) -> String {
-    format!("Spectators - {count}")
+    tf!(msg!("Spectators - {count}"), count = count)
 }
 
 /// `WATCHING_DESCRIPTOR`: the slot's label for screen readers, and its tooltip here.
 #[must_use]
 pub fn watching(count: usize) -> String {
-    format!("{count} watching")
+    tf!(
+        msg!("{length, plural, one {# watching} other {# watching}}"),
+        length = count
+    )
 }
 
 /// `.card`: `width: 13.75rem`, `max-height: 20rem`, `border-radius: 0.25rem`.

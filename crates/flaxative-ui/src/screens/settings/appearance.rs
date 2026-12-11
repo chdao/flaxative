@@ -41,6 +41,7 @@ use flaxative_core::settings::appearance::{
 use flaxative_core::settings::local::{LocalChange, ZOOM_DEFAULT, ZOOM_MAX, ZOOM_MIN};
 use flaxative_core::settings::queue::PrefsChange;
 use flaxative_core::{App, MessageRecord, MessageState, SettingsTab, UserAction};
+use flaxative_i18n::{Part, msg, t, t_rich};
 use fluxer_proto::{Snowflake, UserPartial};
 use iced::widget::text::Span;
 use iced::widget::{Column, column, container, rich_text, row, slider as iced_slider, span, text};
@@ -59,58 +60,65 @@ use crate::widgets::slider;
 use crate::widgets::text_selection::RowSelection;
 
 /// `THEME_DESCRIPTOR` (`i18n/utils/CommonMessageDescriptors.ts:899-900`).
-pub const THEME: &str = "Theme";
+pub const THEME: &str = msg!("Theme");
 /// `ThemesLinkContent.tsx:12-23`: the sentence, its link (with the quotes the original
 /// writes around it) and its full stop.
 pub const THEMES_LINK_BEFORE: &str =
-    "You can pick a dark or light theme and change colors and quick CSS in ";
-pub const THEMES_LINK: &str = "\"Themes\"";
+    msg!("You can pick a dark or light theme and change colors and quick CSS in ");
+pub const THEMES_LINK: &str = msg!("\"Themes\"");
 pub const THEMES_LINK_AFTER: &str = ".";
+/// The sentence as the original writes it: [`THEMES_LINK_BEFORE`], the link
+/// ([`THEMES_LINK`]) as its tag, [`THEMES_LINK_AFTER`].
+pub const THEMES_LINK_SENTENCE: &str = msg!(
+    "You can pick a dark or light theme and change colors and quick CSS in <0><1>\"Themes\"</1></0>."
+);
 /// `APP_ZOOM_LEVEL_DESCRIPTOR` (`CommonMessageDescriptors.ts:803-804`).
-pub const APP_ZOOM_LEVEL: &str = "App zoom level";
+pub const APP_ZOOM_LEVEL: &str = msg!("App zoom level");
 /// `RESET_ZOOM_DESCRIPTOR` (`ScalingTab.tsx:38-41`), the reset button's label.
-pub const RESET_ZOOM: &str = "Reset zoom";
+pub const RESET_ZOOM: &str = msg!("Reset zoom");
 /// `MESSAGES_3_DESCRIPTOR` (`settings_utils/section_registry/SharedDescriptors.ts:834-835`).
-pub const MESSAGES: &str = "Messages";
+pub const MESSAGES: &str = msg!("Messages");
 /// `CHAT_FONT_SIZE_DESCRIPTOR` (`ScalingTab.tsx:22-25`).
-pub const CHAT_FONT_SIZE: &str = "Chat font size";
+pub const CHAT_FONT_SIZE: &str = msg!("Chat font size");
 /// `RESET_FONT_SIZE_DESCRIPTOR` (`ScalingTab.tsx:30-33`).
-pub const RESET_FONT_SIZE: &str = "Reset font size";
+pub const RESET_FONT_SIZE: &str = msg!("Reset font size");
 /// `SPACE_BETWEEN_MESSAGE_GROUPS_DESCRIPTOR` (`user/utils/UserMessageDescriptors.ts:505-506`).
-pub const SPACE_BETWEEN_MESSAGE_GROUPS: &str = "Space between message groups";
+pub const SPACE_BETWEEN_MESSAGE_GROUPS: &str = msg!("Space between message groups");
 /// `RESET_SPACING_DESCRIPTOR` (`MessagesTab.tsx:87-90`).
-pub const RESET_SPACING: &str = "Reset spacing";
+pub const RESET_SPACING: &str = msg!("Reset spacing");
 /// `COMFY_DESCRIPTOR`, `DENSE_DESCRIPTOR` (`UserMessageDescriptors.ts:495-501`) and their
 /// descriptions (`MessagesTab.tsx:65-73`).
-pub const COMFY: &str = "Comfy";
+pub const COMFY: &str = msg!("Comfy");
 pub const COMFY_DESCRIPTION: &str =
-    "Spacious layout with clear visual separation between messages.";
-pub const DENSE: &str = "Dense";
-pub const DENSE_DESCRIPTION: &str = "Maximizes visible messages with minimal spacing.";
+    msg!("Spacious layout with clear visual separation between messages.");
+pub const DENSE: &str = msg!("Dense");
+pub const DENSE_DESCRIPTION: &str = msg!("Maximizes visible messages with minimal spacing.");
 /// `HIDE_USER_AVATARS_DESCRIPTOR` (`MessagesTab.tsx:78-81`).
-pub const HIDE_USER_AVATARS: &str = "Hide user avatars";
+pub const HIDE_USER_AVATARS: &str = msg!("Hide user avatars");
 /// `CHANNEL_LIST_DESCRIPTOR` (`SharedDescriptors.ts:839-840`).
-pub const CHANNEL_LIST: &str = "Channel list";
+pub const CHANNEL_LIST: &str = msg!("Channel list");
 /// `SHOW_UNREAD_INDICATOR_ON_MUTED_CHANNELS_DESCRIPTOR` (`ChannelListTab.tsx:11-14`).
-pub const SHOW_FADED_UNREAD: &str = "Show unread indicator on muted channels";
+pub const SHOW_FADED_UNREAD: &str = msg!("Show unread indicator on muted channels");
 /// New string (#1500): the section of Flaxative's own window setting, at the end of the page.
-pub const WINDOW: &str = "Window";
+pub const WINDOW: &str = msg!("Window");
 /// New string (#1500): this machine's `[appearance] system_title_bar`. The original's
 /// desktop app has "Use native title bar" in its Desktop tab
 /// (`AdvancedDesktopControls.tsx:36-39`); the design of #1500 names and places it here.
-pub const USE_SYSTEM_TITLE_BAR: &str = "Use the system title bar";
+pub const USE_SYSTEM_TITLE_BAR: &str = msg!("Use the system title bar");
 /// New string (#1500), under the switch.
-pub const USE_SYSTEM_TITLE_BAR_DESCRIPTION: &str = "Let the desktop draw the window's title \
-    bar and buttons instead of the app. On by default under tiling window managers.";
+pub const USE_SYSTEM_TITLE_BAR_DESCRIPTION: &str = msg!(
+    "Let the desktop draw the window's title \
+    bar and buttons instead of the app. On by default under tiling window managers."
+);
 
 /// The preview's messages (`MessagesTab.tsx:44-63, 148-154`), each with its minutes after the
 /// first.
 pub const PREVIEW_MESSAGES: [(&str, i64); 5] = [
-    ("This is how messages appear", 0),
-    ("With different display modes available", 1),
-    ("Customize the spacing and size", 2),
-    ("Waiting for you to...", 10),
-    ("... turn dense mode on. Nice!", 11),
+    (msg!("This is how messages appear"), 0),
+    (msg!("With different display modes available"), 1),
+    (msg!("Customize the spacing and size"), 2),
+    (msg!("Waiting for you to..."), 10),
+    (msg!("... turn dense mode on. Nice!"), 11),
 ];
 
 /// `ZOOM_LEVEL_MARKERS` (`Accessibility.ts:39`), in percent.
@@ -344,10 +352,10 @@ pub fn view<'a>(
         AppearancePanel::Zoom { zoom } => zoom_view(state.zoom_drag.unwrap_or(*zoom), *zoom),
         AppearancePanel::Messages(page) => messages_view(page),
         AppearancePanel::ChannelList { faded_unread } => section(
-            CHANNEL_LIST,
+            t(CHANNEL_LIST),
             None,
             Some(form_row(
-                SHOW_FADED_UNREAD,
+                t(SHOW_FADED_UNREAD),
                 None,
                 toggler(*faded_unread)
                     .size(20)
@@ -357,11 +365,11 @@ pub fn view<'a>(
             )),
         ),
         AppearancePanel::Window { system_title_bar } => section(
-            WINDOW,
+            t(WINDOW),
             None,
             Some(form_row(
-                USE_SYSTEM_TITLE_BAR,
-                Some(USE_SYSTEM_TITLE_BAR_DESCRIPTION),
+                t(USE_SYSTEM_TITLE_BAR),
+                Some(t(USE_SYSTEM_TITLE_BAR_DESCRIPTION)),
                 toggler(*system_title_bar)
                     .size(20)
                     .on_toggle(Message::SystemTitleBar)
@@ -375,13 +383,15 @@ pub fn view<'a>(
 /// "Theme": the sentence with its link (`ThemesLinkContent.tsx`), in `--text-primary-muted`,
 /// the link in `--text-link`.
 fn theme_link<'a>() -> Element<'a, Message> {
-    let spans: Vec<Span<'a, Message>> = vec![
-        span(THEMES_LINK_BEFORE),
-        span(THEMES_LINK)
-            .link(Message::OpenThemes)
-            .color(palette::view_color(|colors| colors.text_link)),
-        span(THEMES_LINK_AFTER),
-    ];
+    let spans: Vec<Span<'a, Message>> = t_rich(THEMES_LINK_SENTENCE, &[])
+        .into_iter()
+        .map(|part| match part {
+            Part::Text(plain) => span(plain),
+            Part::Tag(_, inner) => span(plain_text(&inner))
+                .link(Message::OpenThemes)
+                .color(palette::view_color(|colors| colors.text_link)),
+        })
+        .collect();
     let sentence: iced::widget::text::Rich<'a, Message, Message, Theme> = rich_text(spans)
         .on_link_click(std::convert::identity)
         .size(LINK_SIZE)
@@ -389,14 +399,25 @@ fn theme_link<'a>() -> Element<'a, Message> {
         .style(|theme: &Theme| text::Style {
             color: Some(theme.colors().text_primary_muted),
         });
-    section(THEME, None, Some(sentence.into()))
+    section(t(THEME), None, Some(sentence.into()))
+}
+
+/// The text of `parts`, tags dropped.
+fn plain_text(parts: &[Part]) -> String {
+    parts
+        .iter()
+        .map(|part| match part {
+            Part::Text(plain) => plain.clone(),
+            Part::Tag(_, inner) => plain_text(inner),
+        })
+        .collect()
 }
 
 /// "App zoom level": the slider from 50 to 200 % at `shown` (the dragged value, else the
 /// stored one), its markers under it; the reset while the zoom is not 100 %.
 fn zoom_view<'a>(shown: u16, stored: u16) -> Element<'a, Message> {
     let reset = (stored != ZOOM_DEFAULT || shown != ZOOM_DEFAULT)
-        .then(|| slider::reset_button(Message::ZoomReset, RESET_ZOOM));
+        .then(|| slider::reset_button(Message::ZoomReset, t(RESET_ZOOM)));
     let track = iced_slider(ZOOM_MIN..=ZOOM_MAX, shown, Message::Zoom)
         .on_release(Message::ZoomReleased)
         .step(1u16)
@@ -413,7 +434,7 @@ fn zoom_view<'a>(shown: u16, stored: u16) -> Element<'a, Message> {
         true,
     );
     section_with_action(
-        APP_ZOOM_LEVEL,
+        t(APP_ZOOM_LEVEL),
         None,
         reset,
         Some(column![track, marks].width(Fill).into()),
@@ -450,8 +471,8 @@ fn messages_view<'a>(page: &AppearancePage) -> Element<'a, Message> {
     });
     let display = radio_group(
         &[
-            (false, COMFY, Some(COMFY_DESCRIPTION)),
-            (true, DENSE, Some(DENSE_DESCRIPTION)),
+            (false, t(COMFY), Some(t(COMFY_DESCRIPTION))),
+            (true, t(DENSE), Some(t(DENSE_DESCRIPTION))),
         ],
         Some(page.compact),
         Message::Compact,
@@ -465,7 +486,7 @@ fn messages_view<'a>(page: &AppearancePage) -> Element<'a, Message> {
     if let Some(hide) = page.hide_avatars {
         content = content.push(
             container(form_row(
-                HIDE_USER_AVATARS,
+                t(HIDE_USER_AVATARS),
                 None,
                 toggler(hide)
                     .size(20)
@@ -479,7 +500,7 @@ fn messages_view<'a>(page: &AppearancePage) -> Element<'a, Message> {
             }),
         );
     }
-    section(MESSAGES, None, Some(content.into()))
+    section(t(MESSAGES), None, Some(content.into()))
 }
 
 /// A `StepSliderRow`'s inputs.
@@ -528,13 +549,13 @@ fn step_row<'a>(row_model: &StepRow<'_>) -> Element<'a, Message> {
     .step(1u32)
     .width(Fill)
     .height(CONTROL_HEIGHT);
-    let label = text(row_model.label)
+    let label = text(t(row_model.label))
         .size(LINK_SIZE)
         .line_height(Pixels(LINE))
         .font(FONT_SANS_MEDIUM);
     let mut title = row![label].spacing(STEP_ROW_GAP).align_y(iced::Center);
     if let Some((message, label)) = row_model.reset {
-        title = title.push(slider::reset_button(message, label));
+        title = title.push(slider::reset_button(message, t(label)));
     }
     let header = row![
         container(title).width(Fill),
@@ -600,7 +621,7 @@ pub fn preview_records(app: &App) -> Vec<(MessageRecord, bool)> {
                 author: author.clone(),
                 r#type: fluxer_proto::MessageType::Default,
                 flags: 0,
-                content: content.to_owned(),
+                content: t(content).to_owned(),
                 timestamp,
                 edited_timestamp: None,
                 pinned: false,

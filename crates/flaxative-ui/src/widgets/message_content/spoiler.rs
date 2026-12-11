@@ -5,6 +5,7 @@
 //! cover is `--spoiler-overlay-color` over the chat surface with an uppercase "Spoiler" pill
 //! in the middle, `--spoiler-overlay-hover-color` while hovered. A click reveals it.
 
+use flaxative_i18n::{msg, t};
 use fluxer_proto::models::RenderSpoilers;
 use iced::widget::text::LineHeight;
 use iced::widget::{button, center, container, text};
@@ -15,7 +16,7 @@ use crate::theme::Theme;
 use crate::theme::fonts::FONT_SANS_SEMIBOLD;
 
 /// The pill's text (`SPOILER_DESCRIPTOR`), drawn uppercase.
-pub const LABEL: &str = "Spoiler";
+pub const LABEL: &str = msg!("Spoiler");
 /// `--radius-md` of the cover, `--radius-sm` of the pill.
 const RADIUS: f32 = 8.0;
 const PILL_RADIUS: f32 = 4.0;
@@ -44,7 +45,7 @@ pub fn cover<'a, Message: Clone + 'a>(
     on_reveal: Message,
 ) -> Element<'a, Message> {
     let pill = container(
-        text(LABEL.to_uppercase())
+        text(t(LABEL).to_uppercase())
             .size(LABEL_SIZE)
             .line_height(LineHeight::Absolute(Pixels(20.0)))
             .font(FONT_SANS_SEMIBOLD),

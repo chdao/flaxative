@@ -73,8 +73,9 @@ pub const MAX_MONITOR_FACTORS: usize = 8;
 /// The most window scales one name's checks are kept for.
 const MAX_SCALES_PER_NAME: usize = 16;
 
-/// The families the client bundles (`theme::fonts`): no name font may take them.
-const BUNDLED_FAMILIES: [&str; 2] = ["Fluxer Sans", "Fluxer Mono"];
+/// The families the client bundles (`theme::fonts`), the script fonts' among them (the glyph
+/// fallback looks for those by name): no name font may take them.
+const BUNDLED_FAMILIES: [&str; 17] = crate::theme::fonts::FAMILIES;
 
 /// The families cosmic-text 0.15's glyph fallback (`FontFallbackIter`) looks for by name, on
 /// any platform (a font loaded on one platform is the same file on the others): the script and

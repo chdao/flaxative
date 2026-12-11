@@ -25,6 +25,7 @@ use flaxative_core::shell::notif_prefs::{
 };
 use flaxative_core::shell::{NotificationPrefsAction, ShellAction, ShellSettingChange};
 use flaxative_core::{App, UserAction};
+use flaxative_i18n::{Part, msg, t, t_rich};
 use iced::widget::{Column, button, column, container, row, slider, space, svg, text, toggler};
 use iced::{Background, Border, Center, Fill, Padding, Pixels};
 
@@ -170,24 +171,28 @@ pub struct TtsSection {
 }
 
 /// The section's strings (`TextToSpeech.tsx:17-56`), word for word.
-pub const TEXT_TO_SPEECH_TITLE: &str = "Text-to-speech notifications";
-pub const ENABLE_TTS: &str = "Enable /tts speech playback";
-pub const ENABLE_TTS_DESCRIPTION: &str =
-    "Let /tts read your message aloud. Disabling the setting keeps those commands as regular text.";
-pub const ADJUST_SPEED: &str = "Adjust playback speed in";
-pub const ACCESSIBILITY_LINK: &str = "Accessibility";
-pub const AUTOMATIC_NARRATION: &str = "Automatic message narration";
+pub const TEXT_TO_SPEECH_TITLE: &str = msg!("Text-to-speech notifications");
+pub const ENABLE_TTS: &str = msg!("Enable /tts speech playback");
+pub const ENABLE_TTS_DESCRIPTION: &str = msg!(
+    "Let /tts read your message aloud. Disabling the setting keeps those commands as regular text."
+);
+pub const ADJUST_SPEED: &str = msg!("Adjust playback speed in");
+pub const ACCESSIBILITY_LINK: &str = msg!("Accessibility");
+/// The callout's sentence as the original writes it: [`ADJUST_SPEED`], the link
+/// ([`ACCESSIBILITY_LINK`]) as its tag, and the full stop.
+pub const ADJUST_SPEED_SENTENCE: &str = msg!("Adjust playback speed in <0>Accessibility</0>.");
+pub const AUTOMATIC_NARRATION: &str = msg!("Automatic message narration");
 pub const AUTOMATIC_NARRATION_DESCRIPTION: &str =
-    "Converts incoming content to speech, regardless of whether it came from /tts.";
-pub const EVERY_CHANNEL: &str = "Every channel";
+    msg!("Converts incoming content to speech, regardless of whether it came from /tts.");
+pub const EVERY_CHANNEL: &str = msg!("Every channel");
 pub const EVERY_CHANNEL_DESCRIPTION: &str =
-    "Let every incoming message be spoken, regardless of which channel is open.";
-pub const ACTIVE_CHANNEL_ONLY: &str = "Active channel only";
+    msg!("Let every incoming message be spoken, regardless of which channel is open.");
+pub const ACTIVE_CHANNEL_ONLY: &str = msg!("Active channel only");
 pub const ACTIVE_CHANNEL_ONLY_DESCRIPTION: &str =
-    "Narrates only the channel you're viewing. Narration follows you between channels.";
-pub const NEVER_AUTOMATICALLY: &str = "Never automatically";
+    msg!("Narrates only the channel you're viewing. Narration follows you between channels.");
+pub const NEVER_AUTOMATICALLY: &str = msg!("Never automatically");
 pub const NEVER_AUTOMATICALLY_DESCRIPTION: &str =
-    "Remain silent unless someone runs /tts in the channel you're viewing.";
+    msg!("Remain silent unless someone runs /tts in the channel you're viewing.");
 
 const fn prefs(action: NotificationPrefsAction) -> UserAction {
     UserAction::Shell(ShellAction::NotificationPrefs(action))
@@ -270,14 +275,7 @@ fn tts_view<'a>(tts: TtsSection) -> Element<'a, Message> {
         .size(20)
         .on_toggle(Message::TtsCommand)
         .style(palette::toggler::form);
-    let link = button(text(ACCESSIBILITY_LINK).size(BODY_SIZE))
-        .padding(0)
-        .on_press(Message::OpenAccessibility)
-        .style(|theme: &Theme, _| button::Style {
-            text_color: theme.colors().text_link,
-            ..button::Style::default()
-        });
-    let callout = container(
+    let mut sentence =
         row![
             svg(icons::svg(IconName::Info))
                 .width(16)
@@ -285,57 +283,87 @@ fn tts_view<'a>(tts: TtsSection) -> Element<'a, Message> {
                 .style(|theme: &Theme, _| svg::Style {
                     color: Some(theme.colors().text_primary_muted),
                 }),
-            text(ADJUST_SPEED).size(BODY_SIZE),
-            link,
-            text(".").size(BODY_SIZE),
-        ]
-        .spacing(DARK.spacing.s1)
-        .align_y(Center),
-    )
-    .padding(DARK.spacing.s3)
-    .width(Fill)
-    .style(|theme: &Theme| container::Style {
-        background: Some(Background::Color(theme.colors().background_secondary)),
-        border: Border {
-            radius: 8.0.into(),
-            ..Border::default()
-        },
-        ..container::Style::default()
-    });
+        ];
+    // The sentence's pieces, the row's spacing between them: the text before the link, the
+    // link, the text after it.
+    for part in t_rich(ADJUST_SPEED_SENTENCE, &[]) {
+        sentence = sentence.push(match part {
+            Part::Text(plain) => {
+                let plain = plain.trim();
+                (!plain.is_empty()).then(|| Element::from(text(plain.to_owned()).size(BODY_SIZE)))
+            }
+            Part::Tag(_, inner) => Some(
+                button(text(plain_text(&inner)).size(BODY_SIZE))
+                    .padding(0)
+                    .on_press(Message::OpenAccessibility)
+                    .style(|theme: &Theme, _| button::Style {
+                        text_color: theme.colors().text_link,
+                        ..button::Style::default()
+                    })
+                    .into(),
+            ),
+        });
+    }
+    let callout = container(sentence.spacing(DARK.spacing.s1).align_y(Center))
+        .padding(DARK.spacing.s3)
+        .width(Fill)
+        .style(|theme: &Theme| container::Style {
+            background: Some(Background::Color(theme.colors().background_secondary)),
+            border: Border {
+                radius: 8.0.into(),
+                ..Border::default()
+            },
+            ..container::Style::default()
+        });
     let options = [
         (
             Narration::EveryChannel,
-            EVERY_CHANNEL,
-            Some(EVERY_CHANNEL_DESCRIPTION),
+            t(EVERY_CHANNEL),
+            Some(t(EVERY_CHANNEL_DESCRIPTION)),
         ),
         (
             Narration::CurrentChannel,
-            ACTIVE_CHANNEL_ONLY,
-            Some(ACTIVE_CHANNEL_ONLY_DESCRIPTION),
+            t(ACTIVE_CHANNEL_ONLY),
+            Some(t(ACTIVE_CHANNEL_ONLY_DESCRIPTION)),
         ),
         (
             Narration::Never,
-            NEVER_AUTOMATICALLY,
-            Some(NEVER_AUTOMATICALLY_DESCRIPTION),
+            t(NEVER_AUTOMATICALLY),
+            Some(t(NEVER_AUTOMATICALLY_DESCRIPTION)),
         ),
     ];
     let narration = column![
         form_row(
-            AUTOMATIC_NARRATION,
-            Some(AUTOMATIC_NARRATION_DESCRIPTION),
+            t(AUTOMATIC_NARRATION),
+            Some(t(AUTOMATIC_NARRATION_DESCRIPTION)),
             space().into()
         ),
         form::radio_group(&options, Some(tts.narration), Message::Narration),
     ]
     .spacing(DARK.spacing.s3);
     let content = column![
-        form_row(ENABLE_TTS, Some(ENABLE_TTS_DESCRIPTION), toggle.into()),
+        form_row(
+            t(ENABLE_TTS),
+            Some(t(ENABLE_TTS_DESCRIPTION)),
+            toggle.into()
+        ),
         callout,
         narration,
     ]
     .spacing(DARK.spacing.s4)
     .width(Fill);
-    section(TEXT_TO_SPEECH_TITLE, None, Some(content.into()))
+    section(t(TEXT_TO_SPEECH_TITLE), None, Some(content.into()))
+}
+
+/// The text of `parts`, tags dropped.
+pub(crate) fn plain_text(parts: &[Part]) -> String {
+    parts
+        .iter()
+        .map(|part| match part {
+            Part::Text(plain) => plain.clone(),
+            Part::Tag(_, inner) => plain_text(inner),
+        })
+        .collect()
 }
 
 /// General: the two switches, then the inactive timeout (`.container { gap: 1rem }`).

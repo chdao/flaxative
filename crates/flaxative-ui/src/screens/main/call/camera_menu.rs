@@ -28,6 +28,7 @@
 use flaxative_core::voice::camera::CameraNotice;
 use flaxative_core::voice::{DeviceId, VoiceSettingChange};
 use flaxative_core::{App, SettingsTab, UserAction};
+use flaxative_i18n::{msg, t, tc};
 use iced::Point;
 
 use iced::Pixels;
@@ -41,17 +42,17 @@ use crate::theme::icons::IconName;
 use crate::widgets::context_menu::{self, Item, Menu};
 
 /// `CAMERA_DESCRIPTOR`: the device submenu, and the preview's device box.
-pub const CAMERA: &str = "Camera";
+pub const CAMERA: &str = msg!("Camera");
 /// `DEFAULT_3_DESCRIPTOR` (`device-option`): the system's camera.
-pub const DEFAULT: &str = "Default";
+pub const DEFAULT: &str = msg!(ctx: "device-option", "Default");
 /// `MIRROR_CAMERA_DESCRIPTOR`.
-pub const MIRROR_CAMERA: &str = "Mirror camera";
+pub const MIRROR_CAMERA: &str = msg!("Mirror camera");
 /// `PREVIEW_CAMERA` (`VoiceSettingsMenus.tsx:604`).
-pub const PREVIEW_CAMERA: &str = "Preview camera";
+pub const PREVIEW_CAMERA: &str = msg!("Preview camera");
 /// `VIDEO_SETTINGS_DESCRIPTOR`.
-pub const VIDEO_SETTINGS: &str = "Video settings";
+pub const VIDEO_SETTINGS: &str = msg!("Video settings");
 /// `VOICE_CAMERA_SETTINGS_DESCRIPTOR`: the caret's tooltip.
-pub const CAMERA_SETTINGS: &str = "Camera settings";
+pub const CAMERA_SETTINGS: &str = msg!("Camera settings");
 
 /// A radio row's label: the context menu's `.item` text (`0.8125rem`, `1.125rem` high).
 const RADIO_LABEL_SIZE: f32 = 13.0;
@@ -140,24 +141,28 @@ pub fn devices(app: &App) -> Devices {
     };
     let name = |name: &str| {
         if name.trim().is_empty() {
-            CAMERA.to_owned()
+            t(CAMERA).to_owned()
         } else {
             name.to_owned()
         }
     };
     let hint = if effective.is_system_default() {
-        listed
-            .first()
-            .map_or_else(|| DEFAULT.to_owned(), |first| name(&first.name))
+        listed.first().map_or_else(
+            || tc("device-option", DEFAULT).to_owned(),
+            |first| name(&first.name),
+        )
     } else {
         listed
             .iter()
             .find(|device| device.id == effective)
-            .map_or_else(|| DEFAULT.to_owned(), |device| name(&device.name))
+            .map_or_else(
+                || tc("device-option", DEFAULT).to_owned(),
+                |device| name(&device.name),
+            )
     };
     let options = std::iter::once(DeviceOption {
         id: DeviceId::system_default(),
-        label: DEFAULT.to_owned(),
+        label: tc("device-option", DEFAULT).to_owned(),
         selected: effective.is_system_default(),
     })
     .chain(
@@ -186,14 +191,14 @@ impl MenuModel {
     /// Every row's text in order, the "Camera" submenu's radios right after it.
     #[must_use]
     pub fn labels(&self) -> Vec<String> {
-        std::iter::once(CAMERA.to_owned())
+        std::iter::once(t(CAMERA).to_owned())
             .chain(
                 self.devices
                     .options
                     .iter()
                     .map(|option| option.label.clone()),
             )
-            .chain([MIRROR_CAMERA, PREVIEW_CAMERA, VIDEO_SETTINGS].map(str::to_owned))
+            .chain([MIRROR_CAMERA, PREVIEW_CAMERA, VIDEO_SETTINGS].map(|label| t(label).to_owned()))
             .collect()
     }
 }
@@ -299,18 +304,18 @@ pub fn view<'a, M: Clone + 'a>(
         .collect();
     let items = vec![
         Item::HintedSubmenu {
-            label: CAMERA.to_owned(),
+            label: t(CAMERA).to_owned(),
             hint: model.devices.hint.clone(),
             items: radios,
         },
         Item::Toggle {
-            label: MIRROR_CAMERA.to_owned(),
+            label: t(MIRROR_CAMERA).to_owned(),
             checked: model.mirror,
             on_toggle: wrap(Message::SetMirror(!model.mirror)),
         },
         Item::Separator,
         Item::Action {
-            label: PREVIEW_CAMERA.to_owned(),
+            label: t(PREVIEW_CAMERA).to_owned(),
             on_press: wrap(Message::OpenPreview),
             danger: false,
             hint: None,
@@ -319,7 +324,7 @@ pub fn view<'a, M: Clone + 'a>(
         },
         Item::Separator,
         Item::Action {
-            label: VIDEO_SETTINGS.to_owned(),
+            label: t(VIDEO_SETTINGS).to_owned(),
             on_press: wrap(Message::OpenSettings),
             danger: false,
             hint: None,

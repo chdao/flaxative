@@ -1,0 +1,228 @@
+Search settings…
+YOUR ACCOUNT
+Profile
+Account
+Accounts
+Privacy
+Connections
+Authorized apps
+Blocked users
+Devices
+APP SETTINGS
+Appearance
+Themes
+Notifications
+Chat
+Voice & video
+Accessibility
+Language
+Shortcuts
+Desktop app
+Advanced
+DEVELOPER
+Applications
+Shortcuts
+Custom shortcuts
+Shortcuts are paused while recording.
+Toggle mute
+Add shortcut
+Ctrl
+Shift
+M
+Global shortcut
+Toggle deafen
+Add shortcut
+Ctrl
+Shift
+D
+Global shortcut
+Push to talk
+Add shortcut
+No shortcut set
+Push to mute
+Add shortcut
+No shortcut set
+Toggle voice activity
+Add shortcut
+No shortcut set
+Disconnect from voice
+Add shortcut
+No shortcut set
+Answer the incoming call
+Add shortcut
+Ctrl
+Enter
+Decline the incoming call
+Add shortcut
+Esc
+Toggle the soundboard
+Add shortcut
+Ctrl
+Shift
+B
+Expand or collapse compact call view
+Add shortcut
+Ctrl
+Shift
+V
+Toggle camera
+Add shortcut
+No shortcut set
+Toggle voice overlay
+Add shortcut
+Ctrl
+Shift
+O
+Global shortcut
+Stream the game I'm playing
+Add shortcut
+No shortcut set
+System-wide shortcuts
+This desktop doesn't offer system-wide shortcuts. Shortcuts still work while Flaxative is focused.
+Check again
+Default shortcuts
+Show keyboard shortcuts list
+Ctrl
+/
+Navigation
+Toggle quick switcher
+Ctrl
+K
+Switch between communities
+Ctrl
+Alt
+▲
+Ctrl
+Alt
+▼
+Switch between channels
+Alt
+▲
+Alt
+▼
+Toggle between last community and DMs
+Ctrl
+Alt
+▶
+Move back through viewed channel history
+Alt
+◀
+Move forward through viewed channel history
+Alt
+▶
+Jump between unread channels
+Shift
+Alt
+▲
+Shift
+Alt
+▼
+Jump between unread channels with mentions
+Ctrl
+Shift
+Alt
+▲
+Ctrl
+Shift
+Alt
+▼
+Jump to the current call
+Ctrl
+Shift
+Alt
+V
+Create or join a community
+Ctrl
+Shift
+N
+Switch to previous community or DMs
+Ctrl
+Shift
+Tab
+Switch to next community or DMs
+Ctrl
+Tab
+Go to direct messages
+Ctrl
+1
+Go to first community
+Ctrl
+2
+Go to second community
+Ctrl
+3
+Go to third community
+Ctrl
+4
+Go to fourth community
+Ctrl
+5
+Go to fifth community
+Ctrl
+6
+Go to sixth community
+Ctrl
+7
+Go to seventh community
+Ctrl
+8
+Go to eighth community
+Ctrl
+9
+Chat
+Focus the text area
+Tab
+Upload a file
+Ctrl
+Shift
+U
+Toggle saved media
+Ctrl
+M
+Toggle pinned messages
+Ctrl
+P
+Toggle the inbox
+Ctrl
+I
+Toggle the member list or voice chat
+Ctrl
+U
+Scroll chat up
+Page up
+Scroll chat down
+Page down
+Jump to the oldest unread message
+Shift
+Page up
+Mark channel as read
+Esc
+Mark community as read
+Shift
+Esc
+Mark top inbox channel as read
+Ctrl
+Shift
+E
+Start a group DM
+Ctrl
+Shift
+T
+Copy channel link
+Ctrl
+Shift
+L
+Send voice message
+Ctrl
+Alt
+V
+Miscellaneous
+Search messages
+Ctrl
+F
+Open help
+Ctrl
+Shift
+H
+Other settings
+Not available in Flaxative yet.

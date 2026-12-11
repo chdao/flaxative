@@ -13,6 +13,8 @@
 //! [`ShellSettings::autostart`]: super::ShellSettings::autostart
 //! [`ShellState::autostart`]: super::ShellState::autostart
 
+use flaxative_i18n::{msg, t};
+
 use super::{
     AutostartState, AutostartUnavailable, ShellAction, ShellCommand, ShellEvent,
     ShellSettingChange, ShellSettingKey, ShellSettings, ShellState, TrayAvailability,
@@ -25,23 +27,23 @@ use crate::persist::PersistResult;
 
 /// The note of the tray's rows when no tray host shows the icon (spec §6; a new string).
 pub const TRAY_UNAVAILABLE_NOTE: &str =
-    "Your desktop has no system tray. On GNOME, install the AppIndicator extension.";
+    msg!("Your desktop has no system tray. On GNOME, install the AppIndicator extension.");
 
 /// The note of "Launch Flaxative at login" when Windows' "Startup apps" turned it off (spec
 /// §7.3; a new string).
-pub const DISABLED_BY_SYSTEM_NOTE: &str = "Turned off in Windows settings.";
+pub const DISABLED_BY_SYSTEM_NOTE: &str = msg!("Turned off in Windows settings.");
 
 /// The same note on Linux, where the desktop's autostart settings turned the entry off
 /// (`Hidden=true` or `X-GNOME-Autostart-enabled=false`; #926, a new string).
-pub const DISABLED_BY_DESKTOP_NOTE: &str = "Turned off in your desktop's autostart settings.";
+pub const DISABLED_BY_DESKTOP_NOTE: &str = msg!("Turned off in your desktop's autostart settings.");
 
 impl DesktopOs {
     /// The note of "Launch Flaxative at login" when the system turned autostart off.
     #[must_use]
-    pub const fn disabled_by_system_note(self) -> &'static str {
+    pub fn disabled_by_system_note(self) -> &'static str {
         match self {
-            Self::Linux => DISABLED_BY_DESKTOP_NOTE,
-            Self::Windows => DISABLED_BY_SYSTEM_NOTE,
+            Self::Linux => t(DISABLED_BY_DESKTOP_NOTE),
+            Self::Windows => t(DISABLED_BY_SYSTEM_NOTE),
         }
     }
 }
@@ -50,10 +52,10 @@ impl AutostartUnavailable {
     /// Why "Launch Flaxative at login" is not offered, as the row's note (spec §7.3; new
     /// strings).
     #[must_use]
-    pub const fn text(self) -> &'static str {
+    pub fn text(self) -> &'static str {
         match self {
-            Self::DevelopmentBuild => "Not available in a development build.",
-            Self::NotInstalled => "Only available for an installed build.",
+            Self::DevelopmentBuild => t(msg!("Not available in a development build.")),
+            Self::NotInstalled => t(msg!("Only available for an installed build.")),
         }
     }
 }
@@ -201,7 +203,7 @@ pub fn desktop_model_for(app: &App, os: DesktopOs) -> DesktopSettingsModel {
         description,
         value,
         enabled: settings.show_tray_icon && !tray_missing,
-        note: (settings.show_tray_icon && tray_missing).then_some(TRAY_UNAVAILABLE_NOTE),
+        note: (settings.show_tray_icon && tray_missing).then_some(t(TRAY_UNAVAILABLE_NOTE)),
     };
 
     let unavailable = match shell.autostart {
@@ -211,7 +213,7 @@ pub fn desktop_model_for(app: &App, os: DesktopOs) -> DesktopSettingsModel {
     let autostart_on = settings.autostart && unavailable.is_none();
     let launch = DesktopRow {
         key: ShellSettingKey::Autostart,
-        label: "Launch Flaxative at login",
+        label: t(msg!("Launch Flaxative at login")),
         description: None,
         value: autostart_on,
         enabled: unavailable.is_none(),
@@ -223,8 +225,10 @@ pub fn desktop_model_for(app: &App, os: DesktopOs) -> DesktopSettingsModel {
     };
     let mut start_minimized = tray_row(
         ShellSettingKey::StartMinimized,
-        "Start minimized",
-        Some("When launched at login, start in the system tray instead of opening the window"),
+        t(msg!("Start minimized")),
+        Some(t(msg!(
+            "When launched at login, start in the system tray instead of opening the window"
+        ))),
         settings.start_minimized,
     );
     start_minimized.enabled &= autostart_on;
@@ -234,7 +238,7 @@ pub fn desktop_model_for(app: &App, os: DesktopOs) -> DesktopSettingsModel {
         start_minimized,
         DesktopRow {
             key: ShellSettingKey::RememberWindowState,
-            label: "Remember window size and position",
+            label: t(msg!("Remember window size and position")),
             description: None,
             value: settings.remember_window_state,
             enabled: true,
@@ -242,28 +246,28 @@ pub fn desktop_model_for(app: &App, os: DesktopOs) -> DesktopSettingsModel {
         },
         DesktopRow {
             key: ShellSettingKey::ShowTrayIcon,
-            label: "Show system tray icon",
+            label: t(msg!("Show system tray icon")),
             description: None,
             value: settings.show_tray_icon,
             enabled: true,
-            note: tray_missing.then_some(TRAY_UNAVAILABLE_NOTE),
+            note: tray_missing.then_some(t(TRAY_UNAVAILABLE_NOTE)),
         },
         tray_row(
             ShellSettingKey::ColoredTrayIcon,
-            "Use colored tray icon",
-            Some(
-                "Show the full-color Flaxative icon instead of a monochrome one that matches your taskbar.",
-            ),
+            t(msg!("Use colored tray icon")),
+            Some(t(msg!(
+                "Show the full-color Flaxative icon instead of a monochrome one that matches your taskbar."
+            ))),
             settings.colored_tray_icon,
         ),
     ];
     if os == DesktopOs::Windows {
         rows.push(DesktopRow {
             key: ShellSettingKey::DarkTaskbarBadge,
-            label: "Use dark taskbar badge",
-            description: Some(
-                "Draw the unread badge on the Flaxative taskbar button in dark gray instead of red.",
-            ),
+            label: t(msg!("Use dark taskbar badge")),
+            description: Some(t(msg!(
+                "Draw the unread badge on the Flaxative taskbar button in dark gray instead of red."
+            ))),
             value: settings.dark_taskbar_badge,
             enabled: true,
             note: None,
@@ -271,20 +275,20 @@ pub fn desktop_model_for(app: &App, os: DesktopOs) -> DesktopSettingsModel {
     }
     rows.push(tray_row(
         ShellSettingKey::MinimizeToTray,
-        "Minimize to tray",
+        t(msg!("Minimize to tray")),
         None,
         settings.minimize_to_tray,
     ));
     rows.push(tray_row(
         ShellSettingKey::CloseToTray,
-        "Close to tray",
+        t(msg!("Close to tray")),
         None,
         settings.close_to_tray,
     ));
 
     DesktopSettingsModel {
         sections: vec![DesktopSection {
-            title: "Desktop window",
+            title: t(msg!("Desktop window")),
             rows,
         }],
     }

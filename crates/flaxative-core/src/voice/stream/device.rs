@@ -27,6 +27,8 @@
 
 use std::fmt;
 
+use flaxative_i18n::{msg, t, tf};
+
 use crate::app::App;
 use crate::effect::{Effect, Effects};
 use crate::event::{CoreEvent, UserAction};
@@ -41,36 +43,36 @@ use crate::voice::settings::VoiceSettingChange;
 use crate::voice::stream::golive::GoLive;
 
 /// **New string** (Capture card spec §3): the subtitle of a device that is the camera.
-pub const IN_USE_AS_CAMERA: &str = "In use as your camera";
+pub const IN_USE_AS_CAMERA: &str = msg!("In use as your camera");
 /// **New string** (§3): the camera's error when its device is being streamed.
 pub const DEVICE_STREAMED: &str =
-    "This device is being streamed. Stop the stream to use it as your camera.";
+    msg!("This device is being streamed. Stop the stream to use it as your camera.");
 /// **New string** (§6): no frame for 3 s from a device share or its preview.
 pub const NO_PICTURE: &str =
-    "No picture from this device. Check that the source is on and that HDCP is off.";
+    msg!("No picture from this device. Check that the source is on and that HDCP is off.");
 /// **New string** (§6): the Devices tab's standing hint.
 pub const HDCP_HINT: &str =
-    "Game consoles: turn off HDCP in the console's settings, or the picture stays black.";
+    msg!("Game consoles: turn off HDCP in the console's settings, or the picture stays black.");
 /// **New string** (§5.2): the line input was lost while live.
-pub const AUDIO_DISCONNECTED: &str = "The stream's audio device was disconnected.";
+pub const AUDIO_DISCONNECTED: &str = msg!("The stream's audio device was disconnected.");
 /// **New string** (§5.2): the line input could not be opened.
-pub const AUDIO_FAILED: &str = "Could not open the stream's audio device.";
+pub const AUDIO_FAILED: &str = msg!("Could not open the stream's audio device.");
 /// **New string** (§4.2): the device offers no mode the capture can read.
-pub const NO_READABLE_FORMAT: &str = "This device has no video format Flaxative can read.";
+pub const NO_READABLE_FORMAT: &str = msg!("This device has no video format Flaxative can read.");
 /// **New string** (§5.4): the monitoring switch of the "Audio device" submenu.
-pub const LISTEN_TO_DEVICE: &str = "Listen to this device";
+pub const LISTEN_TO_DEVICE: &str = msg!("Listen to this device");
 /// **New string** (§5.4): its subtext.
-pub const LISTEN_TO_DEVICE_HINT: &str = "Use headphones, or your microphone will pick it up.";
+pub const LISTEN_TO_DEVICE_HINT: &str = msg!("Use headphones, or your microphone will pick it up.");
 /// The audio switch of the stream settings menu for a device (row 7,
 /// `StreamSettingsMenuContent.tsx:139`).
-pub const CAPTURE_DEVICE_AUDIO: &str = "Capture device audio";
+pub const CAPTURE_DEVICE_AUDIO: &str = msg!("Capture device audio");
 /// The submenu (row 7).
-pub const AUDIO_DEVICE: &str = "Audio device";
+pub const AUDIO_DEVICE: &str = msg!("Audio device");
 /// The submenu's first item (row 7).
-pub const DEVICE_AUDIO_ONLY: &str = "Device audio only";
+pub const DEVICE_AUDIO_ONLY: &str = msg!("Device audio only");
 /// Its subtext (row 7).
 pub const DEVICE_AUDIO_ONLY_HINT: &str =
-    "Silent when the capture device has no audio input of its own";
+    msg!("Silent when the capture device has no audio input of its own");
 
 /// What the store knows about capture devices as stream sources.
 #[derive(Clone, Default, PartialEq, Eq)]
@@ -161,11 +163,11 @@ pub enum DeviceNotice {
 impl DeviceNotice {
     /// The toast's words.
     #[must_use]
-    pub const fn text(self) -> &'static str {
-        match self {
+    pub fn text(self) -> &'static str {
+        t(match self {
             Self::AudioDisconnected => AUDIO_DISCONNECTED,
             Self::AudioFailed => AUDIO_FAILED,
-        }
+        })
     }
 }
 
@@ -270,12 +272,14 @@ impl DeviceAudioSummary {
     #[must_use]
     pub fn text(&self) -> String {
         match self {
-            Self::Muted => "Audio muted".to_owned(),
-            Self::Microphone(name) if !name.is_empty() => format!("Microphone ({name})"),
-            Self::Microphone(_) => "Microphone".to_owned(),
-            Self::DeviceAudio(name) => format!("Device audio ({name})"),
-            Self::DeviceAudioOnly => DEVICE_AUDIO_ONLY.to_owned(),
-            Self::NoAudio => "No audio from this device".to_owned(),
+            Self::Muted => t(msg!("Audio muted")).to_owned(),
+            Self::Microphone(name) if !name.is_empty() => {
+                tf!("Microphone ({deviceLabel})", deviceLabel = name)
+            }
+            Self::Microphone(_) => t(msg!("Microphone")).to_owned(),
+            Self::DeviceAudio(name) => tf!("Device audio ({deviceLabel})", deviceLabel = name),
+            Self::DeviceAudioOnly => t(DEVICE_AUDIO_ONLY).to_owned(),
+            Self::NoAudio => t(msg!("No audio from this device")).to_owned(),
         }
     }
 }

@@ -1,0 +1,10 @@
+Forgot your password?
+Instance: fluxer.forked.io
+Enter your email address and we'll send you a link to reset your password.
+Email
+charles@example.com
+Send reset link
+I have a reset link
+Back to sign-in
+Don't have an account?
+Register

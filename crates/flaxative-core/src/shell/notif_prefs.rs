@@ -35,6 +35,7 @@
 
 use std::collections::BTreeSet;
 
+use flaxative_i18n::{msg, t, tf};
 use fluxer_proto::models::UserPatch;
 
 use crate::app::App;
@@ -140,26 +141,26 @@ impl NotificationSound {
 
     /// The label of its switch (`SoundLabels.ts`).
     #[must_use]
-    pub const fn label(self) -> &'static str {
-        match self {
-            Self::Mute => "Voice mute",
-            Self::Unmute => "Voice unmute",
-            Self::Deafen => "Voice deafen",
-            Self::Undeafen => "Voice undeafen",
-            Self::UserJoin => "User joins channel",
-            Self::UserLeave => "User leaves channel",
-            Self::UserMove => "User moves channel",
-            Self::ViewerJoin => "Viewer joins stream",
-            Self::ViewerLeave => "Viewer leaves stream",
-            Self::VoiceDisconnect => "Voice disconnected",
-            Self::IncomingCall => "Incoming call",
-            Self::ScreenShareStart => "Screen share start",
-            Self::ScreenShareStop => "Screen share stop",
-            Self::CameraOn => "Camera on",
-            Self::CameraOff => "Camera off",
-            Self::UserStreamStart => "User starts streaming",
-            Self::UserStreamStop => "User stops streaming",
-        }
+    pub fn label(self) -> &'static str {
+        t(match self {
+            Self::Mute => msg!("Voice mute"),
+            Self::Unmute => msg!("Voice unmute"),
+            Self::Deafen => msg!("Voice deafen"),
+            Self::Undeafen => msg!("Voice undeafen"),
+            Self::UserJoin => msg!("User joins channel"),
+            Self::UserLeave => msg!("User leaves channel"),
+            Self::UserMove => msg!("User moves channel"),
+            Self::ViewerJoin => msg!("Viewer joins stream"),
+            Self::ViewerLeave => msg!("Viewer leaves stream"),
+            Self::VoiceDisconnect => msg!("Voice disconnected"),
+            Self::IncomingCall => msg!("Incoming call"),
+            Self::ScreenShareStart => msg!("Screen share start"),
+            Self::ScreenShareStop => msg!("Screen share stop"),
+            Self::CameraOn => msg!("Camera on"),
+            Self::CameraOff => msg!("Camera off"),
+            Self::UserStreamStart => msg!("User starts streaming"),
+            Self::UserStreamStop => msg!("User stops streaming"),
+        })
     }
 
     /// Whether the list shows it before "Show more sound effects" (`COMMON_SOUND_TYPES`).
@@ -259,28 +260,28 @@ impl MentionPreference {
 
     /// The radio's name (`MentionPreferenceTab.tsx`).
     #[must_use]
-    pub const fn name(self) -> &'static str {
-        match self {
-            Self::NoPreference => "No preference",
-            Self::PreferMention => "Prefer @mention",
-            Self::PreferNoMention => "Prefer no @mention",
-        }
+    pub fn name(self) -> &'static str {
+        t(match self {
+            Self::NoPreference => msg!("No preference"),
+            Self::PreferMention => msg!("Prefer @mention"),
+            Self::PreferNoMention => msg!("Prefer no @mention"),
+        })
     }
 
     /// The radio's description.
     #[must_use]
-    pub const fn description(self) -> &'static str {
-        match self {
+    pub fn description(self) -> &'static str {
+        t(match self {
             Self::NoPreference => {
-                "Respect the sender's intent, with no warning when they toggle the @mention"
+                msg!("Respect the sender's intent, with no warning when they toggle the @mention")
             }
             Self::PreferMention => {
-                "Default replies to @mention you, and warn the sender if they disable it"
+                msg!("Default replies to @mention you, and warn the sender if they disable it")
             }
             Self::PreferNoMention => {
-                "Default replies to omit the @mention, and warn the sender if they enable it"
+                msg!("Default replies to omit the @mention, and warn the sender if they enable it")
             }
-        }
+        })
     }
 }
 
@@ -701,11 +702,10 @@ pub struct NotificationsPageModel {
 
 /// "1 minute", "{n} minutes" (`ONE_MINUTE_DESCRIPTOR`, `MINUTES_DURATION_PLURAL_DESCRIPTOR`).
 fn minutes_label(minutes: u8) -> String {
-    if minutes == 1 {
-        "1 minute".to_owned()
-    } else {
-        format!("{minutes} minutes")
-    }
+    tf!(
+        "{minutes, plural, one {# minute} other {# minutes}}",
+        minutes = minutes
+    )
 }
 
 /// The minutes the timeout shows (`Math.max(1, Math.min(10, Math.round(afkTimeout / 60)))`).
@@ -734,28 +734,29 @@ pub fn notifications_page(app: &App) -> NotificationsPageModel {
     let all_disabled = prefs.all_disabled;
 
     let general = GeneralSection {
-        title: "General",
+        title: t(msg!("General")),
         desktop_notifications: PrefSwitch {
-            label: "Enable desktop notifications",
-            description: Some(
+            label: t(msg!("Enable desktop notifications")),
+            description: Some(t(msg!(
                 "Uses the OS notification center. For per-channel/per-community controls, \
-                 right-click a community icon and open notification settings.",
-            ),
+                 right-click a community icon and open notification settings."
+            ))),
             on: desktop_on,
             disabled: false,
         },
         unread_badge: PrefSwitch {
-            label: "Enable unread message badge",
+            label: t(msg!("Enable unread message badge")),
             description: None,
             on: unread_badge_on,
             disabled: false,
         },
         inactive_timeout: TimeoutRow {
-            label: "Push notification inactive timeout",
-            description: format!(
-                "{PRODUCT_NAME} avoids sending push notifications to your mobile devices when \
+            label: t(msg!("Push notification inactive timeout")),
+            description: tf!(
+                "{productName} avoids sending push notifications to your mobile devices when \
                  you are at your computer. Choose how long you need to be inactive on desktop \
-                 before you receive push notifications."
+                 before you receive push notifications.",
+                productName = PRODUCT_NAME
             ),
             options: (AFK_TIMEOUT_MINUTES_MIN..=AFK_TIMEOUT_MINUTES_MAX)
                 .map(|minutes| TimeoutOption {
@@ -768,8 +769,8 @@ pub fn notifications_page(app: &App) -> NotificationsPageModel {
         },
     };
     let mention = MentionSection {
-        title: "Mention preference",
-        group_label: "Reply mention preference",
+        title: t(msg!("Mention preference")),
+        group_label: t(msg!("Reply mention preference")),
         options: MentionPreference::ALL
             .into_iter()
             .map(|value| MentionOption {
@@ -781,19 +782,23 @@ pub fn notifications_page(app: &App) -> NotificationsPageModel {
             .collect(),
     };
     let sounds = SoundsSection {
-        title: "Sounds",
-        master_label: "Master volume",
-        master_description: "Sets the level for every sound effect. Per-sound overrides ignore \
-                             this.",
+        title: t(msg!("Sounds")),
+        master_label: t(msg!("Master volume")),
+        master_description: t(msg!(
+            "Sets the level for every sound effect. Per-sound overrides ignore \
+             this."
+        )),
         master_volume: prefs.master_volume,
         master_max: MASTER_VOLUME_MAX,
         master_markers: MASTER_VOLUME_MARKERS,
         master_disabled: all_disabled,
         can_reset_master: !all_disabled && prefs.master_volume != MASTER_VOLUME_DEFAULT,
-        reset_label: "Reset to default volume",
+        reset_label: t(msg!("Reset to default volume")),
         disable_all: PrefSwitch {
-            label: "Disable all notification sounds",
-            description: Some("Your existing notification sound settings will be preserved."),
+            label: t(msg!("Disable all notification sounds")),
+            description: Some(t(msg!(
+                "Your existing notification sound settings will be preserved."
+            ))),
             on: all_disabled,
             disabled: false,
         },
@@ -804,12 +809,12 @@ pub fn notifications_page(app: &App) -> NotificationsPageModel {
                 label: sound.label(),
                 on: !all_disabled && prefs.enabled(sound),
                 disabled: all_disabled,
-                preview_label: "Preview sound",
+                preview_label: t(msg!("Preview sound")),
                 common: sound.common(),
             })
             .collect(),
-        show_more_label: "Show more sound effects",
-        show_fewer_label: "Show fewer sound effects",
+        show_more_label: t(msg!("Show more sound effects")),
+        show_fewer_label: t(msg!("Show fewer sound effects")),
     };
     NotificationsPageModel {
         general,

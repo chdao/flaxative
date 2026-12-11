@@ -5,6 +5,7 @@
 
 use flaxative_core::chat::ForumAction;
 use flaxative_core::{App, UserAction};
+use flaxative_i18n::{msg, t, tf};
 use fluxer_proto::models::ForumTag;
 use fluxer_proto::{Permissions, Snowflake};
 use iced::Pixels;
@@ -19,16 +20,16 @@ use crate::widgets::modal;
 /// `MAX_APPLIED_TAGS_PER_THREAD`.
 pub const MAX_TAGS: usize = 5;
 /// `CANCEL_DESCRIPTOR`.
-pub const CANCEL: &str = "Cancel";
+pub const CANCEL: &str = msg!("Cancel");
 /// `SAVE_DESCRIPTOR`.
-pub const SAVE: &str = "Save";
+pub const SAVE: &str = msg!("Save");
 /// `Modal.Root size="small"`.
 const WIDTH: f32 = 440.0;
 
 /// `TAG_LIMIT_DESCRIPTOR` with five.
 #[must_use]
 pub fn limit_hint() -> String {
-    format!("You can pick up to {MAX_TAGS} tags.")
+    tf!(msg!("You can pick up to {count} tags."), count = MAX_TAGS)
 }
 
 /// The modal while it is open: the post and the tags chosen so far.
@@ -160,15 +161,15 @@ pub fn over<'a, M: Clone + 'a>(
     ]
     .spacing(8);
     let footer = vec![
-        crate::widgets::button::secondary(CANCEL)
+        crate::widgets::button::secondary(t(CANCEL))
             .on_press(on(Message::Cancel))
             .into(),
-        crate::widgets::button::primary(SAVE)
+        crate::widgets::button::primary(t(SAVE))
             .on_press(on(Message::Save))
             .into(),
     ];
     let card = modal::card(
-        EDIT_TAGS,
+        t(EDIT_TAGS),
         Some(on(Message::Cancel)),
         content.into(),
         footer,

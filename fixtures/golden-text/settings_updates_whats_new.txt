@@ -1,0 +1,50 @@
+Search settings…
+YOUR ACCOUNT
+Profile
+Account
+Accounts
+Privacy
+Connections
+Authorized apps
+Blocked users
+Devices
+APP SETTINGS
+Appearance
+Themes
+Notifications
+Chat
+Voice & video
+Accessibility
+Language
+Shortcuts
+Desktop app
+Advanced
+DEVELOPER
+Applications
+Nightly Flaxative 2026.1101.7 (0123456789ab)
+Linux (x86_64)
+Click to copy
+Updates
+Current version 2026.1101.7 (Nightly)
+Install location
+C:\\Users\\ada\\AppData\\Local\\Flaxative\\current
+Open folder
+Update channel
+Every build that passes CI. Changes often and may break.
+Check for updates
+Version 2026.1113.412 is available
+What's new
+•
+Community banners per community
+#1541
+•
+Voice moves keep the connection
+#1540
+•
+Mixed-direction text renders
+#1363
+•
+A new tray icon
+Show fewer changes
+Install updates automatically when quitting
+Updates download in the background and install when you quit Flaxative. Off: they download and install only when you click the update button.

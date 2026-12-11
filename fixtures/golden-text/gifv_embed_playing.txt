@@ -1,0 +1,43 @@
+1
+?
+staff
+Lobby
+general
+1
+news
+Hangout
+Forked
+Charlie
+Online
+general
+Say hello
+Search messages
+ada
+1:56 PM
+NEW
+relay
+1:57 PM
+Forgejo Actions
+fluxer-native • 11/12/2026, 9:30 AM
+Fluxer Blog
+A native client for Fluxer
+Why we replaced the Electron app.
+YouTube
+Rick Astley
+Rick Astley - Never Gonna Give You Up
+GIF
+airhorn.ogg
+Bluesky
+Fluxer (@fluxer.app)
+Charles (@charles.forked.io)
+11/12/2026, 8:00 AM
+
+Message #general
+1 new message since 11/11/26, 1:57 PM
+Mark as read
+Moderators — 1
+Charlie
+Online — 1
+ada
+Offline — 1
+relay

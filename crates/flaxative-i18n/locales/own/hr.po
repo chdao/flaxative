@@ -1,0 +1,2752 @@
+# Machine translated for Flaxative, not reviewed by a native speaker.
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: hr\n"
+
+msgid " - Camera on"
+msgstr " - kamera uključena"
+
+msgid "\"Themes\""
+msgstr "„Teme”"
+
+msgid "#000000, rgb(...), red"
+msgstr "#000000, rgb(...), red"
+
+msgid "+{count} more"
+msgstr "+još {count}"
+
+msgid "1 to 4 letters or digits."
+msgstr "Od 1 do 4 slova ili znamenke."
+
+msgid "3 Billion Devices Run Fluxer."
+msgstr "3 milijarde uređaja pokreće Fluxer."
+
+msgid "9/10 dentists recommend Fluxer."
+msgstr "9 od 10 stomatologa preporučuje Fluxer."
+
+msgid "A hardware encoder was expected for this codec."
+msgstr "Za ovaj kodek očekivao se hardverski enkoder."
+
+msgid "A small panel shows who is in your call and who is talking while another app is in front."
+msgstr "Mala ploča prikazuje tko je u vašem pozivu i tko govori dok je druga aplikacija u prvom planu."
+
+msgid "A tag has at most 4 characters."
+msgstr "Oznaka ima najviše 4 znaka."
+
+msgid "AV1 (turned off in settings)"
+msgstr "AV1 (isključeno u postavkama)"
+
+msgid "Add Reaction"
+msgstr "Dodaj reakciju"
+
+msgid "Add a game"
+msgstr "Dodaj igru"
+
+msgid "Add a shortcut"
+msgstr "Dodaj prečac"
+
+msgid "Add passkeys in the web app."
+msgstr "Pristupne ključeve dodajte u web-aplikaciji."
+
+msgid "Add shortcut"
+msgstr "Dodaj prečac"
+
+msgid "Added"
+msgstr "Dodano"
+
+msgid "Adjust each setting yourself: noise suppression, echo cancellation, and gain."
+msgstr "Sami prilagodite svaku postavku: suzbijanje buke, poništavanje jeke i pojačanje."
+
+msgid "Adjust playback speed in"
+msgstr "Brzinu reprodukcije prilagodite u"
+
+msgid "Admins paused invites — you can't join right now."
+msgstr "Administratori su pauzirali pozivnice — trenutačno se ne možete pridružiti."
+
+msgid "After careful consideration, we have decided we did, in fact, need loading lines."
+msgstr "Nakon pažljivog razmatranja zaključili smo da nam ipak trebaju poruke učitavanja."
+
+msgid "Albanian (Albania)"
+msgstr "Albanski (Albanija)"
+
+msgid "Always show spoiler content in channels where you have the \"Manage messages\" permission"
+msgstr "Uvijek prikaži sadržaj spojlera u kanalima u kojima imate dopuštenje „Upravljanje porukama”"
+
+msgid "American English"
+msgstr "Američki engleski"
+
+msgid "Animated"
+msgstr "Animirano"
+
+msgid "Animated avatars (GIF, APNG, WebP) are not available on this instance. Upload a static image instead."
+msgstr "Animirani avatari (GIF, APNG, WebP) nisu dostupni na ovoj instanci. Umjesto toga prenesite statičnu sliku."
+
+msgid "Another {productName} window is installing the update."
+msgstr "Drugi prozor aplikacije {productName} instalira ažuriranje."
+
+msgid "Any value from 60 to 63072000 seconds."
+msgstr "Bilo koja vrijednost od 60 do 63072000 sekundi."
+
+msgid "Approve only on {host}. If the page is on another address, cancel."
+msgstr "Odobrite samo na {host}. Ako je stranica na drugoj adresi, odustanite."
+
+msgctxt "calendar-month-short"
+msgid "Apr"
+msgstr "Tra"
+
+msgctxt "calendar-month"
+msgid "April"
+msgstr "Travanj"
+
+msgid "Arabic (Egypt)"
+msgstr "Arapski (Egipat)"
+
+msgid "Arabic (Saudi Arabia)"
+msgstr "Arapski (Saudijska Arabija)"
+
+msgid "Arabic (United Arab Emirates)"
+msgstr "Arapski (Ujedinjeni Arapski Emirati)"
+
+msgid "Archived"
+msgstr "Arhivirano"
+
+msgid "Archived posts are hidden. Start a new post, or show them below."
+msgstr "Arhivirane objave su skrivene. Započnite novu objavu ili ih prikažite ispod."
+
+msgid "Are you sure you want to revoke the ban for {username}? They will be able to rejoin the community."
+msgstr "Jeste li sigurni da želite ukinuti zabranu korisniku {username}? Moći će se ponovno pridružiti zajednici."
+
+msgid "Aren't you supposed to be sleeping?"
+msgstr "Zar ne biste trebali spavati?"
+
+msgid "Asking the instance for a code…"
+msgstr "Traženje koda od instance…"
+
+msgid "Asking {host} for a sign-in code…"
+msgstr "Traženje koda za prijavu od {host}…"
+
+msgctxt "calendar-month-short"
+msgid "Aug"
+msgstr "Kol"
+
+msgctxt "calendar-month"
+msgid "August"
+msgstr "Kolovoz"
+
+msgid "Australian English"
+msgstr "Australski engleski"
+
+msgid "Austrian German"
+msgstr "Austrijski njemački"
+
+msgid "Automatic uses the GPU your display is on, then another GPU (discrete before integrated), then the software encoder. A GPU picked here is tried alone, then the software encoder."
+msgstr "Automatski način koristi GPU na kojem je vaš zaslon, zatim drugi GPU (diskretni prije integriranog), a zatim softverski enkoder. GPU odabran ovdje isprobava se sam, a zatim softverski enkoder."
+
+msgid "Automatically play GIFs when Fluxer is focused"
+msgstr "Automatski reproduciraj GIF-ove dok je Fluxer u fokusu"
+
+msgid "Automatically screen messages for explicit content in channels not marked for mature content."
+msgstr "Automatski provjeravaj poruke na eksplicitni sadržaj u kanalima koji nisu označeni za sadržaj za odrasle."
+
+msgid "Awning"
+msgstr "Tenda"
+
+msgid "Background effects aren't available right now. Your camera is fully blurred until you choose \"No background\"."
+msgstr "Efekti pozadine trenutačno nisu dostupni. Vaša je kamera potpuno zamućena dok ne odaberete „Bez pozadine”."
+
+msgid "Background image is too large. Choose a file smaller than 10 MB."
+msgstr "Pozadinska slika je prevelika. Odaberite datoteku manju od 10 MB."
+
+msgid "Backgrounds"
+msgstr "Pozadine"
+
+msgid "Badge"
+msgstr "Značka"
+
+msgid "Bangla (Bangladesh)"
+msgstr "Bengalski (Bangladeš)"
+
+msgid "Bangla (India)"
+msgstr "Bengalski (Indija)"
+
+msgid "Banner and font reset."
+msgstr "Baner i font vraćeni su na zadano."
+
+msgid "Banner blocked in this community."
+msgstr "Baner je blokiran u ovoj zajednici."
+
+msgid "Banner file is too large. Choose a file smaller than {0}."
+msgstr "Datoteka banera je prevelika. Odaberite datoteku manju od {0}."
+
+msgid "Banner name"
+msgstr "Naziv banera"
+
+msgid "Banners"
+msgstr "Baneri"
+
+msgid "Banners behind names and custom name fonts in the member list."
+msgstr "Baneri iza imena i prilagođeni fontovi imena na popisu članova."
+
+msgid "Banners from other communities"
+msgstr "Baneri iz drugih zajednica"
+
+msgid "Bans"
+msgstr "Zabrane"
+
+msgid "Belarusian (Belarus)"
+msgstr "Bjeloruski (Bjelorusija)"
+
+msgid "Block banner"
+msgstr "Blokiraj baner"
+
+msgid "Block the banner “{banner}” in this community? Everyone wearing it here loses it, and unblocking it later does not give it back."
+msgstr "Blokirati baner „{banner}” u ovoj zajednici? Svi koji ga ovdje nose izgubit će ga, a kasnije deblokiranje neće ga vratiti."
+
+msgid "Block this banner here"
+msgstr "Blokiraj ovaj baner ovdje"
+
+msgid "Block this banner in this community? Everyone wearing it here loses it, and unblocking it later does not give it back."
+msgstr "Blokirati ovaj baner u ovoj zajednici? Svi koji ga ovdje nose izgubit će ga, a kasnije deblokiranje neće ga vratiti."
+
+msgid "Block this member's banner here"
+msgstr "Blokiraj baner ovog člana ovdje"
+
+msgid "Blueprint"
+msgstr "Nacrt"
+
+msgid "Borealis"
+msgstr "Polarna svjetlost"
+
+msgid "Bottom left"
+msgstr "Dolje lijevo"
+
+msgid "Bottom right"
+msgstr "Dolje desno"
+
+msgid "Brazilian Portuguese"
+msgstr "Brazilski portugalski"
+
+msgid "British English"
+msgstr "Britanski engleski"
+
+msgid "Browse…"
+msgstr "Pregledaj…"
+
+msgid "Built-in banners"
+msgstr "Ugrađeni baneri"
+
+msgid "Built-in banners are not available on this connection right now."
+msgstr "Ugrađeni baneri trenutačno nisu dostupni na ovoj vezi."
+
+msgid "Built-in banners aren't available to you here."
+msgstr "Ugrađeni baneri ovdje vam nisu dostupni."
+
+msgid "Built-in banners aren't shown right now. Members see the banner below instead."
+msgstr "Ugrađeni baneri trenutačno se ne prikazuju. Članovi umjesto toga vide baner ispod."
+
+msgid "Built-in shortcuts"
+msgstr "Ugrađeni prečaci"
+
+msgid "Bulgarian (Bulgaria)"
+msgstr "Bugarski (Bugarska)"
+
+msgid "Camera capture isn't available on this system."
+msgstr "Snimanje kamerom nije dostupno na ovom sustavu."
+
+msgid "Camera limit reached — up to {voiceChannelCameraUserLimit} people can share video in this channel."
+msgstr "Dosegnuto je ograničenje kamera — u ovom kanalu video može dijeliti najviše {voiceChannelCameraUserLimit} osoba."
+
+msgid "Can't reach the instance"
+msgstr "Instanca nije dostupna"
+
+msgid "Canadian English"
+msgstr "Kanadski engleski"
+
+msgid "Canadian French"
+msgstr "Kanadski francuski"
+
+msgid "Cancelled: a browser sign-in was started on another account."
+msgstr "Otkazano: prijava putem preglednika pokrenuta je za drugi račun."
+
+msgid "Captured"
+msgstr "Snimljeno"
+
+msgid "Carbon"
+msgstr "Ugljen"
+
+msgid "Catalan (Spain)"
+msgstr "Katalonski (Španjolska)"
+
+msgid "Change in Shortcuts"
+msgstr "Promijeni u Prečacima"
+
+msgid "Change your password in the web app."
+msgstr "Lozinku promijenite u web-aplikaciji."
+
+msgid "Change…"
+msgstr "Promijeni…"
+
+msgid "Channels with threads can't be converted to announcement channels."
+msgstr "Kanali s nitima ne mogu se pretvoriti u kanale za objave."
+
+msgid "Chat shortcuts"
+msgstr "Prečaci razgovora"
+
+msgid "Checking the code…"
+msgstr "Provjera koda…"
+
+msgid "Chinese (China)"
+msgstr "Kineski (Kina)"
+
+msgid "Chinese (Hong Kong SAR China)"
+msgstr "Kineski (PUP Hong Kong, Kina)"
+
+msgid "Chinese (Taiwan)"
+msgstr "Kineski (Tajvan)"
+
+msgid "Choose a flag…"
+msgstr "Odaberite zastavu…"
+
+msgid "Choose a sound file."
+msgstr "Odaberite zvučnu datoteku."
+
+msgid "Choose the time zone Fluxer uses to calculate your UTC offset for profile local time."
+msgstr "Odaberite vremensku zonu koju Fluxer koristi za izračun vašeg UTC pomaka za lokalno vrijeme na profilu."
+
+msgid "Cobalt"
+msgstr "Kobalt"
+
+msgid "Communities listed in Explore must scan messages from all members. You can't change this setting while your community is listed in Explore."
+msgstr "Zajednice navedene u Istraži moraju provjeravati poruke svih članova. Ovu postavku ne možete mijenjati dok je vaša zajednica navedena u Istraži."
+
+msgid "Community tag"
+msgstr "Oznaka zajednice"
+
+msgid "Community tags"
+msgstr "Oznake zajednica"
+
+msgid "Community tags are not available on this connection right now."
+msgstr "Oznake zajednica trenutačno nisu dostupne na ovoj vezi."
+
+msgid "Congratulations! This is the special rare loading screen message!"
+msgstr "Čestitamo! Ovo je posebna rijetka poruka zaslona za učitavanje!"
+
+msgid "Connecting"
+msgstr "Povezivanje"
+
+msgid "Connecting to irc.fluxer.com:6667..."
+msgstr "Povezivanje s irc.fluxer.com:6667..."
+
+msgid "Connection issues with {host}?"
+msgstr "Problemi s vezom prema {host}?"
+
+msgid "Contacting the instance…"
+msgstr "Povezivanje s instancom…"
+
+msgid "Contours"
+msgstr "Konture"
+
+msgid "Copies are cleared from the clipboard after 60 seconds."
+msgstr "Kopije se brišu iz međuspremnika nakon 60 sekundi."
+
+msgid "Could not block the banner: {reason}"
+msgstr "Blokiranje banera nije uspjelo: {reason}"
+
+msgid "Could not open the stream's audio device."
+msgstr "Nije moguće otvoriti zvučni uređaj prijenosa."
+
+msgid "Could not reach the instance: {detail}"
+msgstr "Instanca nije dostupna: {detail}"
+
+msgid "Could not reset the banner and font: {reason}"
+msgstr "Vraćanje banera i fonta na zadano nije uspjelo: {reason}"
+
+msgid "Could not save:"
+msgstr "Spremanje nije uspjelo:"
+
+msgid "Couldn't change nickname"
+msgstr "Promjena nadimka nije uspjela"
+
+msgid "Couldn't download the update"
+msgstr "Preuzimanje ažuriranja nije uspjelo"
+
+msgid "Couldn't download. Try again."
+msgstr "Preuzimanje nije uspjelo. Pokušajte ponovno."
+
+msgid "Couldn't install the update"
+msgstr "Instalacija ažuriranja nije uspjela"
+
+msgid "Couldn't load this tag. Try again in a moment."
+msgstr "Učitavanje ove oznake nije uspjelo. Pokušajte ponovno za trenutak."
+
+msgid "Couldn't start signing in with your browser: could not reach the instance ({detail})."
+msgstr "Prijava putem preglednika nije se mogla pokrenuti: instanca nije dostupna ({detail})."
+
+msgid "Couldn't start signing in with your browser: {detail}"
+msgstr "Prijava putem preglednika nije se mogla pokrenuti: {detail}"
+
+msgid "Create an invite that never expires (Invites) to offer \"Join\" on the tag card."
+msgstr "Stvorite pozivnicu koja nikad ne istječe (Pozivnice) kako bi kartica oznake nudila „Pridruži se”."
+
+msgid "Create events"
+msgstr "Stvaranje događaja"
+
+msgid "Create polls"
+msgstr "Stvaranje anketa"
+
+msgid "Creating the account…"
+msgstr "Stvaranje računa…"
+
+msgid "Creating the community and everything in it…"
+msgstr "Stvaranje zajednice i svega u njoj…"
+
+msgid "Crimson"
+msgstr "Grimizna"
+
+msgid "Croatian (Croatia)"
+msgstr "Hrvatski (Hrvatska)"
+
+msgid "Cropping animated {format} files isn't supported yet. The original image will be used."
+msgstr "Obrezivanje animiranih datoteka {format} još nije podržano. Koristit će se izvorna slika."
+
+msgid "Current version {version} ({channel})"
+msgstr "Trenutačna verzija {version} ({channel})"
+
+msgid "Custom shortcuts"
+msgstr "Prilagođeni prečaci"
+
+msgid "Custom themes are not available in Flaxative yet."
+msgstr "Prilagođene teme još nisu dostupne u Flaxativeu."
+
+msgid "Cut to 5:1 from the middle, as members will see it."
+msgstr "Izrezano na 5:1 iz sredine, kako će ga vidjeti članovi."
+
+msgid "Czech (Czechia)"
+msgstr "Češki (Češka)"
+
+msgid "Danish (Denmark)"
+msgstr "Danski (Danska)"
+
+msgid "Deafen shortcut"
+msgstr "Prečac za isključivanje zvuka"
+
+msgctxt "calendar-month-short"
+msgid "Dec"
+msgstr "Pro"
+
+msgctxt "calendar-month"
+msgid "December"
+msgstr "Prosinac"
+
+msgid "Decoder"
+msgstr "Dekoder"
+
+msgid "Default shortcuts"
+msgstr "Zadani prečaci"
+
+msgid "Delete this banner? Everyone wearing it loses it."
+msgstr "Izbrisati ovaj baner? Svi koji ga nose izgubit će ga."
+
+msgid "Delete user"
+msgstr "Izbriši korisnika"
+
+msgid "Delete your banner? It comes off in every community where you wear it."
+msgstr "Izbrisati vaš baner? Uklonit će se u svakoj zajednici u kojoj ga nosite."
+
+msgid "Delete {name} from your library? It stops playing wherever it is selected."
+msgstr "Izbrisati {name} iz vaše biblioteke? Prestat će se reproducirati gdje god je odabran."
+
+msgid "Detect the games I run"
+msgstr "Prepoznaj igre koje pokrećem"
+
+msgid "Detection is not available on this system."
+msgstr "Prepoznavanje nije dostupno na ovom sustavu."
+
+msgid "Detection is turned off by the --no-games option."
+msgstr "Prepoznavanje je isključeno opcijom --no-games."
+
+msgid "Detection is turned off for this run of Flaxative."
+msgstr "Prepoznavanje je isključeno za ovo pokretanje Flaxativea."
+
+msgid "Detection stopped after an error. Turn it off and on again to retry."
+msgstr "Prepoznavanje se zaustavilo nakon pogreške. Isključite ga i ponovno uključite da biste pokušali ponovno."
+
+msgid "Development {product} ({commit})"
+msgstr "Razvojna verzija {product} ({commit})"
+
+msgid "Did you know that Fluxer spelled backwards makes no sense? Why would you do that?"
+msgstr "Jeste li znali da Fluxer napisan unatrag nema smisla? Zašto biste to uopće radili?"
+
+msgid "Direct Messages"
+msgstr "Izravne poruke"
+
+msgid "Don't show {name}"
+msgstr "Ne prikazuj {name}"
+
+msgid "Download manually"
+msgstr "Preuzmi ručno"
+
+msgid "Downloading {version}…"
+msgstr "Preuzimanje verzije {version}…"
+
+msgid "Downloading {version}… {percent}%"
+msgstr "Preuzimanje verzije {version}… {percent} %"
+
+msgid "Downloading… {percent}%"
+msgstr "Preuzimanje… {percent} %"
+
+msgid "Drag to reposition your avatar and use the scroll wheel or pinch to zoom. The recommended minimum size is 256×256 pixels."
+msgstr "Povucite da biste premjestili avatar, a kotačićem miša ili štipanjem zumirajte. Preporučena minimalna veličina je 256×256 piksela."
+
+msgid "Drag to reposition your banner and use the scroll wheel or pinch to zoom. The recommended minimum size is 680×240 pixels (17:6)."
+msgstr "Povucite da biste premjestili naslovnu sliku, a kotačićem miša ili štipanjem zumirajte. Preporučena minimalna veličina je 680×240 piksela (17:6)."
+
+msgid "Drag to reposition your banner and use the scroll wheel or pinch to zoom. The recommended minimum size is 960×540 pixels (16:9)."
+msgstr "Povucite da biste premjestili naslovnu sliku, a kotačićem miša ili štipanjem zumirajte. Preporučena minimalna veličina je 960×540 piksela (16:9)."
+
+msgid "Drag to reposition your community icon and use the scroll wheel or pinch to zoom. The recommended minimum size is 256×256 pixels."
+msgstr "Povucite da biste premjestili ikonu zajednice, a kotačićem miša ili štipanjem zumirajte. Preporučena minimalna veličina je 256×256 piksela."
+
+msgid "Drag to reposition your group icon and use the scroll wheel or pinch to zoom. The recommended minimum size is 256×256 pixels."
+msgstr "Povucite da biste premjestili ikonu grupe, a kotačićem miša ili štipanjem zumirajte. Preporučena minimalna veličina je 256×256 piksela."
+
+msgid "Draw the unread badge on the Flaxative taskbar button in dark gray instead of red."
+msgstr "Prikaži značku nepročitanih poruka na gumbu Flaxativea na programskoj traci u tamnosivoj umjesto crvene boje."
+
+msgid "Drawn by Flaxative. People on other apps see the banner below instead."
+msgstr "Iscrtava Flaxative. Osobe u drugim aplikacijama umjesto toga vide baner ispod."
+
+msgid "Dusk"
+msgstr "Sumrak"
+
+msgid "Dutch (Netherlands)"
+msgstr "Nizozemski (Nizozemska)"
+
+msgid "Each key can run only one system-wide shortcut."
+msgstr "Svaka tipka može pokretati samo jedan prečac za cijeli sustav."
+
+msgid "Edit in Profile settings"
+msgstr "Uredi u postavkama profila"
+
+msgid "Edit shortcut"
+msgstr "Uredi prečac"
+
+msgid "Email or username"
+msgstr "E-pošta ili korisničko ime"
+
+msgid "Ember"
+msgstr "Žar"
+
+msgid "Emerald"
+msgstr "Smaragd"
+
+msgid "Encoder"
+msgstr "Enkoder"
+
+msgid "Encoder preference for new screen shares. Prefer hardware uses the GPU's encoder once it has passed a self-test (experimental); Automatic uses software for now."
+msgstr "Željeni enkoder za nova dijeljenja zaslona. „Preferiraj hardver” koristi enkoder GPU-a nakon što prođe samoprovjeru (eksperimentalno); „Automatski” zasad koristi softver."
+
+msgid "Encoding GPU"
+msgstr "GPU za kodiranje"
+
+msgid "End-to-end encrypted voice"
+msgstr "Glas s end-to-end šifriranjem"
+
+msgid "English (India)"
+msgstr "Engleski (Indija)"
+
+msgid "English (Ireland)"
+msgstr "Engleski (Irska)"
+
+msgid "English (New Zealand)"
+msgstr "Engleski (Novi Zeland)"
+
+msgid "English (Philippines)"
+msgstr "Engleski (Filipini)"
+
+msgid "English (Singapore)"
+msgstr "Engleski (Singapur)"
+
+msgid "English (South Africa)"
+msgstr "Engleski (Južnoafrička Republika)"
+
+msgid "English (United Kingdom)"
+msgstr "Engleski (Ujedinjeno Kraljevstvo)"
+
+msgid "English (United States)"
+msgstr "Engleski (Sjedinjene Američke Države)"
+
+msgid "Enter 1 to 4 letters or digits."
+msgstr "Unesite od 1 do 4 slova ili znamenke."
+
+msgid "Enter a date as YYYY-MM-DD HH:MM."
+msgstr "Unesite datum u obliku GGGG-MM-DD HH:MM."
+
+msgid "Enter a valid username (Username#0000)."
+msgstr "Unesite valjano korisničko ime (Korisnik#0000)."
+
+msgid "Enter the 6-digit code from your authenticator app or a backup code."
+msgstr "Unesite 6-znamenkasti kod iz aplikacije za autentifikaciju ili rezervni kod."
+
+msgid "Enter the 6-digit code from your authenticator app or one of your backup codes."
+msgstr "Unesite 6-znamenkasti kod iz aplikacije za autentifikaciju ili jedan od svojih rezervnih kodova."
+
+msgid "Enter the 6-digit code from your authenticator app."
+msgstr "Unesite 6-znamenkasti kod iz aplikacije za autentifikaciju."
+
+msgid "Enter the address of a Fluxer instance, like https://your-instance.example."
+msgstr "Unesite adresu Fluxer instance, npr. https://your-instance.example."
+
+msgid "Estonian (Estonia)"
+msgstr "Estonski (Estonija)"
+
+msgid "European Portuguese"
+msgstr "Europski portugalski"
+
+msgid "European Spanish"
+msgstr "Europski španjolski"
+
+msgid "Every build that passes CI. Changes often and may break."
+msgstr "Svaka verzija koja prođe CI. Često se mijenja i može se pokvariti."
+
+msgid "Every day I'm fluxin' it."
+msgstr "Svaki dan ja to fluxam."
+
+msgid "Every sound except voices: streams, call and notification sounds, soundboard, videos."
+msgstr "Svi zvukovi osim glasova: prijenosi, zvukovi poziva i obavijesti, zvučna ploča, videozapisi."
+
+msgid "Everyone in the call"
+msgstr "Svi u pozivu"
+
+msgid "Everyone who joins will have: {permissions}"
+msgstr "Svi koji se pridruže imat će: {permissions}"
+
+msgid "Everything is in flux."
+msgstr "Sve je u fluxu."
+
+msgid "Experimental on GNOME"
+msgstr "Eksperimentalno na GNOME-u"
+
+msgid "Failed to send"
+msgstr "Slanje nije uspjelo"
+
+msgid "Features of this client that are not finished. They may not work with other clients."
+msgstr "Značajke ovog klijenta koje nisu dovršene. Možda neće raditi s drugim klijentima."
+
+msgctxt "calendar-month-short"
+msgid "Feb"
+msgstr "Velj"
+
+msgctxt "calendar-month"
+msgid "February"
+msgstr "Veljača"
+
+msgid "Feel that? That's Fluxer."
+msgstr "Osjećate li to? To je Fluxer."
+
+msgid "Filipino (Philippines)"
+msgstr "Filipinski (Filipini)"
+
+msgid "Finnish (Finland)"
+msgstr "Finski (Finska)"
+
+msgid "Flag"
+msgstr "Zastava"
+
+msgid "Flag banners are not available on this connection right now."
+msgstr "Baneri sa zastavama trenutačno nisu dostupni na ovoj vezi."
+
+msgid "Flags aren't available on your account right now, so this wasn't saved."
+msgstr "Zastave trenutačno nisu dostupne na vašem računu, pa ovo nije spremljeno."
+
+msgid "Flaxative looks at the programs you are running on this computer to see whether one is a game. Nothing leaves this computer unless the next switch is on."
+msgstr "Flaxative pregledava programe koje pokrećete na ovom računalu kako bi vidio je li neki od njih igra. Ništa ne napušta ovo računalo osim ako je uključen sljedeći prekidač."
+
+msgid "Flaxative runs in a sandbox (Flatpak or Snap) and cannot see the programs you run."
+msgstr "Flaxative radi u izoliranom okruženju (Flatpak ili Snap) i ne može vidjeti programe koje pokrećete."
+
+msgid "Flemish"
+msgstr "Flamanski"
+
+msgid "Flux capacitors use 99.99% less water than your typical AI data center!"
+msgstr "Flux kondenzatori troše 99,99 % manje vode od tipičnog podatkovnog centra za AI!"
+
+msgid "Fluxer Plutonium"
+msgstr "Fluxer Plutonium"
+
+msgid "Fluxer is 100% powered by flux capacitors. And furries. We don't forget about the furries."
+msgstr "Fluxer je 100 % pokretan flux kondenzatorima. I furryjima. Ne zaboravljamo furryje."
+
+msgid "For this shortcut, use a single key without Ctrl, Alt or Shift. With a combination, let go of the main key first or the shortcut can stay active."
+msgstr "Za ovaj prečac koristite jednu tipku bez Ctrl, Alt ili Shift. Kod kombinacije najprije otpustite glavnu tipku jer prečac inače može ostati aktivan."
+
+msgid "Forest"
+msgstr "Šuma"
+
+msgid "Forwarded from"
+msgstr "Proslijeđeno iz"
+
+msgctxt "calendar-weekday-short"
+msgid "Fr"
+msgstr "Pe"
+
+msgid "Frames dropped"
+msgstr "Ispuštene sličice"
+
+msgid "Freezes"
+msgstr "Zastoji"
+
+msgid "French (Belgium)"
+msgstr "Francuski (Belgija)"
+
+msgid "French (France)"
+msgstr "Francuski (Francuska)"
+
+msgid "Friends & direct messages"
+msgstr "Prijatelji i izravne poruke"
+
+msgid "Game activity"
+msgstr "Aktivnost u igrama"
+
+msgid "Game activity settings"
+msgstr "Postavke aktivnosti u igrama"
+
+msgid "Game consoles: turn off HDCP in the console's settings, or the picture stays black."
+msgstr "Igraće konzole: isključite HDCP u postavkama konzole jer će slika inače ostati crna."
+
+msgid "Game detection is not available on this system."
+msgstr "Prepoznavanje igara nije dostupno na ovom sustavu."
+
+msgid "Game detection is turned off by the --no-games option."
+msgstr "Prepoznavanje igara isključeno je opcijom --no-games."
+
+msgid "Game detection is turned off for this run of Flaxative."
+msgstr "Prepoznavanje igara isključeno je za ovo pokretanje Flaxativea."
+
+msgid "Game detection stopped after an error. Turn it off and on again to retry."
+msgstr "Prepoznavanje igara zaustavilo se nakon pogreške. Isključite ga i ponovno uključite da biste pokušali ponovno."
+
+msgid "Games"
+msgstr "Igre"
+
+msgid "Games you play or add appear here."
+msgstr "Ovdje se prikazuju igre koje igrate ili dodate."
+
+msgid "Gaming preset"
+msgstr "Predložak za igranje"
+
+msgid "German (Germany)"
+msgstr "Njemački (Njemačka)"
+
+msgid "Get Plutonium to customize your tag or keep it when changing your username"
+msgstr "Nabavite Plutonium da biste prilagodili oznaku ili je zadržali pri promjeni korisničkog imena"
+
+msgid "Global shortcut"
+msgstr "Globalni prečac"
+
+msgid "Gold"
+msgstr "Zlatna"
+
+msgid "Grape"
+msgstr "Grožđe"
+
+msgid "Graphite"
+msgstr "Grafit"
+
+msgid "Greek (Greece)"
+msgstr "Grčki (Grčka)"
+
+msgid "Halftone"
+msgstr "Polutonovi"
+
+msgid "Happy new year 1999!"
+msgstr "Sretna nova 1999. godina!"
+
+msgid "Hardware encoder unavailable"
+msgstr "Hardverski enkoder nije dostupan"
+
+msgid "Have you considered touching grass while you wait?"
+msgstr "Jeste li razmislili o tome da dok čekate malo izađete u prirodu?"
+
+msgid "Heating up the engine."
+msgstr "Zagrijavamo motor."
+
+msgid "Hebrew (Israel)"
+msgstr "Hebrejski (Izrael)"
+
+msgid "Hi! I'm a loading screen!"
+msgstr "Bok! Ja sam zaslon za učitavanje!"
+
+msgid "Hide when you got your Operator Pass"
+msgstr "Sakrij kada ste dobili Operator Pass"
+
+msgid "Hindi (India)"
+msgstr "Hindski (Indija)"
+
+msgid "Holding Shift, Ctrl or Alt blocks this shortcut. Add alternates in your system settings."
+msgstr "Držanje tipke Shift, Ctrl ili Alt blokira ovaj prečac. Zamjenske prečace dodajte u postavkama sustava."
+
+msgid "Horizontal offset"
+msgstr "Vodoravni pomak"
+
+msgid "Hungarian (Hungary)"
+msgstr "Mađarski (Mađarska)"
+
+msgid "Hyprland has no shortcut dialog. Add the lines for your Hyprland version to your Hyprland config and replace KEY with the key you want."
+msgstr "Hyprland nema dijalog za prečace. Dodajte retke za svoju verziju Hyprlanda u konfiguraciju Hyprlanda i zamijenite KEY željenom tipkom."
+
+msgid "Hyprland has no shortcut dialog. Bind the keys in your Hyprland config."
+msgstr "Hyprland nema dijalog za prečace. Tipke povežite u konfiguraciji Hyprlanda."
+
+msgid "I am the one who fluxes."
+msgstr "Ja sam onaj koji fluxa."
+
+msgid "I am the word"
+msgstr "Ja sam riječ"
+
+msgid "I have a reset link"
+msgstr "Imam poveznicu za poništavanje"
+
+msgid "I have a reset link from an admin"
+msgstr "Imam poveznicu za poništavanje od administratora"
+
+msgid "Icelandic (Iceland)"
+msgstr "Islandski (Island)"
+
+msgid "If it smells like chicken, you're holding the soldering iron wrong."
+msgstr "Ako miriše na piletinu, krivo držite lemilo."
+
+msgid "If no browser opened, enter the code at:"
+msgstr "Ako se preglednik nije otvorio, unesite kod na:"
+
+msgid "If you already have a reset link, from the email or from an admin, paste it here."
+msgstr "Ako već imate poveznicu za poništavanje, iz e-pošte ili od administratora, zalijepite je ovdje."
+
+msgid "If you want to export your data or delete your messages first, please visit User settings > Privacy before proceeding."
+msgstr "Ako najprije želite izvesti svoje podatke ili izbrisati poruke, prije nastavka posjetite Korisničke postavke > Privatnost."
+
+msgid "Import a template"
+msgstr "Uvezi predložak"
+
+msgid "In use as your camera"
+msgstr "Koristi se kao vaša kamera"
+
+msgid "Indonesian (Indonesia)"
+msgstr "Indonezijski (Indonezija)"
+
+msgid "Install a font for this language to see it correctly."
+msgstr "Instalirajte font za ovaj jezik da bi se ispravno prikazivao."
+
+msgid "Install it from the downloaded file to update {productName}."
+msgstr "Instalirajte ga iz preuzete datoteke da biste ažurirali {productName}."
+
+msgid "Install location"
+msgstr "Mjesto instalacije"
+
+msgid "Install updates automatically when quitting"
+msgstr "Automatski instaliraj ažuriranja pri izlasku"
+
+msgid "Installed"
+msgstr "Instalirano"
+
+msgid "Installing Fluxer on the nearest smart fridge..."
+msgstr "Instaliranje Fluxera na najbliži pametni hladnjak..."
+
+msgid "Installing the update…"
+msgstr "Instaliranje ažuriranja…"
+
+msgid "Instance: {host}"
+msgstr "Instanca: {host}"
+
+msgid "Invalid JSON. Paste the full response from the link above."
+msgstr "Nevaljan JSON. Zalijepite cijeli odgovor s gornje poveznice."
+
+msgid "Invalid code."
+msgstr "Nevaljan kod."
+
+msgid "Invalid login or password."
+msgstr "Nevaljana prijava ili lozinka."
+
+msgid "Invalid or expired code."
+msgstr "Nevaljan ili istekao kod."
+
+msgid "Is Fluxer an instrument? No, Fluxer is a communication platform."
+msgstr "Je li Fluxer instrument? Ne, Fluxer je komunikacijska platforma."
+
+msgid "Is Fluxer loading? Why are you asking me? I'm just a loading screen!"
+msgstr "Učitava li se Fluxer? Zašto mene pitate? Ja sam samo zaslon za učitavanje!"
+
+msgid "Is this thing on?"
+msgstr "Radi li ovo uopće?"
+
+msgid "Italian (Italy)"
+msgstr "Talijanski (Italija)"
+
+msgid "Italian (Switzerland)"
+msgstr "Talijanski (Švicarska)"
+
+msgctxt "calendar-month-short"
+msgid "Jan"
+msgstr "Sij"
+
+msgctxt "calendar-month"
+msgid "January"
+msgstr "Siječanj"
+
+msgid "Japanese (Japan)"
+msgstr "Japanski (Japan)"
+
+msgid "Join a voice channel to play sounds."
+msgstr "Pridružite se glasovnom kanalu da biste reproducirali zvukove."
+
+msgid "Join this voice channel and hear others. Denying it along with View channel for @everyone makes the channel private."
+msgstr "Pridruživanje ovom glasovnom kanalu i slušanje drugih. Uskraćivanje ovoga zajedno s „Prikaz kanala” za @everyone čini kanal privatnim."
+
+msgid "Join voice channels that require end-to-end encryption. Whether others hear you has not been verified with the other Fluxer apps. Changing this reconnects to the server."
+msgstr "Pridruživanje glasovnim kanalima koji zahtijevaju end-to-end šifriranje. Čuju li vas drugi nije provjereno s drugim Fluxer aplikacijama. Promjena ove postavke ponovno se povezuje s poslužiteljem."
+
+msgid "Joined Fluxer"
+msgstr "Na Fluxeru od"
+
+msgctxt "calendar-month-short"
+msgid "Jul"
+msgstr "Srp"
+
+msgctxt "calendar-month"
+msgid "July"
+msgstr "Srpanj"
+
+msgctxt "calendar-month-short"
+msgid "Jun"
+msgstr "Lip"
+
+msgctxt "calendar-month"
+msgid "June"
+msgstr "Lipanj"
+
+msgid "Keyboard access couldn't start. Shortcuts only work while {productName} is focused."
+msgstr "Pristup tipkovnici nije se mogao pokrenuti. Prečaci rade samo dok je {productName} u fokusu."
+
+msgid "Korean (South Korea)"
+msgstr "Korejski (Južna Koreja)"
+
+msgid "Latin American Spanish"
+msgstr "Latinskoamerički španjolski"
+
+msgid "Latvian (Latvia)"
+msgstr "Latvijski (Latvija)"
+
+msgid "Launch Flaxative at login"
+msgstr "Pokreni Flaxative pri prijavi"
+
+msgid "Layer received"
+msgstr "Primljeni sloj"
+
+msgid "Layers"
+msgstr "Slojevi"
+
+msgid "Left out"
+msgstr "Izostavljeno"
+
+msgid "Let companion apps control your voice"
+msgstr "Dopusti pratećim aplikacijama upravljanje vašim glasom"
+
+msgid "Let members wear this community's banners elsewhere"
+msgstr "Dopusti članovima da nose banere ove zajednice i drugdje"
+
+msgid "Let the desktop draw the window's title bar and buttons instead of the app. On by default under tiling window managers."
+msgstr "Neka radno okruženje iscrtava naslovnu traku i gumbe prozora umjesto aplikacije. Zadano uključeno kod popločanih upravitelja prozora."
+
+msgid "Lets {productName} read your keyboard directly. Turn this off to set up shortcuts through your desktop instead."
+msgstr "Omogućuje aplikaciji {productName} izravno čitanje tipkovnice. Isključite ovo da biste prečace postavili putem radnog okruženja."
+
+msgid "Listen to this device"
+msgstr "Slušaj ovaj uređaj"
+
+msgid "Lithuanian (Lithuania)"
+msgstr "Litavski (Litva)"
+
+msgid "Loading invites…"
+msgstr "Učitavanje pozivnica…"
+
+msgid "Log in"
+msgstr "Prijavi se"
+
+msgid "Logging in…"
+msgstr "Prijava…"
+
+msgid "Login failed: {detail}"
+msgstr "Prijava nije uspjela: {detail}"
+
+msgid "Malay (Malaysia)"
+msgstr "Malajski (Malezija)"
+
+msgid "Manage events"
+msgstr "Upravljanje događajima"
+
+msgctxt "calendar-month-short"
+msgid "Mar"
+msgstr "Ožu"
+
+msgctxt "calendar-month"
+msgid "March"
+msgstr "Ožujak"
+
+msgctxt "calendar-month"
+msgid "May"
+msgstr "Svibanj"
+
+msgctxt "calendar-month-short"
+msgid "May"
+msgstr "Svi"
+
+msgid "May cause compatibility issues for viewers. We’re working on improving this."
+msgstr "Može uzrokovati probleme s kompatibilnošću za gledatelje. Radimo na poboljšanju."
+
+msgid "Member wasn't found in this community."
+msgstr "Član nije pronađen u ovoj zajednici."
+
+msgid "Members can upload a banner of their own and wear it in every community that shows them. Turn this off to show only instance and community banners here. Choices are kept."
+msgstr "Članovi mogu prenijeti vlastiti baner i nositi ga u svakoj zajednici koja ga prikazuje. Isključite ovo da biste ovdje prikazivali samo banere instance i zajednice. Odabiri se čuvaju."
+
+msgid "Members can wear a banner from another community they belong to. Turn this off to show no banner from other communities here. Choices are kept."
+msgstr "Članovi mogu nositi baner iz druge zajednice kojoj pripadaju. Isključite ovo da ovdje ne bi bio prikazan nijedan baner iz drugih zajednica. Odabiri se čuvaju."
+
+msgid "Members can wear the flag of a country or region behind their name. Turn this off to show their banner instead here. Choices are kept."
+msgstr "Članovi mogu iza svog imena nositi zastavu zemlje ili regije. Isključite ovo da bi se ovdje umjesto toga prikazivao njihov baner. Odabiri se čuvaju."
+
+msgid "Members can wear the tag of another community after their name. Turn this off to show only this community's tag here. Choices are kept."
+msgstr "Članovi mogu iza svog imena nositi oznaku druge zajednice. Isključite ovo da bi se ovdje prikazivala samo oznaka ove zajednice. Odabiri se čuvaju."
+
+msgid "Members can wear this community's banners behind their name in the member list, here and in the other communities they are in. Banners are cut to 5:1 from the middle."
+msgstr "Članovi mogu nositi banere ove zajednice iza svog imena na popisu članova, ovdje i u drugim zajednicama u kojima su. Baneri se izrezuju na 5:1 iz sredine."
+
+msgid "Members can wear this community's banners in their other communities, where people outside it see the picture. Turning this off takes them off everywhere else."
+msgstr "Članovi mogu nositi banere ove zajednice u svojim drugim zajednicama, gdje sliku vide i osobe izvan nje. Isključivanjem ovoga uklanjaju se sa svih drugih mjesta."
+
+msgid "Members can wear this community's tag after their name, in every community and in direct messages."
+msgstr "Članovi mogu nositi oznaku ove zajednice iza svog imena, u svakoj zajednici i u izravnim porukama."
+
+msgid "Members can't wear these banners here, and anyone wearing one here loses it. To block a banner, right-click a member who wears it and choose \"Block this banner here\"."
+msgstr "Članovi ovdje ne mogu nositi ove banere, a svatko tko ga ovdje nosi gubi ga. Da biste blokirali baner, desnom tipkom miša kliknite člana koji ga nosi i odaberite „Blokiraj ovaj baner ovdje”."
+
+msgid "Members with \"Pin messages\" can pin messages for everyone."
+msgstr "Članovi s dopuštenjem „Prikvači poruke” mogu prikvačiti poruke za sve."
+
+msgid "Mention @everyone?"
+msgstr "Spomenuti @everyone?"
+
+msgid "Mention @here?"
+msgstr "Spomenuti @here?"
+
+msgid "Message shortcuts"
+msgstr "Prečaci poruka"
+
+msgid "Mexican Spanish"
+msgstr "Meksički španjolski"
+
+msgid "Mic sensitivity"
+msgstr "Osjetljivost mikrofona"
+
+msgctxt "calendar-weekday-short"
+msgid "Mo"
+msgstr "Po"
+
+msgid "Muted while recording"
+msgstr "Isključen tijekom snimanja"
+
+msgid "Muted, {audio}"
+msgstr "Isključeno, {audio}"
+
+msgid "My current stream settings"
+msgstr "Moje trenutačne postavke prijenosa"
+
+msgid "Name banner"
+msgstr "Baner imena"
+
+msgid "Name banner — shown here when your own banner isn't"
+msgstr "Baner imena — prikazuje se ovdje kada se vaš vlastiti baner ne prikazuje"
+
+msgid "Name banners"
+msgstr "Baneri imena"
+
+msgid "Name font"
+msgstr "Font imena"
+
+msgid "Name style"
+msgstr "Stil imena"
+
+msgid "Name to show"
+msgstr "Ime za prikaz"
+
+msgid "Name your banner"
+msgstr "Imenujte svoj baner"
+
+msgid "Navigation shortcuts"
+msgstr "Prečaci za navigaciju"
+
+msgid "Needs game detection (Privacy & safety → Game activity)"
+msgstr "Potrebno je prepoznavanje igara (Privatnost i sigurnost → Aktivnost u igrama)"
+
+msgid "New: show the game you're playing"
+msgstr "Novo: prikažite igru koju igrate"
+
+msgid "Next asks {theOtherPlatform} for this template's public outline once. {theOtherPlatform} sees your IP address, as any website does. No account data is sent. You'll see what will be created before anything is."
+msgstr "„Dalje” jednom traži od platforme {theOtherPlatform} javni obris ovog predloška. {theOtherPlatform} vidi vašu IP adresu, kao i svaka web-stranica. Ne šalju se podaci o računu. Vidjet ćete što će se stvoriti prije nego što se išta stvori."
+
+msgid "Nickname, avatar, banner, bio, pronouns and accent color"
+msgstr "Nadimak, avatar, naslovna slika, biografija, zamjenice i boja naglaska"
+
+msgid "Nightly"
+msgstr "Noćna"
+
+msgid "No Notifications"
+msgstr "Bez obavijesti"
+
+msgid "No badge"
+msgstr "Bez značke"
+
+msgid "No banners are blocked."
+msgstr "Nijedan baner nije blokiran."
+
+msgid "No country or region matches."
+msgstr "Nijedna zemlja ili regija ne odgovara."
+
+msgid "No data available"
+msgstr "Nema dostupnih podataka"
+
+msgid "No game detected"
+msgstr "Nije prepoznata nijedna igra"
+
+msgid "No invisible or formatting characters."
+msgstr "Bez nevidljivih znakova ili znakova oblikovanja."
+
+msgid "No invite"
+msgstr "Nema pozivnice"
+
+msgid "No keycaps, circled letters or struck-through letters."
+msgstr "Bez slova na tipkama, slova u krugovima ili precrtanih slova."
+
+msgid "No picture from this device. Check that the source is on and that HDCP is off."
+msgstr "Nema slike s ovog uređaja. Provjerite je li izvor uključen i je li HDCP isključen."
+
+msgid "No running program matches."
+msgstr "Nijedan pokrenuti program ne odgovara."
+
+msgid "No running programs to add."
+msgstr "Nema pokrenutih programa za dodavanje."
+
+msgid "No shortcut is set to work system-wide."
+msgstr "Nijedan prečac nije postavljen da radi u cijelom sustavu."
+
+msgid "No shortcut set"
+msgstr "Prečac nije postavljen"
+
+msgid "No soldering skills required!"
+msgstr "Nisu potrebne vještine lemljenja!"
+
+msgid "No stable release yet"
+msgstr "Još nema stabilnog izdanja"
+
+msgid "No thanks"
+msgstr "Ne, hvala"
+
+msgid "None of your communities has a tag yet."
+msgstr "Nijedna vaša zajednica još nema oznaku."
+
+msgid "Norwegian Bokmål (Norway)"
+msgstr "Norveški bokmål (Norveška)"
+
+msgid "Not available in Flaxative yet."
+msgstr "Još nije dostupno u Flaxativeu."
+
+msgid "Not available in a development build."
+msgstr "Nije dostupno u razvojnoj verziji."
+
+msgid "Not shown over games in exclusive fullscreen. Use borderless or windowed mode."
+msgstr "Ne prikazuje se iznad igara u ekskluzivnom cijelom zaslonu. Koristite način bez obruba ili prozorski način."
+
+msgid "Not shown while you are invisible"
+msgstr "Ne prikazuje se dok ste nevidljivi"
+
+msgctxt "calendar-month-short"
+msgid "Nov"
+msgstr "Stu"
+
+msgctxt "calendar-month"
+msgid "November"
+msgstr "Studeni"
+
+msgid "Now"
+msgstr "Sada"
+
+msgid "Now supports sending messages over the Internet!"
+msgstr "Sada podržava slanje poruka putem interneta!"
+
+msgid "Nu är det dags för en fika."
+msgstr "Nu är det dags för en fika."
+
+msgid "Ocean"
+msgstr "Ocean"
+
+msgctxt "calendar-month-short"
+msgid "Oct"
+msgstr "Lis"
+
+msgctxt "calendar-month"
+msgid "October"
+msgstr "Listopad"
+
+msgid "Offer 'Stream <game>' while I'm in a voice channel"
+msgstr "Nudi „Prenosi <game>” dok sam u glasovnom kanalu"
+
+msgid "On KDE Plasma, push-to-talk through your desktop can let go when you press another key. For dependable push-to-talk, turn on direct input device access."
+msgstr "Na KDE Plasmi „Pritisni za govor” putem radnog okruženja može se otpustiti kada pritisnete drugu tipku. Za pouzdan „Pritisni za govor” uključite izravan pristup ulaznim uređajima."
+
+msgid "On, {audio}"
+msgstr "Uključeno, {audio}"
+
+msgid "On, {bitrate}, {audio}"
+msgstr "Uključeno, {bitrate}, {audio}"
+
+msgid "One account's saved data could not be read, so its drafts and preferences won't be saved this time. Everything else is saved. Flaxative will try again the next time it starts."
+msgstr "Spremljeni podaci jednog računa nisu se mogli pročitati, pa se njegovi nacrti i postavke ovaj put neće spremiti. Sve ostalo se sprema. Flaxative će pokušati ponovno pri sljedećem pokretanju."
+
+msgid "One or more files you're trying to upload exceed the maximum size limit of {maxSizeFormatted} per file. This limit is configured by your instance administrator."
+msgstr "Jedna ili više datoteka koje pokušavate prenijeti premašuju najveću dopuštenu veličinu od {maxSizeFormatted} po datoteci. Ovo ograničenje postavlja administrator vaše instance."
+
+msgid "Only available for an installed build."
+msgstr "Dostupno samo za instaliranu verziju."
+
+msgid "Only letters and digits (no spaces, punctuation or emoji)."
+msgstr "Samo slova i znamenke (bez razmaka, interpunkcije ili emojija)."
+
+msgid "Only people speaking"
+msgstr "Samo osobe koje govore"
+
+msgid "Only report what you honestly believe breaks the rules. Misusing reports goes against our"
+msgstr "Prijavljujte samo ono za što iskreno vjerujete da krši pravila. Zlouporaba prijava protivna je našim"
+
+msgid "Only while Flaxative is not focused"
+msgstr "Samo dok Flaxative nije u fokusu"
+
+msgid "Only while a game is running"
+msgstr "Samo dok je pokrenuta igra"
+
+msgid "Only you can see this"
+msgstr "Ovo vidite samo vi"
+
+msgid "Only you can see this — this server does not support game activity"
+msgstr "Ovo vidite samo vi — ovaj poslužitelj ne podržava aktivnost u igrama"
+
+msgid "Open folder"
+msgstr "Otvori mapu"
+
+msgid "Open template document"
+msgstr "Otvori dokument predloška"
+
+msgid "Open the set-up again: the secret is gone."
+msgstr "Ponovno otvorite postavljanje: tajni ključ više ne postoji."
+
+msgid "Opens your system's screen sharing dialog"
+msgstr "Otvara dijalog za dijeljenje zaslona vašeg sustava"
+
+msgid "Other people can only see your current UTC offset when you choose to share profile local time. They do not see your exact time zone identifier, such as America/New_York. Fluxer stores that identifier only so the offset can update automatically when daylight saving time changes."
+msgstr "Drugi mogu vidjeti samo vaš trenutačni UTC pomak kada odlučite dijeliti lokalno vrijeme na profilu. Ne vide točan identifikator vaše vremenske zone, kao što je America/New_York. Fluxer sprema taj identifikator samo kako bi se pomak mogao automatski ažurirati kada se promijeni ljetno računanje vremena."
+
+msgid "Other settings"
+msgstr "Ostale postavke"
+
+msgid "Others see 'Playing <game>' and since when. For Steam games, Flaxative also tells the server which Steam game it is, so its icon can be shown. Nothing else is sent."
+msgstr "Drugi vide „Igra <game>” i od kada. Za Steam igre Flaxative poslužitelju također javlja o kojoj je Steam igri riječ kako bi se mogla prikazati njezina ikona. Ništa drugo se ne šalje."
+
+msgid "Others see 'Playing <game>' and since when. Nothing else is sent."
+msgstr "Drugi vide „Igra <game>” i od kada. Ništa drugo se ne šalje."
+
+msgid "Overlay"
+msgstr "Prekrivni sloj"
+
+msgid "Packets lost"
+msgstr "Izgubljeni paketi"
+
+msgid "Paste a {theOtherPlatform} template link to import its structure into a new community."
+msgstr "Zalijepite poveznicu predloška s platforme {theOtherPlatform} da biste uvezli njegovu strukturu u novu zajednicu."
+
+msgid "Paste from clipboard"
+msgstr "Zalijepi iz međuspremnika"
+
+msgid "Paste the password reset link an admin of this instance gave you."
+msgstr "Zalijepite poveznicu za poništavanje lozinke koju vam je dao administrator ove instance."
+
+msgid "Path to an MP3, OGG, M4A or WAV file, or drop one here"
+msgstr "Putanja do datoteke MP3, OGG, M4A ili WAV ili je ispustite ovdje"
+
+msgid "Pause preview when Fluxer isn’t focused"
+msgstr "Pauziraj pretpregled kada Fluxer nije u fokusu"
+
+msgid "Pearl"
+msgstr "Biser"
+
+msgid "People using the web app don't see game activity yet."
+msgstr "Osobe koje koriste web-aplikaciju još ne vide aktivnost u igrama."
+
+msgid "People who already loaded it may still have a copy."
+msgstr "Osobe koje su ga već učitale možda još imaju kopiju."
+
+msgid "Permissions Fluxer doesn't have: {listed}"
+msgstr "Dopuštenja koja Fluxer nema: {listed}"
+
+msgid "Personal Notes"
+msgstr "Osobne bilješke"
+
+msgid "Personal name banners are not available on this connection right now."
+msgstr "Osobni baneri imena trenutačno nisu dostupni na ovoj vezi."
+
+msgid "Pick a date after the after date."
+msgstr "Odaberite datum nakon datuma „nakon”."
+
+msgid "Pick a program that is running now. Flaxative shows it as a game whenever it runs."
+msgstr "Odaberite program koji je trenutačno pokrenut. Flaxative ga prikazuje kao igru kad god je pokrenut."
+
+msgid "Playing"
+msgstr "Igra"
+
+msgid "Playing {name}"
+msgstr "Igra {name}"
+
+msgid "Please do not the Fluxer."
+msgstr "Molimo vas da ne Fluxer."
+
+msgid "Please enjoy this loading quote while you wait."
+msgstr "Uživajte u ovom citatu za učitavanje dok čekate."
+
+msgid "Please enter a URL."
+msgstr "Unesite URL."
+
+msgid "Please fill out this field."
+msgstr "Ispunite ovo polje."
+
+msgid "Polish (Poland)"
+msgstr "Poljski (Poljska)"
+
+msgid "Pong!"
+msgstr "Pong!"
+
+msgid "Posts show up here once they are archived."
+msgstr "Objave se ovdje prikazuju nakon što se arhiviraju."
+
+msgid "Prefer hardware (experimental)"
+msgstr "Preferiraj hardver (eksperimentalno)"
+
+msgid "Press a key or mouse button to bind. Escape cancels."
+msgstr "Pritisnite tipku ili gumb miša za dodjelu. Escape odustaje."
+
+msgid "Press a shortcut…"
+msgstr "Pritisnite prečac…"
+
+msgid "Preview of your banner, cut to 5:1 from the middle"
+msgstr "Pretpregled vašeg banera, izrezan na 5:1 iz sredine"
+
+msgid "Push-to-talk only works while {productName} is focused because your desktop didn't set up system-wide shortcuts."
+msgstr "„Pritisni za govor” radi samo dok je {productName} u fokusu jer vaše radno okruženje nije postavilo prečace za cijeli sustav."
+
+msgid "Push-to-talk only works while {productName} is focused until you set up system-wide shortcuts."
+msgstr "„Pritisni za govor” radi samo dok je {productName} u fokusu dok ne postavite prečace za cijeli sustav."
+
+msgid "Quality limit"
+msgstr "Ograničenje kvalitete"
+
+msgid "Read messages aloud with a lifelike voice that runs on this device. The voice model (92 MB) downloads the first time it is needed."
+msgstr "Čitajte poruke naglas prirodnim glasom koji radi na ovom uređaju. Glasovni model (92 MB) preuzima se prvi put kada je potreban."
+
+msgid "Reading the picture…"
+msgstr "Čitanje slike…"
+
+msgid "Reading the statistics…"
+msgstr "Čitanje statistike…"
+
+msgid "Recipients will be taken to"
+msgstr "Primatelji će biti preusmjereni na"
+
+msgid "Registration is currently closed. Use a registration link from an admin to create an account."
+msgstr "Registracija je trenutačno zatvorena. Za stvaranje računa upotrijebite registracijsku poveznicu od administratora."
+
+msgid "Reject"
+msgstr "Odbij"
+
+msgid "Releases marked stable by hand."
+msgstr "Izdanja koja su ručno označena kao stabilna."
+
+msgid "Remember to hydrate! Or don't, I'm not the boss of you."
+msgstr "Ne zaboravite piti vodu! Ili nemojte, nisam vam ja šef."
+
+msgid "Remove account"
+msgstr "Ukloni račun"
+
+msgid "Remove built-in banner"
+msgstr "Ukloni ugrađeni baner"
+
+msgid "Remove flag"
+msgstr "Ukloni zastavu"
+
+msgid "Remove tag"
+msgstr "Ukloni oznaku"
+
+msgid "Remove the followed channels posting here before converting it to an announcement channel."
+msgstr "Prije pretvaranja u kanal za objave uklonite praćene kanale koji ovdje objavljuju."
+
+msgid "Remove these from @everyone"
+msgstr "Ukloni ovo s @everyone"
+
+msgid "Remove this account"
+msgstr "Ukloni ovaj račun"
+
+msgid "Remove when you first bought {product} from your badge"
+msgstr "Ukloni sa značke kada ste prvi put kupili {product}"
+
+msgid "Remove {name}"
+msgstr "Ukloni {name}"
+
+msgid "Removed Herobrine."
+msgstr "Herobrine uklonjen."
+
+msgid "Replace…"
+msgstr "Zamijeni…"
+
+msgid "Replacing…"
+msgstr "Zamjena…"
+
+msgid "Requires Plutonium"
+msgstr "Zahtijeva Plutonium"
+
+msgid "Reset banner and font"
+msgstr "Vrati baner i font na zadano"
+
+msgid "Reset banner, font and flag"
+msgstr "Vrati baner, font i zastavu na zadano"
+
+msgid "Resetting your password…"
+msgstr "Poništavanje lozinke…"
+
+msgid "Restart"
+msgstr "Ponovno pokreni"
+
+msgid "Restart to update?"
+msgstr "Ponovno pokrenuti radi ažuriranja?"
+
+msgid "Revoked ban for {username}"
+msgstr "Ukinuta zabrana za korisnika {username}"
+
+msgid "Roles with Administrator: {roles}"
+msgstr "Uloge s administratorskim ovlastima: {roles}"
+
+msgid "Romanian (Romania)"
+msgstr "Rumunjski (Rumunjska)"
+
+msgid "Round trip"
+msgstr "Povratno vrijeme"
+
+msgid "Run the installer once to install {productName}; after that it updates itself."
+msgstr "Jednom pokrenite instalacijski program da biste instalirali {productName}; nakon toga se ažurira sam."
+
+msgid "Russian (Russia)"
+msgstr "Ruski (Rusija)"
+
+msgctxt "calendar-weekday-short"
+msgid "Sa"
+msgstr "Su"
+
+msgid "Same as output device"
+msgstr "Isto kao izlazni uređaj"
+
+msgid "Save without it"
+msgstr "Spremi bez toga"
+
+msgid "Save without the flag"
+msgstr "Spremi bez zastave"
+
+msgid "Saved to Downloads:"
+msgstr "Spremljeno u Preuzimanja:"
+
+msgid "Saved:"
+msgstr "Spremljeno:"
+
+msgid "Search countries and regions"
+msgstr "Pretraži zemlje i regije"
+
+msgid "Search emoji"
+msgstr "Pretraži emojije"
+
+msgid "Search running programs"
+msgstr "Pretraži pokrenute programe"
+
+msgid "See this channel. Denying it for @everyone makes the channel private."
+msgstr "Prikaz ovog kanala. Uskraćivanje ovoga za @everyone čini kanal privatnim."
+
+msgid "Send voice messages"
+msgstr "Slanje glasovnih poruka"
+
+msgid "Sensitivity"
+msgstr "Osjetljivost"
+
+msgctxt "calendar-month-short"
+msgid "Sep"
+msgstr "Ruj"
+
+msgctxt "calendar-month"
+msgid "September"
+msgstr "Rujan"
+
+msgid "Serbian (Serbia)"
+msgstr "Srpski (Srbija)"
+
+msgid "Set voice channel status"
+msgstr "Postavljanje statusa glasovnog kanala"
+
+msgid "Set your time zone once so Fluxer can keep your UTC offset current when daylight saving time changes. Other people can only see your UTC offset, not your exact time zone identifier."
+msgstr "Jednom postavite vremensku zonu kako bi Fluxer mogao ažurirati vaš UTC pomak kada se promijeni ljetno računanje vremena. Drugi mogu vidjeti samo vaš UTC pomak, a ne točan identifikator vremenske zone."
+
+msgid "Share a capture device…"
+msgstr "Podijeli uređaj za snimanje…"
+
+msgid "Sharp text at 720p, up to 30 FPS"
+msgstr "Oštar tekst u 720p, do 30 FPS"
+
+msgid "Sharp text at up to 4K, up to 15 FPS"
+msgstr "Oštar tekst do 4K, do 15 FPS"
+
+msgid "Shortcut badges"
+msgstr "Značke prečaca"
+
+msgid "Shortcut conflicts"
+msgstr "Sukobi prečaca"
+
+msgid "Shortcuts are paused while recording."
+msgstr "Prečaci su pauzirani tijekom snimanja."
+
+msgid "Shortcuts don't reach a window running as administrator unless Flaxative runs as administrator too."
+msgstr "Prečaci ne dopiru do prozora pokrenutog kao administrator osim ako se i Flaxative ne pokreće kao administrator."
+
+msgid "Show"
+msgstr "Prikaži"
+
+msgid "Show a preview"
+msgstr "Prikaži pretpregled"
+
+msgid "Show a voice overlay over games"
+msgstr "Prikaži glasovni prekrivni sloj iznad igara"
+
+msgid "Show all ({count})"
+msgstr "Prikaži sve ({count})"
+
+msgid "Show all changes"
+msgstr "Prikaži sve promjene"
+
+msgid "Show archived posts"
+msgstr "Prikaži arhivirane objave"
+
+msgid "Show as activity"
+msgstr "Prikaži kao aktivnost"
+
+msgid "Show banners from other communities"
+msgstr "Prikaži banere iz drugih zajednica"
+
+msgid "Show camera and stream marks"
+msgstr "Prikaži oznake kamere i prijenosa"
+
+msgid "Show community tags"
+msgstr "Prikaži oznake zajednica"
+
+msgid "Show fewer changes"
+msgstr "Prikaži manje promjena"
+
+msgid "Show flag banners"
+msgstr "Prikaži banere sa zastavama"
+
+msgid "Show how long I've been playing"
+msgstr "Prikaži koliko dugo igram"
+
+msgid "Show in screen captures"
+msgstr "Prikaži na snimkama zaslona"
+
+msgid "Show keyboard shortcuts list"
+msgstr "Prikaži popis tipkovnih prečaca"
+
+msgid "Show large"
+msgstr "Prikaži veliko"
+
+msgid "Show less"
+msgstr "Prikaži manje"
+
+msgid "Show member name styles"
+msgstr "Prikaži stilove imena članova"
+
+msgid "Show members' own banners"
+msgstr "Prikaži vlastite banere članova"
+
+msgid "Show myself"
+msgstr "Prikaži i mene"
+
+msgid "Show other communities' tags"
+msgstr "Prikaži oznake drugih zajednica"
+
+msgid "Show the ID of each voice connection next to people in calls and in voice channels. With it off, each device is named by its type instead."
+msgstr "Prikaži ID svake glasovne veze pokraj osoba u pozivima i glasovnim kanalima. Kada je isključeno, svaki se uređaj imenuje prema svojoj vrsti."
+
+msgid "Show the full-color Flaxative icon instead of a monochrome one that matches your taskbar."
+msgstr "Prikaži Flaxative ikonu u punoj boji umjesto jednobojne koja odgovara vašoj programskoj traci."
+
+msgid "Show what I'm playing to others"
+msgstr "Prikaži drugima što igram"
+
+msgid "Show when someone joins or leaves"
+msgstr "Prikaži kada se netko pridruži ili ode"
+
+msgid "Showing or sharing video"
+msgstr "Prikazivanje ili dijeljenje videa"
+
+msgid "Showing {displayed} of {totalCount, plural, one {{total} total member} other {{total} total members}}"
+msgstr "Prikazano {displayed} od {totalCount, plural, one {ukupno {total} člana} few {ukupno {total} člana} other {ukupno {total} članova}}"
+
+msgid "Sign in at {host} in your browser and approve this app. Check that the page shows this code:"
+msgstr "Prijavite se na {host} u pregledniku i odobrite ovu aplikaciju. Provjerite prikazuje li stranica ovaj kod:"
+
+msgid "Skip the system leave notice — nobody gets pinged."
+msgstr "Preskoči sistemsku obavijest o odlasku — nitko neće dobiti obavijest."
+
+msgid "Slovak (Slovakia)"
+msgstr "Slovački (Slovačka)"
+
+msgid "Slovenian (Slovenia)"
+msgstr "Slovenski (Slovenija)"
+
+msgid "Slow down — wait a moment before trying again."
+msgstr "Polako — pričekajte trenutak prije ponovnog pokušaja."
+
+msgid "Slow mode lowered to 6 hours in {count, plural, one {# channel} other {# channels}}"
+msgstr "Usporeni način smanjen na 6 sati u {count, plural, one {# kanalu} few {# kanala} other {# kanala}}"
+
+msgid "Smooth 30 FPS at up to 720p"
+msgstr "Glatkih 30 FPS do 720p"
+
+msgid "Smooth 60 FPS at up to 1440p"
+msgstr "Glatkih 60 FPS do 1440p"
+
+msgid "Some name fonts are off for now: Flaxative did not close properly the last two times it showed them."
+msgstr "Neki su fontovi imena zasad isključeni: Flaxative se nije ispravno zatvorio zadnja dva puta kada ih je prikazao."
+
+msgid "Sound file"
+msgstr "Zvučna datoteka"
+
+msgid "Sound file must be {size} MB or smaller."
+msgstr "Zvučna datoteka mora imati najviše {size} MB."
+
+msgid "Sound must be an MP3, OGG, M4A or WAV file."
+msgstr "Zvuk mora biti datoteka MP3, OGG, M4A ili WAV."
+
+msgid "Sound name must be between {min} and {max} characters."
+msgstr "Naziv zvuka mora imati od {min} do {max} znakova."
+
+msgid "Sound uploaded."
+msgstr "Zvuk je prenesen."
+
+msgid "Sounds and streams output device"
+msgstr "Izlazni uređaj za zvukove i prijenose"
+
+msgid "Space City"
+msgstr "Space City"
+
+msgid "Spanish (Argentina)"
+msgstr "Španjolski (Argentina)"
+
+msgid "Spanish (Chile)"
+msgstr "Španjolski (Čile)"
+
+msgid "Spanish (Colombia)"
+msgstr "Španjolski (Kolumbija)"
+
+msgid "Spanish (United States)"
+msgstr "Španjolski (Sjedinjene Američke Države)"
+
+msgid "Speak"
+msgstr "Govori"
+
+msgid "Speak now. Press Stop when you are done — you can trim afterwards."
+msgstr "Govorite sada. Pritisnite Zaustavi kada završite — poslije možete skratiti snimku."
+
+msgid "Stable"
+msgstr "Stabilna"
+
+msgid "Stable ({0})"
+msgstr "Stabilna ({0})"
+
+msgid "Starfield"
+msgstr "Zvjezdano polje"
+
+msgid "Steam app {id}"
+msgstr "Steam aplikacija {id}"
+
+msgid "Stop showing games"
+msgstr "Prestani prikazivati igre"
+
+msgid "Stream button"
+msgstr "Gumb za prijenos"
+
+msgid "Stream details"
+msgstr "Pojedinosti prijenosa"
+
+msgid "Stream hidden"
+msgstr "Prijenos skriven"
+
+msgid "Stream the game I'm playing"
+msgstr "Prenosi igru koju igram"
+
+msgid "Stream with"
+msgstr "Prenosi pomoću"
+
+msgid "Stream {name}"
+msgstr "Prenosi {name}"
+
+msgid "Streaming privacy is on."
+msgstr "Privatnost prijenosa je uključena."
+
+msgid "String length must be between 1 and 100 characters."
+msgstr "Duljina niza mora biti od 1 do 100 znakova."
+
+msgid "String length must be between 8 and 256 characters."
+msgstr "Duljina niza mora biti od 8 do 256 znakova."
+
+msgctxt "calendar-weekday-short"
+msgid "Su"
+msgstr "Ne"
+
+msgid "Sunset"
+msgstr "Zalazak sunca"
+
+msgid "Suppress @everyone and @here"
+msgstr "Potisni @everyone i @here"
+
+msgid "Swedish (Finland)"
+msgstr "Švedski (Finska)"
+
+msgid "Swedish (Sweden)"
+msgstr "Švedski (Švedska)"
+
+msgid "Swiss French"
+msgstr "Švicarski francuski"
+
+msgid "Swiss High German"
+msgstr "Švicarski visoki njemački"
+
+msgid "Switch to"
+msgstr "Prebaci se na"
+
+msgid "Sync shortcuts"
+msgstr "Sinkroniziraj prečace"
+
+msgid "Synthwave"
+msgstr "Synthwave"
+
+msgid "System-wide shortcuts"
+msgstr "Prečaci za cijeli sustav"
+
+msgid "System-wide shortcuts are on."
+msgstr "Prečaci za cijeli sustav su uključeni."
+
+msgid "System-wide shortcuts could not be set up."
+msgstr "Prečaci za cijeli sustav nisu se mogli postaviti."
+
+msgid "Tag text"
+msgstr "Tekst oznake"
+
+msgid "Take this member's banner and name font off in this community? They can choose them again."
+msgstr "Ukloniti baner i font imena ovog člana u ovoj zajednici? Može ih ponovno odabrati."
+
+msgid "Take {member}'s banner and name font off in this community? They can choose them again."
+msgstr "Ukloniti baner i font imena člana {member} u ovoj zajednici? Može ih ponovno odabrati."
+
+msgid "Template link"
+msgstr "Poveznica predloška"
+
+msgid "Templates hold no messages, members, emoji, stickers or server icon."
+msgstr "Predlošci ne sadrže poruke, članove, emojije, naljepnice ni ikonu poslužitelja."
+
+msgctxt "calendar-weekday-short"
+msgid "Th"
+msgstr "Če"
+
+msgid "Thai (Thailand)"
+msgstr "Tajlandski (Tajland)"
+
+msgid "That badge isn't a single emoji. Pick another one."
+msgstr "Ta značka nije jedan emoji. Odaberite drugu."
+
+msgid "That banner is no longer available."
+msgstr "Taj baner više nije dostupan."
+
+msgid "That banner or font is no longer available."
+msgstr "Taj baner ili font više nije dostupan."
+
+msgid "That community has no tag any more."
+msgstr "Ta zajednica više nema oznaku."
+
+msgid "That emoji isn't one of this community's any more. Pick another badge."
+msgstr "Taj emoji više ne pripada ovoj zajednici. Odaberite drugu značku."
+
+msgid "The URL includes your access token. Regenerating the token disconnects apps that use the current one."
+msgstr "URL sadrži vaš pristupni token. Ponovnim generiranjem tokena prekida se veza s aplikacijama koje koriste trenutačni."
+
+msgid "The community was created, but Flaxative couldn't check that everything in the template is in it."
+msgstr "Zajednica je stvorena, ali Flaxative nije mogao provjeriti nalazi li se u njoj sve iz predloška."
+
+msgid "The community was created, but not everything in the template is in it: {channels} of {expectedChannels} channels and {roles} of {expectedRoles} roles (@everyone included)."
+msgstr "Zajednica je stvorena, ali u njoj nije sve iz predloška: {channels} od {expectedChannels} kanala i {roles} od {expectedRoles} uloga (uključujući @everyone)."
+
+msgid "The community wasn't created: {reason} Nothing was created, so you can try again."
+msgstr "Zajednica nije stvorena: {reason} Ništa nije stvoreno, pa možete pokušati ponovno."
+
+msgid "The download did not match the release and was deleted."
+msgstr "Preuzeta datoteka nije odgovarala izdanju i izbrisana je."
+
+msgid "The encoder of the GPU picked under Encoding GPU couldn't start for this screen share, so it uses the software encoder."
+msgstr "Enkoder GPU-a odabranog pod „GPU za kodiranje” nije se mogao pokrenuti za ovo dijeljenje zaslona, pa se koristi softverski enkoder."
+
+msgid "The game's name"
+msgstr "Naziv igre"
+
+msgid "The hardware encoder couldn't start for this screen share, so it uses the software encoder. Prefer hardware works like Automatic for now."
+msgstr "Hardverski enkoder nije se mogao pokrenuti za ovo dijeljenje zaslona, pa se koristi softverski enkoder. „Preferiraj hardver” zasad radi kao „Automatski”."
+
+msgid "The hardware encoder failed its check or stopped working, so this screen share uses another encoder (the software encoder if no other works). To always use the software encoder, set Encoder path to Prefer software under Settings → Advanced → Media → Screen share encoder controls."
+msgstr "Hardverski enkoder nije prošao provjeru ili je prestao raditi, pa ovo dijeljenje zaslona koristi drugi enkoder (softverski ako nijedan drugi ne radi). Da biste uvijek koristili softverski enkoder, postavite „Način kodiranja” na „Preferiraj softver” pod Postavke → Napredno → Mediji → Kontrole kodera za dijeljenje zaslona."
+
+msgid "The hardware encoder was given up: {reason}."
+msgstr "Odustalo se od hardverskog enkodera: {reason}."
+
+msgid "The instance's answer to the browser sign-in was not understood."
+msgstr "Odgovor instance na prijavu putem preglednika nije razumljiv."
+
+msgid "The language changed on this device, but your account could not be updated."
+msgstr "Jezik je promijenjen na ovom uređaju, ali vaš račun nije se mogao ažurirati."
+
+msgid "The name must be between 2 and 32 characters."
+msgstr "Ime mora imati od 2 do 32 znaka."
+
+msgid "The natural voice couldn't start on this device."
+msgstr "Prirodni glas nije se mogao pokrenuti na ovom uređaju."
+
+msgid "The overlay could not start."
+msgstr "Prekrivni sloj nije se mogao pokrenuti."
+
+msgid "The overlay does not work in a gamescope session (Steam Deck Game Mode) yet."
+msgstr "Prekrivni sloj još ne radi u gamescope sesiji (Steam Deck Game Mode)."
+
+msgid "The overlay is not available on GNOME."
+msgstr "Prekrivni sloj nije dostupan na GNOME-u."
+
+msgid "The overlay is turned off by the --no-overlay option."
+msgstr "Prekrivni sloj isključen je opcijom --no-overlay."
+
+msgid "The overlay is turned off for this run of Flaxative."
+msgstr "Prekrivni sloj isključen je za ovo pokretanje Flaxativea."
+
+msgid "The overlay stopped after an error: {reason}. Turn it off and on again to retry."
+msgstr "Prekrivni sloj zaustavio se nakon pogreške: {reason}. Isključite ga i ponovno uključite da biste pokušali ponovno."
+
+msgid "The overlay stopped after an internal error."
+msgstr "Prekrivni sloj zaustavio se nakon interne pogreške."
+
+msgid "The real Fluxer was the friends we made along the way."
+msgstr "Pravi Fluxer bili su prijatelji koje smo stekli usput."
+
+msgid "The server didn't answer, so the community may or may not have been created. Check your community list before trying again."
+msgstr "Poslužitelj nije odgovorio, pa zajednica možda jest, a možda nije stvorena. Provjerite popis zajednica prije ponovnog pokušaja."
+
+msgid "The server refused this tag. Check the text, and pick an invite that never expires and has no use limit."
+msgstr "Poslužitelj je odbio ovu oznaku. Provjerite tekst i odaberite pozivnicu koja nikad ne istječe i nema ograničenje korištenja."
+
+msgid "The sign-in request expired before your browser approved it. Start again."
+msgstr "Zahtjev za prijavu istekao je prije nego što ga je preglednik odobrio. Počnite ispočetka."
+
+msgid "The small community tag after members' names, everywhere they are shown."
+msgstr "Mala oznaka zajednice iza imena članova, svugdje gdje se prikazuju."
+
+msgid "The stream's audio device was disconnected."
+msgstr "Zvučni uređaj prijenosa je odspojen."
+
+msgid "The tag card shows \"Join\" with this invite."
+msgstr "Kartica oznake prikazuje „Pridruži se” s ovom pozivnicom."
+
+msgid "The update could not be downloaded. Try again from the update button when your connection is stable."
+msgstr "Ažuriranje se nije moglo preuzeti. Pokušajte ponovno putem gumba za ažuriranje kada veza bude stabilna."
+
+msgid "The username {tag} is already taken. Continuing will reroll your tag automatically."
+msgstr "Korisničko ime {tag} je već zauzeto. Ako nastavite, vaša će se oznaka automatski nasumično promijeniti."
+
+msgid "The window follows {label}."
+msgstr "Prozor prati {label}."
+
+msgid "The {channel} channel is at {latest}; you stay on {current} until it passes it."
+msgstr "Kanal {channel} je na verziji {latest}; ostajete na {current} dok je ne prestigne."
+
+msgid "Their own banner is blocked here, and so is any picture they upload in its place."
+msgstr "Njihov vlastiti baner ovdje je blokiran, kao i svaka slika koju prenesu umjesto njega."
+
+msgid "There are no active posts"
+msgstr "Nema aktivnih objava"
+
+msgid "There are no archived posts"
+msgstr "Nema arhiviranih objava"
+
+msgid "There is no cloud... only other people's computers."
+msgstr "Ne postoji oblak... samo tuđa računala."
+
+msgid "There isn't enough free disk space to download the voice model, so your system voice is used for now."
+msgstr "Nema dovoljno slobodnog prostora na disku za preuzimanje glasovnog modela, pa se zasad koristi glas sustava."
+
+msgid "These banner settings are not available on this connection right now."
+msgstr "Ove postavke banera trenutačno nisu dostupne na ovoj vezi."
+
+msgid "This account's second factor ({methods}) is one this app cannot ask for here. Sign in with your browser instead: select “Sign in with your browser” below."
+msgstr "Drugi faktor ovog računa ({methods}) ova aplikacija ovdje ne može zatražiti. Umjesto toga prijavite se putem preglednika: odaberite „Prijavi se putem preglednika” ispod."
+
+msgid "This account's second factor is a passkey or security key, which this app cannot use here. Recover the account in the web app, in your browser; then sign in here with “Sign in with your browser”."
+msgstr "Drugi faktor ovog računa je pristupni ključ ili sigurnosni ključ, koji ova aplikacija ovdje ne može koristiti. Oporavite račun u web-aplikaciji u pregledniku, a zatim se ovdje prijavite pomoću „Prijavi se putem preglednika”."
+
+msgid "This account's second factor is a passkey or security key, which this app cannot use here. Sign in with your browser instead: select “Sign in with your browser” below, and your browser will ask for your passkey."
+msgstr "Drugi faktor ovog računa je pristupni ključ ili sigurnosni ključ, koji ova aplikacija ovdje ne može koristiti. Umjesto toga prijavite se putem preglednika: odaberite „Prijavi se putem preglednika” ispod i preglednik će zatražiti vaš pristupni ključ."
+
+msgid "This app stopped checking whether your browser approved the sign-in. Your code still works. {stalled}"
+msgstr "Ova je aplikacija prestala provjeravati je li vaš preglednik odobrio prijavu. Vaš kod i dalje vrijedi. {stalled}"
+
+msgid "This category already contains the maximum of 50 channels."
+msgstr "Ova kategorija već sadrži najviše 50 kanala."
+
+msgid "This channel requires end-to-end encryption, which is experimental in this client. Enable it in Advanced settings."
+msgstr "Ovaj kanal zahtijeva end-to-end šifriranje, koje je u ovom klijentu eksperimentalno. Omogućite ga u naprednim postavkama."
+
+msgid "This community"
+msgstr "Ova zajednica"
+
+msgid "This community already has {count, plural, one {# sound} other {# sounds}}."
+msgstr "Ova zajednica već ima {count, plural, one {# zvuk} few {# zvuka} other {# zvukova}}."
+
+msgid "This community blocks that banner."
+msgstr "Ova zajednica blokira taj baner."
+
+msgid "This community blocks this banner."
+msgstr "Ova zajednica blokira ovaj baner."
+
+msgid "This community blocks your banner."
+msgstr "Ova zajednica blokira vaš baner."
+
+msgid "This community has no banners yet."
+msgstr "Ova zajednica još nema banere."
+
+msgid "This community has reached its maximum member limit and is not accepting new members at this time."
+msgstr "Ova je zajednica dosegnula najveći broj članova i trenutačno ne prima nove članove."
+
+msgid "This community is not available."
+msgstr "Ova zajednica nije dostupna."
+
+msgid "This community no longer has a tag."
+msgstr "Ova zajednica više nema oznaku."
+
+msgid "This community's banners could not be loaded."
+msgstr "Baneri ove zajednice nisu se mogli učitati."
+
+msgid "This copy of {productName} was not started from an AppImage, so it can't update itself. Use the downloaded AppImage instead."
+msgstr "Ova kopija aplikacije {productName} nije pokrenuta iz AppImagea, pa se ne može sama ažurirati. Umjesto toga koristite preuzeti AppImage."
+
+msgid "This desktop doesn't offer system-wide shortcuts. Push-to-talk only works while {productName} is focused."
+msgstr "Ovo radno okruženje ne nudi prečace za cijeli sustav. „Pritisni za govor” radi samo dok je {productName} u fokusu."
+
+msgid "This desktop doesn't offer system-wide shortcuts. Shortcuts still work while {productName} is focused."
+msgstr "Ovo radno okruženje ne nudi prečace za cijeli sustav. Prečaci i dalje rade dok je {productName} u fokusu."
+
+msgid "This desktop offers no way to show a window above a game."
+msgstr "Ovo radno okruženje ne nudi način prikaza prozora iznad igre."
+
+msgid "This device has no video format Flaxative can read."
+msgstr "Ovaj uređaj nema video format koji Flaxative može čitati."
+
+msgid "This device is being streamed. Stop the stream to use it as your camera."
+msgstr "Ovaj se uređaj prenosi. Zaustavite prijenos da biste ga koristili kao kameru."
+
+msgid "This feature cannot be toggled."
+msgstr "Ova se značajka ne može uključiti ni isključiti."
+
+msgid "This file is longer than 10 minutes. Only its first 10 minutes can be trimmed."
+msgstr "Ova datoteka traje dulje od 10 minuta. Može se skratiti samo njezinih prvih 10 minuta."
+
+msgid "This image could not be loaded."
+msgstr "Ova se slika nije mogla učitati."
+
+msgid "This instance asked for a captcha check that the client could not complete. Try again; if it keeps failing, the instance may use a captcha this client does not support."
+msgstr "Ova instanca zatražila je provjeru captcha koju klijent nije mogao dovršiti. Pokušajte ponovno; ako i dalje ne uspijeva, instanca možda koristi captchu koju ovaj klijent ne podržava."
+
+msgid "This instance does not offer signing in with a browser."
+msgstr "Ova instanca ne nudi prijavu putem preglednika."
+
+msgid "This instance does not publish a web address this app can open, so sign-in cannot be handed to a browser."
+msgstr "Ova instanca ne objavljuje web-adresu koju ova aplikacija može otvoriti, pa se prijava ne može prepustiti pregledniku."
+
+msgid "This instance has no soundboard."
+msgstr "Ova instanca nema zvučnu ploču."
+
+msgid "This instance says its API is at {api}, not at the address this app talks to, so sign-in cannot be handed to a browser safely. Instances that serve their API on a separate address are not supported for browser sign-in."
+msgstr "Ova instanca navodi da je njezin API na {api}, a ne na adresi s kojom ova aplikacija komunicira, pa se prijava ne može sigurno prepustiti pregledniku. Instance koje poslužuju API na zasebnoj adresi nisu podržane za prijavu putem preglednika."
+
+msgid "This instance's browser sign-in is too old to be used safely. Ask its administrator to update it."
+msgstr "Prijava putem preglednika na ovoj instanci prestara je za sigurno korištenje. Zamolite njezina administratora da je ažurira."
+
+msgid "This instance's web app at {host} could not be confirmed as this instance's, so sign-in cannot be handed to a browser. For an administrator: {host} must serve the instance's discovery document (/api/.well-known/fluxer) naming this instance's API."
+msgstr "Nije bilo moguće potvrditi da web-aplikacija na {host} pripada ovoj instanci, pa se prijava ne može prepustiti pregledniku. Za administratora: {host} mora posluživati dokument otkrivanja instance (/api/.well-known/fluxer) koji navodi API ove instance."
+
+msgid "This is a development build. It does not update itself."
+msgstr "Ovo je razvojna verzija. Ne ažurira se sama."
+
+msgid "This is a new login location. The instance sent you an e-mail: open the link in it to authorize this IP address, then log in again."
+msgstr "Ovo je nova lokacija prijave. Instanca vam je poslala e-poruku: otvorite poveznicu u njoj kako biste autorizirali ovu IP adresu, a zatim se ponovno prijavite."
+
+msgid "This isn't a password reset link. Paste the whole link."
+msgstr "Ovo nije poveznica za poništavanje lozinke. Zalijepite cijelu poveznicu."
+
+msgid "This picture has no preview. It can still be uploaded."
+msgstr "Ova slika nema pretpregled. I dalje se može prenijeti."
+
+msgid "This reset link is for another instance ({host}). Open it on that instance's sign-in screen."
+msgstr "Ova poveznica za poništavanje namijenjena je drugoj instanci ({host}). Otvorite je na zaslonu za prijavu te instance."
+
+msgid "This server does not support game activity. Games are still detected for the stream button and the overlay."
+msgstr "Ovaj poslužitelj ne podržava aktivnost u igrama. Igre se i dalje prepoznaju za gumb za prijenos i prekrivni sloj."
+
+msgid "This system does not let Flaxative see the programs you run."
+msgstr "Ovaj sustav ne dopušta Flaxativeu da vidi programe koje pokrećete."
+
+msgid "This version of {productName} is too old to update itself. Install the new version from the downloaded file."
+msgstr "Ova verzija aplikacije {productName} prestara je da bi se sama ažurirala. Instalirajte novu verziju iz preuzete datoteke."
+
+msgid "This voice channel has reached its user limit. Try again later or join a different channel."
+msgstr "Ovaj je glasovni kanal dosegnuo ograničenje korisnika. Pokušajte ponovno kasnije ili se pridružite drugom kanalu."
+
+msgid "This will remove the saved session for this account, and the drafts and other settings this computer keeps for it."
+msgstr "Ovime će se ukloniti spremljena sesija za ovaj račun te nacrti i ostale postavke koje ovo računalo čuva za njega."
+
+msgid "This will revoke access for the selected {appCount, plural, one {application} other {applications}}. They will no longer be able to access your account."
+msgstr "Ovime će se opozvati pristup za {appCount, plural, one {odabranu aplikaciju} few {odabrane aplikacije} other {odabrane aplikacije}}. Više neće moći pristupati vašem računu."
+
+msgid "This {theOtherPlatform} template is too large to import."
+msgstr "Ovaj predložak za {theOtherPlatform} prevelik je za uvoz."
+
+msgid "Timeout can't be longer than 365 days from now."
+msgstr "Vremensko ograničenje ne može biti dulje od 365 dana od sada."
+
+msgid "To connect or not to connect, that is the question."
+msgstr "Povezati se ili ne povezati, pitanje je sad."
+
+msgid "To transfer ownership, go to Community settings > Overview and use the transfer ownership option."
+msgstr "Da biste prenijeli vlasništvo, idite na Postavke zajednice > Pregled i upotrijebite opciju prijenosa vlasništva."
+
+msgid "Today"
+msgstr "Danas"
+
+msgid "Toggle voice overlay"
+msgstr "Uključi/isključi glasovni prekrivni sloj"
+
+msgid "Toggle with {shortcut}"
+msgstr "Uključi/isključi pomoću {shortcut}"
+
+msgid "Too many accents on one letter."
+msgstr "Previše naglasaka na jednom slovu."
+
+msgid "Too many sign-in attempts. Try again in a few minutes."
+msgstr "Previše pokušaja prijave. Pokušajte ponovno za nekoliko minuta."
+
+msgid "Tooltip shortcuts"
+msgstr "Prečaci u opisima alata"
+
+msgid "Top left"
+msgstr "Gore lijevo"
+
+msgid "Top right"
+msgstr "Gore desno"
+
+msgctxt "calendar-weekday-short"
+msgid "Tu"
+msgstr "Ut"
+
+msgid "Turkish (Türkiye)"
+msgstr "Turski (Turska)"
+
+msgid "Turned off in Windows settings."
+msgstr "Isključeno u postavkama sustava Windows."
+
+msgid "Turned off in your desktop's autostart settings."
+msgstr "Isključeno u postavkama automatskog pokretanja vašeg radnog okruženja."
+
+msgid "Two-factor authentication is required."
+msgstr "Potrebna je dvostruka provjera autentičnosti."
+
+msgid "Ukrainian (Ukraine)"
+msgstr "Ukrajinski (Ukrajina)"
+
+msgid "Unable to decrypt loading quote."
+msgstr "Nije moguće dešifrirati citat za učitavanje."
+
+msgid "Unavailable"
+msgstr "Nedostupno"
+
+msgid "Unfortunately, it doesn't run on regular unleaded gasoline. It requires something with a little more kick. Plutonium."
+msgstr "Nažalost, ne radi na običan bezolovni benzin. Treba mu nešto s malo više snage. Plutonium."
+
+msgid "Unknown User"
+msgstr "Nepoznati korisnik"
+
+msgid "Unknown banner"
+msgstr "Nepoznati baner"
+
+msgid "Update channel"
+msgstr "Kanal ažuriranja"
+
+msgid "Update failed"
+msgstr "Ažuriranje nije uspjelo"
+
+msgid "Update {appName} now"
+msgstr "Ažuriraj {appName} sada"
+
+msgid "Updates are not available on this platform."
+msgstr "Ažuriranja nisu dostupna na ovoj platformi."
+
+msgid "Updates download in the background and install when you quit {productName}. Off: they download and install only when you click the update button."
+msgstr "Ažuriranja se preuzimaju u pozadini i instaliraju kada zatvorite {productName}. Isključeno: preuzimaju se i instaliraju samo kada kliknete gumb za ažuriranje."
+
+msgid "Updating… {percent}%"
+msgstr "Ažuriranje… {percent} %"
+
+msgid "Upload banner…"
+msgstr "Prenesi baner…"
+
+msgid "Uploading..."
+msgstr "Prijenos..."
+
+msgid "Uploading…"
+msgstr "Prijenos…"
+
+msgid "Use @everyone/@here and @roles"
+msgstr "Korištenje @everyone/@here i @uloga"
+
+msgid "Use activities"
+msgstr "Korištenje aktivnosti"
+
+msgid "Use application commands"
+msgstr "Korištenje naredbi aplikacija"
+
+msgid "Use external apps"
+msgstr "Korištenje vanjskih aplikacija"
+
+msgid "Use headphones, or your microphone will pick it up."
+msgstr "Koristite slušalice jer će ga inače vaš mikrofon uhvatiti."
+
+msgid "Use in all communities"
+msgstr "Koristi u svim zajednicama"
+
+msgid "Use in all my communities"
+msgstr "Koristi u svim mojim zajednicama"
+
+msgid "Use the system title bar"
+msgstr "Koristi naslovnu traku sustava"
+
+msgid "Used when your GPU encodes AV1 and every viewer can play it."
+msgstr "Koristi se kada vaš GPU kodira AV1 i svaki ga gledatelj može reproducirati."
+
+msgid "User Settings"
+msgstr "Korisničke postavke"
+
+msgid "User starts streaming"
+msgstr "Korisnik pokreće prijenos"
+
+msgid "User stops streaming"
+msgstr "Korisnik zaustavlja prijenos"
+
+msgid "Username must be 32 characters or fewer"
+msgstr "Korisničko ime mora imati najviše 32 znaka"
+
+msgid "Version {version} is available"
+msgstr "Dostupna je verzija {version}"
+
+msgid "Version {version} is ready: restart to update"
+msgstr "Verzija {version} je spremna: ponovno pokrenite za ažuriranje"
+
+msgid "Vertical offset"
+msgstr "Okomiti pomak"
+
+msgid "Vietnamese (Vietnam)"
+msgstr "Vijetnamski (Vijetnam)"
+
+msgid "View monetization analytics"
+msgstr "Prikaz analitike monetizacije"
+
+msgid "View server insights"
+msgstr "Prikaz uvida u poslužitelj"
+
+msgid "Virtual background"
+msgstr "Virtualna pozadina"
+
+msgid "Voice and video shortcuts"
+msgstr "Prečaci za glas i video"
+
+msgid "Voice detection"
+msgstr "Prepoznavanje glasa"
+
+msgid "Wait between messages. Members with \"Bypass slowmode\" can bypass this."
+msgstr "Pričekajte između poruka. Članovi s dopuštenjem „Zaobiđi usporeni način rada” mogu to zaobići."
+
+msgid "Wait, hold on, I'm not ready yet!"
+msgstr "Čekaj, stani, još nisam spreman!"
+
+msgid "Waiting for your browser…"
+msgstr "Čekanje na preglednik…"
+
+msgctxt "calendar-weekday-short"
+msgid "We"
+msgstr "Sr"
+
+msgid "Wear it here"
+msgstr "Nosi ga ovdje"
+
+msgid "Wear the tag of one of your communities after your name, everywhere."
+msgstr "Nosite oznaku jedne od svojih zajednica iza svog imena, svugdje."
+
+msgid "Welcome back to 2015!"
+msgstr "Dobro došli natrag u 2015.!"
+
+msgid "What's new in {installed}"
+msgstr "Što je novo u verziji {installed}"
+
+msgid "When"
+msgstr "Kada"
+
+msgid "When off, the overlay hides while you share a screen from Flaxative; on Wayland, during every share, since the system picker does not say whether you chose a screen or a window. When on, it stays, and viewers of a whole-screen share see it; window shares never include it. On Linux, other apps that record your whole screen will include the overlay."
+msgstr "Kada je isključeno, prekrivni sloj skriva se dok dijelite zaslon iz Flaxativea; na Waylandu tijekom svakog dijeljenja, jer birač sustava ne javlja jeste li odabrali zaslon ili prozor. Kada je uključeno, ostaje vidljiv i gledatelji dijeljenja cijelog zaslona ga vide; dijeljenja prozora ga nikad ne uključuju. Na Linuxu će ga druge aplikacije koje snimaju cijeli zaslon uključiti."
+
+msgid "When off, the overlay hides while you share your screen from Flaxative. Other apps that record your screen will include it."
+msgstr "Kada je isključeno, prekrivni sloj skriva se dok dijelite zaslon iz Flaxativea. Druge aplikacije koje snimaju vaš zaslon uključit će ga."
+
+msgid "When off, the overlay is left out of screenshots, recordings and screen shares, Flaxative's and other apps'."
+msgstr "Kada je isključeno, prekrivni sloj izostavlja se iz snimaka zaslona, snimki i dijeljenja zaslona, kako Flaxativea tako i drugih aplikacija."
+
+msgid "When uploaded directly to Fluxer"
+msgstr "Kada je preneseno izravno na Fluxer"
+
+msgid "Whenever I am in a call"
+msgstr "Kad god sam u pozivu"
+
+msgid "While push-to-talk is on, your shortcut controls your microphone, so the mute button is disabled."
+msgstr "Dok je „Pritisni za govor” uključen, vaš prečac upravlja mikrofonom, pa je gumb za isključivanje mikrofona onemogućen."
+
+msgid "While this is on, Flaxative reads the names of the programs running on this computer every 15 seconds to look for OBS or XSplit. It is off until you turn it on."
+msgstr "Dok je ovo uključeno, Flaxative svakih 15 sekundi čita nazive programa pokrenutih na ovom računalu kako bi pronašao OBS ili XSplit. Isključeno je dok ga ne uključite."
+
+msgid "Worn by {count}"
+msgstr "Nositelja: {count}"
+
+msgid "Ya like Jazz?"
+msgstr "Voliš li jazz?"
+
+msgid "Yesterday"
+msgstr "Jučer"
+
+msgid "You are about to transfer ownership of this community to {name}. This action is irreversible and you will lose all owner privileges."
+msgstr "Upravo ćete prenijeti vlasništvo nad ovom zajednicom na {name}. Ova je radnja nepovratna i izgubit ćete sve vlasničke ovlasti."
+
+msgid "You are not in any community yet."
+msgstr "Još niste ni u jednoj zajednici."
+
+msgid "You can change this once you're connected again."
+msgstr "Ovo možete promijeniti kada se ponovno povežete."
+
+msgid "You can pick a dark or light theme and change colors and quick CSS in "
+msgstr "Tamnu ili svijetlu temu, boje i brzi CSS možete promijeniti u "
+
+msgid "You can try again now."
+msgstr "Sada možete pokušati ponovno."
+
+msgid "You can't wear a community tag on this instance."
+msgstr "Na ovoj instanci ne možete nositi oznaku zajednice."
+
+msgid "You don't have the permissions required to perform this action."
+msgstr "Nemate potrebna dopuštenja za izvođenje ove radnje."
+
+msgid "You must enable 2FA on your account before requiring it for moderators."
+msgstr "Morate omogućiti 2FA na svom računu prije nego što je zatražite od moderatora."
+
+msgid "You need Manage Community to change its tag."
+msgstr "Za promjenu oznake potrebno vam je dopuštenje „Upravljanje zajednicom”."
+
+msgid "You need the \"Manage channels\" permission to edit these permissions."
+msgstr "Za uređivanje ovih dopuštenja potrebno vam je dopuštenje „Upravljanje kanalima”."
+
+msgid "You need the \"Manage roles\" permission to edit these permissions"
+msgstr "Za uređivanje ovih dopuštenja potrebno vam je dopuštenje „Upravljanje ulogama”"
+
+msgid "You need the \"Manage roles\" permission to edit these permissions."
+msgstr "Za uređivanje ovih dopuštenja potrebno vam je dopuštenje „Upravljanje ulogama”."
+
+msgid "You need two-factor authentication enabled to perform this action."
+msgstr "Za izvođenje ove radnje morate imati omogućenu dvostruku provjeru autentičnosti."
+
+msgid "You're doing that too often. Try again in a moment."
+msgstr "To radite prečesto. Pokušajte ponovno za trenutak."
+
+msgid "You're doing that too often. Try again {when}."
+msgstr "To radite prečesto. Pokušajte ponovno {when}."
+
+msgid "You're not a member of that community any more."
+msgstr "Više niste član te zajednice."
+
+msgid "You're up to date"
+msgstr "Imate najnoviju verziju"
+
+msgid "You're up to date — {current}"
+msgstr "Imate najnoviju verziju — {current}"
+
+msgid "You've reached the end"
+msgstr "Došli ste do kraja"
+
+msgid "You've reached the maximum number of communities you can join ({maxCount, plural, one {{max} community} other {{max} communities}}). Leave a community before joining another one."
+msgstr "Dosegnuli ste najveći broj zajednica kojima se možete pridružiti ({maxCount, plural, one {{max} zajednica} few {{max} zajednice} other {{max} zajednica}}). Napustite neku zajednicu prije nego što se pridružite drugoj."
+
+msgid "You've reached the maximum number of personal name banners."
+msgstr "Dosegnuli ste najveći broj osobnih banera imena."
+
+msgid "You've reached the maximum of {maxChannels} category channels."
+msgstr "Dosegnuli ste najveći broj od {maxChannels} kanala u kategoriji."
+
+msgid "You've reached the maximum of {maxChannels} community channels."
+msgstr "Dosegnuli ste najveći broj od {maxChannels} kanala zajednice."
+
+msgid "You've reached the maximum of {maxRoles} community roles."
+msgstr "Dosegnuli ste najveći broj od {maxRoles} uloga zajednice."
+
+msgid "You've reached the maximum of {max} backgrounds. Remove one to add a new background."
+msgstr "Dosegnuli ste najveći broj od {max} pozadina. Uklonite jednu da biste dodali novu pozadinu."
+
+msgid "You've reached this voice channel's connection limit."
+msgstr "Dosegnuli ste ograničenje veza ovog glasovnog kanala."
+
+msgid "Your banner"
+msgstr "Vaš baner"
+
+msgid "Your banner could not be loaded."
+msgstr "Vaš se baner nije mogao učitati."
+
+msgid "Your banner, animated"
+msgstr "Vaš baner, animiran"
+
+msgid "Your camera is being used by another app. Close it and try again."
+msgstr "Vašu kameru koristi druga aplikacija. Zatvorite je i pokušajte ponovno."
+
+msgid "Your camera was disconnected."
+msgstr "Vaša je kamera odspojena."
+
+msgid "Your community profile couldn't be loaded."
+msgstr "Vaš profil zajednice nije se mogao učitati."
+
+msgid "Your desktop didn't set up system-wide shortcuts."
+msgstr "Vaše radno okruženje nije postavilo prečace za cijeli sustav."
+
+msgid "Your desktop does not report a reduced motion preference, so use the switch below."
+msgstr "Vaše radno okruženje ne javlja postavku smanjenog kretanja, pa koristite prekidač ispod."
+
+msgid "Your desktop has no system tray. On GNOME, install the AppIndicator extension."
+msgstr "Vaše radno okruženje nema paletu sustava. Na GNOME-u instalirajte proširenje AppIndicator."
+
+msgid "Your desktop runs these shortcuts even while {productName} is not focused."
+msgstr "Vaše radno okruženje pokreće ove prečace čak i kada {productName} nije u fokusu."
+
+msgid "Your flag shows where communities show flag banners."
+msgstr "Vaša se zastava prikazuje gdje zajednice prikazuju banere sa zastavama."
+
+msgid "Your instance doesn't allow personal banners on your account right now. It isn't shown anywhere."
+msgstr "Vaša instanca trenutačno ne dopušta osobne banere na vašem računu. Ne prikazuje se nigdje."
+
+msgid "Your new banner replaces this one in every community where you wear it."
+msgstr "Vaš novi baner zamjenjuje ovaj u svakoj zajednici u kojoj ga nosite."
+
+msgid "Your odds of landing on this particular loading quote were 1 in 40."
+msgstr "Vjerojatnost da naletite baš na ovaj citat za učitavanje bila je 1 prema 40."
+
+msgid "Your old banner is still being removed. Try again in a moment."
+msgstr "Vaš se stari baner još uklanja. Pokušajte ponovno za trenutak."
+
+msgid "Your password was changed. This account signs in with a security key, which this app cannot use yet: sign in with your new password in the web app, or on a device where your security key works."
+msgstr "Vaša je lozinka promijenjena. Ovaj se račun prijavljuje sigurnosnim ključem, koji ova aplikacija još ne može koristiti: prijavite se novom lozinkom u web-aplikaciji ili na uređaju na kojem vaš sigurnosni ključ radi."
+
+msgid "Your screen share stops and does not come back by itself: share again after the restart."
+msgstr "Vaše dijeljenje zaslona prestaje i ne nastavlja se samo: ponovno ga pokrenite nakon ponovnog pokretanja."
+
+msgid "Your session has expired. Log in again."
+msgstr "Vaša je sesija istekla. Ponovno se prijavite."
+
+msgid "Your settings could not be read or updated, so nothing you change now will be saved, and if you sign in again you will have to sign in at the next start too. Flaxative will try again the next time it starts."
+msgstr "Vaše postavke nisu se mogle pročitati ni ažurirati, pa se ništa što sada promijenite neće spremiti, a ako se ponovno prijavite, morat ćete se prijaviti i pri sljedećem pokretanju. Flaxative će pokušati ponovno pri sljedećem pokretanju."
+
+msgid "Your settings file could not be read, so changes to settings and to your list of accounts won't be saved this time, and an account you add won't be kept. Flaxative will try again the next time it starts."
+msgstr "Datoteka vaših postavki nije se mogla pročitati, pa se promjene postavki i popisa računa ovaj put neće spremiti, a račun koji dodate neće se zadržati. Flaxative će pokušati ponovno pri sljedećem pokretanju."
+
+msgid "Yours"
+msgstr "Vaši"
+
+msgid "[system message]"
+msgstr "[sistemska poruka]"
+
+msgid "a hostname, e.g. example.com"
+msgstr "naziv hosta, npr. example.com"
+
+msgid "asc or desc"
+msgstr "asc ili desc"
+
+msgid "community guidelines"
+msgstr "smjernicama zajednice"
+
+msgid "decorations"
+msgstr "ukrasi"
+
+msgid "discrete"
+msgstr "diskretni"
+
+msgid "embed"
+msgstr "ugradnja"
+
+msgid "exclude a hostname, e.g. example.com"
+msgstr "isključi naziv hosta, npr. example.com"
+
+msgid "exclude image, video, link, file, embed, sound, poll, sticker, or forward"
+msgstr "isključi image, video, link, file, embed, sound, poll, sticker ili forward"
+
+msgid "from <0>{guildName}</0>"
+msgstr "iz <0>{guildName}</0>"
+
+msgid "image, video, link, file, embed, sound, poll, sticker, or forward"
+msgstr "image, video, link, file, embed, sound, poll, sticker ili forward"
+
+msgid "in a few seconds"
+msgstr "za nekoliko sekundi"
+
+msgid "integrated"
+msgstr "integrirani"
+
+msgid "irreversible"
+msgstr "nepovratna"
+
+msgid "native title bar"
+msgstr "izvorna naslovna traka"
+
+msgid "now"
+msgstr "sada"
+
+msgid "the call"
+msgstr "poziv"
+
+msgid "the instance advertises an unusable gateway URL: {0}"
+msgstr "instanca oglašava neupotrebljiv URL pristupnika: {0}"
+
+msgid "the instance's endpoints are not known"
+msgstr "krajnje točke instance nisu poznate"
+
+msgid "timestamp or relevance"
+msgstr "timestamp ili relevance"
+
+msgid "title bar"
+msgstr "naslovna traka"
+
+msgid "today"
+msgstr "danas"
+
+msgid "tomorrow"
+msgstr "sutra"
+
+msgid "too many requests right now."
+msgstr "trenutačno previše zahtjeva."
+
+msgid "true or false"
+msgstr "true ili false"
+
+msgid "unknown type"
+msgstr "nepoznata vrsta"
+
+msgid "user, bot, or webhook"
+msgstr "user, bot ili webhook"
+
+msgid "whole system"
+msgstr "cijeli sustav"
+
+msgid "window buttons"
+msgstr "gumbi prozora"
+
+msgid "{appName} - Unread messages"
+msgstr "{appName} - nepročitane poruke"
+
+msgid "{appName} - Unread messages: {count}"
+msgstr "{appName} - nepročitane poruke: {count}"
+
+msgid "{author} in #{name}"
+msgstr "{author} u #{name}"
+
+msgid "{author}: "
+msgstr "{author}: "
+
+msgid "{channel} {product} {version} ({commit})"
+msgstr "{channel} {product} {version} ({commit})"
+
+msgid "{codec} (software encoder)"
+msgstr "{codec} (softverski enkoder)"
+
+msgid "{community} doesn't show flag banners. Members here see the banner below instead."
+msgstr "{community} ne prikazuje banere sa zastavama. Članovi ovdje umjesto toga vide baner ispod."
+
+msgid "{community} doesn't show members' own banners. Members here see the banner below instead."
+msgstr "{community} ne prikazuje vlastite banere članova. Članovi ovdje umjesto toga vide baner ispod."
+
+msgid "{count, plural, =0 {No one is in voice} one {# person is in voice} other {# people are in voice}}"
+msgstr "{count, plural, =0 {Nitko nije u glasovnom kanalu} one {# osoba je u glasovnom kanalu} few {# osobe su u glasovnom kanalu} other {# osoba je u glasovnom kanalu}}"
+
+msgid "{count, plural, =1 {[1 attachment]} other {[# attachments]}}"
+msgstr "{count, plural, =1 {[1 privitak]} one {[# privitak]} few {[# privitka]} other {[# privitaka]}}"
+
+msgid "{count, plural, =1 {[embed]} other {[# embeds]}}"
+msgstr "{count, plural, =1 {[ugradnja]} one {[# ugradnja]} few {[# ugradnje]} other {[# ugradnji]}}"
+
+msgid "{count, plural, =1 {[sticker]} other {[# stickers]}}"
+msgstr "{count, plural, =1 {[naljepnica]} one {[# naljepnica]} few {[# naljepnice]} other {[# naljepnica]}}"
+
+msgid "{count, plural, one {# application} other {# applications}}"
+msgstr "{count, plural, one {# aplikacija} few {# aplikacije} other {# aplikacija}}"
+
+msgid "{count, plural, one {# channel permission} other {# channel permissions}} for roles the template doesn't have"
+msgstr "{count, plural, one {# dopuštenje kanala} few {# dopuštenja kanala} other {# dopuštenja kanala}} za uloge koje predložak nema"
+
+msgid "{count, plural, one {# channel permission} other {# channel permissions}} for single members"
+msgstr "{count, plural, one {# dopuštenje kanala} few {# dopuštenja kanala} other {# dopuštenja kanala}} za pojedinačne članove"
+
+msgid "{count, plural, one {# channel permission} other {# channel permissions}} past the limit of one channel"
+msgstr "{count, plural, one {# dopuštenje kanala} few {# dopuštenja kanala} other {# dopuštenja kanala}} iznad ograničenja od jednog kanala"
+
+msgid "{count, plural, one {# channel} other {# channels}} of a type Fluxer doesn't have: {listed}"
+msgstr "{count, plural, one {# kanal} few {# kanala} other {# kanala}} vrste koju Fluxer nema: {listed}"
+
+msgid "{count, plural, one {# channel} other {# channels}} past Fluxer's limit of {limit}"
+msgstr "{count, plural, one {# kanal} few {# kanala} other {# kanala}} iznad Fluxerova ograničenja od {limit}"
+
+msgid "{count, plural, one {# channel} other {# channels}} placed outside any category"
+msgstr "{count, plural, one {# kanal smješten} few {# kanala smještena} other {# kanala smješteno}} izvan bilo koje kategorije"
+
+msgid "{count, plural, one {# community blocks this banner and was skipped.} other {# communities block this banner and were skipped.}}"
+msgstr "{count, plural, one {# zajednica blokira ovaj baner i preskočena je.} few {# zajednice blokiraju ovaj baner i preskočene su.} other {# zajednica blokira ovaj baner i preskočeno je.}}"
+
+msgid "{count, plural, one {# day ago} other {# days ago}}"
+msgstr "{count, plural, one {prije # dan} few {prije # dana} other {prije # dana}}"
+
+msgid "{count, plural, one {# doesn't show banners from other communities.} other {# don't show banners from other communities.}}"
+msgstr "{count, plural, one {# ne prikazuje banere iz drugih zajednica.} few {# ne prikazuju banere iz drugih zajednica.} other {# ne prikazuje banere iz drugih zajednica.}}"
+
+msgid "{count, plural, one {# doesn't show members' own banners; your banner below shows there.} other {# don't show members' own banners; your banner below shows there.}}"
+msgstr "{count, plural, one {# ne prikazuje vlastite banere članova; ondje se prikazuje vaš baner ispod.} few {# ne prikazuju vlastite banere članova; ondje se prikazuje vaš baner ispod.} other {# ne prikazuje vlastite banere članova; ondje se prikazuje vaš baner ispod.}}"
+
+msgid "{count, plural, one {# entry} other {# entries}} that couldn't be read"
+msgstr "{count, plural, one {# unos koji se nije mogao pročitati} few {# unosa koja se nisu mogla pročitati} other {# unosa koji se nisu mogli pročitati}}"
+
+msgid "{count, plural, one {# month ago} other {# months ago}}"
+msgstr "{count, plural, one {prije # mjesec} few {prije # mjeseca} other {prije # mjeseci}}"
+
+msgid "{count, plural, one {# name} other {# names}} shortened to 100 characters"
+msgstr "{count, plural, one {# naziv skraćen} few {# naziva skraćena} other {# naziva skraćeno}} na 100 znakova"
+
+msgid "{count, plural, one {# permission value} other {# permission values}} that couldn't be read (read as none)"
+msgstr "{count, plural, one {# vrijednost dopuštenja koja se nije mogla pročitati} few {# vrijednosti dopuštenja koje se nisu mogle pročitati} other {# vrijednosti dopuštenja koje se nisu mogle pročitati}} (pročitano kao nijedno)"
+
+msgid "{count, plural, one {# role} other {# roles}} past Fluxer's limit of {limit}"
+msgstr "{count, plural, one {# uloga} few {# uloge} other {# uloga}} iznad Fluxerova ograničenja od {limit}"
+
+msgid "{count, plural, one {# second ago} other {# seconds ago}}"
+msgstr "{count, plural, one {prije # sekundu} few {prije # sekunde} other {prije # sekundi}}"
+
+msgid "{count, plural, one {# stage channel} other {# stage channels}} will be created as voice channels"
+msgstr "{count, plural, one {# kanal pozornice bit će stvoren} few {# kanala pozornice bit će stvorena} other {# kanala pozornice bit će stvoreno}} kao glasovni kanal"
+
+msgid "{count, plural, one {# topic} other {# topics}} shortened"
+msgstr "{count, plural, one {# tema skraćena} few {# teme skraćene} other {# tema skraćeno}}"
+
+msgid "{count, plural, one {# unknown permission} other {# unknown permissions}}"
+msgstr "{count, plural, one {# nepoznato dopuštenje} few {# nepoznata dopuštenja} other {# nepoznatih dopuštenja}}"
+
+msgid "{count, plural, one {# week ago} other {# weeks ago}}"
+msgstr "{count, plural, one {prije # tjedan} few {prije # tjedna} other {prije # tjedana}}"
+
+msgid "{count, plural, one {# year ago} other {# years ago}}"
+msgstr "{count, plural, one {prije # godinu} few {prije # godine} other {prije # godina}}"
+
+msgid "{count, plural, one {Applied in # community.} other {Applied in # communities.}}"
+msgstr "{count, plural, one {Primijenjeno u # zajednici.} few {Primijenjeno u # zajednice.} other {Primijenjeno u # zajednica.}}"
+
+msgid "{count, plural, one {For # day} other {For # days}}"
+msgstr "{count, plural, one {Na # dan} few {Na # dana} other {Na # dana}}"
+
+msgid "{count, plural, one {For # hour} other {For # hours}}"
+msgstr "{count, plural, one {Na # sat} few {Na # sata} other {Na # sati}}"
+
+msgid "{count, plural, one {For # minute} other {For # minutes}}"
+msgstr "{count, plural, one {Na # minutu} few {Na # minute} other {Na # minuta}}"
+
+msgid "{count, plural, one {Not applied: # community blocks this banner.} other {Not applied: # communities block this banner.}}"
+msgstr "{count, plural, one {Nije primijenjeno: # zajednica blokira ovaj baner.} few {Nije primijenjeno: # zajednice blokiraju ovaj baner.} other {Nije primijenjeno: # zajednica blokira ovaj baner.}}"
+
+msgid "{count, plural, one {in # day} other {in # days}}"
+msgstr "{count, plural, one {za # dan} few {za # dana} other {za # dana}}"
+
+msgid "{count, plural, one {in # month} other {in # months}}"
+msgstr "{count, plural, one {za # mjesec} few {za # mjeseca} other {za # mjeseci}}"
+
+msgid "{count, plural, one {in # week} other {in # weeks}}"
+msgstr "{count, plural, one {za # tjedan} few {za # tjedna} other {za # tjedana}}"
+
+msgid "{count, plural, one {in # year} other {in # years}}"
+msgstr "{count, plural, one {za # godinu} few {za # godine} other {za # godina}}"
+
+msgid "{count} simulcast: {sizes}"
+msgstr "{count} simulcast: {sizes}"
+
+msgid "{days, plural, one {Your invite link expires in {formatted} day.} other {Your invite link expires in {formatted} days.}}"
+msgstr "{days, plural, one {Vaša pozivnica istječe za {formatted} dan.} few {Vaša pozivnica istječe za {formatted} dana.} other {Vaša pozivnica istječe za {formatted} dana.}}"
+
+msgid "{formatted} {count, plural, one {character} other {characters}} pasted"
+msgstr "{formatted} {count, plural, one {znak zalijepljen} few {znaka zalijepljena} other {znakova zalijepljeno}}"
+
+msgid "{hours, plural, one {Your invite link expires in {formatted} hour.} other {Your invite link expires in {formatted} hours.}}"
+msgstr "{hours, plural, one {Vaša pozivnica istječe za {formatted} sat.} few {Vaša pozivnica istječe za {formatted} sata.} other {Vaša pozivnica istječe za {formatted} sati.}}"
+
+msgid "{hours, plural, one {in # hour} other {in # hours}}"
+msgstr "{hours, plural, one {za # sat} few {za # sata} other {za # sati}}"
+
+msgid "{hours} hr"
+msgstr "{hours} h"
+
+msgid "{hours} hr {minutes} min"
+msgstr "{hours} h {minutes} min"
+
+msgid "{minutes, plural, one {Your invite link expires in {formatted} minute.} other {Your invite link expires in {formatted} minutes.}}"
+msgstr "{minutes, plural, one {Vaša pozivnica istječe za {formatted} minutu.} few {Vaša pozivnica istječe za {formatted} minute.} other {Vaša pozivnica istječe za {formatted} minuta.}}"
+
+msgid "{minutes, plural, one {in # minute} other {in # minutes}}"
+msgstr "{minutes, plural, one {za # minutu} few {za # minute} other {za # minuta}}"
+
+msgid "{minutes} min"
+msgstr "{minutes} min"
+
+msgid "{minutes} min {rest} sec"
+msgstr "{minutes} min {rest} s"
+
+msgid "{names} and {remainingCount} more"
+msgstr "{names} i još {remainingCount}"
+
+msgid "{name} ({kind})"
+msgstr "{name} ({kind})"
+
+msgid "{name} ({kind}, display)"
+msgstr "{name} ({kind}, zaslon)"
+
+msgid "{name} joined"
+msgstr "{name} se pridružio/la"
+
+msgid "{name} left"
+msgstr "{name} je otišao/la"
+
+msgid "{name}, hardware"
+msgstr "{name}, hardverski"
+
+msgid "{name}, software"
+msgstr "{name}, softverski"
+
+msgid "{number} of {cap}"
+msgstr "{number} od {cap}"
+
+msgid "{productName} can ask your desktop to run its shortcuts while {productName} is not focused. Your desktop asks you to confirm and lets you pick the keys."
+msgstr "{productName} može zatražiti od radnog okruženja da pokreće njegove prečace dok {productName} nije u fokusu. Radno okruženje traži da to potvrdite i dopušta vam da odaberete tipke."
+
+msgid "{productName} can no longer read your keyboard, so it listens for shortcuts through X11 instead."
+msgstr "{productName} više ne može čitati vašu tipkovnicu, pa prečace osluškuje putem X11."
+
+msgid "{productName} can no longer read your keyboard, so your desktop's shortcuts are used instead."
+msgstr "{productName} više ne može čitati vašu tipkovnicu, pa se umjesto toga koriste prečaci vašeg radnog okruženja."
+
+msgid "{productName} can no longer read your keyboard. Shortcuts only work while {productName} is focused."
+msgstr "{productName} više ne može čitati vašu tipkovnicu. Prečaci rade samo dok je {productName} u fokusu."
+
+msgid "{productName} can register its shortcuts with Hyprland so they run while {productName} is not focused. You then bind the keys in your Hyprland config."
+msgstr "{productName} može registrirati svoje prečace u Hyprlandu kako bi radili dok {productName} nije u fokusu. Tipke zatim povezujete u konfiguraciji Hyprlanda."
+
+msgid "{productName} can't replace itself where it is. Replace it with the downloaded file."
+msgstr "{productName} se ne može zamijeniti na mjestu gdje se nalazi. Zamijenite ga preuzetom datotekom."
+
+msgid "{productName} could not install the update. Try again from the update button."
+msgstr "{productName} nije mogao instalirati ažuriranje. Pokušajte ponovno putem gumba za ažuriranje."
+
+msgid "{productName} could not reach the update service. Check your connection and try again."
+msgstr "{productName} nije mogao dosegnuti uslugu ažuriranja. Provjerite vezu i pokušajte ponovno."
+
+msgid "{productName} registered its shortcuts with Hyprland. Bind them in your Hyprland config to use them while {productName} is not focused."
+msgstr "{productName} je registrirao svoje prečace u Hyprlandu. Povežite ih u konfiguraciji Hyprlanda da biste ih koristili dok {productName} nije u fokusu."
+
+msgid "{productName} restarts on {version} and puts you back in {channel}."
+msgstr "{productName} se ponovno pokreće na verziji {version} i vraća vas u {channel}."
+
+msgid "{productName} spotted a possible raid here. Invites are paused — try again later."
+msgstr "{productName} je ovdje uočio mogući napad. Pozivnice su pauzirane — pokušajte ponovno kasnije."
+
+msgid "{productName} {version} is downloaded"
+msgstr "{productName} {version} je preuzet"
+
+msgid "{received} of {published}"
+msgstr "{received} od {published}"
+
+msgid "{remaining} characters left"
+msgstr "Preostalo znakova: {remaining}"
+
+msgid "{requestedLabel} could not start: {reason}. Using {effectiveLabel} instead."
+msgstr "{requestedLabel} se nije mogao pokrenuti: {reason}. Umjesto toga koristi se {effectiveLabel}."
+
+msgid "{resolvedName}'s Group"
+msgstr "Grupa korisnika {resolvedName}"
+
+msgid "{seconds, plural, one {# second ago} other {# seconds ago}}"
+msgstr "{seconds, plural, one {prije # sekundu} few {prije # sekunde} other {prije # sekundi}}"
+
+msgid "{seconds, plural, one {Your invite link expires in {formatted} second.} other {Your invite link expires in {formatted} seconds.}}"
+msgstr "{seconds, plural, one {Vaša pozivnica istječe za {formatted} sekundu.} few {Vaša pozivnica istječe za {formatted} sekunde.} other {Vaša pozivnica istječe za {formatted} sekundi.}}"
+
+msgid "{seconds, plural, one {in # second} other {in # seconds}}"
+msgstr "{seconds, plural, one {za # sekundu} few {za # sekunde} other {za # sekundi}}"
+
+msgid "{seconds, plural, other {Too many sign-in attempts. Try again in # seconds.}}"
+msgstr "{seconds, plural, one {Previše pokušaja prijave. Pokušajte ponovno za # sekundu.} few {Previše pokušaja prijave. Pokušajte ponovno za # sekunde.} other {Previše pokušaja prijave. Pokušajte ponovno za # sekundi.}}"
+
+msgid "{seconds, plural, other {You're doing that too often. Try again in # seconds.}}"
+msgstr "{seconds, plural, one {To radite prečesto. Pokušajte ponovno za # sekundu.} few {To radite prečesto. Pokušajte ponovno za # sekunde.} other {To radite prečesto. Pokušajte ponovno za # sekundi.}}"
+
+msgid "{seconds} sec"
+msgstr "{seconds} s"
+
+msgid "{sent} of {total}"
+msgstr "{sent} od {total}"
+
+msgid "{size}, {decoded} decoded of {received} received"
+msgstr "{size}, dekodirano {decoded} od primljenih {received}"
+
+msgid "{tooltip} — click to install {version} now"
+msgstr "{tooltip} — kliknite da biste odmah instalirali {version}"
+
+msgid "∞ No limit"
+msgstr "∞ Bez ograničenja"

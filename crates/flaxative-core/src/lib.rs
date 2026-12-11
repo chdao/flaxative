@@ -19,12 +19,15 @@ pub mod cosmetics;
 pub mod effect;
 pub mod error;
 pub mod event;
+pub mod format;
 pub mod games;
 pub mod guild_tags;
 pub mod guilds;
 pub mod ids;
 pub mod invites;
 pub mod keynav;
+// i18n Task 6.
+pub mod language;
 pub mod machine;
 pub mod media_urls;
 pub mod member_list;
@@ -87,6 +90,7 @@ pub use event::{
 };
 pub use guilds::{GuildRecord, Guilds};
 pub use ids::{EffectId, TimerId};
+pub use language::{LanguageAction, formatting_locale, startup_language};
 pub use machine::settings::{AccountLocal, AccountRecord, AccountsStored, MachineSettings};
 pub use machine::{Machine, MachineOutput, MachineRequest, Scope, effect_scope};
 pub use media_urls::{

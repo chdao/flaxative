@@ -14,6 +14,7 @@
 
 use flaxative_core::chat::UploadRefusal;
 use flaxative_core::{App, UserAction};
+use flaxative_i18n::{msg, t, tf};
 
 use crate::Element;
 use crate::widgets::message_content::file_card::format_size;
@@ -38,24 +39,30 @@ pub enum Message {
 pub fn for_refusal(refusal: UploadRefusal) -> ErrorModal {
     match refusal {
         UploadRefusal::TooLarge { max } => ErrorModal {
-            title: "File size too large".to_owned(),
-            description: format!(
-                "One or more files you're trying to upload exceed the maximum size limit of {} \
-                 per file. This limit is configured by your instance administrator.",
-                format_size(max)
+            title: t(msg!("File size too large")).to_owned(),
+            description: tf!(
+                msg!(
+                    "One or more files you're trying to upload exceed the maximum size limit of \
+                     {maxSizeFormatted} per file. This limit is configured by your instance \
+                     administrator."
+                ),
+                maxSizeFormatted = format_size(max)
             ),
         },
         UploadRefusal::TooMany { max } => ErrorModal {
-            title: "Whoa, this is heavy".to_owned(),
-            description: if max == 1 {
-                "You can only upload 1 file at a time. Try again with fewer files.".to_owned()
-            } else {
-                format!("You can only upload {max} files at a time. Try again with fewer files.")
-            },
+            title: t(msg!("Whoa, this is heavy")).to_owned(),
+            description: tf!(
+                msg!(
+                    "{count, plural, one {You can only upload # file at a time. Try again with \
+                     fewer files.} other {You can only upload # files at a time. Try again with \
+                     fewer files.}}"
+                ),
+                count = max
+            ),
         },
         UploadRefusal::NoPermission => ErrorModal {
-            title: "Can't upload files here".to_owned(),
-            description: "You can't attach files in this channel.".to_owned(),
+            title: t(msg!("Can't upload files here")).to_owned(),
+            description: t(msg!("You can't attach files in this channel.")).to_owned(),
         },
     }
 }

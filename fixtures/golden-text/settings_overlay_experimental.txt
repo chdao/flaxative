@@ -1,0 +1,45 @@
+Search settings…
+YOUR ACCOUNT
+Profile
+Account
+Accounts
+Privacy
+Connections
+Authorized apps
+Blocked users
+Devices
+APP SETTINGS
+Appearance
+Themes
+Notifications
+Chat
+Voice & video
+Accessibility
+Language
+Shortcuts
+Desktop app
+Advanced
+DEVELOPER
+Applications
+Overlay
+Show a voice overlay over games
+A small panel shows who is in your call and who is talking while another app is in front.
+Experimental on GNOME
+Position
+Size
+Opacity
+85%
+Horizontal offset
+0 px
+Vertical offset
+0 px
+Show
+When
+Show myself
+Show camera and stream marks
+Show when someone joins or leaves
+Show in screen captures
+When off, the overlay hides while you share a screen from Flaxative; on Wayland, during every share, since the system picker does not say whether you chose a screen or a window. When on, it stays, and viewers of a whole-screen share see it; window shares never include it. On Linux, other apps that record your whole screen will include the overlay.
+Show a preview
+Toggle with Ctrl+Shift+O
+Change in Shortcuts

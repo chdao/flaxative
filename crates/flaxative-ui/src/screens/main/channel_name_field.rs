@@ -41,6 +41,8 @@ use iced::widget::text::{LineHeight, Wrapping};
 use iced::widget::{Column, button, container, row, stack, svg, text};
 use iced::{Center, Fill, Padding, Pixels, Rectangle, border};
 
+use flaxative_i18n::{msg, t};
+
 use super::media;
 use crate::Element;
 use crate::theme::Theme;
@@ -49,7 +51,7 @@ use crate::widgets::emoji::{self, EmojiImages};
 use crate::widgets::{emoji_text, popout};
 
 /// `PICK_EMOJI_DESCRIPTOR`: the button's tooltip.
-pub const PICK_EMOJI: &str = "Pick an emoji";
+pub const PICK_EMOJI: &str = msg!("Pick an emoji");
 /// `MAX_SUGGESTIONS`.
 pub const MAX_SUGGESTIONS: usize = 8;
 
@@ -178,8 +180,12 @@ pub fn emoji_button<'a, M: 'a>(on_press: impl Fn(Rectangle) -> M + 'a) -> Elemen
             }),
         });
     let trigger = popout::trigger(container(glyph).center(BUTTON), on_press);
-    crate::widgets::tooltip::tooltip_for(trigger, PICK_EMOJI, iced::widget::tooltip::Position::Top)
-        .into()
+    crate::widgets::tooltip::tooltip_for(
+        trigger,
+        t(PICK_EMOJI),
+        iced::widget::tooltip::Position::Top,
+    )
+    .into()
 }
 
 /// `field` (a `text_input::field`: its label over a 40 px input, whose right padding is

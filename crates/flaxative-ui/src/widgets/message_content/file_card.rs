@@ -6,6 +6,7 @@
 //! Text and code files of at most 128 KiB get the inline preview instead
 //! ([`text_preview`](super::text_preview), #377).
 
+use flaxative_i18n::{msg, t};
 use fluxer_proto::Snowflake;
 use iced::widget::text::{LineHeight, Wrapping};
 use iced::widget::{Column, button, center, container, row, svg, text};
@@ -21,9 +22,9 @@ use crate::theme::icons::{self, IconName};
 /// `ATTACHMENT_CARD_WIDTH`.
 pub const WIDTH: f32 = 400.0;
 /// `ATTACHMENT_EXPIRED_DESCRIPTOR`.
-pub const EXPIRED_TEXT: &str = "Attachment expired";
+pub const EXPIRED_TEXT: &str = msg!("Attachment expired");
 /// The download button's label (`DOWNLOAD_DESCRIPTOR`), its tooltip.
-pub const DOWNLOAD_TEXT: &str = "Download";
+pub const DOWNLOAD_TEXT: &str = msg!("Download");
 /// `.attachmentContainer`: padding 0.75 rem, gap 0.75 rem, radius 0.5 rem.
 const PADDING: f32 = 12.0;
 const GAP: f32 = 12.0;
@@ -199,7 +200,7 @@ fn card<'a>(model: &Model) -> Element<'a, Message> {
             glyph(IconName::WarningCircle, 16.0, |theme| theme
                 .colors()
                 .status_danger),
-            text(EXPIRED_TEXT)
+            text(t(EXPIRED_TEXT))
                 .size(12)
                 .style(|theme: &Theme| text::Style {
                     color: Some(theme.colors().text_tertiary),
@@ -240,7 +241,7 @@ fn card<'a>(model: &Model) -> Element<'a, Message> {
                 url: download.url.clone(),
                 filename: download.filename.clone(),
             }),
-            DOWNLOAD_TEXT,
+            t(DOWNLOAD_TEXT),
             iced::widget::tooltip::Position::Top,
         )
         .into()

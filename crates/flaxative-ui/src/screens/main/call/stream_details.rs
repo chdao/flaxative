@@ -23,6 +23,7 @@
 
 use flaxative_core::voice::details::{self, DetailRow, DetailsModel, DetailsTarget};
 use flaxative_core::{App, UserAction};
+use flaxative_i18n::{msg, t};
 use flaxative_video::VideoKey;
 use iced::widget::text::Wrapping;
 use iced::widget::tooltip::Position;
@@ -40,7 +41,7 @@ use crate::widgets::popout::{self, Placement};
 use crate::widgets::tooltip::tooltip_for;
 
 /// The panel before the first reading came.
-pub const WAITING: &str = "Reading the statistics\u{2026}";
+pub const WAITING: &str = msg!("Reading the statistics\u{2026}");
 
 /// The mark: the info pill's height (`.pillOnTile`, 1.25 rem) and corners, a 16 px glyph.
 pub const MARK: f32 = info_pill::HEIGHT;
@@ -175,7 +176,7 @@ pub fn mark<'a, M: Clone + 'a>(
             anchor,
         })
     });
-    tooltip_for(trigger, details::TITLE, Position::Bottom).into()
+    tooltip_for(trigger, t(details::TITLE), Position::Bottom).into()
 }
 
 /// `base` with the open panel over it, under the mark that opened it. Only the panel the
@@ -202,7 +203,7 @@ pub fn over<'a, M: Clone + 'a>(
 /// The panel: the title and "Copy", then one row per known value.
 pub fn panel<'a>(model: &DetailsModel) -> Element<'a, Message> {
     let copy = button(
-        text(details::COPY)
+        text(t(details::COPY))
             .size(STAT_SIZE)
             .line_height(Pixels(STAT_LINE_HEIGHT))
             .font(FONT_SANS_SEMIBOLD),
@@ -213,7 +214,7 @@ pub fn panel<'a>(model: &DetailsModel) -> Element<'a, Message> {
     let header = Row::new()
         .align_y(Center)
         .push(
-            text(details::TITLE)
+            text(t(details::TITLE))
                 .size(TITLE_SIZE)
                 .font(FONT_SANS_SEMIBOLD)
                 .wrapping(Wrapping::None)
@@ -221,7 +222,7 @@ pub fn panel<'a>(model: &DetailsModel) -> Element<'a, Message> {
         )
         .push(copy);
     let rows: Element<'a, Message> = if model.rows.is_empty() {
-        text(WAITING)
+        text(t(WAITING))
             .size(STAT_SIZE)
             .line_height(Pixels(STAT_LINE_HEIGHT))
             .style(|theme: &Theme| text::Style {

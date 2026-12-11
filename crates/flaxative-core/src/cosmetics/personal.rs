@@ -35,6 +35,7 @@
 
 use std::collections::BTreeSet;
 
+use flaxative_i18n::msg;
 use fluxer_proto::gateway::member_list::MemberListOp;
 use fluxer_proto::models::{
     NameplateRef, PERSONAL_NAMEPLATES_CEILING, PersonalLimits, PersonalNameplate,
@@ -51,12 +52,13 @@ use crate::media_urls::{nameplate_animated, nameplate_still};
 use crate::selectors::cosmetics::{BANNER_REQUEST_SIZE, BANNER_REQUEST_SIZE_1X};
 
 /// The text of [`CosmeticsError::Busy`] (spec §8.1, word for word).
-pub const PERSONAL_BUSY: &str = "Your old banner is still being removed. Try again in a moment.";
+pub const PERSONAL_BUSY: &str =
+    msg!("Your old banner is still being removed. Try again in a moment.");
 
 /// The text of [`CosmeticsError::MaxPersonal`]. New string: the spec names the error but not
 /// its words; these follow the fork's own message for `MAX_PERSONAL_NAMEPLATES`
 /// (`cosmetics.max_personal_nameplates_reached`).
-pub const PERSONAL_MAX: &str = "You've reached the maximum number of personal name banners.";
+pub const PERSONAL_MAX: &str = msg!("You've reached the maximum number of personal name banners.");
 
 /// What the store knows of the user's own banners.
 #[derive(Clone, Debug, Default, PartialEq, Eq)]

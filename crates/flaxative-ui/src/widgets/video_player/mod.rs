@@ -40,6 +40,7 @@ use std::time::Duration;
 
 use flaxative_core::chat::video::{PlayerId, VideoKind, VideoPlayerModel, VideoState, VideoTarget};
 use flaxative_core::{App, UserAction};
+use flaxative_i18n::{msg, t};
 use flaxative_video::{FrameBus, VideoKey};
 use fluxer_proto::models::{AttachmentFlags, EmbedMedia};
 use fluxer_proto::{EmbedType, Message as ProtoMessage, Snowflake};
@@ -56,13 +57,13 @@ use crate::theme::palette;
 use crate::widgets::video::{Fit, video};
 
 /// `VIDEO_DESCRIPTOR`: the player's label.
-pub const VIDEO: &str = "Video";
+pub const VIDEO: &str = msg!("Video");
 /// `PLAY_VIDEO_DESCRIPTOR`: the poster's button.
-pub const PLAY_VIDEO: &str = "Play video";
+pub const PLAY_VIDEO: &str = msg!("Play video");
 /// A video that cannot be played offers the browser instead.
-pub const OPEN_IN_BROWSER: &str = "Open in browser";
+pub const OPEN_IN_BROWSER: &str = msg!("Open in browser");
 /// `GifIndicator.tsx`.
-pub const GIF: &str = "GIF";
+pub const GIF: &str = msg!("GIF");
 /// `CONTROLS_AUTOHIDE_DELAY_MS`.
 pub const CONTROLS_AUTOHIDE_DELAY: Duration = Duration::from_millis(3000);
 /// `CONTROLS_AUTOHIDE_FULLSCREEN_DELAY_MS`.
@@ -717,7 +718,7 @@ fn failed<'a>(
     let mut layers = vec![poster_layer(poster, size, ContentFit::Contain)];
     if let Some(url) = fallback {
         let open = button(
-            text(OPEN_IN_BROWSER)
+            text(t(OPEN_IN_BROWSER))
                 .size(14)
                 .line_height(LineHeight::Absolute(Pixels(20.0)))
                 .font(FONT_SANS_SEMIBOLD)
@@ -852,7 +853,7 @@ pub fn gifv<'a>(
     };
     // `.indicator`: 0.5 rem from the top left, `rgba(0, 0, 0, 0.8)`, 0.875 rem semibold.
     let indicator = container(
-        text(GIF)
+        text(t(GIF))
             .size(14)
             .line_height(LineHeight::Absolute(Pixels(14.0)))
             .font(FONT_SANS_SEMIBOLD)

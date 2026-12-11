@@ -8,6 +8,7 @@
 use std::time::Duration;
 
 use flaxative_core::chat::ChatSettings;
+use flaxative_i18n::{msg, t};
 use iced::{Point, Rectangle};
 
 use super::buttons::InputButton;
@@ -20,7 +21,7 @@ const OFFSET: f32 = 8.0;
 /// `.contextMenu`'s padding and border around the rows.
 const CARD_CHROME: f32 = 2.0 * 6.0 + 2.0 * 1.0;
 /// The submenu that toggles the input buttons.
-const CUSTOMIZE: &str = "Customize";
+const CUSTOMIZE: &str = msg!("Customize");
 
 /// A row of the plus menu.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -34,18 +35,19 @@ pub enum PlusItem {
 }
 
 impl PlusItem {
+    /// Source text, drawn translated.
     #[must_use]
     pub const fn label(self) -> &'static str {
         match self {
-            Self::UploadFile => "Upload file",
-            Self::UploadAsFile => "Upload your message as a file",
-            Self::SendVoiceMessage => "Send voice message",
+            Self::UploadFile => msg!("Upload file"),
+            Self::UploadAsFile => msg!("Upload your message as a file"),
+            Self::SendVoiceMessage => msg!("Send voice message"),
         }
     }
 }
 
 /// "You can't upload files in this channel." (`TextareaPlusMenu.tsx:158`).
-pub const CANNOT_UPLOAD: &str = "You can't upload files in this channel.";
+pub const CANNOT_UPLOAD: &str = msg!("You can't upload files in this channel.");
 /// The voice message keybind, as the menu shows it (`TextareaPlusMenu.tsx:161`).
 pub const VOICE_KEYBIND: &str = "Ctrl+Alt+V";
 
@@ -68,7 +70,8 @@ pub fn items(can_send: bool, can_attach: bool, has_text: bool, draft: bool) -> V
 }
 
 /// The hint under a row: for "Send voice message", why it is disabled
-/// (`super::CANNOT_SEND`, [`CANNOT_UPLOAD`]) or else its keybind.
+/// (`super::CANNOT_SEND`, [`CANNOT_UPLOAD`]) or else its keybind; source text, drawn
+/// translated.
 #[must_use]
 pub fn hint(item: PlusItem, can_send: bool, can_attach: bool) -> Option<&'static str> {
     match item {
@@ -108,22 +111,22 @@ pub fn menu<'a, Message: Clone + 'a>(
     let mut items: Vec<Item<'a, Message>> = rows
         .iter()
         .map(|item| Item::Action {
-            label: item.label().to_owned(),
+            label: t(item.label()).to_owned(),
             on_press: on(MenuMessage::Item(*item)),
             danger: false,
-            hint: hint(*item, can_send, can_attach).map(str::to_owned),
+            hint: hint(*item, can_send, can_attach).map(|hint| t(hint).to_owned()),
             disabled: disabled(*item, can_send, can_attach),
             icon: None,
         })
         .collect();
     let customize = items.len();
     items.push(Item::Submenu {
-        label: CUSTOMIZE.to_owned(),
+        label: t(CUSTOMIZE).to_owned(),
         on_press: None,
         items: InputButton::ALL
             .into_iter()
             .map(|button| Item::Toggle {
-                label: button.customize_label().to_owned(),
+                label: t(button.customize_label()).to_owned(),
                 checked: button.shown(settings),
                 on_toggle: on(MenuMessage::Toggle(button)),
             })

@@ -14,6 +14,7 @@
 pub mod bans;
 pub mod channel;
 pub mod form;
+pub mod forum_settings;
 pub mod guild;
 pub mod invites;
 pub mod members;

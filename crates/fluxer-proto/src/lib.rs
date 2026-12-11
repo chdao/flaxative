@@ -22,8 +22,8 @@ pub mod timestamp;
 pub mod update;
 
 pub use enums::{
-    ChannelType, EmbedType, ExplicitContentFilter, ForumLayout, ForumSortOrder, ForumTagSetting,
-    MessageType, MfaLevel, UserStatus, VerificationLevel,
+    ChannelType, ContentWarningLevel, EmbedType, ExplicitContentFilter, ForumLayout,
+    ForumSortOrder, ForumTagSetting, MessageType, MfaLevel, UserStatus, VerificationLevel,
 };
 pub use enums::{
     FriendSourceFlags, GroupDmAddFlags, IncomingCallFlags, ProfilePrivacy, Theme, TimeFormat,
@@ -32,6 +32,7 @@ pub use enums::{
 pub use gateway::{
     CloseCode, Envelope, GatewayEvent, GuildReadyData, Opcode, ProtoError, ReadyPayload,
 };
+pub use models::RegionalFormat;
 pub use models::{
     ACCOUNT_TIER_UNCLAIMED, ACCOUNT_TIER_UNVERIFIED, ACCOUNT_TIER_VERIFIED,
     VERIFICATION_NEED_ADD_EMAIL, VERIFICATION_NEED_CONFIRM_EMAIL, VERIFICATION_NEED_SET_PASSWORD,

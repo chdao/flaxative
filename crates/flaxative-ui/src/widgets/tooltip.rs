@@ -12,7 +12,7 @@ use iced::{Center, Padding, Pixels, border};
 
 use crate::Element;
 use crate::theme::Theme;
-use crate::theme::fonts::{FONT_SANS_MEDIUM, FONT_SANS_SEMIBOLD};
+use crate::theme::fonts::{self, FONT_SANS_MEDIUM, FONT_SANS_SEMIBOLD};
 
 /// `.tooltip { max-width: 11.875rem }`.
 const MAX_WIDTH: f32 = 190.0;
@@ -41,13 +41,12 @@ pub fn tooltip_for<'a, Message: 'a>(
     let card: Element<'a, Message> = if label.is_empty() {
         iced::widget::space().into()
     } else {
-        container(
+        container(fonts::centre_lines(
             text(label.to_owned())
                 .size(LABEL_SIZE)
                 .line_height(Pixels(LABEL_LINE_HEIGHT))
-                .font(FONT_SANS_MEDIUM)
-                .align_x(Center),
-        )
+                .font(FONT_SANS_MEDIUM),
+        ))
         .max_width(MAX_WIDTH)
         .padding(PADDING)
         .style(card_style)
@@ -92,12 +91,13 @@ fn name_label<'a, Message: Clone + 'a>(
         .iter()
         .any(crate::widgets::emoji_text::Piece::is_emoji);
     if !has_emoji {
-        return text(label.to_owned())
-            .size(LABEL_SIZE)
-            .line_height(Pixels(LABEL_LINE_HEIGHT))
-            .font(FONT_SANS_MEDIUM)
-            .align_x(Center)
-            .into();
+        return fonts::centre_lines(
+            text(label.to_owned())
+                .size(LABEL_SIZE)
+                .line_height(Pixels(LABEL_LINE_HEIGHT))
+                .font(FONT_SANS_MEDIUM),
+        )
+        .into();
     }
     crate::widgets::emoji_text::flow(
         label,
@@ -177,11 +177,12 @@ pub fn tooltip_with_keybind<'a, Message: 'a>(
     );
     let card = container(
         iced::widget::column![
-            text(label.to_owned())
-                .size(LABEL_SIZE)
-                .line_height(Pixels(LABEL_LINE_HEIGHT))
-                .font(FONT_SANS_MEDIUM)
-                .align_x(Center),
+            fonts::centre_lines(
+                text(label.to_owned())
+                    .size(LABEL_SIZE)
+                    .line_height(Pixels(LABEL_LINE_HEIGHT))
+                    .font(FONT_SANS_MEDIUM),
+            ),
             caps,
         ]
         .spacing(HINT_GAP)

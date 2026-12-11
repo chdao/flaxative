@@ -17,7 +17,8 @@
 //! video attachments and embeds (Text chat 68); [`sound_edit_rt`] reads, outlines and trims the
 //! sound files of the soundboard and entrance-sound dialogs; [`update_rt`] checks for,
 //! downloads and installs updates; [`shell_rt`] the desktop shell (tray, autostart, badge,
-//! the single instance, quit and restart); [`shortcuts_rt`] global shortcuts (the back end
+//! the single instance, quit and restart); [`language_rt`] the interface language (the only
+//! place that sets it); [`shortcuts_rt`] global shortcuts (the back end
 //! the store asks for, the recorder's capture); [`games_rt`] game detection's thread (Game activity); [`Config`] is what the command line and the environment ask for; [`logging`] sets up the
 //! log files and the panic hook; [`debug_info`] is `--debug-info`; [`record`] is `--record`.
 //! The binary (`main.rs`) only puts them together.
@@ -39,6 +40,8 @@ pub mod debug_info;
 pub mod desktop_rt;
 pub mod games_rt;
 mod keep_awake_rt;
+// The interface language: the one place that sets it (i18n plan Task 8).
+pub mod language_rt;
 pub mod logging;
 // The machine's runtimes, once per client (multi-instance plan, Task 13).
 mod machine_rt;
@@ -55,6 +58,7 @@ pub mod shell_rt;
 pub mod shortcuts_rt;
 pub mod sound_edit_rt;
 pub mod speech_rt;
+pub mod spell_rt;
 pub mod template_rt;
 // Multi-instance plan, Task 15: the per-account layout in use.
 pub mod storage_rt;

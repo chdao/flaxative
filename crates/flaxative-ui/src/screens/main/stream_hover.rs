@@ -25,6 +25,7 @@ use std::time::{Duration, Instant};
 
 use flaxative_core::voice::stream::preview_state;
 use flaxative_core::{App, UserAction};
+use flaxative_i18n::{msg, t};
 use flaxative_video::{FrameBus, VideoKey};
 use fluxer_proto::stream::StreamKey;
 use iced::advanced::widget::{Operation, Tree, tree};
@@ -35,7 +36,7 @@ use iced::{
     Shadow, Size, Vector, border, mouse, window,
 };
 
-use super::call::{VOICE_SURFACE_0, VOICE_SURFACE_2};
+use super::call::{VOICE_SURFACE_0, VOICE_SURFACE_2, text_align_x};
 use crate::Element;
 use crate::theme::fonts::FONT_SANS_SEMIBOLD;
 use crate::theme::icons::{self, IconName};
@@ -50,16 +51,16 @@ pub const CLOSE_DELAY: Duration = Duration::from_millis(150);
 pub const DOUBLE_CLICK_WINDOW: Duration = Duration::from_millis(300);
 
 /// `WATCH_STREAM_DESCRIPTOR`.
-pub const WATCH_STREAM: &str = "Watch stream";
+pub const WATCH_STREAM: &str = msg!("Watch stream");
 /// `WATCHING_STREAM_DESCRIPTOR`.
-pub const WATCHING_STREAM: &str = "Watching stream";
+pub const WATCHING_STREAM: &str = msg!("Watching stream");
 /// `YOU_RE_STREAMING_DESCRIPTOR`, on the card of this client's own share.
-pub const YOURE_STREAMING: &str = "You're streaming!";
+pub const YOURE_STREAMING: &str = msg!("You're streaming!");
 /// `NO_PREVIEW_YET_DESCRIPTOR`.
-pub const NO_PREVIEW_YET: &str = "No preview yet";
+pub const NO_PREVIEW_YET: &str = msg!("No preview yet");
 /// `DOUBLE_CLICK_A_STREAMING_USER_IN_THE_PARTICIPANT_DESCRIPTOR`, under the button while
 /// the stream is not watched.
-pub const PROTIP: &str = "Double-click someone to watch their stream.";
+pub const PROTIP: &str = msg!("Double-click someone to watch their stream.");
 
 /// `offset(16)` of the popout's middleware.
 const OFFSET: f32 = 16.0;
@@ -415,13 +416,13 @@ pub struct CardModel {
 pub fn card_model(app: &App, key: &StreamKey, frames: Option<&FrameBus>) -> CardModel {
     let own = app.voice.connection.connection_id() == Some(key.connection_id.as_str());
     let watching = app.voice.streams.is_watching(key);
-    let label = if own {
+    let label = t(if own {
         YOURE_STREAMING
     } else if watching {
         WATCHING_STREAM
     } else {
         WATCH_STREAM
-    };
+    });
     let state = preview_state(app, key);
     let preview_key = VideoKey::Preview {
         stream_key: key.to_string(),
@@ -465,14 +466,14 @@ pub fn card<'a>(model: &CardModel, frames: Option<&'a FrameBus>) -> Element<'a, 
                 }),
         ]
         .into(),
-        _ => container(
-            text(NO_PREVIEW_YET)
+        _ => container(text_align_x(
+            text(t(NO_PREVIEW_YET))
                 .size(FALLBACK_SIZE)
-                .align_x(Center)
                 .style(|theme: &Theme| text::Style {
                     color: Some(theme.colors().text_primary_muted),
                 }),
-        )
+            Center,
+        ))
         .center(Fill)
         .padding(FALLBACK_PADDING)
         .into(),
@@ -521,16 +522,14 @@ pub fn card<'a>(model: &CardModel, frames: Option<&'a FrameBus>) -> Element<'a, 
     let mut actions = Column::new().push(watch_button).width(Fill);
     if model.protip {
         actions = actions.push(
-            container(
-                text(PROTIP)
+            container(crate::screens::login::centred(
+                text(t(PROTIP))
                     .size(PROTIP_SIZE)
                     .line_height(PROTIP_LINE_HEIGHT)
-                    .width(Fill)
-                    .align_x(Center)
                     .style(|theme: &Theme| text::Style {
                         color: Some(theme.colors().text_primary_muted),
                     }),
-            )
+            ))
             .padding(Padding {
                 top: PROTIP_MARGIN,
                 ..Padding::ZERO

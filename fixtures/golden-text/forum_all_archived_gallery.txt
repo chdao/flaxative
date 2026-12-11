@@ -1,0 +1,68 @@
+2
+Lobby
+general
+2
+Release checklist
+announcements
+releases
+ideas
+gallery
+Docs
+Hangout
+Forked
+Charlie
+Online
+ideas
+One idea per post. Tag it so others can find it, and search before posting.
+Search messages
+Post guidelines
+Search or create a post...
+New post
+Sort & view (All)
+Bug
+Feature
+Design
+Announcement
+Announcement
+Read this first: how to post ideas
+1 message
+9/27/2026, 4:45 PM
+Older posts
+Bug
+Feature
+Old: spoiler tags in embeds
+0 messages
+9/17/2026, 6:38 AM
+Archived
+Design
+Old: send with Ctrl+Enter
+2 messages
+9/16/2026, 10:52 AM
+Archived
+Feature
+Old: tray icon on Linux
+1 message
+9/15/2026, 2:45 PM
+Archived
+Bug
+Old: animated avatars in the member list
+0 messages
+9/14/2026, 6:38 PM
+Archived
+Feature
+Design
+Old: right-to-left text
+2 messages
+9/13/2026, 10:52 PM
+Archived
+Bug
+Feature
+Old: show the build number in settings
+1 message
+9/13/2026, 2:45 AM
+Archived
+Design
+Old: dark theme for the login screen
+0 messages
+9/12/2026, 6:38 AM
+Archived

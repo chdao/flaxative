@@ -19,6 +19,7 @@ use flaxative_core::admin::bans::{
 };
 use flaxative_core::admin::{AdminAction, BanListAction};
 use flaxative_core::{App, Avatar, UserAction, user_avatar};
+use flaxative_i18n::t;
 use fluxer_proto::Snowflake;
 use iced::widget::text::{LineHeight, Wrapping};
 use iced::widget::{Column, column, container, row, text};
@@ -157,15 +158,15 @@ pub fn view<'a>(
             .into()
     };
     let mut details = Column::new().spacing(DETAILS_GAP).push(detail(
-        REASON,
+        t(REASON),
         model
             .reason
             .clone()
-            .map_or_else(|| quiet(NO_REASON_PROVIDED), value),
+            .map_or_else(|| quiet(t(NO_REASON_PROVIDED)), value),
     ));
-    details = details.push(detail(BANNED_ON, value(model.banned_on.clone())));
+    details = details.push(detail(t(BANNED_ON), value(model.banned_on.clone())));
     if let Some(expires) = &model.expires {
-        details = details.push(detail(EXPIRES, value(expires.clone())));
+        details = details.push(detail(t(EXPIRES), value(expires.clone())));
     }
     let moderator = match (&model.moderator, &model.banned_by) {
         (Some(moderator), Some(name)) => {
@@ -174,19 +175,19 @@ pub fn view<'a>(
                 .align_y(Center)
                 .into()
         }
-        _ => quiet(UNKNOWN),
+        _ => quiet(t(UNKNOWN)),
     };
-    details = details.push(detail(BANNED_BY, moderator));
+    details = details.push(detail(t(BANNED_BY), moderator));
 
     let mut footer: Vec<Element<'a, Message>> = vec![
-        buttons::secondary(CLOSE)
+        buttons::secondary(t(CLOSE))
             .width(Length::Shrink)
             .on_press(Message::Close)
             .into(),
     ];
     if model.can_revoke {
         footer.push(
-            buttons::secondary(REVOKE_BAN)
+            buttons::secondary(t(REVOKE_BAN))
                 .style(palette::button::danger)
                 .width(Length::Shrink)
                 .on_press(Message::Revoke(model.user.id))
@@ -194,7 +195,7 @@ pub fn view<'a>(
         );
     }
     modal::card(
-        BAN_DETAILS,
+        t(BAN_DETAILS),
         Some(Message::Close),
         column![user, details]
             .spacing(CONTENT_GAP)

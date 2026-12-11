@@ -1,0 +1,16 @@
+# A test catalogue for flaxative-i18n's message tests: entries copied unchanged (comments and
+# source references left out) from the original's catalogue,
+# fluxer_app/src/features/i18n/locales/ja/messages.po of the fork at commit 92fbde20e.
+# AGPL-3.0-or-later, like the rest of the fork.
+msgid ""
+msgstr ""
+"Language: ja\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "{categoryLabel}, {count, plural, one {# community} other {# communities}}"
+msgstr "{categoryLabel}、{count, plural, other {#件のコミュニティ}}"
+
+msgid "{count, plural, one {# attachment} other {# attachments}}"
+msgstr "{count, plural, one {#件の添付ファイル} other {#件の添付ファイル}}"

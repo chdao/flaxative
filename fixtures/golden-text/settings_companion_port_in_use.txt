@@ -1,0 +1,46 @@
+Search settings…
+YOUR ACCOUNT
+Profile
+Account
+Accounts
+Privacy
+Connections
+Authorized apps
+Blocked users
+Devices
+APP SETTINGS
+Appearance
+Themes
+Notifications
+Chat
+Voice & video
+Accessibility
+Language
+Shortcuts
+Desktop app
+Advanced
+DEVELOPER
+Applications
+Desktop app
+Desktop window
+Launch Flaxative at login
+Start minimized
+When launched at login, start in the system tray instead of opening the window
+Remember window size and position
+Show system tray icon
+Use colored tray icon
+Show the full-color Flaxative icon instead of a monochrome one that matches your taskbar.
+Minimize to tray
+Close to tray
+Companion apps
+Lets apps on this computer, such as stream deck plugins, see your voice status: who is in your channel and who is talking.
+Enable local status API
+The status API can't start because another program is using port 21863.
+Let companion apps control your voice
+Connection URL
+ws://127.0.0.1:21863/status?token=••••••••
+Copy
+Regenerate
+The URL includes your access token. Regenerating the token disconnects apps that use the current one.
+Other settings
+Not available in Flaxative yet.

@@ -42,6 +42,7 @@ use flaxative_core::presence::{ActivityView, CustomStatusView, StatusPopoutModel
 use flaxative_core::selectors::members::display_name;
 use flaxative_core::social::{FriendRowModel, FriendSubtext};
 use flaxative_core::{App, IdKind, SettingsTab, UserAction};
+use flaxative_i18n::{msg, t, tf};
 use fluxer_proto::models::RelationshipType;
 use fluxer_proto::{Endpoints, Snowflake, UserStatus};
 use iced::widget::text::Wrapping;
@@ -65,25 +66,25 @@ use crate::widgets::tooltip::tooltip_for;
 use crate::widgets::{avatar, popout};
 
 /// The placeholder of the custom status row.
-pub const SET_CUSTOM_STATUS: &str = "Set a custom status";
+pub const SET_CUSTOM_STATUS: &str = msg!("Set a custom status");
 /// The footer's button.
-pub const EDIT_PROFILE: &str = "Edit profile";
+pub const EDIT_PROFILE: &str = msg!("Edit profile");
 /// The action group's last row.
-pub const COPY_USER_ID: &str = "Copy user ID";
+pub const COPY_USER_ID: &str = msg!("Copy user ID");
 /// The row after the status button (`UserAreaPopout.tsx:680`): it opens Settings → Accounts
 /// (multi-instance plan Task 22).
-pub const SWITCH_ACCOUNTS: &str = "Switch accounts";
+pub const SWITCH_ACCOUNTS: &str = msg!("Switch accounts");
 /// "Copy build info" (`UserAreaPopout.tsx:614`), in developer mode.
-pub const COPY_BUILD_INFO: &str = "Copy build info";
+pub const COPY_BUILD_INFO: &str = msg!("Copy build info");
 /// "Copy voice diagnostics" (`UserAreaPopout.tsx:627`), in developer mode (#1226).
-pub const COPY_VOICE_DIAGNOSTICS: &str = "Copy voice diagnostics";
+pub const COPY_VOICE_DIAGNOSTICS: &str = msg!("Copy voice diagnostics");
 /// Its hint while in a call (`UserAreaPopout.tsx:628`).
-pub const IN_A_CALL: &str = "In a call";
+pub const IN_A_CALL: &str = msg!("In a call");
 /// The game activity notice (Game activity spec §9.2 "First run"; no original).
-pub const GAME_NOTICE_TITLE: &str = "New: show the game you're playing";
+pub const GAME_NOTICE_TITLE: &str = msg!("New: show the game you're playing");
 /// Its buttons.
-pub const GAME_NOTICE_SET_UP: &str = "Set up";
-pub const GAME_NOTICE_NO_THANKS: &str = "No thanks";
+pub const GAME_NOTICE_SET_UP: &str = msg!("Set up");
+pub const GAME_NOTICE_NO_THANKS: &str = msg!("No thanks");
 
 /// The profile card: `--profile-popout-content-width` (18.75 rem) and its 0.15625 rem
 /// borders, as the profile popout.
@@ -470,9 +471,9 @@ pub fn game_notice(app: &App) -> Option<GameNotice> {
     let games = &app.machine.settings.as_ref()?.games;
     let show = !games.notice_seen && !games.detect && app.session.presence_activities;
     show.then_some(GameNotice {
-        title: GAME_NOTICE_TITLE,
-        set_up: GAME_NOTICE_SET_UP,
-        no_thanks: GAME_NOTICE_NO_THANKS,
+        title: t(GAME_NOTICE_TITLE),
+        set_up: t(GAME_NOTICE_SET_UP),
+        no_thanks: t(GAME_NOTICE_NO_THANKS),
     })
 }
 
@@ -502,17 +503,17 @@ pub fn model(app: &App, state: &State) -> Option<PopoutModel> {
         status_label: flaxative_core::presence::status_label(&current).to_owned(),
         status: current,
         custom_status,
-        set_custom_status: SET_CUSTOM_STATUS,
-        edit_profile: EDIT_PROFILE,
-        switch_accounts: SWITCH_ACCOUNTS,
-        copy_user_id: COPY_USER_ID,
+        set_custom_status: t(SET_CUSTOM_STATUS),
+        edit_profile: t(EDIT_PROFILE),
+        switch_accounts: t(SWITCH_ACCOUNTS),
+        copy_user_id: t(COPY_USER_ID),
         copy_build_info: app.user_settings.developer_mode() && app.machine.update.build().is_some(),
         copy_voice_diagnostics: app.user_settings.developer_mode().then(|| {
             matches!(
                 app.voice.connection,
                 flaxative_core::voice::VoiceConnection::Connected { .. }
             )
-            .then_some(IN_A_CALL)
+            .then_some(t(IN_A_CALL))
         }),
         rows,
         status_menu: state.status_menu,
@@ -880,7 +881,7 @@ fn card<'a>(
             divider(),
             action_row(
                 icon(IconName::Info),
-                COPY_BUILD_INFO.to_owned(),
+                t(COPY_BUILD_INFO).to_owned(),
                 false,
                 Message::CopyBuildInfo,
                 Some(Message::StatusMenu(false)),
@@ -892,7 +893,7 @@ fn card<'a>(
             divider(),
             action_row_with_hint(
                 icon(IconName::TrendUp),
-                COPY_VOICE_DIAGNOSTICS.to_owned(),
+                t(COPY_VOICE_DIAGNOSTICS).to_owned(),
                 hint,
                 Message::CopyVoiceDiagnostics,
                 Some(Message::StatusMenu(false)),
@@ -1304,19 +1305,19 @@ pub fn status_indicator<'a, M: 'a>(status: &UserStatus, size: f32) -> Element<'a
 // --- Game activity (Game activity plan, Task 12; spec §9.1, §9.3) ---------------------------
 
 /// The word before a game's name: "Playing Example Quest", the profile card's title.
-pub const PLAYING: &str = "Playing";
+pub const PLAYING: &str = msg!("Playing");
 /// The activity menu's entries (spec §9.3).
-pub const STOP_SHOWING_GAMES: &str = "Stop showing games";
-pub const GAME_ACTIVITY_SETTINGS: &str = "Game activity settings";
+pub const STOP_SHOWING_GAMES: &str = msg!("Stop showing games");
+pub const GAME_ACTIVITY_SETTINGS: &str = msg!("Game activity settings");
 /// The controller icon's edge at the end of a row (the custom status keeps the line).
 pub const GAME_ICON: f32 = 16.0;
 /// The activity menu's width.
 const ACTIVITY_MENU_WIDTH: f32 = 220.0;
 
-/// "Playing <name>".
+/// "Playing <name>", in the interface language.
 #[must_use]
 pub fn playing(name: &str) -> String {
-    format!("{PLAYING} {name}")
+    tf!("Playing {name}", name = name)
 }
 
 /// What `user_id` is shown playing, as others see it: another user's from the presences
@@ -1555,10 +1556,13 @@ pub fn activity_menu(app: &App) -> Vec<(ActivityItem, String)> {
         .map_or_else(|| running.game.name.clone(), |own| own.name);
     let mut items = Vec::new();
     if !settings.hidden.contains(&running.game.key) {
-        items.push((ActivityItem::DontShow, format!("Don't show {name}")));
+        items.push((
+            ActivityItem::DontShow,
+            tf!("Don't show {name}", name = name),
+        ));
     }
     if settings.share {
-        items.push((ActivityItem::StopShowing, STOP_SHOWING_GAMES.to_owned()));
+        items.push((ActivityItem::StopShowing, t(STOP_SHOWING_GAMES).to_owned()));
     }
     if let Some(share) = rules::quick_share(app) {
         items.push((
@@ -1566,7 +1570,7 @@ pub fn activity_menu(app: &App) -> Vec<(ActivityItem, String)> {
             super::screenshare::stream_game_label(&share.name),
         ));
     }
-    items.push((ActivityItem::Settings, GAME_ACTIVITY_SETTINGS.to_owned()));
+    items.push((ActivityItem::Settings, t(GAME_ACTIVITY_SETTINGS).to_owned()));
     items
 }
 

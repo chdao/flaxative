@@ -30,6 +30,7 @@
 //! loads no archived ones; "Archived" only the archived ones, page by page; "All" is the
 //! original's list. A text search ignores it, as the original's search does.
 
+use flaxative_i18n::{msg, t, tf};
 use std::collections::{BTreeSet, HashMap, HashSet};
 use std::time::Duration;
 
@@ -378,19 +379,25 @@ impl ForumComposerError {
     #[must_use]
     pub fn text(&self) -> String {
         match self {
-            Self::TitleRequired => "Give the post a title before you send.".to_owned(),
-            Self::TagRequired => "Pick at least one tag for this post.".to_owned(),
-            Self::MediaRequired => {
-                "Attach an image or a video to post in a media channel.".to_owned()
-            }
-            Self::SavedMedia => {
-                "Saved media cannot start a post. Upload the file instead.".to_owned()
-            }
-            Self::Cooldown(seconds) => format!(
-                "You can start another thread in {seconds} {}.",
-                if *seconds == 1 { "second" } else { "seconds" }
+            Self::TitleRequired => t(msg!("Give the post a title before you send.")).to_owned(),
+            Self::TagRequired => t(msg!("Pick at least one tag for this post.")).to_owned(),
+            Self::MediaRequired => t(msg!(
+                "Attach an image or a video to post in a media channel."
+            ))
+            .to_owned(),
+            Self::SavedMedia => t(msg!(
+                "Saved media cannot start a post. Upload the file instead."
+            ))
+            .to_owned(),
+            Self::Cooldown(seconds) => tf!(
+                msg!(
+                    "You can start another thread in {seconds, plural, one {# second} other {# seconds}}."
+                ),
+                seconds = *seconds
             ),
-            Self::Failed(detail) => format!("Couldn't create the post: {detail}"),
+            Self::Failed(detail) => {
+                tf!(msg!("Couldn't create the post: {detail}"), detail = detail)
+            }
         }
     }
 }
@@ -684,7 +691,10 @@ impl Forums {
             return;
         }
         if self.edits.remove(&id) {
-            self.toast = Some(format!("Couldn't update the post: {}", detail(error)));
+            self.toast = Some(tf!(
+                msg!("Couldn't update the post: {detail}"),
+                detail = detail(error)
+            ));
             return;
         }
         if let Some(composer) = self
@@ -1036,7 +1046,7 @@ impl Forums {
                 effects.push(Effect::Clipboard(ClipboardWrite::Text(format!(
                     "{base}/channels/{guild}/{post}"
                 ))));
-                self.toast = Some("Post link copied".to_owned());
+                self.toast = Some(t(msg!("Post link copied")).to_owned());
             }
             ForumAction::Visible { forum_id, post_ids } => {
                 self.request_post_data(*forum_id, post_ids, env, effects);
@@ -2454,7 +2464,7 @@ pub fn forum_view(app: &App, forum: Snowflake) -> ForumViewModel {
                 }
                 if !archived.is_empty() {
                     sections.push(PostSection {
-                        title: Some("Older posts".to_owned()),
+                        title: Some(t(msg!("Older posts")).to_owned()),
                         posts: archived,
                     });
                 }
@@ -2585,11 +2595,11 @@ fn composer_model(
         && (!tag_required || !composer.tags.is_empty());
     ForumComposerModel {
         title: composer.title.clone(),
-        placeholder: if media {
-            "Add a description (optional)"
+        placeholder: t(if media {
+            msg!("Add a description (optional)")
         } else {
-            "Enter a message"
-        }
+            msg!("Enter a message")
+        })
         .to_owned(),
         tags: forum
             .available_tags

@@ -39,6 +39,7 @@ use flaxative_core::shell::{
     ShortcutInput, ShortcutKind,
 };
 use flaxative_core::{App, CoreEvent, Dir, NavAction, SwitcherAction, UserAction};
+use flaxative_i18n::msg;
 use iced::advanced::widget::operation::{Focusable, Operation, Outcome, Scrollable};
 use iced::keyboard::{self, Modifiers, key};
 use iced::{Rectangle, Vector};
@@ -303,15 +304,15 @@ const fn ch(c: char) -> Chord {
 
 /// The labels of Ctrl+1 … Ctrl+9.
 const SLOT_LABELS: [&str; 9] = [
-    "Go to direct messages",
-    "Go to first community",
-    "Go to second community",
-    "Go to third community",
-    "Go to fourth community",
-    "Go to fifth community",
-    "Go to sixth community",
-    "Go to seventh community",
-    "Go to eighth community",
+    msg!("Go to direct messages"),
+    msg!("Go to first community"),
+    msg!("Go to second community"),
+    msg!("Go to third community"),
+    msg!("Go to fourth community"),
+    msg!("Go to fifth community"),
+    msg!("Go to sixth community"),
+    msg!("Go to seventh community"),
+    msg!("Go to eighth community"),
 ];
 
 /// The keybinds of spec §3.7 marked built, in the original's order.
@@ -324,85 +325,85 @@ pub fn table() -> Vec<Keybind> {
         bind(
             up.ctrl().alt(),
             Nav(NavAction::Guild(Dir::Previous)),
-            "Switch between communities",
+            msg!("Switch between communities"),
             DEFAULT,
         ),
         bind(
             down.ctrl().alt(),
             Nav(NavAction::Guild(Dir::Next)),
-            "Switch between communities",
+            msg!("Switch between communities"),
             DEFAULT,
         ),
         bind(
             up.alt(),
             Nav(NavAction::Channel(Dir::Previous)),
-            "Switch between channels",
+            msg!("Switch between channels"),
             DEFAULT,
         ),
         bind(
             down.alt(),
             Nav(NavAction::Channel(Dir::Next)),
-            "Switch between channels",
+            msg!("Switch between channels"),
             DEFAULT,
         ),
         bind(
             Chord::new(Key::Left).alt(),
             Nav(NavAction::History(Dir::Previous)),
-            "Move back through viewed channel history",
+            msg!("Move back through viewed channel history"),
             IGNORE_ALLOW,
         ),
         bind(
             Chord::new(Key::Right).alt(),
             Nav(NavAction::History(Dir::Next)),
-            "Move forward through viewed channel history",
+            msg!("Move forward through viewed channel history"),
             IGNORE_ALLOW,
         ),
         bind(
             up.alt().shift(),
             Nav(NavAction::Unread(Dir::Previous)),
-            "Jump between unread channels",
+            msg!("Jump between unread channels"),
             DEFAULT,
         ),
         bind(
             down.alt().shift(),
             Nav(NavAction::Unread(Dir::Next)),
-            "Jump between unread channels",
+            msg!("Jump between unread channels"),
             DEFAULT,
         ),
         bind(
             up.ctrl().alt().shift(),
             Nav(NavAction::Mention(Dir::Previous)),
-            "Jump between unread channels with mentions",
+            msg!("Jump between unread channels with mentions"),
             DEFAULT,
         ),
         bind(
             down.ctrl().alt().shift(),
             Nav(NavAction::Mention(Dir::Next)),
-            "Jump between unread channels with mentions",
+            msg!("Jump between unread channels with mentions"),
             DEFAULT,
         ),
         bind(
             ch('v').ctrl().alt().shift(),
             Nav(NavAction::CurrentCall),
-            "Jump to the current call",
+            msg!("Jump to the current call"),
             DEFAULT,
         ),
         bind(
             Chord::new(Key::Right).ctrl().alt(),
             Nav(NavAction::ToggleGuildDms),
-            "Toggle between last community and DMs",
+            msg!("Toggle between last community and DMs"),
             DEFAULT,
         ),
         bind(
             Chord::new(Key::Tab).ctrl().shift(),
             Nav(NavAction::Guild(Dir::Previous)),
-            "Switch to previous community or DMs",
+            msg!("Switch to previous community or DMs"),
             DEFAULT,
         ),
         bind(
             Chord::new(Key::Tab).ctrl(),
             Nav(NavAction::Guild(Dir::Next)),
-            "Switch to next community or DMs",
+            msg!("Switch to next community or DMs"),
             DEFAULT,
         ),
     ];
@@ -418,116 +419,116 @@ pub fn table() -> Vec<Keybind> {
         bind(
             ch('k').ctrl(),
             Switcher(SwitcherAction::Toggle),
-            "Toggle quick switcher",
+            msg!("Toggle quick switcher"),
             DEFAULT,
         ),
         bind(
             ch('n').ctrl().shift(),
             Nav(NavAction::AddGuild),
-            "Create or join a community",
+            msg!("Create or join a community"),
             DEFAULT,
         ),
         bind(
             Chord::new(Key::Escape).shift(),
             Nav(NavAction::MarkGuildRead),
-            "Mark community as read",
+            msg!("Mark community as read"),
             ALLOW,
         ),
         bind(
             Chord::new(Key::Escape),
             Nav(NavAction::MarkChannelRead),
-            "Mark channel as read",
+            msg!("Mark channel as read"),
             DEFAULT,
         ),
         bind(
             ch('t').ctrl().shift(),
             Nav(NavAction::StartGroupDm),
-            "Start a group DM",
+            msg!("Start a group DM"),
             DEFAULT,
         ),
         bind(
             ch('p').ctrl(),
             Command::TogglePins,
-            "Toggle pinned messages",
+            msg!("Toggle pinned messages"),
             DEFAULT,
         ),
         bind(
             ch('i').ctrl(),
             Command::ToggleInbox,
-            "Toggle the inbox",
+            msg!("Toggle the inbox"),
             IGNORE_WHEN_EMPTY,
         ),
         bind(
             ch('e').ctrl().shift(),
             Nav(NavAction::MarkTopInboxRead),
-            "Mark top inbox channel as read",
+            msg!("Mark top inbox channel as read"),
             DEFAULT,
         ),
         bind(
             ch('u').ctrl(),
             Command::ToggleMembers,
-            "Toggle the member list or voice chat",
+            msg!("Toggle the member list or voice chat"),
             ALLOW,
         ),
         bind(
             Chord::new(Key::PageUp),
             Command::ScrollPage(Dir::Previous),
-            "Scroll chat up",
+            msg!("Scroll chat up"),
             WHEN_EMPTY,
         ),
         bind(
             Chord::new(Key::PageDown),
             Command::ScrollPage(Dir::Next),
-            "Scroll chat down",
+            msg!("Scroll chat down"),
             WHEN_EMPTY,
         ),
         bind(
             Chord::new(Key::PageUp).shift(),
             Nav(NavAction::JumpOldestUnread),
-            "Jump to the oldest unread message",
+            msg!("Jump to the oldest unread message"),
             ALLOW,
         ),
         bind(
             Chord::new(Key::Tab),
             Command::FocusComposer,
-            "Focus the text area",
+            msg!("Focus the text area"),
             DEFAULT,
         ),
         bind(
             ch('u').ctrl().shift(),
             Command::Upload,
-            "Upload a file",
+            msg!("Upload a file"),
             ALLOW,
         ),
         // `chat_send_voice_message` (`InputKeybind.ts:844-851`): works while typing.
         bind(
             ch('v').ctrl().alt(),
             Command::SendVoiceMessage,
-            "Send voice message",
+            msg!("Send voice message"),
             ALLOW,
         ),
         bind(
             ch('l').ctrl().shift(),
             Nav(NavAction::CopyChannelLink),
-            "Copy channel link",
+            msg!("Copy channel link"),
             DEFAULT,
         ),
         bind(
             ch('f').ctrl(),
             Command::FocusSearch,
-            "Search messages",
+            msg!("Search messages"),
             DEFAULT,
         ),
         bind(
             ch(',').ctrl(),
             Command::ToggleSettings,
-            "Open your settings",
+            msg!("Open your settings"),
             DEFAULT,
         ),
         bind(
             ch('m').ctrl(),
             Command::SavedMedia,
-            "Toggle saved media",
+            msg!("Toggle saved media"),
             DEFAULT,
         ),
         // `system_toggle_shortcuts_overlay` and `misc_help` (`InputKeybind.ts:268-273,
@@ -535,13 +536,13 @@ pub fn table() -> Vec<Keybind> {
         bind(
             ch('/').ctrl(),
             Command::OpenKeybinds,
-            "Show keyboard shortcuts list",
+            msg!("Show keyboard shortcuts list"),
             DEFAULT,
         ),
         bind(
             ch('h').ctrl().shift(),
             Command::OpenKeybinds,
-            "Open help",
+            msg!("Open help"),
             DEFAULT,
         ),
         // `system_zoom_in`, `system_zoom_out`, `system_zoom_reset` (`InputKeybind.ts:840-860`,
@@ -558,13 +559,13 @@ pub fn table() -> Vec<Keybind> {
         bind(
             ch('-').ctrl(),
             Command::Zoom(Zoom::Out),
-            "Zoom out",
+            msg!("Zoom out"),
             DEFAULT,
         ),
         bind(
             ch('0').ctrl(),
             Command::Zoom(Zoom::Reset),
-            "Reset zoom",
+            msg!("Reset zoom"),
             DEFAULT,
         ),
     ]);
@@ -572,7 +573,7 @@ pub fn table() -> Vec<Keybind> {
 }
 
 /// `ZOOM_IN_DESCRIPTOR` (`input_keybind/shared.ts:290-293`).
-const ZOOM_IN: &str = "Zoom in";
+const ZOOM_IN: &str = msg!("Zoom in");
 
 /// The row of `chord`, if the table has one.
 #[must_use]

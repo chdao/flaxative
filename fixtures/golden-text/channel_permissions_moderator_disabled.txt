@@ -1,0 +1,58 @@
+general
+Back to settings
+ACCESS OVERRIDES
+Add override
+@everyone
+Permissions
+This channel is synced with the parent category
+Lobby
+.
+Edit access for @everyone
+Configure base access for this channel
+Use these buttons to quickly set all permissions.
+Search permissions…
+CHANNEL ACCESS
+View channel
+See this channel. Denying it for @everyone makes the channel private.
+View channel members
+See the member list for this channel.
+CHANNEL MANAGEMENT
+Create invite links
+Invite new people to the community with a link to this channel.
+Manage channel
+Rename and edit this channel's settings.
+Manage permissions
+Edit overwrites for roles and members in this channel.
+Manage webhooks
+Create, edit, or delete webhooks for this channel.
+MESSAGES & MEDIA
+Send messages
+Send messages in this channel.
+Manage messages
+Delete other members' messages in this channel. Pinning is controlled separately.
+Pin messages
+Pin or unpin any message in this channel.
+Embed links
+Show embedded previews for links sent in this channel.
+Attach files
+Upload files and media in this channel.
+Read message history
+Read messages sent in this channel before opening it. Without this permission, members only see messages that arrive while they have it open.
+Use @everyone/@here and @roles
+Mention everyone or any role in this channel (even if the role isn't set to be mentionable).
+Use external emoji
+Use emoji from other communities in this channel.
+Use external stickers
+Use stickers from other communities in this channel.
+Add reactions
+Add new reactions to messages in this channel.
+Bypass slowmode
+Ignore this channel's slowmode cooldown.
+Create public threads
+Allows members to start threads that everyone in the channel can see.
+Create private threads
+Allows members to start threads that only invited members and moderators can see.
+Send messages in threads
+Allows members to send messages in threads.
+Manage threads
+Allows members to rename, close, lock and delete threads, and to view private threads.

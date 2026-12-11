@@ -13,6 +13,7 @@ use flaxative_core::chat::thread_admin::{ThreadMenuAction, thread_link};
 use flaxative_core::chat::{Confirm, ThreadEdit, ThreadNotifyLevel};
 use flaxative_core::selectors::thread_menu;
 use flaxative_core::{App, UserAction};
+use flaxative_i18n::{msg, t, tf};
 use fluxer_proto::Snowflake;
 use iced::Point;
 
@@ -21,30 +22,30 @@ use crate::widgets::context_menu::{self, Item, Menu};
 use crate::widgets::{button as buttons, modal};
 
 /// `MARK_AS_READ_DESCRIPTOR`.
-pub const MARK_AS_READ: &str = "Mark as read";
-pub const OPEN_THREAD: &str = "Open thread";
-pub const OPEN_FULL_VIEW: &str = "Open in full view";
-pub const MUTE_THREAD: &str = "Mute thread";
-pub const UNMUTE_THREAD: &str = "Unmute thread";
-pub const NOTIFICATION_SETTINGS: &str = "Notification settings";
-pub const NOTIFY_DEFAULT: &str = "Use channel default";
-pub const NOTIFY_ALL: &str = "All messages";
-pub const NOTIFY_MENTIONS: &str = "Only @mentions";
-pub const NOTIFY_NOTHING: &str = "Nothing";
-pub const EDIT_THREAD: &str = "Edit thread";
-pub const CLOSE_THREAD: &str = "Close thread";
-pub const REOPEN_THREAD: &str = "Open thread again";
-pub const LOCK_THREAD: &str = "Lock thread";
-pub const UNLOCK_THREAD: &str = "Unlock thread";
-pub const JOIN_THREAD: &str = "Join thread";
-pub const LEAVE_THREAD: &str = "Leave thread";
-pub const DELETE_THREAD: &str = "Delete thread";
-pub const COPY_LINK: &str = "Copy link";
-pub const COPY_THREAD_ID: &str = "Copy thread ID";
+pub const MARK_AS_READ: &str = msg!("Mark as read");
+pub const OPEN_THREAD: &str = msg!("Open thread");
+pub const OPEN_FULL_VIEW: &str = msg!("Open in full view");
+pub const MUTE_THREAD: &str = msg!("Mute thread");
+pub const UNMUTE_THREAD: &str = msg!("Unmute thread");
+pub const NOTIFICATION_SETTINGS: &str = msg!("Notification settings");
+pub const NOTIFY_DEFAULT: &str = msg!("Use channel default");
+pub const NOTIFY_ALL: &str = msg!("All messages");
+pub const NOTIFY_MENTIONS: &str = msg!("Only @mentions");
+pub const NOTIFY_NOTHING: &str = msg!("Nothing");
+pub const EDIT_THREAD: &str = msg!("Edit thread");
+pub const CLOSE_THREAD: &str = msg!("Close thread");
+pub const REOPEN_THREAD: &str = msg!("Open thread again");
+pub const LOCK_THREAD: &str = msg!("Lock thread");
+pub const UNLOCK_THREAD: &str = msg!("Unlock thread");
+pub const JOIN_THREAD: &str = msg!("Join thread");
+pub const LEAVE_THREAD: &str = msg!("Leave thread");
+pub const DELETE_THREAD: &str = msg!("Delete thread");
+pub const COPY_LINK: &str = msg!("Copy link");
+pub const COPY_THREAD_ID: &str = msg!("Copy thread ID");
 /// `LEAVE_PRIVATE_THREAD_TITLE_DESCRIPTOR`.
-pub const LEAVE_PRIVATE_TITLE: &str = "Leave private thread";
+pub const LEAVE_PRIVATE_TITLE: &str = msg!("Leave private thread");
 /// `CANCEL_DESCRIPTOR`.
-pub const CANCEL: &str = "Cancel";
+pub const CANCEL: &str = msg!("Cancel");
 
 /// The label of a menu item.
 #[must_use]
@@ -293,12 +294,12 @@ pub fn over<'a, M: Clone + 'a>(
         .map(|row| match row {
             Row::Separator => Item::Separator,
             Row::Levels(level) => Item::Submenu {
-                label: NOTIFICATION_SETTINGS.to_owned(),
+                label: t(NOTIFICATION_SETTINGS).to_owned(),
                 on_press: None,
                 items: LEVELS
                     .iter()
                     .map(|(option, label)| Item::Toggle {
-                        label: (*label).to_owned(),
+                        label: t(label).to_owned(),
                         checked: *option == level,
                         on_toggle: wrap(Message::Level(*option)),
                     })
@@ -316,12 +317,12 @@ pub fn over<'a, M: Clone + 'a>(
                 };
                 match action {
                     ThreadMenuAction::Notifications(option) => Item::Toggle {
-                        label: label.to_owned(),
+                        label: t(label).to_owned(),
                         checked: option == selected,
                         on_toggle: wrap(message),
                     },
                     _ => Item::Action {
-                        label: label.to_owned(),
+                        label: t(label).to_owned(),
                         on_press: wrap(message),
                         danger,
                         hint: None,
@@ -369,19 +370,22 @@ pub fn confirm(app: &App) -> Option<ConfirmModel> {
     match app.chat.confirm.as_ref()? {
         Confirm::DeleteThread { thread_id } => Some(ConfirmModel {
             thread_id: *thread_id,
-            title: DELETE_THREAD.to_owned(),
-            body: format!(
-                "Are you sure you want to delete {}? This cannot be undone.",
-                thread_name(app, *thread_id)
+            title: t(DELETE_THREAD).to_owned(),
+            body: tf!(
+                msg!("Are you sure you want to delete {threadName}? This cannot be undone."),
+                threadName = thread_name(app, *thread_id)
             ),
             button: DELETE_THREAD,
         }),
         Confirm::LeaveThread { thread_id } => Some(ConfirmModel {
             thread_id: *thread_id,
-            title: LEAVE_PRIVATE_TITLE.to_owned(),
-            body: format!(
-                "Leave {}? It's private, so you can only come back if someone adds you again.",
-                thread_name(app, *thread_id)
+            title: t(LEAVE_PRIVATE_TITLE).to_owned(),
+            body: tf!(
+                msg!(
+                    "Leave {threadName}? It's private, so you can only come back if someone adds \
+                     you again."
+                ),
+                threadName = thread_name(app, *thread_id)
             ),
             button: LEAVE_THREAD,
         }),
@@ -415,10 +419,10 @@ pub fn confirm_over<'a, M: Clone + 'a>(
         Some(wrap(Message::CancelConfirm)),
         modal::description(model.body.clone()),
         vec![
-            buttons::secondary(CANCEL)
+            buttons::secondary(t(CANCEL))
                 .on_press(wrap(Message::CancelConfirm))
                 .into(),
-            buttons::primary(model.button)
+            buttons::primary(t(model.button))
                 .style(crate::theme::palette::button::danger)
                 .width(iced::Shrink)
                 .on_press(wrap(Message::Confirm))

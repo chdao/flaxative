@@ -21,6 +21,7 @@
 use flaxative_core::settings::SettingsAction;
 use flaxative_core::settings::streamer::{self, StreamerAction};
 use flaxative_core::{App, UserAction};
+use flaxative_i18n::{msg, t};
 use iced::widget::{button, container, row, text};
 use iced::{Center, Fill, Pixels, border};
 
@@ -31,9 +32,9 @@ use crate::theme::fonts::FONT_SANS_SEMIBOLD;
 /// The first sentence of `STREAMER_MODE_ENABLED_USERNAMES_TRUNCATED_DESCRIPTOR`
 /// (`StreamerModeNagbar.tsx:12-15`, "Streaming privacy is on. Names are shortened."): this
 /// client does not shorten names (spec §15 D11).
-pub const MESSAGE: &str = "Streaming privacy is on.";
+pub const MESSAGE: &str = msg!("Streaming privacy is on.");
 /// `DISABLE_DESCRIPTOR` (`StreamerModeNagbar.tsx:16-19`).
-pub const TURN_OFF: &str = "Turn off";
+pub const TURN_OFF: &str = msg!("Turn off");
 
 /// `.nagbarDesktop { min-height: 2.25rem; padding: 0.25rem 0.5rem; font-size: 0.875rem;
 /// font-weight: 600 }`.
@@ -72,7 +73,7 @@ pub fn view<'a>(app: &App) -> Option<Element<'a, TurnOff>> {
     // its text (`--button-inverted-text: var(--nagbar-background-color)`).
     let turn_off = button(
         container(
-            text(TURN_OFF)
+            text(t(TURN_OFF))
                 .size(BUTTON_TEXT)
                 .font(FONT_SANS_SEMIBOLD)
                 .line_height(Pixels(BUTTON_HEIGHT)),
@@ -98,7 +99,7 @@ pub fn view<'a>(app: &App) -> Option<Element<'a, TurnOff>> {
         }
     });
     let content = row![
-        text(MESSAGE)
+        text(t(MESSAGE))
             .size(SIZE)
             .line_height(Pixels(LINE))
             .font(FONT_SANS_SEMIBOLD),

@@ -1,0 +1,58 @@
+2
+Lobby
+general
+2
+Release checklist
+announcements
+releases
+ideas
+gallery
+Docs
+Hangout
+Small room
+02
+02
+Grace H.
+Linus
+Quiet corner
+off-topic
+Archive
+Forked
+Charlie
+Online
+general
+Say hello
+Search messages
+
+Message #general
+Moderators — 1
+Charlie
+Online — 1
+ada
+Offline — 4
+Grace H.
+Linus
+mallory
+relay
+Notification settings
+Mute Forked
+Muting a community hides its unread badge and prevents notifications from appearing
+Community notification settings
+All messages
+Only mentions
+Nothing
+Suppress @everyone and @here
+Suppress all role mentions
+Mobile push notifications
+Notification overrides
+CHANNEL OR CATEGORY
+ALL
+MENTIONS
+NOTHING
+MUTE
+Quiet corner
+Archive
+releases
+Lobby
+gallery
+Lobby

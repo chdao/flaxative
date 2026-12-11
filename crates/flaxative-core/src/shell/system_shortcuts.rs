@@ -29,6 +29,8 @@ use std::collections::BTreeMap;
 use std::fmt;
 use std::time::Duration;
 
+use flaxative_i18n::{msg, t, tf};
+
 use super::ShellState;
 use super::ports::{
     BackendKind, BackendStatus, KeyCombo, PortalBindOutcome, PortalLoss, PortalOpenFailure,
@@ -919,79 +921,128 @@ fn reconcile(shell: &mut ShellState, env: &Env, step: &mut Step<'_, '_>) {
 // ---------------------------------------------------------------------------------------
 
 /// The section's title (`SYSTEM_WIDE_SHORTCUTS_DESCRIPTOR`).
-pub const TITLE: &str = "System-wide shortcuts";
-const NOT_SET_UP: &str = "{productName} can ask your desktop to run its shortcuts while {productName} is not focused. Your desktop asks you to confirm and lets you pick the keys.";
-const HYPRLAND_NOT_SET_UP: &str = "{productName} can register its shortcuts with Hyprland so they run while {productName} is not focused. You then bind the keys in your Hyprland config.";
-const WAITING_FOR_DESKTOP: &str = "Waiting for your desktop…";
-const RECONNECTING: &str = "Reconnecting to your desktop…";
+pub const TITLE: &str = msg!("System-wide shortcuts");
+const NOT_SET_UP: &str = msg!(
+    "{productName} can ask your desktop to run its shortcuts while {productName} is not focused. Your desktop asks you to confirm and lets you pick the keys."
+);
+const HYPRLAND_NOT_SET_UP: &str = msg!(
+    "{productName} can register its shortcuts with Hyprland so they run while {productName} is not focused. You then bind the keys in your Hyprland config."
+);
+const WAITING_FOR_DESKTOP: &str = msg!("Waiting for your desktop…");
+const RECONNECTING: &str = msg!("Reconnecting to your desktop…");
 const BOUND_DESCRIPTION: &str =
-    "Your desktop runs these shortcuts even while {productName} is not focused.";
-const HYPRLAND_BOUND_DESCRIPTION: &str = "{productName} registered its shortcuts with Hyprland. Bind them in your Hyprland config to use them while {productName} is not focused.";
+    msg!("Your desktop runs these shortcuts even while {productName} is not focused.");
+const HYPRLAND_BOUND_DESCRIPTION: &str = msg!(
+    "{productName} registered its shortcuts with Hyprland. Bind them in your Hyprland config to use them while {productName} is not focused."
+);
 const KEYS_RESERVED: &str =
-    "Your desktop keeps these keys for {productName}, so other apps can't use them.";
-const KEYS_RESERVED_DIRECT_INPUT: &str = "Your desktop keeps these keys for {productName}, so other apps can't use them. To use the same key in other apps, turn on direct input device access below.";
-const ONE_ACTION_PER_KEY: &str = "Each key can run only one system-wide shortcut.";
+    msg!("Your desktop keeps these keys for {productName}, so other apps can't use them.");
+const KEYS_RESERVED_DIRECT_INPUT: &str = msg!(
+    "Your desktop keeps these keys for {productName}, so other apps can't use them. To use the same key in other apps, turn on direct input device access below."
+);
+const ONE_ACTION_PER_KEY: &str = msg!("Each key can run only one system-wide shortcut.");
 /// Shown in place of a trigger the desktop did not assign (`NOT_ASSIGNED_DESCRIPTOR`).
-pub const NOT_ASSIGNED: &str = "Not assigned";
+pub const NOT_ASSIGNED: &str = msg!("Not assigned");
 const KDE_INSTRUCTIONS: &str =
-    "To change the keys, go to System Settings > Keyboard > Shortcuts > {productName}.";
-const GNOME_INSTRUCTIONS: &str = "To change the keys, go to Settings > Apps > {productName}.";
-const HYPRLAND_INSTRUCTIONS: &str = "Hyprland has no shortcut dialog. Add the lines for your Hyprland version to your Hyprland config and replace KEY with the key you want.";
+    msg!("To change the keys, go to System Settings > Keyboard > Shortcuts > {productName}.");
+const GNOME_INSTRUCTIONS: &str = msg!("To change the keys, go to Settings > Apps > {productName}.");
+const HYPRLAND_INSTRUCTIONS: &str = msg!(
+    "Hyprland has no shortcut dialog. Add the lines for your Hyprland version to your Hyprland config and replace KEY with the key you want."
+);
 const HYPRLAND_NO_APP_ID: &str =
-    "Hyprland has no shortcut dialog. Bind the keys in your Hyprland config.";
+    msg!("Hyprland has no shortcut dialog. Bind the keys in your Hyprland config.");
 const OTHER_DESKTOP_INSTRUCTIONS: &str =
-    "To change the keys, open your desktop's keyboard shortcut settings.";
-const HYPRLAND_LUA_LINES: &str = "hyprland.lua (Hyprland 0.55 and later)";
-const HYPRLAND_CONF_LINES: &str = "hyprland.conf (before Hyprland 0.55)";
-const COPY_LINES: &str = "Copy lines";
-const COPY_LUA_LINES: &str = "Copy lines for hyprland.lua";
-const COPY_CONF_LINES: &str = "Copy lines for hyprland.conf";
-const DECLINED: &str = "Your desktop didn't set up system-wide shortcuts.";
-const UNSUPPORTED: &str = "This desktop doesn't offer system-wide shortcuts. Shortcuts still work while {productName} is focused.";
-const ERROR: &str = "System-wide shortcuts could not be set up.";
-const DIRECT_INPUT_LABEL: &str = "Use direct input device access";
+    msg!("To change the keys, open your desktop's keyboard shortcut settings.");
+const HYPRLAND_LUA_LINES: &str = msg!("hyprland.lua (Hyprland 0.55 and later)");
+const HYPRLAND_CONF_LINES: &str = msg!("hyprland.conf (before Hyprland 0.55)");
+const COPY_LINES: &str = msg!("Copy lines");
+const COPY_LUA_LINES: &str = msg!("Copy lines for hyprland.lua");
+const COPY_CONF_LINES: &str = msg!("Copy lines for hyprland.conf");
+const DECLINED: &str = msg!("Your desktop didn't set up system-wide shortcuts.");
+const UNSUPPORTED: &str = msg!(
+    "This desktop doesn't offer system-wide shortcuts. Shortcuts still work while {productName} is focused."
+);
+const ERROR: &str = msg!("System-wide shortcuts could not be set up.");
+const DIRECT_INPUT_LABEL: &str = msg!("Use direct input device access");
 const DIRECT_INPUT_DESCRIPTION: &str =
-    "Lets {productName} read your keyboard directly. Your system already allows this.";
-const DIRECT_INPUT_ENABLED_DESKTOP_DESCRIPTION: &str = "Lets {productName} read your keyboard directly. Turn this off to set up shortcuts through your desktop instead.";
-const DIRECT_INPUT_UNAVAILABLE_DESCRIPTION: &str =
-    "{productName} can no longer read your keyboard, so your desktop's shortcuts are used instead.";
-const DIRECT_INPUT_UNAVAILABLE_X11_DESCRIPTION: &str = "{productName} can no longer read your keyboard, so it listens for shortcuts through X11 instead.";
-const DIRECT_INPUT_UNAVAILABLE_FOCUSED_DESCRIPTION: &str = "{productName} can no longer read your keyboard. Shortcuts only work while {productName} is focused.";
-const DIRECT_INPUT_PUSH_TO_TALK_WARNING: &str = "Push-to-talk will use the key you set in {productName}. Set one first, or your microphone will use voice activity.";
+    msg!("Lets {productName} read your keyboard directly. Your system already allows this.");
+const DIRECT_INPUT_ENABLED_DESKTOP_DESCRIPTION: &str = msg!(
+    "Lets {productName} read your keyboard directly. Turn this off to set up shortcuts through your desktop instead."
+);
+const DIRECT_INPUT_UNAVAILABLE_DESCRIPTION: &str = msg!(
+    "{productName} can no longer read your keyboard, so your desktop's shortcuts are used instead."
+);
+const DIRECT_INPUT_UNAVAILABLE_X11_DESCRIPTION: &str = msg!(
+    "{productName} can no longer read your keyboard, so it listens for shortcuts through X11 instead."
+);
+const DIRECT_INPUT_UNAVAILABLE_FOCUSED_DESCRIPTION: &str = msg!(
+    "{productName} can no longer read your keyboard. Shortcuts only work while {productName} is focused."
+);
+const DIRECT_INPUT_PUSH_TO_TALK_WARNING: &str = msg!(
+    "Push-to-talk will use the key you set in {productName}. Set one first, or your microphone will use voice activity."
+);
 const DIRECT_INPUT_ERROR: &str =
-    "Keyboard access couldn't start. Shortcuts only work while {productName} is focused.";
-const GNOME_HOLD_WARNING_PUSH_TO_TALK: &str = "For push-to-talk, use a single key without Ctrl, Alt or Shift. With a combination, let go of the main key first or the microphone can stay on.";
-const GNOME_HOLD_WARNING_PUSH_TO_MUTE: &str = "For push-to-mute, use a single key without Ctrl, Alt or Shift. With a combination, let go of the main key first or the microphone can stay muted.";
-const GNOME_HOLD_WARNING_GENERIC: &str = "For this shortcut, use a single key without Ctrl, Alt or Shift. With a combination, let go of the main key first or the shortcut can stay active.";
-const PTT_NOT_SET_UP: &str = "Push-to-talk only works while {productName} is focused until you set up system-wide shortcuts.";
-const PTT_DECLINED: &str = "Push-to-talk only works while {productName} is focused because your desktop didn't set up system-wide shortcuts.";
-const PTT_UNSUPPORTED: &str = "This desktop doesn't offer system-wide shortcuts. Push-to-talk only works while {productName} is focused.";
-const PTT_UNASSIGNED_KDE: &str = "Push-to-talk has no system-wide key yet. To set one, go to System Settings > Keyboard > Shortcuts > {productName}.";
-const PTT_UNASSIGNED_GNOME: &str =
-    "Push-to-talk has no system-wide key yet. To set one, go to Settings > Apps > {productName}.";
-const PTT_UNASSIGNED_OTHER: &str = "Push-to-talk has no system-wide key yet. To set one, open your desktop's keyboard shortcut settings.";
-const PTT_HYPRLAND: &str = "Push-to-talk works outside {productName} only after you bind it in your Hyprland config. Add the line for your Hyprland version and replace KEY with the key you want.";
-const PTT_HYPRLAND_NO_APP_ID: &str =
-    "Push-to-talk works outside {productName} only after you bind it in your Hyprland config.";
-const WORKS_WHILE_FOCUSED: &str = "Works while {productName} is focused";
-const IN_APP_KEY: &str = "This key works while {productName} is focused. Your desktop sets the system-wide key, under {settingsTabName} > {sectionName}.";
-const SYSTEM_WIDE_TRIGGER: &str = "System-wide: {trigger}";
-const SYSTEM_WIDE_NOT_ASSIGNED: &str = "System-wide: not assigned";
-const EXTRA_MODIFIERS: &str =
-    "Holding Shift, Ctrl or Alt blocks this shortcut. Add alternates in your system settings.";
+    msg!("Keyboard access couldn't start. Shortcuts only work while {productName} is focused.");
+const GNOME_HOLD_WARNING_PUSH_TO_TALK: &str = msg!(
+    "For push-to-talk, use a single key without Ctrl, Alt or Shift. With a combination, let go of the main key first or the microphone can stay on."
+);
+const GNOME_HOLD_WARNING_PUSH_TO_MUTE: &str = msg!(
+    "For push-to-mute, use a single key without Ctrl, Alt or Shift. With a combination, let go of the main key first or the microphone can stay muted."
+);
+const GNOME_HOLD_WARNING_GENERIC: &str = msg!(
+    "For this shortcut, use a single key without Ctrl, Alt or Shift. With a combination, let go of the main key first or the shortcut can stay active."
+);
+const PTT_NOT_SET_UP: &str = msg!(
+    "Push-to-talk only works while {productName} is focused until you set up system-wide shortcuts."
+);
+const PTT_DECLINED: &str = msg!(
+    "Push-to-talk only works while {productName} is focused because your desktop didn't set up system-wide shortcuts."
+);
+const PTT_UNSUPPORTED: &str = msg!(
+    "This desktop doesn't offer system-wide shortcuts. Push-to-talk only works while {productName} is focused."
+);
+const PTT_UNASSIGNED_KDE: &str = msg!(
+    "Push-to-talk has no system-wide key yet. To set one, go to System Settings > Keyboard > Shortcuts > {productName}."
+);
+const PTT_UNASSIGNED_GNOME: &str = msg!(
+    "Push-to-talk has no system-wide key yet. To set one, go to Settings > Apps > {productName}."
+);
+const PTT_UNASSIGNED_OTHER: &str = msg!(
+    "Push-to-talk has no system-wide key yet. To set one, open your desktop's keyboard shortcut settings."
+);
+const PTT_HYPRLAND: &str = msg!(
+    "Push-to-talk works outside {productName} only after you bind it in your Hyprland config. Add the line for your Hyprland version and replace KEY with the key you want."
+);
+const PTT_HYPRLAND_NO_APP_ID: &str = msg!(
+    "Push-to-talk works outside {productName} only after you bind it in your Hyprland config."
+);
+const WORKS_WHILE_FOCUSED: &str = msg!("Works while {productName} is focused");
+const IN_APP_KEY: &str = msg!(
+    "This key works while {productName} is focused. Your desktop sets the system-wide key, under {settingsTabName} > {sectionName}."
+);
+const SYSTEM_WIDE_TRIGGER: &str = msg!("System-wide: {trigger}");
+const SYSTEM_WIDE_NOT_ASSIGNED: &str = msg!("System-wide: not assigned");
+const EXTRA_MODIFIERS: &str = msg!(
+    "Holding Shift, Ctrl or Alt blocks this shortcut. Add alternates in your system settings."
+);
 
 /// The KDE push-to-talk recommendation (new, spec §8.3): KDE bug 484525 releases a held
 /// portal shortcut when another key is tapped.
-pub const KDE_PUSH_TO_TALK_RECOMMENDATION: &str = "On KDE Plasma, push-to-talk through your desktop can let go when you press another key. For dependable push-to-talk, turn on direct input device access.";
+pub const KDE_PUSH_TO_TALK_RECOMMENDATION: &str = msg!(
+    "On KDE Plasma, push-to-talk through your desktop can let go when you press another key. For dependable push-to-talk, turn on direct input device access."
+);
 /// The Windows elevated-window note (new, spec §8.3).
-pub const WINDOWS_ELEVATED_NOTE: &str = "Shortcuts don't reach a window running as administrator unless Flaxative runs as administrator too.";
+pub const WINDOWS_ELEVATED_NOTE: &str = msg!(
+    "Shortcuts don't reach a window running as administrator unless Flaxative runs as administrator too."
+);
 /// Windows: the hook runs (new).
-pub const WINDOWS_ON: &str = "System-wide shortcuts are on.";
+pub const WINDOWS_ON: &str = msg!("System-wide shortcuts are on.");
 /// Windows: no shortcut is global, so the hook does not run (new).
-pub const WINDOWS_NONE: &str = "No shortcut is set to work system-wide.";
+pub const WINDOWS_NONE: &str = msg!("No shortcut is set to work system-wide.");
 
-fn product(text: &str) -> String {
-    text.replace("{productName}", APP_NAME)
+/// The message in the current language with `{productName}` as [`APP_NAME`].
+fn product(text: &'static str) -> String {
+    tf!(text, productName = APP_NAME)
 }
 
 // ---------------------------------------------------------------------------------------
@@ -1017,13 +1068,13 @@ pub enum PanelButton {
 impl PanelButton {
     /// The original's label.
     #[must_use]
-    pub const fn label(self) -> &'static str {
-        match self {
-            Self::SetUp => "Set up",
-            Self::TryAgain => "Try again",
-            Self::CheckAgain => "Check again",
-            Self::ChangeInSystemSettings => "Change in system settings",
-        }
+    pub fn label(self) -> &'static str {
+        t(match self {
+            Self::SetUp => msg!("Set up"),
+            Self::TryAgain => msg!("Try again"),
+            Self::CheckAgain => msg!("Check again"),
+            Self::ChangeInSystemSettings => msg!("Change in system settings"),
+        })
     }
 
     /// What pressing it asks.
@@ -1084,13 +1135,13 @@ pub fn hyprland_lines(actions: &[ShortcutAction]) -> HyprlandLines {
             .join("\n")
     };
     HyprlandLines {
-        lua_label: HYPRLAND_LUA_LINES,
+        lua_label: t(HYPRLAND_LUA_LINES),
         lua: lines(&|id| format!("hl.bind(\"KEY\", hl.dsp.global(\"{PORTAL_APP_ID}:{id}\"))")),
-        lua_copy: COPY_LUA_LINES,
-        conf_label: HYPRLAND_CONF_LINES,
+        lua_copy: t(COPY_LUA_LINES),
+        conf_label: t(HYPRLAND_CONF_LINES),
         conf: lines(&|id| format!("bind = , KEY, global, {PORTAL_APP_ID}:{id}")),
-        conf_copy: COPY_CONF_LINES,
-        copy: COPY_LINES,
+        conf_copy: t(COPY_CONF_LINES),
+        copy: t(COPY_LINES),
     }
 }
 
@@ -1251,9 +1302,9 @@ impl<'a> View<'a> {
         match self.env.desktop {
             Desktop::Kde { .. } => product(KDE_INSTRUCTIONS),
             Desktop::Gnome => product(GNOME_INSTRUCTIONS),
-            Desktop::Hyprland if self.portal.registered => HYPRLAND_INSTRUCTIONS.to_owned(),
-            Desktop::Hyprland => HYPRLAND_NO_APP_ID.to_owned(),
-            Desktop::Other => OTHER_DESKTOP_INSTRUCTIONS.to_owned(),
+            Desktop::Hyprland if self.portal.registered => t(HYPRLAND_INSTRUCTIONS).to_owned(),
+            Desktop::Hyprland => t(HYPRLAND_NO_APP_ID).to_owned(),
+            Desktop::Other => t(OTHER_DESKTOP_INSTRUCTIONS).to_owned(),
         }
     }
 
@@ -1308,26 +1359,26 @@ impl<'a> View<'a> {
         };
         let mut notes = vec![self.instructions()];
         if !hyprland {
-            notes.push(ONE_ACTION_PER_KEY.to_owned());
+            notes.push(t(ONE_ACTION_PER_KEY).to_owned());
             notes.push(product(if self.shows_direct_input() {
                 KEYS_RESERVED_DIRECT_INPUT
             } else {
                 KEYS_RESERVED
             }));
             if self.kde_recommendation() {
-                notes.push(KDE_PUSH_TO_TALK_RECOMMENDATION.to_owned());
+                notes.push(t(KDE_PUSH_TO_TALK_RECOMMENDATION).to_owned());
             }
         }
         PortalSection {
             style: PanelStyle::Section,
-            title: TITLE,
+            title: t(TITLE),
             body: product(if hyprland {
                 HYPRLAND_BOUND_DESCRIPTION
             } else {
                 BOUND_DESCRIPTION
             }),
             busy: false,
-            reconnecting: self.portal.recovering.then_some(RECONNECTING),
+            reconnecting: self.portal.recovering.then_some(t(RECONNECTING)),
             buttons: if self.portal.can_configure() {
                 vec![PanelButton::ChangeInSystemSettings]
             } else {
@@ -1342,7 +1393,7 @@ impl<'a> View<'a> {
     fn portal_section(&self) -> Option<PortalSection> {
         let alert = |body: String, buttons: Vec<PanelButton>| PortalSection {
             style: PanelStyle::Alert,
-            title: TITLE,
+            title: t(TITLE),
             body,
             busy: false,
             reconnecting: None,
@@ -1357,7 +1408,7 @@ impl<'a> View<'a> {
             ..alert(body.to_owned(), Vec::new())
         };
         if self.reconnecting() {
-            return Some(busy(RECONNECTING));
+            return Some(busy(t(RECONNECTING)));
         }
         Some(match &self.portal.state {
             PortalState::Unknown | PortalState::Probing | PortalState::Reconnecting => return None,
@@ -1369,7 +1420,7 @@ impl<'a> View<'a> {
                 }),
                 vec![PanelButton::SetUp],
             ),
-            PortalState::Binding => busy(WAITING_FOR_DESKTOP),
+            PortalState::Binding => busy(t(WAITING_FOR_DESKTOP)),
             PortalState::Bound { triggers } => self.bound_section(triggers),
             PortalState::Declined => alert(DECLINED.to_owned(), vec![PanelButton::TryAgain]),
             PortalState::Unsupported => alert(
@@ -1410,7 +1461,7 @@ impl<'a> View<'a> {
         }
         let on = self.direct_input_on();
         Some(DirectInputSwitch {
-            label: DIRECT_INPUT_LABEL,
+            label: t(DIRECT_INPUT_LABEL),
             description: self.direct_input_description(),
             on,
             push_to_talk_warning: (!on && self.push_to_talk_desktop_only())
@@ -1428,22 +1479,25 @@ impl<'a> View<'a> {
         let trigger = self.trigger(action);
         let focused = match place {
             HintPlace::Row => product(WORKS_WHILE_FOCUSED),
-            HintPlace::VoiceTab => product(IN_APP_KEY)
-                .replace("{settingsTabName}", SettingsTab::Keybinds.label())
-                .replace("{sectionName}", TITLE),
+            HintPlace::VoiceTab => tf!(
+                IN_APP_KEY,
+                productName = APP_NAME,
+                settingsTabName = SettingsTab::Keybinds.label(),
+                sectionName = t(TITLE)
+            ),
         };
         Some(RowHint {
             focused,
             trigger: show_trigger.then(|| {
                 trigger.map_or_else(
-                    || SYSTEM_WIDE_NOT_ASSIGNED.to_owned(),
-                    |trigger| SYSTEM_WIDE_TRIGGER.replace("{trigger}", trigger),
+                    || t(SYSTEM_WIDE_NOT_ASSIGNED).to_owned(),
+                    |trigger| tf!(SYSTEM_WIDE_TRIGGER, trigger = trigger),
                 )
             }),
             extra_modifiers: (show_trigger
                 && action.kind() == ShortcutKind::Hold
                 && trigger.is_some_and(|trigger| !trigger_has_modifiers(trigger)))
-            .then_some(EXTRA_MODIFIERS),
+            .then_some(t(EXTRA_MODIFIERS)),
             gnome_hold: if show_trigger && place == HintPlace::Row {
                 self.gnome_hold(action, trigger)
             } else {
@@ -1461,8 +1515,8 @@ impl<'a> View<'a> {
             _ => WINDOWS_NONE,
         };
         WindowsLine {
-            state,
-            note: WINDOWS_ELEVATED_NOTE,
+            state: t(state),
+            note: t(WINDOWS_ELEVATED_NOTE),
         }
     }
 }
@@ -1473,12 +1527,12 @@ fn trigger_has_modifiers(trigger: &str) -> bool {
 }
 
 /// `getGnomeHoldWarning`.
-const fn gnome_hold_warning(action: ShortcutAction) -> &'static str {
-    match action {
+fn gnome_hold_warning(action: ShortcutAction) -> &'static str {
+    t(match action {
         ShortcutAction::PushToTalk => GNOME_HOLD_WARNING_PUSH_TO_TALK,
         ShortcutAction::PushToMute => GNOME_HOLD_WARNING_PUSH_TO_MUTE,
         _ => GNOME_HOLD_WARNING_GENERIC,
-    }
+    })
 }
 
 /// The "System-wide shortcuts" section (`SystemShortcutsSection`): on Windows one line with
@@ -1541,9 +1595,9 @@ pub fn ptt_notice(app: &App) -> Option<String> {
     let text = match &view.portal.state {
         PortalState::Unknown | PortalState::Probing | PortalState::Reconnecting => return None,
         PortalState::NotSetUp => product(PTT_NOT_SET_UP),
-        PortalState::Binding => WAITING_FOR_DESKTOP.to_owned(),
+        PortalState::Binding => t(WAITING_FOR_DESKTOP).to_owned(),
         PortalState::Declined => product(PTT_DECLINED),
-        PortalState::Error(_) => ERROR.to_owned(),
+        PortalState::Error(_) => t(ERROR).to_owned(),
         PortalState::Unsupported => product(PTT_UNSUPPORTED),
         PortalState::Bound { triggers } => {
             if view.hyprland() {
@@ -1560,7 +1614,7 @@ pub fn ptt_notice(app: &App) -> Option<String> {
                     {
                         warning.to_owned()
                     } else if view.kde_recommendation() {
-                        KDE_PUSH_TO_TALK_RECOMMENDATION.to_owned()
+                        t(KDE_PUSH_TO_TALK_RECOMMENDATION).to_owned()
                     } else {
                         return None;
                     }
@@ -1568,7 +1622,7 @@ pub fn ptt_notice(app: &App) -> Option<String> {
                 None => match view.env.desktop {
                     Desktop::Kde { .. } => product(PTT_UNASSIGNED_KDE),
                     Desktop::Gnome => product(PTT_UNASSIGNED_GNOME),
-                    Desktop::Hyprland | Desktop::Other => PTT_UNASSIGNED_OTHER.to_owned(),
+                    Desktop::Hyprland | Desktop::Other => t(PTT_UNASSIGNED_OTHER).to_owned(),
                 },
             }
         }

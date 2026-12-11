@@ -1,0 +1,13 @@
+Welcome back
+Instance
+https://your-instance.example
+Email or username
+
+Password
+
+Forgot your password?
+
+Log in
+Sign in with your browser
+Need an account?
+Register

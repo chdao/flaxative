@@ -14,6 +14,7 @@
 use std::fmt;
 use std::ops::Range;
 
+use flaxative_i18n::{msg, t, tf};
 use fluxer_proto::{Snowflake, UserPrivate};
 
 use crate::App;
@@ -74,25 +75,27 @@ pub struct ProfilePage {
 
 /// `VERIFY_YOUR_EMAIL_BEFORE_EDITING_YOUR_PROFILE_YOU_DESCRIPTOR` (`MyProfileTab.tsx:109`).
 pub const CONFIRM_EMAIL_TO_EDIT: &str =
-    "Confirm your email before editing your profile. You can still preview it here.";
+    msg!("Confirm your email before editing your profile. You can still preview it here.");
 /// `accountGateReason` for `PROFILE_CUSTOMIZE` (`AccountGatePresentation.tsx:129, 247, 456`).
-pub const ADD_EMAIL_TO_EDIT: &str = "Add an email to edit your profile.";
+pub const ADD_EMAIL_TO_EDIT: &str = msg!("Add an email to edit your profile.");
 pub const ADD_EMAIL_AND_PASSWORD_TO_EDIT: &str =
-    "Add an email and a password to edit your profile.";
-pub const SET_PASSWORD_TO_EDIT: &str = "Set a password to edit your profile.";
+    msg!("Add an email and a password to edit your profile.");
+pub const SET_PASSWORD_TO_EDIT: &str = msg!("Set a password to edit your profile.");
 /// `ACCOUNT_LIMITED_NOTICE_DESCRIPTOR` (`AccountLimitUtils.ts:10`).
 pub const ACCOUNT_LIMITED: &str =
-    "Messaging is paused on your account. Check your email for a quick step to continue.";
+    msg!("Messaging is paused on your account. Check your email for a quick step to continue.");
 /// `UnclaimedAccountAlert.tsx`: the title, and its text by what the account needs
 /// (`AccountGatePresentation.tsx:545-581`).
-pub const UNCLAIMED_ACCOUNT: &str = "Unclaimed account";
+pub const UNCLAIMED_ACCOUNT: &str = msg!("Unclaimed account");
 pub const UNCLAIMED_ADD_EMAIL: &str =
-    "This account is unclaimed. Add an email to sign in on other devices.";
+    msg!("This account is unclaimed. Add an email to sign in on other devices.");
 pub const UNCLAIMED_SET_PASSWORD: &str =
-    "This account has no password yet. Set a password to sign in on other devices.";
-pub const UNCLAIMED_USERNAME: &str = "Your account is not yet claimed. Without a username and \
+    msg!("This account has no password yet. Set a password to sign in on other devices.");
+pub const UNCLAIMED_USERNAME: &str = msg!(
+    "Your account is not yet claimed. Without a username and \
      password, you won't be able to sign in from other devices and you could lose access to \
-     your account. Claim your account now to secure it.";
+     your account. Claim your account now to secure it."
+);
 
 /// What a restricted account still needs (`resolveVerificationNeed`): an unverified one
 /// confirms its email; an unclaimed one sets a password where people sign in with a
@@ -154,13 +157,13 @@ pub fn gates(app: &App, me: &UserPrivate) -> (Option<&'static str>, Option<&'sta
 }
 
 /// `BADGES_DESCRIPTION_DESCRIPTOR` and the section's other texts (`ProfileBadgeSettings.tsx`).
-pub const BADGES: &str = "Badges";
-pub const BADGES_DESCRIPTION: &str = "Choose which badges other people see on your profile.";
-pub const NO_BADGES: &str = "You don't have any badges yet.";
-pub const BADGES_LOAD_FAILED: &str = "Your badges couldn't be loaded.";
-pub const TRY_AGAIN: &str = "Try again";
+pub const BADGES: &str = msg!("Badges");
+pub const BADGES_DESCRIPTION: &str = msg!("Choose which badges other people see on your profile.");
+pub const NO_BADGES: &str = msg!("You don't have any badges yet.");
+pub const BADGES_LOAD_FAILED: &str = msg!("Your badges couldn't be loaded.");
+pub const TRY_AGAIN: &str = msg!("Try again");
 pub const VISIONARY_NUMBER_NEEDS_VISIONARY: &str =
-    "Shown only when your Visionary badge is visible and not masked.";
+    msg!("Shown only when your Visionary badge is visible and not masked.");
 /// `DEFAULT_PREMIUM_PRODUCT_NAME`: the instance names no other (`branding` is not read).
 pub const PREMIUM_PRODUCT_NAME: &str = "Plutonium";
 
@@ -217,9 +220,13 @@ fn variants_of(key: &str, values: crate::profile_edit::badges::BadgeVariants) ->
     };
     let purchase_date = VariantRow {
         variant: V::PremiumTimestampHidden,
-        label: format!("Hide {product} purchase date"),
-        description: Some(format!(
-            "Remove when you first bought {product} from your badge"
+        label: tf!(
+            "Hide {premiumProductName} purchase date",
+            premiumProductName = product
+        ),
+        description: Some(tf!(
+            "Remove when you first bought {product} from your badge",
+            product = product
         )),
         on: values.premium_badge_timestamp_hidden,
         enabled: true,
@@ -228,9 +235,12 @@ fn variants_of(key: &str, values: crate::profile_edit::badges::BadgeVariants) ->
         "visionary" => vec![
             VariantRow {
                 variant: V::PremiumMasked,
-                label: "Mask Visionary as subscription".to_owned(),
+                label: t(msg!("Mask Visionary as subscription")).to_owned(),
                 description: Some(
-                    "Show your Visionary as a regular subscription instead".to_owned(),
+                    t(msg!(
+                        "Show your Visionary as a regular subscription instead"
+                    ))
+                    .to_owned(),
                 ),
                 on: values.premium_badge_masked,
                 enabled: true,
@@ -241,14 +251,14 @@ fn variants_of(key: &str, values: crate::profile_edit::badges::BadgeVariants) ->
         "operator_pass" => vec![
             VariantRow {
                 variant: V::OperatorPassTimestampHidden,
-                label: "Hide when you got your Operator Pass".to_owned(),
+                label: t(msg!("Hide when you got your Operator Pass")).to_owned(),
                 description: None,
                 on: values.operator_pass_badge_timestamp_hidden,
                 enabled: true,
             },
             VariantRow {
                 variant: V::OperatorPassCountHidden,
-                label: "Hide how many Operator Passes you have".to_owned(),
+                label: t(msg!("Hide how many Operator Passes you have")).to_owned(),
                 description: None,
                 on: values.operator_pass_badge_count_hidden,
                 enabled: true,
@@ -454,8 +464,8 @@ pub fn page(app: &App) -> ProfilePage {
         notice: app.profile_edit.notice,
         timezone: draft.timezone,
         timezone_privacy: draft.timezone_privacy,
-        locked,
-        unclaimed,
+        locked: locked.map(t),
+        unclaimed: unclaimed.map(t),
         errors: app.profile_edit.errors.clone(),
         badges,
     }
@@ -521,7 +531,9 @@ impl fmt::Debug for BioEditorModel {
 /// `fork:fluxer_app/src/features/user/utils/UserMessageDescriptors.ts:130`, used by
 /// `MP/MyProfileTab.tsx:956-960`); the same text as `flaxative-ui`'s
 /// `profile::BIO_PLACEHOLDER`, which the plain bio box still shows.
-pub const BIO_PLACEHOLDER: &str = "Doc, I'm from the future. I came here in a time machine that you invented. Now, I need your help to get back to the year 1985.";
+pub const BIO_PLACEHOLDER: &str = msg!(
+    "Doc, I'm from the future. I came here in a time machine that you invented. Now, I need your help to get back to the year 1985."
+);
 
 /// The bio's rich field (Bio editor spec §8.2, §5.10, §5.11); the empty model while logged
 /// out.
@@ -557,7 +569,7 @@ pub fn bio_editor(app: &App) -> BioEditorModel {
                 settings: &app.chat.settings,
             };
             let placeholder = non_empty(me.bio.as_deref()).map_or_else(
-                || BIO_PLACEHOLDER.to_owned(),
+                || t(BIO_PLACEHOLDER).to_owned(),
                 |bio| crate::profile_edit::bio::filled(&bio, &app.session, &env).text,
             );
             (
@@ -571,7 +583,7 @@ pub fn bio_editor(app: &App) -> BioEditorModel {
             let page = page(app);
             (
                 page.bio_length,
-                BIO_PLACEHOLDER.to_owned(),
+                t(BIO_PLACEHOLDER).to_owned(),
                 page.locked.is_some(),
                 false,
                 page.errors.bio,
@@ -617,11 +629,10 @@ fn bio_popup(app: &App, state: &AutocompleteState) -> Option<AutocompleteModel> 
 /// CharacterCountMessages.ts:5-8`): "{n} characters left", "1 character left".
 #[must_use]
 pub fn characters_left(left: usize) -> String {
-    if left == 1 {
-        "1 character left".to_owned()
-    } else {
-        format!("{left} characters left")
-    }
+    tf!(
+        "{remaining, plural, one {# character left} other {# characters left}}",
+        remaining = left
+    )
 }
 
 /// The settings screen's unsaved-changes bar: `None` while the form of the scope is clean or
@@ -736,11 +747,11 @@ pub fn username(app: &App) -> Option<UsernameModel> {
         tag: tags.then(|| TagField {
             discriminator: change.discriminator.clone(),
             editable: custom,
-            note: (!custom).then_some(if session.premium_features {
+            note: (!custom).then_some(t(if session.premium_features {
                 crate::profile_edit::username::TAG_PREMIUM
             } else {
                 crate::profile_edit::username::TAG_UNAVAILABLE
-            }),
+            })),
             error: custom
                 .then(|| {
                     crate::profile_edit::username::tag_error(
@@ -760,23 +771,28 @@ pub fn username(app: &App) -> Option<UsernameModel> {
 
 /// `PROFILE_TYPE_DESCRIPTOR` (`app/user/utils/UserMessageDescriptors.ts:688`): the
 /// selector's label.
-pub const PROFILE_TYPE: &str = "Profile type";
+pub const PROFILE_TYPE: &str = msg!("Profile type");
 /// `GLOBAL_PROFILE_DESCRIPTOR` (`UserMessageDescriptors.ts:683`): the selector's first entry.
-pub const GLOBAL_PROFILE: &str = "Global profile";
+pub const GLOBAL_PROFILE: &str = msg!("Global profile");
 /// The line under the selector in a community scope (`ProfileTypeSelector.tsx:91-98`).
-pub const EDITING_COMMUNITY_PROFILE: &str = "You are editing your per-community profile. This \
-     profile will only be visible in this community and will override your global profile.";
+pub const EDITING_COMMUNITY_PROFILE: &str = msg!(
+    "You are editing your per-community profile. This \
+     profile will only be visible in this community and will override your global profile."
+);
 /// The notice without per-community profiles (`MyProfileTab.tsx:902-904`).
-pub const NOT_ENABLED_NOTICE: &str = "Customizing your avatar, banner, accent color, and bio \
+pub const NOT_ENABLED_NOTICE: &str = msg!(
+    "Customizing your avatar, banner, accent color, and bio \
      for individual communities is not enabled on this instance. Community nicknames and \
-     pronouns are available for everyone.";
+     pronouns are available for everyone."
+);
 /// The section's line with the email not confirmed, in a community scope
 /// (`MyProfileTab.tsx:105-108`).
-pub const CONFIRM_EMAIL_TO_EDIT_COMMUNITY: &str =
-    "Confirm your email before editing this community profile. You can still preview it here.";
+pub const CONFIRM_EMAIL_TO_EDIT_COMMUNITY: &str = msg!(
+    "Confirm your email before editing this community profile. You can still preview it here."
+);
 /// Flaxative's own (spec §5.2): the community's profile could not be fetched; "Try again"
 /// ([`TRY_AGAIN`]) beside it.
-pub const COMMUNITY_LOAD_FAILED: &str = "Your community profile couldn't be loaded.";
+pub const COMMUNITY_LOAD_FAILED: &str = msg!("Your community profile couldn't be loaded.");
 
 /// The "Profile type" selector (spec §3.1, §9.2): "Global profile", then the user's
 /// communities.
@@ -1004,11 +1020,11 @@ pub fn community(app: &App) -> Option<CommunityPage> {
     let rights = rights(app, guild_id);
     // The global page's gates, with the community wording for the email (spec §5.11).
     let locked = gates(app, me).0.map(|line| {
-        if line == CONFIRM_EMAIL_TO_EDIT {
+        t(if line == CONFIRM_EMAIL_TO_EDIT {
             CONFIRM_EMAIL_TO_EDIT_COMMUNITY
         } else {
             line
-        }
+        })
     });
     Some(CommunityPage::Ready(Box::new(CommunityForm {
         guild_name: app

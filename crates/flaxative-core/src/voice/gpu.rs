@@ -14,6 +14,8 @@
 //! the "Encoding GPU" setting ([`EncoderGpu::id`]) is tried alone, then software; a picked GPU
 //! that is not (or no longer) there is "Automatic".
 
+use flaxative_i18n::{msg, t, tf};
+
 /// What kind of GPU, as the graphics driver reports it (Vulkan's `VkPhysicalDeviceType`
 /// through wgpu, DXGI on Windows).
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
@@ -25,13 +27,14 @@ pub enum GpuKind {
 }
 
 impl GpuKind {
-    /// The word the logs and the settings use.
+    /// The word the logs and the settings use, in English (the settings translate it,
+    /// [`EncoderGpu::label`]).
     #[must_use]
     pub const fn word(self) -> &'static str {
         match self {
-            Self::Discrete => "discrete",
-            Self::Integrated => "integrated",
-            Self::Unknown => "unknown type",
+            Self::Discrete => msg!("discrete"),
+            Self::Integrated => msg!("integrated"),
+            Self::Unknown => msg!("unknown type"),
         }
     }
 
@@ -64,8 +67,12 @@ impl EncoderGpu {
     /// Its entry in the "Encoding GPU" setting: `NVIDIA GeForce RTX 5090 (discrete, display)`.
     #[must_use]
     pub fn label(&self) -> String {
-        let display = if self.display { ", display" } else { "" };
-        format!("{} ({}{display})", self.name, self.kind.word())
+        let kind = t(self.kind.word());
+        if self.display {
+            tf!("{name} ({kind}, display)", name = self.name, kind = kind)
+        } else {
+            tf!("{name} ({kind})", name = self.name, kind = kind)
+        }
     }
 }
 

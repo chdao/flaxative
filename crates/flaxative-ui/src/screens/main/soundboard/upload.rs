@@ -20,6 +20,7 @@ use flaxative_core::voice::{
     UploadError, UploadState,
 };
 use flaxative_core::{App, UserAction};
+use flaxative_i18n::{msg, t, tc, tf};
 use fluxer_proto::Snowflake;
 use iced::widget::{Space, column, container, row, slider, text};
 use iced::{Center, Fill, Pixels, border};
@@ -32,17 +33,17 @@ use crate::theme::fonts::FONT_SANS_SEMIBOLD;
 use crate::theme::palette;
 use crate::widgets::text_input::{error_text, field, input};
 
-pub const TITLE: &str = "Upload a sound";
-pub const FILE_LABEL: &str = "Sound file";
-pub const FILE_PLACEHOLDER: &str = "Path to an MP3, OGG, M4A or WAV file, or drop one here";
-pub const BROWSE: &str = "Browse…";
-pub const NAME_LABEL: &str = "Sound name";
-pub const VOLUME_LABEL: &str = "Volume";
-pub const CANCEL: &str = "Cancel";
-pub const UPLOAD: &str = "Upload";
-pub const UPLOADING: &str = "Uploading...";
-pub const UPLOADED: &str = "Sound uploaded.";
-pub const NO_FILE: &str = "Choose a sound file.";
+pub const TITLE: &str = msg!("Upload a sound");
+pub const FILE_LABEL: &str = msg!("Sound file");
+pub const FILE_PLACEHOLDER: &str = msg!("Path to an MP3, OGG, M4A or WAV file, or drop one here");
+pub const BROWSE: &str = msg!("Browse…");
+pub const NAME_LABEL: &str = msg!("Sound name");
+pub const VOLUME_LABEL: &str = msg!(ctx: "soundboard-sound", "Volume");
+pub const CANCEL: &str = msg!("Cancel");
+pub const UPLOAD: &str = msg!("Upload");
+pub const UPLOADING: &str = msg!("Uploading...");
+pub const UPLOADED: &str = msg!("Sound uploaded.");
+pub const NO_FILE: &str = msg!("Choose a sound file.");
 
 /// `.modal { width: 27.5rem }`-sized card.
 const WIDTH: f32 = 440.0;
@@ -219,7 +220,7 @@ pub fn update(form: &mut Form, message: Message) -> Outcome {
         Message::Submit => {
             let path = form.path.trim();
             if path.is_empty() {
-                form.read_error = Some(NO_FILE.to_owned());
+                form.read_error = Some(t(NO_FILE).to_owned());
                 return Outcome::None;
             }
             if form.reading {
@@ -346,8 +347,8 @@ pub fn model(form: &Form, app: &App) -> UploadModel {
     let (error, status) = match (&form.read_error, form.submitted, upload) {
         (Some(error), _, _) => (Some(error.clone()), None),
         (None, true, UploadState::Failed(error)) => (Some(upload_error(error)), None),
-        (None, true, UploadState::Uploading { .. }) => (None, Some(UPLOADING)),
-        (None, true, UploadState::Idle) => (None, Some(UPLOADED)),
+        (None, true, UploadState::Uploading { .. }) => (None, Some(t(UPLOADING))),
+        (None, true, UploadState::Idle) => (None, Some(t(UPLOADED))),
         (None, false, _) => (None, None),
     };
     UploadModel {
@@ -362,17 +363,22 @@ pub fn model(form: &Form, app: &App) -> UploadModel {
 #[must_use]
 pub fn upload_error(error: &UploadError) -> String {
     match error {
-        UploadError::NameLength => format!(
-            "Sound name must be between {SOUND_NAME_MIN_CHARS} and {SOUND_NAME_MAX_CHARS} characters."
+        UploadError::NameLength => tf!(
+            msg!("Sound name must be between {min} and {max} characters."),
+            min = SOUND_NAME_MIN_CHARS,
+            max = SOUND_NAME_MAX_CHARS
         ),
-        UploadError::TooLarge => format!(
-            "Sound file must be {} MB or smaller.",
-            MAX_SOUND_BYTES / (1024 * 1024)
+        UploadError::TooLarge => tf!(
+            msg!("Sound file must be {size} MB or smaller."),
+            size = MAX_SOUND_BYTES / (1024 * 1024)
         ),
-        UploadError::UnsupportedFormat => "Sound must be an MP3, OGG, M4A or WAV file.".to_owned(),
-        UploadError::TooManySounds => {
-            format!("This community already has {MAX_GUILD_SOUNDS} sounds.")
+        UploadError::UnsupportedFormat => {
+            t(msg!("Sound must be an MP3, OGG, M4A or WAV file.")).to_owned()
         }
+        UploadError::TooManySounds => tf!(
+            msg!("This community already has {count, plural, one {# sound} other {# sounds}}."),
+            count = MAX_GUILD_SOUNDS
+        ),
         UploadError::Rejected(reason) => reason.clone(),
     }
 }
@@ -386,24 +392,26 @@ pub fn view<'a>(
 ) -> Element<'a, Message> {
     let file = row![
         container(field(
-            FILE_LABEL,
-            input(FILE_PLACEHOLDER, &form.path).on_input(Message::Path),
+            t(FILE_LABEL),
+            input(t(FILE_PLACEHOLDER), &form.path).on_input(Message::Path),
             None,
         ))
         .width(Fill),
-        crate::widgets::button::secondary(BROWSE)
+        crate::widgets::button::secondary(t(BROWSE))
             .on_press_maybe((!form.reading).then_some(Message::Browse)),
     ]
     .spacing(8)
     .align_y(iced::Bottom);
     let name = field(
-        NAME_LABEL,
+        t(NAME_LABEL),
         input("", &form.name).on_input(Message::Name),
         None,
     );
     let volume = column![
         row![
-            text(VOLUME_LABEL).size(TEXT_SIZE).width(Fill),
+            text(tc("soundboard-sound", VOLUME_LABEL))
+                .size(TEXT_SIZE)
+                .width(Fill),
             text(format!("{} %", form.volume))
                 .size(TEXT_SIZE)
                 .style(palette::text::muted),
@@ -424,8 +432,8 @@ pub fn view<'a>(
     };
     let buttons = row![
         Space::new().width(Fill),
-        crate::widgets::button::secondary(CANCEL).on_press(Message::Cancel),
-        crate::widgets::button::primary(UPLOAD)
+        crate::widgets::button::secondary(t(CANCEL)).on_press(Message::Cancel),
+        crate::widgets::button::primary(t(UPLOAD))
             .on_press_maybe(model.can_submit.then_some(Message::Submit)),
     ]
     .spacing(8)
@@ -433,7 +441,7 @@ pub fn view<'a>(
 
     container(
         column![
-            text(TITLE)
+            text(t(TITLE))
                 .size(TITLE_SIZE)
                 .line_height(Pixels(24.0))
                 .font(FONT_SANS_SEMIBOLD),

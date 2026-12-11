@@ -6,6 +6,8 @@
 //! texts are new (there is no original overlay to copy): "+N more", "Ada joined", "Ada left",
 //! "Reconnecting…".
 
+use flaxative_i18n::{msg, t, tf};
+
 use super::settings::{OverlayCorner, OverlaySize};
 
 /// The most rows the panel lists; beyond them the last line is "+N more" (spec §8.1).
@@ -51,7 +53,7 @@ impl OverlayFrame {
     /// The last line's text, "+N more"; `None` when no one is left out.
     #[must_use]
     pub fn more_text(&self) -> Option<String> {
-        (self.more > 0).then(|| format!("+{} more", self.more))
+        (self.more > 0).then(|| tf!("+{count} more", count = self.more))
     }
 }
 
@@ -121,8 +123,8 @@ impl OverlayNote {
     #[must_use]
     pub fn text(&self) -> String {
         match self.kind {
-            NoteKind::Joined => format!("{} joined", self.name),
-            NoteKind::Left => format!("{} left", self.name),
+            NoteKind::Joined => tf!("{name} joined", name = self.name),
+            NoteKind::Left => tf!("{name} left", name = self.name),
         }
     }
 }
@@ -144,9 +146,9 @@ pub enum Banner {
 impl Banner {
     /// What the line says.
     #[must_use]
-    pub const fn text(self) -> &'static str {
+    pub fn text(self) -> &'static str {
         match self {
-            Self::Reconnecting => "Reconnecting…",
+            Self::Reconnecting => t(msg!("Reconnecting…")),
         }
     }
 }

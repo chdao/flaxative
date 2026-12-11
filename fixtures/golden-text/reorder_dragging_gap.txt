@@ -1,0 +1,9 @@
+TEXT CHANNELS
+# general
+# random
+# announcements
+# off-topic
+VOICE CHANNELS
+Hangout
+Music
+

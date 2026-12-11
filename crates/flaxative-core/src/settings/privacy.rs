@@ -30,6 +30,7 @@
 
 use std::time::Duration;
 
+use flaxative_i18n::{msg, t};
 use fluxer_proto::models::UserSettingsPatch;
 use fluxer_proto::{
     FriendSourceFlags, GatewayEvent, GroupDmAddFlags, IncomingCallFlags, Snowflake, Timestamp,
@@ -54,9 +55,9 @@ pub const VOICE_ACTIVITY_COOLDOWN: Duration = Duration::from_secs(24 * 60 * 60);
 pub const ADULT_UNKNOWN: bool = false;
 
 /// `ActiveNowTab.tsx:66` (`TOAST_SUCCESS_DESCRIPTOR`).
-pub const VOICE_ACTIVITY_UPDATED: &str = "Voice activity sharing updated";
+pub const VOICE_ACTIVITY_UPDATED: &str = msg!("Voice activity sharing updated");
 /// `ActiveNowTab.tsx:70` (`TOAST_ERROR_DESCRIPTOR`).
-pub const VOICE_ACTIVITY_FAILED: &str = "Couldn't update voice activity sharing right now";
+pub const VOICE_ACTIVITY_FAILED: &str = msg!("Couldn't update voice activity sharing right now");
 
 /// The refusal of a second change within [`VOICE_ACTIVITY_COOLDOWN`] (a validation code).
 const ON_COOLDOWN: &str = "VOICE_ACTIVITY_SHARING_ON_COOLDOWN";
@@ -593,7 +594,7 @@ pub(crate) fn reduce(
                 voice.set_to = Some(sent.value);
                 voice.changed_at = user.last_voice_activity_sharing_change_at.or(Some(sent.at));
                 voice.refused_until = None;
-                *toast = Some(VOICE_ACTIVITY_UPDATED.to_owned());
+                *toast = Some(t(VOICE_ACTIVITY_UPDATED).to_owned());
             }
         }
         CoreEvent::EffectFailed { id, error } => {
@@ -608,7 +609,7 @@ pub(crate) fn reduce(
                 } if code == ON_COOLDOWN => cooldown_end(voice, ctx.me),
                 _ => None,
             };
-            *toast = Some(VOICE_ACTIVITY_FAILED.to_owned());
+            *toast = Some(t(VOICE_ACTIVITY_FAILED).to_owned());
         }
         _ => {}
     }

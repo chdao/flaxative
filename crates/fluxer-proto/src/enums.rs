@@ -173,6 +173,20 @@ wire_enum_u16! {
     }
 }
 
+/// The server's default: the latest activity first.
+impl Default for ForumSortOrder {
+    fn default() -> Self {
+        Self::LatestActivity
+    }
+}
+
+/// No preference (the original shows a list).
+impl Default for ForumLayout {
+    fn default() -> Self {
+        Self::Default
+    }
+}
+
 wire_enum_u8! {
     /// What a member must have done before they can take part in a community
     /// (`GuildVerificationLevel`, `C/GuildConstants.ts:13-18`). The server reads a retired `4`
@@ -206,6 +220,17 @@ wire_enum_u8! {
         Disabled = 0,
         MembersWithoutRoles = 1,
         AllMembers = 2,
+    }
+}
+
+wire_enum_u8! {
+    /// Whether a community, category or channel shows a content warning of its own
+    /// (`ContentWarningLevel`, `C/GuildConstants.ts:116-119`). A channel's `Inherit` follows its
+    /// category, then the community.
+    ContentWarningLevel {
+        Inherit = 0,
+        /// Members see a notice once before they open it.
+        ContentWarning = 1,
     }
 }
 

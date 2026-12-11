@@ -1,0 +1,39 @@
+Forked
+Overview
+Roles
+Moderation
+EXPRESSIONS
+Soundboard
+PEOPLE
+Members
+Invites
+Bans
+Delete community
+Overview
+Branding
+Icon
+Upload icon
+Remove
+Name
+Forked
+Detached banner
+Shows the banner in its own section below the community header.
+Banner
+Upload banner
+Remove
+Idle settings
+AFK / idle channel
+Hangout
+AFK timeout
+System & welcome
+Destination channel
+general
+Hide join messages
+Default notifications
+Default notification settings
+Advanced
+Change icon
+Upload a file
+PNG, JPEG, WebP, GIF, APNG, AVIF, HEIC, HEIF, JXL, SVG. Max 10MB. Recommended: 512×512px
+Klipy
+Search GIFs and pick your favorite

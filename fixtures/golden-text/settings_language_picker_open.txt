@@ -1,0 +1,137 @@
+Search settings…
+YOUR ACCOUNT
+Profile
+Account
+Accounts
+Privacy
+Connections
+Authorized apps
+Blocked users
+Devices
+APP SETTINGS
+Appearance
+Themes
+Notifications
+Chat
+Voice & video
+Accessibility
+Language
+Shortcuts
+Desktop app
+Advanced
+DEVELOPER
+Applications
+Embed debugger
+Design system
+Language
+Interface language
+Search languages…
+Regional format
+Same as language
+11/24/2026, 2:30 PM · 1,234.56
+Dates, times and numbers follow this format. Prices stay in the currency of your billing country.
+Time format
+Regional format: 2:30 PM
+2:30 PM
+14:30
+Date format
+Regional format: 11/24/2026, 2:30 PM
+2026-11-24 14:30
+24/11/2026 2:30 PM
+11/24/2026 2:30 PM
+Spellcheck
+Enable spellcheck
+Languages
+Detect while typing
+Personal dictionary
+Add a word…
+Add
+No personal words yet.
+العربية
+Arabic
+Беларуская
+Belarusian
+Български
+Bulgarian
+বাংলা
+Bangla
+Català
+Catalan
+Čeština
+Czech
+Dansk
+Danish
+Deutsch
+German
+Ελληνικά
+Greek
+English
+English
+English (US)
+English (US)
+Español (Latinoamérica)
+Spanish (Latin America)
+Español (España)
+Spanish (Spain)
+Suomi
+Finnish
+Filipino
+Filipino
+Français
+French
+עברית
+Hebrew
+हिन्दी
+Hindi
+Hrvatski
+Croatian
+Magyar
+Hungarian
+Bahasa Indonesia
+Indonesian
+Italiano
+Italian
+日本語
+Japanese
+한국어
+Korean
+Lietuvių
+Lithuanian
+Latviešu
+Latvian
+Nederlands
+Dutch
+Norsk
+Norwegian
+Polski
+Polish
+Português (Brasil)
+Portuguese (Brazil)
+Português (Portugal)
+Portuguese (Portugal)
+Română
+Romanian
+Русский
+Russian
+Slovenčina
+Slovak
+Slovenščina
+Slovenian
+Shqip
+Albanian
+Svenska
+Swedish
+ไทย
+Thai
+toki pona
+Toki Pona
+Türkçe
+Turkish
+Українська
+Ukrainian
+Tiếng Việt
+Vietnamese
+中文 (简体)
+Chinese (simplified)
+中文 (繁體)
+Chinese (traditional)

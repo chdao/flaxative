@@ -32,6 +32,7 @@ use flaxative_core::admin::roles::{
 };
 use flaxative_core::menus::{MenuItemKind, MenuModel, MenuRow};
 use flaxative_core::{App, UserAction};
+use flaxative_i18n::{msg, t};
 use fluxer_proto::{Permissions, Snowflake};
 use iced::widget::text::Wrapping;
 use iced::widget::tooltip::Position;
@@ -49,12 +50,12 @@ use crate::widgets::reorder::{self, Accepts, Drop, DropTarget};
 use crate::widgets::tooltip::tooltip_for;
 
 /// `ROLES_DESCRIPTOR`: the list's title.
-pub const ROLES: &str = "Roles";
+pub const ROLES: &str = msg!("Roles");
 /// `BACK_TO_SETTINGS_DESCRIPTOR`: above the list, back to the tabs.
-pub const BACK_TO_SETTINGS: &str = "Back to settings";
+pub const BACK_TO_SETTINGS: &str = msg!("Back to settings");
 /// `BACK_TO_ROLES_DESCRIPTOR` (`DesktopGuildSettingsView.tsx`): above the tabs while the Roles
 /// tab is open, back to the list.
-pub const BACK_TO_ROLES: &str = "Back to roles";
+pub const BACK_TO_ROLES: &str = msg!("Back to roles");
 /// `DEFAULT_ROLE_COLOR_HEX` (`PermissionComponents.tsx`): the dot of a role without colour.
 pub const DEFAULT_ROLE_COLOR: u32 = 0x0099_aab5;
 
@@ -332,7 +333,7 @@ pub fn sidebar<'a>(model: &RolesModel, _state: &State) -> Element<'a, Message> {
     };
     let back = below(
         sidebar_button(
-            BACK_TO_SETTINGS,
+            t(BACK_TO_SETTINGS),
             Some(IconName::ArrowLeftFill),
             None,
             BUTTON_HEIGHT,
@@ -341,7 +342,7 @@ pub fn sidebar<'a>(model: &RolesModel, _state: &State) -> Element<'a, Message> {
         BLOCK_GAP,
     );
     let title = container(
-        text(ROLES.to_uppercase())
+        text(t(ROLES).to_uppercase())
             .size(TITLE_SIZE)
             .font(FONT_SANS_SEMIBOLD)
             .style(|theme: &Theme| text::Style {
@@ -355,7 +356,7 @@ pub fn sidebar<'a>(model: &RolesModel, _state: &State) -> Element<'a, Message> {
     });
     let create = below(
         sidebar_button(
-            CREATE_ROLE,
+            t(CREATE_ROLE),
             Some(IconName::Plus),
             None,
             SMALL_HEIGHT,
@@ -391,7 +392,7 @@ pub fn sidebar<'a>(model: &RolesModel, _state: &State) -> Element<'a, Message> {
 pub fn dismissed_sidebar<'a, M: Clone + 'a>(tabs: Element<'a, M>, on_back: M) -> Element<'a, M> {
     let content = column![
         container(sidebar_button(
-            BACK_TO_ROLES,
+            t(BACK_TO_ROLES),
             None,
             Some(IconName::ArrowRightFill),
             BUTTON_HEIGHT,
@@ -481,7 +482,7 @@ fn role_row<'a>(role: &RoleRow) -> Element<'a, Message> {
                         theme.colors().text_primary_muted
                     }),
                 }),
-            ROLE_LOCKED,
+            t(ROLE_LOCKED),
             Position::Top,
         )
         .into()

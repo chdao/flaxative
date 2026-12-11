@@ -6,6 +6,8 @@ pub mod composer;
 pub mod content;
 pub mod cosmetics;
 pub mod keep_awake;
+// i18n Task 6.
+pub mod language_page;
 pub mod members;
 pub mod messages;
 pub mod profile;
@@ -34,6 +36,7 @@ pub use messages::{
     MessageListItem, TimelineItem, blocked_group_label, message_list, message_list_with_offset,
     timeline, timeline_with_offset,
 };
+pub use settings_pages::spellcheck;
 pub use sidebar::{
     ChannelIcon, DmAvatar, DmRowModel, DmWelcome, FriendPickerModel, FriendRow, RowClick,
     SidebarSection, can_view, channel_tree, dm_list, dm_name, dm_row, dm_welcome, drop_accepted,

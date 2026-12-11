@@ -51,6 +51,7 @@ use flaxative_core::social::{
     ConfirmRule, confirm_accept, confirm_rule, confirm_text, friend_name,
 };
 use flaxative_core::{App, UserAction};
+use flaxative_i18n::{Arg, Part, msg, t, t_rich, tf};
 use fluxer_proto::Snowflake;
 use iced::widget::text::LineHeight;
 use iced::widget::{
@@ -91,18 +92,24 @@ const PREVIEW_PADDING_Y: f32 = 8.0;
 pub(crate) const BACKDROP: Color = palette::BACKDROP;
 
 /// `PRO_TIP_LABEL_DESCRIPTOR`.
-pub const SHIFT_TIP_LABEL: &str = "Pro tip:";
-/// `HOLD_SHIFT_TO_SKIP_CONFIRMATION_BODY_DESCRIPTOR` with `SHIFT_KEY_DESCRIPTOR`.
+pub const SHIFT_TIP_LABEL: &str = msg!("Pro tip:");
+/// `HOLD_SHIFT_TO_SKIP_CONFIRMATION_BODY_DESCRIPTOR` with `SHIFT_KEY_DESCRIPTOR`, in English
+/// (what [`shift_tip`] writes in English; it is drawn from [`SHIFT_TIP_SENTENCE`]).
 pub const SHIFT_TIP: &str = "Hold Shift while choosing this action to skip this confirmation.";
+/// `HOLD_SHIFT_TO_SKIP_CONFIRMATION_BODY_DESCRIPTOR`, and the key's name
+/// (`SHIFT_KEY_DESCRIPTOR`).
+pub const SHIFT_TIP_SENTENCE: &str =
+    msg!("Hold {keyboardShortcut} while choosing this action to skip this confirmation.");
+const SHIFT_KEY: &str = msg!("Shift");
 /// `CANCEL_DESCRIPTOR`.
-pub const CANCEL: &str = "Cancel";
+pub const CANCEL: &str = msg!("Cancel");
 /// `CLOSE_DESCRIPTOR`: the only button of an alert (`Modal.DismissFooter`).
-pub const CLOSE: &str = "Close";
+pub const CLOSE: &str = msg!("Close");
 
 /// `DO_YOU_WANT_TO_SEND_THIS_PIN_BACK_DESCRIPTOR`: the pins popout's unpin question.
-pub const PINS_UNPIN_BODY: &str = "Send this pin back in time?";
+pub const PINS_UNPIN_BODY: &str = msg!("Send this pin back in time?");
 /// `UNPIN_IT_DESCRIPTOR`: the pins popout's unpin button.
-pub const PINS_UNPIN_PRIMARY: &str = "Unpin it";
+pub const PINS_UNPIN_PRIMARY: &str = msg!("Unpin it");
 
 /// Which confirm is shown.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -246,34 +253,41 @@ pub fn model(app: &App, state: &State) -> Option<ConfirmModel> {
     // `MessageCommands.tsx:119-123`, `MessageActionUtils.tsx:57-88`, `EmbedLink.tsx:59-78`.
     let (title, body, primary, danger, shift_tip) = match kind {
         Kind::Delete => (
-            "Delete message",
-            "Delete this message? Can't be undone.",
-            "Delete",
+            msg!("Delete message"),
+            msg!("Delete this message? Can't be undone."),
+            msg!("Delete"),
             true,
             true,
         ),
         Kind::Pin => (
-            "Pin message",
-            "Pin this message to the channel for everyone to see.",
-            "Pin",
+            msg!("Pin message"),
+            msg!("Pin this message to the channel for everyone to see."),
+            msg!("Pin"),
             false,
             true,
         ),
         // The pins popout's X asks its own (`ChannelPinsContent.tsx:36-46,112-128`), with no
         // tip (Shift skips it there too).
         Kind::Unpin if state.pins_unpin == Some((channel_id, message_id)) => (
-            "Unpin message",
+            msg!("Unpin message"),
             PINS_UNPIN_BODY,
             PINS_UNPIN_PRIMARY,
             false,
             false,
         ),
-        Kind::Unpin => ("Unpin message", "Unpin this message?", "Unpin", false, true),
+        Kind::Unpin => (
+            msg!("Unpin message"),
+            msg!("Unpin this message?"),
+            msg!("Unpin"),
+            false,
+            true,
+        ),
         Kind::SuppressEmbeds => (
-            "Suppress embeds",
-            "Are you sure you want to suppress all link embeds on this message? This action \
-             will hide all embeds from this message.",
-            "Suppress embeds",
+            msg!("Suppress embeds"),
+            msg!(
+                "Are you sure you want to suppress all link embeds on this message? This action will hide all embeds from this message."
+            ),
+            msg!("Suppress embeds"),
             true,
             false,
         ),
@@ -286,9 +300,9 @@ pub fn model(app: &App, state: &State) -> Option<ConfirmModel> {
             true,
         ),
         Kind::RemoveAllReactions => (
-            "Remove all reactions",
-            "Clear every reaction from this message?",
-            "Remove all",
+            msg!("Remove all reactions"),
+            msg!("Clear every reaction from this message?"),
+            msg!("Remove all"),
             true,
             false,
         ),
@@ -313,9 +327,9 @@ pub fn model(app: &App, state: &State) -> Option<ConfirmModel> {
     Some(ConfirmModel {
         kind,
         message: Some((channel_id, message_id)),
-        title: title.to_owned(),
-        body: body.to_owned(),
-        primary: primary.to_owned(),
+        title: t(title).to_owned(),
+        body: t(body).to_owned(),
+        primary: t(primary).to_owned(),
         danger,
         shift_tip,
         preview: kind != Kind::SuppressEmbeds,
@@ -324,11 +338,28 @@ pub fn model(app: &App, state: &State) -> Option<ConfirmModel> {
     })
 }
 
-/// The start of a refused transfer's message (`GroupOwnershipTransferFailedModal.tsx`).
-const TRANSFER_FAILED_PREFIX: &str = "Ownership could not be transferred to ";
+/// A refused transfer's message as the store writes it (`GroupOwnershipTransferFailedModal.tsx`).
+const TRANSFER_FAILED: &str =
+    msg!("Ownership could not be transferred to <0>{username}</0> at this time.");
+
+/// Whether `error`, the store's text, is a refused transfer's message
+/// ([`TRANSFER_FAILED`] in the interface language): it has the words around the name.
+fn transfer_failed(error: &str) -> bool {
+    let (mut before, mut after, mut seen_tag) = (String::new(), String::new(), false);
+    for part in t_rich(TRANSFER_FAILED, &[("username", Arg::Text(""))]) {
+        match part {
+            Part::Tag(..) => seen_tag = true,
+            Part::Text(words) if seen_tag => after.push_str(&words),
+            Part::Text(words) => before.push_str(&words),
+        }
+    }
+    !(before.is_empty() && after.is_empty())
+        && error.starts_with(&before)
+        && error.ends_with(&after)
+}
 
 /// `SOMETHING_WENT_WRONG_DESCRIPTOR`: the generic error modal's title.
-pub const SOMETHING_WENT_WRONG: &str = "Something went wrong";
+pub const SOMETHING_WENT_WRONG: &str = msg!("Something went wrong");
 
 /// Server administration 27's confirms, with the store's texts.
 fn admin(app: &App, confirm: &Confirm) -> Option<ConfirmModel> {
@@ -374,18 +405,18 @@ fn admin(app: &App, confirm: &Confirm) -> Option<ConfirmModel> {
         }
         Confirm::AnnouncementOff { followers, .. } => plain(
             Kind::AnnouncementOff,
-            admin_channel::STOP_BEING_ANNOUNCEMENT.to_owned(),
+            t(admin_channel::STOP_BEING_ANNOUNCEMENT).to_owned(),
             admin_channel::announcement_off_text(*followers),
-            admin_channel::CONVERT.to_owned(),
+            t(admin_channel::CONVERT).to_owned(),
             false,
         ),
         // `GuildDeleteModal.tsx`: "I changed my mind" and the red "Delete community" (the
         // secondary label is drawn by `view` for this kind).
         Confirm::DeleteGuild { .. } => plain(
             Kind::DeleteGuild,
-            admin_guild::DELETE_COMMUNITY.to_owned(),
-            admin_guild::DELETE_COMMUNITY_BODY.to_owned(),
-            admin_guild::DELETE_COMMUNITY.to_owned(),
+            t(admin_guild::DELETE_COMMUNITY).to_owned(),
+            t(admin_guild::DELETE_COMMUNITY_BODY).to_owned(),
+            t(admin_guild::DELETE_COMMUNITY).to_owned(),
             false,
         ),
         // `TransferOwnershipModal.tsx`'s strings, when the store asks before the transfer.
@@ -394,11 +425,14 @@ fn admin(app: &App, confirm: &Confirm) -> Option<ConfirmModel> {
                 flaxative_core::selectors::members::display_name(app, *user_id, Some(*guild_id));
             plain(
                 Kind::TransferOwnership,
-                admin_guild::TRANSFER_COMMUNITY_OWNERSHIP.to_owned(),
-                format!(
-                    "You are about to transfer ownership of this community to {name}. This action is irreversible and you will lose all owner privileges."
+                t(admin_guild::TRANSFER_COMMUNITY_OWNERSHIP).to_owned(),
+                tf!(
+                    msg!(
+                        "You are about to transfer ownership of this community to {name}. This action is irreversible and you will lose all owner privileges."
+                    ),
+                    name = name
                 ),
-                admin_guild::TRANSFER_OWNERSHIP.to_owned(),
+                t(admin_guild::TRANSFER_OWNERSHIP).to_owned(),
                 false,
             )
         }
@@ -443,7 +477,7 @@ fn admin_error(app: &App) -> Option<ConfirmModel> {
     }
     let error = app.admin.error.as_ref()?;
     // `GroupOwnershipTransferFailedModal.tsx`: its own title.
-    let title = if error.starts_with(TRANSFER_FAILED_PREFIX) {
+    let title = if transfer_failed(error) {
         admin_guild::FAILED_TO_TRANSFER_OWNERSHIP
     } else {
         SOMETHING_WENT_WRONG
@@ -451,9 +485,9 @@ fn admin_error(app: &App) -> Option<ConfirmModel> {
     Some(ConfirmModel {
         kind: Kind::AdminError,
         message: None,
-        title: title.to_owned(),
+        title: t(title).to_owned(),
         body: error.clone(),
-        primary: CLOSE.to_owned(),
+        primary: t(CLOSE).to_owned(),
         danger: false,
         shift_tip: false,
         preview: false,
@@ -522,9 +556,9 @@ fn role_confirm(app: &App, confirm: &Confirm) -> Option<ConfirmModel> {
             Some(ConfirmModel {
                 kind: Kind::DeleteRole,
                 message: None,
-                title: DELETE_ROLE.to_owned(),
+                title: t(DELETE_ROLE).to_owned(),
                 body: delete_confirm_text(name),
-                primary: DELETE_ROLE.to_owned(),
+                primary: t(DELETE_ROLE).to_owned(),
                 danger: true,
                 shift_tip: false,
                 preview: false,
@@ -537,14 +571,16 @@ fn role_confirm(app: &App, confirm: &Confirm) -> Option<ConfirmModel> {
 }
 
 /// `DisableInvitesButton.tsx`.
-pub const PAUSE_INVITES_TITLE: &str = "Pause invites for this community";
-pub const PAUSE_INVITES_BODY: &str = "Pause invites? New users won't be able to join through invite links until you re-enable them. Existing members won't be affected.";
+pub const PAUSE_INVITES_TITLE: &str = msg!("Pause invites for this community");
+pub const PAUSE_INVITES_BODY: &str = msg!(
+    "Pause invites? New users won't be able to join through invite links until you re-enable them. Existing members won't be affected."
+);
 /// `PAUSE_DESCRIPTOR`.
-pub const PAUSE: &str = "Pause";
-pub const ENABLE_INVITES_TITLE: &str = "Enable invites for this community";
+pub const PAUSE: &str = msg!("Pause");
+pub const ENABLE_INVITES_TITLE: &str = msg!("Enable invites for this community");
 pub const ENABLE_INVITES_BODY: &str =
-    "Enable invites? Users will be able to join this community through invite links again.";
-pub const ENABLE: &str = "Enable";
+    msg!("Enable invites? Users will be able to join this community through invite links again.");
+pub const ENABLE: &str = msg!("Enable");
 
 /// The server administration confirms this modal draws, with the original's strings; Shift
 /// skips none of them.
@@ -552,28 +588,28 @@ fn guild_admin(app: &App, confirm: &Confirm) -> Option<ConfirmModel> {
     let (title, body, primary, danger) = match confirm {
         // `GuildBansTab.tsx` `handleUnban`: `primaryVariant="danger"`.
         Confirm::RevokeBan { user_id, .. } => (
-            bans::REVOKE_BAN.to_owned(),
+            t(bans::REVOKE_BAN).to_owned(),
             bans::revoke_confirm_text(app, *user_id)?,
-            bans::REVOKE_BAN.to_owned(),
+            t(bans::REVOKE_BAN).to_owned(),
             true,
         ),
         // `ChannelInvitesTab.tsx`: the default `primary` variant.
         Confirm::RevokeInvite { .. } => (
-            invites::DELETE_INVITE.to_owned(),
-            invites::DELETE_INVITE_TEXT.to_owned(),
-            invites::DELETE_INVITE.to_owned(),
+            t(invites::DELETE_INVITE).to_owned(),
+            t(invites::DELETE_INVITE_TEXT).to_owned(),
+            t(invites::DELETE_INVITE).to_owned(),
             false,
         ),
         Confirm::PauseInvites { paused: true, .. } => (
-            PAUSE_INVITES_TITLE.to_owned(),
-            PAUSE_INVITES_BODY.to_owned(),
-            PAUSE.to_owned(),
+            t(PAUSE_INVITES_TITLE).to_owned(),
+            t(PAUSE_INVITES_BODY).to_owned(),
+            t(PAUSE).to_owned(),
             true,
         ),
         Confirm::PauseInvites { paused: false, .. } => (
-            ENABLE_INVITES_TITLE.to_owned(),
-            ENABLE_INVITES_BODY.to_owned(),
-            ENABLE.to_owned(),
+            t(ENABLE_INVITES_TITLE).to_owned(),
+            t(ENABLE_INVITES_BODY).to_owned(),
+            t(ENABLE).to_owned(),
             false,
         ),
         _ => return None,
@@ -635,9 +671,12 @@ fn daily_use(app: &App, confirm: &Confirm) -> Option<ConfirmModel> {
                 .unwrap_or_default();
             plain(
                 Kind::CloseDm,
-                CLOSE_DM.to_owned(),
-                format!("Close your DM with {name}? You can reopen it anytime."),
-                CLOSE_DM.to_owned(),
+                t(CLOSE_DM).to_owned(),
+                tf!(
+                    msg!("Close your DM with {displayName}? You can reopen it anytime."),
+                    displayName = name
+                ),
+                t(CLOSE_DM).to_owned(),
                 true,
                 false,
             )
@@ -645,23 +684,26 @@ fn daily_use(app: &App, confirm: &Confirm) -> Option<ConfirmModel> {
         // `blockedDmConfirmModal`: `NicknameUtils.getNickname(user)`; no Shift bypass.
         Confirm::OpenBlockedDm { user_id } => plain(
             Kind::OpenBlockedDm,
-            OPEN_DM.to_owned(),
-            format!(
-                "You blocked {}. You won't be able to send messages unless you unblock them.",
-                friend_name(app, *user_id)
+            t(OPEN_DM).to_owned(),
+            tf!(
+                msg!(
+                    "You blocked {userName}. You won't be able to send messages unless you unblock them."
+                ),
+                userName = friend_name(app, *user_id)
             ),
-            OPEN_DM.to_owned(),
+            t(OPEN_DM).to_owned(),
             false,
             false,
         ),
         // `useDeleteAttachment.tsx:33-50`: Shift skips it, but the original shows no tip.
         Confirm::DeleteAttachment { .. } => plain(
             Kind::DeleteAttachment,
-            DELETE_ATTACHMENT.to_owned(),
-            "Are you sure you want to delete this attachment? This action cannot be undone \
-             and will remove the attachment from this message."
-                .to_owned(),
-            DELETE_ATTACHMENT.to_owned(),
+            t(DELETE_ATTACHMENT).to_owned(),
+            t(msg!(
+                "Are you sure you want to delete this attachment? This action cannot be undone and will remove the attachment from this message."
+            ))
+            .to_owned(),
+            t(DELETE_ATTACHMENT).to_owned(),
             true,
             false,
         ),
@@ -678,7 +720,7 @@ fn error_alert(app: &App) -> Option<ConfirmModel> {
         message: None,
         title: error.title.clone(),
         body: error.message.clone(),
-        primary: CLOSE.to_owned(),
+        primary: t(CLOSE).to_owned(),
         danger: false,
         shift_tip: false,
         preview: false,
@@ -688,9 +730,9 @@ fn error_alert(app: &App) -> Option<ConfirmModel> {
 }
 
 /// `CLOSE_DM_DESCRIPTOR`, `OPEN_DM_DESCRIPTOR`, `DELETE_ATTACHMENT_DESCRIPTOR`.
-pub const CLOSE_DM: &str = "Close DM";
-pub const OPEN_DM: &str = "Open DM";
-pub const DELETE_ATTACHMENT: &str = "Delete attachment";
+pub const CLOSE_DM: &str = msg!("Close DM");
+pub const OPEN_DM: &str = msg!("Open DM");
+pub const DELETE_ATTACHMENT: &str = msg!("Delete attachment");
 
 /// Applies `message` to the open confirm and says what the store is told.
 pub fn update(state: &mut State, message: Message, app: &App) -> Vec<UserAction> {
@@ -793,9 +835,9 @@ pub fn update(state: &mut State, message: Message, app: &App) -> Vec<UserAction>
 
 /// `JOIN_VOICE_CHANNEL_DESCRIPTOR` (`usePendingVoiceConnection.tsx:12-15`): the title and
 /// the primary button.
-pub const JOIN_VOICE_CHANNEL: &str = "Join voice channel";
+pub const JOIN_VOICE_CHANNEL: &str = msg!("Join voice channel");
 /// `ARE_YOU_SURE_YOU_WANT_TO_JOIN_THIS_DESCRIPTOR` (`usePendingVoiceConnection.tsx:16-19`).
-pub const JOIN_THIS_VOICE_CHANNEL: &str = "Join this voice channel?";
+pub const JOIN_THIS_VOICE_CHANNEL: &str = msg!("Join this voice channel?");
 
 /// "Join voice channel" (`usePendingVoiceConnection.tsx:88-100`, `primaryVariant="primary"`),
 /// asked before a voice channel is joined from its row while "Confirm before joining voice
@@ -805,9 +847,9 @@ pub fn join_voice() -> ConfirmModel {
     ConfirmModel {
         kind: Kind::JoinVoice,
         message: None,
-        title: JOIN_VOICE_CHANNEL.to_owned(),
-        body: JOIN_THIS_VOICE_CHANNEL.to_owned(),
-        primary: JOIN_VOICE_CHANNEL.to_owned(),
+        title: t(JOIN_VOICE_CHANNEL).to_owned(),
+        body: t(JOIN_THIS_VOICE_CHANNEL).to_owned(),
+        primary: t(JOIN_VOICE_CHANNEL).to_owned(),
         danger: false,
         shift_tip: false,
         preview: false,
@@ -914,11 +956,11 @@ pub fn view<'a>(
     }
     if model.shift_tip {
         let tip: iced::widget::text::Rich<'a, (), Message, Theme> = rich_text![
-            span(SHIFT_TIP_LABEL)
+            span(t(SHIFT_TIP_LABEL))
                 .font(FONT_SANS_BOLD)
                 .color(crate::theme::view_color(|colors| colors.accent_success)),
             span(" "),
-            span(SHIFT_TIP),
+            span(shift_tip()),
         ]
         .size(TIP_SIZE)
         .line_height(LineHeight::Relative(1.4))
@@ -941,9 +983,9 @@ pub fn view<'a>(
     // (`GuildDeleteModal.tsx`).
     let secondary = || {
         if model.kind == Kind::DeleteGuild {
-            button::secondary(admin_guild::I_CHANGED_MY_MIND).width(iced::Length::Shrink)
+            button::secondary(t(admin_guild::I_CHANGED_MY_MIND)).width(iced::Length::Shrink)
         } else {
-            button::secondary(CANCEL)
+            button::secondary(t(CANCEL))
         }
     };
     let footer = if model.alert {
@@ -976,6 +1018,12 @@ pub fn view<'a>(
     .width(WIDTH)
     .style(card_style)
     .into()
+}
+
+/// The tip after "Pro tip:", in the interface language: [`SHIFT_TIP`] in English.
+#[must_use]
+pub fn shift_tip() -> String {
+    tf!(SHIFT_TIP_SENTENCE, keyboardShortcut = t(SHIFT_KEY))
 }
 
 /// The tip in `--text-primary-muted`.

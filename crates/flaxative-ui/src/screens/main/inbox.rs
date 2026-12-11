@@ -17,6 +17,7 @@
 use flaxative_core::chat::InboxTab;
 use flaxative_core::selectors::DmAvatar;
 use flaxative_core::{App, Avatar, MediaImage, UserAction};
+use flaxative_i18n::{msg, t, tf};
 use fluxer_proto::{ChannelType, Message as ProtoMessage, Snowflake};
 use iced::widget::{Column, button, column, container, image, row, scrollable, space, svg, text};
 use iced::{Border, Center, Fill, Length, Padding, Pixels};
@@ -215,8 +216,8 @@ pub fn model(app: &App) -> Option<InboxModel> {
         selected: open == tab,
     };
     let tabs = [
-        tab(InboxTab::Bookmarks, "Bookmarks"),
-        tab(InboxTab::Mentions, "Mentions"),
+        tab(InboxTab::Bookmarks, t(msg!("Bookmarks"))),
+        tab(InboxTab::Mentions, t(msg!("Mentions"))),
     ];
     let labels = |channel_id: Snowflake| {
         let channel = app.channels.by_id.get(&channel_id);
@@ -231,12 +232,15 @@ pub fn model(app: &App) -> Option<InboxModel> {
         InboxTab::Bookmarks if !inbox.bookmarks_loaded => Body::Loading,
         InboxTab::Mentions if !inbox.mentions_loaded => Body::Loading,
         InboxTab::Bookmarks if inbox.bookmarks.is_empty() => Body::Empty {
-            heading: "No bookmarks",
-            text: "Bookmark messages to save them for later.".to_owned(),
+            heading: t(msg!("No bookmarks")),
+            text: t(msg!("Bookmark messages to save them for later.")).to_owned(),
         },
         InboxTab::Mentions if inbox.mentions.is_empty() => Body::Empty {
-            heading: "No mentions yet",
-            text: format!("Mentions of you show up here for {MENTION_RETENTION_DAYS} days."),
+            heading: t(msg!("No mentions yet")),
+            text: tf!(
+                msg!("Mentions of you show up here for {recentMentionsRetentionDays} days."),
+                recentMentionsRetentionDays = MENTION_RETENTION_DAYS
+            ),
         },
         InboxTab::Bookmarks => Body::Cards {
             cards: inbox
@@ -256,8 +260,10 @@ pub fn model(app: &App) -> Option<InboxModel> {
                     }
                 })
                 .collect(),
-            end: (!inbox.bookmarks_more && !inbox.loading_more)
-                .then_some(("You've reached the end", "That's all of them.")),
+            end: (!inbox.bookmarks_more && !inbox.loading_more).then_some((
+                t(msg!("You've reached the end")),
+                t(msg!("That's all of them.")),
+            )),
             loading_more: inbox.loading_more,
         },
         InboxTab::Mentions => Body::Cards {
@@ -279,8 +285,10 @@ pub fn model(app: &App) -> Option<InboxModel> {
                 })
                 .collect(),
             end: (!inbox.mentions_more && !inbox.loading_more).then_some((
-                "You've reached the end",
-                "You've seen all your recent mentions. More will appear here soon.",
+                t(msg!("You've reached the end")),
+                t(msg!(
+                    "You've seen all your recent mentions. More will appear here soon."
+                )),
             )),
             loading_more: inbox.loading_more,
         },
@@ -511,14 +519,17 @@ fn entry_view<'a>(entry: &CardModel, ctx: CardCtx<'_>) -> Element<'a, Message> {
         });
     let remove = entry.removable.then(|| {
         let (on_press, label) = if entry.mention {
-            (Message::RemoveMention(entry.message_id), "Remove mention")
+            (
+                Message::RemoveMention(entry.message_id),
+                t(msg!("Remove mention")),
+            )
         } else {
             (
                 Message::RemoveBookmark {
                     channel_id: entry.channel_id,
                     message_id: entry.message_id,
                 },
-                "Remove bookmark",
+                t(msg!("Remove bookmark")),
             )
         };
         tooltip_for(
@@ -681,15 +692,17 @@ fn lost_bookmark<'a>(entry: &CardModel) -> Element<'a, Message> {
                 .style(|theme: &Theme, _| svg::Style {
                     color: Some(theme.colors().text_warning),
                 }),
-            text("You lost access to this saved message. Remove?")
+            text(t(msg!("You lost access to this saved message. Remove?")))
                 .size(14.0)
                 .line_height(Pixels(20.0))
                 .width(Fill)
                 .style(warning),
-            crate::widgets::button::secondary("Remove").on_press(Message::RemoveBookmark {
-                channel_id: entry.channel_id,
-                message_id: entry.message_id,
-            }),
+            crate::widgets::button::secondary(t(msg!("Remove"))).on_press(
+                Message::RemoveBookmark {
+                    channel_id: entry.channel_id,
+                    message_id: entry.message_id,
+                }
+            ),
         ]
         .spacing(10.0)
         .align_y(Center),

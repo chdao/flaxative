@@ -308,7 +308,7 @@ fn icons_width(icons: &VoiceStateIcons) -> f32 {
 /// The "LIVE" pill's width: its label and padding.
 fn live_badge_width() -> f32 {
     measure_text(
-        live_badge::LABEL,
+        &live_badge::label(),
         FONT_SANS_SEMIBOLD,
         live_badge::LABEL_SIZE,
     ) + live_badge::PADDING.left

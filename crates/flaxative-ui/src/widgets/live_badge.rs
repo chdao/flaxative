@@ -3,6 +3,7 @@
 //! a voice participant's state icons in the sidebar ([`LiveBadgeTone::Default`]) and in a
 //! stream tile's HUD ([`LiveBadgeTone::VoiceTile`]), with the tooltip "Screen sharing".
 
+use flaxative_i18n::{msg, t};
 use iced::widget::tooltip::Position;
 use iced::widget::{container, text};
 use iced::{Color, Padding, Pixels, border};
@@ -16,10 +17,20 @@ use crate::widgets::tooltip::tooltip_for;
 
 /// `.liveBadge { background-color: rgb(220 38 38) }`.
 pub const COLOR: Color = palette::voice_call::LIVE_RED;
-/// The badge's text: "Live" with `text-transform: uppercase`.
+/// The badge's text in English: "Live" with `text-transform: uppercase` ([`label`] draws it
+/// in the interface language).
 pub const LABEL: &str = "LIVE";
+/// `LIVE_DESCRIPTOR`: the badge's word, upper-cased by [`label`].
+pub const LIVE: &str = msg!("Live");
 /// `SCREEN_SHARING_DESCRIPTOR`, the badge's tooltip.
-pub const TOOLTIP: &str = "Screen sharing";
+pub const TOOLTIP: &str = msg!("Screen sharing");
+
+/// The badge's text: "Live" in the interface language, upper-cased (`text-transform:
+/// uppercase`); [`LABEL`] in English.
+#[must_use]
+pub fn label() -> String {
+    t(LIVE).to_uppercase()
+}
 /// `.liveBadge { font-size: 0.625rem; line-height: 1 }`.
 pub(crate) const LABEL_SIZE: f32 = 10.0;
 /// `.liveBadge { padding: 0.125rem 0.375rem }`.
@@ -55,7 +66,7 @@ pub enum LiveBadgeTone {
 
 /// The badge in `tone`, with its tooltip.
 pub fn live_badge<'a, Message: 'a>(tone: LiveBadgeTone) -> Element<'a, Message> {
-    let label = text(LABEL)
+    let label = text(label())
         .size(LABEL_SIZE)
         .line_height(Pixels(LABEL_SIZE))
         .font(FONT_SANS_SEMIBOLD);
@@ -82,7 +93,7 @@ pub fn live_badge<'a, Message: 'a>(tone: LiveBadgeTone) -> Element<'a, Message> 
                 ..container::Style::default()
             }),
     };
-    tooltip_for(badge, TOOLTIP, Position::Top).into()
+    tooltip_for(badge, t(TOOLTIP), Position::Top).into()
 }
 
 #[cfg(test)]

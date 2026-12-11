@@ -17,6 +17,7 @@
 use flaxative_core::App;
 use flaxative_core::chat::forums::{PostPreview, UnreadLabel};
 use flaxative_core::selectors::PostCardModel;
+use flaxative_i18n::{msg, t, tf};
 use fluxer_proto::Snowflake;
 use iced::widget::text::Wrapping;
 use iced::widget::{Row, button, column, container, image, row, stack, text};
@@ -37,13 +38,13 @@ use crate::widgets::message_content::reactions::{
 use crate::widgets::{emoji, emoji_text};
 
 /// `NEW_BADGE_DESCRIPTOR`.
-pub const NEW_BADGE: &str = "New";
+pub const NEW_BADGE: &str = msg!("New");
 /// `ORIGINAL_MESSAGE_DELETED_DESCRIPTOR`.
-pub const DELETED: &str = "Original message was deleted";
+pub const DELETED: &str = msg!("Original message was deleted");
 /// `HAS_UNREAD_MESSAGES_DESCRIPTOR`.
-pub const NEW_MESSAGES: &str = "New messages";
+pub const NEW_MESSAGES: &str = msg!("New messages");
 /// The footer's mark of an archived post (#780).
-pub const ARCHIVED: &str = "Archived";
+pub const ARCHIVED: &str = msg!("Archived");
 
 /// `LIST_THUMBNAIL_SIZE`: the box a list card's thumbnail is fitted in.
 pub const LIST_THUMBNAIL: u32 = 96;
@@ -78,20 +79,21 @@ pub fn extra_label(extra: usize) -> Option<String> {
 /// `MESSAGE_COUNT_DESCRIPTOR`: "1 message", "{n} messages".
 #[must_use]
 pub fn count_label(count: u32) -> String {
-    if count == 1 {
-        "1 message".to_owned()
-    } else {
-        format!("{count} messages")
-    }
+    tf!(
+        msg!("{count, plural, one {# message} other {# messages}}"),
+        count = count
+    )
 }
 
 /// `UNREAD_MESSAGES_DESCRIPTOR` / `HAS_UNREAD_MESSAGES_DESCRIPTOR`.
 #[must_use]
 pub fn unread_text(label: UnreadLabel) -> String {
     match label {
-        UnreadLabel::Count(1) => "1 new message".to_owned(),
-        UnreadLabel::Count(count) => format!("{count} new messages"),
-        UnreadLabel::Some => NEW_MESSAGES.to_owned(),
+        UnreadLabel::Count(count) => tf!(
+            msg!("{count, plural, one {# new message} other {# new messages}}"),
+            count = count
+        ),
+        UnreadLabel::Some => t(NEW_MESSAGES).to_owned(),
     }
 }
 
@@ -122,7 +124,7 @@ pub fn title_color_of(theme: &Theme, unread: bool, archived: bool) -> Color {
 pub fn preview_parts(model: &PostCardModel) -> Option<(Option<String>, String)> {
     match &model.preview {
         PostPreview::Loading => None,
-        PostPreview::Deleted => Some((None, DELETED.to_owned())),
+        PostPreview::Deleted => Some((None, t(DELETED).to_owned())),
         PostPreview::Text(text) => Some((
             model.author.as_ref().map(|author| format!("{author}: ")),
             text.clone(),
@@ -525,7 +527,7 @@ fn reaction_pills<'a>(
 /// `.newBadge`: `--status-danger`, 0.6875 rem bold uppercase, radius 0.25 rem.
 fn new_badge<'a>() -> Element<'a, Message> {
     container(
-        text(NEW_BADGE.to_uppercase())
+        text(t(NEW_BADGE).to_uppercase())
             .size(11)
             .line_height(Pixels(18.0))
             .font(FONT_SANS_BOLD),
@@ -666,7 +668,7 @@ fn footer<'a>(
         footer = footer.push(
             row![
                 glyph(IconName::Archive, 14.0, tertiary),
-                text(ARCHIVED)
+                text(t(ARCHIVED))
                     .size(FOOTER_SIZE)
                     .line_height(Pixels(FOOTER_LINE))
                     .wrapping(Wrapping::None)

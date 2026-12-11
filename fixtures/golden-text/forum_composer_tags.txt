@@ -1,0 +1,133 @@
+2
+Lobby
+general
+2
+Release checklist
+announcements
+releases
+ideas
+Keyboard shortcut to jump to unread
+Per-channel notification sounds
+Compact mode for the member list
+gallery
+Docs
+Hangout
+Forked
+Charlie
+Online
+ideas
+One idea per post. Tag it so others can find it, and search before posting.
+Search messages
+Post guidelines
+Dark mode for the post cards
+Add tags
+Feature
+Post
+Announcement
+Read this first: how to post ideas
+1 message
+9/27/2026, 4:45 PM
+Design
+Compact mode for the member list
+5 messages
+New messages
+9/28/2026, 5:13 AM
+Feature
+Per-channel notification sounds
+5 messages
+New messages
+9/28/2026, 4:13 AM
+Bug
+Keyboard shortcut to jump to unread
+5 messages
+New messages
+9/28/2026, 3:13 AM
+Bug
+Feature
+Custom accent colour
+2 messages
+9/27/2026, 10:52 PM
+Design
+Paste a table as an image
+1 message
+9/27/2026, 8:45 PM
+Feature
+Voice messages
+0 messages
+9/27/2026, 6:38 PM
+Bug
+Undo send for five seconds
+3 messages
+9/27/2026, 4:59 PM
+Feature
+Design
+Bigger emoji in a message with only emoji
+2 messages
+9/27/2026, 2:52 PM
+Bug
+Feature
+Export a channel as HTML
+1 message
+9/27/2026, 12:45 PM
+Design
+A focus mode that hides badges
+0 messages
+9/27/2026, 10:38 AM
+Feature
+Mute a thread for a day
+3 messages
+9/27/2026, 8:59 AM
+Bug
+Pin a DM to the top
+2 messages
+9/27/2026, 6:52 AM
+Feature
+Design
+Inline translation of a message
+1 message
+9/27/2026, 4:45 AM
+Bug
+Feature
+Search inside a thread
+0 messages
+9/27/2026, 2:38 AM
+Design
+Schedule a message
+3 messages
+9/27/2026, 12:59 AM
+Feature
+Markdown tables
+2 messages
+9/26/2026, 10:52 PM
+Bug
+Colour-blind friendly status dots
+1 message
+9/26/2026, 8:45 PM
+Feature
+Design
+Split view for two channels
+0 messages
+9/26/2026, 6:38 PM
+Bug
+Feature
+Remember the scroll position per channel
+3 messages
+9/26/2026, 4:59 PM
+Design
+Show who reacted on hover
+2 messages
+9/26/2026, 2:52 PM
+Feature
+Quote reply with a selection
+1 message
+9/26/2026, 12:45 PM
+Bug
+Drag and drop between channels
+0 messages
+9/26/2026, 10:38 AM
+Show archived posts
+Bug
+Feature
+Design
+Announcement
+You can pick up to 5 tags.

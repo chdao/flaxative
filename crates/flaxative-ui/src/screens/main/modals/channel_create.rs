@@ -49,6 +49,7 @@ use flaxative_core::channel_create::{
 };
 use flaxative_core::chat::EmojiRef;
 use flaxative_core::{App, ChannelCreateAction, user_avatar};
+use flaxative_i18n::t;
 use fluxer_proto::{ChannelType, Snowflake};
 use iced::widget::text::{LineHeight, Wrapping};
 use iced::widget::{
@@ -352,7 +353,7 @@ fn private_switch<'a>(on: bool) -> Element<'a, Message> {
             .style(|theme: &Theme, _| svg::Style {
                 color: Some(theme.colors().text_primary_muted),
             }),
-        text(PRIVATE_CHANNEL)
+        text(t(PRIVATE_CHANNEL))
             .size(15)
             .line_height(LineHeight::Absolute(Pixels(20.0)))
             .font(FONT_SANS_MEDIUM),
@@ -361,7 +362,7 @@ fn private_switch<'a>(on: bool) -> Element<'a, Message> {
     .align_y(Center);
     let words = column![
         label,
-        text(PRIVATE_CHANNEL_HINT)
+        text(t(PRIVATE_CHANNEL_HINT))
             .size(13)
             .line_height(LineHeight::Absolute(Pixels(18.0)))
             .style(palette::text::muted),
@@ -382,13 +383,13 @@ fn access_step<'a>(
     access: &AccessStepModel,
 ) -> Element<'a, Message> {
     let search = with_left_icon(
-        synced(SEARCH_MEMBERS_OR_ROLES, &access.query).on_input(Message::SearchAccess),
+        synced(t(SEARCH_MEMBERS_OR_ROLES), &access.query).on_input(Message::SearchAccess),
         IconName::MagnifyingGlass,
         0.0,
     );
     let search = column![
         search,
-        text(ACCESS_HINT)
+        text(t(ACCESS_HINT))
             .size(13)
             .line_height(LineHeight::Absolute(Pixels(18.0)))
             .style(palette::text::muted),
@@ -397,13 +398,13 @@ fn access_step<'a>(
     let mut list = Column::new().spacing(ACCESS_LIST_GAP).width(Fill);
     if !access.roles.is_empty() {
         list = list.push(access_section(
-            ROLES,
+            t(ROLES),
             access.roles.iter().map(|role| access_row(app, media, role)),
         ));
     }
     if !access.members.is_empty() {
         list = list.push(access_section(
-            MEMBERS,
+            t(MEMBERS),
             access
                 .members
                 .iter()
@@ -412,7 +413,7 @@ fn access_step<'a>(
     }
     let list: Element<'a, Message> = if access.roles.is_empty() && access.members.is_empty() {
         container(
-            text(NO_MATCHING_MEMBERS_OR_ROLES)
+            text(t(NO_MATCHING_MEMBERS_OR_ROLES))
                 .size(14)
                 .style(palette::text::muted),
         )

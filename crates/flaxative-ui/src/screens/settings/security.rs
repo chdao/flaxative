@@ -32,6 +32,7 @@ use std::fmt;
 use flaxative_core::settings::Private;
 use flaxative_core::settings::security::SecurityAction;
 use flaxative_core::{App, SettingsTab, UserAction};
+use flaxative_i18n::{msg, t, tf};
 use fluxer_proto::Snowflake;
 use iced::widget::text::LineHeight;
 use iced::widget::{Column, Row, button, column, container, row, space, stack, text};
@@ -45,91 +46,92 @@ use crate::theme::{DARK, Theme, palette};
 use crate::widgets::{button as buttons, modal, text_input};
 
 /// The section's title (`section_registry/SharedDescriptors.ts:785`).
-pub const SECURITY: &str = "Security";
+pub const SECURITY: &str = msg!("Security");
 /// `TWO_FACTOR_AUTHENTICATION_DESCRIPTOR` (`i18n/utils/CommonMessageDescriptors.ts:448`).
-pub const TWO_FACTOR_AUTHENTICATION: &str = "Two-factor authentication";
+pub const TWO_FACTOR_AUTHENTICATION: &str = msg!("Two-factor authentication");
 /// `SecurityTab.tsx:98`.
 pub const TWO_FACTOR_DESCRIPTION: &str =
-    "Ask for a second step after your password when you sign in.";
+    msg!("Ask for a second step after your password when you sign in.");
 /// `SecurityTab.tsx:335`.
-pub const AUTHENTICATOR_APP: &str = "Authenticator app";
+pub const AUTHENTICATOR_APP: &str = msg!("Authenticator app");
 /// `SecurityTab.tsx:309`: the authenticator app is on.
 pub const AUTHENTICATOR_ON: &str =
-    "Codes from your authenticator app are your second step when you sign in.";
+    msg!("Codes from your authenticator app are your second step when you sign in.");
 /// `SecurityTab.tsx:311`: it is off.
 pub const AUTHENTICATOR_OFF: &str =
-    "Use an authenticator app to generate codes for two-factor authentication";
+    msg!("Use an authenticator app to generate codes for two-factor authentication");
 /// `SecurityTab.tsx:353`.
-pub const TURN_OFF: &str = "Turn off";
+pub const TURN_OFF: &str = msg!("Turn off");
 /// `SecurityTab.tsx:372`.
-pub const SET_UP: &str = "Set up";
+pub const SET_UP: &str = msg!("Set up");
 /// `SecurityTab.tsx:378`.
-pub const BACKUP_CODES: &str = "Backup codes";
+pub const BACKUP_CODES: &str = msg!("Backup codes");
 /// `SecurityTab.tsx:379`.
-pub const BACKUP_CODES_DESCRIPTION: &str = "View and manage your backup codes for account recovery";
+pub const BACKUP_CODES_DESCRIPTION: &str =
+    msg!("View and manage your backup codes for account recovery");
 /// `SecurityTab.tsx:397`.
-pub const VIEW_CODES: &str = "View codes";
+pub const VIEW_CODES: &str = msg!("View codes");
 /// `SecurityTab.tsx:403`.
-pub const PASSKEYS: &str = "Passkeys";
+pub const PASSKEYS: &str = msg!("Passkeys");
 /// `SecurityTab.tsx:408`.
-pub const PASSKEYS_DESCRIPTION: &str = "Use passkeys to sign in without a password";
+pub const PASSKEYS_DESCRIPTION: &str = msg!("Use passkeys to sign in without a password");
 /// `SecurityTab.tsx:426`.
 pub const NO_PASSKEYS: &str =
-    "No passkeys yet. Add one to sign in with your fingerprint, face or a security key.";
+    msg!("No passkeys yet. Add one to sign in with your fingerprint, face or a security key.");
 /// `SecurityTab.tsx:457`.
-pub const RENAME: &str = "Rename";
+pub const RENAME: &str = msg!("Rename");
 /// `SecurityTab.tsx:466`.
-pub const DELETE: &str = "Delete";
+pub const DELETE: &str = msg!("Delete");
 /// `SecurityTab.tsx:94`.
-pub const APPS_AND_DEVICES: &str = "Apps and devices";
+pub const APPS_AND_DEVICES: &str = msg!("Apps and devices");
 /// `SecurityTab.tsx:129`.
 pub const APPS_AND_DEVICES_DESCRIPTION: &str =
-    "Manage apps and devices with access to your account";
+    msg!("Manage apps and devices with access to your account");
 /// `AUTHORIZED_APPS_DESCRIPTOR` (`section_registry/SharedDescriptors.ts:734`).
-pub const AUTHORIZED_APPS: &str = "Authorized apps";
+pub const AUTHORIZED_APPS: &str = msg!("Authorized apps");
 /// `SecurityTab.tsx:133`.
-pub const AUTHORIZED_APPS_DESCRIPTION: &str = "Review apps that can access your account.";
+pub const AUTHORIZED_APPS_DESCRIPTION: &str = msg!("Review apps that can access your account.");
 /// `DEVICES_DESCRIPTOR` (`section_registry/SharedDescriptors.ts:703`).
-pub const DEVICES: &str = "Devices";
+pub const DEVICES: &str = msg!("Devices");
 /// `SecurityTab.tsx:137`.
 pub const DEVICES_DESCRIPTION: &str =
-    "Review signed-in devices and sign out of sessions you don't recognize.";
+    msg!("Review signed-in devices and sign out of sessions you don't recognize.");
 /// `SecurityTab.tsx:504,521`.
-pub const MANAGE: &str = "Manage";
+pub const MANAGE: &str = msg!("Manage");
 /// The passkey list could not be fetched (`NETWORK_ERROR_DESCRIPTOR`, `tabs/DevicesTab.tsx:52`).
-pub const NETWORK_ERROR: &str = "Network error";
+pub const NETWORK_ERROR: &str = msg!("Network error");
 /// `TRY_AGAIN_DESCRIPTOR` (`i18n/utils/CommonMessageDescriptors.ts:76`).
-pub const TRY_AGAIN: &str = "Try again";
+pub const TRY_AGAIN: &str = msg!("Try again");
 /// `DELETE_PASSKEY_DESCRIPTOR` (`SecurityTab.tsx:48`): the confirm's title and button.
-pub const DELETE_PASSKEY: &str = "Delete passkey";
+pub const DELETE_PASSKEY: &str = msg!("Delete passkey");
 /// `SecurityTab.tsx:252`: the confirm without the passkey's name.
-pub const DELETE_THIS_PASSKEY: &str = "Are you sure you want to delete this passkey?";
+pub const DELETE_THIS_PASSKEY: &str = msg!("Are you sure you want to delete this passkey?");
 /// `SecurityTab.tsx:261-262`: deleting the last passkey while the authenticator app is a
 /// second factor too.
-pub const LAST_PASSKEY_WITH_TOTP: &str = "This is your last passkey. Once it's gone you won't \
-                                          be able to use a passkey as your second factor.";
+pub const LAST_PASSKEY_WITH_TOTP: &str = msg!(
+    "This is your last passkey. Once it's gone you won't be able to use a passkey as your second factor."
+);
 /// `SecurityTab.tsx:266-267`: deleting the last passkey while passkeys are the only second
 /// factor.
-pub const LAST_PASSKEY_ONLY_FACTOR: &str = "This is your last passkey and passkeys are your \
-                                            second factor. Deleting it turns off two-factor \
-                                            authentication for your account, and your current \
-                                            backup codes will stop working.";
+pub const LAST_PASSKEY_ONLY_FACTOR: &str = msg!(
+    "This is your last passkey and passkeys are your second factor. Deleting it turns off two-factor authentication for your account, and your current backup codes will stop working."
+);
 /// `.warningText { margin-top: 0.25rem; font-size: 0.875rem }` (`SecurityTab.module.css:3-7`).
 const WARNING_GAP: f32 = 4.0;
 const WARNING_SIZE: f32 = 14.0;
 const WARNING_LINE: f32 = 20.0;
 /// `PasskeyNameModal.tsx:21`.
-pub const NAME_PASSKEY: &str = "Name passkey";
+pub const NAME_PASSKEY: &str = msg!("Name passkey");
 /// `PasskeyNameModal.tsx:25`.
-pub const PASSKEY_NAME: &str = "Passkey name";
+pub const PASSKEY_NAME: &str = msg!("Passkey name");
 /// `PasskeyNameModal.tsx:29`.
-pub const PASSKEY_NAME_PLACEHOLDER: &str = "e.g., YubiKey, iPhone, work computer";
+pub const PASSKEY_NAME_PLACEHOLDER: &str = msg!("e.g., YubiKey, iPhone, work computer");
 /// `CANCEL_DESCRIPTOR` (`i18n/utils/CommonMessageDescriptors.ts:104`).
-pub const CANCEL: &str = "Cancel";
+pub const CANCEL: &str = msg!("Cancel");
 /// `CONTINUE_DESCRIPTOR` (`i18n/utils/CommonMessageDescriptors.ts:740`).
-pub const CONTINUE: &str = "Continue";
+pub const CONTINUE: &str = msg!("Continue");
 /// `PasskeyNameModal.tsx:96`.
-pub const SAVE: &str = "Save";
+pub const SAVE: &str = msg!("Save");
 
 /// The rename field's widget id.
 pub const PASSKEY_NAME_ID: &str = "passkey-name-field";
@@ -406,8 +408,12 @@ pub fn model(app: &App) -> Option<SecurityModel> {
             let added = relative_date(app, passkey.created_at);
             // `SecurityTab.tsx:441-445`.
             let description = match passkey.last_used_at {
-                Some(used) => format!("Added {added}, last used {}", relative_date(app, used)),
-                None => format!("Added {added}, never used"),
+                Some(used) => tf!(
+                    msg!("Added {createdDate}, last used {lastUsedDate}"),
+                    createdDate = added,
+                    lastUsedDate = relative_date(app, used)
+                ),
+                None => tf!(msg!("Added {createdDate}, never used"), createdDate = added),
             };
             PasskeyRow {
                 id: Private(passkey.id.clone()),
@@ -574,20 +580,20 @@ pub fn view<'a>(model: &SecurityModel) -> Element<'a, Message> {
     // "Two-factor authentication".
     let authenticator = if model.totp_on {
         card_row(
-            AUTHENTICATOR_APP.to_owned(),
-            Some(AUTHENTICATOR_ON.to_owned()),
+            t(AUTHENTICATOR_APP).to_owned(),
+            Some(t(AUTHENTICATOR_ON).to_owned()),
             vec![small_button(
-                TURN_OFF,
+                t(TURN_OFF),
                 Kind::Secondary,
                 Some(Message::TurnOffTotp),
             )],
         )
     } else {
         card_row(
-            AUTHENTICATOR_APP.to_owned(),
-            Some(AUTHENTICATOR_OFF.to_owned()),
+            t(AUTHENTICATOR_APP).to_owned(),
+            Some(t(AUTHENTICATOR_OFF).to_owned()),
             vec![small_button(
-                SET_UP,
+                t(SET_UP),
                 Kind::Primary,
                 Some(Message::SetUpTotp),
             )],
@@ -596,10 +602,10 @@ pub fn view<'a>(model: &SecurityModel) -> Element<'a, Message> {
     let mut two_factor = vec![authenticator];
     if model.backup_codes {
         two_factor.push(card_row(
-            BACKUP_CODES.to_owned(),
-            Some(BACKUP_CODES_DESCRIPTION.to_owned()),
+            t(BACKUP_CODES).to_owned(),
+            Some(t(BACKUP_CODES_DESCRIPTION).to_owned()),
             vec![small_button(
-                VIEW_CODES,
+                t(VIEW_CODES),
                 Kind::Secondary,
                 Some(Message::ViewBackupCodes),
             )],
@@ -609,16 +615,16 @@ pub fn view<'a>(model: &SecurityModel) -> Element<'a, Message> {
     let mut passkeys: Vec<Element<'a, Message>> = Vec::new();
     if model.passkeys_failed && model.passkeys.is_empty() {
         passkeys.push(card_row(
-            NETWORK_ERROR.to_owned(),
+            t(NETWORK_ERROR).to_owned(),
             None,
             vec![small_button(
-                TRY_AGAIN,
+                t(TRY_AGAIN),
                 Kind::Secondary,
                 Some(Message::RetryPasskeys),
             )],
         ));
     } else if model.passkeys.is_empty() && !model.passkeys_loading {
-        passkeys.push(note_row(NO_PASSKEYS));
+        passkeys.push(note_row(t(NO_PASSKEYS)));
     }
     for passkey in &model.passkeys {
         passkeys.push(card_row(
@@ -626,37 +632,37 @@ pub fn view<'a>(model: &SecurityModel) -> Element<'a, Message> {
             Some(passkey.description.clone()),
             vec![
                 small_button(
-                    RENAME,
+                    t(RENAME),
                     Kind::Secondary,
                     Some(Message::RenamePasskey(passkey.id.clone())),
                 ),
                 small_button(
-                    DELETE,
+                    t(DELETE),
                     Kind::Ghost,
                     Some(Message::DeletePasskey(passkey.id.clone())),
                 ),
             ],
         ));
     }
-    passkeys.push(note_row(
+    passkeys.push(note_row(t(
         flaxative_core::settings::security::ADD_PASSKEYS_IN_WEB_APP,
-    ));
+    )));
     // "Apps and devices": the "Manage" rows.
     let access = vec![
         card_row(
-            AUTHORIZED_APPS.to_owned(),
-            Some(AUTHORIZED_APPS_DESCRIPTION.to_owned()),
+            t(AUTHORIZED_APPS).to_owned(),
+            Some(t(AUTHORIZED_APPS_DESCRIPTION).to_owned()),
             vec![small_button(
-                MANAGE,
+                t(MANAGE),
                 Kind::Secondary,
                 Some(Message::Manage(SettingsTab::AuthorizedApps)),
             )],
         ),
         card_row(
-            DEVICES.to_owned(),
-            Some(DEVICES_DESCRIPTION.to_owned()),
+            t(DEVICES).to_owned(),
+            Some(t(DEVICES_DESCRIPTION).to_owned()),
             vec![small_button(
-                MANAGE,
+                t(MANAGE),
                 Kind::Secondary,
                 Some(Message::Manage(SettingsTab::Devices)),
             )],
@@ -664,16 +670,20 @@ pub fn view<'a>(model: &SecurityModel) -> Element<'a, Message> {
     ];
     let content = column![
         card(
-            TWO_FACTOR_AUTHENTICATION,
-            Some(TWO_FACTOR_DESCRIPTION),
+            t(TWO_FACTOR_AUTHENTICATION),
+            Some(t(TWO_FACTOR_DESCRIPTION)),
             two_factor
         ),
-        card(PASSKEYS, Some(PASSKEYS_DESCRIPTION), passkeys),
-        card(APPS_AND_DEVICES, Some(APPS_AND_DEVICES_DESCRIPTION), access),
+        card(t(PASSKEYS), Some(t(PASSKEYS_DESCRIPTION)), passkeys),
+        card(
+            t(APPS_AND_DEVICES),
+            Some(t(APPS_AND_DEVICES_DESCRIPTION)),
+            access
+        ),
     ]
     .spacing(spacing.s4)
     .width(Fill);
-    section(SECURITY, None, Some(content.into()))
+    section(t(SECURITY), None, Some(content.into()))
 }
 
 /// A confirm card: `title`, `description`, "Cancel" and the `confirm` button, which spins
@@ -686,7 +696,7 @@ pub(crate) fn confirm_card<'a, M: Clone + 'a>(
     messages: (M, M),
 ) -> Element<'a, M> {
     let (on_confirm, on_cancel) = messages;
-    let cancel = buttons::secondary(CANCEL)
+    let cancel = buttons::secondary(t(CANCEL))
         .width(Length::Shrink)
         .on_press(on_cancel.clone());
     let submit = submit_button(confirm.0, confirm.1, submitting, Some(on_confirm));
@@ -796,8 +806,13 @@ pub fn over<'a, M: Clone + 'a>(
             .map(|passkey| passkey.name.clone());
         // `SecurityTab.tsx:243-252`.
         let description = name.map_or_else(
-            || DELETE_THIS_PASSKEY.to_owned(),
-            |name| format!("Are you sure you want to delete the passkey {name}?"),
+            || t(DELETE_THIS_PASSKEY).to_owned(),
+            |name| {
+                tf!(
+                    msg!("Are you sure you want to delete the passkey <0>{0}</0>?"),
+                    0 = name
+                )
+            },
         );
         let warning = flaxative_core::selectors::settings_pages::security_page(app)
             .as_ref()
@@ -827,7 +842,7 @@ fn delete_passkey_view<'a>(
         .push(modal::description(description));
     if let Some(warning) = warning {
         content = content.push(
-            text(warning)
+            text(t(warning))
                 .size(WARNING_SIZE)
                 .line_height(LineHeight::Absolute(Pixels(WARNING_LINE)))
                 .style(|theme: &Theme| text::Style {
@@ -835,17 +850,17 @@ fn delete_passkey_view<'a>(
                 }),
         );
     }
-    let cancel = buttons::secondary(CANCEL)
+    let cancel = buttons::secondary(t(CANCEL))
         .width(Length::Shrink)
         .on_press(Message::CancelDeletePasskey);
     let submit = submit_button(
-        DELETE_PASSKEY,
+        t(DELETE_PASSKEY),
         Kind::Danger,
         submitting,
         Some(Message::ConfirmDeletePasskey),
     );
     modal::card(
-        DELETE_PASSKEY,
+        t(DELETE_PASSKEY),
         Some(Message::CancelDeletePasskey),
         content.into(),
         vec![cancel.into(), submit],
@@ -855,24 +870,24 @@ fn delete_passkey_view<'a>(
 
 /// "Name passkey" (`PasskeyNameModal.tsx`): the field, its error, "Cancel" and "Save".
 fn rename_view<'a>(name: &str, error: Option<String>, submitting: bool) -> Element<'a, Message> {
-    let mut input = text_input::input(PASSKEY_NAME_PLACEHOLDER, name).id(PASSKEY_NAME_ID);
+    let mut input = text_input::input(t(PASSKEY_NAME_PLACEHOLDER), name).id(PASSKEY_NAME_ID);
     if !submitting {
         input = input
             .on_input(Message::PasskeyNameInput)
             .on_submit(Message::SavePasskeyName);
     }
-    let field = text_input::field(PASSKEY_NAME, input, error);
-    let cancel = buttons::secondary(CANCEL)
+    let field = text_input::field(t(PASSKEY_NAME), input, error);
+    let cancel = buttons::secondary(t(CANCEL))
         .width(Length::Shrink)
         .on_press(Message::CancelRename);
     let save = submit_button(
-        SAVE,
+        t(SAVE),
         Kind::Primary,
         submitting,
         Some(Message::SavePasskeyName),
     );
     modal::card(
-        NAME_PASSKEY,
+        t(NAME_PASSKEY),
         Some(Message::CancelRename),
         column![field, space().height(0)].into(),
         vec![cancel.into(), save],

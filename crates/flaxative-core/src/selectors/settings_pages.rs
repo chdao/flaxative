@@ -11,12 +11,14 @@
 //! ([`appearance`]; multi-instance plan, decision 11): under a client that is the first
 //! account in rail order, whichever account is shown.
 
+use flaxative_i18n::{msg, tf};
 use fluxer_proto::prefs::AccessibilityValues;
 use fluxer_proto::{Theme, TimeFormat, TimestampFormat, UserSettings};
 use time::macros::datetime;
 use time::{OffsetDateTime, UtcOffset};
 
 use crate::App;
+use crate::format::FormatLocale;
 use crate::settings::accessibility::{self, Motion, MotionInputs, StickerAnimation};
 use crate::settings::appearance::{self, SystemScheme};
 use crate::settings::local::{AccessibilityLocal, AppearanceLocal};
@@ -69,10 +71,19 @@ pub fn accessibility(app: &App) -> AccessibilityValues {
     )
 }
 
-/// The account's `time_format` and `timestamp_format`, for [`format`].
+/// The account's spellcheck preferences (i18n Task 30, spec §8.4): the store's own, so the
+/// account in view decides what the composer checks with; normalised as the original reads
+/// them, the defaults while the synced preferences are missing or unreadable.
+#[must_use]
+pub fn spellcheck(app: &App) -> fluxer_proto::prefs::SpellcheckPrefs {
+    crate::settings::spellcheck::values(app.user_settings.queue.prefs())
+}
+
+/// The account's `time_format` and `timestamp_format`, written in its formatting locale
+/// (the regional format, [`FormatLocale::of`]), for [`format`].
 #[must_use]
 pub fn time_settings(app: &App) -> TimeSettings {
-    TimeSettings::of(account(app))
+    TimeSettings::of(account(app)).with_locale(FormatLocale::of(app))
 }
 
 /// The theme chosen: the appearance account's while syncing, else this machine's.
@@ -185,11 +196,11 @@ pub struct FormatChoice<T> {
 
 /// `FORMAT_SAMPLE_DATE` (`LanguageTab.tsx:187`): 24 November 2026, 14:30, shown as it is
 /// (the original builds it in local time).
-const FORMAT_SAMPLE: OffsetDateTime = datetime!(2026-11-24 14:30:00 UTC);
+pub(crate) const FORMAT_SAMPLE: OffsetDateTime = datetime!(2026-11-24 14:30:00 UTC);
 
 /// "Regional format: {format}" (`LanguageTab.tsx:58`): the sample line of Auto.
 fn regional(format: &str) -> String {
-    format!("Regional format: {format}")
+    tf!("Regional format: {format}", format = format)
 }
 
 /// The time format radios with their samples (`LanguageTab.tsx:485-506`): Auto's follows the
@@ -210,17 +221,17 @@ pub fn time_format_choices(app: &App) -> Vec<FormatChoice<TimeFormat>> {
     vec![
         FormatChoice {
             value: TimeFormat::Auto,
-            label: "Auto",
+            label: msg!("Auto"),
             sample: regional(&sample(TimeFormat::Auto)),
         },
         FormatChoice {
             value: TimeFormat::TwelveHour,
-            label: "12-hour",
+            label: msg!("12-hour"),
             sample: sample(TimeFormat::TwelveHour),
         },
         FormatChoice {
             value: TimeFormat::TwentyFourHour,
-            label: "24-hour",
+            label: msg!("24-hour"),
             sample: sample(TimeFormat::TwentyFourHour),
         },
     ]
@@ -244,22 +255,22 @@ pub fn date_format_choices(app: &App) -> Vec<FormatChoice<TimestampFormat>> {
     vec![
         FormatChoice {
             value: TimestampFormat::Auto,
-            label: "Auto",
+            label: msg!("Auto"),
             sample: regional(&sample(TimestampFormat::Auto)),
         },
         FormatChoice {
             value: TimestampFormat::Iso8601,
-            label: "ISO 8601",
+            label: msg!("ISO 8601"),
             sample: sample(TimestampFormat::Iso8601),
         },
         FormatChoice {
             value: TimestampFormat::DayMonthYear,
-            label: "Day first",
+            label: msg!("Day first"),
             sample: sample(TimestampFormat::DayMonthYear),
         },
         FormatChoice {
             value: TimestampFormat::MonthDayYear,
-            label: "Month first",
+            label: msg!("Month first"),
             sample: sample(TimestampFormat::MonthDayYear),
         },
     ]
@@ -410,7 +421,7 @@ pub fn data_request_guilds(app: &App) -> Vec<(Snowflake, &str)> {
 
 /// The recovery kit row's button without a kit (`RecoveryKitSettings.tsx:105`), also the
 /// alert's (`:128`).
-pub const CREATE_RECOVERY_KIT: &str = "Create recovery kit";
+pub const CREATE_RECOVERY_KIT: &str = msg!("Create recovery kit");
 
 /// What the Account page shows of the sign-in rows (`AccountTab.tsx`).
 #[derive(Clone, Debug, PartialEq, Eq)]

@@ -1,0 +1,16 @@
+{
+  "topic": "One idea per post.",
+  "rate_limit_per_user": 60,
+  "default_auto_archive_duration": 10080,
+  "default_thread_rate_limit_per_user": 30,
+  "default_reaction_emoji": {
+    "emoji_id": null,
+    "emoji_name": "🔥"
+  },
+  "default_sort_order": 0,
+  "default_forum_layout": 1,
+  "flags": 16,
+  "nsfw_override": true,
+  "content_warning_level": 1,
+  "content_warning_text": "Spoilers ahead."
+}

@@ -12,6 +12,7 @@
 //! original too.
 
 use flaxative_core::settings::account::{DangerModal, OwnedGuild};
+use flaxative_i18n::{msg, t, tf};
 use iced::widget::text::LineHeight;
 use iced::widget::{Column, column, container, row, text};
 use iced::{Center, Fill, Length, Pixels, border};
@@ -24,27 +25,29 @@ use crate::widgets::message_content::invite::guild_icon;
 use crate::widgets::{button, modal, text_input};
 
 /// `AccountDisableModal.tsx:37-38`.
-pub const DISABLE_TEXT: &str = "Disabling your account will sign you out of all sessions. You \
-                                can re-enable your account at any time by signing in again.";
+pub const DISABLE_TEXT: &str = msg!(
+    "Disabling your account will sign you out of all sessions. You can re-enable your account at any time by signing in again."
+);
 /// `AccountDeleteModal.tsx:41-42`.
-pub const DELETE_QUESTION: &str = "Are you sure you want to delete your account? This action \
-                                   will schedule your account for permanent deletion.";
+pub const DELETE_QUESTION: &str = msg!(
+    "Are you sure you want to delete your account? This action will schedule your account for permanent deletion."
+);
 /// `AccountDeleteModal.tsx:48`.
-pub const IMPORTANT_INFORMATION: &str = "Important information";
+pub const IMPORTANT_INFORMATION: &str = msg!("Important information");
 /// The timeline (`AccountDeleteModal.tsx:53-62`).
 pub const DELETE_POINTS: [&str; 4] = [
-    "You can cancel the deletion process within 14 days",
-    "After 14 days, your account will be permanently deleted",
-    "Once deletion is processed, you cannot recover access to your account",
-    "After your account is deleted, you will not be able to delete the messages you sent",
+    msg!("You can cancel the deletion process within 14 days"),
+    msg!("After 14 days, your account will be permanently deleted"),
+    msg!("Once deletion is processed, you cannot recover access to your account"),
+    msg!("After your account is deleted, you will not be able to delete the messages you sent"),
 ];
 /// `AccountDeleteModal.tsx:71-72`, with `formatUserSettingsPath(i18n, 'privacy_safety')`:
 /// `USER_SETTINGS_LABEL_DESCRIPTOR` ("User settings", `SettingsConstants.tsx:338`) and
 /// `PRIVACY_DESCRIPTOR` ("Privacy", `section_registry/SharedDescriptors.ts:729`) joined by
 /// " > ".
-pub const DELETE_DISCLAIMER: &str = "If you want to export your data or delete your messages \
-                                     first, please visit User settings > Privacy before \
-                                     proceeding.";
+pub const DELETE_DISCLAIMER: &str = msg!(
+    "If you want to export your data or delete your messages first, please visit User settings > Privacy before proceeding."
+);
 /// Every text of the delete modal but its title and buttons, in order.
 pub const DELETE_TEXTS: [&str; 7] = [
     DELETE_QUESTION,
@@ -56,18 +59,20 @@ pub const DELETE_TEXTS: [&str; 7] = [
     DELETE_DISCLAIMER,
 ];
 /// `CANNOT_DELETE_ACCOUNT_DESCRIPTOR` (`GuildOwnershipWarningModal.tsx:13`).
-pub const CANNOT_DELETE_ACCOUNT: &str = "Cannot delete account";
+pub const CANNOT_DELETE_ACCOUNT: &str = msg!("Cannot delete account");
 /// `GuildOwnershipWarningModal.tsx:37-38`.
-pub const OWNS_COMMUNITIES: &str = "You cannot delete your account while you own communities. \
-                                    Transfer ownership of the following communities first:";
+pub const OWNS_COMMUNITIES: &str = msg!(
+    "You cannot delete your account while you own communities. Transfer ownership of the following communities first:"
+);
 /// `GuildOwnershipWarningModal.tsx:65`.
-pub const AND_MORE: &str = "and {count} more";
+pub const AND_MORE: &str = msg!("and {remainingCount} more");
 /// `GuildOwnershipWarningModal.tsx:70`, with `formatGuildSettingsPath(i18n, 'overview')`:
 /// "Community settings" (`GuildSettingsConstants.ts:237`) and "Overview" (`:45`).
-pub const TRANSFER_HELP: &str = "To transfer ownership, go to Community settings > Overview and \
-                                 use the transfer ownership option.";
+pub const TRANSFER_HELP: &str = msg!(
+    "To transfer ownership, go to Community settings > Overview and use the transfer ownership option."
+);
 /// The footers' "Cancel".
-pub const CANCEL: &str = "Cancel";
+pub const CANCEL: &str = msg!("Cancel");
 /// The warning lists this many communities by name (`ownedGuilds.slice(0, 3)`).
 pub const LISTED: usize = 3;
 
@@ -100,11 +105,11 @@ pub fn view<'a>(danger: &DangerModal) -> Element<'a, AccountMessage> {
 fn disable<'a>(submitting: bool, error: Option<String>) -> Element<'a, AccountMessage> {
     let content = Column::new()
         .spacing(CONTENT_GAP)
-        .push(modal::description(DISABLE_TEXT.to_owned()))
+        .push(modal::description(t(DISABLE_TEXT).to_owned()))
         .push(error.map(text_input::error_text));
-    let confirm = button::primary(DISABLE_ACCOUNT).width(Length::Shrink);
+    let confirm = button::primary(t(DISABLE_ACCOUNT)).width(Length::Shrink);
     modal::card(
-        DISABLE_ACCOUNT,
+        t(DISABLE_ACCOUNT),
         Some(AccountMessage::CloseDanger),
         content.into(),
         footer(confirm, true, submitting, AccountMessage::ConfirmDisable),
@@ -115,10 +120,10 @@ fn disable<'a>(submitting: bool, error: Option<String>) -> Element<'a, AccountMe
 /// "Delete account": the question, "Important information" and its timeline, the
 /// disclaimer, "Cancel" and the red "Delete account".
 fn delete<'a>(submitting: bool, error: Option<String>) -> Element<'a, AccountMessage> {
-    let timeline = Column::with_children(DELETE_POINTS.iter().map(|point| timeline_item(point)))
+    let timeline = Column::with_children(DELETE_POINTS.iter().map(|point| timeline_item(t(point))))
         .spacing(LIST_GAP);
     let info = column![
-        text(IMPORTANT_INFORMATION)
+        text(t(IMPORTANT_INFORMATION))
             .size(ITEM_SIZE)
             .line_height(LineHeight::Absolute(Pixels(ITEM_LINE)))
             .font(FONT_SANS_SEMIBOLD)
@@ -128,15 +133,15 @@ fn delete<'a>(submitting: bool, error: Option<String>) -> Element<'a, AccountMes
     .spacing(LIST_GAP);
     let content = Column::new()
         .spacing(CONTENT_GAP)
-        .push(modal::description(DELETE_QUESTION.to_owned()))
+        .push(modal::description(t(DELETE_QUESTION).to_owned()))
         .push(info)
-        .push(modal::description(DELETE_DISCLAIMER.to_owned()))
+        .push(modal::description(t(DELETE_DISCLAIMER).to_owned()))
         .push(error.map(text_input::error_text));
-    let confirm = button::secondary(DELETE_ACCOUNT)
+    let confirm = button::secondary(t(DELETE_ACCOUNT))
         .style(palette::button::danger)
         .width(Length::Shrink);
     modal::card(
-        DELETE_ACCOUNT,
+        t(DELETE_ACCOUNT),
         Some(AccountMessage::CloseDanger),
         content.into(),
         footer(confirm, false, submitting, AccountMessage::ConfirmDelete),
@@ -151,7 +156,7 @@ fn footer<'a>(
     submitting: bool,
     press: AccountMessage,
 ) -> Vec<Element<'a, AccountMessage>> {
-    let cancel = button::secondary(CANCEL);
+    let cancel = button::secondary(t(CANCEL));
     if submitting {
         vec![
             cancel.into(),
@@ -235,20 +240,21 @@ fn owner_warning<'a>(guilds: &[OwnedGuild]) -> Element<'a, AccountMessage> {
     let remaining = guilds.len().saturating_sub(LISTED);
     if remaining > 0 {
         list = list.push(
-            container(modal::description(
-                AND_MORE.replace("{count}", &remaining.to_string()),
-            ))
+            container(modal::description(tf!(
+                AND_MORE,
+                remainingCount = remaining
+            )))
             .center_x(Fill),
         );
     }
     let content = column![
-        modal::description(OWNS_COMMUNITIES.to_owned()),
+        modal::description(t(OWNS_COMMUNITIES).to_owned()),
         list,
-        modal::description(TRANSFER_HELP.to_owned()),
+        modal::description(t(TRANSFER_HELP).to_owned()),
     ]
     .spacing(CONTENT_GAP);
     modal::card(
-        CANNOT_DELETE_ACCOUNT,
+        t(CANNOT_DELETE_ACCOUNT),
         Some(AccountMessage::CloseDanger),
         content.into(),
         Vec::new(),

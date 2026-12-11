@@ -46,6 +46,7 @@ use flaxative_core::voice::VoiceConnection;
 use flaxative_core::voice::camera::limits::{CameraSurface, camera_button_on};
 use flaxative_core::voice::camera::{CameraButton, CameraButtonState};
 use flaxative_core::{AccountKey, App, ClientSnapshot, UserAction};
+use flaxative_i18n::{msg, t, tc, tf};
 use iced::widget::text::Wrapping;
 use iced::widget::tooltip::Position;
 use iced::widget::{Column, Row, button, container, hover, responsive, row, svg, text};
@@ -64,17 +65,17 @@ use crate::widgets::popout;
 use crate::widgets::tooltip::tooltip_for;
 
 /// The status line while joining, and while a dropped room is being restored.
-pub const CONNECTING: &str = "Connecting...";
+pub const CONNECTING: &str = msg!(ctx: "voice-connection-status", "Connecting...");
 /// The status line in a room (`VOICE_IN_CHAT_DESCRIPTOR`).
-pub const CONNECTED: &str = "In voice chat";
+pub const CONNECTED: &str = msg!("In voice chat");
 /// The status line after the last attempt failed.
-pub const CONNECTION_FAILED: &str = "Connection failed";
-pub const TRY_AGAIN: &str = "Try again";
-pub const DISMISS: &str = "Dismiss";
+pub const CONNECTION_FAILED: &str = msg!(ctx: "voice-connection-status", "Connection failed");
+pub const TRY_AGAIN: &str = msg!(ctx: "voice-connection-status", "Try again");
+pub const DISMISS: &str = msg!(ctx: "voice-connection-status", "Dismiss");
 /// The disconnect button's tooltip (`VOICE_DISCONNECT_DESCRIPTOR`).
-pub const DISCONNECT: &str = "Disconnect";
+pub const DISCONNECT: &str = msg!("Disconnect");
 /// The signal icon's tooltip before the first round trip was measured.
-pub const MEASURING_LATENCY: &str = "Measuring latency...";
+pub const MEASURING_LATENCY: &str = msg!("Measuring latency...");
 
 /// How many of the last round trips the signal icon compares the current one with
 /// (`LATENCY_SIGNAL_BASELINE_SAMPLE_COUNT`, and the `slice(-30)` of the history it is given).
@@ -194,11 +195,11 @@ pub enum PanelStatus {
 impl PanelStatus {
     /// The status line, in the original's words.
     #[must_use]
-    pub const fn text(self) -> &'static str {
+    pub fn text(self) -> &'static str {
         match self {
-            Self::Connecting => CONNECTING,
-            Self::Connected => CONNECTED,
-            Self::Failed => CONNECTION_FAILED,
+            Self::Connecting => tc("voice-connection-status", CONNECTING),
+            Self::Connected => t(CONNECTED),
+            Self::Failed => tc("voice-connection-status", CONNECTION_FAILED),
         }
     }
 
@@ -299,7 +300,7 @@ pub struct VoicePanelModel {
 
 /// "Muted while recording" (voice messages spec §6.1; the original never mutes, so it has
 /// no such text).
-pub const MUTED_WHILE_RECORDING: &str = "Muted while recording";
+pub const MUTED_WHILE_RECORDING: &str = msg!("Muted while recording");
 
 /// The account a call shown on another account's screen belongs to (multi-instance spec
 /// §8): its key, and its group label as the rail shows it ([`super::account_label`]).
@@ -405,8 +406,8 @@ pub fn model(app: &App) -> Option<VoicePanelModel> {
         SignalModel {
             state: signal_state(latency, &history),
             tooltip: latency.map_or_else(
-                || MEASURING_LATENCY.to_owned(),
-                |ms| format!("Ping: {ms}ms"),
+                || t(MEASURING_LATENCY).to_owned(),
+                |ms| tf!(msg!("Ping: {currentLatency}ms"), currentLatency = ms),
             ),
         }
     });
@@ -429,7 +430,7 @@ pub fn model(app: &App) -> Option<VoicePanelModel> {
                 Some(target) if status == PanelStatus::Connected && target.guild_id.is_some()
             ))
         .then_some(SoundboardButton {
-            tooltip: SOUNDBOARD,
+            tooltip: t(SOUNDBOARD),
             open: false,
         }),
         stream_game: screenshare::quick_share_button(app).filter(|_| !failed),
@@ -531,13 +532,25 @@ pub fn view_with<'a>(
 
     let mut controls = row![].spacing(ROW_GAP).align_y(Center);
     if model.can_retry {
-        controls = controls.push(control(IconName::ArrowClockwise, TRY_AGAIN, Message::Retry));
+        controls = controls.push(control(
+            IconName::ArrowClockwise,
+            tc("voice-connection-status", TRY_AGAIN),
+            Message::Retry,
+        ));
     }
     if model.can_dismiss {
-        controls = controls.push(control(IconName::X, DISMISS, Message::Dismiss));
+        controls = controls.push(control(
+            IconName::X,
+            tc("voice-connection-status", DISMISS),
+            Message::Dismiss,
+        ));
     }
     if model.can_disconnect {
-        controls = controls.push(control(IconName::PhoneX, DISCONNECT, Message::Disconnect));
+        controls = controls.push(control(
+            IconName::PhoneX,
+            t(DISCONNECT),
+            Message::Disconnect,
+        ));
     }
 
     let status_row = row![]
@@ -857,7 +870,7 @@ fn recording_line<'a>() -> Element<'a, Message> {
             .style(|theme: &Theme, _| svg::Style {
                 color: Some(theme.colors().status_danger),
             }),
-        text(MUTED_WHILE_RECORDING)
+        text(t(MUTED_WHILE_RECORDING))
             .size(SOURCE_SIZE)
             .line_height(Pixels(SOURCE_LINE_HEIGHT))
             .style(|theme: &Theme| text::Style {

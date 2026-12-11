@@ -4,6 +4,8 @@
 //! The store has no clock: every function takes the instant, the zone offset and the
 //! settings (and, where a text says "Today", the current instant) as arguments.
 
+use flaxative_i18n::{msg, t, tf};
+
 pub mod format;
 
 pub use format::{Clock, Style, TimeSettings};
@@ -18,13 +20,22 @@ pub fn try_again_in(wait: std::time::Duration) -> String {
         .as_secs()
         .saturating_add(u64::from(wait.subsec_nanos() > 0));
     if seconds < 5 {
-        "in a few seconds".to_owned()
+        t(msg!("in a few seconds")).to_owned()
     } else if seconds <= 90 {
-        format!("in {seconds} seconds")
+        tf!(
+            "{seconds, plural, one {in # second} other {in # seconds}}",
+            seconds = seconds
+        )
     } else if seconds.div_ceil(60) <= 90 {
-        format!("in {} minutes", seconds.div_ceil(60))
+        tf!(
+            "{minutes, plural, one {in # minute} other {in # minutes}}",
+            minutes = seconds.div_ceil(60)
+        )
     } else {
-        format!("in {} hours", seconds.div_ceil(3_600))
+        tf!(
+            "{hours, plural, one {in # hour} other {in # hours}}",
+            hours = seconds.div_ceil(3_600)
+        )
     }
 }
 
@@ -32,8 +43,8 @@ pub fn try_again_in(wait: std::time::Duration) -> String {
 /// again in 5 minutes." ([`try_again_in`]).
 #[must_use]
 pub fn too_often_text(wait: std::time::Duration) -> String {
-    format!(
-        "You're doing that too often. Try again {}.",
-        try_again_in(wait)
+    tf!(
+        "You're doing that too often. Try again {when}.",
+        when = try_again_in(wait)
     )
 }

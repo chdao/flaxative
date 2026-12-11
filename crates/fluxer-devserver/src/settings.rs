@@ -10,6 +10,10 @@
 //!   and changes nothing (`:295-303`, `hashSyncedPreferencesSnapshot`); without a hash it is
 //!   unconditional. A snapshot that is not base64 protobuf is 400 `INVALID_FORMAT` on
 //!   `synced_preferences`, one over 512 KiB `TOO_LARGE`; the empty one is stored as `null`.
+//!   `locale` and `regional_format` are stored and echoed like every member; a
+//!   `regional_format` that is neither `null` nor of the server's pattern is 400
+//!   `INVALID_FORMAT` on `regional_format` and changes nothing
+//!   (`packages/schema/src/primitives/LocaleSchema.ts:61-63`, i18n Task 5).
 //! - `PUT /users/@me/settings/voice-activity-sharing` (`:468-585`): one change per 24 hours,
 //!   counted from the user's `last_voice_activity_sharing_change_at`, which the change sets
 //!   (`USER_UPDATE`); otherwise 400 `INVALID_FORM_BODY` with `share_voice_activity`
@@ -28,8 +32,8 @@
 use std::fmt;
 use std::time::Duration;
 
-use fluxer_proto::Timestamp;
 use fluxer_proto::prefs::SyncedPreferences;
+use fluxer_proto::{RegionalFormat, Timestamp};
 use serde::Deserialize;
 use serde_json::{Map, Value, json};
 use sha2::{Digest, Sha256};
@@ -249,6 +253,15 @@ impl World {
             return Err(Refused::form("settings", "INVALID_MESSAGE_DATA"));
         };
         let mut changes = changes.clone();
+        if let Some(format) = changes.get("regional_format")
+            && !format.is_null()
+            && format
+                .as_str()
+                .and_then(RegionalFormat::from_wire)
+                .is_none()
+        {
+            return Err(Refused::form("regional_format", "INVALID_FORMAT"));
+        }
         {
             let mut mutable = self.lock();
             if let Some(message) = mutable.settings.refuse_next.take() {

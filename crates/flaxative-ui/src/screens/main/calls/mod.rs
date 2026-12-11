@@ -11,6 +11,7 @@ pub mod incoming;
 use flaxative_core::voice::camera::CameraAction;
 use flaxative_core::voice::{Call, VoiceConnection, VoiceTarget};
 use flaxative_core::{App, UserAction};
+use flaxative_i18n::{msg, t};
 use fluxer_proto::Snowflake;
 
 use super::call;
@@ -60,9 +61,9 @@ impl Message {
 
 /// `START_VOICE_CALL_DESCRIPTOR` (`i18n/utils/CommonMessageDescriptors.ts:202-203`): the
 /// confirmation's title and its button.
-pub const START_VOICE_CALL: &str = "Start voice call";
+pub const START_VOICE_CALL: &str = msg!("Start voice call");
 /// `ARE_YOU_SURE_YOU_WANT_TO_START_A_2_DESCRIPTOR` (`voice/utils/CallUtils.tsx:27-28`).
-pub const START_A_VOICE_CALL: &str = "Start a voice call?";
+pub const START_A_VOICE_CALL: &str = msg!("Start a voice call?");
 
 /// Every call the user starts from here (the header's call button, a menu's "Start voice
 /// call") that "Confirm before starting calls" holds back (`requestStartCall`,
@@ -99,9 +100,9 @@ pub fn start_confirm(
     pending.map(|_| ConfirmModel {
         kind: Kind::StartCall,
         message: None,
-        title: START_VOICE_CALL.to_owned(),
-        body: START_A_VOICE_CALL.to_owned(),
-        primary: START_VOICE_CALL.to_owned(),
+        title: t(START_VOICE_CALL).to_owned(),
+        body: t(START_A_VOICE_CALL).to_owned(),
+        primary: t(START_VOICE_CALL).to_owned(),
         danger: false,
         shift_tip: true,
         preview: false,

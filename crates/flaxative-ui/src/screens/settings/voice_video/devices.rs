@@ -20,6 +20,7 @@ use std::fmt;
 
 use flaxative_core::machine::MachineVoice;
 use flaxative_core::voice::{AudioDevice, DeviceId, Voice};
+use flaxative_i18n::{msg, t, tf};
 use iced::widget::{column, pick_list};
 
 use super::{Message, control_row, section};
@@ -27,10 +28,10 @@ use crate::Element;
 use crate::theme::DARK;
 
 /// The section's title (`INPUT_AND_OUTPUT_DESCRIPTOR`).
-pub const TITLE: &str = "Input and output";
+pub const TITLE: &str = msg!("Input and output");
 /// The two device dropdowns (`VoiceVideoTab.tsx`).
-pub const INPUT_DEVICE: &str = "Input device";
-pub const OUTPUT_DEVICE: &str = "Output device";
+pub const INPUT_DEVICE: &str = msg!("Input device");
+pub const OUTPUT_DEVICE: &str = msg!("Output device");
 
 /// The platform the system default option is named after
 /// (`VoiceAudioDefaultDevicePlatform`, without the browser's).
@@ -54,13 +55,14 @@ impl DefaultPlatform {
         }
     }
 
-    /// `{LINUX,WINDOWS,MACOS}_DEFAULT_AUDIO_DEVICE_DESCRIPTOR`.
+    /// `{LINUX,WINDOWS,MACOS}_DEFAULT_AUDIO_DEVICE_DESCRIPTOR`, in English: [`default_label`]
+    /// translates it.
     #[must_use]
     pub const fn label(self) -> &'static str {
         match self {
-            Self::Linux => "Linux default",
-            Self::Windows => "Windows default",
-            Self::MacOs => "macOS default",
+            Self::Linux => msg!("Linux default"),
+            Self::Windows => msg!("Windows default"),
+            Self::MacOs => msg!("macOS default"),
         }
     }
 }
@@ -70,9 +72,14 @@ impl DefaultPlatform {
 /// one.
 #[must_use]
 pub fn default_label(platform: DefaultPlatform, endpoint: Option<&str>) -> String {
+    let platform = t(platform.label());
     match endpoint {
-        Some(endpoint) => format!("{} ({endpoint})", platform.label()),
-        None => platform.label().to_owned(),
+        Some(endpoint) => tf!(
+            msg!("{defaultDeviceLabel} ({endpointLabel})"),
+            defaultDeviceLabel = platform,
+            endpointLabel = endpoint
+        ),
+        None => platform.to_owned(),
     }
 }
 
@@ -109,15 +116,15 @@ impl DevicePicker {
 }
 
 /// The sounds and streams output dropdown's first option, its default (#933).
-pub const SAME_AS_OUTPUT: &str = "Same as output device";
+pub const SAME_AS_OUTPUT: &str = msg!("Same as output device");
 
 /// The sounds and streams output row's label (#933, #1000; "Stream output device" before
 /// it covered every sound). The stored setting is still `stream_output_device`.
-pub const SOUNDS_OUTPUT_LABEL: &str = "Sounds and streams output device";
+pub const SOUNDS_OUTPUT_LABEL: &str = msg!("Sounds and streams output device");
 
 /// What the row covers, under its label (#1000).
 pub const SOUNDS_OUTPUT_HELP: &str =
-    "Every sound except voices: streams, call and notification sounds, soundboard, videos.";
+    msg!("Every sound except voices: streams, call and notification sounds, soundboard, videos.");
 
 /// One entry of the stream output dropdown: `None` is "Same as output device".
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -167,7 +174,7 @@ pub fn model(voice: &Voice, machine: &MachineVoice) -> DevicesModel {
     let output = picker(&machine.devices.outputs, voice.output_device(machine));
     let mut options = vec![StreamDeviceOption {
         id: None,
-        label: SAME_AS_OUTPUT.to_owned(),
+        label: t(SAME_AS_OUTPUT).to_owned(),
     }];
     options.extend(output.options.iter().map(|option| StreamDeviceOption {
         id: Some(option.id.clone()),
@@ -214,23 +221,23 @@ fn picker(devices: &[AudioDevice], selected: DeviceId) -> DevicePicker {
 pub fn view<'a>(model: &DevicesModel) -> Element<'a, Message> {
     let content = column![
         control_row(
-            INPUT_DEVICE,
+            t(INPUT_DEVICE),
             None,
             dropdown(&model.input, Message::InputDevice)
         ),
         control_row(
-            OUTPUT_DEVICE,
+            t(OUTPUT_DEVICE),
             None,
             dropdown(&model.output, Message::OutputDevice)
         ),
         control_row(
-            SOUNDS_OUTPUT_LABEL,
-            Some(SOUNDS_OUTPUT_HELP),
+            t(SOUNDS_OUTPUT_LABEL),
+            Some(t(SOUNDS_OUTPUT_HELP)),
             stream_dropdown(&model.stream_output)
         ),
     ]
     .spacing(DARK.spacing.s4);
-    section(TITLE, None, Some(content.into()))
+    section(t(TITLE), None, Some(content.into()))
 }
 
 /// `controlWidth="wide"`.

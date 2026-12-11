@@ -1,0 +1,15 @@
+Your recovery kit
+Your password is reset. Your old recovery kit no longer works. Store this new one somewhere safe.
+RKQB
+TEST
+BBBB
+CCCC
+DDDD
+EEEE
+FFFF
+0002
+Anyone with this key can reset your password. Never share it.
+Copy
+Copies are cleared from the clipboard after 60 seconds.
+I've stored my recovery kit somewhere safe
+Done

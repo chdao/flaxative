@@ -33,8 +33,8 @@ pub enum Scope {
 /// actions of Appearance, Voice & Video, Keybinds, the notification sounds and the update
 /// settings, the sidebar's width, the window's focus and visibility, mute and deafen, the
 /// devices, push-to-talk, the microphone test, the desktop notifications switch, the status
-/// API, the system's reduced motion and the machine-local settings. Everything else is the
-/// account's.
+/// API, the system's reduced motion, the system's locale and the machine-local settings.
+/// Everything else is the account's.
 #[must_use]
 pub fn scope(event: &CoreEvent) -> Scope {
     match event {
@@ -120,7 +120,8 @@ pub fn effect_scope(effect: &Effect) -> Scope {
         | Effect::Overlay(_)
         | Effect::Games(_)
         | Effect::Streamer(_)
-        | Effect::Speech(_) => Scope::Machine,
+        | Effect::Speech(_)
+        | Effect::ApplyLanguage(_) => Scope::Machine,
         // The authenticator secret and the sudo token are the account's runtime's
         // (`account_rt.rs`); the diagnostics text is the desktop's.
         Effect::Settings(command) => match command {
@@ -155,7 +156,10 @@ fn user_scope(action: &UserAction) -> Scope {
         | UserAction::SystemReducedMotion(..)
         | UserAction::SetShowMemberNameStyles(..)
         | UserAction::SetShowCommunityTags(..)
-        | UserAction::ReadAloud(..) => Scope::Machine,
+        | UserAction::ReadAloud(..)
+        | UserAction::Language(crate::language::LanguageAction::SystemLocale(_)) => Scope::Machine,
+        // The picker patches the account in view (i18n spec §5.5).
+        UserAction::Language(crate::language::LanguageAction::Choose(_)) => Scope::Account,
         UserAction::Settings(settings) => match settings {
             SettingsAction::Local(_) | SettingsAction::Appearance(_) => Scope::Machine,
             SettingsAction::Write(_)
@@ -165,7 +169,8 @@ fn user_scope(action: &UserAction) -> Scope {
             | SettingsAction::Account(_)
             | SettingsAction::Security(_)
             | SettingsAction::Streamer(_)
-            | SettingsAction::CopyVoiceDiagnostics => Scope::Account,
+            | SettingsAction::CopyVoiceDiagnostics
+            | SettingsAction::Spellcheck(_) => Scope::Account,
         },
         UserAction::Shell(shell) => match shell {
             ShellAction::Keybind(_) | ShellAction::NotificationPrefs(_) => Scope::Machine,

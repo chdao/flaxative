@@ -33,6 +33,7 @@ use std::collections::BTreeSet;
 
 use flaxative_core::selectors::settings_pages;
 use flaxative_core::time::TimeSettings;
+use flaxative_i18n::{msg, t};
 use fluxer_markdown_parser::ast::EmojiKind;
 use fluxer_markdown_parser::{MarkdownParser, Node, ParserFlags};
 use fluxer_proto::{Endpoints, Snowflake};
@@ -43,7 +44,9 @@ use iced::{Color, Element, Font, Length, Pixels, border};
 use time::UtcOffset;
 use url::Url;
 
-pub use self::ast_to_spans::{Block, STRIKETHROUGH_DIM, SpanModel, blocks, list_marker, spans};
+pub use self::ast_to_spans::{
+    Block, STRIKETHROUGH_DIM, SpanModel, blocks, format_relative, list_marker, spans,
+};
 pub use self::code_block::{code_block, code_block_selectable};
 use crate::theme::fonts::{FONT_MONO, FONT_SANS};
 use crate::theme::tokens::DARK;
@@ -115,7 +118,7 @@ pub fn parse_message(content: &str) -> Vec<Node> {
 /// `INVITE_LINK_MASKED_DESCRIPTOR` (`messaging/components/markdown/renderers/
 /// LinkRenderer.tsx:133-136`): what an invite link reads while streaming privacy masks
 /// invite links.
-pub const INVITE_LINK_MASKED: &str = "Invite link masked while sharing";
+pub const INVITE_LINK_MASKED: &str = msg!("Invite link masked while sharing");
 
 /// `nodes` with every invite link of the instance (`flaxative_core::invites::link_code`)
 /// drawn as [`INVITE_LINK_MASKED`] in the link colour and not clickable
@@ -164,8 +167,8 @@ pub fn mask_invite_urls(app: &flaxative_core::App, text: &str) -> Option<String>
     let mut masked = text.to_owned();
     for url in &urls {
         masked = replace_markdown_links(&masked, url);
-        masked = masked.replace(&format!("<{url}>"), INVITE_LINK_MASKED);
-        masked = masked.replace(url.as_str(), INVITE_LINK_MASKED);
+        masked = masked.replace(&format!("<{url}>"), t(INVITE_LINK_MASKED));
+        masked = masked.replace(url.as_str(), t(INVITE_LINK_MASKED));
     }
     Some(masked)
 }
@@ -179,7 +182,7 @@ fn replace_markdown_links(text: &str, url: &str) -> String {
         let end = at + target.len();
         if let Some(open) = rest[..at].rfind('[') {
             out.push_str(&rest[..open]);
-            out.push_str(INVITE_LINK_MASKED);
+            out.push_str(t(INVITE_LINK_MASKED));
         } else {
             out.push_str(&rest[..end]);
         }
@@ -199,7 +202,7 @@ fn mask_in(nodes: &mut [Node], is_invite: &dyn Fn(&str) -> bool) -> bool {
                 text, url, raw_url, ..
             } if is_invite(url) | is_invite(raw_url) => {
                 *text = Some(Box::new(Node::Text {
-                    content: INVITE_LINK_MASKED.to_owned(),
+                    content: t(INVITE_LINK_MASKED).to_owned(),
                 }));
                 url.clear();
                 raw_url.clear();

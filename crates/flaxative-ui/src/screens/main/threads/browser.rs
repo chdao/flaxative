@@ -14,6 +14,7 @@ use flaxative_core::chat::ThreadBrowserAction;
 use flaxative_core::chat::thread_admin::{BrowserRow, BrowserState, ThreadBrowserModel};
 use flaxative_core::selectors::thread_browser;
 use flaxative_core::{App, UserAction};
+use flaxative_i18n::{msg, t, tf};
 use fluxer_proto::Snowflake;
 use iced::widget::{Column, button, column, container, row, scrollable, svg, text};
 use iced::{Center, Fill, Padding, Pixels, border};
@@ -26,23 +27,24 @@ use crate::widgets::button as buttons;
 use crate::widgets::emoji::EmojiImages;
 use crate::widgets::emoji_text;
 
-pub const THREADS: &str = "Threads";
-pub const CREATE_THREAD: &str = "Create thread";
-pub const ACTIVE: &str = "Active";
-pub const ARCHIVED: &str = "Closed";
-pub const ARCHIVED_PRIVATE: &str = "Closed private";
-pub const SEARCH_THREADS: &str = "Search threads";
-pub const JOINED: &str = "Joined";
-pub const OTHER: &str = "Other active threads";
-pub const LOAD_MORE: &str = "Load more";
-pub const NO_THREADS: &str = "There are no threads";
+pub const THREADS: &str = msg!("Threads");
+pub const CREATE_THREAD: &str = msg!("Create thread");
+pub const ACTIVE: &str = msg!("Active");
+pub const ARCHIVED: &str = msg!("Closed");
+pub const ARCHIVED_PRIVATE: &str = msg!("Closed private");
+pub const SEARCH_THREADS: &str = msg!("Search threads");
+pub const JOINED: &str = msg!("Joined");
+pub const OTHER: &str = msg!("Other active threads");
+pub const LOAD_MORE: &str = msg!("Load more");
+pub const NO_THREADS: &str = msg!("There are no threads");
 pub const NO_THREADS_HINT: &str =
-    "Stay focused on a conversation with a thread, a temporary text channel.";
-pub const NO_MATCH: &str = "No threads match";
-pub const NO_MATCH_HINT: &str = "Try a different name or check the other tab.";
-pub const SEARCH_FAILED: &str = "Couldn't search threads. Try again later.";
-pub const INDEXING: &str = "Search is getting ready for this community. Trying again shortly...";
-pub const RETRY: &str = "Retry";
+    msg!("Stay focused on a conversation with a thread, a temporary text channel.");
+pub const NO_MATCH: &str = msg!("No threads match");
+pub const NO_MATCH_HINT: &str = msg!("Try a different name or check the other tab.");
+pub const SEARCH_FAILED: &str = msg!("Couldn't search threads. Try again later.");
+pub const INDEXING: &str =
+    msg!("Search is getting ready for this community. Trying again shortly...");
+pub const RETRY: &str = msg!("Retry");
 
 /// `.container { width: 30rem; height: 36rem }`.
 pub const WIDTH: f32 = 480.0;
@@ -71,22 +73,21 @@ const TAB_SIZE: f32 = 14.0;
 
 /// The label of a tab.
 #[must_use]
-pub const fn tab_label(tab: BrowserTab) -> &'static str {
-    match tab {
+pub fn tab_label(tab: BrowserTab) -> &'static str {
+    t(match tab {
         BrowserTab::Active => ACTIVE,
         BrowserTab::Archived => ARCHIVED,
         BrowserTab::ArchivedPrivate => ARCHIVED_PRIVATE,
-    }
+    })
 }
 
 /// `{count, plural, one {# message} other {# messages}}`.
 #[must_use]
 pub fn message_count(count: u32) -> String {
-    if count == 1 {
-        "1 message".to_owned()
-    } else {
-        format!("{count} messages")
-    }
+    tf!(
+        msg!("{count, plural, one {# message} other {# messages}}"),
+        count = count
+    )
 }
 
 /// "3 days ago", with the web app's unit thresholds (`DateFormatter.ts`).
@@ -97,23 +98,42 @@ pub fn relative(then_unix: i64, now_unix: i64) -> String {
     const DAY: u64 = 24 * HOUR;
     let ago = now_unix.saturating_sub(then_unix).max(0).unsigned_abs();
     let days = ago / DAY;
-    let (count, unit) = if days >= 365 {
-        (days / 365, "year")
+    if days >= 365 {
+        tf!(
+            msg!("{count, plural, one {# year ago} other {# years ago}}"),
+            count = days / 365
+        )
     } else if days >= 30 {
-        (days / 30, "month")
+        tf!(
+            msg!("{count, plural, one {# month ago} other {# months ago}}"),
+            count = days / 30
+        )
     } else if days >= 7 {
-        (days / 7, "week")
+        tf!(
+            msg!("{count, plural, one {# week ago} other {# weeks ago}}"),
+            count = days / 7
+        )
     } else if days > 0 {
-        (days, "day")
+        tf!(
+            msg!("{count, plural, one {# day ago} other {# days ago}}"),
+            count = days
+        )
     } else if ago >= HOUR {
-        (ago / HOUR, "hour")
+        tf!(
+            msg!("{hours, plural, one {# hour ago} other {# hours ago}}"),
+            hours = ago / HOUR
+        )
     } else if ago >= MINUTE {
-        (ago / MINUTE, "minute")
+        tf!(
+            msg!("{minutes, plural, one {# minute ago} other {# minutes ago}}"),
+            minutes = ago / MINUTE
+        )
     } else {
-        (ago, "second")
-    };
-    let plural = if count == 1 { "" } else { "s" };
-    format!("{count} {unit}{plural} ago")
+        tf!(
+            msg!("{count, plural, one {# second ago} other {# seconds ago}}"),
+            count = ago
+        )
+    }
 }
 
 /// The meta line of a row: "3 messages · 2 days ago".
@@ -193,14 +213,14 @@ pub fn view<'a>(
                 .width(ICON)
                 .height(ICON)
                 .style(palette::svg::icon_muted),
-            text(THREADS)
+            text(t(THREADS))
                 .size(TITLE_SIZE)
                 .line_height(Pixels(TITLE_LINE))
                 .font(FONT_SANS_SEMIBOLD)
                 .width(Fill),
         ]
         .push(model.can_create.then(|| {
-            buttons::primary(CREATE_THREAD)
+            buttons::primary(t(CREATE_THREAD))
                 .width(iced::Shrink)
                 .on_press(Message::Create(model.parent))
         }))
@@ -240,20 +260,20 @@ pub fn view<'a>(
             }),
         )
     });
-    let search = crate::widgets::text_input::synced_plain(SEARCH_THREADS, &model.query)
+    let search = crate::widgets::text_input::synced_plain(t(SEARCH_THREADS), &model.query)
         .on_input(Message::Search)
         .size(14)
         .padding([8, 12])
         .style(palette::text_input::default);
     let body: Element<'a, Message> = match model.state {
         BrowserState::Loading => centred(column![text("…").size(14)].into()),
-        BrowserState::Empty => empty(NO_THREADS, NO_THREADS_HINT),
-        BrowserState::EmptySearch => empty(NO_MATCH, NO_MATCH_HINT),
-        BrowserState::Indexing => centred(muted(INDEXING)),
+        BrowserState::Empty => empty(t(NO_THREADS), t(NO_THREADS_HINT)),
+        BrowserState::EmptySearch => empty(t(NO_MATCH), t(NO_MATCH_HINT)),
+        BrowserState::Indexing => centred(muted(t(INDEXING))),
         BrowserState::Failed => centred(
             column![
-                muted(SEARCH_FAILED),
-                buttons::secondary(RETRY).on_press(Message::Retry)
+                muted(t(SEARCH_FAILED)),
+                buttons::secondary(t(RETRY)).on_press(Message::Retry)
             ]
             .spacing(8)
             .align_x(Center)
@@ -263,14 +283,14 @@ pub fn view<'a>(
             let mut list = Column::new();
             let searching = !model.query.trim().is_empty();
             if !model.joined.is_empty() {
-                list = list.push(section(JOINED));
+                list = list.push(section(t(JOINED)));
                 list = model.joined.iter().fold(list, |list, item| {
                     list.push(row_view(item, now_unix, names))
                 });
             }
             if !model.other.is_empty() {
                 if model.tab == BrowserTab::Active && !searching {
-                    list = list.push(section(OTHER));
+                    list = list.push(section(t(OTHER)));
                 }
                 list = model.other.iter().fold(list, |list, item| {
                     list.push(row_view(item, now_unix, names))
@@ -278,7 +298,7 @@ pub fn view<'a>(
             }
             if model.can_load_more {
                 list = list.push(
-                    container(buttons::secondary(LOAD_MORE).on_press(Message::LoadMore))
+                    container(buttons::secondary(t(LOAD_MORE)).on_press(Message::LoadMore))
                         .width(Fill)
                         .center_x(Fill)
                         .padding(12),
@@ -341,10 +361,9 @@ fn divider<'a>() -> Element<'a, Message> {
 }
 
 fn muted<'a>(content: &str) -> Element<'a, Message> {
-    text(content.to_owned())
+    crate::screens::main::modals::centre_lines(text(content.to_owned()))
         .size(14)
         .line_height(Pixels(20.0))
-        .align_x(Center)
         .style(|theme: &Theme| text::Style {
             color: Some(theme.colors().text_primary_muted),
         })

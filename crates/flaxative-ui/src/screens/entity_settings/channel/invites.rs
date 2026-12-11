@@ -18,6 +18,7 @@
 use flaxative_core::admin::bans::ListState;
 use flaxative_core::admin::invites::InviteListModel;
 use flaxative_core::{App, InviteAction, UserAction};
+use flaxative_i18n::t;
 use fluxer_proto::Snowflake;
 use iced::widget::{column, row};
 use iced::{Fill, Length};
@@ -62,7 +63,7 @@ pub fn view<'a>(
     media: &'a media::State,
 ) -> Element<'a, Message> {
     let loading = matches!(model.state, ListState::Loading);
-    let create = buttons::primary(CREATE_INVITE)
+    let create = buttons::primary(t(CREATE_INVITE))
         .height(SMALL_BUTTON)
         .padding([6, 12])
         .width(Length::Shrink)
@@ -76,7 +77,9 @@ pub fn view<'a>(
         (ListState::Rows(_), Some(notice)) => invite_list::slate(
             IconName::UserPlus,
             notice,
-            model.can_create.then_some((CREATE_INVITE, Message::Create)),
+            model
+                .can_create
+                .then_some((t(CREATE_INVITE), Message::Create)),
         ),
         _ => invite_list::view(app, model, media)
             .map(|message| Message::Invites(guild_invites::Message::List(message))),

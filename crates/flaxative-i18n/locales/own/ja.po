@@ -1,0 +1,2752 @@
+# Machine translated for Flaxative, not reviewed by a native speaker.
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ja\n"
+
+msgid " - Camera on"
+msgstr " - カメラオン"
+
+msgid "\"Themes\""
+msgstr "「テーマ」"
+
+msgid "#000000, rgb(...), red"
+msgstr "#000000、rgb(...)、red"
+
+msgid "+{count} more"
+msgstr "他{count}件"
+
+msgid "1 to 4 letters or digits."
+msgstr "1～4文字の英字または数字。"
+
+msgid "3 Billion Devices Run Fluxer."
+msgstr "30億台のデバイスでFluxerが動作中。"
+
+msgid "9/10 dentists recommend Fluxer."
+msgstr "歯医者さんの10人中9人がFluxerをおすすめしています。"
+
+msgid "A hardware encoder was expected for this codec."
+msgstr "このコーデックにはハードウェアエンコーダーが必要でした。"
+
+msgid "A small panel shows who is in your call and who is talking while another app is in front."
+msgstr "他のアプリを前面に表示している間、通話中のメンバーと話している人を小さなパネルに表示します。"
+
+msgid "A tag has at most 4 characters."
+msgstr "タグは最大4文字です。"
+
+msgid "AV1 (turned off in settings)"
+msgstr "AV1（設定でオフ）"
+
+msgid "Add Reaction"
+msgstr "リアクションを追加"
+
+msgid "Add a game"
+msgstr "ゲームを追加"
+
+msgid "Add a shortcut"
+msgstr "ショートカットを追加"
+
+msgid "Add passkeys in the web app."
+msgstr "パスキーはウェブアプリで追加してください。"
+
+msgid "Add shortcut"
+msgstr "ショートカットを追加"
+
+msgid "Added"
+msgstr "追加済み"
+
+msgid "Adjust each setting yourself: noise suppression, echo cancellation, and gain."
+msgstr "ノイズ抑制、エコーキャンセレーション、ゲインを個別に調整します。"
+
+msgid "Adjust playback speed in"
+msgstr "再生速度は次で調整できます:"
+
+msgid "Admins paused invites — you can't join right now."
+msgstr "管理者が招待を一時停止しています。現在は参加できません。"
+
+msgid "After careful consideration, we have decided we did, in fact, need loading lines."
+msgstr "慎重に検討した結果、やはりローディングメッセージは必要だという結論に至りました。"
+
+msgid "Albanian (Albania)"
+msgstr "アルバニア語（アルバニア）"
+
+msgid "Always show spoiler content in channels where you have the \"Manage messages\" permission"
+msgstr "「メッセージを管理」の権限があるチャンネルでは、常にネタバレコンテンツを表示する"
+
+msgid "American English"
+msgstr "アメリカ英語"
+
+msgid "Animated"
+msgstr "アニメーション"
+
+msgid "Animated avatars (GIF, APNG, WebP) are not available on this instance. Upload a static image instead."
+msgstr "このインスタンスではアニメーションアバター（GIF、APNG、WebP）は利用できません。代わりに静止画像をアップロードしてください。"
+
+msgid "Another {productName} window is installing the update."
+msgstr "別の{productName}ウィンドウがアップデートをインストールしています。"
+
+msgid "Any value from 60 to 63072000 seconds."
+msgstr "60～63072000秒の任意の値。"
+
+msgid "Approve only on {host}. If the page is on another address, cancel."
+msgstr "{host}でのみ承認してください。ページが別のアドレスの場合はキャンセルしてください。"
+
+msgctxt "calendar-month-short"
+msgid "Apr"
+msgstr "4月"
+
+msgctxt "calendar-month"
+msgid "April"
+msgstr "4月"
+
+msgid "Arabic (Egypt)"
+msgstr "アラビア語（エジプト）"
+
+msgid "Arabic (Saudi Arabia)"
+msgstr "アラビア語（サウジアラビア）"
+
+msgid "Arabic (United Arab Emirates)"
+msgstr "アラビア語（アラブ首長国連邦）"
+
+msgid "Archived"
+msgstr "アーカイブ済み"
+
+msgid "Archived posts are hidden. Start a new post, or show them below."
+msgstr "アーカイブされた投稿は非表示です。新しい投稿を始めるか、下で表示してください。"
+
+msgid "Are you sure you want to revoke the ban for {username}? They will be able to rejoin the community."
+msgstr "{username}さんのBANを解除してもよろしいですか？このユーザーはコミュニティに再参加できるようになります。"
+
+msgid "Aren't you supposed to be sleeping?"
+msgstr "もう寝る時間じゃないですか？"
+
+msgid "Asking the instance for a code…"
+msgstr "インスタンスにコードを要求しています…"
+
+msgid "Asking {host} for a sign-in code…"
+msgstr "{host}にサインインコードを要求しています…"
+
+msgctxt "calendar-month-short"
+msgid "Aug"
+msgstr "8月"
+
+msgctxt "calendar-month"
+msgid "August"
+msgstr "8月"
+
+msgid "Australian English"
+msgstr "オーストラリア英語"
+
+msgid "Austrian German"
+msgstr "オーストリアドイツ語"
+
+msgid "Automatic uses the GPU your display is on, then another GPU (discrete before integrated), then the software encoder. A GPU picked here is tried alone, then the software encoder."
+msgstr "「自動」では、ディスプレイが接続されているGPU、次に他のGPU（ディスクリートを内蔵より優先）、最後にソフトウェアエンコーダーを使用します。ここでGPUを選ぶと、そのGPUのみを試し、次にソフトウェアエンコーダーを使用します。"
+
+msgid "Automatically play GIFs when Fluxer is focused"
+msgstr "FluxerがフォーカスされているときにGIFを自動再生する"
+
+msgid "Automatically screen messages for explicit content in channels not marked for mature content."
+msgstr "成人向けに指定されていないチャンネルで、露骨なコンテンツを含むメッセージを自動的にスキャンします。"
+
+msgid "Awning"
+msgstr "オーニング"
+
+msgid "Background effects aren't available right now. Your camera is fully blurred until you choose \"No background\"."
+msgstr "現在、背景エフェクトは利用できません。「背景なし」を選ぶまで、カメラ映像は全体がぼかされます。"
+
+msgid "Background image is too large. Choose a file smaller than 10 MB."
+msgstr "背景画像が大きすぎます。10 MB未満のファイルを選択してください。"
+
+msgid "Backgrounds"
+msgstr "背景"
+
+msgid "Badge"
+msgstr "バッジ"
+
+msgid "Bangla (Bangladesh)"
+msgstr "ベンガル語（バングラデシュ）"
+
+msgid "Bangla (India)"
+msgstr "ベンガル語（インド）"
+
+msgid "Banner and font reset."
+msgstr "バナーとフォントをリセットしました。"
+
+msgid "Banner blocked in this community."
+msgstr "このコミュニティではこのバナーがブロックされています。"
+
+msgid "Banner file is too large. Choose a file smaller than {0}."
+msgstr "バナーファイルが大きすぎます。{0}未満のファイルを選択してください。"
+
+msgid "Banner name"
+msgstr "バナー名"
+
+msgid "Banners"
+msgstr "バナー"
+
+msgid "Banners behind names and custom name fonts in the member list."
+msgstr "メンバーリストの名前の背後に表示されるバナーと、名前のカスタムフォント。"
+
+msgid "Banners from other communities"
+msgstr "他のコミュニティのバナー"
+
+msgid "Bans"
+msgstr "BAN"
+
+msgid "Belarusian (Belarus)"
+msgstr "ベラルーシ語（ベラルーシ）"
+
+msgid "Block banner"
+msgstr "バナーをブロック"
+
+msgid "Block the banner “{banner}” in this community? Everyone wearing it here loses it, and unblocking it later does not give it back."
+msgstr "このコミュニティでバナー「{banner}」をブロックしますか？ここでこのバナーを着用している全員から外され、後でブロックを解除しても元には戻りません。"
+
+msgid "Block this banner here"
+msgstr "ここでこのバナーをブロック"
+
+msgid "Block this banner in this community? Everyone wearing it here loses it, and unblocking it later does not give it back."
+msgstr "このコミュニティでこのバナーをブロックしますか？ここでこのバナーを着用している全員から外され、後でブロックを解除しても元には戻りません。"
+
+msgid "Block this member's banner here"
+msgstr "ここでこのメンバーのバナーをブロック"
+
+msgid "Blueprint"
+msgstr "ブループリント"
+
+msgid "Borealis"
+msgstr "オーロラ"
+
+msgid "Bottom left"
+msgstr "左下"
+
+msgid "Bottom right"
+msgstr "右下"
+
+msgid "Brazilian Portuguese"
+msgstr "ブラジルポルトガル語"
+
+msgid "British English"
+msgstr "イギリス英語"
+
+msgid "Browse…"
+msgstr "参照…"
+
+msgid "Built-in banners"
+msgstr "組み込みバナー"
+
+msgid "Built-in banners are not available on this connection right now."
+msgstr "現在、この接続では組み込みバナーを利用できません。"
+
+msgid "Built-in banners aren't available to you here."
+msgstr "ここでは組み込みバナーを利用できません。"
+
+msgid "Built-in banners aren't shown right now. Members see the banner below instead."
+msgstr "現在、組み込みバナーは表示されていません。メンバーには代わりに下のバナーが表示されます。"
+
+msgid "Built-in shortcuts"
+msgstr "組み込みショートカット"
+
+msgid "Bulgarian (Bulgaria)"
+msgstr "ブルガリア語（ブルガリア）"
+
+msgid "Camera capture isn't available on this system."
+msgstr "このシステムではカメラのキャプチャを利用できません。"
+
+msgid "Camera limit reached — up to {voiceChannelCameraUserLimit} people can share video in this channel."
+msgstr "カメラの上限に達しました。このチャンネルでビデオを共有できるのは最大{voiceChannelCameraUserLimit}人です。"
+
+msgid "Can't reach the instance"
+msgstr "インスタンスに接続できません"
+
+msgid "Canadian English"
+msgstr "カナダ英語"
+
+msgid "Canadian French"
+msgstr "カナダフランス語"
+
+msgid "Cancelled: a browser sign-in was started on another account."
+msgstr "キャンセルされました: 別のアカウントでブラウザのサインインが開始されました。"
+
+msgid "Captured"
+msgstr "キャプチャ"
+
+msgid "Carbon"
+msgstr "カーボン"
+
+msgid "Catalan (Spain)"
+msgstr "カタルーニャ語（スペイン）"
+
+msgid "Change in Shortcuts"
+msgstr "ショートカットで変更"
+
+msgid "Change your password in the web app."
+msgstr "パスワードはウェブアプリで変更してください。"
+
+msgid "Change…"
+msgstr "変更…"
+
+msgid "Channels with threads can't be converted to announcement channels."
+msgstr "スレッドのあるチャンネルはアナウンスチャンネルに変換できません。"
+
+msgid "Chat shortcuts"
+msgstr "チャットのショートカット"
+
+msgid "Checking the code…"
+msgstr "コードを確認しています…"
+
+msgid "Chinese (China)"
+msgstr "中国語（中国）"
+
+msgid "Chinese (Hong Kong SAR China)"
+msgstr "中国語（中国香港特別行政区）"
+
+msgid "Chinese (Taiwan)"
+msgstr "中国語（台湾）"
+
+msgid "Choose a flag…"
+msgstr "旗を選択…"
+
+msgid "Choose a sound file."
+msgstr "サウンドファイルを選択してください。"
+
+msgid "Choose the time zone Fluxer uses to calculate your UTC offset for profile local time."
+msgstr "プロフィールの現地時間でUTCオフセットを計算するために、Fluxerが使用するタイムゾーンを選択します。"
+
+msgid "Cobalt"
+msgstr "コバルト"
+
+msgid "Communities listed in Explore must scan messages from all members. You can't change this setting while your community is listed in Explore."
+msgstr "「探索」に掲載されているコミュニティは、全メンバーのメッセージをスキャンする必要があります。コミュニティが「探索」に掲載されている間は、この設定を変更できません。"
+
+msgid "Community tag"
+msgstr "コミュニティタグ"
+
+msgid "Community tags"
+msgstr "コミュニティタグ"
+
+msgid "Community tags are not available on this connection right now."
+msgstr "現在、この接続ではコミュニティタグを利用できません。"
+
+msgid "Congratulations! This is the special rare loading screen message!"
+msgstr "おめでとうございます！これは特別なレアのローディングメッセージです！"
+
+msgid "Connecting"
+msgstr "接続中"
+
+msgid "Connecting to irc.fluxer.com:6667..."
+msgstr "irc.fluxer.com:6667 に接続しています..."
+
+msgid "Connection issues with {host}?"
+msgstr "{host}との接続に問題がありますか？"
+
+msgid "Contacting the instance…"
+msgstr "インスタンスに接続しています…"
+
+msgid "Contours"
+msgstr "等高線"
+
+msgid "Copies are cleared from the clipboard after 60 seconds."
+msgstr "コピーした内容は60秒後にクリップボードから消去されます。"
+
+msgid "Could not block the banner: {reason}"
+msgstr "バナーをブロックできませんでした: {reason}"
+
+msgid "Could not open the stream's audio device."
+msgstr "配信の音声デバイスを開けませんでした。"
+
+msgid "Could not reach the instance: {detail}"
+msgstr "インスタンスに接続できませんでした: {detail}"
+
+msgid "Could not reset the banner and font: {reason}"
+msgstr "バナーとフォントをリセットできませんでした: {reason}"
+
+msgid "Could not save:"
+msgstr "保存できませんでした:"
+
+msgid "Couldn't change nickname"
+msgstr "ニックネームを変更できませんでした"
+
+msgid "Couldn't download the update"
+msgstr "アップデートをダウンロードできませんでした"
+
+msgid "Couldn't download. Try again."
+msgstr "ダウンロードできませんでした。もう一度お試しください。"
+
+msgid "Couldn't install the update"
+msgstr "アップデートをインストールできませんでした"
+
+msgid "Couldn't load this tag. Try again in a moment."
+msgstr "このタグを読み込めませんでした。しばらくしてからもう一度お試しください。"
+
+msgid "Couldn't start signing in with your browser: could not reach the instance ({detail})."
+msgstr "ブラウザでのサインインを開始できませんでした: インスタンスに接続できませんでした（{detail}）。"
+
+msgid "Couldn't start signing in with your browser: {detail}"
+msgstr "ブラウザでのサインインを開始できませんでした: {detail}"
+
+msgid "Create an invite that never expires (Invites) to offer \"Join\" on the tag card."
+msgstr "タグカードに「参加」を表示するには、無期限の招待を作成してください（招待）。"
+
+msgid "Create events"
+msgstr "イベントを作成"
+
+msgid "Create polls"
+msgstr "投票を作成"
+
+msgid "Creating the account…"
+msgstr "アカウントを作成しています…"
+
+msgid "Creating the community and everything in it…"
+msgstr "コミュニティとその中身をすべて作成しています…"
+
+msgid "Crimson"
+msgstr "クリムゾン"
+
+msgid "Croatian (Croatia)"
+msgstr "クロアチア語（クロアチア）"
+
+msgid "Cropping animated {format} files isn't supported yet. The original image will be used."
+msgstr "アニメーション{format}ファイルの切り抜きにはまだ対応していません。元の画像が使用されます。"
+
+msgid "Current version {version} ({channel})"
+msgstr "現在のバージョン {version}（{channel}）"
+
+msgid "Custom shortcuts"
+msgstr "カスタムショートカット"
+
+msgid "Custom themes are not available in Flaxative yet."
+msgstr "カスタムテーマはFlaxativeではまだ利用できません。"
+
+msgid "Cut to 5:1 from the middle, as members will see it."
+msgstr "メンバーに表示されるとおり、中央から5:1に切り抜かれます。"
+
+msgid "Czech (Czechia)"
+msgstr "チェコ語（チェコ）"
+
+msgid "Danish (Denmark)"
+msgstr "デンマーク語（デンマーク）"
+
+msgid "Deafen shortcut"
+msgstr "スピーカーミュートのショートカット"
+
+msgctxt "calendar-month-short"
+msgid "Dec"
+msgstr "12月"
+
+msgctxt "calendar-month"
+msgid "December"
+msgstr "12月"
+
+msgid "Decoder"
+msgstr "デコーダー"
+
+msgid "Default shortcuts"
+msgstr "デフォルトのショートカット"
+
+msgid "Delete this banner? Everyone wearing it loses it."
+msgstr "このバナーを削除しますか？着用している全員から外されます。"
+
+msgid "Delete user"
+msgstr "ユーザーを削除"
+
+msgid "Delete your banner? It comes off in every community where you wear it."
+msgstr "バナーを削除しますか？着用しているすべてのコミュニティで外されます。"
+
+msgid "Delete {name} from your library? It stops playing wherever it is selected."
+msgstr "ライブラリから{name}を削除しますか？選択されているすべての場所で再生されなくなります。"
+
+msgid "Detect the games I run"
+msgstr "実行中のゲームを検出する"
+
+msgid "Detection is not available on this system."
+msgstr "このシステムでは検出を利用できません。"
+
+msgid "Detection is turned off by the --no-games option."
+msgstr "--no-games オプションにより検出はオフになっています。"
+
+msgid "Detection is turned off for this run of Flaxative."
+msgstr "今回のFlaxativeの実行では検出がオフになっています。"
+
+msgid "Detection stopped after an error. Turn it off and on again to retry."
+msgstr "エラーのため検出が停止しました。再試行するには、一度オフにしてから再度オンにしてください。"
+
+msgid "Development {product} ({commit})"
+msgstr "開発版 {product}（{commit}）"
+
+msgid "Did you know that Fluxer spelled backwards makes no sense? Why would you do that?"
+msgstr "Fluxerを逆から読んでも意味がないって知ってました？なんでそんなことするんですか？"
+
+msgid "Direct Messages"
+msgstr "ダイレクトメッセージ"
+
+msgid "Don't show {name}"
+msgstr "{name}を表示しない"
+
+msgid "Download manually"
+msgstr "手動でダウンロード"
+
+msgid "Downloading {version}…"
+msgstr "{version}をダウンロードしています…"
+
+msgid "Downloading {version}… {percent}%"
+msgstr "{version}をダウンロードしています… {percent}%"
+
+msgid "Downloading… {percent}%"
+msgstr "ダウンロード中… {percent}%"
+
+msgid "Drag to reposition your avatar and use the scroll wheel or pinch to zoom. The recommended minimum size is 256×256 pixels."
+msgstr "ドラッグしてアバターの位置を調整し、スクロールホイールまたはピンチでズームします。推奨される最小サイズは256×256ピクセルです。"
+
+msgid "Drag to reposition your banner and use the scroll wheel or pinch to zoom. The recommended minimum size is 680×240 pixels (17:6)."
+msgstr "ドラッグしてバナーの位置を調整し、スクロールホイールまたはピンチでズームします。推奨される最小サイズは680×240ピクセル（17:6）です。"
+
+msgid "Drag to reposition your banner and use the scroll wheel or pinch to zoom. The recommended minimum size is 960×540 pixels (16:9)."
+msgstr "ドラッグしてバナーの位置を調整し、スクロールホイールまたはピンチでズームします。推奨される最小サイズは960×540ピクセル（16:9）です。"
+
+msgid "Drag to reposition your community icon and use the scroll wheel or pinch to zoom. The recommended minimum size is 256×256 pixels."
+msgstr "ドラッグしてコミュニティアイコンの位置を調整し、スクロールホイールまたはピンチでズームします。推奨される最小サイズは256×256ピクセルです。"
+
+msgid "Drag to reposition your group icon and use the scroll wheel or pinch to zoom. The recommended minimum size is 256×256 pixels."
+msgstr "ドラッグしてグループアイコンの位置を調整し、スクロールホイールまたはピンチでズームします。推奨される最小サイズは256×256ピクセルです。"
+
+msgid "Draw the unread badge on the Flaxative taskbar button in dark gray instead of red."
+msgstr "Flaxativeのタスクバーボタンの未読バッジを、赤ではなくダークグレーで表示します。"
+
+msgid "Drawn by Flaxative. People on other apps see the banner below instead."
+msgstr "Flaxativeが描画しています。他のアプリを使っている人には、代わりに下のバナーが表示されます。"
+
+msgid "Dusk"
+msgstr "夕闇"
+
+msgid "Dutch (Netherlands)"
+msgstr "オランダ語（オランダ）"
+
+msgid "Each key can run only one system-wide shortcut."
+msgstr "各キーに割り当てられるシステム全体のショートカットは1つだけです。"
+
+msgid "Edit in Profile settings"
+msgstr "プロフィール設定で編集"
+
+msgid "Edit shortcut"
+msgstr "ショートカットを編集"
+
+msgid "Email or username"
+msgstr "メールアドレスまたはユーザー名"
+
+msgid "Ember"
+msgstr "残り火"
+
+msgid "Emerald"
+msgstr "エメラルド"
+
+msgid "Encoder"
+msgstr "エンコーダー"
+
+msgid "Encoder preference for new screen shares. Prefer hardware uses the GPU's encoder once it has passed a self-test (experimental); Automatic uses software for now."
+msgstr "新しい画面共有で使うエンコーダーの設定です。「ハードウェアを優先」は、セルフテストに合格した後にGPUのエンコーダーを使用します（試験的）。「自動」は現在ソフトウェアを使用します。"
+
+msgid "Encoding GPU"
+msgstr "エンコードに使うGPU"
+
+msgid "End-to-end encrypted voice"
+msgstr "エンドツーエンド暗号化された音声"
+
+msgid "English (India)"
+msgstr "英語（インド）"
+
+msgid "English (Ireland)"
+msgstr "英語（アイルランド）"
+
+msgid "English (New Zealand)"
+msgstr "英語（ニュージーランド）"
+
+msgid "English (Philippines)"
+msgstr "英語（フィリピン）"
+
+msgid "English (Singapore)"
+msgstr "英語（シンガポール）"
+
+msgid "English (South Africa)"
+msgstr "英語（南アフリカ）"
+
+msgid "English (United Kingdom)"
+msgstr "英語（イギリス）"
+
+msgid "English (United States)"
+msgstr "英語（アメリカ合衆国）"
+
+msgid "Enter 1 to 4 letters or digits."
+msgstr "1～4文字の英字または数字を入力してください。"
+
+msgid "Enter a date as YYYY-MM-DD HH:MM."
+msgstr "日付を YYYY-MM-DD HH:MM の形式で入力してください。"
+
+msgid "Enter a valid username (Username#0000)."
+msgstr "有効なユーザー名（Username#0000）を入力してください。"
+
+msgid "Enter the 6-digit code from your authenticator app or a backup code."
+msgstr "認証アプリの6桁のコード、またはバックアップコードを入力してください。"
+
+msgid "Enter the 6-digit code from your authenticator app or one of your backup codes."
+msgstr "認証アプリの6桁のコード、またはバックアップコードのいずれかを入力してください。"
+
+msgid "Enter the 6-digit code from your authenticator app."
+msgstr "認証アプリの6桁のコードを入力してください。"
+
+msgid "Enter the address of a Fluxer instance, like https://your-instance.example."
+msgstr "Fluxerインスタンスのアドレスを入力してください（例: https://your-instance.example）。"
+
+msgid "Estonian (Estonia)"
+msgstr "エストニア語（エストニア）"
+
+msgid "European Portuguese"
+msgstr "ヨーロッパポルトガル語"
+
+msgid "European Spanish"
+msgstr "ヨーロッパスペイン語"
+
+msgid "Every build that passes CI. Changes often and may break."
+msgstr "CIを通過したすべてのビルド。頻繁に変更され、不具合が起きる可能性があります。"
+
+msgid "Every day I'm fluxin' it."
+msgstr "毎日Fluxしてます。"
+
+msgid "Every sound except voices: streams, call and notification sounds, soundboard, videos."
+msgstr "声以外のすべてのサウンド: 配信、通話音と通知音、サウンドボード、動画。"
+
+msgid "Everyone in the call"
+msgstr "通話中の全員"
+
+msgid "Everyone who joins will have: {permissions}"
+msgstr "参加する全員に付与される権限: {permissions}"
+
+msgid "Everything is in flux."
+msgstr "すべては流転する。"
+
+msgid "Experimental on GNOME"
+msgstr "GNOMEでは試験的"
+
+msgid "Failed to send"
+msgstr "送信に失敗しました"
+
+msgid "Features of this client that are not finished. They may not work with other clients."
+msgstr "このクライアントの未完成の機能です。他のクライアントでは動作しない場合があります。"
+
+msgctxt "calendar-month-short"
+msgid "Feb"
+msgstr "2月"
+
+msgctxt "calendar-month"
+msgid "February"
+msgstr "2月"
+
+msgid "Feel that? That's Fluxer."
+msgstr "感じますか？それがFluxerです。"
+
+msgid "Filipino (Philippines)"
+msgstr "フィリピン語（フィリピン）"
+
+msgid "Finnish (Finland)"
+msgstr "フィンランド語（フィンランド）"
+
+msgid "Flag"
+msgstr "旗"
+
+msgid "Flag banners are not available on this connection right now."
+msgstr "現在、この接続では旗バナーを利用できません。"
+
+msgid "Flags aren't available on your account right now, so this wasn't saved."
+msgstr "現在、このアカウントでは旗を利用できないため、保存されませんでした。"
+
+msgid "Flaxative looks at the programs you are running on this computer to see whether one is a game. Nothing leaves this computer unless the next switch is on."
+msgstr "Flaxativeは、このコンピューターで実行中のプログラムを調べて、ゲームかどうかを判断します。次のスイッチがオンでない限り、情報がこのコンピューターの外に送られることはありません。"
+
+msgid "Flaxative runs in a sandbox (Flatpak or Snap) and cannot see the programs you run."
+msgstr "Flaxativeはサンドボックス（FlatpakまたはSnap）内で実行されているため、実行中のプログラムを確認できません。"
+
+msgid "Flemish"
+msgstr "フラマン語"
+
+msgid "Flux capacitors use 99.99% less water than your typical AI data center!"
+msgstr "フラックスキャパシタは、一般的なAIデータセンターより水の使用量が99.99%少ないんです！"
+
+msgid "Fluxer Plutonium"
+msgstr "Fluxer Plutonium"
+
+msgid "Fluxer is 100% powered by flux capacitors. And furries. We don't forget about the furries."
+msgstr "Fluxerは100%フラックスキャパシタで動いています。そしてケモナーで。ケモナーのことは忘れていませんよ。"
+
+msgid "For this shortcut, use a single key without Ctrl, Alt or Shift. With a combination, let go of the main key first or the shortcut can stay active."
+msgstr "このショートカットには、Ctrl、Alt、Shiftなしの単一キーを使用してください。組み合わせの場合は、先にメインキーを離さないとショートカットが有効なままになることがあります。"
+
+msgid "Forest"
+msgstr "フォレスト"
+
+msgid "Forwarded from"
+msgstr "転送元:"
+
+msgctxt "calendar-weekday-short"
+msgid "Fr"
+msgstr "金"
+
+msgid "Frames dropped"
+msgstr "ドロップしたフレーム"
+
+msgid "Freezes"
+msgstr "フリーズ"
+
+msgid "French (Belgium)"
+msgstr "フランス語（ベルギー）"
+
+msgid "French (France)"
+msgstr "フランス語（フランス）"
+
+msgid "Friends & direct messages"
+msgstr "友達とダイレクトメッセージ"
+
+msgid "Game activity"
+msgstr "ゲームアクティビティ"
+
+msgid "Game activity settings"
+msgstr "ゲームアクティビティ設定"
+
+msgid "Game consoles: turn off HDCP in the console's settings, or the picture stays black."
+msgstr "ゲーム機: 本体の設定でHDCPをオフにしてください。オフにしないと画面が黒いままになります。"
+
+msgid "Game detection is not available on this system."
+msgstr "このシステムではゲーム検出を利用できません。"
+
+msgid "Game detection is turned off by the --no-games option."
+msgstr "--no-games オプションによりゲーム検出はオフになっています。"
+
+msgid "Game detection is turned off for this run of Flaxative."
+msgstr "今回のFlaxativeの実行ではゲーム検出がオフになっています。"
+
+msgid "Game detection stopped after an error. Turn it off and on again to retry."
+msgstr "エラーのためゲーム検出が停止しました。再試行するには、一度オフにしてから再度オンにしてください。"
+
+msgid "Games"
+msgstr "ゲーム"
+
+msgid "Games you play or add appear here."
+msgstr "プレイまたは追加したゲームがここに表示されます。"
+
+msgid "Gaming preset"
+msgstr "ゲーム用プリセット"
+
+msgid "German (Germany)"
+msgstr "ドイツ語（ドイツ）"
+
+msgid "Get Plutonium to customize your tag or keep it when changing your username"
+msgstr "Plutoniumを入手して、タグをカスタマイズ、またはユーザー名を変更してもタグを維持"
+
+msgid "Global shortcut"
+msgstr "グローバルショートカット"
+
+msgid "Gold"
+msgstr "ゴールド"
+
+msgid "Grape"
+msgstr "グレープ"
+
+msgid "Graphite"
+msgstr "グラファイト"
+
+msgid "Greek (Greece)"
+msgstr "ギリシャ語（ギリシャ）"
+
+msgid "Halftone"
+msgstr "ハーフトーン"
+
+msgid "Happy new year 1999!"
+msgstr "1999年、あけましておめでとう！"
+
+msgid "Hardware encoder unavailable"
+msgstr "ハードウェアエンコーダーを利用できません"
+
+msgid "Have you considered touching grass while you wait?"
+msgstr "待っている間に、外の空気を吸ってみては？"
+
+msgid "Heating up the engine."
+msgstr "エンジンを温めています。"
+
+msgid "Hebrew (Israel)"
+msgstr "ヘブライ語（イスラエル）"
+
+msgid "Hi! I'm a loading screen!"
+msgstr "こんにちは！ローディング画面です！"
+
+msgid "Hide when you got your Operator Pass"
+msgstr "Operator Passを入手した日時を非表示にする"
+
+msgid "Hindi (India)"
+msgstr "ヒンディー語（インド）"
+
+msgid "Holding Shift, Ctrl or Alt blocks this shortcut. Add alternates in your system settings."
+msgstr "Shift、Ctrl、Altを押しているとこのショートカットは動作しません。代替のキーはシステム設定で追加してください。"
+
+msgid "Horizontal offset"
+msgstr "水平オフセット"
+
+msgid "Hungarian (Hungary)"
+msgstr "ハンガリー語（ハンガリー）"
+
+msgid "Hyprland has no shortcut dialog. Add the lines for your Hyprland version to your Hyprland config and replace KEY with the key you want."
+msgstr "Hyprlandにはショートカット設定ダイアログがありません。お使いのHyprlandのバージョンに合った行をHyprlandの設定ファイルに追加し、KEYを使いたいキーに置き換えてください。"
+
+msgid "Hyprland has no shortcut dialog. Bind the keys in your Hyprland config."
+msgstr "Hyprlandにはショートカット設定ダイアログがありません。Hyprlandの設定ファイルでキーを割り当ててください。"
+
+msgid "I am the one who fluxes."
+msgstr "私こそがFluxする者だ。"
+
+msgid "I am the word"
+msgstr "我は言葉なり"
+
+msgid "I have a reset link"
+msgstr "リセットリンクを持っています"
+
+msgid "I have a reset link from an admin"
+msgstr "管理者からのリセットリンクを持っています"
+
+msgid "Icelandic (Iceland)"
+msgstr "アイスランド語（アイスランド）"
+
+msgid "If it smells like chicken, you're holding the soldering iron wrong."
+msgstr "チキンのにおいがしたら、はんだごての持ち方が間違っています。"
+
+msgid "If no browser opened, enter the code at:"
+msgstr "ブラウザが開かない場合は、次のアドレスでコードを入力してください:"
+
+msgid "If you already have a reset link, from the email or from an admin, paste it here."
+msgstr "メールまたは管理者からのリセットリンクを既にお持ちの場合は、ここに貼り付けてください。"
+
+msgid "If you want to export your data or delete your messages first, please visit User settings > Privacy before proceeding."
+msgstr "先にデータをエクスポートしたりメッセージを削除したりする場合は、続行する前に「ユーザー設定 > プライバシー」にアクセスしてください。"
+
+msgid "Import a template"
+msgstr "テンプレートをインポート"
+
+msgid "In use as your camera"
+msgstr "カメラとして使用中"
+
+msgid "Indonesian (Indonesia)"
+msgstr "インドネシア語（インドネシア）"
+
+msgid "Install a font for this language to see it correctly."
+msgstr "正しく表示するには、この言語のフォントをインストールしてください。"
+
+msgid "Install it from the downloaded file to update {productName}."
+msgstr "{productName}をアップデートするには、ダウンロードしたファイルからインストールしてください。"
+
+msgid "Install location"
+msgstr "インストール先"
+
+msgid "Install updates automatically when quitting"
+msgstr "終了時にアップデートを自動的にインストールする"
+
+msgid "Installed"
+msgstr "インストール済み"
+
+msgid "Installing Fluxer on the nearest smart fridge..."
+msgstr "最寄りのスマート冷蔵庫にFluxerをインストールしています..."
+
+msgid "Installing the update…"
+msgstr "アップデートをインストールしています…"
+
+msgid "Instance: {host}"
+msgstr "インスタンス: {host}"
+
+msgid "Invalid JSON. Paste the full response from the link above."
+msgstr "JSONが無効です。上のリンクからのレスポンス全体を貼り付けてください。"
+
+msgid "Invalid code."
+msgstr "コードが無効です。"
+
+msgid "Invalid login or password."
+msgstr "ログイン情報またはパスワードが無効です。"
+
+msgid "Invalid or expired code."
+msgstr "コードが無効か、有効期限が切れています。"
+
+msgid "Is Fluxer an instrument? No, Fluxer is a communication platform."
+msgstr "Fluxerは楽器ですか？いいえ、Fluxerはコミュニケーションプラットフォームです。"
+
+msgid "Is Fluxer loading? Why are you asking me? I'm just a loading screen!"
+msgstr "Fluxerは読み込み中？なぜ私に聞くんですか？私はただのローディング画面です！"
+
+msgid "Is this thing on?"
+msgstr "これ、電源入ってる？"
+
+msgid "Italian (Italy)"
+msgstr "イタリア語（イタリア）"
+
+msgid "Italian (Switzerland)"
+msgstr "イタリア語（スイス）"
+
+msgctxt "calendar-month-short"
+msgid "Jan"
+msgstr "1月"
+
+msgctxt "calendar-month"
+msgid "January"
+msgstr "1月"
+
+msgid "Japanese (Japan)"
+msgstr "日本語（日本）"
+
+msgid "Join a voice channel to play sounds."
+msgstr "サウンドを再生するには、ボイスチャンネルに参加してください。"
+
+msgid "Join this voice channel and hear others. Denying it along with View channel for @everyone makes the channel private."
+msgstr "このボイスチャンネルに参加して、他の人の声を聞くことができます。@everyone に対して「チャンネルを表示」と一緒に拒否すると、チャンネルが非公開になります。"
+
+msgid "Join voice channels that require end-to-end encryption. Whether others hear you has not been verified with the other Fluxer apps. Changing this reconnects to the server."
+msgstr "エンドツーエンド暗号化が必須のボイスチャンネルに参加します。他のFluxerアプリで自分の声が聞こえるかどうかは検証されていません。変更するとサーバーに再接続します。"
+
+msgid "Joined Fluxer"
+msgstr "Fluxerに参加"
+
+msgctxt "calendar-month-short"
+msgid "Jul"
+msgstr "7月"
+
+msgctxt "calendar-month"
+msgid "July"
+msgstr "7月"
+
+msgctxt "calendar-month-short"
+msgid "Jun"
+msgstr "6月"
+
+msgctxt "calendar-month"
+msgid "June"
+msgstr "6月"
+
+msgid "Keyboard access couldn't start. Shortcuts only work while {productName} is focused."
+msgstr "キーボードへのアクセスを開始できませんでした。ショートカットは{productName}がフォーカスされている間のみ動作します。"
+
+msgid "Korean (South Korea)"
+msgstr "韓国語（韓国）"
+
+msgid "Latin American Spanish"
+msgstr "ラテンアメリカスペイン語"
+
+msgid "Latvian (Latvia)"
+msgstr "ラトビア語（ラトビア）"
+
+msgid "Launch Flaxative at login"
+msgstr "ログイン時にFlaxativeを起動する"
+
+msgid "Layer received"
+msgstr "受信したレイヤー"
+
+msgid "Layers"
+msgstr "レイヤー"
+
+msgid "Left out"
+msgstr "除外"
+
+msgid "Let companion apps control your voice"
+msgstr "コンパニオンアプリによる音声の操作を許可する"
+
+msgid "Let members wear this community's banners elsewhere"
+msgstr "このコミュニティのバナーを他の場所で着用することをメンバーに許可する"
+
+msgid "Let the desktop draw the window's title bar and buttons instead of the app. On by default under tiling window managers."
+msgstr "ウィンドウのタイトルバーとボタンを、アプリではなくデスクトップに描画させます。タイル型ウィンドウマネージャーではデフォルトでオンです。"
+
+msgid "Lets {productName} read your keyboard directly. Turn this off to set up shortcuts through your desktop instead."
+msgstr "{productName}がキーボードを直接読み取れるようにします。デスクトップ経由でショートカットを設定する場合はオフにしてください。"
+
+msgid "Listen to this device"
+msgstr "このデバイスの音声を聞く"
+
+msgid "Lithuanian (Lithuania)"
+msgstr "リトアニア語（リトアニア）"
+
+msgid "Loading invites…"
+msgstr "招待を読み込んでいます…"
+
+msgid "Log in"
+msgstr "ログイン"
+
+msgid "Logging in…"
+msgstr "ログインしています…"
+
+msgid "Login failed: {detail}"
+msgstr "ログインに失敗しました: {detail}"
+
+msgid "Malay (Malaysia)"
+msgstr "マレー語（マレーシア）"
+
+msgid "Manage events"
+msgstr "イベントを管理"
+
+msgctxt "calendar-month-short"
+msgid "Mar"
+msgstr "3月"
+
+msgctxt "calendar-month"
+msgid "March"
+msgstr "3月"
+
+msgctxt "calendar-month"
+msgid "May"
+msgstr "5月"
+
+msgctxt "calendar-month-short"
+msgid "May"
+msgstr "5月"
+
+msgid "May cause compatibility issues for viewers. We’re working on improving this."
+msgstr "視聴者側で互換性の問題が発生する可能性があります。改善に取り組んでいます。"
+
+msgid "Member wasn't found in this community."
+msgstr "このコミュニティでメンバーが見つかりませんでした。"
+
+msgid "Members can upload a banner of their own and wear it in every community that shows them. Turn this off to show only instance and community banners here. Choices are kept."
+msgstr "メンバーは独自のバナーをアップロードし、それを表示するすべてのコミュニティで着用できます。オフにすると、ここではインスタンスとコミュニティのバナーのみが表示されます。選択内容は保持されます。"
+
+msgid "Members can wear a banner from another community they belong to. Turn this off to show no banner from other communities here. Choices are kept."
+msgstr "メンバーは所属している他のコミュニティのバナーを着用できます。オフにすると、ここでは他のコミュニティのバナーは表示されません。選択内容は保持されます。"
+
+msgid "Members can wear the flag of a country or region behind their name. Turn this off to show their banner instead here. Choices are kept."
+msgstr "メンバーは名前の背後に国や地域の旗を表示できます。オフにすると、ここでは代わりにそのメンバーのバナーが表示されます。選択内容は保持されます。"
+
+msgid "Members can wear the tag of another community after their name. Turn this off to show only this community's tag here. Choices are kept."
+msgstr "メンバーは名前の後ろに他のコミュニティのタグを付けられます。オフにすると、ここではこのコミュニティのタグのみが表示されます。選択内容は保持されます。"
+
+msgid "Members can wear this community's banners behind their name in the member list, here and in the other communities they are in. Banners are cut to 5:1 from the middle."
+msgstr "メンバーは、ここと所属している他のコミュニティのメンバーリストで、名前の背後にこのコミュニティのバナーを着用できます。バナーは中央から5:1に切り抜かれます。"
+
+msgid "Members can wear this community's banners in their other communities, where people outside it see the picture. Turning this off takes them off everywhere else."
+msgstr "メンバーは所属している他のコミュニティでこのコミュニティのバナーを着用でき、このコミュニティ外の人にも画像が表示されます。オフにすると、他のすべての場所でバナーが外されます。"
+
+msgid "Members can wear this community's tag after their name, in every community and in direct messages."
+msgstr "メンバーは、すべてのコミュニティとダイレクトメッセージで、名前の後ろにこのコミュニティのタグを付けられます。"
+
+msgid "Members can't wear these banners here, and anyone wearing one here loses it. To block a banner, right-click a member who wears it and choose \"Block this banner here\"."
+msgstr "メンバーはここでこれらのバナーを着用できず、ここで着用している人からは外されます。バナーをブロックするには、そのバナーを着用しているメンバーを右クリックし、「ここでこのバナーをブロック」を選択してください。"
+
+msgid "Members with \"Pin messages\" can pin messages for everyone."
+msgstr "「メッセージをピン留めする」権限を持つメンバーは、全員に向けてメッセージをピン留めできます。"
+
+msgid "Mention @everyone?"
+msgstr "@everyone をメンションしますか？"
+
+msgid "Mention @here?"
+msgstr "@here をメンションしますか？"
+
+msgid "Message shortcuts"
+msgstr "メッセージのショートカット"
+
+msgid "Mexican Spanish"
+msgstr "メキシコスペイン語"
+
+msgid "Mic sensitivity"
+msgstr "マイク感度"
+
+msgctxt "calendar-weekday-short"
+msgid "Mo"
+msgstr "月"
+
+msgid "Muted while recording"
+msgstr "録音中はミュート"
+
+msgid "Muted, {audio}"
+msgstr "ミュート、{audio}"
+
+msgid "My current stream settings"
+msgstr "現在の配信設定"
+
+msgid "Name banner"
+msgstr "名前バナー"
+
+msgid "Name banner — shown here when your own banner isn't"
+msgstr "名前バナー — 自分のバナーが表示されない場所でここに表示されます"
+
+msgid "Name banners"
+msgstr "名前バナー"
+
+msgid "Name font"
+msgstr "名前のフォント"
+
+msgid "Name style"
+msgstr "名前のスタイル"
+
+msgid "Name to show"
+msgstr "表示する名前"
+
+msgid "Name your banner"
+msgstr "バナーに名前を付ける"
+
+msgid "Navigation shortcuts"
+msgstr "ナビゲーションのショートカット"
+
+msgid "Needs game detection (Privacy & safety → Game activity)"
+msgstr "ゲーム検出が必要です（プライバシーと安全 → ゲームアクティビティ）"
+
+msgid "New: show the game you're playing"
+msgstr "新機能: プレイ中のゲームを表示"
+
+msgid "Next asks {theOtherPlatform} for this template's public outline once. {theOtherPlatform} sees your IP address, as any website does. No account data is sent. You'll see what will be created before anything is."
+msgstr "「次へ」を押すと、{theOtherPlatform}にこのテンプレートの公開構成を一度だけ問い合わせます。{theOtherPlatform}には、一般的なウェブサイトと同様にあなたのIPアドレスが知られます。アカウントデータは送信されません。何かが作成される前に、作成される内容を確認できます。"
+
+msgid "Nickname, avatar, banner, bio, pronouns and accent color"
+msgstr "ニックネーム、アバター、バナー、自己紹介、代名詞、アクセントカラー"
+
+msgid "Nightly"
+msgstr "Nightly"
+
+msgid "No Notifications"
+msgstr "通知なし"
+
+msgid "No badge"
+msgstr "バッジなし"
+
+msgid "No banners are blocked."
+msgstr "ブロックされているバナーはありません。"
+
+msgid "No country or region matches."
+msgstr "一致する国や地域はありません。"
+
+msgid "No data available"
+msgstr "データがありません"
+
+msgid "No game detected"
+msgstr "ゲームが検出されていません"
+
+msgid "No invisible or formatting characters."
+msgstr "不可視文字や書式設定文字は使用できません。"
+
+msgid "No invite"
+msgstr "招待なし"
+
+msgid "No keycaps, circled letters or struck-through letters."
+msgstr "キーキャップ、丸囲み文字、取り消し線付きの文字は使用できません。"
+
+msgid "No picture from this device. Check that the source is on and that HDCP is off."
+msgstr "このデバイスから映像が届いていません。ソースの電源が入っていること、HDCPがオフになっていることを確認してください。"
+
+msgid "No running program matches."
+msgstr "一致する実行中のプログラムはありません。"
+
+msgid "No running programs to add."
+msgstr "追加できる実行中のプログラムはありません。"
+
+msgid "No shortcut is set to work system-wide."
+msgstr "システム全体で動作するショートカットは設定されていません。"
+
+msgid "No shortcut set"
+msgstr "ショートカットが設定されていません"
+
+msgid "No soldering skills required!"
+msgstr "はんだ付けのスキルは不要です！"
+
+msgid "No stable release yet"
+msgstr "安定版はまだありません"
+
+msgid "No thanks"
+msgstr "結構です"
+
+msgid "None of your communities has a tag yet."
+msgstr "タグを持つコミュニティはまだありません。"
+
+msgid "Norwegian Bokmål (Norway)"
+msgstr "ノルウェー語ブークモール（ノルウェー）"
+
+msgid "Not available in Flaxative yet."
+msgstr "Flaxativeではまだ利用できません。"
+
+msgid "Not available in a development build."
+msgstr "開発ビルドでは利用できません。"
+
+msgid "Not shown over games in exclusive fullscreen. Use borderless or windowed mode."
+msgstr "排他的フルスクリーンのゲームの上には表示されません。ボーダーレスまたはウィンドウモードを使用してください。"
+
+msgid "Not shown while you are invisible"
+msgstr "オフライン表示中は表示されません"
+
+msgctxt "calendar-month-short"
+msgid "Nov"
+msgstr "11月"
+
+msgctxt "calendar-month"
+msgid "November"
+msgstr "11月"
+
+msgid "Now"
+msgstr "今"
+
+msgid "Now supports sending messages over the Internet!"
+msgstr "インターネット経由でのメッセージ送信に対応しました！"
+
+msgid "Nu är det dags för en fika."
+msgstr "Nu är det dags för en fika."
+
+msgid "Ocean"
+msgstr "オーシャン"
+
+msgctxt "calendar-month-short"
+msgid "Oct"
+msgstr "10月"
+
+msgctxt "calendar-month"
+msgid "October"
+msgstr "10月"
+
+msgid "Offer 'Stream <game>' while I'm in a voice channel"
+msgstr "ボイスチャンネルにいる間、「<game>を配信」を提案する"
+
+msgid "On KDE Plasma, push-to-talk through your desktop can let go when you press another key. For dependable push-to-talk, turn on direct input device access."
+msgstr "KDE Plasmaでは、デスクトップ経由のプッシュトゥトークが他のキーを押すと解除されることがあります。確実にプッシュトゥトークを使うには、入力デバイスへの直接アクセスをオンにしてください。"
+
+msgid "On, {audio}"
+msgstr "オン、{audio}"
+
+msgid "On, {bitrate}, {audio}"
+msgstr "オン、{bitrate}、{audio}"
+
+msgid "One account's saved data could not be read, so its drafts and preferences won't be saved this time. Everything else is saved. Flaxative will try again the next time it starts."
+msgstr "1つのアカウントの保存データを読み込めなかったため、今回はそのアカウントの下書きと設定が保存されません。それ以外はすべて保存されます。Flaxativeは次回起動時に再試行します。"
+
+msgid "One or more files you're trying to upload exceed the maximum size limit of {maxSizeFormatted} per file. This limit is configured by your instance administrator."
+msgstr "アップロードしようとしているファイルの1つ以上が、1ファイルあたりの最大サイズ{maxSizeFormatted}を超えています。この制限はインスタンスの管理者によって設定されています。"
+
+msgid "Only available for an installed build."
+msgstr "インストール版でのみ利用できます。"
+
+msgid "Only letters and digits (no spaces, punctuation or emoji)."
+msgstr "英字と数字のみ（スペース、記号、絵文字は使用不可）。"
+
+msgid "Only people speaking"
+msgstr "話している人のみ"
+
+msgid "Only report what you honestly believe breaks the rules. Misusing reports goes against our"
+msgstr "ルールに違反していると本当に思うものだけを通報してください。通報の悪用は次に反します:"
+
+msgid "Only while Flaxative is not focused"
+msgstr "Flaxativeがフォーカスされていないときのみ"
+
+msgid "Only while a game is running"
+msgstr "ゲームの実行中のみ"
+
+msgid "Only you can see this"
+msgstr "あなただけに表示されています"
+
+msgid "Only you can see this — this server does not support game activity"
+msgstr "あなただけに表示されています — このサーバーはゲームアクティビティに対応していません"
+
+msgid "Open folder"
+msgstr "フォルダーを開く"
+
+msgid "Open template document"
+msgstr "テンプレートのドキュメントを開く"
+
+msgid "Open the set-up again: the secret is gone."
+msgstr "もう一度設定を開いてください: シークレットが失われました。"
+
+msgid "Opens your system's screen sharing dialog"
+msgstr "システムの画面共有ダイアログを開きます"
+
+msgid "Other people can only see your current UTC offset when you choose to share profile local time. They do not see your exact time zone identifier, such as America/New_York. Fluxer stores that identifier only so the offset can update automatically when daylight saving time changes."
+msgstr "他の人にUTCオフセットが表示されるのは、プロフィールの現地時間を共有することを選んだ場合のみです。America/New_Yorkのような正確なタイムゾーン識別子は表示されません。Fluxerがこの識別子を保存するのは、夏時間の切り替え時にオフセットを自動更新するためだけです。"
+
+msgid "Other settings"
+msgstr "その他の設定"
+
+msgid "Others see 'Playing <game>' and since when. For Steam games, Flaxative also tells the server which Steam game it is, so its icon can be shown. Nothing else is sent."
+msgstr "他の人には「<game>をプレイ中」と開始時刻が表示されます。Steamのゲームの場合は、アイコンを表示できるよう、どのSteamゲームかもFlaxativeがサーバーに伝えます。それ以外は送信されません。"
+
+msgid "Others see 'Playing <game>' and since when. Nothing else is sent."
+msgstr "他の人には「<game>をプレイ中」と開始時刻が表示されます。それ以外は送信されません。"
+
+msgid "Overlay"
+msgstr "オーバーレイ"
+
+msgid "Packets lost"
+msgstr "パケットロス"
+
+msgid "Paste a {theOtherPlatform} template link to import its structure into a new community."
+msgstr "{theOtherPlatform}のテンプレートリンクを貼り付けて、その構成を新しいコミュニティにインポートします。"
+
+msgid "Paste from clipboard"
+msgstr "クリップボードから貼り付け"
+
+msgid "Paste the password reset link an admin of this instance gave you."
+msgstr "このインスタンスの管理者から受け取ったパスワード再設定リンクを貼り付けてください。"
+
+msgid "Path to an MP3, OGG, M4A or WAV file, or drop one here"
+msgstr "MP3、OGG、M4A、WAVファイルのパス、またはここにドロップ"
+
+msgid "Pause preview when Fluxer isn’t focused"
+msgstr "Fluxerがフォーカスされていないときはプレビューを一時停止する"
+
+msgid "Pearl"
+msgstr "パール"
+
+msgid "People using the web app don't see game activity yet."
+msgstr "ウェブアプリを使っている人には、まだゲームアクティビティが表示されません。"
+
+msgid "People who already loaded it may still have a copy."
+msgstr "既に読み込んだ人は、まだコピーを持っている可能性があります。"
+
+msgid "Permissions Fluxer doesn't have: {listed}"
+msgstr "Fluxerにない権限: {listed}"
+
+msgid "Personal Notes"
+msgstr "個人メモ"
+
+msgid "Personal name banners are not available on this connection right now."
+msgstr "現在、この接続では個人の名前バナーを利用できません。"
+
+msgid "Pick a date after the after date."
+msgstr "開始日より後の日付を選択してください。"
+
+msgid "Pick a program that is running now. Flaxative shows it as a game whenever it runs."
+msgstr "現在実行中のプログラムを選択してください。Flaxativeは、そのプログラムの実行中はいつでもゲームとして表示します。"
+
+msgid "Playing"
+msgstr "プレイ中"
+
+msgid "Playing {name}"
+msgstr "{name}をプレイ中"
+
+msgid "Please do not the Fluxer."
+msgstr "Fluxerをしないでください。"
+
+msgid "Please enjoy this loading quote while you wait."
+msgstr "お待ちの間、このローディング名言をお楽しみください。"
+
+msgid "Please enter a URL."
+msgstr "URLを入力してください。"
+
+msgid "Please fill out this field."
+msgstr "このフィールドに入力してください。"
+
+msgid "Polish (Poland)"
+msgstr "ポーランド語（ポーランド）"
+
+msgid "Pong!"
+msgstr "ポン！"
+
+msgid "Posts show up here once they are archived."
+msgstr "アーカイブされた投稿はここに表示されます。"
+
+msgid "Prefer hardware (experimental)"
+msgstr "ハードウェアを優先（試験的）"
+
+msgid "Press a key or mouse button to bind. Escape cancels."
+msgstr "割り当てるキーまたはマウスボタンを押してください。Escでキャンセルします。"
+
+msgid "Press a shortcut…"
+msgstr "ショートカットを押してください…"
+
+msgid "Preview of your banner, cut to 5:1 from the middle"
+msgstr "バナーのプレビュー（中央から5:1に切り抜き）"
+
+msgid "Push-to-talk only works while {productName} is focused because your desktop didn't set up system-wide shortcuts."
+msgstr "デスクトップがシステム全体のショートカットを設定しなかったため、プッシュトゥトークは{productName}がフォーカスされている間のみ動作します。"
+
+msgid "Push-to-talk only works while {productName} is focused until you set up system-wide shortcuts."
+msgstr "システム全体のショートカットを設定するまで、プッシュトゥトークは{productName}がフォーカスされている間のみ動作します。"
+
+msgid "Quality limit"
+msgstr "画質の上限"
+
+msgid "Read messages aloud with a lifelike voice that runs on this device. The voice model (92 MB) downloads the first time it is needed."
+msgstr "このデバイス上で動作する自然な音声でメッセージを読み上げます。音声モデル（92 MB）は初めて必要になったときにダウンロードされます。"
+
+msgid "Reading the picture…"
+msgstr "画像を読み込んでいます…"
+
+msgid "Reading the statistics…"
+msgstr "統計を読み込んでいます…"
+
+msgid "Recipients will be taken to"
+msgstr "受信者の移動先:"
+
+msgid "Registration is currently closed. Use a registration link from an admin to create an account."
+msgstr "現在、登録は締め切られています。アカウントを作成するには、管理者から受け取った登録リンクを使用してください。"
+
+msgid "Reject"
+msgstr "拒否"
+
+msgid "Releases marked stable by hand."
+msgstr "手動で安定版とされたリリース。"
+
+msgid "Remember to hydrate! Or don't, I'm not the boss of you."
+msgstr "水分補給を忘れずに！しなくてもいいですけど、私はあなたの上司じゃないので。"
+
+msgid "Remove account"
+msgstr "アカウントを削除"
+
+msgid "Remove built-in banner"
+msgstr "組み込みバナーを外す"
+
+msgid "Remove flag"
+msgstr "旗を外す"
+
+msgid "Remove tag"
+msgstr "タグを外す"
+
+msgid "Remove the followed channels posting here before converting it to an announcement channel."
+msgstr "アナウンスチャンネルに変換する前に、ここに投稿しているフォロー中のチャンネルを削除してください。"
+
+msgid "Remove these from @everyone"
+msgstr "@everyone からこれらを外す"
+
+msgid "Remove this account"
+msgstr "このアカウントを削除"
+
+msgid "Remove when you first bought {product} from your badge"
+msgstr "バッジから{product}の初回購入日を外す"
+
+msgid "Remove {name}"
+msgstr "{name}を削除"
+
+msgid "Removed Herobrine."
+msgstr "Herobrineを削除しました。"
+
+msgid "Replace…"
+msgstr "置き換え…"
+
+msgid "Replacing…"
+msgstr "置き換えています…"
+
+msgid "Requires Plutonium"
+msgstr "Plutoniumが必要です"
+
+msgid "Reset banner and font"
+msgstr "バナーとフォントをリセット"
+
+msgid "Reset banner, font and flag"
+msgstr "バナー、フォント、旗をリセット"
+
+msgid "Resetting your password…"
+msgstr "パスワードをリセットしています…"
+
+msgid "Restart"
+msgstr "再起動"
+
+msgid "Restart to update?"
+msgstr "再起動してアップデートしますか？"
+
+msgid "Revoked ban for {username}"
+msgstr "{username}さんのBANを解除しました"
+
+msgid "Roles with Administrator: {roles}"
+msgstr "管理者権限を持つロール: {roles}"
+
+msgid "Romanian (Romania)"
+msgstr "ルーマニア語（ルーマニア）"
+
+msgid "Round trip"
+msgstr "往復時間"
+
+msgid "Run the installer once to install {productName}; after that it updates itself."
+msgstr "インストーラーを一度実行して{productName}をインストールしてください。その後は自動的にアップデートされます。"
+
+msgid "Russian (Russia)"
+msgstr "ロシア語（ロシア）"
+
+msgctxt "calendar-weekday-short"
+msgid "Sa"
+msgstr "土"
+
+msgid "Same as output device"
+msgstr "出力デバイスと同じ"
+
+msgid "Save without it"
+msgstr "これなしで保存"
+
+msgid "Save without the flag"
+msgstr "旗なしで保存"
+
+msgid "Saved to Downloads:"
+msgstr "ダウンロードに保存しました:"
+
+msgid "Saved:"
+msgstr "保存しました:"
+
+msgid "Search countries and regions"
+msgstr "国と地域を検索"
+
+msgid "Search emoji"
+msgstr "絵文字を検索"
+
+msgid "Search running programs"
+msgstr "実行中のプログラムを検索"
+
+msgid "See this channel. Denying it for @everyone makes the channel private."
+msgstr "このチャンネルを表示します。@everyone に対して拒否すると、チャンネルが非公開になります。"
+
+msgid "Send voice messages"
+msgstr "ボイスメッセージを送信"
+
+msgid "Sensitivity"
+msgstr "感度"
+
+msgctxt "calendar-month-short"
+msgid "Sep"
+msgstr "9月"
+
+msgctxt "calendar-month"
+msgid "September"
+msgstr "9月"
+
+msgid "Serbian (Serbia)"
+msgstr "セルビア語（セルビア）"
+
+msgid "Set voice channel status"
+msgstr "ボイスチャンネルのステータスを設定"
+
+msgid "Set your time zone once so Fluxer can keep your UTC offset current when daylight saving time changes. Other people can only see your UTC offset, not your exact time zone identifier."
+msgstr "タイムゾーンを一度設定しておくと、夏時間の切り替え時にFluxerがUTCオフセットを最新の状態に保てます。他の人に表示されるのはUTCオフセットのみで、正確なタイムゾーン識別子は表示されません。"
+
+msgid "Share a capture device…"
+msgstr "キャプチャデバイスを共有…"
+
+msgid "Sharp text at 720p, up to 30 FPS"
+msgstr "720pでくっきりした文字、最大30 FPS"
+
+msgid "Sharp text at up to 4K, up to 15 FPS"
+msgstr "最大4Kでくっきりした文字、最大15 FPS"
+
+msgid "Shortcut badges"
+msgstr "ショートカットバッジ"
+
+msgid "Shortcut conflicts"
+msgstr "ショートカットの競合"
+
+msgid "Shortcuts are paused while recording."
+msgstr "録音中はショートカットが一時停止されます。"
+
+msgid "Shortcuts don't reach a window running as administrator unless Flaxative runs as administrator too."
+msgstr "Flaxativeも管理者として実行しない限り、管理者として実行されているウィンドウにはショートカットが届きません。"
+
+msgid "Show"
+msgstr "表示"
+
+msgid "Show a preview"
+msgstr "プレビューを表示"
+
+msgid "Show a voice overlay over games"
+msgstr "ゲームの上にボイスオーバーレイを表示する"
+
+msgid "Show all ({count})"
+msgstr "すべて表示（{count}）"
+
+msgid "Show all changes"
+msgstr "すべての変更を表示"
+
+msgid "Show archived posts"
+msgstr "アーカイブされた投稿を表示"
+
+msgid "Show as activity"
+msgstr "アクティビティとして表示"
+
+msgid "Show banners from other communities"
+msgstr "他のコミュニティのバナーを表示"
+
+msgid "Show camera and stream marks"
+msgstr "カメラと配信のマークを表示"
+
+msgid "Show community tags"
+msgstr "コミュニティタグを表示"
+
+msgid "Show fewer changes"
+msgstr "表示する変更を減らす"
+
+msgid "Show flag banners"
+msgstr "旗バナーを表示"
+
+msgid "Show how long I've been playing"
+msgstr "プレイ時間を表示する"
+
+msgid "Show in screen captures"
+msgstr "スクリーンキャプチャに表示する"
+
+msgid "Show keyboard shortcuts list"
+msgstr "キーボードショートカットの一覧を表示"
+
+msgid "Show large"
+msgstr "大きく表示"
+
+msgid "Show less"
+msgstr "表示を減らす"
+
+msgid "Show member name styles"
+msgstr "メンバーの名前スタイルを表示"
+
+msgid "Show members' own banners"
+msgstr "メンバー自身のバナーを表示"
+
+msgid "Show myself"
+msgstr "自分を表示"
+
+msgid "Show other communities' tags"
+msgstr "他のコミュニティのタグを表示"
+
+msgid "Show the ID of each voice connection next to people in calls and in voice channels. With it off, each device is named by its type instead."
+msgstr "通話中やボイスチャンネルで、各音声接続のIDを人の横に表示します。オフの場合、各デバイスは種類で表示されます。"
+
+msgid "Show the full-color Flaxative icon instead of a monochrome one that matches your taskbar."
+msgstr "タスクバーに合わせたモノクロのアイコンではなく、フルカラーのFlaxativeアイコンを表示します。"
+
+msgid "Show what I'm playing to others"
+msgstr "プレイ中のゲームを他の人に表示する"
+
+msgid "Show when someone joins or leaves"
+msgstr "誰かが参加または退出したときに表示"
+
+msgid "Showing or sharing video"
+msgstr "ビデオの表示または共有"
+
+msgid "Showing {displayed} of {totalCount, plural, one {{total} total member} other {{total} total members}}"
+msgstr "{displayed}人を表示中（全{totalCount, plural, other {{total}人のメンバー}}）"
+
+msgid "Sign in at {host} in your browser and approve this app. Check that the page shows this code:"
+msgstr "ブラウザで{host}にサインインし、このアプリを承認してください。ページに次のコードが表示されていることを確認してください:"
+
+msgid "Skip the system leave notice — nobody gets pinged."
+msgstr "システムの退出通知を省略します — 誰にも通知されません。"
+
+msgid "Slovak (Slovakia)"
+msgstr "スロバキア語（スロバキア）"
+
+msgid "Slovenian (Slovenia)"
+msgstr "スロベニア語（スロベニア）"
+
+msgid "Slow down — wait a moment before trying again."
+msgstr "少し待ってから、もう一度お試しください。"
+
+msgid "Slow mode lowered to 6 hours in {count, plural, one {# channel} other {# channels}}"
+msgstr "{count, plural, other {#個のチャンネル}}でスローモードを6時間に引き下げました"
+
+msgid "Smooth 30 FPS at up to 720p"
+msgstr "最大720pでなめらかな30 FPS"
+
+msgid "Smooth 60 FPS at up to 1440p"
+msgstr "最大1440pでなめらかな60 FPS"
+
+msgid "Some name fonts are off for now: Flaxative did not close properly the last two times it showed them."
+msgstr "一部の名前フォントは現在オフになっています: 前回と前々回にそれらを表示した際、Flaxativeが正常に終了しなかったためです。"
+
+msgid "Sound file"
+msgstr "サウンドファイル"
+
+msgid "Sound file must be {size} MB or smaller."
+msgstr "サウンドファイルは{size} MB以下にしてください。"
+
+msgid "Sound must be an MP3, OGG, M4A or WAV file."
+msgstr "サウンドはMP3、OGG、M4A、WAVファイルである必要があります。"
+
+msgid "Sound name must be between {min} and {max} characters."
+msgstr "サウンド名は{min}～{max}文字にしてください。"
+
+msgid "Sound uploaded."
+msgstr "サウンドをアップロードしました。"
+
+msgid "Sounds and streams output device"
+msgstr "サウンドと配信の出力デバイス"
+
+msgid "Space City"
+msgstr "Space City"
+
+msgid "Spanish (Argentina)"
+msgstr "スペイン語（アルゼンチン）"
+
+msgid "Spanish (Chile)"
+msgstr "スペイン語（チリ）"
+
+msgid "Spanish (Colombia)"
+msgstr "スペイン語（コロンビア）"
+
+msgid "Spanish (United States)"
+msgstr "スペイン語（アメリカ合衆国）"
+
+msgid "Speak"
+msgstr "発言"
+
+msgid "Speak now. Press Stop when you are done — you can trim afterwards."
+msgstr "話してください。終わったら「停止」を押してください — 後でトリミングできます。"
+
+msgid "Stable"
+msgstr "安定版"
+
+msgid "Stable ({0})"
+msgstr "安定版（{0}）"
+
+msgid "Starfield"
+msgstr "星空"
+
+msgid "Steam app {id}"
+msgstr "Steamアプリ {id}"
+
+msgid "Stop showing games"
+msgstr "ゲームの表示をやめる"
+
+msgid "Stream button"
+msgstr "配信ボタン"
+
+msgid "Stream details"
+msgstr "配信の詳細"
+
+msgid "Stream hidden"
+msgstr "配信は非表示です"
+
+msgid "Stream the game I'm playing"
+msgstr "プレイ中のゲームを配信"
+
+msgid "Stream with"
+msgstr "配信に使う設定"
+
+msgid "Stream {name}"
+msgstr "{name}を配信"
+
+msgid "Streaming privacy is on."
+msgstr "配信プライバシーがオンです。"
+
+msgid "String length must be between 1 and 100 characters."
+msgstr "文字列の長さは1～100文字にしてください。"
+
+msgid "String length must be between 8 and 256 characters."
+msgstr "文字列の長さは8～256文字にしてください。"
+
+msgctxt "calendar-weekday-short"
+msgid "Su"
+msgstr "日"
+
+msgid "Sunset"
+msgstr "サンセット"
+
+msgid "Suppress @everyone and @here"
+msgstr "@everyone と @here を抑制"
+
+msgid "Swedish (Finland)"
+msgstr "スウェーデン語（フィンランド）"
+
+msgid "Swedish (Sweden)"
+msgstr "スウェーデン語（スウェーデン）"
+
+msgid "Swiss French"
+msgstr "スイスフランス語"
+
+msgid "Swiss High German"
+msgstr "スイス標準ドイツ語"
+
+msgid "Switch to"
+msgstr "切り替え先:"
+
+msgid "Sync shortcuts"
+msgstr "ショートカットを同期"
+
+msgid "Synthwave"
+msgstr "シンセウェイブ"
+
+msgid "System-wide shortcuts"
+msgstr "システム全体のショートカット"
+
+msgid "System-wide shortcuts are on."
+msgstr "システム全体のショートカットがオンです。"
+
+msgid "System-wide shortcuts could not be set up."
+msgstr "システム全体のショートカットを設定できませんでした。"
+
+msgid "Tag text"
+msgstr "タグのテキスト"
+
+msgid "Take this member's banner and name font off in this community? They can choose them again."
+msgstr "このコミュニティで、このメンバーのバナーと名前フォントを外しますか？メンバーは再度選択できます。"
+
+msgid "Take {member}'s banner and name font off in this community? They can choose them again."
+msgstr "このコミュニティで、{member}さんのバナーと名前フォントを外しますか？メンバーは再度選択できます。"
+
+msgid "Template link"
+msgstr "テンプレートリンク"
+
+msgid "Templates hold no messages, members, emoji, stickers or server icon."
+msgstr "テンプレートには、メッセージ、メンバー、絵文字、スタンプ、サーバーアイコンは含まれません。"
+
+msgctxt "calendar-weekday-short"
+msgid "Th"
+msgstr "木"
+
+msgid "Thai (Thailand)"
+msgstr "タイ語（タイ）"
+
+msgid "That badge isn't a single emoji. Pick another one."
+msgstr "そのバッジは単一の絵文字ではありません。別のものを選んでください。"
+
+msgid "That banner is no longer available."
+msgstr "そのバナーは利用できなくなりました。"
+
+msgid "That banner or font is no longer available."
+msgstr "そのバナーまたはフォントは利用できなくなりました。"
+
+msgid "That community has no tag any more."
+msgstr "そのコミュニティにはタグがなくなりました。"
+
+msgid "That emoji isn't one of this community's any more. Pick another badge."
+msgstr "その絵文字はこのコミュニティのものではなくなりました。別のバッジを選んでください。"
+
+msgid "The URL includes your access token. Regenerating the token disconnects apps that use the current one."
+msgstr "URLにはアクセストークンが含まれています。トークンを再生成すると、現在のトークンを使っているアプリの接続が切れます。"
+
+msgid "The community was created, but Flaxative couldn't check that everything in the template is in it."
+msgstr "コミュニティは作成されましたが、テンプレートのすべてが含まれているかFlaxativeで確認できませんでした。"
+
+msgid "The community was created, but not everything in the template is in it: {channels} of {expectedChannels} channels and {roles} of {expectedRoles} roles (@everyone included)."
+msgstr "コミュニティは作成されましたが、テンプレートの一部が含まれていません: チャンネル{channels}/{expectedChannels}、ロール{roles}/{expectedRoles}（@everyone を含む）。"
+
+msgid "The community wasn't created: {reason} Nothing was created, so you can try again."
+msgstr "コミュニティは作成されませんでした: {reason} 何も作成されていないので、もう一度お試しいただけます。"
+
+msgid "The download did not match the release and was deleted."
+msgstr "ダウンロードしたファイルがリリースと一致しなかったため、削除されました。"
+
+msgid "The encoder of the GPU picked under Encoding GPU couldn't start for this screen share, so it uses the software encoder."
+msgstr "「エンコードに使うGPU」で選択したGPUのエンコーダーをこの画面共有で開始できなかったため、ソフトウェアエンコーダーを使用します。"
+
+msgid "The game's name"
+msgstr "ゲーム名"
+
+msgid "The hardware encoder couldn't start for this screen share, so it uses the software encoder. Prefer hardware works like Automatic for now."
+msgstr "この画面共有でハードウェアエンコーダーを開始できなかったため、ソフトウェアエンコーダーを使用します。現在、「ハードウェアを優先」は「自動」と同じように動作します。"
+
+msgid "The hardware encoder failed its check or stopped working, so this screen share uses another encoder (the software encoder if no other works). To always use the software encoder, set Encoder path to Prefer software under Settings → Advanced → Media → Screen share encoder controls."
+msgstr "ハードウェアエンコーダーがチェックに失敗したか動作を停止したため、この画面共有では別のエンコーダー（他に動作するものがなければソフトウェアエンコーダー）を使用します。常にソフトウェアエンコーダーを使うには、「設定 → 詳細設定 → メディア → 画面共有エンコーダー設定」で「エンコーダーパス」を「ソフトウェアを優先」にしてください。"
+
+msgid "The hardware encoder was given up: {reason}."
+msgstr "ハードウェアエンコーダーの使用を断念しました: {reason}。"
+
+msgid "The instance's answer to the browser sign-in was not understood."
+msgstr "ブラウザでのサインインに対するインスタンスの応答を理解できませんでした。"
+
+msgid "The language changed on this device, but your account could not be updated."
+msgstr "このデバイスの言語は変更されましたが、アカウントを更新できませんでした。"
+
+msgid "The name must be between 2 and 32 characters."
+msgstr "名前は2～32文字にしてください。"
+
+msgid "The natural voice couldn't start on this device."
+msgstr "このデバイスで自然な音声を開始できませんでした。"
+
+msgid "The overlay could not start."
+msgstr "オーバーレイを開始できませんでした。"
+
+msgid "The overlay does not work in a gamescope session (Steam Deck Game Mode) yet."
+msgstr "オーバーレイはgamescopeセッション（Steam Deckのゲームモード）ではまだ動作しません。"
+
+msgid "The overlay is not available on GNOME."
+msgstr "GNOMEではオーバーレイを利用できません。"
+
+msgid "The overlay is turned off by the --no-overlay option."
+msgstr "--no-overlay オプションによりオーバーレイはオフになっています。"
+
+msgid "The overlay is turned off for this run of Flaxative."
+msgstr "今回のFlaxativeの実行ではオーバーレイがオフになっています。"
+
+msgid "The overlay stopped after an error: {reason}. Turn it off and on again to retry."
+msgstr "エラーのためオーバーレイが停止しました: {reason}。再試行するには、一度オフにしてから再度オンにしてください。"
+
+msgid "The overlay stopped after an internal error."
+msgstr "内部エラーのためオーバーレイが停止しました。"
+
+msgid "The real Fluxer was the friends we made along the way."
+msgstr "本当のFluxerとは、道中で出会った友達だったのです。"
+
+msgid "The server didn't answer, so the community may or may not have been created. Check your community list before trying again."
+msgstr "サーバーから応答がなかったため、コミュニティが作成されたかどうかわかりません。もう一度試す前に、コミュニティの一覧を確認してください。"
+
+msgid "The server refused this tag. Check the text, and pick an invite that never expires and has no use limit."
+msgstr "サーバーがこのタグを拒否しました。テキストを確認し、無期限で使用回数の制限がない招待を選択してください。"
+
+msgid "The sign-in request expired before your browser approved it. Start again."
+msgstr "ブラウザで承認される前にサインインリクエストの有効期限が切れました。最初からやり直してください。"
+
+msgid "The small community tag after members' names, everywhere they are shown."
+msgstr "表示されるすべての場所で、メンバーの名前の後ろに付く小さなコミュニティタグ。"
+
+msgid "The stream's audio device was disconnected."
+msgstr "配信の音声デバイスが切断されました。"
+
+msgid "The tag card shows \"Join\" with this invite."
+msgstr "タグカードにこの招待で「参加」が表示されます。"
+
+msgid "The update could not be downloaded. Try again from the update button when your connection is stable."
+msgstr "アップデートをダウンロードできませんでした。接続が安定してから、アップデートボタンでもう一度お試しください。"
+
+msgid "The username {tag} is already taken. Continuing will reroll your tag automatically."
+msgstr "ユーザー名{tag}は既に使用されています。続行すると、タグが自動的に再割り当てされます。"
+
+msgid "The window follows {label}."
+msgstr "ウィンドウは{label}に従います。"
+
+msgid "The {channel} channel is at {latest}; you stay on {current} until it passes it."
+msgstr "{channel}チャンネルは{latest}です。それを超えるまで{current}のままになります。"
+
+msgid "Their own banner is blocked here, and so is any picture they upload in its place."
+msgstr "このメンバー自身のバナーはここではブロックされており、代わりにアップロードした画像もブロックされます。"
+
+msgid "There are no active posts"
+msgstr "アクティブな投稿はありません"
+
+msgid "There are no archived posts"
+msgstr "アーカイブされた投稿はありません"
+
+msgid "There is no cloud... only other people's computers."
+msgstr "クラウドなんてありません…あるのは他人のコンピューターだけです。"
+
+msgid "There isn't enough free disk space to download the voice model, so your system voice is used for now."
+msgstr "音声モデルをダウンロードするための空き容量が足りないため、当面はシステムの音声を使用します。"
+
+msgid "These banner settings are not available on this connection right now."
+msgstr "現在、この接続ではこれらのバナー設定を利用できません。"
+
+msgid "This account's second factor ({methods}) is one this app cannot ask for here. Sign in with your browser instead: select “Sign in with your browser” below."
+msgstr "このアカウントの2段階目の認証（{methods}）は、このアプリでは要求できません。代わりにブラウザでサインインしてください: 下の「ブラウザでサインイン」を選択します。"
+
+msgid "This account's second factor is a passkey or security key, which this app cannot use here. Recover the account in the web app, in your browser; then sign in here with “Sign in with your browser”."
+msgstr "このアカウントの2段階目の認証はパスキーまたはセキュリティキーで、このアプリでは使用できません。ブラウザのウェブアプリでアカウントを復旧してから、ここで「ブラウザでサインイン」でサインインしてください。"
+
+msgid "This account's second factor is a passkey or security key, which this app cannot use here. Sign in with your browser instead: select “Sign in with your browser” below, and your browser will ask for your passkey."
+msgstr "このアカウントの2段階目の認証はパスキーまたはセキュリティキーで、このアプリでは使用できません。代わりにブラウザでサインインしてください: 下の「ブラウザでサインイン」を選択すると、ブラウザがパスキーを要求します。"
+
+msgid "This app stopped checking whether your browser approved the sign-in. Your code still works. {stalled}"
+msgstr "このアプリは、ブラウザでサインインが承認されたかどうかの確認を停止しました。コードはまだ有効です。{stalled}"
+
+msgid "This category already contains the maximum of 50 channels."
+msgstr "このカテゴリには既に上限の50チャンネルがあります。"
+
+msgid "This channel requires end-to-end encryption, which is experimental in this client. Enable it in Advanced settings."
+msgstr "このチャンネルではエンドツーエンド暗号化が必須ですが、このクライアントでは試験的な機能です。詳細設定で有効にしてください。"
+
+msgid "This community"
+msgstr "このコミュニティ"
+
+msgid "This community already has {count, plural, one {# sound} other {# sounds}}."
+msgstr "このコミュニティには既に{count, plural, other {#個のサウンド}}があります。"
+
+msgid "This community blocks that banner."
+msgstr "このコミュニティはそのバナーをブロックしています。"
+
+msgid "This community blocks this banner."
+msgstr "このコミュニティはこのバナーをブロックしています。"
+
+msgid "This community blocks your banner."
+msgstr "このコミュニティはあなたのバナーをブロックしています。"
+
+msgid "This community has no banners yet."
+msgstr "このコミュニティにはまだバナーがありません。"
+
+msgid "This community has reached its maximum member limit and is not accepting new members at this time."
+msgstr "このコミュニティはメンバー数の上限に達しているため、現在新しいメンバーを受け付けていません。"
+
+msgid "This community is not available."
+msgstr "このコミュニティは利用できません。"
+
+msgid "This community no longer has a tag."
+msgstr "このコミュニティにはタグがなくなりました。"
+
+msgid "This community's banners could not be loaded."
+msgstr "このコミュニティのバナーを読み込めませんでした。"
+
+msgid "This copy of {productName} was not started from an AppImage, so it can't update itself. Use the downloaded AppImage instead."
+msgstr "この{productName}はAppImageから起動されていないため、自動アップデートできません。代わりにダウンロードしたAppImageを使用してください。"
+
+msgid "This desktop doesn't offer system-wide shortcuts. Push-to-talk only works while {productName} is focused."
+msgstr "このデスクトップはシステム全体のショートカットに対応していません。プッシュトゥトークは{productName}がフォーカスされている間のみ動作します。"
+
+msgid "This desktop doesn't offer system-wide shortcuts. Shortcuts still work while {productName} is focused."
+msgstr "このデスクトップはシステム全体のショートカットに対応していません。ショートカットは{productName}がフォーカスされている間は引き続き動作します。"
+
+msgid "This desktop offers no way to show a window above a game."
+msgstr "このデスクトップには、ゲームの上にウィンドウを表示する方法がありません。"
+
+msgid "This device has no video format Flaxative can read."
+msgstr "このデバイスには、Flaxativeが読み取れるビデオ形式がありません。"
+
+msgid "This device is being streamed. Stop the stream to use it as your camera."
+msgstr "このデバイスは配信中です。カメラとして使うには配信を停止してください。"
+
+msgid "This feature cannot be toggled."
+msgstr "この機能は切り替えできません。"
+
+msgid "This file is longer than 10 minutes. Only its first 10 minutes can be trimmed."
+msgstr "このファイルは10分を超えています。トリミングできるのは最初の10分だけです。"
+
+msgid "This image could not be loaded."
+msgstr "この画像を読み込めませんでした。"
+
+msgid "This instance asked for a captcha check that the client could not complete. Try again; if it keeps failing, the instance may use a captcha this client does not support."
+msgstr "このインスタンスが要求したCAPTCHA認証をクライアントで完了できませんでした。もう一度お試しください。失敗が続く場合、インスタンスがこのクライアントの対応していないCAPTCHAを使用している可能性があります。"
+
+msgid "This instance does not offer signing in with a browser."
+msgstr "このインスタンスはブラウザでのサインインに対応していません。"
+
+msgid "This instance does not publish a web address this app can open, so sign-in cannot be handed to a browser."
+msgstr "このインスタンスはこのアプリで開けるウェブアドレスを公開していないため、サインインをブラウザに引き継げません。"
+
+msgid "This instance has no soundboard."
+msgstr "このインスタンスにはサウンドボードがありません。"
+
+msgid "This instance says its API is at {api}, not at the address this app talks to, so sign-in cannot be handed to a browser safely. Instances that serve their API on a separate address are not supported for browser sign-in."
+msgstr "このインスタンスによると、APIは{api}にあり、このアプリが通信しているアドレスではないため、サインインを安全にブラウザに引き継げません。APIを別のアドレスで提供しているインスタンスは、ブラウザでのサインインに対応していません。"
+
+msgid "This instance's browser sign-in is too old to be used safely. Ask its administrator to update it."
+msgstr "このインスタンスのブラウザサインインは古すぎて安全に使用できません。管理者にアップデートを依頼してください。"
+
+msgid "This instance's web app at {host} could not be confirmed as this instance's, so sign-in cannot be handed to a browser. For an administrator: {host} must serve the instance's discovery document (/api/.well-known/fluxer) naming this instance's API."
+msgstr "{host}のウェブアプリがこのインスタンスのものであることを確認できなかったため、サインインをブラウザに引き継げません。管理者の方へ: {host}は、このインスタンスのAPIを示すインスタンスのディスカバリードキュメント（/api/.well-known/fluxer）を提供する必要があります。"
+
+msgid "This is a development build. It does not update itself."
+msgstr "これは開発ビルドです。自動アップデートはされません。"
+
+msgid "This is a new login location. The instance sent you an e-mail: open the link in it to authorize this IP address, then log in again."
+msgstr "新しい場所からのログインです。インスタンスからメールが送信されました。メール内のリンクを開いてこのIPアドレスを承認してから、もう一度ログインしてください。"
+
+msgid "This isn't a password reset link. Paste the whole link."
+msgstr "これはパスワード再設定リンクではありません。リンク全体を貼り付けてください。"
+
+msgid "This picture has no preview. It can still be uploaded."
+msgstr "この画像にはプレビューがありません。アップロードは可能です。"
+
+msgid "This reset link is for another instance ({host}). Open it on that instance's sign-in screen."
+msgstr "このリセットリンクは別のインスタンス（{host}）用です。そのインスタンスのサインイン画面で開いてください。"
+
+msgid "This server does not support game activity. Games are still detected for the stream button and the overlay."
+msgstr "このサーバーはゲームアクティビティに対応していません。ゲームは配信ボタンとオーバーレイのために引き続き検出されます。"
+
+msgid "This system does not let Flaxative see the programs you run."
+msgstr "このシステムでは、Flaxativeが実行中のプログラムを確認できません。"
+
+msgid "This version of {productName} is too old to update itself. Install the new version from the downloaded file."
+msgstr "この{productName}のバージョンは古すぎて自動アップデートできません。ダウンロードしたファイルから新しいバージョンをインストールしてください。"
+
+msgid "This voice channel has reached its user limit. Try again later or join a different channel."
+msgstr "このボイスチャンネルは人数の上限に達しています。後でもう一度お試しいただくか、別のチャンネルに参加してください。"
+
+msgid "This will remove the saved session for this account, and the drafts and other settings this computer keeps for it."
+msgstr "このアカウントの保存されたセッションと、このコンピューターに保存されている下書きやその他の設定が削除されます。"
+
+msgid "This will revoke access for the selected {appCount, plural, one {application} other {applications}}. They will no longer be able to access your account."
+msgstr "選択した{appCount, plural, other {アプリケーション}}のアクセス権を取り消します。アカウントにアクセスできなくなります。"
+
+msgid "This {theOtherPlatform} template is too large to import."
+msgstr "この{theOtherPlatform}テンプレートは大きすぎるためインポートできません。"
+
+msgid "Timeout can't be longer than 365 days from now."
+msgstr "タイムアウトは現在から365日を超えて設定できません。"
+
+msgid "To connect or not to connect, that is the question."
+msgstr "接続すべきか、せざるべきか、それが問題だ。"
+
+msgid "To transfer ownership, go to Community settings > Overview and use the transfer ownership option."
+msgstr "所有権を譲渡するには、「コミュニティ設定 > 概要」から所有権の譲渡オプションを使用してください。"
+
+msgid "Today"
+msgstr "今日"
+
+msgid "Toggle voice overlay"
+msgstr "ボイスオーバーレイを切り替え"
+
+msgid "Toggle with {shortcut}"
+msgstr "{shortcut}で切り替え"
+
+msgid "Too many accents on one letter."
+msgstr "1文字にアクセント記号が多すぎます。"
+
+msgid "Too many sign-in attempts. Try again in a few minutes."
+msgstr "サインインの試行回数が多すぎます。数分後にもう一度お試しください。"
+
+msgid "Tooltip shortcuts"
+msgstr "ツールチップのショートカット"
+
+msgid "Top left"
+msgstr "左上"
+
+msgid "Top right"
+msgstr "右上"
+
+msgctxt "calendar-weekday-short"
+msgid "Tu"
+msgstr "火"
+
+msgid "Turkish (Türkiye)"
+msgstr "トルコ語（トルコ）"
+
+msgid "Turned off in Windows settings."
+msgstr "Windowsの設定でオフになっています。"
+
+msgid "Turned off in your desktop's autostart settings."
+msgstr "デスクトップの自動起動設定でオフになっています。"
+
+msgid "Two-factor authentication is required."
+msgstr "2段階認証が必要です。"
+
+msgid "Ukrainian (Ukraine)"
+msgstr "ウクライナ語（ウクライナ）"
+
+msgid "Unable to decrypt loading quote."
+msgstr "ローディング名言を復号できません。"
+
+msgid "Unavailable"
+msgstr "利用不可"
+
+msgid "Unfortunately, it doesn't run on regular unleaded gasoline. It requires something with a little more kick. Plutonium."
+msgstr "残念ながら、普通の無鉛ガソリンでは動きません。もう少しパンチのあるものが必要です。そう、Plutoniumです。"
+
+msgid "Unknown User"
+msgstr "不明なユーザー"
+
+msgid "Unknown banner"
+msgstr "不明なバナー"
+
+msgid "Update channel"
+msgstr "アップデートチャンネル"
+
+msgid "Update failed"
+msgstr "アップデートに失敗しました"
+
+msgid "Update {appName} now"
+msgstr "今すぐ{appName}をアップデート"
+
+msgid "Updates are not available on this platform."
+msgstr "このプラットフォームではアップデートを利用できません。"
+
+msgid "Updates download in the background and install when you quit {productName}. Off: they download and install only when you click the update button."
+msgstr "アップデートはバックグラウンドでダウンロードされ、{productName}の終了時にインストールされます。オフの場合は、アップデートボタンをクリックしたときにのみダウンロードとインストールが行われます。"
+
+msgid "Updating… {percent}%"
+msgstr "アップデート中… {percent}%"
+
+msgid "Upload banner…"
+msgstr "バナーをアップロード…"
+
+msgid "Uploading..."
+msgstr "アップロード中..."
+
+msgid "Uploading…"
+msgstr "アップロード中…"
+
+msgid "Use @everyone/@here and @roles"
+msgstr "@everyone/@here と @ロール を使用"
+
+msgid "Use activities"
+msgstr "アクティビティを使用"
+
+msgid "Use application commands"
+msgstr "アプリケーションコマンドを使用"
+
+msgid "Use external apps"
+msgstr "外部アプリを使用"
+
+msgid "Use headphones, or your microphone will pick it up."
+msgstr "ヘッドホンを使用してください。使用しないとマイクが音を拾ってしまいます。"
+
+msgid "Use in all communities"
+msgstr "すべてのコミュニティで使用"
+
+msgid "Use in all my communities"
+msgstr "自分のすべてのコミュニティで使用"
+
+msgid "Use the system title bar"
+msgstr "システムのタイトルバーを使用する"
+
+msgid "Used when your GPU encodes AV1 and every viewer can play it."
+msgstr "GPUがAV1をエンコードでき、すべての視聴者が再生できる場合に使用されます。"
+
+msgid "User Settings"
+msgstr "ユーザー設定"
+
+msgid "User starts streaming"
+msgstr "ユーザーが配信を開始"
+
+msgid "User stops streaming"
+msgstr "ユーザーが配信を停止"
+
+msgid "Username must be 32 characters or fewer"
+msgstr "ユーザー名は32文字以下にしてください"
+
+msgid "Version {version} is available"
+msgstr "バージョン{version}が利用可能です"
+
+msgid "Version {version} is ready: restart to update"
+msgstr "バージョン{version}の準備ができました: 再起動してアップデート"
+
+msgid "Vertical offset"
+msgstr "垂直オフセット"
+
+msgid "Vietnamese (Vietnam)"
+msgstr "ベトナム語（ベトナム）"
+
+msgid "View monetization analytics"
+msgstr "収益化の分析を表示"
+
+msgid "View server insights"
+msgstr "サーバーインサイトを表示"
+
+msgid "Virtual background"
+msgstr "バーチャル背景"
+
+msgid "Voice and video shortcuts"
+msgstr "音声とビデオのショートカット"
+
+msgid "Voice detection"
+msgstr "音声検出"
+
+msgid "Wait between messages. Members with \"Bypass slowmode\" can bypass this."
+msgstr "メッセージの送信間隔です。「スローモードをバイパス」権限を持つメンバーはこの制限を受けません。"
+
+msgid "Wait, hold on, I'm not ready yet!"
+msgstr "待って、ちょっと待って、まだ準備ができてない！"
+
+msgid "Waiting for your browser…"
+msgstr "ブラウザを待っています…"
+
+msgctxt "calendar-weekday-short"
+msgid "We"
+msgstr "水"
+
+msgid "Wear it here"
+msgstr "ここで着用"
+
+msgid "Wear the tag of one of your communities after your name, everywhere."
+msgstr "所属するコミュニティのタグを、すべての場所で名前の後ろに付けます。"
+
+msgid "Welcome back to 2015!"
+msgstr "2015年へおかえりなさい！"
+
+msgid "What's new in {installed}"
+msgstr "{installed}の新機能"
+
+msgid "When"
+msgstr "表示するタイミング"
+
+msgid "When off, the overlay hides while you share a screen from Flaxative; on Wayland, during every share, since the system picker does not say whether you chose a screen or a window. When on, it stays, and viewers of a whole-screen share see it; window shares never include it. On Linux, other apps that record your whole screen will include the overlay."
+msgstr "オフの場合、Flaxativeから画面を共有している間はオーバーレイが非表示になります。Waylandでは、システムの選択画面から画面とウィンドウのどちらが選ばれたか判別できないため、すべての共有中に非表示になります。オンの場合は表示されたままになり、画面全体の共有の視聴者にも表示されます。ウィンドウの共有には含まれません。Linuxでは、画面全体を録画する他のアプリにはオーバーレイが映り込みます。"
+
+msgid "When off, the overlay hides while you share your screen from Flaxative. Other apps that record your screen will include it."
+msgstr "オフの場合、Flaxativeから画面を共有している間はオーバーレイが非表示になります。画面を録画する他のアプリにはオーバーレイが映り込みます。"
+
+msgid "When off, the overlay is left out of screenshots, recordings and screen shares, Flaxative's and other apps'."
+msgstr "オフの場合、オーバーレイはスクリーンショット、録画、画面共有（Flaxativeと他のアプリの両方）に映りません。"
+
+msgid "When uploaded directly to Fluxer"
+msgstr "Fluxerに直接アップロードされた場合"
+
+msgid "Whenever I am in a call"
+msgstr "通話中は常に"
+
+msgid "While push-to-talk is on, your shortcut controls your microphone, so the mute button is disabled."
+msgstr "プッシュトゥトークがオンの間はショートカットでマイクを操作するため、ミュートボタンは無効になります。"
+
+msgid "While this is on, Flaxative reads the names of the programs running on this computer every 15 seconds to look for OBS or XSplit. It is off until you turn it on."
+msgstr "これがオンの間、FlaxativeはOBSやXSplitを探すため、15秒ごとにこのコンピューターで実行中のプログラム名を読み取ります。オンにするまではオフです。"
+
+msgid "Worn by {count}"
+msgstr "着用者{count}人"
+
+msgid "Ya like Jazz?"
+msgstr "ジャズは好き？"
+
+msgid "Yesterday"
+msgstr "昨日"
+
+msgid "You are about to transfer ownership of this community to {name}. This action is irreversible and you will lose all owner privileges."
+msgstr "このコミュニティの所有権を{name}さんに譲渡しようとしています。この操作は元に戻せず、オーナーの権限はすべて失われます。"
+
+msgid "You are not in any community yet."
+msgstr "まだどのコミュニティにも参加していません。"
+
+msgid "You can change this once you're connected again."
+msgstr "再接続後に変更できます。"
+
+msgid "You can pick a dark or light theme and change colors and quick CSS in "
+msgstr "ダークまたはライトテーマの選択、色やクイックCSSの変更は次で行えます: "
+
+msgid "You can try again now."
+msgstr "今すぐもう一度お試しいただけます。"
+
+msgid "You can't wear a community tag on this instance."
+msgstr "このインスタンスではコミュニティタグを付けられません。"
+
+msgid "You don't have the permissions required to perform this action."
+msgstr "この操作を実行するために必要な権限がありません。"
+
+msgid "You must enable 2FA on your account before requiring it for moderators."
+msgstr "モデレーターに2段階認証を必須にする前に、自分のアカウントで2段階認証を有効にする必要があります。"
+
+msgid "You need Manage Community to change its tag."
+msgstr "タグを変更するには「コミュニティを管理」権限が必要です。"
+
+msgid "You need the \"Manage channels\" permission to edit these permissions."
+msgstr "これらの権限を編集するには「チャンネルを管理」権限が必要です。"
+
+msgid "You need the \"Manage roles\" permission to edit these permissions"
+msgstr "これらの権限を編集するには「ロールを管理」権限が必要です"
+
+msgid "You need the \"Manage roles\" permission to edit these permissions."
+msgstr "これらの権限を編集するには「ロールを管理」権限が必要です。"
+
+msgid "You need two-factor authentication enabled to perform this action."
+msgstr "この操作を実行するには、2段階認証を有効にする必要があります。"
+
+msgid "You're doing that too often. Try again in a moment."
+msgstr "操作が頻繁すぎます。しばらくしてからもう一度お試しください。"
+
+msgid "You're doing that too often. Try again {when}."
+msgstr "操作が頻繁すぎます。{when}にもう一度お試しください。"
+
+msgid "You're not a member of that community any more."
+msgstr "そのコミュニティのメンバーではなくなりました。"
+
+msgid "You're up to date"
+msgstr "最新の状態です"
+
+msgid "You're up to date — {current}"
+msgstr "最新の状態です — {current}"
+
+msgid "You've reached the end"
+msgstr "最後まで表示しました"
+
+msgid "You've reached the maximum number of communities you can join ({maxCount, plural, one {{max} community} other {{max} communities}}). Leave a community before joining another one."
+msgstr "参加できるコミュニティ数の上限（{maxCount, plural, other {{max}個のコミュニティ}}）に達しました。別のコミュニティに参加する前に、いずれかのコミュニティから退出してください。"
+
+msgid "You've reached the maximum number of personal name banners."
+msgstr "個人の名前バナーの上限に達しました。"
+
+msgid "You've reached the maximum of {maxChannels} category channels."
+msgstr "カテゴリチャンネルの上限（{maxChannels}個）に達しました。"
+
+msgid "You've reached the maximum of {maxChannels} community channels."
+msgstr "コミュニティチャンネルの上限（{maxChannels}個）に達しました。"
+
+msgid "You've reached the maximum of {maxRoles} community roles."
+msgstr "コミュニティロールの上限（{maxRoles}個）に達しました。"
+
+msgid "You've reached the maximum of {max} backgrounds. Remove one to add a new background."
+msgstr "背景の上限（{max}個）に達しました。新しい背景を追加するには、いずれかを削除してください。"
+
+msgid "You've reached this voice channel's connection limit."
+msgstr "このボイスチャンネルの接続数の上限に達しました。"
+
+msgid "Your banner"
+msgstr "あなたのバナー"
+
+msgid "Your banner could not be loaded."
+msgstr "あなたのバナーを読み込めませんでした。"
+
+msgid "Your banner, animated"
+msgstr "あなたのバナー（アニメーション）"
+
+msgid "Your camera is being used by another app. Close it and try again."
+msgstr "カメラが他のアプリで使用されています。そのアプリを閉じてから、もう一度お試しください。"
+
+msgid "Your camera was disconnected."
+msgstr "カメラが切断されました。"
+
+msgid "Your community profile couldn't be loaded."
+msgstr "コミュニティプロフィールを読み込めませんでした。"
+
+msgid "Your desktop didn't set up system-wide shortcuts."
+msgstr "デスクトップがシステム全体のショートカットを設定しませんでした。"
+
+msgid "Your desktop does not report a reduced motion preference, so use the switch below."
+msgstr "デスクトップが「動きを減らす」設定を報告していないため、下のスイッチを使用してください。"
+
+msgid "Your desktop has no system tray. On GNOME, install the AppIndicator extension."
+msgstr "デスクトップにシステムトレイがありません。GNOMEの場合は、AppIndicator拡張機能をインストールしてください。"
+
+msgid "Your desktop runs these shortcuts even while {productName} is not focused."
+msgstr "{productName}がフォーカスされていないときも、デスクトップがこれらのショートカットを実行します。"
+
+msgid "Your flag shows where communities show flag banners."
+msgstr "あなたの旗は、旗バナーを表示するコミュニティで表示されます。"
+
+msgid "Your instance doesn't allow personal banners on your account right now. It isn't shown anywhere."
+msgstr "現在、お使いのインスタンスではあなたのアカウントでの個人バナーが許可されていません。どこにも表示されません。"
+
+msgid "Your new banner replaces this one in every community where you wear it."
+msgstr "新しいバナーは、着用しているすべてのコミュニティでこのバナーと置き換わります。"
+
+msgid "Your odds of landing on this particular loading quote were 1 in 40."
+msgstr "このローディング名言に当たる確率は40分の1でした。"
+
+msgid "Your old banner is still being removed. Try again in a moment."
+msgstr "古いバナーをまだ削除しています。しばらくしてからもう一度お試しください。"
+
+msgid "Your password was changed. This account signs in with a security key, which this app cannot use yet: sign in with your new password in the web app, or on a device where your security key works."
+msgstr "パスワードが変更されました。このアカウントはセキュリティキーでサインインしますが、このアプリではまだ使用できません: ウェブアプリ、またはセキュリティキーが使えるデバイスで新しいパスワードを使ってサインインしてください。"
+
+msgid "Your screen share stops and does not come back by itself: share again after the restart."
+msgstr "画面共有は停止し、自動では再開されません: 再起動後にもう一度共有してください。"
+
+msgid "Your session has expired. Log in again."
+msgstr "セッションの有効期限が切れました。もう一度ログインしてください。"
+
+msgid "Your settings could not be read or updated, so nothing you change now will be saved, and if you sign in again you will have to sign in at the next start too. Flaxative will try again the next time it starts."
+msgstr "設定を読み込みまたは更新できなかったため、今変更した内容は保存されません。また、再度サインインした場合は次回起動時にもサインインが必要になります。Flaxativeは次回起動時に再試行します。"
+
+msgid "Your settings file could not be read, so changes to settings and to your list of accounts won't be saved this time, and an account you add won't be kept. Flaxative will try again the next time it starts."
+msgstr "設定ファイルを読み込めなかったため、今回は設定とアカウント一覧への変更が保存されず、追加したアカウントも保持されません。Flaxativeは次回起動時に再試行します。"
+
+msgid "Yours"
+msgstr "自分のもの"
+
+msgid "[system message]"
+msgstr "[システムメッセージ]"
+
+msgid "a hostname, e.g. example.com"
+msgstr "ホスト名（例: example.com）"
+
+msgid "asc or desc"
+msgstr "asc または desc"
+
+msgid "community guidelines"
+msgstr "コミュニティガイドライン"
+
+msgid "decorations"
+msgstr "装飾"
+
+msgid "discrete"
+msgstr "ディスクリート"
+
+msgid "embed"
+msgstr "埋め込み"
+
+msgid "exclude a hostname, e.g. example.com"
+msgstr "除外するホスト名（例: example.com）"
+
+msgid "exclude image, video, link, file, embed, sound, poll, sticker, or forward"
+msgstr "除外: image、video、link、file、embed、sound、poll、sticker、forward のいずれか"
+
+msgid "from <0>{guildName}</0>"
+msgstr "<0>{guildName}</0>から"
+
+msgid "image, video, link, file, embed, sound, poll, sticker, or forward"
+msgstr "image、video、link、file、embed、sound、poll、sticker、forward のいずれか"
+
+msgid "in a few seconds"
+msgstr "数秒後"
+
+msgid "integrated"
+msgstr "内蔵"
+
+msgid "irreversible"
+msgstr "元に戻せません"
+
+msgid "native title bar"
+msgstr "ネイティブタイトルバー"
+
+msgid "now"
+msgstr "今"
+
+msgid "the call"
+msgstr "通話"
+
+msgid "the instance advertises an unusable gateway URL: {0}"
+msgstr "インスタンスが使用できないゲートウェイURLを通知しています: {0}"
+
+msgid "the instance's endpoints are not known"
+msgstr "インスタンスのエンドポイントが不明です"
+
+msgid "timestamp or relevance"
+msgstr "timestamp または relevance"
+
+msgid "title bar"
+msgstr "タイトルバー"
+
+msgid "today"
+msgstr "今日"
+
+msgid "tomorrow"
+msgstr "明日"
+
+msgid "too many requests right now."
+msgstr "現在リクエストが多すぎます。"
+
+msgid "true or false"
+msgstr "true または false"
+
+msgid "unknown type"
+msgstr "不明な種類"
+
+msgid "user, bot, or webhook"
+msgstr "user、bot、webhook のいずれか"
+
+msgid "whole system"
+msgstr "システム全体"
+
+msgid "window buttons"
+msgstr "ウィンドウボタン"
+
+msgid "{appName} - Unread messages"
+msgstr "{appName} - 未読メッセージ"
+
+msgid "{appName} - Unread messages: {count}"
+msgstr "{appName} - 未読メッセージ: {count}"
+
+msgid "{author} in #{name}"
+msgstr "#{name}の{author}"
+
+msgid "{author}: "
+msgstr "{author}: "
+
+msgid "{channel} {product} {version} ({commit})"
+msgstr "{channel} {product} {version}（{commit}）"
+
+msgid "{codec} (software encoder)"
+msgstr "{codec}（ソフトウェアエンコーダー）"
+
+msgid "{community} doesn't show flag banners. Members here see the banner below instead."
+msgstr "{community}は旗バナーを表示しません。ここのメンバーには代わりに下のバナーが表示されます。"
+
+msgid "{community} doesn't show members' own banners. Members here see the banner below instead."
+msgstr "{community}はメンバー自身のバナーを表示しません。ここのメンバーには代わりに下のバナーが表示されます。"
+
+msgid "{count, plural, =0 {No one is in voice} one {# person is in voice} other {# people are in voice}}"
+msgstr "{count, plural, =0 {ボイスに誰もいません} other {#人がボイスにいます}}"
+
+msgid "{count, plural, =1 {[1 attachment]} other {[# attachments]}}"
+msgstr "{count, plural, =1 {[添付ファイル1件]} other {[添付ファイル#件]}}"
+
+msgid "{count, plural, =1 {[embed]} other {[# embeds]}}"
+msgstr "{count, plural, =1 {[埋め込み]} other {[埋め込み#件]}}"
+
+msgid "{count, plural, =1 {[sticker]} other {[# stickers]}}"
+msgstr "{count, plural, =1 {[スタンプ]} other {[スタンプ#件]}}"
+
+msgid "{count, plural, one {# application} other {# applications}}"
+msgstr "{count, plural, other {#個のアプリケーション}}"
+
+msgid "{count, plural, one {# channel permission} other {# channel permissions}} for roles the template doesn't have"
+msgstr "テンプレートにないロールに対する{count, plural, other {#件のチャンネル権限}}"
+
+msgid "{count, plural, one {# channel permission} other {# channel permissions}} for single members"
+msgstr "個々のメンバーに対する{count, plural, other {#件のチャンネル権限}}"
+
+msgid "{count, plural, one {# channel permission} other {# channel permissions}} past the limit of one channel"
+msgstr "1チャンネルの上限を超えた{count, plural, other {#件のチャンネル権限}}"
+
+msgid "{count, plural, one {# channel} other {# channels}} of a type Fluxer doesn't have: {listed}"
+msgstr "Fluxerにない種類の{count, plural, other {#個のチャンネル}}: {listed}"
+
+msgid "{count, plural, one {# channel} other {# channels}} past Fluxer's limit of {limit}"
+msgstr "Fluxerの上限{limit}を超えた{count, plural, other {#個のチャンネル}}"
+
+msgid "{count, plural, one {# channel} other {# channels}} placed outside any category"
+msgstr "どのカテゴリにも属さない{count, plural, other {#個のチャンネル}}"
+
+msgid "{count, plural, one {# community blocks this banner and was skipped.} other {# communities block this banner and were skipped.}}"
+msgstr "{count, plural, other {#個のコミュニティがこのバナーをブロックしているため、スキップされました。}}"
+
+msgid "{count, plural, one {# day ago} other {# days ago}}"
+msgstr "{count, plural, other {#日前}}"
+
+msgid "{count, plural, one {# doesn't show banners from other communities.} other {# don't show banners from other communities.}}"
+msgstr "{count, plural, other {#個のコミュニティが他のコミュニティのバナーを表示しません。}}"
+
+msgid "{count, plural, one {# doesn't show members' own banners; your banner below shows there.} other {# don't show members' own banners; your banner below shows there.}}"
+msgstr "{count, plural, other {#個のコミュニティがメンバー自身のバナーを表示しません。そこでは下のバナーが表示されます。}}"
+
+msgid "{count, plural, one {# entry} other {# entries}} that couldn't be read"
+msgstr "読み込めなかった{count, plural, other {#件の項目}}"
+
+msgid "{count, plural, one {# month ago} other {# months ago}}"
+msgstr "{count, plural, other {#か月前}}"
+
+msgid "{count, plural, one {# name} other {# names}} shortened to 100 characters"
+msgstr "100文字に短縮された{count, plural, other {#件の名前}}"
+
+msgid "{count, plural, one {# permission value} other {# permission values}} that couldn't be read (read as none)"
+msgstr "読み込めなかった{count, plural, other {#件の権限値}}（なしとして読み込み）"
+
+msgid "{count, plural, one {# role} other {# roles}} past Fluxer's limit of {limit}"
+msgstr "Fluxerの上限{limit}を超えた{count, plural, other {#個のロール}}"
+
+msgid "{count, plural, one {# second ago} other {# seconds ago}}"
+msgstr "{count, plural, other {#秒前}}"
+
+msgid "{count, plural, one {# stage channel} other {# stage channels}} will be created as voice channels"
+msgstr "ボイスチャンネルとして作成される{count, plural, other {#個のステージチャンネル}}"
+
+msgid "{count, plural, one {# topic} other {# topics}} shortened"
+msgstr "短縮された{count, plural, other {#件のトピック}}"
+
+msgid "{count, plural, one {# unknown permission} other {# unknown permissions}}"
+msgstr "{count, plural, other {#件の不明な権限}}"
+
+msgid "{count, plural, one {# week ago} other {# weeks ago}}"
+msgstr "{count, plural, other {#週間前}}"
+
+msgid "{count, plural, one {# year ago} other {# years ago}}"
+msgstr "{count, plural, other {#年前}}"
+
+msgid "{count, plural, one {Applied in # community.} other {Applied in # communities.}}"
+msgstr "{count, plural, other {#個のコミュニティに適用しました。}}"
+
+msgid "{count, plural, one {For # day} other {For # days}}"
+msgstr "{count, plural, other {#日間}}"
+
+msgid "{count, plural, one {For # hour} other {For # hours}}"
+msgstr "{count, plural, other {#時間}}"
+
+msgid "{count, plural, one {For # minute} other {For # minutes}}"
+msgstr "{count, plural, other {#分間}}"
+
+msgid "{count, plural, one {Not applied: # community blocks this banner.} other {Not applied: # communities block this banner.}}"
+msgstr "{count, plural, other {適用されませんでした: #個のコミュニティがこのバナーをブロックしています。}}"
+
+msgid "{count, plural, one {in # day} other {in # days}}"
+msgstr "{count, plural, other {#日後}}"
+
+msgid "{count, plural, one {in # month} other {in # months}}"
+msgstr "{count, plural, other {#か月後}}"
+
+msgid "{count, plural, one {in # week} other {in # weeks}}"
+msgstr "{count, plural, other {#週間後}}"
+
+msgid "{count, plural, one {in # year} other {in # years}}"
+msgstr "{count, plural, other {#年後}}"
+
+msgid "{count} simulcast: {sizes}"
+msgstr "{count}サイマルキャスト: {sizes}"
+
+msgid "{days, plural, one {Your invite link expires in {formatted} day.} other {Your invite link expires in {formatted} days.}}"
+msgstr "{days, plural, other {招待リンクの有効期限はあと{formatted}日です。}}"
+
+msgid "{formatted} {count, plural, one {character} other {characters}} pasted"
+msgstr "{formatted}{count, plural, other {文字}}を貼り付けました"
+
+msgid "{hours, plural, one {Your invite link expires in {formatted} hour.} other {Your invite link expires in {formatted} hours.}}"
+msgstr "{hours, plural, other {招待リンクの有効期限はあと{formatted}時間です。}}"
+
+msgid "{hours, plural, one {in # hour} other {in # hours}}"
+msgstr "{hours, plural, other {#時間後}}"
+
+msgid "{hours} hr"
+msgstr "{hours}時間"
+
+msgid "{hours} hr {minutes} min"
+msgstr "{hours}時間{minutes}分"
+
+msgid "{minutes, plural, one {Your invite link expires in {formatted} minute.} other {Your invite link expires in {formatted} minutes.}}"
+msgstr "{minutes, plural, other {招待リンクの有効期限はあと{formatted}分です。}}"
+
+msgid "{minutes, plural, one {in # minute} other {in # minutes}}"
+msgstr "{minutes, plural, other {#分後}}"
+
+msgid "{minutes} min"
+msgstr "{minutes}分"
+
+msgid "{minutes} min {rest} sec"
+msgstr "{minutes}分{rest}秒"
+
+msgid "{names} and {remainingCount} more"
+msgstr "{names}、他{remainingCount}人"
+
+msgid "{name} ({kind})"
+msgstr "{name}（{kind}）"
+
+msgid "{name} ({kind}, display)"
+msgstr "{name}（{kind}、ディスプレイ）"
+
+msgid "{name} joined"
+msgstr "{name}さんが参加しました"
+
+msgid "{name} left"
+msgstr "{name}さんが退出しました"
+
+msgid "{name}, hardware"
+msgstr "{name}、ハードウェア"
+
+msgid "{name}, software"
+msgstr "{name}、ソフトウェア"
+
+msgid "{number} of {cap}"
+msgstr "{number}/{cap}"
+
+msgid "{productName} can ask your desktop to run its shortcuts while {productName} is not focused. Your desktop asks you to confirm and lets you pick the keys."
+msgstr "{productName}は、{productName}がフォーカスされていないときもショートカットを実行するようデスクトップに依頼できます。デスクトップから確認を求められ、キーを選択できます。"
+
+msgid "{productName} can no longer read your keyboard, so it listens for shortcuts through X11 instead."
+msgstr "{productName}がキーボードを読み取れなくなったため、代わりにX11経由でショートカットを受け付けます。"
+
+msgid "{productName} can no longer read your keyboard, so your desktop's shortcuts are used instead."
+msgstr "{productName}がキーボードを読み取れなくなったため、代わりにデスクトップのショートカットを使用します。"
+
+msgid "{productName} can no longer read your keyboard. Shortcuts only work while {productName} is focused."
+msgstr "{productName}がキーボードを読み取れなくなりました。ショートカットは{productName}がフォーカスされている間のみ動作します。"
+
+msgid "{productName} can register its shortcuts with Hyprland so they run while {productName} is not focused. You then bind the keys in your Hyprland config."
+msgstr "{productName}は、フォーカスされていないときもショートカットが動作するよう、Hyprlandにショートカットを登録できます。その後、Hyprlandの設定ファイルでキーを割り当ててください。"
+
+msgid "{productName} can't replace itself where it is. Replace it with the downloaded file."
+msgstr "{productName}は現在の場所で自身を置き換えられません。ダウンロードしたファイルで置き換えてください。"
+
+msgid "{productName} could not install the update. Try again from the update button."
+msgstr "{productName}はアップデートをインストールできませんでした。アップデートボタンからもう一度お試しください。"
+
+msgid "{productName} could not reach the update service. Check your connection and try again."
+msgstr "{productName}はアップデートサービスに接続できませんでした。接続を確認して、もう一度お試しください。"
+
+msgid "{productName} registered its shortcuts with Hyprland. Bind them in your Hyprland config to use them while {productName} is not focused."
+msgstr "{productName}はHyprlandにショートカットを登録しました。{productName}がフォーカスされていないときに使うには、Hyprlandの設定ファイルでキーを割り当ててください。"
+
+msgid "{productName} restarts on {version} and puts you back in {channel}."
+msgstr "{productName}は{version}で再起動し、{channel}に戻ります。"
+
+msgid "{productName} spotted a possible raid here. Invites are paused — try again later."
+msgstr "{productName}がここで荒らし行為の可能性を検出しました。招待は一時停止中です — 後でもう一度お試しください。"
+
+msgid "{productName} {version} is downloaded"
+msgstr "{productName} {version}をダウンロードしました"
+
+msgid "{received} of {published}"
+msgstr "{received}/{published}"
+
+msgid "{remaining} characters left"
+msgstr "残り{remaining}文字"
+
+msgid "{requestedLabel} could not start: {reason}. Using {effectiveLabel} instead."
+msgstr "{requestedLabel}を開始できませんでした: {reason}。代わりに{effectiveLabel}を使用します。"
+
+msgid "{resolvedName}'s Group"
+msgstr "{resolvedName}のグループ"
+
+msgid "{seconds, plural, one {# second ago} other {# seconds ago}}"
+msgstr "{seconds, plural, other {#秒前}}"
+
+msgid "{seconds, plural, one {Your invite link expires in {formatted} second.} other {Your invite link expires in {formatted} seconds.}}"
+msgstr "{seconds, plural, other {招待リンクの有効期限はあと{formatted}秒です。}}"
+
+msgid "{seconds, plural, one {in # second} other {in # seconds}}"
+msgstr "{seconds, plural, other {#秒後}}"
+
+msgid "{seconds, plural, other {Too many sign-in attempts. Try again in # seconds.}}"
+msgstr "{seconds, plural, other {サインインの試行回数が多すぎます。#秒後にもう一度お試しください。}}"
+
+msgid "{seconds, plural, other {You're doing that too often. Try again in # seconds.}}"
+msgstr "{seconds, plural, other {操作が頻繁すぎます。#秒後にもう一度お試しください。}}"
+
+msgid "{seconds} sec"
+msgstr "{seconds}秒"
+
+msgid "{sent} of {total}"
+msgstr "{sent}/{total}"
+
+msgid "{size}, {decoded} decoded of {received} received"
+msgstr "{size}、受信{received}のうち{decoded}をデコード"
+
+msgid "{tooltip} — click to install {version} now"
+msgstr "{tooltip} — クリックして{version}を今すぐインストール"
+
+msgid "∞ No limit"
+msgstr "∞ 制限なし"

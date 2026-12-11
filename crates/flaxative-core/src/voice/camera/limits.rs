@@ -19,6 +19,7 @@
 
 use std::collections::BTreeSet;
 
+use flaxative_i18n::{msg, t, tf};
 use fluxer_proto::{Permissions, Snowflake};
 
 use crate::app::App;
@@ -32,29 +33,33 @@ use crate::voice::connection::{VoiceConnection, VoiceTarget};
 pub const CAMERA_USER_LIMIT: usize = 25;
 
 /// The button's tooltip with the camera off (`VoiceMessageDescriptors.ts:214`).
-pub const TURN_ON_CAMERA: &str = "Turn on camera";
+pub const TURN_ON_CAMERA: &str = msg!("Turn on camera");
 /// The button's tooltip with the camera on (`CommonMessageDescriptors.ts:516`).
-pub const TURN_OFF_CAMERA: &str = "Turn off camera";
+pub const TURN_OFF_CAMERA: &str = msg!("Turn off camera");
 /// Without STREAM (`VoiceSharedMessageDescriptors.ts:80`).
-pub const NO_CAMERA_PERMISSION: &str = "You can't turn on your camera in this channel";
+pub const NO_CAMERA_PERMISSION: &str = msg!("You can't turn on your camera in this channel");
 /// While connecting (`LocalParticipantControls.tsx:53`).
-pub const WAITING_FOR_CONNECTION: &str = "Waiting for connection...";
+pub const WAITING_FOR_CONNECTION: &str = msg!("Waiting for connection...");
 /// **New string** (not in the original, whose browser always has a camera API): this build
 /// or this system has no camera capture (`CameraFailure::Unsupported`, spec §11).
-pub const UNSUPPORTED: &str = "Camera capture isn't available on this system.";
+pub const UNSUPPORTED: &str = msg!("Camera capture isn't available on this system.");
 
 /// "Cameras are off above {voiceChannelCameraUserLimit} participants" (`VoiceControlBar.tsx:128`).
 #[must_use]
 pub fn cameras_off_above() -> String {
-    format!("Cameras are off above {CAMERA_USER_LIMIT} participants")
+    tf!(
+        "Cameras are off above {voiceChannelCameraUserLimit} participants",
+        voiceChannelCameraUserLimit = CAMERA_USER_LIMIT
+    )
 }
 
 /// "Camera limit reached — up to {voiceChannelCameraUserLimit} people can share video in
 /// this channel." (`media_engine_facade/shared.ts:27`).
 #[must_use]
 pub fn camera_limit_reached() -> String {
-    format!(
-        "Camera limit reached — up to {CAMERA_USER_LIMIT} people can share video in this channel."
+    tf!(
+        "Camera limit reached — up to {voiceChannelCameraUserLimit} people can share video in this channel.",
+        voiceChannelCameraUserLimit = CAMERA_USER_LIMIT
     )
 }
 
@@ -82,9 +87,9 @@ impl CameraDisabled {
     #[must_use]
     pub fn tooltip(self) -> String {
         match self {
-            Self::NotConnected => WAITING_FOR_CONNECTION.to_owned(),
-            Self::Unsupported => UNSUPPORTED.to_owned(),
-            Self::NoPermission => NO_CAMERA_PERMISSION.to_owned(),
+            Self::NotConnected => t(WAITING_FOR_CONNECTION).to_owned(),
+            Self::Unsupported => t(UNSUPPORTED).to_owned(),
+            Self::NoPermission => t(NO_CAMERA_PERMISSION).to_owned(),
             Self::TooManyParticipants => cameras_off_above(),
             Self::CameraLimit => camera_limit_reached(),
         }
@@ -121,7 +126,7 @@ pub fn camera_button_on(app: &App, surface: CameraSurface) -> CameraButton {
     if app.voice.camera.is_on() {
         return CameraButton {
             state: CameraButtonState::On,
-            tooltip: TURN_OFF_CAMERA.to_owned(),
+            tooltip: t(TURN_OFF_CAMERA).to_owned(),
         };
     }
     match camera_block(app, surface) {
@@ -131,7 +136,7 @@ pub fn camera_button_on(app: &App, surface: CameraSurface) -> CameraButton {
         },
         None => CameraButton {
             state: CameraButtonState::Off,
-            tooltip: TURN_ON_CAMERA.to_owned(),
+            tooltip: t(TURN_ON_CAMERA).to_owned(),
         },
     }
 }

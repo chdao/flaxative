@@ -179,3 +179,50 @@ else:
 ```
 
 `python3 gen.py raw | protoc ... --decode=...` shows it; `python3 gen.py` prints the fixture.
+
+# Spellcheck fixtures
+
+`spellcheck_{full,engine_only,unknown_members}.bin` are raw `SyncedPreferences` bytes (not
+base64) around the `spellcheck` block (101, `SpellcheckSettings`, `preferences.proto:61-67`
+in the fork at 92fbde20e):
+
+- `spellcheck_full`: every member of the block (`enabled` and `auto_detect` false, two
+  `languages`, two `personal_dictionary` words, `engine = "system"`), between `emoji` (23),
+  `sanitize_urls` (82), `search_engines` (102) and an undefined top-level field 999.
+- `spellcheck_engine_only`: a block holding only `engine = "system"`, between 82 and 102.
+- `spellcheck_unknown_members`: every member plus two the schema does not define, 9 (varint)
+  between `languages` and `personal_dictionary` and 17 (a string) after it; top-level 999.
+
+They were encoded by hand with the Python below (`python3 gen.py fixtures/prefs`) and checked
+with `protoc -I <fork>/packages/schema/proto --decode=fluxer.user.preferences.v1.SyncedPreferences fluxer/user/preferences/v1/preferences.proto < <file>`
+(read only), which reads every member back as intended and lists 9, 17 and 999 as unknown.
+
+```python
+import sys
+def varint(v):
+    out = bytearray()
+    while v >= 0x80:
+        out.append((v & 0x7f) | 0x80); v >>= 7
+    out.append(v); return bytes(out)
+def tag(n, wt): return varint((n << 3) | wt)
+def vi(n, v): return tag(n, 0) + varint(v)
+def ln(n, b):
+    if isinstance(b, str): b = b.encode()
+    return tag(n, 2) + varint(len(b)) + b
+full_block = b''.join([
+    vi(1, 0), ln(2, 'en-US'), ln(2, 'fr-CA'), ln(3, 'Flaxative'), ln(3, 'Hampus'),
+    vi(4, 0), ln(5, 'system'),
+])
+fixtures = {
+    'spellcheck_full': ln(23, ln(1, '\U0001F3FD')) + vi(82, 1) + ln(101, full_block)
+        + ln(102, ln(1, 'duckduckgo')) + vi(999, 42),
+    'spellcheck_engine_only': vi(82, 1) + ln(101, ln(5, 'system')) + ln(102, ln(1, 'duckduckgo')),
+    'spellcheck_unknown_members': ln(101, b''.join([
+        vi(1, 1), ln(2, 'de'), vi(9, 7), ln(3, 'Fluxer'), ln(17, 'future'), vi(4, 1), ln(5, 'auto'),
+    ])) + vi(999, 42),
+}
+out_dir = sys.argv[1]
+for name, raw in fixtures.items():
+    with open(f'{out_dir}/{name}.bin', 'wb') as f:
+        f.write(raw)
+```

@@ -26,6 +26,7 @@
 use std::cmp::Ordering;
 use std::collections::HashMap;
 
+use flaxative_i18n::{msg, t, tf};
 use fluxer_proto::models::{FriendRequestByTag, Relationship, RelationshipType};
 use fluxer_proto::{ChannelType, GatewayEvent, Snowflake, UserPartial, UserStatus};
 
@@ -42,23 +43,23 @@ use crate::session::Session;
 
 /// "Friend request sent": the toast after a request, and the "Add friend" success line
 /// (`OUTGOING_FRIEND_REQUEST_STATUS_DESCRIPTOR`).
-pub const FRIEND_REQUEST_SENT: &str = "Friend request sent";
+pub const FRIEND_REQUEST_SENT: &str = msg!("Friend request sent");
 /// The toast after the server took a friend's new nickname (`BaseChangeNicknameModal.tsx`,
 /// #633).
-pub const NICKNAME_UPDATED: &str = "Nickname updated";
+pub const NICKNAME_UPDATED: &str = msg!("Nickname updated");
 /// "Incoming friend request" under a pending row.
-pub const INCOMING_FRIEND_REQUEST: &str = "Incoming friend request";
+pub const INCOMING_FRIEND_REQUEST: &str = msg!("Incoming friend request");
 /// The longest friend nickname (`BaseChangeNicknameModal`, `maxLength` 32).
 pub const FRIEND_NICKNAME_MAX_CHARS: usize = 32;
 /// The friends page avatar size (`FriendListItem.tsx`, 36 px).
 pub const FRIEND_AVATAR_SIZE: u16 = 36;
 
-const NO_USER_FOUND: &str = "No user found with that username.";
-const NICKNAME_TOO_LONG: &str = "Nickname must not exceed 32 characters";
-const SEND_FAILED_DEFAULT: &str = "Couldn't send the friend request. Try again.";
+const NO_USER_FOUND: &str = msg!("No user found with that username.");
+const NICKNAME_TOO_LONG: &str = msg!("Nickname must not exceed 32 characters");
+const SEND_FAILED_DEFAULT: &str = msg!("Couldn't send the friend request. Try again.");
 const FRIENDS_LIST_FULL: &str =
-    "Your friends list is full, or theirs is. Remove someone and try again.";
-const FRIENDS_DISABLED_TEXT: &str = "Friend requests are turned off on this instance.";
+    msg!("Your friends list is full, or theirs is. Remove someone and try again.");
+const FRIENDS_DISABLED_TEXT: &str = msg!("Friend requests are turned off on this instance.");
 
 // `APIErrorCodes` (`packages/constants/src/ApiErrorCodes.ts`).
 const FRIEND_REQUEST_BLOCKED: &str = "FRIEND_REQUEST_BLOCKED";
@@ -272,14 +273,15 @@ pub struct ConfirmSwitch {
 /// the confirms of other tasks.
 #[must_use]
 pub fn confirm_text(app: &App, confirm: &Confirm) -> Option<ConfirmText> {
-    let text = |title: &str, body: String, confirm: &str, danger: bool| ConfirmText {
-        title: title.to_owned(),
-        body,
-        confirm: confirm.to_owned(),
-        cancel: "Cancel".to_owned(),
-        danger,
-        switch: None,
-    };
+    let text =
+        |title: &'static str, body: String, confirm: &'static str, danger: bool| ConfirmText {
+            title: t(title).to_owned(),
+            body,
+            confirm: t(confirm).to_owned(),
+            cancel: t(msg!("Cancel")).to_owned(),
+            danger,
+            switch: None,
+        };
     match confirm {
         Confirm::Relationship { action, user_id } => {
             // `getNickname(user, null)`, except Ignore and Cancel (`getDisplayName`).
@@ -287,52 +289,68 @@ pub fn confirm_text(app: &App, confirm: &Confirm) -> Option<ConfirmText> {
             let display = plain_name(app, *user_id);
             Some(match action {
                 RelationshipConfirm::Accept => text(
-                    "Accept friend request",
-                    format!("Accept the friend request from {nickname}?"),
-                    "Accept",
+                    msg!("Accept friend request"),
+                    tf!(
+                        "Accept the friend request from {userName}?",
+                        userName = nickname
+                    ),
+                    msg!("Accept"),
                     false,
                 ),
                 RelationshipConfirm::Ignore => text(
-                    "Ignore friend request",
-                    format!("Ignore the friend request from {display}?"),
-                    "Ignore",
+                    msg!("Ignore friend request"),
+                    tf!(
+                        "Ignore the friend request from {displayName}?",
+                        displayName = display
+                    ),
+                    msg!("Ignore"),
                     true,
                 ),
                 RelationshipConfirm::Cancel => text(
-                    "Cancel friend request",
-                    format!("Cancel your friend request to {display}?"),
-                    "Cancel friend request",
+                    msg!("Cancel friend request"),
+                    tf!(
+                        "Cancel your friend request to {displayName}?",
+                        displayName = display
+                    ),
+                    msg!("Cancel friend request"),
                     true,
                 ),
                 RelationshipConfirm::Remove => text(
-                    "Remove friend",
-                    format!("Remove {nickname} from your friends?"),
-                    "Remove friend",
+                    msg!("Remove friend"),
+                    tf!("Remove {userName} from your friends?", userName = nickname),
+                    msg!("Remove friend"),
                     true,
                 ),
                 RelationshipConfirm::Block => text(
-                    "Block user",
-                    format!("Block {nickname}? They won't be able to message or friend you."),
-                    "Block",
+                    msg!("Block user"),
+                    tf!(
+                        "Block {userName}? They won't be able to message or friend you.",
+                        userName = nickname
+                    ),
+                    msg!("Block"),
                     true,
                 ),
                 RelationshipConfirm::Unblock => text(
-                    "Unblock user",
-                    format!("Unblock {nickname}?"),
-                    "Unblock",
+                    msg!("Unblock user"),
+                    tf!("Unblock {userName}?", userName = nickname),
+                    msg!("Unblock"),
                     false,
                 ),
             })
         }
         Confirm::LeaveGroup { .. } => Some(ConfirmText {
             switch: Some(ConfirmSwitch {
-                label: "Leave silently".to_owned(),
-                description: "Skip the system leave notice — nobody gets pinged.".to_owned(),
+                label: t(msg!("Leave silently")).to_owned(),
+                description: t(msg!("Skip the system leave notice — nobody gets pinged."))
+                    .to_owned(),
             }),
             ..text(
-                "Leave group",
-                "Leave this group? You won't see its messages anymore.".to_owned(),
-                "Leave group",
+                msg!("Leave group"),
+                t(msg!(
+                    "Leave this group? You won't see its messages anymore."
+                ))
+                .to_owned(),
+                msg!("Leave group"),
                 true,
             )
         }),
@@ -377,12 +395,12 @@ pub fn add_friend_error(
     unique_usernames: bool,
 ) -> String {
     match code {
-        None => SEND_FAILED_DEFAULT.to_owned(),
-        Some(NO_USERS_WITH_TAG) => NO_USER_FOUND.to_owned(),
+        None => t(SEND_FAILED_DEFAULT).to_owned(),
+        Some(NO_USERS_WITH_TAG) => t(NO_USER_FOUND).to_owned(),
         Some(DISCRIMINATOR_REQUIRED) => if unique_usernames {
-            "Enter a valid username."
+            t(msg!("Enter a valid username."))
         } else {
-            "Enter a valid username (Username#0000)."
+            t(msg!("Enter a valid username (Username#0000)."))
         }
         .to_owned(),
         // Only this code shows the server's own message.
@@ -397,14 +415,18 @@ fn send_request_message(code: Option<&str>, message: Option<&str>) -> String {
         return message.to_owned();
     }
     match code {
-        Some(FRIEND_REQUEST_BLOCKED) => "They're not accepting friend requests right now.",
-        Some(CANNOT_SEND_TO_BLOCKED_USER) => "Unblock them first to send a friend request.",
-        Some(CANNOT_SEND_TO_SELF) => "You can't send a friend request to yourself.",
-        Some(ALREADY_FRIENDS) => "You're already friends with this user.",
-        Some(UNCLAIMED_CANNOT_SEND) => "Finish signing up to send friend requests.",
-        Some(EMAIL_VERIFICATION_REQUIRED) => "Confirm your email before sending friend requests.",
-        Some(FRIENDS_DISABLED) => FRIENDS_DISABLED_TEXT,
-        _ => SEND_FAILED_DEFAULT,
+        Some(FRIEND_REQUEST_BLOCKED) => t(msg!("They're not accepting friend requests right now.")),
+        Some(CANNOT_SEND_TO_BLOCKED_USER) => {
+            t(msg!("Unblock them first to send a friend request."))
+        }
+        Some(CANNOT_SEND_TO_SELF) => t(msg!("You can't send a friend request to yourself.")),
+        Some(ALREADY_FRIENDS) => t(msg!("You're already friends with this user.")),
+        Some(UNCLAIMED_CANNOT_SEND) => t(msg!("Finish signing up to send friend requests.")),
+        Some(EMAIL_VERIFICATION_REQUIRED) => {
+            t(msg!("Confirm your email before sending friend requests."))
+        }
+        Some(FRIENDS_DISABLED) => t(FRIENDS_DISABLED_TEXT),
+        _ => t(SEND_FAILED_DEFAULT),
     }
     .to_owned()
 }
@@ -414,7 +436,7 @@ fn request_error(request: Request, code: Option<&str>, message: Option<&str>) ->
     match request {
         Request::Send(_) | Request::ByTag => {
             let text = match code {
-                Some(MAX_FRIENDS) => FRIENDS_LIST_FULL.to_owned(),
+                Some(MAX_FRIENDS) => t(FRIENDS_LIST_FULL).to_owned(),
                 Some(
                     FRIEND_REQUEST_BLOCKED
                     | CANNOT_SEND_TO_BLOCKED_USER
@@ -427,50 +449,52 @@ fn request_error(request: Request, code: Option<&str>, message: Option<&str>) ->
                 // `apiMessage || default`.
                 _ => send_request_message(None, message),
             };
-            RelationshipError::new("Couldn't send friend request", &text)
+            RelationshipError::new(t(msg!("Couldn't send friend request")), &text)
         }
         Request::Accept(_) => RelationshipError::new(
-            "Couldn't accept friend request",
+            t(msg!("Couldn't accept friend request")),
             match code {
-                Some(UNKNOWN_USER | FRIEND_REQUEST_BLOCKED) => {
+                Some(UNKNOWN_USER | FRIEND_REQUEST_BLOCKED) => t(msg!(
                     "That friend request is no longer available. Refresh and try again."
+                )),
+                Some(UNCLAIMED_CANNOT_ACCEPT) => {
+                    t(msg!("Finish signing up to accept friend requests."))
                 }
-                Some(UNCLAIMED_CANNOT_ACCEPT) => "Finish signing up to accept friend requests.",
-                Some(MAX_FRIENDS) => FRIENDS_LIST_FULL,
-                Some(FRIENDS_DISABLED) => FRIENDS_DISABLED_TEXT,
-                _ => "Couldn't accept the friend request. Try again.",
+                Some(MAX_FRIENDS) => t(FRIENDS_LIST_FULL),
+                Some(FRIENDS_DISABLED) => t(FRIENDS_DISABLED_TEXT),
+                _ => t(msg!("Couldn't accept the friend request. Try again.")),
             },
         ),
         Request::Ignore(_) => RelationshipError::new(
-            "Couldn't ignore friend request",
-            "Couldn't ignore the friend request. Try again.",
+            t(msg!("Couldn't ignore friend request")),
+            t(msg!("Couldn't ignore the friend request. Try again.")),
         ),
         Request::Cancel(_) => RelationshipError::new(
-            "Couldn't cancel friend request",
-            "Couldn't cancel the friend request. Try again.",
+            t(msg!("Couldn't cancel friend request")),
+            t(msg!("Couldn't cancel the friend request. Try again.")),
         ),
         Request::Remove(_) => RelationshipError::new(
-            "Couldn't remove friend",
-            "Couldn't remove this friend. Try again.",
+            t(msg!("Couldn't remove friend")),
+            t(msg!("Couldn't remove this friend. Try again.")),
         ),
         Request::Block(_) => RelationshipError::new(
-            "Couldn't block user",
+            t(msg!("Couldn't block user")),
             if code == Some(CANNOT_BLOCK_SYSTEM_USER) {
-                "This account can't be blocked."
+                t(msg!("This account can't be blocked."))
             } else {
-                "Couldn't block this user. Try again."
+                t(msg!("Couldn't block this user. Try again."))
             },
         ),
         Request::Unblock(_) => RelationshipError::new(
-            "Couldn't unblock user",
-            "Couldn't unblock this user. Try again.",
+            t(msg!("Couldn't unblock user")),
+            t(msg!("Couldn't unblock this user. Try again.")),
         ),
         // The nickname modal shows the server's message, else the generic retry.
         Request::Nickname(_) => RelationshipError::new(
-            "Couldn't change nickname",
+            t(msg!("Couldn't change nickname")),
             message
                 .filter(|message| !message.is_empty())
-                .unwrap_or("Try again in a moment."),
+                .unwrap_or(t(msg!("Try again in a moment."))),
         ),
     }
 }
@@ -582,7 +606,8 @@ impl Social {
                 }
                 self.add_friend.input.clone_from(text);
                 let Some(tag) = parse_tag(text, session.unique_usernames) else {
-                    self.add_friend.status = Some(AddFriendStatus::Error(NO_USER_FOUND.to_owned()));
+                    self.add_friend.status =
+                        Some(AddFriendStatus::Error(t(NO_USER_FOUND).to_owned()));
                     return None;
                 };
                 self.add_friend.status = Some(AddFriendStatus::Sending);
@@ -632,7 +657,7 @@ impl Social {
                 if nickname
                     .is_some_and(|nickname| nickname.chars().count() > FRIEND_NICKNAME_MAX_CHARS)
                 {
-                    self.nickname_error = Some(NICKNAME_TOO_LONG.to_owned());
+                    self.nickname_error = Some(t(NICKNAME_TOO_LONG).to_owned());
                     return None;
                 }
                 self.nickname_error = None;
@@ -655,14 +680,14 @@ impl Social {
                 self.done(Request::ByTag);
                 self.add_friend.input.clear();
                 self.add_friend.status =
-                    Some(AddFriendStatus::Sent(FRIEND_REQUEST_SENT.to_owned()));
+                    Some(AddFriendStatus::Sent(t(FRIEND_REQUEST_SENT).to_owned()));
             }
             ApiResult::FriendRequestSent { user_id } => {
                 self.done(Request::Send(*user_id));
                 self.relationships.entry(*user_id).or_insert_with(|| {
                     new_relationship(*user_id, RelationshipType::OutgoingRequest)
                 });
-                self.toast = Some(FRIEND_REQUEST_SENT.to_owned());
+                self.toast = Some(t(FRIEND_REQUEST_SENT).to_owned());
             }
             ApiResult::FriendRequestAccepted { user_id } => {
                 self.done(Request::Accept(*user_id));
@@ -881,16 +906,17 @@ pub enum FriendButtonKind {
 }
 
 impl FriendButton {
+    /// `label` is a message in source text, translated here.
     fn new(
         kind: FriendButtonKind,
-        label: &str,
+        label: &'static str,
         user_id: Snowflake,
         surface: FriendSurface,
         secondary: bool,
     ) -> Self {
         Self {
             kind,
-            label: label.to_owned(),
+            label: t(label).to_owned(),
             user_id,
             surface,
             secondary,
@@ -935,10 +961,11 @@ pub struct EmptyState {
 }
 
 impl EmptyState {
-    fn new(title: &str, body: &str) -> Self {
+    /// `title` and `body` are messages in source text, translated here.
+    fn new(title: &'static str, body: &'static str) -> Self {
         Self {
-            title: title.to_owned(),
-            body: body.to_owned(),
+            title: t(title).to_owned(),
+            body: t(body).to_owned(),
         }
     }
 }
@@ -983,15 +1010,15 @@ pub fn friends_page(app: &App) -> FriendsPageModel {
     let incoming = pending_requests(app);
     let pending_badge = (incoming > 0).then_some(incoming);
     let tabs = [
-        (FriendsTab::Online, "Online"),
-        (FriendsTab::All, "All"),
-        (FriendsTab::Pending, "Pending"),
-        (FriendsTab::AddFriend, "Add friend"),
+        (FriendsTab::Online, msg!("Online")),
+        (FriendsTab::All, msg!("All")),
+        (FriendsTab::Pending, msg!("Pending")),
+        (FriendsTab::AddFriend, msg!("Add friend")),
     ]
     .into_iter()
     .map(|(each, label)| FriendsTabModel {
         tab: each,
-        label: label.to_owned(),
+        label: t(label).to_owned(),
         badge: if each == FriendsTab::Pending {
             pending_badge
         } else {
@@ -1002,12 +1029,12 @@ pub fn friends_page(app: &App) -> FriendsPageModel {
     })
     .collect();
     let search_placeholder = match tab {
-        FriendsTab::Online => Some("Search online friends"),
-        FriendsTab::All => Some("Search friends"),
-        FriendsTab::Pending => Some("Search pending requests"),
+        FriendsTab::Online => Some(msg!("Search online friends")),
+        FriendsTab::All => Some(msg!("Search friends")),
+        FriendsTab::Pending => Some(msg!("Search pending requests")),
         FriendsTab::AddFriend => None,
     }
-    .map(str::to_owned);
+    .map(|placeholder| t(placeholder).to_owned());
 
     let query = social.search.trim().to_lowercase();
     // A case-insensitive substring of `"{nickname} {username}"`.
@@ -1029,8 +1056,8 @@ pub fn friends_page(app: &App) -> FriendsPageModel {
         rows.sort_by(|a, b| by_name(&a.name, a.user, &b.name, b.user));
         rows
     };
-    let section = |title: &str, rows: Vec<FriendRowModel>| FriendSection {
-        title: title.to_owned(),
+    let section = |title: &'static str, rows: Vec<FriendRowModel>| FriendSection {
+        title: t(title).to_owned(),
         count: rows.len(),
         rows,
     };
@@ -1050,21 +1077,25 @@ pub fn friends_page(app: &App) -> FriendsPageModel {
                 .collect();
             if count(RelationshipType::Friend) == 0 {
                 empty = Some(EmptyState::new(
-                    "This friends list needs more power",
-                    "Where we're going, we need more friends.",
+                    msg!("This friends list needs more power"),
+                    msg!("Where we're going, we need more friends."),
                 ));
             } else if online_only && !online && query.is_empty() {
                 empty = Some(EmptyState::new(
-                    "Your friends are stuck in another timeline",
-                    "When they come online, they'll appear right here.",
+                    msg!("Your friends are stuck in another timeline"),
+                    msg!("When they come online, they'll appear right here."),
                 ));
             } else if !query.is_empty() && rows.is_empty() {
                 empty = Some(EmptyState::new(
-                    "No friends match that search",
-                    "Try another name or check your spelling.",
+                    msg!("No friends match that search"),
+                    msg!("Try another name or check your spelling."),
                 ));
             } else {
-                let title = if online_only { "Online" } else { "All friends" };
+                let title = if online_only {
+                    msg!("Online")
+                } else {
+                    msg!("All friends")
+                };
                 sections.push(section(title, rows));
             }
         }
@@ -1075,20 +1106,20 @@ pub fn friends_page(app: &App) -> FriendsPageModel {
                 count(RelationshipType::IncomingRequest) + count(RelationshipType::OutgoingRequest);
             if pending == 0 {
                 empty = Some(EmptyState::new(
-                    "No pending requests",
-                    "Pending friend requests show up here.",
+                    msg!("No pending requests"),
+                    msg!("Pending friend requests show up here."),
                 ));
             } else if !query.is_empty() && incoming.is_empty() && outgoing.is_empty() {
                 empty = Some(EmptyState::new(
-                    "No pending requests match that search",
-                    "Try a different name.",
+                    msg!("No pending requests match that search"),
+                    msg!("Try a different name."),
                 ));
             } else {
                 if !incoming.is_empty() {
-                    sections.push(section("Incoming friend requests", incoming));
+                    sections.push(section(msg!("Incoming friend requests"), incoming));
                 }
                 if !outgoing.is_empty() {
-                    sections.push(section("Outgoing friend requests", outgoing));
+                    sections.push(section(msg!("Outgoing friend requests"), outgoing));
                 }
             }
         }
@@ -1096,20 +1127,20 @@ pub fn friends_page(app: &App) -> FriendsPageModel {
     }
 
     let add_friend = (tab == FriendsTab::AddFriend).then(|| AddFriendModel {
-        title: "Add friend".to_owned(),
-        description: "You can add friends with their username.".to_owned(),
+        title: t(msg!("Add friend")).to_owned(),
+        description: t(msg!("You can add friends with their username.")).to_owned(),
         placeholder: if app.session.unique_usernames {
-            "Username"
+            t(msg!("Username"))
         } else {
             "Username#0000"
         }
         .to_owned(),
-        button: "Send request".to_owned(),
+        button: t(msg!("Send request")).to_owned(),
         status: social.add_friend.status.clone(),
     });
 
     FriendsPageModel {
-        title: "My friends",
+        title: t(msg!("My friends")),
         tab,
         tabs,
         pending_badge,
@@ -1145,18 +1176,18 @@ fn friend_row(app: &App, user_id: Snowflake, kind: RelationshipType) -> Option<F
     let user = user_of(app, user_id)?;
     let status = crate::selectors::members::status_of(app, user_id);
     let surface = FriendSurface::FriendsRow;
-    let button = |kind, label: &str| FriendButton::new(kind, label, user_id, surface, false);
+    let button = |kind, label| FriendButton::new(kind, label, user_id, surface, false);
     let (subtext, buttons) = match kind {
         RelationshipType::IncomingRequest => (
-            FriendSubtext::Text(INCOMING_FRIEND_REQUEST.to_owned()),
+            FriendSubtext::Text(t(INCOMING_FRIEND_REQUEST).to_owned()),
             vec![
-                button(FriendButtonKind::Accept, "Accept"),
-                button(FriendButtonKind::Ignore, "Ignore"),
+                button(FriendButtonKind::Accept, msg!("Accept")),
+                button(FriendButtonKind::Ignore, msg!("Ignore")),
             ],
         ),
         RelationshipType::OutgoingRequest => (
-            FriendSubtext::Text(FRIEND_REQUEST_SENT.to_owned()),
-            vec![button(FriendButtonKind::Cancel, "Cancel")],
+            FriendSubtext::Text(t(FRIEND_REQUEST_SENT).to_owned()),
+            vec![button(FriendButtonKind::Cancel, msg!("Cancel"))],
         ),
         _ => (
             // Only a friend's custom status is shown (`usePresenceCustomStatus` is enabled
@@ -1166,8 +1197,8 @@ fn friend_row(app: &App, user_id: Snowflake, kind: RelationshipType) -> Option<F
                 FriendSubtext::CustomStatus,
             ),
             vec![
-                button(FriendButtonKind::SendMessage, "Send message"),
-                button(FriendButtonKind::More, "More"),
+                button(FriendButtonKind::SendMessage, msg!("Send message")),
+                button(FriendButtonKind::More, msg!("More")),
             ],
         ),
     };
@@ -1197,7 +1228,7 @@ pub fn friend_more_menu(app: &App, user_id: Snowflake) -> MenuModel {
         .map(|dm| {
             MenuItem::action(
                 "start-voice-call",
-                "Start voice call",
+                t(msg!("Start voice call")),
                 UserAction::StartCall(dm.id),
             )
         })
@@ -1205,7 +1236,7 @@ pub fn friend_more_menu(app: &App, user_id: Snowflake) -> MenuModel {
         .collect();
     let remove = MenuItem::action(
         "remove-friend",
-        "Remove friend",
+        t(msg!("Remove friend")),
         UserAction::Friend {
             action: FriendAction::Remove(user_id),
             surface: FriendSurface::Menu,
@@ -1228,24 +1259,28 @@ pub fn welcome_buttons(app: &App, user_id: Snowflake, bot: bool) -> Vec<FriendBu
     }
     let surface = FriendSurface::DmWelcome;
     let button =
-        |kind, label: &str, secondary| FriendButton::new(kind, label, user_id, surface, secondary);
+        |kind, label, secondary| FriendButton::new(kind, label, user_id, surface, secondary);
     match relationship(app, user_id).map(|relationship| relationship.r#type) {
         None => vec![button(
             FriendButtonKind::SendRequest,
-            "Send friend request",
+            msg!("Send friend request"),
             false,
         )],
         Some(RelationshipType::IncomingRequest) => vec![
-            button(FriendButtonKind::Accept, "Accept", false),
-            button(FriendButtonKind::Ignore, "Ignore", true),
+            button(FriendButtonKind::Accept, msg!("Accept"), false),
+            button(FriendButtonKind::Ignore, msg!("Ignore"), true),
         ],
         Some(RelationshipType::OutgoingRequest) => vec![button(
             FriendButtonKind::Cancel,
-            "Cancel friend request",
+            msg!("Cancel friend request"),
             true,
         )],
         Some(RelationshipType::Friend) => {
-            vec![button(FriendButtonKind::Remove, "Remove friend", true)]
+            vec![button(
+                FriendButtonKind::Remove,
+                msg!("Remove friend"),
+                true,
+            )]
         }
         Some(RelationshipType::Blocked | RelationshipType::Unknown(_)) => Vec::new(),
     }
@@ -1294,7 +1329,7 @@ pub fn blocked_users(app: &App) -> BlockedUsersModel {
                 status: crate::selectors::members::status_of(app, user.id),
                 unblock: FriendButton::new(
                     FriendButtonKind::Unblock,
-                    "Unblock",
+                    msg!("Unblock"),
                     user.id,
                     FriendSurface::BlockedList,
                     false,
@@ -1303,11 +1338,14 @@ pub fn blocked_users(app: &App) -> BlockedUsersModel {
         })
         .collect();
     rows.sort_by(|a, b| by_name(&a.name, a.user, &b.name, b.user));
-    let empty = rows
-        .is_empty()
-        .then(|| EmptyState::new("No blocked users", "You haven't blocked anyone yet."));
+    let empty = rows.is_empty().then(|| {
+        EmptyState::new(
+            msg!("No blocked users"),
+            msg!("You haven't blocked anyone yet."),
+        )
+    });
     BlockedUsersModel {
-        title: "Blocked users",
+        title: t(msg!("Blocked users")),
         rows,
         empty,
     }

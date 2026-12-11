@@ -24,19 +24,33 @@
 //! snapshots that only echo what was typed are recognised and leave the box alone, so a
 //! snapshot that arrives late never takes keystrokes back (each box is a
 //! [`Mirror`](crate::widgets::composer::Mirror)).
+//!
+//! Spellcheck (i18n spec §8.5): each box's mirror keeps its misspelled words
+//! ([`crate::spell::Marks`]). The shell asks [`State::spell_requests`] after every message: 300 ms
+//! after the last edit of the box in use ([`SpellBox`]) the text goes to the `Speller` with its
+//! revision, and the answer comes back as [`Message::Spell`]; the words are underlined by
+//! `widgets::squiggles` in the composer, the forum's new post and the inline edit box.
+//!
+//! A right-click in the composer's box or the inline edit box opens their context menu
+//! ([`context_menu`], i18n spec §8.6): corrections of the word under the pointer (asked of the
+//! `Speller` as [`SpellRequest::Suggest`]), the personal dictionary, the clipboard rows and the
+//! spellcheck preferences. Cut and Copy leave their text for the shell
+//! ([`State::take_copy`]); Paste goes the way Ctrl+V does.
 
 pub mod attachments;
 pub mod autocomplete;
 pub mod barrier;
 pub mod buttons;
+pub mod context_menu;
 pub mod edit;
 pub mod highlighter;
 pub mod plus_menu;
 pub mod reply_bar;
 pub mod status_rail;
 
+use std::ops::Range;
 use std::sync::atomic::{AtomicU64, Ordering};
-use std::time::Instant;
+use std::time::{Duration, Instant};
 
 use flaxative_core::chat::autocomplete::{AutocompleteModel, Trigger};
 use flaxative_core::chat::{AutocompleteAction, FileDialog, FileRef, FileSource, MentionKind};
@@ -44,7 +58,9 @@ use flaxative_core::selectors::composer::{
     self as core_composer, BarrierAction, ComposerContext, EditingModel,
 };
 use flaxative_core::{App, UserAction};
+use flaxative_i18n::{Part, ToArg, msg, t, t_rich, tf};
 use fluxer_proto::{Permissions, Snowflake};
+use iced::Point;
 use iced::widget::tooltip::Position;
 use iced::widget::{Row, column, container, row, stack, text};
 use iced::{Fill, Padding, Rectangle, Shadow, border};
@@ -82,7 +98,7 @@ const CONFIRM_WIDTH: f32 = 340.0;
 const RAIL_INSET: f32 = 16.0;
 
 /// "You can't send messages in this channel." (`CommonMessageDescriptors.ts:198`).
-pub const CANNOT_SEND: &str = "You can't send messages in this channel.";
+pub const CANNOT_SEND: &str = msg!("You can't send messages in this channel.");
 
 /// Which draft a composer edits.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash)]
@@ -221,9 +237,14 @@ pub fn model(app: &App, channel: Snowflake, options: &ComposerOptions) -> Compos
     let counter = core.counter.map(|counter| CounterView {
         text: counter.remaining.to_string(),
         tooltip: if counter.over {
-            "Message is too long".to_owned()
+            t(msg!("Message is too long")).to_owned()
         } else {
-            format!("{} characters left", counter.remaining)
+            // The client's own wording: the original's plural would write "1 character left"
+            // where this has always read "1 characters left".
+            tf!(
+                msg!("{remaining} characters left"),
+                remaining = counter.remaining
+            )
         },
         danger: counter.over || counter.remaining < 50,
     });
@@ -256,7 +277,7 @@ pub fn model(app: &App, channel: Snowflake, options: &ComposerOptions) -> Compos
         if core.can_send {
             core.placeholder.clone()
         } else {
-            CANNOT_SEND.to_owned()
+            t(CANNOT_SEND).to_owned()
         }
     });
     let has_text = !core.text.trim().is_empty();
@@ -302,32 +323,52 @@ fn everyone_confirm(app: &App, channel: Snowflake, guild: Option<Snowflake>) -> 
     let count = guild
         .and_then(|guild| app.guilds.by_id.get(&guild))
         .map_or(0, |record| record.member_count);
-    let members = |noun: &str| {
-        if count == 1 {
-            format!("1 {noun}")
-        } else {
-            format!("{count} {noun}s")
-        }
-    };
-    if text.contains("@everyone") {
-        EveryoneConfirm {
-            title: "Mention @everyone?".to_owned(),
-            description: [
-                "This will notify ".to_owned(),
-                members("member"),
-                " in this channel. Are you sure you want to do this?".to_owned(),
-            ],
-        }
+    // The original's sentences: the count, inside the tag, is drawn in bold.
+    let (title, sentence) = if text.contains("@everyone") {
+        (
+            msg!("Mention @everyone?"),
+            msg!(
+                "This will notify <0>{memberCount, plural, one {# member} other {# members}}</0> in this channel. Are you sure you want to do this?"
+            ),
+        )
     } else {
-        EveryoneConfirm {
-            title: "Mention @here?".to_owned(),
-            description: [
-                "This will notify up to ".to_owned(),
-                members("online member"),
-                " in this channel. Are you sure you want to do this?".to_owned(),
-            ],
+        (
+            msg!("Mention @here?"),
+            msg!(
+                "This will notify up to <0>{memberCount, plural, one {# online member} other {# online members}}</0> in this channel. Are you sure you want to do this?"
+            ),
+        )
+    };
+    EveryoneConfirm {
+        title: t(title).to_owned(),
+        description: tagged_pieces(sentence, &[("memberCount", count.to_arg())]),
+    }
+}
+
+/// A message with one tag in three pieces, in the interface language: the words before the
+/// tag, the text inside it, and the words after it.
+fn tagged_pieces(source: &'static str, args: &flaxative_i18n::Args<'_>) -> [String; 3] {
+    fn flat(parts: &[Part], out: &mut String) {
+        for part in parts {
+            match part {
+                Part::Text(text) => out.push_str(text),
+                Part::Tag(_, inner) => flat(inner, out),
+            }
         }
     }
+    let [mut before, mut inside, mut after] = [String::new(), String::new(), String::new()];
+    let mut seen_tag = false;
+    for part in t_rich(source, args) {
+        match part {
+            Part::Tag(_, inner) if !seen_tag => {
+                seen_tag = true;
+                flat(&inner, &mut inside);
+            }
+            Part::Text(text) if !seen_tag => before.push_str(&text),
+            part => flat(std::slice::from_ref(&part), &mut after),
+        }
+    }
+    [before, inside, after]
 }
 
 /// The open plus menu.
@@ -362,6 +403,118 @@ pub struct State {
     pub drop: drop_overlay::State,
     /// The button whose tab the expression picker shows (Text chat 27), drawn selected.
     pub expression_button: Option<InputButton>,
+    /// The text box in use, the one spellcheck checks (i18n spec §8.5).
+    spell_focus: SpellBox,
+    /// The text boxes' context menu, while open (i18n spec §8.6).
+    text_menu: Option<context_menu::Open>,
+    /// The menu's "Paste" was for the inline edit box: the clipboard's text goes there.
+    paste_into_edit: bool,
+    /// "Cut" or "Copy": the text the shell puts on the clipboard ([`State::take_copy`]).
+    copy: Option<String>,
+}
+
+/// One of a composer's text boxes.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash)]
+pub enum SpellBox {
+    /// The composer's own.
+    #[default]
+    Main,
+    /// The inline edit box of the message being edited.
+    Edit,
+}
+
+/// What the shell does for a composer's spellcheck ([`State::spell_requests`]).
+#[derive(Clone, PartialEq, Eq)]
+pub enum SpellRequest {
+    /// Check `text`, the box's text at `revision`, with the `Speller`; the answer is
+    /// [`Spelling::Checked`].
+    Check {
+        target: SpellBox,
+        revision: u64,
+        text: String,
+    },
+    /// Send [`Spelling::Due`] after this long.
+    Wait { target: SpellBox, after: Duration },
+    /// Ask the `Speller` for corrections of `word`, the misspelled word the context menu of
+    /// `target` is open on at `revision`; the answer is [`Spelling::Suggested`].
+    Suggest {
+        target: SpellBox,
+        revision: u64,
+        word: String,
+    },
+}
+
+impl std::fmt::Debug for SpellRequest {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        match self {
+            Self::Check {
+                target,
+                revision,
+                text,
+            } => write!(
+                f,
+                "Check({target:?}, revision {revision}, {} bytes)",
+                text.len()
+            ),
+            Self::Wait { target, after } => write!(f, "Wait({target:?}, {after:?})"),
+            Self::Suggest {
+                target,
+                revision,
+                word,
+            } => write!(
+                f,
+                "Suggest({target:?}, revision {revision}, {} bytes)",
+                word.len()
+            ),
+        }
+    }
+}
+
+/// The spellcheck's answers, for a composer. Its `Debug` shows counts, never words.
+#[derive(Clone, PartialEq, Eq)]
+pub enum Spelling {
+    /// The misspelled words of the box's text at `revision`, as byte ranges.
+    Checked {
+        target: SpellBox,
+        revision: u64,
+        ranges: Vec<Range<usize>>,
+    },
+    /// The wait of a [`SpellRequest::Wait`] is over.
+    Due(SpellBox),
+    /// The corrections of the word of a [`SpellRequest::Suggest`], best first.
+    Suggested {
+        target: SpellBox,
+        revision: u64,
+        word: String,
+        suggestions: Vec<String>,
+    },
+}
+
+impl std::fmt::Debug for Spelling {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        match self {
+            Self::Checked {
+                target,
+                revision,
+                ranges,
+            } => write!(
+                f,
+                "Checked({target:?}, revision {revision}, {} ranges)",
+                ranges.len()
+            ),
+            Self::Due(target) => write!(f, "Due({target:?})"),
+            Self::Suggested {
+                target,
+                revision,
+                suggestions,
+                ..
+            } => write!(
+                f,
+                "Suggested({target:?}, revision {revision}, {} words)",
+                suggestions.len()
+            ),
+        }
+    }
 }
 
 impl State {
@@ -383,6 +536,10 @@ impl State {
             self.paste = None;
             self.attachments = tray;
             self.focus = false;
+            self.spell_focus = SpellBox::Main;
+            self.text_menu = None;
+            self.paste_into_edit = false;
+            self.copy = None;
         } else {
             self.main.sync(text, cursor);
         }
@@ -391,9 +548,18 @@ impl State {
                 Some((message, mirror)) if *message == edit.message_id => {
                     mirror.sync(&edit.text, edit.cursor);
                 }
-                _ => self.edit = Some((edit.message_id, Mirror::new(&edit.text, edit.cursor))),
+                _ => {
+                    self.edit = Some((edit.message_id, Mirror::new(&edit.text, edit.cursor)));
+                    // The edit box takes the keyboard when an edit starts.
+                    self.spell_focus = SpellBox::Edit;
+                    self.close_edit_menu();
+                }
             },
-            None => self.edit = None,
+            None => {
+                self.edit = None;
+                self.spell_focus = SpellBox::Main;
+                self.close_edit_menu();
+            }
         }
         // The attachment being edited is gone (sent, removed).
         if self
@@ -465,9 +631,47 @@ impl State {
         self.plus_menu.is_some()
     }
 
-    /// Closes the plus menu; `true` if it was open (Escape).
+    /// Closes the plus menu or the text boxes' context menu; `true` if one was open (Escape).
     pub fn close_menu(&mut self) -> bool {
-        self.plus_menu.take().is_some()
+        self.plus_menu.take().is_some() | self.text_menu.take().is_some()
+    }
+
+    /// The edit box went (or another message is edited): its context menu closes.
+    fn close_edit_menu(&mut self) {
+        if self
+            .text_menu
+            .as_ref()
+            .is_some_and(|open| open.target == SpellBox::Edit)
+        {
+            self.text_menu = None;
+        }
+    }
+
+    /// The text boxes' context menu, while open.
+    #[must_use]
+    pub fn text_menu(&self) -> Option<&context_menu::Open> {
+        self.text_menu.as_ref()
+    }
+
+    /// The text "Cut" or "Copy" took, for the shell to put on the clipboard; once.
+    pub fn take_copy(&mut self) -> Option<String> {
+        self.copy.take()
+    }
+
+    /// The open menu has not been told where the dictionaries stand
+    /// ([`Self::set_dictionaries`]).
+    #[must_use]
+    pub fn wants_dictionaries(&self) -> bool {
+        self.text_menu
+            .as_ref()
+            .is_some_and(|open| open.dictionaries.is_none())
+    }
+
+    /// Where the dictionaries stand (`Speller::status`), for the open menu's languages.
+    pub fn set_dictionaries(&mut self, dictionaries: Vec<crate::spell::DictionaryStatus>) {
+        if let Some(open) = &mut self.text_menu {
+            open.dictionaries = Some(dictionaries);
+        }
     }
 
     /// Types `text` at the cursor, as a key pressed while the composer was not focused
@@ -475,6 +679,11 @@ impl State {
     /// goes into the edit box, which then takes the keyboard (#400; see
     /// [`typing_editor`](Self::typing_editor)).
     pub fn type_text(&mut self, text: &str, channel: Snowflake) -> Vec<UserAction> {
+        self.spell_focus = if self.edit.is_some() {
+            SpellBox::Edit
+        } else {
+            SpellBox::Main
+        };
         let changed = match &mut self.edit {
             Some((_, mirror)) => mirror.paste(text),
             None => self.main.paste(text),
@@ -483,6 +692,127 @@ impl State {
             .map(|(text, cursor)| edited(channel, text, cursor))
             .into_iter()
             .collect()
+    }
+
+    /// The text box spellcheck checks: the one in use.
+    #[must_use]
+    pub fn spell_focus(&self) -> SpellBox {
+        if self.edit.is_some() {
+            self.spell_focus
+        } else {
+            SpellBox::Main
+        }
+    }
+
+    fn mirror_mut(&mut self, target: SpellBox) -> Option<&mut Mirror> {
+        match target {
+            SpellBox::Main => Some(&mut self.main),
+            SpellBox::Edit => self.edit.as_mut().map(|(_, mirror)| mirror),
+        }
+    }
+
+    /// The misspelled words of `target`'s text, as byte ranges into it.
+    #[must_use]
+    pub fn misspelled(&self, target: SpellBox) -> &[Range<usize>] {
+        match target {
+            SpellBox::Main => self.main.marks().ranges(),
+            SpellBox::Edit => self
+                .edit
+                .as_ref()
+                .map_or(&[], |(_, mirror)| mirror.marks().ranges()),
+        }
+    }
+
+    /// What the shell does for spellcheck at `now`, asked after every message: with
+    /// spellcheck on, the box in use ([`Self::spell_focus`]) is checked once 300 ms have
+    /// passed since its last edit, or woken when they will have; the other box waits. With it
+    /// off, no box is marked.
+    pub fn spell_requests(&mut self, now: Instant, enabled: bool) -> Vec<SpellRequest> {
+        if !enabled {
+            self.main.marks_mut().clear();
+            if let Some((_, mirror)) = &mut self.edit {
+                mirror.marks_mut().clear();
+            }
+            return Vec::new();
+        }
+        // The context menu opened on a misspelled word: its corrections, once.
+        let mut requests: Vec<SpellRequest> = self
+            .text_menu
+            .as_mut()
+            .filter(|open| open.suggestions == context_menu::Suggestions::Wanted)
+            .and_then(|open| {
+                let word = open
+                    .word
+                    .as_ref()
+                    .filter(|word| word.kind == context_menu::WordKind::Misspelled)?;
+                let request = SpellRequest::Suggest {
+                    target: open.target,
+                    revision: open.revision,
+                    word: word.text.clone(),
+                };
+                open.suggestions = context_menu::Suggestions::Asked;
+                Some(request)
+            })
+            .into_iter()
+            .collect();
+        let target = self.spell_focus();
+        let Some(mirror) = self.mirror_mut(target) else {
+            return requests;
+        };
+        match mirror.marks_mut().poll(now) {
+            crate::spell::Poll::Check(revision) => {
+                let text = mirror.text();
+                // Nothing to check: no word is misspelled.
+                if text.trim().is_empty() {
+                    mirror.marks_mut().answer(revision, Vec::new(), &text);
+                } else {
+                    requests.push(SpellRequest::Check {
+                        target,
+                        revision,
+                        text,
+                    });
+                }
+            }
+            crate::spell::Poll::Wait(after) => requests.push(SpellRequest::Wait { target, after }),
+            crate::spell::Poll::Idle => {}
+        }
+        requests
+    }
+
+    /// Takes a spellcheck answer in; an answer for an older text is dropped.
+    pub fn spelling(&mut self, spelling: Spelling) {
+        match spelling {
+            Spelling::Checked {
+                target,
+                revision,
+                ranges,
+            } => {
+                if let Some(mirror) = self.mirror_mut(target) {
+                    let text = mirror.text();
+                    mirror.marks_mut().answer(revision, ranges, &text);
+                }
+            }
+            Spelling::Due(target) => {
+                if let Some(mirror) = self.mirror_mut(target) {
+                    mirror.marks_mut().woke();
+                }
+            }
+            // Taken only by the menu it was asked for, still open on that word of that text.
+            Spelling::Suggested {
+                target,
+                revision,
+                word,
+                suggestions,
+            } => {
+                if let Some(open) = self.text_menu.as_mut().filter(|open| {
+                    open.target == target
+                        && open.revision == revision
+                        && open.word.as_ref().is_some_and(|open| open.text == word)
+                }) {
+                    open.suggestions = context_menu::Suggestions::Ready(suggestions);
+                }
+            }
+        }
     }
 
     /// The text box a key typed while no composer is focused goes to ([`type_text`]): the
@@ -561,6 +891,10 @@ pub enum Message {
     Pasted(Pasted),
     /// The button of the bar in the composer's place ([`barrier`]): "Unblock", "Follow".
     Barrier(BarrierAction),
+    /// A spellcheck answer ([`State::spell_requests`]).
+    Spell(Spelling),
+    /// A row of the text boxes' context menu ([`context_menu`]).
+    TextMenu(context_menu::Action),
 }
 
 /// What the clipboard held for a paste.
@@ -589,8 +923,25 @@ pub fn update(
     channel: Snowflake,
     now: Instant,
 ) -> Vec<UserAction> {
+    match &message {
+        Message::Spell(spelling) => {
+            state.spelling(spelling.clone());
+            return Vec::new();
+        }
+        Message::TextArea(text_area::Message::Edit(_)) => state.spell_focus = SpellBox::Main,
+        Message::EditArea(text_area::Message::Edit(_)) => state.spell_focus = SpellBox::Edit,
+        _ => {}
+    }
     let view = model(app, channel, &options(app, channel));
     match message {
+        Message::Spell(_) => Vec::new(),
+        Message::TextArea(text_area::Message::Menu { anchor, at }) => {
+            open_text_menu(state, SpellBox::Main, (anchor, at), &view, app, channel)
+        }
+        Message::EditArea(text_area::Message::Menu { anchor, at }) => {
+            open_text_menu(state, SpellBox::Edit, (anchor, at), &view, app, channel)
+        }
+        Message::TextMenu(action) => text_menu_action(state, action, &view, app, channel),
         Message::Barrier(action) => vec![action.user_action()],
         Message::TextArea(text_area::Message::Edit(action)) => {
             let changed = state.main.perform(action);
@@ -639,6 +990,7 @@ pub fn update(
                 return Vec::new();
             }
             state.last_plus = Some(now);
+            state.text_menu = None;
             state.plus_menu = match state.plus_menu {
                 Some(_) => None,
                 None => Some(PlusMenu {
@@ -722,6 +1074,17 @@ pub fn update(
         Message::Tray(message) => attachments::update(&mut state.tray, message, app, channel),
         Message::EditModal(message) => attachment_edit::update(&mut state.edit_form, message),
         Message::Refusal(message) => upload_errors::update(message),
+        // The edit box's menu pasted: text only, into the edit box.
+        Message::Pasted(pasted) if std::mem::take(&mut state.paste_into_edit) => match pasted {
+            Pasted::Text(Some(text)) => state
+                .edit
+                .as_mut()
+                .and_then(|(_, mirror)| mirror.paste(&text))
+                .map(|(text, cursor)| edited(channel, text, cursor))
+                .into_iter()
+                .collect(),
+            Pasted::Text(None) | Pasted::Files(_) => Vec::new(),
+        },
         Message::Pasted(Pasted::Files(files)) => {
             if files.is_empty() {
                 Vec::new()
@@ -734,6 +1097,167 @@ pub fn update(
         }
         Message::Pasted(Pasted::Text(Some(text))) => paste_text(state, &text, &view, app, channel),
         Message::Pasted(Pasted::Text(None)) => Vec::new(),
+    }
+}
+
+/// What the store hears of a change of `target`'s text: the composer's while a message is
+/// edited inline is the draft under the edit (`DraftEdited`, #400), else `ComposerEdited`
+/// (the edit's text for the edit box).
+fn told(
+    target: SpellBox,
+    editing: bool,
+    channel: Snowflake,
+    (text, cursor): (String, usize),
+) -> UserAction {
+    match target {
+        SpellBox::Main if editing => UserAction::DraftEdited {
+            channel_id: channel,
+            text,
+            cursor,
+        },
+        SpellBox::Main | SpellBox::Edit => edited(channel, text, cursor),
+    }
+}
+
+/// A right press in `target` with the pointer at `anchor` in the window and `at` in the text:
+/// the cursor goes there (unless the press is in the selection) and the context menu opens,
+/// on the misspelled or personal word under the pointer if there is one.
+fn open_text_menu(
+    state: &mut State,
+    target: SpellBox,
+    (anchor, at): (Point, Point),
+    view: &ComposerView,
+    app: &App,
+    channel: Snowflake,
+) -> Vec<UserAction> {
+    let editing = view.editing.is_some();
+    let read_only = target == SpellBox::Main && !view.can_send;
+    let prefs = flaxative_core::selectors::spellcheck(app);
+    let Some(mirror) = state.mirror_mut(target) else {
+        return Vec::new();
+    };
+    let (offset, changed) = mirror.right_click(at);
+    let text = mirror.text();
+    let open = context_menu::Open {
+        target,
+        anchor,
+        revision: mirror.marks().revision(),
+        word: context_menu::word(&text, offset, mirror.marks().ranges(), &prefs),
+        suggestions: context_menu::Suggestions::Wanted,
+        selection: mirror.selection_range().is_some(),
+        empty: text.is_empty(),
+        read_only,
+        spellcheck_open: false,
+        dictionaries: None,
+    };
+    state.spell_focus = target;
+    state.plus_menu = None;
+    state.text_menu = Some(open);
+    changed
+        .map(|change| told(target, editing, channel, change))
+        .into_iter()
+        .collect()
+}
+
+/// A row of the open context menu: what it does to its text box, and what the store hears.
+/// Every row closes the menu but the Spellcheck submenu's caret.
+fn text_menu_action(
+    state: &mut State,
+    action: context_menu::Action,
+    view: &ComposerView,
+    app: &App,
+    channel: Snowflake,
+) -> Vec<UserAction> {
+    use context_menu::Action;
+    use flaxative_core::settings::SettingsAction;
+    use flaxative_core::settings::spellcheck::SpellcheckAction;
+
+    if let Action::Submenu(open) = action {
+        if let Some(menu) = &mut state.text_menu {
+            menu.spellcheck_open = open;
+        }
+        return Vec::new();
+    }
+    let Some(open) = state.text_menu.take() else {
+        return Vec::new();
+    };
+    let editing = view.editing.is_some();
+    let target = open.target;
+    let prefs = flaxative_core::selectors::spellcheck(app);
+    let spell = |action| vec![UserAction::Settings(SettingsAction::Spellcheck(action))];
+    let tell = |change: Option<(String, usize)>| -> Vec<UserAction> {
+        change
+            .map(|change| told(target, editing, channel, change))
+            .into_iter()
+            .collect()
+    };
+    match action {
+        Action::Suggestion(index) => {
+            let (Some(word), context_menu::Suggestions::Ready(words)) =
+                (&open.word, &open.suggestions)
+            else {
+                return Vec::new();
+            };
+            let Some(correction) = words
+                .get(index)
+                .filter(|_| index < context_menu::SHOWN_SUGGESTIONS)
+            else {
+                return Vec::new();
+            };
+            let Some(mirror) = state.mirror_mut(target) else {
+                return Vec::new();
+            };
+            // Only into the text the menu was opened on.
+            let text = mirror.text();
+            if mirror.marks().revision() != open.revision
+                || text.get(word.range.clone()) != Some(word.text.as_str())
+            {
+                return Vec::new();
+            }
+            tell(mirror.replace(word.range.clone(), correction))
+        }
+        Action::AddWord | Action::RemoveWord => {
+            let Some(word) = open.word else {
+                return Vec::new();
+            };
+            if let Some(mirror) = state.mirror_mut(target) {
+                let text = mirror.text();
+                let marked = matches!(action, Action::AddWord).then_some(word.text.as_str());
+                mirror.marks_mut().recheck(marked, &text);
+            }
+            spell(if matches!(action, Action::AddWord) {
+                SpellcheckAction::AddWord(word.text)
+            } else {
+                SpellcheckAction::RemoveWord(word.text)
+            })
+        }
+        Action::Cut | Action::Copy => {
+            let cut = matches!(action, Action::Cut) && !open.read_only;
+            let Some(mirror) = state.mirror_mut(target) else {
+                return Vec::new();
+            };
+            let Some(selected) = mirror.selected() else {
+                return Vec::new();
+            };
+            let change = if cut { mirror.delete_selection() } else { None };
+            state.copy = Some(selected);
+            tell(change)
+        }
+        Action::Paste => {
+            if !open.read_only {
+                state.paste = Some(channel);
+                state.paste_into_edit = target == SpellBox::Edit;
+            }
+            Vec::new()
+        }
+        Action::SelectAll => tell(state.mirror_mut(target).and_then(Mirror::select_all)),
+        Action::ToggleEnabled => spell(SpellcheckAction::SetEnabled(!prefs.enabled)),
+        Action::ToggleDetect => spell(SpellcheckAction::SetAutoDetect(!prefs.auto_detect)),
+        Action::ToggleLanguage(tag) => spell(SpellcheckAction::ToggleLanguage(tag)),
+        Action::Settings => vec![UserAction::OpenSettings(Some(
+            flaxative_core::SettingsTab::Language,
+        ))],
+        Action::Submenu(_) | Action::Close => Vec::new(),
     }
 }
 
@@ -848,6 +1372,7 @@ fn main_key(
             .collect(),
         Key::Paste => {
             state.paste = Some(channel);
+            state.paste_into_edit = false;
             Vec::new()
         }
         Key::Escape => {
@@ -887,7 +1412,9 @@ fn edit_key(
             vec![UserAction::SaveEdit(channel)]
         }
         Key::Escape => {
-            if view.autocomplete.is_some() {
+            if state.text_menu.take().is_some() {
+                Vec::new()
+            } else if view.autocomplete.is_some() {
                 vec![UserAction::ComposerAutocomplete(
                     AutocompleteAction::Dismiss,
                 )]
@@ -977,7 +1504,12 @@ pub fn view_with<'a>(
     id: &'static str,
     media: Option<&media::State>,
 ) -> Element<'a, Message> {
-    let editor = self::editor_with(app, state, view, id, media);
+    // A right-click opens the text box's context menu (i18n spec §8.6).
+    let editor = context_menu::right_press(
+        self::editor_with(app, state, view, id, media),
+        Metrics::CHAT.padding_y,
+        |anchor, at| Message::TextArea(text_area::Message::Menu { anchor, at }),
+    );
 
     let mut right = Row::new().spacing(buttons::GAP);
     for button in &view.buttons {
@@ -1014,7 +1546,7 @@ pub fn view_with<'a>(
         if *button == InputButton::Send {
             right = right.push(buttons::icon_button(
                 button.icon(),
-                button.label(),
+                t(button.label()),
                 on_press,
                 false,
             ));
@@ -1169,24 +1701,47 @@ pub fn editor_with<'a>(
     media: Option<&media::State>,
 ) -> Element<'a, Message> {
     let ctx = key_context(state, view);
+    let text = state.main.text();
+    let settings = highlight(app, view.channel, &text, false);
+    let marks = squiggles(&state.main, &settings);
     let editor = Metrics::CHAT.text_area::<highlighter::Markdown>(
         id,
         state.main.content(),
         ctx,
         !view.can_send,
-        (
-            highlight(app, view.channel, &state.main.text(), false),
-            highlighter::to_format,
-        ),
+        (settings, highlighter::to_format),
     );
-    Metrics::CHAT.with_placeholder(
+    Metrics::CHAT.with_placeholder_marked(
         Element::from(editor).map(Message::TextArea),
         state.main.content(),
         &view.placeholder,
         media
             .and_then(|media| media::name_images(app, media))
             .as_ref(),
+        1.0,
+        marks,
     )
+}
+
+/// The squiggles under the misspelled words of `mirror`'s text, highlighted with `settings`;
+/// `None` when no word is marked.
+fn squiggles<'a, M: 'a>(
+    mirror: &Mirror,
+    settings: &highlighter::Settings,
+) -> Option<Element<'a, M>> {
+    let shown = mirror.marks().shown(mirror.cursor());
+    if shown.is_empty() {
+        return None;
+    }
+    Some(crate::widgets::squiggles::squiggles::<
+        M,
+        highlighter::Markdown,
+    >(
+        &mirror.text(),
+        &shown,
+        &(settings.clone(), highlighter::to_format),
+        Metrics::CHAT,
+    ))
 }
 
 /// What shows over the message list above the composer: the autocomplete popup (not while
@@ -1247,8 +1802,10 @@ fn everyone_card<'a>(confirm: &EveryoneConfirm) -> Element<'a, Message> {
         color: Some(theme.colors().text_secondary),
     });
     let keybinds = row![
-        crate::widgets::button::secondary("Cancel").on_press(Message::ConfirmEveryone(false)),
-        crate::widgets::button::primary("Confirm").on_press(Message::ConfirmEveryone(true)),
+        crate::widgets::button::secondary(t(msg!("Cancel")))
+            .on_press(Message::ConfirmEveryone(false)),
+        crate::widgets::button::primary(t(msg!("Confirm")))
+            .on_press(Message::ConfirmEveryone(true)),
     ]
     .spacing(12.0);
     container(column![header, description, container(keybinds).align_right(Fill)].spacing(12.0))
@@ -1274,14 +1831,37 @@ pub fn edit_box<'a>(
     view: &ComposerView,
 ) -> Option<Element<'a, text_area::Message>> {
     let (_, mirror) = state.edit.as_ref()?;
+    let settings = highlight(app, view.channel, &mirror.text(), true);
+    let marks = squiggles(mirror, &settings);
     Some(edit::view(
         mirror.content(),
         edit_key_context(state, view),
-        highlight(app, view.channel, &mirror.text(), true),
+        settings,
+        marks,
     ))
 }
 
-/// The plus menu over `base`, while it is open; `map` makes its messages `base`'s.
+/// The text boxes' context menu over `base`, while it is open ([`context_menu`]); `map` makes
+/// its messages `base`'s. [`with_plus_menu`] draws it for the channel's composer; the thread
+/// panel's draws it with this.
+pub fn with_text_menu<'a, M: Clone + 'a>(
+    base: Element<'a, M>,
+    app: &App,
+    state: &State,
+    map: impl Fn(Message) -> M + Clone + 'a,
+) -> Element<'a, M> {
+    let Some(open) = &state.text_menu else {
+        return crate::widgets::covered::alone(base);
+    };
+    let prefs = flaxative_core::selectors::spellcheck(app);
+    plus_menu::view(
+        base,
+        context_menu::menu(open, &prefs, move |action| map(Message::TextMenu(action))),
+    )
+}
+
+/// The plus menu over `base`, while it is open, or else the text boxes' context menu
+/// ([`with_text_menu`]); `map` makes their messages `base`'s.
 pub fn with_plus_menu<'a, M: Clone + 'a>(
     base: Element<'a, M>,
     app: &'a App,
@@ -1290,7 +1870,7 @@ pub fn with_plus_menu<'a, M: Clone + 'a>(
     map: impl Fn(Message) -> M + Clone + 'a,
 ) -> Element<'a, M> {
     let Some(menu) = state.plus_menu else {
-        return crate::widgets::covered::alone(base);
+        return with_text_menu(base, app, state, map);
     };
     let rows = plus_menu::items(view.can_send, view.can_attach, view.has_text, view.draft);
     let menu = plus_menu::menu(

@@ -7,6 +7,7 @@
 //! (`feat/channel/state/PublishNudge.ts`); the source card is `CrosspostSourceCards`
 //! (`feat/channel/state/CrosspostSourceCards.ts`), kept per message here.
 
+use flaxative_i18n::{msg, t};
 use std::collections::{HashMap, HashSet};
 
 use fluxer_proto::models::{CrosspostSourceGuild, FollowChannelRequest, MessageFlags};
@@ -26,12 +27,12 @@ use crate::messages::{MessageRecord, MessageState, Messages};
 use crate::selectors::guild_order;
 
 /// The toast after a message was published (`MessageCommands.crosspost`).
-pub const MESSAGE_PUBLISHED: &str = "Message published";
+pub const MESSAGE_PUBLISHED: &str = msg!("Message published");
 /// The toast when the server says the message was published already
 /// (`MESSAGE_ALREADY_CROSSPOSTED`).
-pub const ALREADY_PUBLISHED: &str = "This message has already been published";
+pub const ALREADY_PUBLISHED: &str = msg!("This message has already been published");
 /// The title of the alert when publishing failed otherwise.
-pub const PUBLISH_FAILED: &str = "Couldn't publish this message";
+pub const PUBLISH_FAILED: &str = msg!("Couldn't publish this message");
 
 /// The announcement state of the client.
 #[derive(Clone, Debug, Default, PartialEq, Eq)]
@@ -184,7 +185,7 @@ impl Announcements {
         match result {
             ApiResult::Crossposted(message) => {
                 self.published.insert(message.id);
-                self.toast = Some(MESSAGE_PUBLISHED.to_owned());
+                self.toast = Some(t(MESSAGE_PUBLISHED).to_owned());
             }
             ApiResult::CrosspostSource {
                 message_id, source, ..
@@ -223,7 +224,7 @@ impl Announcements {
             } else {
                 PUBLISH_FAILED
             };
-            self.toast = Some(text.to_owned());
+            self.toast = Some(t(text).to_owned());
         }
     }
 

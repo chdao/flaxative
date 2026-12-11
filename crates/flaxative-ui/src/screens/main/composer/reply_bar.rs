@@ -2,6 +2,7 @@
 //! `textarea/InputWrapper.module.css` `.composerActionStack`, `.barInner`): "Replying to
 //! **{name}**", the "@ On/Off" mention toggle with its tooltip, and "Cancel reply".
 
+use flaxative_i18n::{Arg, Part, msg, t, t_rich};
 use iced::widget::tooltip::Position;
 use iced::widget::{button, container, row, svg, text};
 use iced::{Center, Color, Fill, Padding, border};
@@ -33,8 +34,13 @@ const CLOSE_ICON: f32 = 16.0;
 const MENTION_ON: Color = palette::BLUE_400;
 
 /// The tooltip of the toggle (`ChannelReplyBar.tsx:46-52`).
-pub const TOOLTIP_ON: &str = "Click to disable pinging the user you're replying to.";
-pub const TOOLTIP_OFF: &str = "Click to enable pinging the user you're replying to.";
+pub const TOOLTIP_ON: &str = msg!("Click to disable pinging the user you're replying to.");
+pub const TOOLTIP_OFF: &str = msg!("Click to enable pinging the user you're replying to.");
+/// "Replying to **{name}**" (`ChannelReplyBar.tsx`, `<Trans>`): the name inside the tag.
+pub const REPLYING_TO: &str = msg!("Replying to <0>{authorNickname}</0>");
+/// The mention toggle's state, drawn upper case (`.mentionToggle { text-transform: uppercase }`).
+const ON: &str = msg!("On");
+const OFF: &str = msg!("Off");
 
 /// What the reply bar shows.
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -69,25 +75,31 @@ pub fn view<'a, Message: Clone + 'a>(
     reply: &ReplyView,
     on: impl Fn(Action) -> Message,
 ) -> Element<'a, Message> {
-    let target = button(
-        row![
-            text("Replying to ")
+    // The sentence's pieces in its order: the words in the regular font, the name (the
+    // tag) in semibold, as the author's name is shown.
+    let mut sentence = row![].align_y(Center);
+    for part in t_rich(
+        REPLYING_TO,
+        &[("authorNickname", Arg::Text(&reply.author_name))],
+    ) {
+        sentence = sentence.push(match part {
+            Part::Text(words) => text(words)
                 .size(TEXT_SIZE)
                 .font(FONT_SANS)
                 .wrapping(text::Wrapping::None),
-            text(reply.author_name.clone())
+            Part::Tag(..) => text(reply.author_name.clone())
                 .size(TEXT_SIZE)
                 .font(FONT_SANS_SEMIBOLD)
                 .wrapping(text::Wrapping::None),
-        ]
-        .align_y(Center),
-    )
-    .padding(0)
-    .on_press(on(Action::Jump))
-    .style(|theme: &Theme, _| button::Style {
-        text_color: theme.colors().text_primary,
-        ..button::Style::default()
-    });
+        });
+    }
+    let target = button(sentence)
+        .padding(0)
+        .on_press(on(Action::Jump))
+        .style(|theme: &Theme, _| button::Style {
+            text_color: theme.colors().text_primary,
+            ..button::Style::default()
+        });
 
     let mut controls = row![].spacing(2.0).align_y(Center);
     if reply.can_mention {
@@ -101,7 +113,7 @@ pub fn view<'a, Message: Clone + 'a>(
                 theme.colors().text_primary_muted
             }
         };
-        let label = if mention { "ON" } else { "OFF" };
+        let label = t(if mention { ON } else { OFF }).to_uppercase();
         let toggle = button(
             container(
                 row![
@@ -137,7 +149,7 @@ pub fn view<'a, Message: Clone + 'a>(
             border: border::rounded(TOGGLE_HEIGHT / 2.0),
             ..button::Style::default()
         });
-        let tooltip = if mention { TOOLTIP_ON } else { TOOLTIP_OFF };
+        let tooltip = t(if mention { TOOLTIP_ON } else { TOOLTIP_OFF });
         controls = controls.push(tooltip_for(toggle, tooltip, Position::Top));
     }
     let close = button(
@@ -179,7 +191,17 @@ pub fn view<'a, Message: Clone + 'a>(
 /// The text the bar reads, for tests: "Replying to {name}".
 #[must_use]
 pub fn label(reply: &ReplyView) -> String {
-    format!("Replying to {}", reply.author_name)
+    let mut label = String::new();
+    for part in t_rich(
+        REPLYING_TO,
+        &[("authorNickname", Arg::Text(&reply.author_name))],
+    ) {
+        match part {
+            Part::Text(words) => label.push_str(&words),
+            Part::Tag(..) => label.push_str(&reply.author_name),
+        }
+    }
+    label
 }
 
 #[cfg(test)]

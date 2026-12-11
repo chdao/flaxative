@@ -27,6 +27,7 @@ use std::time::Duration;
 use flaxative_core::selectors::{PickerFilter, emoji_picker};
 use flaxative_core::voice::{EditState, SOUND_NAME_MAX_CHARS, SOUND_NAME_MIN_CHARS, SoundEmoji};
 use flaxative_core::{App, UserAction};
+use flaxative_i18n::{msg, t, tc, tf};
 use fluxer_proto::{Snowflake, SoundboardSound};
 use iced::widget::{Column, Row, Space, button, column, container, row, scrollable, slider, text};
 use iced::{Center, Fill, Pixels, border};
@@ -41,21 +42,21 @@ use crate::theme::palette;
 use crate::widgets::emoji::EmojiRef;
 use crate::widgets::text_input::{error_text, field, input};
 
-pub const TITLE: &str = "Edit sound";
-pub const NAME_LABEL: &str = "Sound name";
-pub const NAME_PLACEHOLDER: &str = "Air horn";
-pub const NAME_REQUIRED: &str = "Name is required";
-pub const EMOJI_LABEL: &str = "Related emoji";
-pub const CHOOSE_EMOJI: &str = "Choose emoji";
-pub const REMOVE_EMOJI: &str = "Remove emoji";
-pub const SEARCH_EMOJI: &str = "Search emoji";
-pub const VOLUME_LABEL: &str = "Volume";
-pub const PREVIEW: &str = "Preview";
-pub const CANCEL: &str = "Cancel";
-pub const SAVE: &str = "Save";
-pub const COULD_NOT_SAVE: &str = "Couldn't save this sound";
+pub const TITLE: &str = msg!("Edit sound");
+pub const NAME_LABEL: &str = msg!("Sound name");
+pub const NAME_PLACEHOLDER: &str = msg!("Air horn");
+pub const NAME_REQUIRED: &str = msg!("Name is required");
+pub const EMOJI_LABEL: &str = msg!("Related emoji");
+pub const CHOOSE_EMOJI: &str = msg!("Choose emoji");
+pub const REMOVE_EMOJI: &str = msg!("Remove emoji");
+pub const SEARCH_EMOJI: &str = msg!("Search emoji");
+pub const VOLUME_LABEL: &str = msg!(ctx: "soundboard-sound", "Volume");
+pub const PREVIEW: &str = msg!("Preview");
+pub const CANCEL: &str = msg!("Cancel");
+pub const SAVE: &str = msg!("Save");
+pub const COULD_NOT_SAVE: &str = msg!("Couldn't save this sound");
 pub const COULD_NOT_SAVE_BODY: &str =
-    "Something went wrong while saving this sound. Try again in a moment.";
+    msg!("Something went wrong while saving this sound. Try again in a moment.");
 
 /// The emoji drawn in a field (`<SoundboardEmoji size={24}>`) and in the grid.
 pub const CHOICE_SIZE: f32 = 24.0;
@@ -80,14 +81,16 @@ const VOLUME_EPSILON: f64 = 0.005;
 pub fn name_error(name: &str) -> Option<String> {
     let length = name.trim().chars().count();
     if length == 0 {
-        Some(NAME_REQUIRED.to_owned())
+        Some(t(NAME_REQUIRED).to_owned())
     } else if length < SOUND_NAME_MIN_CHARS {
-        Some(format!(
-            "Name must be at least {SOUND_NAME_MIN_CHARS} characters"
+        Some(tf!(
+            msg!("Name must be at least {min} characters"),
+            min = SOUND_NAME_MIN_CHARS
         ))
     } else if length > SOUND_NAME_MAX_CHARS {
-        Some(format!(
-            "Name must be {SOUND_NAME_MAX_CHARS} characters or fewer"
+        Some(tf!(
+            msg!("Name must be {max} characters or fewer"),
+            max = SOUND_NAME_MAX_CHARS
         ))
     } else {
         None
@@ -352,12 +355,12 @@ pub fn field_view<'a, M: Clone + 'a>(
             ..container::Style::default()
         }),
     );
-    line = line.push(small(CHOOSE_EMOJI, Some(wrap(EmojiMessage::Toggle))));
+    line = line.push(small(t(CHOOSE_EMOJI), Some(wrap(EmojiMessage::Toggle))));
     if model.value.is_some() {
-        line = line.push(small(REMOVE_EMOJI, Some(wrap(EmojiMessage::Remove))));
+        line = line.push(small(t(REMOVE_EMOJI), Some(wrap(EmojiMessage::Remove))));
     }
     let mut body = Column::new().spacing(6).push(
-        text(EMOJI_LABEL)
+        text(t(EMOJI_LABEL))
             .size(TEXT_SIZE)
             .line_height(Pixels(20.0))
             .font(FONT_SANS_MEDIUM),
@@ -396,7 +399,7 @@ pub fn field_view<'a, M: Clone + 'a>(
         body = body.push(
             container(
                 column![
-                    input(SEARCH_EMOJI, &model.query)
+                    input(t(SEARCH_EMOJI), &model.query)
                         .on_input(move |query| wrap(EmojiMessage::Query(query)))
                         .padding([6, 10]),
                     scrollable(grid).height(GRID_HEIGHT),
@@ -587,7 +590,7 @@ pub fn model(form: &Form, app: &App) -> EditModel {
     let failure = (form.sent && !form.stale)
         .then(|| match &app.voice.soundboard.edit {
             EditState::Failed { sound_id, .. } if *sound_id == form.sound_id => {
-                Some((COULD_NOT_SAVE, COULD_NOT_SAVE_BODY))
+                Some((t(COULD_NOT_SAVE), t(COULD_NOT_SAVE_BODY)))
             }
             _ => None,
         })
@@ -624,18 +627,18 @@ pub fn view<'a>(
 ) -> Element<'a, Message> {
     let enabled = !model.saving;
     let name = field(
-        NAME_LABEL,
-        input(NAME_PLACEHOLDER, &form.name).on_input_maybe(enabled.then_some(Message::Name)),
+        t(NAME_LABEL),
+        input(t(NAME_PLACEHOLDER), &form.name).on_input_maybe(enabled.then_some(Message::Name)),
         model.name_error.clone(),
     );
     let emoji = field_view(&model.emoji, images, elapsed, enabled, Message::Emoji);
     let volume = column![
         row![
-            text(VOLUME_LABEL)
+            text(tc("soundboard-sound", VOLUME_LABEL))
                 .size(TEXT_SIZE)
                 .font(FONT_SANS_MEDIUM)
                 .width(Fill),
-            crate::widgets::button::secondary(PREVIEW)
+            crate::widgets::button::secondary(t(PREVIEW))
                 .width(iced::Shrink)
                 .height(32)
                 .padding([6, 12])
@@ -657,7 +660,7 @@ pub fn view<'a>(
     let mut body = Column::new()
         .spacing(GAP)
         .push(
-            text(TITLE)
+            text(t(TITLE))
                 .size(TITLE_SIZE)
                 .line_height(Pixels(24.0))
                 .font(FONT_SANS_SEMIBOLD),
@@ -677,8 +680,8 @@ pub fn view<'a>(
     body = body.push(
         row![
             Space::new().width(Fill),
-            crate::widgets::button::secondary(CANCEL).on_press(Message::Cancel),
-            crate::widgets::button::primary(SAVE)
+            crate::widgets::button::secondary(t(CANCEL)).on_press(Message::Cancel),
+            crate::widgets::button::primary(t(SAVE))
                 .on_press_maybe(model.can_save.then_some(Message::Save)),
         ]
         .spacing(8)

@@ -17,6 +17,7 @@ use std::time::Duration;
 use flaxative_core::App;
 use flaxative_core::chat::EmojiRef;
 use flaxative_core::chat::reactions::ReactionModel;
+use flaxative_i18n::{msg, t, tf};
 use fluxer_proto::{ReactionEmoji, Snowflake};
 use iced::advanced::layout::{self, Layout};
 use iced::advanced::widget::{Operation, Tree, tree};
@@ -39,9 +40,9 @@ use crate::widgets::emoji::{self, EmojiImages};
 /// `useHoverFloatingTooltip(500)`.
 pub const TOOLTIP_DELAY: Duration = Duration::from_millis(500);
 /// `CLICK_TO_VIEW_ALL_REACTIONS_DESCRIPTOR`, under the tooltip's text.
-pub const CLICK_TO_VIEW_ALL: &str = "Click to view all reactions";
-/// `ADD_REACTION_DESCRIPTOR`.
-pub const ADD_REACTION: &str = "Add Reaction";
+pub const CLICK_TO_VIEW_ALL: &str = msg!("Click to view all reactions");
+/// `ADD_REACTION_DESCRIPTOR` (the client's capitals: the original writes "Add reaction").
+pub const ADD_REACTION: &str = msg!("Add Reaction");
 
 /// `.reactionsGrid { padding-top: 0.25rem }`, `.reactionContainer { margin-inline-end: 0.25rem }`.
 const ROW_TOP: f32 = 4.0;
@@ -102,8 +103,9 @@ pub fn emoji_name(emoji: &EmojiRef) -> String {
 }
 
 /// `getReactionTooltip`: "{emoji} reacted by A, B, and N others", the names as the client
-/// knows them (at most three) joined as an English list. Before anyone is known (the
-/// original shows a spinner while it fetches them), the emoji's name alone.
+/// knows them (at most three) joined as a list of the interface language, in it. Before
+/// anyone is known (the original shows a spinner while it fetches them), the emoji's name
+/// alone.
 #[must_use]
 pub fn tooltip_text(model: &ReactionModel) -> String {
     let name = emoji_name(&model.emoji);
@@ -116,12 +118,18 @@ pub fn tooltip_text(model: &ReactionModel) -> String {
         .max(model.count);
     let others = reactors.saturating_sub(u32::try_from(names.len()).unwrap_or(u32::MAX));
     let mut parts: Vec<String> = names.clone();
-    match others {
-        0 => {}
-        1 => parts.push("1 other".to_owned()),
-        n => parts.push(format!("{n} others")),
+    if others > 0 {
+        parts.push(tf!(
+            "{count, plural, one {# other} other {# others}}",
+            count = others
+        ));
     }
-    format!("{name} reacted by {}", conjunction(&parts))
+    tf!(
+        "{reactorCount, plural, one {{emojiName} reacted by {reactors}} other {{emojiName} reacted by {reactors}}}",
+        reactorCount = reactors,
+        emojiName = name,
+        reactors = conjunction(&parts)
+    )
 }
 
 pub(crate) use flaxative_core::chat::system_text::conjunction;
@@ -492,7 +500,7 @@ fn tooltip_card<'a>(
                     .font(FONT_SANS_MEDIUM),
             )
             .push(
-                text(CLICK_TO_VIEW_ALL)
+                text(t(CLICK_TO_VIEW_ALL))
                     .size(12.0)
                     .line_height(LineHeight::Absolute(Pixels(16.0)))
                     .style(|theme: &Theme| text::Style {
@@ -553,8 +561,12 @@ fn add_button<'a>() -> Element<'a, Message> {
         iced::widget::hover(face(false), face(true)),
         Message::AddReaction,
     );
-    crate::widgets::tooltip::tooltip_for(button, ADD_REACTION, iced::widget::tooltip::Position::Top)
-        .into()
+    crate::widgets::tooltip::tooltip_for(
+        button,
+        t(ADD_REACTION),
+        iced::widget::tooltip::Position::Top,
+    )
+    .into()
 }
 
 /// A tooltip that can be clicked: `card` above `content` once the pointer has rested on it

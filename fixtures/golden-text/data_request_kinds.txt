@@ -1,0 +1,85 @@
+Search settings…
+YOUR ACCOUNT
+Profile
+Account
+Accounts
+Privacy
+Connections
+Authorized apps
+Blocked users
+Devices
+APP SETTINGS
+Appearance
+Themes
+Notifications
+Chat
+Voice & video
+Accessibility
+Language
+Shortcuts
+Desktop app
+Advanced
+DEVELOPER
+Applications
+Privacy
+Profile privacy
+Who can see your full profile
+Your full profile is visible to friends and to anyone in your communities
+Your full profile is visible to friends and members of your communities with 200 or fewer members
+Your full profile is only visible to your friends
+Friends & direct messages
+Friend requests
+Choose who can send you a friend request.
+Everyone
+Anyone who finds you can send a request. Turn this off to pick groups below.
+Friends of friends
+People who share at least one friend with you.
+Community members
+People who share a community with you.
+Direct messages
+Friends can always message you. These settings cover people and bots you only share a community with.
+Allow direct messages from community members
+Applies to communities you join from now on. You can also change it for each community.
+Allow direct messages from community bots
+Applies to bots in communities you join from now on. You can also change it for each community.
+Communication
+Incoming calls
+Choose who can start a call with you.
+Allowed callers
+Receive calls silently
+Calls you allow still come through, but they don't ring.
+Group chats
+Choose who can add you to a group chat without asking first.
+Allowed invites
+Activity sharing
+Share your voice activity with friends
+Friends see which voice channel you're in on their Active now list. You can change this once every 24 hours.
+Game activity
+Detect the games I run
+Flaxative looks at the programs you are running on this computer to see whether one is a game. Nothing leaves this computer unless the next switch is on.
+Show what I'm playing to others
+Others see 'Playing <game>' and since when. Nothing else is sent.
+This server does not support game activity. Games are still detected for the stream button and the overlay.
+Show how long I've been playing
+Games
+Games you play or add appear here.
+Add a game
+Stream button
+Offer 'Stream <game>' while I'm in a voice channel
+Stream with
+People using the web app don't see game activity yet.
+Data export
+Build a downloadable archive of your account data, including messages and attachment URLs. Most people want everything, but you can narrow the scope below.
+Export my data
+Data deletion
+Permanently remove messages you have sent across DMs, group DMs, and communities. The work runs in the background, and you will get a DM when it finishes.
+Delete my messages
+Export my data
+Which conversations
+Toggle the kinds of conversations you want included.
+Open DMs
+Closed DMs
+Group DMs
+Communities
+Go back
+Continue

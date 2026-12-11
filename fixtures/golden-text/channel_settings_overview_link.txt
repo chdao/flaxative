@@ -1,0 +1,10 @@
+Docs
+Overview
+Permissions
+Invites
+Delete channel
+Overview
+Channel name
+Docs
+URL
+https://docs.example.org/fluxer/handbook

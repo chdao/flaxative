@@ -12,6 +12,8 @@
 use std::collections::BTreeMap;
 use std::fmt::Write as _;
 
+use flaxative_i18n::{msg, t, tf};
+
 use crate::voice::port::{AppMatch, AudioMode, AudioNode, AudioRule};
 use crate::voice::settings::{
     AudioSourceMatch, LinuxAudioCapture, ScreenShareAudioSourceMode, VideoSettings,
@@ -343,13 +345,15 @@ impl AudioSummary {
     #[must_use]
     pub fn label(&self) -> String {
         match self {
-            Self::NoAudio => "No audio".to_owned(),
-            Self::EntireSystem => "Entire system".to_owned(),
+            Self::NoAudio => t(msg!("No audio")).to_owned(),
+            Self::EntireSystem => t(msg!("Entire system")).to_owned(),
             Self::Source(name) => name.clone(),
-            Self::Custom => "Custom".to_owned(),
-            Self::Apps(1) => "1 app".to_owned(),
-            Self::Apps(count) => format!("{count} apps"),
-            Self::SharedWindow => "Shared window".to_owned(),
+            Self::Custom => t(msg!("Custom")).to_owned(),
+            Self::Apps(count) => tf!(
+                "{length, plural, one {# app} other {# apps}}",
+                length = *count
+            ),
+            Self::SharedWindow => t(msg!("Shared window")).to_owned(),
         }
     }
 }

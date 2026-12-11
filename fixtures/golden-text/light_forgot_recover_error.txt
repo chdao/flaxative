@@ -1,0 +1,16 @@
+Recover your account
+Instance: fluxer.forked.io
+Enter your username and the recovery key from your recovery kit, then choose a new password.
+Username
+charles
+Recovery key
+RKQA-TEST-BBBB-CCCC-DDDD-EEEE-FFFF-0001
+Invalid username or recovery key.
+New password
+••••••••••••••••••••••••••••
+Confirm new password
+••••••••••••••••••••••••••••
+Reset password
+No recovery kit? Ask an admin of this instance for a password reset link.
+I have a reset link from an admin
+Back to sign-in

@@ -1,0 +1,43 @@
+Search settings…
+YOUR ACCOUNT
+Profile
+Account
+Accounts
+Privacy
+Connections
+Authorized apps
+Blocked users
+Devices
+APP SETTINGS
+Appearance
+Themes
+Notifications
+Chat
+Voice & video
+Accessibility
+Language
+Shortcuts
+Desktop app
+Advanced
+DEVELOPER
+Applications
+Sign-in details
+Password
+Last changed: 10/2/2026, 4:20 PM
+Change password
+Recovery kit
+Created: Yesterday at 6:04 PM
+Create a new kit
+Log out
+Danger zone
+Disable account
+Temporarily disable your account. You can reactivate it later by signing back in.
+Disable account
+Delete account
+Permanently delete your account and all associated data. This action cannot be undone.
+Delete account
+Cannot delete account
+You cannot delete your account while you own communities. Transfer ownership of the following communities first:
+F
+Forked
+To transfer ownership, go to Community settings > Overview and use the transfer ownership option.

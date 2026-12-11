@@ -1,0 +1,73 @@
+Hangout
+Back to settings
+ACCESS OVERRIDES
+Add override
+@everyone
+Permissions
+This channel is synced with the parent category
+Lobby
+.
+Edit access for @everyone
+Configure base access for this channel
+Use these buttons to quickly set all permissions.
+Search permissions…
+CHANNEL ACCESS
+View channel
+See this channel. Denying it for @everyone makes the channel private.
+View channel members
+See the member list for this channel.
+CHANNEL MANAGEMENT
+Create invite links
+Invite new people to the community with a link to this channel.
+Manage channel
+Rename and edit this channel's settings.
+Manage permissions
+Edit overwrites for roles and members in this channel.
+Manage webhooks
+Create, edit, or delete webhooks for this channel.
+MESSAGES & MEDIA
+Send messages
+Send messages in this channel.
+Manage messages
+Delete other members' messages in this channel. Pinning is controlled separately.
+Pin messages
+Pin or unpin any message in this channel.
+Embed links
+Show embedded previews for links sent in this channel.
+Attach files
+Upload files and media in this channel.
+Read message history
+Read messages sent in this channel before opening it. Without this permission, members only see messages that arrive while they have it open.
+Use @everyone/@here and @roles
+Mention everyone or any role in this channel (even if the role isn't set to be mentionable).
+Use external emoji
+Use emoji from other communities in this channel.
+Use external stickers
+Use stickers from other communities in this channel.
+Add reactions
+Add new reactions to messages in this channel.
+Bypass slowmode
+Ignore this channel's slowmode cooldown.
+AUDIO & VIDEO
+Connect to voice
+Join this voice channel and hear others. Denying it along with View channel for @everyone makes the channel private.
+Speak
+Talk in this voice channel. Without this permission, members stay muted until someone with the "Mute members" permission unmutes them.
+Stream video
+Turn on a camera or share a screen in this voice channel.
+Use voice activity
+Without this permission, push-to-talk is required in this channel.
+Priority speaker
+Be heard over other members in this channel while holding the push to talk (priority) keybind.
+Use soundboard
+Play sounds from the soundboard in this voice channel.
+Use external sounds
+Play soundboard sounds from other communities in this voice channel.
+Mute members
+Mute other members in this voice channel for everyone.
+Deafen members
+Deafen other members in this voice channel, so they cannot hear or speak.
+Move members
+Drag members out of this voice channel into channels they can access, and disconnect them from voice.
+Set voice region
+Change which voice region this channel uses.

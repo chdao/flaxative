@@ -82,6 +82,7 @@ use std::collections::HashMap;
 use std::fmt;
 use std::time::Duration;
 
+use flaxative_i18n::{msg, t, tf};
 use fluxer_proto::gateway::{Envelope, PresenceUpdate};
 use fluxer_proto::models::{
     AFK_TIMEOUT_MAX, AFK_TIMEOUT_MIN, Activity, CUSTOM_STATUS_TEXT_LIMIT, CustomStatus, GameIcon,
@@ -1204,11 +1205,11 @@ fn is_me(app: &App, user_id: Snowflake) -> bool {
 #[must_use]
 pub fn status_label(status: &UserStatus) -> &'static str {
     match status {
-        UserStatus::Online => "Online",
-        UserStatus::Idle => "Idle",
-        UserStatus::Dnd => "Do not disturb",
-        UserStatus::Invisible => "Invisible",
-        UserStatus::Offline | UserStatus::Unknown(_) => "Offline",
+        UserStatus::Online => t(msg!("Online")),
+        UserStatus::Idle => t(msg!("Idle")),
+        UserStatus::Dnd => t(msg!("Do not disturb")),
+        UserStatus::Invisible => t(msg!("Invisible")),
+        UserStatus::Offline | UserStatus::Unknown(_) => t(msg!("Offline")),
     }
 }
 
@@ -1259,8 +1260,8 @@ pub fn status_popout(app: &App) -> StatusPopoutModel {
     .into_iter()
     .map(|status| {
         let description = match status {
-            UserStatus::Dnd => Some("You won't receive notifications on desktop"),
-            UserStatus::Invisible => Some("You'll appear offline"),
+            UserStatus::Dnd => Some(t(msg!("You won't receive notifications on desktop"))),
+            UserStatus::Invisible => Some(t(msg!("You'll appear offline"))),
             _ => None,
         };
         let expiry = if status == UserStatus::Online {
@@ -1270,8 +1271,8 @@ pub fn status_popout(app: &App) -> StatusPopoutModel {
                 .chain(StatusDuration::ALL.map(Some))
                 .map(|duration| ExpiryOption {
                     label: duration.map_or_else(
-                        || "Until I change it".to_owned(),
-                        |duration| format!("For {}", duration_label(duration)),
+                        || t(msg!("Until I change it")).to_owned(),
+                        |duration| crate::menus::mute::for_window(window(duration)),
                     ),
                     duration,
                     action: UserAction::SetStatus {
@@ -1331,7 +1332,7 @@ pub fn custom_status_modal(app: &App) -> CustomStatusModalModel {
     let offset = app.utc_offset();
     let settings = settings_pages::time_settings(app);
     let clear_after = std::iter::once(ClearAfterOption {
-        label: "Don't clear".to_owned(),
+        label: t(msg!("Don't clear")).to_owned(),
         duration: None,
     })
     .chain(StatusDuration::ALL.map(|duration| {
@@ -1378,15 +1379,30 @@ pub fn custom_status_modal(app: &App) -> CustomStatusModalModel {
 
 /// "15 minutes", "1 hour", "3 days" (`TIME_WINDOW_LABEL_MESSAGES`).
 fn duration_label(duration: StatusDuration) -> String {
-    let (count, unit) = match duration {
-        StatusDuration::Minutes(count) => (count, "minute"),
-        StatusDuration::Hours(count) => (count, "hour"),
-        StatusDuration::Days(count) => (count, "day"),
-    };
-    if count == 1 {
-        format!("{count} {unit}")
-    } else {
-        format!("{count} {unit}s")
+    match duration {
+        StatusDuration::Minutes(minutes) => tf!(
+            "{minutes, plural, one {# minute} other {# minutes}}",
+            minutes = minutes
+        ),
+        StatusDuration::Hours(hours) => {
+            tf!(
+                "{hours, plural, one {# hour} other {# hours}}",
+                hours = hours
+            )
+        }
+        StatusDuration::Days(days) => {
+            tf!("{days, plural, one {# day} other {# days}}", days = days)
+        }
+    }
+}
+
+/// The submenu's window for a status duration.
+fn window(duration: StatusDuration) -> crate::menus::mute::Window {
+    use crate::menus::mute::Window;
+    match duration {
+        StatusDuration::Minutes(n) => Window::Minutes(n),
+        StatusDuration::Hours(n) => Window::Hours(n),
+        StatusDuration::Days(n) => Window::Days(n),
     }
 }
 
@@ -1402,9 +1418,13 @@ fn relative_day_time(
     let (now, end) = (now.as_offset_date_time(), end.as_offset_date_time());
     let days = (format::local(end, offset).date() - format::local(now, offset).date()).whole_days();
     let day = match days {
-        0 => "today".to_owned(),
-        1 => "tomorrow".to_owned(),
+        0 => t(msg!("today")).to_owned(),
+        1 => t(msg!("tomorrow")).to_owned(),
         _ => format::short_date(end, offset, settings),
     };
-    format!("{day} at {}", format::time(end, offset, settings))
+    tf!(
+        "{dayLabel} at {timeString}",
+        dayLabel = day,
+        timeString = format::time(end, offset, settings)
+    )
 }

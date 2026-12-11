@@ -1,0 +1,111 @@
+Forked
+Back to settings
+ROLES
+Create role
+Admins
+Moderators
+Helpers
+Members
+@everyone
+Roles
+Edit "@everyone"
+Configure role settings and permissions
+DISPLAY
+Role color
+#000000
+Type a color (hex, rgb(), hsl(), or name) or use the picker.
+Use this button to quickly clear all permissions.
+Clear permissions
+PERMISSIONS
+Search permissions
+COMMUNITY-WIDE
+Administrator
+Grants all permissions and bypasses channel restrictions. Highly sensitive.
+View activity log
+Read the community's activity log of changes and moderation actions.
+Manage community
+Edit global settings like name, description, and icon.
+Manage roles
+Create, edit, or delete roles below your highest role. Also allows editing channel permission overwrites.
+Manage channels
+Create, edit, or delete channels and categories.
+Kick members
+Remove members from the community. They can rejoin with a new invite.
+Ban members
+Ban members from the community, with the option to delete their recent messages.
+Create invite links
+Invite new people to the community with an invite link.
+Change own nickname
+Update your own nickname.
+Manage nicknames
+Change other members' nicknames.
+Create emoji & stickers
+Upload new emoji and stickers, and manage your own creations.
+Manage emoji & stickers
+Edit or delete emoji and stickers created by other members.
+Manage webhooks
+Create, edit, or delete webhooks.
+CHANNEL ACCESS
+View channel
+See channels by default. Channels that deny it stay hidden.
+View channel members
+See the member list for channels in this community.
+MESSAGES & MEDIA
+Send messages
+Send messages in channels.
+Send TTS messages
+Send text-to-speech messages with /tts. Members who turned text-to-speech on hear them read aloud.
+Manage messages
+Delete other members' messages. Pinning is controlled separately.
+Pin messages
+Pin or unpin any message.
+Embed links
+Show embedded previews for links sent.
+Attach files
+Upload files and media in messages.
+Read message history
+Read messages sent before opening a channel. Without this permission, members only see messages that arrive while they have the channel open.
+Use @everyone/@here and @roles
+Mention everyone or any role (even if the role isn't set to be mentionable).
+Use external emoji
+Use emoji from other communities.
+Use external stickers
+Use stickers from other communities.
+Add reactions
+Add new reactions to messages.
+Bypass slowmode
+Ignore per-channel message rate limits.
+Create public threads
+Allows members to start threads that everyone in the channel can see.
+Create private threads
+Allows members to start threads that only invited members and moderators can see.
+Send messages in threads
+Allows members to send messages in threads.
+Manage threads
+Allows members to rename, close, lock and delete threads, and to view private threads.
+MODERATION
+Time out members
+Prevent members from sending messages, reacting, and joining voice for a duration.
+AUDIO & VIDEO
+Connect to voice
+Join voice channels and hear others.
+Speak
+Talk in voice channels. Without this permission, members stay muted until someone with the "Mute members" permission unmutes them.
+Stream video
+Turn on a camera or share a screen in voice channels.
+Use voice activity
+Without this permission, push-to-talk is required.
+Priority speaker
+Be heard over other members while holding the push to talk (priority) keybind.
+Use soundboard
+Play sounds from the soundboard in voice channels.
+Use external sounds
+Play soundboard sounds from other communities.
+Mute members
+Mute other members in voice channels for everyone.
+Deafen members
+Deafen other members in voice channels, so they cannot hear or speak.
+Move members
+Drag members between voice channels they can access, and disconnect them from voice.
+Set voice region
+Change which voice region a voice channel uses.

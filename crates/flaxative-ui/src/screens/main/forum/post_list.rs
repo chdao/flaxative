@@ -11,6 +11,7 @@
 use flaxative_core::App;
 use flaxative_core::chat::forums::ListState;
 use flaxative_core::selectors::{ForumViewModel, post_card as card_model};
+use flaxative_i18n::{msg, t};
 use fluxer_proto::{ForumLayout, Snowflake};
 use iced::widget::{Column, Row, column, container, row, space, text};
 use iced::{Center, Fill, Padding, Pixels, border};
@@ -23,31 +24,33 @@ use crate::theme::fonts::FONT_SANS_SEMIBOLD;
 use crate::theme::icons::IconName;
 
 /// `NO_POSTS_DESCRIPTOR`.
-pub const NO_POSTS: &str = "There are no posts yet";
+pub const NO_POSTS: &str = msg!("There are no posts yet");
 /// `NO_POSTS_HINT_DESCRIPTOR`.
-pub const NO_POSTS_HINT: &str = "Be the first to start a conversation here.";
+pub const NO_POSTS_HINT: &str = msg!("Be the first to start a conversation here.");
 /// `NO_MATCHING_POSTS_DESCRIPTOR`.
-pub const NO_MATCHING_POSTS: &str = "No posts match your search";
+pub const NO_MATCHING_POSTS: &str = msg!("No posts match your search");
 /// `NO_MATCHING_POSTS_HINT_DESCRIPTOR`.
-pub const NO_MATCHING_HINT: &str = "Try different words or clear the tag filter.";
+pub const NO_MATCHING_HINT: &str = msg!("Try different words or clear the tag filter.");
 /// `SEARCH_FAILED_DESCRIPTOR`.
-pub const SEARCH_FAILED: &str = "Couldn't load posts. Try again later.";
+pub const SEARCH_FAILED: &str = msg!("Couldn't load posts. Try again later.");
 /// `RETRY_SEARCH_DESCRIPTOR`.
-pub const RETRY: &str = "Retry";
+pub const RETRY: &str = msg!("Retry");
 /// `SEARCH_INDEXING_DESCRIPTOR`.
-pub const INDEXING: &str = "Search is getting ready for this community. Trying again shortly...";
+pub const INDEXING: &str =
+    msg!("Search is getting ready for this community. Trying again shortly...");
 /// `OLDER_POSTS_DESCRIPTOR`.
-pub const OLDER_POSTS: &str = "Older posts";
+pub const OLDER_POSTS: &str = msg!("Older posts");
 /// `LOAD_OLDER_POSTS_DESCRIPTOR`.
-pub const LOAD_OLDER: &str = "Load older posts";
+pub const LOAD_OLDER: &str = msg!("Load older posts");
 /// The end of an "Active" list (#780; not in the original).
-pub const SHOW_ARCHIVED: &str = "Show archived posts";
+pub const SHOW_ARCHIVED: &str = msg!("Show archived posts");
 /// The "Active" filter without an active post (#780).
-pub const NO_ACTIVE_POSTS: &str = "There are no active posts";
-pub const NO_ACTIVE_HINT: &str = "Archived posts are hidden. Start a new post, or show them below.";
+pub const NO_ACTIVE_POSTS: &str = msg!("There are no active posts");
+pub const NO_ACTIVE_HINT: &str =
+    msg!("Archived posts are hidden. Start a new post, or show them below.");
 /// The "Archived" filter without an archived post (#780).
-pub const NO_ARCHIVED_POSTS: &str = "There are no archived posts";
-pub const NO_ARCHIVED_HINT: &str = "Posts show up here once they are archived.";
+pub const NO_ARCHIVED_POSTS: &str = msg!("There are no archived posts");
+pub const NO_ARCHIVED_HINT: &str = msg!("Posts show up here once they are archived.");
 
 /// `.postList { gap: 0.5rem }`.
 pub const LIST_GAP: f32 = 8.0;
@@ -84,7 +87,7 @@ pub fn gallery_card_width(width: f32, columns: usize) -> f32 {
 /// title and hint, the failure and its button, the indexing notice.
 #[must_use]
 pub fn state_strings(state: ListState) -> Vec<&'static str> {
-    match state {
+    let strings = match state {
         ListState::Empty => vec![NO_POSTS, NO_POSTS_HINT],
         ListState::EmptyActive => vec![NO_ACTIVE_POSTS, NO_ACTIVE_HINT],
         ListState::EmptyArchived => vec![NO_ARCHIVED_POSTS, NO_ARCHIVED_HINT],
@@ -92,7 +95,8 @@ pub fn state_strings(state: ListState) -> Vec<&'static str> {
         ListState::Failed => vec![SEARCH_FAILED, RETRY],
         ListState::Indexing => vec![INDEXING],
         ListState::Ready | ListState::Loading => Vec::new(),
-    }
+    };
+    strings.into_iter().map(t).collect()
 }
 
 /// The list of `model` in a content column `width` wide; `clock` (now and the user's
@@ -128,15 +132,17 @@ pub fn view<'a>(
         }
         ListState::Indexing => {
             list = list.push(notice(
-                row![spinner(), muted(INDEXING)].spacing(8).align_y(Center),
+                row![spinner(), muted(t(INDEXING))]
+                    .spacing(8)
+                    .align_y(Center),
             ));
         }
         ListState::Loading => list = list.push(notice(spinner())),
         ListState::Failed => {
             list = list.push(notice(
                 row![
-                    muted(SEARCH_FAILED),
-                    small_button(None, RETRY, None, Some(Message::Retry), false, 4.0)
+                    muted(t(SEARCH_FAILED)),
+                    small_button(None, t(RETRY), None, Some(Message::Retry), false, 4.0)
                 ]
                 .spacing(8)
                 .align_y(Center),
@@ -147,7 +153,7 @@ pub fn view<'a>(
     if model.can_load_older {
         list = list.push(notice(small_button(
             None,
-            LOAD_OLDER,
+            t(LOAD_OLDER),
             None,
             Some(Message::LoadOlder),
             false,
@@ -168,7 +174,7 @@ fn show_archived<'a>() -> Element<'a, Message> {
             glyph(IconName::Archive, 14.0, |theme: &Theme| theme
                 .colors()
                 .text_tertiary),
-            text(SHOW_ARCHIVED).size(13).line_height(Pixels(18.0)),
+            text(t(SHOW_ARCHIVED)).size(13).line_height(Pixels(18.0)),
         ]
         .spacing(6)
         .align_y(Center),

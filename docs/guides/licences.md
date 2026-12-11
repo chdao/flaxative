@@ -22,8 +22,19 @@ third-party libraries under their own licences:
   folder); the sources of both are `packaging/licenses/`.
 - **dav1d** (AV1 decoding, linked into libavcodec), under its BSD 2-clause licence, in
   `licenses/dav1d/` next to FFmpeg's.
-- The bundled assets (fonts, icons, flags, syntax definitions, default avatars, sounds) ship
-  with their licence and provenance notices in the same licences folder.
+- The bundled assets (fonts, icons, flags, syntax definitions, default avatars, sounds, the
+  English spellcheck dictionary) ship with their licence and provenance notices in the same
+  licences folder.
+- **Noto Sans CJK** 2.004 (notofonts/noto-cjk, release `Sans2.004`; © Adobe, with Reserved
+  Font Name "Source"), the Regular and Bold collections unmodified, compiled into the client so
+  Japanese, Korean and Chinese are drawn without a system font: SIL Open Font License 1.1, in
+  `assets/flaxative-ui/fonts/LICENSE-NOTO-SANS-CJK.txt`, sources and checksums in the
+  `README.md` beside it (`crates/flaxative-ui/assets/fonts/`).
+- **`dictionary-en`** 4.0.0 (wooorm/dictionaries; the en_US Hunspell dictionary from SCOWL),
+  compiled into the client for spellcheck: SCOWL's and VarCon's permission notices, the Ispell
+  BSD-style licence and WordNet's and UKACD's notices, in `assets/flaxative-spell/en/LICENSE`
+  (`crates/flaxative-spell/assets/en/`). The other languages' dictionaries are not shipped:
+  they come from the system or are downloaded on demand under their own licences.
 - **eSpeak NG** (https://github.com/espeak-ng/espeak-ng, read aloud's phonemes and the Linux
   system voice), under the GNU GPL version 3 or later: `libespeak-ng.so.1` /
   `libespeak-ng.dll` and its data (`usr/share/flaxative/espeak-ng-data/`, Windows

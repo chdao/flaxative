@@ -26,6 +26,8 @@
 use std::fmt;
 use std::ops::Range;
 
+use flaxative_i18n::msg;
+
 use crate::channels::Channels;
 use crate::chat::autocomplete::{
     self, AutocompleteState, Trigger, emoji_trigger, insertion, usable_custom_emoji_anywhere,
@@ -49,9 +51,9 @@ use fluxer_proto::{MEMBER_BIO_MAX, Snowflake};
 
 /// The alert's title (`fork:fluxer_app/src/features/user/components/modals/tabs/
 /// my_profile_tab/BioEditor.tsx:29-32`).
-pub const TOO_LONG_TITLE: &str = "About me is too long";
+pub const TOO_LONG_TITLE: &str = msg!("About me is too long");
 /// The alert's text (`BioEditor.tsx:33-36`).
-pub const TOO_LONG_BODY: &str = "Shorten your about me and try again.";
+pub const TOO_LONG_BODY: &str = msg!("Shorten your about me and try again.");
 
 /// Whose bio the editor edits: the account's, or (Community profiles, #1092) a community's;
 /// it follows [`ProfileEdit::scope`] (spec §5.11).

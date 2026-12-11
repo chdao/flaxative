@@ -30,6 +30,7 @@
 use flaxative_core::selectors::{stream_of, streams_in_channel};
 use flaxative_core::voice::VoiceSettingChange;
 use flaxative_core::{App, UserAction};
+use flaxative_i18n::{msg, t, tc};
 use fluxer_proto::stream::StreamKey;
 use iced::Point;
 
@@ -39,26 +40,26 @@ use crate::Element;
 use crate::widgets::context_menu::{self, Item, Menu};
 
 /// `STOP_STREAMING_DESCRIPTOR`.
-pub const STOP_STREAMING: &str = "Stop streaming";
+pub const STOP_STREAMING: &str = msg!("Stop streaming");
 /// `CHANGE_STREAM_DESCRIPTOR`.
-pub const CHANGE_STREAM: &str = "Change stream";
+pub const CHANGE_STREAM: &str = msg!("Change stream");
 /// `WATCH_STREAM_DESCRIPTOR`.
-pub const WATCH_STREAM: &str = "Watch stream";
+pub const WATCH_STREAM: &str = msg!("Watch stream");
 /// `VOICE_STOP_WATCHING_DESCRIPTOR`.
-pub const STOP_WATCHING: &str = "Stop watching";
+pub const STOP_WATCHING: &str = msg!("Stop watching");
 /// A watched stream drawn small: make it the large one (the tile's click,
 /// [`stream_tile::SHOW_LARGE`](super::call::stream_tile::SHOW_LARGE)).
 pub const SHOW_LARGE: &str = super::call::stream_tile::SHOW_LARGE;
 /// `MUTE_PLAYBACK_DESCRIPTOR`.
-pub const MUTE: &str = "Mute";
+pub const MUTE: &str = msg!(ctx: "playback-control-action", "Mute");
 /// `STREAM_VOLUME_DESCRIPTOR`.
-pub const STREAM_VOLUME: &str = "Stream volume";
+pub const STREAM_VOLUME: &str = msg!("Stream volume");
 /// `MORE_OPTIONS_DESCRIPTOR`.
-pub const MORE_OPTIONS: &str = "More options";
+pub const MORE_OPTIONS: &str = msg!("More options");
 /// `SHOW_MY_SCREEN_SHARE_DESCRIPTOR`.
-pub const SHOW_MY_SCREEN_SHARE: &str = "Show my screen share";
+pub const SHOW_MY_SCREEN_SHARE: &str = msg!("Show my screen share");
 /// `PAUSE_OWN_STREAM_PREVIEW_DESCRIPTOR` with the product name.
-pub const PAUSE_PREVIEW: &str = "Pause preview when Fluxer isn\u{2019}t focused";
+pub const PAUSE_PREVIEW: &str = msg!("Pause preview when Fluxer isn\u{2019}t focused");
 /// The rows of "More options", in order.
 pub const MORE_OPTIONS_ITEMS: [&str; 2] = [SHOW_MY_SCREEN_SHARE, PAUSE_PREVIEW];
 
@@ -127,14 +128,14 @@ impl Entry {
     #[must_use]
     pub fn label(&self) -> &'static str {
         match self {
-            Self::StopStreaming => STOP_STREAMING,
-            Self::ChangeStream => CHANGE_STREAM,
-            Self::WatchStream => WATCH_STREAM,
-            Self::StopWatching => STOP_WATCHING,
-            Self::ShowLarge => SHOW_LARGE,
-            Self::Mute(_) => MUTE,
-            Self::Volume(_) => STREAM_VOLUME,
-            Self::MoreOptions { .. } => MORE_OPTIONS,
+            Self::StopStreaming => t(STOP_STREAMING),
+            Self::ChangeStream => t(CHANGE_STREAM),
+            Self::WatchStream => t(WATCH_STREAM),
+            Self::StopWatching => t(STOP_WATCHING),
+            Self::ShowLarge => t(SHOW_LARGE),
+            Self::Mute(_) => tc("playback-control-action", MUTE),
+            Self::Volume(_) => t(STREAM_VOLUME),
+            Self::MoreOptions { .. } => t(MORE_OPTIONS),
         }
     }
 }
@@ -377,12 +378,12 @@ pub fn item<'a, M: Clone + 'a>(entry: &Entry, message: impl Fn(Message) -> M + '
             on_press: None,
             items: vec![
                 Item::Toggle {
-                    label: SHOW_MY_SCREEN_SHARE.to_owned(),
+                    label: t(SHOW_MY_SCREEN_SHARE).to_owned(),
                     checked: show_my_own,
                     on_toggle: message(Message::ShowMyOwnScreenShare(!show_my_own)),
                 },
                 Item::Toggle {
-                    label: PAUSE_PREVIEW.to_owned(),
+                    label: t(PAUSE_PREVIEW).to_owned(),
                     checked: pause_on_unfocus,
                     on_toggle: message(Message::PauseOnUnfocus(!pause_on_unfocus)),
                 },

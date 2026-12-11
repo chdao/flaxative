@@ -2,6 +2,7 @@
 //! §4.7, §6). Texts from the original's `UpdaterIcon.tsx`, `UpdaterModalCommands.tsx` and
 //! `ClientInfo.tsx` where it has them, the rest from update §4.4/§6.
 
+use flaxative_i18n::{msg, t, tf};
 use fluxer_proto::update::{ChangeKind, ChangelogVersion, Channel, ReleaseVersion};
 
 use crate::app::App;
@@ -33,22 +34,28 @@ pub struct UpdateButtonModel {
 /// download of a newer release while one is ready keeps the button (#740).
 #[must_use]
 pub fn update_button(app: &App) -> Option<UpdateButtonModel> {
-    let model = |icon, tooltip: &str, enabled, progress| UpdateButtonModel {
+    let model = |icon, tooltip: &'static str, enabled, progress| UpdateButtonModel {
         icon,
-        tooltip: tooltip.to_owned(),
+        tooltip: t(tooltip).to_owned(),
         enabled,
         progress,
     };
     match &app.machine.update.status {
-        UpdateStatus::Available { .. } | UpdateStatus::Ready { .. } => {
-            Some(model(UpdateIcon::Download, "Update available", true, None))
-        }
+        UpdateStatus::Available { .. } | UpdateStatus::Ready { .. } => Some(model(
+            UpdateIcon::Download,
+            msg!("Update available"),
+            true,
+            None,
+        )),
         UpdateStatus::Downloading {
             user_started: false,
             ..
-        } if app.machine.update.staged().is_some() => {
-            Some(model(UpdateIcon::Download, "Update available", true, None))
-        }
+        } if app.machine.update.staged().is_some() => Some(model(
+            UpdateIcon::Download,
+            msg!("Update available"),
+            true,
+            None,
+        )),
         UpdateStatus::Downloading {
             received,
             total,
@@ -57,16 +64,20 @@ pub fn update_button(app: &App) -> Option<UpdateButtonModel> {
         } => {
             let (mut tooltip, progress) = match percent(*received, *total) {
                 Some(percent) => (
-                    format!("Updating… {percent}%"),
+                    tf!("Updating… {percent}%", percent = percent),
                     Some(fraction(*received, *total)),
                 ),
-                None => ("Updating…".to_owned(), None),
+                None => (t(msg!("Updating…")).to_owned(), None),
             };
             // A newer release downloading before an install: a click stops it and installs
             // the update already downloaded (#744).
             let skip = app.machine.update.can_skip_download();
             if let (true, Some(staged)) = (skip, app.machine.update.staged()) {
-                tooltip = format!("{tooltip} — click to install {} now", staged.version);
+                tooltip = tf!(
+                    "{tooltip} — click to install {version} now",
+                    tooltip = tooltip,
+                    version = staged.version.to_string()
+                );
             }
             Some(UpdateButtonModel {
                 icon: UpdateIcon::Spinning,
@@ -76,11 +87,11 @@ pub fn update_button(app: &App) -> Option<UpdateButtonModel> {
             })
         }
         UpdateStatus::Applying { .. } => {
-            Some(model(UpdateIcon::Spinning, "Updating…", false, None))
+            Some(model(UpdateIcon::Spinning, msg!("Updating…"), false, None))
         }
         UpdateStatus::Failed {
             user_started: true, ..
-        } => Some(model(UpdateIcon::Error, "Update failed", true, None)),
+        } => Some(model(UpdateIcon::Error, msg!("Update failed"), true, None)),
         _ => None,
     }
 }
@@ -130,9 +141,9 @@ pub struct UpdateSettingsModel {
 /// as many highlights).
 pub const WHATS_NEW_FOLDED: usize = 5;
 /// The toggle that unfolds "What's new".
-pub const SHOW_ALL_CHANGES: &str = "Show all changes";
+pub const SHOW_ALL_CHANGES: &str = msg!("Show all changes");
 /// The toggle that folds it again.
-pub const SHOW_FEWER_CHANGES: &str = "Show fewer changes";
+pub const SHOW_FEWER_CHANGES: &str = msg!("Show fewer changes");
 
 /// One line of "What's new": plain text and the issue number it may end with.
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -213,14 +224,14 @@ pub fn whats_new(
                 all.into_iter().take(folded).collect()
             };
             Some(WhatsNew {
-                title: "What's new".to_owned(),
+                title: t(msg!("What's new")).to_owned(),
                 expander: false,
                 expanded: expanded && foldable,
                 lines: shown,
                 toggle: foldable.then_some(if expanded {
-                    (SHOW_FEWER_CHANGES, false)
+                    (t(SHOW_FEWER_CHANGES), false)
                 } else {
-                    (SHOW_ALL_CHANGES, true)
+                    (t(SHOW_ALL_CHANGES), true)
                 }),
             })
         }
@@ -230,7 +241,10 @@ pub fn whats_new(
                 return None;
             }
             Some(WhatsNew {
-                title: format!("What's new in {installed}"),
+                title: tf!(
+                    "What's new in {installed}",
+                    installed = installed.to_string()
+                ),
                 expander: true,
                 expanded,
                 lines: if expanded { all } else { Vec::new() },
@@ -252,50 +266,64 @@ pub fn update_settings(app: &App) -> UpdateSettingsModel {
     );
     let version_line = match (current, build) {
         (Some(version), Some(build)) => {
-            format!(
-                "Current version {version} ({})",
-                channel_label(build.channel)
+            tf!(
+                "Current version {version} ({channel})",
+                version = version.to_string(),
+                channel = channel_label(build.channel)
             )
         }
-        _ => "Development build".to_owned(),
+        _ => t(msg!("Development build")).to_owned(),
     };
     let status_line = match &state.status {
         UpdateStatus::Disabled(DisabledReason::DevBuild) | UpdateStatus::Idle { .. } => None,
         UpdateStatus::Disabled(DisabledReason::NoPlatform) => {
-            Some("Updates are not available on this platform.".to_owned())
+            Some(t(msg!("Updates are not available on this platform.")).to_owned())
         }
-        UpdateStatus::Checking { .. } => Some("Checking for updates…".to_owned()),
+        UpdateStatus::Checking { .. } => Some(t(msg!("Checking for updates…")).to_owned()),
         UpdateStatus::UpToDate { latest, .. } => match (latest, current) {
-            (Some(latest), Some(current)) if *latest < current => Some(format!(
-                "The {} channel is at {latest}; you stay on {current} until it passes it.",
-                channel_label(state.channel())
+            (Some(latest), Some(current)) if *latest < current => Some(tf!(
+                "The {channel} channel is at {latest}; you stay on {current} until it passes it.",
+                channel = channel_label(state.channel()),
+                latest = latest.to_string(),
+                current = current.to_string()
             )),
-            (_, Some(current)) => Some(format!("You're up to date — {current}")),
-            _ => Some("You're up to date".to_owned()),
+            (_, Some(current)) => Some(tf!(
+                "You're up to date — {current}",
+                current = current.to_string()
+            )),
+            _ => Some(t(msg!("You're up to date")).to_owned()),
         },
-        UpdateStatus::Available { release, .. } => {
-            Some(format!("Version {} is available", release.version))
-        }
+        UpdateStatus::Available { release, .. } => Some(tf!(
+            "Version {version} is available",
+            version = release.version.to_string()
+        )),
         UpdateStatus::Downloading {
             release,
             received,
             total,
             ..
         } => Some(match percent(*received, *total) {
-            Some(percent) => format!("Downloading {}… {percent}%", release.version),
-            None => format!("Downloading {}…", release.version),
+            Some(percent) => tf!(
+                "Downloading {version}… {percent}%",
+                version = release.version.to_string(),
+                percent = percent
+            ),
+            None => tf!(
+                "Downloading {version}…",
+                version = release.version.to_string()
+            ),
         }),
-        UpdateStatus::Ready { release, .. } => Some(format!(
-            "Version {} is ready: restart to update",
-            release.version
+        UpdateStatus::Ready { release, .. } => Some(tf!(
+            "Version {version} is ready: restart to update",
+            version = release.version.to_string()
         )),
-        UpdateStatus::Applying { .. } => Some("Installing the update…".to_owned()),
+        UpdateStatus::Applying { .. } => Some(t(msg!("Installing the update…")).to_owned()),
         UpdateStatus::Failed { during, .. } => Some(
-            match during {
-                UpdatePhase::Check => "Couldn't check for updates",
-                UpdatePhase::Download => "Couldn't download the update",
-                UpdatePhase::Apply => "Couldn't install the update",
-            }
+            t(match during {
+                UpdatePhase::Check => msg!("Couldn't check for updates"),
+                UpdatePhase::Download => msg!("Couldn't download the update"),
+                UpdatePhase::Apply => msg!("Couldn't install the update"),
+            })
             .to_owned(),
         ),
     };
@@ -337,10 +365,18 @@ pub fn client_info(app: &App, product: &str, os: &str) -> String {
     let build = app.machine.update.build();
     let commit = build.map_or("unknown", |build| build.commit.as_str());
     let first = match build.and_then(|build| build.version.map(|v| (v, build.channel))) {
-        Some((version, channel)) => {
-            format!("{} {product} {version} ({commit})", channel_label(channel))
-        }
-        None => format!("Development {product} ({commit})"),
+        Some((version, channel)) => tf!(
+            "{channel} {product} {version} ({commit})",
+            channel = channel_label(channel),
+            product = product,
+            version = version.to_string(),
+            commit = commit
+        ),
+        None => tf!(
+            "Development {product} ({commit})",
+            product = product,
+            commit = commit
+        ),
     };
     if os.is_empty() {
         first
@@ -352,7 +388,7 @@ pub fn client_info(app: &App, product: &str, os: &str) -> String {
 /// "Nightly", "Stable".
 fn channel_label(channel: Channel) -> &'static str {
     match channel {
-        Channel::Nightly => "Nightly",
-        Channel::Stable => "Stable",
+        Channel::Nightly => t(msg!("Nightly")),
+        Channel::Stable => t(msg!("Stable")),
     }
 }

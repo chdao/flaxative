@@ -1404,6 +1404,28 @@ fn route(local: &mut Local, message: Message, app: &App) -> Vec<UserAction> {
                 Some((expressions::PickOwner::ChannelName, emoji)) => {
                     actions.extend(channel_name_field::picked(app, &emoji));
                 }
+                // A forum's default reaction, or its tag editor's emoji
+                // (`forumEmojiFromPicker`).
+                Some((expressions::PickOwner::ForumReaction, emoji)) => {
+                    actions.push(UserAction::Admin(flaxative_core::admin::AdminAction::Form(
+                        flaxative_core::admin::FormAction::Edit(
+                            flaxative_core::admin::FieldEdit::DefaultReaction(Some(forum_emoji(
+                                &emoji,
+                            ))),
+                        ),
+                    )));
+                }
+                Some((expressions::PickOwner::ForumTag, emoji)) => {
+                    actions.push(UserAction::Admin(
+                        flaxative_core::admin::AdminAction::Channel(
+                            flaxative_core::admin::ChannelAdminAction::EditTag(
+                                flaxative_core::admin::channel::TagEdit::Emoji(Some(forum_emoji(
+                                    &emoji,
+                                ))),
+                            ),
+                        ),
+                    ));
+                }
                 Some((expressions::PickOwner::Bio, emoji)) => {
                     let closed = !local.expressions.is_open();
                     local.settings.profile.bio_picked(closed);
@@ -2837,6 +2859,13 @@ pub fn view<'a>(
         ),
         None => alone(screen),
     };
+    // The thread panel composer's text menu (i18n spec §8.6); the channel's is drawn above.
+    let screen = composer::with_text_menu(
+        screen,
+        app,
+        &local.account.threads.panel.chat.composer,
+        |message| ComposerAt::Panel.message(message),
+    );
     let screen = match local.stream_menu.as_ref().and_then(|state| {
         Some((
             state,
@@ -3838,4 +3867,21 @@ fn more_options_over<'a>(
         None => screen,
     };
     call::more_options::modal_over(screen, &local.call, Message::Call)
+}
+
+/// A picked emoji as a forum names it (`forumEmojiFromPicker`): a custom emoji by its id
+/// alone, a Unicode one by its characters.
+fn forum_emoji(emoji: &flaxative_core::chat::EmojiRef) -> fluxer_proto::models::DefaultReaction {
+    match emoji {
+        flaxative_core::chat::EmojiRef::Custom { id, .. } => {
+            fluxer_proto::models::DefaultReaction {
+                emoji_id: Some(*id),
+                emoji_name: None,
+            }
+        }
+        flaxative_core::chat::EmojiRef::Unicode(glyph) => fluxer_proto::models::DefaultReaction {
+            emoji_id: None,
+            emoji_name: Some(glyph.clone()),
+        },
+    }
 }

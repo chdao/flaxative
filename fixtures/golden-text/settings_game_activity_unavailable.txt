@@ -1,0 +1,39 @@
+Search settings…
+YOUR ACCOUNT
+Profile
+Account
+Accounts
+Privacy
+Connections
+Authorized apps
+Blocked users
+Devices
+APP SETTINGS
+Appearance
+Themes
+Notifications
+Chat
+Voice & video
+Accessibility
+Language
+Shortcuts
+Desktop app
+Advanced
+DEVELOPER
+Applications
+Game activity
+Detect the games I run
+Flaxative looks at the programs you are running on this computer to see whether one is a game. Nothing leaves this computer unless the next switch is on.
+Flaxative runs in a sandbox (Flatpak or Snap) and cannot see the programs you run.
+Show what I'm playing to others
+Others see 'Playing <game>' and since when. Nothing else is sent.
+Show how long I've been playing
+Now
+No game detected
+Games
+Games you play or add appear here.
+Add a game
+Stream button
+Offer 'Stream <game>' while I'm in a voice channel
+Stream with
+People using the web app don't see game activity yet.

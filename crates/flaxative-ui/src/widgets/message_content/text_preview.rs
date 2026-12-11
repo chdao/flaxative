@@ -16,6 +16,7 @@
 
 use flaxative_core::chat::text_previews::{self, TextPreview};
 use flaxative_core::{App, UserAction};
+use flaxative_i18n::{msg, t, tf};
 use fluxer_proto::Snowflake;
 use iced::widget::text::{LineHeight, Wrapping};
 use iced::widget::{Column, button, center, column, container, row, scrollable, svg, text};
@@ -52,13 +53,16 @@ const FOOTER_PADDING: Padding = Padding {
     left: 10.0,
 };
 const BUTTON: f32 = 32.0;
-/// `TextualAttachmentCodePanel`'s errors.
-pub const TOO_LARGE_TEXT: &str = "File is too large for inline preview (limit 128 KB).";
-pub const UNABLE_TO_LOAD_TEXT: &str = "Unable to load preview.";
+/// `TextualAttachmentCodePanel`'s errors: the first with [`PREVIEW_LIMIT_KB`].
+pub const TOO_LARGE_TEXT: &str =
+    msg!("File is too large for inline preview (limit {previewLimitKb} KB).");
+pub const UNABLE_TO_LOAD_TEXT: &str = msg!("Unable to load preview.");
+/// The largest file previewed inline, in KB, as [`TOO_LARGE_TEXT`] says.
+const PREVIEW_LIMIT_KB: u32 = 128;
 /// The copy button's tooltip (`COPY_TEXT_DESCRIPTOR`) and the footer's menu button's
 /// (`MORE_OPTIONS_DESCRIPTOR`).
-pub const COPY_TEXT: &str = "Copy text";
-pub const MORE_OPTIONS_TEXT: &str = "More options";
+pub const COPY_TEXT: &str = msg!("Copy text");
+pub const MORE_OPTIONS_TEXT: &str = msg!("More options");
 /// `.previewActions`: 0.25 rem from the corner; `.previewActionButton`: 1.5 rem, the 1 rem
 /// icon.
 const COPY_INSET: f32 = 4.0;
@@ -134,12 +138,10 @@ pub fn shown_text(text: &str, expanded: bool) -> String {
     if count <= MAX_EXPANDED_LINES {
         return text.to_owned();
     }
-    let left = count - MAX_EXPANDED_LINES;
-    let label = if left == 1 {
-        "... (1 line left)".to_owned()
-    } else {
-        format!("... ({left} lines left)")
-    };
+    let label = tf!(
+        "{count, plural, one {... (# line left)} other {... (# lines left)}}",
+        count = count - MAX_EXPANDED_LINES
+    );
     lines(text)
         .take(MAX_EXPANDED_LINES)
         .chain(std::iter::once(label.as_str()))
@@ -147,24 +149,37 @@ pub fn shown_text(text: &str, expanded: bool) -> String {
         .join("\n")
 }
 
-/// The expand button's label: "Expand (n lines)" / "Collapse (n lines)".
+/// The expand button's label: "Expand (n lines)" / "Collapse (n lines)", in the interface
+/// language.
 #[must_use]
 pub fn expand_label(lines: usize, expanded: bool) -> String {
-    count_label(lines, expanded, "line")
+    if expanded {
+        tf!(
+            "{count, plural, one {Collapse (# line)} other {Collapse (# lines)}}",
+            count = lines
+        )
+    } else {
+        tf!(
+            "{count, plural, one {Expand (# line)} other {Expand (# lines)}}",
+            count = lines
+        )
+    }
 }
 
-/// The expand button's label of a CSV file: "Expand (n rows)" / "Collapse (n rows)".
+/// The expand button's label of a CSV file: "Expand (n rows)" / "Collapse (n rows)", in the
+/// interface language.
 #[must_use]
 pub fn expand_rows_label(rows: usize, expanded: bool) -> String {
-    count_label(rows, expanded, "row")
-}
-
-fn count_label(count: usize, expanded: bool, unit: &str) -> String {
-    let verb = if expanded { "Collapse" } else { "Expand" };
-    if count == 1 {
-        format!("{verb} (1 {unit})")
+    if expanded {
+        tf!(
+            "{count, plural, one {Collapse (# row)} other {Collapse (# rows)}}",
+            count = rows
+        )
     } else {
-        format!("{verb} ({count} {unit}s)")
+        tf!(
+            "{count, plural, one {Expand (# row)} other {Expand (# rows)}}",
+            count = rows
+        )
     }
 }
 
@@ -175,12 +190,10 @@ pub fn shown_rows(rows: &[Vec<String>], expanded: bool) -> Vec<Vec<String>> {
     if !expanded || rows.len() <= MAX_EXPANDED_LINES {
         return rows.to_vec();
     }
-    let left = rows.len() - MAX_EXPANDED_LINES;
-    let label = if left == 1 {
-        "... (1 row left)".to_owned()
-    } else {
-        format!("... ({left} rows left)")
-    };
+    let label = tf!(
+        "{count, plural, one {... (# row left)} other {... (# rows left)}}",
+        count = rows.len() - MAX_EXPANDED_LINES
+    );
     rows[..MAX_EXPANDED_LINES]
         .iter()
         .cloned()
@@ -277,9 +290,9 @@ fn preview<'a>(model: &Model) -> Element<'a, Message> {
         (None, None) => match &model.text {
             Some(TextPreview::TooLarge | TextPreview::Failed) => {
                 let message = if model.text == Some(TextPreview::TooLarge) {
-                    TOO_LARGE_TEXT
+                    tf!(TOO_LARGE_TEXT, previewLimitKb = PREVIEW_LIMIT_KB)
                 } else {
-                    UNABLE_TO_LOAD_TEXT
+                    t(UNABLE_TO_LOAD_TEXT).to_owned()
                 };
                 center(
                     row![
@@ -472,7 +485,7 @@ fn copy_button<'a>(attachment_id: Snowflake) -> Element<'a, Message> {
             }
         })
         .on_press(Message::CopyTextPreview(attachment_id)),
-        COPY_TEXT,
+        t(COPY_TEXT),
         iced::widget::tooltip::Position::Top,
     )
     .into()
@@ -565,7 +578,7 @@ fn footer<'a>(
             attachment_id: id,
             position: Point::new(bounds.x + bounds.width, bounds.y + bounds.height),
         }),
-        MORE_OPTIONS_TEXT,
+        t(MORE_OPTIONS_TEXT),
         iced::widget::tooltip::Position::Top,
     ));
     container(line)

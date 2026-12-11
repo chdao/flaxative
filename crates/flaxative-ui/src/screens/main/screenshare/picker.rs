@@ -36,6 +36,7 @@
 //! bus ([`State::frames`], #237), and for a source without a frame yet, a card shows its
 //! placeholder icon.
 
+use flaxative_core::selectors::profile::PRODUCT_NAME;
 use flaxative_core::voice::camera::CameraAction;
 use flaxative_core::voice::settings::ScreenShareAudioSourceMode;
 use flaxative_core::voice::stream::device::{
@@ -48,6 +49,7 @@ use flaxative_core::voice::{
     DeviceId, SourceChoice, SourceKind, StreamingMode, VoiceSettingChange,
 };
 use flaxative_core::{App, UserAction};
+use flaxative_i18n::{msg, t, tc, tf};
 use flaxative_video::{FrameBus, VideoKey};
 use iced::advanced::widget::{Operation, Tree};
 use iced::advanced::{Clipboard, Layout, Shell, Widget, layout, overlay, renderer};
@@ -64,6 +66,7 @@ use iced::{
 
 use super::{MenuOrigin, Message as ShareMessage, ShareContext};
 use crate::Element;
+use crate::screens::main::call::text_align_x;
 use crate::theme::Theme;
 use crate::theme::fonts::{FONT_SANS_BOLD, FONT_SANS_MEDIUM, FONT_SANS_SEMIBOLD};
 use crate::theme::icons::{self, IconName};
@@ -72,30 +75,30 @@ use crate::widgets::button as buttons;
 use crate::widgets::video::{Fit, video};
 
 /// `APPS_DESCRIPTOR`.
-pub const APPLICATIONS: &str = "Applications";
+pub const APPLICATIONS: &str = msg!("Applications");
 /// `DISPLAYS_DESCRIPTOR`.
-pub const ENTIRE_SCREEN: &str = "Entire screen";
+pub const ENTIRE_SCREEN: &str = msg!("Entire screen");
 /// `SHARE_SCREEN_DESCRIPTOR`: the hover pill of a card.
-pub const SHARE_SCREEN: &str = "Share screen";
+pub const SHARE_SCREEN: &str = msg!("Share screen");
 /// `OPEN_SYSTEM_PICKER_DESCRIPTOR`.
-pub const OPEN_SYSTEM_PICKER: &str = "Open system picker";
+pub const OPEN_SYSTEM_PICKER: &str = msg!("Open system picker");
 /// `STREAM_SETTINGS_DESCRIPTOR`: the gear's label.
-pub const STREAM_SETTINGS: &str = "Stream settings";
+pub const STREAM_SETTINGS: &str = msg!("Stream settings");
 /// `SCREEN_SHARE_PREVIEWS_ENABLED_DESCRIPTOR`.
-pub const PREVIEWS_ENABLED: &str = "Screen share previews are enabled.";
+pub const PREVIEWS_ENABLED: &str = msg!("Screen share previews are enabled.");
 /// `SCREEN_SHARE_PREVIEWS_DISABLED_DESCRIPTOR`.
-pub const PREVIEWS_DISABLED: &str = "Screen share previews are disabled.";
+pub const PREVIEWS_DISABLED: &str = msg!("Screen share previews are disabled.");
 /// `DISABLE_SCREEN_SHARE_PREVIEWS_DESCRIPTOR`.
-pub const DISABLE_PREVIEWS: &str = "Disable";
+pub const DISABLE_PREVIEWS: &str = msg!("Disable");
 /// `APP_WINDOW_DESCRIPTOR`, `DISPLAY_DESCRIPTOR`: a card whose source has no title.
-pub const APP_WINDOW: &str = "App window";
-pub const DISPLAY: &str = "Display";
+pub const APP_WINDOW: &str = msg!("App window");
+pub const DISPLAY: &str = msg!(ctx: "display-screen", "Display");
 /// `DEVICES_DESCRIPTOR`: the third tab.
-pub const DEVICES: &str = "Devices";
+pub const DEVICES: &str = msg!("Devices");
 /// `SELECT_DEVICE_DESCRIPTOR`: the hover pill of a device card.
-pub const SELECT: &str = "Select";
+pub const SELECT: &str = msg!("Select");
 /// `STREAM_DESCRIPTOR`: the footer's button that shares the selected device.
-pub const STREAM: &str = "Stream";
+pub const STREAM: &str = msg!("Stream");
 
 /// `.root { width: min(73.75rem, …); height: min(47.5rem, …); min-height: min(32.5rem, …) }`.
 const MAX_WIDTH: f32 = 1180.0;
@@ -233,12 +236,12 @@ impl Tab {
         }
     }
 
-    const fn label(self) -> &'static str {
-        match self {
+    fn label(self) -> &'static str {
+        t(match self {
             Self::Applications => APPLICATIONS,
             Self::EntireScreen => ENTIRE_SCREEN,
             Self::Devices => DEVICES,
-        }
+        })
     }
 
     const fn icon(self) -> IconName {
@@ -425,8 +428,8 @@ pub fn model(app: &App, state: &State) -> Option<PickerModel> {
                     id: source.id.clone(),
                     title: if source.title.trim().is_empty() {
                         match tab {
-                            Tab::Applications => APP_WINDOW,
-                            Tab::EntireScreen | Tab::Devices => DISPLAY,
+                            Tab::Applications => t(APP_WINDOW),
+                            Tab::EntireScreen | Tab::Devices => tc("display-screen", DISPLAY),
                         }
                         .to_owned()
                     } else {
@@ -450,7 +453,7 @@ pub fn model(app: &App, state: &State) -> Option<PickerModel> {
         summary: summary(app, tab),
         previews_enabled: !app.machine.voice.settings.disable_stream_previews,
         only_devices,
-        hint: devices.then_some(HDCP_HINT),
+        hint: devices.then_some(t(HDCP_HINT)),
         can_stream: devices && selected.is_some(),
         no_picture: devices && selected.is_some() && device::no_picture(app),
     })
@@ -474,17 +477,20 @@ fn devices_content(app: &App, only_devices: bool) -> Content {
     }
     if only_devices {
         Content::Empty {
-            title: "No cameras or virtual devices found",
+            title: msg!("No cameras or virtual devices found"),
             // `{productName}` is the original's product name
-            // (`flaxative_core::selectors::profile::PRODUCT_NAME`).
-            description: "Cameras and virtual capture devices are selected here in Fluxer, not \
+            // (`flaxative_core::selectors::profile::PRODUCT_NAME`), filled in when drawn
+            // ([`state_view`]).
+            description: msg!(
+                "Cameras and virtual capture devices are selected here in {productName}, not \
                 in the Wayland system picker. If nothing appears here, check permissions or \
-                connect a device.",
+                connect a device."
+            ),
         }
     } else {
         Content::Empty {
-            title: "No capture devices found",
-            description: "Connect a camera or virtual capture device, then try again.",
+            title: msg!("No capture devices found"),
+            description: msg!("Connect a camera or virtual capture device, then try again."),
         }
     }
 }
@@ -493,16 +499,20 @@ fn devices_content(app: &App, only_devices: bool) -> Content {
 const fn system_picker_copy(tab: Tab) -> Content {
     match tab {
         Tab::Applications => Content::SystemPicker {
-            title: "Choose a window in your system picker",
-            description: "Wayland's xdg-desktop-portal owns the picker and shows every window \
+            title: msg!("Choose a window in your system picker"),
+            description: msg!(
+                "Wayland's xdg-desktop-portal owns the picker and shows every window \
                 and display together. There is no flag that filters it to windows only. Press \
-                \"Open system picker\", then choose a window there to get per-app audio.",
+                \"Open system picker\", then choose a window there to get per-app audio."
+            ),
         },
         Tab::EntireScreen | Tab::Devices => Content::SystemPicker {
-            title: "Choose a display in your system picker",
-            description: "Wayland's xdg-desktop-portal owns the picker and shows every window \
+            title: msg!("Choose a display in your system picker"),
+            description: msg!(
+                "Wayland's xdg-desktop-portal owns the picker and shows every window \
                 and display together. There is no flag that filters it to displays only. Press \
-                \"Open system picker\", then choose a display there to capture desktop audio.",
+                \"Open system picker\", then choose a display there to capture desktop audio."
+            ),
         },
     }
 }
@@ -511,12 +521,12 @@ const fn system_picker_copy(tab: Tab) -> Content {
 const fn empty_copy(tab: Tab) -> Content {
     match tab {
         Tab::Applications => Content::Empty {
-            title: "No application windows found",
-            description: "Open an application window, then try again.",
+            title: msg!("No application windows found"),
+            description: msg!("Open an application window, then try again."),
         },
         Tab::EntireScreen | Tab::Devices => Content::Empty {
-            title: "No displays found",
-            description: "Connect a display, then try again.",
+            title: msg!("No displays found"),
+            description: msg!("Connect a display, then try again."),
         },
     }
 }
@@ -530,15 +540,20 @@ fn summary(app: &App, tab: Tab) -> Summary {
     }
     let model = stream_settings_model(app);
     let (title, word) = match model.mode {
-        StreamingMode::Gaming => ("Gaming", Some("Smoother video")),
-        StreamingMode::Screenshare => ("Screen share", Some("Clearer text")),
-        StreamingMode::Custom => ("Custom", None),
+        StreamingMode::Gaming => (t(msg!("Gaming")), Some(t(msg!("Smoother video")))),
+        StreamingMode::Screenshare => (t(msg!("Screen share")), Some(t(msg!("Clearer text")))),
+        StreamingMode::Custom => (t(msg!("Custom")), None),
     };
     let mut details: Vec<String> = word.map(str::to_owned).into_iter().collect();
     details.push(resolution_label(model.resolution).to_owned());
-    details.push(format!("{} FPS", model.frame_rate));
+    details.push(fps_label(model.frame_rate));
     details.extend(audio_summary(app, tab));
     Summary { title, details }
+}
+
+/// A frame rate in the summary: "60 FPS".
+fn fps_label(fps: u32) -> String {
+    tf!(msg!("{fps} FPS"), fps = fps)
 }
 
 /// The footer's summary of a device share (`resolveScreenShareTarget` with the `device`
@@ -547,8 +562,10 @@ fn summary(app: &App, tab: Tab) -> Summary {
 fn device_summary(app: &App) -> Summary {
     let video = &app.machine.voice.settings.video;
     let (title, word) = match video.streaming_mode {
-        StreamingMode::Gaming | StreamingMode::Screenshare => ("Gaming", Some("Smoother video")),
-        StreamingMode::Custom => ("Custom", None),
+        StreamingMode::Gaming | StreamingMode::Screenshare => {
+            (t(msg!("Gaming")), Some(t(msg!("Smoother video"))))
+        }
+        StreamingMode::Custom => (t(msg!("Custom")), None),
     };
     let (resolution, mut fps) = effective_quality_in(
         video,
@@ -563,7 +580,7 @@ fn device_summary(app: &App) -> Summary {
     }
     let mut details: Vec<String> = word.map(str::to_owned).into_iter().collect();
     details.push(resolution_label(resolution).to_owned());
-    details.push(format!("{fps} FPS"));
+    details.push(fps_label(fps));
     let sound = match selected {
         Some(video) => device::audio_summary(app, video),
         // Nothing selected: no pairing to tell yet (`{kind: 'unknown'}`).
@@ -602,14 +619,12 @@ fn audio_summary(app: &App, tab: Tab) -> Option<String> {
         );
     }
     Some(match video.audio_source_mode {
-        ScreenShareAudioSourceMode::None => "No audio".to_owned(),
-        ScreenShareAudioSourceMode::Specific if !video.audio_include_sources.is_empty() => {
-            match video.audio_include_sources.len() {
-                1 => "1 app".to_owned(),
-                n => format!("{n} apps"),
-            }
-        }
-        _ => "Entire system".to_owned(),
+        ScreenShareAudioSourceMode::None => t(msg!("No audio")).to_owned(),
+        ScreenShareAudioSourceMode::Specific if !video.audio_include_sources.is_empty() => tf!(
+            msg!("{length, plural, one {# app} other {# apps}}"),
+            length = video.audio_include_sources.len()
+        ),
+        _ => t(msg!("Entire system")).to_owned(),
     })
 }
 
@@ -764,7 +779,7 @@ fn view<'a>(
             title,
             description,
             Some(
-                buttons::primary(OPEN_SYSTEM_PICKER)
+                buttons::primary(t(OPEN_SYSTEM_PICKER))
                     .width(Length::Shrink)
                     .on_press(ShareMessage::Picker(Message::OpenSystemPicker)),
             ),
@@ -944,7 +959,7 @@ fn card_view<'a>(
             ..container::Style::default()
         });
     let pill = container(
-        text(SHARE_SCREEN)
+        text(t(SHARE_SCREEN))
             .size(TAB_TEXT)
             .line_height(Pixels(TAB_LINE_HEIGHT))
             .font(FONT_SANS_BOLD)
@@ -1071,14 +1086,14 @@ fn device_card_view<'a>(
     let picture: Element<'a, ShareMessage> = if card.selected && no_picture {
         stack![
             picture,
-            container(
-                text(device::NO_PICTURE)
+            container(text_align_x(
+                text(t(device::NO_PICTURE))
                     .size(SUBTITLE_TEXT)
                     .line_height(1.3)
                     .font(FONT_SANS_SEMIBOLD)
-                    .align_x(Center)
                     .color(Color::WHITE),
-            )
+                Center,
+            ),)
             .padding(16)
             .center(Fill)
             .style(|_: &Theme| container::Style {
@@ -1125,7 +1140,7 @@ fn device_card_view<'a>(
             color: Some(fade(theme.colors().text_primary)),
         });
     let names = column![title].push(disabled.then(|| {
-        text(IN_USE_AS_CAMERA)
+        text(t(IN_USE_AS_CAMERA))
             .size(SUBTITLE_TEXT)
             .wrapping(Wrapping::None)
             .style(move |theme: &Theme| text::Style {
@@ -1148,7 +1163,7 @@ fn device_card_view<'a>(
         return column![base, body].width(Fill).into();
     }
     let pill = container(
-        text(SELECT)
+        text(t(SELECT))
             .size(TAB_TEXT)
             .line_height(Pixels(TAB_LINE_HEIGHT))
             .font(FONT_SANS_BOLD)
@@ -1206,17 +1221,21 @@ fn state_view<'a>(
             .style(|theme: &Theme, _| svg::Style {
                 color: Some(theme.colors().text_secondary),
             }),
-        text(title)
-            .size(STATE_HEADING)
-            .line_height(1.2)
-            .font(FONT_SANS_BOLD)
-            .align_x(Center)
-            .width(Length::Shrink),
-        text(description)
-            .size(STATE_TEXT)
-            .line_height(1.45)
-            .align_x(Center)
-            .style(palette::text::secondary),
+        text_align_x(
+            text(t(title))
+                .size(STATE_HEADING)
+                .line_height(1.2)
+                .font(FONT_SANS_BOLD)
+                .width(Length::Shrink),
+            Center,
+        ),
+        text_align_x(
+            text(tf!(description, productName = PRODUCT_NAME))
+                .size(STATE_TEXT)
+                .line_height(1.45)
+                .style(palette::text::secondary),
+            Center,
+        ),
     ]
     .push(action)
     .spacing(STATE_GAP)
@@ -1250,17 +1269,17 @@ fn footer<'a>(model: &PickerModel, pad: f32) -> Element<'a, ShareMessage> {
     .spacing(SUMMARY_GAP)
     .width(Fill);
     let notice = row![
-        text(if model.previews_enabled {
+        text(t(if model.previews_enabled {
             PREVIEWS_ENABLED
         } else {
             PREVIEWS_DISABLED
-        })
+        }))
         .size(NOTICE_TEXT)
         .wrapping(Wrapping::None)
         .style(palette::text::secondary),
     ]
     .push(model.previews_enabled.then(|| {
-        buttons::secondary(DISABLE_PREVIEWS)
+        buttons::secondary(t(DISABLE_PREVIEWS))
             .width(Length::Shrink)
             .height(SMALL_BUTTON_HEIGHT)
             .padding(Padding {
@@ -1275,7 +1294,7 @@ fn footer<'a>(model: &PickerModel, pad: f32) -> Element<'a, ShareMessage> {
     .align_y(Center);
     // `.streamButton`: on the Devices tab, enabled once a device is selected.
     let stream = (model.tab == Tab::Devices).then(|| {
-        buttons::primary(STREAM)
+        buttons::primary(t(STREAM))
             .width(STREAM_BUTTON_MIN)
             .on_press_maybe(
                 model

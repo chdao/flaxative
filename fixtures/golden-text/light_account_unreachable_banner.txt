@@ -1,0 +1,7 @@
+fluxer.ex…
+1
+localhost…
+Aren't you supposed to be sleeping?
+KITKATZ
+Connection issues with localhost:4568?
+Log out

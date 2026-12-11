@@ -11,6 +11,7 @@ use std::fmt;
 
 use flaxative_core::App;
 use flaxative_core::shell::companion::{CONTROL_SWITCH, companion_section};
+use flaxative_i18n::{msg, t};
 use iced::widget::{column, container, row, text};
 use iced::{Center, Fill, Pixels};
 use url::Url;
@@ -25,11 +26,18 @@ use crate::widgets::button;
 pub const STATUS_ENDPOINT: &str = "ws://127.0.0.1:21863/status";
 /// The panel's heading, its description, its switch and the URL's label (the fork's local
 /// status API); the settings search finds them by these too (#1252).
-pub const TITLE: &str = "Companion apps";
-pub const DESCRIPTION: &str = "Lets apps on this computer, such as stream deck plugins, see \
-     your voice status: who is in your channel and who is talking.";
-pub const ENABLE: &str = "Enable local status API";
-pub const CONNECTION_URL: &str = "Connection URL";
+pub const TITLE: &str = msg!("Companion apps");
+pub const DESCRIPTION: &str = msg!(
+    "Lets apps on this computer, such as stream deck plugins, see your voice status: who is in your channel and who is talking."
+);
+pub const ENABLE: &str = msg!("Enable local status API");
+pub const CONNECTION_URL: &str = msg!("Connection URL");
+/// The buttons next to the URL, and the sentence under it.
+pub const COPY: &str = msg!("Copy");
+pub const REGENERATE: &str = msg!("Regenerate");
+pub const TOKEN_NOTE: &str = msg!(
+    "The URL includes your access token. Regenerating the token disconnects apps that use the current one."
+);
 /// What stands in for the token on screen.
 const MASK: &str = "••••••••";
 
@@ -84,7 +92,7 @@ pub fn connection_url(token: &str) -> String {
 /// Draws the companion apps panel.
 pub fn view<'a>(model: &CompanionAppsModel) -> Element<'a, Message> {
     let spacing = DARK.spacing;
-    let mut content = column![switch(ENABLE, model.enabled, Message::StatusApiToggled,)]
+    let mut content = column![switch(t(ENABLE), model.enabled, Message::StatusApiToggled,)]
         .spacing(spacing.s4)
         .width(Fill);
     if model.enabled {
@@ -98,7 +106,7 @@ pub fn view<'a>(model: &CompanionAppsModel) -> Element<'a, Message> {
             );
         }
         content = content.push(switch(
-            CONTROL_SWITCH,
+            t(CONTROL_SWITCH),
             model.control,
             Message::StatusApiControlToggled,
         ));
@@ -111,7 +119,7 @@ pub fn view<'a>(model: &CompanionAppsModel) -> Element<'a, Message> {
         .width(Fill)
         .padding([10, 16])
         .style(field_style);
-        let label = text(CONNECTION_URL)
+        let label = text(t(CONNECTION_URL))
             .size(BODY_SIZE)
             .line_height(Pixels(BODY_LINE_HEIGHT))
             .font(FONT_SANS_MEDIUM);
@@ -121,8 +129,8 @@ pub fn view<'a>(model: &CompanionAppsModel) -> Element<'a, Message> {
                     label,
                     row![
                         url,
-                        button::secondary("Copy").on_press(Message::CopyStatusUrl),
-                        button::secondary("Regenerate")
+                        button::secondary(t(COPY)).on_press(Message::CopyStatusUrl),
+                        button::secondary(t(REGENERATE))
                             .style(palette::button::danger)
                             .width(112)
                             .on_press(Message::RegenerateStatusToken),
@@ -132,12 +140,9 @@ pub fn view<'a>(model: &CompanionAppsModel) -> Element<'a, Message> {
                 ]
                 .spacing(spacing.s2),
             )
-            .push(body_text(
-                "The URL includes your access token. Regenerating the token disconnects apps \
-                 that use the current one.",
-            ));
+            .push(body_text(t(TOKEN_NOTE)));
     }
-    section(TITLE, Some(DESCRIPTION), Some(content.into()))
+    section(t(TITLE), Some(t(DESCRIPTION)), Some(content.into()))
 }
 
 /// The port warning's colour (`.warning { color: var(--status-warning) }`).

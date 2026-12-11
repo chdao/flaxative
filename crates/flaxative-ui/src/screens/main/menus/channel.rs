@@ -4,15 +4,16 @@
 //! `flaxative_core::menus::{channel, category}`'s.
 
 use flaxative_core::menus::MenuItem;
+use flaxative_i18n::msg;
 
 /// `CHANNEL_LINK_COPIED_DESCRIPTOR`.
-pub const CHANNEL_LINK_COPIED: &str = "Channel link copied";
+pub const CHANNEL_LINK_COPIED: &str = msg!("Channel link copied");
 /// `LINK_COPIED_TO_CLIPBOARD_DESCRIPTOR`: a link channel's "Copy link".
-pub const LINK_COPIED: &str = "Link copied to clipboard";
+pub const LINK_COPIED: &str = msg!("Link copied to clipboard");
 /// `CHANNEL_ID_COPIED_DESCRIPTOR`.
-pub const CHANNEL_ID_COPIED: &str = "Channel ID copied";
+pub const CHANNEL_ID_COPIED: &str = msg!("Channel ID copied");
 /// `CATEGORY_ID_COPIED_DESCRIPTOR`.
-pub const CATEGORY_ID_COPIED: &str = "Category ID copied";
+pub const CATEGORY_ID_COPIED: &str = msg!("Category ID copied");
 
 /// The toast after a click on `item`, when it is a copy row of the channel or category menu.
 #[must_use]

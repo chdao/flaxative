@@ -16,6 +16,7 @@
 
 use std::fmt;
 
+use flaxative_i18n::{msg, t};
 use fluxer_proto::Snowflake;
 use fluxer_proto::Timestamp;
 use fluxer_proto::models::{PASSWORD_MAX, PASSWORD_MIN, RecoveryKitStatus};
@@ -33,28 +34,28 @@ use crate::ids::EffectId;
 use crate::session::Session;
 
 /// `PASSWORDS_DO_NOT_MATCH_DESCRIPTOR` (`i18n/utils/CommonMessageDescriptors.ts:880`).
-pub const PASSWORDS_DO_NOT_MATCH: &str = "The passwords don't match.";
+pub const PASSWORDS_DO_NOT_MATCH: &str = msg!("The passwords don't match.");
 /// The server's own text for `PASSWORD_LENGTH_INVALID` with the route's limits
 /// (`packages/errors/src/i18n/ErrorI18nMessages.ts:536`, `limits.string_length_invalid`): the
 /// original leaves the length to the browser's field.
-pub const PASSWORD_LENGTH: &str = "String length must be between 8 and 256 characters.";
+pub const PASSWORD_LENGTH: &str = msg!("String length must be between 8 and 256 characters.");
 /// The success toast (`user/components/modals/PasswordChangeModal.tsx:152`).
-pub const PASSWORD_CHANGED: &str = "Password changed";
+pub const PASSWORD_CHANGED: &str = msg!("Password changed");
 /// The password row on an email-identity instance (new string, Settings spec §8.2).
-pub const CHANGE_PASSWORD_IN_WEB_APP: &str = "Change your password in the web app.";
+pub const CHANGE_PASSWORD_IN_WEB_APP: &str = msg!("Change your password in the web app.");
 /// `RECOVERY_KIT_ERROR_DESCRIPTOR` (`account_security_tab/RecoveryKitSettings.tsx:21`).
-pub const RECOVERY_KIT_ERROR: &str = "Could not create a recovery kit";
+pub const RECOVERY_KIT_ERROR: &str = msg!("Could not create a recovery kit");
 /// `RECOVERY_KIT_CREATE_FAILED_DESCRIPTOR` (`RecoveryKitCommands.ts`): the kit offered after a
 /// sign-up could not be made (#1352).
 pub const SIGNUP_KIT_ERROR: &str =
-    "Couldn't create your recovery kit. You can create one later in your account settings.";
+    msg!("Couldn't create your recovery kit. You can create one later in your account settings.");
 /// The confirm before a new kit (`RecoveryKitSettings.tsx:26`).
-pub const NEW_KIT_TITLE: &str = "Create a new recovery kit?";
+pub const NEW_KIT_TITLE: &str = msg!("Create a new recovery kit?");
 /// Its description (`RecoveryKitSettings.tsx:30`).
 pub const NEW_KIT_DESCRIPTION: &str =
-    "Your current kit stops working as soon as the new one is created.";
+    msg!("Your current kit stops working as soon as the new one is created.");
 /// Its primary button, also the row's button while a kit exists (`RecoveryKitSettings.tsx:34`).
-pub const NEW_KIT_CONFIRM: &str = "Create a new kit";
+pub const NEW_KIT_CONFIRM: &str = msg!("Create a new kit");
 
 /// What the user typed into a secret field (a password, a code), on its way from the view
 /// into one request. Compared as itself; its `Debug` is `Typed(..)`.
@@ -341,7 +342,7 @@ fn reduce_account(
         // page offers a new one, and the alert shows again.
         CoreEvent::Api(ApiResult::PasswordChanged) => {
             state.password = None;
-            admin.toast = Some(PASSWORD_CHANGED.to_owned());
+            admin.toast = Some(t(PASSWORD_CHANGED).to_owned());
             state.kit = Some(RecoveryKitStatus {
                 has_recovery_kit: false,
                 created_at: None,
@@ -567,9 +568,9 @@ fn on_outcome(
             if let Some(error) = failure {
                 state.kit_confirm = false;
                 admin.toast = Some(if offered {
-                    SIGNUP_KIT_ERROR.to_owned()
+                    t(SIGNUP_KIT_ERROR).to_owned()
                 } else {
-                    error_text(error, RECOVERY_KIT_ERROR)
+                    error_text(error, t(RECOVERY_KIT_ERROR))
                 });
             }
         }

@@ -46,6 +46,9 @@ impl<Message> Frame<'_, Message> {
 
 impl Harness {
     pub fn new() -> Self {
+        // Under `cargo xtask i18n coverage`, the pseudo-locale before the first view is built
+        // (a no-op otherwise).
+        flaxative_ui::testing::ledger::enter();
         {
             let mut font_system = iced::advanced::graphics::text::font_system()
                 .write()

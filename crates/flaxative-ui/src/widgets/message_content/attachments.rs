@@ -29,6 +29,7 @@ use std::time::Duration;
 
 use flaxative_core::chat::media::is_visual;
 use flaxative_core::{App, Auth};
+use flaxative_i18n::{msg, t};
 use fluxer_proto::models::RenderSpoilers;
 use fluxer_proto::{Attachment, Message as ProtoMessage, Permissions, Snowflake};
 use iced::widget::image::Handle;
@@ -42,6 +43,7 @@ use super::mosaic::{self, Placement};
 use super::{MediaPolicy, audio, file_card, spoiler};
 use crate::Element;
 use crate::images::{Images, placeholder_from_thumbhash};
+use crate::screens::main::modals::centre_lines;
 use crate::theme::Theme;
 use crate::theme::fonts::FONT_SANS_SEMIBOLD;
 use crate::theme::icons::{self, IconName};
@@ -54,7 +56,7 @@ pub const MAX_WIDTH: u32 = 550;
 /// `ATTACHMENT_MAX_HEIGHT`.
 pub const MAX_HEIGHT: u32 = 350;
 /// `THIS_ATTACHMENT_HAS_EXPIRED_DESCRIPTOR`.
-pub const EXPIRED_TEXT: &str = "This attachment has expired";
+pub const EXPIRED_TEXT: &str = msg!("This attachment has expired");
 /// The badge of a picture with alt text (`AltTextBadge.tsx`).
 pub const ALT_TEXT: &str = "ALT";
 /// `MIN_USEFUL_MEDIA_SIZE`: a picture fitted smaller than this either way is a file card.
@@ -135,20 +137,20 @@ pub enum HoverTool {
 }
 
 impl HoverTool {
-    /// The tooltip.
+    /// The tooltip, in the interface language.
     #[must_use]
     pub fn label(self) -> &'static str {
-        match self {
+        t(match self {
             HoverTool::Delete => DELETE_TEXT,
             HoverTool::Download => file_card::DOWNLOAD_TEXT,
             HoverTool::Favorite { saved: false } => audio::ADD_TO_FAVORITES,
             HoverTool::Favorite { saved: true } => audio::REMOVE_FROM_FAVORITES,
-        }
+        })
     }
 }
 
 /// The hover toolbar's "Delete" (`DELETE_DESCRIPTOR` of `MediaContainer.tsx`).
-pub const DELETE_TEXT: &str = "Delete";
+pub const DELETE_TEXT: &str = msg!("Delete");
 
 /// The buttons of `media`'s hover toolbar, in order.
 #[must_use]
@@ -1258,14 +1260,11 @@ fn hover_toolbar<'a>(media: &Media) -> Option<Element<'a, Message>> {
 /// `content` dimmed under "This attachment has expired" (`.expiredOverlay`: 70 %
 /// `--background-primary`, `--text-secondary` at 0.9 rem).
 pub fn expired_over<'a>(content: Element<'a, Message>) -> Element<'a, Message> {
-    let overlay = container(
-        text(EXPIRED_TEXT)
-            .size(14.4)
-            .align_x(Alignment::Center)
-            .style(|theme: &Theme| text::Style {
-                color: Some(theme.colors().text_secondary),
-            }),
-    )
+    let overlay = container(centre_lines(text(t(EXPIRED_TEXT)).size(14.4).style(
+        |theme: &Theme| text::Style {
+            color: Some(theme.colors().text_secondary),
+        },
+    )))
     .center(Length::Fill)
     .padding(12)
     .style(|theme: &Theme| container::Style {

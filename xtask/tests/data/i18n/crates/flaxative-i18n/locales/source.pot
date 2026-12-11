@@ -1,0 +1,32 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: cargo xtask i18n extract\n"
+
+#: crates/flaxative-ui/src/lib.rs
+msgid "Delete"
+msgstr ""
+
+#: crates/flaxative-ui/src/lib.rs
+msgctxt "keyboard-key-name"
+msgid "Delete"
+msgstr ""
+
+#: crates/flaxative-ui/src/helper.rs
+msgctxt "greet"
+msgid "Hi there {0}"
+msgstr ""
+
+#: crates/flaxative-ui/src/lib.rs
+msgid "Time format"
+msgstr ""
+
+#: crates/flaxative-ui/src/lib.rs
+msgid "Welcome back, {name}!"
+msgstr ""
+
+#: crates/flaxative-core/src/lib.rs
+msgctxt "forum-card-footer"
+msgid "{count, plural, one {# new} other {# new}}"
+msgstr ""

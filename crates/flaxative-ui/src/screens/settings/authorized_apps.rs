@@ -14,6 +14,7 @@ use std::fmt;
 
 use flaxative_core::settings::security::SecurityAction;
 use flaxative_core::{App, UserAction};
+use flaxative_i18n::{msg, t, tf};
 use fluxer_proto::Snowflake;
 use iced::widget::text::LineHeight;
 use iced::widget::{Column, checkbox, column, container, text};
@@ -29,40 +30,37 @@ use crate::theme::{DARK, Theme, palette};
 use crate::widgets::modal;
 
 /// `FAILED_TO_LOAD_AUTHORIZED_APPLICATIONS_DESCRIPTOR` (`AuthorizedAppsTab.tsx:42`).
-pub const FAILED_TO_LOAD: &str = "Failed to load authorized applications";
+pub const FAILED_TO_LOAD: &str = msg!("Failed to load authorized applications");
 /// `AuthorizedAppsTab.tsx:429`.
-pub const NO_AUTHORIZED_APPLICATIONS: &str = "No authorized applications";
+pub const NO_AUTHORIZED_APPLICATIONS: &str = msg!("No authorized applications");
 /// `AuthorizedAppsTab.tsx:430`.
-pub const NONE_AUTHORIZED: &str = "You haven't authorized any applications to access your account.";
+pub const NONE_AUTHORIZED: &str =
+    msg!("You haven't authorized any applications to access your account.");
 /// `VIEW_PERMISSIONS_DESCRIPTOR` (`AuthorizedAppsTab.tsx:47`).
-pub const VIEW_PERMISSIONS: &str = "View permissions";
+pub const VIEW_PERMISSIONS: &str = msg!("View permissions");
 /// `REVOKE_ACCESS_DESCRIPTOR` (`AuthorizedAppsTab.tsx:51`).
-pub const REVOKE_ACCESS: &str = "Revoke access";
+pub const REVOKE_ACCESS: &str = msg!("Revoke access");
 /// `REVOKE_ALL_APPS_DESCRIPTOR` (`AuthorizedAppsTab.tsx:59`).
-pub const REVOKE_ALL_APPS: &str = "Revoke all apps";
+pub const REVOKE_ALL_APPS: &str = msg!("Revoke all apps");
 
 /// `REVOKE_SELECTED_APPS_DESCRIPTOR` (`AuthorizedAppsTab.tsx:55`) and the revoke modal's
 /// title (`:121-127`): "Revoke 1 app", "Revoke 2 apps".
 #[must_use]
 pub fn revoke_n(count: usize) -> String {
-    if count == 1 {
-        "Revoke 1 app".to_owned()
-    } else {
-        format!("Revoke {count} apps")
-    }
+    tf!(
+        msg!("{count, plural, one {Revoke # app} other {Revoke # apps}}"),
+        count = count
+    )
 }
 
 /// The revoke modal's text (`AuthorizedAppsTab.tsx:151-160`).
 #[must_use]
 pub fn revoke_description(count: usize) -> String {
-    let applications = if count == 1 {
-        "application"
-    } else {
-        "applications"
-    };
-    format!(
-        "This will revoke access for the selected {applications}. They will no longer be able \
-         to access your account."
+    tf!(
+        msg!(
+            "This will revoke access for the selected {appCount, plural, one {application} other {applications}}. They will no longer be able to access your account."
+        ),
+        appCount = count
     )
 }
 
@@ -72,11 +70,13 @@ pub fn revoke_description(count: usize) -> String {
 #[must_use]
 pub fn scope_description(scope: &str) -> Option<&'static str> {
     Some(match scope {
-        "identify" => "Access your basic profile information (username, avatar, etc.)",
-        "email" => "View your email address",
-        "guilds" => "View the communities you are a member of",
-        "connections" => "View your connected accounts",
-        "bot" => "Add a bot to a community with requested permissions",
+        "identify" => t(msg!(
+            "Access your basic profile information (username, avatar, etc.)"
+        )),
+        "email" => t(msg!("View your email address")),
+        "guilds" => t(msg!("View the communities you are a member of")),
+        "connections" => t(msg!("View your connected accounts")),
+        "bot" => t(msg!("Add a bot to a community with requested permissions")),
         _ => return None,
     })
 }
@@ -183,9 +183,9 @@ pub fn model(app: &App) -> AppsModel {
                 id,
                 name: authorization.application.name.clone(),
                 // `getFormattedShortDate` (`AuthorizedAppsTab.tsx:71-73,254`).
-                authorized_on: format!(
-                    "Authorized on {}",
-                    flaxative_core::time::format::short_date(
+                authorized_on: tf!(
+                    msg!("Authorized on {authorizedOn}"),
+                    authorizedOn = flaxative_core::time::format::short_date(
                         authorization.authorized_at.as_offset_date_time(),
                         app.utc_offset(),
                         settings,
@@ -234,18 +234,18 @@ pub fn view<'a>(model: &AppsModel) -> Element<'a, Message> {
         return slate(
             IconName::WarningCircle,
             &Notice {
-                title: Some(FAILED_TO_LOAD),
-                description: FAILED_TO_LOAD,
+                title: Some(t(FAILED_TO_LOAD)),
+                description: t(FAILED_TO_LOAD),
             },
-            Some((TRY_AGAIN, Message::Retry)),
+            Some((t(TRY_AGAIN), Message::Retry)),
         );
     }
     if model.apps.is_empty() {
         return slate(
             IconName::AppWindow,
             &Notice {
-                title: Some(NO_AUTHORIZED_APPLICATIONS),
-                description: NONE_AUTHORIZED,
+                title: Some(t(NO_AUTHORIZED_APPLICATIONS)),
+                description: t(NONE_AUTHORIZED),
             },
             None,
         );
@@ -257,7 +257,7 @@ pub fn view<'a>(model: &AppsModel) -> Element<'a, Message> {
             Some(Message::RevokeSelected),
         )
     } else {
-        small_button(REVOKE_ALL_APPS, Kind::Danger, Some(Message::RevokeAll))
+        small_button(t(REVOKE_ALL_APPS), Kind::Danger, Some(Message::RevokeAll))
     };
     column![
         Column::with_children(model.apps.iter().map(app_card)).spacing(LIST_GAP),
@@ -344,7 +344,7 @@ pub fn permissions_view<'a>(model: &PermissionsView) -> Element<'a, Message> {
     }))
     .spacing(spacing.s2);
     modal::card(
-        &format!("Permissions for {}", model.name),
+        &tf!(msg!("Permissions for {0}"), 0 = model.name),
         Some(Message::ClosePermissions),
         tags.into(),
         Vec::new(),
@@ -365,7 +365,7 @@ pub fn over<'a, M: Clone + 'a>(
         let card = confirm_card(
             &revoke_n(count),
             revoke_description(count),
-            (CONTINUE, Kind::Danger),
+            (t(CONTINUE), Kind::Danger),
             confirm.submitting,
             (Message::ConfirmRevoke, Message::CancelRevoke),
         )

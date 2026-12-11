@@ -1,0 +1,42 @@
+Search settings…
+YOUR ACCOUNT
+Profile
+Account
+Accounts
+Privacy
+Connections
+Authorized apps
+Blocked users
+Devices
+APP SETTINGS
+Appearance
+Themes
+Notifications
+Chat
+Voice & video
+Accessibility
+Language
+Shortcuts
+Desktop app
+Advanced
+DEVELOPER
+Applications
+Sign-in details
+Save a recovery kit
+If you forget your password, a recovery kit is the only way back into your account.
+Create recovery kit
+Not now
+Password
+Last changed: 10/2/2026, 4:20 PM
+Change password
+Recovery kit
+You don't have a recovery kit yet
+Create recovery kit
+Log out
+Danger zone
+Disable account
+Temporarily disable your account. You can reactivate it later by signing back in.
+Disable account
+Delete account
+Permanently delete your account and all associated data. This action cannot be undone.
+Delete account

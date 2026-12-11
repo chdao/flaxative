@@ -35,6 +35,7 @@
 
 use flaxative_core::invites::{self, InviteButton, InviteCard, InviteCardModel};
 use flaxative_core::{App, InviteAction, UserAction, media_urls};
+use flaxative_i18n::{msg, t};
 use fluxer_proto::Snowflake;
 use iced::widget::text::{LineHeight, Wrapping};
 use iced::widget::{Column, Row, button, column, container, row, space, svg, text};
@@ -314,9 +315,9 @@ pub fn unresolved(app: &App) -> Vec<UserAction> {
 
 /// `INVITE_MASKED_DESCRIPTOR` (`channel/components/InviteEmbed.tsx:109-112`): the title of
 /// a card while streaming privacy masks invite links.
-pub const INVITE_MASKED: &str = "Invite masked";
+pub const INVITE_MASKED: &str = msg!("Invite masked");
 /// `THIS_INVITE_IS_MASKED_WHILE_SHARING_DESCRIPTOR` (`InviteEmbed.tsx:113-116`).
-pub const INVITE_MASKED_HELP: &str = "This invite is hidden while sharing is protected.";
+pub const INVITE_MASKED_HELP: &str = msg!("This invite is hidden while sharing is protected.");
 
 /// The cards of a message as the store has them, or, while streaming privacy masks invite
 /// links (Settings plan Task 22), one hidden card per invite (`InviteHiddenState`).
@@ -358,14 +359,14 @@ pub fn hidden_card<'a>() -> Element<'a, Message> {
     .center(ICON)
     .style(|theme: &Theme| disc(theme.colors().background_tertiary))
     .into();
-    let header = text(INVITE_MASKED)
+    let header = text(t(INVITE_MASKED))
         .size(TITLE_SIZE)
         .line_height(LineHeight::Absolute(TITLE_LINE.into()))
         .font(FONT_SANS_SEMIBOLD)
         .wrapping(Wrapping::None)
         .style(palette::text::default)
         .into();
-    let body = text(INVITE_MASKED_HELP)
+    let body = text(t(INVITE_MASKED_HELP))
         .size(STAT_SIZE)
         .line_height(LineHeight::Relative(1.2))
         .style(tertiary)
@@ -439,13 +440,13 @@ pub fn card<'a>(model: &InviteCardModel, pictures: Pictures<'_>) -> Element<'a, 
             .style(|theme: &Theme| disc(theme.colors().background_tertiary))
             .into(),
             column![
-                text(invites::UNKNOWN_INVITE_TITLE)
+                text(t(invites::UNKNOWN_INVITE_TITLE))
                     .size(TITLE_SIZE)
                     .line_height(LineHeight::Absolute(TITLE_LINE.into()))
                     .font(FONT_SANS_SEMIBOLD)
                     .wrapping(Wrapping::None)
                     .style(palette::text::danger),
-                text(invites::UNKNOWN_INVITE_HELP)
+                text(t(invites::UNKNOWN_INVITE_HELP))
                     .size(HELP_SIZE)
                     .line_height(LineHeight::Relative(1.2))
                     .style(tertiary),
@@ -455,7 +456,7 @@ pub fn card<'a>(model: &InviteCardModel, pictures: Pictures<'_>) -> Element<'a, 
             None,
             action(
                 &InviteButton {
-                    label: invites::UNKNOWN_INVITE_BUTTON.to_owned(),
+                    label: t(invites::UNKNOWN_INVITE_BUTTON).to_owned(),
                     enabled: false,
                 },
                 &model.code,

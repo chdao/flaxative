@@ -25,6 +25,7 @@ use flaxative_core::voice::{
     PTT_RELEASE_DELAY_DEFAULT_MS, TransmitMode, VoiceProcessingMode, VoiceSettingChange,
     VoiceSettings,
 };
+use flaxative_i18n::{msg, t, tc, tf};
 use iced::advanced::layout::{self, Layout};
 use iced::advanced::widget::{Tree, tree};
 use iced::advanced::{Clipboard, Shell, Widget, renderer};
@@ -40,42 +41,44 @@ use crate::theme::fonts::FONT_SANS_MEDIUM;
 use crate::theme::{DARK, Theme, palette};
 
 /// The section's title.
-pub const TITLE: &str = "Voice processing";
+pub const TITLE: &str = msg!("Voice processing");
 /// The release delays offered (`PUSH_TO_TALK_RELEASE_DELAY_OPTIONS`), in milliseconds.
 pub const RELEASE_DELAYS: [u16; 7] = [20, 100, 250, 500, 1000, 1500, 2000];
 /// The recorder's texts (`KeybindRecorder.tsx`).
-pub const RECORDER_IDLE: &str = "Click to record";
-pub const RECORDER_RECORDING: &str = "Press a shortcut…";
+pub const RECORDER_IDLE: &str = msg!("Click to record");
+pub const RECORDER_RECORDING: &str = msg!("Press a shortcut…");
 /// What direct input says about push-to-talk.
 pub const PTT_IGNORED: &str =
-    "Push-to-talk is ignored in direct input. Switch to focused voice or custom to use it.";
+    msg!("Push-to-talk is ignored in direct input. Switch to focused voice or custom to use it.");
 /// What push-to-talk says about the mute button.
-pub const PTT_MUTE_NOTE: &str = "While push-to-talk is on, your shortcut controls your microphone, so the mute button is \
-     disabled.";
+pub const PTT_MUTE_NOTE: &str = msg!(
+    "While push-to-talk is on, your shortcut controls your microphone, so the mute button is disabled."
+);
 
 /// The push-to-talk switch, its shortcut and release delay (`VoiceProcessingTab.tsx`); the
 /// settings search finds them by these too (#1252).
-pub const PUSH_TO_TALK: &str = "Push-to-talk";
-pub const SHORTCUT: &str = "Shortcut";
-pub const RELEASE_DELAY: &str = "Release delay";
-pub const RELEASE_DELAY_DESCRIPTION: &str = "Keep transmitting briefly after release.";
+pub const PUSH_TO_TALK: &str = msg!("Push-to-talk");
+pub const SHORTCUT: &str = msg!("Shortcut");
+pub const RELEASE_DELAY: &str = msg!("Release delay");
+pub const RELEASE_DELAY_DESCRIPTION: &str = msg!("Keep transmitting briefly after release.");
 /// The custom profile's controls.
-pub const AUTO_THRESHOLD: &str = "Auto-set activity threshold";
-pub const ACTIVITY_THRESHOLD: &str = "Activity threshold";
+pub const AUTO_THRESHOLD: &str = msg!("Auto-set activity threshold");
+pub const ACTIVITY_THRESHOLD: &str = msg!("Activity threshold");
 /// What the settings search finds the threshold rows by, besides their labels.
 pub const THRESHOLD_KEYWORDS: [&str; 4] = [
-    "Sensitivity",
-    "Mic sensitivity",
-    "Voice detection",
-    "Voice activity",
+    msg!("Sensitivity"),
+    msg!("Mic sensitivity"),
+    msg!("Voice detection"),
+    msg!("Voice activity"),
 ];
-pub const NOISE_SUPPRESSION: &str = "Noise suppression";
-pub const ECHO_CANCELLATION: &str = "Echo cancellation";
-pub const STEREO_MICROPHONE: &str = "Stereo microphone";
-pub const STEREO_MICROPHONE_DESCRIPTION: &str = "Sends both channels of a stereo microphone. \
-     Needs all processing off and a channel at 64 kbps or higher.";
-pub const AUTO_GAIN: &str = "Automatic gain control";
-pub const AUTO_GAIN_DESCRIPTION: &str = "Evens out your mic volume so you are not too quiet.";
+pub const NOISE_SUPPRESSION: &str = msg!("Noise suppression");
+pub const ECHO_CANCELLATION: &str = msg!("Echo cancellation");
+pub const STEREO_MICROPHONE: &str = msg!("Stereo microphone");
+pub const STEREO_MICROPHONE_DESCRIPTION: &str = msg!(
+    "Sends both channels of a stereo microphone. Needs all processing off and a channel at 64 kbps or higher."
+);
+pub const AUTO_GAIN: &str = msg!("Automatic gain control");
+pub const AUTO_GAIN_DESCRIPTION: &str = msg!("Evens out your mic volume so you are not too quiet.");
 
 /// What the section shows.
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -190,10 +193,10 @@ pub fn fallback(
     status: Option<&DenoiseStatus>,
 ) -> Option<String> {
     if !backend.is_implemented() {
-        return Some(format!(
-            "{} could not start. Using {} instead.",
-            backend_label(backend),
-            backend_label(NoiseSuppressionBackend::Rnnoise)
+        return Some(tf!(
+            msg!("{requestedLabel} could not start. Using {effectiveLabel} instead."),
+            requestedLabel = backend_text(backend),
+            effectiveLabel = backend_text(NoiseSuppressionBackend::Rnnoise)
         ));
     }
     let requested = backend.resolve();
@@ -201,31 +204,32 @@ pub fn fallback(
         DenoiseStatus::Starting {
             requested: starting,
             standing_in,
-        } if *starting == requested => Some(format!(
-            "Using {} until {} is ready.",
-            denoise_label(*standing_in),
-            backend_label(backend)
+        } if *starting == requested => Some(tf!(
+            msg!("Using {effectiveLabel} until {requestedLabel} is ready."),
+            effectiveLabel = backend_text(denoise_backend(*standing_in)),
+            requestedLabel = backend_text(backend)
         )),
         DenoiseStatus::Failed {
             requested: failed,
             standing_in,
             reason,
-        } if *failed == requested => Some(format!(
-            "{} could not start: {reason}. Using {} instead.",
-            backend_label(backend),
-            denoise_label(*standing_in)
+        } if *failed == requested => Some(tf!(
+            msg!("{requestedLabel} could not start: {reason}. Using {effectiveLabel} instead."),
+            requestedLabel = backend_text(backend),
+            reason = reason,
+            effectiveLabel = backend_text(denoise_backend(*standing_in))
         )),
         _ => None,
     }
 }
 
-/// The settings' name of what the engine runs.
-const fn denoise_label(denoise: Denoise) -> &'static str {
-    backend_label(match denoise {
+/// The backend whose name the settings give to what the engine runs.
+const fn denoise_backend(denoise: Denoise) -> NoiseSuppressionBackend {
+    match denoise {
         Denoise::Rnnoise => NoiseSuppressionBackend::Rnnoise,
         Denoise::DeepFilter => NoiseSuppressionBackend::DeepFilter,
         Denoise::None => NoiseSuppressionBackend::None,
-    })
+    }
 }
 
 /// The offered release delay nearest to `ms` (`getNearestPushToTalkReleaseDelay`).
@@ -238,37 +242,62 @@ pub fn nearest_release_delay(ms: u16) -> u16 {
         .unwrap_or(PTT_RELEASE_DELAY_DEFAULT_MS)
 }
 
-/// A profile's name and description (`profileOptions`).
+/// A profile's name and description (`profileOptions`), in English (the settings search
+/// keys its rows by them); "Custom" is in [`PROFILE_CONTEXT`]. [`view`] translates them.
 #[must_use]
 pub const fn profile_text(mode: VoiceProcessingMode) -> (&'static str, &'static str) {
     match mode {
         VoiceProcessingMode::Voice => (
-            "Focused voice",
-            "Recommended. Cleans up your mic for clear speech.",
+            msg!("Focused voice"),
+            msg!("Recommended. Cleans up your mic for clear speech."),
         ),
         VoiceProcessingMode::Studio => (
-            "Direct input",
-            "Sends your audio untouched. Best if you're using external audio software.",
+            msg!("Direct input"),
+            msg!("Sends your audio untouched. Best if you're using external audio software."),
         ),
         VoiceProcessingMode::Custom => (
-            "Custom",
-            "Adjust each setting yourself: noise suppression, echo cancellation, and gain.",
+            msg!(ctx: "voice-processing-profile", "Custom"),
+            msg!("Adjust each setting yourself: noise suppression, echo cancellation, and gain."),
         ),
     }
 }
 
-/// A noise suppression backend's name (`getNoiseSuppressionChoiceLabel`).
+/// The context of the "Custom" profile's name (`CUSTOM_DESCRIPTOR`).
+const PROFILE_CONTEXT: &str = "voice-processing-profile";
+
+/// [`profile_text`] in the interface language.
+pub(crate) fn profile_text_shown(mode: VoiceProcessingMode) -> (&'static str, &'static str) {
+    let (name, description) = profile_text(mode);
+    let name = match mode {
+        VoiceProcessingMode::Custom => tc(PROFILE_CONTEXT, name),
+        VoiceProcessingMode::Voice | VoiceProcessingMode::Studio => t(name),
+    };
+    (name, t(description))
+}
+
+/// A noise suppression backend's name (`getNoiseSuppressionChoiceLabel`), in English: "None"
+/// and "Noise gate" are messages in [`BACKEND_CONTEXT`], the others the models' names.
+/// [`backend_text`] translates it.
 #[must_use]
 pub const fn backend_label(backend: NoiseSuppressionBackend) -> &'static str {
     match backend {
-        NoiseSuppressionBackend::None => "None",
+        NoiseSuppressionBackend::None => msg!(ctx: "noise-suppression-option", "None"),
         NoiseSuppressionBackend::Standard => "WebRTC",
-        NoiseSuppressionBackend::Gate => "Noise gate",
+        NoiseSuppressionBackend::Gate => msg!(ctx: "noise-suppression-option", "Noise gate"),
         NoiseSuppressionBackend::Speex => "Speex",
         NoiseSuppressionBackend::Rnnoise => "RNNoise",
         NoiseSuppressionBackend::Gtcrn => "GTCRN",
         NoiseSuppressionBackend::DeepFilter => "DeepFilterNet",
     }
+}
+
+/// The context of the backends' names that are messages.
+const BACKEND_CONTEXT: &str = "noise-suppression-option";
+
+/// [`backend_label`] in the interface language.
+#[must_use]
+pub fn backend_text(backend: NoiseSuppressionBackend) -> &'static str {
+    tc(BACKEND_CONTEXT, backend_label(backend))
 }
 
 /// The name a key is stored under: its physical position, spelled as the web's
@@ -298,7 +327,7 @@ pub fn view<'a>(model: &ProcessingModel) -> Element<'a, Message> {
     let mut card = Column::new().spacing(spacing.s4).width(Fill);
     let mut profiles = Column::new().spacing(spacing.s3);
     for &mode in VoiceProcessingMode::ALL {
-        let (name, description) = profile_text(mode);
+        let (name, description) = profile_text_shown(mode);
         profiles = profiles.push(
             column![
                 radio(name, mode, Some(model.mode), |mode| {
@@ -331,22 +360,22 @@ pub fn view<'a>(model: &ProcessingModel) -> Element<'a, Message> {
         extra = extra.push(stereo_switch(stereo));
     }
     if model.ptt_ignored {
-        extra = extra.push(note(PTT_IGNORED));
+        extra = extra.push(note(t(PTT_IGNORED)));
     }
     if let Some(custom) = &model.custom {
         extra = extra.push(custom_view(custom));
     }
     if let Some(auto_gain) = model.auto_gain {
         extra = extra.push(switch(
-            AUTO_GAIN,
-            Some(AUTO_GAIN_DESCRIPTION),
+            t(AUTO_GAIN),
+            Some(t(AUTO_GAIN_DESCRIPTION)),
             auto_gain,
             |on| Message::Set(VoiceSettingChange::AutoGainControl(on)),
         ));
     }
     card = card.push(extra);
     section(
-        TITLE,
+        t(TITLE),
         None,
         Some(
             container(card)
@@ -361,7 +390,7 @@ pub fn view<'a>(model: &ProcessingModel) -> Element<'a, Message> {
 /// The push-to-talk switch, then its shortcut and release delay while it is on.
 fn ptt_view<'a>(ptt: &PttModel) -> Element<'a, Message> {
     let spacing = DARK.spacing;
-    let mut content = column![switch(PUSH_TO_TALK, None, ptt.enabled, |on| {
+    let mut content = column![switch(t(PUSH_TO_TALK), None, ptt.enabled, |on| {
         Message::Set(VoiceSettingChange::TransmitMode(if on {
             TransmitMode::PushToTalk
         } else {
@@ -371,16 +400,16 @@ fn ptt_view<'a>(ptt: &PttModel) -> Element<'a, Message> {
     .spacing(spacing.s3);
     if let Some(details) = &ptt.details {
         content = content
-            .push(note(PTT_MUTE_NOTE))
+            .push(note(t(PTT_MUTE_NOTE)))
             .push(control_row(
-                SHORTCUT,
+                t(SHORTCUT),
                 None,
                 ptt_recorder(details.key.as_deref()),
             ))
             .push(details.hint.as_ref().map(system_shortcuts::hint_view))
             .push(control_row(
-                RELEASE_DELAY,
-                Some(RELEASE_DELAY_DESCRIPTION),
+                t(RELEASE_DELAY),
+                Some(t(RELEASE_DELAY_DESCRIPTION)),
                 pick_list(
                     RELEASE_DELAYS.map(Delay).to_vec(),
                     Some(Delay(details.release_delay_ms)),
@@ -400,7 +429,7 @@ fn ptt_view<'a>(ptt: &PttModel) -> Element<'a, Message> {
 /// The custom profile's controls, after push-to-talk.
 fn custom_view<'a>(custom: &CustomModel) -> Element<'a, Message> {
     let mut content = column![switch(
-        AUTO_THRESHOLD,
+        t(AUTO_THRESHOLD),
         None,
         custom.vad_auto_sensitivity,
         |on| Message::Set(VoiceSettingChange::VadAutoSensitivity(on)),
@@ -408,7 +437,7 @@ fn custom_view<'a>(custom: &CustomModel) -> Element<'a, Message> {
     .spacing(DARK.spacing.s4);
     if let Some(threshold) = custom.vad_threshold {
         content = content.push(percent_slider(
-            ACTIVITY_THRESHOLD,
+            t(ACTIVITY_THRESHOLD),
             threshold,
             MAX_VAD_THRESHOLD,
             |value| Message::Set(VoiceSettingChange::VadThreshold(value)),
@@ -416,7 +445,7 @@ fn custom_view<'a>(custom: &CustomModel) -> Element<'a, Message> {
     }
     content = content
         .push(control_row(
-            NOISE_SUPPRESSION,
+            t(NOISE_SUPPRESSION),
             custom.fallback.as_deref(),
             pick_list(
                 NoiseSuppressionBackend::ALL
@@ -435,7 +464,7 @@ fn custom_view<'a>(custom: &CustomModel) -> Element<'a, Message> {
         ))
         .push(stereo_switch(custom.stereo_microphone))
         .push(switch(
-            ECHO_CANCELLATION,
+            t(ECHO_CANCELLATION),
             None,
             custom.echo_cancellation,
             |on| Message::Set(VoiceSettingChange::EchoCancellation(on)),
@@ -445,8 +474,8 @@ fn custom_view<'a>(custom: &CustomModel) -> Element<'a, Message> {
 
 fn stereo_switch<'a>(on: bool) -> Element<'a, Message> {
     switch(
-        STEREO_MICROPHONE,
-        Some(STEREO_MICROPHONE_DESCRIPTION),
+        t(STEREO_MICROPHONE),
+        Some(t(STEREO_MICROPHONE_DESCRIPTION)),
         on,
         |on| Message::Set(VoiceSettingChange::StereoMicrophone(Some(on))),
     )
@@ -490,17 +519,17 @@ struct Backend(NoiseSuppressionBackend);
 
 impl fmt::Display for Backend {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.write_str(backend_label(self.0))
+        f.write_str(backend_text(self.0))
     }
 }
 
 /// The shortcut recorder: shows `current` (or "Click to record"); a click starts recording,
 /// the next key pressed is published as the push-to-talk key, Escape or a click gives up.
 pub fn ptt_recorder<'a>(current: Option<&str>) -> Element<'a, Message> {
-    let idle = current.map_or_else(|| RECORDER_IDLE.to_owned(), key_label);
+    let idle = current.map_or_else(|| t(RECORDER_IDLE).to_owned(), key_label);
     Element::new(Recorder {
         idle: recorder_face(idle, false),
-        recording: recorder_face(RECORDER_RECORDING.to_owned(), true),
+        recording: recorder_face(t(RECORDER_RECORDING).to_owned(), true),
     })
 }
 

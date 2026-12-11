@@ -13,6 +13,7 @@ use flaxative_core::invites::{
 };
 use flaxative_core::social::{ConfirmSwitch, confirm_accept, confirm_text};
 use flaxative_core::{App, UserAction};
+use flaxative_i18n::t;
 use iced::widget::text::LineHeight;
 use iced::widget::{column, row, text, toggler};
 use iced::{Center, Fill, Pixels};
@@ -66,10 +67,10 @@ pub fn model(app: &App, state: &State) -> Option<LeaveModel> {
             })
         }
         Confirm::LeaveGuild { .. } => Some(LeaveModel {
-            title: LEAVE_COMMUNITY_TITLE.to_owned(),
-            body: LEAVE_COMMUNITY_BODY.to_owned(),
-            confirm: LEAVE_COMMUNITY_TITLE.to_owned(),
-            cancel: LEAVE_COMMUNITY_CANCEL.to_owned(),
+            title: t(LEAVE_COMMUNITY_TITLE).to_owned(),
+            body: t(LEAVE_COMMUNITY_BODY).to_owned(),
+            confirm: t(LEAVE_COMMUNITY_TITLE).to_owned(),
+            cancel: t(LEAVE_COMMUNITY_CANCEL).to_owned(),
             switch: None,
         }),
         _ => None,

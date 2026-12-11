@@ -29,13 +29,15 @@ const TEXT_SIZE: Pixels = Pixels(16.0);
 /// a test.
 const MAX_LAYOUT_PASSES: usize = 4;
 
-/// Registers the bundled fonts with iced's font system, once per process. Every renderer
+/// Registers the bundled fonts with iced's font system, once per process, with the script
+/// fonts first in its glyph fallback (`fonts::install_fallback`). Every renderer
 /// made here calls it; a test calls it itself before it builds a view that measures text
 /// while it is built (`inline_flow::measure_text`, the member list's banner scrim), or that
 /// view measures in fallback fonts when no renderer of the run exists yet (#1511).
 pub fn load_fonts() {
     static LOADED: Once = Once::new();
     LOADED.call_once(|| {
+        fonts::install_fallback();
         let mut font_system = iced::advanced::graphics::text::font_system()
             .write()
             .expect("iced's font system is not poisoned");
@@ -71,6 +73,9 @@ static GPU_SETUP: Mutex<()> = Mutex::new(());
 ///
 /// When wgpu finds no adapter (there is no software fallback here: a golden image is only
 /// comparable with frames of the same renderer), or when either side of `size` is zero.
+///
+/// In the text ledger's modes ([`crate::testing::ledger`]) the frame is laid out by the
+/// software renderer for its texts instead, and the image stands for them.
 pub fn render(view: Element<'_, UiMessage>, size: (u32, u32)) -> RgbaImage {
     Offscreen::wgpu().render(view, size)
 }
@@ -102,16 +107,27 @@ pub struct Offscreen {
     theme: Theme,
     /// The redraws the renderer asked for since the last frame.
     redraws: Redraws,
+    /// The text ledger's frames: laid out for their texts, not drawn
+    /// ([`crate::testing::ledger`]).
+    texts: bool,
 }
 
 impl Offscreen {
     /// iced's wgpu renderer on an offscreen texture.
+    ///
+    /// In the text ledger's modes ([`crate::testing::ledger::mode`]) it is the software
+    /// renderer instead, whose frames are laid out for their texts and not drawn: the image
+    /// [`Offscreen::render`] returns stands for the texts
+    /// ([`crate::testing::ledger::texts_of`]), and no adapter is needed.
     ///
     /// # Panics
     ///
     /// When wgpu finds no adapter.
     #[must_use]
     pub fn wgpu() -> Self {
+        if crate::testing::ledger::mode().collects_texts() {
+            return Self::text_only();
+        }
         Self::new("wgpu").expect(
             "no wgpu adapter for offscreen rendering; install a Vulkan driver (lavapipe: \
              docs/screenshots/README.md) or check WGPU_BACKEND and VK_ICD_FILENAMES",
@@ -119,10 +135,27 @@ impl Offscreen {
     }
 
     /// [`Offscreen::wgpu`], or `None` when wgpu finds no adapter: for a test whose wgpu half
-    /// is skipped on a machine without one.
+    /// is skipped on a machine without one. Also `None` in the text ledger's modes, which
+    /// draw nothing.
     #[must_use]
     pub fn try_wgpu() -> Option<Self> {
+        if crate::testing::ledger::mode().collects_texts() {
+            return None;
+        }
         Self::new("wgpu")
+    }
+
+    /// The text ledger's renderer ([`crate::testing::ledger`]): iced's software renderer,
+    /// whose frames are laid out, settled and given to the widgets to draw as a window's, but
+    /// not rasterised; [`Offscreen::render`] and its siblings return a blank image of the
+    /// frame's size that stands for the texts the frame shows
+    /// ([`crate::testing::ledger::texts_of`]). It needs no adapter.
+    #[must_use]
+    pub fn text_only() -> Self {
+        crate::testing::ledger::enter();
+        let mut offscreen = Self::tiny_skia();
+        offscreen.texts = true;
+        offscreen
     }
 
     /// iced's software renderer (tiny-skia): no GPU, no adapter.
@@ -156,6 +189,7 @@ impl Offscreen {
             tree: None,
             theme: Theme::DARK,
             redraws,
+            texts: false,
         })
     }
 
@@ -194,7 +228,8 @@ impl Offscreen {
         self.theme
     }
 
-    /// `"wgpu"` or `"tiny-skia"`: which renderer draws.
+    /// `"wgpu"` or `"tiny-skia"`: which renderer draws (`"tiny-skia"` for
+    /// [`Offscreen::text_only`]).
     #[must_use]
     pub fn backend(&self) -> &'static str {
         match *self.renderer {
@@ -458,6 +493,32 @@ impl Offscreen {
                     cursor,
                 );
             });
+        }
+        if self.texts {
+            // The text ledger: what the frame shows, the screen's texts and then what floats
+            // over it, instead of its pixels.
+            let mut collect = crate::testing::ledger::Collect::default();
+            view.as_widget_mut()
+                .operate(tree, Layout::new(&node), renderer, &mut collect);
+            if let Some(mut overlay) = view.as_widget_mut().overlay(
+                tree,
+                Layout::new(&node),
+                renderer,
+                &viewport,
+                Vector::ZERO,
+            ) {
+                let overlay_node = overlay.as_overlay_mut().layout(renderer, bounds);
+                overlay.as_overlay_mut().operate(
+                    Layout::new(&overlay_node),
+                    renderer,
+                    &mut collect,
+                );
+            }
+            return crate::testing::ledger::text_frame(
+                physical.width,
+                physical.height,
+                collect.texts,
+            );
         }
         // Below scale 1 the software renderer clips what it draws to the frame's device size
         // times the scale (`iced_tiny_skia` 0.14.1: `window/compositor.rs` `screenshot` passes

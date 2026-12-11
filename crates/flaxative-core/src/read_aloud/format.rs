@@ -4,23 +4,28 @@
 
 use std::sync::LazyLock;
 
+use flaxative_i18n::{msg, t, tf};
 use fluxer_proto::{Message, MessageType, Snowflake};
-use regex::{Captures, Regex};
+use regex::{Captures, NoExpand, Regex};
 
 use crate::App;
 use crate::chat::system_text;
 use crate::selectors::members::display_name;
 use crate::time::format::{self as time_format, Style};
 
-/// The sample line of "Play sample" (`AccessibilityTab.tsx`).
-pub const SAMPLE_LINE: &str = "Doc, I'm from the future. I came here in a time machine that you invented. Now, I need your help to get back to the year 1985.";
+/// The sample line of "Play sample" (`AccessibilityTab.tsx`, `UserMessageDescriptors.ts`).
+pub const SAMPLE_LINE: &str = msg!(
+    "Doc, I'm from the future. I came here in a time machine that you invented. Now, I need your help to get back to the year 1985."
+);
 
-/// The original's substitution tokens.
-pub const CODE_BLOCK: &str = " code block ";
-pub const SPOILER: &str = "spoiler";
-pub const UNKNOWN_USER: &str = "unknown user";
-pub const UNKNOWN_ROLE: &str = "unknown role";
-pub const UNKNOWN_CHANNEL: &str = "unknown channel";
+/// The original's substitution tokens (`TtsTextFormatter.ts`, `HIDDEN_SPOILER_DESCRIPTOR`),
+/// spoken in the interface language as the original's are (i18n plan Task 28). A code block
+/// is spoken with a space on each side.
+pub const CODE_BLOCK: &str = msg!("code block");
+pub const SPOILER: &str = msg!("spoiler");
+pub const UNKNOWN_USER: &str = msg!("unknown user");
+pub const UNKNOWN_ROLE: &str = msg!("unknown role");
+pub const UNKNOWN_CHANNEL: &str = msg!("unknown channel");
 
 fn regex(pattern: &str) -> Regex {
     // Constants of this file; `every_pattern_compiles` compiles each one.
@@ -77,7 +82,7 @@ fn snowflake(caps: &Captures<'_>) -> Option<Snowflake> {
 fn user_mention(app: &App, guild: Option<Snowflake>, id: Option<Snowflake>) -> String {
     match id {
         Some(id) if app.users.get(id).is_some() => display_name(app, id, guild),
-        _ => UNKNOWN_USER.to_owned(),
+        _ => t(UNKNOWN_USER).to_owned(),
     }
 }
 
@@ -86,7 +91,7 @@ fn role_mention(app: &App, guild: Option<Snowflake>, id: Option<Snowflake>) -> S
     guild
         .zip(id)
         .and_then(|(guild, id)| app.guilds.by_id.get(&guild)?.roles.get(&id))
-        .map_or_else(|| UNKNOWN_ROLE.to_owned(), |role| role.name.clone())
+        .map_or_else(|| t(UNKNOWN_ROLE).to_owned(), |role| role.name.clone())
 }
 
 /// `formatChannelMention`: the channel's name, or "unknown channel".
@@ -94,7 +99,7 @@ fn channel_mention(app: &App, id: Option<Snowflake>) -> String {
     id.and_then(|id| app.channels.by_id.get(&id))
         .and_then(|channel| channel.name.as_deref())
         .map_or_else(
-            || UNKNOWN_CHANNEL.to_owned(),
+            || t(UNKNOWN_CHANNEL).to_owned(),
             |name| crate::channel_name::plain(name).into_owned(),
         )
 }
@@ -128,8 +133,9 @@ fn timestamp(app: &App, caps: &Captures<'_>) -> String {
 #[must_use]
 pub fn clean(app: &App, content: &str, guild: Option<Snowflake>) -> String {
     let p = &*PATTERNS;
-    let text = p.code_block.replace_all(content, CODE_BLOCK);
-    let text = p.spoiler.replace_all(&text, SPOILER);
+    let code_block = format!(" {} ", t(CODE_BLOCK));
+    let text = p.code_block.replace_all(content, NoExpand(&code_block));
+    let text = p.spoiler.replace_all(&text, NoExpand(t(SPOILER)));
     let text = p.user.replace_all(&text, |c: &Captures<'_>| {
         user_mention(app, guild, snowflake(c))
     });
@@ -139,12 +145,12 @@ pub fn clean(app: &App, content: &str, guild: Option<Snowflake>) -> String {
     let text = p
         .channel
         .replace_all(&text, |c: &Captures<'_>| channel_mention(app, snowflake(c)));
-    let text = p
-        .emoji
-        .replace_all(&text, |c: &Captures<'_>| format!("emoji {}", &c[1]));
-    let text = p
-        .slash
-        .replace_all(&text, |c: &Captures<'_>| format!("slash {}", &c[1]));
+    let text = p.emoji.replace_all(&text, |c: &Captures<'_>| {
+        tf!("emoji {emojiName}", emojiName = &c[1])
+    });
+    let text = p.slash.replace_all(&text, |c: &Captures<'_>| {
+        tf!("slash {commandName}", commandName = &c[1])
+    });
     let text = p
         .timestamp
         .replace_all(&text, |c: &Captures<'_>| timestamp(app, c));
@@ -190,28 +196,42 @@ fn reply_author(app: &App, message: &Message, guild: Option<Snowflake>) -> Optio
 #[must_use]
 pub fn utterance(app: &App, message: &Message, guild: Option<Snowflake>) -> Option<String> {
     if !is_user_message(message.r#type) {
-        let text = system_text::model(app, message, guild)?.text();
+        // In the interface language, as the original's narration (i18n plan Task 28); the
+        // voice follows the account's locale ([`super::locale::resolve_voice`]).
+        let text = system_text::model(app, message, guild).map(|model| model.text())?;
         return (!text.trim().is_empty()).then_some(text);
     }
     let author = system_text::author_name(app, guild, &message.author);
     if message.content.trim().is_empty() {
         if !message.sticker_items.is_empty() {
-            return Some(format!("{author} sent a sticker"));
+            return Some(tf!("{authorName} sent a sticker", authorName = &*author));
         }
-        match message.attachments.len() {
-            0 => {}
-            1 => return Some(format!("{author} sent an attachment")),
-            n => return Some(format!("{author} sent {n} attachments")),
+        let count = message.attachments.len();
+        if count > 0 {
+            return Some(tf!(
+                "{count, plural, one {{authorName} sent an attachment} other {{authorName} sent # attachments}}",
+                count = count,
+                authorName = &*author
+            ));
         }
         if !message.embeds.is_empty() {
-            return Some(format!("{author} sent an embed"));
+            return Some(tf!("{authorName} sent an embed", authorName = &*author));
         }
         return None;
     }
     let formatted = clean(app, &message.content, guild);
     Some(match reply_author(app, message, guild) {
-        Some(reply) => format!("Replying to {reply}, {author} said: {formatted}"),
-        None => format!("{author} said: {formatted}"),
+        Some(reply) => tf!(
+            "Replying to {replyAuthorName}, {authorName} said: {formatted}",
+            replyAuthorName = &*reply,
+            authorName = &*author,
+            formatted = &*formatted
+        ),
+        None => tf!(
+            "{authorName} said: {formatted}",
+            authorName = &*author,
+            formatted = &*formatted
+        ),
     })
 }
 

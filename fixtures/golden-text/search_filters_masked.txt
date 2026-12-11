@@ -1,0 +1,46 @@
+Streaming privacy is on.
+Turn off
+2
+Direct Messages
+Friends
+1
+Personal notes
+Direct messages
+Weekend plans
+3 members
+Ada L.
+Charlie
+Online
+Ada L.
+Search messages
+
+Message @Ada L.
+SEARCH FILTERS
+from:
+a user
+has:
+image, video, link, file, embed, sound, poll, sticker,…
+mentions:
+a user
+before:
+a date or date range
+on:
+a date or date range
+during:
+a date or date range
+after:
+a date or date range
+pinned:
+true or false
+author-type:
+user, bot, or webhook
+link:
+a hostname, e.g. example.com
+filename:
+part of an attachment filename
+ext:
+a file extension, e.g. png
+sort:
+timestamp or relevance
+order:
+asc or desc

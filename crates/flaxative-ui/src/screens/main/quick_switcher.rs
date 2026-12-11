@@ -28,6 +28,7 @@ use flaxative_core::switcher::{
     SwitcherIcon, SwitcherModel, SwitcherRow, SwitcherRowKind, SwitcherSection, switcher,
 };
 use flaxative_core::{App, Avatar, MediaImage, SwitcherAction, UserAction};
+use flaxative_i18n::{Arg, Part, msg, t, t_rich};
 use fluxer_proto::Snowflake;
 use iced::widget::scrollable::{AbsoluteOffset, Direction, Scrollbar, Viewport};
 use iced::widget::text::Wrapping;
@@ -51,15 +52,20 @@ pub const INPUT_ID: &str = "quick-switcher-input";
 /// The results' scroller.
 pub const LIST_ID: &str = "quick-switcher-results";
 
-/// The footer (`Trans`: "Start searches with {@} {#} {!} {*} to narrow down results.").
+/// The footer (`Trans`: "Start searches with {@} {#} {!} {*} to narrow down results."): one
+/// message whose tags are the four tokens ([`FOOTER`]); in English its words before and after
+/// them are [`FOOTER_START`] and [`FOOTER_END`].
+pub const FOOTER: &str = msg!(
+    "Start searches with <0>{peoplePrefix}</0> <1>{textChannelPrefix}</1> <2>{voiceChannelPrefix}</2> <3>{communityPrefix}</3> to narrow down results."
+);
 pub const FOOTER_START: &str = "Start searches with";
 pub const FOOTER_END: &str = "to narrow down results.";
 /// `PREFIX_HINTS`: the footer's tokens and their tooltips.
 pub const PREFIX_HINTS: [(&str, &str); 4] = [
-    ("@", "People"),
-    ("#", "Text channels"),
-    ("!", "Voice channels"),
-    ("*", "Communities"),
+    ("@", msg!("People")),
+    ("#", msg!("Text channels")),
+    ("!", msg!("Voice channels")),
+    ("*", msg!("Communities")),
 ];
 
 /// `.modalRoot`, `.container { max-width: 36rem; border-radius: 0.75rem }`.
@@ -804,39 +810,60 @@ fn origin_icon<'a>(
 }
 
 /// The footer: "Start searches with @ # ! * to narrow down results.", each prefix a token
-/// with its tooltip.
+/// with its tooltip; the words around them as the interface language writes [`FOOTER`].
 fn footer<'a>() -> Element<'a, Message> {
-    let words = |content: &'static str| {
+    let words = |content: String| {
         text(content)
             .size(FOOTER_SIZE)
             .line_height(Pixels(TOKEN_HEIGHT))
             .style(muted)
     };
-    let mut line = Row::new()
-        .push(words(FOOTER_START))
-        .spacing(4)
-        .align_y(Center);
-    for (symbol, label) in PREFIX_HINTS {
-        let token = container(
-            text(symbol)
-                .size(FOOTER_SIZE)
-                .line_height(Pixels(TOKEN_HEIGHT))
-                .style(|theme: &Theme| text::Style {
-                    color: Some(theme.colors().text_tertiary),
-                }),
-        )
-        .center(TOKEN_HEIGHT)
-        .padding([0.0, 4.0])
-        .style(|theme: &Theme| container::Style {
-            background: Some(theme.colors().background_primary.into()),
-            border: border::rounded(4.0)
-                .width(1.0)
-                .color(theme.colors().background_modifier_accent),
-            ..container::Style::default()
-        });
-        line = line.push(tooltip::tooltip_for(token, label, Position::Top));
+    let [people, text_channels, voice_channels, communities] =
+        PREFIX_HINTS.map(|(symbol, _)| symbol);
+    let parts = t_rich(
+        FOOTER,
+        &[
+            ("peoplePrefix", Arg::Text(people)),
+            ("textChannelPrefix", Arg::Text(text_channels)),
+            ("voiceChannelPrefix", Arg::Text(voice_channels)),
+            ("communityPrefix", Arg::Text(communities)),
+        ],
+    );
+    let mut line = Row::new().spacing(4).align_y(Center);
+    for part in parts {
+        match part {
+            // The words between the tokens; the row's spacing stands for the spaces.
+            Part::Text(between) => {
+                let between = between.trim();
+                if !between.is_empty() {
+                    line = line.push(words(between.to_owned()));
+                }
+            }
+            Part::Tag(tag, _) => {
+                let Some(&(symbol, label)) = PREFIX_HINTS.get(usize::from(tag)) else {
+                    continue;
+                };
+                let token = container(
+                    text(symbol)
+                        .size(FOOTER_SIZE)
+                        .line_height(Pixels(TOKEN_HEIGHT))
+                        .style(|theme: &Theme| text::Style {
+                            color: Some(theme.colors().text_tertiary),
+                        }),
+                )
+                .center(TOKEN_HEIGHT)
+                .padding([0.0, 4.0])
+                .style(|theme: &Theme| container::Style {
+                    background: Some(theme.colors().background_primary.into()),
+                    border: border::rounded(4.0)
+                        .width(1.0)
+                        .color(theme.colors().background_modifier_accent),
+                    ..container::Style::default()
+                });
+                line = line.push(tooltip::tooltip_for(token, t(label), Position::Top));
+            }
+        }
     }
-    let line = line.push(words(FOOTER_END));
     column_footer(line.into())
 }
 

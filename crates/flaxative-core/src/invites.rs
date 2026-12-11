@@ -41,6 +41,7 @@
 use std::borrow::Cow;
 use std::collections::{BTreeSet, HashMap, VecDeque};
 
+use flaxative_i18n::{Arg, Part, msg, t, t_rich, tf};
 use fluxer_proto::models::{
     ChannelInviteCreate, DocumentError, InviteMetadata, InviteResponse, InviteType,
     RelationshipType, TemplateCode, TemplateDocument, TemplateFetchError, UserPartial,
@@ -88,13 +89,13 @@ const ACCOUNT_LIMITED: &str = "ACCOUNT_LIMITED";
 const DEFAULT_MAX_GUILDS: u32 = 200;
 
 /// The error card (`InviteEmbed.tsx`, `InviteNotFoundError`).
-pub const UNKNOWN_INVITE_TITLE: &str = "Unknown invite";
-pub const UNKNOWN_INVITE_HELP: &str = "Try asking for a new invite.";
+pub const UNKNOWN_INVITE_TITLE: &str = msg!("Unknown invite");
+pub const UNKNOWN_INVITE_HELP: &str = msg!("Try asking for a new invite.");
 /// The error card's disabled button.
-pub const UNKNOWN_INVITE_BUTTON: &str = "Invite unavailable";
+pub const UNKNOWN_INVITE_BUTTON: &str = msg!("Invite unavailable");
 /// The accept modal of an invite that does not resolve (`InviteMessageDescriptors.ts`).
-pub const INVITE_NOT_FOUND_TITLE: &str = "Invite not found";
-pub const INVITE_NOT_FOUND_TEXT: &str = "This invite may have expired or been deleted.";
+pub const INVITE_NOT_FOUND_TITLE: &str = msg!("Invite not found");
+pub const INVITE_NOT_FOUND_TEXT: &str = msg!("This invite may have expired or been deleted.");
 
 /// The longest invite the server accepts (`MAX_INVITE_AGE_SECONDS`), in seconds.
 pub const MAX_INVITE_AGE_SECONDS: u32 = ChannelInviteCreate::MAX_AGE_SECONDS;
@@ -106,30 +107,29 @@ pub const GUILD_NAME_MAX_CHARS: usize = 100;
 pub const INVITE_LINK_MAX_CHARS: usize = 100;
 
 /// The leave confirm (`useLeaveGuild.tsx`, `LeaveConfirmModal`): its title and button.
-pub const LEAVE_COMMUNITY_TITLE: &str = "Leave community";
+pub const LEAVE_COMMUNITY_TITLE: &str = msg!("Leave community");
 /// Its text.
-pub const LEAVE_COMMUNITY_BODY: &str = "Leave this community? You won't see its messages anymore.";
+pub const LEAVE_COMMUNITY_BODY: &str =
+    msg!("Leave this community? You won't see its messages anymore.");
 /// Its secondary button.
-pub const LEAVE_COMMUNITY_CANCEL: &str = "Cancel";
+pub const LEAVE_COMMUNITY_CANCEL: &str = msg!("Cancel");
 /// The toast after leaving.
-pub const LEFT_COMMUNITY: &str = "Left community";
-/// The toast after "Invite to community" (`dm_menu_data/shared.ts:5`).
-pub const INVITE_SENT_FOR: &str = "Invite sent for";
+pub const LEFT_COMMUNITY: &str = msg!("Left community");
 
-const SOMETHING_WENT_WRONG: &str = "Something went wrong";
+const SOMETHING_WENT_WRONG: &str = msg!("Something went wrong");
 
-const UNNAMED_GROUP: &str = "Unnamed group";
-const JOIN_COMMUNITY: &str = "Join community";
-const GO_TO_COMMUNITY: &str = "Go to community";
-const INVITES_DISABLED: &str = "Invites disabled";
-const INVITES_PAUSED: &str = "Invites paused";
-const JOIN_GROUP: &str = "Join group";
-const ALREADY_JOINED: &str = "Already joined";
-const JOIN_GROUP_DM: &str = "Join group DM";
-const INVITED_TO_JOIN: &str = "You've been invited to join";
-const INVITED_TO_GROUP_DM: &str = "You've been invited to join a group DM by";
-const CARD_PAUSED: &str = "Invites are paused for this community.";
-const MODAL_PAUSED: &str = "This community has paused invites. You can try again later.";
+const UNNAMED_GROUP: &str = msg!("Unnamed group");
+const JOIN_COMMUNITY: &str = msg!("Join community");
+const GO_TO_COMMUNITY: &str = msg!("Go to community");
+const INVITES_DISABLED: &str = msg!("Invites disabled");
+const INVITES_PAUSED: &str = msg!("Invites paused");
+const JOIN_GROUP: &str = msg!("Join group");
+const ALREADY_JOINED: &str = msg!("Already joined");
+const JOIN_GROUP_DM: &str = msg!("Join group DM");
+const INVITED_TO_JOIN: &str = msg!("You've been invited to join");
+const INVITED_TO_GROUP_DM: &str = msg!("You've been invited to join a group DM by");
+const CARD_PAUSED: &str = msg!("Invites are paused for this community.");
+const MODAL_PAUSED: &str = msg!("This community has paused invites. You can try again later.");
 
 /// The guild features the invite card reads (`GuildConstants.ts:118-119`).
 const FEATURE_INVITES_DISABLED: &str = "INVITES_DISABLED";
@@ -224,8 +224,9 @@ const SEEN_CREATED_MAX: usize = 16;
 pub const VERIFY_WAIT: std::time::Duration = std::time::Duration::from_secs(15);
 
 /// The toast when that wait ran out.
-pub const VERIFY_TIMED_OUT: &str = "The community was created, but Flaxative couldn't check that \
-                                    everything in the template is in it.";
+pub const VERIFY_TIMED_OUT: &str = msg!(
+    "The community was created, but Flaxative couldn't check that everything in the template is in it."
+);
 
 /// What is known of one invite code.
 #[derive(Clone, Debug, PartialEq)]
@@ -330,59 +331,62 @@ impl InviteError {
     /// The modal's title.
     #[must_use]
     pub fn title(&self) -> String {
-        match self {
-            Self::Failed | Self::AdultsOnly => "Couldn't join community",
-            Self::Banned => "You're banned",
-            Self::IpBanned => "Your IP is banned",
-            Self::GatewayRequired => "Gateway connection required",
+        t(match self {
+            Self::Failed | Self::AdultsOnly => msg!("Couldn't join community"),
+            Self::Banned => msg!("You're banned"),
+            Self::IpBanned => msg!("Your IP is banned"),
+            Self::GatewayRequired => msg!("Gateway connection required"),
             Self::InvitesDisabled { .. } => INVITES_PAUSED,
-            Self::FeatureDisabled => "Feature temporarily disabled",
-            Self::AtCapacity => "Community at capacity",
-            Self::TooManyCommunities { .. } => "Too many communities",
-            Self::LeaveFailed => "Failed to leave community",
-            Self::SendFailed => "Something went wrong",
-        }
+            Self::FeatureDisabled => msg!("Feature temporarily disabled"),
+            Self::AtCapacity => msg!("Community at capacity"),
+            Self::TooManyCommunities { .. } => msg!("Too many communities"),
+            Self::LeaveFailed => msg!("Failed to leave community"),
+            Self::SendFailed => msg!("Something went wrong"),
+        })
         .to_owned()
     }
 
     /// The modal's text.
     #[must_use]
     pub fn message(&self) -> String {
-        match self {
-            Self::Failed => "Try again in a moment.".to_owned(),
-            Self::Banned => "You are banned from this community and cannot join.".to_owned(),
+        let text = match self {
+            Self::Failed => msg!("Try again in a moment."),
+            Self::Banned => msg!("You are banned from this community and cannot join."),
             Self::IpBanned => {
-                "Your IP address is banned from this community and you cannot join.".to_owned()
+                msg!("Your IP address is banned from this community and you cannot join.")
             }
             Self::GatewayRequired => {
-                "Temporary invites need a live connection. Check yours and try again.".to_owned()
+                msg!("Temporary invites need a live connection. Check yours and try again.")
             }
-            Self::AdultsOnly => "This community is for adults only.".to_owned(),
-            Self::InvitesDisabled { raid: true } => format!(
-                "{PRODUCT_NAME} spotted a possible raid here. Invites are paused — try again later."
-            ),
+            Self::AdultsOnly => msg!("This community is for adults only."),
+            Self::InvitesDisabled { raid: true } => {
+                return tf!(
+                    msg!(
+                        "{productName} spotted a possible raid here. Invites are paused — try again later."
+                    ),
+                    productName = PRODUCT_NAME
+                );
+            }
             Self::InvitesDisabled { raid: false } => {
-                "Admins paused invites — you can't join right now.".to_owned()
+                msg!("Admins paused invites — you can't join right now.")
             }
-            Self::FeatureDisabled => "This feature is paused. Try again later.".to_owned(),
-            Self::AtCapacity => "This community has reached its maximum member limit and is not \
-                                 accepting new members at this time."
-                .to_owned(),
+            Self::FeatureDisabled => msg!("This feature is paused. Try again later."),
+            Self::AtCapacity => msg!(
+                "This community has reached its maximum member limit and is not accepting new members at this time."
+            ),
             Self::TooManyCommunities { max } => {
-                let noun = if *max == 1 {
-                    "community"
-                } else {
-                    "communities"
-                };
-                format!(
-                    "You've reached the maximum number of communities you can join ({} {noun}). \
-                     Leave a community before joining another one.",
-                    grouped(*max)
-                )
+                return tf!(
+                    msg!(
+                        "You've reached the maximum number of communities you can join ({maxCount, plural, one {{max} community} other {{max} communities}}). Leave a community before joining another one."
+                    ),
+                    maxCount = *max,
+                    max = grouped(*max)
+                );
             }
-            Self::LeaveFailed => "Couldn't leave right now. Try again in a moment.".to_owned(),
-            Self::SendFailed => "Couldn't send invite. Try again.".to_owned(),
-        }
+            Self::LeaveFailed => msg!("Couldn't leave right now. Try again in a moment."),
+            Self::SendFailed => msg!("Couldn't send invite. Try again."),
+        };
+        t(text).to_owned()
     }
 }
 
@@ -501,7 +505,7 @@ impl Invites {
             }
             CoreEvent::Api(ApiResult::GuildLeft { guild_id }) => {
                 self.leaving.retain(|_, leaving| leaving != guild_id);
-                self.toast = Some(LEFT_COMMUNITY.to_owned());
+                self.toast = Some(t(LEFT_COMMUNITY).to_owned());
                 if ctx.guilds.by_id.contains_key(guild_id) {
                     self.follow_ups.push(Destination::Left(*guild_id));
                 }
@@ -857,14 +861,18 @@ impl Invites {
                     }
                     Err(DocumentError::NotJson) => {
                         paste.error = Some(
-                            "Invalid JSON. Paste the full response from the link above.".to_owned(),
+                            t(msg!(
+                                "Invalid JSON. Paste the full response from the link above."
+                            ))
+                            .to_owned(),
                         );
                     }
                     Err(DocumentError::NotATemplate | DocumentError::TooLarge) => {
                         paste.error = Some(
-                            "This doesn't look like a valid template response. Make sure you \
-                             copied the entire JSON document."
-                                .to_owned(),
+                            t(msg!(
+                                "This doesn't look like a valid template response. Make sure you copied the entire JSON document."
+                            ))
+                            .to_owned(),
                         );
                     }
                 }
@@ -1008,7 +1016,7 @@ impl Invites {
         self.verifying = None;
         tracing::warn!("a community made from a template did not arrive in time to be checked");
         self.close_import();
-        self.toast = Some(VERIFY_TIMED_OUT.to_owned());
+        self.toast = Some(t(VERIFY_TIMED_OUT).to_owned());
         self.follow_ups.push(Destination::Guild {
             guild_id: verifying.guild_id,
             channel_id: verifying.channel_id,
@@ -1420,13 +1428,17 @@ impl Invites {
         }
     }
 
-    /// A link of "Invite to community" was sent: "Invite sent for {guildName}".
+    /// A link of "Invite to community" was sent: "Invite sent for {guildName}"
+    /// (`dm_menu_data/shared.ts:5`).
     fn community_sent(&mut self, nonce: &str) {
         if let Some(at) = self.to_community.iter().position(|sending| {
             matches!(&sending.step, ToCommunityStep::Sending { nonce: sent, .. } if sent == nonce)
         }) {
             let sending = self.to_community.remove(at);
-            self.toast = Some(format!("{INVITE_SENT_FOR} {}", sending.guild_name));
+            self.toast = Some(tf!(
+                msg!("Invite sent for {guildName}"),
+                guildName = sending.guild_name
+            ));
         }
     }
 }
@@ -1564,9 +1576,9 @@ fn import_failure(error: &CoreError) -> ImportOutcome {
             ImportOutcome::Refused(reason)
         }
         CoreError::RateLimited { .. } => {
-            ImportOutcome::Refused("too many requests right now.".to_owned())
+            ImportOutcome::Refused(t(msg!("too many requests right now.")).to_owned())
         }
-        _ => ImportOutcome::Refused(format!("{SOMETHING_WENT_WRONG}.")),
+        _ => ImportOutcome::Refused(format!("{}.", t(SOMETHING_WENT_WRONG))),
     }
 }
 
@@ -1585,7 +1597,7 @@ fn truncate_bytes(text: &str, max: usize) -> String {
 fn create_error(error: &CoreError) -> String {
     match error {
         CoreError::Http { message, .. } if !message.trim().is_empty() => message.clone(),
-        _ => SOMETHING_WENT_WRONG.to_owned(),
+        _ => t(SOMETHING_WENT_WRONG).to_owned(),
     }
 }
 
@@ -2104,25 +2116,28 @@ fn card(app: &App, code: &str) -> InviteCard {
                 members,
                 members_text: members_text(members),
                 button: InviteButton {
-                    label: if joined { ALREADY_JOINED } else { JOIN_GROUP }.to_owned(),
+                    label: t(if joined { ALREADY_JOINED } else { JOIN_GROUP }).to_owned(),
                     enabled: !joined,
                 },
             })
         }
         (InviteType::Guild, Some(guild)) => {
             let state = GuildActionState::of(app, invite, true);
-            let label = match state.primary() {
+            let label = t(match state.primary() {
                 Primary::InvitesDisabled => INVITES_DISABLED,
                 Primary::GoToCommunity => GO_TO_COMMUNITY,
                 Primary::Join => JOIN_COMMUNITY,
-            };
+            });
             let notice = state.disabled().then(|| {
                 if state.raid {
-                    format!(
-                        "{PRODUCT_NAME} detected a potential raid, so new users can't join right now."
+                    tf!(
+                        msg!(
+                            "{productName} detected a potential raid, so new users can't join right now."
+                        ),
+                        productName = PRODUCT_NAME
                     )
                 } else {
-                    CARD_PAUSED.to_owned()
+                    t(CARD_PAUSED).to_owned()
                 }
             });
             InviteCard::Guild(GuildInviteCard {
@@ -2249,12 +2264,12 @@ fn accept_body(app: &App, code: &str, accepting: bool) -> AcceptBody {
         (InviteType::GroupDm, _) => {
             let (members, _) = group_counts(app, invite);
             AcceptBody::Group {
-                heading: INVITED_TO_GROUP_DM.to_owned(),
+                heading: t(INVITED_TO_GROUP_DM).to_owned(),
                 inviter: invite.inviter.clone(),
                 title: group_title(invite),
                 members_text: members_text(members),
                 button: InviteButton {
-                    label: JOIN_GROUP_DM.to_owned(),
+                    label: t(JOIN_GROUP_DM).to_owned(),
                     enabled: !accepting,
                 },
             }
@@ -2262,23 +2277,25 @@ fn accept_body(app: &App, code: &str, accepting: bool) -> AcceptBody {
         (InviteType::Guild, Some(guild)) => {
             // The modal counts what the invite says (`getGuildInviteActionState({invite})`).
             let state = GuildActionState::of(app, invite, false);
-            let label = match state.primary() {
+            let label = t(match state.primary() {
                 Primary::InvitesDisabled => INVITES_PAUSED,
                 Primary::GoToCommunity => GO_TO_COMMUNITY,
                 Primary::Join => JOIN_COMMUNITY,
-            };
+            });
             let notice = state.disabled().then(|| {
                 if state.raid {
-                    format!(
-                        "{PRODUCT_NAME} detected a potential raid in this community. Invites are \
-                         paused, so new users cannot join right now."
+                    tf!(
+                        msg!(
+                            "{productName} detected a potential raid in this community. Invites are paused, so new users cannot join right now."
+                        ),
+                        productName = PRODUCT_NAME
                     )
                 } else {
-                    MODAL_PAUSED.to_owned()
+                    t(MODAL_PAUSED).to_owned()
                 }
             });
             AcceptBody::Guild {
-                heading: INVITED_TO_JOIN.to_owned(),
+                heading: t(INVITED_TO_JOIN).to_owned(),
                 guild_id: guild.id,
                 name: guild.name.clone(),
                 icon: guild.icon.clone(),
@@ -2381,19 +2398,25 @@ fn group_title(invite: &InviteResponse) -> String {
         .filter(|name| !name.is_empty())
         .collect();
     if names.is_empty() {
-        UNNAMED_GROUP.to_owned()
+        t(UNNAMED_GROUP).to_owned()
     } else {
         names.join(", ")
     }
 }
 
 fn online_text(count: u32) -> String {
-    format!("{} online", grouped(count))
+    tf!(
+        msg!("{renderedOnlineCount} online"),
+        renderedOnlineCount = grouped(count)
+    )
 }
 
 fn members_text(count: u32) -> String {
-    let noun = if count == 1 { "member" } else { "members" };
-    format!("{} {noun}", grouped(count))
+    tf!(
+        msg!("{renderedMemberCount} {memberCount, plural, one {member} other {members}}"),
+        renderedMemberCount = grouped(count),
+        memberCount = count
+    )
 }
 
 /// `formatNumber` in English: thousands separated by commas.
@@ -2557,29 +2580,29 @@ pub struct InviteOption {
 
 /// The original's "Expire after" list.
 const EXPIRE_OPTIONS: [(&str, Option<u32>); 8] = [
-    ("Never", Some(0)),
-    ("30 minutes", Some(1_800)),
-    ("1 hour", Some(3_600)),
-    ("6 hours", Some(21_600)),
-    ("12 hours", Some(43_200)),
-    ("1 day", Some(86_400)),
-    ("7 days", Some(604_800)),
+    (msg!("Never"), Some(0)),
+    (msg!("30 minutes"), Some(1_800)),
+    (msg!("1 hour"), Some(3_600)),
+    (msg!("6 hours"), Some(21_600)),
+    (msg!("12 hours"), Some(43_200)),
+    (msg!("1 day"), Some(86_400)),
+    (msg!("7 days"), Some(604_800)),
     (CUSTOM, None),
 ];
 
 /// The original's "Max number of uses" list.
 const MAX_USES_OPTIONS: [(&str, Option<u32>); 8] = [
-    ("No limit", Some(0)),
-    ("1 use", Some(1)),
-    ("5 uses", Some(5)),
-    ("10 uses", Some(10)),
-    ("25 uses", Some(25)),
-    ("50 uses", Some(50)),
-    ("100 uses", Some(100)),
+    (msg!("No limit"), Some(0)),
+    (msg!("1 use"), Some(1)),
+    (msg!("5 uses"), Some(5)),
+    (msg!("10 uses"), Some(10)),
+    (msg!("25 uses"), Some(25)),
+    (msg!("50 uses"), Some(50)),
+    (msg!("100 uses"), Some(100)),
     (CUSTOM, None),
 ];
 
-const CUSTOM: &str = "Custom…";
+const CUSTOM: &str = msg!("Custom…");
 
 /// The invite modal of a channel ("Invite people" / "Invite members").
 #[must_use]
@@ -2594,8 +2617,11 @@ pub fn invite_modal(app: &App) -> InviteModalModel {
     let (Some(channel), Some(guild), false) = (channel, guild, create.unavailable) else {
         return InviteModalModel {
             modal: Some(CreateInviteModal::Unavailable {
-                title: "Invite friends".to_owned(),
-                text: "There are no channels available to create an invite for.".to_owned(),
+                title: t(msg!("Invite friends")).to_owned(),
+                text: t(msg!(
+                    "There are no channels available to create an invite for."
+                ))
+                .to_owned(),
             }),
         };
     };
@@ -2607,25 +2633,26 @@ pub fn invite_modal(app: &App) -> InviteModalModel {
     let view = InviteModalView {
         channel_id: channel.id,
         guild_id: guild.guild.id,
-        title: format!("Invite friends to {}", guild.guild.name),
-        subtitle: "Recipients will be taken to".to_owned(),
+        title: tf!(msg!("Invite friends to {guildName}"), guildName = guild.guild.name),
+        subtitle: t(msg!("Recipients will be taken to")).to_owned(),
         channel_name: channel.name.clone().unwrap_or_default(),
         channel_type: channel.r#type,
         paused_warning: paused.then(|| {
-            "Invites are paused in this community by an admin. While this invite can be \
-             created, it cannot be accepted until invites are re-enabled."
-                .to_owned()
+            t(msg!(
+                "Invites are paused in this community by an admin. While this invite can be created, it cannot be accepted until invites are re-enabled."
+            ))
+            .to_owned()
         }),
-        search_placeholder: "Search friends".to_owned(),
+        search_placeholder: t(msg!("Search friends")).to_owned(),
         loading: create.creating.is_some(),
         recipients: recipients(app, create),
-        empty_text: "No friends or direct messages yet.".to_owned(),
-        no_match_text: "No friends match that.".to_owned(),
-        link_label: "Or send an invite link to a friend:".to_owned(),
+        empty_text: t(msg!("No friends or direct messages yet.")).to_owned(),
+        no_match_text: t(msg!("No friends match that.")).to_owned(),
+        link_label: t(msg!("Or send an invite link to a friend:")).to_owned(),
         link: create.link(app.session.endpoints.as_ref()),
-        link_placeholder: "Invite link".to_owned(),
+        link_placeholder: t(msg!("Invite link")).to_owned(),
         expiry_text: expiry_text(create.settings.max_age),
-        edit_link: "Edit invite link".to_owned(),
+        edit_link: t(msg!("Edit invite link")).to_owned(),
         settings: settings_model(create.settings),
     };
     InviteModalModel {
@@ -2658,8 +2685,8 @@ fn recipients(app: &App, create: &CreateInvite) -> Vec<InviteRecipient> {
                username: String| {
         let sent = create.sent.contains(&id);
         let secondary = match kind {
-            RecipientKind::Dm => "Direct message".to_owned(),
-            RecipientKind::GroupDm => "Group DM".to_owned(),
+            RecipientKind::Dm => t(msg!("Direct message")).to_owned(),
+            RecipientKind::GroupDm => t(msg!("Group DM")).to_owned(),
             RecipientKind::Friend => username.clone(),
         };
         InviteRecipient {
@@ -2671,7 +2698,7 @@ fn recipients(app: &App, create: &CreateInvite) -> Vec<InviteRecipient> {
             username,
             secondary,
             button: InviteButton {
-                label: if sent { "Sent" } else { "Invite" }.to_owned(),
+                label: t(if sent { msg!("Sent") } else { msg!("Invite") }).to_owned(),
                 enabled: !sent,
             },
             sending: create.sending.contains_key(&id),
@@ -2732,10 +2759,10 @@ fn recipients(app: &App, create: &CreateInvite) -> Vec<InviteRecipient> {
 }
 
 fn settings_model(current: InviteSettings) -> InviteSettingsModel {
-    let options = |list: &[(&str, Option<u32>)]| -> Vec<InviteOption> {
+    let options = |list: &[(&'static str, Option<u32>)]| -> Vec<InviteOption> {
         list.iter()
             .map(|(label, value)| InviteOption {
-                label: (*label).to_owned(),
+                label: t(label).to_owned(),
                 value: *value,
             })
             .collect()
@@ -2744,47 +2771,78 @@ fn settings_model(current: InviteSettings) -> InviteSettingsModel {
         list.iter().position(|(_, option)| *option == Some(value))
     };
     InviteSettingsModel {
-        title: "Invite link settings".to_owned(),
+        title: t(msg!("Invite link settings")).to_owned(),
         current,
-        expire_label: "Expire after".to_owned(),
+        expire_label: t(msg!("Expire after")).to_owned(),
         expire_options: options(&EXPIRE_OPTIONS),
         expire_selected: selected(&EXPIRE_OPTIONS, current.max_age),
-        custom_expiry_label: "Custom expiration (seconds)".to_owned(),
-        custom_expiry_hint: format!(
-            "Any value from 0 to {MAX_INVITE_AGE_SECONDS} seconds. 0 means never expires."
+        custom_expiry_label: t(msg!("Custom expiration (seconds)")).to_owned(),
+        custom_expiry_hint: tf!(
+            msg!("Any value from 0 to {maxInviteAgeSeconds} seconds. 0 means never expires."),
+            maxInviteAgeSeconds = MAX_INVITE_AGE_SECONDS
         ),
-        max_uses_label: "Max number of uses".to_owned(),
+        max_uses_label: t(msg!("Max number of uses")).to_owned(),
         max_uses_options: options(&MAX_USES_OPTIONS),
         max_uses_selected: selected(&MAX_USES_OPTIONS, current.max_uses),
-        custom_max_uses_label: "Custom max uses".to_owned(),
-        custom_max_uses_hint: format!("Any value from 0 to {MAX_INVITE_USES}. 0 means no limit."),
-        temporary_label: "Temporary membership".to_owned(),
-        temporary_hint: "Members are removed when offline unless given a role.".to_owned(),
+        custom_max_uses_label: t(msg!("Custom max uses")).to_owned(),
+        custom_max_uses_hint: tf!(
+            msg!("Any value from 0 to {maxInviteUses}. 0 means no limit."),
+            maxInviteUses = MAX_INVITE_USES
+        ),
+        temporary_label: t(msg!("Temporary membership")).to_owned(),
+        temporary_hint: t(msg!(
+            "Members are removed when offline unless given a role."
+        ))
+        .to_owned(),
         temporary: current.temporary,
-        cancel: "Cancel".to_owned(),
-        create: "Create new link".to_owned(),
+        cancel: t(msg!("Cancel")).to_owned(),
+        create: t(msg!("Create new link")).to_owned(),
     }
 }
 
 /// `getExpirationText`: the largest unit the duration is a whole number of.
 fn expiry_text(max_age: u32) -> String {
     if max_age == 0 {
-        return "This invite link never expires.".to_owned();
+        return t(msg!("This invite link never expires.")).to_owned();
     }
-    let (count, unit) = if max_age.is_multiple_of(86_400) {
-        (max_age / 86_400, "day")
+    // The original's `#` would write the count without grouping in English; the count
+    // keeps its grouped form (`{formatted}`) so that English reads as before.
+    if max_age.is_multiple_of(86_400) {
+        let days = max_age / 86_400;
+        tf!(
+            msg!(
+                "{days, plural, one {Your invite link expires in {formatted} day.} other {Your invite link expires in {formatted} days.}}"
+            ),
+            days = days,
+            formatted = grouped(days)
+        )
     } else if max_age.is_multiple_of(3_600) {
-        (max_age / 3_600, "hour")
+        let hours = max_age / 3_600;
+        tf!(
+            msg!(
+                "{hours, plural, one {Your invite link expires in {formatted} hour.} other {Your invite link expires in {formatted} hours.}}"
+            ),
+            hours = hours,
+            formatted = grouped(hours)
+        )
     } else if max_age.is_multiple_of(60) {
-        (max_age / 60, "minute")
+        let minutes = max_age / 60;
+        tf!(
+            msg!(
+                "{minutes, plural, one {Your invite link expires in {formatted} minute.} other {Your invite link expires in {formatted} minutes.}}"
+            ),
+            minutes = minutes,
+            formatted = grouped(minutes)
+        )
     } else {
-        (max_age, "second")
-    };
-    let plural = if count == 1 { "" } else { "s" };
-    format!(
-        "Your invite link expires in {} {unit}{plural}.",
-        grouped(count)
-    )
+        tf!(
+            msg!(
+                "{seconds, plural, one {Your invite link expires in {formatted} second.} other {Your invite link expires in {formatted} seconds.}}"
+            ),
+            seconds = max_age,
+            formatted = grouped(max_age)
+        )
+    }
 }
 
 // ---------------------------------------------------------------------------------------
@@ -2982,55 +3040,61 @@ pub fn add_guild(app: &App) -> AddGuildModel {
     let Some(add_guild) = invites.add_guild.as_ref() else {
         return AddGuildModel::default();
     };
-    let back = "Back".to_owned();
+    let back = t(msg!("Back")).to_owned();
     let (title, body) = match add_guild.step {
         AddGuildStep::Landing => (
-            "Add a community",
+            msg!("Add a community"),
             AddGuildBody::Landing {
-                text: "Create a new community or join an existing one.".to_owned(),
-                create: "Create community".to_owned(),
-                join: JOIN_COMMUNITY.to_owned(),
-                import: format!("Import {OTHER_PLATFORM} template"),
+                text: t(msg!("Create a new community or join an existing one.")).to_owned(),
+                create: t(msg!("Create community")).to_owned(),
+                join: t(JOIN_COMMUNITY).to_owned(),
+                import: tf!(
+                    msg!("Import {theOtherPlatform} template"),
+                    theOtherPlatform = OTHER_PLATFORM
+                ),
             },
         ),
-        AddGuildStep::Import => ("Import a template", import_body(add_guild, invites, back)),
+        AddGuildStep::Import => (
+            msg!("Import a template"),
+            import_body(add_guild, invites, back),
+        ),
         AddGuildStep::Create => {
             // A community made from a template being checked counts: nothing else is sent
             // meanwhile.
             let submitting = invites.creating_guild.is_some() || invites.verifying.is_some();
             (
-                "Create a community",
+                msg!("Create a community"),
                 AddGuildBody::Create {
-                    text: "Create a community for you and your friends to chat.".to_owned(),
-                    icon_label: "Community icon".to_owned(),
+                    text: t(msg!("Create a community for you and your friends to chat."))
+                        .to_owned(),
+                    icon_label: t(msg!("Community icon")).to_owned(),
                     icon: add_guild.icon.clone(),
-                    icon_button: if add_guild.icon.is_some() {
-                        "Change icon"
-                    } else {
-                        "Upload icon"
-                    }
-                    .to_owned(),
-                    remove_icon: add_guild.icon.as_ref().map(|_| "Remove icon".to_owned()),
-                    icon_error: add_guild.icon_error.map(|refusal| IconErrorModel {
-                        title: "Image couldn't be used".to_owned(),
-                        message: icon_refusal_text(refusal),
-                    }),
-                    name_label: "Community name".to_owned(),
+                    icon_button: icon_button(add_guild),
+                    remove_icon: add_guild
+                        .icon
+                        .as_ref()
+                        .map(|_| t(msg!("Remove icon")).to_owned()),
+                    icon_error: add_guild.icon_error.map(icon_error),
+                    name_label: t(msg!("Community name")).to_owned(),
                     name: add_guild.name.clone(),
                     name_error: add_guild.error.clone(),
                     back,
                     submit: InviteButton {
-                        label: "Create community".to_owned(),
+                        label: t(msg!("Create community")).to_owned(),
                         enabled: !submitting && !add_guild.name.trim().is_empty(),
                     },
                     submitting,
                     guidelines: app.session.guidelines.as_ref().map(|guidelines| {
+                        let (before, link, after) = link_parts(&t_rich(
+                            msg!(
+                                "By creating a community, you agree to follow and uphold the <0>{PRODUCT_NAME} community guidelines</0>."
+                            ),
+                            &[("PRODUCT_NAME", Arg::Text(&guidelines.product_name))],
+                        ));
                         Box::new(GuidelinesNote {
-                            before: "By creating a community, you agree to follow and \
-                                         uphold the "
-                                .to_owned(),
-                            link: format!("{} community guidelines", guidelines.product_name),
-                            after: ".".to_owned(),
+                            before,
+                            link,
+                            after,
                             url: guidelines.url.clone(),
                         })
                     }),
@@ -3045,15 +3109,15 @@ pub fn add_guild(app: &App) -> AddGuildModel {
                 .as_ref()
                 .map_or_else(String::new, |e| invite_url(e, "a1b2c3d4"));
             (
-                "Join a community",
+                msg!("Join a community"),
                 AddGuildBody::Join {
-                    text: "Enter the invite link to join a community.".to_owned(),
-                    label: "Invite link".to_owned(),
+                    text: t(msg!("Enter the invite link to join a community.")).to_owned(),
+                    label: t(msg!("Invite link")).to_owned(),
                     value: add_guild.invite_link.clone(),
                     placeholder,
                     back,
                     submit: InviteButton {
-                        label: JOIN_COMMUNITY.to_owned(),
+                        label: t(JOIN_COMMUNITY).to_owned(),
                         enabled: !submitting && !add_guild.invite_link.trim().is_empty(),
                     },
                     submitting,
@@ -3064,7 +3128,7 @@ pub fn add_guild(app: &App) -> AddGuildModel {
     AddGuildModel {
         modal: Some(AddGuildView {
             step: add_guild.step,
-            title: title.to_owned(),
+            title: t(title).to_owned(),
             body,
         }),
     }
@@ -3077,84 +3141,86 @@ fn import_body(add_guild: &AddGuild, invites: &Invites, back: String) -> AddGuil
         let creating = invites.creating_guild.is_some() || invites.verifying.is_some();
         let mut left_out: Vec<String> = plan.left_out.iter().map(LeftOut::text).collect();
         left_out.push(
-            "Templates hold no messages, members, emoji, stickers or server icon.".to_owned(),
+            t(msg!(
+                "Templates hold no messages, members, emoji, stickers or server icon."
+            ))
+            .to_owned(),
         );
         let outcome = import.outcome.as_ref();
         return AddGuildBody::ImportPreview(Box::new(ImportPreview {
-            template_label: "Template".to_owned(),
+            template_label: t(msg!("Template")).to_owned(),
             template_name: plan.template_name.clone(),
             stats: plan.counts.text(),
-            channels_label: "Channels".to_owned(),
+            channels_label: t(msg!("Channels")).to_owned(),
             channels: plan.channels.clone(),
-            roles_label: "Roles".to_owned(),
+            roles_label: t(msg!("Roles")).to_owned(),
             roles: plan.roles.clone(),
-            left_out_label: "Left out".to_owned(),
+            left_out_label: t(msg!("Left out")).to_owned(),
             left_out,
-            icon_label: "Community icon".to_owned(),
+            icon_label: t(msg!("Community icon")).to_owned(),
             icon: add_guild.icon.clone(),
-            icon_button: if add_guild.icon.is_some() {
-                "Change icon"
-            } else {
-                "Upload icon"
-            }
-            .to_owned(),
-            remove_icon: add_guild.icon.as_ref().map(|_| "Remove icon".to_owned()),
-            icon_error: add_guild.icon_error.map(|refusal| IconErrorModel {
-                title: "Image couldn't be used".to_owned(),
-                message: icon_refusal_text(refusal),
-            }),
-            name_label: "Community name".to_owned(),
+            icon_button: icon_button(add_guild),
+            remove_icon: add_guild
+                .icon
+                .as_ref()
+                .map(|_| t(msg!("Remove icon")).to_owned()),
+            icon_error: add_guild.icon_error.map(icon_error),
+            name_label: t(msg!("Community name")).to_owned(),
             name: add_guild.name.clone(),
             name_error: add_guild.error.clone(),
             outcome: outcome.map(ImportOutcome::text),
             open_created: matches!(outcome, Some(ImportOutcome::Partial { .. }))
-                .then(|| "Go to community".to_owned()),
+                .then(|| t(GO_TO_COMMUNITY).to_owned()),
             back,
             submit: InviteButton {
-                label: "Create community".to_owned(),
+                label: t(msg!("Create community")).to_owned(),
                 enabled: !creating && outcome.is_none() && !add_guild.name.trim().is_empty(),
             },
             submitting: creating,
-            progress: creating.then(|| "Creating the community and everything in it…".to_owned()),
+            progress: creating
+                .then(|| t(msg!("Creating the community and everything in it…")).to_owned()),
             warning: (!plan.everyone_powers.is_empty()).then(|| PowersWarning {
-                text: format!(
-                    "Everyone who joins will have: {}",
-                    plan.everyone_powers.join(", ")
+                text: tf!(
+                    msg!("Everyone who joins will have: {permissions}"),
+                    permissions = plan
+                        .everyone_powers
+                        .iter()
+                        .map(|name| t(name))
+                        .collect::<Vec<_>>()
+                        .join(", ")
                 ),
-                strip_label: "Remove these from @everyone".to_owned(),
+                strip_label: t(msg!("Remove these from @everyone")).to_owned(),
                 strip: import.strip_powers,
             }),
             administrators: (!plan.administrator_roles.is_empty()).then(|| {
-                format!(
-                    "Roles with Administrator: {}",
-                    plan.administrator_roles.join(", ")
+                tf!(
+                    msg!("Roles with Administrator: {roles}"),
+                    roles = plan.administrator_roles.join(", ")
                 )
             }),
         }));
     }
     if let Some(paste) = &import.paste {
         let text = if paste.direct_failed {
-            "Couldn't load the template automatically. Open the link below in your browser, then \
-             copy the entire JSON response and paste it into the box."
+            msg!(
+                "Couldn't load the template automatically. Open the link below in your browser, then copy the entire JSON response and paste it into the box."
+            )
         } else {
-            "Open the link below in your browser, then copy the entire JSON response and paste \
-             it into the box."
+            msg!(
+                "Open the link below in your browser, then copy the entire JSON response and paste it into the box."
+            )
         };
-        let characters = paste.chars;
+        let characters = u32::try_from(paste.chars).unwrap_or(u32::MAX);
         return AddGuildBody::ImportPaste {
-            text: text.to_owned(),
-            open: "Open template document".to_owned(),
-            label: "Template JSON".to_owned(),
-            paste: "Paste from clipboard".to_owned(),
+            text: t(text).to_owned(),
+            open: t(msg!("Open template document")).to_owned(),
+            label: t(msg!("Template JSON")).to_owned(),
+            paste: t(msg!("Paste from clipboard")).to_owned(),
             pasted: (characters > 0).then(|| {
-                format!(
-                    "{} {} pasted",
-                    grouped(u32::try_from(characters).unwrap_or(u32::MAX)),
-                    if characters == 1 {
-                        "character"
-                    } else {
-                        "characters"
-                    }
+                tf!(
+                    msg!("{formatted} {count, plural, one {character} other {characters}} pasted"),
+                    formatted = grouped(characters),
+                    count = characters
                 )
             }),
             error: paste.error.clone(),
@@ -3163,21 +3229,25 @@ fn import_body(add_guild: &AddGuild, invites: &Invites, back: String) -> AddGuil
     }
     let submitting = import.fetching.is_some();
     AddGuildBody::ImportLink {
-        text: format!(
-            "Paste a {OTHER_PLATFORM} template link to import its structure into a new community."
+        text: tf!(
+            msg!(
+                "Paste a {theOtherPlatform} template link to import its structure into a new community."
+            ),
+            theOtherPlatform = OTHER_PLATFORM
         ),
-        label: "Template link".to_owned(),
+        label: t(msg!("Template link")).to_owned(),
         value: import.link.clone(),
         placeholder: format!("https://{}.new/abcd1234", OTHER_PLATFORM.to_lowercase()),
         error: import.link_error.clone(),
-        note: format!(
-            "Next asks {OTHER_PLATFORM} for this template's public outline once. \
-             {OTHER_PLATFORM} sees your IP address, as any website does. No account data is \
-             sent. You'll see what will be created before anything is."
+        note: tf!(
+            msg!(
+                "Next asks {theOtherPlatform} for this template's public outline once. {theOtherPlatform} sees your IP address, as any website does. No account data is sent. You'll see what will be created before anything is."
+            ),
+            theOtherPlatform = OTHER_PLATFORM
         ),
         back,
         submit: InviteButton {
-            label: "Next".to_owned(),
+            label: t(msg!("Next")).to_owned(),
             enabled: !submitting && !import.link.trim().is_empty(),
         },
         submitting,
@@ -3187,15 +3257,63 @@ fn import_body(add_guild: &AddGuild, invites: &Invites, back: String) -> AddGuil
 /// The create form's words for an icon it refuses (`GuildCreateShared.tsx`).
 fn icon_refusal_text(refusal: IconRefusal) -> String {
     match refusal {
-        IconRefusal::Unsupported | IconRefusal::Animated => {
+        IconRefusal::Unsupported | IconRefusal::Animated => t(msg!(
             "Animated icons are not supported when creating a new community. Use a static image."
-                .to_owned()
-        }
-        IconRefusal::TooLarge { max } => format!(
-            "Icon file is too large. Choose a file smaller than {}.",
-            file_size(max)
+        ))
+        .to_owned(),
+        IconRefusal::TooLarge { max } => tf!(
+            msg!("Icon file is too large. Choose a file smaller than {imageMaxSizeLabel}."),
+            imageMaxSizeLabel = file_size(max)
         ),
     }
+}
+
+/// "Change icon" or "Upload icon" of the create form and the import's preview.
+fn icon_button(add_guild: &AddGuild) -> String {
+    t(if add_guild.icon.is_some() {
+        msg!("Change icon")
+    } else {
+        msg!("Upload icon")
+    })
+    .to_owned()
+}
+
+/// The icon refusal's modal ("Image couldn't be used").
+fn icon_error(refusal: IconRefusal) -> IconErrorModel {
+    IconErrorModel {
+        title: t(msg!("Image couldn't be used")).to_owned(),
+        message: icon_refusal_text(refusal),
+    }
+}
+
+/// A sentence with one link (`<0>…</0>`), drawn with [`t_rich`], as the text before the
+/// link, the link's text and the text after it: the translation may put the link anywhere.
+pub(crate) fn link_parts(parts: &[Part]) -> (String, String, String) {
+    fn push(parts: &[Part], out: &mut String) {
+        for part in parts {
+            match part {
+                Part::Text(text) => out.push_str(text),
+                Part::Tag(_, inner) => push(inner, out),
+            }
+        }
+    }
+    let mut before = String::new();
+    let mut link = String::new();
+    let mut after = String::new();
+    let mut seen = false;
+    for part in parts {
+        match part {
+            Part::Tag(_, inner) if !seen => {
+                push(inner, &mut link);
+                seen = true;
+            }
+            other => push(
+                std::slice::from_ref(other),
+                if seen { &mut after } else { &mut before },
+            ),
+        }
+    }
+    (before, link, after)
 }
 
 /// The largest icon of a new community: the avatar limit, as for a group icon.

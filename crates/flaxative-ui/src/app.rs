@@ -47,6 +47,7 @@ use crate::message::{UiMessage, WindowEvent};
 use crate::screens::main::rail_model::{RailModel, rail_model};
 use crate::screens::{entity_settings, login, main, settings, startup, storage_notice};
 use crate::shell::{Host, Lifecycle, LifecycleEvent, WindowHost, WindowOp, WindowSystem, announce};
+use crate::spell::{SpellLanguages, Speller};
 use crate::theme::fonts::{self, FONT_SANS};
 use crate::theme::{Theme, set_main_window_theme, set_view_theme};
 use crate::widgets::composer;
@@ -211,6 +212,9 @@ pub struct Services {
     pub dialogs: Option<Arc<dyn Dialogs>>,
     /// Loads avatars, icons and banners; without it, they show their placeholders.
     pub images: Option<Arc<dyn ImageLoader>>,
+    /// Checks the spelling of the composer's text (i18n spec §8.5); without it, no word is
+    /// marked.
+    pub speller: Option<Arc<dyn Speller>>,
     /// Reads and writes clipboard images.
     pub clipboard: Option<Arc<dyn ClipboardImages>>,
     /// Names dropped files and pasted images for the store; without it, drops and pasted
@@ -275,6 +279,7 @@ impl Services {
             files,
             dialogs: None,
             images: None,
+            speller: None,
             clipboard: None,
             local_files: None,
             copied: None,
@@ -316,6 +321,7 @@ pub fn run(
         files,
         dialogs,
         images,
+        speller,
         clipboard,
         local_files,
         copied,
@@ -351,6 +357,7 @@ pub fn run(
                     files: Arc::clone(&files),
                     dialogs: dialogs.clone(),
                     images: images.clone(),
+                    speller: speller.clone(),
                     clipboard: clipboard.clone(),
                     local_files: local_files.clone(),
                     copied: copied.clone(),
@@ -379,6 +386,7 @@ pub fn run(
     .scale_factor(|shell: &Shell, _window: window::Id| scale_factor(shell.appearance()))
     .subscription(Shell::subscription)
     .default_font(FONT_SANS);
+    fonts::install_fallback();
     for font in fonts::load() {
         daemon = daemon.font(font);
     }
@@ -654,7 +662,7 @@ fn bar_place(app: &App, local: &Local) -> title_bar::Place {
             })
         });
     dm.unwrap_or_else(|| Place {
-        name: main::DM_LIST_TITLE.to_owned(),
+        name: flaxative_i18n::t(main::DM_LIST_TITLE).to_owned(),
         kind: PlaceKind::Home,
     })
 }
@@ -911,9 +919,14 @@ fn screen<'a>(
             };
             // The name field's emoji picker (custom emoji in channel names); its messages take
             // the main screen's way, as the bio's do.
-            let screen = if local.expressions.pick_owner()
-                == Some(main::expressions::PickOwner::ChannelName)
-            {
+            let screen = if matches!(
+                local.expressions.pick_owner(),
+                Some(
+                    main::expressions::PickOwner::ChannelName
+                        | main::expressions::PickOwner::ForumReaction
+                        | main::expressions::PickOwner::ForumTag
+                )
+            ) {
                 main::expressions::over(screen, app, &local.expressions, &local.media, |message| {
                     UiMessage::Main(main::Message::Expressions(message))
                 })
@@ -1103,6 +1116,7 @@ struct Handed {
     files: Arc<dyn SoundFileReader>,
     dialogs: Option<Arc<dyn Dialogs>>,
     images: Option<Arc<dyn ImageLoader>>,
+    speller: Option<Arc<dyn Speller>>,
     clipboard: Option<Arc<dyn ClipboardImages>>,
     local_files: Option<Arc<dyn LocalFiles>>,
     copied: Copied,
@@ -1688,6 +1702,8 @@ struct Shell {
     snapshots: Snapshots,
     files: Arc<dyn SoundFileReader>,
     dialogs: Option<Arc<dyn Dialogs>>,
+    /// The spellcheck ([`Services::speller`]).
+    speller: Option<Arc<dyn Speller>>,
     /// Clipboard images; the composer's paste reads them.
     clipboard: Option<Arc<dyn ClipboardImages>>,
     /// Names dropped files and pasted images for the store.
@@ -1757,6 +1773,7 @@ impl Shell {
             files,
             dialogs,
             images,
+            speller,
             clipboard,
             local_files,
             copied,
@@ -1819,6 +1836,7 @@ impl Shell {
             snapshots: Snapshots(snapshots),
             files,
             dialogs,
+            speller,
             clipboard,
             local_files,
             copied,
@@ -1964,6 +1982,12 @@ impl Shell {
                 | UiMessage::Window(_)
                 | UiMessage::WindowLifecycle(_)
         );
+        // Whether a composer's text, the box in use or the spellcheck settings can have
+        // changed (i18n spec §8.5).
+        let spelling_may_change = matches!(
+            message,
+            UiMessage::Snapshot(_) | UiMessage::Main(_) | UiMessage::Window(_)
+        );
         // Whether the window can have been shown, hidden, minimised or restored.
         let visibility_may_change = matches!(
             message,
@@ -1976,7 +2000,12 @@ impl Shell {
         self.local.settings.profile.bio_picker =
             self.local.expressions.pick_owner() == Some(main::expressions::PickOwner::Bio);
         let task = if snapshot {
-            Task::batch([task, self.follow_front(), self.follow_title_bar()])
+            Task::batch([
+                task,
+                self.follow_front(),
+                self.follow_title_bar(),
+                self.follow_dictionaries(),
+            ])
         } else {
             task
         };
@@ -1991,10 +2020,141 @@ impl Shell {
         } else {
             task
         };
+        let task = if spelling_may_change {
+            Task::batch([task, self.follow_spelling(), self.follow_text_menus()])
+        } else {
+            task
+        };
         if images_may_change {
             Task::batch([task, self.request_images(), self.request_previews()])
         } else {
             task
+        }
+    }
+
+    /// Settings → Language → Spellcheck (i18n plan Task 34): when the Language tab has just
+    /// opened, asks the speller where the dictionaries stand.
+    fn follow_dictionaries(&mut self) -> Task<UiMessage> {
+        let open = self.app.ui.settings == Some(flaxative_core::SettingsTab::Language);
+        settings::spellcheck::opened(&mut self.local.settings.spellcheck, open)
+            .map_or_else(Task::none, |fetch| self.spellcheck_fetch(fetch))
+    }
+
+    /// Does what Spellcheck asked for: its action for the account shown, `Speller::ensure`
+    /// (which returns at once: the download runs on the speller's own threads), then, after
+    /// the fetch's delay, `Speller::status` through `Task::perform`. The dictionaries are the
+    /// machine's, so the answer is not tied to an account.
+    fn spellcheck_fetch(&mut self, fetch: settings::spellcheck::Fetch) -> Task<UiMessage> {
+        let settings::spellcheck::Fetch {
+            action,
+            ensure,
+            after,
+            asked,
+        } = fetch;
+        let sent = action.map_or_else(Task::none, |action| self.send(CoreEvent::User(action)));
+        let Some(speller) = self.speller.clone() else {
+            return sent;
+        };
+        if let Some(tag) = ensure {
+            speller.ensure(tag);
+        }
+        let ask = Task::perform(
+            async move {
+                if !after.is_zero() {
+                    later(after).await;
+                }
+                speller.status()
+            },
+            move |list| {
+                UiMessage::Settings(settings::Message::Spellcheck(
+                    settings::spellcheck::Message::Dictionaries(asked, list),
+                ))
+            },
+        );
+        Task::batch([sent, ask])
+    }
+
+    /// The text boxes' context menus (i18n spec §8.6): what "Cut" or "Copy" took goes on the
+    /// clipboard.
+    fn follow_text_menus(&mut self) -> Task<UiMessage> {
+        let copies: Vec<Task<UiMessage>> = [
+            &mut self.local.account.messages.composer,
+            &mut self.local.account.threads.panel.chat.composer,
+        ]
+        .into_iter()
+        .filter_map(main::composer::State::take_copy)
+        .map(iced::clipboard::write)
+        .collect();
+        Task::batch(copies)
+    }
+
+    /// Spellcheck (i18n spec §8.5): asks the composers of the account shown what to check or
+    /// when to look again ([`main::composer::State::spell_requests`]), and runs that through
+    /// the [`Speller`], off the UI thread. Their answers are for the account shown when they
+    /// were asked. A context menu open on a misspelled word has its corrections asked for the
+    /// same way, and learns where the dictionaries stand (i18n spec §8.6).
+    fn follow_spelling(&mut self) -> Task<UiMessage> {
+        let Some(speller) = self.speller.clone() else {
+            return Task::none();
+        };
+        let prefs = flaxative_core::selectors::spellcheck(&self.app);
+        let languages = SpellLanguages::of(&prefs);
+        let now = Instant::now();
+        let mut tasks = Vec::new();
+        for at in [main::ComposerAt::Channel, main::ComposerAt::Panel] {
+            let state = match at {
+                main::ComposerAt::Channel => &mut self.local.account.messages.composer,
+                main::ComposerAt::Panel => &mut self.local.account.threads.panel.chat.composer,
+            };
+            if state.wants_dictionaries() {
+                state.set_dictionaries(speller.status());
+            }
+            for request in state.spell_requests(now, languages.is_some()) {
+                let answer = move |spelling: main::composer::Spelling| {
+                    UiMessage::Main(at.message(main::composer::Message::Spell(spelling)))
+                };
+                tasks.push(match request {
+                    main::composer::SpellRequest::Check {
+                        target,
+                        revision,
+                        text,
+                    } => Task::perform(
+                        speller.check(text, languages.clone().unwrap_or_default()),
+                        move |ranges| {
+                            answer(main::composer::Spelling::Checked {
+                                target,
+                                revision,
+                                ranges,
+                            })
+                        },
+                    ),
+                    main::composer::SpellRequest::Wait { target, after } => {
+                        Task::perform(later(after), move |()| {
+                            answer(main::composer::Spelling::Due(target))
+                        })
+                    }
+                    main::composer::SpellRequest::Suggest {
+                        target,
+                        revision,
+                        word,
+                    } => Task::perform(
+                        speller.suggest(word.clone(), languages.clone().unwrap_or_default()),
+                        move |suggestions| {
+                            answer(main::composer::Spelling::Suggested {
+                                target,
+                                revision,
+                                word,
+                                suggestions,
+                            })
+                        },
+                    ),
+                });
+            }
+        }
+        if tasks.is_empty() {
+            Task::none()
+        } else {
+            self.for_shown(Task::batch(tasks))
         }
     }
 
@@ -2989,6 +3149,43 @@ impl Shell {
                 self.local
                     .expressions
                     .open_channel_name(anchor, channel_id, &self.app);
+                main::expression_buttons(&mut self.local);
+                if self.local.expressions.take_focus() {
+                    operation::focus(main::expressions::SEARCH_ID)
+                } else {
+                    Task::none()
+                }
+            }
+            // A forum's default reaction and its tag editor's emoji: the picker's pick-one mode,
+            // with the emoji usable in the forum (`ForumOverviewTab`, `ForumTagEditModal`).
+            UiMessage::ChannelSettings(
+                entity_settings::channel::Message::Overview(
+                    entity_settings::channel::overview::Message::ReactionEmoji(anchor),
+                )
+                | entity_settings::channel::Message::TagEditor(
+                    entity_settings::channel::tag_editor::Message::Emoji(anchor),
+                ),
+            ) => {
+                let owner = if self
+                    .app
+                    .admin
+                    .channel_settings
+                    .as_ref()
+                    .is_some_and(|settings| settings.tag_editor.is_some())
+                {
+                    main::expressions::PickOwner::ForumTag
+                } else {
+                    main::expressions::PickOwner::ForumReaction
+                };
+                let channel_id = self
+                    .app
+                    .admin
+                    .channel_settings
+                    .as_ref()
+                    .map(|settings| settings.channel_id);
+                self.local
+                    .expressions
+                    .open_in_channel(owner, anchor, channel_id, &self.app);
                 main::expression_buttons(&mut self.local);
                 if self.local.expressions.take_focus() {
                     operation::focus(main::expressions::SEARCH_ID)
@@ -3999,7 +4196,8 @@ impl Shell {
             if state.take_pick_request()
                 && let (Some(dialogs), Some(files)) = (self.dialogs.as_deref(), &self.local_files)
             {
-                let pick = dialogs.pick_filtered(false, main::banner_upload::IMAGE_FILTER);
+                let pick =
+                    dialogs.pick_filtered(false, main::banner_upload::IMAGE_FILTER.translated());
                 let files = files.clone();
                 tasks.push(Task::perform(
                     async move {
@@ -4175,7 +4373,7 @@ impl Shell {
         if state.take_pick_request()
             && let (Some(dialogs), Some(files)) = (self.dialogs.as_deref(), &self.local_files)
         {
-            let pick = dialogs.pick_filtered(false, main::banner_upload::IMAGE_FILTER);
+            let pick = dialogs.pick_filtered(false, main::banner_upload::IMAGE_FILTER.translated());
             let files = files.clone();
             tasks.push(Task::perform(
                 async move {
@@ -4274,6 +4472,8 @@ impl Shell {
             settings::Outcome::Later(after, message) => {
                 Task::perform(later(after), move |()| UiMessage::Settings(message))
             }
+            // Language → Spellcheck (i18n plan Task 34): the store's change, then the speller.
+            settings::Outcome::Spellcheck(fetch) => self.spellcheck_fetch(fetch),
             // Settings → Profile's pictures (Profile plan, Task 9): the open dialog and the
             // naming of the picked file, its read, the naming of the cropped avatar.
             settings::Outcome::PickProfileImage(slot) => {
@@ -4458,7 +4658,7 @@ impl Shell {
         else {
             return None;
         };
-        let pick = dialogs.pick_filtered(false, main::background_gallery::FILE_FILTER);
+        let pick = dialogs.pick_filtered(false, main::background_gallery::FILE_FILTER.translated());
         Some(Task::perform(
             async move {
                 match pick.await.into_iter().next() {
@@ -5132,6 +5332,7 @@ impl TestDaemon {
             files: services.files,
             dialogs: services.dialogs,
             images: services.images,
+            speller: services.speller,
             clipboard: services.clipboard,
             local_files: services.local_files,
             copied: Copied(Arc::new(std::sync::Mutex::new(services.copied))),
@@ -5384,6 +5585,7 @@ mod tests {
             files: Arc::new(NoFiles),
             dialogs: None,
             images: None,
+            speller: None,
             clipboard: None,
             local_files: None,
             copied: Copied(Arc::new(std::sync::Mutex::new(None))),
@@ -5662,6 +5864,7 @@ mod tests {
             files: Arc::new(NoFiles),
             dialogs: None,
             images: None,
+            speller: None,
             clipboard: None,
             local_files: Some(Arc::clone(&previewing) as Arc<dyn LocalFiles>),
             copied: Copied(Arc::new(std::sync::Mutex::new(None))),

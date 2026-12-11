@@ -14,6 +14,7 @@ use std::path::{Path, PathBuf};
 use std::process::{Command, Stdio};
 use std::time::{Duration, Instant};
 
+use flaxative_i18n::{msg, t};
 use sha2::{Digest, Sha256};
 
 use super::{
@@ -26,12 +27,12 @@ use crate::{APP_DISPLAY_NAME, APP_ID};
 pub(crate) const GENERATED_MARKER: &str = "# X-Generated-By=flaxative";
 const DIGEST_PREFIX: &str = "# X-Generated-Digest=";
 /// "Open settings" (`D/MainI18n.ts:99`, `desktop.jumpList.openSettings`).
-const OPEN_SETTINGS: &str = "Open settings";
+const OPEN_SETTINGS: &str = msg!("Open settings");
 /// "New direct message" (`D/MainI18n.ts:101`, `desktop.jumpList.newDirectMessage`).
-const NEW_DIRECT_MESSAGE: &str = "New direct message";
+const NEW_DIRECT_MESSAGE: &str = msg!("New direct message");
 /// `D/MainI18n.ts:132-133`, the packaged file's values.
-const GENERIC_NAME: &str = "Instant Messenger";
-const COMMENT: &str = "Instant messaging and VoIP";
+const GENERIC_NAME: &str = msg!("Instant Messenger");
+const COMMENT: &str = msg!("Instant messaging and VoIP");
 /// The icon the AppImage carries, installed under `hicolor/scalable/apps`.
 const ICON_SVG: &[u8] = include_bytes!("../../../../packaging/linux/flaxative.svg");
 /// `(n, the n x n px PNG)` from `packaging/linux/icons/hicolor`.
@@ -313,27 +314,51 @@ fn body(exec: &str, fluxer_scheme: bool, hidden: bool) -> String {
         // executable is this entry's `Exec`; from 6.8 to every unsandboxed client.
         format!("X-KDE-Wayland-Interfaces={KDE_WAYLAND_INTERFACES}"),
     ];
+    // The launcher shows the line of the desktop's own locale (`buildLocalizedEntryLines`).
+    for (key, source) in [("GenericName", GENERIC_NAME), ("Comment", COMMENT)] {
+        if let Some(line) = localized_line(key, source)
+            && let Some(at) = lines.iter().position(|line| {
+                line.strip_prefix(key)
+                    .is_some_and(|rest| rest.starts_with('='))
+            })
+        {
+            lines.insert(at + 1, line);
+        }
+    }
     if hidden {
         lines.push("NoDisplay=true".to_owned());
     }
-    // `D/LinuxDesktopEntry.ts` `DESKTOP_ACTIONS`, in its order. Literal groups and keys:
-    // `xtask`'s packaging test reads them from this source.
+    // `D/LinuxDesktopEntry.ts` `DESKTOP_ACTIONS`, in its order, named in the interface
+    // language. Literal groups and keys: `xtask`'s packaging test reads them from this source.
+    let open_settings = escape_value(t(OPEN_SETTINGS));
+    let new_dm = escape_value(t(NEW_DIRECT_MESSAGE));
     lines.extend([
         "Actions=open-settings;new-dm;".to_owned(),
         String::new(),
         "[Desktop Action open-settings]".to_owned(),
-        format!("Name={OPEN_SETTINGS}"),
+        format!("Name={open_settings}"),
         format!(
             "Exec={}",
             escape_value(&format!("{quoted} --task open-settings"))
         ),
         String::new(),
         "[Desktop Action new-dm]".to_owned(),
-        format!("Name={NEW_DIRECT_MESSAGE}"),
+        format!("Name={new_dm}"),
         format!("Exec={}", escape_value(&format!("{quoted} --task new-dm"))),
         String::new(),
     ]);
     lines.join("\n")
+}
+
+/// `key[<language>]=<translation>` when the interface language translates `source`
+/// (`buildLocalizedEntryLines`, `D/LinuxDesktopEntry.ts`), to follow the English line; `None`
+/// in English.
+fn localized_line(key: &str, source: &'static str) -> Option<String> {
+    let translated = t(source);
+    (translated != source).then(|| {
+        let locale = flaxative_i18n::language().replace('-', "_");
+        format!("{key}[{locale}]={}", escape_value(translated))
+    })
 }
 
 fn digest(body: &str) -> String {

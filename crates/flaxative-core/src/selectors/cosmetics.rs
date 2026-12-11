@@ -16,6 +16,7 @@
 //! user's own communities, and a banner's `worn_by` count is shown only in the tab of a
 //! community the user is in.
 
+use flaxative_i18n::{msg, t};
 use fluxer_proto::models::{
     CatalogueLimits, CosmeticFont, FlagCode, FontFormat, MemberCosmetics, NameFontRef, Nameplate,
     NameplateRef, Patch, PersonalLimits, PersonalNameplate, PresetCode,
@@ -42,9 +43,9 @@ pub const BANNER_REQUEST_SIZE_1X: u32 = BANNER_REQUEST_SIZE / 2;
 
 /// The name of the font choice that removes the member's font, and of the "None" banner
 /// section and item (spec §5.8; the plan's strings).
-pub const DEFAULT_FONT_NAME: &str = "Default";
+pub const DEFAULT_FONT_NAME: &str = msg!("Default");
 /// See [`DEFAULT_FONT_NAME`].
-pub const NO_BANNER_NAME: &str = "None";
+pub const NO_BANNER_NAME: &str = msg!("None");
 
 /// What a member-list row draws for a member's cosmetics (spec §5.9). `None` on the row when
 /// the member wears nothing usable, when "Show member name styles" is off, or when the
@@ -318,13 +319,13 @@ fn worn_banner(app: &App, guild: Snowflake) -> Option<Option<Snowflake>> {
 
 /// New string (cosmetics re-check, finding 7): the name of a banner whose own name has
 /// nothing printable, or that no list names (the Moderation page's blocked list).
-pub const UNKNOWN_BANNER: &str = "Unknown banner";
+pub const UNKNOWN_BANNER: &str = msg!("Unknown banner");
 
 /// `plate`'s name as shown: [`UNKNOWN_BANNER`] when it is blank (the server's text has already
 /// been through `server_text`, so a name of only unprintable characters is empty here).
 fn shown_name(plate: &Nameplate) -> String {
     if plate.name.trim().is_empty() {
-        UNKNOWN_BANNER.to_owned()
+        t(UNKNOWN_BANNER).to_owned()
     } else {
         plate.name.clone()
     }
@@ -360,7 +361,7 @@ pub fn picker_banners(app: &App, guild: Snowflake) -> Vec<PickerSection> {
         title: PickerTitle::None,
         items: vec![PickerItem {
             id: None,
-            name: NO_BANNER_NAME.to_owned(),
+            name: t(NO_BANNER_NAME).to_owned(),
             banner: None,
             selected: worn == Some(None),
         }],
@@ -429,7 +430,7 @@ pub fn picker_fonts(app: &App) -> Vec<FontOption> {
     }
     let mut options = vec![FontOption {
         id: None,
-        display_name: DEFAULT_FONT_NAME.to_owned(),
+        display_name: t(DEFAULT_FONT_NAME).to_owned(),
         licence_line: String::new(),
         font: None,
     }];
@@ -546,7 +547,7 @@ pub fn blocked_banners(app: &App, guild: Snowflake) -> Vec<Snowflake> {
 
 /// The title of the banner tiles while the user wears their own banner here (spec §8.1, word
 /// for word): the tiles then choose the fallback.
-pub const NAME_BANNER_FALLBACK: &str = "Name banner — shown here when your own banner isn't";
+pub const NAME_BANNER_FALLBACK: &str = msg!("Name banner — shown here when your own banner isn't");
 
 /// The picker's draft as the selectors read it: what was clicked and not yet saved. `None`
 /// is untouched (what the user chose shows).

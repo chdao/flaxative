@@ -29,6 +29,7 @@ use flaxative_core::overlay::{
 };
 use flaxative_core::shell::ShortcutAction;
 use flaxative_core::{App, SettingsTab, UserAction};
+use flaxative_i18n::{msg, t, tc, tf};
 use iced::widget::{Column, button, column, pick_list, row, slider, text, toggler};
 use iced::{Background, Center, Fill, Pixels};
 
@@ -40,68 +41,72 @@ use crate::theme::fonts::FONT_SANS_MEDIUM;
 use crate::theme::{DARK, Theme, palette};
 
 /// The section's heading, as the settings skeleton names it.
-pub const TITLE: &str = "Overlay";
+pub const TITLE: &str = msg!("Overlay");
 /// The main switch.
-pub const ENABLE_LABEL: &str = "Show a voice overlay over games";
+pub const ENABLE_LABEL: &str = msg!("Show a voice overlay over games");
 /// The main switch's description.
-pub const ENABLE_DESCRIPTION: &str =
-    "A small panel shows who is in your call and who is talking while another app is in front.";
+pub const ENABLE_DESCRIPTION: &str = msg!(
+    "A small panel shows who is in your call and who is talking while another app is in front."
+);
 /// The note of the X11 back end through XWayland (spec §18 Q11).
-pub const EXPERIMENTAL_NOTE: &str = "Experimental on GNOME";
+pub const EXPERIMENTAL_NOTE: &str = msg!("Experimental on GNOME");
 /// The note on Windows, always (spec §6.3, §9).
 pub const FULLSCREEN_NOTE: &str =
-    "Not shown over games in exclusive fullscreen. Use borderless or windowed mode.";
+    msg!("Not shown over games in exclusive fullscreen. Use borderless or windowed mode.");
 /// "Position".
-pub const POSITION_LABEL: &str = "Position";
+pub const POSITION_LABEL: &str = msg!("Position");
 /// "Size".
-pub const SIZE_LABEL: &str = "Size";
+pub const SIZE_LABEL: &str = msg!("Size");
 /// "Opacity".
-pub const OPACITY_LABEL: &str = "Opacity";
+pub const OPACITY_LABEL: &str = msg!("Opacity");
 /// "Horizontal offset" (#1059).
-pub const OFFSET_X_LABEL: &str = "Horizontal offset";
+pub const OFFSET_X_LABEL: &str = msg!("Horizontal offset");
 /// "Vertical offset" (#1059).
-pub const OFFSET_Y_LABEL: &str = "Vertical offset";
+pub const OFFSET_Y_LABEL: &str = msg!("Vertical offset");
 /// The offsets' slider step, in logical pixels.
 const OFFSET_STEP: u16 = 5;
 /// "Display".
-pub const DISPLAY_LABEL: &str = "Display";
+pub const DISPLAY_LABEL: &str = msg!(ctx: "display-screen", "Display");
+/// [`DISPLAY_LABEL`]'s context: a screen, not how things look.
+pub(crate) const DISPLAY_CONTEXT: &str = "display-screen";
 /// The "Display" entry that lets the back end choose.
-pub const AUTOMATIC: &str = "Automatic";
+pub const AUTOMATIC: &str = msg!("Automatic");
 /// "Show".
-pub const LIST_LABEL: &str = "Show";
+pub const LIST_LABEL: &str = msg!("Show");
 /// "When".
-pub const WHEN_LABEL: &str = "When";
+pub const WHEN_LABEL: &str = msg!("When");
 /// "Show myself".
-pub const SHOW_SELF_LABEL: &str = "Show myself";
+pub const SHOW_SELF_LABEL: &str = msg!("Show myself");
 /// "Show camera and stream marks".
-pub const MEDIA_MARKS_LABEL: &str = "Show camera and stream marks";
+pub const MEDIA_MARKS_LABEL: &str = msg!("Show camera and stream marks");
 /// "Show when someone joins or leaves".
-pub const NOTES_LABEL: &str = "Show when someone joins or leaves";
+pub const NOTES_LABEL: &str = msg!("Show when someone joins or leaves");
 /// "Show in screen captures".
-pub const CAPTURES_LABEL: &str = "Show in screen captures";
+pub const CAPTURES_LABEL: &str = msg!("Show in screen captures");
 /// Its description on Windows, where the window is kept out of captures (spec §11).
-pub const CAPTURE_WINDOWS_EXCLUDED: &str = "When off, the overlay is left out of screenshots, \
-     recordings and screen shares, Flaxative's and other apps'.";
+pub const CAPTURE_WINDOWS_EXCLUDED: &str = msg!(
+    "When off, the overlay is left out of screenshots, recordings and screen shares, Flaxative's and other apps'."
+);
 /// Its description on Windows, where the window cannot be kept out of captures (before
 /// Windows 10 2004, or until the back end has said it can).
-pub const CAPTURE_WINDOWS_HIDDEN: &str = "When off, the overlay hides while you share your \
-     screen from Flaxative. Other apps that record your screen will include it.";
+pub const CAPTURE_WINDOWS_HIDDEN: &str = msg!(
+    "When off, the overlay hides while you share your screen from Flaxative. Other apps that record your screen will include it."
+);
 /// Its description on Linux, where nothing keeps a window out of captures (spec §11).
-pub const CAPTURE_LINUX: &str = "When off, the overlay hides while you share a screen from \
-     Flaxative; on Wayland, during every share, since the system picker does not say whether \
-     you chose a screen or a window. When on, it stays, and viewers of a whole-screen share \
-     see it; window shares never include it. On Linux, other apps that record your whole \
-     screen will include the overlay.";
+pub const CAPTURE_LINUX: &str = msg!(
+    "When off, the overlay hides while you share a screen from Flaxative; on Wayland, during every share, since the system picker does not say whether you chose a screen or a window. When on, it stays, and viewers of a whole-screen share see it; window shares never include it. On Linux, other apps that record your whole screen will include the overlay."
+);
 /// "Show a preview".
-pub const PREVIEW_LABEL: &str = "Show a preview";
+pub const PREVIEW_LABEL: &str = msg!("Show a preview");
 /// The shortcut hint without a combo (`NO_SHORTCUT_SET_DESCRIPTOR`, as Settings → Shortcuts).
 pub const NO_SHORTCUT: &str = crate::screens::settings::keybinds::NO_SHORTCUT;
 /// The link of the shortcut hint.
-pub const SHORTCUTS_LINK: &str = "Change in Shortcuts";
+pub const SHORTCUTS_LINK: &str = msg!("Change in Shortcuts");
 /// The note under "When" while "Only while a game is running" is chosen and game detection
 /// is off: the overlay then behaves as "Only while Flaxative is not focused" (Game activity
 /// spec §11).
-pub const NEEDS_DETECTION_NOTE: &str = "Needs game detection (Privacy & safety → Game activity)";
+pub const NEEDS_DETECTION_NOTE: &str =
+    msg!("Needs game detection (Privacy & safety → Game activity)");
 
 /// `controlWidth="small"` of `CompactComboboxRow`, as the video section's dropdowns; the
 /// longer "When" entries get more room.
@@ -233,43 +238,43 @@ pub struct OverlayModel {
     pub shortcut: ShortcutHint,
 }
 
-/// The label of a corner.
+/// The label of a corner, in English ([`model_for`] translates it).
 #[must_use]
 pub const fn corner_label(corner: OverlayCorner) -> &'static str {
     match corner {
-        OverlayCorner::TopLeft => "Top left",
-        OverlayCorner::TopRight => "Top right",
-        OverlayCorner::BottomLeft => "Bottom left",
-        OverlayCorner::BottomRight => "Bottom right",
+        OverlayCorner::TopLeft => msg!("Top left"),
+        OverlayCorner::TopRight => msg!("Top right"),
+        OverlayCorner::BottomLeft => msg!("Bottom left"),
+        OverlayCorner::BottomRight => msg!("Bottom right"),
     }
 }
 
-/// The label of a size.
+/// The label of a size, in English ([`model_for`] translates it).
 #[must_use]
 pub const fn size_label(size: OverlaySize) -> &'static str {
     match size {
-        OverlaySize::Small => "Small",
-        OverlaySize::Medium => "Medium",
-        OverlaySize::Large => "Large",
+        OverlaySize::Small => msg!("Small"),
+        OverlaySize::Medium => msg!("Medium"),
+        OverlaySize::Large => msg!("Large"),
     }
 }
 
-/// The label of a "Show" choice.
+/// The label of a "Show" choice, in English ([`model_for`] translates it).
 #[must_use]
 pub const fn list_label(list: OverlayList) -> &'static str {
     match list {
-        OverlayList::Everyone => "Everyone in the call",
-        OverlayList::SpeakingOnly => "Only people speaking",
+        OverlayList::Everyone => msg!("Everyone in the call"),
+        OverlayList::SpeakingOnly => msg!("Only people speaking"),
     }
 }
 
-/// The label of a "When" choice.
+/// The label of a "When" choice, in English ([`model_for`] translates it).
 #[must_use]
 pub const fn when_label(when: ShowWhen) -> &'static str {
     match when {
-        ShowWhen::Unfocused => "Only while Flaxative is not focused",
-        ShowWhen::Always => "Whenever I am in a call",
-        ShowWhen::GameRunning => "Only while a game is running",
+        ShowWhen::Unfocused => msg!("Only while Flaxative is not focused"),
+        ShowWhen::Always => msg!("Whenever I am in a call"),
+        ShowWhen::GameRunning => msg!("Only while a game is running"),
     }
 }
 
@@ -286,8 +291,11 @@ fn settings_of(app: &App) -> OverlaySettings {
 fn notice(availability: &OverlayAvailability) -> Option<String> {
     match availability {
         OverlayAvailability::Unavailable(reason) => Some(reason.sentence().to_owned()),
-        OverlayAvailability::Failed(reason) => Some(format!(
-            "The overlay stopped after an error: {reason}. Turn it off and on again to retry."
+        OverlayAvailability::Failed(reason) => Some(tf!(
+            msg!(
+                "The overlay stopped after an error: {reason}. Turn it off and on again to retry."
+            ),
+            reason = reason
         )),
         OverlayAvailability::Unknown | OverlayAvailability::Ready { .. } => None,
     }
@@ -319,8 +327,13 @@ fn shortcut_hint(app: &App) -> ShortcutHint {
         .keybinds
         .effective(ShortcutAction::ToggleOverlay);
     let text = combos.first().map_or_else(
-        || NO_SHORTCUT.to_owned(),
-        |combo| format!("Toggle with {}", combo_caps(combo).join("+")),
+        || t(NO_SHORTCUT).to_owned(),
+        |combo| {
+            tf!(
+                msg!("Toggle with {shortcut}"),
+                shortcut = combo_caps(combo).join("+")
+            )
+        },
     );
     ShortcutHint { text }
 }
@@ -339,7 +352,7 @@ pub fn model_for(app: &App, platform: Platform) -> OverlayModel {
     let blocked = matches!(availability, OverlayAvailability::Unavailable(_));
     let outputs = &app.machine.overlay.outputs;
     let displays = (outputs.len() >= 2).then(|| {
-        let mut displays = vec![Choice::new(None, AUTOMATIC)];
+        let mut displays = vec![Choice::new(None, t(AUTOMATIC))];
         displays.extend(
             outputs
                 .iter()
@@ -369,12 +382,12 @@ pub fn model_for(app: &App, platform: Platform) -> OverlayModel {
         fullscreen_note: platform == Platform::Windows,
         corners: OverlayCorner::ALL
             .into_iter()
-            .map(|corner| Choice::new(corner, corner_label(corner)))
+            .map(|corner| Choice::new(corner, t(corner_label(corner))))
             .collect(),
         corner: settings.corner,
         sizes: OverlaySize::ALL
             .into_iter()
-            .map(|size| Choice::new(size, size_label(size)))
+            .map(|size| Choice::new(size, t(size_label(size))))
             .collect(),
         size: settings.size,
         opacity: settings.opacity,
@@ -384,12 +397,12 @@ pub fn model_for(app: &App, platform: Platform) -> OverlayModel {
         output: settings.output.clone(),
         lists: OverlayList::ALL
             .into_iter()
-            .map(|list| Choice::new(list, list_label(list)))
+            .map(|list| Choice::new(list, t(list_label(list))))
             .collect(),
         list: settings.list,
         whens: ShowWhen::ALL
             .into_iter()
-            .map(|when| Choice::new(when, when_label(when)))
+            .map(|when| Choice::new(when, t(when_label(when))))
             .collect(),
         show_when: settings.show_when,
         when_note: (settings.show_when == ShowWhen::GameRunning
@@ -467,16 +480,16 @@ pub fn view<'a>(model: &OverlayModel) -> Element<'a, Message> {
         )
         .style(palette::toggler::form);
     let mut group = Column::new().spacing(spacing.s3).push(control_row(
-        ENABLE_LABEL,
-        Some(ENABLE_DESCRIPTION),
+        t(ENABLE_LABEL),
+        Some(t(ENABLE_DESCRIPTION)),
         main.into(),
     ));
     let notes: Vec<&str> = model
         .notice
         .as_deref()
         .into_iter()
-        .chain(model.experimental.then_some(EXPERIMENTAL_NOTE))
-        .chain(model.fullscreen_note.then_some(FULLSCREEN_NOTE))
+        .chain(model.experimental.then(|| t(EXPERIMENTAL_NOTE)))
+        .chain(model.fullscreen_note.then(|| t(FULLSCREEN_NOTE)))
         .collect();
     if !notes.is_empty() {
         group = group.push(Column::with_children(notes.into_iter().map(note)).spacing(spacing.s1));
@@ -484,7 +497,7 @@ pub fn view<'a>(model: &OverlayModel) -> Element<'a, Message> {
 
     group = group
         .push(labelled_dropdown(
-            POSITION_LABEL,
+            t(POSITION_LABEL),
             &model.corners,
             &model.corner,
             DROPDOWN_WIDTH,
@@ -492,7 +505,7 @@ pub fn view<'a>(model: &OverlayModel) -> Element<'a, Message> {
             |corner| Message::Set(OverlaySettingChange::Corner(corner)),
         ))
         .push(labelled_dropdown(
-            SIZE_LABEL,
+            t(SIZE_LABEL),
             &model.sizes,
             &model.size,
             DROPDOWN_WIDTH,
@@ -501,20 +514,20 @@ pub fn view<'a>(model: &OverlayModel) -> Element<'a, Message> {
         ))
         .push(opacity_slider(model.opacity, on))
         .push(offset_slider(
-            OFFSET_X_LABEL,
+            t(OFFSET_X_LABEL),
             model.offset_x,
             on,
             OverlaySettingChange::OffsetX,
         ))
         .push(offset_slider(
-            OFFSET_Y_LABEL,
+            t(OFFSET_Y_LABEL),
             model.offset_y,
             on,
             OverlaySettingChange::OffsetY,
         ));
     if let Some(displays) = &model.displays {
         group = group.push(labelled_dropdown(
-            DISPLAY_LABEL,
+            tc(DISPLAY_CONTEXT, DISPLAY_LABEL),
             displays,
             &model.output,
             DROPDOWN_WIDTH,
@@ -524,7 +537,7 @@ pub fn view<'a>(model: &OverlayModel) -> Element<'a, Message> {
     }
     group = group
         .push(labelled_dropdown(
-            LIST_LABEL,
+            t(LIST_LABEL),
             &model.lists,
             &model.list,
             WIDE_DROPDOWN_WIDTH,
@@ -532,48 +545,48 @@ pub fn view<'a>(model: &OverlayModel) -> Element<'a, Message> {
             |list| Message::Set(OverlaySettingChange::List(list)),
         ))
         .push(labelled_dropdown(
-            WHEN_LABEL,
+            t(WHEN_LABEL),
             &model.whens,
             &model.show_when,
             WIDE_DROPDOWN_WIDTH,
             on,
             |when| Message::Set(OverlaySettingChange::ShowWhen(when)),
         ))
-        .push(model.when_note.map(note))
+        .push(model.when_note.map(|when_note| note(t(when_note))))
         .push(switch(
-            SHOW_SELF_LABEL,
+            t(SHOW_SELF_LABEL),
             None,
             model.show_self,
             on,
             set(OverlaySettingChange::ShowSelf),
         ))
         .push(switch(
-            MEDIA_MARKS_LABEL,
+            t(MEDIA_MARKS_LABEL),
             None,
             model.media_marks,
             on,
             set(OverlaySettingChange::MediaMarks),
         ))
         .push(switch(
-            NOTES_LABEL,
+            t(NOTES_LABEL),
             None,
             model.join_leave_notes,
             on,
             set(OverlaySettingChange::JoinLeaveNotes),
         ))
         .push(switch(
-            CAPTURES_LABEL,
-            Some(model.capture_description),
+            t(CAPTURES_LABEL),
+            Some(t(model.capture_description)),
             model.in_captures,
             on,
             set(OverlaySettingChange::InCaptures),
         ));
 
-    let preview = button(text(PREVIEW_LABEL).size(BODY_SIZE))
+    let preview = button(text(t(PREVIEW_LABEL)).size(BODY_SIZE))
         .on_press_maybe(model.preview_enabled.then_some(Message::Preview))
         .style(palette::button::secondary);
     let link = button(
-        text(SHORTCUTS_LINK)
+        text(t(SHORTCUTS_LINK))
             .size(BODY_SIZE)
             .style(palette::text::link),
     )
@@ -594,7 +607,7 @@ pub fn view<'a>(model: &OverlayModel) -> Element<'a, Message> {
             .spacing(spacing.s3)
             .align_y(Center),
     );
-    section(TITLE, None, Some(group.into()))
+    section(t(TITLE), None, Some(group.into()))
 }
 
 /// A note under the switch: 13 px in `--text-primary-muted`, as the video section's.
@@ -675,7 +688,7 @@ fn opacity_slider<'a>(value: u8, enabled: bool) -> Element<'a, Message> {
         let style = palette::slider::default(theme, status);
         if enabled { style } else { dim_slider(style) }
     });
-    labelled_slider(OPACITY_LABEL, rail.into(), format!("{value}%"))
+    labelled_slider(t(OPACITY_LABEL), rail.into(), format!("{value}%"))
 }
 
 /// "Horizontal offset" or "Vertical offset": 0–1000 px from the corner, beyond the margin,

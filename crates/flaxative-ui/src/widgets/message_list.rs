@@ -48,6 +48,7 @@ use std::sync::{Arc, Mutex, PoisonError};
 
 use flaxative_core::MessageState;
 use flaxative_core::selectors::MessageListItem;
+use flaxative_i18n::{msg, t};
 use fluxer_proto::Snowflake;
 use iced::advanced::layout::{self, Layout};
 use iced::advanced::widget::{Operation, Tree, tree};
@@ -66,7 +67,7 @@ pub const ID: &str = "message-list";
 /// `on_reach_top` fires when less than this is left above the viewport, in logical pixels.
 pub const REACH_TOP_DISTANCE: f32 = 600.0;
 /// The label of the pill shown when a message arrived while the list was scrolled up.
-pub const JUMP_TO_PRESENT: &str = "Jump to present";
+pub const JUMP_TO_PRESENT: &str = msg!("Jump to present");
 
 /// Width of the strip on the right that holds the scrollbar.
 const SCROLLBAR_WIDTH: f32 = 12.0;
@@ -706,7 +707,7 @@ impl<'a, Message: Clone + 'a> MessageList<'a, Message> {
 /// The pill shown when a message arrived while the list was scrolled up.
 fn jump_pill<'a, Message: 'a>() -> Element<'a, Message> {
     container(
-        text(JUMP_TO_PRESENT)
+        text(t(JUMP_TO_PRESENT))
             .size(14)
             .line_height(Pixels(20.0))
             .font(FONT_SANS_MEDIUM),

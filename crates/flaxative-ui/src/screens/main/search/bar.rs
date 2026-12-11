@@ -6,6 +6,7 @@
 //! the scope's badge on its corner (`.scopeButton`, `.scopeBadge`: 0.75 rem, an 8 px icon of
 //! the scope) that opens the scope menu under the bar (#395).
 
+use flaxative_i18n::{msg, t, tf};
 use iced::widget::tooltip::Position;
 use iced::widget::{button, container, row, stack, svg, text_input};
 use iced::{Border, Center, Color, Fill, Padding, Pixels};
@@ -36,7 +37,7 @@ const CLEAR_ICON: f32 = 14.0;
 /// The input's text: 0.875 rem.
 const TEXT_SIZE: f32 = 14.0;
 /// "Search messages" (`SEARCH_MESSAGES_PLACEHOLDER_DESCRIPTOR`).
-pub const PLACEHOLDER: &str = "Search messages";
+pub const PLACEHOLDER: &str = msg!("Search messages");
 
 /// `.scopeBadge`: 0.75 rem, 0.25 rem out of the glass's bottom left corner.
 const BADGE: f32 = 12.0;
@@ -75,7 +76,7 @@ pub fn scope(app: &flaxative_core::App, open: bool) -> Option<Scope> {
 /// "Search scope: {label}" (`SEARCH_SCOPE_DESCRIPTOR`).
 #[must_use]
 pub fn scope_tooltip(label: &str) -> String {
-    format!("Search scope: {label}")
+    tf!(msg!("Search scope: {label}"), label = label)
 }
 
 /// The bar with `query` in it.
@@ -156,7 +157,7 @@ fn glass<'a>(scope: Option<Scope>) -> Element<'a, Message> {
 /// click still focuses (the thread panel's narrow header, #656). With a `scope`, the glass
 /// is the scope menu's button with its badge, but at the collapsed width.
 pub fn view_width<'a>(query: &str, width: f32, scope: Option<Scope>) -> Element<'a, Message> {
-    let input = crate::widgets::text_input::synced_plain(PLACEHOLDER, query)
+    let input = crate::widgets::text_input::synced_plain(t(PLACEHOLDER), query)
         .id(INPUT_ID)
         .on_input(Message::Edit)
         .on_submit(Message::Submit)

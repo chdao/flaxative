@@ -54,6 +54,7 @@ use flaxative_core::menus::{self, MenuItem, MenuItemId, MenuItemKind};
 use flaxative_core::voice::camera::{CameraAction, ConnectionRef, has_live_camera};
 use flaxative_core::voice::{ModerationFailureModal, VoiceSettingChange, moderation_failure};
 use flaxative_core::{App, SettingsTab, UserAction};
+use flaxative_i18n::{msg, t, tc};
 use fluxer_proto::gateway::VoiceState;
 use fluxer_proto::{Channel, ChannelType, Permissions, Snowflake};
 use iced::widget::{column, row, text};
@@ -70,61 +71,63 @@ use crate::widgets::context_menu::{self, Item, Menu};
 use crate::widgets::slider;
 
 /// `MENTION_DESCRIPTOR`.
-pub const MENTION: &str = "Mention";
+pub const MENTION: &str = msg!("Mention");
 /// `MESSAGE_DESCRIPTOR`.
-pub const MESSAGE: &str = "Message";
+pub const MESSAGE: &str = msg!(ctx: "message-action", "Message");
 /// `OPEN_DM_DESCRIPTOR`: "Message" for a blocked user.
-pub const OPEN_DM: &str = "Open DM";
+pub const OPEN_DM: &str = msg!("Open DM");
 /// `VOICE_USER_VOLUME_DESCRIPTOR`.
-pub const USER_VOLUME: &str = "User volume";
+pub const USER_VOLUME: &str = msg!("User volume");
 /// `MUTE_PLAYBACK_DESCRIPTOR` and `MUTE_MICROPHONE_DESCRIPTOR`: both say "Mute".
-pub const MUTE: &str = "Mute";
+pub const MUTE: &str = msg!(ctx: "playback-control-action", "Mute");
+/// [`MUTE`] for oneself, with `MUTE_MICROPHONE_DESCRIPTOR`'s context.
+const MUTE_MICROPHONE: &str = msg!(ctx: "voice-control-action", "Mute");
 /// `MUTE_SOUNDBOARD_DESCRIPTOR`.
-pub const MUTE_SOUNDBOARD: &str = "Mute soundboard";
+pub const MUTE_SOUNDBOARD: &str = msg!("Mute soundboard");
 /// `ENTRANCE_SOUND_SUBMENU_DESCRIPTOR`.
-pub const ENTRANCE_SOUND: &str = "Entrance sound";
+pub const ENTRANCE_SOUND: &str = msg!("Entrance sound");
 /// `MUTE_ENTRANCE_SOUND_DESCRIPTOR`.
-pub const MUTE_ENTRANCE_SOUND: &str = "Mute entrance sound";
+pub const MUTE_ENTRANCE_SOUND: &str = msg!("Mute entrance sound");
 /// `ENTRANCE_SOUND_VOLUME_DESCRIPTOR`.
-pub const ENTRANCE_SOUND_VOLUME: &str = "Entrance sound volume";
+pub const ENTRANCE_SOUND_VOLUME: &str = msg!("Entrance sound volume");
 /// The entrance sound volume slider's top: `maxValue: 200` (default 100, the detent).
 pub const MAX_ENTRANCE_VOLUME: u8 = 200;
 /// `VOICE_DEAFEN_DESCRIPTOR`.
-pub const DEAFEN: &str = "Deafen";
+pub const DEAFEN: &str = msg!("Deafen");
 /// `VOICE_VIDEO_SETTINGS_MENU_DESCRIPTOR`.
-pub const VOICE_SETTINGS: &str = "Voice & video settings";
+pub const VOICE_SETTINGS: &str = msg!("Voice & video settings");
 /// `MOVE_TO_DESCRIPTOR`.
-pub const MOVE_TO: &str = "Move to…";
+pub const MOVE_TO: &str = msg!("Move to…");
 /// `MOVE_DEVICE_TO_DESCRIPTOR`: one device of a user on several.
-pub const MOVE_DEVICE_TO: &str = "Move device to…";
+pub const MOVE_DEVICE_TO: &str = msg!("Move device to…");
 /// `MOVE_ALL_DEVICES_TO_DESCRIPTOR`: the row of a user on several devices.
-pub const MOVE_ALL_DEVICES_TO: &str = "Move all devices to…";
+pub const MOVE_ALL_DEVICES_TO: &str = msg!("Move all devices to…");
 /// `VOICE_COMMUNITY_MUTE_DESCRIPTOR`.
-pub const COMMUNITY_MUTE: &str = "Community mute";
+pub const COMMUNITY_MUTE: &str = msg!("Community mute");
 /// `VOICE_COMMUNITY_DEAFEN_DESCRIPTOR`.
-pub const COMMUNITY_DEAFEN: &str = "Community deafen";
+pub const COMMUNITY_DEAFEN: &str = msg!("Community deafen");
 /// `VOICE_DISCONNECT_DEVICE_DESCRIPTOR`: the original says "device" whenever the menu is
 /// for one connection, which it always is when this row shows.
-pub const DISCONNECT_DEVICE: &str = "Disconnect device";
+pub const DISCONNECT_DEVICE: &str = msg!("Disconnect device");
 /// `FOCUS_THIS_PERSON_DESCRIPTOR`, `FOCUS_THIS_DEVICE_DESCRIPTOR` (a user on several
 /// devices), `UNFOCUS_DESCRIPTOR`.
-pub const FOCUS_THIS_PERSON: &str = "Focus this person";
-pub const FOCUS_THIS_DEVICE: &str = "Focus this device";
-pub const UNFOCUS: &str = "Unfocus";
+pub const FOCUS_THIS_PERSON: &str = msg!("Focus this person");
+pub const FOCUS_THIS_DEVICE: &str = msg!("Focus this device");
+pub const UNFOCUS: &str = msg!("Unfocus");
 /// `PREVIEW_CAMERA_DESCRIPTOR`.
-pub const PREVIEW_CAMERA: &str = "Preview camera";
+pub const PREVIEW_CAMERA: &str = msg!("Preview camera");
 /// `DISABLE_VIDEO_LOCALLY_DESCRIPTOR`.
-pub const DISABLE_VIDEO_LOCALLY: &str = "Disable video locally";
+pub const DISABLE_VIDEO_LOCALLY: &str = msg!("Disable video locally");
 /// `SHOW_NON_VIDEO_PARTICIPANTS_DESCRIPTOR`.
-pub const SHOW_NON_VIDEO: &str = "Show non-video participants";
+pub const SHOW_NON_VIDEO: &str = msg!("Show non-video participants");
 /// `TURN_OFF_DEVICE_CAMERA_DESCRIPTOR`.
-pub const TURN_OFF_DEVICE_CAMERA: &str = "Turn off device camera";
+pub const TURN_OFF_DEVICE_CAMERA: &str = msg!("Turn off device camera");
 /// `TURN_OFF_ALL_DEVICE_CAMERAS_DESCRIPTOR`.
-pub const TURN_OFF_ALL_DEVICE_CAMERAS: &str = "Turn off all device cameras";
+pub const TURN_OFF_ALL_DEVICE_CAMERAS: &str = msg!("Turn off all device cameras");
 /// `COPY_DEVICE_ID_DESCRIPTOR` (`voice_participant_menu_data/shared.ts:5`).
-pub const COPY_DEVICE_ID: &str = "Copy device ID";
+pub const COPY_DEVICE_ID: &str = msg!("Copy device ID");
 /// `COPY_USER_ID_DESCRIPTOR`.
-pub const COPY_USER_ID: &str = "Copy user ID";
+pub const COPY_USER_ID: &str = msg!("Copy user ID");
 
 /// The slider row: `.sliderItem { padding: 0.375rem 0.5rem; gap: 0.25rem }` around the
 /// 18 px label line and the slider.
@@ -279,19 +282,19 @@ impl UserRow {
 
     /// The original's label (`VIEW_PROFILE_DESCRIPTOR`, …), as the user menu's.
     #[must_use]
-    pub const fn label(self) -> &'static str {
-        match self {
-            Self::ViewProfile => "View profile",
-            Self::StartVoiceCall => "Start voice call",
-            Self::AddNote => "Add note",
-            Self::ChangeFriendNickname => "Change friend nickname",
-            Self::RemoveFriend => "Remove friend",
-            Self::AcceptFriendRequest => "Accept friend request",
-            Self::IgnoreFriendRequest => "Ignore friend request",
-            Self::AddFriend => "Add friend",
-            Self::Block => "Block",
-            Self::Unblock => "Unblock",
-        }
+    pub fn label(self) -> &'static str {
+        t(match self {
+            Self::ViewProfile => msg!("View profile"),
+            Self::StartVoiceCall => msg!("Start voice call"),
+            Self::AddNote => msg!("Add note"),
+            Self::ChangeFriendNickname => msg!("Change friend nickname"),
+            Self::RemoveFriend => msg!("Remove friend"),
+            Self::AcceptFriendRequest => msg!("Accept friend request"),
+            Self::IgnoreFriendRequest => msg!("Ignore friend request"),
+            Self::AddFriend => msg!("Add friend"),
+            Self::Block => msg!("Block"),
+            Self::Unblock => msg!("Unblock"),
+        })
     }
 
     /// Drawn in the danger colour: "Block" only (`danger: true`).
@@ -347,13 +350,13 @@ impl AdminRow {
     /// The original's label.
     #[must_use]
     pub fn label(self) -> &'static str {
-        match self {
+        t(match self {
             Self::ChangeNickname => menus::user::CHANGE_NICKNAME,
             Self::Timeout => menus::user::TIMEOUT,
             Self::RemoveTimeout => menus::user::REMOVE_TIMEOUT,
             Self::Kick => menus::user::KICK_MEMBER,
             Self::Ban => menus::user::BAN_MEMBER,
-        }
+        })
     }
 
     /// Drawn in the danger colour: all but "Change nickname" and "Remove timeout".
@@ -462,11 +465,11 @@ impl FocusRow {
     /// The original's label.
     #[must_use]
     pub fn label(self) -> &'static str {
-        match self {
+        t(match self {
             Self::Person => FOCUS_THIS_PERSON,
             Self::Device => FOCUS_THIS_DEVICE,
             Self::Unfocus => UNFOCUS,
-        }
+        })
     }
 }
 
@@ -491,33 +494,34 @@ impl MenuModel {
             .iter()
             .flatten()
             .map(|entry| match entry {
-                Entry::Mention => MENTION,
-                Entry::Message { blocked: false } => MESSAGE,
-                Entry::Message { blocked: true } => OPEN_DM,
-                Entry::UserVolume(_) => USER_VOLUME,
-                Entry::MutePlayback(_) | Entry::Mute(_) => MUTE,
-                Entry::MuteSoundboard(_) => MUTE_SOUNDBOARD,
-                Entry::Submenu { label, .. } => *label,
-                Entry::MuteEntrance(_) => MUTE_ENTRANCE_SOUND,
-                Entry::EntranceVolume(_) => ENTRANCE_SOUND_VOLUME,
-                Entry::Deafen(_) => DEAFEN,
-                Entry::VoiceSettings => VOICE_SETTINGS,
-                Entry::MoveTo(_) => self.move_label,
-                Entry::CommunityMute(_) => COMMUNITY_MUTE,
-                Entry::CommunityDeafen(_) => COMMUNITY_DEAFEN,
-                Entry::Disconnect => DISCONNECT_DEVICE,
+                Entry::Mention => t(MENTION),
+                Entry::Message { blocked: false } => tc("message-action", MESSAGE),
+                Entry::Message { blocked: true } => t(OPEN_DM),
+                Entry::UserVolume(_) => t(USER_VOLUME),
+                Entry::MutePlayback(_) => tc("playback-control-action", MUTE),
+                Entry::Mute(_) => tc("voice-control-action", MUTE_MICROPHONE),
+                Entry::MuteSoundboard(_) => t(MUTE_SOUNDBOARD),
+                Entry::Submenu { label, .. } => t(label),
+                Entry::MuteEntrance(_) => t(MUTE_ENTRANCE_SOUND),
+                Entry::EntranceVolume(_) => t(ENTRANCE_SOUND_VOLUME),
+                Entry::Deafen(_) => t(DEAFEN),
+                Entry::VoiceSettings => t(VOICE_SETTINGS),
+                Entry::MoveTo(_) => t(self.move_label),
+                Entry::CommunityMute(_) => t(COMMUNITY_MUTE),
+                Entry::CommunityDeafen(_) => t(COMMUNITY_DEAFEN),
+                Entry::Disconnect => t(DISCONNECT_DEVICE),
                 Entry::Stream(entry) => entry.label(),
                 Entry::Admin(row) => row.label(),
                 Entry::User(row) => row.label(),
                 Entry::Focus(row) => row.label(),
-                Entry::PreviewCamera => PREVIEW_CAMERA,
-                Entry::DisableVideoLocally(_) => DISABLE_VIDEO_LOCALLY,
-                Entry::ShowNonVideo(_) => SHOW_NON_VIDEO,
-                Entry::TurnOffDeviceCamera => TURN_OFF_DEVICE_CAMERA,
-                Entry::TurnOffAllDeviceCameras => TURN_OFF_ALL_DEVICE_CAMERAS,
-                Entry::CopyDeviceId(_) => COPY_DEVICE_ID,
-                Entry::CopyUserId => COPY_USER_ID,
-                Entry::DebugUser => flaxative_core::record_debug::DEBUG_USER,
+                Entry::PreviewCamera => t(PREVIEW_CAMERA),
+                Entry::DisableVideoLocally(_) => t(DISABLE_VIDEO_LOCALLY),
+                Entry::ShowNonVideo(_) => t(SHOW_NON_VIDEO),
+                Entry::TurnOffDeviceCamera => t(TURN_OFF_DEVICE_CAMERA),
+                Entry::TurnOffAllDeviceCameras => t(TURN_OFF_ALL_DEVICE_CAMERAS),
+                Entry::CopyDeviceId(_) => t(COPY_DEVICE_ID),
+                Entry::CopyUserId => t(COPY_USER_ID),
+                Entry::DebugUser => t(flaxative_core::record_debug::DEBUG_USER),
             })
             .collect()
     }
@@ -1185,7 +1189,7 @@ fn item<'a>(entry: &Entry, move_label: &'static str) -> Item<'a, MainMessage> {
     let message = MainMessage::ParticipantMenu;
     match entry {
         Entry::Mention => Item::Action {
-            label: MENTION.to_owned(),
+            label: t(MENTION).to_owned(),
             on_press: message(Message::Mention),
             danger: false,
             hint: None,
@@ -1194,7 +1198,12 @@ fn item<'a>(entry: &Entry, move_label: &'static str) -> Item<'a, MainMessage> {
             icon: None,
         },
         Entry::Message { blocked } => Item::Action {
-            label: if *blocked { OPEN_DM } else { MESSAGE }.to_owned(),
+            label: if *blocked {
+                t(OPEN_DM)
+            } else {
+                tc("message-action", MESSAGE)
+            }
+            .to_owned(),
             on_press: message(Message::MessageUser),
             danger: false,
             hint: None,
@@ -1208,17 +1217,17 @@ fn item<'a>(entry: &Entry, move_label: &'static str) -> Item<'a, MainMessage> {
             height: SLIDER_ROW_HEIGHT,
         },
         Entry::MutePlayback(muted) => Item::Toggle {
-            label: MUTE.to_owned(),
+            label: tc("playback-control-action", MUTE).to_owned(),
             checked: *muted,
             on_toggle: message(Message::MutePlayback(!muted)),
         },
         Entry::MuteSoundboard(muted) => Item::Toggle {
-            label: MUTE_SOUNDBOARD.to_owned(),
+            label: t(MUTE_SOUNDBOARD).to_owned(),
             checked: *muted,
             on_toggle: message(Message::MuteSoundboard(!muted)),
         },
         Entry::Submenu { label, entries } => Item::Submenu {
-            label: (*label).to_owned(),
+            label: t(label).to_owned(),
             on_press: None,
             items: entries
                 .iter()
@@ -1226,7 +1235,7 @@ fn item<'a>(entry: &Entry, move_label: &'static str) -> Item<'a, MainMessage> {
                 .collect(),
         },
         Entry::MuteEntrance(muted) => Item::Toggle {
-            label: MUTE_ENTRANCE_SOUND.to_owned(),
+            label: t(MUTE_ENTRANCE_SOUND).to_owned(),
             checked: *muted,
             on_toggle: message(Message::MuteEntrance(!muted)),
         },
@@ -1240,17 +1249,17 @@ fn item<'a>(entry: &Entry, move_label: &'static str) -> Item<'a, MainMessage> {
             height: SLIDER_ROW_HEIGHT,
         },
         Entry::Mute(muted) => Item::Toggle {
-            label: MUTE.to_owned(),
+            label: tc("voice-control-action", MUTE_MICROPHONE).to_owned(),
             checked: *muted,
             on_toggle: message(Message::ToggleSelfMute),
         },
         Entry::Deafen(deafened) => Item::Toggle {
-            label: DEAFEN.to_owned(),
+            label: t(DEAFEN).to_owned(),
             checked: *deafened,
             on_toggle: message(Message::ToggleSelfDeaf),
         },
         Entry::VoiceSettings => Item::Action {
-            label: VOICE_SETTINGS.to_owned(),
+            label: t(VOICE_SETTINGS).to_owned(),
             on_press: message(Message::OpenVoiceSettings),
             danger: false,
             hint: None,
@@ -1258,7 +1267,7 @@ fn item<'a>(entry: &Entry, move_label: &'static str) -> Item<'a, MainMessage> {
             icon: None,
         },
         Entry::MoveTo(channels) => Item::Submenu {
-            label: move_label.to_owned(),
+            label: t(move_label).to_owned(),
             on_press: None,
             items: channels
                 .iter()
@@ -1273,17 +1282,17 @@ fn item<'a>(entry: &Entry, move_label: &'static str) -> Item<'a, MainMessage> {
                 .collect(),
         },
         Entry::CommunityMute(muted) => Item::Toggle {
-            label: COMMUNITY_MUTE.to_owned(),
+            label: t(COMMUNITY_MUTE).to_owned(),
             checked: *muted,
             on_toggle: message(Message::CommunityMute(!muted)),
         },
         Entry::CommunityDeafen(deafened) => Item::Toggle {
-            label: COMMUNITY_DEAFEN.to_owned(),
+            label: t(COMMUNITY_DEAFEN).to_owned(),
             checked: *deafened,
             on_toggle: message(Message::CommunityDeafen(!deafened)),
         },
         Entry::Disconnect => Item::Action {
-            label: DISCONNECT_DEVICE.to_owned(),
+            label: t(DISCONNECT_DEVICE).to_owned(),
             on_press: message(Message::Disconnect),
             danger: true,
             hint: None,
@@ -1317,32 +1326,32 @@ fn item<'a>(entry: &Entry, move_label: &'static str) -> Item<'a, MainMessage> {
                 Message::Focus
             }),
         ),
-        Entry::PreviewCamera => action(PREVIEW_CAMERA, message(Message::PreviewCamera)),
+        Entry::PreviewCamera => action(t(PREVIEW_CAMERA), message(Message::PreviewCamera)),
         Entry::DisableVideoLocally(disabled) => Item::Toggle {
-            label: DISABLE_VIDEO_LOCALLY.to_owned(),
+            label: t(DISABLE_VIDEO_LOCALLY).to_owned(),
             checked: *disabled,
             on_toggle: message(Message::DisableVideoLocally(!disabled)),
         },
         Entry::ShowNonVideo(on) => Item::Toggle {
-            label: SHOW_NON_VIDEO.to_owned(),
+            label: t(SHOW_NON_VIDEO).to_owned(),
             checked: *on,
             on_toggle: message(Message::ShowNonVideo(!on)),
         },
         Entry::TurnOffDeviceCamera => action(
-            TURN_OFF_DEVICE_CAMERA,
+            t(TURN_OFF_DEVICE_CAMERA),
             message(Message::TurnOffDeviceCamera),
         ),
         Entry::TurnOffAllDeviceCameras => action(
-            TURN_OFF_ALL_DEVICE_CAMERAS,
+            t(TURN_OFF_ALL_DEVICE_CAMERAS),
             message(Message::TurnOffAllDeviceCameras),
         ),
         Entry::CopyDeviceId(connection) => action(
-            COPY_DEVICE_ID,
+            t(COPY_DEVICE_ID),
             message(Message::CopyDeviceId(connection.clone())),
         ),
-        Entry::CopyUserId => action(COPY_USER_ID, message(Message::CopyUserId)),
+        Entry::CopyUserId => action(t(COPY_USER_ID), message(Message::CopyUserId)),
         Entry::DebugUser => action(
-            flaxative_core::record_debug::DEBUG_USER,
+            t(flaxative_core::record_debug::DEBUG_USER),
             message(Message::DebugUser),
         ),
     }
@@ -1369,7 +1378,7 @@ pub(crate) fn slider_row<'a, M: Clone + 'a>(
     on_change: impl Fn(u8) -> M + 'a,
 ) -> Element<'a, M> {
     let header = row![
-        text(label)
+        text(t(label))
             .size(SLIDER_LABEL_SIZE)
             .line_height(Pixels(SLIDER_LINE_HEIGHT))
             .font(FONT_SANS_MEDIUM)

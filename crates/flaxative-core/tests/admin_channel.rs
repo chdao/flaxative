@@ -54,6 +54,10 @@ const C_VOICE: Snowflake = Snowflake(1_533_494_601_422_221_316);
 const C_LINK: Snowflake = Snowflake(1_533_494_601_422_221_317);
 const C_TEXT_2: Snowflake = Snowflake(1_533_494_601_422_221_318);
 const C_FORUM: Snowflake = Snowflake(1_533_494_601_422_221_319);
+const C_MEDIA: Snowflake = Snowflake(1_533_494_601_422_221_320);
+/// The forum's tags.
+const TAG_BUG: Snowflake = Snowflake(1_533_494_601_422_221_401);
+const TAG_NEWS: Snowflake = Snowflake(1_533_494_601_422_221_402);
 
 const NOW: &str = "2026-11-15T12:00:00.000Z";
 
@@ -89,6 +93,8 @@ struct Setup {
     /// What the user's role grants when they are not the owner.
     permissions: Permissions,
     features: Vec<&'static str>,
+    /// The snapshot carries `threads`: threads are active (`ThreadGuilds.isActive`).
+    threads: bool,
 }
 
 impl Default for Setup {
@@ -97,6 +103,7 @@ impl Default for Setup {
             owner: true,
             permissions: Permissions::empty(),
             features: vec!["SOME_FUTURE_FEATURE"],
+            threads: false,
         }
     }
 }
@@ -133,6 +140,24 @@ fn channels() -> Vec<Value> {
     ]);
     let mut link = base(C_LINK, 998, "Docs", 3, None);
     link["url"] = json!("https://docs.example.com");
+    // A forum as `ThreadParentSettings.ts` sends one: tags, `REQUIRE_TAG` with a bit this
+    // client does not model, the default reaction, sort, layout and thread defaults.
+    let mut forum = base(C_FORUM, 15, "ideas", 5, None);
+    forum["flags"] = json!(16 | (1 << 20));
+    forum["available_tags"] = json!([
+        {"id": TAG_BUG.0.to_string(), "name": "Bug", "moderated": false,
+         "emoji_id": null, "emoji_name": "🐛"},
+        {"id": TAG_NEWS.0.to_string(), "name": "News", "moderated": true,
+         "emoji_id": null, "emoji_name": null}
+    ]);
+    forum["default_reaction_emoji"] = json!({"emoji_id": null, "emoji_name": "👍"});
+    forum["default_sort_order"] = json!(1);
+    forum["default_forum_layout"] = json!(2);
+    forum["default_auto_archive_duration"] = json!(1440);
+    forum["default_thread_rate_limit_per_user"] = json!(30);
+    forum["nsfw_override"] = json!(null);
+    forum["content_warning_level"] = json!(0);
+    let media = base(C_MEDIA, 16, "clips", 6, None);
     vec![
         base(C_CATEGORY, 4, "Text", 0, None),
         text,
@@ -140,7 +165,8 @@ fn channels() -> Vec<Value> {
         voice,
         link,
         base(C_TEXT_2, 0, "random", 4, None),
-        base(C_FORUM, 15, "ideas", 5, None),
+        forum,
+        media,
     ]
 }
 
@@ -195,7 +221,7 @@ fn snapshot(setup: &Setup) -> GuildReadyData {
             "unicode_emoji": null
         })
     };
-    serde_json::from_value(json!({
+    let mut snapshot = json!({
         "id": GUILD.0.to_string(),
         "properties": guild_json(setup),
         "roles": [
@@ -205,8 +231,11 @@ fn snapshot(setup: &Setup) -> GuildReadyData {
         "members": [member(ME, my_roles), member(OWNER, Vec::new())],
         "channels": channels(),
         "member_count": 12
-    }))
-    .expect("guild snapshot")
+    });
+    if setup.threads {
+        snapshot["threads"] = json!([]);
+    }
+    serde_json::from_value(snapshot).expect("guild snapshot")
 }
 
 fn app_with(setup: &Setup) -> App {
@@ -454,15 +483,24 @@ fn overview_fields_by_type() {
     );
 
     // A forum opens on its Overview (`ForumOverviewTab`): the name, the post guidelines
-    // and the post slowmode; Overview and Permissions in the sidebar.
+    // and the post slowmode, the 18+ and content warning sections; Overview, Permissions
+    // and Invites in the sidebar. Without threads the forum fields are not there.
     let mut app = app_with(&Setup::default());
     open(&mut app, C_FORUM);
     assert_eq!(settings(&app).tab, ChannelTab::Overview);
     assert_eq!(model_tab(&app), ChannelTab::Overview);
     assert_eq!(
         channel::settings_model(&app).expect("model").nav,
-        vec![ChannelTab::Overview, ChannelTab::Permissions]
+        vec![
+            ChannelTab::Overview,
+            ChannelTab::Permissions,
+            ChannelTab::Invites
+        ]
     );
+    let page = overview(&app);
+    assert!(page.forum.is_none());
+    assert!(page.age_restriction.is_some());
+    assert!(page.content_warning.is_some());
     let page = overview(&app);
     assert!(page.name.is_some());
     assert!(page.topic.is_some());
@@ -1489,4 +1527,496 @@ fn a_name_emoji_token_travels_verbatim() {
         FieldEdit::Name(format!("{}{token}", "a".repeat(90))),
     );
     assert_eq!(settings(&app).overview.draft.name, "a".repeat(90));
+}
+
+// Forum and media channels (`ForumOverviewTab.tsx`, `ForumTagSettings.tsx`,
+// `ForumTagEditModal.tsx`, `ThreadDefaultsSection.tsx`, `AgeRestrictionSection.tsx`,
+// `ContentWarningSection.tsx`).
+
+fn threads() -> Setup {
+    Setup {
+        threads: true,
+        ..Setup::default()
+    }
+}
+
+fn forum_page(app: &App) -> flaxative_core::admin::forum_settings::ForumModel {
+    overview(app).forum.expect("the forum fields")
+}
+
+fn emoji(name: &str) -> fluxer_proto::models::DefaultReaction {
+    fluxer_proto::models::DefaultReaction {
+        emoji_id: None,
+        emoji_name: Some(name.to_owned()),
+    }
+}
+
+/// The forum fields show where threads are active, with the forum's values
+/// (`remoteValuesFor`); a media channel has the download switch instead of the layout. The
+/// other kinds have none of the forum, 18+ or content warning sections here.
+#[test]
+fn forum_fields_follow_the_forum() {
+    use fluxer_proto::{ForumLayout, ForumSortOrder};
+    let mut app = app_with(&threads());
+    open(&mut app, C_FORUM);
+    let forum = forum_page(&app);
+    assert!(!forum.media);
+    assert_eq!(
+        forum
+            .tags
+            .iter()
+            .map(|tag| tag.name.as_str())
+            .collect::<Vec<_>>(),
+        ["Bug", "News"]
+    );
+    assert!(forum.can_add_tag);
+    assert!(forum.require_tag);
+    assert_eq!(forum.default_reaction, Some(emoji("👍")));
+    assert_eq!(forum.sort_order, ForumSortOrder::CreationTime);
+    assert_eq!(forum.layout, Some(ForumLayout::Grid));
+    assert_eq!(forum.hide_media_download, None);
+    assert_eq!(forum.auto_archive, 1440);
+    assert_eq!(forum.thread_slowmode, 30);
+
+    let mut app = app_with(&threads());
+    open(&mut app, C_MEDIA);
+    let media = forum_page(&app);
+    assert!(media.media);
+    assert!(media.tags.is_empty());
+    assert!(!media.require_tag);
+    assert_eq!(media.default_reaction, None);
+    assert_eq!(media.sort_order, ForumSortOrder::LatestActivity);
+    assert_eq!(media.layout, None);
+    assert_eq!(media.hide_media_download, Some(false));
+    // `DEFAULT_THREAD_AUTO_ARCHIVE_DURATION` when the channel has none.
+    assert_eq!(media.auto_archive, 4320);
+    assert_eq!(media.thread_slowmode, 0);
+
+    for id in [C_TEXT, C_VOICE, C_LINK, C_CATEGORY] {
+        let mut app = app_with(&threads());
+        open(&mut app, id);
+        let page = overview(&app);
+        assert!(page.forum.is_none(), "{id:?}");
+        assert!(page.age_restriction.is_none(), "{id:?}");
+        assert!(page.content_warning.is_none(), "{id:?}");
+    }
+
+    // Without MANAGE_CHANNELS nothing of it shows (nor can the Overview open).
+    let mut app = app_with(&Setup {
+        owner: false,
+        permissions: Permissions::VIEW_CHANNEL | Permissions::MANAGE_ROLES,
+        ..threads()
+    });
+    open(&mut app, C_FORUM);
+    assert_ne!(settings(&app).tab, ChannelTab::Overview);
+}
+
+/// Each forum field is a draft change sent with "Save changes" (`ForumOverviewForm.onSubmit`):
+/// the flags whole with the bits the client does not model kept, the reaction `null` once
+/// removed; a choice the original does not offer changes nothing.
+#[test]
+fn forum_fields_patch() {
+    use fluxer_proto::{ForumLayout, ForumSortOrder};
+    let mut app = app_with(&threads());
+    open(&mut app, C_FORUM);
+    edit(&mut app, FieldEdit::RequireTag(false));
+    edit(&mut app, FieldEdit::DefaultReaction(None));
+    edit(
+        &mut app,
+        FieldEdit::SortOrder(ForumSortOrder::LatestActivity),
+    );
+    edit(&mut app, FieldEdit::Layout(ForumLayout::List));
+    edit(&mut app, FieldEdit::AutoArchive(10_080));
+    // 50 s lands on the nearest stop.
+    edit(&mut app, FieldEdit::ThreadSlowmode(50));
+    // A media channel's switch, a layout and a duration the original does not offer: nothing.
+    edit(&mut app, FieldEdit::HideMediaDownload(true));
+    edit(&mut app, FieldEdit::Layout(ForumLayout::Default));
+    edit(&mut app, FieldEdit::AutoArchive(100));
+    let forum = forum_page(&app);
+    assert_eq!(forum.layout, Some(ForumLayout::List));
+    assert_eq!(forum.auto_archive, 10_080);
+    assert_eq!(forum.hide_media_download, None);
+    let (_, channel_id, request) = one_update(&save(&mut app));
+    assert_eq!(channel_id, C_FORUM);
+    assert_eq!(
+        request,
+        ChannelUpdateRequest {
+            flags: Some(1 << 20),
+            default_reaction_emoji: Some(None),
+            default_sort_order: Some(ForumSortOrder::LatestActivity),
+            default_forum_layout: Some(ForumLayout::List),
+            default_auto_archive_duration: Some(10_080),
+            default_thread_rate_limit_per_user: Some(60),
+            ..ChannelUpdateRequest::default()
+        }
+    );
+
+    // A picked reaction travels as the original names it.
+    let mut app = app_with(&threads());
+    open(&mut app, C_FORUM);
+    edit(&mut app, FieldEdit::DefaultReaction(Some(emoji("🔥"))));
+    let (_, _, request) = one_update(&save(&mut app));
+    assert_eq!(
+        request,
+        ChannelUpdateRequest {
+            default_reaction_emoji: Some(Some(emoji("🔥"))),
+            ..ChannelUpdateRequest::default()
+        }
+    );
+    assert_eq!(
+        serde_json::to_value(&request).expect("serialises"),
+        json!({"default_reaction_emoji": {"emoji_id": null, "emoji_name": "🔥"}})
+    );
+
+    // A media channel: the download switch sets its flag; no layout is ever sent.
+    let mut app = app_with(&threads());
+    open(&mut app, C_MEDIA);
+    edit(&mut app, FieldEdit::Layout(ForumLayout::List));
+    edit(&mut app, FieldEdit::HideMediaDownload(true));
+    edit(&mut app, FieldEdit::RequireTag(true));
+    let (_, _, request) = one_update(&save(&mut app));
+    assert_eq!(
+        request,
+        ChannelUpdateRequest {
+            flags: Some(16 | (1 << 15)),
+            ..ChannelUpdateRequest::default()
+        }
+    );
+
+    // Without threads the forum fields cannot change.
+    let mut app = app_with(&Setup::default());
+    open(&mut app, C_FORUM);
+    edit(&mut app, FieldEdit::RequireTag(false));
+    assert!(no_update(&save(&mut app)));
+}
+
+/// The 18+ section (`AgeRestrictionSection`): the "same as" choice follows the category's
+/// own setting, else the community's, and says what that is now; the choice is
+/// `nsfw_override` (`null` for "same as").
+#[test]
+fn age_restriction_choices_and_patch() {
+    let mut app = app_with(&threads());
+    open(&mut app, C_FORUM);
+    let age = overview(&app).age_restriction.expect("18+ section");
+    assert_eq!(age.label, "Who can open this channel");
+    assert_eq!(age.value, None);
+    let texts: Vec<(Option<bool>, &str, &str)> = age
+        .choices
+        .iter()
+        .map(|choice| {
+            (
+                choice.value,
+                choice.label.as_str(),
+                choice.description.as_str(),
+            )
+        })
+        .collect();
+    assert_eq!(
+        texts,
+        [
+            (
+                None,
+                "Same as the community",
+                "Not 18+ right now. Changes when the community setting changes."
+            ),
+            (
+                Some(true),
+                "18+",
+                "Members see an 18+ notice before they open it. Members under 18 can't open it."
+            ),
+            (Some(false), "Not 18+", "Members of any age can open it."),
+        ]
+    );
+
+    // An 18+ community.
+    app.guilds.by_id.get_mut(&GUILD).expect("guild").guild.nsfw = true;
+    let age = overview(&app).age_restriction.expect("18+ section");
+    assert_eq!(
+        age.choices[0].description,
+        "18+ right now. Changes when the community setting changes."
+    );
+    assert_eq!(
+        age.choices[2].description,
+        "Adults open it without the 18+ notice. Members under 18 can't open any channel in an 18+ community."
+    );
+
+    // In a category that says "not 18+".
+    let forum = app.channels.by_id.get_mut(&C_FORUM).expect("forum");
+    forum.parent_id = Some(C_CATEGORY);
+    app.channels
+        .by_id
+        .get_mut(&C_CATEGORY)
+        .expect("category")
+        .nsfw_override = Some(false);
+    let age = overview(&app).age_restriction.expect("18+ section");
+    assert_eq!(age.choices[0].label, "Same as the Text category");
+    assert_eq!(
+        age.choices[0].description,
+        "Not 18+ right now. Changes when the category changes. Members under 18 can't open any channel in an 18+ community."
+    );
+
+    edit(&mut app, FieldEdit::AgeRestriction(Some(true)));
+    assert_eq!(
+        overview(&app).age_restriction.expect("18+").value,
+        Some(true)
+    );
+    let (_, _, request) = one_update(&save(&mut app));
+    assert_eq!(
+        request,
+        ChannelUpdateRequest {
+            nsfw_override: Some(Some(true)),
+            ..ChannelUpdateRequest::default()
+        }
+    );
+    let mut answered = store_channel(&app, C_FORUM);
+    answered.nsfw_override = Some(true);
+    answer(&mut app, &answered);
+    assert!(!settings(&app).overview.saving);
+    edit(&mut app, FieldEdit::AgeRestriction(None));
+    let (_, _, request) = one_update(&save(&mut app));
+    assert_eq!(
+        serde_json::to_value(&request).expect("serialises"),
+        json!({"nsfw_override": null})
+    );
+}
+
+/// The content warning section (`ContentWarningSection`): the community's or the
+/// category's warning shows while the channel has none of its own; the switch gives it one,
+/// whose text is sent trimmed (empty is `null`, the default text).
+#[test]
+fn content_warning_inherited_and_own() {
+    use fluxer_proto::ContentWarningLevel;
+    let mut app = app_with(&threads());
+    open(&mut app, C_FORUM);
+    let warning = overview(&app).content_warning.expect("content warning");
+    assert_eq!(warning.inherited, None);
+    assert_eq!(warning.switch_label, "Show a content warning");
+    assert!(!warning.on);
+    assert_eq!(warning.text, None);
+
+    // The community warns, without text of its own.
+    let guild = &mut app.guilds.by_id.get_mut(&GUILD).expect("guild").guild;
+    guild.content_warning_level = ContentWarningLevel::ContentWarning;
+    let warning = overview(&app).content_warning.expect("content warning");
+    let inherited = warning.inherited.expect("the community's");
+    assert_eq!(inherited.source, "Members see the community's warning.");
+    assert_eq!(inherited.text, "This contains sensitive content.");
+    assert_eq!(
+        inherited.remove,
+        "To remove it, turn it off in the community settings."
+    );
+    assert_eq!(warning.switch_label, "Use different text in this channel");
+
+    // The category warns, with its text.
+    let forum = app.channels.by_id.get_mut(&C_FORUM).expect("forum");
+    forum.parent_id = Some(C_CATEGORY);
+    let category = app.channels.by_id.get_mut(&C_CATEGORY).expect("category");
+    category.content_warning_level = ContentWarningLevel::ContentWarning;
+    category.content_warning_text = Some("Spoilers.".to_owned());
+    let inherited = overview(&app)
+        .content_warning
+        .expect("content warning")
+        .inherited
+        .expect("the category's");
+    assert_eq!(inherited.source, "Members see the Text category's warning.");
+    assert_eq!(inherited.text, "Spoilers.");
+    assert_eq!(
+        inherited.remove,
+        "To remove it, turn it off in the Text category."
+    );
+
+    // Its own: the inherited one gives way to the text field.
+    edit(&mut app, FieldEdit::ContentWarning(true));
+    edit(
+        &mut app,
+        FieldEdit::ContentWarningText(format!("  Gore.{}", "x".repeat(300))),
+    );
+    let warning = overview(&app).content_warning.expect("content warning");
+    assert_eq!(warning.inherited, None);
+    assert!(warning.on);
+    assert_eq!(
+        warning.text.as_ref().map(|text| text.chars().count()),
+        Some(200)
+    );
+    edit(
+        &mut app,
+        FieldEdit::ContentWarningText("  Gore.  ".to_owned()),
+    );
+    let (_, _, request) = one_update(&save(&mut app));
+    assert_eq!(
+        request,
+        ChannelUpdateRequest {
+            content_warning_level: Some(ContentWarningLevel::ContentWarning),
+            content_warning_text: Some(Some("Gore.".to_owned())),
+            ..ChannelUpdateRequest::default()
+        }
+    );
+    let mut answered = store_channel(&app, C_FORUM);
+    answered.content_warning_level = ContentWarningLevel::ContentWarning;
+    answered.content_warning_text = Some("Gore.".to_owned());
+    answer(&mut app, &answered);
+    edit(&mut app, FieldEdit::ContentWarningText("   ".to_owned()));
+    edit(&mut app, FieldEdit::ContentWarning(false));
+    let (_, _, request) = one_update(&save(&mut app));
+    assert_eq!(
+        serde_json::to_value(&request).expect("serialises"),
+        json!({"content_warning_level": 0, "content_warning_text": null})
+    );
+}
+
+fn tag_action(app: &mut App, action: ChannelAdminAction) -> Vec<Effect> {
+    channel_action(app, action)
+}
+
+fn tag_editor(app: &App) -> flaxative_core::admin::forum_settings::TagEditorModel {
+    channel::tag_editor_model(app).expect("tag editor open")
+}
+
+/// The one tag request among `effects`.
+fn one_tag_request(effects: &[Effect]) -> (EffectId, ApiRequest) {
+    let all: Vec<_> = effects
+        .iter()
+        .filter_map(|effect| match effect {
+            Effect::Api { id, req } => matches!(
+                req,
+                ApiRequest::CreateForumTag { .. }
+                    | ApiRequest::UpdateForumTag { .. }
+                    | ApiRequest::DeleteForumTag { .. }
+            )
+            .then(|| (*id, req.clone())),
+            _ => None,
+        })
+        .collect();
+    assert_eq!(all.len(), 1, "one tag request in {effects:?}");
+    all.into_iter().next().expect("one")
+}
+
+/// The tag editor (`ForumTagEditModal`): "Add tag" opens it empty, a pencil with the tag's
+/// values; "Save" sends the name trimmed with every field, "Delete tag" the delete; the
+/// forum coming back closes it, a refusal keeps it open with the toast.
+#[test]
+fn tag_editor_create_update_delete() {
+    use flaxative_core::admin::channel::TagEdit;
+    use flaxative_core::admin::forum_settings::TagBusy;
+    use fluxer_proto::models::ForumTagRequest;
+    let mut app = app_with(&threads());
+    open(&mut app, C_FORUM);
+
+    tag_action(&mut app, ChannelAdminAction::OpenTagEditor { tag_id: None });
+    let editor = tag_editor(&app);
+    assert_eq!(editor.title, "Create tag");
+    assert!(!editor.can_delete);
+    assert!(!editor.can_save, "no name yet");
+    assert!(tag_action(&mut app, ChannelAdminAction::SaveTag).is_empty());
+    tag_action(
+        &mut app,
+        ChannelAdminAction::EditTag(TagEdit::Name(format!("  Question{}", "?".repeat(60)))),
+    );
+    assert_eq!(tag_editor(&app).name.chars().count(), 50);
+    tag_action(
+        &mut app,
+        ChannelAdminAction::EditTag(TagEdit::Name("  Question  ".to_owned())),
+    );
+    tag_action(
+        &mut app,
+        ChannelAdminAction::EditTag(TagEdit::Emoji(Some(emoji("❓")))),
+    );
+    tag_action(
+        &mut app,
+        ChannelAdminAction::EditTag(TagEdit::Moderated(true)),
+    );
+    let (_, request) = one_tag_request(&tag_action(&mut app, ChannelAdminAction::SaveTag));
+    let ApiRequest::CreateForumTag { channel_id, tag } = request else {
+        panic!("a create: {request:?}");
+    };
+    assert_eq!(channel_id, C_FORUM);
+    assert_eq!(
+        tag,
+        ForumTagRequest {
+            name: "Question".to_owned(),
+            moderated: true,
+            emoji_id: None,
+            emoji_name: Some("❓".to_owned()),
+        }
+    );
+    assert_eq!(tag_editor(&app).busy, Some(TagBusy::Save));
+    assert!(!tag_editor(&app).can_save);
+    let forum = store_channel(&app, C_FORUM);
+    app.apply(CoreEvent::Api(ApiResult::ForumTagsChanged(Box::new(
+        forum.clone(),
+    ))));
+    assert!(channel::tag_editor_model(&app).is_none());
+
+    // A pencil: the tag's values; "Delete tag" sends the delete. A refusal keeps the
+    // editor with the toast; "Cancel" closes it.
+    tag_action(
+        &mut app,
+        ChannelAdminAction::OpenTagEditor {
+            tag_id: Some(TAG_NEWS),
+        },
+    );
+    let editor = tag_editor(&app);
+    assert_eq!(editor.title, "Edit tag");
+    assert_eq!(editor.name, "News");
+    assert!(editor.moderated);
+    assert_eq!(editor.emoji, None);
+    assert!(editor.can_delete);
+    let (id, request) = one_tag_request(&tag_action(&mut app, ChannelAdminAction::DeleteTag));
+    assert!(
+        matches!(request, ApiRequest::DeleteForumTag { channel_id, tag_id }
+            if channel_id == C_FORUM && tag_id == TAG_NEWS),
+        "{request:?}"
+    );
+    refuse(&mut app, id, "UNKNOWN_TAG", "Unknown tag");
+    assert_eq!(tag_editor(&app).busy, None);
+    assert_eq!(
+        app.admin.toast.as_deref(),
+        Some("Couldn't save the tag: Unknown tag")
+    );
+    tag_action(
+        &mut app,
+        ChannelAdminAction::EditTag(TagEdit::Moderated(false)),
+    );
+    let (_, request) = one_tag_request(&tag_action(&mut app, ChannelAdminAction::SaveTag));
+    let ApiRequest::UpdateForumTag {
+        channel_id,
+        tag_id,
+        tag,
+    } = request
+    else {
+        panic!("an update: {request:?}");
+    };
+    assert_eq!((channel_id, tag_id), (C_FORUM, TAG_NEWS));
+    assert_eq!(
+        tag,
+        ForumTagRequest {
+            name: "News".to_owned(),
+            moderated: false,
+            emoji_id: None,
+            emoji_name: None,
+        }
+    );
+    admin(&mut app, AdminAction::CloseModal);
+    assert!(channel::tag_editor_model(&app).is_none());
+
+    // A forum with 20 tags takes no more; a tag it does not have opens nothing.
+    let forum = app.channels.by_id.get_mut(&C_FORUM).expect("forum");
+    let tag = forum.available_tags[0].clone();
+    forum.available_tags = (0..20)
+        .map(|n| fluxer_proto::models::ForumTag {
+            id: Snowflake(TAG_BUG.0 + 100 + n),
+            ..tag.clone()
+        })
+        .collect();
+    assert!(!forum_page(&app).can_add_tag);
+    tag_action(&mut app, ChannelAdminAction::OpenTagEditor { tag_id: None });
+    assert!(channel::tag_editor_model(&app).is_none());
+    tag_action(
+        &mut app,
+        ChannelAdminAction::OpenTagEditor {
+            tag_id: Some(Snowflake(42)),
+        },
+    );
+    assert!(channel::tag_editor_model(&app).is_none());
 }

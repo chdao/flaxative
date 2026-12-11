@@ -13,6 +13,7 @@ use std::time::{Duration, Instant};
 use flaxative_core::UserAction;
 use flaxative_core::chat::voice_note::{Failure, RATE, ReviewError, VoiceNoteAction};
 use flaxative_core::selectors::voice_note::VoiceModalModel;
+use flaxative_i18n::{msg, t, tf};
 use iced::widget::{Row, Space, column, container, row, text};
 use iced::{Center, Color, Fill, border};
 
@@ -23,34 +24,34 @@ use crate::widgets::modal;
 use crate::widgets::trim_waveform::{TrimMessage, TrimWaveform, trim_waveform};
 
 /// "Voice message" (`VoiceMessageComposerModal.tsx:530`).
-pub const TITLE: &str = "Voice message";
+pub const TITLE: &str = msg!("Voice message");
 /// "Recording" (`:552`).
-pub const RECORDING: &str = "Recording";
+pub const RECORDING: &str = msg!("Recording");
 /// The recording's hint (`:565`).
 pub const RECORDING_HINT: &str =
-    "Speak now. Press Stop when you are done — you can trim afterwards.";
+    msg!("Speak now. Press Stop when you are done — you can trim afterwards.");
 /// The review's hint (`:610`).
-pub const REVIEW_HINT: &str = "Drag the handles to trim, then press Send.";
+pub const REVIEW_HINT: &str = msg!("Drag the handles to trim, then press Send.");
 /// The denied microphone (`:540`).
 pub const PERMISSION_DENIED: &str =
-    "Microphone access was denied. Enable it in your system settings and try again.";
+    msg!("Microphone access was denied. Enable it in your system settings and try again.");
 /// The permission error's button (`:543`).
-pub const START_RECORDING: &str = "Start recording";
-pub const STOP: &str = "Stop";
-pub const CANCEL: &str = "Cancel";
-pub const SEND: &str = "Send";
-pub const PLAY: &str = "Play";
-pub const PAUSE: &str = "Pause";
-pub const RERECORD: &str = "Re-record";
+pub const START_RECORDING: &str = msg!("Start recording");
+pub const STOP: &str = msg!("Stop");
+pub const CANCEL: &str = msg!("Cancel");
+pub const SEND: &str = msg!("Send");
+pub const PLAY: &str = msg!("Play");
+pub const PAUSE: &str = msg!("Pause");
+pub const RERECORD: &str = msg!("Re-record");
 /// The handles' names (`AudioWaveform.tsx`, `role="slider"`).
-pub const SELECTION_START: &str = "Selection start";
-pub const SELECTION_END: &str = "Selection end";
+pub const SELECTION_START: &str = msg!("Selection start");
+pub const SELECTION_END: &str = msg!("Selection end");
 /// The error modal's title (`:363-371`, `:500-505`).
-pub const ERROR_TITLE: &str = "Something went wrong";
+pub const ERROR_TITLE: &str = msg!("Something went wrong");
 /// Nothing was captured.
-pub const RECORDING_FAILED: &str = "Recording failed. Try again.";
+pub const RECORDING_FAILED: &str = msg!("Recording failed. Try again.");
 /// The encode or the send failed.
-pub const SEND_FAILED: &str = "Unable to send voice message. Try again.";
+pub const SEND_FAILED: &str = msg!("Unable to send voice message. Try again.");
 
 /// The live waveform: 3 px bars, 2 px apart, 96 px high (`LiveRecordingWaveform.tsx:9-15`).
 pub const LIVE_BAR_WIDTH: f32 = 3.0;
@@ -236,7 +237,10 @@ pub fn seconds2(ms: u64) -> String {
 /// "Selection must be at least {seconds}s." with 0.5.
 #[must_use]
 pub fn too_short() -> String {
-    "Selection must be at least 0.5s.".to_owned()
+    tf!(
+        msg!("Selection must be at least {seconds}s."),
+        seconds = 0.5
+    )
 }
 
 /// The live bar heights of `amplitudes`, in px: `max(3, amp × 0.85 × 96)`.
@@ -267,10 +271,14 @@ pub fn failure_over<'a, M: Clone + 'a>(
         Failure::SendFailed => SEND_FAILED,
     };
     let card = modal::card(
-        ERROR_TITLE,
+        t(ERROR_TITLE),
         Some(close.clone()),
-        modal::description(body.to_owned()),
-        vec![button::primary("Okay").on_press(close.clone()).into()],
+        modal::description(t(body).to_owned()),
+        vec![
+            button::primary(t(msg!("Okay")))
+                .on_press(close.clone())
+                .into(),
+        ],
         modal::SMALL,
     );
     modal::over(base, card, close)
@@ -288,8 +296,10 @@ pub fn view<'a>(model: &VoiceModalModel, playhead: Option<f32>) -> Element<'a, M
         VoiceModalModel::Starting => (
             recording_body(0, &[]),
             vec![
-                button::secondary(CANCEL).on_press(Message::Cancel).into(),
-                button::primary(STOP).into(),
+                button::secondary(t(CANCEL))
+                    .on_press(Message::Cancel)
+                    .into(),
+                button::primary(t(STOP)).into(),
             ],
         ),
         VoiceModalModel::Recording {
@@ -298,18 +308,24 @@ pub fn view<'a>(model: &VoiceModalModel, playhead: Option<f32>) -> Element<'a, M
         } => (
             recording_body(*elapsed_ms, amplitudes),
             vec![
-                button::secondary(CANCEL).on_press(Message::Cancel).into(),
-                button::primary(STOP).on_press(Message::Stop).into(),
+                button::secondary(t(CANCEL))
+                    .on_press(Message::Cancel)
+                    .into(),
+                button::primary(t(STOP)).on_press(Message::Stop).into(),
             ],
         ),
         VoiceModalModel::PermissionError => (
             column![
-                text(PERMISSION_DENIED).size(14).style(muted),
-                button::primary(START_RECORDING).on_press(Message::RetryOpen),
+                text(t(PERMISSION_DENIED)).size(14).style(muted),
+                button::primary(t(START_RECORDING)).on_press(Message::RetryOpen),
             ]
             .spacing(12)
             .into(),
-            vec![button::secondary(CANCEL).on_press(Message::Cancel).into()],
+            vec![
+                button::secondary(t(CANCEL))
+                    .on_press(Message::Cancel)
+                    .into(),
+            ],
         ),
         VoiceModalModel::Reviewing {
             total_ms,
@@ -336,16 +352,16 @@ pub fn view<'a>(model: &VoiceModalModel, playhead: Option<f32>) -> Element<'a, M
                 Message::Waveform,
             );
             let summary = row![
-                text(format!("Selection: {}", seconds2(end_ms - start_ms))).size(14),
+                text(tf!(msg!("Selection: {0}"), 0 = seconds2(end_ms - start_ms))).size(14),
                 Space::new().width(Fill),
                 text(format!("{} → {}", seconds2(*start_ms), seconds2(*end_ms)))
                     .size(14)
                     .style(muted),
             ];
             let controls = row![
-                button::secondary(if *playing { PAUSE } else { PLAY })
+                button::secondary(t(if *playing { PAUSE } else { PLAY }))
                     .on_press(Message::TogglePlay),
-                button::secondary(RERECORD).on_press(Message::Rerecord),
+                button::secondary(t(RERECORD)).on_press(Message::Rerecord),
             ]
             .spacing(8);
             let mut body = column![waveform, summary, controls].spacing(12);
@@ -358,15 +374,19 @@ pub fn view<'a>(model: &VoiceModalModel, playhead: Option<f32>) -> Element<'a, M
                         }),
                 );
             }
-            body = body.push(text(REVIEW_HINT).size(13).style(muted));
-            let mut footer: Vec<Element<'a, Message>> =
-                vec![button::secondary(CANCEL).on_press(Message::Cancel).into()];
+            body = body.push(text(t(REVIEW_HINT)).size(13).style(muted));
+            let mut footer: Vec<Element<'a, Message>> = vec![
+                button::secondary(t(CANCEL))
+                    .on_press(Message::Cancel)
+                    .into(),
+            ];
             if let Some(left) = send_blocked {
                 footer.push(
                     container(
-                        text(format!(
-                            "Slowmode is active ({})",
-                            crate::screens::main::composer::status_rail::format_time(*left)
+                        text(tf!(
+                            msg!("Slowmode is active ({remaining})"),
+                            remaining =
+                                crate::screens::main::composer::status_rail::format_time(*left)
                         ))
                         .size(12)
                         .style(muted),
@@ -377,14 +397,20 @@ pub fn view<'a>(model: &VoiceModalModel, playhead: Option<f32>) -> Element<'a, M
                 );
             }
             footer.push(
-                button::primary(SEND)
+                button::primary(t(SEND))
                     .on_press_maybe(can_send.then_some(Message::Send))
                     .into(),
             );
             (body.into(), footer)
         }
     };
-    modal::card(TITLE, Some(Message::Cancel), content, footer, modal::SMALL)
+    modal::card(
+        t(TITLE),
+        Some(Message::Cancel),
+        content,
+        footer,
+        modal::SMALL,
+    )
 }
 
 /// "Recording", the timer, the live waveform and the hint.
@@ -395,7 +421,7 @@ fn recording_body<'a>(elapsed_ms: u64, amplitudes: &[f32]) -> Element<'a, Messag
             border: border::rounded(4.0),
             ..container::Style::default()
         }),
-        text(RECORDING).size(14),
+        text(t(RECORDING)).size(14),
         Space::new().width(Fill),
         text(format_elapsed(elapsed_ms)).size(14).style(muted),
     ]
@@ -404,7 +430,7 @@ fn recording_body<'a>(elapsed_ms: u64, amplitudes: &[f32]) -> Element<'a, Messag
     column![
         status,
         live_waveform(amplitudes),
-        text(RECORDING_HINT).size(13).style(muted)
+        text(t(RECORDING_HINT)).size(13).style(muted)
     ]
     .spacing(12)
     .into()

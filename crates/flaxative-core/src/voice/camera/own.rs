@@ -43,6 +43,7 @@
 
 use std::time::Duration;
 
+use flaxative_i18n::{msg, t, tf};
 use fluxer_proto::gateway::{GatewayErrorCode, VoiceState, VoiceStateUpdateParams};
 use fluxer_proto::{GatewayEvent, Snowflake};
 
@@ -80,41 +81,44 @@ pub const RECONNECT_TIMEOUT: Duration = Duration::from_secs(30);
 pub const PUBLISH_TIMEOUT: Duration = Duration::from_secs(10);
 
 /// The preview's error title (`CameraPreviewModal.tsx`).
-pub const CAMERA_ERROR: &str = "Camera error";
+pub const CAMERA_ERROR: &str = msg!("Camera error");
 /// The preview's error when the camera cannot be opened (`CameraPreviewModal.tsx:62`).
-pub const PREVIEW_FAILED: &str = "Failed to start camera preview. Check your camera permissions.";
+pub const PREVIEW_FAILED: &str =
+    msg!("Failed to start camera preview. Check your camera permissions.");
 /// **New string** (spec §16 D4): the camera is held by another program.
-pub const CAMERA_IN_USE: &str = "Your camera is being used by another app. Close it and try again.";
+pub const CAMERA_IN_USE: &str =
+    msg!("Your camera is being used by another app. Close it and try again.");
 /// **New string** (spec §16 D5): the toast when the camera is unplugged or stalls.
-pub const CAMERA_DISCONNECTED: &str = "Your camera was disconnected.";
+pub const CAMERA_DISCONNECTED: &str = msg!("Your camera was disconnected.");
 /// Turning on failed (`CameraPreviewModal.tsx:67`).
-pub const FAILED_TO_ENABLE: &str = "Failed to enable camera.";
+pub const FAILED_TO_ENABLE: &str = msg!("Failed to enable camera.");
 /// The title of the generic error modal (`CommonMessageDescriptors.ts:292`).
-pub const SOMETHING_WENT_WRONG: &str = "Something went wrong";
+pub const SOMETHING_WENT_WRONG: &str = msg!("Something went wrong");
 /// The title of the permission modal (`MediaPermissionBlockedModal.tsx`).
-pub const PERMISSION_REQUIRED: &str = "Camera permission required";
+pub const PERMISSION_REQUIRED: &str = msg!("Camera permission required");
 
 /// The body of the permission modal on Windows and Linux (`MediaPermissionBlockedModal.tsx`,
 /// `CAMERA_DESKTOP_DESCRIPTOR`).
 #[must_use]
 pub fn permission_required_body() -> String {
-    format!(
-        "{PRODUCT_NAME} needs access to your camera. Allow camera access in your operating \
-         system privacy settings and restart the app."
+    tf!(
+        "{productName} needs access to your camera. Allow camera access in your operating \
+         system privacy settings and restart the app.",
+        productName = PRODUCT_NAME
     )
 }
 
 /// What the preview says under "Camera error" for a failure (spec §11).
 #[must_use]
 pub fn preview_error_text(failure: &CameraFailure) -> &'static str {
-    match failure {
+    t(match failure {
         CameraFailure::Busy => CAMERA_IN_USE,
         CameraFailure::StreamedDevice => crate::voice::stream::device::DEVICE_STREAMED,
         CameraFailure::NotFound
         | CameraFailure::NotAllowed
         | CameraFailure::Unsupported
         | CameraFailure::Other(_) => PREVIEW_FAILED,
-    }
+    })
 }
 
 /// Where this client's own camera is (spec §6.1).
@@ -186,21 +190,21 @@ impl CameraNotice {
     pub fn view(self) -> NoticeView {
         match self {
             Self::PermissionRequired => NoticeView::Modal {
-                title: PERMISSION_REQUIRED,
+                title: t(PERMISSION_REQUIRED),
                 body: permission_required_body(),
             },
             Self::EnableFailed => NoticeView::Modal {
-                title: SOMETHING_WENT_WRONG,
-                body: FAILED_TO_ENABLE.to_owned(),
+                title: t(SOMETHING_WENT_WRONG),
+                body: t(FAILED_TO_ENABLE).to_owned(),
             },
-            Self::InUse => NoticeView::Toast(CAMERA_IN_USE.to_owned()),
-            Self::Disconnected => NoticeView::Toast(CAMERA_DISCONNECTED.to_owned()),
+            Self::InUse => NoticeView::Toast(t(CAMERA_IN_USE).to_owned()),
+            Self::Disconnected => NoticeView::Toast(t(CAMERA_DISCONNECTED).to_owned()),
             Self::CameraLimit => NoticeView::Toast(super::limits::camera_limit_reached()),
             Self::DeviceStreamed => {
-                NoticeView::Toast(crate::voice::stream::device::DEVICE_STREAMED.to_owned())
+                NoticeView::Toast(t(crate::voice::stream::device::DEVICE_STREAMED).to_owned())
             }
             Self::BackgroundUnavailable => {
-                NoticeView::Toast(super::backgrounds::UNAVAILABLE.to_owned())
+                NoticeView::Toast(t(super::backgrounds::UNAVAILABLE).to_owned())
             }
         }
     }

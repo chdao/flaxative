@@ -27,6 +27,7 @@ use flaxative_core::admin::invites::{
     InviteRow, InviteScope, REVOKE_INVITE, SHOW_CREATED_DATE, TRY_AGAIN, USES,
 };
 use flaxative_core::{App, Avatar, UserAction, user_avatar};
+use flaxative_i18n::{Direction, msg, t};
 use iced::widget::text::{LineHeight, Wrapping};
 use iced::widget::{
     Column, Row, button, checkbox, column, container, hover, row, space, stack, svg, text,
@@ -95,10 +96,10 @@ const SLATE_TEXT_WIDTH: f32 = 512.0;
 
 /// `INVITE_MASKED_WHILE_SHARING_DESCRIPTOR` (`invite/components/InviteListItem.tsx:49-52`):
 /// a code's place while streaming privacy masks invite links (Settings plan Task 22).
-pub const INVITE_HIDDEN: &str = "Invite hidden while sharing";
+pub const INVITE_HIDDEN: &str = msg!("Invite hidden while sharing");
 /// `COPY_PAUSED_WHILE_SHARING_DESCRIPTOR` (`InviteListItem.tsx:53-56`): the disabled copy
 /// button's tooltip meanwhile.
-pub const COPY_PAUSED: &str = "Copy paused while sharing";
+pub const COPY_PAUSED: &str = msg!("Copy paused while sharing");
 
 /// What the user did in the list.
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -158,7 +159,7 @@ pub fn view<'a>(
         ListState::Failed(notice) => slate(
             IconName::WarningCircle,
             notice,
-            Some((TRY_AGAIN, Message::Retry)),
+            Some((t(TRY_AGAIN), Message::Retry)),
         ),
         ListState::Rows(rows) => {
             if let Some(notice) = &model.empty_text {
@@ -187,7 +188,7 @@ fn date_toggle<'a>(created: bool) -> Element<'a, Message> {
             .size(CHECKBOX)
             .style(palette::checkbox::default),
         button(
-            text(SHOW_CREATED_DATE)
+            text(t(SHOW_CREATED_DATE))
                 .size(BODY_SIZE)
                 .line_height(LineHeight::Absolute(Pixels(20.0)))
         )
@@ -215,20 +216,20 @@ fn header<'a>(show_channel: bool, created: bool) -> Element<'a, Message> {
             })
             .into()
     };
-    let date = if created { CREATED } else { EXPIRES };
+    let date = t(if created { CREATED } else { EXPIRES });
     let cells: Vec<Element<'a, Message>> = if show_channel {
         vec![
-            heading(INVITER),
-            heading(CHANNEL),
-            heading(CODE),
-            heading(USES),
+            heading(t(INVITER)),
+            heading(t(CHANNEL)),
+            heading(t(CODE)),
+            heading(t(USES)),
             heading(date),
         ]
     } else {
         vec![
-            heading(INVITER),
-            heading(CODE),
-            heading(USES),
+            heading(t(INVITER)),
+            heading(t(CODE)),
+            heading(t(USES)),
             heading(date),
         ]
     };
@@ -421,11 +422,11 @@ fn layer<'a>(
                 border: border::rounded(4),
                 ..button::Style::default()
             }),
-            if masked {
+            t(if masked {
                 COPY_PAUSED
             } else {
                 COPY_INVITE_LINK
-            },
+            }),
             iced::widget::tooltip::Position::Top,
         )
         .into()
@@ -434,7 +435,7 @@ fn layer<'a>(
     };
     let code = row![
         container(if masked {
-            body(INVITE_HIDDEN.to_owned(), FONT_MONO, BODY_SIZE)
+            body(t(INVITE_HIDDEN).to_owned(), FONT_MONO, BODY_SIZE)
         } else {
             body(row.code.clone(), FONT_MONO, BODY_SIZE)
         })
@@ -526,7 +527,7 @@ fn layer<'a>(
                 ..button::Style::default()
             }
         }),
-        REVOKE_INVITE,
+        t(REVOKE_INVITE),
         iced::widget::tooltip::Position::Top,
     );
     stack![card, container(revoke).width(Fill).align_right(Fill),]
@@ -579,17 +580,20 @@ pub(crate) fn slate<'a, M: Clone + 'a>(
                 .style(palette::text::default),
         );
     }
-    content = content.push(
-        container(
-            text(notice.description)
-                .size(BODY_SIZE)
-                .align_x(Center)
-                .style(|theme: &Theme| text::Style {
-                    color: Some(theme.colors().text_primary_muted),
-                }),
-        )
-        .max_width(SLATE_TEXT_WIDTH),
-    );
+    let description = text(notice.description)
+        .size(BODY_SIZE)
+        .style(|theme: &Theme| text::Style {
+            color: Some(theme.colors().text_primary_muted),
+        });
+    // Centred by the text's own alignment in a left-to-right language, exactly as before; in
+    // a right-to-left one by the slate's column, which centres the text's own box, since
+    // `align_x(Center)` on a one-line right-to-left text draws nothing in iced 0.14 (i18n
+    // plan Task 9).
+    let description: Element<'a, M> = match flaxative_i18n::direction() {
+        Direction::Ltr => description.align_x(Center).into(),
+        Direction::Rtl => description.into(),
+    };
+    content = content.push(container(description).max_width(SLATE_TEXT_WIDTH));
     if let Some((label, action)) = action {
         content = content.push(
             container(

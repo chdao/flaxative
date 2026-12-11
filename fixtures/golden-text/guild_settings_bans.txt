@@ -1,0 +1,21 @@
+Forked
+Overview
+Roles
+Moderation
+EXPRESSIONS
+Soundboard
+PEOPLE
+Members
+Invites
+Bans
+Delete community
+Bans
+Banned users
+View and manage banned users.
+Search bans
+spamfarm
+spamfarm#1337
+Hot Head
+hothead#0007
+lurker
+lurker#0420

@@ -700,16 +700,26 @@ fn channel_tabs_by_type_and_permission() {
             "category",
             [vec![Overview], vec![Perms], vec![Overview, Perms], vec![]],
         ),
-        // Forum and media: Overview and Permissions; their Invites tab is not built.
+        // Forum and media: the three tabs (`ChannelSettingsModalUtils.getAvailableTabs`).
         (
             C_FORUM,
             "forum",
-            [vec![Overview], vec![Perms], vec![Overview, Perms], vec![]],
+            [
+                vec![Overview, Invites],
+                vec![Perms],
+                vec![Overview, Perms, Invites],
+                vec![],
+            ],
         ),
         (
             C_MEDIA,
             "media",
-            [vec![Overview], vec![Perms], vec![Overview, Perms], vec![]],
+            [
+                vec![Overview, Invites],
+                vec![Perms],
+                vec![Overview, Perms, Invites],
+                vec![],
+            ],
         ),
     ];
     let grants = [manage_channels, manage_roles, both, region];

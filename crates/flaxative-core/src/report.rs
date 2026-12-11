@@ -31,6 +31,7 @@
 
 use std::collections::{BTreeMap, BTreeSet};
 
+use flaxative_i18n::{msg, t, tf};
 use fluxer_proto::Snowflake;
 use fluxer_proto::models::{
     MessageReport, RelationshipType, ReportFlow, ReportOutcome, ReportOutcomeType, ReportStep,
@@ -55,37 +56,43 @@ pub const TARGET_MESSAGE: &str = "message";
 pub const LEGACY_CATEGORY: &str = "other";
 
 // `ReportFlowCopy.ts`, `ReportFlowSummary.tsx` and the shared descriptors.
-pub const REPORT_MESSAGE: &str = "Report message";
-pub const SUMMARY_TITLE: &str = "Check your report";
-pub const SUMMARY_SUBTITLE: &str = "Make sure this looks right before you send it.";
-pub const DISCLAIMER_NO_LINK: &str = "Only report what you honestly believe breaks the rules, and please don't send the same report twice.";
+pub const REPORT_MESSAGE: &str = msg!("Report message");
+pub const SUMMARY_TITLE: &str = msg!("Check your report");
+pub const SUMMARY_SUBTITLE: &str = msg!("Make sure this looks right before you send it.");
+pub const DISCLAIMER_NO_LINK: &str = msg!(
+    "Only report what you honestly believe breaks the rules, and please don't send the same report twice."
+);
 /// Followed by the [`GUIDELINES_LINK`] link and a full stop.
-pub const DISCLAIMER_WITH_LINK: &str =
-    "Only report what you honestly believe breaks the rules. Misusing reports goes against our";
-pub const GUIDELINES_LINK: &str = "community guidelines";
-pub const SELECTED_MESSAGE: &str = "Message you're reporting";
-pub const YOUR_ANSWERS: &str = "Your answers";
-pub const SEND_REPORT: &str = "Send report";
-pub const REPORT_SENT: &str = "Report sent";
-pub const NO_REPORT_TITLE: &str = "Thanks for flagging this";
-pub const NO_REPORT_BODY: &str = "Thanks for telling us. This doesn't break our rules on its own, so we didn't send a report. If it targets someone or uses slurs, report it again and choose Abusive or harmful content.";
-pub const NO_REPORT_SHORT_BODY: &str =
-    "Thanks for telling us. This doesn't break our rules on its own, so we didn't send a report.";
-pub const YOUR_OPTIONS: &str = "Your options";
-pub const BLOCK_DESCRIPTION: &str = "Hides their messages and stops them messaging you";
-pub const BLOCK: &str = "Block";
-pub const BLOCKED: &str = "Blocked";
+pub const DISCLAIMER_WITH_LINK: &str = msg!(
+    "Only report what you honestly believe breaks the rules. Misusing reports goes against our"
+);
+pub const GUIDELINES_LINK: &str = msg!("community guidelines");
+pub const SELECTED_MESSAGE: &str = msg!("Message you're reporting");
+pub const YOUR_ANSWERS: &str = msg!("Your answers");
+pub const SEND_REPORT: &str = msg!("Send report");
+pub const REPORT_SENT: &str = msg!("Report sent");
+pub const NO_REPORT_TITLE: &str = msg!("Thanks for flagging this");
+pub const NO_REPORT_BODY: &str = msg!(
+    "Thanks for telling us. This doesn't break our rules on its own, so we didn't send a report. If it targets someone or uses slurs, report it again and choose Abusive or harmful content."
+);
+pub const NO_REPORT_SHORT_BODY: &str = msg!(
+    "Thanks for telling us. This doesn't break our rules on its own, so we didn't send a report."
+);
+pub const YOUR_OPTIONS: &str = msg!("Your options");
+pub const BLOCK_DESCRIPTION: &str = msg!("Hides their messages and stops them messaging you");
+pub const BLOCK: &str = msg!("Block");
+pub const BLOCKED: &str = msg!("Blocked");
 pub const URGENT_BANNER: &str =
-    "If someone is in immediate danger, contact local emergency services first.";
-pub const LOAD_FAILED: &str = "Couldn't load the report form.";
-pub const FLOW_OUTDATED: &str = "The report form changed. Please start again.";
-pub const ALREADY_REPORTED: &str = "You've already reported this message.";
-pub const RATE_LIMITED: &str = "You're sending reports too quickly. Try again later.";
-pub const SUBMIT_FAILED: &str = "Your report didn't go through. Try again.";
-pub const NEXT: &str = "Next";
-pub const BACK: &str = "Back";
-pub const DONE: &str = "Done";
-pub const TRY_AGAIN: &str = "Try again";
+    msg!("If someone is in immediate danger, contact local emergency services first.");
+pub const LOAD_FAILED: &str = msg!("Couldn't load the report form.");
+pub const FLOW_OUTDATED: &str = msg!("The report form changed. Please start again.");
+pub const ALREADY_REPORTED: &str = msg!("You've already reported this message.");
+pub const RATE_LIMITED: &str = msg!("You're sending reports too quickly. Try again later.");
+pub const SUBMIT_FAILED: &str = msg!("Your report didn't go through. Try again.");
+pub const NEXT: &str = msg!("Next");
+pub const BACK: &str = msg!("Back");
+pub const DONE: &str = msg!("Done");
+pub const TRY_AGAIN: &str = msg!("Try again");
 
 /// `APIErrorCodes` the report answers carry that `fluxer_proto::errors` does not name.
 const CONFLICT: &str = "CONFLICT";
@@ -643,7 +650,7 @@ impl ReportFlowState {
             self.flow = None;
             self.load = ReportLoad::Loading;
             self.walk = ReportWalk::default();
-            self.flash = Some(FLOW_OUTDATED.to_owned());
+            self.flash = Some(t(FLOW_OUTDATED).to_owned());
             self.fetch = Some(fetch_flow(ctx.session, effects));
             return;
         }
@@ -661,15 +668,15 @@ impl ReportFlowState {
             ]
             .contains(&code);
         let note = if code == CONFLICT {
-            ALREADY_REPORTED
+            t(ALREADY_REPORTED)
         } else if code == RATE_LIMITED_CODE || status == Some(429) {
-            RATE_LIMITED
+            t(RATE_LIMITED)
         } else if server_text {
             message
                 .filter(|text| !text.trim().is_empty())
-                .unwrap_or(SUBMIT_FAILED)
+                .unwrap_or_else(|| t(SUBMIT_FAILED))
         } else {
-            SUBMIT_FAILED
+            t(SUBMIT_FAILED)
         };
         self.submit_closed = terminal;
         self.submit_note = Some(note.to_owned());
@@ -835,7 +842,7 @@ fn is_blocked(app: &App, user: Snowflake) -> bool {
 pub fn report_modal(app: &App) -> Option<ReportModalModel> {
     let state = app.report.as_ref()?;
     let mut model = ReportModalModel {
-        title: REPORT_MESSAGE.to_owned(),
+        title: t(REPORT_MESSAGE).to_owned(),
         subtitle: None,
         body: ReportBody::Loading,
         urgent_banner: None,
@@ -851,8 +858,10 @@ pub fn report_modal(app: &App) -> Option<ReportModalModel> {
     match state.load {
         ReportLoad::Loading => return Some(model),
         ReportLoad::Failed => {
-            model.body = ReportBody::LoadFailed { text: LOAD_FAILED };
-            model.retry_label = Some(TRY_AGAIN);
+            model.body = ReportBody::LoadFailed {
+                text: t(LOAD_FAILED),
+            };
+            model.retry_label = Some(t(TRY_AGAIN));
             return Some(model);
         }
         ReportLoad::Loaded => {}
@@ -861,8 +870,8 @@ pub fn report_modal(app: &App) -> Option<ReportModalModel> {
     match &state.walk.phase {
         ReportPhase::Screen => screen_model(state, flow, &mut model),
         ReportPhase::Summary => {
-            model.title = SUMMARY_TITLE.to_owned();
-            model.subtitle = Some(SUMMARY_SUBTITLE.to_owned());
+            model.title = t(SUMMARY_TITLE).to_owned();
+            model.subtitle = Some(t(SUMMARY_SUBTITLE).to_owned());
             model.back = if state.legacy {
                 flow.is_some_and(|flow| flow.screen(&state.walk.screen_id).is_some())
             } else {
@@ -874,24 +883,24 @@ pub fn report_modal(app: &App) -> Option<ReportModalModel> {
                         .is_some_and(|screen| screen.urgent)
                 })
             });
-            model.urgent_banner = urgent.then_some(URGENT_BANNER);
+            model.urgent_banner = urgent.then(|| t(URGENT_BANNER));
             let guidelines = flow.and_then(|flow| flow.guidelines_url.clone());
             model.body = ReportBody::Summary {
-                disclaimer: if guidelines.is_some() {
+                disclaimer: t(if guidelines.is_some() {
                     DISCLAIMER_WITH_LINK
                 } else {
                     DISCLAIMER_NO_LINK
-                },
+                }),
                 guidelines,
-                preview_heading: SELECTED_MESSAGE,
-                answers_heading: YOUR_ANSWERS,
+                preview_heading: t(SELECTED_MESSAGE),
+                answers_heading: t(YOUR_ANSWERS),
                 answers: flow.map_or_else(Vec::new, |flow| answer_labels(flow, &state.walk.steps)),
             };
             model.submit_note.clone_from(&state.submit_note);
             if state.submit_closed {
-                model.done_label = Some(DONE);
+                model.done_label = Some(t(DONE));
             } else {
-                model.submit_label = Some(SEND_REPORT);
+                model.submit_label = Some(t(SEND_REPORT));
             }
         }
         ReportPhase::Notice(id) => {
@@ -902,21 +911,23 @@ pub fn report_modal(app: &App) -> Option<ReportModalModel> {
                     body: notice.body.clone(),
                 };
             }
-            model.done_label = Some(DONE);
+            model.done_label = Some(t(DONE));
         }
         ReportPhase::Thanks { sent } => {
-            model.title = if *sent { REPORT_SENT } else { NO_REPORT_TITLE }.to_owned();
+            model.title = t(if *sent { REPORT_SENT } else { NO_REPORT_TITLE }).to_owned();
             let ended_on_start =
                 flow.is_some_and(|flow| flow.start_screen_id == state.walk.screen_id);
             let body = if *sent {
-                format!(
-                    "The {} safety team will review your report. We won't reveal that it came from you.",
-                    crate::selectors::profile::PRODUCT_NAME
+                tf!(
+                    msg!(
+                        "The {productName} safety team will review your report. We won't reveal that it came from you."
+                    ),
+                    productName = crate::selectors::profile::PRODUCT_NAME
                 )
             } else if ended_on_start {
-                NO_REPORT_BODY.to_owned()
+                t(NO_REPORT_BODY).to_owned()
             } else {
-                NO_REPORT_SHORT_BODY.to_owned()
+                t(NO_REPORT_SHORT_BODY).to_owned()
             };
             let block = state.block_target.map(|user| {
                 let guild = app
@@ -926,15 +937,15 @@ pub fn report_modal(app: &App) -> Option<ReportModalModel> {
                     .and_then(|channel| channel.guild_id);
                 let blocked = is_blocked(app, user);
                 BlockOffer {
-                    heading: YOUR_OPTIONS,
-                    title: format!("Block {}", display_name(app, user, guild)),
-                    description: BLOCK_DESCRIPTION,
-                    button: if blocked { BLOCKED } else { BLOCK },
+                    heading: t(YOUR_OPTIONS),
+                    title: tf!(msg!("Block {name}"), name = display_name(app, user, guild)),
+                    description: t(BLOCK_DESCRIPTION),
+                    button: t(if blocked { BLOCKED } else { BLOCK }),
                     blocked,
                 }
             });
             model.body = ReportBody::Thanks { body, block };
-            model.done_label = Some(DONE);
+            model.done_label = Some(t(DONE));
         }
     }
     Some(model)
@@ -947,7 +958,7 @@ fn screen_model(state: &ReportFlowState, flow: Option<&ReportFlow>, model: &mut 
     };
     model.title.clone_from(&screen.title);
     model.subtitle.clone_from(&screen.subtitle);
-    model.urgent_banner = screen.urgent.then_some(URGENT_BANNER);
+    model.urgent_banner = screen.urgent.then(|| t(URGENT_BANNER));
     model.back = !state.walk.steps.is_empty();
     let ticked = state.walk.drafts.get(&screen.id);
     let checklist = screen.checklist.as_ref().map(|checklist| {

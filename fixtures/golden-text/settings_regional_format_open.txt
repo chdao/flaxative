@@ -1,0 +1,197 @@
+Search settings…
+YOUR ACCOUNT
+Profile
+Account
+Accounts
+Privacy
+Connections
+Authorized apps
+Blocked users
+Devices
+APP SETTINGS
+Appearance
+Themes
+Notifications
+Chat
+Voice & video
+Accessibility
+Language
+Shortcuts
+Desktop app
+Advanced
+DEVELOPER
+Applications
+Embed debugger
+Design system
+Language
+Interface language
+English (US)
+English (US)
+Regional format
+Search formats…
+Dates, times and numbers follow this format. Prices stay in the currency of your billing country.
+Time format
+Regional format: 2:30 PM
+2:30 PM
+14:30
+Date format
+Regional format: 11/24/2026, 2:30 PM
+2026-11-24 14:30
+24/11/2026 2:30 PM
+11/24/2026 2:30 PM
+Spellcheck
+Enable spellcheck
+Languages
+Detect while typing
+Personal dictionary
+Add a word…
+Add
+No personal words yet.
+Same as language
+11/24/2026, 2:30 PM · 1,234.56
+System format
+11/24/2026, 2:30 PM · 1,234.56
+Albanian (Albania)
+24.11.2026, 2:30 m.d. · 1234,56
+American English
+11/24/2026, 2:30 PM · 1,234.56
+Arabic (Egypt)
+٢٤‏/١١‏/٢٠٢٦، ٢:٣٠ م · ١٬٢٣٤٫٥٦
+Arabic (Saudi Arabia)
+٢٤‏/١١‏/٢٠٢٦، ٢:٣٠ م · ١٬٢٣٤٫٥٦
+Arabic (United Arab Emirates)
+24‏/11‏/2026، 2:30 م · 1,234.56
+Australian English
+24/11/2026, 2:30 pm · 1,234.56
+Austrian German
+24.11.2026, 14:30 · 1 234,56
+Bangla (Bangladesh)
+২৪/১১/২০২৬, ২:৩০ PM · ১,২৩৪.৫৬
+Bangla (India)
+24/11/2026, 2:30 PM · 1,234.56
+Belarusian (Belarus)
+24.11.2026, 14:30 · 1234,56
+Brazilian Portuguese
+24/11/2026, 14:30 · 1.234,56
+British English
+24/11/2026, 14:30 · 1,234.56
+Bulgarian (Bulgaria)
+24.11.2026 г., 14:30 ч. ч. · 1234,56
+Canadian English
+2026-11-24, 2:30 p.m. · 1,234.56
+Canadian French
+2026-11-24 14 h 30 · 1 234,56
+Catalan (Spain)
+24/11/2026 14:30 · 1.234,56
+Chinese (China)
+2026/11/24 14:30 · 1,234.56
+Chinese (Hong Kong SAR China)
+24/11/2026 下午2:30 · 1,234.56
+Chinese (Taiwan)
+2026/11/24 下午2:30 · 1,234.56
+Croatian (Croatia)
+24. 11. 2026. 14:30 · 1.234,56
+Czech (Czechia)
+24. 11. 2026 14:30 · 1 234,56
+Danish (Denmark)
+24.11.2026, 14.30 · 1.234,56
+Dutch (Netherlands)
+24-11-2026, 14:30 · 1.234,56
+English (India)
+24/11/2026, 2:30 PM · 1,234.56
+English (Ireland)
+24/11/2026, 14:30 · 1,234.56
+English (New Zealand)
+24/11/2026, 2:30 pm · 1,234.56
+English (Philippines)
+11/24/2026, 2:30 PM · 1,234.56
+English (Singapore)
+24/11/2026, 2:30 pm · 1,234.56
+English (South Africa)
+2026/11/24, 14:30 · 1 234,56
+Estonian (Estonia)
+24.11.2026, 14:30 · 1234,56
+European Portuguese
+24/11/2026, 14:30 · 1234,56
+European Spanish
+24/11/2026, 14:30 · 1234,56
+Filipino (Philippines)
+11/24/2026, 2:30 PM · 1,234.56
+Finnish (Finland)
+24.11.2026 klo 14.30 · 1 234,56
+Flemish
+24/11/2026, 14:30 · 1.234,56
+French (Belgium)
+24/11/2026 14:30 · 1 234,56
+French (France)
+24/11/2026 14:30 · 1 234,56
+German (Germany)
+24.11.2026, 14:30 · 1.234,56
+Greek (Greece)
+24/11/2026, 2:30 μ.μ. · 1.234,56
+Hebrew (Israel)
+24.11.2026, 14:30 · 1,234.56
+Hindi (India)
+24/11/2026, 2:30 pm · 1,234.56
+Hungarian (Hungary)
+2026. 11. 24. 14:30 · 1234,56
+Icelandic (Iceland)
+24.11.2026, 14:30 · 1.234,56
+Indonesian (Indonesia)
+24/11/2026, 14.30 · 1.234,56
+Italian (Italy)
+24/11/2026, 14:30 · 1234,56
+Italian (Switzerland)
+24/11/2026, 14:30 · 1234.56
+Japanese (Japan)
+2026/11/24 14:30 · 1,234.56
+Korean (South Korea)
+2026/11/24 오후 2:30 · 1,234.56
+Latin American Spanish
+24/11/2026, 2:30 p.m. · 1,234.56
+Latvian (Latvia)
+24.11.2026. 14:30 · 1234,56
+Lithuanian (Lithuania)
+2026-11-24 14:30 · 1 234,56
+Malay (Malaysia)
+24/11/2026, 2:30 PTG · 1,234.56
+Mexican Spanish
+24/11/2026, 02:30 p.m. · 1,234.56
+Norwegian Bokmål (Norway)
+24.11.2026, 14:30 · 1 234,56
+Polish (Poland)
+24.11.2026, 14:30 · 1234,56
+Romanian (Romania)
+24.11.2026, 14:30 · 1.234,56
+Russian (Russia)
+24.11.2026, 14:30 · 1 234,56
+Serbian (Serbia)
+24. 11. 2026. 14:30 · 1.234,56
+Slovak (Slovakia)
+24. 11. 2026 14:30 · 1 234,56
+Slovenian (Slovenia)
+24. 11. 2026, 14:30 · 1234,56
+Spanish (Argentina)
+24/11/2026, 14:30 · 1.234,56
+Spanish (Chile)
+24-11-2026, 14:30 · 1.234,56
+Spanish (Colombia)
+24/11/2026, 2:30 p. m. · 1.234,56
+Spanish (United States)
+24/11/2026, 2:30 p.m. · 1,234.56
+Swedish (Finland)
+24.11.2026 14:30 · 1 234,56
+Swedish (Sweden)
+2026-11-24 14:30 · 1 234,56
+Swiss French
+24.11.2026 14:30 · 1'234,56
+Swiss High German
+24.11.2026, 14:30 · 1'234.56
+Thai (Thailand)
+24/11/2569 14:30 · 1,234.56
+Turkish (Türkiye)
+24.11.2026 14:30 · 1.234,56
+Ukrainian (Ukraine)
+24.11.2026, 14:30 · 1 234,56
+Vietnamese (Vietnam)
+14:30 24/11/2026 · 1.234,56

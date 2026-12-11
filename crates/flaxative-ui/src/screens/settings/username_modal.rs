@@ -33,6 +33,7 @@ use flaxative_core::profile_edit::username::{
 use flaxative_core::profile_edit::{ProfileAction, RuleState, UsernameAction};
 use flaxative_core::selectors::profile_edit::{TagField, UsernameModel, username};
 use flaxative_core::{App, UserAction};
+use flaxative_i18n::{t, tf};
 use iced::widget::text::LineHeight;
 use iced::widget::{Column, Row, column, container, stack, svg, text};
 use iced::{Color, Fill, Padding, Pixels, border};
@@ -176,7 +177,7 @@ pub fn over<'a, M: Clone + 'a>(
 /// "Continue".
 pub fn view<'a>(model: &UsernameModel) -> Element<'a, Message> {
     let label = container(
-        text(USERNAME)
+        text(t(USERNAME))
             .size(LABEL_SIZE)
             .font(FONT_SANS_SEMIBOLD)
             .style(|theme: &Theme| text::Style {
@@ -187,7 +188,7 @@ pub fn view<'a>(model: &UsernameModel) -> Element<'a, Message> {
         bottom: LABEL_MARGIN,
         ..Padding::ZERO
     });
-    let mut input = text_input::synced(PLACEHOLDER, &model.draft)
+    let mut input = text_input::synced(t(PLACEHOLDER), &model.draft)
         .id(FIELD_ID)
         .on_input(Message::Input);
     if model.can_submit {
@@ -211,7 +212,7 @@ pub fn view<'a>(model: &UsernameModel) -> Element<'a, Message> {
         None => input.into(),
     };
     let upsell = model.tag.as_ref().filter(|tag| tag.upsell).map(|_| {
-        text(TAG_UPSELL)
+        text(t(TAG_UPSELL))
             .size(RULE_SIZE)
             .style(|theme: &Theme| text::Style {
                 color: Some(theme.colors().text_tertiary),
@@ -224,19 +225,20 @@ pub fn view<'a>(model: &UsernameModel) -> Element<'a, Message> {
             model
                 .error
                 .clone()
-                .or_else(|| tag_error.map(str::to_owned))
+                .or_else(|| tag_error.map(|error| t(error).to_owned()))
                 .map(error_box),
         )
         .push(field)
         .push(rules(&model.rules))
         .push(upsell);
-    let content = column![modal::description(DESCRIPTION.to_owned()), block].spacing(CONTENT_GAP);
-    let cancel = button::secondary(CANCEL).on_press(Message::Close);
+    let content =
+        column![modal::description(t(DESCRIPTION).to_owned()), block].spacing(CONTENT_GAP);
+    let cancel = button::secondary(t(CANCEL)).on_press(Message::Close);
     let submit: Element<'a, Message> = if model.saving {
         // `Button submitting`: the label kept for the width but hidden, the spinner over it;
         // the button keeps its colour and does not answer.
         stack![
-            button::primary(CONTINUE).style(|theme: &Theme, _| iced::widget::button::Style {
+            button::primary(t(CONTINUE)).style(|theme: &Theme, _| iced::widget::button::Style {
                 text_color: Color::TRANSPARENT,
                 ..palette::button::primary(theme, iced::widget::button::Status::Active)
             }),
@@ -244,12 +246,12 @@ pub fn view<'a>(model: &UsernameModel) -> Element<'a, Message> {
         ]
         .into()
     } else {
-        button::primary(CONTINUE)
+        button::primary(t(CONTINUE))
             .on_press_maybe(model.can_submit.then_some(Message::Submit))
             .into()
     };
     modal::card(
-        CHANGE_YOUR_USERNAME,
+        t(CHANGE_YOUR_USERNAME),
         Some(Message::Close),
         content.into(),
         vec![cancel.into(), submit],
@@ -277,8 +279,8 @@ fn tag_input<'a>(tag: &TagField) -> Element<'a, Message> {
 /// rerolled, "Cancel" and "Continue".
 pub fn reroll_view<'a>(taken: &str) -> Element<'a, Message> {
     let content = column![
-        modal::description(REROLL_LINE.replace("{tag}", taken)),
-        text(REROLL_CANCEL_LINE)
+        modal::description(tf!(REROLL_LINE, tag = taken)),
+        text(t(REROLL_CANCEL_LINE))
             .size(RULE_SIZE)
             .style(|theme: &Theme| text::Style {
                 color: Some(theme.colors().text_tertiary),
@@ -286,14 +288,14 @@ pub fn reroll_view<'a>(taken: &str) -> Element<'a, Message> {
     ]
     .spacing(8);
     modal::card(
-        ALREADY_TAKEN,
+        t(ALREADY_TAKEN),
         Some(Message::CancelReroll),
         content.into(),
         vec![
-            button::secondary(CANCEL)
+            button::secondary(t(CANCEL))
                 .on_press(Message::CancelReroll)
                 .into(),
-            button::primary(CONTINUE)
+            button::primary(t(CONTINUE))
                 .on_press(Message::ConfirmReroll)
                 .into(),
         ],
@@ -384,7 +386,7 @@ fn rule_row<'a>(rule: RuleState) -> Element<'a, Message> {
         top: RULE_ICON_TOP,
         ..Padding::ZERO
     });
-    let label = text(rule.label)
+    let label = text(t(rule.label))
         .size(RULE_SIZE)
         .line_height(LineHeight::Absolute(Pixels(RULE_LINE)))
         .style(move |theme: &Theme| text::Style {

@@ -4,12 +4,14 @@
 //! `vendor-spec` and `spec-check` maintain the vendored OpenAPI document; `extract-parity` and
 //! `parity-check` maintain the settings parity list; `package` builds the release packages
 //! (AppImage, Windows installer); `ffmpeg` fetches, builds or describes the pinned LGPL FFmpeg;
-//! `check-manifest` validates an update manifest with the client's parser.
+//! `check-manifest` validates an update manifest with the client's parser; `i18n` extracts,
+//! syncs and checks the interface language's catalogues.
 
 mod check_manifest;
 mod espeak_ng;
 mod extract_parity;
 mod ffmpeg;
+mod i18n;
 mod onnxruntime;
 mod package;
 mod parity_check;
@@ -208,6 +210,16 @@ enum Cmd {
         #[arg(long)]
         feed_base: String,
     },
+    /// The interface language (i18n plan, Task 3): `extract` the marked messages, `sync` the
+    /// fork's translations of them, `check` the source ratchet and the catalogues, run the
+    /// text `ledger`, list the `coverage` gaps under the pseudo-locale.
+    I18n {
+        /// Work on this tree instead of the workspace (for the tests).
+        #[arg(long, global = true, hide = true)]
+        root: Option<PathBuf>,
+        #[command(subcommand)]
+        action: i18n::Action,
+    },
 }
 
 fn main() -> ExitCode {
@@ -270,6 +282,11 @@ fn main() -> ExitCode {
             channel,
             feed_base,
         } => check_manifest::run(&file, channel, &feed_base),
+        Cmd::I18n { root, action } => {
+            let workspace = workspace_root();
+            let root = root.unwrap_or_else(|| workspace.clone());
+            i18n::run(&root, action, &|| cargo_command(&workspace))
+        }
     };
     match result {
         Ok(()) => ExitCode::SUCCESS,
@@ -299,6 +316,7 @@ fn subcommand_name(cmd: &Cmd) -> &'static str {
         Cmd::Ffmpeg { .. } => "ffmpeg",
         Cmd::EspeakNg { .. } => "espeak-ng",
         Cmd::CheckManifest { .. } => "check-manifest",
+        Cmd::I18n { .. } => "i18n",
     }
 }
 
@@ -330,7 +348,7 @@ fn quarantine_list(root: &Path) -> Result<Vec<quarantine::Entry>> {
 
 fn run_ci_steps(root: &Path) -> Result<()> {
     let root = root.to_path_buf();
-    let steps: [(&str, Step); 11] = [
+    let steps: [(&str, Step); 13] = [
         ("ffmpeg", fetch_ffmpeg),
         ("fmt", run_fmt_check),
         ("clippy", run_clippy),
@@ -338,7 +356,9 @@ fn run_ci_steps(root: &Path) -> Result<()> {
         ("deny", run_deny),
         ("core-isolation", check_core_isolation),
         ("parity", run_parity_check),
+        ("i18n-check", i18n::ci_check),
         ("test", run_tests),
+        ("i18n-ledger", run_i18n_ledger),
         ("vendored-tests", run_vendored_tests),
         ("screenshot-tests", run_screenshot_tests),
         ("livekit-interop", run_livekit_interop),
@@ -660,6 +680,11 @@ fn run_vendored_tests(root: &Path) -> Result<()> {
 /// that fork checkout).
 fn run_parity_check(root: &Path) -> Result<()> {
     parity_check::run(root, None, None)
+}
+
+/// `cargo xtask i18n ledger`, once the text ledger exists (i18n Task 4).
+fn run_i18n_ledger(root: &Path) -> Result<()> {
+    i18n::ci_ledger(root, &|| cargo_command(root))
 }
 
 fn run_deny(root: &Path) -> Result<()> {

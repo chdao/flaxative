@@ -1,0 +1,22 @@
+fluxer.ex…
+1
+elsewher…
+Welcome back
+Instance
+https://elsewhere.example/
+Email or username
+otto
+Password
+
+Forgot your password?
+Your session has expired. Log in again.
+
+Log in
+Sign in with your browser
+Need an account?
+Register
+Remove this account
+Remove otto
+This will remove the saved session for this account, and the drafts and other settings this computer keeps for it.
+Cancel
+Remove

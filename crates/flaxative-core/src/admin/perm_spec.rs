@@ -20,6 +20,7 @@
 use std::cmp::Ordering;
 use std::collections::HashSet;
 
+use flaxative_i18n::{msg, t};
 use fluxer_proto::models::PermissionOverwrite;
 use fluxer_proto::{Channel, ChannelType, Permissions, Role, Snowflake};
 
@@ -83,36 +84,36 @@ impl DisabledReason {
     /// editor never asks for MANAGE_CHANNELS; were it to, it gets the channel wording.
     #[must_use]
     pub fn text(self, scope: PermissionScope) -> &'static str {
-        match (scope, self) {
+        t(match (scope, self) {
             (PermissionScope::Guild, Self::NeedManageRoles) => {
-                "You need the \"Manage roles\" permission to edit these permissions"
+                msg!("You need the \"Manage roles\" permission to edit these permissions")
             }
             (PermissionScope::Guild, Self::RoleAtOrAboveYours) => {
-                "You cannot edit a role at or above your highest role"
+                msg!("You cannot edit a role at or above your highest role")
             }
             (PermissionScope::Guild, Self::CannotGrantWhatYouLack) => {
-                "You cannot grant a permission you don't have"
+                msg!("You cannot grant a permission you don't have")
             }
             (PermissionScope::Guild, Self::WouldRemoveYourOwn) => {
-                "You cannot remove this permission because it would remove it from you"
+                msg!("You cannot remove this permission because it would remove it from you")
             }
             (_, Self::NeedManageChannels) => {
-                "You need the \"Manage channels\" permission to edit these permissions."
+                msg!("You need the \"Manage channels\" permission to edit these permissions.")
             }
             (PermissionScope::Channel, Self::NeedManageRoles) => {
-                "You need the \"Manage roles\" permission to edit these permissions."
+                msg!("You need the \"Manage roles\" permission to edit these permissions.")
             }
             // An override is no role: the overrides editor never answers this one.
             (PermissionScope::Channel, Self::RoleAtOrAboveYours) => {
-                "You cannot edit a role at or above your highest role"
+                msg!("You cannot edit a role at or above your highest role")
             }
             (PermissionScope::Channel, Self::CannotGrantWhatYouLack) => {
-                "You can't grant a permission you don't have in this channel."
+                msg!("You can't grant a permission you don't have in this channel.")
             }
             (PermissionScope::Channel, Self::WouldRemoveYourOwn) => {
-                "You can't remove this permission because it would remove it from you."
+                msg!("You can't remove this permission because it would remove it from you.")
             }
-        }
+        })
     }
 }
 
@@ -136,380 +137,414 @@ const LABELS: &[Label] = &[
     // PermissionLabelDescriptors.ts:551,567
     Label {
         permission: Permissions::MANAGE_THREADS,
-        title: "Manage threads",
-        description: "Allows members to rename, close, lock and delete threads, and to view private threads.",
+        title: msg!("Manage threads"),
+        description: msg!(
+            "Allows members to rename, close, lock and delete threads, and to view private threads."
+        ),
         channel_title: None,
         channel_description: None,
     },
     // PermissionLabelDescriptors.ts:555,571
     Label {
         permission: Permissions::CREATE_PUBLIC_THREADS,
-        title: "Create public threads",
-        description: "Allows members to start threads that everyone in the channel can see.",
+        title: msg!("Create public threads"),
+        description: msg!("Allows members to start threads that everyone in the channel can see."),
         channel_title: None,
         channel_description: None,
     },
     // PermissionLabelDescriptors.ts:559,575
     Label {
         permission: Permissions::CREATE_PRIVATE_THREADS,
-        title: "Create private threads",
-        description: "Allows members to start threads that only invited members and moderators can see.",
+        title: msg!("Create private threads"),
+        description: msg!(
+            "Allows members to start threads that only invited members and moderators can see."
+        ),
         channel_title: None,
         channel_description: None,
     },
     // PermissionLabelDescriptors.ts:563,579
     Label {
         permission: Permissions::SEND_MESSAGES_IN_THREADS,
-        title: "Send messages in threads",
-        description: "Allows members to send messages in threads.",
+        title: msg!("Send messages in threads"),
+        description: msg!("Allows members to send messages in threads."),
         channel_title: None,
         channel_description: None,
     },
     // PermissionLabelDescriptors.ts:372,15
     Label {
         permission: Permissions::ADMINISTRATOR,
-        title: "Administrator",
-        description: "Grants all permissions and bypasses channel restrictions. Highly sensitive.",
+        title: msg!("Administrator"),
+        description: msg!(
+            "Grants all permissions and bypasses channel restrictions. Highly sensitive."
+        ),
         channel_title: None,
         channel_description: None,
     },
     // PermissionLabelDescriptors.ts:376,20
     Label {
         permission: Permissions::VIEW_AUDIT_LOG,
-        title: "View activity log",
-        description: "Read the community's activity log of changes and moderation actions.",
+        title: msg!("View activity log"),
+        description: msg!("Read the community's activity log of changes and moderation actions."),
         channel_title: None,
         channel_description: None,
     },
     // PermissionLabelDescriptors.ts:380,25
     Label {
         permission: Permissions::MANAGE_GUILD,
-        title: "Manage community",
-        description: "Edit global settings like name, description, and icon.",
+        title: msg!("Manage community"),
+        description: msg!("Edit global settings like name, description, and icon."),
         channel_title: None,
         channel_description: None,
     },
     // PermissionLabelDescriptors.ts:384,30,529,213
     Label {
         permission: Permissions::MANAGE_ROLES,
-        title: "Manage roles",
-        description: "Create, edit, or delete roles below your highest role. Also allows editing channel permission overwrites.",
-        channel_title: Some("Manage permissions"),
-        channel_description: Some("Edit overwrites for roles and members in this channel."),
+        title: msg!("Manage roles"),
+        description: msg!(
+            "Create, edit, or delete roles below your highest role. Also allows editing channel permission overwrites."
+        ),
+        channel_title: Some(msg!("Manage permissions")),
+        channel_description: Some(msg!(
+            "Edit overwrites for roles and members in this channel."
+        )),
     },
     // PermissionLabelDescriptors.ts:388,35,525,208
     Label {
         permission: Permissions::MANAGE_CHANNELS,
-        title: "Manage channels",
-        description: "Create, edit, or delete channels and categories.",
-        channel_title: Some("Manage channel"),
-        channel_description: Some("Rename and edit this channel's settings."),
+        title: msg!("Manage channels"),
+        description: msg!("Create, edit, or delete channels and categories."),
+        channel_title: Some(msg!("Manage channel")),
+        channel_description: Some(msg!("Rename and edit this channel's settings.")),
     },
     // PermissionLabelDescriptors.ts:392,120
     Label {
         permission: Permissions::KICK_MEMBERS,
-        title: "Kick members",
-        description: "Remove members from the community. They can rejoin with a new invite.",
+        title: msg!("Kick members"),
+        description: msg!("Remove members from the community. They can rejoin with a new invite."),
         channel_title: None,
         channel_description: None,
     },
     // PermissionLabelDescriptors.ts:396,125
     Label {
         permission: Permissions::BAN_MEMBERS,
-        title: "Ban members",
-        description: "Ban members from the community, with the option to delete their recent messages.",
+        title: msg!("Ban members"),
+        description: msg!(
+            "Ban members from the community, with the option to delete their recent messages."
+        ),
         channel_title: None,
         channel_description: None,
     },
     // PermissionLabelDescriptors.ts:400,115,228
     Label {
         permission: Permissions::CREATE_INSTANT_INVITE,
-        title: "Create invite links",
-        description: "Invite new people to the community with an invite link.",
+        title: msg!("Create invite links"),
+        description: msg!("Invite new people to the community with an invite link."),
         channel_title: None,
-        channel_description: Some(
-            "Invite new people to the community with a link to this channel.",
-        ),
+        channel_description: Some(msg!(
+            "Invite new people to the community with a link to this channel."
+        )),
     },
     // PermissionLabelDescriptors.ts:404,40
     Label {
         permission: Permissions::CHANGE_NICKNAME,
-        title: "Change own nickname",
-        description: "Update your own nickname.",
+        title: msg!("Change own nickname"),
+        description: msg!("Update your own nickname."),
         channel_title: None,
         channel_description: None,
     },
     // PermissionLabelDescriptors.ts:408,45
     Label {
         permission: Permissions::MANAGE_NICKNAMES,
-        title: "Manage nicknames",
-        description: "Change other members' nicknames.",
+        title: msg!("Manage nicknames"),
+        description: msg!("Change other members' nicknames."),
         channel_title: None,
         channel_description: None,
     },
     // PermissionLabelDescriptors.ts:412,50
     Label {
         permission: Permissions::CREATE_EXPRESSIONS,
-        title: "Create emoji & stickers",
-        description: "Upload new emoji and stickers, and manage your own creations.",
+        title: msg!("Create emoji & stickers"),
+        description: msg!("Upload new emoji and stickers, and manage your own creations."),
         channel_title: None,
         channel_description: None,
     },
     // PermissionLabelDescriptors.ts:416,55
     Label {
         permission: Permissions::MANAGE_EXPRESSIONS,
-        title: "Manage emoji & stickers",
-        description: "Edit or delete emoji and stickers created by other members.",
+        title: msg!("Manage emoji & stickers"),
+        description: msg!("Edit or delete emoji and stickers created by other members."),
         channel_title: None,
         channel_description: None,
     },
     // PermissionLabelDescriptors.ts:420,60,218
     Label {
         permission: Permissions::MANAGE_WEBHOOKS,
-        title: "Manage webhooks",
-        description: "Create, edit, or delete webhooks.",
+        title: msg!("Manage webhooks"),
+        description: msg!("Create, edit, or delete webhooks."),
         channel_title: None,
-        channel_description: Some("Create, edit, or delete webhooks for this channel."),
+        channel_description: Some(msg!("Create, edit, or delete webhooks for this channel.")),
     },
     // PermissionLabelDescriptors.ts:424,135,238
     Label {
         permission: Permissions::SEND_MESSAGES,
-        title: "Send messages",
-        description: "Send messages in channels.",
+        title: msg!("Send messages"),
+        description: msg!("Send messages in channels."),
         channel_title: None,
-        channel_description: Some("Send messages in this channel."),
+        channel_description: Some(msg!("Send messages in this channel.")),
     },
     // PermissionLabelDescriptors.ts:428,65
     Label {
         permission: Permissions::SEND_TTS_MESSAGES,
-        title: "Send TTS messages",
-        description: "Send text-to-speech messages with /tts. Members who turned text-to-speech on hear them read aloud.",
+        title: msg!("Send TTS messages"),
+        description: msg!(
+            "Send text-to-speech messages with /tts. Members who turned text-to-speech on hear them read aloud."
+        ),
         channel_title: None,
         channel_description: None,
     },
     // PermissionLabelDescriptors.ts:432,70,242
     Label {
         permission: Permissions::MANAGE_MESSAGES,
-        title: "Manage messages",
-        description: "Delete other members' messages. Pinning is controlled separately.",
+        title: msg!("Manage messages"),
+        description: msg!("Delete other members' messages. Pinning is controlled separately."),
         channel_title: None,
-        channel_description: Some(
-            "Delete other members' messages in this channel. Pinning is controlled separately.",
-        ),
+        channel_description: Some(msg!(
+            "Delete other members' messages in this channel. Pinning is controlled separately."
+        )),
     },
     // PermissionLabelDescriptors.ts:436,139,247
     Label {
         permission: Permissions::PIN_MESSAGES,
-        title: "Pin messages",
-        description: "Pin or unpin any message.",
+        title: msg!("Pin messages"),
+        description: msg!("Pin or unpin any message."),
         channel_title: None,
-        channel_description: Some("Pin or unpin any message in this channel."),
+        channel_description: Some(msg!("Pin or unpin any message in this channel.")),
     },
     // PermissionLabelDescriptors.ts:440,144,252
     Label {
         permission: Permissions::EMBED_LINKS,
-        title: "Embed links",
-        description: "Show embedded previews for links sent.",
+        title: msg!("Embed links"),
+        description: msg!("Show embedded previews for links sent."),
         channel_title: None,
-        channel_description: Some("Show embedded previews for links sent in this channel."),
+        channel_description: Some(msg!(
+            "Show embedded previews for links sent in this channel."
+        )),
     },
     // PermissionLabelDescriptors.ts:444,149,257
     Label {
         permission: Permissions::ATTACH_FILES,
-        title: "Attach files",
-        description: "Upload files and media in messages.",
+        title: msg!("Attach files"),
+        description: msg!("Upload files and media in messages."),
         channel_title: None,
-        channel_description: Some("Upload files and media in this channel."),
+        channel_description: Some(msg!("Upload files and media in this channel.")),
     },
     // PermissionLabelDescriptors.ts:448,154,262
     Label {
         permission: Permissions::READ_MESSAGE_HISTORY,
-        title: "Read message history",
-        description: "Read messages sent before opening a channel. Without this permission, members only see messages that arrive while they have the channel open.",
-        channel_title: None,
-        channel_description: Some(
-            "Read messages sent in this channel before opening it. Without this permission, members only see messages that arrive while they have it open.",
+        title: msg!("Read message history"),
+        description: msg!(
+            "Read messages sent before opening a channel. Without this permission, members only see messages that arrive while they have the channel open."
         ),
+        channel_title: None,
+        channel_description: Some(msg!(
+            "Read messages sent in this channel before opening it. Without this permission, members only see messages that arrive while they have it open."
+        )),
     },
     // PermissionLabelDescriptors.ts:10,75,267
     Label {
         permission: Permissions::MENTION_EVERYONE,
-        title: "Use @everyone/@here and @roles",
-        description: "Mention everyone or any role (even if the role isn't set to be mentionable).",
-        channel_title: None,
-        channel_description: Some(
-            "Mention everyone or any role in this channel (even if the role isn't set to be mentionable).",
+        title: msg!("Use @everyone/@here and @roles"),
+        description: msg!(
+            "Mention everyone or any role (even if the role isn't set to be mentionable)."
         ),
+        channel_title: None,
+        channel_description: Some(msg!(
+            "Mention everyone or any role in this channel (even if the role isn't set to be mentionable)."
+        )),
     },
     // PermissionLabelDescriptors.ts:452,80,272
     Label {
         permission: Permissions::USE_EXTERNAL_EMOJIS,
-        title: "Use external emoji",
-        description: "Use emoji from other communities.",
+        title: msg!("Use external emoji"),
+        description: msg!("Use emoji from other communities."),
         channel_title: None,
-        channel_description: Some("Use emoji from other communities in this channel."),
+        channel_description: Some(msg!("Use emoji from other communities in this channel.")),
     },
     // PermissionLabelDescriptors.ts:456,159,277
     Label {
         permission: Permissions::USE_EXTERNAL_STICKERS,
-        title: "Use external stickers",
-        description: "Use stickers from other communities.",
+        title: msg!("Use external stickers"),
+        description: msg!("Use stickers from other communities."),
         channel_title: None,
-        channel_description: Some("Use stickers from other communities in this channel."),
+        channel_description: Some(msg!("Use stickers from other communities in this channel.")),
     },
     // PermissionLabelDescriptors.ts:460,85,282
     Label {
         permission: Permissions::ADD_REACTIONS,
-        title: "Add reactions",
-        description: "Add new reactions to messages.",
+        title: msg!("Add reactions"),
+        description: msg!("Add new reactions to messages."),
         channel_title: None,
-        channel_description: Some("Add new reactions to messages in this channel."),
+        channel_description: Some(msg!("Add new reactions to messages in this channel.")),
     },
     // PermissionLabelDescriptors.ts:464,90,287
     Label {
         permission: Permissions::BYPASS_SLOWMODE,
-        title: "Bypass slowmode",
-        description: "Ignore per-channel message rate limits.",
+        title: msg!("Bypass slowmode"),
+        description: msg!("Ignore per-channel message rate limits."),
         channel_title: None,
-        channel_description: Some("Ignore this channel's slowmode cooldown."),
+        channel_description: Some(msg!("Ignore this channel's slowmode cooldown.")),
     },
     // PermissionLabelDescriptors.ts:468,95
     Label {
         permission: Permissions::MODERATE_MEMBERS,
-        title: "Time out members",
-        description: "Prevent members from sending messages, reacting, and joining voice for a duration.",
+        title: msg!("Time out members"),
+        description: msg!(
+            "Prevent members from sending messages, reacting, and joining voice for a duration."
+        ),
         channel_title: None,
         channel_description: None,
     },
     // PermissionLabelDescriptors.ts:472,130,233
     Label {
         permission: Permissions::VIEW_CHANNEL,
-        title: "View channel",
-        description: "See channels by default. Channels that deny it stay hidden.",
+        title: msg!("View channel"),
+        description: msg!("See channels by default. Channels that deny it stay hidden."),
         channel_title: None,
-        channel_description: Some(
-            "See this channel. Denying it for @everyone makes the channel private.",
-        ),
+        channel_description: Some(msg!(
+            "See this channel. Denying it for @everyone makes the channel private."
+        )),
     },
     // PermissionLabelDescriptors.ts:476,100,223
     Label {
         permission: Permissions::VIEW_CHANNEL_MEMBERS,
-        title: "View channel members",
-        description: "See the member list for channels in this community.",
+        title: msg!("View channel members"),
+        description: msg!("See the member list for channels in this community."),
         channel_title: None,
-        channel_description: Some("See the member list for this channel."),
+        channel_description: Some(msg!("See the member list for this channel.")),
     },
     // PermissionLabelDescriptors.ts:480,164,293
     Label {
         permission: Permissions::CONNECT,
-        title: "Connect to voice",
-        description: "Join voice channels and hear others.",
+        title: msg!("Connect to voice"),
+        description: msg!("Join voice channels and hear others."),
         channel_title: None,
-        channel_description: Some(
-            "Join this voice channel and hear others. Denying it along with View channel for @everyone makes the channel private.",
-        ),
+        channel_description: Some(msg!(
+            "Join this voice channel and hear others. Denying it along with View channel for @everyone makes the channel private."
+        )),
     },
     // PermissionLabelDescriptors.ts:484,169,299
     Label {
         permission: Permissions::SPEAK,
-        title: "Speak",
-        description: "Talk in voice channels. Without this permission, members stay muted until someone with the \"Mute members\" permission unmutes them.",
-        channel_title: None,
-        channel_description: Some(
-            "Talk in this voice channel. Without this permission, members stay muted until someone with the \"Mute members\" permission unmutes them.",
+        title: msg!("Speak"),
+        description: msg!(
+            "Talk in voice channels. Without this permission, members stay muted until someone with the \"Mute members\" permission unmutes them."
         ),
+        channel_title: None,
+        channel_description: Some(msg!(
+            "Talk in this voice channel. Without this permission, members stay muted until someone with the \"Mute members\" permission unmutes them."
+        )),
     },
     // PermissionLabelDescriptors.ts:489,174,304
     Label {
         permission: Permissions::STREAM,
-        title: "Stream video",
-        description: "Turn on a camera or share a screen in voice channels.",
+        title: msg!("Stream video"),
+        description: msg!("Turn on a camera or share a screen in voice channels."),
         channel_title: None,
-        channel_description: Some("Turn on a camera or share a screen in this voice channel."),
+        channel_description: Some(msg!(
+            "Turn on a camera or share a screen in this voice channel."
+        )),
     },
     // PermissionLabelDescriptors.ts:493,105,309
     Label {
         permission: Permissions::USE_VAD,
-        title: "Use voice activity",
-        description: "Without this permission, push-to-talk is required.",
+        title: msg!("Use voice activity"),
+        description: msg!("Without this permission, push-to-talk is required."),
         channel_title: None,
-        channel_description: Some(
-            "Without this permission, push-to-talk is required in this channel.",
-        ),
+        channel_description: Some(msg!(
+            "Without this permission, push-to-talk is required in this channel."
+        )),
     },
     // PermissionLabelDescriptors.ts:497,179,314
     Label {
         permission: Permissions::PRIORITY_SPEAKER,
-        title: "Priority speaker",
-        description: "Be heard over other members while holding the push to talk (priority) keybind.",
-        channel_title: None,
-        channel_description: Some(
-            "Be heard over other members in this channel while holding the push to talk (priority) keybind.",
+        title: msg!("Priority speaker"),
+        description: msg!(
+            "Be heard over other members while holding the push to talk (priority) keybind."
         ),
+        channel_title: None,
+        channel_description: Some(msg!(
+            "Be heard over other members in this channel while holding the push to talk (priority) keybind."
+        )),
     },
     // PermissionLabelDescriptors.ts:501,184,319
     Label {
         permission: Permissions::USE_SOUNDBOARD,
-        title: "Use soundboard",
-        description: "Play sounds from the soundboard in voice channels.",
+        title: msg!("Use soundboard"),
+        description: msg!("Play sounds from the soundboard in voice channels."),
         channel_title: None,
-        channel_description: Some("Play sounds from the soundboard in this voice channel."),
+        channel_description: Some(msg!(
+            "Play sounds from the soundboard in this voice channel."
+        )),
     },
     // PermissionLabelDescriptors.ts:505,189,324
     Label {
         permission: Permissions::USE_EXTERNAL_SOUNDS,
-        title: "Use external sounds",
-        description: "Play soundboard sounds from other communities.",
+        title: msg!("Use external sounds"),
+        description: msg!("Play soundboard sounds from other communities."),
         channel_title: None,
-        channel_description: Some(
-            "Play soundboard sounds from other communities in this voice channel.",
-        ),
+        channel_description: Some(msg!(
+            "Play soundboard sounds from other communities in this voice channel."
+        )),
     },
     // PermissionLabelDescriptors.ts:509,194,329
     Label {
         permission: Permissions::MUTE_MEMBERS,
-        title: "Mute members",
-        description: "Mute other members in voice channels for everyone.",
+        title: msg!("Mute members"),
+        description: msg!("Mute other members in voice channels for everyone."),
         channel_title: None,
-        channel_description: Some("Mute other members in this voice channel for everyone."),
+        channel_description: Some(msg!(
+            "Mute other members in this voice channel for everyone."
+        )),
     },
     // PermissionLabelDescriptors.ts:513,199,334
     Label {
         permission: Permissions::DEAFEN_MEMBERS,
-        title: "Deafen members",
-        description: "Deafen other members in voice channels, so they cannot hear or speak.",
+        title: msg!("Deafen members"),
+        description: msg!("Deafen other members in voice channels, so they cannot hear or speak."),
         channel_title: None,
-        channel_description: Some(
-            "Deafen other members in this voice channel, so they cannot hear or speak.",
-        ),
+        channel_description: Some(msg!(
+            "Deafen other members in this voice channel, so they cannot hear or speak."
+        )),
     },
     // PermissionLabelDescriptors.ts:517,110,338
     Label {
         permission: Permissions::MOVE_MEMBERS,
-        title: "Move members",
-        description: "Drag members between voice channels they can access, and disconnect them from voice.",
-        channel_title: None,
-        channel_description: Some(
-            "Drag members out of this voice channel into channels they can access, and disconnect them from voice.",
+        title: msg!("Move members"),
+        description: msg!(
+            "Drag members between voice channels they can access, and disconnect them from voice."
         ),
+        channel_title: None,
+        channel_description: Some(msg!(
+            "Drag members out of this voice channel into channels they can access, and disconnect them from voice."
+        )),
     },
     // PermissionLabelDescriptors.ts:521,203,343
     Label {
         permission: Permissions::UPDATE_RTC_REGION,
-        title: "Set voice region",
-        description: "Change which voice region a voice channel uses.",
+        title: msg!("Set voice region"),
+        description: msg!("Change which voice region a voice channel uses."),
         channel_title: None,
-        channel_description: Some("Change which voice region this channel uses."),
+        channel_description: Some(msg!("Change which voice region this channel uses.")),
     },
 ];
 
 // Group titles (`PERMISSION_CATEGORY_DESCRIPTORS`, `PermissionLabelDescriptors.ts:347-369`).
-const COMMUNITY_WIDE: &str = "Community-wide";
-const MESSAGES_AND_MEDIA: &str = "Messages & media";
-const MODERATION: &str = "Moderation";
-const CHANNEL_ACCESS: &str = "Channel access";
-const AUDIO_AND_VIDEO: &str = "Audio & video";
-const CHANNEL_MANAGEMENT: &str = "Channel management";
+const COMMUNITY_WIDE: &str = msg!("Community-wide");
+const MESSAGES_AND_MEDIA: &str = msg!("Messages & media");
+const MODERATION: &str = msg!("Moderation");
+const CHANNEL_ACCESS: &str = msg!("Channel access");
+const AUDIO_AND_VIDEO: &str = msg!("Audio & video");
+const CHANNEL_MANAGEMENT: &str = msg!("Channel management");
 
 /// The thread permissions (`ThreadPermissionFlags`, `THREAD_PERMISSION_ORDER`).
 const THREAD_ORDER: [Permissions; 4] = [
@@ -602,6 +637,12 @@ fn label(permission: Permissions) -> Option<&'static Label> {
 /// original has no label for.
 #[must_use]
 pub fn title(permission: Permissions, scope: PermissionScope) -> Option<&'static str> {
+    source_title(permission, scope).map(t)
+}
+
+/// [`title`] in its source text (English), for what keeps it and translates it when shown.
+#[must_use]
+pub fn source_title(permission: Permissions, scope: PermissionScope) -> Option<&'static str> {
     let label = label(permission)?;
     Some(match scope {
         PermissionScope::Channel => label.channel_title.unwrap_or(label.title),
@@ -614,8 +655,8 @@ pub fn title(permission: Permissions, scope: PermissionScope) -> Option<&'static
 pub fn description(permission: Permissions, scope: PermissionScope) -> Option<&'static str> {
     let label = label(permission)?;
     Some(match scope {
-        PermissionScope::Channel => label.channel_description.unwrap_or(label.description),
-        PermissionScope::Guild => label.description,
+        PermissionScope::Channel => t(label.channel_description.unwrap_or(label.description)),
+        PermissionScope::Guild => t(label.description),
     })
 }
 
@@ -640,7 +681,10 @@ fn group(
 ) -> PermissionGroup {
     let mut permissions = rows(permissions, scope);
     permissions.extend(rows(extra, scope));
-    PermissionGroup { title, permissions }
+    PermissionGroup {
+        title: t(title),
+        permissions,
+    }
 }
 
 /// The soundboard's bits, which only an instance with the soundboard knows (#1407).
@@ -782,13 +826,14 @@ pub(crate) fn channel_with(
 
 /// `CREATE_POSTS_PERMISSION_DESCRIPTOR` and the other forum relabels
 /// (`ForumMessageDescriptors.ts`).
-pub const CREATE_POSTS: &str = "Create posts";
-pub const CREATE_POSTS_DESCRIPTION: &str = "Allows members to create posts in this channel.";
-pub const SEND_MESSAGES_IN_POSTS: &str = "Send messages in posts";
-pub const SEND_MESSAGES_IN_POSTS_DESCRIPTION: &str = "Allows members to send messages in posts.";
-pub const MANAGE_POSTS: &str = "Manage posts";
+pub const CREATE_POSTS: &str = msg!("Create posts");
+pub const CREATE_POSTS_DESCRIPTION: &str = msg!("Allows members to create posts in this channel.");
+pub const SEND_MESSAGES_IN_POSTS: &str = msg!("Send messages in posts");
+pub const SEND_MESSAGES_IN_POSTS_DESCRIPTION: &str =
+    msg!("Allows members to send messages in posts.");
+pub const MANAGE_POSTS: &str = msg!("Manage posts");
 pub const MANAGE_POSTS_DESCRIPTION: &str =
-    "Allows members to rename, close, lock, pin and delete posts, and to edit their tags.";
+    msg!("Allows members to rename, close, lock, pin and delete posts, and to edit their tags.");
 
 /// A forum or media channel's Messages & media (`generateForumPermissionSpec`): Send
 /// messages as "Create posts", then "Send messages in posts" and "Manage posts" (the thread

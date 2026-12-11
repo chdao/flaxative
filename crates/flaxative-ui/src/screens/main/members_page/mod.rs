@@ -31,7 +31,7 @@ pub mod date_range;
 mod table;
 mod toolbar;
 
-pub use table::{JUMP_ID, column_widths, page_jump_field, progress_offset};
+pub use table::{JUMP_ID, absolute, absolute_in, column_widths, page_jump_field, progress_offset};
 
 use flaxative_core::admin::AdminAction;
 use flaxative_core::admin::members::{
@@ -41,6 +41,7 @@ use flaxative_core::admin::members::{
 use flaxative_core::menus::UserMenuContext;
 use flaxative_core::ui::MainArea;
 use flaxative_core::{App, Avatar, ProfileTab, UserAction, member_avatar, user_avatar};
+use flaxative_i18n::{msg, t};
 use fluxer_proto::Snowflake;
 use iced::widget::text::Wrapping;
 use iced::widget::{button, container, row, space, text};
@@ -55,7 +56,7 @@ use crate::theme::fonts::FONT_SANS_MEDIUM;
 use crate::widgets::context_menu::{self, Item, Menu};
 
 /// The header's label (`MEMBERS_DESCRIPTOR`).
-pub const MEMBERS: &str = "Members";
+pub const MEMBERS: &str = msg!("Members");
 /// The filter of the roles menu (`RolesFilterMenuContent.tsx`) and the "+n" menu
 /// (`MemberTableRow.tsx`): a role without a colour has a `--text-tertiary` dot.
 const NO_COLOR: u32 = 0;
@@ -521,7 +522,9 @@ fn popup_items<'a>(model: &MembersPageModel, popup: Popup) -> (Vec<Item<'a, Main
         Popup::Sort(anchor) => (
             SORT_OPTIONS
                 .iter()
-                .map(|(sort, label)| radio(label, model.sort == *sort, wrap(Message::Sort(*sort))))
+                .map(|(sort, label)| {
+                    radio(t(label), model.sort == *sort, wrap(Message::Sort(*sort)))
+                })
                 .collect(),
             anchor,
             true,
@@ -534,19 +537,19 @@ fn popup_items<'a>(model: &MembersPageModel, popup: Popup) -> (Vec<Item<'a, Main
                 .iter()
                 .map(|(filter, label)| {
                     radio(
-                        label,
+                        t(label),
                         model.joined == *filter,
                         wrap(Message::Joined(*filter)),
                     )
                 })
                 .collect();
-            items.push(radio(CUSTOM_RANGE, !preset, wrap(Message::CustomRange)));
+            items.push(radio(t(CUSTOM_RANGE), !preset, wrap(Message::CustomRange)));
             (items, anchor, true)
         }
         Popup::Filter(MembersFilter::Roles, anchor) => {
             let mut items = vec![
                 Item::Action {
-                    label: CLEAR_ALL.to_owned(),
+                    label: t(CLEAR_ALL).to_owned(),
                     on_press: wrap(Message::ClearRoles),
                     danger: false,
                     hint: None,

@@ -27,6 +27,7 @@ use flaxative_core::voice::{
     picked_gpu,
 };
 use flaxative_core::{App, UserAction};
+use flaxative_i18n::{msg, t, tf};
 use iced::widget::{
     button, column, container, mouse_area, opaque, row, space, stack, svg, text, toggler,
 };
@@ -40,70 +41,71 @@ use crate::theme::icons::{self, IconName};
 use crate::theme::{DARK, Theme, palette};
 
 /// The section's heading (the Advanced tab's "Media" category).
-pub const TITLE: &str = "Media";
+pub const TITLE: &str = msg!("Media");
 /// `SCREEN_SHARE_CODEC_DESCRIPTOR` and its description.
-pub const CODEC_LABEL: &str = "Screen share codec";
-pub const CODEC_DESCRIPTION: &str = "Video codec for screen sharing";
+pub const CODEC_LABEL: &str = msg!("Screen share codec");
+pub const CODEC_DESCRIPTION: &str = msg!("Video codec for screen sharing");
 /// `ALLOW_AV1_SCREEN_SHARE_DESCRIPTOR`.
-pub const AV1_LABEL: &str = "Allow AV1 for screen sharing";
+pub const AV1_LABEL: &str = msg!("Allow AV1 for screen sharing");
 /// Under "Allow AV1 for screen sharing" (#1535, not the original's: there it is an opt-in
 /// under [`OPT_IN_DESCRIPTION`]). "Automatic" uses AV1 only in hardware and only when every
 /// viewer decodes it; a pinned AV1 runs in software too.
-pub const AV1_DESCRIPTION: &str = "Used when your GPU encodes AV1 and every viewer can play it.";
+pub const AV1_DESCRIPTION: &str =
+    msg!("Used when your GPU encodes AV1 and every viewer can play it.");
 /// The codec picker's AV1 while its switch is off.
-pub const AV1_TURNED_OFF: &str = "AV1 (turned off in settings)";
+pub const AV1_TURNED_OFF: &str = msg!("AV1 (turned off in settings)");
 /// `ALLOW_HEVC_SCREEN_SHARE_DESCRIPTOR`.
-pub const HEVC_LABEL: &str = "Allow H.265 (HEVC) for screen sharing";
+pub const HEVC_LABEL: &str = msg!("Allow H.265 (HEVC) for screen sharing");
 /// `ADVANCED_CODEC_COMPATIBILITY_NOTE_DESCRIPTOR`, under the H.265 opt-in (the original has
 /// it under AV1's too).
 pub const OPT_IN_DESCRIPTION: &str =
-    "May cause compatibility issues for viewers. We\u{2019}re working on improving this.";
+    msg!("May cause compatibility issues for viewers. We’re working on improving this.");
 /// `SCREEN_SHARE_PREVIEW_BEHAVIOR_DESCRIPTOR` and its description.
-pub const PREVIEW_LABEL: &str = "Screen share preview behavior";
-pub const PREVIEW_DESCRIPTION: &str = "Preview, popout, and stream thumbnail behavior";
+pub const PREVIEW_LABEL: &str = msg!("Screen share preview behavior");
+pub const PREVIEW_DESCRIPTION: &str = msg!("Preview, popout, and stream thumbnail behavior");
 /// `PAUSE_PREVIEW_BACKGROUND_DESCRIPTOR`.
-pub const PAUSE_PREVIEW_LABEL: &str = "Pause my screen share preview in the background";
+pub const PAUSE_PREVIEW_LABEL: &str = msg!("Pause my screen share preview in the background");
 /// `DISABLE_SCREEN_SHARE_POPOUT_DESCRIPTOR`.
-pub const DISABLE_POPOUT_LABEL: &str = "Disable picture-in-picture popout for screen shares";
+pub const DISABLE_POPOUT_LABEL: &str = msg!("Disable picture-in-picture popout for screen shares");
 /// `HIDE_STREAM_PREVIEW_THUMBNAIL_DESCRIPTOR`: the privacy switch that stops preview
 /// uploads (#240).
-pub const HIDE_PREVIEW_LABEL: &str = "Hide my stream preview thumbnail";
+pub const HIDE_PREVIEW_LABEL: &str = msg!("Hide my stream preview thumbnail");
 /// `SCREEN_SHARE_ENCODER_CONTROLS_DESCRIPTOR` (also the dialog's title) and its
 /// description.
-pub const ENCODER_LABEL: &str = "Screen share encoder controls";
-pub const ENCODER_DESCRIPTION: &str = "Encoder path, SVC mode, and content hint";
+pub const ENCODER_LABEL: &str = msg!("Screen share encoder controls");
+pub const ENCODER_DESCRIPTION: &str = msg!("Encoder path, SVC mode, and content hint");
 /// `CONFIGURE_DESCRIPTOR`.
-pub const CONFIGURE: &str = "Configure";
+pub const CONFIGURE: &str = msg!("Configure");
 /// The dialog's rows.
-pub const ENCODER_PATH_LABEL: &str = "Encoder path";
-pub const ENCODER_PATH_DESCRIPTION: &str = "Encoder preference for new screen shares.";
+pub const ENCODER_PATH_LABEL: &str = msg!("Encoder path");
+pub const ENCODER_PATH_DESCRIPTION: &str = msg!("Encoder preference for new screen shares.");
 pub const ENCODER_PATH_NO_HARDWARE: &str =
-    "No hardware encoder was found on this device, so Prefer hardware works like Automatic.";
+    msg!("No hardware encoder was found on this device, so Prefer hardware works like Automatic.");
 /// "Prefer hardware" (#888): on Windows the GPU's MediaFoundation encoder, used only on this
 /// choice and after it passed its self-test while it is experimental.
 pub const PREFER_HARDWARE: &str = if cfg!(windows) {
-    "Prefer hardware (experimental)"
+    msg!("Prefer hardware (experimental)")
 } else {
-    "Prefer hardware"
+    msg!("Prefer hardware")
 };
 /// Under "Encoder path" on Windows (#888): the hardware encoder is found and self-tested when
 /// a share first asks for it, so "none found" is never known up front.
-pub const ENCODER_PATH_WINDOWS: &str = "Encoder preference for new screen shares. Prefer \
-     hardware uses the GPU's encoder once it has passed a self-test (experimental); Automatic \
-     uses software for now.";
-pub const SVC_LABEL: &str = "SVC mode";
-pub const SVC_DESCRIPTION: &str = "Layering for AV1 and VP9 when available.";
+pub const ENCODER_PATH_WINDOWS: &str = msg!(
+    "Encoder preference for new screen shares. Prefer hardware uses the GPU's encoder once it has passed a self-test (experimental); Automatic uses software for now."
+);
+pub const SVC_LABEL: &str = msg!("SVC mode");
+pub const SVC_DESCRIPTION: &str = msg!("Layering for AV1 and VP9 when available.");
 /// "Encoding GPU" (#857): an addition of this client, shown with two GPUs or more that can
 /// encode.
-pub const ENCODING_GPU_LABEL: &str = "Encoding GPU";
-pub const ENCODING_GPU_DESCRIPTION: &str = "Automatic uses the GPU your display is on, then \
-     another GPU (discrete before integrated), then the software encoder. A GPU picked here \
-     is tried alone, then the software encoder.";
-pub const CONTENT_HINT_LABEL: &str = "Content hint";
+pub const ENCODING_GPU_LABEL: &str = msg!("Encoding GPU");
+pub const ENCODING_GPU_DESCRIPTION: &str = msg!(
+    "Automatic uses the GPU your display is on, then another GPU (discrete before integrated), then the software encoder. A GPU picked here is tried alone, then the software encoder."
+);
+pub const CONTENT_HINT_LABEL: &str = msg!("Content hint");
 pub const CONTENT_HINT_DESCRIPTION: &str =
-    "Used in Custom mode. The Gaming and Screen share presets set their own hint.";
+    msg!("Used in Custom mode. The Gaming and Screen share presets set their own hint.");
 /// `AUTOMATIC_DESCRIPTOR`.
-pub const AUTOMATIC: &str = "Automatic";
+pub const AUTOMATIC: &str = msg!("Automatic");
 
 /// `density="compact"` combobox of the codec row.
 const CODEC_WIDTH: f32 = 200.0;
@@ -234,8 +236,8 @@ pub fn model(app: &App) -> AdvancedMediaModel {
             .unwrap_or(VideoCodec::Vp8)
     });
     let auto_label = automatic.map_or_else(
-        || AUTOMATIC.to_owned(),
-        |codec| format!("Automatic ({})", codec_label(codec)),
+        || t(AUTOMATIC).to_owned(),
+        |codec| tf!(msg!("Automatic ({codec})"), codec = codec_label(codec)),
     );
     // A codec encoded in software where some codec has a hardware encoder.
     let in_software_only = |codec: VideoCodec| {
@@ -249,13 +251,16 @@ pub fn model(app: &App) -> AdvancedMediaModel {
     codecs.extend(CodecPreference::ALL.iter().filter_map(|preference| {
         let codec = pinned(*preference)?;
         let label = match codec {
-            VideoCodec::Av1 if !video.screen_share_av1 => AV1_TURNED_OFF.to_owned(),
+            VideoCodec::Av1 if !video.screen_share_av1 => t(AV1_TURNED_OFF).to_owned(),
             VideoCodec::H265 if !video.screen_share_hevc_opt_in => {
-                "H.265 (requires opt-in)".to_owned()
+                t(msg!("H.265 (requires opt-in)")).to_owned()
             }
             // #1163: picking it is honoured, but it is said that it runs in software.
             other if in_software_only(other) => {
-                format!("{} (software encoder)", codec_label(other))
+                tf!(
+                    msg!("{codec} (software encoder)"),
+                    codec = codec_label(other)
+                )
             }
             other => codec_label(other).to_owned(),
         };
@@ -265,9 +270,9 @@ pub fn model(app: &App) -> AdvancedMediaModel {
     let hardware_unavailable = caps.is_some_and(|caps| !caps.iter().any(|cap| cap.hardware));
     let encoder = EncoderControlsModel {
         encoder_modes: vec![
-            Choice::new(ScreenShareEncoderMode::Auto, AUTOMATIC),
-            Choice::new(ScreenShareEncoderMode::Hardware, PREFER_HARDWARE),
-            Choice::new(ScreenShareEncoderMode::Software, "Prefer software"),
+            Choice::new(ScreenShareEncoderMode::Auto, t(AUTOMATIC)),
+            Choice::new(ScreenShareEncoderMode::Hardware, t(PREFER_HARDWARE)),
+            Choice::new(ScreenShareEncoderMode::Software, t(msg!("Prefer software"))),
         ],
         encoder_mode: video.encoder_mode,
         encoder_path_description: if cfg!(windows) {
@@ -278,16 +283,22 @@ pub fn model(app: &App) -> AdvancedMediaModel {
             ENCODER_PATH_DESCRIPTION
         },
         scalability_modes: vec![
-            Choice::new(ScreenShareScalabilityMode::Auto, AUTOMATIC),
-            Choice::new(ScreenShareScalabilityMode::SingleLayer, "Single layer"),
-            Choice::new(ScreenShareScalabilityMode::Temporal, "Temporal layers"),
+            Choice::new(ScreenShareScalabilityMode::Auto, t(AUTOMATIC)),
+            Choice::new(
+                ScreenShareScalabilityMode::SingleLayer,
+                t(msg!("Single layer")),
+            ),
+            Choice::new(
+                ScreenShareScalabilityMode::Temporal,
+                t(msg!("Temporal layers")),
+            ),
         ],
         scalability_mode: video.scalability_mode,
         content_hints: vec![
-            Choice::new(ScreenShareContentHint::Auto, AUTOMATIC),
-            Choice::new(ScreenShareContentHint::Motion, "Motion"),
-            Choice::new(ScreenShareContentHint::Detail, "Detail"),
-            Choice::new(ScreenShareContentHint::Text, "Text"),
+            Choice::new(ScreenShareContentHint::Auto, t(AUTOMATIC)),
+            Choice::new(ScreenShareContentHint::Motion, t(msg!("Motion"))),
+            Choice::new(ScreenShareContentHint::Detail, t(msg!("Detail"))),
+            Choice::new(ScreenShareContentHint::Text, t(msg!("Text"))),
         ],
         content_hint: video.content_hint,
         encoder_gpus: gpu_choices(&app.voice.streams.encoder_gpus),
@@ -317,7 +328,7 @@ fn gpu_choices(gpus: &[EncoderGpu]) -> Option<Vec<Choice<Option<u8>>>> {
     if !gpu_choice_offered(gpus) {
         return None;
     }
-    let mut choices = vec![Choice::new(None, AUTOMATIC)];
+    let mut choices = vec![Choice::new(None, t(AUTOMATIC))];
     choices.extend(
         gpus.iter()
             .enumerate()
@@ -391,7 +402,7 @@ pub fn view<'a>(model: &AdvancedMediaModel) -> Element<'a, Message> {
                 .style(|theme: &Theme, _| svg::Style {
                     color: Some(theme.colors().button_secondary_text),
                 }),
-            text(CONFIGURE).size(BODY_SIZE),
+            text(t(CONFIGURE)).size(BODY_SIZE),
         ]
         .spacing(6.0)
         .align_y(Center),
@@ -402,18 +413,22 @@ pub fn view<'a>(model: &AdvancedMediaModel) -> Element<'a, Message> {
     let preview_group = container(
         column![
             group_switch(
-                PAUSE_PREVIEW_LABEL,
+                t(PAUSE_PREVIEW_LABEL),
                 model.pause_own_preview,
                 Message::PauseOwnPreview
             ),
             super::border(),
             group_switch(
-                DISABLE_POPOUT_LABEL,
+                t(DISABLE_POPOUT_LABEL),
                 model.disable_pip_popout,
                 Message::DisablePipPopout
             ),
             super::border(),
-            group_switch(HIDE_PREVIEW_LABEL, model.hide_preview, Message::HidePreview),
+            group_switch(
+                t(HIDE_PREVIEW_LABEL),
+                model.hide_preview,
+                Message::HidePreview
+            ),
         ]
         .spacing(spacing.s2),
     )
@@ -429,29 +444,37 @@ pub fn view<'a>(model: &AdvancedMediaModel) -> Element<'a, Message> {
     });
     let content = column![
         control_row(
-            CODEC_LABEL,
-            Some(CODEC_DESCRIPTION),
+            t(CODEC_LABEL),
+            Some(t(CODEC_DESCRIPTION)),
             dropdown(&model.codecs, &model.codec, CODEC_WIDTH, Message::Codec),
         ),
         control_row(
-            AV1_LABEL,
-            Some(AV1_DESCRIPTION),
+            t(AV1_LABEL),
+            Some(t(AV1_DESCRIPTION)),
             switch(model.av1, Message::Av1)
         ),
         control_row(
-            HEVC_LABEL,
-            Some(OPT_IN_DESCRIPTION),
+            t(HEVC_LABEL),
+            Some(t(OPT_IN_DESCRIPTION)),
             switch(model.hevc_opt_in, Message::HevcOptIn)
         ),
         column![
-            control_row(PREVIEW_LABEL, Some(PREVIEW_DESCRIPTION), space().into()),
+            control_row(
+                t(PREVIEW_LABEL),
+                Some(t(PREVIEW_DESCRIPTION)),
+                space().into()
+            ),
             preview_group,
         ]
         .spacing(spacing.s2),
-        control_row(ENCODER_LABEL, Some(ENCODER_DESCRIPTION), configure.into()),
+        control_row(
+            t(ENCODER_LABEL),
+            Some(t(ENCODER_DESCRIPTION)),
+            configure.into()
+        ),
     ]
     .spacing(spacing.s4);
-    section(TITLE, None, Some(content.into()))
+    section(t(TITLE), None, Some(content.into()))
 }
 
 /// A `SwitchGroupItem`: the label, the switch at the end.
@@ -508,7 +531,7 @@ fn encoder_controls<'a>(model: &EncoderControlsModel) -> Element<'a, Message> {
     .on_press(Message::CloseEncoderControls)
     .style(palette::button::ghost);
     let header = row![
-        text(ENCODER_LABEL)
+        text(t(ENCODER_LABEL))
             .size(DIALOG_TITLE_SIZE)
             .font(FONT_SANS_SEMIBOLD)
             .width(Fill),
@@ -517,8 +540,8 @@ fn encoder_controls<'a>(model: &EncoderControlsModel) -> Element<'a, Message> {
     .align_y(Center);
     let rows = column![
         control_row(
-            ENCODER_PATH_LABEL,
-            Some(model.encoder_path_description),
+            t(ENCODER_PATH_LABEL),
+            Some(t(model.encoder_path_description)),
             dropdown(
                 &model.encoder_modes,
                 &model.encoder_mode,
@@ -527,8 +550,8 @@ fn encoder_controls<'a>(model: &EncoderControlsModel) -> Element<'a, Message> {
             ),
         ),
         control_row(
-            SVC_LABEL,
-            Some(SVC_DESCRIPTION),
+            t(SVC_LABEL),
+            Some(t(SVC_DESCRIPTION)),
             dropdown(
                 &model.scalability_modes,
                 &model.scalability_mode,
@@ -537,8 +560,8 @@ fn encoder_controls<'a>(model: &EncoderControlsModel) -> Element<'a, Message> {
             ),
         ),
         control_row(
-            CONTENT_HINT_LABEL,
-            Some(CONTENT_HINT_DESCRIPTION),
+            t(CONTENT_HINT_LABEL),
+            Some(t(CONTENT_HINT_DESCRIPTION)),
             dropdown(
                 &model.content_hints,
                 &model.content_hint,
@@ -551,8 +574,8 @@ fn encoder_controls<'a>(model: &EncoderControlsModel) -> Element<'a, Message> {
     // #857: only with a choice to make.
     let rows = match &model.encoder_gpus {
         Some(gpus) => rows.push(control_row(
-            ENCODING_GPU_LABEL,
-            Some(ENCODING_GPU_DESCRIPTION),
+            t(ENCODING_GPU_LABEL),
+            Some(t(ENCODING_GPU_DESCRIPTION)),
             dropdown(gpus, &model.encoder_gpu, GPU_WIDTH, Message::EncoderGpu),
         )),
         None => rows,

@@ -44,6 +44,7 @@ use flaxative_core::settings::appearance::AppearanceAction;
 use flaxative_core::settings::local::LocalChange;
 use flaxative_core::settings::queue::PrefsChange;
 use flaxative_core::{App, UserAction};
+use flaxative_i18n::{msg, t, tf};
 use fluxer_proto::prefs::DmPreview;
 use iced::widget::{Column, column, container, row, slider as iced_slider, text, toggler};
 use iced::{Fill, Padding, Pixels};
@@ -60,123 +61,138 @@ use crate::widgets::slider;
 // --- Strings (`fluxer_app/src/features/…`, recorded with their lines in the PR) -----------
 
 /// `VISUAL_DESCRIPTOR` (`user/utils/UserMessageDescriptors.ts:134-135`).
-pub const VISUAL: &str = "Visual";
+pub const VISUAL: &str = msg!("Visual");
 /// The Text-to-speech section (read aloud Task 15, `AccessibilityTab.tsx:290-330`,
 /// `NaturalVoiceSettings.tsx`); the strings word for word.
-pub const TEXT_TO_SPEECH: &str = "Text-to-speech";
-pub const SPEECH_PLAYBACK_SPEED: &str = "Speech playback speed";
-pub const SPEECH_PLAYBACK_SPEED_DESCRIPTION: &str = "Choose a speed for spoken text.";
-pub const NATURAL_VOICE: &str = "Natural voice";
-pub const NATURAL_VOICE_DESCRIPTION: &str = "Read messages aloud with a lifelike voice that runs on this device. The voice model (92 MB) downloads the first time it is needed.";
-pub const NARRATOR_VOICE: &str = "Narrator voice";
+pub const TEXT_TO_SPEECH: &str = msg!("Text-to-speech");
+pub const SPEECH_PLAYBACK_SPEED: &str = msg!("Speech playback speed");
+pub const SPEECH_PLAYBACK_SPEED_DESCRIPTION: &str = msg!("Choose a speed for spoken text.");
+pub const NATURAL_VOICE: &str = msg!("Natural voice");
+pub const NATURAL_VOICE_DESCRIPTION: &str = msg!(
+    "Read messages aloud with a lifelike voice that runs on this device. The voice model (92 MB) downloads the first time it is needed."
+);
+pub const NARRATOR_VOICE: &str = msg!("Narrator voice");
 pub const DOWNLOAD_FAILED: &str =
-    "The voice model couldn't be downloaded, so your system voice is used for now.";
-pub const NO_DISK_SPACE: &str = "There isn't enough free disk space to download the voice model, so your system voice is used for now.";
+    msg!("The voice model couldn't be downloaded, so your system voice is used for now.");
+pub const NO_DISK_SPACE: &str = msg!(
+    "There isn't enough free disk space to download the voice model, so your system voice is used for now."
+);
 pub const NOT_IN_YOUR_LANGUAGE: &str =
-    "Natural voices aren't available in your language yet, so your system voice is used.";
-pub const COULD_NOT_START: &str = "The natural voice couldn't start on this device.";
-pub const PLAY_SAMPLE: &str = "Play sample";
-pub const SILENCE_SAMPLE: &str = "Silence sample";
-pub const SAMPLE_DESCRIPTION: &str = "Hear the sample line spoken at your chosen speed.";
+    msg!("Natural voices aren't available in your language yet, so your system voice is used.");
+pub const COULD_NOT_START: &str = msg!("The natural voice couldn't start on this device.");
+pub const PLAY_SAMPLE: &str = msg!("Play sample");
+pub const SILENCE_SAMPLE: &str = msg!("Silence sample");
+pub const SAMPLE_DESCRIPTION: &str = msg!("Hear the sample line spoken at your chosen speed.");
 
 /// "Downloading the voice model… {N}%".
 #[must_use]
 pub fn downloading(percent: u8) -> String {
-    format!("Downloading the voice model… {percent}%")
+    tf!(
+        msg!("Downloading the voice model… {percent}%"),
+        percent = percent
+    )
 }
 /// `KEYBOARD_2_DESCRIPTOR` (`settings_utils/section_registry/SharedDescriptors.ts:809-810`).
-pub const KEYBOARD: &str = "Keyboard";
+pub const KEYBOARD: &str = msg!("Keyboard");
 /// `ANIMATION_DESCRIPTOR` (`SharedDescriptors.ts:804-805`).
-pub const ANIMATION: &str = "Animation";
+pub const ANIMATION: &str = msg!("Animation");
 /// `MOTION_DESCRIPTOR` (`SharedDescriptors.ts:774-775`).
-pub const MOTION: &str = "Motion";
+pub const MOTION: &str = msg!("Motion");
 
 /// `VisualTab.tsx:99`.
-pub const SATURATION: &str = "Saturation";
+pub const SATURATION: &str = msg!("Saturation");
 /// `RESET_SLIDER_TO_DEFAULT_VALUE_DESCRIPTOR` (`ui/components/Slider.tsx:24-25`).
-pub const RESET_SLIDER: &str = "Reset slider to default value";
+pub const RESET_SLIDER: &str = msg!("Reset slider to default value");
 /// `ALWAYS_UNDERLINE_LINKS_DESCRIPTOR` (`UserMessageDescriptors.ts:347-348`).
-pub const ALWAYS_UNDERLINE_LINKS: &str = "Always underline links";
+pub const ALWAYS_UNDERLINE_LINKS: &str = msg!("Always underline links");
 /// `DIM_STRIKETHROUGH_TEXT_DESCRIPTOR` (`SharedDescriptors.ts:84-85`).
-pub const DIM_STRIKETHROUGH_TEXT: &str = "Dim strikethrough text";
+pub const DIM_STRIKETHROUGH_TEXT: &str = msg!("Dim strikethrough text");
 /// New string (member cosmetics spec §5.9, Q12; plan Task 33, Decision 9): Flaxative's own
 /// switch for the banners behind member-list rows and members' name fonts, this machine's
 /// `[accessibility] show_member_name_styles` (on by default). The original has no such row.
-pub const SHOW_MEMBER_NAME_STYLES: &str = "Show member name styles";
+pub const SHOW_MEMBER_NAME_STYLES: &str = msg!("Show member name styles");
 /// Its line under it (UI review finding 14).
 pub const SHOW_MEMBER_NAME_STYLES_DESCRIPTION: &str =
-    "Banners behind names and custom name fonts in the member list.";
+    msg!("Banners behind names and custom name fonts in the member list.");
 /// New string (community tags, #1530): Flaxative's switch for the tag chips after members'
 /// names, this machine's `[accessibility] show_community_tags` (on by default).
-pub const SHOW_COMMUNITY_TAGS: &str = "Show community tags";
+pub const SHOW_COMMUNITY_TAGS: &str = msg!("Show community tags");
 /// Its line under it.
 pub const SHOW_COMMUNITY_TAGS_DESCRIPTION: &str =
-    "The small community tag after members' names, everywhere they are shown.";
+    msg!("The small community tag after members' names, everywhere they are shown.");
 /// `VisualTab.tsx:138`.
-pub const DM_MESSAGE_PREVIEWS: &str = "DM message previews";
+pub const DM_MESSAGE_PREVIEWS: &str = msg!("DM message previews");
 /// The three choices (`VisualTab.tsx:27-47`; "None" is `SUMMARY_NONE_DESCRIPTOR`,
 /// `UserMessageDescriptors.ts:342-343`).
-pub const ALL_MESSAGES: &str = "All messages";
-pub const ALL_MESSAGES_DESCRIPTION: &str = "Show message previews for all DM conversations";
-pub const UNREAD_DMS_ONLY: &str = "Unread DMs only";
+pub const ALL_MESSAGES: &str = msg!("All messages");
+pub const ALL_MESSAGES_DESCRIPTION: &str = msg!("Show message previews for all DM conversations");
+pub const UNREAD_DMS_ONLY: &str = msg!("Unread DMs only");
 pub const UNREAD_DMS_ONLY_DESCRIPTION: &str =
-    "Only show message previews for DMs with unread messages";
-pub const NONE: &str = "None";
-pub const NONE_DESCRIPTION: &str = "Don't show message previews in the DM list";
+    msg!("Only show message previews for DMs with unread messages");
+pub const NONE: &str = msg!("None");
+pub const NONE_DESCRIPTION: &str = msg!("Don't show message previews in the DM list");
 
 /// `SHOW_FOCUS_RING_ON_CHAT_TEXTAREA_DESCRIPTOR` (`UserMessageDescriptors.ts:307-308`).
-pub const SHOW_FOCUS_RING: &str = "Show focus ring on chat text area";
+pub const SHOW_FOCUS_RING: &str = msg!("Show focus ring on chat text area");
 /// `CONFIRM_BEFORE_STARTING_CALLS_DESCRIPTOR` (`UserMessageDescriptors.ts:322-323`).
-pub const CONFIRM_BEFORE_STARTING_CALLS: &str = "Confirm before starting calls";
+pub const CONFIRM_BEFORE_STARTING_CALLS: &str = msg!("Confirm before starting calls");
 
 /// `AnimationTab.tsx:85-86`, above the switches while motion is reduced.
-pub const REDUCED_MOTION_NOTE: &str = "Reduced motion is on, so content animations are paused by default. You can still turn any of these back on to keep them playing.";
+pub const REDUCED_MOTION_NOTE: &str = msg!(
+    "Reduced motion is on, so content animations are paused by default. You can still turn any of these back on to keep them playing."
+);
 /// `AnimationTab.tsx:49`.
-pub const PLAY_ANIMATED_EMOJIS: &str = "Play animated emojis";
+pub const PLAY_ANIMATED_EMOJIS: &str = msg!("Play animated emojis");
 /// `AnimationTab.tsx:57` with `{productName}` (`RuntimeConfig.productName`).
-pub const AUTOPLAY_GIFS: &str = "Automatically play GIFs when Fluxer is focused";
+pub const AUTOPLAY_GIFS: &str = msg!("Automatically play GIFs when Fluxer is focused");
 /// `AnimationTab.tsx:69`, `:73` (the desktop description).
-pub const PLAY_GIFS_IN_PICKER: &str = "Play GIFs in the GIF picker";
+pub const PLAY_GIFS_IN_PICKER: &str = msg!("Play GIFs in the GIF picker");
 pub const PLAY_GIFS_IN_PICKER_DESCRIPTION: &str =
-    "When off, GIFs in the picker show a still frame until you hover over them.";
+    msg!("When off, GIFs in the picker show a still frame until you hover over them.");
 /// `AnimationTab.tsx:210`.
-pub const STICKER_ANIMATIONS: &str = "Sticker animations";
+pub const STICKER_ANIMATIONS: &str = msg!("Sticker animations");
 /// The three choices (`AnimationTab.tsx:20-47`, the desktop descriptions).
-pub const ALWAYS_ANIMATE: &str = "Always animate";
-pub const ALWAYS_ANIMATE_DESCRIPTION: &str = "Stickers will always animate";
-pub const ANIMATE_ON_INTERACTION: &str = "Animate on interaction";
+pub const ALWAYS_ANIMATE: &str = msg!("Always animate");
+pub const ALWAYS_ANIMATE_DESCRIPTION: &str = msg!("Stickers will always animate");
+pub const ANIMATE_ON_INTERACTION: &str = msg!("Animate on interaction");
 pub const ANIMATE_ON_INTERACTION_DESCRIPTION: &str =
-    "Stickers will animate when you hover or interact with them";
-pub const NEVER_ANIMATE: &str = "Never animate";
-pub const NEVER_ANIMATE_DESCRIPTION: &str = "Stickers will never animate";
+    msg!("Stickers will animate when you hover or interact with them");
+pub const NEVER_ANIMATE: &str = msg!("Never animate");
+pub const NEVER_ANIMATE_DESCRIPTION: &str = msg!("Stickers will never animate");
 /// The switches' descriptions under reduced motion (`AnimationTab.tsx:89-108`).
-pub const PLAYING_DESPITE_REDUCED_MOTION: &str = "Playing despite reduced motion.";
-pub const EMOJI_PAUSED: &str = "Paused by reduced motion. Turn on to keep animated emojis playing.";
-pub const GIF_PAUSED: &str = "Paused by reduced motion. Turn on to keep GIFs playing.";
-pub const STICKERS_DESPITE_REDUCED_MOTION: &str = "Always animating despite reduced motion.";
-pub const STICKERS_REDUCED_MOTION_HINT: &str = "With reduced motion on, stickers only animate on interaction. Choose \"Always animate\" to override.";
+pub const PLAYING_DESPITE_REDUCED_MOTION: &str = msg!("Playing despite reduced motion.");
+pub const EMOJI_PAUSED: &str =
+    msg!("Paused by reduced motion. Turn on to keep animated emojis playing.");
+pub const GIF_PAUSED: &str = msg!("Paused by reduced motion. Turn on to keep GIFs playing.");
+pub const STICKERS_DESPITE_REDUCED_MOTION: &str = msg!("Always animating despite reduced motion.");
+pub const STICKERS_REDUCED_MOTION_HINT: &str = msg!(
+    "With reduced motion on, stickers only animate on interaction. Choose \"Always animate\" to override."
+);
 
 /// `SYNC_REDUCED_MOTION_SETTING_WITH_SYSTEM_DESCRIPTOR` (`UserMessageDescriptors.ts:327-328`)
 /// and its description (`MotionTab.tsx:248`).
-pub const SYNC_REDUCED_MOTION: &str = "Sync reduced motion setting with system";
+pub const SYNC_REDUCED_MOTION: &str = msg!("Sync reduced motion setting with system");
 pub const SYNC_REDUCED_MOTION_DESCRIPTION: &str =
-    "Use this device's system reduced motion preference, or customize it below.";
+    msg!("Use this device's system reduced motion preference, or customize it below.");
 /// New string (Settings spec §10.2): the sync switch's description where the desktop does
 /// not report whether to reduce motion (macOS, a settings portal without the key, no portal;
 /// the readers are `flaxative-platform`'s `appearance`, #1234).
 pub const SYNC_UNAVAILABLE: &str =
-    "Your desktop does not report a reduced motion preference, so use the switch below.";
+    msg!("Your desktop does not report a reduced motion preference, so use the switch below.");
 /// `MotionTab.tsx:252` and its descriptions (`:256`, `:260`, `:264`).
-pub const REDUCE_MOTION: &str = "Reduce motion";
+pub const REDUCE_MOTION: &str = msg!("Reduce motion");
 pub const REDUCE_MOTION_SYSTEM: &str =
-    "Disable animations and transitions. Currently controlled by your system setting.";
-pub const REDUCE_MOTION_MANUAL: &str = "Disable animations and transitions throughout the app.";
+    msg!("Disable animations and transitions. Currently controlled by your system setting.");
+pub const REDUCE_MOTION_MANUAL: &str =
+    msg!("Disable animations and transitions throughout the app.");
 pub const CONTENT_ANIMATIONS_HINT: &str =
-    "Animated emojis, GIFs and stickers stay under your control in the Animation tab.";
+    msg!("Animated emojis, GIFs and stickers stay under your control in the Animation tab.");
 /// `STAY_FULLY_INTERACTIVE_WHEN_UNFOCUSED_DESCRIPTOR` and its description
 /// (`UserMessageDescriptors.ts:332-338`).
-pub const STAY_INTERACTIVE: &str = "Stay fully interactive when unfocused";
-pub const STAY_INTERACTIVE_DESCRIPTION: &str = "Keep animations, GIF playback, hover effects, and tooltips running while the window is unfocused.";
+pub const STAY_INTERACTIVE: &str = msg!("Stay fully interactive when unfocused");
+pub const STAY_INTERACTIVE_DESCRIPTION: &str = msg!(
+    "Keep animations, GIF playback, hover effects, and tooltips running while the window is unfocused."
+);
 
 /// The saturation slider's markers (`VisualTab.tsx:116`), in percent.
 pub const SATURATION_MARKERS: [u8; 11] = [0, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100];
@@ -270,10 +286,10 @@ impl TtsStatus {
     pub fn text(self) -> String {
         match self {
             Self::Downloading(percent) => downloading(percent),
-            Self::DownloadFailed => DOWNLOAD_FAILED.to_owned(),
-            Self::NoDiskSpace => NO_DISK_SPACE.to_owned(),
-            Self::CouldNotStart => COULD_NOT_START.to_owned(),
-            Self::NotInYourLanguage => NOT_IN_YOUR_LANGUAGE.to_owned(),
+            Self::DownloadFailed => t(DOWNLOAD_FAILED).to_owned(),
+            Self::NoDiskSpace => t(NO_DISK_SPACE).to_owned(),
+            Self::CouldNotStart => t(COULD_NOT_START).to_owned(),
+            Self::NotInYourLanguage => t(NOT_IN_YOUR_LANGUAGE).to_owned(),
         }
     }
 }
@@ -609,18 +625,18 @@ pub fn view<'a>(panel: &AccessibilityPanel, state: &State) -> Element<'a, Messag
         AccessibilityPanel::Tts(tts) => tts_view(tts),
         AccessibilityPanel::Visual(visual) => visual_view(visual, state),
         AccessibilityPanel::Keyboard(keyboard) => section(
-            KEYBOARD,
+            t(KEYBOARD),
             None,
             Some(
                 column![
                     switch(
-                        SHOW_FOCUS_RING,
+                        t(SHOW_FOCUS_RING),
                         None,
                         keyboard.focus_ring,
                         Some(Message::FocusRing)
                     ),
                     switch(
-                        CONFIRM_BEFORE_STARTING_CALLS,
+                        t(CONFIRM_BEFORE_STARTING_CALLS),
                         None,
                         keyboard.confirm_calls,
                         Some(Message::ConfirmCalls)
@@ -646,13 +662,13 @@ fn tts_view<'a>(tts: &TtsModel) -> Element<'a, Message> {
         .spacing(DARK.spacing.s4)
         .width(Fill)
         .push(form_row(
-            SPEECH_PLAYBACK_SPEED,
-            Some(SPEECH_PLAYBACK_SPEED_DESCRIPTION),
+            t(SPEECH_PLAYBACK_SPEED),
+            Some(t(SPEECH_PLAYBACK_SPEED_DESCRIPTION)),
             dropdown(&rates, &tts.rate, TTS_RATE_WIDTH, Message::TtsRate),
         ))
         .push(switch(
-            NATURAL_VOICE,
-            Some(NATURAL_VOICE_DESCRIPTION),
+            t(NATURAL_VOICE),
+            Some(t(NATURAL_VOICE_DESCRIPTION)),
             tts.natural_voice,
             Some(Message::NaturalVoice),
         ));
@@ -662,7 +678,7 @@ fn tts_view<'a>(tts: &TtsModel) -> Element<'a, Message> {
             .map(|voice| Choice::new(voice, voice.label()))
             .collect();
         content = content.push(form_row(
-            NARRATOR_VOICE,
+            t(NARRATOR_VOICE),
             None,
             dropdown(&voices, &chosen, NARRATOR_WIDTH, Message::Narrator),
         ));
@@ -675,11 +691,12 @@ fn tts_view<'a>(tts: &TtsModel) -> Element<'a, Message> {
     } else {
         (PLAY_SAMPLE, Message::PlaySample)
     };
+    let label = t(label);
     let sample = iced::widget::button(text(label.to_owned()).size(LABEL_SIZE))
         .on_press(message)
         .style(palette::button::secondary);
-    content = content.push(form_row(label, Some(SAMPLE_DESCRIPTION), sample.into()));
-    section(TEXT_TO_SPEECH, None, Some(content.into()))
+    content = content.push(form_row(label, Some(t(SAMPLE_DESCRIPTION)), sample.into()));
+    section(t(TEXT_TO_SPEECH), None, Some(content.into()))
 }
 
 /// The speed combobox's width.
@@ -723,12 +740,15 @@ fn note<'a>(content: &str) -> Element<'a, Message> {
 /// "Visual": the saturation slider, the three switches, "DM message previews".
 fn visual_view<'a>(visual: &VisualModel, state: &State) -> Element<'a, Message> {
     let shown = state.saturation_drag.unwrap_or(visual.saturation);
-    let mut title = row![label(SATURATION)]
+    let mut title = row![label(t(SATURATION))]
         .spacing(TITLE_GAP)
         .height(slider::RESET_SLOT)
         .align_y(iced::Center);
     if visual.saturation != 100 || shown != 100 {
-        title = title.push(slider::reset_button(Message::SaturationReset, RESET_SLIDER));
+        title = title.push(slider::reset_button(
+            Message::SaturationReset,
+            t(RESET_SLIDER),
+        ));
     }
     let track = iced_slider(0..=100u8, shown, Message::Saturation)
         .on_release(Message::SaturationReleased)
@@ -746,16 +766,20 @@ fn visual_view<'a>(visual: &VisualModel, state: &State) -> Element<'a, Message> 
         true,
     );
     let previews = column![
-        label(DM_MESSAGE_PREVIEWS),
+        label(t(DM_MESSAGE_PREVIEWS)),
         radio_group(
             &[
-                (DmPreview::All, ALL_MESSAGES, Some(ALL_MESSAGES_DESCRIPTION)),
+                (
+                    DmPreview::All,
+                    t(ALL_MESSAGES),
+                    Some(t(ALL_MESSAGES_DESCRIPTION))
+                ),
                 (
                     DmPreview::UnreadOnly,
-                    UNREAD_DMS_ONLY,
-                    Some(UNREAD_DMS_ONLY_DESCRIPTION)
+                    t(UNREAD_DMS_ONLY),
+                    Some(t(UNREAD_DMS_ONLY_DESCRIPTION))
                 ),
-                (DmPreview::Never, NONE, Some(NONE_DESCRIPTION)),
+                (DmPreview::Never, t(NONE), Some(t(NONE_DESCRIPTION))),
             ],
             Some(visual.dm_preview),
             Message::DmPreview,
@@ -772,28 +796,28 @@ fn visual_view<'a>(visual: &VisualModel, state: &State) -> Element<'a, Message> 
                 }),
         )
         .push(switch(
-            ALWAYS_UNDERLINE_LINKS,
+            t(ALWAYS_UNDERLINE_LINKS),
             None,
             visual.underline_links,
             Some(Message::UnderlineLinks),
         ))
         .push(switch(
-            DIM_STRIKETHROUGH_TEXT,
+            t(DIM_STRIKETHROUGH_TEXT),
             None,
             visual.dim_strikethrough,
             Some(Message::DimStrikethrough),
         ))
         .push(switch(
-            SHOW_MEMBER_NAME_STYLES,
-            Some(SHOW_MEMBER_NAME_STYLES_DESCRIPTION),
+            t(SHOW_MEMBER_NAME_STYLES),
+            Some(t(SHOW_MEMBER_NAME_STYLES_DESCRIPTION)),
             visual.show_member_name_styles,
             Some(Message::ShowMemberNameStyles),
         ));
     // Only where the server has community tags (#1530).
     let content = match visual.show_community_tags {
         Some(on) => content.push(switch(
-            SHOW_COMMUNITY_TAGS,
-            Some(SHOW_COMMUNITY_TAGS_DESCRIPTION),
+            t(SHOW_COMMUNITY_TAGS),
+            Some(t(SHOW_COMMUNITY_TAGS_DESCRIPTION)),
             on,
             Some(Message::ShowCommunityTags),
         )),
@@ -805,21 +829,21 @@ fn visual_view<'a>(visual: &VisualModel, state: &State) -> Element<'a, Message> 
             ..Padding::ZERO
         }))
         .width(Fill);
-    section(VISUAL, None, Some(content.into()))
+    section(t(VISUAL), None, Some(content.into()))
 }
 
 /// "Animation" (`AnimationTabContent`, desktop).
 fn animation_view<'a>(animation: &AnimationModel) -> Element<'a, Message> {
     let mut content = Column::new().width(Fill);
     if animation.reduced_motion {
-        content = content.push(container(note(REDUCED_MOTION_NOTE)).padding(Padding {
+        content = content.push(container(note(t(REDUCED_MOTION_NOTE))).padding(Padding {
             bottom: DARK.spacing.s2,
             ..Padding::ZERO
         }));
     }
-    let mut stickers = column![label(STICKER_ANIMATIONS)].spacing(DARK.spacing.s1);
+    let mut stickers = column![label(t(STICKER_ANIMATIONS))].spacing(DARK.spacing.s1);
     if let Some(description) = animation.sticker_description {
-        stickers = stickers.push(note(description));
+        stickers = stickers.push(note(t(description)));
     }
     let stickers = column![
         stickers,
@@ -827,18 +851,18 @@ fn animation_view<'a>(animation: &AnimationModel) -> Element<'a, Message> {
             &[
                 (
                     StickerAnimation::Always,
-                    ALWAYS_ANIMATE,
-                    Some(ALWAYS_ANIMATE_DESCRIPTION)
+                    t(ALWAYS_ANIMATE),
+                    Some(t(ALWAYS_ANIMATE_DESCRIPTION))
                 ),
                 (
                     StickerAnimation::OnInteraction,
-                    ANIMATE_ON_INTERACTION,
-                    Some(ANIMATE_ON_INTERACTION_DESCRIPTION)
+                    t(ANIMATE_ON_INTERACTION),
+                    Some(t(ANIMATE_ON_INTERACTION_DESCRIPTION))
                 ),
                 (
                     StickerAnimation::Never,
-                    NEVER_ANIMATE,
-                    Some(NEVER_ANIMATE_DESCRIPTION)
+                    t(NEVER_ANIMATE),
+                    Some(t(NEVER_ANIMATE_DESCRIPTION))
                 ),
             ],
             Some(animation.stickers),
@@ -848,20 +872,20 @@ fn animation_view<'a>(animation: &AnimationModel) -> Element<'a, Message> {
     .spacing(DARK.spacing.s3);
     content = content
         .push(switch(
-            PLAY_ANIMATED_EMOJIS,
-            animation.emoji_description,
+            t(PLAY_ANIMATED_EMOJIS),
+            animation.emoji_description.map(t),
             animation.animate_emoji,
             Some(Message::AnimateEmoji),
         ))
         .push(switch(
-            AUTOPLAY_GIFS,
-            animation.gif_description,
+            t(AUTOPLAY_GIFS),
+            animation.gif_description.map(t),
             animation.gif_auto_play,
             Some(Message::GifAutoPlay),
         ))
         .push(switch(
-            PLAY_GIFS_IN_PICKER,
-            Some(PLAY_GIFS_IN_PICKER_DESCRIPTION),
+            t(PLAY_GIFS_IN_PICKER),
+            Some(t(PLAY_GIFS_IN_PICKER_DESCRIPTION)),
             animation.gif_picker,
             Some(Message::GifPicker),
         ))
@@ -869,33 +893,38 @@ fn animation_view<'a>(animation: &AnimationModel) -> Element<'a, Message> {
             top: DARK.spacing.s4,
             ..Padding::ZERO
         }));
-    section(ANIMATION, None, Some(content.into()))
+    section(t(ANIMATION), None, Some(content.into()))
 }
 
 /// "Motion" (`MotionTabContent`).
 fn motion_view<'a>(motion: &MotionModel) -> Element<'a, Message> {
     let sync = if motion.sync_available {
         switch(
-            SYNC_REDUCED_MOTION,
-            Some(SYNC_REDUCED_MOTION_DESCRIPTION),
+            t(SYNC_REDUCED_MOTION),
+            Some(t(SYNC_REDUCED_MOTION_DESCRIPTION)),
             motion.sync,
             Some(Message::SyncReducedMotion),
         )
     } else {
-        switch(SYNC_REDUCED_MOTION, Some(SYNC_UNAVAILABLE), false, None)
+        switch(
+            t(SYNC_REDUCED_MOTION),
+            Some(t(SYNC_UNAVAILABLE)),
+            false,
+            None,
+        )
     };
-    let base = if motion.sync {
+    let base = t(if motion.sync {
         REDUCE_MOTION_SYSTEM
     } else {
         REDUCE_MOTION_MANUAL
-    };
+    });
     let description = if motion.active {
-        format!("{base} {CONTENT_ANIMATIONS_HINT}")
+        format!("{base} {}", t(CONTENT_ANIMATIONS_HINT))
     } else {
         base.to_owned()
     };
     let reduce = switch(
-        REDUCE_MOTION,
+        t(REDUCE_MOTION),
         Some(&description),
         motion.reduce_motion,
         (!motion.sync).then_some(Message::ReduceMotion as fn(bool) -> Message),
@@ -904,12 +933,12 @@ fn motion_view<'a>(motion: &MotionModel) -> Element<'a, Message> {
         sync,
         reduce,
         switch(
-            STAY_INTERACTIVE,
-            Some(STAY_INTERACTIVE_DESCRIPTION),
+            t(STAY_INTERACTIVE),
+            Some(t(STAY_INTERACTIVE_DESCRIPTION)),
             motion.stay_interactive,
             Some(Message::StayInteractive),
         ),
     ]
     .width(Fill);
-    section(MOTION, None, Some(content.into()))
+    section(t(MOTION), None, Some(content.into()))
 }

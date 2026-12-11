@@ -22,6 +22,7 @@ use flaxative_core::admin::channel::{
 use flaxative_core::admin::{AdminAction, ChannelAdminAction};
 use flaxative_core::channel_create::{CANCEL, CHANNEL_NAME, CREATE_CHANNEL};
 use flaxative_core::{App, UserAction};
+use flaxative_i18n::{msg, t, tf};
 use fluxer_proto::Snowflake;
 use iced::widget::text::{LineHeight, Rich};
 use iced::widget::{column, container, rich_text, span};
@@ -38,7 +39,15 @@ pub const TITLE: &str = DUPLICATE_CHANNEL;
 /// `EXAMPLE_CHANNEL_NAME` (`I18nDisplayConstants.ts`): the name field's placeholder.
 pub const NAME_PLACEHOLDER: &str = "new-channel";
 /// `THIS_CHANNEL_DESCRIPTOR`: the helper's name for a channel without one.
-const THIS_CHANNEL: &str = "this channel";
+const THIS_CHANNEL: &str = msg!("this channel");
+/// The helpers the store writes (`admin::channel`, a voice channel's first), the source's name in
+/// `<0>`.
+const HELPERS: [&str; 2] = [
+    msg!(
+        "The new voice channel will reuse the permissions, user limit, and bitrate from <0>{channelLabel}</0>."
+    ),
+    msg!("The new channel will reuse the permissions from <0>{channelLabel}</0>."),
+];
 
 /// `.content { gap: var(--spacing-5); padding-bottom: var(--spacing-4) }`.
 const CONTENT_GAP: f32 = 20.0;
@@ -124,7 +133,7 @@ pub fn over<'a, M: Clone + 'a>(
 /// Cancel and "Create channel".
 pub fn card<'a>(model: &DuplicateModel, state: &State) -> Element<'a, Message> {
     let name = field(
-        CHANNEL_NAME,
+        t(CHANNEL_NAME),
         input(NAME_PLACEHOLDER, state.name(model))
             .on_input(Message::Name)
             .on_submit(Message::Submit),
@@ -140,15 +149,17 @@ pub fn card<'a>(model: &DuplicateModel, state: &State) -> Element<'a, Message> {
         ..Padding::ZERO
     });
     let content = column![content].spacing(CONTENT_GAP);
-    let submit = buttons::primary(CREATE_CHANNEL)
+    let submit = buttons::primary(t(CREATE_CHANNEL))
         .width(Length::Shrink)
         .on_press_maybe((!model.submitting).then_some(Message::Submit));
     modal::card(
-        TITLE,
+        t(TITLE),
         Some(Message::Close),
         content.into(),
         vec![
-            buttons::secondary(CANCEL).on_press(Message::Close).into(),
+            buttons::secondary(t(CANCEL))
+                .on_press(Message::Close)
+                .into(),
             submit.into(),
         ],
         modal::SMALL,
@@ -159,10 +170,29 @@ pub fn card<'a>(model: &DuplicateModel, state: &State) -> Element<'a, Message> {
 /// before it, the name, the text after it.
 #[must_use]
 pub fn helper_parts(helper: &str) -> (&str, &str, &str) {
+    // The words around the name, as the interface language writes them.
+    for message in HELPERS {
+        let around = tf!(message, channelLabel = super::ARGUMENT_MARK);
+        let Some((before, after)) = around.split_once(super::ARGUMENT_MARK) else {
+            continue;
+        };
+        if helper.len() >= before.len() + after.len()
+            && helper.starts_with(before)
+            && helper.ends_with(after)
+        {
+            let end = helper.len() - after.len();
+            return (
+                &helper[..before.len()],
+                &helper[before.len()..end],
+                &helper[end..],
+            );
+        }
+    }
+    let this_channel = t(THIS_CHANNEL);
     let start = helper
         .rfind(" #")
         .map(|start| start + 1)
-        .or_else(|| helper.rfind(THIS_CHANNEL));
+        .or_else(|| helper.rfind(this_channel));
     match start {
         Some(start) => {
             let end = (helper.len() - usize::from(helper.ends_with('.'))).max(start);

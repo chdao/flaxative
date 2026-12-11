@@ -11,6 +11,7 @@
 
 use std::time::Duration;
 
+use flaxative_i18n::{msg, t, tf};
 use fluxer_proto::models::UserPatch;
 use fluxer_proto::{
     GLOBAL_NAME_MAX, PROFILE_FIELD_EVERYONE, PROFILE_FIELD_FRIENDS, PROFILE_FIELD_MUTUAL_GUILDS,
@@ -34,11 +35,12 @@ const TIMEZONE_PRIVACY_BITS: u32 =
     PROFILE_FIELD_EVERYONE | PROFILE_FIELD_FRIENDS | PROFILE_FIELD_MUTUAL_GUILDS;
 
 /// `PROFILE_UPDATED_DESCRIPTOR` (`MyProfileTab.tsx:97`): the toast after a save.
-pub const PROFILE_UPDATED: &str = "Profile updated";
+pub const PROFILE_UPDATED: &str = msg!("Profile updated");
 
 /// `RATE_LIMITED_FALLBACK_BODY_DESCRIPTOR` (`RateLimitedConfirmModal.tsx:13`): a 429 that
 /// says no wait.
-pub const RATE_LIMITED_FALLBACK: &str = "Slow down \u{2014} wait a moment before trying again.";
+pub const RATE_LIMITED_FALLBACK: &str =
+    msg!("Slow down \u{2014} wait a moment before trying again.");
 
 /// Whether the form holds a change: the draft differs from the server's value once the three
 /// texts are trimmed. The bar shows and the guard holds while it does.
@@ -139,23 +141,23 @@ fn request(
 pub fn refusal_text(error: &CoreError) -> String {
     match error {
         CoreError::RateLimited { retry_after } if retry_after.is_zero() => {
-            RATE_LIMITED_FALLBACK.to_owned()
+            t(RATE_LIMITED_FALLBACK).to_owned()
         }
         // `RATE_LIMITED_DURATION_BODY_DESCRIPTOR` (`RateLimitDuration.ts:11`).
-        CoreError::RateLimited { retry_after } => format!(
-            "You're being rate limited. Wait {} before trying again.",
-            rate_limit_duration(*retry_after)
+        CoreError::RateLimited { retry_after } => tf!(
+            "You're being rate limited. Wait {duration} before trying again.",
+            duration = rate_limit_duration(*retry_after)
         ),
         CoreError::Http { message, .. } | CoreError::Invalid { message, .. }
             if !message.trim().is_empty() =>
         {
             message.clone()
         }
-        _ => UNEXPECTED_ERROR.to_owned(),
+        _ => t(UNEXPECTED_ERROR).to_owned(),
     }
 }
 
-/// `formatRateLimitDuration` in English (`RateLimitDuration.ts:17-28`): whole seconds, at
+/// `formatRateLimitDuration` (`RateLimitDuration.ts:17-28`): whole seconds, at
 /// least one, then minutes and seconds.
 fn rate_limit_duration(wait: Duration) -> String {
     let mut seconds = wait.as_secs();
@@ -163,24 +165,23 @@ fn rate_limit_duration(wait: Duration) -> String {
         seconds += 1;
     }
     let seconds = seconds.max(1);
-    let plural = |count: u64, unit: &str| {
-        if count == 1 {
-            format!("1 {unit}")
-        } else {
-            format!("{count} {unit}s")
-        }
-    };
     if seconds < 60 {
-        return plural(seconds, "second");
+        return tf!(
+            "{seconds, plural, one {# second} other {# seconds}}",
+            seconds = seconds
+        );
     }
     let (minutes, rest) = (seconds / 60, seconds % 60);
     if rest == 0 {
-        plural(minutes, "minute")
+        tf!(
+            "{minutes, plural, one {# minute} other {# minutes}}",
+            minutes = minutes
+        )
     } else {
-        format!(
-            "{} and {}",
-            plural(minutes, "minute"),
-            plural(rest, "second")
+        tf!(
+            "{minutes, plural, one {# minute} other {# minutes}} and {seconds, plural, one {# second} other {# seconds}}",
+            minutes = minutes,
+            seconds = rest
         )
     }
 }
@@ -413,7 +414,7 @@ pub(super) fn on_saved(state: &mut ProfileEdit, user: &UserPrivate, toast: &mut 
             form.saved(server);
         }
         state.errors = super::FieldErrors::default();
-        *toast = Some(PROFILE_UPDATED.to_owned());
+        *toast = Some(t(PROFILE_UPDATED).to_owned());
     } else {
         resync(state, server);
     }

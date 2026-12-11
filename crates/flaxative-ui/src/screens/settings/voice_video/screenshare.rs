@@ -22,6 +22,7 @@ use flaxative_core::voice::stream::{
 };
 use flaxative_core::voice::{ScreenshareResolution, StreamingMode, VoiceSettingChange};
 use flaxative_core::{App, SettingsTab, UserAction};
+use flaxative_i18n::{msg, t, tf};
 use iced::widget::{Column, button, column, container, row, svg, text};
 use iced::{Border, Center, Fill, Padding};
 
@@ -34,31 +35,37 @@ use crate::theme::icons::{self, IconName};
 use crate::theme::{DARK, Theme, palette};
 
 /// The section's heading, as the settings skeleton names it.
-pub const TITLE: &str = "Video";
+pub const TITLE: &str = msg!("Video");
 /// `SCREEN_SHARE_QUALITY_DESCRIPTOR`.
-pub const QUALITY_LABEL: &str = "Screen share quality";
+pub const QUALITY_LABEL: &str = msg!("Screen share quality");
 /// The frame rate row.
-pub const FRAME_RATE_LABEL: &str = "Frame rate";
+pub const FRAME_RATE_LABEL: &str = msg!("Frame rate");
 /// `SCREEN_SHARE_BITRATE_DESCRIPTOR`.
-pub const BITRATE_LABEL: &str = "Bitrate";
+pub const BITRATE_LABEL: &str = msg!("Bitrate");
 /// `SCREEN_SHARE_BITRATE_DESCRIPTION_DESCRIPTOR`.
-pub const BITRATE_DESCRIPTION: &str = "With Automatic, the bitrate follows your resolution and \
-     frame rate. Higher values keep fast motion sharper and use more upload bandwidth.";
+pub const BITRATE_DESCRIPTION: &str = msg!(
+    "With Automatic, the bitrate follows your resolution and frame rate. Higher values keep fast motion sharper and use more upload bandwidth."
+);
 /// The bitrate the client chooses (`AUTOMATIC_DESCRIPTOR`).
-pub const AUTOMATIC: &str = "Automatic";
+pub const AUTOMATIC: &str = msg!("Automatic");
 /// `ADVANCED_VIDEO_SETTINGS_DESCRIPTOR`.
-pub const ADVANCED_LABEL: &str = "Advanced video settings";
+pub const ADVANCED_LABEL: &str = msg!("Advanced video settings");
 /// `OPEN_ADVANCED_MEDIA_SETTINGS_DESCRIPTOR`.
-pub const OPEN_ADVANCED: &str = "Open advanced media settings";
+pub const OPEN_ADVANCED: &str = msg!("Open advanced media settings");
 /// The premium product (`DEFAULT_PREMIUM_PRODUCT_NAME`; the instance's branding cannot
 /// rename it yet).
 pub const PREMIUM_PRODUCT: &str = "Plutonium";
 /// The premium card's text (`UserVideoTab.tsx:325-330`).
-pub const PREMIUM_DESCRIPTION: &str = "Share your screen in high definition (1080p), quad HD \
-     (1440p), or native source resolution, at up to 60 FPS.";
-/// `SELF_HOSTED_VIDEO_QUALITY_LIMIT_DESCRIPTOR`.
+pub const PREMIUM_DESCRIPTION: &str = msg!(
+    "Share your screen in high definition (1080p), quad HD (1440p), or native source resolution, at up to 60 FPS."
+);
+/// `SELF_HOSTED_VIDEO_QUALITY_LIMIT_DESCRIPTOR`, with the instance's limit as its arguments
+/// ([`INSTANCE_LIMIT`]): "This instance currently allows screen sharing up to 720p at 30
+/// FPS."
 pub const INSTANCE_LIMIT_NOTE: &str =
-    "This instance currently allows screen sharing up to 720p at 30 FPS.";
+    msg!("This instance currently allows screen sharing up to {resolution} at {frameRate} FPS.");
+/// The resolution and frame rate of [`INSTANCE_LIMIT_NOTE`].
+const INSTANCE_LIMIT: (&str, u32) = ("720p", 30);
 
 /// The bitrates offered below the ceiling, in bits per second
 /// (`SCREEN_SHARE_BITRATE_STEPS_BPS`).
@@ -132,25 +139,22 @@ pub struct ScreenShareModel {
 /// "{n} FPS" (`FPS_DESCRIPTOR`).
 #[must_use]
 pub fn frame_rate_label(frame_rate: u32) -> String {
-    format!("{frame_rate} FPS")
+    tf!(msg!("{frameRate} FPS"), frameRate = frame_rate)
 }
 
 /// "{n} Mbps" with at most one decimal (`SCREEN_SHARE_BITRATE_MBPS_DESCRIPTOR`).
 #[must_use]
 pub fn bitrate_label(bps: u32) -> String {
-    let tenths = (u64::from(bps) + 50_000) / 100_000;
-    if tenths % 10 == 0 {
-        format!("{} Mbps", tenths / 10)
-    } else {
-        format!("{}.{} Mbps", tenths / 10, tenths % 10)
-    }
+    // Tenths of a megabit: "12.5"; a whole number has no decimal, "2".
+    let tenths = u32::try_from((u64::from(bps) + 50_000) / 100_000).unwrap_or(u32::MAX);
+    tf!(msg!("{bitrate} Mbps"), bitrate = f64::from(tenths) / 10.0)
 }
 
-/// The name of a mode's preset in the "Set by the … preset" note.
+/// The name of a mode's preset in the "Set by the … preset" note, in English.
 const fn preset_label(mode: StreamingMode) -> Option<&'static str> {
     match mode {
-        StreamingMode::Gaming => Some("Gaming"),
-        StreamingMode::Screenshare => Some("Screen share"),
+        StreamingMode::Gaming => Some(msg!("Gaming")),
+        StreamingMode::Screenshare => Some(msg!("Screen share")),
         StreamingMode::Custom => None,
     }
 }
@@ -180,7 +184,9 @@ pub fn model(app: &App) -> ScreenShareModel {
         .resolutions
         .iter()
         .map(|option| {
-            Choice::new(option.value, option.label.clone()).disabled(option.premium && !entitled)
+            // The menu's label is the resolution's (`resolution_label`), "Source" a word.
+            Choice::new(option.value, t(resolution_label(option.value)))
+                .disabled(option.premium && !entitled)
         })
         .collect();
     // `buildFrameRateOptions`: 60 only with the entitlement (or while it is the one used).
@@ -201,7 +207,7 @@ pub fn model(app: &App) -> ScreenShareModel {
             .collect();
         steps.sort_unstable();
         steps.dedup();
-        std::iter::once(Choice::new(None, AUTOMATIC))
+        std::iter::once(Choice::new(None, t(AUTOMATIC)))
             .chain(
                 steps
                     .into_iter()
@@ -213,30 +219,45 @@ pub fn model(app: &App) -> ScreenShareModel {
     let mut notes = Vec::new();
     if !entitled && premium {
         notes.push(Note {
-            text: format!("Frame rates above 30 FPS require {PREMIUM_PRODUCT}"),
+            text: tf!(
+                msg!("Frame rates above 30 FPS require {premiumProductName}"),
+                premiumProductName = PREMIUM_PRODUCT
+            ),
             premium: true,
         });
     }
     if !entitled && !premium {
         notes.push(Note {
-            text: INSTANCE_LIMIT_NOTE.to_owned(),
+            text: tf!(
+                INSTANCE_LIMIT_NOTE,
+                resolution = INSTANCE_LIMIT.0,
+                frameRate = INSTANCE_LIMIT.1
+            ),
             premium: false,
         });
     }
     if let Some(preset) = preset_label(video.streaming_mode) {
         notes.push(Note {
-            text: format!("Set by the {preset} preset. Picking a value here switches to Custom."),
+            text: tf!(
+                msg!("Set by the {preset} preset. Picking a value here switches to Custom."),
+                preset = t(preset)
+            ),
             premium: false,
         });
     }
     if menu.tier_limited {
-        let saved_resolution = resolution_label(offered(video.screenshare_resolution));
+        let saved_resolution = t(resolution_label(offered(video.screenshare_resolution)));
         let saved_frame_rate = effective_frame_rate(video.frame_rate);
         notes.push(Note {
-            text: format!(
-                "Your saved {saved_resolution} at {saved_frame_rate} FPS needs \
-                 {PREMIUM_PRODUCT}, so shares use {} at {frame_rate} FPS.",
-                resolution_label(resolution)
+            text: tf!(
+                msg!(
+                    "Your saved {savedResolution} at {savedFrameRate} FPS needs {premiumProductName}, so shares use {resolution} at {frameRate} FPS."
+                ),
+                savedResolution = saved_resolution,
+                savedFrameRate = saved_frame_rate,
+                premiumProductName = PREMIUM_PRODUCT,
+                resolution = t(resolution_label(resolution)),
+                frameRate = frame_rate
             ),
             premium: true,
         });
@@ -315,7 +336,7 @@ pub fn view<'a>(model: &ScreenShareModel) -> Element<'a, Message> {
     let spacing = DARK.spacing;
     // `.controlGroup { gap: 0.375rem }`
     let mut group = Column::new().spacing(6.0).push(control_row(
-        QUALITY_LABEL,
+        t(QUALITY_LABEL),
         None,
         dropdown(
             &model.resolutions,
@@ -328,7 +349,7 @@ pub fn view<'a>(model: &ScreenShareModel) -> Element<'a, Message> {
         group = group.push(premium_card());
     }
     group = group.push(control_row(
-        FRAME_RATE_LABEL,
+        t(FRAME_RATE_LABEL),
         None,
         dropdown(
             &model.frame_rates,
@@ -342,8 +363,8 @@ pub fn view<'a>(model: &ScreenShareModel) -> Element<'a, Message> {
     }
     if let Some(bitrates) = &model.bitrates {
         group = group.push(control_row(
-            BITRATE_LABEL,
-            Some(BITRATE_DESCRIPTION),
+            t(BITRATE_LABEL),
+            Some(t(BITRATE_DESCRIPTION)),
             dropdown(bitrates, &model.bitrate, DROPDOWN_WIDTH, Message::Bitrate),
         ));
     }
@@ -360,7 +381,7 @@ pub fn view<'a>(model: &ScreenShareModel) -> Element<'a, Message> {
     ]
     // `.content { gap: 0.75rem }`
     .spacing(spacing.s3);
-    section(TITLE, None, Some(content.into()))
+    section(t(TITLE), None, Some(content.into()))
 }
 
 /// `.premiumCard`: the atom and "Unlock HD screen share with Plutonium", the description,
@@ -373,19 +394,28 @@ fn premium_card<'a>() -> Element<'a, Message> {
             .style(|theme: &Theme, _| svg::Style {
                 color: Some(theme.colors().plutonium_icon),
             }),
-        text(format!("Unlock HD screen share with {PREMIUM_PRODUCT}"))
-            .size(BODY_SIZE)
-            .font(FONT_SANS_MEDIUM),
+        text(tf!(
+            msg!("Unlock HD screen share with {premiumProductName}"),
+            premiumProductName = PREMIUM_PRODUCT
+        ))
+        .size(BODY_SIZE)
+        .font(FONT_SANS_MEDIUM),
     ]
     .spacing(8.0)
     .align_y(Center);
-    let get = button(text(format!("Get {PREMIUM_PRODUCT}")).size(BODY_SIZE))
-        .on_press(Message::GetPremium)
-        .style(palette::button::secondary);
+    let get = button(
+        text(tf!(
+            msg!("Get {premiumProductName}"),
+            premiumProductName = PREMIUM_PRODUCT
+        ))
+        .size(BODY_SIZE),
+    )
+    .on_press(Message::GetPremium)
+    .style(palette::button::secondary);
     container(
         column![
             header,
-            text(PREMIUM_DESCRIPTION)
+            text(t(PREMIUM_DESCRIPTION))
                 .size(BODY_SIZE)
                 .style(|theme: &Theme| text::Style {
                     color: Some(theme.colors().text_primary_muted),
@@ -441,7 +471,7 @@ fn advanced_row<'a>() -> Element<'a, Message> {
                 .style(|theme: &Theme, _| svg::Style {
                     color: Some(theme.colors().button_secondary_text),
                 }),
-            text(OPEN_ADVANCED).size(BODY_SIZE),
+            text(t(OPEN_ADVANCED)).size(BODY_SIZE),
         ]
         .spacing(8.0)
         .align_y(Center),
@@ -451,7 +481,7 @@ fn advanced_row<'a>() -> Element<'a, Message> {
     // `.actionRow { min-height: 2.75rem }`
     container(
         row![
-            text(ADVANCED_LABEL)
+            text(t(ADVANCED_LABEL))
                 .size(BODY_SIZE)
                 .font(FONT_SANS_MEDIUM)
                 .width(Fill),

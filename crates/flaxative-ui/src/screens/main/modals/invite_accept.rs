@@ -37,6 +37,7 @@ use flaxative_core::invites::{
     self, AcceptBody, AcceptModal, InviteAcceptModel, InviteButton, InviteErrorModal,
 };
 use flaxative_core::{App, InviteAction, UserAction};
+use flaxative_i18n::t;
 use iced::widget::text::{LineHeight, Wrapping};
 use iced::widget::{
     Column, button, column, container, mouse_area, opaque, row, space, stack, svg, text,
@@ -412,15 +413,17 @@ fn body<'a>(model: &AcceptModal, pictures: Pictures<'_>) -> Element<'a, Message>
                 )
                 .center(ENTITY_ICON)
                 .style(|theme: &Theme| disc(theme.colors().background_tertiary)),
-                text(invites::INVITE_NOT_FOUND_TITLE)
-                    .size(TITLE)
-                    .font(FONT_SANS_SEMIBOLD)
-                    .align_x(Center)
-                    .style(palette::text::default),
-                text(invites::INVITE_NOT_FOUND_TEXT)
-                    .size(SMALL)
-                    .align_x(Center)
-                    .style(tertiary),
+                super::centre_lines(
+                    text(t(invites::INVITE_NOT_FOUND_TITLE))
+                        .size(TITLE)
+                        .font(FONT_SANS_SEMIBOLD)
+                        .style(palette::text::default)
+                ),
+                super::centre_lines(
+                    text(t(invites::INVITE_NOT_FOUND_TEXT))
+                        .size(SMALL)
+                        .style(tertiary)
+                ),
             ]
             .spacing(CARD_GAP)
             .align_x(Center)
@@ -448,14 +451,12 @@ fn body<'a>(model: &AcceptModal, pictures: Pictures<'_>) -> Element<'a, Message>
             );
             let mut content = Column::new().push(header);
             if let Some(notice) = notice {
-                content = content.push(
+                content = content.push(crate::screens::login::centred(
                     text(notice.clone())
                         .size(SMALL)
                         .line_height(LineHeight::Relative(1.5))
-                        .align_x(Center)
-                        .width(Fill)
                         .style(tertiary),
-                );
+                ));
             }
             inner(content.push(action(button, &model.code)))
         }
@@ -498,12 +499,12 @@ fn entity<'a>(
     name: Option<String>,
     stats: Vec<Element<'a, Message>>,
 ) -> Element<'a, Message> {
-    let mut details = Column::new().spacing(DETAILS_GAP).align_x(Center).push(
-        text(heading)
-            .size(SMALL)
-            .align_x(Center)
-            .style(palette::text::secondary),
-    );
+    let mut details = Column::new()
+        .spacing(DETAILS_GAP)
+        .align_x(Center)
+        .push(super::centre_lines(
+            text(heading).size(SMALL).style(palette::text::secondary),
+        ));
     if let Some(name) = name {
         details = details.push(
             text(name)

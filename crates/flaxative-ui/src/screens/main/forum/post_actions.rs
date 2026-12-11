@@ -5,6 +5,7 @@
 
 use flaxative_core::chat::ForumAction;
 use flaxative_core::{App, UserAction};
+use flaxative_i18n::{msg, t};
 use fluxer_proto::{Permissions, Snowflake};
 use iced::widget::{column, container, row, rule};
 use iced::{Center, Fill, Padding, Rectangle};
@@ -16,15 +17,15 @@ use crate::theme::icons::IconName;
 use crate::widgets::popout;
 
 /// `REACT_TO_POST_DESCRIPTOR`.
-pub const REACT_TO_POST: &str = "React to post";
+pub const REACT_TO_POST: &str = msg!("React to post");
 /// `FOLLOW_POST_DESCRIPTOR`.
-pub const FOLLOW: &str = "Follow";
+pub const FOLLOW: &str = msg!("Follow");
 /// `FOLLOWING_POST_DESCRIPTOR`.
-pub const FOLLOWING: &str = "Following";
+pub const FOLLOWING: &str = msg!("Following");
 /// `COPY_POST_LINK_DESCRIPTOR`.
-pub const COPY_POST_LINK: &str = "Copy post link";
+pub const COPY_POST_LINK: &str = msg!("Copy post link");
 /// `POST_LINK_COPIED_DESCRIPTOR`.
-pub const POST_LINK_COPIED: &str = "Post link copied";
+pub const POST_LINK_COPIED: &str = msg!("Post link copied");
 
 /// The row's height with its padding and border, for the message list's estimates.
 pub const HEIGHT: f32 = 8.0 + 34.0 + 12.0 + 1.0;
@@ -71,7 +72,7 @@ pub fn model(app: &App, thread: Snowflake) -> Option<Model> {
 /// "Follow" or "Following".
 #[must_use]
 pub fn follow_label(following: bool) -> &'static str {
-    if following { FOLLOWING } else { FOLLOW }
+    t(if following { FOLLOWING } else { FOLLOW })
 }
 
 /// What the user did in the row.
@@ -106,7 +107,7 @@ pub fn view<'a>(model: &Model) -> Element<'a, Message> {
         buttons = buttons.push(popout::trigger(
             small_button(
                 Some(IconName::SmileyBold),
-                REACT_TO_POST,
+                t(REACT_TO_POST),
                 None,
                 None,
                 false,
@@ -142,7 +143,7 @@ pub fn view<'a>(model: &Model) -> Element<'a, Message> {
     );
     buttons = buttons.push(crate::widgets::tooltip::tooltip_for(
         copy,
-        COPY_POST_LINK,
+        t(COPY_POST_LINK),
         iced::widget::tooltip::Position::Top,
     ));
     let line = rule::horizontal(1).style(|theme: &Theme| rule::Style {

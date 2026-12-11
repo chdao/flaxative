@@ -1,0 +1,46 @@
+1
+staff
+Lobby
+general
+1
+news
+Hangout
+ada
+(2)
+Charlie
+relay
+Forked
+In voice chat
+Hangout / Forked
+Charlie
+Online
+Hangout
+Search messages
+ada
+ada
+Charlie
+relay
+Moderators — 1
+Charlie
+Online — 1
+ada
+heads down
+Offline — 1
+relay
+Camera preview
+Camera
+Background
+Change background
+Mirror camera
+Cancel
+Turn on camera
+Choose background
+Upload custom background
+or pick a GIF from Klipy
+No background
+Blur
+0 / 1 custom backgrounds
+Max size: 10 MB.
+Unlock more backgrounds with Plutonium
+Upgrade to store up to 15 custom backgrounds and unlock HD video quality, higher frame rates, and more.
+Get Plutonium

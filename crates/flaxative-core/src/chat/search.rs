@@ -13,6 +13,7 @@
 //! against the newest message id the store knows, the same stand-in the pending messages use,
 //! and are left out while it knows none (as the original leaves out a date it cannot read).
 
+use flaxative_i18n::{msg, t};
 use std::collections::{BTreeMap, HashSet};
 use std::ops::Range;
 use std::time::Duration;
@@ -1661,7 +1662,8 @@ impl<'a> View<'a> {
     /// The suggestion label of a private channel (`resolveChannelSuggestionDisplayName`).
     fn dm_display_name(&self, channel: &Channel) -> String {
         match channel.r#type {
-            ChannelType::DmPersonalNotes => "Personal Notes".to_owned(),
+            // The client's own capitals (the original's message is "Personal notes").
+            ChannelType::DmPersonalNotes => t(msg!("Personal Notes")).to_owned(),
             ChannelType::GroupDm => channel
                 .name
                 .as_deref()
@@ -1877,18 +1879,18 @@ struct FilterOption {
 }
 
 const HAS_VALUES: &[(&str, Option<&str>)] = &[
-    ("image", Some("an uploaded image file")),
-    ("video", Some("an uploaded video file")),
-    ("link", Some("a URL typed in the message text")),
-    ("file", Some("any uploaded attachment")),
+    ("image", Some(msg!("an uploaded image file"))),
+    ("video", Some(msg!("an uploaded video file"))),
+    ("link", Some(msg!("a URL typed in the message text"))),
+    ("file", Some(msg!("any uploaded attachment"))),
     (
         "embed",
-        Some("a rich embed or link preview (not an uploaded file)"),
+        Some(msg!("a rich embed or link preview (not an uploaded file)")),
     ),
-    ("sound", Some("an uploaded audio file")),
-    ("poll", Some("a poll")),
-    ("sticker", Some("a sticker")),
-    ("forward", Some("a forwarded message")),
+    ("sound", Some(msg!("an uploaded audio file"))),
+    ("poll", Some(msg!("a poll"))),
+    ("sticker", Some(msg!("a sticker"))),
+    ("forward", Some(msg!("a forwarded message"))),
 ];
 
 const fn filter(
@@ -1904,51 +1906,55 @@ const fn filter(
 }
 
 const FILTERS: &[FilterOption] = &[
-    filter("from:", "a user", &[]),
-    filter("-from:", "exclude a user", &[]),
-    filter("mentions:", "a user", &[]),
-    filter("-mentions:", "exclude a user", &[]),
+    filter("from:", msg!("a user"), &[]),
+    filter("-from:", msg!("exclude a user"), &[]),
+    filter("mentions:", msg!("a user"), &[]),
+    filter("-mentions:", msg!("exclude a user"), &[]),
     filter(
         "has:",
-        "image, video, link, file, embed, sound, poll, sticker, or forward",
+        msg!("image, video, link, file, embed, sound, poll, sticker, or forward"),
         HAS_VALUES,
     ),
     filter(
         "-has:",
-        "exclude image, video, link, file, embed, sound, poll, sticker, or forward",
+        msg!("exclude image, video, link, file, embed, sound, poll, sticker, or forward"),
         HAS_VALUES,
     ),
-    filter("before:", "a date or date range", &[]),
-    filter("on:", "a date or date range", &[]),
-    filter("during:", "a date or date range", &[]),
-    filter("after:", "a date or date range", &[]),
-    filter("in:", "a channel", &[]),
-    filter("-in:", "exclude a channel", &[]),
+    filter("before:", msg!("a date or date range"), &[]),
+    filter("on:", msg!("a date or date range"), &[]),
+    filter("during:", msg!("a date or date range"), &[]),
+    filter("after:", msg!("a date or date range"), &[]),
+    filter("in:", msg!("a channel"), &[]),
+    filter("-in:", msg!("exclude a channel"), &[]),
     filter(
         "pinned:",
-        "true or false",
+        msg!("true or false"),
         &[("true", None), ("false", None)],
     ),
     filter(
         "author-type:",
-        "user, bot, or webhook",
+        msg!("user, bot, or webhook"),
         &[("user", None), ("bot", None), ("webhook", None)],
     ),
-    filter("link:", "a hostname, e.g. example.com", &[]),
-    filter("-link:", "exclude a hostname, e.g. example.com", &[]),
-    filter("filename:", "part of an attachment filename", &[]),
-    filter("-filename:", "exclude part of an attachment filename", &[]),
-    filter("ext:", "a file extension, e.g. png", &[]),
-    filter("-ext:", "exclude a file extension, e.g. png", &[]),
+    filter("link:", msg!("a hostname, e.g. example.com"), &[]),
+    filter("-link:", msg!("exclude a hostname, e.g. example.com"), &[]),
+    filter("filename:", msg!("part of an attachment filename"), &[]),
+    filter(
+        "-filename:",
+        msg!("exclude part of an attachment filename"),
+        &[],
+    ),
+    filter("ext:", msg!("a file extension, e.g. png"), &[]),
+    filter("-ext:", msg!("exclude a file extension, e.g. png"), &[]),
     filter(
         "sort:",
-        "timestamp or relevance",
-        &[("timestamp", Some("Default")), ("relevance", None)],
+        msg!("timestamp or relevance"),
+        &[("timestamp", Some(msg!("Default"))), ("relevance", None)],
     ),
     filter(
         "order:",
-        "asc or desc",
-        &[("desc", Some("Default")), ("asc", None)],
+        msg!("asc or desc"),
+        &[("desc", Some(msg!("Default"))), ("asc", None)],
     ),
 ];
 
@@ -1985,7 +1991,7 @@ impl FilterOption {
     fn suggestion(&self, replace: Range<usize>) -> Suggestion {
         Suggestion {
             label: self.syntax.to_owned(),
-            detail: Some(self.detail.to_owned()),
+            detail: Some(t(self.detail).to_owned()),
             insert: self.syntax.to_owned(),
             replace,
             id: None,
@@ -2080,11 +2086,16 @@ pub fn search_suggestions(app: &App, text: &str, cursor: usize) -> Vec<Suggestio
                         .filter(|(value, detail)| {
                             value.contains(term.as_str())
                                 || detail.is_some_and(|detail| {
-                                    detail.to_lowercase().contains(term.as_str())
+                                    t(detail).to_lowercase().contains(term.as_str())
                                 })
                         })
                         .map(|(value, detail)| {
-                            row(value, (*value).to_owned(), detail.map(str::to_owned), None)
+                            row(
+                                value,
+                                (*value).to_owned(),
+                                detail.map(|detail| t(detail).to_owned()),
+                                None,
+                            )
                         })
                         .collect(),
                 )
@@ -2361,9 +2372,9 @@ fn channel_candidates<'a>(
 fn date_words(term: &str, now: Option<OffsetDateTime>, offset: UtcOffset) -> Vec<(String, String)> {
     if term.is_empty() {
         return vec![
-            ("today".to_owned(), "Today".to_owned()),
-            ("yesterday".to_owned(), "Yesterday".to_owned()),
-            ("now".to_owned(), "now".to_owned()),
+            ("today".to_owned(), t(msg!("Today")).to_owned()),
+            ("yesterday".to_owned(), t(msg!("Yesterday")).to_owned()),
+            ("now".to_owned(), t(msg!("now")).to_owned()),
         ];
     }
     let mut words: Vec<String> = ["today", "yesterday", "week", "month", "year"]

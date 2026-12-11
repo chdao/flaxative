@@ -3,6 +3,7 @@
 //! selected), half transparent when disabled, with "Only moderators can apply this tag." over
 //! a moderated tag.
 
+use flaxative_i18n::{msg, t};
 use fluxer_proto::models::ForumTag;
 use iced::widget::{button, container, row, text};
 use iced::{Center, Padding, Pixels, border};
@@ -16,7 +17,7 @@ use crate::widgets::emoji::{self, EmojiImages};
 use crate::widgets::message_content::reactions::{from_reaction, to_widget_emoji};
 
 /// `MODERATED_TAG_HINT_DESCRIPTOR`.
-pub const MODERATED_HINT: &str = "Only moderators can apply this tag.";
+pub const MODERATED_HINT: &str = msg!("Only moderators can apply this tag.");
 
 /// `.tag { max-width: 12rem }`.
 pub const MAX_WIDTH: f32 = 192.0;
@@ -159,7 +160,7 @@ pub fn pill_with<'a, M: Clone + 'a>(
     if tag.moderated {
         crate::widgets::tooltip::tooltip_for(
             element,
-            MODERATED_HINT,
+            t(MODERATED_HINT),
             iced::widget::tooltip::Position::Top,
         )
         .into()
@@ -175,7 +176,7 @@ pub fn clear_button<'a, M: Clone + 'a>(on_press: M) -> Element<'a, M> {
             glyph(IconName::X, 12.0, |theme: &Theme| theme
                 .colors()
                 .text_primary_muted),
-            text(super::toolbar::CLEAR)
+            text(t(super::toolbar::CLEAR))
                 .size(SIZE)
                 .line_height(Pixels(LINE))
                 .font(FONT_SANS_SEMIBOLD),

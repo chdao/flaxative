@@ -6,6 +6,7 @@
 //! client does not have and the server did not send, "Original message failed to load".
 
 use flaxative_core::{App, Avatar};
+use flaxative_i18n::{msg, t};
 use fluxer_proto::{Message as ProtoMessage, Snowflake};
 use iced::advanced::layout::{self, Layout};
 use iced::advanced::renderer::{self, Quad};
@@ -27,11 +28,11 @@ use crate::widgets::rich_text::{self, parse_message};
 use crate::widgets::{avatar, popout};
 
 /// `ORIGINAL_MESSAGE_WAS_DELETED_DESCRIPTOR`.
-pub const DELETED_TEXT: &str = "Original message was deleted";
+pub const DELETED_TEXT: &str = msg!("Original message was deleted");
 /// `ORIGINAL_MESSAGE_FAILED_TO_LOAD_DESCRIPTOR`.
-pub const FAILED_TEXT: &str = "Original message failed to load";
+pub const FAILED_TEXT: &str = msg!("Original message failed to load");
 /// `MESSAGE_CONTAINS_ATTACHED_MEDIA_DESCRIPTOR`.
-pub const MEDIA_TEXT: &str = "Message contains attached media";
+pub const MEDIA_TEXT: &str = msg!("Message contains attached media");
 /// `<Avatar size={16}>` (#211).
 pub const AVATAR_SIZE: f32 = 16.0;
 /// `--message-reply-height`: 1.125rem.
@@ -98,16 +99,17 @@ pub struct LoadedReply {
 }
 
 impl ReplyPreview {
-    /// The text of the line after the name: the target's content, or the state's string.
+    /// The text of the line after the name: the target's content, or the state's string in
+    /// the interface language.
     #[must_use]
     pub fn text(&self) -> String {
         match self {
             Self::Loaded(reply) => reply
                 .content
                 .clone()
-                .unwrap_or_else(|| MEDIA_TEXT.to_owned()),
-            Self::Deleted => DELETED_TEXT.to_owned(),
-            Self::Failed { .. } => FAILED_TEXT.to_owned(),
+                .unwrap_or_else(|| t(MEDIA_TEXT).to_owned()),
+            Self::Deleted => t(DELETED_TEXT).to_owned(),
+            Self::Failed { .. } => t(FAILED_TEXT).to_owned(),
         }
     }
 }
@@ -331,9 +333,9 @@ fn link_style(theme: &Theme, status: button::Status) -> button::Style {
     }
 }
 
-/// `.repliedItalic`.
+/// `.repliedItalic`: `label` (source text) in italics, in the interface language.
 fn italic<'a>(label: &'static str) -> Element<'a, Message> {
-    text(label)
+    text(t(label))
         .size(FONT_SIZE)
         .line_height(LineHeight::Absolute(Pixels(HEIGHT)))
         .font(FONT_SANS_ITALIC)

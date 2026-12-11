@@ -4,6 +4,7 @@
 //! Which of them show follows the input-button settings (`Accessibility.show*Button`).
 
 use flaxative_core::chat::{ChatSettingChange, ChatSettings};
+use flaxative_i18n::{msg, t};
 use iced::Rectangle;
 use iced::widget::tooltip::Position;
 use iced::widget::{button, container, svg};
@@ -42,27 +43,28 @@ impl InputButton {
         Self::Send,
     ];
 
-    /// The tooltip and accessible name.
+    /// The tooltip and accessible name: source text, drawn translated.
     #[must_use]
     pub const fn label(self) -> &'static str {
         match self {
-            Self::Gifs => "GIFs",
-            Self::Media => "Media",
-            Self::Stickers => "Stickers",
-            Self::Emojis => "Emojis",
-            Self::Send => "Send message",
+            Self::Gifs => msg!("GIFs"),
+            Self::Media => msg!("Media"),
+            Self::Stickers => msg!("Stickers"),
+            Self::Emojis => msg!("Emojis"),
+            Self::Send => msg!("Send message"),
         }
     }
 
-    /// The label of its switch in the plus menu's "Customize" submenu.
+    /// The label of its switch in the plus menu's "Customize" submenu: source text, drawn
+    /// translated.
     #[must_use]
     pub const fn customize_label(self) -> &'static str {
         match self {
-            Self::Gifs => "Show GIFs button",
-            Self::Media => "Show media button",
-            Self::Stickers => "Show stickers button",
-            Self::Emojis => "Show emoji button",
-            Self::Send => "Show send button",
+            Self::Gifs => msg!("Show GIFs button"),
+            Self::Media => msg!("Show media button"),
+            Self::Stickers => msg!("Show stickers button"),
+            Self::Emojis => msg!("Show emoji button"),
+            Self::Send => msg!("Show send button"),
         }
     }
 
@@ -176,7 +178,7 @@ pub fn expression_button<'a, Message: Clone + 'a>(
     // As for the plus button, the trigger takes the click.
     let glyph = styled_button(
         button.icon(),
-        button.label(),
+        t(button.label()),
         None::<Message>,
         selected,
         false,

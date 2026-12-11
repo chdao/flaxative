@@ -190,6 +190,7 @@ mod tests {
             "assets/flaxative-ui/flags/README.md",
             "assets/flaxative-ui/fonts/LICENSE-IBM-PLEX.txt",
             "assets/flaxative-ui/fonts/NOTICE.md",
+            "assets/flaxative-ui/fonts/LICENSE-NOTO-SANS-CJK.txt",
             "assets/flaxative-ui/icons/LICENSE-PHOSPHOR.txt",
             "assets/flaxative-ui/syntaxes/LICENSES/bat.txt",
             "assets/flaxative-ui/syntaxes/README.md",

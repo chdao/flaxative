@@ -33,6 +33,7 @@ use flaxative_core::shell::{
     BackendKind, KeyCombo, KeybindAction, ShellAction, ShortcutAction, keybinds::conflicts,
 };
 use flaxative_core::{App, SettingsTab, UserAction};
+use flaxative_i18n::{msg, t, tc, tf};
 use iced::widget::{Column, Row, button, column, container, row, space, svg, text, toggler};
 use iced::{Border, Center, Fill, Length, Padding, Pixels, Shadow};
 
@@ -45,31 +46,34 @@ use crate::widgets::button as form_button;
 use crate::widgets::keybind_recorder;
 
 /// `CUSTOM_SHORTCUTS_DESCRIPTOR`.
-pub const CUSTOM_TITLE: &str = "Custom shortcuts";
+pub const CUSTOM_TITLE: &str = msg!("Custom shortcuts");
 /// `SHORTCUTS_ARE_PAUSED_WHILE_RECORDING_DESCRIPTOR`.
-pub const CUSTOM_SUBTITLE: &str = "Shortcuts are paused while recording.";
+pub const CUSTOM_SUBTITLE: &str = msg!("Shortcuts are paused while recording.");
 /// The custom list's "Add shortcut".
-pub const ADD: &str = "Add shortcut";
+pub const ADD: &str = msg!("Add shortcut");
 /// `RESET_TO_DEFAULTS_DESCRIPTOR`.
-pub const RESET: &str = "Reset to defaults";
+pub const RESET: &str = msg!("Reset to defaults");
 /// `NO_SHORTCUT_SET_DESCRIPTOR`: an action without a combo.
-pub const NO_SHORTCUT: &str = "No shortcut set";
+pub const NO_SHORTCUT: &str = msg!("No shortcut set");
 /// The row menu's "Global shortcut".
-pub const GLOBAL: &str = "Global shortcut";
+pub const GLOBAL: &str = msg!("Global shortcut");
 /// The recorder's title, "Edit shortcut".
-pub const RECORDER_TITLE: &str = "Edit shortcut";
+pub const RECORDER_TITLE: &str = msg!("Edit shortcut");
 /// The recorder's hint, without the original's gamepad clause (spec §8.5).
-pub const RECORDER_HINT: &str = "Press a key or mouse button to bind. Escape cancels.";
+pub const RECORDER_HINT: &str = msg!("Press a key or mouse button to bind. Escape cancels.");
 /// The recorder while it waits, "Press a shortcut…".
-pub const RECORDING: &str = "Press a shortcut…";
+pub const RECORDING: &str = msg!("Press a shortcut…");
 /// The recorder's "Done", which stops it.
-pub const DONE: &str = "Done";
+pub const DONE: &str = msg!("Done");
 
-/// "Conflicts with {label}".
+/// "Conflicts with {label}", the other action's label in the interface language.
 #[must_use]
-pub fn conflict_text(label: &str) -> String {
-    format!("Conflicts with {label}")
+pub fn conflict_text(label: &'static str) -> String {
+    tf!(CONFLICTS_WITH, conflictLabel = t(label))
 }
+
+/// The original's message of [`conflict_text`] (`CustomKeybindRow.tsx`).
+const CONFLICTS_WITH: &str = msg!("Conflicts with {conflictLabel}");
 
 /// What Ctrl+/ and Ctrl+Shift+H do: open the settings on this page.
 #[must_use]
@@ -248,7 +252,7 @@ pub fn model(app: &App) -> KeybindsModel {
             });
             KeybindRow {
                 action,
-                label: action.label(),
+                label: action.source_label(),
                 combos: keybinds
                     .effective(action)
                     .iter()
@@ -259,7 +263,7 @@ pub fn model(app: &App) -> KeybindsModel {
                     .collect(),
                 recording: app.machine.shell.recording == Some(action),
                 custom: keybinds.custom.contains_key(&action),
-                conflict: conflict.map(|other| conflict_text(other.label())),
+                conflict: conflict.map(|other| conflict_text(other.source_label())),
                 hint: row_hint(app, action, HintPlace::Row),
                 note: note(app, action),
             }
@@ -275,6 +279,31 @@ pub fn model(app: &App) -> KeybindsModel {
 // Key caps (`formatKeyComboParts`, `formatPrimaryKeySymbol` of `KeybindUtils.ts`)
 // ---------------------------------------------------------------------------------------
 
+/// The modifiers' caps (`SHIFT_KEY_DESCRIPTOR`, `CTRL_DESCRIPTOR`, `ALT_DESCRIPTOR`,
+/// `WIN_DESCRIPTOR`), the source text: [`modifier_name`] compares them, a cap shows `t` of it.
+const SHIFT: &str = msg!("Shift");
+const CTRL: &str = msg!("Ctrl");
+const ALT: &str = msg!("Alt");
+const WIN: &str = msg!("Win");
+/// `SPACE_DESCRIPTOR`, `ENTER_DESCRIPTOR`, `ESC_DESCRIPTOR`, `TAB_DESCRIPTOR`.
+const SPACE: &str = msg!("Space");
+const ENTER: &str = msg!("Enter");
+const ESC: &str = msg!("Esc");
+const TAB: &str = msg!("Tab");
+/// The context of the original's key names (`keyboard-key-name`).
+const KEY_NAME: &str = "keyboard-key-name";
+/// The context of the original's mouse button names (`mouse-button-name`).
+const MOUSE_BUTTON_NAME: &str = "mouse-button-name";
+/// `LEFT_KEY_DESCRIPTOR`, `RIGHT_KEY_DESCRIPTOR`: both sides of one modifier.
+const LEFT_KEY: &str = msg!(ctx: "keyboard-key-name", "Left {keyName}");
+const RIGHT_KEY: &str = msg!(ctx: "keyboard-key-name", "Right {keyName}");
+/// `NUMPAD_KEY_DESCRIPTOR`.
+const NUMPAD_KEY: &str = msg!(ctx: "keyboard-key-name", "Numpad {keyName}");
+/// `LAUNCH_APP_DESCRIPTOR`.
+const LAUNCH_APP: &str = msg!(ctx: "keyboard-key-name", "Launch app {appNumber}");
+/// `MOUSE_BUTTON_DESCRIPTOR`: a button [`MOUSE_BUTTONS`] does not name.
+const MOUSE_BUTTON: &str = msg!(ctx: "mouse-button-name", "Mouse button {button}");
+
 /// The key caps of a combo (`formatKeyComboParts`, not on macOS): Ctrl, Win, Shift, Alt,
 /// then the key or the mouse button; "Left Shift", "Right Shift" for both sides of one
 /// modifier.
@@ -283,28 +312,32 @@ pub fn combo_caps(combo: &KeyCombo) -> Vec<String> {
     let mut caps: Vec<String> = Vec::new();
     if combo.modifier_only && combo.both_sides {
         let name = if combo.shift {
-            Some("Shift")
+            Some(SHIFT)
         } else if combo.ctrl {
-            Some("Ctrl")
+            Some(CTRL)
         } else if combo.alt {
-            Some("Alt")
+            Some(ALT)
         } else if combo.meta {
-            Some("Win")
+            Some(WIN)
         } else {
             None
         };
         if let Some(name) = name {
-            return vec![format!("Left {name}"), format!("Right {name}")];
+            let name = t(name);
+            return vec![
+                tf!(ctx: KEY_NAME, LEFT_KEY, keyName = name),
+                tf!(ctx: KEY_NAME, RIGHT_KEY, keyName = name),
+            ];
         }
     }
     for (on, name) in [
-        (combo.ctrl, "Ctrl"),
-        (combo.meta, "Win"),
-        (combo.shift, "Shift"),
-        (combo.alt, "Alt"),
+        (combo.ctrl, CTRL),
+        (combo.meta, WIN),
+        (combo.shift, SHIFT),
+        (combo.alt, ALT),
     ] {
         if on {
-            caps.push(name.to_owned());
+            caps.push(t(name).to_owned());
         }
     }
     if let Some(button) = combo.mouse_button {
@@ -332,13 +365,9 @@ pub fn combo_caps(combo: &KeyCombo) -> Vec<String> {
 #[must_use]
 pub fn chord_caps(chord: Chord) -> Vec<String> {
     let mut caps = Vec::new();
-    for (on, name) in [
-        (chord.ctrl, "Ctrl"),
-        (chord.shift, "Shift"),
-        (chord.alt, "Alt"),
-    ] {
+    for (on, name) in [(chord.ctrl, CTRL), (chord.shift, SHIFT), (chord.alt, ALT)] {
         if on {
-            caps.push(name.to_owned());
+            caps.push(t(name).to_owned());
         }
     }
     let key = match chord.key {
@@ -357,25 +386,30 @@ pub fn chord_caps(chord: Chord) -> Vec<String> {
     caps
 }
 
-/// `MOUSE_BUTTON_DESCRIPTORS`.
+/// `MOUSE_BUTTON_DESCRIPTORS`, by the DOM's button number.
+const MOUSE_BUTTONS: [&str; 5] = [
+    msg!(ctx: "mouse-button-name", "Left mouse button"),
+    msg!(ctx: "mouse-button-name", "Middle mouse button"),
+    msg!(ctx: "mouse-button-name", "Right mouse button"),
+    msg!(ctx: "mouse-button-name", "Mouse back button"),
+    msg!(ctx: "mouse-button-name", "Mouse forward button"),
+];
+
+/// A mouse button's cap (`formatMouseButton`).
 fn mouse_button_name(button: u8) -> String {
-    match button {
-        0 => "Left mouse button".to_owned(),
-        1 => "Middle mouse button".to_owned(),
-        2 => "Right mouse button".to_owned(),
-        3 => "Mouse back button".to_owned(),
-        4 => "Mouse forward button".to_owned(),
-        other => format!("Mouse button {other}"),
+    match MOUSE_BUTTONS.get(usize::from(button)) {
+        Some(name) => tc(MOUSE_BUTTON_NAME, name).to_owned(),
+        None => tf!(ctx: MOUSE_BUTTON_NAME, MOUSE_BUTTON, button = button),
     }
 }
 
-/// The modifier a key name stands for, as its cap.
+/// The modifier a key name stands for, as its cap's source text.
 fn modifier_name(key: &str) -> Option<&'static str> {
     Some(match key {
-        "Shift" | "ShiftLeft" | "ShiftRight" => "Shift",
-        "Control" | "ControlLeft" | "ControlRight" => "Ctrl",
-        "Alt" | "AltLeft" | "AltRight" => "Alt",
-        "Meta" | "MetaLeft" | "MetaRight" => "Win",
+        "Shift" | "ShiftLeft" | "ShiftRight" => SHIFT,
+        "Control" | "ControlLeft" | "ControlRight" => CTRL,
+        "Alt" | "AltLeft" | "AltRight" => ALT,
+        "Meta" | "MetaLeft" | "MetaRight" => WIN,
         _ => return None,
     })
 }
@@ -383,50 +417,50 @@ fn modifier_name(key: &str) -> Option<&'static str> {
 /// `isPrimaryKeyAlreadyRepresentedByModifier`.
 fn represented_by_modifier(raw: &str, combo: &KeyCombo) -> bool {
     match modifier_name(raw) {
-        Some("Shift") => combo.shift,
-        Some("Ctrl") => combo.ctrl,
-        Some("Alt") => combo.alt,
-        Some("Win") => combo.meta,
+        Some(SHIFT) => combo.shift,
+        Some(CTRL) => combo.ctrl,
+        Some(ALT) => combo.alt,
+        Some(WIN) => combo.meta,
         _ => false,
     }
 }
 
-/// `KEY_DESCRIPTORS`.
+/// `KEY_DESCRIPTORS`: the source text, marked with the `keyboard-key-name` context.
 fn described_key(raw: &str) -> Option<&'static str> {
     Some(match raw {
-        "PageUp" => "Page up",
-        "PageDown" => "Page down",
-        "PrintScreen" => "Print screen",
-        "ScrollLock" => "Scroll lock",
-        "Pause" | "Break" => "Pause / Break",
-        "NumLock" => "Num lock",
-        "ContextMenu" => "Menu",
-        "Home" => "Home",
-        "End" => "End",
-        "Insert" => "Insert",
-        "Delete" => "Delete",
-        "AudioVolumeMute" => "Volume mute",
-        "AudioVolumeDown" => "Volume down",
-        "AudioVolumeUp" => "Volume up",
-        "MediaTrackNext" => "Media next",
-        "MediaTrackPrevious" => "Media previous",
-        "MediaStop" => "Media stop",
-        "MediaPlayPause" => "Media play/pause",
-        "BrowserBack" => "Browser back",
-        "BrowserForward" => "Browser forward",
-        "BrowserRefresh" => "Browser refresh",
-        "BrowserStop" => "Browser stop",
-        "BrowserSearch" => "Browser search",
-        "BrowserFavorites" => "Browser favorites",
-        "BrowserHome" => "Browser home",
-        "LaunchMail" => "Launch mail",
-        "LaunchMediaPlayer" => "Launch media",
-        "Power" => "Power",
-        "Sleep" => "Sleep",
-        "WakeUp" => "Wake up",
-        "Convert" => "Convert",
-        "NonConvert" => "Non-convert",
-        "KanaMode" => "Kana",
+        "PageUp" => msg!(ctx: "keyboard-key-name", "Page up"),
+        "PageDown" => msg!(ctx: "keyboard-key-name", "Page down"),
+        "PrintScreen" => msg!(ctx: "keyboard-key-name", "Print screen"),
+        "ScrollLock" => msg!(ctx: "keyboard-key-name", "Scroll lock"),
+        "Pause" | "Break" => msg!(ctx: "keyboard-key-name", "Pause / Break"),
+        "NumLock" => msg!(ctx: "keyboard-key-name", "Num lock"),
+        "ContextMenu" => msg!(ctx: "keyboard-key-name", "Menu"),
+        "Home" => msg!(ctx: "keyboard-key-name", "Home"),
+        "End" => msg!(ctx: "keyboard-key-name", "End"),
+        "Insert" => msg!(ctx: "keyboard-key-name", "Insert"),
+        "Delete" => msg!(ctx: "keyboard-key-name", "Delete"),
+        "AudioVolumeMute" => msg!(ctx: "keyboard-key-name", "Volume mute"),
+        "AudioVolumeDown" => msg!(ctx: "keyboard-key-name", "Volume down"),
+        "AudioVolumeUp" => msg!(ctx: "keyboard-key-name", "Volume up"),
+        "MediaTrackNext" => msg!(ctx: "keyboard-key-name", "Media next"),
+        "MediaTrackPrevious" => msg!(ctx: "keyboard-key-name", "Media previous"),
+        "MediaStop" => msg!(ctx: "keyboard-key-name", "Media stop"),
+        "MediaPlayPause" => msg!(ctx: "keyboard-key-name", "Media play/pause"),
+        "BrowserBack" => msg!(ctx: "keyboard-key-name", "Browser back"),
+        "BrowserForward" => msg!(ctx: "keyboard-key-name", "Browser forward"),
+        "BrowserRefresh" => msg!(ctx: "keyboard-key-name", "Browser refresh"),
+        "BrowserStop" => msg!(ctx: "keyboard-key-name", "Browser stop"),
+        "BrowserSearch" => msg!(ctx: "keyboard-key-name", "Browser search"),
+        "BrowserFavorites" => msg!(ctx: "keyboard-key-name", "Browser favorites"),
+        "BrowserHome" => msg!(ctx: "keyboard-key-name", "Browser home"),
+        "LaunchMail" => msg!(ctx: "keyboard-key-name", "Launch mail"),
+        "LaunchMediaPlayer" => msg!(ctx: "keyboard-key-name", "Launch media"),
+        "Power" => msg!(ctx: "keyboard-key-name", "Power"),
+        "Sleep" => msg!(ctx: "keyboard-key-name", "Sleep"),
+        "WakeUp" => msg!(ctx: "keyboard-key-name", "Wake up"),
+        "Convert" => msg!(ctx: "keyboard-key-name", "Convert"),
+        "NonConvert" => msg!(ctx: "keyboard-key-name", "Non-convert"),
+        "KanaMode" => msg!(ctx: "keyboard-key-name", "Kana"),
         _ => return None,
     })
 }
@@ -435,7 +469,7 @@ fn described_key(raw: &str) -> Option<&'static str> {
 fn numpad_key(raw: &str) -> Option<String> {
     let rest = raw.strip_prefix("Numpad")?;
     let name = match rest {
-        "Enter" => "Enter",
+        "Enter" => t(ENTER),
         "Decimal" => ".",
         "Add" => "+",
         "Subtract" => "-",
@@ -446,24 +480,24 @@ fn numpad_key(raw: &str) -> Option<String> {
         digit if digit.len() == 1 && digit.chars().all(|c| c.is_ascii_digit()) => digit,
         _ => return None,
     };
-    Some(format!("Numpad {name}"))
+    Some(tf!(ctx: KEY_NAME, NUMPAD_KEY, keyName = name))
 }
 
 /// `formatPrimaryKeySymbol`, not on macOS.
 fn primary_key_symbol(raw: &str) -> String {
     if let Some(name) = modifier_name(raw) {
-        return name.to_owned();
+        return t(name).to_owned();
     }
     let fixed = match raw {
-        " " | "Spacebar" | "Space" => Some("Space"),
+        " " | "Spacebar" | "Space" => Some(t(SPACE)),
         "ArrowUp" => Some("▲"),
         "ArrowDown" => Some("▼"),
         "ArrowLeft" => Some("◀"),
         "ArrowRight" => Some("▶"),
-        "Escape" => Some("Esc"),
+        "Escape" => Some(t(ESC)),
         "Backspace" => Some("⌫"),
-        "Enter" | "Return" => Some("Enter"),
-        "Tab" => Some("Tab"),
+        "Enter" | "Return" => Some(t(ENTER)),
+        "Tab" => Some(t(TAB)),
         "Backquote" | "`" => Some("`"),
         "Quote" => Some("'"),
         "[" | "BracketLeft" => Some("["),
@@ -494,10 +528,10 @@ fn primary_key_symbol(raw: &str) -> String {
     if let Some(app) = raw.strip_prefix("LaunchApp")
         && matches!(app, "1" | "2")
     {
-        return format!("Launch app {app}");
+        return tf!(ctx: KEY_NAME, LAUNCH_APP, appNumber = app);
     }
     if let Some(described) = described_key(raw) {
-        return described.to_owned();
+        return tc(KEY_NAME, described).to_owned();
     }
     if raw.chars().count() == 1 {
         return raw.to_uppercase();
@@ -545,42 +579,48 @@ impl fmt::Debug for DefaultRow {
 /// order of their rows (`SECTION_DISPLAY_ORDER`, by label; a label not listed comes after,
 /// in the table's order).
 const SECTIONS: [(&str, &[&str]); 4] = [
-    ("Default shortcuts", &["Show keyboard shortcuts list"]),
     (
-        "Navigation",
+        msg!("Default shortcuts"),
+        &[msg!("Show keyboard shortcuts list")],
+    ),
+    (
+        msg!("Navigation"),
         &[
-            "Toggle quick switcher",
-            "Switch between communities",
-            "Switch between channels",
-            "Toggle between last community and DMs",
-            "Move back through viewed channel history",
-            "Move forward through viewed channel history",
-            "Jump between unread channels",
-            "Jump between unread channels with mentions",
-            "Jump to the current call",
-            "Create or join a community",
+            msg!("Toggle quick switcher"),
+            msg!("Switch between communities"),
+            msg!("Switch between channels"),
+            msg!("Toggle between last community and DMs"),
+            msg!("Move back through viewed channel history"),
+            msg!("Move forward through viewed channel history"),
+            msg!("Jump between unread channels"),
+            msg!("Jump between unread channels with mentions"),
+            msg!("Jump to the current call"),
+            msg!("Create or join a community"),
         ],
     ),
     (
-        "Chat",
+        msg!("Chat"),
         &[
-            "Focus the text area",
-            "Upload a file",
-            "Toggle saved media",
-            "Toggle pinned messages",
-            "Toggle the inbox",
-            "Toggle the member list or voice chat",
-            "Scroll chat up",
-            "Scroll chat down",
-            "Jump to the oldest unread message",
-            "Mark channel as read",
-            "Mark community as read",
-            "Mark top inbox channel as read",
-            "Start a group DM",
-            "Copy channel link",
+            msg!("Focus the text area"),
+            msg!("Upload a file"),
+            msg!("Toggle saved media"),
+            msg!("Toggle pinned messages"),
+            msg!("Toggle the inbox"),
+            msg!("Toggle the member list or voice chat"),
+            msg!("Scroll chat up"),
+            msg!("Scroll chat down"),
+            msg!("Jump to the oldest unread message"),
+            msg!("Mark channel as read"),
+            msg!("Mark community as read"),
+            msg!("Mark top inbox channel as read"),
+            msg!("Start a group DM"),
+            msg!("Copy channel link"),
         ],
     ),
-    ("Miscellaneous", &["Search messages", "Open help"]),
+    (
+        msg!("Miscellaneous"),
+        &[msg!("Search messages"), msg!("Open help")],
+    ),
 ];
 
 /// The section of a keybind of the fixed table (`section` of `InputKeybind.ts`); `None` for
@@ -588,7 +628,7 @@ const SECTIONS: [(&str, &[&str]); 4] = [
 fn section_of(command: &Command, label: &str) -> Option<usize> {
     use flaxative_core::NavAction;
     Some(match command {
-        Command::OpenKeybinds if label == "Show keyboard shortcuts list" => 0,
+        Command::OpenKeybinds if label == msg!("Show keyboard shortcuts list") => 0,
         Command::Switcher(_)
         | Command::Navigate(
             NavAction::Guild(_)
@@ -766,11 +806,11 @@ pub fn view<'a>(model: &KeybindsModel) -> Element<'a, Message> {
     let spacing = DARK.spacing;
     // `.customHeaderText { gap: 0.125rem }`
     let header = column![
-        text(CUSTOM_TITLE)
+        text(t(CUSTOM_TITLE))
             .size(TITLE_SIZE)
             .line_height(Pixels(TITLE_LINE_HEIGHT))
             .font(FONT_SANS_SEMIBOLD),
-        text(CUSTOM_SUBTITLE)
+        text(t(CUSTOM_SUBTITLE))
             .size(SMALL_SIZE)
             .line_height(Pixels(SMALL_LINE_HEIGHT))
             .style(muted),
@@ -789,7 +829,7 @@ pub fn view<'a>(model: &KeybindsModel) -> Element<'a, Message> {
 fn action_row<'a>(keybind_row: &KeybindRow) -> Element<'a, Message> {
     let action = keybind_row.action;
     let mut head = row![
-        text(keybind_row.label)
+        text(t(keybind_row.label))
             .size(LABEL_SIZE)
             .font(FONT_SANS_MEDIUM)
             .width(Fill)
@@ -797,14 +837,18 @@ fn action_row<'a>(keybind_row: &KeybindRow) -> Element<'a, Message> {
     .spacing(DARK.spacing.s2)
     .align_y(Center);
     if keybind_row.custom {
-        head = head.push(small_button(RESET, false, Message::ResetDefaults(action)));
+        head = head.push(small_button(
+            t(RESET),
+            false,
+            Message::ResetDefaults(action),
+        ));
     }
-    head = head.push(small_button(ADD, true, Message::Record(action)));
+    head = head.push(small_button(t(ADD), true, Message::Record(action)));
 
     let mut body = Column::new().spacing(8).width(Fill).push(head);
     if keybind_row.combos.is_empty() && !keybind_row.recording {
         body = body.push(
-            text(NO_SHORTCUT)
+            text(t(NO_SHORTCUT))
                 .size(SMALL_SIZE)
                 .line_height(Pixels(SMALL_LINE_HEIGHT))
                 .style(muted),
@@ -821,7 +865,7 @@ fn action_row<'a>(keybind_row: &KeybindRow) -> Element<'a, Message> {
     }
     if let Some(note) = keybind_row.note {
         body = body.push(
-            text(note)
+            text(t(note))
                 .size(SMALL_SIZE)
                 .line_height(Pixels(SMALL_LINE_HEIGHT))
                 .style(muted),
@@ -849,7 +893,7 @@ fn combo_line<'a>(action: ShortcutAction, index: usize, combo: &ComboView) -> El
     if let Some(global) = combo.global {
         line = line.push(
             row![
-                text(GLOBAL)
+                text(t(GLOBAL))
                     .size(SMALL_SIZE)
                     .line_height(Pixels(SMALL_LINE_HEIGHT))
                     .style(muted),
@@ -883,14 +927,14 @@ fn combo_line<'a>(action: ShortcutAction, index: usize, combo: &ComboView) -> El
 /// the box in `--status-danger`, "Done".
 fn recording_box<'a>() -> Element<'a, Message> {
     let header = column![
-        text(RECORDER_TITLE).size(15).font(FONT_SANS_SEMIBOLD),
-        text(RECORDER_HINT)
+        text(t(RECORDER_TITLE)).size(15).font(FONT_SANS_SEMIBOLD),
+        text(t(RECORDER_HINT))
             .size(13)
             .line_height(Pixels(18.0))
             .style(muted),
     ]
     .spacing(4);
-    let recorder_box = container(text(RECORDING).size(15).font(FONT_SANS_SEMIBOLD).style(
+    let recorder_box = container(text(t(RECORDING)).size(15).font(FONT_SANS_SEMIBOLD).style(
         |theme: &Theme| text::Style {
             color: Some(theme.colors().status_danger),
         },
@@ -912,7 +956,7 @@ fn recording_box<'a>() -> Element<'a, Message> {
     });
     let done = row![
         space().width(Fill),
-        small_button(DONE, false, Message::CancelRecord)
+        small_button(t(DONE), false, Message::CancelRecord)
     ];
     let content = container(column![header, recorder_box, done].spacing(12).width(Fill))
         .padding(14)
@@ -960,7 +1004,7 @@ pub fn defaults_view<'a, M: 'a>(model: &DefaultsModel) -> Element<'a, M> {
             rows = rows.push(
                 container(
                     row![
-                        text(default_row.label)
+                        text(t(default_row.label))
                             .size(LABEL_SIZE)
                             .width(Fill),
                         chords
@@ -980,7 +1024,7 @@ pub fn defaults_view<'a, M: 'a>(model: &DefaultsModel) -> Element<'a, M> {
         ));
         sections = sections.push(
             column![
-                text(section.title)
+                text(t(section.title))
                     .size(LABEL_SIZE)
                     .font(FONT_SANS_SEMIBOLD),
                 card

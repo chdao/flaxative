@@ -9,6 +9,7 @@
 
 use flaxative_core::selectors::crosspost_nudge;
 use flaxative_core::{App, UserAction};
+use flaxative_i18n::{msg, t};
 use fluxer_proto::Snowflake;
 use iced::widget::text::LineHeight;
 use iced::widget::{button, container, row, svg, text};
@@ -21,13 +22,13 @@ use crate::theme::icons::{self, IconName};
 use crate::theme::tokens::DARK;
 
 /// `SHARE_WITH_FOLLOWERS_DESCRIPTOR`.
-pub const LABEL: &str = "Not sent to followers yet.";
+pub const LABEL: &str = msg!("Not sent to followers yet.");
 /// `PUBLISH_DESCRIPTOR` of the nudge.
-pub const PUBLISH: &str = "Publish";
+pub const PUBLISH: &str = msg!("Publish");
 /// `DONT_SHOW_AGAIN_DESCRIPTOR`.
-pub const DONT_SHOW_AGAIN: &str = "Don't show again";
+pub const DONT_SHOW_AGAIN: &str = msg!("Don't show again");
 /// `DISMISS_DESCRIPTOR`: the X's label.
-pub const DISMISS: &str = "Dismiss";
+pub const DISMISS: &str = msg!("Dismiss");
 
 /// `.row { margin-block-start: 0.25rem; gap: 0.25rem 1rem; font-size: 0.875rem;
 /// line-height: 1.25rem }`.
@@ -90,7 +91,7 @@ pub fn update(message: Message, shift: bool) -> Vec<UserAction> {
 /// The nudge under `message_id`.
 pub fn view<'a>(channel_id: Snowflake, message_id: Snowflake) -> Element<'a, Message> {
     let label = |content: &'static str| {
-        text(content)
+        text(t(content))
             .size(TEXT_SIZE)
             .line_height(LineHeight::Absolute(Pixels(LINE)))
     };

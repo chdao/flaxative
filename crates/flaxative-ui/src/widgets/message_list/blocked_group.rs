@@ -15,9 +15,10 @@ use std::collections::HashMap;
 use flaxative_core::selectors::{MessageListItem, blocked_group_label};
 use fluxer_proto::Snowflake;
 use iced::widget::{button, container, text};
-use iced::{Center, Fill, Padding, Pixels};
+use iced::{Fill, Padding, Pixels};
 
 use crate::Element;
+use crate::screens::login::centred;
 use crate::theme::Theme;
 use crate::theme::fonts::FONT_SANS_MEDIUM;
 
@@ -169,14 +170,12 @@ pub fn view<'a, Message: Clone + 'a>(
     model: &BlockedGroupView,
     on_press: Message,
 ) -> Element<'a, Message> {
-    let toggle = button(
+    let toggle = button(centred(
         text(model.label.clone())
             .size(LABEL_SIZE)
             .line_height(Pixels(LABEL_LINE_HEIGHT))
-            .font(FONT_SANS_MEDIUM)
-            .width(Fill)
-            .align_x(Center),
-    )
+            .font(FONT_SANS_MEDIUM),
+    ))
     .width(Fill)
     .padding([PADDING_Y, PADDING_X])
     .on_press(on_press)

@@ -49,6 +49,7 @@ use flaxative_core::chat::port::FileRef;
 use flaxative_core::cosmetics::{CosmeticsError, GuildNameplates, permissions};
 use flaxative_core::selectors::cosmetics::{BannerRow, BannersTab, banners_tab};
 use flaxative_core::{App, MediaImage, UserAction};
+use flaxative_i18n::{msg, t, tf};
 use fluxer_proto::Snowflake;
 use fluxer_proto::models::{CatalogueLimits, NAMEPLATE_NAME_MAX};
 use iced::widget::image::Handle;
@@ -67,32 +68,34 @@ use crate::widgets::button as buttons;
 use crate::widgets::text_input::{error_text, field, input};
 
 /// The tab's name (the spec's string; the shell's header shows it) and the page's description.
-pub const TITLE: &str = "Banners";
-pub const DESCRIPTION: &str = "Members can wear this community's banners behind their name in the member list, here and in the other communities they are in. Banners are cut to 5:1 from the middle.";
+pub const TITLE: &str = msg!("Banners");
+pub const DESCRIPTION: &str = msg!(
+    "Members can wear this community's banners behind their name in the member list, here and in the other communities they are in. Banners are cut to 5:1 from the middle."
+);
 /// The empty grid.
-pub const NO_BANNERS: &str = "This community has no banners yet.";
+pub const NO_BANNERS: &str = msg!("This community has no banners yet.");
 /// The upload's button, form and states.
-pub const UPLOAD_BANNER: &str = "Upload banner";
-pub const NAME_LABEL: &str = "Banner name";
-pub const NAME_PLACEHOLDER: &str = "Name your banner";
-pub const UPLOAD: &str = "Upload";
-pub const UPLOADING: &str = "Uploading…";
-pub const CANCEL: &str = "Cancel";
+pub const UPLOAD_BANNER: &str = msg!("Upload banner");
+pub const NAME_LABEL: &str = msg!("Banner name");
+pub const NAME_PLACEHOLDER: &str = msg!("Name your banner");
+pub const UPLOAD: &str = msg!("Upload");
+pub const UPLOADING: &str = msg!("Uploading…");
+pub const CANCEL: &str = msg!("Cancel");
 /// A banner's buttons; "Save" is the spec's string.
-pub const RENAME: &str = "Rename";
-pub const SAVE: &str = "Save";
-pub const DELETE: &str = "Delete";
-pub const DELETE_CONFIRM: &str = "Delete this banner? Everyone wearing it loses it.";
+pub const RENAME: &str = msg!("Rename");
+pub const SAVE: &str = msg!("Save");
+pub const DELETE: &str = msg!("Delete");
+pub const DELETE_CONFIRM: &str = msg!("Delete this banner? Everyone wearing it loses it.");
 /// The mark of an animated banner.
-pub const ANIMATED: &str = "Animated";
+pub const ANIMATED: &str = msg!("Animated");
 /// What a refused upload, rename or delete says, beside the server's own message.
-pub const BLOCKED_ERROR: &str = "This community blocks that banner.";
-pub const UNKNOWN_ERROR: &str = "That banner is no longer available.";
+pub const BLOCKED_ERROR: &str = msg!("This community blocks that banner.");
+pub const UNKNOWN_ERROR: &str = msg!("That banner is no longer available.");
 /// A 429 that named no wait; one that did says how long ([`cosmetics_picker::rate_limited_text`](crate::screens::main::cosmetics_picker::rate_limited_text)).
 pub const RATE_LIMITED_ERROR: &str = crate::screens::main::cosmetics_picker::RATE_LIMITED_SAVE;
 /// The list could not be fetched, and its button.
-pub const LOAD_ERROR: &str = "This community's banners could not be loaded.";
-pub const TRY_AGAIN: &str = "Try again";
+pub const LOAD_ERROR: &str = msg!("This community's banners could not be loaded.");
+pub const TRY_AGAIN: &str = msg!("Try again");
 
 /// The open dialog's filter of "Upload banner", the stored size the preview is drawn at, and
 /// the upload flow: the shared module's (personal name banners client plan, Task 7).
@@ -125,30 +128,32 @@ pub fn count_text(count: u32, limit: u32) -> String {
 /// "Worn by 1" … : how many memberships wear a banner.
 #[must_use]
 pub fn worn_by_text(count: u32) -> String {
-    format!("Worn by {count}")
+    tf!(msg!("Worn by {count}"), count = count)
 }
 
 /// "Uploaded by Ada L.".
 #[must_use]
 pub fn creator_text(name: &str) -> String {
-    format!("Uploaded by {name}")
+    tf!(msg!("Uploaded by {name}"), name = name)
 }
 
 /// A refused upload, rename or delete as the page shows it.
 #[must_use]
 pub fn error_text_for(error: &CosmeticsError, now: fluxer_proto::Timestamp) -> String {
     match error {
-        CosmeticsError::Blocked => BLOCKED_ERROR.to_owned(),
-        CosmeticsError::Unknown => UNKNOWN_ERROR.to_owned(),
+        CosmeticsError::Blocked => t(BLOCKED_ERROR).to_owned(),
+        CosmeticsError::Unknown => t(UNKNOWN_ERROR).to_owned(),
         CosmeticsError::RateLimited { .. } => {
             crate::screens::main::cosmetics_picker::rate_limited_text(error.retry_in(now))
         }
         CosmeticsError::Other(message) if !message.trim().is_empty() => message.clone(),
-        CosmeticsError::Other(_) => flaxative_core::channel_create::UNEXPECTED_ERROR.to_owned(),
+        CosmeticsError::Other(_) => t(flaxative_core::channel_create::UNEXPECTED_ERROR).to_owned(),
         // Only the personal banner requests answer these (personal name banners).
-        CosmeticsError::MaxPersonal => flaxative_core::cosmetics::personal::PERSONAL_MAX.to_owned(),
+        CosmeticsError::MaxPersonal => {
+            t(flaxative_core::cosmetics::personal::PERSONAL_MAX).to_owned()
+        }
         CosmeticsError::Busy { .. } => {
-            flaxative_core::cosmetics::personal::PERSONAL_BUSY.to_owned()
+            t(flaxative_core::cosmetics::personal::PERSONAL_BUSY).to_owned()
         }
     }
 }
@@ -550,7 +555,7 @@ pub fn view<'a>(
 ) -> Element<'a, Message> {
     // The shell's header names the tab; the page starts with what it is for and the count.
     let header = row![
-        container(description(DESCRIPTION)).width(Fill),
+        container(description(t(DESCRIPTION))).width(Fill),
         text(count_text(page.tab.count, page.tab.limit))
             .size(DESCRIPTION_SIZE)
             .line_height(LineHeight::Absolute(Pixels(DESCRIPTION_LINE)))
@@ -562,7 +567,7 @@ pub fn view<'a>(
     let mut page_column = Column::new().spacing(SECTION_GAP).push(header);
     if page.tab.can_upload && state.upload.is_none() {
         page_column = page_column.push(
-            buttons::primary(UPLOAD_BANNER)
+            buttons::primary(t(UPLOAD_BANNER))
                 .width(iced::Length::Shrink)
                 .padding([0, 12])
                 .on_press_maybe((!page.busy).then_some(Message::Upload)),
@@ -577,8 +582,8 @@ pub fn view<'a>(
     if page.failed {
         page_column = page_column.push(
             column![
-                error_text(LOAD_ERROR.to_owned()),
-                buttons::secondary(TRY_AGAIN)
+                error_text(t(LOAD_ERROR).to_owned()),
+                buttons::secondary(t(TRY_AGAIN))
                     .width(iced::Length::Shrink)
                     .padding([0, 12])
                     .on_press(Message::Retry),
@@ -587,7 +592,7 @@ pub fn view<'a>(
         );
     } else if page.tab.rows.is_empty() {
         if !page.loading {
-            page_column = page_column.push(description(NO_BANNERS));
+            page_column = page_column.push(description(t(NO_BANNERS)));
         }
     } else {
         let tiles = page
@@ -632,15 +637,15 @@ fn upload_form(form: &UploadForm) -> Element<'_, Message> {
     // From the press until a snapshot shows the store's answer.
     let sending = form.sending();
     let name = field(
-        NAME_LABEL,
-        input(NAME_PLACEHOLDER, &form.name)
+        t(NAME_LABEL),
+        input(t(NAME_PLACEHOLDER), &form.name)
             .on_input(Message::Name)
             .on_submit(Message::Submit),
         None,
     );
     let actions = row![
-        buttons::secondary(CANCEL).on_press(Message::CancelUpload),
-        buttons::primary(if sending { UPLOADING } else { UPLOAD })
+        buttons::secondary(t(CANCEL)).on_press(Message::CancelUpload),
+        buttons::primary(t(if sending { UPLOADING } else { UPLOAD }))
             .on_press_maybe((!sending && form.refused.is_none()).then_some(Message::Submit)),
     ]
     .spacing(BUTTONS_GAP);
@@ -691,7 +696,7 @@ fn tile<'a>(
                 .width(Fill),
         )
         .push(animated.then(|| {
-            text(ANIMATED)
+            text(t(ANIMATED))
                 .size(META_SIZE)
                 .font(FONT_SANS_MEDIUM)
                 .style(secondary)
@@ -723,12 +728,12 @@ fn tile<'a>(
     let controls: Element<'a, Message> = if let Some(renaming) = renaming {
         let sending = renaming.submitted.is_some();
         column![
-            input(NAME_PLACEHOLDER, &renaming.name)
+            input(t(NAME_PLACEHOLDER), &renaming.name)
                 .on_input(Message::RenameInput)
                 .on_submit(Message::SaveRename),
             row![
-                buttons::secondary(CANCEL).on_press(Message::CancelRename),
-                buttons::primary(SAVE).on_press_maybe((!sending).then_some(Message::SaveRename)),
+                buttons::secondary(t(CANCEL)).on_press(Message::CancelRename),
+                buttons::primary(t(SAVE)).on_press_maybe((!sending).then_some(Message::SaveRename)),
             ]
             .spacing(BUTTONS_GAP),
         ]
@@ -736,13 +741,13 @@ fn tile<'a>(
         .into()
     } else if state.deleting == Some(id) {
         column![
-            text(DELETE_CONFIRM)
+            text(t(DELETE_CONFIRM))
                 .size(META_SIZE)
                 .line_height(LineHeight::Relative(1.4))
                 .style(palette::text::default),
             row![
-                buttons::secondary(CANCEL).on_press(Message::CancelDelete),
-                buttons::secondary(DELETE)
+                buttons::secondary(t(CANCEL)).on_press(Message::CancelDelete),
+                buttons::secondary(t(DELETE))
                     .style(palette::button::danger)
                     .on_press_maybe((!busy).then_some(Message::ConfirmDelete)),
             ]
@@ -752,8 +757,8 @@ fn tile<'a>(
         .into()
     } else {
         row![
-            buttons::secondary(RENAME).on_press_maybe((!busy).then_some(Message::Rename(id))),
-            buttons::secondary(DELETE).on_press_maybe((!busy).then_some(Message::Delete(id))),
+            buttons::secondary(t(RENAME)).on_press_maybe((!busy).then_some(Message::Rename(id))),
+            buttons::secondary(t(DELETE)).on_press_maybe((!busy).then_some(Message::Delete(id))),
         ]
         .spacing(BUTTONS_GAP)
         .into()

@@ -29,6 +29,7 @@ use std::time::Duration;
 use flaxative_core::App;
 use flaxative_core::UserAction;
 use flaxative_core::chat::media::AudioPlayerModel;
+use flaxative_i18n::{msg, t, tf};
 use fluxer_proto::Snowflake;
 use iced::widget::text::{LineHeight, Wrapping};
 use iced::widget::tooltip::Position;
@@ -81,10 +82,10 @@ pub const SEEK_STEP: f32 = 0.05;
 pub const HEIGHT: f32 = PLAY + BAR + ACTION + 2.0 * GAP + 2.0 * PADDING + 2.0;
 
 /// `ADD_TO_FAVORITES_DESCRIPTOR`, `REMOVE_FROM_FAVORITES_DESCRIPTOR`.
-pub const ADD_TO_FAVORITES: &str = "Add to favorites";
-pub const REMOVE_FROM_FAVORITES: &str = "Remove from favorites";
+pub const ADD_TO_FAVORITES: &str = msg!("Add to favorites");
+pub const REMOVE_FROM_FAVORITES: &str = msg!("Remove from favorites");
 /// `DOWNLOAD_DESCRIPTOR`.
-pub const DOWNLOAD_TEXT: &str = "Download";
+pub const DOWNLOAD_TEXT: &str = msg!("Download");
 
 /// What the user did on the card.
 #[derive(Clone, Debug, PartialEq)]
@@ -231,10 +232,13 @@ impl Model {
         controls::rate_text(self.rate)
     }
 
-    /// "Playback speed: 1.5x" (`PLAYBACK_SPEED_DESCRIPTOR`).
+    /// "Playback speed: 1.5x" (`PLAYBACK_SPEED_DESCRIPTOR`), in the interface language.
     #[must_use]
     pub fn rate_tooltip(&self) -> String {
-        format!("Playback speed: {}", self.rate_text())
+        tf!(
+            "Playback speed: {formattedRate}",
+            formattedRate = self.rate_text()
+        )
     }
 
     /// A seek `delta` (a share of the length) from where it is, kept within 0 and 1.
@@ -817,9 +821,9 @@ fn card<'a>(model: &Model, hovered: bool) -> Element<'a, AttachmentMessage> {
         .align_y(Alignment::Center);
     if let Some(saved) = model.favorite {
         let (icon, label) = if saved {
-            (IconName::StarFill, REMOVE_FROM_FAVORITES)
+            (IconName::StarFill, t(REMOVE_FROM_FAVORITES))
         } else {
-            (IconName::StarRegular, ADD_TO_FAVORITES)
+            (IconName::StarRegular, t(ADD_TO_FAVORITES))
         };
         right = right.push(action_button(
             icon,
@@ -830,7 +834,7 @@ fn card<'a>(model: &Model, hovered: bool) -> Element<'a, AttachmentMessage> {
     if let Some(download) = &model.download {
         right = right.push(action_button(
             IconName::DownloadSimple,
-            DOWNLOAD_TEXT,
+            t(DOWNLOAD_TEXT),
             AttachmentMessage::Download {
                 url: download.url.clone(),
                 filename: download.filename.clone(),

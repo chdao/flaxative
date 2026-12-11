@@ -602,17 +602,15 @@ fn empty_view<'a>(empty: &EmptyState) -> Element<'a, Message> {
                     color: Some(theme.colors().text_tertiary),
                 }),
             space().height(16),
-            text(empty.title.clone())
-                .size(EMPTY_TITLE_SIZE)
-                .font(FONT_SANS_SEMIBOLD)
-                .align_x(Center),
+            crate::theme::fonts::centre_lines(
+                text(empty.title.clone())
+                    .size(EMPTY_TITLE_SIZE)
+                    .font(FONT_SANS_SEMIBOLD),
+            ),
             space().height(8),
-            container(
-                text(empty.body.clone())
-                    .align_x(Center)
-                    .width(Fill)
-                    .style(palette::text::muted),
-            )
+            container(crate::theme::fonts::centred(
+                text(empty.body.clone()).style(palette::text::muted),
+            ))
             .max_width(EMPTY_SUBTITLE_MAX),
         ]
         .align_x(Center),

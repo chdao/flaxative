@@ -1,0 +1,46 @@
+1
+staff
+Lobby
+general
+1
+news
+Hangout
+ada
+Charlie
+Forked
+In voice chat
+Hangout / Forked
+Stream Example Quest
+Charlie
+Example Quest
+25:07
+Hangout
+Search messages
+ada
+Charlie
+Example Quest
+Activity — 1
+Charlie
+Example Quest
+25:07
+Moderators — 1
+Charlie
+Example Quest
+Online — 1
+ada
+heads down
+Offline — 1
+relay
+Stream Example Quest
+STREAMING MODE
+Gaming
+Smooth 30 FPS at up to 720p
+Screen share
+Sharp text at 720p, up to 30 FPS
+Custom
+Dial in your own numbers
+Capture desktop audio
+Audio sources: Entire system
+Audio settings
+Hide preview thumbnail
+Screen share settings

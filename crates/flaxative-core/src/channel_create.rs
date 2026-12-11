@@ -34,6 +34,7 @@
 
 use std::collections::HashSet;
 
+use flaxative_i18n::{msg, t};
 use fluxer_proto::models::{GuildChannelCreate, PermissionOverwrite};
 use fluxer_proto::{ChannelType, GatewayEvent, Permissions, Snowflake};
 use url::Url;
@@ -56,48 +57,48 @@ pub const NAME_MAX_CHARS: usize = 100;
 pub const URL_MAX_CHARS: usize = 1024;
 
 /// `CREATE_CHANNEL_DESCRIPTOR`: the channel modal's title and button.
-pub const CREATE_CHANNEL: &str = "Create channel";
+pub const CREATE_CHANNEL: &str = msg!("Create channel");
 /// `CREATE_CATEGORY_DESCRIPTOR`: the category modal's title and button.
-pub const CREATE_CATEGORY: &str = "Create category";
+pub const CREATE_CATEGORY: &str = msg!("Create category");
 /// `CHANNEL_TYPE_DESCRIPTOR`.
-pub const CHANNEL_TYPE: &str = "Channel type";
+pub const CHANNEL_TYPE: &str = msg!("Channel type");
 /// `CHANNEL_NAME_DESCRIPTOR`.
-pub const CHANNEL_NAME: &str = "Channel name";
+pub const CHANNEL_NAME: &str = msg!("Channel name");
 /// `EXAMPLE_CHANNEL_NAME`, the channel name's placeholder.
 pub const CHANNEL_NAME_PLACEHOLDER: &str = "new-channel";
 /// The category modal's `NAME_DESCRIPTOR` and `NEW_CATEGORY_DESCRIPTOR`.
-pub const CATEGORY_NAME: &str = "Name";
-pub const CATEGORY_NAME_PLACEHOLDER: &str = "New category";
+pub const CATEGORY_NAME: &str = msg!("Name");
+pub const CATEGORY_NAME_PLACEHOLDER: &str = msg!("New category");
 /// `URL_DESCRIPTOR` and `EXAMPLE_URL`.
 pub const URL_LABEL: &str = "URL";
 pub const URL_PLACEHOLDER: &str = "https://example.com";
 /// `CANCEL_DESCRIPTOR`.
-pub const CANCEL: &str = "Cancel";
+pub const CANCEL: &str = msg!("Cancel");
 /// What Chromium says of an empty `required` field and of a `type="url"` field that does
 /// not hold a URL: the original's form is checked by the browser before it is sent.
-pub const FILL_OUT_THIS_FIELD: &str = "Please fill out this field.";
-pub const ENTER_A_URL: &str = "Please enter a URL.";
+pub const FILL_OUT_THIS_FIELD: &str = msg!("Please fill out this field.");
+pub const ENTER_A_URL: &str = msg!("Please enter a URL.");
 /// The private switch (`PRIVATE_CHANNEL_DESCRIPTOR`, `PRIVATE_CHANNEL_HINT_DESCRIPTOR`).
-pub const PRIVATE_CHANNEL: &str = "Private channel";
+pub const PRIVATE_CHANNEL: &str = msg!("Private channel");
 pub const PRIVATE_CHANNEL_HINT: &str =
-    "Only selected members and roles will be able to view this channel.";
+    msg!("Only selected members and roles will be able to view this channel.");
 /// The access step (`ADD_MEMBERS_OR_ROLES_DESCRIPTOR`, `SKIP_DESCRIPTOR`, `NEXT_DESCRIPTOR`,
 /// `GO_BACK_DESCRIPTOR`, `ChannelCreateAccessStep.tsx`).
-pub const ADD_MEMBERS_OR_ROLES: &str = "Add members or roles";
-pub const SKIP: &str = "Skip";
-pub const NEXT: &str = "Next";
-pub const GO_BACK: &str = "Go back";
-pub const SEARCH_MEMBERS_OR_ROLES: &str = "Search members or roles";
+pub const ADD_MEMBERS_OR_ROLES: &str = msg!("Add members or roles");
+pub const SKIP: &str = msg!("Skip");
+pub const NEXT: &str = msg!("Next");
+pub const GO_BACK: &str = msg!("Go back");
+pub const SEARCH_MEMBERS_OR_ROLES: &str = msg!("Search members or roles");
 pub const ACCESS_HINT: &str =
-    "Only the members and roles you pick, plus admins, can view this channel.";
-pub const NO_MATCHING_MEMBERS_OR_ROLES: &str = "No matching members or roles";
-pub const ROLES: &str = "Roles";
-pub const MEMBERS: &str = "Members";
+    msg!("Only the members and roles you pick, plus admins, can view this channel.");
+pub const NO_MATCHING_MEMBERS_OR_ROLES: &str = msg!("No matching members or roles");
+pub const ROLES: &str = msg!("Roles");
+pub const MEMBERS: &str = msg!("Members");
 /// `MEMBER_LIMIT` of the access step.
 pub const ACCESS_MEMBER_LIMIT: usize = 25;
 /// `AN_UNEXPECTED_ERROR_OCCURRED_PLEASE_TRY_AGAIN_DESCRIPTOR` (`lib/forms`): a refusal
 /// without the API's error body.
-pub const UNEXPECTED_ERROR: &str = "An unexpected error occurred. Try again.";
+pub const UNEXPECTED_ERROR: &str = msg!("An unexpected error occurred. Try again.");
 
 /// The create modals' state.
 #[derive(Clone, Debug, Default, PartialEq, Eq)]
@@ -350,13 +351,16 @@ impl ChannelCreate {
             return;
         };
         let link = form.channel_type == ChannelType::GuildLink;
-        form.name_error = form.name.is_empty().then(|| FILL_OUT_THIS_FIELD.to_owned());
+        form.name_error = form
+            .name
+            .is_empty()
+            .then(|| t(FILL_OUT_THIS_FIELD).to_owned());
         form.url_error = if !link {
             None
         } else if form.url.is_empty() {
-            Some(FILL_OUT_THIS_FIELD.to_owned())
+            Some(t(FILL_OUT_THIS_FIELD).to_owned())
         } else if Url::parse(&form.url).is_err() {
-            Some(ENTER_A_URL.to_owned())
+            Some(t(ENTER_A_URL).to_owned())
         } else {
             None
         };
@@ -495,7 +499,7 @@ fn refusal_message(error: &CoreError) -> String {
             message,
             ..
         } if !message.trim().is_empty() => message.clone(),
-        _ => UNEXPECTED_ERROR.to_owned(),
+        _ => t(UNEXPECTED_ERROR).to_owned(),
     }
 }
 
@@ -683,21 +687,21 @@ pub fn create_modal(app: &App) -> Option<CreateModalModel> {
     Some(match form.kind {
         CreateKind::Category => CreateModalModel {
             kind: form.kind,
-            title: CREATE_CATEGORY,
-            type_label: CHANNEL_TYPE,
+            title: t(CREATE_CATEGORY),
+            type_label: t(CHANNEL_TYPE),
             types: Vec::new(),
             name: FieldModel {
-                label: CATEGORY_NAME,
+                label: t(CATEGORY_NAME),
                 value: form.name.clone(),
-                placeholder: CATEGORY_NAME_PLACEHOLDER,
+                placeholder: t(CATEGORY_NAME_PLACEHOLDER),
                 error: form.name_error.clone(),
             },
             name_icon: None,
             url: None,
             private: None,
             access: None,
-            cancel: CANCEL,
-            submit: CREATE_CATEGORY,
+            cancel: t(CANCEL),
+            submit: t(CREATE_CATEGORY),
             submitting,
         },
         CreateKind::Channel { .. } => {
@@ -707,11 +711,11 @@ pub fn create_modal(app: &App) -> Option<CreateModalModel> {
             CreateModalModel {
                 kind: form.kind,
                 title: if access {
-                    ADD_MEMBERS_OR_ROLES
+                    t(ADD_MEMBERS_OR_ROLES)
                 } else {
-                    CREATE_CHANNEL
+                    t(CREATE_CHANNEL)
                 },
-                type_label: CHANNEL_TYPE,
+                type_label: t(CHANNEL_TYPE),
                 types: channel_types(threads)
                     .into_iter()
                     .map(|kind| {
@@ -726,7 +730,7 @@ pub fn create_modal(app: &App) -> Option<CreateModalModel> {
                     })
                     .collect(),
                 name: FieldModel {
-                    label: CHANNEL_NAME,
+                    label: t(CHANNEL_NAME),
                     value: form.name.clone(),
                     placeholder: CHANNEL_NAME_PLACEHOLDER,
                     error: form.name_error.clone(),
@@ -740,11 +744,11 @@ pub fn create_modal(app: &App) -> Option<CreateModalModel> {
                 }),
                 private: (form.channel_type != ChannelType::GuildLink).then_some(form.private),
                 access: access.then(|| access_model(app, form)),
-                cancel: if access { GO_BACK } else { CANCEL },
+                cancel: if access { t(GO_BACK) } else { t(CANCEL) },
                 submit: match (access, private) {
-                    (true, _) if form.access.is_empty() => SKIP,
-                    (false, true) => NEXT,
-                    _ => CREATE_CHANNEL,
+                    (true, _) if form.access.is_empty() => t(SKIP),
+                    (false, true) => t(NEXT),
+                    _ => t(CREATE_CHANNEL),
                 },
                 submitting,
             }
@@ -756,14 +760,27 @@ pub fn create_modal(app: &App) -> Option<CreateModalModel> {
 /// `MEDIA_DESCRIPTOR` with their `…_DESC_DESCRIPTOR`s).
 fn type_text(kind: ChannelType) -> (&'static str, &'static str) {
     match kind {
-        ChannelType::GuildVoice => ("Voice", "Hang out with voice, video and screen share"),
-        ChannelType::GuildAnnouncement => {
-            ("Announcement", "Post updates other communities can follow")
-        }
-        ChannelType::GuildLink => ("Link", "Shortcut to an external website"),
-        ChannelType::GuildForum => ("Forum", "Posts organized by topic and tags"),
-        ChannelType::GuildMedia => ("Media", "Posts built around images and videos"),
-        _ => ("Text", "Send messages, images, GIFs and emoji"),
+        ChannelType::GuildVoice => (
+            t(msg!("Voice")),
+            t(msg!("Hang out with voice, video and screen share")),
+        ),
+        ChannelType::GuildAnnouncement => (
+            t(msg!("Announcement")),
+            t(msg!("Post updates other communities can follow")),
+        ),
+        ChannelType::GuildLink => (t(msg!("Link")), t(msg!("Shortcut to an external website"))),
+        ChannelType::GuildForum => (
+            t(msg!("Forum")),
+            t(msg!("Posts organized by topic and tags")),
+        ),
+        ChannelType::GuildMedia => (
+            t(msg!("Media")),
+            t(msg!("Posts built around images and videos")),
+        ),
+        _ => (
+            t(msg!("Text")),
+            t(msg!("Send messages, images, GIFs and emoji")),
+        ),
     }
 }
 

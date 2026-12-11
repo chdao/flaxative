@@ -24,6 +24,7 @@ pub mod stream;
 pub mod transmit;
 pub mod volumes;
 
+use flaxative_i18n::msg;
 use fluxer_proto::gateway::GatewayErrorCode;
 use fluxer_proto::{GatewayEvent, Snowflake};
 
@@ -200,7 +201,7 @@ pub struct RefusalModal {
 }
 
 /// The title of every refusal modal but "Voice channel full" (`CommonMessageDescriptors.ts:291`).
-const SOMETHING_WENT_WRONG: &str = "Something went wrong";
+const SOMETHING_WENT_WRONG: &str = msg!("Something went wrong");
 
 impl RefusalModal {
     /// The modal a gateway refusal shows, as the original's
@@ -215,36 +216,38 @@ impl RefusalModal {
         let (kind, title, body) = match code {
             GatewayErrorCode::VoiceChannelFull => (
                 RefusalKind::Full,
-                "Voice channel full",
-                "This voice channel has reached its user limit. Try again later or join a \
-                 different channel.",
+                msg!("Voice channel full"),
+                msg!(
+                    "This voice channel has reached its user limit. Try again later or join a \
+                 different channel."
+                ),
             ),
             GatewayErrorCode::VoiceMemberTimedOut => (
                 RefusalKind::TimedOut,
                 SOMETHING_WENT_WRONG,
-                "You can't join while you're timed out.",
+                msg!("You can't join while you're timed out."),
             ),
             GatewayErrorCode::VoiceConnectionLimitReached => (
                 RefusalKind::ConnectionLimit,
                 SOMETHING_WENT_WRONG,
-                "You've reached this voice channel's connection limit.",
+                msg!("You've reached this voice channel's connection limit."),
             ),
             GatewayErrorCode::VoiceChannelNotFound
             | GatewayErrorCode::VoiceInvalidChannelType
             | GatewayErrorCode::VoiceGuildNotFound => (
                 RefusalKind::Unavailable,
                 SOMETHING_WENT_WRONG,
-                "This voice channel is no longer available.",
+                msg!("This voice channel is no longer available."),
             ),
             GatewayErrorCode::VoiceP2pUnavailable => (
                 RefusalKind::Other,
                 SOMETHING_WENT_WRONG,
-                "P2P calls are unavailable right now.",
+                msg!("P2P calls are unavailable right now."),
             ),
             GatewayErrorCode::VoiceP2pConsentRequired => (
                 RefusalKind::Other,
                 SOMETHING_WENT_WRONG,
-                "Couldn't join the P2P call. Try again.",
+                msg!("Couldn't join the P2P call. Try again."),
             ),
             _ => return None,
         };
@@ -255,8 +258,8 @@ impl RefusalModal {
     /// (`ScreenSharePickerModal.tsx` `SCREEN_SHARE_AUDIO_UNAVAILABLE_*`).
     pub const STREAM_AUDIO: Self = Self {
         kind: RefusalKind::StreamAudio,
-        title: "Screen share audio couldn't start",
-        body: "Turn off audio sharing for this source or try again in a moment.",
+        title: msg!("Screen share audio couldn't start"),
+        body: msg!("Turn off audio sharing for this source or try again in a moment."),
     };
 
     /// The notice of a "Prefer hardware" share whose hardware encoder could not start, so
@@ -265,9 +268,11 @@ impl RefusalModal {
     /// (`AdvancedVideoControlsState.ts`, `ENCODER_PATH_NO_HARDWARE_DESCRIPTOR`).
     pub const ENCODER_FALLBACK: Self = Self {
         kind: RefusalKind::EncoderFallback,
-        title: "Hardware encoder unavailable",
-        body: "The hardware encoder couldn't start for this screen share, so it uses the \
-               software encoder. Prefer hardware works like Automatic for now.",
+        title: msg!("Hardware encoder unavailable"),
+        body: msg!(
+            "The hardware encoder couldn't start for this screen share, so it uses the \
+               software encoder. Prefer hardware works like Automatic for now."
+        ),
     };
 
     /// The notice of a share whose hardware encoder was given up (#229, Windows): it failed
@@ -276,11 +281,13 @@ impl RefusalModal {
     /// original (its browser picks the encoder).
     pub const ENCODER_FAILED: Self = Self {
         kind: RefusalKind::EncoderFallback,
-        title: "Hardware encoder unavailable",
-        body: "The hardware encoder failed its check or stopped working, so this screen share \
+        title: msg!("Hardware encoder unavailable"),
+        body: msg!(
+            "The hardware encoder failed its check or stopped working, so this screen share \
                uses another encoder (the software encoder if no other works). To always use \
                the software encoder, set Encoder path to Prefer software under Settings → \
-               Advanced → Media → Screen share encoder controls.",
+               Advanced → Media → Screen share encoder controls."
+        ),
     };
 
     /// The notice of a share whose GPU picked in "Encoding GPU" could not start its
@@ -288,9 +295,11 @@ impl RefusalModal {
     /// original (it has no such setting).
     pub const ENCODER_GPU_FALLBACK: Self = Self {
         kind: RefusalKind::EncoderFallback,
-        title: "Hardware encoder unavailable",
-        body: "The encoder of the GPU picked under Encoding GPU couldn't start for this \
-               screen share, so it uses the software encoder.",
+        title: msg!("Hardware encoder unavailable"),
+        body: msg!(
+            "The encoder of the GPU picked under Encoding GPU couldn't start for this \
+               screen share, so it uses the software encoder."
+        ),
     };
 
     /// The modal a failed connection shows: only gateway refusals have one.

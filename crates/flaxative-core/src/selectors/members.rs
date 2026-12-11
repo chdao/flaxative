@@ -4,6 +4,7 @@ use std::cmp::Reverse;
 use std::collections::HashMap;
 use std::ops::Range;
 
+use flaxative_i18n::{msg, t};
 use fluxer_proto::gateway::{MemberListGroup, MemberListGroupId};
 use fluxer_proto::{GuildMember, Role, Snowflake, UserStatus};
 
@@ -17,7 +18,7 @@ use crate::presence::{
 use crate::selectors::cosmetics::{RowCosmetics, row_cosmetics};
 
 /// Shown for a user id the client knows nothing about.
-pub const UNKNOWN_USER_NAME: &str = "Unknown User";
+pub const UNKNOWN_USER_NAME: &str = msg!("Unknown User");
 
 /// What a [`MemberGroup`] collects.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
@@ -587,7 +588,7 @@ pub fn display_name(app: &App, user_id: Snowflake, guild: Option<Snowflake>) -> 
         .into_iter()
         .flatten()
         .find(|name| !name.is_empty())
-        .unwrap_or(UNKNOWN_USER_NAME)
+        .unwrap_or(t(UNKNOWN_USER_NAME))
         .to_owned()
 }
 

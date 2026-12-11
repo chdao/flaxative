@@ -31,6 +31,7 @@
 use std::cmp::Ordering;
 use std::collections::BTreeMap;
 
+use flaxative_i18n::{msg, t, tf};
 use fluxer_proto::models::{RoleCreateRequest, RolePosition, RoleUpdateRequest};
 use fluxer_proto::{GatewayEvent, Permissions, Role, Snowflake, errors};
 
@@ -47,46 +48,46 @@ use crate::ids::EffectId;
 use crate::menus::{MenuItem, MenuItemId, MenuModel};
 
 /// The name of a created role (`NEW_ROLE_DESCRIPTOR`).
-pub const NEW_ROLE: &str = "New role";
+pub const NEW_ROLE: &str = msg!("New role");
 /// A role name's `maxLength` (`RoleEditor.tsx`; the server takes 1–100).
 pub const NAME_MAX_CHARS: usize = 100;
 /// The most roles a community has (`MAX_GUILD_ROLES`,
 /// `packages/constants/src/LimitConstants.ts:42`).
 pub const MAX_GUILD_ROLES: usize = 250;
 /// The toast after "Create role" and "Duplicate role".
-pub const ROLE_CREATED: &str = "Role created successfully";
+pub const ROLE_CREATED: &str = msg!("Role created successfully");
 /// The toast after the bar's save.
-pub const ROLES_UPDATED: &str = "Roles updated successfully";
+pub const ROLES_UPDATED: &str = msg!("Roles updated successfully");
 /// The toast after a delete.
-pub const ROLE_DELETED: &str = "Role deleted successfully";
+pub const ROLE_DELETED: &str = msg!("Role deleted successfully");
 /// A refused create or duplicate (`RoleCreateFailedModal_FAILED_TO_CREATE_ROLE_DESCRIPTOR`).
-pub const CREATE_FAILED: &str = "Couldn't create role";
+pub const CREATE_FAILED: &str = msg!("Couldn't create role");
 /// A refused save, on the bar (`RoleUpdateFailedModal_FAILED_TO_UPDATE_ROLES_DESCRIPTOR`).
-pub const UPDATE_FAILED: &str = "Couldn't update roles";
+pub const UPDATE_FAILED: &str = msg!("Couldn't update roles");
 /// The title of a refused delete (`RoleDeleteFailedModal_FAILED_TO_DELETE_ROLE_DESCRIPTOR`);
 /// its message is [`delete_failed_text`].
-pub const DELETE_FAILED: &str = "Couldn't delete role";
+pub const DELETE_FAILED: &str = msg!("Couldn't delete role");
 /// The body of the original's create and save failure modals
 /// (`TRY_AGAIN_IN_A_MOMENT_DESCRIPTOR`).
-pub const TRY_AGAIN: &str = "Try again in a moment.";
+pub const TRY_AGAIN: &str = msg!("Try again in a moment.");
 /// The title of the blank-name refusal (`RoleNameBlankModal_ROLE_NAME_CANNOT_BE_BLANK…`).
-pub const NAME_REQUIRED: &str = "Role name is required";
+pub const NAME_REQUIRED: &str = msg!("Role name is required");
 /// The blank-name refusal, on the bar (`RoleNameBlankModal_YOU_CANNOT_SAVE_A_ROLE…`).
-pub const NAME_REQUIRED_TEXT: &str = "Give the role a name before saving.";
+pub const NAME_REQUIRED_TEXT: &str = msg!("Give the role a name before saving.");
 /// "Delete role": the editor's button, the confirm's title and button, the menu row.
-pub const DELETE_ROLE: &str = "Delete role";
+pub const DELETE_ROLE: &str = msg!("Delete role");
 /// "Duplicate role" (`AM/RoleContextMenu.tsx`).
-pub const DUPLICATE_ROLE: &str = "Duplicate role";
+pub const DUPLICATE_ROLE: &str = msg!("Duplicate role");
 /// "Copy role ID" (`AM/items/CopyMenuItems.tsx`).
-pub const COPY_ROLE_ID: &str = "Copy role ID";
+pub const COPY_ROLE_ID: &str = msg!("Copy role ID");
 /// "Create role" (`RoleSidebar.tsx`).
-pub const CREATE_ROLE: &str = "Create role";
+pub const CREATE_ROLE: &str = msg!("Create role");
 /// "Clear permissions" (`RoleEditor.tsx`).
-pub const CLEAR_PERMISSIONS: &str = "Clear permissions";
+pub const CLEAR_PERMISSIONS: &str = msg!("Clear permissions");
 /// The tooltip of a locked row (`RoleItem.tsx`,
 /// `YOU_CANNOT_EDIT_THIS_ROLE_BECAUSE_IT_IS_DESCRIPTOR`).
 pub const ROLE_LOCKED: &str =
-    "You cannot edit this role because it is at or above your highest role";
+    msg!("You cannot edit this role because it is at or above your highest role");
 
 /// The text of a refused create (`MAX_GUILD_ROLES`: the server's i18n message
 /// `channels_and_guilds.max_guild_roles_reached`; anything else: [`CREATE_FAILED`]).
@@ -96,23 +97,32 @@ pub fn create_failed_text(error: &CoreError) -> String {
         CoreError::Http {
             code: Some(code), ..
         } if code == errors::MAX_GUILD_ROLES => {
-            format!("You've reached the maximum of {MAX_GUILD_ROLES} community roles.")
+            tf!(
+                msg!("You've reached the maximum of {maxRoles} community roles."),
+                maxRoles = MAX_GUILD_ROLES
+            )
         }
-        _ => CREATE_FAILED.to_owned(),
+        _ => t(CREATE_FAILED).to_owned(),
     }
 }
 
 /// The message of a refused delete (`RoleDeleteFailedModal`).
 #[must_use]
 pub fn delete_failed_text(name: &str) -> String {
-    format!("We couldn't delete \"{name}\". Try again.")
+    tf!(
+        msg!("We couldn't delete <0>\"{0}\"</0>. Try again."),
+        0 = name
+    )
 }
 
 /// The delete confirm's text (`GuildRolesTab.handleDeleteRole`).
 #[must_use]
 pub fn delete_confirm_text(name: &str) -> String {
-    format!(
-        "Are you sure you want to delete the {name} role? Any members with this role will no longer have it."
+    tf!(
+        msg!(
+            "Are you sure you want to delete the <0>{0}</0> role? Any members with this role will no longer have it."
+        ),
+        0 = name
     )
 }
 
@@ -615,13 +625,13 @@ pub fn context_menu(app: &App, role_id: Snowflake) -> MenuModel {
     let role_action = |action| UserAction::Admin(AdminAction::Role(action));
     let mut first = vec![MenuItem::action(
         MenuItemId::COPY_ROLE_ID,
-        COPY_ROLE_ID,
+        t(COPY_ROLE_ID),
         UserAction::CopyId(IdKind::Role, role_id),
     )];
     if manage {
         first.push(MenuItem::action(
             MenuItemId::DUPLICATE_ROLE,
-            DUPLICATE_ROLE,
+            t(DUPLICATE_ROLE),
             role_action(RoleAction::Duplicate(role_id)),
         ));
     }
@@ -630,7 +640,7 @@ pub fn context_menu(app: &App, role_id: Snowflake) -> MenuModel {
         danger.push(
             MenuItem::action(
                 MenuItemId::DELETE_ROLE,
-                DELETE_ROLE,
+                t(DELETE_ROLE),
                 role_action(RoleAction::Delete {
                     role_id,
                     confirmed: true,
@@ -801,7 +811,7 @@ fn on_action(
             }
             let id = effects.api(ApiRequest::CreateRole {
                 guild_id,
-                request: RoleCreateRequest::named(NEW_ROLE.to_owned()),
+                request: RoleCreateRequest::named(t(NEW_ROLE).to_owned()),
             });
             editor.creating = true;
             admin
@@ -852,7 +862,7 @@ fn on_action(
             let mine = me.map_or(Permissions::empty(), |me| {
                 ctx.guilds.guild_permissions(me, guild_id)
             });
-            let name: String = format!("{} copy", source.name)
+            let name: String = tf!(msg!("{name} copy"), name = source.name)
                 .chars()
                 .take(NAME_MAX_CHARS)
                 .collect();
@@ -1124,7 +1134,7 @@ fn save(admin: &mut Admin, guild_id: Snowflake, ctx: &AdminCtx<'_>, effects: &mu
             .as_ref()
             .is_some_and(|name| name.trim().is_empty())
     }) {
-        editor.error = Some(NAME_REQUIRED_TEXT.to_owned());
+        editor.error = Some(t(NAME_REQUIRED_TEXT).to_owned());
         return;
     }
     editor.error = None;
@@ -1221,7 +1231,7 @@ fn finish_save(
     };
     if run.failed {
         editor.saving = false;
-        editor.error = Some(UPDATE_FAILED.to_owned());
+        editor.error = Some(t(UPDATE_FAILED).to_owned());
         return;
     }
     if let Some(order) = editor.order.clone() {
@@ -1239,7 +1249,7 @@ fn finish_save(
         editor.order = None;
     }
     editor.saving = false;
-    admin.toast = Some(ROLES_UPDATED.to_owned());
+    admin.toast = Some(t(ROLES_UPDATED).to_owned());
 }
 
 fn on_created(
@@ -1258,7 +1268,7 @@ fn on_created(
         return;
     };
     match write {
-        RoleWrite::Create { .. } => admin.toast = Some(ROLE_CREATED.to_owned()),
+        RoleWrite::Create { .. } => admin.toast = Some(t(ROLE_CREATED).to_owned()),
         RoleWrite::DuplicateCreate {
             source,
             hoist,
@@ -1334,7 +1344,7 @@ fn on_updated(
         RoleWrite::DuplicateUpdate { role_id, order, .. } => {
             let positions = submittable(&order, guild_id, ctx, Some(role_id));
             if positions.is_empty() {
-                admin.toast = Some(ROLE_CREATED.to_owned());
+                admin.toast = Some(t(ROLE_CREATED).to_owned());
             } else {
                 send_order(
                     &mut admin.role_writes,
@@ -1385,9 +1395,9 @@ fn on_positions(admin: &mut Admin, guild_id: Snowflake) {
                 editor.order = None;
                 editor.saving = false;
             }
-            admin.toast = Some(ROLES_UPDATED.to_owned());
+            admin.toast = Some(t(ROLES_UPDATED).to_owned());
         }
-        OrderPurpose::Duplicate => admin.toast = Some(ROLE_CREATED.to_owned()),
+        OrderPurpose::Duplicate => admin.toast = Some(t(ROLE_CREATED).to_owned()),
     }
 }
 
@@ -1398,7 +1408,7 @@ fn on_deleted(admin: &mut Admin, guild_id: Snowflake, role_id: Snowflake) {
     ) else {
         return;
     };
-    admin.toast = Some(ROLE_DELETED.to_owned());
+    admin.toast = Some(t(ROLE_DELETED).to_owned());
     if let Some(editor) = editor_of(&mut admin.guild_settings, guild_id)
         && editor.selected == Some(role_id)
     {
@@ -1429,14 +1439,14 @@ fn on_failure(
                 editor.creating = false;
                 editor.optimistic = None;
             }
-            admin.error = Some(CREATE_FAILED.to_owned());
+            admin.error = Some(t(CREATE_FAILED).to_owned());
         }
         RoleWrite::Save { .. } => save_answered(admin, guild_id, true, ctx, effects),
         RoleWrite::Order { purpose, .. } => match purpose {
             OrderPurpose::Save => {
                 if let Some(editor) = editor_of(&mut admin.guild_settings, guild_id) {
                     editor.saving = false;
-                    editor.error = Some(UPDATE_FAILED.to_owned());
+                    editor.error = Some(t(UPDATE_FAILED).to_owned());
                 }
             }
             // The copy exists; only its place failed (`logger.error`, then the toast).
@@ -1444,7 +1454,7 @@ fn on_failure(
                 if let Some(editor) = editor_of(&mut admin.guild_settings, guild_id) {
                     editor.optimistic = None;
                 }
-                admin.toast = Some(ROLE_CREATED.to_owned());
+                admin.toast = Some(t(ROLE_CREATED).to_owned());
             }
         },
         RoleWrite::Delete { name, .. } => admin.error = Some(delete_failed_text(&name)),

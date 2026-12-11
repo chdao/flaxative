@@ -20,6 +20,7 @@
 use flaxative_core::App;
 use flaxative_core::UserAction;
 use flaxative_core::selectors::sidebar::personal_notes;
+use flaxative_i18n::{msg, t};
 use fluxer_proto::Snowflake;
 use iced::widget::svg::Handle;
 use iced::widget::text::Wrapping;
@@ -27,6 +28,7 @@ use iced::widget::{button, column, container, row, space, stack, svg, text};
 use iced::{Center, Fill, Padding, Pixels, Point, border};
 
 use super::super::media::{self, Animate};
+use super::super::modals::centre_lines;
 use crate::Element;
 use crate::theme::fonts::{FONT_SANS_MEDIUM, FONT_SANS_SEMIBOLD};
 use crate::theme::icons::{self, IconName};
@@ -35,18 +37,18 @@ use crate::widgets::context_menu::{self, Item, Menu};
 use crate::widgets::{avatar, button as buttons, modal};
 
 /// `PERSONAL_NOTES_DESCRIPTOR`: the entry, the header and the welcome's title.
-pub const PERSONAL_NOTES: &str = "Personal notes";
+pub const PERSONAL_NOTES: &str = msg!("Personal notes");
 /// The welcome's line (`PersonalNotesWelcomeSection.tsx:65`).
-pub const WELCOME_TEXT: &str = "Your private space for thoughts and reminders";
+pub const WELCOME_TEXT: &str = msg!("Your private space for thoughts and reminders");
 /// `PURGE_PERSONAL_NOTES_DESCRIPTOR`: the menu item and the confirm's title.
-pub const PURGE_PERSONAL_NOTES: &str = "Purge personal notes";
+pub const PURGE_PERSONAL_NOTES: &str = msg!("Purge personal notes");
 /// `ARE_YOU_SURE_YOU_WANT_TO_DELETE_EVERY_DESCRIPTOR`.
-pub const PURGE_DESCRIPTION: &str = "Are you sure you want to delete every message in your \
-     personal notes? This will permanently remove all messages and their attachments. This \
-     action cannot be undone.";
+pub const PURGE_DESCRIPTION: &str = msg!(
+    "Are you sure you want to delete every message in your personal notes? This will permanently remove all messages and their attachments. This action cannot be undone."
+);
 /// `PURGE_DESCRIPTOR`: the confirm's danger button.
-pub const PURGE: &str = "Purge";
-pub const CANCEL: &str = "Cancel";
+pub const PURGE: &str = msg!("Purge");
+pub const CANCEL: &str = msg!("Cancel");
 
 /// The icon of the entry: `NotePencilIcon weight="fill"` (the header and the type chips use
 /// the bold one, `getIcon`).
@@ -205,7 +207,7 @@ pub fn entry_view<'a>(entry: &NotesEntry) -> Element<'a, super::super::Message> 
         border: border::rounded(ENTRY_DISC / 2.0),
         ..container::Style::default()
     });
-    let label = text(PERSONAL_NOTES)
+    let label = text(t(PERSONAL_NOTES))
         .size(ENTRY_TEXT)
         .line_height(Pixels(ENTRY_LINE))
         .font(FONT_SANS_MEDIUM)
@@ -265,7 +267,7 @@ pub fn overlay<'a, M: Clone + 'a>(
             base,
             Menu {
                 items: vec![Item::Action {
-                    label: PURGE_PERSONAL_NOTES.to_owned(),
+                    label: t(PURGE_PERSONAL_NOTES).to_owned(),
                     on_press: wrap(Message::AskPurge),
                     danger: true,
                     hint: None,
@@ -289,12 +291,14 @@ pub fn overlay<'a, M: Clone + 'a>(
     }
     let cancel = wrap(Message::Cancel);
     let card = modal::card(
-        PURGE_PERSONAL_NOTES,
+        t(PURGE_PERSONAL_NOTES),
         Some(cancel.clone()),
-        modal::description(PURGE_DESCRIPTION.to_owned()),
+        modal::description(t(PURGE_DESCRIPTION).to_owned()),
         vec![
-            buttons::secondary(CANCEL).on_press(cancel.clone()).into(),
-            buttons::secondary(PURGE)
+            buttons::secondary(t(CANCEL))
+                .on_press(cancel.clone())
+                .into(),
+            buttons::secondary(t(PURGE))
                 .style(palette::button::danger)
                 .on_press(wrap(Message::Purge))
                 .into(),
@@ -344,21 +348,27 @@ pub fn welcome<'a, M: 'a>(avatar: avatar::Source) -> Element<'a, M> {
     )
     .center_x(DIVIDER_BOX.0)
     .center_y(DIVIDER_BOX.1);
-    let title = text(PERSONAL_NOTES)
-        .size(TITLE_SIZE)
-        .line_height(Pixels(TITLE_LINE))
-        .font(FONT_SANS_SEMIBOLD)
-        .align_x(Center);
-    let line = container(
-        text(WELCOME_TEXT)
+    // Centred in a left-to-right language; in a right-to-left one the column centres them
+    // (`centre_lines`, i18n plan Task 9).
+    let title = centre_lines(
+        text(t(PERSONAL_NOTES))
+            .size(TITLE_SIZE)
+            .line_height(Pixels(TITLE_LINE))
+            .font(FONT_SANS_SEMIBOLD),
+    );
+    // In a right-to-left language the line keeps its own width, so the column centres it.
+    let welcome = centre_lines(
+        text(t(WELCOME_TEXT))
             .size(TEXT_SIZE)
-            .line_height(Pixels(TEXT_LINE))
-            .align_x(Center)
-            .width(Fill)
-            .style(|theme: &Theme| text::Style {
-                color: Some(theme.colors().text_primary_muted),
-            }),
-    )
+            .line_height(Pixels(TEXT_LINE)),
+    );
+    let welcome = match flaxative_i18n::direction() {
+        flaxative_i18n::Direction::Ltr => welcome.width(Fill),
+        flaxative_i18n::Direction::Rtl => welcome,
+    };
+    let line = container(welcome.style(|theme: &Theme| text::Style {
+        color: Some(theme.colors().text_primary_muted),
+    }))
     .max_width(TEXT_MAX);
     container(
         column![

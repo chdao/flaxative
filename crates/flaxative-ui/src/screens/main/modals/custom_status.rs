@@ -16,6 +16,7 @@
 use flaxative_core::chat::EmojiRef;
 use flaxative_core::presence::ClearAfterOption;
 use flaxative_core::{App, CustomStatusDraft, StatusDuration, UserAction};
+use flaxative_i18n::{msg, t};
 use iced::widget::{button as iced_button, column, container, pick_list, stack, svg, text};
 use iced::{Center, Fill, Padding, Pixels, Rectangle, Right};
 use std::fmt;
@@ -27,18 +28,18 @@ use crate::widgets::emoji::EmojiImages;
 use crate::widgets::{button, modal, popout, text_input};
 
 /// `SET_YOUR_STATUS_DESCRIPTOR`.
-pub const TITLE: &str = "Set your status";
+pub const TITLE: &str = msg!("Set your status");
 /// `WHAT_S_HAPPENING_DESCRIPTOR`.
-pub const PLACEHOLDER: &str = "What's happening?";
+pub const PLACEHOLDER: &str = msg!("What's happening?");
 /// `CHOOSE_AN_EMOJI_DESCRIPTOR`, `CHANGE_EMOJI_DESCRIPTOR`: the emoji button.
-pub const CHOOSE_EMOJI: &str = "Choose an emoji";
-pub const CHANGE_EMOJI: &str = "Change emoji";
+pub const CHOOSE_EMOJI: &str = msg!("Choose an emoji");
+pub const CHANGE_EMOJI: &str = msg!("Change emoji");
 /// `CLEAR_CUSTOM_STATUS_DESCRIPTOR`: the X.
-pub const CLEAR: &str = "Clear custom status";
+pub const CLEAR: &str = msg!("Clear custom status");
 /// The select's label.
-pub const CLEAR_AFTER: &str = "Clear after";
+pub const CLEAR_AFTER: &str = msg!("Clear after");
 /// The footer's button.
-pub const SUBMIT: &str = "Update my status";
+pub const SUBMIT: &str = msg!("Update my status");
 /// `maxLength={128}`.
 pub const MAX_CHARS: usize = 128;
 
@@ -143,21 +144,21 @@ pub enum Message {
 #[must_use]
 pub fn model(_app: &App, form: &Form) -> CustomStatusModel {
     CustomStatusModel {
-        title: TITLE.to_owned(),
-        placeholder: PLACEHOLDER.to_owned(),
+        title: t(TITLE).to_owned(),
+        placeholder: t(PLACEHOLDER).to_owned(),
         text: form.text.clone(),
         counter: format!("{}/{MAX_CHARS}", form.text.chars().count()),
         emoji: form.emoji.clone(),
-        emoji_label: if form.emoji.is_some() {
+        emoji_label: t(if form.emoji.is_some() {
             CHANGE_EMOJI
         } else {
             CHOOSE_EMOJI
-        },
+        }),
         clear: form.has_draft(),
-        clear_after_label: CLEAR_AFTER.to_owned(),
+        clear_after_label: t(CLEAR_AFTER).to_owned(),
         options: form.options.clone(),
         selected: form.clear_after,
-        submit: SUBMIT.to_owned(),
+        submit: t(SUBMIT).to_owned(),
     }
 }
 
@@ -320,7 +321,7 @@ pub fn view<'a>(
         field = field.push(
             container(crate::widgets::tooltip::tooltip_for(
                 clear,
-                CLEAR,
+                t(CLEAR),
                 iced::widget::tooltip::Position::Top,
             ))
             .width(Fill)

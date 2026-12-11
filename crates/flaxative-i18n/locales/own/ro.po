@@ -1,0 +1,2752 @@
+# Machine translated for Flaxative, not reviewed by a native speaker.
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ro\n"
+
+msgid " - Camera on"
+msgstr " - Camera pornită"
+
+msgid "\"Themes\""
+msgstr "„Teme”"
+
+msgid "#000000, rgb(...), red"
+msgstr "#000000, rgb(...), red"
+
+msgid "+{count} more"
+msgstr "+încă {count}"
+
+msgid "1 to 4 letters or digits."
+msgstr "Între 1 și 4 litere sau cifre."
+
+msgid "3 Billion Devices Run Fluxer."
+msgstr "3 miliarde de dispozitive rulează Fluxer."
+
+msgid "9/10 dentists recommend Fluxer."
+msgstr "9 din 10 dentiști recomandă Fluxer."
+
+msgid "A hardware encoder was expected for this codec."
+msgstr "Pentru acest codec era așteptat un codificator hardware."
+
+msgid "A small panel shows who is in your call and who is talking while another app is in front."
+msgstr "Un mic panou arată cine este în apel și cine vorbește cât timp altă aplicație este în prim-plan."
+
+msgid "A tag has at most 4 characters."
+msgstr "O etichetă are cel mult 4 caractere."
+
+msgid "AV1 (turned off in settings)"
+msgstr "AV1 (dezactivat în setări)"
+
+msgid "Add Reaction"
+msgstr "Adaugă o reacție"
+
+msgid "Add a game"
+msgstr "Adaugă un joc"
+
+msgid "Add a shortcut"
+msgstr "Adaugă o comandă rapidă"
+
+msgid "Add passkeys in the web app."
+msgstr "Adaugă chei de acces în aplicația web."
+
+msgid "Add shortcut"
+msgstr "Adaugă comandă rapidă"
+
+msgid "Added"
+msgstr "Adăugat"
+
+msgid "Adjust each setting yourself: noise suppression, echo cancellation, and gain."
+msgstr "Reglează singur fiecare setare: suprimarea zgomotului, anularea ecoului și amplificarea."
+
+msgid "Adjust playback speed in"
+msgstr "Ajustează viteza de redare în"
+
+msgid "Admins paused invites — you can't join right now."
+msgstr "Administratorii au suspendat invitațiile — nu te poți alătura acum."
+
+msgid "After careful consideration, we have decided we did, in fact, need loading lines."
+msgstr "După o analiză atentă, am decis că, de fapt, chiar aveam nevoie de mesaje de încărcare."
+
+msgid "Albanian (Albania)"
+msgstr "Albaneză (Albania)"
+
+msgid "Always show spoiler content in channels where you have the \"Manage messages\" permission"
+msgstr "Afișează întotdeauna conținutul spoiler în canalele în care ai permisiunea „Gestionează mesajele”"
+
+msgid "American English"
+msgstr "Engleză americană"
+
+msgid "Animated"
+msgstr "Animat"
+
+msgid "Animated avatars (GIF, APNG, WebP) are not available on this instance. Upload a static image instead."
+msgstr "Avatarurile animate (GIF, APNG, WebP) nu sunt disponibile pe această instanță. Încarcă în schimb o imagine statică."
+
+msgid "Another {productName} window is installing the update."
+msgstr "O altă fereastră {productName} instalează actualizarea."
+
+msgid "Any value from 60 to 63072000 seconds."
+msgstr "Orice valoare între 60 și 63072000 de secunde."
+
+msgid "Approve only on {host}. If the page is on another address, cancel."
+msgstr "Aprobă doar pe {host}. Dacă pagina are altă adresă, anulează."
+
+msgctxt "calendar-month-short"
+msgid "Apr"
+msgstr "Apr"
+
+msgctxt "calendar-month"
+msgid "April"
+msgstr "Aprilie"
+
+msgid "Arabic (Egypt)"
+msgstr "Arabă (Egipt)"
+
+msgid "Arabic (Saudi Arabia)"
+msgstr "Arabă (Arabia Saudită)"
+
+msgid "Arabic (United Arab Emirates)"
+msgstr "Arabă (Emiratele Arabe Unite)"
+
+msgid "Archived"
+msgstr "Arhivat"
+
+msgid "Archived posts are hidden. Start a new post, or show them below."
+msgstr "Postările arhivate sunt ascunse. Începe o postare nouă sau afișează-le mai jos."
+
+msgid "Are you sure you want to revoke the ban for {username}? They will be able to rejoin the community."
+msgstr "Sigur vrei să revoci banul pentru {username}? Va putea să se alăture din nou comunității."
+
+msgid "Aren't you supposed to be sleeping?"
+msgstr "Nu trebuia să dormi acum?"
+
+msgid "Asking the instance for a code…"
+msgstr "Se cere un cod de la instanță…"
+
+msgid "Asking {host} for a sign-in code…"
+msgstr "Se cere un cod de conectare de la {host}…"
+
+msgctxt "calendar-month-short"
+msgid "Aug"
+msgstr "Aug"
+
+msgctxt "calendar-month"
+msgid "August"
+msgstr "August"
+
+msgid "Australian English"
+msgstr "Engleză australiană"
+
+msgid "Austrian German"
+msgstr "Germană austriacă"
+
+msgid "Automatic uses the GPU your display is on, then another GPU (discrete before integrated), then the software encoder. A GPU picked here is tried alone, then the software encoder."
+msgstr "Modul automat folosește GPU-ul la care este conectat ecranul, apoi alt GPU (cel dedicat înaintea celui integrat), apoi codificatorul software. Un GPU ales aici este încercat singur, apoi codificatorul software."
+
+msgid "Automatically play GIFs when Fluxer is focused"
+msgstr "Redă automat GIF-urile când Fluxer este fereastra activă"
+
+msgid "Automatically screen messages for explicit content in channels not marked for mature content."
+msgstr "Scanează automat mesajele pentru conținut explicit în canalele care nu sunt marcate pentru conținut matur."
+
+msgid "Awning"
+msgstr "Copertină"
+
+msgid "Background effects aren't available right now. Your camera is fully blurred until you choose \"No background\"."
+msgstr "Efectele de fundal nu sunt disponibile acum. Camera ta este complet estompată până când alegi „Fără fundal”."
+
+msgid "Background image is too large. Choose a file smaller than 10 MB."
+msgstr "Imaginea de fundal este prea mare. Alege un fișier mai mic de 10 MB."
+
+msgid "Backgrounds"
+msgstr "Fundaluri"
+
+msgid "Badge"
+msgstr "Insignă"
+
+msgid "Bangla (Bangladesh)"
+msgstr "Bengaleză (Bangladesh)"
+
+msgid "Bangla (India)"
+msgstr "Bengaleză (India)"
+
+msgid "Banner and font reset."
+msgstr "Bannerul și fontul au fost resetate."
+
+msgid "Banner blocked in this community."
+msgstr "Banner blocat în această comunitate."
+
+msgid "Banner file is too large. Choose a file smaller than {0}."
+msgstr "Fișierul bannerului este prea mare. Alege un fișier mai mic de {0}."
+
+msgid "Banner name"
+msgstr "Numele bannerului"
+
+msgid "Banners"
+msgstr "Bannere"
+
+msgid "Banners behind names and custom name fonts in the member list."
+msgstr "Bannere în spatele numelor și fonturi personalizate pentru nume în lista de membri."
+
+msgid "Banners from other communities"
+msgstr "Bannere din alte comunități"
+
+msgid "Bans"
+msgstr "Banuri"
+
+msgid "Belarusian (Belarus)"
+msgstr "Belarusă (Belarus)"
+
+msgid "Block banner"
+msgstr "Blochează bannerul"
+
+msgid "Block the banner “{banner}” in this community? Everyone wearing it here loses it, and unblocking it later does not give it back."
+msgstr "Blochezi bannerul „{banner}” în această comunitate? Toți cei care îl poartă aici îl pierd, iar deblocarea ulterioară nu li-l redă."
+
+msgid "Block this banner here"
+msgstr "Blochează acest banner aici"
+
+msgid "Block this banner in this community? Everyone wearing it here loses it, and unblocking it later does not give it back."
+msgstr "Blochezi acest banner în această comunitate? Toți cei care îl poartă aici îl pierd, iar deblocarea ulterioară nu li-l redă."
+
+msgid "Block this member's banner here"
+msgstr "Blochează bannerul acestui membru aici"
+
+msgid "Blueprint"
+msgstr "Planșă"
+
+msgid "Borealis"
+msgstr "Aurora"
+
+msgid "Bottom left"
+msgstr "Stânga jos"
+
+msgid "Bottom right"
+msgstr "Dreapta jos"
+
+msgid "Brazilian Portuguese"
+msgstr "Portugheză braziliană"
+
+msgid "British English"
+msgstr "Engleză britanică"
+
+msgid "Browse…"
+msgstr "Răsfoiește…"
+
+msgid "Built-in banners"
+msgstr "Bannere predefinite"
+
+msgid "Built-in banners are not available on this connection right now."
+msgstr "Bannerele predefinite nu sunt disponibile pe această conexiune acum."
+
+msgid "Built-in banners aren't available to you here."
+msgstr "Bannerele predefinite nu îți sunt disponibile aici."
+
+msgid "Built-in banners aren't shown right now. Members see the banner below instead."
+msgstr "Bannerele predefinite nu sunt afișate acum. Membrii văd în schimb bannerul de mai jos."
+
+msgid "Built-in shortcuts"
+msgstr "Comenzi rapide predefinite"
+
+msgid "Bulgarian (Bulgaria)"
+msgstr "Bulgară (Bulgaria)"
+
+msgid "Camera capture isn't available on this system."
+msgstr "Captura de cameră nu este disponibilă pe acest sistem."
+
+msgid "Camera limit reached — up to {voiceChannelCameraUserLimit} people can share video in this channel."
+msgstr "Limita de camere a fost atinsă — cel mult {voiceChannelCameraUserLimit} persoane pot partaja video în acest canal."
+
+msgid "Can't reach the instance"
+msgstr "Instanța nu poate fi contactată"
+
+msgid "Canadian English"
+msgstr "Engleză canadiană"
+
+msgid "Canadian French"
+msgstr "Franceză canadiană"
+
+msgid "Cancelled: a browser sign-in was started on another account."
+msgstr "Anulat: a fost începută o conectare prin browser pe alt cont."
+
+msgid "Captured"
+msgstr "Capturat"
+
+msgid "Carbon"
+msgstr "Carbon"
+
+msgid "Catalan (Spain)"
+msgstr "Catalană (Spania)"
+
+msgid "Change in Shortcuts"
+msgstr "Schimbă în Comenzi rapide"
+
+msgid "Change your password in the web app."
+msgstr "Schimbă-ți parola în aplicația web."
+
+msgid "Change…"
+msgstr "Schimbă…"
+
+msgid "Channels with threads can't be converted to announcement channels."
+msgstr "Canalele cu fire nu pot fi convertite în canale de anunțuri."
+
+msgid "Chat shortcuts"
+msgstr "Comenzi rapide pentru chat"
+
+msgid "Checking the code…"
+msgstr "Se verifică codul…"
+
+msgid "Chinese (China)"
+msgstr "Chineză (China)"
+
+msgid "Chinese (Hong Kong SAR China)"
+msgstr "Chineză (R.A.S. Hong Kong, China)"
+
+msgid "Chinese (Taiwan)"
+msgstr "Chineză (Taiwan)"
+
+msgid "Choose a flag…"
+msgstr "Alege un steag…"
+
+msgid "Choose a sound file."
+msgstr "Alege un fișier audio."
+
+msgid "Choose the time zone Fluxer uses to calculate your UTC offset for profile local time."
+msgstr "Alege fusul orar pe care Fluxer îl folosește pentru a calcula decalajul tău UTC pentru ora locală a profilului."
+
+msgid "Cobalt"
+msgstr "Cobalt"
+
+msgid "Communities listed in Explore must scan messages from all members. You can't change this setting while your community is listed in Explore."
+msgstr "Comunitățile listate în Explorează trebuie să scaneze mesajele tuturor membrilor. Nu poți schimba această setare cât timp comunitatea ta este listată în Explorează."
+
+msgid "Community tag"
+msgstr "Etichetă de comunitate"
+
+msgid "Community tags"
+msgstr "Etichete de comunitate"
+
+msgid "Community tags are not available on this connection right now."
+msgstr "Etichetele de comunitate nu sunt disponibile pe această conexiune acum."
+
+msgid "Congratulations! This is the special rare loading screen message!"
+msgstr "Felicitări! Acesta este mesajul de încărcare special și rar!"
+
+msgid "Connecting"
+msgstr "Se conectează"
+
+msgid "Connecting to irc.fluxer.com:6667..."
+msgstr "Se conectează la irc.fluxer.com:6667..."
+
+msgid "Connection issues with {host}?"
+msgstr "Probleme de conexiune cu {host}?"
+
+msgid "Contacting the instance…"
+msgstr "Se contactează instanța…"
+
+msgid "Contours"
+msgstr "Contururi"
+
+msgid "Copies are cleared from the clipboard after 60 seconds."
+msgstr "Copiile sunt șterse din clipboard după 60 de secunde."
+
+msgid "Could not block the banner: {reason}"
+msgstr "Nu s-a putut bloca bannerul: {reason}"
+
+msgid "Could not open the stream's audio device."
+msgstr "Nu s-a putut deschide dispozitivul audio al streamului."
+
+msgid "Could not reach the instance: {detail}"
+msgstr "Nu s-a putut contacta instanța: {detail}"
+
+msgid "Could not reset the banner and font: {reason}"
+msgstr "Nu s-au putut reseta bannerul și fontul: {reason}"
+
+msgid "Could not save:"
+msgstr "Nu s-a putut salva:"
+
+msgid "Couldn't change nickname"
+msgstr "Nu s-a putut schimba pseudonimul"
+
+msgid "Couldn't download the update"
+msgstr "Nu s-a putut descărca actualizarea"
+
+msgid "Couldn't download. Try again."
+msgstr "Nu s-a putut descărca. Încearcă din nou."
+
+msgid "Couldn't install the update"
+msgstr "Nu s-a putut instala actualizarea"
+
+msgid "Couldn't load this tag. Try again in a moment."
+msgstr "Nu s-a putut încărca această etichetă. Încearcă din nou peste câteva momente."
+
+msgid "Couldn't start signing in with your browser: could not reach the instance ({detail})."
+msgstr "Nu s-a putut începe conectarea cu browserul: instanța nu a putut fi contactată ({detail})."
+
+msgid "Couldn't start signing in with your browser: {detail}"
+msgstr "Nu s-a putut începe conectarea cu browserul: {detail}"
+
+msgid "Create an invite that never expires (Invites) to offer \"Join\" on the tag card."
+msgstr "Creează o invitație care nu expiră niciodată (Invitații) pentru a oferi „Alătură-te” pe cardul etichetei."
+
+msgid "Create events"
+msgstr "Creează evenimente"
+
+msgid "Create polls"
+msgstr "Creează sondaje"
+
+msgid "Creating the account…"
+msgstr "Se creează contul…"
+
+msgid "Creating the community and everything in it…"
+msgstr "Se creează comunitatea și tot ce conține…"
+
+msgid "Crimson"
+msgstr "Carmin"
+
+msgid "Croatian (Croatia)"
+msgstr "Croată (Croația)"
+
+msgid "Cropping animated {format} files isn't supported yet. The original image will be used."
+msgstr "Decuparea fișierelor {format} animate nu este încă acceptată. Va fi folosită imaginea originală."
+
+msgid "Current version {version} ({channel})"
+msgstr "Versiunea curentă {version} ({channel})"
+
+msgid "Custom shortcuts"
+msgstr "Comenzi rapide personalizate"
+
+msgid "Custom themes are not available in Flaxative yet."
+msgstr "Temele personalizate nu sunt încă disponibile în Flaxative."
+
+msgid "Cut to 5:1 from the middle, as members will see it."
+msgstr "Decupat la 5:1 din mijloc, așa cum îl vor vedea membrii."
+
+msgid "Czech (Czechia)"
+msgstr "Cehă (Cehia)"
+
+msgid "Danish (Denmark)"
+msgstr "Daneză (Danemarca)"
+
+msgid "Deafen shortcut"
+msgstr "Comandă rapidă pentru dezactivarea sunetului"
+
+msgctxt "calendar-month-short"
+msgid "Dec"
+msgstr "Dec"
+
+msgctxt "calendar-month"
+msgid "December"
+msgstr "Decembrie"
+
+msgid "Decoder"
+msgstr "Decodor"
+
+msgid "Default shortcuts"
+msgstr "Comenzi rapide implicite"
+
+msgid "Delete this banner? Everyone wearing it loses it."
+msgstr "Ștergi acest banner? Toți cei care îl poartă îl pierd."
+
+msgid "Delete user"
+msgstr "Șterge utilizatorul"
+
+msgid "Delete your banner? It comes off in every community where you wear it."
+msgstr "Ștergi bannerul tău? Dispare din toate comunitățile în care îl porți."
+
+msgid "Delete {name} from your library? It stops playing wherever it is selected."
+msgstr "Ștergi {name} din biblioteca ta? Nu se mai redă nicăieri unde este selectat."
+
+msgid "Detect the games I run"
+msgstr "Detectează jocurile pe care le rulez"
+
+msgid "Detection is not available on this system."
+msgstr "Detectarea nu este disponibilă pe acest sistem."
+
+msgid "Detection is turned off by the --no-games option."
+msgstr "Detectarea este dezactivată de opțiunea --no-games."
+
+msgid "Detection is turned off for this run of Flaxative."
+msgstr "Detectarea este dezactivată pentru această rulare a Flaxative."
+
+msgid "Detection stopped after an error. Turn it off and on again to retry."
+msgstr "Detectarea s-a oprit după o eroare. Dezactiveaz-o și activeaz-o din nou pentru a reîncerca."
+
+msgid "Development {product} ({commit})"
+msgstr "{product} de dezvoltare ({commit})"
+
+msgid "Did you know that Fluxer spelled backwards makes no sense? Why would you do that?"
+msgstr "Știai că Fluxer scris invers nu are niciun sens? De ce ai face asta?"
+
+msgid "Direct Messages"
+msgstr "Mesaje directe"
+
+msgid "Don't show {name}"
+msgstr "Nu afișa {name}"
+
+msgid "Download manually"
+msgstr "Descarcă manual"
+
+msgid "Downloading {version}…"
+msgstr "Se descarcă {version}…"
+
+msgid "Downloading {version}… {percent}%"
+msgstr "Se descarcă {version}… {percent}%"
+
+msgid "Downloading… {percent}%"
+msgstr "Se descarcă… {percent}%"
+
+msgid "Drag to reposition your avatar and use the scroll wheel or pinch to zoom. The recommended minimum size is 256×256 pixels."
+msgstr "Trage pentru a repoziționa avatarul și folosește rotița mouse-ului sau ciupește pentru zoom. Dimensiunea minimă recomandată este de 256×256 pixeli."
+
+msgid "Drag to reposition your banner and use the scroll wheel or pinch to zoom. The recommended minimum size is 680×240 pixels (17:6)."
+msgstr "Trage pentru a repoziționa bannerul și folosește rotița mouse-ului sau ciupește pentru zoom. Dimensiunea minimă recomandată este de 680×240 pixeli (17:6)."
+
+msgid "Drag to reposition your banner and use the scroll wheel or pinch to zoom. The recommended minimum size is 960×540 pixels (16:9)."
+msgstr "Trage pentru a repoziționa bannerul și folosește rotița mouse-ului sau ciupește pentru zoom. Dimensiunea minimă recomandată este de 960×540 pixeli (16:9)."
+
+msgid "Drag to reposition your community icon and use the scroll wheel or pinch to zoom. The recommended minimum size is 256×256 pixels."
+msgstr "Trage pentru a repoziționa pictograma comunității și folosește rotița mouse-ului sau ciupește pentru zoom. Dimensiunea minimă recomandată este de 256×256 pixeli."
+
+msgid "Drag to reposition your group icon and use the scroll wheel or pinch to zoom. The recommended minimum size is 256×256 pixels."
+msgstr "Trage pentru a repoziționa pictograma grupului și folosește rotița mouse-ului sau ciupește pentru zoom. Dimensiunea minimă recomandată este de 256×256 pixeli."
+
+msgid "Draw the unread badge on the Flaxative taskbar button in dark gray instead of red."
+msgstr "Desenează insigna pentru mesaje necitite pe butonul Flaxative din bara de activități în gri închis în loc de roșu."
+
+msgid "Drawn by Flaxative. People on other apps see the banner below instead."
+msgstr "Desenat de Flaxative. Cei care folosesc alte aplicații văd în schimb bannerul de mai jos."
+
+msgid "Dusk"
+msgstr "Amurg"
+
+msgid "Dutch (Netherlands)"
+msgstr "Olandeză (Țările de Jos)"
+
+msgid "Each key can run only one system-wide shortcut."
+msgstr "Fiecare tastă poate rula o singură comandă rapidă la nivel de sistem."
+
+msgid "Edit in Profile settings"
+msgstr "Editează în setările profilului"
+
+msgid "Edit shortcut"
+msgstr "Editează comanda rapidă"
+
+msgid "Email or username"
+msgstr "E-mail sau nume de utilizator"
+
+msgid "Ember"
+msgstr "Jăratic"
+
+msgid "Emerald"
+msgstr "Smarald"
+
+msgid "Encoder"
+msgstr "Codificator"
+
+msgid "Encoder preference for new screen shares. Prefer hardware uses the GPU's encoder once it has passed a self-test (experimental); Automatic uses software for now."
+msgstr "Preferința codificatorului pentru noile partajări de ecran. „Preferă hardware” folosește codificatorul GPU-ului după ce trece un autotest (experimental); „Automat” folosește deocamdată software."
+
+msgid "Encoding GPU"
+msgstr "GPU pentru codificare"
+
+msgid "End-to-end encrypted voice"
+msgstr "Voce criptată end-to-end"
+
+msgid "English (India)"
+msgstr "Engleză (India)"
+
+msgid "English (Ireland)"
+msgstr "Engleză (Irlanda)"
+
+msgid "English (New Zealand)"
+msgstr "Engleză (Noua Zeelandă)"
+
+msgid "English (Philippines)"
+msgstr "Engleză (Filipine)"
+
+msgid "English (Singapore)"
+msgstr "Engleză (Singapore)"
+
+msgid "English (South Africa)"
+msgstr "Engleză (Africa de Sud)"
+
+msgid "English (United Kingdom)"
+msgstr "Engleză (Regatul Unit)"
+
+msgid "English (United States)"
+msgstr "Engleză (Statele Unite)"
+
+msgid "Enter 1 to 4 letters or digits."
+msgstr "Introdu între 1 și 4 litere sau cifre."
+
+msgid "Enter a date as YYYY-MM-DD HH:MM."
+msgstr "Introdu o dată în formatul AAAA-LL-ZZ HH:MM."
+
+msgid "Enter a valid username (Username#0000)."
+msgstr "Introdu un nume de utilizator valid (Username#0000)."
+
+msgid "Enter the 6-digit code from your authenticator app or a backup code."
+msgstr "Introdu codul de 6 cifre din aplicația de autentificare sau un cod de rezervă."
+
+msgid "Enter the 6-digit code from your authenticator app or one of your backup codes."
+msgstr "Introdu codul de 6 cifre din aplicația de autentificare sau unul dintre codurile tale de rezervă."
+
+msgid "Enter the 6-digit code from your authenticator app."
+msgstr "Introdu codul de 6 cifre din aplicația de autentificare."
+
+msgid "Enter the address of a Fluxer instance, like https://your-instance.example."
+msgstr "Introdu adresa unei instanțe Fluxer, de exemplu https://your-instance.example."
+
+msgid "Estonian (Estonia)"
+msgstr "Estonă (Estonia)"
+
+msgid "European Portuguese"
+msgstr "Portugheză europeană"
+
+msgid "European Spanish"
+msgstr "Spaniolă europeană"
+
+msgid "Every build that passes CI. Changes often and may break."
+msgstr "Fiecare build care trece de CI. Se schimbă des și se poate strica."
+
+msgid "Every day I'm fluxin' it."
+msgstr "În fiecare zi dau flux."
+
+msgid "Every sound except voices: streams, call and notification sounds, soundboard, videos."
+msgstr "Toate sunetele în afară de voci: streamuri, sunete de apel și de notificare, soundboard, videoclipuri."
+
+msgid "Everyone in the call"
+msgstr "Toți cei din apel"
+
+msgid "Everyone who joins will have: {permissions}"
+msgstr "Toți cei care se alătură vor avea: {permissions}"
+
+msgid "Everything is in flux."
+msgstr "Totul este în flux."
+
+msgid "Experimental on GNOME"
+msgstr "Experimental pe GNOME"
+
+msgid "Failed to send"
+msgstr "Trimiterea a eșuat"
+
+msgid "Features of this client that are not finished. They may not work with other clients."
+msgstr "Funcții ale acestui client care nu sunt terminate. Este posibil să nu funcționeze cu alți clienți."
+
+msgctxt "calendar-month-short"
+msgid "Feb"
+msgstr "Feb"
+
+msgctxt "calendar-month"
+msgid "February"
+msgstr "Februarie"
+
+msgid "Feel that? That's Fluxer."
+msgstr "Simți asta? Asta e Fluxer."
+
+msgid "Filipino (Philippines)"
+msgstr "Filipineză (Filipine)"
+
+msgid "Finnish (Finland)"
+msgstr "Finlandeză (Finlanda)"
+
+msgid "Flag"
+msgstr "Steag"
+
+msgid "Flag banners are not available on this connection right now."
+msgstr "Bannerele cu steaguri nu sunt disponibile pe această conexiune acum."
+
+msgid "Flags aren't available on your account right now, so this wasn't saved."
+msgstr "Steagurile nu sunt disponibile acum pentru contul tău, așa că nu s-a salvat."
+
+msgid "Flaxative looks at the programs you are running on this computer to see whether one is a game. Nothing leaves this computer unless the next switch is on."
+msgstr "Flaxative se uită la programele pe care le rulezi pe acest computer pentru a vedea dacă vreunul este un joc. Nimic nu părăsește acest computer decât dacă următorul comutator este activat."
+
+msgid "Flaxative runs in a sandbox (Flatpak or Snap) and cannot see the programs you run."
+msgstr "Flaxative rulează într-un sandbox (Flatpak sau Snap) și nu poate vedea programele pe care le rulezi."
+
+msgid "Flemish"
+msgstr "Flamandă"
+
+msgid "Flux capacitors use 99.99% less water than your typical AI data center!"
+msgstr "Condensatoarele de flux folosesc cu 99,99% mai puțină apă decât un centru de date AI obișnuit!"
+
+msgid "Fluxer Plutonium"
+msgstr "Fluxer Plutonium"
+
+msgid "Fluxer is 100% powered by flux capacitors. And furries. We don't forget about the furries."
+msgstr "Fluxer este alimentat 100% de condensatoare de flux. Și de furry. Nu uităm de furry."
+
+msgid "For this shortcut, use a single key without Ctrl, Alt or Shift. With a combination, let go of the main key first or the shortcut can stay active."
+msgstr "Pentru această comandă rapidă, folosește o singură tastă fără Ctrl, Alt sau Shift. Cu o combinație, eliberează mai întâi tasta principală, altfel comanda rapidă poate rămâne activă."
+
+msgid "Forest"
+msgstr "Pădure"
+
+msgid "Forwarded from"
+msgstr "Redirecționat din"
+
+msgctxt "calendar-weekday-short"
+msgid "Fr"
+msgstr "Vi"
+
+msgid "Frames dropped"
+msgstr "Cadre pierdute"
+
+msgid "Freezes"
+msgstr "Blocări"
+
+msgid "French (Belgium)"
+msgstr "Franceză (Belgia)"
+
+msgid "French (France)"
+msgstr "Franceză (Franța)"
+
+msgid "Friends & direct messages"
+msgstr "Prieteni și mesaje directe"
+
+msgid "Game activity"
+msgstr "Activitate de joc"
+
+msgid "Game activity settings"
+msgstr "Setări pentru activitatea de joc"
+
+msgid "Game consoles: turn off HDCP in the console's settings, or the picture stays black."
+msgstr "Console de jocuri: dezactivează HDCP în setările consolei, altfel imaginea rămâne neagră."
+
+msgid "Game detection is not available on this system."
+msgstr "Detectarea jocurilor nu este disponibilă pe acest sistem."
+
+msgid "Game detection is turned off by the --no-games option."
+msgstr "Detectarea jocurilor este dezactivată de opțiunea --no-games."
+
+msgid "Game detection is turned off for this run of Flaxative."
+msgstr "Detectarea jocurilor este dezactivată pentru această rulare a Flaxative."
+
+msgid "Game detection stopped after an error. Turn it off and on again to retry."
+msgstr "Detectarea jocurilor s-a oprit după o eroare. Dezactiveaz-o și activeaz-o din nou pentru a reîncerca."
+
+msgid "Games"
+msgstr "Jocuri"
+
+msgid "Games you play or add appear here."
+msgstr "Jocurile pe care le joci sau le adaugi apar aici."
+
+msgid "Gaming preset"
+msgstr "Presetare pentru jocuri"
+
+msgid "German (Germany)"
+msgstr "Germană (Germania)"
+
+msgid "Get Plutonium to customize your tag or keep it when changing your username"
+msgstr "Obține Plutonium pentru a-ți personaliza eticheta sau a o păstra când îți schimbi numele de utilizator"
+
+msgid "Global shortcut"
+msgstr "Comandă rapidă globală"
+
+msgid "Gold"
+msgstr "Auriu"
+
+msgid "Grape"
+msgstr "Strugure"
+
+msgid "Graphite"
+msgstr "Grafit"
+
+msgid "Greek (Greece)"
+msgstr "Greacă (Grecia)"
+
+msgid "Halftone"
+msgstr "Semiton"
+
+msgid "Happy new year 1999!"
+msgstr "La mulți ani, 1999!"
+
+msgid "Hardware encoder unavailable"
+msgstr "Codificator hardware indisponibil"
+
+msgid "Have you considered touching grass while you wait?"
+msgstr "Te-ai gândit să ieși puțin la iarbă verde cât aștepți?"
+
+msgid "Heating up the engine."
+msgstr "Încălzim motorul."
+
+msgid "Hebrew (Israel)"
+msgstr "Ebraică (Israel)"
+
+msgid "Hi! I'm a loading screen!"
+msgstr "Salut! Sunt un ecran de încărcare!"
+
+msgid "Hide when you got your Operator Pass"
+msgstr "Ascunde când ai primit Operator Pass"
+
+msgid "Hindi (India)"
+msgstr "Hindi (India)"
+
+msgid "Holding Shift, Ctrl or Alt blocks this shortcut. Add alternates in your system settings."
+msgstr "Ținerea apăsată a tastei Shift, Ctrl sau Alt blochează această comandă rapidă. Adaugă alternative în setările sistemului."
+
+msgid "Horizontal offset"
+msgstr "Decalaj orizontal"
+
+msgid "Hungarian (Hungary)"
+msgstr "Maghiară (Ungaria)"
+
+msgid "Hyprland has no shortcut dialog. Add the lines for your Hyprland version to your Hyprland config and replace KEY with the key you want."
+msgstr "Hyprland nu are un dialog pentru comenzi rapide. Adaugă liniile pentru versiunea ta de Hyprland în configurația Hyprland și înlocuiește KEY cu tasta dorită."
+
+msgid "Hyprland has no shortcut dialog. Bind the keys in your Hyprland config."
+msgstr "Hyprland nu are un dialog pentru comenzi rapide. Atribuie tastele în configurația Hyprland."
+
+msgid "I am the one who fluxes."
+msgstr "Eu sunt cel care face flux."
+
+msgid "I am the word"
+msgstr "Eu sunt cuvântul"
+
+msgid "I have a reset link"
+msgstr "Am un link de resetare"
+
+msgid "I have a reset link from an admin"
+msgstr "Am un link de resetare de la un administrator"
+
+msgid "Icelandic (Iceland)"
+msgstr "Islandeză (Islanda)"
+
+msgid "If it smells like chicken, you're holding the soldering iron wrong."
+msgstr "Dacă miroase a pui, ții letconul invers."
+
+msgid "If no browser opened, enter the code at:"
+msgstr "Dacă nu s-a deschis niciun browser, introdu codul la:"
+
+msgid "If you already have a reset link, from the email or from an admin, paste it here."
+msgstr "Dacă ai deja un link de resetare, din e-mail sau de la un administrator, lipește-l aici."
+
+msgid "If you want to export your data or delete your messages first, please visit User settings > Privacy before proceeding."
+msgstr "Dacă vrei să-ți exporți datele sau să-ți ștergi mai întâi mesajele, accesează Setări utilizator > Confidențialitate înainte de a continua."
+
+msgid "Import a template"
+msgstr "Importă un șablon"
+
+msgid "In use as your camera"
+msgstr "Folosit drept cameră"
+
+msgid "Indonesian (Indonesia)"
+msgstr "Indoneziană (Indonezia)"
+
+msgid "Install a font for this language to see it correctly."
+msgstr "Instalează un font pentru această limbă ca să fie afișată corect."
+
+msgid "Install it from the downloaded file to update {productName}."
+msgstr "Instalează-l din fișierul descărcat pentru a actualiza {productName}."
+
+msgid "Install location"
+msgstr "Locația instalării"
+
+msgid "Install updates automatically when quitting"
+msgstr "Instalează actualizările automat la închidere"
+
+msgid "Installed"
+msgstr "Instalat"
+
+msgid "Installing Fluxer on the nearest smart fridge..."
+msgstr "Se instalează Fluxer pe cel mai apropiat frigider inteligent..."
+
+msgid "Installing the update…"
+msgstr "Se instalează actualizarea…"
+
+msgid "Instance: {host}"
+msgstr "Instanță: {host}"
+
+msgid "Invalid JSON. Paste the full response from the link above."
+msgstr "JSON nevalid. Lipește răspunsul complet de la linkul de mai sus."
+
+msgid "Invalid code."
+msgstr "Cod nevalid."
+
+msgid "Invalid login or password."
+msgstr "Date de conectare sau parolă nevalide."
+
+msgid "Invalid or expired code."
+msgstr "Cod nevalid sau expirat."
+
+msgid "Is Fluxer an instrument? No, Fluxer is a communication platform."
+msgstr "Este Fluxer un instrument muzical? Nu, Fluxer este o platformă de comunicare."
+
+msgid "Is Fluxer loading? Why are you asking me? I'm just a loading screen!"
+msgstr "Se încarcă Fluxer? De ce mă întrebi pe mine? Sunt doar un ecran de încărcare!"
+
+msgid "Is this thing on?"
+msgstr "Merge chestia asta?"
+
+msgid "Italian (Italy)"
+msgstr "Italiană (Italia)"
+
+msgid "Italian (Switzerland)"
+msgstr "Italiană (Elveția)"
+
+msgctxt "calendar-month-short"
+msgid "Jan"
+msgstr "Ian"
+
+msgctxt "calendar-month"
+msgid "January"
+msgstr "Ianuarie"
+
+msgid "Japanese (Japan)"
+msgstr "Japoneză (Japonia)"
+
+msgid "Join a voice channel to play sounds."
+msgstr "Alătură-te unui canal vocal pentru a reda sunete."
+
+msgid "Join this voice channel and hear others. Denying it along with View channel for @everyone makes the channel private."
+msgstr "Alătură-te acestui canal vocal și ascultă-i pe ceilalți. Dacă refuzi această permisiune împreună cu Vizualizare canal pentru @everyone, canalul devine privat."
+
+msgid "Join voice channels that require end-to-end encryption. Whether others hear you has not been verified with the other Fluxer apps. Changing this reconnects to the server."
+msgstr "Alătură-te canalelor vocale care necesită criptare end-to-end. Nu s-a verificat dacă ceilalți te aud din celelalte aplicații Fluxer. Modificarea acestei setări te reconectează la server."
+
+msgid "Joined Fluxer"
+msgstr "S-a alăturat Fluxer"
+
+msgctxt "calendar-month-short"
+msgid "Jul"
+msgstr "Iul"
+
+msgctxt "calendar-month"
+msgid "July"
+msgstr "Iulie"
+
+msgctxt "calendar-month-short"
+msgid "Jun"
+msgstr "Iun"
+
+msgctxt "calendar-month"
+msgid "June"
+msgstr "Iunie"
+
+msgid "Keyboard access couldn't start. Shortcuts only work while {productName} is focused."
+msgstr "Accesul la tastatură nu a putut porni. Comenzile rapide funcționează doar cât timp {productName} este fereastra activă."
+
+msgid "Korean (South Korea)"
+msgstr "Coreeană (Coreea de Sud)"
+
+msgid "Latin American Spanish"
+msgstr "Spaniolă latino-americană"
+
+msgid "Latvian (Latvia)"
+msgstr "Letonă (Letonia)"
+
+msgid "Launch Flaxative at login"
+msgstr "Pornește Flaxative la autentificarea în sistem"
+
+msgid "Layer received"
+msgstr "Strat primit"
+
+msgid "Layers"
+msgstr "Straturi"
+
+msgid "Left out"
+msgstr "Omis"
+
+msgid "Let companion apps control your voice"
+msgstr "Permite aplicațiilor însoțitoare să-ți controleze vocea"
+
+msgid "Let members wear this community's banners elsewhere"
+msgstr "Permite membrilor să poarte bannerele acestei comunități și în alte părți"
+
+msgid "Let the desktop draw the window's title bar and buttons instead of the app. On by default under tiling window managers."
+msgstr "Lasă mediul desktop să deseneze bara de titlu și butoanele ferestrei în locul aplicației. Activat implicit în managerii de ferestre tiling."
+
+msgid "Lets {productName} read your keyboard directly. Turn this off to set up shortcuts through your desktop instead."
+msgstr "Permite {productName} să citească tastatura direct. Dezactivează această opțiune pentru a configura comenzile rapide prin mediul desktop."
+
+msgid "Listen to this device"
+msgstr "Ascultă acest dispozitiv"
+
+msgid "Lithuanian (Lithuania)"
+msgstr "Lituaniană (Lituania)"
+
+msgid "Loading invites…"
+msgstr "Se încarcă invitațiile…"
+
+msgid "Log in"
+msgstr "Conectează-te"
+
+msgid "Logging in…"
+msgstr "Se conectează…"
+
+msgid "Login failed: {detail}"
+msgstr "Conectarea a eșuat: {detail}"
+
+msgid "Malay (Malaysia)"
+msgstr "Malaeză (Malaysia)"
+
+msgid "Manage events"
+msgstr "Gestionează evenimentele"
+
+msgctxt "calendar-month-short"
+msgid "Mar"
+msgstr "Mar"
+
+msgctxt "calendar-month"
+msgid "March"
+msgstr "Martie"
+
+msgctxt "calendar-month"
+msgid "May"
+msgstr "Mai"
+
+msgctxt "calendar-month-short"
+msgid "May"
+msgstr "Mai"
+
+msgid "May cause compatibility issues for viewers. We’re working on improving this."
+msgstr "Poate cauza probleme de compatibilitate pentru spectatori. Lucrăm la îmbunătățirea acestui aspect."
+
+msgid "Member wasn't found in this community."
+msgstr "Membrul nu a fost găsit în această comunitate."
+
+msgid "Members can upload a banner of their own and wear it in every community that shows them. Turn this off to show only instance and community banners here. Choices are kept."
+msgstr "Membrii își pot încărca propriul banner și îl pot purta în toate comunitățile care îl afișează. Dezactivează pentru a afișa aici doar bannerele instanței și ale comunității. Alegerile sunt păstrate."
+
+msgid "Members can wear a banner from another community they belong to. Turn this off to show no banner from other communities here. Choices are kept."
+msgstr "Membrii pot purta un banner din altă comunitate din care fac parte. Dezactivează pentru a nu afișa aici niciun banner din alte comunități. Alegerile sunt păstrate."
+
+msgid "Members can wear the flag of a country or region behind their name. Turn this off to show their banner instead here. Choices are kept."
+msgstr "Membrii pot purta steagul unei țări sau regiuni în spatele numelui. Dezactivează pentru a le afișa aici bannerul în schimb. Alegerile sunt păstrate."
+
+msgid "Members can wear the tag of another community after their name. Turn this off to show only this community's tag here. Choices are kept."
+msgstr "Membrii pot purta eticheta altei comunități după nume. Dezactivează pentru a afișa aici doar eticheta acestei comunități. Alegerile sunt păstrate."
+
+msgid "Members can wear this community's banners behind their name in the member list, here and in the other communities they are in. Banners are cut to 5:1 from the middle."
+msgstr "Membrii pot purta bannerele acestei comunități în spatele numelui în lista de membri, aici și în celelalte comunități din care fac parte. Bannerele sunt decupate la 5:1 din mijloc."
+
+msgid "Members can wear this community's banners in their other communities, where people outside it see the picture. Turning this off takes them off everywhere else."
+msgstr "Membrii pot purta bannerele acestei comunități în celelalte comunități ale lor, unde persoanele din afara ei văd imaginea. Dacă dezactivezi această opțiune, bannerele sunt eliminate peste tot în altă parte."
+
+msgid "Members can wear this community's tag after their name, in every community and in direct messages."
+msgstr "Membrii pot purta eticheta acestei comunități după nume, în toate comunitățile și în mesajele directe."
+
+msgid "Members can't wear these banners here, and anyone wearing one here loses it. To block a banner, right-click a member who wears it and choose \"Block this banner here\"."
+msgstr "Membrii nu pot purta aceste bannere aici, iar oricine poartă unul aici îl pierde. Pentru a bloca un banner, dă clic dreapta pe un membru care îl poartă și alege „Blochează acest banner aici”."
+
+msgid "Members with \"Pin messages\" can pin messages for everyone."
+msgstr "Membrii cu permisiunea „Fixare mesaje” pot fixa mesaje pentru toată lumea."
+
+msgid "Mention @everyone?"
+msgstr "Menționezi @everyone?"
+
+msgid "Mention @here?"
+msgstr "Menționezi @here?"
+
+msgid "Message shortcuts"
+msgstr "Comenzi rapide pentru mesaje"
+
+msgid "Mexican Spanish"
+msgstr "Spaniolă mexicană"
+
+msgid "Mic sensitivity"
+msgstr "Sensibilitate microfon"
+
+msgctxt "calendar-weekday-short"
+msgid "Mo"
+msgstr "Lu"
+
+msgid "Muted while recording"
+msgstr "Microfon dezactivat în timpul înregistrării"
+
+msgid "Muted, {audio}"
+msgstr "Dezactivat, {audio}"
+
+msgid "My current stream settings"
+msgstr "Setările mele curente de stream"
+
+msgid "Name banner"
+msgstr "Banner de nume"
+
+msgid "Name banner — shown here when your own banner isn't"
+msgstr "Banner de nume — afișat aici când bannerul tău nu este"
+
+msgid "Name banners"
+msgstr "Bannere de nume"
+
+msgid "Name font"
+msgstr "Font pentru nume"
+
+msgid "Name style"
+msgstr "Stil nume"
+
+msgid "Name to show"
+msgstr "Numele afișat"
+
+msgid "Name your banner"
+msgstr "Denumește bannerul"
+
+msgid "Navigation shortcuts"
+msgstr "Comenzi rapide de navigare"
+
+msgid "Needs game detection (Privacy & safety → Game activity)"
+msgstr "Necesită detectarea jocurilor (Confidențialitate și siguranță → Activitate de joc)"
+
+msgid "New: show the game you're playing"
+msgstr "Nou: arată jocul pe care îl joci"
+
+msgid "Next asks {theOtherPlatform} for this template's public outline once. {theOtherPlatform} sees your IP address, as any website does. No account data is sent. You'll see what will be created before anything is."
+msgstr "„Următorul” îi cere o singură dată lui {theOtherPlatform} structura publică a acestui șablon. {theOtherPlatform} îți vede adresa IP, ca orice site web. Nu se trimit date despre cont. Vei vedea ce va fi creat înainte de a se crea ceva."
+
+msgid "Nickname, avatar, banner, bio, pronouns and accent color"
+msgstr "Pseudonim, avatar, banner, biografie, pronume și culoare de accent"
+
+msgid "Nightly"
+msgstr "Nightly"
+
+msgid "No Notifications"
+msgstr "Fără notificări"
+
+msgid "No badge"
+msgstr "Fără insignă"
+
+msgid "No banners are blocked."
+msgstr "Niciun banner nu este blocat."
+
+msgid "No country or region matches."
+msgstr "Nicio țară sau regiune nu se potrivește."
+
+msgid "No data available"
+msgstr "Nu există date disponibile"
+
+msgid "No game detected"
+msgstr "Niciun joc detectat"
+
+msgid "No invisible or formatting characters."
+msgstr "Fără caractere invizibile sau de formatare."
+
+msgid "No invite"
+msgstr "Fără invitație"
+
+msgid "No keycaps, circled letters or struck-through letters."
+msgstr "Fără taste, litere încercuite sau litere tăiate."
+
+msgid "No picture from this device. Check that the source is on and that HDCP is off."
+msgstr "Nicio imagine de la acest dispozitiv. Verifică dacă sursa este pornită și dacă HDCP este dezactivat."
+
+msgid "No running program matches."
+msgstr "Niciun program care rulează nu se potrivește."
+
+msgid "No running programs to add."
+msgstr "Niciun program care rulează de adăugat."
+
+msgid "No shortcut is set to work system-wide."
+msgstr "Nicio comandă rapidă nu este setată să funcționeze la nivel de sistem."
+
+msgid "No shortcut set"
+msgstr "Nicio comandă rapidă setată"
+
+msgid "No soldering skills required!"
+msgstr "Nu sunt necesare abilități de lipit cu letconul!"
+
+msgid "No stable release yet"
+msgstr "Încă nu există o versiune stabilă"
+
+msgid "No thanks"
+msgstr "Nu, mulțumesc"
+
+msgid "None of your communities has a tag yet."
+msgstr "Niciuna dintre comunitățile tale nu are încă o etichetă."
+
+msgid "Norwegian Bokmål (Norway)"
+msgstr "Norvegiană bokmål (Norvegia)"
+
+msgid "Not available in Flaxative yet."
+msgstr "Încă nu este disponibil în Flaxative."
+
+msgid "Not available in a development build."
+msgstr "Nu este disponibil într-un build de dezvoltare."
+
+msgid "Not shown over games in exclusive fullscreen. Use borderless or windowed mode."
+msgstr "Nu se afișează peste jocurile în ecran complet exclusiv. Folosește modul fără margini sau în fereastră."
+
+msgid "Not shown while you are invisible"
+msgstr "Nu se afișează cât timp ești invizibil"
+
+msgctxt "calendar-month-short"
+msgid "Nov"
+msgstr "Nov"
+
+msgctxt "calendar-month"
+msgid "November"
+msgstr "Noiembrie"
+
+msgid "Now"
+msgstr "Acum"
+
+msgid "Now supports sending messages over the Internet!"
+msgstr "Acum acceptă trimiterea de mesaje prin internet!"
+
+msgid "Nu är det dags för en fika."
+msgstr "Nu är det dags för en fika."
+
+msgid "Ocean"
+msgstr "Ocean"
+
+msgctxt "calendar-month-short"
+msgid "Oct"
+msgstr "Oct"
+
+msgctxt "calendar-month"
+msgid "October"
+msgstr "Octombrie"
+
+msgid "Offer 'Stream <game>' while I'm in a voice channel"
+msgstr "Oferă „Transmite <game>” cât timp sunt într-un canal vocal"
+
+msgid "On KDE Plasma, push-to-talk through your desktop can let go when you press another key. For dependable push-to-talk, turn on direct input device access."
+msgstr "Pe KDE Plasma, push-to-talk prin mediul desktop se poate opri când apeși altă tastă. Pentru un push-to-talk fiabil, activează accesul direct la dispozitivul de intrare."
+
+msgid "On, {audio}"
+msgstr "Activat, {audio}"
+
+msgid "On, {bitrate}, {audio}"
+msgstr "Activat, {bitrate}, {audio}"
+
+msgid "One account's saved data could not be read, so its drafts and preferences won't be saved this time. Everything else is saved. Flaxative will try again the next time it starts."
+msgstr "Datele salvate ale unui cont nu au putut fi citite, așa că ciornele și preferințele lui nu vor fi salvate de data aceasta. Restul este salvat. Flaxative va încerca din nou la următoarea pornire."
+
+msgid "One or more files you're trying to upload exceed the maximum size limit of {maxSizeFormatted} per file. This limit is configured by your instance administrator."
+msgstr "Unul sau mai multe fișiere pe care încerci să le încarci depășesc limita maximă de {maxSizeFormatted} per fișier. Această limită este configurată de administratorul instanței tale."
+
+msgid "Only available for an installed build."
+msgstr "Disponibil doar pentru un build instalat."
+
+msgid "Only letters and digits (no spaces, punctuation or emoji)."
+msgstr "Doar litere și cifre (fără spații, punctuație sau emoji)."
+
+msgid "Only people speaking"
+msgstr "Doar cei care vorbesc"
+
+msgid "Only report what you honestly believe breaks the rules. Misusing reports goes against our"
+msgstr "Raportează doar ce crezi cu sinceritate că încalcă regulile. Folosirea abuzivă a raportărilor încalcă"
+
+msgid "Only while Flaxative is not focused"
+msgstr "Doar cât timp Flaxative nu este fereastra activă"
+
+msgid "Only while a game is running"
+msgstr "Doar cât timp rulează un joc"
+
+msgid "Only you can see this"
+msgstr "Doar tu poți vedea asta"
+
+msgid "Only you can see this — this server does not support game activity"
+msgstr "Doar tu poți vedea asta — acest server nu acceptă activitatea de joc"
+
+msgid "Open folder"
+msgstr "Deschide folderul"
+
+msgid "Open template document"
+msgstr "Deschide documentul șablon"
+
+msgid "Open the set-up again: the secret is gone."
+msgstr "Deschide din nou configurarea: secretul a dispărut."
+
+msgid "Opens your system's screen sharing dialog"
+msgstr "Deschide dialogul sistemului pentru partajarea ecranului"
+
+msgid "Other people can only see your current UTC offset when you choose to share profile local time. They do not see your exact time zone identifier, such as America/New_York. Fluxer stores that identifier only so the offset can update automatically when daylight saving time changes."
+msgstr "Ceilalți îți pot vedea doar decalajul UTC curent, atunci când alegi să partajezi ora locală a profilului. Ei nu văd identificatorul exact al fusului tău orar, cum ar fi America/New_York. Fluxer stochează acest identificator doar pentru ca decalajul să se poată actualiza automat la trecerea la ora de vară sau de iarnă."
+
+msgid "Other settings"
+msgstr "Alte setări"
+
+msgid "Others see 'Playing <game>' and since when. For Steam games, Flaxative also tells the server which Steam game it is, so its icon can be shown. Nothing else is sent."
+msgstr "Ceilalți văd „Joacă <game>” și de când. Pentru jocurile Steam, Flaxative îi spune și serverului ce joc Steam este, ca să i se poată afișa pictograma. Nu se trimite nimic altceva."
+
+msgid "Others see 'Playing <game>' and since when. Nothing else is sent."
+msgstr "Ceilalți văd „Joacă <game>” și de când. Nu se trimite nimic altceva."
+
+msgid "Overlay"
+msgstr "Overlay"
+
+msgid "Packets lost"
+msgstr "Pachete pierdute"
+
+msgid "Paste a {theOtherPlatform} template link to import its structure into a new community."
+msgstr "Lipește un link de șablon {theOtherPlatform} pentru a importa structura lui într-o comunitate nouă."
+
+msgid "Paste from clipboard"
+msgstr "Lipește din clipboard"
+
+msgid "Paste the password reset link an admin of this instance gave you."
+msgstr "Lipește linkul de resetare a parolei primit de la un administrator al acestei instanțe."
+
+msgid "Path to an MP3, OGG, M4A or WAV file, or drop one here"
+msgstr "Calea către un fișier MP3, OGG, M4A sau WAV, sau trage unul aici"
+
+msgid "Pause preview when Fluxer isn’t focused"
+msgstr "Întrerupe previzualizarea când Fluxer nu este fereastra activă"
+
+msgid "Pearl"
+msgstr "Perlă"
+
+msgid "People using the web app don't see game activity yet."
+msgstr "Cei care folosesc aplicația web nu văd încă activitatea de joc."
+
+msgid "People who already loaded it may still have a copy."
+msgstr "Cei care l-au încărcat deja pot avea încă o copie."
+
+msgid "Permissions Fluxer doesn't have: {listed}"
+msgstr "Permisiuni pe care Fluxer nu le are: {listed}"
+
+msgid "Personal Notes"
+msgstr "Note personale"
+
+msgid "Personal name banners are not available on this connection right now."
+msgstr "Bannerele de nume personale nu sunt disponibile pe această conexiune acum."
+
+msgid "Pick a date after the after date."
+msgstr "Alege o dată ulterioară datei „după”."
+
+msgid "Pick a program that is running now. Flaxative shows it as a game whenever it runs."
+msgstr "Alege un program care rulează acum. Flaxative îl afișează ca joc de fiecare dată când rulează."
+
+msgid "Playing"
+msgstr "Se joacă"
+
+msgid "Playing {name}"
+msgstr "Joacă {name}"
+
+msgid "Please do not the Fluxer."
+msgstr "Vă rugăm să nu Fluxer."
+
+msgid "Please enjoy this loading quote while you wait."
+msgstr "Bucură-te de acest citat de încărcare cât aștepți."
+
+msgid "Please enter a URL."
+msgstr "Introdu un URL."
+
+msgid "Please fill out this field."
+msgstr "Completează acest câmp."
+
+msgid "Polish (Poland)"
+msgstr "Poloneză (Polonia)"
+
+msgid "Pong!"
+msgstr "Pong!"
+
+msgid "Posts show up here once they are archived."
+msgstr "Postările apar aici după ce sunt arhivate."
+
+msgid "Prefer hardware (experimental)"
+msgstr "Preferă hardware (experimental)"
+
+msgid "Press a key or mouse button to bind. Escape cancels."
+msgstr "Apasă o tastă sau un buton al mouse-ului pentru atribuire. Escape anulează."
+
+msgid "Press a shortcut…"
+msgstr "Apasă o comandă rapidă…"
+
+msgid "Preview of your banner, cut to 5:1 from the middle"
+msgstr "Previzualizarea bannerului tău, decupat la 5:1 din mijloc"
+
+msgid "Push-to-talk only works while {productName} is focused because your desktop didn't set up system-wide shortcuts."
+msgstr "Push-to-talk funcționează doar cât timp {productName} este fereastra activă, deoarece mediul desktop nu a configurat comenzile rapide la nivel de sistem."
+
+msgid "Push-to-talk only works while {productName} is focused until you set up system-wide shortcuts."
+msgstr "Push-to-talk funcționează doar cât timp {productName} este fereastra activă, până când configurezi comenzile rapide la nivel de sistem."
+
+msgid "Quality limit"
+msgstr "Limită de calitate"
+
+msgid "Read messages aloud with a lifelike voice that runs on this device. The voice model (92 MB) downloads the first time it is needed."
+msgstr "Citește mesajele cu voce tare cu o voce naturală care rulează pe acest dispozitiv. Modelul vocal (92 MB) se descarcă prima dată când este necesar."
+
+msgid "Reading the picture…"
+msgstr "Se citește imaginea…"
+
+msgid "Reading the statistics…"
+msgstr "Se citesc statisticile…"
+
+msgid "Recipients will be taken to"
+msgstr "Destinatarii vor fi duși la"
+
+msgid "Registration is currently closed. Use a registration link from an admin to create an account."
+msgstr "Înregistrarea este închisă momentan. Folosește un link de înregistrare de la un administrator pentru a crea un cont."
+
+msgid "Reject"
+msgstr "Respinge"
+
+msgid "Releases marked stable by hand."
+msgstr "Versiuni marcate manual ca stabile."
+
+msgid "Remember to hydrate! Or don't, I'm not the boss of you."
+msgstr "Nu uita să te hidratezi! Sau nu, nu sunt eu șeful tău."
+
+msgid "Remove account"
+msgstr "Elimină contul"
+
+msgid "Remove built-in banner"
+msgstr "Elimină bannerul predefinit"
+
+msgid "Remove flag"
+msgstr "Elimină steagul"
+
+msgid "Remove tag"
+msgstr "Elimină eticheta"
+
+msgid "Remove the followed channels posting here before converting it to an announcement channel."
+msgstr "Elimină canalele urmărite care postează aici înainte de a-l converti într-un canal de anunțuri."
+
+msgid "Remove these from @everyone"
+msgstr "Elimină-le de la @everyone"
+
+msgid "Remove this account"
+msgstr "Elimină acest cont"
+
+msgid "Remove when you first bought {product} from your badge"
+msgstr "Elimină de pe insignă data la care ai cumpărat prima dată {product}"
+
+msgid "Remove {name}"
+msgstr "Elimină {name}"
+
+msgid "Removed Herobrine."
+msgstr "Herobrine a fost eliminat."
+
+msgid "Replace…"
+msgstr "Înlocuiește…"
+
+msgid "Replacing…"
+msgstr "Se înlocuiește…"
+
+msgid "Requires Plutonium"
+msgstr "Necesită Plutonium"
+
+msgid "Reset banner and font"
+msgstr "Resetează bannerul și fontul"
+
+msgid "Reset banner, font and flag"
+msgstr "Resetează bannerul, fontul și steagul"
+
+msgid "Resetting your password…"
+msgstr "Se resetează parola…"
+
+msgid "Restart"
+msgstr "Repornește"
+
+msgid "Restart to update?"
+msgstr "Repornești pentru actualizare?"
+
+msgid "Revoked ban for {username}"
+msgstr "Banul pentru {username} a fost revocat"
+
+msgid "Roles with Administrator: {roles}"
+msgstr "Roluri cu Administrator: {roles}"
+
+msgid "Romanian (Romania)"
+msgstr "Română (România)"
+
+msgid "Round trip"
+msgstr "Dus-întors"
+
+msgid "Run the installer once to install {productName}; after that it updates itself."
+msgstr "Rulează programul de instalare o dată pentru a instala {productName}; după aceea se actualizează singur."
+
+msgid "Russian (Russia)"
+msgstr "Rusă (Rusia)"
+
+msgctxt "calendar-weekday-short"
+msgid "Sa"
+msgstr "Sâ"
+
+msgid "Same as output device"
+msgstr "La fel ca dispozitivul de ieșire"
+
+msgid "Save without it"
+msgstr "Salvează fără el"
+
+msgid "Save without the flag"
+msgstr "Salvează fără steag"
+
+msgid "Saved to Downloads:"
+msgstr "Salvat în Descărcări:"
+
+msgid "Saved:"
+msgstr "Salvat:"
+
+msgid "Search countries and regions"
+msgstr "Caută țări și regiuni"
+
+msgid "Search emoji"
+msgstr "Caută emoji"
+
+msgid "Search running programs"
+msgstr "Caută programe care rulează"
+
+msgid "See this channel. Denying it for @everyone makes the channel private."
+msgstr "Vezi acest canal. Dacă refuzi această permisiune pentru @everyone, canalul devine privat."
+
+msgid "Send voice messages"
+msgstr "Trimite mesaje vocale"
+
+msgid "Sensitivity"
+msgstr "Sensibilitate"
+
+msgctxt "calendar-month-short"
+msgid "Sep"
+msgstr "Sep"
+
+msgctxt "calendar-month"
+msgid "September"
+msgstr "Septembrie"
+
+msgid "Serbian (Serbia)"
+msgstr "Sârbă (Serbia)"
+
+msgid "Set voice channel status"
+msgstr "Setează starea canalului vocal"
+
+msgid "Set your time zone once so Fluxer can keep your UTC offset current when daylight saving time changes. Other people can only see your UTC offset, not your exact time zone identifier."
+msgstr "Setează-ți fusul orar o singură dată, ca Fluxer să-ți poată menține decalajul UTC actualizat la trecerea la ora de vară sau de iarnă. Ceilalți îți pot vedea doar decalajul UTC, nu și identificatorul exact al fusului orar."
+
+msgid "Share a capture device…"
+msgstr "Partajează un dispozitiv de captură…"
+
+msgid "Sharp text at 720p, up to 30 FPS"
+msgstr "Text clar la 720p, până la 30 FPS"
+
+msgid "Sharp text at up to 4K, up to 15 FPS"
+msgstr "Text clar până la 4K, până la 15 FPS"
+
+msgid "Shortcut badges"
+msgstr "Insigne pentru comenzi rapide"
+
+msgid "Shortcut conflicts"
+msgstr "Conflicte între comenzi rapide"
+
+msgid "Shortcuts are paused while recording."
+msgstr "Comenzile rapide sunt suspendate în timpul înregistrării."
+
+msgid "Shortcuts don't reach a window running as administrator unless Flaxative runs as administrator too."
+msgstr "Comenzile rapide nu ajung la o fereastră care rulează ca administrator decât dacă și Flaxative rulează ca administrator."
+
+msgid "Show"
+msgstr "Afișează"
+
+msgid "Show a preview"
+msgstr "Afișează o previzualizare"
+
+msgid "Show a voice overlay over games"
+msgstr "Afișează un overlay vocal peste jocuri"
+
+msgid "Show all ({count})"
+msgstr "Afișează tot ({count})"
+
+msgid "Show all changes"
+msgstr "Afișează toate modificările"
+
+msgid "Show archived posts"
+msgstr "Afișează postările arhivate"
+
+msgid "Show as activity"
+msgstr "Afișează ca activitate"
+
+msgid "Show banners from other communities"
+msgstr "Afișează bannere din alte comunități"
+
+msgid "Show camera and stream marks"
+msgstr "Afișează marcajele de cameră și stream"
+
+msgid "Show community tags"
+msgstr "Afișează etichetele de comunitate"
+
+msgid "Show fewer changes"
+msgstr "Afișează mai puține modificări"
+
+msgid "Show flag banners"
+msgstr "Afișează bannerele cu steaguri"
+
+msgid "Show how long I've been playing"
+msgstr "Afișează de cât timp joc"
+
+msgid "Show in screen captures"
+msgstr "Afișează în capturile de ecran"
+
+msgid "Show keyboard shortcuts list"
+msgstr "Afișează lista comenzilor rapide de la tastatură"
+
+msgid "Show large"
+msgstr "Afișează mare"
+
+msgid "Show less"
+msgstr "Afișează mai puțin"
+
+msgid "Show member name styles"
+msgstr "Afișează stilurile de nume ale membrilor"
+
+msgid "Show members' own banners"
+msgstr "Afișează bannerele proprii ale membrilor"
+
+msgid "Show myself"
+msgstr "Afișează-mă și pe mine"
+
+msgid "Show other communities' tags"
+msgstr "Afișează etichetele altor comunități"
+
+msgid "Show the ID of each voice connection next to people in calls and in voice channels. With it off, each device is named by its type instead."
+msgstr "Afișează ID-ul fiecărei conexiuni vocale lângă persoanele din apeluri și din canalele vocale. Când este dezactivat, fiecare dispozitiv este numit după tipul său."
+
+msgid "Show the full-color Flaxative icon instead of a monochrome one that matches your taskbar."
+msgstr "Afișează pictograma Flaxative color în loc de una monocromă potrivită cu bara de activități."
+
+msgid "Show what I'm playing to others"
+msgstr "Arată-le celorlalți ce joc"
+
+msgid "Show when someone joins or leaves"
+msgstr "Anunță când cineva intră sau iese"
+
+msgid "Showing or sharing video"
+msgstr "Afișează sau partajează video"
+
+msgid "Showing {displayed} of {totalCount, plural, one {{total} total member} other {{total} total members}}"
+msgstr "Se afișează {displayed} din {totalCount, plural, one {{total} membru în total} few {{total} membri în total} other {{total} de membri în total}}"
+
+msgid "Sign in at {host} in your browser and approve this app. Check that the page shows this code:"
+msgstr "Conectează-te la {host} în browser și aprobă această aplicație. Verifică dacă pagina afișează acest cod:"
+
+msgid "Skip the system leave notice — nobody gets pinged."
+msgstr "Omite notificarea de ieșire a sistemului — nimeni nu primește ping."
+
+msgid "Slovak (Slovakia)"
+msgstr "Slovacă (Slovacia)"
+
+msgid "Slovenian (Slovenia)"
+msgstr "Slovenă (Slovenia)"
+
+msgid "Slow down — wait a moment before trying again."
+msgstr "Mai încet — așteaptă puțin înainte de a încerca din nou."
+
+msgid "Slow mode lowered to 6 hours in {count, plural, one {# channel} other {# channels}}"
+msgstr "Modul lent a fost redus la 6 ore în {count, plural, one {# canal} few {# canale} other {# de canale}}"
+
+msgid "Smooth 30 FPS at up to 720p"
+msgstr "30 FPS fluid până la 720p"
+
+msgid "Smooth 60 FPS at up to 1440p"
+msgstr "60 FPS fluid până la 1440p"
+
+msgid "Some name fonts are off for now: Flaxative did not close properly the last two times it showed them."
+msgstr "Unele fonturi pentru nume sunt dezactivate deocamdată: Flaxative nu s-a închis corect ultimele două dăți când le-a afișat."
+
+msgid "Sound file"
+msgstr "Fișier audio"
+
+msgid "Sound file must be {size} MB or smaller."
+msgstr "Fișierul audio trebuie să aibă cel mult {size} MB."
+
+msgid "Sound must be an MP3, OGG, M4A or WAV file."
+msgstr "Sunetul trebuie să fie un fișier MP3, OGG, M4A sau WAV."
+
+msgid "Sound name must be between {min} and {max} characters."
+msgstr "Numele sunetului trebuie să aibă între {min} și {max} caractere."
+
+msgid "Sound uploaded."
+msgstr "Sunet încărcat."
+
+msgid "Sounds and streams output device"
+msgstr "Dispozitiv de ieșire pentru sunete și streamuri"
+
+msgid "Space City"
+msgstr "Space City"
+
+msgid "Spanish (Argentina)"
+msgstr "Spaniolă (Argentina)"
+
+msgid "Spanish (Chile)"
+msgstr "Spaniolă (Chile)"
+
+msgid "Spanish (Colombia)"
+msgstr "Spaniolă (Columbia)"
+
+msgid "Spanish (United States)"
+msgstr "Spaniolă (Statele Unite)"
+
+msgid "Speak"
+msgstr "Vorbește"
+
+msgid "Speak now. Press Stop when you are done — you can trim afterwards."
+msgstr "Vorbește acum. Apasă Stop când ai terminat — poți tăia după aceea."
+
+msgid "Stable"
+msgstr "Stabil"
+
+msgid "Stable ({0})"
+msgstr "Stabil ({0})"
+
+msgid "Starfield"
+msgstr "Câmp de stele"
+
+msgid "Steam app {id}"
+msgstr "Aplicația Steam {id}"
+
+msgid "Stop showing games"
+msgstr "Nu mai afișa jocuri"
+
+msgid "Stream button"
+msgstr "Butonul de stream"
+
+msgid "Stream details"
+msgstr "Detalii stream"
+
+msgid "Stream hidden"
+msgstr "Stream ascuns"
+
+msgid "Stream the game I'm playing"
+msgstr "Transmite jocul pe care îl joc"
+
+msgid "Stream with"
+msgstr "Transmite cu"
+
+msgid "Stream {name}"
+msgstr "Transmite {name}"
+
+msgid "Streaming privacy is on."
+msgstr "Confidențialitatea la streaming este activată."
+
+msgid "String length must be between 1 and 100 characters."
+msgstr "Lungimea textului trebuie să fie între 1 și 100 de caractere."
+
+msgid "String length must be between 8 and 256 characters."
+msgstr "Lungimea textului trebuie să fie între 8 și 256 de caractere."
+
+msgctxt "calendar-weekday-short"
+msgid "Su"
+msgstr "Du"
+
+msgid "Sunset"
+msgstr "Apus"
+
+msgid "Suppress @everyone and @here"
+msgstr "Suprimă @everyone și @here"
+
+msgid "Swedish (Finland)"
+msgstr "Suedeză (Finlanda)"
+
+msgid "Swedish (Sweden)"
+msgstr "Suedeză (Suedia)"
+
+msgid "Swiss French"
+msgstr "Franceză elvețiană"
+
+msgid "Swiss High German"
+msgstr "Germană standard elvețiană"
+
+msgid "Switch to"
+msgstr "Comută la"
+
+msgid "Sync shortcuts"
+msgstr "Sincronizează comenzile rapide"
+
+msgid "Synthwave"
+msgstr "Synthwave"
+
+msgid "System-wide shortcuts"
+msgstr "Comenzi rapide la nivel de sistem"
+
+msgid "System-wide shortcuts are on."
+msgstr "Comenzile rapide la nivel de sistem sunt activate."
+
+msgid "System-wide shortcuts could not be set up."
+msgstr "Comenzile rapide la nivel de sistem nu au putut fi configurate."
+
+msgid "Tag text"
+msgstr "Textul etichetei"
+
+msgid "Take this member's banner and name font off in this community? They can choose them again."
+msgstr "Elimini bannerul și fontul pentru nume ale acestui membru în această comunitate? Le poate alege din nou."
+
+msgid "Take {member}'s banner and name font off in this community? They can choose them again."
+msgstr "Elimini bannerul și fontul pentru nume ale lui {member} în această comunitate? Le poate alege din nou."
+
+msgid "Template link"
+msgstr "Link șablon"
+
+msgid "Templates hold no messages, members, emoji, stickers or server icon."
+msgstr "Șabloanele nu conțin mesaje, membri, emoji, stickere sau pictograma serverului."
+
+msgctxt "calendar-weekday-short"
+msgid "Th"
+msgstr "Jo"
+
+msgid "Thai (Thailand)"
+msgstr "Thailandeză (Thailanda)"
+
+msgid "That badge isn't a single emoji. Pick another one."
+msgstr "Insigna nu este un singur emoji. Alege alta."
+
+msgid "That banner is no longer available."
+msgstr "Bannerul nu mai este disponibil."
+
+msgid "That banner or font is no longer available."
+msgstr "Bannerul sau fontul nu mai este disponibil."
+
+msgid "That community has no tag any more."
+msgstr "Comunitatea nu mai are etichetă."
+
+msgid "That emoji isn't one of this community's any more. Pick another badge."
+msgstr "Emoji-ul nu mai aparține acestei comunități. Alege altă insignă."
+
+msgid "The URL includes your access token. Regenerating the token disconnects apps that use the current one."
+msgstr "URL-ul include tokenul tău de acces. Regenerarea tokenului deconectează aplicațiile care îl folosesc pe cel curent."
+
+msgid "The community was created, but Flaxative couldn't check that everything in the template is in it."
+msgstr "Comunitatea a fost creată, dar Flaxative nu a putut verifica dacă tot ce este în șablon se află în ea."
+
+msgid "The community was created, but not everything in the template is in it: {channels} of {expectedChannels} channels and {roles} of {expectedRoles} roles (@everyone included)."
+msgstr "Comunitatea a fost creată, dar nu tot ce este în șablon se află în ea: {channels} din {expectedChannels} canale și {roles} din {expectedRoles} roluri (inclusiv @everyone)."
+
+msgid "The community wasn't created: {reason} Nothing was created, so you can try again."
+msgstr "Comunitatea nu a fost creată: {reason} Nu s-a creat nimic, așa că poți încerca din nou."
+
+msgid "The download did not match the release and was deleted."
+msgstr "Descărcarea nu corespundea versiunii și a fost ștearsă."
+
+msgid "The encoder of the GPU picked under Encoding GPU couldn't start for this screen share, so it uses the software encoder."
+msgstr "Codificatorul GPU-ului ales la GPU pentru codificare nu a putut porni pentru această partajare de ecran, așa că se folosește codificatorul software."
+
+msgid "The game's name"
+msgstr "Numele jocului"
+
+msgid "The hardware encoder couldn't start for this screen share, so it uses the software encoder. Prefer hardware works like Automatic for now."
+msgstr "Codificatorul hardware nu a putut porni pentru această partajare de ecran, așa că se folosește codificatorul software. „Preferă hardware” funcționează deocamdată ca „Automat”."
+
+msgid "The hardware encoder failed its check or stopped working, so this screen share uses another encoder (the software encoder if no other works). To always use the software encoder, set Encoder path to Prefer software under Settings → Advanced → Media → Screen share encoder controls."
+msgstr "Codificatorul hardware nu a trecut verificarea sau s-a oprit, așa că această partajare de ecran folosește alt codificator (codificatorul software dacă niciunul altul nu funcționează). Pentru a folosi mereu codificatorul software, setează Cale de codificare la Preferă software în Setări → Avansat → Media → Controalele codificatorului pentru partajarea ecranului."
+
+msgid "The hardware encoder was given up: {reason}."
+msgstr "S-a renunțat la codificatorul hardware: {reason}."
+
+msgid "The instance's answer to the browser sign-in was not understood."
+msgstr "Răspunsul instanței la conectarea prin browser nu a fost înțeles."
+
+msgid "The language changed on this device, but your account could not be updated."
+msgstr "Limba s-a schimbat pe acest dispozitiv, dar contul tău nu a putut fi actualizat."
+
+msgid "The name must be between 2 and 32 characters."
+msgstr "Numele trebuie să aibă între 2 și 32 de caractere."
+
+msgid "The natural voice couldn't start on this device."
+msgstr "Vocea naturală nu a putut porni pe acest dispozitiv."
+
+msgid "The overlay could not start."
+msgstr "Overlay-ul nu a putut porni."
+
+msgid "The overlay does not work in a gamescope session (Steam Deck Game Mode) yet."
+msgstr "Overlay-ul nu funcționează încă într-o sesiune gamescope (Steam Deck Game Mode)."
+
+msgid "The overlay is not available on GNOME."
+msgstr "Overlay-ul nu este disponibil pe GNOME."
+
+msgid "The overlay is turned off by the --no-overlay option."
+msgstr "Overlay-ul este dezactivat de opțiunea --no-overlay."
+
+msgid "The overlay is turned off for this run of Flaxative."
+msgstr "Overlay-ul este dezactivat pentru această rulare a Flaxative."
+
+msgid "The overlay stopped after an error: {reason}. Turn it off and on again to retry."
+msgstr "Overlay-ul s-a oprit după o eroare: {reason}. Dezactivează-l și activează-l din nou pentru a reîncerca."
+
+msgid "The overlay stopped after an internal error."
+msgstr "Overlay-ul s-a oprit după o eroare internă."
+
+msgid "The real Fluxer was the friends we made along the way."
+msgstr "Adevăratul Fluxer au fost prietenii pe care i-am făcut pe drum."
+
+msgid "The server didn't answer, so the community may or may not have been created. Check your community list before trying again."
+msgstr "Serverul nu a răspuns, așa că este posibil ca comunitatea să fi fost creată sau nu. Verifică lista de comunități înainte de a încerca din nou."
+
+msgid "The server refused this tag. Check the text, and pick an invite that never expires and has no use limit."
+msgstr "Serverul a refuzat această etichetă. Verifică textul și alege o invitație care nu expiră niciodată și nu are limită de utilizări."
+
+msgid "The sign-in request expired before your browser approved it. Start again."
+msgstr "Cererea de conectare a expirat înainte ca browserul să o aprobe. Începe din nou."
+
+msgid "The small community tag after members' names, everywhere they are shown."
+msgstr "Eticheta mică de comunitate de după numele membrilor, oriunde sunt afișate."
+
+msgid "The stream's audio device was disconnected."
+msgstr "Dispozitivul audio al streamului a fost deconectat."
+
+msgid "The tag card shows \"Join\" with this invite."
+msgstr "Cardul etichetei afișează „Alătură-te” cu această invitație."
+
+msgid "The update could not be downloaded. Try again from the update button when your connection is stable."
+msgstr "Actualizarea nu a putut fi descărcată. Încearcă din nou din butonul de actualizare când conexiunea este stabilă."
+
+msgid "The username {tag} is already taken. Continuing will reroll your tag automatically."
+msgstr "Numele de utilizator {tag} este deja luat. Dacă continui, eticheta ta va fi regenerată automat."
+
+msgid "The window follows {label}."
+msgstr "Fereastra urmează {label}."
+
+msgid "The {channel} channel is at {latest}; you stay on {current} until it passes it."
+msgstr "Canalul {channel} este la {latest}; rămâi pe {current} până când îl depășește."
+
+msgid "Their own banner is blocked here, and so is any picture they upload in its place."
+msgstr "Bannerul lor propriu este blocat aici, la fel ca orice imagine pe care o încarcă în locul lui."
+
+msgid "There are no active posts"
+msgstr "Nu există postări active"
+
+msgid "There are no archived posts"
+msgstr "Nu există postări arhivate"
+
+msgid "There is no cloud... only other people's computers."
+msgstr "Nu există niciun cloud... doar computerele altor oameni."
+
+msgid "There isn't enough free disk space to download the voice model, so your system voice is used for now."
+msgstr "Nu există suficient spațiu liber pe disc pentru a descărca modelul vocal, așa că deocamdată se folosește vocea sistemului."
+
+msgid "These banner settings are not available on this connection right now."
+msgstr "Aceste setări pentru bannere nu sunt disponibile pe această conexiune acum."
+
+msgid "This account's second factor ({methods}) is one this app cannot ask for here. Sign in with your browser instead: select “Sign in with your browser” below."
+msgstr "Al doilea factor al acestui cont ({methods}) nu poate fi cerut aici de această aplicație. Conectează-te în schimb cu browserul: selectează „Conectează-te cu browserul” mai jos."
+
+msgid "This account's second factor is a passkey or security key, which this app cannot use here. Recover the account in the web app, in your browser; then sign in here with “Sign in with your browser”."
+msgstr "Al doilea factor al acestui cont este o cheie de acces sau o cheie de securitate, pe care această aplicație nu o poate folosi aici. Recuperează contul în aplicația web, în browser; apoi conectează-te aici cu „Conectează-te cu browserul”."
+
+msgid "This account's second factor is a passkey or security key, which this app cannot use here. Sign in with your browser instead: select “Sign in with your browser” below, and your browser will ask for your passkey."
+msgstr "Al doilea factor al acestui cont este o cheie de acces sau o cheie de securitate, pe care această aplicație nu o poate folosi aici. Conectează-te în schimb cu browserul: selectează „Conectează-te cu browserul” mai jos, iar browserul îți va cere cheia de acces."
+
+msgid "This app stopped checking whether your browser approved the sign-in. Your code still works. {stalled}"
+msgstr "Această aplicație nu mai verifică dacă browserul a aprobat conectarea. Codul tău funcționează în continuare. {stalled}"
+
+msgid "This category already contains the maximum of 50 channels."
+msgstr "Această categorie conține deja numărul maxim de 50 de canale."
+
+msgid "This channel requires end-to-end encryption, which is experimental in this client. Enable it in Advanced settings."
+msgstr "Acest canal necesită criptare end-to-end, care este experimentală în acest client. Activeaz-o în Setări avansate."
+
+msgid "This community"
+msgstr "Această comunitate"
+
+msgid "This community already has {count, plural, one {# sound} other {# sounds}}."
+msgstr "Această comunitate are deja {count, plural, one {# sunet} few {# sunete} other {# de sunete}}."
+
+msgid "This community blocks that banner."
+msgstr "Această comunitate blochează acel banner."
+
+msgid "This community blocks this banner."
+msgstr "Această comunitate blochează acest banner."
+
+msgid "This community blocks your banner."
+msgstr "Această comunitate îți blochează bannerul."
+
+msgid "This community has no banners yet."
+msgstr "Această comunitate nu are încă bannere."
+
+msgid "This community has reached its maximum member limit and is not accepting new members at this time."
+msgstr "Această comunitate a atins limita maximă de membri și nu acceptă membri noi momentan."
+
+msgid "This community is not available."
+msgstr "Această comunitate nu este disponibilă."
+
+msgid "This community no longer has a tag."
+msgstr "Această comunitate nu mai are etichetă."
+
+msgid "This community's banners could not be loaded."
+msgstr "Bannerele acestei comunități nu au putut fi încărcate."
+
+msgid "This copy of {productName} was not started from an AppImage, so it can't update itself. Use the downloaded AppImage instead."
+msgstr "Această copie a {productName} nu a fost pornită dintr-un AppImage, așa că nu se poate actualiza singură. Folosește în schimb AppImage-ul descărcat."
+
+msgid "This desktop doesn't offer system-wide shortcuts. Push-to-talk only works while {productName} is focused."
+msgstr "Acest mediu desktop nu oferă comenzi rapide la nivel de sistem. Push-to-talk funcționează doar cât timp {productName} este fereastra activă."
+
+msgid "This desktop doesn't offer system-wide shortcuts. Shortcuts still work while {productName} is focused."
+msgstr "Acest mediu desktop nu oferă comenzi rapide la nivel de sistem. Comenzile rapide funcționează în continuare cât timp {productName} este fereastra activă."
+
+msgid "This desktop offers no way to show a window above a game."
+msgstr "Acest mediu desktop nu oferă nicio modalitate de a afișa o fereastră deasupra unui joc."
+
+msgid "This device has no video format Flaxative can read."
+msgstr "Acest dispozitiv nu are niciun format video pe care Flaxative să-l poată citi."
+
+msgid "This device is being streamed. Stop the stream to use it as your camera."
+msgstr "Acest dispozitiv este transmis în stream. Oprește streamul pentru a-l folosi drept cameră."
+
+msgid "This feature cannot be toggled."
+msgstr "Această funcție nu poate fi comutată."
+
+msgid "This file is longer than 10 minutes. Only its first 10 minutes can be trimmed."
+msgstr "Acest fișier durează mai mult de 10 minute. Doar primele 10 minute pot fi tăiate."
+
+msgid "This image could not be loaded."
+msgstr "Această imagine nu a putut fi încărcată."
+
+msgid "This instance asked for a captcha check that the client could not complete. Try again; if it keeps failing, the instance may use a captcha this client does not support."
+msgstr "Această instanță a cerut o verificare captcha pe care clientul nu a putut-o finaliza. Încearcă din nou; dacă tot eșuează, este posibil ca instanța să folosească un captcha pe care acest client nu îl acceptă."
+
+msgid "This instance does not offer signing in with a browser."
+msgstr "Această instanță nu oferă conectarea cu un browser."
+
+msgid "This instance does not publish a web address this app can open, so sign-in cannot be handed to a browser."
+msgstr "Această instanță nu publică o adresă web pe care această aplicație să o poată deschide, așa că conectarea nu poate fi transferată unui browser."
+
+msgid "This instance has no soundboard."
+msgstr "Această instanță nu are soundboard."
+
+msgid "This instance says its API is at {api}, not at the address this app talks to, so sign-in cannot be handed to a browser safely. Instances that serve their API on a separate address are not supported for browser sign-in."
+msgstr "Această instanță spune că API-ul ei este la {api}, nu la adresa cu care comunică această aplicație, așa că conectarea nu poate fi transferată în siguranță unui browser. Instanțele care își servesc API-ul la o adresă separată nu sunt acceptate pentru conectarea prin browser."
+
+msgid "This instance's browser sign-in is too old to be used safely. Ask its administrator to update it."
+msgstr "Conectarea prin browser a acestei instanțe este prea veche pentru a fi folosită în siguranță. Cere-i administratorului să o actualizeze."
+
+msgid "This instance's web app at {host} could not be confirmed as this instance's, so sign-in cannot be handed to a browser. For an administrator: {host} must serve the instance's discovery document (/api/.well-known/fluxer) naming this instance's API."
+msgstr "Nu s-a putut confirma că aplicația web de la {host} aparține acestei instanțe, așa că conectarea nu poate fi transferată unui browser. Pentru un administrator: {host} trebuie să servească documentul de descoperire al instanței (/api/.well-known/fluxer) care numește API-ul acestei instanțe."
+
+msgid "This is a development build. It does not update itself."
+msgstr "Acesta este un build de dezvoltare. Nu se actualizează singur."
+
+msgid "This is a new login location. The instance sent you an e-mail: open the link in it to authorize this IP address, then log in again."
+msgstr "Aceasta este o locație nouă de conectare. Instanța ți-a trimis un e-mail: deschide linkul din el pentru a autoriza această adresă IP, apoi conectează-te din nou."
+
+msgid "This isn't a password reset link. Paste the whole link."
+msgstr "Acesta nu este un link de resetare a parolei. Lipește linkul complet."
+
+msgid "This picture has no preview. It can still be uploaded."
+msgstr "Această imagine nu are previzualizare. Poate fi totuși încărcată."
+
+msgid "This reset link is for another instance ({host}). Open it on that instance's sign-in screen."
+msgstr "Acest link de resetare este pentru altă instanță ({host}). Deschide-l pe ecranul de conectare al acelei instanțe."
+
+msgid "This server does not support game activity. Games are still detected for the stream button and the overlay."
+msgstr "Acest server nu acceptă activitatea de joc. Jocurile sunt în continuare detectate pentru butonul de stream și pentru overlay."
+
+msgid "This system does not let Flaxative see the programs you run."
+msgstr "Acest sistem nu îi permite lui Flaxative să vadă programele pe care le rulezi."
+
+msgid "This version of {productName} is too old to update itself. Install the new version from the downloaded file."
+msgstr "Această versiune a {productName} este prea veche pentru a se actualiza singură. Instalează noua versiune din fișierul descărcat."
+
+msgid "This voice channel has reached its user limit. Try again later or join a different channel."
+msgstr "Acest canal vocal a atins limita de utilizatori. Încearcă din nou mai târziu sau alătură-te altui canal."
+
+msgid "This will remove the saved session for this account, and the drafts and other settings this computer keeps for it."
+msgstr "Aceasta va elimina sesiunea salvată pentru acest cont, precum și ciornele și celelalte setări pe care acest computer le păstrează pentru el."
+
+msgid "This will revoke access for the selected {appCount, plural, one {application} other {applications}}. They will no longer be able to access your account."
+msgstr "Aceasta va revoca accesul pentru {appCount, plural, one {aplicația selectată} few {aplicațiile selectate} other {aplicațiile selectate}}. Nu îți vor mai putea accesa contul."
+
+msgid "This {theOtherPlatform} template is too large to import."
+msgstr "Acest șablon {theOtherPlatform} este prea mare pentru a fi importat."
+
+msgid "Timeout can't be longer than 365 days from now."
+msgstr "Timeoutul nu poate depăși 365 de zile de acum."
+
+msgid "To connect or not to connect, that is the question."
+msgstr "A se conecta sau a nu se conecta, aceasta-i întrebarea."
+
+msgid "To transfer ownership, go to Community settings > Overview and use the transfer ownership option."
+msgstr "Pentru a transfera proprietatea, accesează Setări comunitate > Prezentare generală și folosește opțiunea de transfer al proprietății."
+
+msgid "Today"
+msgstr "Astăzi"
+
+msgid "Toggle voice overlay"
+msgstr "Comută overlay-ul vocal"
+
+msgid "Toggle with {shortcut}"
+msgstr "Comută cu {shortcut}"
+
+msgid "Too many accents on one letter."
+msgstr "Prea multe accente pe o literă."
+
+msgid "Too many sign-in attempts. Try again in a few minutes."
+msgstr "Prea multe încercări de conectare. Încearcă din nou peste câteva minute."
+
+msgid "Tooltip shortcuts"
+msgstr "Comenzi rapide în sfaturile ecran"
+
+msgid "Top left"
+msgstr "Stânga sus"
+
+msgid "Top right"
+msgstr "Dreapta sus"
+
+msgctxt "calendar-weekday-short"
+msgid "Tu"
+msgstr "Ma"
+
+msgid "Turkish (Türkiye)"
+msgstr "Turcă (Turcia)"
+
+msgid "Turned off in Windows settings."
+msgstr "Dezactivat în setările Windows."
+
+msgid "Turned off in your desktop's autostart settings."
+msgstr "Dezactivat în setările de pornire automată ale mediului desktop."
+
+msgid "Two-factor authentication is required."
+msgstr "Autentificarea în doi pași este obligatorie."
+
+msgid "Ukrainian (Ukraine)"
+msgstr "Ucraineană (Ucraina)"
+
+msgid "Unable to decrypt loading quote."
+msgstr "Nu s-a putut decripta citatul de încărcare."
+
+msgid "Unavailable"
+msgstr "Indisponibil"
+
+msgid "Unfortunately, it doesn't run on regular unleaded gasoline. It requires something with a little more kick. Plutonium."
+msgstr "Din păcate, nu merge cu benzină obișnuită fără plumb. Are nevoie de ceva mai tare. Plutonium."
+
+msgid "Unknown User"
+msgstr "Utilizator necunoscut"
+
+msgid "Unknown banner"
+msgstr "Banner necunoscut"
+
+msgid "Update channel"
+msgstr "Canal de actualizare"
+
+msgid "Update failed"
+msgstr "Actualizarea a eșuat"
+
+msgid "Update {appName} now"
+msgstr "Actualizează {appName} acum"
+
+msgid "Updates are not available on this platform."
+msgstr "Actualizările nu sunt disponibile pe această platformă."
+
+msgid "Updates download in the background and install when you quit {productName}. Off: they download and install only when you click the update button."
+msgstr "Actualizările se descarcă în fundal și se instalează când închizi {productName}. Dezactivat: se descarcă și se instalează doar când dai clic pe butonul de actualizare."
+
+msgid "Updating… {percent}%"
+msgstr "Se actualizează… {percent}%"
+
+msgid "Upload banner…"
+msgstr "Încarcă un banner…"
+
+msgid "Uploading..."
+msgstr "Se încarcă..."
+
+msgid "Uploading…"
+msgstr "Se încarcă…"
+
+msgid "Use @everyone/@here and @roles"
+msgstr "Folosește @everyone/@here și @roluri"
+
+msgid "Use activities"
+msgstr "Folosește activități"
+
+msgid "Use application commands"
+msgstr "Folosește comenzi de aplicație"
+
+msgid "Use external apps"
+msgstr "Folosește aplicații externe"
+
+msgid "Use headphones, or your microphone will pick it up."
+msgstr "Folosește căști, altfel microfonul îl va capta."
+
+msgid "Use in all communities"
+msgstr "Folosește în toate comunitățile"
+
+msgid "Use in all my communities"
+msgstr "Folosește în toate comunitățile mele"
+
+msgid "Use the system title bar"
+msgstr "Folosește bara de titlu a sistemului"
+
+msgid "Used when your GPU encodes AV1 and every viewer can play it."
+msgstr "Folosit când GPU-ul tău codifică AV1 și fiecare spectator îl poate reda."
+
+msgid "User Settings"
+msgstr "Setări utilizator"
+
+msgid "User starts streaming"
+msgstr "Utilizatorul începe un stream"
+
+msgid "User stops streaming"
+msgstr "Utilizatorul oprește streamul"
+
+msgid "Username must be 32 characters or fewer"
+msgstr "Numele de utilizator trebuie să aibă cel mult 32 de caractere"
+
+msgid "Version {version} is available"
+msgstr "Versiunea {version} este disponibilă"
+
+msgid "Version {version} is ready: restart to update"
+msgstr "Versiunea {version} este gata: repornește pentru actualizare"
+
+msgid "Vertical offset"
+msgstr "Decalaj vertical"
+
+msgid "Vietnamese (Vietnam)"
+msgstr "Vietnameză (Vietnam)"
+
+msgid "View monetization analytics"
+msgstr "Vizualizează analizele de monetizare"
+
+msgid "View server insights"
+msgstr "Vizualizează statisticile serverului"
+
+msgid "Virtual background"
+msgstr "Fundal virtual"
+
+msgid "Voice and video shortcuts"
+msgstr "Comenzi rapide pentru voce și video"
+
+msgid "Voice detection"
+msgstr "Detectarea vocii"
+
+msgid "Wait between messages. Members with \"Bypass slowmode\" can bypass this."
+msgstr "Așteaptă între mesaje. Membrii cu permisiunea „Ocolire mod lent” pot ocoli această limită."
+
+msgid "Wait, hold on, I'm not ready yet!"
+msgstr "Stai, stai, încă nu sunt gata!"
+
+msgid "Waiting for your browser…"
+msgstr "Se așteaptă browserul…"
+
+msgctxt "calendar-weekday-short"
+msgid "We"
+msgstr "Mi"
+
+msgid "Wear it here"
+msgstr "Poartă-l aici"
+
+msgid "Wear the tag of one of your communities after your name, everywhere."
+msgstr "Poartă eticheta uneia dintre comunitățile tale după nume, peste tot."
+
+msgid "Welcome back to 2015!"
+msgstr "Bine ai revenit în 2015!"
+
+msgid "What's new in {installed}"
+msgstr "Ce este nou în {installed}"
+
+msgid "When"
+msgstr "Când"
+
+msgid "When off, the overlay hides while you share a screen from Flaxative; on Wayland, during every share, since the system picker does not say whether you chose a screen or a window. When on, it stays, and viewers of a whole-screen share see it; window shares never include it. On Linux, other apps that record your whole screen will include the overlay."
+msgstr "Când este dezactivat, overlay-ul se ascunde cât timp partajezi un ecran din Flaxative; pe Wayland, la fiecare partajare, deoarece selectorul sistemului nu spune dacă ai ales un ecran sau o fereastră. Când este activat, rămâne vizibil, iar spectatorii unei partajări a întregului ecran îl văd; partajările de ferestre nu îl includ niciodată. Pe Linux, alte aplicații care îți înregistrează întregul ecran vor include overlay-ul."
+
+msgid "When off, the overlay hides while you share your screen from Flaxative. Other apps that record your screen will include it."
+msgstr "Când este dezactivat, overlay-ul se ascunde cât timp îți partajezi ecranul din Flaxative. Alte aplicații care îți înregistrează ecranul îl vor include."
+
+msgid "When off, the overlay is left out of screenshots, recordings and screen shares, Flaxative's and other apps'."
+msgstr "Când este dezactivat, overlay-ul este exclus din capturile de ecran, înregistrări și partajările de ecran, atât ale Flaxative, cât și ale altor aplicații."
+
+msgid "When uploaded directly to Fluxer"
+msgstr "Când este încărcat direct pe Fluxer"
+
+msgid "Whenever I am in a call"
+msgstr "Oricând sunt într-un apel"
+
+msgid "While push-to-talk is on, your shortcut controls your microphone, so the mute button is disabled."
+msgstr "Cât timp push-to-talk este activat, comanda ta rapidă controlează microfonul, așa că butonul de dezactivare a microfonului este dezactivat."
+
+msgid "While this is on, Flaxative reads the names of the programs running on this computer every 15 seconds to look for OBS or XSplit. It is off until you turn it on."
+msgstr "Cât timp această opțiune este activată, Flaxative citește la fiecare 15 secunde numele programelor care rulează pe acest computer pentru a căuta OBS sau XSplit. Este dezactivată până când o activezi."
+
+msgid "Worn by {count}"
+msgstr "Purtat de {count}"
+
+msgid "Ya like Jazz?"
+msgstr "Îți place jazzul?"
+
+msgid "Yesterday"
+msgstr "Ieri"
+
+msgid "You are about to transfer ownership of this community to {name}. This action is irreversible and you will lose all owner privileges."
+msgstr "Ești pe cale să transferi proprietatea acestei comunități către {name}. Această acțiune este ireversibilă și vei pierde toate privilegiile de proprietar."
+
+msgid "You are not in any community yet."
+msgstr "Nu faci încă parte din nicio comunitate."
+
+msgid "You can change this once you're connected again."
+msgstr "Poți schimba asta după ce te reconectezi."
+
+msgid "You can pick a dark or light theme and change colors and quick CSS in "
+msgstr "Poți alege o temă întunecată sau luminoasă și poți schimba culorile și CSS-ul rapid în"
+
+msgid "You can try again now."
+msgstr "Poți încerca din nou acum."
+
+msgid "You can't wear a community tag on this instance."
+msgstr "Nu poți purta o etichetă de comunitate pe această instanță."
+
+msgid "You don't have the permissions required to perform this action."
+msgstr "Nu ai permisiunile necesare pentru a efectua această acțiune."
+
+msgid "You must enable 2FA on your account before requiring it for moderators."
+msgstr "Trebuie să activezi 2FA pe contul tău înainte de a o impune moderatorilor."
+
+msgid "You need Manage Community to change its tag."
+msgstr "Ai nevoie de permisiunea Gestionează comunitatea pentru a-i schimba eticheta."
+
+msgid "You need the \"Manage channels\" permission to edit these permissions."
+msgstr "Ai nevoie de permisiunea „Gestionează canalele” pentru a edita aceste permisiuni."
+
+msgid "You need the \"Manage roles\" permission to edit these permissions"
+msgstr "Ai nevoie de permisiunea „Gestionează rolurile” pentru a edita aceste permisiuni"
+
+msgid "You need the \"Manage roles\" permission to edit these permissions."
+msgstr "Ai nevoie de permisiunea „Gestionează rolurile” pentru a edita aceste permisiuni."
+
+msgid "You need two-factor authentication enabled to perform this action."
+msgstr "Ai nevoie de autentificarea în doi pași activată pentru a efectua această acțiune."
+
+msgid "You're doing that too often. Try again in a moment."
+msgstr "Faci asta prea des. Încearcă din nou peste câteva momente."
+
+msgid "You're doing that too often. Try again {when}."
+msgstr "Faci asta prea des. Încearcă din nou {when}."
+
+msgid "You're not a member of that community any more."
+msgstr "Nu mai ești membru al acelei comunități."
+
+msgid "You're up to date"
+msgstr "Ai cea mai recentă versiune"
+
+msgid "You're up to date — {current}"
+msgstr "Ai cea mai recentă versiune — {current}"
+
+msgid "You've reached the end"
+msgstr "Ai ajuns la final"
+
+msgid "You've reached the maximum number of communities you can join ({maxCount, plural, one {{max} community} other {{max} communities}}). Leave a community before joining another one."
+msgstr "Ai atins numărul maxim de comunități la care te poți alătura ({maxCount, plural, one {{max} comunitate} few {{max} comunități} other {{max} de comunități}}). Părăsește o comunitate înainte de a te alătura alteia."
+
+msgid "You've reached the maximum number of personal name banners."
+msgstr "Ai atins numărul maxim de bannere de nume personale."
+
+msgid "You've reached the maximum of {maxChannels} category channels."
+msgstr "Ai atins numărul maxim de {maxChannels} canale de tip categorie."
+
+msgid "You've reached the maximum of {maxChannels} community channels."
+msgstr "Ai atins numărul maxim de {maxChannels} canale ale comunității."
+
+msgid "You've reached the maximum of {maxRoles} community roles."
+msgstr "Ai atins numărul maxim de {maxRoles} roluri ale comunității."
+
+msgid "You've reached the maximum of {max} backgrounds. Remove one to add a new background."
+msgstr "Ai atins numărul maxim de {max} fundaluri. Elimină unul pentru a adăuga un fundal nou."
+
+msgid "You've reached this voice channel's connection limit."
+msgstr "Ai atins limita de conexiuni a acestui canal vocal."
+
+msgid "Your banner"
+msgstr "Bannerul tău"
+
+msgid "Your banner could not be loaded."
+msgstr "Bannerul tău nu a putut fi încărcat."
+
+msgid "Your banner, animated"
+msgstr "Bannerul tău, animat"
+
+msgid "Your camera is being used by another app. Close it and try again."
+msgstr "Camera ta este folosită de altă aplicație. Închide-o și încearcă din nou."
+
+msgid "Your camera was disconnected."
+msgstr "Camera ta a fost deconectată."
+
+msgid "Your community profile couldn't be loaded."
+msgstr "Profilul tău din comunitate nu a putut fi încărcat."
+
+msgid "Your desktop didn't set up system-wide shortcuts."
+msgstr "Mediul tău desktop nu a configurat comenzile rapide la nivel de sistem."
+
+msgid "Your desktop does not report a reduced motion preference, so use the switch below."
+msgstr "Mediul tău desktop nu raportează o preferință pentru mișcare redusă, așa că folosește comutatorul de mai jos."
+
+msgid "Your desktop has no system tray. On GNOME, install the AppIndicator extension."
+msgstr "Mediul tău desktop nu are bară de sistem. Pe GNOME, instalează extensia AppIndicator."
+
+msgid "Your desktop runs these shortcuts even while {productName} is not focused."
+msgstr "Mediul tău desktop rulează aceste comenzi rapide chiar și cât timp {productName} nu este fereastra activă."
+
+msgid "Your flag shows where communities show flag banners."
+msgstr "Steagul tău apare acolo unde comunitățile afișează bannere cu steaguri."
+
+msgid "Your instance doesn't allow personal banners on your account right now. It isn't shown anywhere."
+msgstr "Instanța ta nu permite acum bannere personale pe contul tău. Nu este afișat nicăieri."
+
+msgid "Your new banner replaces this one in every community where you wear it."
+msgstr "Noul tău banner îl înlocuiește pe acesta în toate comunitățile în care îl porți."
+
+msgid "Your odds of landing on this particular loading quote were 1 in 40."
+msgstr "Șansele de a nimeri exact acest citat de încărcare erau de 1 la 40."
+
+msgid "Your old banner is still being removed. Try again in a moment."
+msgstr "Bannerul tău vechi este încă în curs de eliminare. Încearcă din nou peste câteva momente."
+
+msgid "Your password was changed. This account signs in with a security key, which this app cannot use yet: sign in with your new password in the web app, or on a device where your security key works."
+msgstr "Parola ta a fost schimbată. Acest cont se conectează cu o cheie de securitate, pe care această aplicație nu o poate folosi încă: conectează-te cu noua parolă în aplicația web sau pe un dispozitiv pe care funcționează cheia ta de securitate."
+
+msgid "Your screen share stops and does not come back by itself: share again after the restart."
+msgstr "Partajarea ecranului se oprește și nu repornește singură: partajează din nou după repornire."
+
+msgid "Your session has expired. Log in again."
+msgstr "Sesiunea ta a expirat. Conectează-te din nou."
+
+msgid "Your settings could not be read or updated, so nothing you change now will be saved, and if you sign in again you will have to sign in at the next start too. Flaxative will try again the next time it starts."
+msgstr "Setările tale nu au putut fi citite sau actualizate, așa că nimic din ce schimbi acum nu va fi salvat, iar dacă te conectezi din nou, va trebui să te conectezi și la următoarea pornire. Flaxative va încerca din nou la următoarea pornire."
+
+msgid "Your settings file could not be read, so changes to settings and to your list of accounts won't be saved this time, and an account you add won't be kept. Flaxative will try again the next time it starts."
+msgstr "Fișierul de setări nu a putut fi citit, așa că modificările setărilor și ale listei de conturi nu vor fi salvate de data aceasta, iar un cont pe care îl adaugi nu va fi păstrat. Flaxative va încerca din nou la următoarea pornire."
+
+msgid "Yours"
+msgstr "Ale tale"
+
+msgid "[system message]"
+msgstr "[mesaj de sistem]"
+
+msgid "a hostname, e.g. example.com"
+msgstr "un nume de gazdă, de ex. example.com"
+
+msgid "asc or desc"
+msgstr "asc sau desc"
+
+msgid "community guidelines"
+msgstr "regulile comunității"
+
+msgid "decorations"
+msgstr "decorațiuni"
+
+msgid "discrete"
+msgstr "dedicat"
+
+msgid "embed"
+msgstr "embed"
+
+msgid "exclude a hostname, e.g. example.com"
+msgstr "exclude un nume de gazdă, de ex. example.com"
+
+msgid "exclude image, video, link, file, embed, sound, poll, sticker, or forward"
+msgstr "exclude image, video, link, file, embed, sound, poll, sticker sau forward"
+
+msgid "from <0>{guildName}</0>"
+msgstr "din <0>{guildName}</0>"
+
+msgid "image, video, link, file, embed, sound, poll, sticker, or forward"
+msgstr "image, video, link, file, embed, sound, poll, sticker sau forward"
+
+msgid "in a few seconds"
+msgstr "în câteva secunde"
+
+msgid "integrated"
+msgstr "integrat"
+
+msgid "irreversible"
+msgstr "ireversibil"
+
+msgid "native title bar"
+msgstr "bara de titlu nativă"
+
+msgid "now"
+msgstr "acum"
+
+msgid "the call"
+msgstr "apel"
+
+msgid "the instance advertises an unusable gateway URL: {0}"
+msgstr "instanța anunță un URL de gateway inutilizabil: {0}"
+
+msgid "the instance's endpoints are not known"
+msgstr "endpointurile instanței nu sunt cunoscute"
+
+msgid "timestamp or relevance"
+msgstr "timestamp sau relevance"
+
+msgid "title bar"
+msgstr "bara de titlu"
+
+msgid "today"
+msgstr "azi"
+
+msgid "tomorrow"
+msgstr "mâine"
+
+msgid "too many requests right now."
+msgstr "prea multe cereri acum."
+
+msgid "true or false"
+msgstr "true sau false"
+
+msgid "unknown type"
+msgstr "tip necunoscut"
+
+msgid "user, bot, or webhook"
+msgstr "user, bot sau webhook"
+
+msgid "whole system"
+msgstr "întregul sistem"
+
+msgid "window buttons"
+msgstr "butoanele ferestrei"
+
+msgid "{appName} - Unread messages"
+msgstr "{appName} - Mesaje necitite"
+
+msgid "{appName} - Unread messages: {count}"
+msgstr "{appName} - Mesaje necitite: {count}"
+
+msgid "{author} in #{name}"
+msgstr "{author} în #{name}"
+
+msgid "{author}: "
+msgstr "{author}:"
+
+msgid "{channel} {product} {version} ({commit})"
+msgstr "{channel} {product} {version} ({commit})"
+
+msgid "{codec} (software encoder)"
+msgstr "{codec} (codificator software)"
+
+msgid "{community} doesn't show flag banners. Members here see the banner below instead."
+msgstr "{community} nu afișează bannere cu steaguri. Membrii de aici văd în schimb bannerul de mai jos."
+
+msgid "{community} doesn't show members' own banners. Members here see the banner below instead."
+msgstr "{community} nu afișează bannerele proprii ale membrilor. Membrii de aici văd în schimb bannerul de mai jos."
+
+msgid "{count, plural, =0 {No one is in voice} one {# person is in voice} other {# people are in voice}}"
+msgstr "{count, plural, =0 {Nimeni nu este pe voce} one {# persoană este pe voce} few {# persoane sunt pe voce} other {# de persoane sunt pe voce}}"
+
+msgid "{count, plural, =1 {[1 attachment]} other {[# attachments]}}"
+msgstr "{count, plural, =1 {[1 atașament]} few {[# atașamente]} other {[# de atașamente]}}"
+
+msgid "{count, plural, =1 {[embed]} other {[# embeds]}}"
+msgstr "{count, plural, =1 {[embed]} few {[# embeduri]} other {[# de embeduri]}}"
+
+msgid "{count, plural, =1 {[sticker]} other {[# stickers]}}"
+msgstr "{count, plural, =1 {[sticker]} few {[# stickere]} other {[# de stickere]}}"
+
+msgid "{count, plural, one {# application} other {# applications}}"
+msgstr "{count, plural, one {# aplicație} few {# aplicații} other {# de aplicații}}"
+
+msgid "{count, plural, one {# channel permission} other {# channel permissions}} for roles the template doesn't have"
+msgstr "{count, plural, one {# permisiune de canal} few {# permisiuni de canal} other {# de permisiuni de canal}} pentru roluri pe care șablonul nu le are"
+
+msgid "{count, plural, one {# channel permission} other {# channel permissions}} for single members"
+msgstr "{count, plural, one {# permisiune de canal} few {# permisiuni de canal} other {# de permisiuni de canal}} pentru membri individuali"
+
+msgid "{count, plural, one {# channel permission} other {# channel permissions}} past the limit of one channel"
+msgstr "{count, plural, one {# permisiune de canal} few {# permisiuni de canal} other {# de permisiuni de canal}} peste limita de un canal"
+
+msgid "{count, plural, one {# channel} other {# channels}} of a type Fluxer doesn't have: {listed}"
+msgstr "{count, plural, one {# canal} few {# canale} other {# de canale}} de un tip pe care Fluxer nu îl are: {listed}"
+
+msgid "{count, plural, one {# channel} other {# channels}} past Fluxer's limit of {limit}"
+msgstr "{count, plural, one {# canal} few {# canale} other {# de canale}} peste limita Fluxer de {limit}"
+
+msgid "{count, plural, one {# channel} other {# channels}} placed outside any category"
+msgstr "{count, plural, one {# canal plasat} few {# canale plasate} other {# de canale plasate}} în afara oricărei categorii"
+
+msgid "{count, plural, one {# community blocks this banner and was skipped.} other {# communities block this banner and were skipped.}}"
+msgstr "{count, plural, one {# comunitate blochează acest banner și a fost omisă.} few {# comunități blochează acest banner și au fost omise.} other {# de comunități blochează acest banner și au fost omise.}}"
+
+msgid "{count, plural, one {# day ago} other {# days ago}}"
+msgstr "{count, plural, one {acum # zi} few {acum # zile} other {acum # de zile}}"
+
+msgid "{count, plural, one {# doesn't show banners from other communities.} other {# don't show banners from other communities.}}"
+msgstr "{count, plural, one {# nu afișează bannere din alte comunități.} few {# nu afișează bannere din alte comunități.} other {# nu afișează bannere din alte comunități.}}"
+
+msgid "{count, plural, one {# doesn't show members' own banners; your banner below shows there.} other {# don't show members' own banners; your banner below shows there.}}"
+msgstr "{count, plural, one {# nu afișează bannerele proprii ale membrilor; acolo apare bannerul tău de mai jos.} few {# nu afișează bannerele proprii ale membrilor; acolo apare bannerul tău de mai jos.} other {# nu afișează bannerele proprii ale membrilor; acolo apare bannerul tău de mai jos.}}"
+
+msgid "{count, plural, one {# entry} other {# entries}} that couldn't be read"
+msgstr "{count, plural, one {# intrare} few {# intrări} other {# de intrări}} care nu au putut fi citite"
+
+msgid "{count, plural, one {# month ago} other {# months ago}}"
+msgstr "{count, plural, one {acum # lună} few {acum # luni} other {acum # de luni}}"
+
+msgid "{count, plural, one {# name} other {# names}} shortened to 100 characters"
+msgstr "{count, plural, one {# nume scurtat} few {# nume scurtate} other {# de nume scurtate}} la 100 de caractere"
+
+msgid "{count, plural, one {# permission value} other {# permission values}} that couldn't be read (read as none)"
+msgstr "{count, plural, one {# valoare de permisiune} few {# valori de permisiune} other {# de valori de permisiune}} care nu au putut fi citite (citite ca niciuna)"
+
+msgid "{count, plural, one {# role} other {# roles}} past Fluxer's limit of {limit}"
+msgstr "{count, plural, one {# rol} few {# roluri} other {# de roluri}} peste limita Fluxer de {limit}"
+
+msgid "{count, plural, one {# second ago} other {# seconds ago}}"
+msgstr "{count, plural, one {acum # secundă} few {acum # secunde} other {acum # de secunde}}"
+
+msgid "{count, plural, one {# stage channel} other {# stage channels}} will be created as voice channels"
+msgstr "{count, plural, one {# canal de tip scenă va fi creat ca un canal vocal} few {# canale de tip scenă vor fi create ca canale vocale} other {# de canale de tip scenă vor fi create ca canale vocale}}"
+
+msgid "{count, plural, one {# topic} other {# topics}} shortened"
+msgstr "{count, plural, one {# subiect scurtat} few {# subiecte scurtate} other {# de subiecte scurtate}}"
+
+msgid "{count, plural, one {# unknown permission} other {# unknown permissions}}"
+msgstr "{count, plural, one {# permisiune necunoscută} few {# permisiuni necunoscute} other {# de permisiuni necunoscute}}"
+
+msgid "{count, plural, one {# week ago} other {# weeks ago}}"
+msgstr "{count, plural, one {acum # săptămână} few {acum # săptămâni} other {acum # de săptămâni}}"
+
+msgid "{count, plural, one {# year ago} other {# years ago}}"
+msgstr "{count, plural, one {acum # an} few {acum # ani} other {acum # de ani}}"
+
+msgid "{count, plural, one {Applied in # community.} other {Applied in # communities.}}"
+msgstr "{count, plural, one {Aplicat în # comunitate.} few {Aplicat în # comunități.} other {Aplicat în # de comunități.}}"
+
+msgid "{count, plural, one {For # day} other {For # days}}"
+msgstr "{count, plural, one {Timp de # zi} few {Timp de # zile} other {Timp de # de zile}}"
+
+msgid "{count, plural, one {For # hour} other {For # hours}}"
+msgstr "{count, plural, one {Timp de # oră} few {Timp de # ore} other {Timp de # de ore}}"
+
+msgid "{count, plural, one {For # minute} other {For # minutes}}"
+msgstr "{count, plural, one {Timp de # minut} few {Timp de # minute} other {Timp de # de minute}}"
+
+msgid "{count, plural, one {Not applied: # community blocks this banner.} other {Not applied: # communities block this banner.}}"
+msgstr "{count, plural, one {Neaplicat: # comunitate blochează acest banner.} few {Neaplicat: # comunități blochează acest banner.} other {Neaplicat: # de comunități blochează acest banner.}}"
+
+msgid "{count, plural, one {in # day} other {in # days}}"
+msgstr "{count, plural, one {peste # zi} few {peste # zile} other {peste # de zile}}"
+
+msgid "{count, plural, one {in # month} other {in # months}}"
+msgstr "{count, plural, one {peste # lună} few {peste # luni} other {peste # de luni}}"
+
+msgid "{count, plural, one {in # week} other {in # weeks}}"
+msgstr "{count, plural, one {peste # săptămână} few {peste # săptămâni} other {peste # de săptămâni}}"
+
+msgid "{count, plural, one {in # year} other {in # years}}"
+msgstr "{count, plural, one {peste # an} few {peste # ani} other {peste # de ani}}"
+
+msgid "{count} simulcast: {sizes}"
+msgstr "{count} simulcast: {sizes}"
+
+msgid "{days, plural, one {Your invite link expires in {formatted} day.} other {Your invite link expires in {formatted} days.}}"
+msgstr "{days, plural, one {Linkul tău de invitație expiră peste {formatted} zi.} few {Linkul tău de invitație expiră peste {formatted} zile.} other {Linkul tău de invitație expiră peste {formatted} de zile.}}"
+
+msgid "{formatted} {count, plural, one {character} other {characters}} pasted"
+msgstr "{formatted} {count, plural, one {caracter lipit} few {caractere lipite} other {de caractere lipite}}"
+
+msgid "{hours, plural, one {Your invite link expires in {formatted} hour.} other {Your invite link expires in {formatted} hours.}}"
+msgstr "{hours, plural, one {Linkul tău de invitație expiră peste {formatted} oră.} few {Linkul tău de invitație expiră peste {formatted} ore.} other {Linkul tău de invitație expiră peste {formatted} de ore.}}"
+
+msgid "{hours, plural, one {in # hour} other {in # hours}}"
+msgstr "{hours, plural, one {peste # oră} few {peste # ore} other {peste # de ore}}"
+
+msgid "{hours} hr"
+msgstr "{hours} h"
+
+msgid "{hours} hr {minutes} min"
+msgstr "{hours} h {minutes} min"
+
+msgid "{minutes, plural, one {Your invite link expires in {formatted} minute.} other {Your invite link expires in {formatted} minutes.}}"
+msgstr "{minutes, plural, one {Linkul tău de invitație expiră peste {formatted} minut.} few {Linkul tău de invitație expiră peste {formatted} minute.} other {Linkul tău de invitație expiră peste {formatted} de minute.}}"
+
+msgid "{minutes, plural, one {in # minute} other {in # minutes}}"
+msgstr "{minutes, plural, one {peste # minut} few {peste # minute} other {peste # de minute}}"
+
+msgid "{minutes} min"
+msgstr "{minutes} min"
+
+msgid "{minutes} min {rest} sec"
+msgstr "{minutes} min {rest} s"
+
+msgid "{names} and {remainingCount} more"
+msgstr "{names} și încă {remainingCount}"
+
+msgid "{name} ({kind})"
+msgstr "{name} ({kind})"
+
+msgid "{name} ({kind}, display)"
+msgstr "{name} ({kind}, ecran)"
+
+msgid "{name} joined"
+msgstr "{name} s-a alăturat"
+
+msgid "{name} left"
+msgstr "{name} a plecat"
+
+msgid "{name}, hardware"
+msgstr "{name}, hardware"
+
+msgid "{name}, software"
+msgstr "{name}, software"
+
+msgid "{number} of {cap}"
+msgstr "{number} din {cap}"
+
+msgid "{productName} can ask your desktop to run its shortcuts while {productName} is not focused. Your desktop asks you to confirm and lets you pick the keys."
+msgstr "{productName} îi poate cere mediului desktop să-i ruleze comenzile rapide cât timp {productName} nu este fereastra activă. Mediul desktop îți cere confirmarea și te lasă să alegi tastele."
+
+msgid "{productName} can no longer read your keyboard, so it listens for shortcuts through X11 instead."
+msgstr "{productName} nu mai poate citi tastatura, așa că ascultă comenzile rapide prin X11."
+
+msgid "{productName} can no longer read your keyboard, so your desktop's shortcuts are used instead."
+msgstr "{productName} nu mai poate citi tastatura, așa că se folosesc comenzile rapide ale mediului desktop."
+
+msgid "{productName} can no longer read your keyboard. Shortcuts only work while {productName} is focused."
+msgstr "{productName} nu mai poate citi tastatura. Comenzile rapide funcționează doar cât timp {productName} este fereastra activă."
+
+msgid "{productName} can register its shortcuts with Hyprland so they run while {productName} is not focused. You then bind the keys in your Hyprland config."
+msgstr "{productName} își poate înregistra comenzile rapide în Hyprland, ca să ruleze cât timp {productName} nu este fereastra activă. Apoi atribui tastele în configurația Hyprland."
+
+msgid "{productName} can't replace itself where it is. Replace it with the downloaded file."
+msgstr "{productName} nu se poate înlocui singur acolo unde se află. Înlocuiește-l cu fișierul descărcat."
+
+msgid "{productName} could not install the update. Try again from the update button."
+msgstr "{productName} nu a putut instala actualizarea. Încearcă din nou din butonul de actualizare."
+
+msgid "{productName} could not reach the update service. Check your connection and try again."
+msgstr "{productName} nu a putut contacta serviciul de actualizări. Verifică-ți conexiunea și încearcă din nou."
+
+msgid "{productName} registered its shortcuts with Hyprland. Bind them in your Hyprland config to use them while {productName} is not focused."
+msgstr "{productName} și-a înregistrat comenzile rapide în Hyprland. Atribuie-le taste în configurația Hyprland pentru a le folosi cât timp {productName} nu este fereastra activă."
+
+msgid "{productName} restarts on {version} and puts you back in {channel}."
+msgstr "{productName} repornește pe {version} și te readuce în {channel}."
+
+msgid "{productName} spotted a possible raid here. Invites are paused — try again later."
+msgstr "{productName} a detectat un posibil raid aici. Invitațiile sunt suspendate — încearcă din nou mai târziu."
+
+msgid "{productName} {version} is downloaded"
+msgstr "{productName} {version} a fost descărcat"
+
+msgid "{received} of {published}"
+msgstr "{received} din {published}"
+
+msgid "{remaining} characters left"
+msgstr "{remaining} caractere rămase"
+
+msgid "{requestedLabel} could not start: {reason}. Using {effectiveLabel} instead."
+msgstr "{requestedLabel} nu a putut porni: {reason}. Se folosește în schimb {effectiveLabel}."
+
+msgid "{resolvedName}'s Group"
+msgstr "Grupul lui {resolvedName}"
+
+msgid "{seconds, plural, one {# second ago} other {# seconds ago}}"
+msgstr "{seconds, plural, one {acum # secundă} few {acum # secunde} other {acum # de secunde}}"
+
+msgid "{seconds, plural, one {Your invite link expires in {formatted} second.} other {Your invite link expires in {formatted} seconds.}}"
+msgstr "{seconds, plural, one {Linkul tău de invitație expiră peste {formatted} secundă.} few {Linkul tău de invitație expiră peste {formatted} secunde.} other {Linkul tău de invitație expiră peste {formatted} de secunde.}}"
+
+msgid "{seconds, plural, one {in # second} other {in # seconds}}"
+msgstr "{seconds, plural, one {peste # secundă} few {peste # secunde} other {peste # de secunde}}"
+
+msgid "{seconds, plural, other {Too many sign-in attempts. Try again in # seconds.}}"
+msgstr "{seconds, plural, one {Prea multe încercări de conectare. Încearcă din nou peste # secundă.} few {Prea multe încercări de conectare. Încearcă din nou peste # secunde.} other {Prea multe încercări de conectare. Încearcă din nou peste # de secunde.}}"
+
+msgid "{seconds, plural, other {You're doing that too often. Try again in # seconds.}}"
+msgstr "{seconds, plural, one {Faci asta prea des. Încearcă din nou peste # secundă.} few {Faci asta prea des. Încearcă din nou peste # secunde.} other {Faci asta prea des. Încearcă din nou peste # de secunde.}}"
+
+msgid "{seconds} sec"
+msgstr "{seconds} s"
+
+msgid "{sent} of {total}"
+msgstr "{sent} din {total}"
+
+msgid "{size}, {decoded} decoded of {received} received"
+msgstr "{size}, {decoded} decodificate din {received} primite"
+
+msgid "{tooltip} — click to install {version} now"
+msgstr "{tooltip} — dă clic pentru a instala {version} acum"
+
+msgid "∞ No limit"
+msgstr "∞ Fără limită"

@@ -763,6 +763,18 @@ impl ShellRuntime {
         }
     }
 
+    /// The interface language changed (i18n plan Task 27): the tray's menu and tooltip are
+    /// shown again as `tray` has them, made in the new language (`None`: no icon is shown);
+    /// the desktop entry's names are written again (when this launch writes the entry) and
+    /// the task bar badge's description is given again.
+    pub(crate) fn retranslate(&mut self, tray: Option<flaxative_core::shell::TrayModel>) {
+        if let Some(model) = tray {
+            self.execute(ShellCommand::Tray(model));
+        }
+        self.work(Work::DesktopEntry);
+        self.work(Work::BadgeReapply);
+    }
+
     /// The window the UI's [`ShellWindowHost`] reports, for [`Self::raise`].
     pub(crate) fn attach_window(&mut self, window: ActiveWindow) {
         self.window = window;

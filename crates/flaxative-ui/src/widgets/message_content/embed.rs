@@ -16,6 +16,7 @@
 use flaxative_core::App;
 use flaxative_core::time::TimeSettings;
 use flaxative_core::time::format;
+use flaxative_i18n::{Arg, msg, t, t_rich};
 use fluxer_markdown_parser::{MarkdownParser, Node, ParserFlags};
 use fluxer_proto::models::{Embed, EmbedField, EmbedMedia};
 use fluxer_proto::{EmbedType, Message as ProtoMessage, MessageFlags, Permissions, Timestamp};
@@ -53,7 +54,7 @@ const CHROME_WIDTH: f32 = 29.0;
 /// `BLUESKY_EMBED_MIN_CONTENT_WIDTH`.
 const BLUESKY_MIN_CONTENT_WIDTH: f32 = 320.0;
 /// "Suppress embeds" (`SUPPRESS_EMBEDS_DESCRIPTOR`).
-pub const SUPPRESS_EMBEDS: &str = "Suppress embeds";
+pub const SUPPRESS_EMBEDS: &str = msg!("Suppress embeds");
 
 /// `.embed`: radius 0.5 rem; the bar is the 4 px left border.
 const RADIUS: f32 = 8.0;
@@ -379,7 +380,8 @@ pub struct CardModel<'e> {
     pub gallery: Vec<&'e EmbedMedia>,
     /// "Today at 09:30" of the embed's timestamp.
     pub footer_time: Option<String>,
-    /// Bluesky's "Likes: 12" row.
+    /// Bluesky's "Likes: 12" row: each label's message (`Likes: <0>{countLabel}</0>`) and
+    /// its count.
     pub engagement: Vec<(&'static str, String)>,
     /// The quoted Bluesky post.
     pub child: Option<Box<CardModel<'e>>>,
@@ -673,11 +675,11 @@ fn engagement(fields: &[EmbedField]) -> Vec<(&'static str, String)> {
                         && count[2..].bytes().all(|b| b == b'0'))))
     };
     [
-        ("Reposts", value("repostCount")),
-        ("Quotes", value("quoteCount")),
-        ("Likes", value("likeCount")),
+        (msg!("Reposts: <0>{countLabel}</0>"), value("repostCount")),
+        (msg!("Quotes: <0>{countLabel}</0>"), value("quoteCount")),
+        (msg!("Likes: <0>{countLabel}</0>"), value("likeCount")),
         (
-            "Saves",
+            msg!("Saves: <0>{countLabel}</0>"),
             value("bookmarkCount").or_else(|| value("saveCount")),
         ),
     ]
@@ -962,7 +964,7 @@ fn suppress_button<'a>() -> Element<'a, Message> {
             .height(SUPPRESS_SIZE)
             .style(|_: &Theme, _| button::Style::default())
             .on_press(Message::Suppress),
-            SUPPRESS_EMBEDS,
+            t(SUPPRESS_EMBEDS),
             iced::widget::tooltip::Position::Top,
         );
     container(x)
@@ -1320,24 +1322,35 @@ fn card_view<'a>(card: &CardModel<'_>, ctx: &ViewCtx<'_>, index: usize) -> Eleme
             ),
         );
     }
-    // Bluesky's engagement row: a 1 px rule above, 0.75 rem gap; "Likes: 12".
+    // Bluesky's engagement row: a 1 px rule above, 0.75 rem gap; "Likes: 12", the label's
+    // message in the interface language with the count as its tag.
     if !card.engagement.is_empty() {
         let items = card.engagement.iter().map(|(label, count)| {
-            row![
-                text(format!("{label}:"))
+            let [before, count, after] = crate::screens::main::modals::around_tag(t_rich(
+                label,
+                &[("countLabel", Arg::Text(count))],
+            ));
+            let muted = |words: &str| {
+                text(words.to_owned())
                     .size(px(14.0))
                     .style(|theme: &Theme| text::Style {
                         color: Some(theme.colors().text_tertiary),
-                    }),
-                text(count.clone())
-                    .size(px(14.0))
-                    .font(FONT_SANS_SEMIBOLD)
-                    .style(|theme: &Theme| text::Style {
-                        color: Some(theme.colors().text_primary),
-                    }),
-            ]
-            .spacing(4)
-            .into()
+                    })
+            };
+            let (before, after) = (before.trim_end(), after.trim_start());
+            let mut item = Row::new().spacing(4);
+            if !before.is_empty() {
+                item = item.push(muted(before));
+            }
+            item = item.push(text(count).size(px(14.0)).font(FONT_SANS_SEMIBOLD).style(
+                |theme: &Theme| text::Style {
+                    color: Some(theme.colors().text_primary),
+                },
+            ));
+            if !after.is_empty() {
+                item = item.push(muted(after));
+            }
+            item.into()
         });
         let rule = container(iced::widget::space())
             .width(Fill)

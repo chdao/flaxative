@@ -1,0 +1,82 @@
+2
+Lobby
+general
+2
+Release checklist
+announcements
+releases
+ideas
+gallery
+Docs
+Hangout
+Forked
+charlie
+Online
+general
+Search messages
+Grace H.
+10:13 PM
+10:14 PM
+Grace H.
+10:15 PM
+Forwarded
+[1 attachment]
+[embed]
+[sticker]
+Forwarded from
+Forked
+general
+@ada
+charlie
+10:16 PM
+Original message was deleted
+Grace H.
+10:17 PM
+charlie
+pinned
+a message
+to
+this
+channel.
+See
+all pinned messages
+.
+10:18 PM
+Hey,
+Linus
+,
+welcome
+aboard!
+10:19 PM
+ada
+10:20 PM
+3
+1
+2
+5
+Release checklist
+3 messages
+ada: Tagged v0.4.0, the release notes are up.
+10:21 PM
+
+Message #general
+26 new messages since 9/28/26, 9:56 PM
+Mark as read
+Release checklist
+Started by ada
+28 September 2026
+charlie
+10:28 PM
+ada
+10:31 PM
+charlie
+10:32 PM
+Forgejo: Beyond coding. We forge.
+After pasting an image, focus is not in the composer
+**Reported by** wickedsun in #flaxative-bug-reports (https://fluxer.forked.io/channels/1554245914976059392/1571586700650479616), 2026-11-15 18:04Z (second report in the same post).
+ada
+10:33 PM
+
+Message #Release checklist
+4 new messages since 9/28/26, 10:28 PM
+Mark as read

@@ -1,0 +1,2752 @@
+# Machine translated for Flaxative, not reviewed by a native speaker.
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: no\n"
+
+msgid " - Camera on"
+msgstr " – Kamera på"
+
+msgid "\"Themes\""
+msgstr "«Temaer»"
+
+msgid "#000000, rgb(...), red"
+msgstr "#000000, rgb(...), red"
+
+msgid "+{count} more"
+msgstr "+{count} til"
+
+msgid "1 to 4 letters or digits."
+msgstr "1 til 4 bokstaver eller sifre."
+
+msgid "3 Billion Devices Run Fluxer."
+msgstr "3 milliarder enheter kjører Fluxer."
+
+msgid "9/10 dentists recommend Fluxer."
+msgstr "9 av 10 tannleger anbefaler Fluxer."
+
+msgid "A hardware encoder was expected for this codec."
+msgstr "Det var ventet en maskinvarekoder for denne kodeken."
+
+msgid "A small panel shows who is in your call and who is talking while another app is in front."
+msgstr "Et lite panel viser hvem som er i samtalen og hvem som snakker, mens en annen app er i forgrunnen."
+
+msgid "A tag has at most 4 characters."
+msgstr "En tagg har maks. 4 tegn."
+
+msgid "AV1 (turned off in settings)"
+msgstr "AV1 (slått av i innstillingene)"
+
+msgid "Add Reaction"
+msgstr "Legg til reaksjon"
+
+msgid "Add a game"
+msgstr "Legg til et spill"
+
+msgid "Add a shortcut"
+msgstr "Legg til en snarvei"
+
+msgid "Add passkeys in the web app."
+msgstr "Legg til passnøkler i nettappen."
+
+msgid "Add shortcut"
+msgstr "Legg til snarvei"
+
+msgid "Added"
+msgstr "Lagt til"
+
+msgid "Adjust each setting yourself: noise suppression, echo cancellation, and gain."
+msgstr "Juster hver innstilling selv: støyreduksjon, ekkodemping og forsterkning."
+
+msgid "Adjust playback speed in"
+msgstr "Juster avspillingshastigheten i"
+
+msgid "Admins paused invites — you can't join right now."
+msgstr "Administratorene har satt invitasjoner på pause – du kan ikke bli med akkurat nå."
+
+msgid "After careful consideration, we have decided we did, in fact, need loading lines."
+msgstr "Etter grundig vurdering har vi bestemt at vi faktisk trengte innlastingslinjer."
+
+msgid "Albanian (Albania)"
+msgstr "Albansk (Albania)"
+
+msgid "Always show spoiler content in channels where you have the \"Manage messages\" permission"
+msgstr "Vis alltid spoilerinnhold i kanaler der du har tillatelsen «Administrer meldinger»"
+
+msgid "American English"
+msgstr "Amerikansk engelsk"
+
+msgid "Animated"
+msgstr "Animert"
+
+msgid "Animated avatars (GIF, APNG, WebP) are not available on this instance. Upload a static image instead."
+msgstr "Animerte avatarer (GIF, APNG, WebP) er ikke tilgjengelige på denne instansen. Last opp et statisk bilde i stedet."
+
+msgid "Another {productName} window is installing the update."
+msgstr "Et annet {productName}-vindu installerer oppdateringen."
+
+msgid "Any value from 60 to 63072000 seconds."
+msgstr "En verdi fra 60 til 63072000 sekunder."
+
+msgid "Approve only on {host}. If the page is on another address, cancel."
+msgstr "Godkjenn bare på {host}. Hvis siden har en annen adresse, avbryt."
+
+msgctxt "calendar-month-short"
+msgid "Apr"
+msgstr "Apr"
+
+msgctxt "calendar-month"
+msgid "April"
+msgstr "April"
+
+msgid "Arabic (Egypt)"
+msgstr "Arabisk (Egypt)"
+
+msgid "Arabic (Saudi Arabia)"
+msgstr "Arabisk (Saudi-Arabia)"
+
+msgid "Arabic (United Arab Emirates)"
+msgstr "Arabisk (De forente arabiske emirater)"
+
+msgid "Archived"
+msgstr "Arkivert"
+
+msgid "Archived posts are hidden. Start a new post, or show them below."
+msgstr "Arkiverte innlegg er skjult. Start et nytt innlegg, eller vis dem nedenfor."
+
+msgid "Are you sure you want to revoke the ban for {username}? They will be able to rejoin the community."
+msgstr "Er du sikker på at du vil oppheve utestengelsen av {username}? Vedkommende vil kunne bli med i fellesskapet igjen."
+
+msgid "Aren't you supposed to be sleeping?"
+msgstr "Skulle ikke du egentlig sove nå?"
+
+msgid "Asking the instance for a code…"
+msgstr "Ber instansen om en kode …"
+
+msgid "Asking {host} for a sign-in code…"
+msgstr "Ber {host} om en innloggingskode …"
+
+msgctxt "calendar-month-short"
+msgid "Aug"
+msgstr "Aug"
+
+msgctxt "calendar-month"
+msgid "August"
+msgstr "August"
+
+msgid "Australian English"
+msgstr "Australsk engelsk"
+
+msgid "Austrian German"
+msgstr "Østerriksk tysk"
+
+msgid "Automatic uses the GPU your display is on, then another GPU (discrete before integrated), then the software encoder. A GPU picked here is tried alone, then the software encoder."
+msgstr "Automatisk bruker GPU-en skjermen din er koblet til, deretter en annen GPU (dedikert før integrert), deretter programvarekoderen. En GPU som velges her, prøves alene, deretter programvarekoderen."
+
+msgid "Automatically play GIFs when Fluxer is focused"
+msgstr "Spill av GIF-er automatisk når Fluxer er i fokus"
+
+msgid "Automatically screen messages for explicit content in channels not marked for mature content."
+msgstr "Skann meldinger automatisk for eksplisitt innhold i kanaler som ikke er merket for voksent innhold."
+
+msgid "Awning"
+msgstr "Markise"
+
+msgid "Background effects aren't available right now. Your camera is fully blurred until you choose \"No background\"."
+msgstr "Bakgrunnseffekter er ikke tilgjengelige akkurat nå. Kameraet ditt er helt uskarpt til du velger «Ingen bakgrunn»."
+
+msgid "Background image is too large. Choose a file smaller than 10 MB."
+msgstr "Bakgrunnsbildet er for stort. Velg en fil som er mindre enn 10 MB."
+
+msgid "Backgrounds"
+msgstr "Bakgrunner"
+
+msgid "Badge"
+msgstr "Merke"
+
+msgid "Bangla (Bangladesh)"
+msgstr "Bengali (Bangladesh)"
+
+msgid "Bangla (India)"
+msgstr "Bengali (India)"
+
+msgid "Banner and font reset."
+msgstr "Banner og skrift er tilbakestilt."
+
+msgid "Banner blocked in this community."
+msgstr "Banneret er blokkert i dette fellesskapet."
+
+msgid "Banner file is too large. Choose a file smaller than {0}."
+msgstr "Bannerfilen er for stor. Velg en fil som er mindre enn {0}."
+
+msgid "Banner name"
+msgstr "Bannernavn"
+
+msgid "Banners"
+msgstr "Bannere"
+
+msgid "Banners behind names and custom name fonts in the member list."
+msgstr "Bannere bak navn og egendefinerte navneskrifter i medlemslisten."
+
+msgid "Banners from other communities"
+msgstr "Bannere fra andre fellesskap"
+
+msgid "Bans"
+msgstr "Utestengelser"
+
+msgid "Belarusian (Belarus)"
+msgstr "Belarusisk (Belarus)"
+
+msgid "Block banner"
+msgstr "Blokker banner"
+
+msgid "Block the banner “{banner}” in this community? Everyone wearing it here loses it, and unblocking it later does not give it back."
+msgstr "Blokkere banneret «{banner}» i dette fellesskapet? Alle som bruker det her, mister det, og det kommer ikke tilbake om du opphever blokkeringen senere."
+
+msgid "Block this banner here"
+msgstr "Blokker dette banneret her"
+
+msgid "Block this banner in this community? Everyone wearing it here loses it, and unblocking it later does not give it back."
+msgstr "Blokkere dette banneret i dette fellesskapet? Alle som bruker det her, mister det, og det kommer ikke tilbake om du opphever blokkeringen senere."
+
+msgid "Block this member's banner here"
+msgstr "Blokker dette medlemmets banner her"
+
+msgid "Blueprint"
+msgstr "Blåkopi"
+
+msgid "Borealis"
+msgstr "Nordlys"
+
+msgid "Bottom left"
+msgstr "Nede til venstre"
+
+msgid "Bottom right"
+msgstr "Nede til høyre"
+
+msgid "Brazilian Portuguese"
+msgstr "Brasiliansk portugisisk"
+
+msgid "British English"
+msgstr "Britisk engelsk"
+
+msgid "Browse…"
+msgstr "Bla gjennom …"
+
+msgid "Built-in banners"
+msgstr "Innebygde bannere"
+
+msgid "Built-in banners are not available on this connection right now."
+msgstr "Innebygde bannere er ikke tilgjengelige på denne tilkoblingen akkurat nå."
+
+msgid "Built-in banners aren't available to you here."
+msgstr "Innebygde bannere er ikke tilgjengelige for deg her."
+
+msgid "Built-in banners aren't shown right now. Members see the banner below instead."
+msgstr "Innebygde bannere vises ikke akkurat nå. Medlemmer ser banneret nedenfor i stedet."
+
+msgid "Built-in shortcuts"
+msgstr "Innebygde snarveier"
+
+msgid "Bulgarian (Bulgaria)"
+msgstr "Bulgarsk (Bulgaria)"
+
+msgid "Camera capture isn't available on this system."
+msgstr "Kameraopptak er ikke tilgjengelig på dette systemet."
+
+msgid "Camera limit reached — up to {voiceChannelCameraUserLimit} people can share video in this channel."
+msgstr "Kameragrensen er nådd – opptil {voiceChannelCameraUserLimit} personer kan dele video i denne kanalen."
+
+msgid "Can't reach the instance"
+msgstr "Får ikke kontakt med instansen"
+
+msgid "Canadian English"
+msgstr "Kanadisk engelsk"
+
+msgid "Canadian French"
+msgstr "Kanadisk fransk"
+
+msgid "Cancelled: a browser sign-in was started on another account."
+msgstr "Avbrutt: en innlogging i nettleseren ble startet på en annen konto."
+
+msgid "Captured"
+msgstr "Fanget opp"
+
+msgid "Carbon"
+msgstr "Karbon"
+
+msgid "Catalan (Spain)"
+msgstr "Katalansk (Spania)"
+
+msgid "Change in Shortcuts"
+msgstr "Endre i Snarveier"
+
+msgid "Change your password in the web app."
+msgstr "Endre passordet ditt i nettappen."
+
+msgid "Change…"
+msgstr "Endre …"
+
+msgid "Channels with threads can't be converted to announcement channels."
+msgstr "Kanaler med tråder kan ikke gjøres om til kunngjøringskanaler."
+
+msgid "Chat shortcuts"
+msgstr "Snarveier for chat"
+
+msgid "Checking the code…"
+msgstr "Sjekker koden …"
+
+msgid "Chinese (China)"
+msgstr "Kinesisk (Kina)"
+
+msgid "Chinese (Hong Kong SAR China)"
+msgstr "Kinesisk (SAR Hongkong, Kina)"
+
+msgid "Chinese (Taiwan)"
+msgstr "Kinesisk (Taiwan)"
+
+msgid "Choose a flag…"
+msgstr "Velg et flagg …"
+
+msgid "Choose a sound file."
+msgstr "Velg en lydfil."
+
+msgid "Choose the time zone Fluxer uses to calculate your UTC offset for profile local time."
+msgstr "Velg tidssonen Fluxer bruker for å beregne UTC-forskyvningen din for lokal tid i profilen."
+
+msgid "Cobalt"
+msgstr "Kobolt"
+
+msgid "Communities listed in Explore must scan messages from all members. You can't change this setting while your community is listed in Explore."
+msgstr "Fellesskap som er oppført i Utforsk, må skanne meldinger fra alle medlemmer. Du kan ikke endre denne innstillingen mens fellesskapet ditt er oppført i Utforsk."
+
+msgid "Community tag"
+msgstr "Fellesskapstagg"
+
+msgid "Community tags"
+msgstr "Fellesskapstagger"
+
+msgid "Community tags are not available on this connection right now."
+msgstr "Fellesskapstagger er ikke tilgjengelige på denne tilkoblingen akkurat nå."
+
+msgid "Congratulations! This is the special rare loading screen message!"
+msgstr "Gratulerer! Dette er den spesielle, sjeldne meldingen på innlastingsskjermen!"
+
+msgid "Connecting"
+msgstr "Kobler til"
+
+msgid "Connecting to irc.fluxer.com:6667..."
+msgstr "Kobler til irc.fluxer.com:6667..."
+
+msgid "Connection issues with {host}?"
+msgstr "Tilkoblingsproblemer med {host}?"
+
+msgid "Contacting the instance…"
+msgstr "Kontakter instansen …"
+
+msgid "Contours"
+msgstr "Konturer"
+
+msgid "Copies are cleared from the clipboard after 60 seconds."
+msgstr "Kopier fjernes fra utklippstavlen etter 60 sekunder."
+
+msgid "Could not block the banner: {reason}"
+msgstr "Kunne ikke blokkere banneret: {reason}"
+
+msgid "Could not open the stream's audio device."
+msgstr "Kunne ikke åpne lydenheten for strømmen."
+
+msgid "Could not reach the instance: {detail}"
+msgstr "Fikk ikke kontakt med instansen: {detail}"
+
+msgid "Could not reset the banner and font: {reason}"
+msgstr "Kunne ikke tilbakestille banner og skrift: {reason}"
+
+msgid "Could not save:"
+msgstr "Kunne ikke lagre:"
+
+msgid "Couldn't change nickname"
+msgstr "Kunne ikke endre kallenavn"
+
+msgid "Couldn't download the update"
+msgstr "Kunne ikke laste ned oppdateringen"
+
+msgid "Couldn't download. Try again."
+msgstr "Kunne ikke laste ned. Prøv igjen."
+
+msgid "Couldn't install the update"
+msgstr "Kunne ikke installere oppdateringen"
+
+msgid "Couldn't load this tag. Try again in a moment."
+msgstr "Kunne ikke laste inn denne taggen. Prøv igjen om et øyeblikk."
+
+msgid "Couldn't start signing in with your browser: could not reach the instance ({detail})."
+msgstr "Kunne ikke starte innlogging med nettleseren: fikk ikke kontakt med instansen ({detail})."
+
+msgid "Couldn't start signing in with your browser: {detail}"
+msgstr "Kunne ikke starte innlogging med nettleseren: {detail}"
+
+msgid "Create an invite that never expires (Invites) to offer \"Join\" on the tag card."
+msgstr "Opprett en invitasjon som aldri utløper (Invitasjoner) for å tilby «Bli med» på taggkortet."
+
+msgid "Create events"
+msgstr "Opprett arrangementer"
+
+msgid "Create polls"
+msgstr "Opprett avstemninger"
+
+msgid "Creating the account…"
+msgstr "Oppretter kontoen …"
+
+msgid "Creating the community and everything in it…"
+msgstr "Oppretter fellesskapet og alt i det …"
+
+msgid "Crimson"
+msgstr "Karmosin"
+
+msgid "Croatian (Croatia)"
+msgstr "Kroatisk (Kroatia)"
+
+msgid "Cropping animated {format} files isn't supported yet. The original image will be used."
+msgstr "Beskjæring av animerte {format}-filer støttes ikke ennå. Originalbildet blir brukt."
+
+msgid "Current version {version} ({channel})"
+msgstr "Gjeldende versjon {version} ({channel})"
+
+msgid "Custom shortcuts"
+msgstr "Egendefinerte snarveier"
+
+msgid "Custom themes are not available in Flaxative yet."
+msgstr "Egendefinerte temaer er ikke tilgjengelige i Flaxative ennå."
+
+msgid "Cut to 5:1 from the middle, as members will see it."
+msgstr "Beskåret til 5:1 fra midten, slik medlemmer vil se det."
+
+msgid "Czech (Czechia)"
+msgstr "Tsjekkisk (Tsjekkia)"
+
+msgid "Danish (Denmark)"
+msgstr "Dansk (Danmark)"
+
+msgid "Deafen shortcut"
+msgstr "Snarvei for å slå av lyden"
+
+msgctxt "calendar-month-short"
+msgid "Dec"
+msgstr "Des"
+
+msgctxt "calendar-month"
+msgid "December"
+msgstr "Desember"
+
+msgid "Decoder"
+msgstr "Dekoder"
+
+msgid "Default shortcuts"
+msgstr "Standardsnarveier"
+
+msgid "Delete this banner? Everyone wearing it loses it."
+msgstr "Slette dette banneret? Alle som bruker det, mister det."
+
+msgid "Delete user"
+msgstr "Slett bruker"
+
+msgid "Delete your banner? It comes off in every community where you wear it."
+msgstr "Slette banneret ditt? Det forsvinner i alle fellesskap der du bruker det."
+
+msgid "Delete {name} from your library? It stops playing wherever it is selected."
+msgstr "Slette {name} fra biblioteket ditt? Den slutter å spille overalt der den er valgt."
+
+msgid "Detect the games I run"
+msgstr "Gjenkjenn spillene jeg kjører"
+
+msgid "Detection is not available on this system."
+msgstr "Gjenkjenning er ikke tilgjengelig på dette systemet."
+
+msgid "Detection is turned off by the --no-games option."
+msgstr "Gjenkjenning er slått av med alternativet --no-games."
+
+msgid "Detection is turned off for this run of Flaxative."
+msgstr "Gjenkjenning er slått av for denne kjøringen av Flaxative."
+
+msgid "Detection stopped after an error. Turn it off and on again to retry."
+msgstr "Gjenkjenningen stoppet etter en feil. Slå den av og på igjen for å prøve på nytt."
+
+msgid "Development {product} ({commit})"
+msgstr "Utviklingsversjon av {product} ({commit})"
+
+msgid "Did you know that Fluxer spelled backwards makes no sense? Why would you do that?"
+msgstr "Visste du at Fluxer stavet baklengs ikke gir mening? Hvorfor skulle du gjøre det?"
+
+msgid "Direct Messages"
+msgstr "Direktemeldinger"
+
+msgid "Don't show {name}"
+msgstr "Ikke vis {name}"
+
+msgid "Download manually"
+msgstr "Last ned manuelt"
+
+msgid "Downloading {version}…"
+msgstr "Laster ned {version} …"
+
+msgid "Downloading {version}… {percent}%"
+msgstr "Laster ned {version} … {percent} %"
+
+msgid "Downloading… {percent}%"
+msgstr "Laster ned … {percent} %"
+
+msgid "Drag to reposition your avatar and use the scroll wheel or pinch to zoom. The recommended minimum size is 256×256 pixels."
+msgstr "Dra for å flytte avataren din, og bruk rullehjulet eller knip for å zoome. Anbefalt minstestørrelse er 256×256 piksler."
+
+msgid "Drag to reposition your banner and use the scroll wheel or pinch to zoom. The recommended minimum size is 680×240 pixels (17:6)."
+msgstr "Dra for å flytte banneret ditt, og bruk rullehjulet eller knip for å zoome. Anbefalt minstestørrelse er 680×240 piksler (17:6)."
+
+msgid "Drag to reposition your banner and use the scroll wheel or pinch to zoom. The recommended minimum size is 960×540 pixels (16:9)."
+msgstr "Dra for å flytte banneret ditt, og bruk rullehjulet eller knip for å zoome. Anbefalt minstestørrelse er 960×540 piksler (16:9)."
+
+msgid "Drag to reposition your community icon and use the scroll wheel or pinch to zoom. The recommended minimum size is 256×256 pixels."
+msgstr "Dra for å flytte fellesskapsikonet ditt, og bruk rullehjulet eller knip for å zoome. Anbefalt minstestørrelse er 256×256 piksler."
+
+msgid "Drag to reposition your group icon and use the scroll wheel or pinch to zoom. The recommended minimum size is 256×256 pixels."
+msgstr "Dra for å flytte gruppeikonet ditt, og bruk rullehjulet eller knip for å zoome. Anbefalt minstestørrelse er 256×256 piksler."
+
+msgid "Draw the unread badge on the Flaxative taskbar button in dark gray instead of red."
+msgstr "Tegn merket for uleste meldinger på Flaxative-knappen i oppgavelinjen i mørkegrått i stedet for rødt."
+
+msgid "Drawn by Flaxative. People on other apps see the banner below instead."
+msgstr "Tegnet av Flaxative. Folk i andre apper ser banneret nedenfor i stedet."
+
+msgid "Dusk"
+msgstr "Skumring"
+
+msgid "Dutch (Netherlands)"
+msgstr "Nederlandsk (Nederland)"
+
+msgid "Each key can run only one system-wide shortcut."
+msgstr "Hver tast kan bare kjøre én systemomfattende snarvei."
+
+msgid "Edit in Profile settings"
+msgstr "Rediger i profilinnstillingene"
+
+msgid "Edit shortcut"
+msgstr "Rediger snarvei"
+
+msgid "Email or username"
+msgstr "E-post eller brukernavn"
+
+msgid "Ember"
+msgstr "Glør"
+
+msgid "Emerald"
+msgstr "Smaragd"
+
+msgid "Encoder"
+msgstr "Koder"
+
+msgid "Encoder preference for new screen shares. Prefer hardware uses the GPU's encoder once it has passed a self-test (experimental); Automatic uses software for now."
+msgstr "Foretrukket koder for nye skjermdelinger. «Foretrekk maskinvare» bruker GPU-ens koder når den har bestått en selvtest (eksperimentelt); «Automatisk» bruker programvare foreløpig."
+
+msgid "Encoding GPU"
+msgstr "GPU for koding"
+
+msgid "End-to-end encrypted voice"
+msgstr "Ende-til-ende-kryptert tale"
+
+msgid "English (India)"
+msgstr "Engelsk (India)"
+
+msgid "English (Ireland)"
+msgstr "Engelsk (Irland)"
+
+msgid "English (New Zealand)"
+msgstr "Engelsk (New Zealand)"
+
+msgid "English (Philippines)"
+msgstr "Engelsk (Filippinene)"
+
+msgid "English (Singapore)"
+msgstr "Engelsk (Singapore)"
+
+msgid "English (South Africa)"
+msgstr "Engelsk (Sør-Afrika)"
+
+msgid "English (United Kingdom)"
+msgstr "Engelsk (Storbritannia)"
+
+msgid "English (United States)"
+msgstr "Engelsk (USA)"
+
+msgid "Enter 1 to 4 letters or digits."
+msgstr "Skriv inn 1 til 4 bokstaver eller sifre."
+
+msgid "Enter a date as YYYY-MM-DD HH:MM."
+msgstr "Skriv inn en dato som ÅÅÅÅ-MM-DD TT:MM."
+
+msgid "Enter a valid username (Username#0000)."
+msgstr "Skriv inn et gyldig brukernavn (Brukernavn#0000)."
+
+msgid "Enter the 6-digit code from your authenticator app or a backup code."
+msgstr "Skriv inn den 6-sifrede koden fra autentiseringsappen din eller en reservekode."
+
+msgid "Enter the 6-digit code from your authenticator app or one of your backup codes."
+msgstr "Skriv inn den 6-sifrede koden fra autentiseringsappen din eller en av reservekodene dine."
+
+msgid "Enter the 6-digit code from your authenticator app."
+msgstr "Skriv inn den 6-sifrede koden fra autentiseringsappen din."
+
+msgid "Enter the address of a Fluxer instance, like https://your-instance.example."
+msgstr "Skriv inn adressen til en Fluxer-instans, for eksempel https://your-instance.example."
+
+msgid "Estonian (Estonia)"
+msgstr "Estisk (Estland)"
+
+msgid "European Portuguese"
+msgstr "Europeisk portugisisk"
+
+msgid "European Spanish"
+msgstr "Europeisk spansk"
+
+msgid "Every build that passes CI. Changes often and may break."
+msgstr "Hvert bygg som består CI. Endres ofte og kan slutte å fungere."
+
+msgid "Every day I'm fluxin' it."
+msgstr "Hver eneste dag er det fluxing som gjelder."
+
+msgid "Every sound except voices: streams, call and notification sounds, soundboard, videos."
+msgstr "All lyd unntatt stemmer: strømmer, samtale- og varsellyder, lydbrett, videoer."
+
+msgid "Everyone in the call"
+msgstr "Alle i samtalen"
+
+msgid "Everyone who joins will have: {permissions}"
+msgstr "Alle som blir med, får: {permissions}"
+
+msgid "Everything is in flux."
+msgstr "Alt er i flux."
+
+msgid "Experimental on GNOME"
+msgstr "Eksperimentelt på GNOME"
+
+msgid "Failed to send"
+msgstr "Kunne ikke sende"
+
+msgid "Features of this client that are not finished. They may not work with other clients."
+msgstr "Funksjoner i denne klienten som ikke er ferdige. De fungerer kanskje ikke med andre klienter."
+
+msgctxt "calendar-month-short"
+msgid "Feb"
+msgstr "Feb"
+
+msgctxt "calendar-month"
+msgid "February"
+msgstr "Februar"
+
+msgid "Feel that? That's Fluxer."
+msgstr "Kjenner du det? Det er Fluxer."
+
+msgid "Filipino (Philippines)"
+msgstr "Filipino (Filippinene)"
+
+msgid "Finnish (Finland)"
+msgstr "Finsk (Finland)"
+
+msgid "Flag"
+msgstr "Flagg"
+
+msgid "Flag banners are not available on this connection right now."
+msgstr "Flaggbannere er ikke tilgjengelige på denne tilkoblingen akkurat nå."
+
+msgid "Flags aren't available on your account right now, so this wasn't saved."
+msgstr "Flagg er ikke tilgjengelige på kontoen din akkurat nå, så dette ble ikke lagret."
+
+msgid "Flaxative looks at the programs you are running on this computer to see whether one is a game. Nothing leaves this computer unless the next switch is on."
+msgstr "Flaxative ser på programmene du kjører på denne datamaskinen for å finne ut om ett av dem er et spill. Ingenting forlater denne datamaskinen med mindre neste bryter er på."
+
+msgid "Flaxative runs in a sandbox (Flatpak or Snap) and cannot see the programs you run."
+msgstr "Flaxative kjører i en sandkasse (Flatpak eller Snap) og kan ikke se programmene du kjører."
+
+msgid "Flemish"
+msgstr "Flamsk"
+
+msgid "Flux capacitors use 99.99% less water than your typical AI data center!"
+msgstr "Fluxkondensatorer bruker 99,99 % mindre vann enn et vanlig KI-datasenter!"
+
+msgid "Fluxer Plutonium"
+msgstr "Fluxer Plutonium"
+
+msgid "Fluxer is 100% powered by flux capacitors. And furries. We don't forget about the furries."
+msgstr "Fluxer drives 100 % av fluxkondensatorer. Og furries. Vi glemmer ikke furryene."
+
+msgid "For this shortcut, use a single key without Ctrl, Alt or Shift. With a combination, let go of the main key first or the shortcut can stay active."
+msgstr "For denne snarveien, bruk én enkelt tast uten Ctrl, Alt eller Shift. Med en kombinasjon må du slippe hovedtasten først, ellers kan snarveien forbli aktiv."
+
+msgid "Forest"
+msgstr "Skog"
+
+msgid "Forwarded from"
+msgstr "Videresendt fra"
+
+msgctxt "calendar-weekday-short"
+msgid "Fr"
+msgstr "Fr"
+
+msgid "Frames dropped"
+msgstr "Tapte bilder"
+
+msgid "Freezes"
+msgstr "Frysninger"
+
+msgid "French (Belgium)"
+msgstr "Fransk (Belgia)"
+
+msgid "French (France)"
+msgstr "Fransk (Frankrike)"
+
+msgid "Friends & direct messages"
+msgstr "Venner og direktemeldinger"
+
+msgid "Game activity"
+msgstr "Spillaktivitet"
+
+msgid "Game activity settings"
+msgstr "Innstillinger for spillaktivitet"
+
+msgid "Game consoles: turn off HDCP in the console's settings, or the picture stays black."
+msgstr "Spillkonsoller: slå av HDCP i konsollens innstillinger, ellers forblir bildet svart."
+
+msgid "Game detection is not available on this system."
+msgstr "Spillgjenkjenning er ikke tilgjengelig på dette systemet."
+
+msgid "Game detection is turned off by the --no-games option."
+msgstr "Spillgjenkjenning er slått av med alternativet --no-games."
+
+msgid "Game detection is turned off for this run of Flaxative."
+msgstr "Spillgjenkjenning er slått av for denne kjøringen av Flaxative."
+
+msgid "Game detection stopped after an error. Turn it off and on again to retry."
+msgstr "Spillgjenkjenningen stoppet etter en feil. Slå den av og på igjen for å prøve på nytt."
+
+msgid "Games"
+msgstr "Spill"
+
+msgid "Games you play or add appear here."
+msgstr "Spill du spiller eller legger til, vises her."
+
+msgid "Gaming preset"
+msgstr "Forhåndsinnstilling for spilling"
+
+msgid "German (Germany)"
+msgstr "Tysk (Tyskland)"
+
+msgid "Get Plutonium to customize your tag or keep it when changing your username"
+msgstr "Skaff deg Plutonium for å tilpasse taggen din eller beholde den når du endrer brukernavn"
+
+msgid "Global shortcut"
+msgstr "Global snarvei"
+
+msgid "Gold"
+msgstr "Gull"
+
+msgid "Grape"
+msgstr "Drue"
+
+msgid "Graphite"
+msgstr "Grafitt"
+
+msgid "Greek (Greece)"
+msgstr "Gresk (Hellas)"
+
+msgid "Halftone"
+msgstr "Halvtone"
+
+msgid "Happy new year 1999!"
+msgstr "Godt nytt år 1999!"
+
+msgid "Hardware encoder unavailable"
+msgstr "Maskinvarekoder er ikke tilgjengelig"
+
+msgid "Have you considered touching grass while you wait?"
+msgstr "Har du vurdert å gå ut og ta på gresset mens du venter?"
+
+msgid "Heating up the engine."
+msgstr "Varmer opp motoren."
+
+msgid "Hebrew (Israel)"
+msgstr "Hebraisk (Israel)"
+
+msgid "Hi! I'm a loading screen!"
+msgstr "Hei! Jeg er en innlastingsskjerm!"
+
+msgid "Hide when you got your Operator Pass"
+msgstr "Skjul når du fikk Operator Pass"
+
+msgid "Hindi (India)"
+msgstr "Hindi (India)"
+
+msgid "Holding Shift, Ctrl or Alt blocks this shortcut. Add alternates in your system settings."
+msgstr "Hvis du holder inne Shift, Ctrl eller Alt, blokkeres denne snarveien. Legg til alternativer i systeminnstillingene."
+
+msgid "Horizontal offset"
+msgstr "Horisontal forskyvning"
+
+msgid "Hungarian (Hungary)"
+msgstr "Ungarsk (Ungarn)"
+
+msgid "Hyprland has no shortcut dialog. Add the lines for your Hyprland version to your Hyprland config and replace KEY with the key you want."
+msgstr "Hyprland har ingen snarveidialog. Legg til linjene for din Hyprland-versjon i Hyprland-konfigurasjonen, og erstatt KEY med tasten du vil bruke."
+
+msgid "Hyprland has no shortcut dialog. Bind the keys in your Hyprland config."
+msgstr "Hyprland har ingen snarveidialog. Bind tastene i Hyprland-konfigurasjonen."
+
+msgid "I am the one who fluxes."
+msgstr "Det er jeg som fluxer."
+
+msgid "I am the word"
+msgstr "Jeg er ordet"
+
+msgid "I have a reset link"
+msgstr "Jeg har en tilbakestillingslenke"
+
+msgid "I have a reset link from an admin"
+msgstr "Jeg har en tilbakestillingslenke fra en administrator"
+
+msgid "Icelandic (Iceland)"
+msgstr "Islandsk (Island)"
+
+msgid "If it smells like chicken, you're holding the soldering iron wrong."
+msgstr "Hvis det lukter kylling, holder du loddebolten feil."
+
+msgid "If no browser opened, enter the code at:"
+msgstr "Hvis ingen nettleser åpnet seg, skriv inn koden på:"
+
+msgid "If you already have a reset link, from the email or from an admin, paste it here."
+msgstr "Hvis du allerede har en tilbakestillingslenke, fra e-posten eller fra en administrator, lim den inn her."
+
+msgid "If you want to export your data or delete your messages first, please visit User settings > Privacy before proceeding."
+msgstr "Hvis du vil eksportere dataene dine eller slette meldingene dine først, går du til Brukerinnstillinger > Personvern før du fortsetter."
+
+msgid "Import a template"
+msgstr "Importer en mal"
+
+msgid "In use as your camera"
+msgstr "Brukes som kameraet ditt"
+
+msgid "Indonesian (Indonesia)"
+msgstr "Indonesisk (Indonesia)"
+
+msgid "Install a font for this language to see it correctly."
+msgstr "Installer en skrift for dette språket for å se det riktig."
+
+msgid "Install it from the downloaded file to update {productName}."
+msgstr "Installer den fra den nedlastede filen for å oppdatere {productName}."
+
+msgid "Install location"
+msgstr "Installasjonsplassering"
+
+msgid "Install updates automatically when quitting"
+msgstr "Installer oppdateringer automatisk ved avslutning"
+
+msgid "Installed"
+msgstr "Installert"
+
+msgid "Installing Fluxer on the nearest smart fridge..."
+msgstr "Installerer Fluxer på nærmeste smartkjøleskap..."
+
+msgid "Installing the update…"
+msgstr "Installerer oppdateringen …"
+
+msgid "Instance: {host}"
+msgstr "Instans: {host}"
+
+msgid "Invalid JSON. Paste the full response from the link above."
+msgstr "Ugyldig JSON. Lim inn hele svaret fra lenken ovenfor."
+
+msgid "Invalid code."
+msgstr "Ugyldig kode."
+
+msgid "Invalid login or password."
+msgstr "Ugyldig innlogging eller passord."
+
+msgid "Invalid or expired code."
+msgstr "Ugyldig eller utløpt kode."
+
+msgid "Is Fluxer an instrument? No, Fluxer is a communication platform."
+msgstr "Er Fluxer et instrument? Nei, Fluxer er en kommunikasjonsplattform."
+
+msgid "Is Fluxer loading? Why are you asking me? I'm just a loading screen!"
+msgstr "Laster Fluxer inn? Hvorfor spør du meg? Jeg er bare en innlastingsskjerm!"
+
+msgid "Is this thing on?"
+msgstr "Er dette på?"
+
+msgid "Italian (Italy)"
+msgstr "Italiensk (Italia)"
+
+msgid "Italian (Switzerland)"
+msgstr "Italiensk (Sveits)"
+
+msgctxt "calendar-month-short"
+msgid "Jan"
+msgstr "Jan"
+
+msgctxt "calendar-month"
+msgid "January"
+msgstr "Januar"
+
+msgid "Japanese (Japan)"
+msgstr "Japansk (Japan)"
+
+msgid "Join a voice channel to play sounds."
+msgstr "Bli med i en talekanal for å spille av lyder."
+
+msgid "Join this voice channel and hear others. Denying it along with View channel for @everyone makes the channel private."
+msgstr "Bli med i denne talekanalen og hør andre. Hvis du nekter dette sammen med Se kanal for @everyone, blir kanalen privat."
+
+msgid "Join voice channels that require end-to-end encryption. Whether others hear you has not been verified with the other Fluxer apps. Changing this reconnects to the server."
+msgstr "Bli med i talekanaler som krever ende-til-ende-kryptering. Om andre hører deg, er ikke bekreftet med de andre Fluxer-appene. Hvis du endrer dette, kobles du til serveren på nytt."
+
+msgid "Joined Fluxer"
+msgstr "Ble med i Fluxer"
+
+msgctxt "calendar-month-short"
+msgid "Jul"
+msgstr "Jul"
+
+msgctxt "calendar-month"
+msgid "July"
+msgstr "Juli"
+
+msgctxt "calendar-month-short"
+msgid "Jun"
+msgstr "Jun"
+
+msgctxt "calendar-month"
+msgid "June"
+msgstr "Juni"
+
+msgid "Keyboard access couldn't start. Shortcuts only work while {productName} is focused."
+msgstr "Tastaturtilgang kunne ikke starte. Snarveier fungerer bare mens {productName} er i fokus."
+
+msgid "Korean (South Korea)"
+msgstr "Koreansk (Sør-Korea)"
+
+msgid "Latin American Spanish"
+msgstr "Latinamerikansk spansk"
+
+msgid "Latvian (Latvia)"
+msgstr "Latvisk (Latvia)"
+
+msgid "Launch Flaxative at login"
+msgstr "Start Flaxative ved innlogging"
+
+msgid "Layer received"
+msgstr "Mottatt lag"
+
+msgid "Layers"
+msgstr "Lag"
+
+msgid "Left out"
+msgstr "Utelatt"
+
+msgid "Let companion apps control your voice"
+msgstr "La følgeapper styre talen din"
+
+msgid "Let members wear this community's banners elsewhere"
+msgstr "La medlemmer bruke dette fellesskapets bannere andre steder"
+
+msgid "Let the desktop draw the window's title bar and buttons instead of the app. On by default under tiling window managers."
+msgstr "La skrivebordsmiljøet tegne vinduets tittellinje og knapper i stedet for appen. På som standard med flisleggende vindusbehandlere."
+
+msgid "Lets {productName} read your keyboard directly. Turn this off to set up shortcuts through your desktop instead."
+msgstr "Lar {productName} lese tastaturet ditt direkte. Slå av dette for å sette opp snarveier gjennom skrivebordsmiljøet i stedet."
+
+msgid "Listen to this device"
+msgstr "Lytt til denne enheten"
+
+msgid "Lithuanian (Lithuania)"
+msgstr "Litauisk (Litauen)"
+
+msgid "Loading invites…"
+msgstr "Laster inn invitasjoner …"
+
+msgid "Log in"
+msgstr "Logg inn"
+
+msgid "Logging in…"
+msgstr "Logger inn …"
+
+msgid "Login failed: {detail}"
+msgstr "Innlogging mislyktes: {detail}"
+
+msgid "Malay (Malaysia)"
+msgstr "Malayisk (Malaysia)"
+
+msgid "Manage events"
+msgstr "Administrer arrangementer"
+
+msgctxt "calendar-month-short"
+msgid "Mar"
+msgstr "Mar"
+
+msgctxt "calendar-month"
+msgid "March"
+msgstr "Mars"
+
+msgctxt "calendar-month"
+msgid "May"
+msgstr "Mai"
+
+msgctxt "calendar-month-short"
+msgid "May"
+msgstr "Mai"
+
+msgid "May cause compatibility issues for viewers. We’re working on improving this."
+msgstr "Kan gi kompatibilitetsproblemer for seere. Vi jobber med å forbedre dette."
+
+msgid "Member wasn't found in this community."
+msgstr "Medlemmet ble ikke funnet i dette fellesskapet."
+
+msgid "Members can upload a banner of their own and wear it in every community that shows them. Turn this off to show only instance and community banners here. Choices are kept."
+msgstr "Medlemmer kan laste opp sitt eget banner og bruke det i alle fellesskap som viser dem. Slå av dette for å bare vise instans- og fellesskapsbannere her. Valgene beholdes."
+
+msgid "Members can wear a banner from another community they belong to. Turn this off to show no banner from other communities here. Choices are kept."
+msgstr "Medlemmer kan bruke et banner fra et annet fellesskap de er med i. Slå av dette for ikke å vise bannere fra andre fellesskap her. Valgene beholdes."
+
+msgid "Members can wear the flag of a country or region behind their name. Turn this off to show their banner instead here. Choices are kept."
+msgstr "Medlemmer kan vise flagget til et land eller en region bak navnet sitt. Slå av dette for å vise banneret deres her i stedet. Valgene beholdes."
+
+msgid "Members can wear the tag of another community after their name. Turn this off to show only this community's tag here. Choices are kept."
+msgstr "Medlemmer kan vise taggen til et annet fellesskap etter navnet sitt. Slå av dette for å bare vise dette fellesskapets tagg her. Valgene beholdes."
+
+msgid "Members can wear this community's banners behind their name in the member list, here and in the other communities they are in. Banners are cut to 5:1 from the middle."
+msgstr "Medlemmer kan bruke dette fellesskapets bannere bak navnet sitt i medlemslisten, her og i de andre fellesskapene de er med i. Bannere beskjæres til 5:1 fra midten."
+
+msgid "Members can wear this community's banners in their other communities, where people outside it see the picture. Turning this off takes them off everywhere else."
+msgstr "Medlemmer kan bruke dette fellesskapets bannere i sine andre fellesskap, der folk utenfor ser bildet. Hvis du slår av dette, fjernes de alle andre steder."
+
+msgid "Members can wear this community's tag after their name, in every community and in direct messages."
+msgstr "Medlemmer kan vise dette fellesskapets tagg etter navnet sitt, i alle fellesskap og i direktemeldinger."
+
+msgid "Members can't wear these banners here, and anyone wearing one here loses it. To block a banner, right-click a member who wears it and choose \"Block this banner here\"."
+msgstr "Medlemmer kan ikke bruke disse bannerne her, og alle som bruker et av dem her, mister det. For å blokkere et banner høyreklikker du på et medlem som bruker det og velger «Blokker dette banneret her»."
+
+msgid "Members with \"Pin messages\" can pin messages for everyone."
+msgstr "Medlemmer med «Fest meldinger» kan feste meldinger for alle."
+
+msgid "Mention @everyone?"
+msgstr "Omtale @everyone?"
+
+msgid "Mention @here?"
+msgstr "Omtale @here?"
+
+msgid "Message shortcuts"
+msgstr "Snarveier for meldinger"
+
+msgid "Mexican Spanish"
+msgstr "Meksikansk spansk"
+
+msgid "Mic sensitivity"
+msgstr "Mikrofonfølsomhet"
+
+msgctxt "calendar-weekday-short"
+msgid "Mo"
+msgstr "Ma"
+
+msgid "Muted while recording"
+msgstr "Dempet under opptak"
+
+msgid "Muted, {audio}"
+msgstr "Dempet, {audio}"
+
+msgid "My current stream settings"
+msgstr "Mine nåværende strømmeinnstillinger"
+
+msgid "Name banner"
+msgstr "Navnebanner"
+
+msgid "Name banner — shown here when your own banner isn't"
+msgstr "Navnebanner – vises her når ditt eget banner ikke vises"
+
+msgid "Name banners"
+msgstr "Navnebannere"
+
+msgid "Name font"
+msgstr "Navneskrift"
+
+msgid "Name style"
+msgstr "Navnestil"
+
+msgid "Name to show"
+msgstr "Navn som skal vises"
+
+msgid "Name your banner"
+msgstr "Gi banneret ditt et navn"
+
+msgid "Navigation shortcuts"
+msgstr "Snarveier for navigasjon"
+
+msgid "Needs game detection (Privacy & safety → Game activity)"
+msgstr "Krever spillgjenkjenning (Personvern og sikkerhet → Spillaktivitet)"
+
+msgid "New: show the game you're playing"
+msgstr "Nytt: vis spillet du spiller"
+
+msgid "Next asks {theOtherPlatform} for this template's public outline once. {theOtherPlatform} sees your IP address, as any website does. No account data is sent. You'll see what will be created before anything is."
+msgstr "Neste ber {theOtherPlatform} om malens offentlige oversikt én gang. {theOtherPlatform} ser IP-adressen din, slik alle nettsteder gjør. Ingen kontodata sendes. Du ser hva som blir opprettet før noe blir det."
+
+msgid "Nickname, avatar, banner, bio, pronouns and accent color"
+msgstr "Kallenavn, avatar, banner, bio, pronomen og aksentfarge"
+
+msgid "Nightly"
+msgstr "Nightly"
+
+msgid "No Notifications"
+msgstr "Ingen varsler"
+
+msgid "No badge"
+msgstr "Ingen merke"
+
+msgid "No banners are blocked."
+msgstr "Ingen bannere er blokkert."
+
+msgid "No country or region matches."
+msgstr "Ingen land eller regioner samsvarer."
+
+msgid "No data available"
+msgstr "Ingen data tilgjengelig"
+
+msgid "No game detected"
+msgstr "Ingen spill gjenkjent"
+
+msgid "No invisible or formatting characters."
+msgstr "Ingen usynlige tegn eller formateringstegn."
+
+msgid "No invite"
+msgstr "Ingen invitasjon"
+
+msgid "No keycaps, circled letters or struck-through letters."
+msgstr "Ingen tastetopper, bokstaver i sirkel eller gjennomstrekede bokstaver."
+
+msgid "No picture from this device. Check that the source is on and that HDCP is off."
+msgstr "Ikke noe bilde fra denne enheten. Sjekk at kilden er på og at HDCP er av."
+
+msgid "No running program matches."
+msgstr "Ingen kjørende programmer samsvarer."
+
+msgid "No running programs to add."
+msgstr "Ingen kjørende programmer å legge til."
+
+msgid "No shortcut is set to work system-wide."
+msgstr "Ingen snarvei er satt til å fungere systemomfattende."
+
+msgid "No shortcut set"
+msgstr "Ingen snarvei angitt"
+
+msgid "No soldering skills required!"
+msgstr "Ingen loddeferdigheter kreves!"
+
+msgid "No stable release yet"
+msgstr "Ingen stabil utgivelse ennå"
+
+msgid "No thanks"
+msgstr "Nei takk"
+
+msgid "None of your communities has a tag yet."
+msgstr "Ingen av fellesskapene dine har en tagg ennå."
+
+msgid "Norwegian Bokmål (Norway)"
+msgstr "Norsk bokmål (Norge)"
+
+msgid "Not available in Flaxative yet."
+msgstr "Ikke tilgjengelig i Flaxative ennå."
+
+msgid "Not available in a development build."
+msgstr "Ikke tilgjengelig i et utviklingsbygg."
+
+msgid "Not shown over games in exclusive fullscreen. Use borderless or windowed mode."
+msgstr "Vises ikke over spill i eksklusiv fullskjerm. Bruk rammeløs modus eller vindusmodus."
+
+msgid "Not shown while you are invisible"
+msgstr "Vises ikke mens du er usynlig"
+
+msgctxt "calendar-month-short"
+msgid "Nov"
+msgstr "Nov"
+
+msgctxt "calendar-month"
+msgid "November"
+msgstr "November"
+
+msgid "Now"
+msgstr "Nå"
+
+msgid "Now supports sending messages over the Internet!"
+msgstr "Støtter nå sending av meldinger over Internett!"
+
+msgid "Nu är det dags för en fika."
+msgstr "Nu är det dags för en fika."
+
+msgid "Ocean"
+msgstr "Hav"
+
+msgctxt "calendar-month-short"
+msgid "Oct"
+msgstr "Okt"
+
+msgctxt "calendar-month"
+msgid "October"
+msgstr "Oktober"
+
+msgid "Offer 'Stream <game>' while I'm in a voice channel"
+msgstr "Tilby «Strøm <game>» mens jeg er i en talekanal"
+
+msgid "On KDE Plasma, push-to-talk through your desktop can let go when you press another key. For dependable push-to-talk, turn on direct input device access."
+msgstr "I KDE Plasma kan «Trykk for å snakke» via skrivebordsmiljøet slippe når du trykker på en annen tast. For pålitelig «Trykk for å snakke», slå på direkte tilgang til inndataenheter."
+
+msgid "On, {audio}"
+msgstr "På, {audio}"
+
+msgid "On, {bitrate}, {audio}"
+msgstr "På, {bitrate}, {audio}"
+
+msgid "One account's saved data could not be read, so its drafts and preferences won't be saved this time. Everything else is saved. Flaxative will try again the next time it starts."
+msgstr "De lagrede dataene for én konto kunne ikke leses, så utkastene og innstillingene for den blir ikke lagret denne gangen. Alt annet lagres. Flaxative prøver igjen neste gang den starter."
+
+msgid "One or more files you're trying to upload exceed the maximum size limit of {maxSizeFormatted} per file. This limit is configured by your instance administrator."
+msgstr "En eller flere av filene du prøver å laste opp, overskrider maksimal størrelse på {maxSizeFormatted} per fil. Denne grensen er satt av administratoren for instansen din."
+
+msgid "Only available for an installed build."
+msgstr "Bare tilgjengelig for en installert versjon."
+
+msgid "Only letters and digits (no spaces, punctuation or emoji)."
+msgstr "Bare bokstaver og sifre (ingen mellomrom, tegnsetting eller emoji)."
+
+msgid "Only people speaking"
+msgstr "Bare de som snakker"
+
+msgid "Only report what you honestly believe breaks the rules. Misusing reports goes against our"
+msgstr "Rapporter bare det du ærlig mener bryter reglene. Misbruk av rapporter strider mot våre"
+
+msgid "Only while Flaxative is not focused"
+msgstr "Bare når Flaxative ikke er i fokus"
+
+msgid "Only while a game is running"
+msgstr "Bare mens et spill kjører"
+
+msgid "Only you can see this"
+msgstr "Bare du kan se dette"
+
+msgid "Only you can see this — this server does not support game activity"
+msgstr "Bare du kan se dette – denne serveren støtter ikke spillaktivitet"
+
+msgid "Open folder"
+msgstr "Åpne mappe"
+
+msgid "Open template document"
+msgstr "Åpne maldokument"
+
+msgid "Open the set-up again: the secret is gone."
+msgstr "Åpne oppsettet på nytt: hemmeligheten er borte."
+
+msgid "Opens your system's screen sharing dialog"
+msgstr "Åpner systemets dialog for skjermdeling"
+
+msgid "Other people can only see your current UTC offset when you choose to share profile local time. They do not see your exact time zone identifier, such as America/New_York. Fluxer stores that identifier only so the offset can update automatically when daylight saving time changes."
+msgstr "Andre kan bare se din nåværende UTC-forskyvning når du velger å dele lokal tid i profilen. De ser ikke den nøyaktige tidssone-ID-en din, for eksempel America/New_York. Fluxer lagrer bare denne ID-en slik at forskyvningen kan oppdateres automatisk når sommertiden endres."
+
+msgid "Other settings"
+msgstr "Andre innstillinger"
+
+msgid "Others see 'Playing <game>' and since when. For Steam games, Flaxative also tells the server which Steam game it is, so its icon can be shown. Nothing else is sent."
+msgstr "Andre ser «Spiller <game>» og siden når. For Steam-spill forteller Flaxative også serveren hvilket Steam-spill det er, slik at ikonet kan vises. Ingenting annet sendes."
+
+msgid "Others see 'Playing <game>' and since when. Nothing else is sent."
+msgstr "Andre ser «Spiller <game>» og siden når. Ingenting annet sendes."
+
+msgid "Overlay"
+msgstr "Overlegg"
+
+msgid "Packets lost"
+msgstr "Tapte pakker"
+
+msgid "Paste a {theOtherPlatform} template link to import its structure into a new community."
+msgstr "Lim inn en mallenke fra {theOtherPlatform} for å importere strukturen til et nytt fellesskap."
+
+msgid "Paste from clipboard"
+msgstr "Lim inn fra utklippstavlen"
+
+msgid "Paste the password reset link an admin of this instance gave you."
+msgstr "Lim inn lenken for tilbakestilling av passord som en administrator av denne instansen ga deg."
+
+msgid "Path to an MP3, OGG, M4A or WAV file, or drop one here"
+msgstr "Bane til en MP3-, OGG-, M4A- eller WAV-fil, eller slipp en her"
+
+msgid "Pause preview when Fluxer isn’t focused"
+msgstr "Sett forhåndsvisningen på pause når Fluxer ikke er i fokus"
+
+msgid "Pearl"
+msgstr "Perle"
+
+msgid "People using the web app don't see game activity yet."
+msgstr "Folk som bruker nettappen, ser ikke spillaktivitet ennå."
+
+msgid "People who already loaded it may still have a copy."
+msgstr "Folk som allerede har lastet det inn, kan fortsatt ha en kopi."
+
+msgid "Permissions Fluxer doesn't have: {listed}"
+msgstr "Tillatelser Fluxer ikke har: {listed}"
+
+msgid "Personal Notes"
+msgstr "Personlige notater"
+
+msgid "Personal name banners are not available on this connection right now."
+msgstr "Personlige navnebannere er ikke tilgjengelige på denne tilkoblingen akkurat nå."
+
+msgid "Pick a date after the after date."
+msgstr "Velg en dato etter etter-datoen."
+
+msgid "Pick a program that is running now. Flaxative shows it as a game whenever it runs."
+msgstr "Velg et program som kjører nå. Flaxative viser det som et spill hver gang det kjører."
+
+msgid "Playing"
+msgstr "Spiller"
+
+msgid "Playing {name}"
+msgstr "Spiller {name}"
+
+msgid "Please do not the Fluxer."
+msgstr "Vær så snill, ikke Fluxeren."
+
+msgid "Please enjoy this loading quote while you wait."
+msgstr "Kos deg med dette innlastingssitatet mens du venter."
+
+msgid "Please enter a URL."
+msgstr "Skriv inn en URL."
+
+msgid "Please fill out this field."
+msgstr "Fyll ut dette feltet."
+
+msgid "Polish (Poland)"
+msgstr "Polsk (Polen)"
+
+msgid "Pong!"
+msgstr "Pong!"
+
+msgid "Posts show up here once they are archived."
+msgstr "Innlegg vises her når de er arkivert."
+
+msgid "Prefer hardware (experimental)"
+msgstr "Foretrekk maskinvare (eksperimentelt)"
+
+msgid "Press a key or mouse button to bind. Escape cancels."
+msgstr "Trykk på en tast eller museknapp for å binde. Escape avbryter."
+
+msgid "Press a shortcut…"
+msgstr "Trykk på en snarvei …"
+
+msgid "Preview of your banner, cut to 5:1 from the middle"
+msgstr "Forhåndsvisning av banneret ditt, beskåret til 5:1 fra midten"
+
+msgid "Push-to-talk only works while {productName} is focused because your desktop didn't set up system-wide shortcuts."
+msgstr "«Trykk for å snakke» fungerer bare mens {productName} er i fokus, fordi skrivebordsmiljøet ditt ikke satte opp systemomfattende snarveier."
+
+msgid "Push-to-talk only works while {productName} is focused until you set up system-wide shortcuts."
+msgstr "«Trykk for å snakke» fungerer bare mens {productName} er i fokus, til du setter opp systemomfattende snarveier."
+
+msgid "Quality limit"
+msgstr "Kvalitetsbegrensning"
+
+msgid "Read messages aloud with a lifelike voice that runs on this device. The voice model (92 MB) downloads the first time it is needed."
+msgstr "Les meldinger høyt med en naturtro stemme som kjører på denne enheten. Stemmemodellen (92 MB) lastes ned første gang den trengs."
+
+msgid "Reading the picture…"
+msgstr "Leser bildet …"
+
+msgid "Reading the statistics…"
+msgstr "Leser statistikken …"
+
+msgid "Recipients will be taken to"
+msgstr "Mottakerne blir sendt til"
+
+msgid "Registration is currently closed. Use a registration link from an admin to create an account."
+msgstr "Registrering er stengt for øyeblikket. Bruk en registreringslenke fra en administrator for å opprette en konto."
+
+msgid "Reject"
+msgstr "Avvis"
+
+msgid "Releases marked stable by hand."
+msgstr "Utgivelser som er merket stabile manuelt."
+
+msgid "Remember to hydrate! Or don't, I'm not the boss of you."
+msgstr "Husk å drikke vann! Eller la være, jeg er ikke sjefen din."
+
+msgid "Remove account"
+msgstr "Fjern konto"
+
+msgid "Remove built-in banner"
+msgstr "Fjern innebygd banner"
+
+msgid "Remove flag"
+msgstr "Fjern flagg"
+
+msgid "Remove tag"
+msgstr "Fjern tagg"
+
+msgid "Remove the followed channels posting here before converting it to an announcement channel."
+msgstr "Fjern de fulgte kanalene som publiserer her, før du gjør den om til en kunngjøringskanal."
+
+msgid "Remove these from @everyone"
+msgstr "Fjern disse fra @everyone"
+
+msgid "Remove this account"
+msgstr "Fjern denne kontoen"
+
+msgid "Remove when you first bought {product} from your badge"
+msgstr "Fjern når du første gang kjøpte {product}, fra merket ditt"
+
+msgid "Remove {name}"
+msgstr "Fjern {name}"
+
+msgid "Removed Herobrine."
+msgstr "Fjernet Herobrine."
+
+msgid "Replace…"
+msgstr "Erstatt …"
+
+msgid "Replacing…"
+msgstr "Erstatter …"
+
+msgid "Requires Plutonium"
+msgstr "Krever Plutonium"
+
+msgid "Reset banner and font"
+msgstr "Tilbakestill banner og skrift"
+
+msgid "Reset banner, font and flag"
+msgstr "Tilbakestill banner, skrift og flagg"
+
+msgid "Resetting your password…"
+msgstr "Tilbakestiller passordet ditt …"
+
+msgid "Restart"
+msgstr "Start på nytt"
+
+msgid "Restart to update?"
+msgstr "Starte på nytt for å oppdatere?"
+
+msgid "Revoked ban for {username}"
+msgstr "Utestengelsen av {username} er opphevet"
+
+msgid "Roles with Administrator: {roles}"
+msgstr "Roller med Administrator: {roles}"
+
+msgid "Romanian (Romania)"
+msgstr "Rumensk (Romania)"
+
+msgid "Round trip"
+msgstr "Tur-retur"
+
+msgid "Run the installer once to install {productName}; after that it updates itself."
+msgstr "Kjør installasjonsprogrammet én gang for å installere {productName}; deretter oppdaterer den seg selv."
+
+msgid "Russian (Russia)"
+msgstr "Russisk (Russland)"
+
+msgctxt "calendar-weekday-short"
+msgid "Sa"
+msgstr "Lø"
+
+msgid "Same as output device"
+msgstr "Samme som utdataenhet"
+
+msgid "Save without it"
+msgstr "Lagre uten den"
+
+msgid "Save without the flag"
+msgstr "Lagre uten flagget"
+
+msgid "Saved to Downloads:"
+msgstr "Lagret i Nedlastinger:"
+
+msgid "Saved:"
+msgstr "Lagret:"
+
+msgid "Search countries and regions"
+msgstr "Søk etter land og regioner"
+
+msgid "Search emoji"
+msgstr "Søk etter emoji"
+
+msgid "Search running programs"
+msgstr "Søk etter kjørende programmer"
+
+msgid "See this channel. Denying it for @everyone makes the channel private."
+msgstr "Se denne kanalen. Hvis du nekter dette for @everyone, blir kanalen privat."
+
+msgid "Send voice messages"
+msgstr "Send talemeldinger"
+
+msgid "Sensitivity"
+msgstr "Følsomhet"
+
+msgctxt "calendar-month-short"
+msgid "Sep"
+msgstr "Sep"
+
+msgctxt "calendar-month"
+msgid "September"
+msgstr "September"
+
+msgid "Serbian (Serbia)"
+msgstr "Serbisk (Serbia)"
+
+msgid "Set voice channel status"
+msgstr "Angi status for talekanal"
+
+msgid "Set your time zone once so Fluxer can keep your UTC offset current when daylight saving time changes. Other people can only see your UTC offset, not your exact time zone identifier."
+msgstr "Angi tidssonen din én gang, slik at Fluxer kan holde UTC-forskyvningen din oppdatert når sommertiden endres. Andre kan bare se UTC-forskyvningen din, ikke den nøyaktige tidssone-ID-en din."
+
+msgid "Share a capture device…"
+msgstr "Del en opptaksenhet …"
+
+msgid "Sharp text at 720p, up to 30 FPS"
+msgstr "Skarp tekst i 720p, opptil 30 FPS"
+
+msgid "Sharp text at up to 4K, up to 15 FPS"
+msgstr "Skarp tekst i opptil 4K, opptil 15 FPS"
+
+msgid "Shortcut badges"
+msgstr "Snarveimerker"
+
+msgid "Shortcut conflicts"
+msgstr "Snarveikonflikter"
+
+msgid "Shortcuts are paused while recording."
+msgstr "Snarveier er satt på pause under opptak."
+
+msgid "Shortcuts don't reach a window running as administrator unless Flaxative runs as administrator too."
+msgstr "Snarveier når ikke et vindu som kjører som administrator, med mindre Flaxative også kjører som administrator."
+
+msgid "Show"
+msgstr "Vis"
+
+msgid "Show a preview"
+msgstr "Vis en forhåndsvisning"
+
+msgid "Show a voice overlay over games"
+msgstr "Vis et taleoverlegg over spill"
+
+msgid "Show all ({count})"
+msgstr "Vis alle ({count})"
+
+msgid "Show all changes"
+msgstr "Vis alle endringer"
+
+msgid "Show archived posts"
+msgstr "Vis arkiverte innlegg"
+
+msgid "Show as activity"
+msgstr "Vis som aktivitet"
+
+msgid "Show banners from other communities"
+msgstr "Vis bannere fra andre fellesskap"
+
+msgid "Show camera and stream marks"
+msgstr "Vis kamera- og strømmemerker"
+
+msgid "Show community tags"
+msgstr "Vis fellesskapstagger"
+
+msgid "Show fewer changes"
+msgstr "Vis færre endringer"
+
+msgid "Show flag banners"
+msgstr "Vis flaggbannere"
+
+msgid "Show how long I've been playing"
+msgstr "Vis hvor lenge jeg har spilt"
+
+msgid "Show in screen captures"
+msgstr "Vis i skjermopptak"
+
+msgid "Show keyboard shortcuts list"
+msgstr "Vis liste over tastatursnarveier"
+
+msgid "Show large"
+msgstr "Vis stort"
+
+msgid "Show less"
+msgstr "Vis mindre"
+
+msgid "Show member name styles"
+msgstr "Vis medlemmers navnestiler"
+
+msgid "Show members' own banners"
+msgstr "Vis medlemmers egne bannere"
+
+msgid "Show myself"
+msgstr "Vis meg selv"
+
+msgid "Show other communities' tags"
+msgstr "Vis andre fellesskaps tagger"
+
+msgid "Show the ID of each voice connection next to people in calls and in voice channels. With it off, each device is named by its type instead."
+msgstr "Vis ID-en til hver taletilkobling ved siden av personer i samtaler og talekanaler. Når dette er av, navngis hver enhet etter typen i stedet."
+
+msgid "Show the full-color Flaxative icon instead of a monochrome one that matches your taskbar."
+msgstr "Vis Flaxative-ikonet i full farge i stedet for et ensfarget ikon som passer til oppgavelinjen."
+
+msgid "Show what I'm playing to others"
+msgstr "Vis andre hva jeg spiller"
+
+msgid "Show when someone joins or leaves"
+msgstr "Vis når noen blir med eller forlater"
+
+msgid "Showing or sharing video"
+msgstr "Viser eller deler video"
+
+msgid "Showing {displayed} of {totalCount, plural, one {{total} total member} other {{total} total members}}"
+msgstr "Viser {displayed} av {totalCount, plural, one {{total} medlem totalt} other {{total} medlemmer totalt}}"
+
+msgid "Sign in at {host} in your browser and approve this app. Check that the page shows this code:"
+msgstr "Logg inn på {host} i nettleseren og godkjenn denne appen. Sjekk at siden viser denne koden:"
+
+msgid "Skip the system leave notice — nobody gets pinged."
+msgstr "Hopp over systemvarselet om at du forlater – ingen blir pinget."
+
+msgid "Slovak (Slovakia)"
+msgstr "Slovakisk (Slovakia)"
+
+msgid "Slovenian (Slovenia)"
+msgstr "Slovensk (Slovenia)"
+
+msgid "Slow down — wait a moment before trying again."
+msgstr "Ro ned – vent litt før du prøver igjen."
+
+msgid "Slow mode lowered to 6 hours in {count, plural, one {# channel} other {# channels}}"
+msgstr "Sakte modus senket til 6 timer i {count, plural, one {# kanal} other {# kanaler}}"
+
+msgid "Smooth 30 FPS at up to 720p"
+msgstr "Jevn 30 FPS i opptil 720p"
+
+msgid "Smooth 60 FPS at up to 1440p"
+msgstr "Jevn 60 FPS i opptil 1440p"
+
+msgid "Some name fonts are off for now: Flaxative did not close properly the last two times it showed them."
+msgstr "Noen navneskrifter er slått av foreløpig: Flaxative ble ikke avsluttet ordentlig de to siste gangene de ble vist."
+
+msgid "Sound file"
+msgstr "Lydfil"
+
+msgid "Sound file must be {size} MB or smaller."
+msgstr "Lydfilen må være {size} MB eller mindre."
+
+msgid "Sound must be an MP3, OGG, M4A or WAV file."
+msgstr "Lyden må være en MP3-, OGG-, M4A- eller WAV-fil."
+
+msgid "Sound name must be between {min} and {max} characters."
+msgstr "Lydnavnet må være mellom {min} og {max} tegn."
+
+msgid "Sound uploaded."
+msgstr "Lyden er lastet opp."
+
+msgid "Sounds and streams output device"
+msgstr "Utdataenhet for lyder og strømmer"
+
+msgid "Space City"
+msgstr "Space City"
+
+msgid "Spanish (Argentina)"
+msgstr "Spansk (Argentina)"
+
+msgid "Spanish (Chile)"
+msgstr "Spansk (Chile)"
+
+msgid "Spanish (Colombia)"
+msgstr "Spansk (Colombia)"
+
+msgid "Spanish (United States)"
+msgstr "Spansk (USA)"
+
+msgid "Speak"
+msgstr "Snakk"
+
+msgid "Speak now. Press Stop when you are done — you can trim afterwards."
+msgstr "Snakk nå. Trykk på Stopp når du er ferdig – du kan klippe etterpå."
+
+msgid "Stable"
+msgstr "Stabil"
+
+msgid "Stable ({0})"
+msgstr "Stabil ({0})"
+
+msgid "Starfield"
+msgstr "Stjernehimmel"
+
+msgid "Steam app {id}"
+msgstr "Steam-app {id}"
+
+msgid "Stop showing games"
+msgstr "Slutt å vise spill"
+
+msgid "Stream button"
+msgstr "Strømmeknapp"
+
+msgid "Stream details"
+msgstr "Strømmedetaljer"
+
+msgid "Stream hidden"
+msgstr "Strømmen er skjult"
+
+msgid "Stream the game I'm playing"
+msgstr "Strøm spillet jeg spiller"
+
+msgid "Stream with"
+msgstr "Strøm med"
+
+msgid "Stream {name}"
+msgstr "Strøm {name}"
+
+msgid "Streaming privacy is on."
+msgstr "Strømmepersonvern er på."
+
+msgid "String length must be between 1 and 100 characters."
+msgstr "Strengen må være mellom 1 og 100 tegn lang."
+
+msgid "String length must be between 8 and 256 characters."
+msgstr "Strengen må være mellom 8 og 256 tegn lang."
+
+msgctxt "calendar-weekday-short"
+msgid "Su"
+msgstr "Sø"
+
+msgid "Sunset"
+msgstr "Solnedgang"
+
+msgid "Suppress @everyone and @here"
+msgstr "Demp @everyone og @here"
+
+msgid "Swedish (Finland)"
+msgstr "Svensk (Finland)"
+
+msgid "Swedish (Sweden)"
+msgstr "Svensk (Sverige)"
+
+msgid "Swiss French"
+msgstr "Sveitsisk fransk"
+
+msgid "Swiss High German"
+msgstr "Sveitsisk høytysk"
+
+msgid "Switch to"
+msgstr "Bytt til"
+
+msgid "Sync shortcuts"
+msgstr "Synkroniser snarveier"
+
+msgid "Synthwave"
+msgstr "Synthwave"
+
+msgid "System-wide shortcuts"
+msgstr "Systemomfattende snarveier"
+
+msgid "System-wide shortcuts are on."
+msgstr "Systemomfattende snarveier er på."
+
+msgid "System-wide shortcuts could not be set up."
+msgstr "Systemomfattende snarveier kunne ikke settes opp."
+
+msgid "Tag text"
+msgstr "Taggtekst"
+
+msgid "Take this member's banner and name font off in this community? They can choose them again."
+msgstr "Fjerne dette medlemmets banner og navneskrift i dette fellesskapet? Vedkommende kan velge dem igjen."
+
+msgid "Take {member}'s banner and name font off in this community? They can choose them again."
+msgstr "Fjerne banneret og navneskriften til {member} i dette fellesskapet? Vedkommende kan velge dem igjen."
+
+msgid "Template link"
+msgstr "Mallenke"
+
+msgid "Templates hold no messages, members, emoji, stickers or server icon."
+msgstr "Maler inneholder ingen meldinger, medlemmer, emojier, klistremerker eller serverikon."
+
+msgctxt "calendar-weekday-short"
+msgid "Th"
+msgstr "To"
+
+msgid "Thai (Thailand)"
+msgstr "Thai (Thailand)"
+
+msgid "That badge isn't a single emoji. Pick another one."
+msgstr "Det merket er ikke én enkelt emoji. Velg et annet."
+
+msgid "That banner is no longer available."
+msgstr "Det banneret er ikke lenger tilgjengelig."
+
+msgid "That banner or font is no longer available."
+msgstr "Det banneret eller den skriften er ikke lenger tilgjengelig."
+
+msgid "That community has no tag any more."
+msgstr "Det fellesskapet har ikke lenger en tagg."
+
+msgid "That emoji isn't one of this community's any more. Pick another badge."
+msgstr "Den emojien tilhører ikke lenger dette fellesskapet. Velg et annet merke."
+
+msgid "The URL includes your access token. Regenerating the token disconnects apps that use the current one."
+msgstr "URL-en inneholder tilgangstokenet ditt. Hvis du genererer tokenet på nytt, kobles apper som bruker det nåværende, fra."
+
+msgid "The community was created, but Flaxative couldn't check that everything in the template is in it."
+msgstr "Fellesskapet ble opprettet, men Flaxative kunne ikke sjekke at alt i malen er med."
+
+msgid "The community was created, but not everything in the template is in it: {channels} of {expectedChannels} channels and {roles} of {expectedRoles} roles (@everyone included)."
+msgstr "Fellesskapet ble opprettet, men ikke alt i malen er med: {channels} av {expectedChannels} kanaler og {roles} av {expectedRoles} roller (@everyone inkludert)."
+
+msgid "The community wasn't created: {reason} Nothing was created, so you can try again."
+msgstr "Fellesskapet ble ikke opprettet: {reason} Ingenting ble opprettet, så du kan prøve igjen."
+
+msgid "The download did not match the release and was deleted."
+msgstr "Nedlastingen samsvarte ikke med utgivelsen og ble slettet."
+
+msgid "The encoder of the GPU picked under Encoding GPU couldn't start for this screen share, so it uses the software encoder."
+msgstr "Koderen til GPU-en som er valgt under «GPU for koding», kunne ikke starte for denne skjermdelingen, så programvarekoderen brukes."
+
+msgid "The game's name"
+msgstr "Spillets navn"
+
+msgid "The hardware encoder couldn't start for this screen share, so it uses the software encoder. Prefer hardware works like Automatic for now."
+msgstr "Maskinvarekoderen kunne ikke starte for denne skjermdelingen, så programvarekoderen brukes. «Foretrekk maskinvare» fungerer som «Automatisk» foreløpig."
+
+msgid "The hardware encoder failed its check or stopped working, so this screen share uses another encoder (the software encoder if no other works). To always use the software encoder, set Encoder path to Prefer software under Settings → Advanced → Media → Screen share encoder controls."
+msgstr "Maskinvarekoderen besto ikke kontrollen eller sluttet å fungere, så denne skjermdelingen bruker en annen koder (programvarekoderen hvis ingen andre fungerer). For alltid å bruke programvarekoderen, sett Kodingsmetode til «Foretrekk programvare» under Innstillinger → Avansert → Medier → Kontroller for skjermdelingskoding."
+
+msgid "The hardware encoder was given up: {reason}."
+msgstr "Maskinvarekoderen ble forkastet: {reason}."
+
+msgid "The instance's answer to the browser sign-in was not understood."
+msgstr "Instansens svar på innloggingen i nettleseren ble ikke forstått."
+
+msgid "The language changed on this device, but your account could not be updated."
+msgstr "Språket ble endret på denne enheten, men kontoen din kunne ikke oppdateres."
+
+msgid "The name must be between 2 and 32 characters."
+msgstr "Navnet må være mellom 2 og 32 tegn."
+
+msgid "The natural voice couldn't start on this device."
+msgstr "Den naturlige stemmen kunne ikke starte på denne enheten."
+
+msgid "The overlay could not start."
+msgstr "Overlegget kunne ikke starte."
+
+msgid "The overlay does not work in a gamescope session (Steam Deck Game Mode) yet."
+msgstr "Overlegget fungerer ikke i en gamescope-økt (Steam Deck Game Mode) ennå."
+
+msgid "The overlay is not available on GNOME."
+msgstr "Overlegget er ikke tilgjengelig på GNOME."
+
+msgid "The overlay is turned off by the --no-overlay option."
+msgstr "Overlegget er slått av med alternativet --no-overlay."
+
+msgid "The overlay is turned off for this run of Flaxative."
+msgstr "Overlegget er slått av for denne kjøringen av Flaxative."
+
+msgid "The overlay stopped after an error: {reason}. Turn it off and on again to retry."
+msgstr "Overlegget stoppet etter en feil: {reason}. Slå det av og på igjen for å prøve på nytt."
+
+msgid "The overlay stopped after an internal error."
+msgstr "Overlegget stoppet etter en intern feil."
+
+msgid "The real Fluxer was the friends we made along the way."
+msgstr "Den ekte Fluxer var vennene vi fikk underveis."
+
+msgid "The server didn't answer, so the community may or may not have been created. Check your community list before trying again."
+msgstr "Serveren svarte ikke, så fellesskapet kan ha blitt opprettet eller ikke. Sjekk fellesskapslisten din før du prøver igjen."
+
+msgid "The server refused this tag. Check the text, and pick an invite that never expires and has no use limit."
+msgstr "Serveren avviste denne taggen. Sjekk teksten, og velg en invitasjon som aldri utløper og ikke har noen bruksgrense."
+
+msgid "The sign-in request expired before your browser approved it. Start again."
+msgstr "Innloggingsforespørselen utløp før nettleseren godkjente den. Start på nytt."
+
+msgid "The small community tag after members' names, everywhere they are shown."
+msgstr "Den lille fellesskapstaggen etter medlemmenes navn, overalt der de vises."
+
+msgid "The stream's audio device was disconnected."
+msgstr "Lydenheten for strømmen ble koblet fra."
+
+msgid "The tag card shows \"Join\" with this invite."
+msgstr "Taggkortet viser «Bli med» med denne invitasjonen."
+
+msgid "The update could not be downloaded. Try again from the update button when your connection is stable."
+msgstr "Oppdateringen kunne ikke lastes ned. Prøv igjen fra oppdateringsknappen når tilkoblingen er stabil."
+
+msgid "The username {tag} is already taken. Continuing will reroll your tag automatically."
+msgstr "Brukernavnet {tag} er allerede tatt. Hvis du fortsetter, får du automatisk en ny tagg."
+
+msgid "The window follows {label}."
+msgstr "Vinduet følger {label}."
+
+msgid "The {channel} channel is at {latest}; you stay on {current} until it passes it."
+msgstr "Kanalen {channel} er på {latest}; du blir værende på {current} til den passerer den."
+
+msgid "Their own banner is blocked here, and so is any picture they upload in its place."
+msgstr "Medlemmets eget banner er blokkert her, og det samme er alle bilder vedkommende laster opp i stedet."
+
+msgid "There are no active posts"
+msgstr "Det finnes ingen aktive innlegg"
+
+msgid "There are no archived posts"
+msgstr "Det finnes ingen arkiverte innlegg"
+
+msgid "There is no cloud... only other people's computers."
+msgstr "Det finnes ingen sky... bare andre folks datamaskiner."
+
+msgid "There isn't enough free disk space to download the voice model, so your system voice is used for now."
+msgstr "Det er ikke nok ledig diskplass til å laste ned stemmemodellen, så systemstemmen din brukes foreløpig."
+
+msgid "These banner settings are not available on this connection right now."
+msgstr "Disse bannerinnstillingene er ikke tilgjengelige på denne tilkoblingen akkurat nå."
+
+msgid "This account's second factor ({methods}) is one this app cannot ask for here. Sign in with your browser instead: select “Sign in with your browser” below."
+msgstr "Den andre faktoren for denne kontoen ({methods}) er en som denne appen ikke kan be om her. Logg inn med nettleseren i stedet: velg «Logg inn med nettleseren» nedenfor."
+
+msgid "This account's second factor is a passkey or security key, which this app cannot use here. Recover the account in the web app, in your browser; then sign in here with “Sign in with your browser”."
+msgstr "Den andre faktoren for denne kontoen er en passnøkkel eller sikkerhetsnøkkel, som denne appen ikke kan bruke her. Gjenopprett kontoen i nettappen, i nettleseren; logg deretter inn her med «Logg inn med nettleseren»."
+
+msgid "This account's second factor is a passkey or security key, which this app cannot use here. Sign in with your browser instead: select “Sign in with your browser” below, and your browser will ask for your passkey."
+msgstr "Den andre faktoren for denne kontoen er en passnøkkel eller sikkerhetsnøkkel, som denne appen ikke kan bruke her. Logg inn med nettleseren i stedet: velg «Logg inn med nettleseren» nedenfor, så ber nettleseren om passnøkkelen din."
+
+msgid "This app stopped checking whether your browser approved the sign-in. Your code still works. {stalled}"
+msgstr "Denne appen sluttet å sjekke om nettleseren godkjente innloggingen. Koden din fungerer fortsatt. {stalled}"
+
+msgid "This category already contains the maximum of 50 channels."
+msgstr "Denne kategorien inneholder allerede maksimalt 50 kanaler."
+
+msgid "This channel requires end-to-end encryption, which is experimental in this client. Enable it in Advanced settings."
+msgstr "Denne kanalen krever ende-til-ende-kryptering, som er eksperimentelt i denne klienten. Aktiver det i Avanserte innstillinger."
+
+msgid "This community"
+msgstr "Dette fellesskapet"
+
+msgid "This community already has {count, plural, one {# sound} other {# sounds}}."
+msgstr "Dette fellesskapet har allerede {count, plural, one {# lyd} other {# lyder}}."
+
+msgid "This community blocks that banner."
+msgstr "Dette fellesskapet blokkerer det banneret."
+
+msgid "This community blocks this banner."
+msgstr "Dette fellesskapet blokkerer dette banneret."
+
+msgid "This community blocks your banner."
+msgstr "Dette fellesskapet blokkerer banneret ditt."
+
+msgid "This community has no banners yet."
+msgstr "Dette fellesskapet har ingen bannere ennå."
+
+msgid "This community has reached its maximum member limit and is not accepting new members at this time."
+msgstr "Dette fellesskapet har nådd sin maksimale medlemsgrense og tar ikke imot nye medlemmer for øyeblikket."
+
+msgid "This community is not available."
+msgstr "Dette fellesskapet er ikke tilgjengelig."
+
+msgid "This community no longer has a tag."
+msgstr "Dette fellesskapet har ikke lenger en tagg."
+
+msgid "This community's banners could not be loaded."
+msgstr "Bannerne til dette fellesskapet kunne ikke lastes inn."
+
+msgid "This copy of {productName} was not started from an AppImage, so it can't update itself. Use the downloaded AppImage instead."
+msgstr "Denne kopien av {productName} ble ikke startet fra et AppImage, så den kan ikke oppdatere seg selv. Bruk det nedlastede AppImage-et i stedet."
+
+msgid "This desktop doesn't offer system-wide shortcuts. Push-to-talk only works while {productName} is focused."
+msgstr "Dette skrivebordsmiljøet tilbyr ikke systemomfattende snarveier. «Trykk for å snakke» fungerer bare mens {productName} er i fokus."
+
+msgid "This desktop doesn't offer system-wide shortcuts. Shortcuts still work while {productName} is focused."
+msgstr "Dette skrivebordsmiljøet tilbyr ikke systemomfattende snarveier. Snarveier fungerer fortsatt mens {productName} er i fokus."
+
+msgid "This desktop offers no way to show a window above a game."
+msgstr "Dette skrivebordsmiljøet har ingen måte å vise et vindu over et spill på."
+
+msgid "This device has no video format Flaxative can read."
+msgstr "Denne enheten har ikke noe videoformat Flaxative kan lese."
+
+msgid "This device is being streamed. Stop the stream to use it as your camera."
+msgstr "Denne enheten strømmes. Stopp strømmen for å bruke den som kamera."
+
+msgid "This feature cannot be toggled."
+msgstr "Denne funksjonen kan ikke slås av eller på."
+
+msgid "This file is longer than 10 minutes. Only its first 10 minutes can be trimmed."
+msgstr "Denne filen er lengre enn 10 minutter. Bare de første 10 minuttene kan klippes."
+
+msgid "This image could not be loaded."
+msgstr "Dette bildet kunne ikke lastes inn."
+
+msgid "This instance asked for a captcha check that the client could not complete. Try again; if it keeps failing, the instance may use a captcha this client does not support."
+msgstr "Denne instansen ba om en captcha-kontroll som klienten ikke kunne fullføre. Prøv igjen; hvis det fortsetter å mislykkes, bruker instansen kanskje en captcha denne klienten ikke støtter."
+
+msgid "This instance does not offer signing in with a browser."
+msgstr "Denne instansen tilbyr ikke innlogging med nettleser."
+
+msgid "This instance does not publish a web address this app can open, so sign-in cannot be handed to a browser."
+msgstr "Denne instansen publiserer ingen nettadresse denne appen kan åpne, så innloggingen kan ikke overlates til en nettleser."
+
+msgid "This instance has no soundboard."
+msgstr "Denne instansen har ikke noe lydbrett."
+
+msgid "This instance says its API is at {api}, not at the address this app talks to, so sign-in cannot be handed to a browser safely. Instances that serve their API on a separate address are not supported for browser sign-in."
+msgstr "Denne instansen oppgir at API-et er på {api}, ikke på adressen denne appen snakker med, så innloggingen kan ikke trygt overlates til en nettleser. Instanser som leverer API-et på en separat adresse, støttes ikke for innlogging med nettleser."
+
+msgid "This instance's browser sign-in is too old to be used safely. Ask its administrator to update it."
+msgstr "Nettleserinnloggingen til denne instansen er for gammel til å brukes trygt. Be administratoren om å oppdatere den."
+
+msgid "This instance's web app at {host} could not be confirmed as this instance's, so sign-in cannot be handed to a browser. For an administrator: {host} must serve the instance's discovery document (/api/.well-known/fluxer) naming this instance's API."
+msgstr "Nettappen til denne instansen på {host} kunne ikke bekreftes som denne instansens, så innloggingen kan ikke overlates til en nettleser. For en administrator: {host} må levere instansens oppdagelsesdokument (/api/.well-known/fluxer) som angir API-et til denne instansen."
+
+msgid "This is a development build. It does not update itself."
+msgstr "Dette er et utviklingsbygg. Det oppdaterer seg ikke selv."
+
+msgid "This is a new login location. The instance sent you an e-mail: open the link in it to authorize this IP address, then log in again."
+msgstr "Dette er et nytt innloggingssted. Instansen har sendt deg en e-post: åpne lenken i den for å godkjenne denne IP-adressen, og logg deretter inn igjen."
+
+msgid "This isn't a password reset link. Paste the whole link."
+msgstr "Dette er ikke en lenke for tilbakestilling av passord. Lim inn hele lenken."
+
+msgid "This picture has no preview. It can still be uploaded."
+msgstr "Dette bildet har ingen forhåndsvisning. Det kan fortsatt lastes opp."
+
+msgid "This reset link is for another instance ({host}). Open it on that instance's sign-in screen."
+msgstr "Denne tilbakestillingslenken er for en annen instans ({host}). Åpne den på innloggingsskjermen til den instansen."
+
+msgid "This server does not support game activity. Games are still detected for the stream button and the overlay."
+msgstr "Denne serveren støtter ikke spillaktivitet. Spill gjenkjennes fortsatt for strømmeknappen og overlegget."
+
+msgid "This system does not let Flaxative see the programs you run."
+msgstr "Dette systemet lar ikke Flaxative se programmene du kjører."
+
+msgid "This version of {productName} is too old to update itself. Install the new version from the downloaded file."
+msgstr "Denne versjonen av {productName} er for gammel til å oppdatere seg selv. Installer den nye versjonen fra den nedlastede filen."
+
+msgid "This voice channel has reached its user limit. Try again later or join a different channel."
+msgstr "Denne talekanalen har nådd brukergrensen. Prøv igjen senere eller bli med i en annen kanal."
+
+msgid "This will remove the saved session for this account, and the drafts and other settings this computer keeps for it."
+msgstr "Dette fjerner den lagrede økten for denne kontoen, og utkastene og andre innstillinger denne datamaskinen har lagret for den."
+
+msgid "This will revoke access for the selected {appCount, plural, one {application} other {applications}}. They will no longer be able to access your account."
+msgstr "Dette tilbakekaller tilgangen for {appCount, plural, one {den valgte applikasjonen} other {de valgte applikasjonene}}. De vil ikke lenger ha tilgang til kontoen din."
+
+msgid "This {theOtherPlatform} template is too large to import."
+msgstr "Denne malen fra {theOtherPlatform} er for stor til å importeres."
+
+msgid "Timeout can't be longer than 365 days from now."
+msgstr "Timeout kan ikke være lengre enn 365 dager fra nå."
+
+msgid "To connect or not to connect, that is the question."
+msgstr "Å koble til eller ikke koble til, det er spørsmålet."
+
+msgid "To transfer ownership, go to Community settings > Overview and use the transfer ownership option."
+msgstr "For å overføre eierskap, gå til Fellesskapsinnstillinger > Oversikt og bruk alternativet for å overføre eierskap."
+
+msgid "Today"
+msgstr "I dag"
+
+msgid "Toggle voice overlay"
+msgstr "Slå taleoverlegget av/på"
+
+msgid "Toggle with {shortcut}"
+msgstr "Slå av/på med {shortcut}"
+
+msgid "Too many accents on one letter."
+msgstr "For mange aksenter på én bokstav."
+
+msgid "Too many sign-in attempts. Try again in a few minutes."
+msgstr "For mange innloggingsforsøk. Prøv igjen om noen minutter."
+
+msgid "Tooltip shortcuts"
+msgstr "Snarveier for verktøytips"
+
+msgid "Top left"
+msgstr "Øverst til venstre"
+
+msgid "Top right"
+msgstr "Øverst til høyre"
+
+msgctxt "calendar-weekday-short"
+msgid "Tu"
+msgstr "Ti"
+
+msgid "Turkish (Türkiye)"
+msgstr "Tyrkisk (Tyrkia)"
+
+msgid "Turned off in Windows settings."
+msgstr "Slått av i Windows-innstillingene."
+
+msgid "Turned off in your desktop's autostart settings."
+msgstr "Slått av i autostartinnstillingene for skrivebordsmiljøet."
+
+msgid "Two-factor authentication is required."
+msgstr "Tofaktorautentisering kreves."
+
+msgid "Ukrainian (Ukraine)"
+msgstr "Ukrainsk (Ukraina)"
+
+msgid "Unable to decrypt loading quote."
+msgstr "Kan ikke dekryptere innlastingssitatet."
+
+msgid "Unavailable"
+msgstr "Utilgjengelig"
+
+msgid "Unfortunately, it doesn't run on regular unleaded gasoline. It requires something with a little more kick. Plutonium."
+msgstr "Dessverre går den ikke på vanlig blyfri bensin. Den trenger noe med litt mer kraft. Plutonium."
+
+msgid "Unknown User"
+msgstr "Ukjent bruker"
+
+msgid "Unknown banner"
+msgstr "Ukjent banner"
+
+msgid "Update channel"
+msgstr "Oppdateringskanal"
+
+msgid "Update failed"
+msgstr "Oppdateringen mislyktes"
+
+msgid "Update {appName} now"
+msgstr "Oppdater {appName} nå"
+
+msgid "Updates are not available on this platform."
+msgstr "Oppdateringer er ikke tilgjengelige på denne plattformen."
+
+msgid "Updates download in the background and install when you quit {productName}. Off: they download and install only when you click the update button."
+msgstr "Oppdateringer lastes ned i bakgrunnen og installeres når du avslutter {productName}. Av: de lastes ned og installeres bare når du klikker på oppdateringsknappen."
+
+msgid "Updating… {percent}%"
+msgstr "Oppdaterer … {percent} %"
+
+msgid "Upload banner…"
+msgstr "Last opp banner …"
+
+msgid "Uploading..."
+msgstr "Laster opp..."
+
+msgid "Uploading…"
+msgstr "Laster opp …"
+
+msgid "Use @everyone/@here and @roles"
+msgstr "Bruk @everyone/@here og @roller"
+
+msgid "Use activities"
+msgstr "Bruk aktiviteter"
+
+msgid "Use application commands"
+msgstr "Bruk appkommandoer"
+
+msgid "Use external apps"
+msgstr "Bruk eksterne apper"
+
+msgid "Use headphones, or your microphone will pick it up."
+msgstr "Bruk hodetelefoner, ellers fanger mikrofonen din det opp."
+
+msgid "Use in all communities"
+msgstr "Bruk i alle fellesskap"
+
+msgid "Use in all my communities"
+msgstr "Bruk i alle fellesskapene mine"
+
+msgid "Use the system title bar"
+msgstr "Bruk systemets tittellinje"
+
+msgid "Used when your GPU encodes AV1 and every viewer can play it."
+msgstr "Brukes når GPU-en din koder AV1 og alle seere kan spille det av."
+
+msgid "User Settings"
+msgstr "Brukerinnstillinger"
+
+msgid "User starts streaming"
+msgstr "Bruker starter strømming"
+
+msgid "User stops streaming"
+msgstr "Bruker stopper strømming"
+
+msgid "Username must be 32 characters or fewer"
+msgstr "Brukernavnet må være på 32 tegn eller færre"
+
+msgid "Version {version} is available"
+msgstr "Versjon {version} er tilgjengelig"
+
+msgid "Version {version} is ready: restart to update"
+msgstr "Versjon {version} er klar: start på nytt for å oppdatere"
+
+msgid "Vertical offset"
+msgstr "Vertikal forskyvning"
+
+msgid "Vietnamese (Vietnam)"
+msgstr "Vietnamesisk (Vietnam)"
+
+msgid "View monetization analytics"
+msgstr "Se inntektsanalyse"
+
+msgid "View server insights"
+msgstr "Se serverinnsikt"
+
+msgid "Virtual background"
+msgstr "Virtuell bakgrunn"
+
+msgid "Voice and video shortcuts"
+msgstr "Snarveier for tale og video"
+
+msgid "Voice detection"
+msgstr "Stemmegjenkjenning"
+
+msgid "Wait between messages. Members with \"Bypass slowmode\" can bypass this."
+msgstr "Vent mellom meldinger. Medlemmer med «Omgå sakte modus» kan omgå dette."
+
+msgid "Wait, hold on, I'm not ready yet!"
+msgstr "Vent, stopp litt, jeg er ikke klar ennå!"
+
+msgid "Waiting for your browser…"
+msgstr "Venter på nettleseren …"
+
+msgctxt "calendar-weekday-short"
+msgid "We"
+msgstr "On"
+
+msgid "Wear it here"
+msgstr "Bruk det her"
+
+msgid "Wear the tag of one of your communities after your name, everywhere."
+msgstr "Vis taggen til et av fellesskapene dine etter navnet ditt, overalt."
+
+msgid "Welcome back to 2015!"
+msgstr "Velkommen tilbake til 2015!"
+
+msgid "What's new in {installed}"
+msgstr "Nytt i {installed}"
+
+msgid "When"
+msgstr "Når"
+
+msgid "When off, the overlay hides while you share a screen from Flaxative; on Wayland, during every share, since the system picker does not say whether you chose a screen or a window. When on, it stays, and viewers of a whole-screen share see it; window shares never include it. On Linux, other apps that record your whole screen will include the overlay."
+msgstr "Når dette er av, skjules overlegget mens du deler en skjerm fra Flaxative; på Wayland under hver deling, siden systemvelgeren ikke sier om du valgte en skjerm eller et vindu. Når det er på, blir det værende, og de som ser på en deling av hele skjermen, ser det; vindusdelinger inkluderer det aldri. På Linux inkluderer andre apper som tar opp hele skjermen, overlegget."
+
+msgid "When off, the overlay hides while you share your screen from Flaxative. Other apps that record your screen will include it."
+msgstr "Når dette er av, skjules overlegget mens du deler skjermen fra Flaxative. Andre apper som tar opp skjermen, inkluderer det."
+
+msgid "When off, the overlay is left out of screenshots, recordings and screen shares, Flaxative's and other apps'."
+msgstr "Når dette er av, utelates overlegget fra skjermbilder, opptak og skjermdelinger, både Flaxatives og andre appers."
+
+msgid "When uploaded directly to Fluxer"
+msgstr "Når den lastes opp direkte til Fluxer"
+
+msgid "Whenever I am in a call"
+msgstr "Når jeg er i en samtale"
+
+msgid "While push-to-talk is on, your shortcut controls your microphone, so the mute button is disabled."
+msgstr "Mens «Trykk for å snakke» er på, styrer snarveien mikrofonen din, så demp-knappen er deaktivert."
+
+msgid "While this is on, Flaxative reads the names of the programs running on this computer every 15 seconds to look for OBS or XSplit. It is off until you turn it on."
+msgstr "Mens dette er på, leser Flaxative navnene på programmene som kjører på denne datamaskinen hvert 15. sekund for å se etter OBS eller XSplit. Det er av til du slår det på."
+
+msgid "Worn by {count}"
+msgstr "Brukt av {count}"
+
+msgid "Ya like Jazz?"
+msgstr "Liker du jazz?"
+
+msgid "Yesterday"
+msgstr "I går"
+
+msgid "You are about to transfer ownership of this community to {name}. This action is irreversible and you will lose all owner privileges."
+msgstr "Du er i ferd med å overføre eierskapet til dette fellesskapet til {name}. Denne handlingen kan ikke angres, og du mister alle eierrettigheter."
+
+msgid "You are not in any community yet."
+msgstr "Du er ikke med i noe fellesskap ennå."
+
+msgid "You can change this once you're connected again."
+msgstr "Du kan endre dette når du er tilkoblet igjen."
+
+msgid "You can pick a dark or light theme and change colors and quick CSS in "
+msgstr "Du kan velge et mørkt eller lyst tema og endre farger og hurtig-CSS i"
+
+msgid "You can try again now."
+msgstr "Du kan prøve igjen nå."
+
+msgid "You can't wear a community tag on this instance."
+msgstr "Du kan ikke bruke en fellesskapstagg på denne instansen."
+
+msgid "You don't have the permissions required to perform this action."
+msgstr "Du har ikke tillatelsene som kreves for å utføre denne handlingen."
+
+msgid "You must enable 2FA on your account before requiring it for moderators."
+msgstr "Du må aktivere 2FA på kontoen din før du kan kreve det for moderatorer."
+
+msgid "You need Manage Community to change its tag."
+msgstr "Du trenger Administrer fellesskap for å endre taggen."
+
+msgid "You need the \"Manage channels\" permission to edit these permissions."
+msgstr "Du trenger tillatelsen «Administrer kanaler» for å redigere disse tillatelsene."
+
+msgid "You need the \"Manage roles\" permission to edit these permissions"
+msgstr "Du trenger tillatelsen «Administrer roller» for å redigere disse tillatelsene"
+
+msgid "You need the \"Manage roles\" permission to edit these permissions."
+msgstr "Du trenger tillatelsen «Administrer roller» for å redigere disse tillatelsene."
+
+msgid "You need two-factor authentication enabled to perform this action."
+msgstr "Du må ha tofaktorautentisering aktivert for å utføre denne handlingen."
+
+msgid "You're doing that too often. Try again in a moment."
+msgstr "Du gjør dette for ofte. Prøv igjen om et øyeblikk."
+
+msgid "You're doing that too often. Try again {when}."
+msgstr "Du gjør dette for ofte. Prøv igjen {when}."
+
+msgid "You're not a member of that community any more."
+msgstr "Du er ikke lenger medlem av det fellesskapet."
+
+msgid "You're up to date"
+msgstr "Du er oppdatert"
+
+msgid "You're up to date — {current}"
+msgstr "Du er oppdatert – {current}"
+
+msgid "You've reached the end"
+msgstr "Du har nådd slutten"
+
+msgid "You've reached the maximum number of communities you can join ({maxCount, plural, one {{max} community} other {{max} communities}}). Leave a community before joining another one."
+msgstr "Du har nådd maksimalt antall fellesskap du kan bli med i ({maxCount, plural, one {{max} fellesskap} other {{max} fellesskap}}). Forlat et fellesskap før du blir med i et nytt."
+
+msgid "You've reached the maximum number of personal name banners."
+msgstr "Du har nådd maksimalt antall personlige navnebannere."
+
+msgid "You've reached the maximum of {maxChannels} category channels."
+msgstr "Du har nådd maksimalt {maxChannels} kategorikanaler."
+
+msgid "You've reached the maximum of {maxChannels} community channels."
+msgstr "Du har nådd maksimalt {maxChannels} fellesskapskanaler."
+
+msgid "You've reached the maximum of {maxRoles} community roles."
+msgstr "Du har nådd maksimalt {maxRoles} fellesskapsroller."
+
+msgid "You've reached the maximum of {max} backgrounds. Remove one to add a new background."
+msgstr "Du har nådd maksimalt {max} bakgrunner. Fjern én for å legge til en ny bakgrunn."
+
+msgid "You've reached this voice channel's connection limit."
+msgstr "Du har nådd tilkoblingsgrensen for denne talekanalen."
+
+msgid "Your banner"
+msgstr "Banneret ditt"
+
+msgid "Your banner could not be loaded."
+msgstr "Banneret ditt kunne ikke lastes inn."
+
+msgid "Your banner, animated"
+msgstr "Banneret ditt, animert"
+
+msgid "Your camera is being used by another app. Close it and try again."
+msgstr "Kameraet ditt brukes av en annen app. Lukk den og prøv igjen."
+
+msgid "Your camera was disconnected."
+msgstr "Kameraet ditt ble koblet fra."
+
+msgid "Your community profile couldn't be loaded."
+msgstr "Fellesskapsprofilen din kunne ikke lastes inn."
+
+msgid "Your desktop didn't set up system-wide shortcuts."
+msgstr "Skrivebordsmiljøet ditt satte ikke opp systemomfattende snarveier."
+
+msgid "Your desktop does not report a reduced motion preference, so use the switch below."
+msgstr "Skrivebordsmiljøet ditt oppgir ingen preferanse for redusert bevegelse, så bruk bryteren nedenfor."
+
+msgid "Your desktop has no system tray. On GNOME, install the AppIndicator extension."
+msgstr "Skrivebordsmiljøet ditt har ikke noe systemstatusfelt. På GNOME installerer du utvidelsen AppIndicator."
+
+msgid "Your desktop runs these shortcuts even while {productName} is not focused."
+msgstr "Skrivebordsmiljøet ditt kjører disse snarveiene selv når {productName} ikke er i fokus."
+
+msgid "Your flag shows where communities show flag banners."
+msgstr "Flagget ditt vises der fellesskap viser flaggbannere."
+
+msgid "Your instance doesn't allow personal banners on your account right now. It isn't shown anywhere."
+msgstr "Instansen din tillater ikke personlige bannere på kontoen din akkurat nå. Det vises ikke noe sted."
+
+msgid "Your new banner replaces this one in every community where you wear it."
+msgstr "Det nye banneret ditt erstatter dette i alle fellesskap der du bruker det."
+
+msgid "Your odds of landing on this particular loading quote were 1 in 40."
+msgstr "Sjansen for å lande på akkurat dette innlastingssitatet var 1 av 40."
+
+msgid "Your old banner is still being removed. Try again in a moment."
+msgstr "Det gamle banneret ditt blir fortsatt fjernet. Prøv igjen om et øyeblikk."
+
+msgid "Your password was changed. This account signs in with a security key, which this app cannot use yet: sign in with your new password in the web app, or on a device where your security key works."
+msgstr "Passordet ditt ble endret. Denne kontoen logger inn med en sikkerhetsnøkkel, som denne appen ikke kan bruke ennå: logg inn med det nye passordet ditt i nettappen, eller på en enhet der sikkerhetsnøkkelen din fungerer."
+
+msgid "Your screen share stops and does not come back by itself: share again after the restart."
+msgstr "Skjermdelingen din stopper og starter ikke igjen av seg selv: del på nytt etter omstarten."
+
+msgid "Your session has expired. Log in again."
+msgstr "Økten din har utløpt. Logg inn igjen."
+
+msgid "Your settings could not be read or updated, so nothing you change now will be saved, and if you sign in again you will have to sign in at the next start too. Flaxative will try again the next time it starts."
+msgstr "Innstillingene dine kunne ikke leses eller oppdateres, så ingenting du endrer nå blir lagret, og hvis du logger inn igjen, må du også logge inn ved neste oppstart. Flaxative prøver igjen neste gang den starter."
+
+msgid "Your settings file could not be read, so changes to settings and to your list of accounts won't be saved this time, and an account you add won't be kept. Flaxative will try again the next time it starts."
+msgstr "Innstillingsfilen din kunne ikke leses, så endringer i innstillingene og i kontolisten din blir ikke lagret denne gangen, og en konto du legger til, blir ikke beholdt. Flaxative prøver igjen neste gang den starter."
+
+msgid "Yours"
+msgstr "Dine"
+
+msgid "[system message]"
+msgstr "[systemmelding]"
+
+msgid "a hostname, e.g. example.com"
+msgstr "et vertsnavn, f.eks. example.com"
+
+msgid "asc or desc"
+msgstr "asc eller desc"
+
+msgid "community guidelines"
+msgstr "retningslinjer for fellesskapet"
+
+msgid "decorations"
+msgstr "dekorasjoner"
+
+msgid "discrete"
+msgstr "dedikert"
+
+msgid "embed"
+msgstr "innebygging"
+
+msgid "exclude a hostname, e.g. example.com"
+msgstr "ekskluder et vertsnavn, f.eks. example.com"
+
+msgid "exclude image, video, link, file, embed, sound, poll, sticker, or forward"
+msgstr "ekskluder image, video, link, file, embed, sound, poll, sticker eller forward"
+
+msgid "from <0>{guildName}</0>"
+msgstr "fra <0>{guildName}</0>"
+
+msgid "image, video, link, file, embed, sound, poll, sticker, or forward"
+msgstr "image, video, link, file, embed, sound, poll, sticker eller forward"
+
+msgid "in a few seconds"
+msgstr "om noen sekunder"
+
+msgid "integrated"
+msgstr "integrert"
+
+msgid "irreversible"
+msgstr "kan ikke angres"
+
+msgid "native title bar"
+msgstr "systemets tittellinje"
+
+msgid "now"
+msgstr "nå"
+
+msgid "the call"
+msgstr "samtalen"
+
+msgid "the instance advertises an unusable gateway URL: {0}"
+msgstr "instansen oppgir en ubrukelig gateway-URL: {0}"
+
+msgid "the instance's endpoints are not known"
+msgstr "instansens endepunkter er ikke kjent"
+
+msgid "timestamp or relevance"
+msgstr "timestamp eller relevance"
+
+msgid "title bar"
+msgstr "tittellinje"
+
+msgid "today"
+msgstr "i dag"
+
+msgid "tomorrow"
+msgstr "i morgen"
+
+msgid "too many requests right now."
+msgstr "for mange forespørsler akkurat nå."
+
+msgid "true or false"
+msgstr "true eller false"
+
+msgid "unknown type"
+msgstr "ukjent type"
+
+msgid "user, bot, or webhook"
+msgstr "user, bot eller webhook"
+
+msgid "whole system"
+msgstr "hele systemet"
+
+msgid "window buttons"
+msgstr "vindusknapper"
+
+msgid "{appName} - Unread messages"
+msgstr "{appName} – Uleste meldinger"
+
+msgid "{appName} - Unread messages: {count}"
+msgstr "{appName} – Uleste meldinger: {count}"
+
+msgid "{author} in #{name}"
+msgstr "{author} i #{name}"
+
+msgid "{author}: "
+msgstr "{author}:"
+
+msgid "{channel} {product} {version} ({commit})"
+msgstr "{channel} {product} {version} ({commit})"
+
+msgid "{codec} (software encoder)"
+msgstr "{codec} (programvarekoder)"
+
+msgid "{community} doesn't show flag banners. Members here see the banner below instead."
+msgstr "{community} viser ikke flaggbannere. Medlemmer her ser banneret nedenfor i stedet."
+
+msgid "{community} doesn't show members' own banners. Members here see the banner below instead."
+msgstr "{community} viser ikke medlemmers egne bannere. Medlemmer her ser banneret nedenfor i stedet."
+
+msgid "{count, plural, =0 {No one is in voice} one {# person is in voice} other {# people are in voice}}"
+msgstr "{count, plural, =0 {Ingen er i tale} one {# person er i tale} other {# personer er i tale}}"
+
+msgid "{count, plural, =1 {[1 attachment]} other {[# attachments]}}"
+msgstr "{count, plural, =1 {[1 vedlegg]} other {[# vedlegg]}}"
+
+msgid "{count, plural, =1 {[embed]} other {[# embeds]}}"
+msgstr "{count, plural, =1 {[innebygging]} other {[# innebygginger]}}"
+
+msgid "{count, plural, =1 {[sticker]} other {[# stickers]}}"
+msgstr "{count, plural, =1 {[klistremerke]} other {[# klistremerker]}}"
+
+msgid "{count, plural, one {# application} other {# applications}}"
+msgstr "{count, plural, one {# applikasjon} other {# applikasjoner}}"
+
+msgid "{count, plural, one {# channel permission} other {# channel permissions}} for roles the template doesn't have"
+msgstr "{count, plural, one {# kanaltillatelse} other {# kanaltillatelser}} for roller malen ikke har"
+
+msgid "{count, plural, one {# channel permission} other {# channel permissions}} for single members"
+msgstr "{count, plural, one {# kanaltillatelse} other {# kanaltillatelser}} for enkeltmedlemmer"
+
+msgid "{count, plural, one {# channel permission} other {# channel permissions}} past the limit of one channel"
+msgstr "{count, plural, one {# kanaltillatelse} other {# kanaltillatelser}} utover grensen på én kanal"
+
+msgid "{count, plural, one {# channel} other {# channels}} of a type Fluxer doesn't have: {listed}"
+msgstr "{count, plural, one {# kanal} other {# kanaler}} av en type Fluxer ikke har: {listed}"
+
+msgid "{count, plural, one {# channel} other {# channels}} past Fluxer's limit of {limit}"
+msgstr "{count, plural, one {# kanal} other {# kanaler}} utover Fluxers grense på {limit}"
+
+msgid "{count, plural, one {# channel} other {# channels}} placed outside any category"
+msgstr "{count, plural, one {# kanal} other {# kanaler}} plassert utenfor en kategori"
+
+msgid "{count, plural, one {# community blocks this banner and was skipped.} other {# communities block this banner and were skipped.}}"
+msgstr "{count, plural, one {# fellesskap blokkerer dette banneret og ble hoppet over.} other {# fellesskap blokkerer dette banneret og ble hoppet over.}}"
+
+msgid "{count, plural, one {# day ago} other {# days ago}}"
+msgstr "{count, plural, one {for # dag siden} other {for # dager siden}}"
+
+msgid "{count, plural, one {# doesn't show banners from other communities.} other {# don't show banners from other communities.}}"
+msgstr "{count, plural, one {# viser ikke bannere fra andre fellesskap.} other {# viser ikke bannere fra andre fellesskap.}}"
+
+msgid "{count, plural, one {# doesn't show members' own banners; your banner below shows there.} other {# don't show members' own banners; your banner below shows there.}}"
+msgstr "{count, plural, one {# viser ikke medlemmers egne bannere; banneret ditt nedenfor vises der.} other {# viser ikke medlemmers egne bannere; banneret ditt nedenfor vises der.}}"
+
+msgid "{count, plural, one {# entry} other {# entries}} that couldn't be read"
+msgstr "{count, plural, one {# oppføring} other {# oppføringer}} som ikke kunne leses"
+
+msgid "{count, plural, one {# month ago} other {# months ago}}"
+msgstr "{count, plural, one {for # måned siden} other {for # måneder siden}}"
+
+msgid "{count, plural, one {# name} other {# names}} shortened to 100 characters"
+msgstr "{count, plural, one {# navn} other {# navn}} forkortet til 100 tegn"
+
+msgid "{count, plural, one {# permission value} other {# permission values}} that couldn't be read (read as none)"
+msgstr "{count, plural, one {# tillatelsesverdi} other {# tillatelsesverdier}} som ikke kunne leses (lest som ingen)"
+
+msgid "{count, plural, one {# role} other {# roles}} past Fluxer's limit of {limit}"
+msgstr "{count, plural, one {# rolle} other {# roller}} utover Fluxers grense på {limit}"
+
+msgid "{count, plural, one {# second ago} other {# seconds ago}}"
+msgstr "{count, plural, one {for # sekund siden} other {for # sekunder siden}}"
+
+msgid "{count, plural, one {# stage channel} other {# stage channels}} will be created as voice channels"
+msgstr "{count, plural, one {# scenekanal} other {# scenekanaler}} blir opprettet som talekanaler"
+
+msgid "{count, plural, one {# topic} other {# topics}} shortened"
+msgstr "{count, plural, one {# emne} other {# emner}} forkortet"
+
+msgid "{count, plural, one {# unknown permission} other {# unknown permissions}}"
+msgstr "{count, plural, one {# ukjent tillatelse} other {# ukjente tillatelser}}"
+
+msgid "{count, plural, one {# week ago} other {# weeks ago}}"
+msgstr "{count, plural, one {for # uke siden} other {for # uker siden}}"
+
+msgid "{count, plural, one {# year ago} other {# years ago}}"
+msgstr "{count, plural, one {for # år siden} other {for # år siden}}"
+
+msgid "{count, plural, one {Applied in # community.} other {Applied in # communities.}}"
+msgstr "{count, plural, one {Brukt i # fellesskap.} other {Brukt i # fellesskap.}}"
+
+msgid "{count, plural, one {For # day} other {For # days}}"
+msgstr "{count, plural, one {I # dag} other {I # dager}}"
+
+msgid "{count, plural, one {For # hour} other {For # hours}}"
+msgstr "{count, plural, one {I # time} other {I # timer}}"
+
+msgid "{count, plural, one {For # minute} other {For # minutes}}"
+msgstr "{count, plural, one {I # minutt} other {I # minutter}}"
+
+msgid "{count, plural, one {Not applied: # community blocks this banner.} other {Not applied: # communities block this banner.}}"
+msgstr "{count, plural, one {Ikke brukt: # fellesskap blokkerer dette banneret.} other {Ikke brukt: # fellesskap blokkerer dette banneret.}}"
+
+msgid "{count, plural, one {in # day} other {in # days}}"
+msgstr "{count, plural, one {om # dag} other {om # dager}}"
+
+msgid "{count, plural, one {in # month} other {in # months}}"
+msgstr "{count, plural, one {om # måned} other {om # måneder}}"
+
+msgid "{count, plural, one {in # week} other {in # weeks}}"
+msgstr "{count, plural, one {om # uke} other {om # uker}}"
+
+msgid "{count, plural, one {in # year} other {in # years}}"
+msgstr "{count, plural, one {om # år} other {om # år}}"
+
+msgid "{count} simulcast: {sizes}"
+msgstr "{count} simulcast: {sizes}"
+
+msgid "{days, plural, one {Your invite link expires in {formatted} day.} other {Your invite link expires in {formatted} days.}}"
+msgstr "{days, plural, one {Invitasjonslenken din utløper om {formatted} dag.} other {Invitasjonslenken din utløper om {formatted} dager.}}"
+
+msgid "{formatted} {count, plural, one {character} other {characters}} pasted"
+msgstr "{formatted} {count, plural, one {tegn} other {tegn}} limt inn"
+
+msgid "{hours, plural, one {Your invite link expires in {formatted} hour.} other {Your invite link expires in {formatted} hours.}}"
+msgstr "{hours, plural, one {Invitasjonslenken din utløper om {formatted} time.} other {Invitasjonslenken din utløper om {formatted} timer.}}"
+
+msgid "{hours, plural, one {in # hour} other {in # hours}}"
+msgstr "{hours, plural, one {om # time} other {om # timer}}"
+
+msgid "{hours} hr"
+msgstr "{hours} t"
+
+msgid "{hours} hr {minutes} min"
+msgstr "{hours} t {minutes} min"
+
+msgid "{minutes, plural, one {Your invite link expires in {formatted} minute.} other {Your invite link expires in {formatted} minutes.}}"
+msgstr "{minutes, plural, one {Invitasjonslenken din utløper om {formatted} minutt.} other {Invitasjonslenken din utløper om {formatted} minutter.}}"
+
+msgid "{minutes, plural, one {in # minute} other {in # minutes}}"
+msgstr "{minutes, plural, one {om # minutt} other {om # minutter}}"
+
+msgid "{minutes} min"
+msgstr "{minutes} min"
+
+msgid "{minutes} min {rest} sec"
+msgstr "{minutes} min {rest} s"
+
+msgid "{names} and {remainingCount} more"
+msgstr "{names} og {remainingCount} til"
+
+msgid "{name} ({kind})"
+msgstr "{name} ({kind})"
+
+msgid "{name} ({kind}, display)"
+msgstr "{name} ({kind}, skjerm)"
+
+msgid "{name} joined"
+msgstr "{name} ble med"
+
+msgid "{name} left"
+msgstr "{name} forlot"
+
+msgid "{name}, hardware"
+msgstr "{name}, maskinvare"
+
+msgid "{name}, software"
+msgstr "{name}, programvare"
+
+msgid "{number} of {cap}"
+msgstr "{number} av {cap}"
+
+msgid "{productName} can ask your desktop to run its shortcuts while {productName} is not focused. Your desktop asks you to confirm and lets you pick the keys."
+msgstr "{productName} kan be skrivebordsmiljøet om å kjøre snarveiene når {productName} ikke er i fokus. Skrivebordsmiljøet ber deg bekrefte og lar deg velge tastene."
+
+msgid "{productName} can no longer read your keyboard, so it listens for shortcuts through X11 instead."
+msgstr "{productName} kan ikke lenger lese tastaturet ditt, så den lytter etter snarveier via X11 i stedet."
+
+msgid "{productName} can no longer read your keyboard, so your desktop's shortcuts are used instead."
+msgstr "{productName} kan ikke lenger lese tastaturet ditt, så snarveiene til skrivebordsmiljøet brukes i stedet."
+
+msgid "{productName} can no longer read your keyboard. Shortcuts only work while {productName} is focused."
+msgstr "{productName} kan ikke lenger lese tastaturet ditt. Snarveier fungerer bare mens {productName} er i fokus."
+
+msgid "{productName} can register its shortcuts with Hyprland so they run while {productName} is not focused. You then bind the keys in your Hyprland config."
+msgstr "{productName} kan registrere snarveiene sine hos Hyprland slik at de kjører når {productName} ikke er i fokus. Deretter binder du tastene i Hyprland-konfigurasjonen."
+
+msgid "{productName} can't replace itself where it is. Replace it with the downloaded file."
+msgstr "{productName} kan ikke erstatte seg selv der den ligger. Erstatt den med den nedlastede filen."
+
+msgid "{productName} could not install the update. Try again from the update button."
+msgstr "{productName} kunne ikke installere oppdateringen. Prøv igjen fra oppdateringsknappen."
+
+msgid "{productName} could not reach the update service. Check your connection and try again."
+msgstr "{productName} fikk ikke kontakt med oppdateringstjenesten. Sjekk tilkoblingen og prøv igjen."
+
+msgid "{productName} registered its shortcuts with Hyprland. Bind them in your Hyprland config to use them while {productName} is not focused."
+msgstr "{productName} registrerte snarveiene sine hos Hyprland. Bind dem i Hyprland-konfigurasjonen for å bruke dem når {productName} ikke er i fokus."
+
+msgid "{productName} restarts on {version} and puts you back in {channel}."
+msgstr "{productName} starter på nytt med {version} og setter deg tilbake i {channel}."
+
+msgid "{productName} spotted a possible raid here. Invites are paused — try again later."
+msgstr "{productName} oppdaget et mulig raid her. Invitasjoner er satt på pause – prøv igjen senere."
+
+msgid "{productName} {version} is downloaded"
+msgstr "{productName} {version} er lastet ned"
+
+msgid "{received} of {published}"
+msgstr "{received} av {published}"
+
+msgid "{remaining} characters left"
+msgstr "{remaining} tegn igjen"
+
+msgid "{requestedLabel} could not start: {reason}. Using {effectiveLabel} instead."
+msgstr "{requestedLabel} kunne ikke starte: {reason}. Bruker {effectiveLabel} i stedet."
+
+msgid "{resolvedName}'s Group"
+msgstr "Gruppen til {resolvedName}"
+
+msgid "{seconds, plural, one {# second ago} other {# seconds ago}}"
+msgstr "{seconds, plural, one {for # sekund siden} other {for # sekunder siden}}"
+
+msgid "{seconds, plural, one {Your invite link expires in {formatted} second.} other {Your invite link expires in {formatted} seconds.}}"
+msgstr "{seconds, plural, one {Invitasjonslenken din utløper om {formatted} sekund.} other {Invitasjonslenken din utløper om {formatted} sekunder.}}"
+
+msgid "{seconds, plural, one {in # second} other {in # seconds}}"
+msgstr "{seconds, plural, one {om # sekund} other {om # sekunder}}"
+
+msgid "{seconds, plural, other {Too many sign-in attempts. Try again in # seconds.}}"
+msgstr "{seconds, plural, other {For mange innloggingsforsøk. Prøv igjen om # sekunder.}}"
+
+msgid "{seconds, plural, other {You're doing that too often. Try again in # seconds.}}"
+msgstr "{seconds, plural, other {Du gjør dette for ofte. Prøv igjen om # sekunder.}}"
+
+msgid "{seconds} sec"
+msgstr "{seconds} s"
+
+msgid "{sent} of {total}"
+msgstr "{sent} av {total}"
+
+msgid "{size}, {decoded} decoded of {received} received"
+msgstr "{size}, {decoded} dekodet av {received} mottatt"
+
+msgid "{tooltip} — click to install {version} now"
+msgstr "{tooltip} – klikk for å installere {version} nå"
+
+msgid "∞ No limit"
+msgstr "∞ Ingen grense"

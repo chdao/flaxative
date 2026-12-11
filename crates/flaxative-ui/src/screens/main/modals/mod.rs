@@ -85,3 +85,55 @@ pub mod update;
 pub mod upload_errors;
 pub mod voice_connection_confirm;
 pub mod voice_refusal;
+
+/// `label` with its lines centred (`align_x(Center)`) in a left-to-right language, exactly as
+/// before; in a right-to-left one it keeps iced's default alignment and its parent centres
+/// it, since `align_x(Center)` on a one-line right-to-left text draws nothing in iced 0.14
+/// (i18n plan Task 9, as [`fonts::align_start`](crate::theme::fonts::align_start)).
+pub(crate) fn centre_lines<'a>(
+    label: iced::widget::Text<'a, crate::theme::Theme>,
+) -> iced::widget::Text<'a, crate::theme::Theme> {
+    match flaxative_i18n::direction() {
+        flaxative_i18n::Direction::Ltr => label.align_x(iced::alignment::Horizontal::Center),
+        flaxative_i18n::Direction::Rtl => label,
+    }
+}
+
+/// A rendered message with one tag (`t_rich`) as three pieces: the text before the first
+/// tag, the tag's text, and everything after it (tags left out, their text kept).
+pub(crate) fn around_tag(parts: Vec<flaxative_i18n::Part>) -> [String; 3] {
+    let mut pieces = [String::new(), String::new(), String::new()];
+    let mut seen_tag = false;
+    for part in parts {
+        match part {
+            flaxative_i18n::Part::Text(text) if !seen_tag => pieces[0].push_str(&text),
+            flaxative_i18n::Part::Tag(_, inner) if !seen_tag => {
+                seen_tag = true;
+                flat(&inner, &mut pieces[1]);
+            }
+            part => flat(std::slice::from_ref(&part), &mut pieces[2]),
+        }
+    }
+    pieces
+}
+
+/// The text of rendered parts, the tags left out and their text kept.
+fn flat(parts: &[flaxative_i18n::Part], out: &mut String) {
+    for part in parts {
+        match part {
+            flaxative_i18n::Part::Text(text) => out.push_str(text),
+            flaxative_i18n::Part::Tag(_, inner) => flat(inner, out),
+        }
+    }
+}
+
+/// Stands for an argument in [`argument_in`]'s message: no name holds it.
+pub(crate) const ARGUMENT_MARK: &str = "\u{0}";
+
+/// The argument in `shown`, a text written by a message with one argument, where `around` is
+/// that message written with [`ARGUMENT_MARK`] for the argument: what is left of `shown` once
+/// the words before and after it are taken off, in whatever language wrote them.
+pub(crate) fn argument_in<'s>(shown: &'s str, around: &str) -> Option<&'s str> {
+    let (before, after) = around.split_once(ARGUMENT_MARK)?;
+    shown.strip_prefix(before)?.strip_suffix(after)
+}

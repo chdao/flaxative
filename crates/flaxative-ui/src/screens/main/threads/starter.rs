@@ -8,6 +8,7 @@
 
 use flaxative_core::chat::thread_admin::StarterModel;
 use flaxative_core::{App, MessageRecord, MessageState};
+use flaxative_i18n::{msg, t};
 use fluxer_proto::Message as ProtoMessage;
 use iced::widget::{column, container, row, rule, svg, text};
 use iced::{Center, Fill, Padding, Pixels};
@@ -19,7 +20,7 @@ use crate::theme::icons::{self, IconName};
 use crate::widgets::message_row::{self, RowCtx};
 
 /// `STARTER_MESSAGE_DELETED_DESCRIPTOR`.
-pub const DELETED: &str = "Original message was deleted.";
+pub const DELETED: &str = msg!("Original message was deleted.");
 /// `<Divider spacing={8}>`: 8 px above and below the line.
 const DIVIDER_SPACING: f32 = 8.0;
 /// `.starterDeleted { padding: 0.5rem 1rem; gap: 0.5rem }`.
@@ -78,7 +79,7 @@ pub fn deleted<'a, M: 'a>() -> Element<'a, M> {
                 .style(|theme: &Theme, _| svg::Style {
                     color: Some(theme.colors().text_tertiary),
                 }),
-            text(DELETED)
+            text(t(DELETED))
                 .size(DELETED_SIZE)
                 .line_height(Pixels(DELETED_LINE))
                 .font(FONT_SANS_ITALIC)

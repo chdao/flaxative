@@ -21,6 +21,7 @@
 
 use std::ops::Range;
 
+use flaxative_i18n::{msg, t, tf};
 use fluxer_proto::models::FlagCode;
 use iced::widget::text::Wrapping;
 use iced::widget::{Column, button, column, container, row, scrollable, space, svg, text};
@@ -35,25 +36,29 @@ use crate::widgets::button as buttons;
 use crate::widgets::flag_banner::art::{self, Country};
 
 /// The section's title and its buttons (new strings, flag banners).
-pub const FLAG: &str = "Flag";
-pub const CHOOSE_FLAG: &str = "Choose a flag…";
-pub const CHANGE_FLAG: &str = "Change…";
-pub const REMOVE_FLAG: &str = "Remove flag";
-pub const DONE: &str = "Done";
-pub const SEARCH_PLACEHOLDER: &str = "Search countries and regions";
-pub const NO_MATCH: &str = "No country or region matches.";
+pub const FLAG: &str = msg!("Flag");
+pub const CHOOSE_FLAG: &str = msg!("Choose a flag…");
+pub const CHANGE_FLAG: &str = msg!("Change…");
+pub const REMOVE_FLAG: &str = msg!("Remove flag");
+pub const DONE: &str = msg!("Done");
+pub const SEARCH_PLACEHOLDER: &str = msg!("Search countries and regions");
+pub const NO_MATCH: &str = msg!("No country or region matches.");
 /// What the Profile card says under the choice: it goes with "Use in all my communities".
-pub const PROFILE_HINT: &str = "Your flag shows where communities show flag banners.";
+pub const PROFILE_HINT: &str = msg!("Your flag shows where communities show flag banners.");
 /// A save refused for its flag (`MISSING_PERMISSIONS`: flag banners off for the user), and
 /// the button that saves the rest.
 pub const FLAG_REFUSED: &str =
-    "Flags aren't available on your account right now, so this wasn't saved.";
-pub const SAVE_WITHOUT_FLAG: &str = "Save without the flag";
+    msg!("Flags aren't available on your account right now, so this wasn't saved.");
+pub const SAVE_WITHOUT_FLAG: &str = msg!("Save without the flag");
 
-/// "{Community} doesn't show flag banners. …" (as the personal card's line, spec §8.1).
+/// "{Community} doesn't show flag banners. …" (as the personal card's line, spec §8.1), in
+/// the interface language.
 #[must_use]
 pub fn hidden_line(community: &str) -> String {
-    format!("{community} doesn't show flag banners. Members here see the banner below instead.")
+    tf!(
+        "{community} doesn't show flag banners. Members here see the banner below instead.",
+        community = community
+    )
 }
 
 /// A row of the list.
@@ -128,7 +133,7 @@ pub fn display_name(code: &FlagCode) -> String {
 }
 
 fn title<'a>() -> Element<'a, Message> {
-    text(FLAG)
+    text(t(FLAG))
         .size(14.0)
         .line_height(Pixels(20.0))
         .font(FONT_SANS_SEMIBOLD)
@@ -192,12 +197,12 @@ fn list_row<'a>(country: &Country, chosen: bool) -> Element<'a, Message> {
 
 /// The searchable, virtualised country and region list.
 fn list<'a>(state: &ListState, chosen: Option<FlagCode>) -> Element<'a, Message> {
-    let search = crate::widgets::text_input::input(SEARCH_PLACEHOLDER, &state.query)
+    let search = crate::widgets::text_input::input(t(SEARCH_PLACEHOLDER), &state.query)
         .on_input(Message::FlagQuery)
         .width(Fill);
     let matches = art::search(&state.query);
     let body: Element<'a, Message> = if matches.is_empty() {
-        container(line(NO_MATCH.to_owned()))
+        container(line(t(NO_MATCH).to_owned()))
             .height(ROW_HEIGHT)
             .align_y(Center)
             .into()
@@ -255,20 +260,20 @@ pub fn section<'a>(cx: Context<'_>) -> Option<Element<'a, Message>> {
                 .push(space().width(Fill));
             if open.is_none() {
                 current = current.push(
-                    buttons::secondary(CHANGE_FLAG)
+                    buttons::secondary(t(CHANGE_FLAG))
                         .width(iced::Length::Shrink)
                         .on_press(Message::FlagOpen),
                 );
             }
             current = current.push(
-                buttons::secondary(REMOVE_FLAG)
+                buttons::secondary(t(REMOVE_FLAG))
                     .width(iced::Length::Shrink)
                     .on_press(Message::FlagClear),
             );
         }
         None if open.is_none() => {
             current = current.push(
-                buttons::secondary(CHOOSE_FLAG)
+                buttons::secondary(t(CHOOSE_FLAG))
                     .width(iced::Length::Shrink)
                     .on_press(Message::FlagOpen),
             );
@@ -280,7 +285,7 @@ pub fn section<'a>(cx: Context<'_>) -> Option<Element<'a, Message>> {
             current = current.push(space().width(Fill));
         }
         current = current.push(
-            buttons::secondary(DONE)
+            buttons::secondary(t(DONE))
                 .width(iced::Length::Shrink)
                 .on_press(Message::FlagClose),
         );
@@ -297,18 +302,18 @@ pub fn section<'a>(cx: Context<'_>) -> Option<Element<'a, Message>> {
             column = column.push(line(hidden_line(&name)));
         }
         Some(_) => {}
-        None => column = column.push(line(PROFILE_HINT.to_owned())),
+        None => column = column.push(line(t(PROFILE_HINT).to_owned())),
     }
     // A save refused for its flag: say so, and offer to save the rest.
     if cx.app.cosmetics.picker.flag_refused && cx.state.sent.is_some() {
         column = column.push(
             row![
-                text(FLAG_REFUSED)
+                text(t(FLAG_REFUSED))
                     .size(12.0)
                     .line_height(Pixels(16.0))
                     .style(palette::text::danger)
                     .width(Fill),
-                buttons::secondary(SAVE_WITHOUT_FLAG)
+                buttons::secondary(t(SAVE_WITHOUT_FLAG))
                     .width(iced::Length::Shrink)
                     .on_press(Message::SaveWithoutFlag),
             ]

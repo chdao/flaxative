@@ -120,6 +120,7 @@ use crate::desktop_rt::{Desktop, DesktopRuntime};
 use crate::games_rt::{
     DetectorSource, GamesClock, GamesRuntime, GamesServices, GamesWaker, SystemGamesClock,
 };
+use crate::language_rt::LanguageRuntime;
 use crate::machine_rt::{MachineParts, MachineRuntime};
 use crate::media_rt::MediaRuntime;
 use crate::overlay_rt::{
@@ -151,6 +152,8 @@ pub type AppSnapshot = Arc<App>;
 
 /// Capacity of the two public event channels.
 const EVENT_QUEUE: usize = 1024;
+/// The system's locale when the runtime is not given one ([`Runtime::with_system_locale`]).
+const SYSTEM_LOCALE_UNKNOWN: &str = flaxative_i18n::SOURCE;
 /// How many queued events are reduced before a snapshot is published.
 const MAX_BATCH: usize = 64;
 /// How often an idempotent GET is sent before its failure is reported.
@@ -240,6 +243,8 @@ pub struct Runtime {
     token_store: Option<Arc<dyn TokenStore>>,
     /// The store's clock ([`Runtime::with_clock`]); `None`: the system clock.
     clock: Option<flaxative_core::notif_settings::Clock>,
+    /// The system's locale ([`Runtime::with_system_locale`]); `en-US` without it.
+    system_locale: String,
 }
 
 impl std::fmt::Debug for Runtime {
@@ -541,6 +546,8 @@ impl Runtime {
             games_clock: None,
             token_store: None,
             clock: None,
+            // `main` brings the system's, so tests never start in the desktop's language.
+            system_locale: SYSTEM_LOCALE_UNKNOWN.to_owned(),
         }
     }
 
@@ -562,6 +569,16 @@ impl Runtime {
     #[must_use]
     pub fn with_clock(mut self, clock: flaxative_core::notif_settings::Clock) -> Self {
         self.clock = Some(clock);
+        self
+    }
+
+    /// The system's locale, a BCP 47 tag (`flaxative_platform::locale::system_locale`; i18n
+    /// spec §5.5): the interface starts in it while the machine never chose a language and
+    /// `FLAXATIVE_LANG` names none, the "System format" regional format follows it, and
+    /// `IDENTIFY` sends it as `system_locale`. Without it, `en-US`.
+    #[must_use]
+    pub fn with_system_locale(mut self, locale: String) -> Self {
+        self.system_locale = locale;
         self
     }
 
@@ -1008,6 +1025,7 @@ impl Runtime {
                 speech_backend: self.speech_backend,
                 token_store: self.token_store,
                 clock: self.clock,
+                system_locale: self.system_locale,
                 bus: bus.clone(),
                 status: status.clone(),
                 voice_script: Arc::clone(&voice_script),
@@ -1127,6 +1145,7 @@ struct Setup {
     speech_backend: Option<Arc<dyn crate::speech_rt::Backend>>,
     token_store: Option<Arc<dyn TokenStore>>,
     clock: Option<flaxative_core::notif_settings::Clock>,
+    system_locale: String,
     bus: FrameBus,
     status: Option<Arc<StatusApi>>,
     voice_script: Arc<OnceLock<devserver::VoiceScript>>,
@@ -1265,6 +1284,7 @@ async fn run(setup: Setup) {
         speech_backend,
         token_store,
         clock,
+        system_locale,
         bus,
         status,
         voice_script,
@@ -1697,6 +1717,7 @@ async fn run(setup: Setup) {
             recorder,
             templates,
             voice_notes,
+            system_locale: Arc::from(system_locale.as_str()),
         },
     };
     let machine = MachineRuntime::new(
@@ -1760,6 +1781,18 @@ async fn run(setup: Setup) {
         }
         loaded => loaded,
     };
+    // The interface language, before the first snapshot (so before the window's first frame):
+    // `FLAXATIVE_LANG`, else the machine's, else the system's (i18n spec §5.5).
+    executor.machine.language = LanguageRuntime::start(
+        config.language.as_deref(),
+        stored_language(&loaded),
+        &system_locale,
+    );
+    // The shell's platform thread wrote the desktop entry at its start, before there was a
+    // language: in another language than English it is written again in it (i18n Task 27).
+    if flaxative_i18n::language() != flaxative_i18n::SOURCE {
+        executor.machine.shell.retranslate(None);
+    }
     // The displays are read meanwhile; they go into the first snapshot with the settings, so
     // the first window is placed on them.
     let displays = executor.machine.shell.displays().await;
@@ -1783,6 +1816,13 @@ async fn run(setup: Setup) {
     if let Some(displays) = displays {
         executor.dispatch(ClientEvent::Machine(displays));
     }
+    // The store learns the system's locale after the load (the machine's language is known
+    // by then): "System format" follows it, and so does the language while none is chosen.
+    executor.dispatch(ClientEvent::Machine(CoreEvent::User(
+        flaxative_core::UserAction::Language(flaxative_core::LanguageAction::SystemLocale(
+            system_locale,
+        )),
+    )));
     // A stored token (only with `with_devserver_session`) restores the session instead.
     if devserver.is_some() && !stored_token && devserver_logs_in {
         executor.dispatch(ClientEvent::Front(CoreEvent::User(devserver::demo_login())));
@@ -4149,6 +4189,9 @@ pub async fn perform_chat(client: &ApiClient, req: ApiRequest) -> Result<ApiResu
         | ApiRequest::DeleteRole { .. }
         | ApiRequest::UpdateRolePositions { .. }
         | ApiRequest::UpdateChannel { .. }
+        | ApiRequest::CreateForumTag { .. }
+        | ApiRequest::UpdateForumTag { .. }
+        | ApiRequest::DeleteForumTag { .. }
         | ApiRequest::UpdateChannelPositions { .. }
         | ApiRequest::FetchFollowerStats { .. }
         | ApiRequest::UpdateMember { .. }
@@ -4375,6 +4418,8 @@ pub(crate) struct GatewaySession {
     pub(crate) token: SecretString,
     /// `e2ee_capable` of `IDENTIFY`.
     pub(crate) e2ee_capable: bool,
+    /// `system_locale` of `IDENTIFY`.
+    pub(crate) system_locale: Arc<str>,
     pub(crate) generation: u64,
     pub(crate) io: mpsc::UnboundedSender<IoEvent>,
     pub(crate) frames: mpsc::UnboundedReceiver<Envelope>,
@@ -4391,6 +4436,7 @@ pub(crate) async fn gateway_task(session: GatewaySession) {
         url,
         token,
         e2ee_capable,
+        system_locale,
         generation,
         io,
         mut frames,
@@ -4408,7 +4454,10 @@ pub(crate) async fn gateway_task(session: GatewaySession) {
     let mut wait = CONNECT_BACKOFF;
     let mut connection = loop {
         report(CoreEvent::GatewayState(GatewayState::Connecting));
-        let machine = GatewayMachine::new(token.clone(), client_properties(e2ee_capable));
+        let machine = GatewayMachine::new(
+            token.clone(),
+            client_properties(e2ee_capable, &system_locale),
+        );
         let attempt = Connection::connect_with_tap(url.clone(), machine, tap.clone());
         let error = tokio::select! {
             _ = &mut stop => return,
@@ -4449,14 +4498,15 @@ pub(crate) async fn gateway_task(session: GatewaySession) {
 }
 
 /// What this client says it is in `IDENTIFY`; `e2ee_capable` is the store's
-/// (`Effect::ConnectGateway`).
-fn client_properties(e2ee_capable: bool) -> ClientProperties {
+/// (`Effect::ConnectGateway`). `locale` is the interface language as the connection starts,
+/// `system_locale` the system's (i18n spec §5.5 rule 5).
+fn client_properties(e2ee_capable: bool, system_locale: &str) -> ClientProperties {
     let os = std::env::consts::OS.to_owned();
     ClientProperties {
         os: os.clone(),
         browser_version: VERSION.to_owned(),
-        system_locale: "en-US".to_owned(),
-        locale: "en-US".to_owned(),
+        system_locale: system_locale.to_owned(),
+        locale: flaxative_i18n::language().to_owned(),
         build_version: GIT_SHA.to_owned(),
         desktop_app_version: VERSION.to_owned(),
         desktop_arch: std::env::consts::ARCH.to_owned(),
@@ -4484,6 +4534,16 @@ enum PersistenceKind {
     /// `--devserver` with [`Runtime::with_devserver_session`]: the settings file, the token
     /// (a plain file) and the cache under these (test) directories.
     DevserverSession(Paths),
+}
+
+/// The machine's language as the startup load holds it (`None`: never chosen).
+fn stored_language(loaded: &Startup) -> Option<&'static str> {
+    let language = match loaded {
+        Startup::Solo(PersistResult::Loaded { settings, .. }) => settings.appearance.language,
+        Startup::Solo(_) => None,
+        Startup::Client(load) => load.machine.language(),
+    };
+    language.map(flaxative_core::language::ChosenLanguage::code)
 }
 
 /// What local storage held at startup: the per-account layout's [`ClientLoad`], or the

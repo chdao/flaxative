@@ -73,7 +73,7 @@ pub const FORBIDDEN_TABLES: [&[u8; 4]; 20] = [
     b"SVG ", b"sbix", b"CBDT", b"CBLC", b"EBDT", b"EBLC", b"Silf", b"Glat", b"Gloc", b"Feat",
 ];
 /// The families the client bundles (`flaxative_ui::theme::fonts`), compared case-insensitively.
-pub const RESERVED_FAMILIES: [&str; 2] = ["Fluxer Sans", "Fluxer Mono"];
+pub const RESERVED_FAMILIES: [&str; 17] = flaxative_ui::theme::fonts::FAMILIES;
 
 /// What a font that passed [`validate`] measures: the family the face registers under (the
 /// payload's, for [`validate`]), the advance of "W" at 16 px, the x-height as a fraction of the

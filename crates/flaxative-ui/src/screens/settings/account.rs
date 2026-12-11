@@ -28,6 +28,7 @@ use flaxative_core::settings::account::{AccountAction, mask_email};
 use flaxative_core::settings::{SettingsAction, Typed};
 use flaxative_core::time::format;
 use flaxative_core::{App, UserAction};
+use flaxative_i18n::{msg, t, tf};
 use iced::widget::text;
 use iced::widget::text::LineHeight;
 use iced::widget::{Button, Column, Row, button as iced_button, column, container, row, stack};
@@ -41,52 +42,52 @@ use crate::theme::{DARK, Theme, palette};
 use crate::widgets::{button, modal};
 
 /// The section's title (`AccountSecuritySections.tsx:28`).
-pub const SIGN_IN_DETAILS: &str = "Sign-in details";
+pub const SIGN_IN_DETAILS: &str = msg!("Sign-in details");
 /// `DANGER_ZONE_DESCRIPTOR` (`AccountSecuritySections.tsx:36`).
-pub const DANGER_ZONE: &str = "Danger zone";
+pub const DANGER_ZONE: &str = msg!("Danger zone");
 /// The email row (`AccountTab.tsx:82`).
-pub const EMAIL_ADDRESS: &str = "Email address";
+pub const EMAIL_ADDRESS: &str = msg!("Email address");
 /// `REVEAL_DESCRIPTOR` (`user/utils/UserMessageDescriptors.ts:358`).
-pub const REVEAL: &str = "Reveal";
+pub const REVEAL: &str = msg!("Reveal");
 /// `HIDE_EMAIL_TOGGLE_DESCRIPTOR` (`UserMessageDescriptors.ts:353`).
-pub const HIDE: &str = "Hide";
+pub const HIDE: &str = msg!("Hide");
 /// An email instance's account without an address (`AccountTab.tsx:131`).
-pub const NO_EMAIL_ADDRESS_SET: &str = "No email address set";
+pub const NO_EMAIL_ADDRESS_SET: &str = msg!("No email address set");
 /// The password row (`AccountTab.tsx:215`).
-pub const PASSWORD: &str = "Password";
-/// `AccountTab.tsx:218`, before the relative date.
-pub const LAST_CHANGED: &str = "Last changed: ";
+pub const PASSWORD: &str = msg!("Password");
+/// `AccountTab.tsx:218`: `{0}` is the relative date.
+pub const LAST_CHANGED: &str = msg!("Last changed: {0}");
 /// `AccountTab.tsx:220`.
-pub const LAST_CHANGED_NEVER: &str = "Last changed: never";
+pub const LAST_CHANGED_NEVER: &str = msg!("Last changed: never");
 /// The row's button (`AccountTab.tsx:237`).
-pub const CHANGE_PASSWORD: &str = "Change password";
+pub const CHANGE_PASSWORD: &str = msg!("Change password");
 /// The recovery kit row (`RecoveryKitSettings.tsx:93`).
-pub const RECOVERY_KIT: &str = "Recovery kit";
-/// `RecoveryKitSettings.tsx:86`, before the relative date.
-pub const CREATED: &str = "Created: ";
+pub const RECOVERY_KIT: &str = msg!("Recovery kit");
+/// `RecoveryKitSettings.tsx:86`: `{0}` is the relative date.
+pub const CREATED: &str = msg!("Created: {0}");
 /// `RecoveryKitSettings.tsx:88`: the kit's status is not known yet, or has no date.
-pub const KIT_PURPOSE: &str = "Lets you reset your password if you forget it.";
+pub const KIT_PURPOSE: &str = msg!("Lets you reset your password if you forget it.");
 /// `RecoveryKitSettings.tsx:95`.
-pub const NO_KIT_YET: &str = "You don't have a recovery kit yet";
+pub const NO_KIT_YET: &str = msg!("You don't have a recovery kit yet");
 /// The reminder's title (`RecoveryKitSettings.tsx:119`).
-pub const SAVE_A_RECOVERY_KIT: &str = "Save a recovery kit";
+pub const SAVE_A_RECOVERY_KIT: &str = msg!("Save a recovery kit");
 /// The reminder's text (`RecoveryKitSettings.tsx:142`).
 pub const KIT_REMINDER: &str =
-    "If you forget your password, a recovery kit is the only way back into your account.";
+    msg!("If you forget your password, a recovery kit is the only way back into your account.");
 /// The reminder's second button (`RecoveryKitSettings.tsx:136`).
-pub const NOT_NOW: &str = "Not now";
+pub const NOT_NOW: &str = msg!("Not now");
 /// The native client's own button under the card (Foundation).
-pub const LOG_OUT: &str = "Log out";
+pub const LOG_OUT: &str = msg!("Log out");
 /// `DISABLE_ACCOUNT_DESCRIPTOR` (`i18n/utils/CommonMessageDescriptors.ts:452`).
-pub const DISABLE_ACCOUNT: &str = "Disable account";
+pub const DISABLE_ACCOUNT: &str = msg!("Disable account");
 /// `DangerZoneTab.tsx:67`.
 pub const DISABLE_DESCRIPTION: &str =
-    "Temporarily disable your account. You can reactivate it later by signing back in.";
+    msg!("Temporarily disable your account. You can reactivate it later by signing back in.");
 /// `DELETE_ACCOUNT_DESCRIPTOR` (`CommonMessageDescriptors.ts:456`).
-pub const DELETE_ACCOUNT: &str = "Delete account";
+pub const DELETE_ACCOUNT: &str = msg!("Delete account");
 /// `DangerZoneTab.tsx:83`.
 pub const DELETE_DESCRIPTION: &str =
-    "Permanently delete your account and all associated data. This action cannot be undone.";
+    msg!("Permanently delete your account and all associated data. This action cannot be undone.");
 
 /// `.card { border-radius: 0.75rem }`.
 const CARD_RADIUS: f32 = 12.0;
@@ -128,13 +129,13 @@ pub struct AccountModel {
 pub fn model(app: &App) -> Option<AccountModel> {
     let page = account_page(app)?;
     let password_changed = match page.password_last_changed_at {
-        Some(at) => format!("{LAST_CHANGED}{}", relative(app, at)),
-        None => LAST_CHANGED_NEVER.to_owned(),
+        Some(at) => tf!(LAST_CHANGED, 0 = relative(app, at)),
+        None => t(LAST_CHANGED_NEVER).to_owned(),
     };
     let kit_description = page.kit.as_ref().filter(|kit| !kit.missing).map(|kit| {
         kit.created_at.map_or_else(
-            || KIT_PURPOSE.to_owned(),
-            |at| format!("{CREATED}{}", relative(app, at)),
+            || t(KIT_PURPOSE).to_owned(),
+            |at| tf!(CREATED, 0 = relative(app, at)),
         )
     });
     Some(AccountModel {
@@ -380,13 +381,13 @@ pub fn view<'a>(model: &AccountModel, state: &State) -> Element<'a, Message> {
     if !page.username_sign_in {
         rows.push(email_row(page.email.as_deref(), state.email_revealed));
     }
-    let mut password = RowText::new(PASSWORD).description(&model.password_changed);
+    let mut password = RowText::new(t(PASSWORD)).description(&model.password_changed);
     if let Some(sentence) = page.password_sentence {
-        password = password.description(sentence);
+        password = password.description(t(sentence));
     }
     let password_action = page.can_change_password.then(|| {
         small_button(
-            CHANGE_PASSWORD,
+            t(CHANGE_PASSWORD),
             false,
             Some(account(AccountMessage::OpenPassword)),
         )
@@ -395,18 +396,18 @@ pub fn view<'a>(model: &AccountModel, state: &State) -> Element<'a, Message> {
     rows.push(card_row(password, password_action));
     let creating = page.kit.as_ref().is_some_and(|kit| kit.creating);
     if let Some(kit) = &page.kit {
-        let mut text = RowText::new(RECOVERY_KIT);
+        let mut text = RowText::new(t(RECOVERY_KIT));
         if let Some(description) = &model.kit_description {
             text = text.description(description);
         }
         if kit.missing {
-            text = text.warning(NO_KIT_YET);
+            text = text.warning(t(NO_KIT_YET));
         }
         let action = if creating {
-            submitting_button(kit.button, kit.missing)
+            submitting_button(t(kit.button), kit.missing)
         } else {
             small_button(
-                kit.button,
+                t(kit.button),
                 kit.missing,
                 Some(account(AccountMessage::CreateKit)),
             )
@@ -417,43 +418,43 @@ pub fn view<'a>(model: &AccountModel, state: &State) -> Element<'a, Message> {
     let mut content = Column::new().spacing(DARK.spacing.s4).width(Fill);
     if page.kit_reminder {
         let create = if creating {
-            submitting_button(CREATE_RECOVERY_KIT, true)
+            submitting_button(t(CREATE_RECOVERY_KIT), true)
         } else {
             small_button(
-                CREATE_RECOVERY_KIT,
+                t(CREATE_RECOVERY_KIT),
                 true,
                 Some(account(AccountMessage::CreateKitFromReminder)),
             )
             .into()
         };
         let not_now = small_button(
-            NOT_NOW,
+            t(NOT_NOW),
             false,
             Some(account(AccountMessage::DismissKitReminder)),
         );
         let actions = row![create, not_now].spacing(INLINE_GAP);
         content = content.push(super::system_shortcuts::warning_alert(
-            Some(SAVE_A_RECOVERY_KIT),
-            KIT_REMINDER,
+            Some(t(SAVE_A_RECOVERY_KIT)),
+            t(KIT_REMINDER),
             Some(actions.into()),
         ));
     }
     content = content.push(card(rows)).push(
-        button::secondary(LOG_OUT)
+        button::secondary(t(LOG_OUT))
             .style(palette::button::danger)
             .width(96)
             .on_press(Message::LogOut),
     );
-    section(SIGN_IN_DETAILS, None, Some(content.into()))
+    section(t(SIGN_IN_DETAILS), None, Some(content.into()))
 }
 
 /// Draws "Danger zone": "Disable account" and "Delete account".
 pub fn danger_zone_view<'a>() -> Element<'a, Message> {
     let disable = card_row(
-        RowText::new(DISABLE_ACCOUNT).description(DISABLE_DESCRIPTION),
+        RowText::new(t(DISABLE_ACCOUNT)).description(t(DISABLE_DESCRIPTION)),
         Some(
             small_button(
-                DISABLE_ACCOUNT,
+                t(DISABLE_ACCOUNT),
                 false,
                 Some(account(AccountMessage::OpenDisable)),
             )
@@ -461,10 +462,10 @@ pub fn danger_zone_view<'a>() -> Element<'a, Message> {
         ),
     );
     let delete = card_row(
-        RowText::new(DELETE_ACCOUNT).description(DELETE_DESCRIPTION),
+        RowText::new(t(DELETE_ACCOUNT)).description(t(DELETE_DESCRIPTION)),
         Some(
             small_button(
-                DELETE_ACCOUNT,
+                t(DELETE_ACCOUNT),
                 false,
                 Some(account(AccountMessage::OpenDelete)),
             )
@@ -472,7 +473,7 @@ pub fn danger_zone_view<'a>() -> Element<'a, Message> {
             .into(),
         ),
     );
-    section(DANGER_ZONE, None, Some(card(vec![disable, delete])))
+    section(t(DANGER_ZONE), None, Some(card(vec![disable, delete])))
 }
 
 /// The email row: the masked address (or the whole one) with "Reveal" / "Hide"; the warning
@@ -480,7 +481,7 @@ pub fn danger_zone_view<'a>() -> Element<'a, Message> {
 fn email_row<'a>(email: Option<&str>, revealed: bool) -> Element<'a, Message> {
     let Some(email) = email else {
         return card_row(
-            RowText::new(EMAIL_ADDRESS).warning(NO_EMAIL_ADDRESS_SET),
+            RowText::new(t(EMAIL_ADDRESS)).warning(t(NO_EMAIL_ADDRESS_SET)),
             None,
         );
     };
@@ -491,7 +492,7 @@ fn email_row<'a>(email: Option<&str>, revealed: bool) -> Element<'a, Message> {
     };
     // `.toggleButton { color: var(--text-link); font-size: 0.8125rem }`
     let toggle = iced_button(
-        text(if revealed { HIDE } else { REVEAL })
+        text(t(if revealed { HIDE } else { REVEAL }))
             .size(SMALL_SIZE)
             .line_height(LineHeight::Absolute(Pixels(SMALL_LINE)))
             .style(palette::text::link),
@@ -503,7 +504,7 @@ fn email_row<'a>(email: Option<&str>, revealed: bool) -> Element<'a, Message> {
         .spacing(INLINE_GAP)
         .align_y(Center);
     container(
-        column![label(EMAIL_ADDRESS), value]
+        column![label(t(EMAIL_ADDRESS)), value]
             .spacing(ROW_TEXT_GAP)
             .width(Fill),
     )

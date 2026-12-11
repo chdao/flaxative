@@ -22,6 +22,7 @@
 use flaxative_core::voice::confirm::{CANCEL, JUST_JOIN, SWITCH_DEVICE};
 use flaxative_core::voice::{ConnectionConfirmModal, VoiceConnectionChoice, connection_confirm};
 use flaxative_core::{App, UserAction};
+use flaxative_i18n::t;
 use iced::Pixels;
 use iced::widget::text::LineHeight;
 
@@ -63,11 +64,11 @@ pub fn update(message: Message) -> UserAction {
 /// The buttons, top to bottom: their labels and what each sends.
 #[must_use]
 pub fn buttons(model: &ConnectionConfirmModal) -> Vec<(&'static str, Message)> {
-    let mut buttons = vec![(SWITCH_DEVICE, Message::Switch)];
+    let mut buttons = vec![(t(SWITCH_DEVICE), Message::Switch)];
     if model.just_join {
-        buttons.push((JUST_JOIN, Message::JustJoin));
+        buttons.push((t(JUST_JOIN), Message::JustJoin));
     }
-    buttons.push((CANCEL, Message::Cancel));
+    buttons.push((t(CANCEL), Message::Cancel));
     buttons
 }
 

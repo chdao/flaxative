@@ -11,6 +11,7 @@
 use std::cmp::Ordering;
 use std::collections::BTreeMap;
 
+use flaxative_i18n::{msg, t, tf};
 use fluxer_proto::models::{GuildBan, UserPartial};
 use fluxer_proto::{GatewayEvent, Snowflake, Timestamp};
 
@@ -25,48 +26,48 @@ use crate::menus::{MenuItem, MenuItemId, MenuModel};
 use crate::selectors::profile::{short_date, user_tag};
 
 /// The tab's heading (`GuildBansTab.tsx`).
-pub const BANNED_USERS: &str = "Banned users";
+pub const BANNED_USERS: &str = msg!("Banned users");
 /// The line under the heading.
-pub const BANS_SUBTITLE: &str = "View and manage banned users.";
+pub const BANS_SUBTITLE: &str = msg!("View and manage banned users.");
 /// The search field's placeholder (`SEARCH_BANS_DESCRIPTOR`).
-pub const SEARCH_BANS: &str = "Search bans";
+pub const SEARCH_BANS: &str = msg!("Search bans");
 /// Under the spinner while the list loads.
-pub const LOADING_BANNED_USERS: &str = "Loading banned users";
+pub const LOADING_BANNED_USERS: &str = msg!("Loading banned users");
 /// The empty slate's title.
-pub const NO_BANNED_USERS: &str = "No banned users";
+pub const NO_BANNED_USERS: &str = msg!("No banned users");
 /// The empty slate's text.
-pub const NO_BANNED_USERS_TEXT: &str = "No users are currently banned from this community.";
+pub const NO_BANNED_USERS_TEXT: &str = msg!("No users are currently banned from this community.");
 /// The notice when the search matches nothing.
-pub const NO_BANS_MATCH: &str = "No bans found matching your search.";
+pub const NO_BANS_MATCH: &str = msg!("No bans found matching your search.");
 /// The error modal's title when the list does not load (`COULDN_T_LOAD_BANS_DESCRIPTOR`).
-pub const COULDNT_LOAD_BANS: &str = "Couldn't load bans";
+pub const COULDNT_LOAD_BANS: &str = msg!("Couldn't load bans");
 /// The error modal's title when a revoke fails (`COULDN_T_REVOKE_BAN_DESCRIPTOR`).
-pub const COULDNT_REVOKE_BAN: &str = "Couldn't revoke ban";
+pub const COULDNT_REVOKE_BAN: &str = msg!("Couldn't revoke ban");
 /// The error modals' text (`TRY_AGAIN_IN_A_MOMENT_DESCRIPTOR`).
-pub const TRY_AGAIN_IN_A_MOMENT: &str = "Try again in a moment.";
+pub const TRY_AGAIN_IN_A_MOMENT: &str = msg!("Try again in a moment.");
 /// The menu row, the confirm's title and button, the details modal's button
 /// (`REVOKE_BAN_DESCRIPTOR`).
-pub const REVOKE_BAN: &str = "Revoke ban";
+pub const REVOKE_BAN: &str = msg!("Revoke ban");
 /// The menu row that opens the details.
-pub const VIEW_DETAILS: &str = "View details";
+pub const VIEW_DETAILS: &str = msg!("View details");
 /// The details modal's title (`BAN_DETAILS_DESCRIPTOR`).
-pub const BAN_DETAILS: &str = "Ban details";
+pub const BAN_DETAILS: &str = msg!("Ban details");
 /// The details modal's "Reason" label.
-pub const REASON: &str = "Reason";
+pub const REASON: &str = msg!("Reason");
 /// The details modal's reason when there is none.
-pub const NO_REASON_PROVIDED: &str = "No reason provided";
+pub const NO_REASON_PROVIDED: &str = msg!("No reason provided");
 /// The details modal's "Banned on" label.
-pub const BANNED_ON: &str = "Banned on";
+pub const BANNED_ON: &str = msg!("Banned on");
 /// The details modal's "Expires" label (`EXPIRES_DESCRIPTOR`).
-pub const EXPIRES: &str = "Expires";
+pub const EXPIRES: &str = msg!("Expires");
 /// The details modal's "Banned by" label.
-pub const BANNED_BY: &str = "Banned by";
+pub const BANNED_BY: &str = msg!("Banned by");
 /// "Banned by" when the client does not know the moderator.
-pub const UNKNOWN: &str = "Unknown";
+pub const UNKNOWN: &str = msg!("Unknown");
 /// The details modal's secondary button (`CLOSE_DESCRIPTOR`).
-pub const CLOSE: &str = "Close";
+pub const CLOSE: &str = msg!("Close");
 /// The confirm's secondary button (`CANCEL_DESCRIPTOR`).
-pub const CANCEL: &str = "Cancel";
+pub const CANCEL: &str = msg!("Cancel");
 
 /// The Bans tab and a banned user's menu (`AM/BannedUserContextMenu.tsx`).
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -181,8 +182,8 @@ pub fn model(app: &App) -> Option<BansModel> {
         Loadable::Idle | Loadable::Loading => (ListState::Loading, None),
         Loadable::Failed(_) => (
             ListState::Failed(Notice {
-                title: Some(COULDNT_LOAD_BANS),
-                description: TRY_AGAIN_IN_A_MOMENT,
+                title: Some(t(COULDNT_LOAD_BANS)),
+                description: t(TRY_AGAIN_IN_A_MOMENT),
             }),
             None,
         ),
@@ -199,13 +200,13 @@ pub fn model(app: &App) -> Option<BansModel> {
                 .collect();
             let empty = if bans.is_empty() {
                 Some(Notice {
-                    title: Some(NO_BANNED_USERS),
-                    description: NO_BANNED_USERS_TEXT,
+                    title: Some(t(NO_BANNED_USERS)),
+                    description: t(NO_BANNED_USERS_TEXT),
                 })
             } else if rows.is_empty() {
                 Some(Notice {
                     title: None,
-                    description: NO_BANS_MATCH,
+                    description: t(NO_BANS_MATCH),
                 })
             } else {
                 None
@@ -215,8 +216,8 @@ pub fn model(app: &App) -> Option<BansModel> {
     };
     Some(BansModel {
         guild_id: settings.guild_id,
-        title: BANNED_USERS,
-        subtitle: BANS_SUBTITLE,
+        title: t(BANNED_USERS),
+        subtitle: t(BANS_SUBTITLE),
         state,
         search,
         empty_text,
@@ -233,7 +234,7 @@ pub fn details_model(app: &App) -> Option<BanDetailsModel> {
     let moderator = app.users.get(ban.moderator_id).cloned();
     Some(BanDetailsModel {
         guild_id,
-        title: BAN_DETAILS,
+        title: t(BAN_DETAILS),
         user: ban.user.clone(),
         name: display_name(&ban.user),
         tag: user_tag(&ban.user, app.session.unique_usernames),
@@ -260,13 +261,13 @@ pub fn row_menu(app: &App, user_id: Snowflake) -> MenuModel {
         groups: vec![
             vec![MenuItem::action(
                 MenuItemId::VIEW_BAN_DETAILS,
-                VIEW_DETAILS,
+                t(VIEW_DETAILS),
                 action(BanListAction::Details(user_id)),
             )],
             vec![
                 MenuItem::action(
                     MenuItemId::REVOKE_BAN,
-                    REVOKE_BAN,
+                    t(REVOKE_BAN),
                     action(BanListAction::Revoke {
                         user_id,
                         confirmed: false,
@@ -284,9 +285,11 @@ pub fn row_menu(app: &App, user_id: Snowflake) -> MenuModel {
 pub fn revoke_confirm_text(app: &App, user_id: Snowflake) -> Option<String> {
     let guild_id = open_tab(&app.admin)?;
     let ban = loaded_ban(&app.admin, guild_id, user_id)?;
-    Some(format!(
-        "Are you sure you want to revoke the ban for {}? They will be able to rejoin the community.",
-        display_name(&ban.user)
+    Some(tf!(
+        msg!(
+            "Are you sure you want to revoke the ban for {username}? They will be able to rejoin the community."
+        ),
+        username = display_name(&ban.user)
     ))
 }
 
@@ -355,7 +358,10 @@ pub(crate) fn reduce(
             let Some(revoke) = ours.and_then(|id| admin.bans_tab.revoking.remove(&id)) else {
                 return;
             };
-            admin.toast = Some(format!("Revoked ban for {}", revoke.name));
+            admin.toast = Some(tf!(
+                msg!("Revoked ban for {username}"),
+                username = revoke.name
+            ));
             if open_tab(admin) == Some(*guild_id) {
                 fetch(admin, *guild_id, effects);
             }
@@ -368,10 +374,14 @@ pub(crate) fn reduce(
                     .filter(|settings| settings.guild_id == guild_id)
                     && matches!(settings.bans, Loadable::Loading)
                 {
-                    settings.bans = Loadable::Failed(COULDNT_LOAD_BANS.to_owned());
+                    settings.bans = Loadable::Failed(t(COULDNT_LOAD_BANS).to_owned());
                 }
             } else if admin.bans_tab.revoking.remove(id).is_some() {
-                admin.error = Some(format!("{COULDNT_REVOKE_BAN}. {TRY_AGAIN_IN_A_MOMENT}"));
+                admin.error = Some(format!(
+                    "{}. {}",
+                    t(COULDNT_REVOKE_BAN),
+                    t(TRY_AGAIN_IN_A_MOMENT)
+                ));
             }
         }
         CoreEvent::Gateway(GatewayEvent::GuildBanAdd { guild_id, .. }) => {

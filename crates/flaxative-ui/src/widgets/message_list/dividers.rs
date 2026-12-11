@@ -16,6 +16,7 @@
 //! new since {time}" and "Mark read" only in its mobile layout).
 
 use flaxative_core::time::{TimeSettings, format};
+use flaxative_i18n::{msg, t, tf};
 use iced::widget::{button, container, row, space, text};
 use iced::{Border, Center, Fill, Padding, Pixels, border};
 use time::{OffsetDateTime, UtcOffset};
@@ -25,8 +26,11 @@ use crate::theme::Theme;
 use crate::theme::fonts::{FONT_SANS_BOLD, FONT_SANS_MEDIUM, FONT_SANS_SEMIBOLD};
 use crate::theme::palette;
 
-/// The badge of the new-messages divider.
+/// The badge of the new-messages divider as drawn in English: [`NEW_LABEL`] upper-cased
+/// (`ChannelDivider.module.css`, `text-transform: uppercase`).
 pub const NEW: &str = "NEW";
+/// The badge's message (`ChannelDivider.tsx`, `<Trans>New</Trans>`).
+pub const NEW_LABEL: &str = msg!("New");
 /// `.unreadContainer { height: var(--message-group-spacing) }`: 1rem.
 pub const DIVIDER_HEIGHT: f32 = 16.0;
 /// `.unreadContainer { padding: 0 var(--divider-size) }`.
@@ -42,7 +46,7 @@ const BADGE_RADIUS: f32 = 3.0;
 const BADGE_OPACITY: f32 = 0.9;
 
 /// "Mark as read" (`MARK_AS_READ_DESCRIPTOR`).
-pub const MARK_AS_READ: &str = "Mark as read";
+pub const MARK_AS_READ: &str = msg!("Mark as read");
 /// The visible height of `.newMessagesBarBanner` (2.5rem, of which 0.5rem is above the list).
 pub const BANNER_HEIGHT: f32 = 32.0;
 /// `.newMessagesBarBanner { inset-inline: 0.5rem }`.
@@ -54,9 +58,9 @@ const BANNER_TEXT_SIZE: f32 = 14.0;
 const BANNER_PADDING_X: f32 = 12.0;
 
 /// `YOU_RE_VIEWING_OLDER_MESSAGES_DESCRIPTOR`.
-pub const VIEWING_OLDER_MESSAGES: &str = "You're viewing older messages";
+pub const VIEWING_OLDER_MESSAGES: &str = msg!("You're viewing older messages");
 /// `JUMP_TO_PRESENT_DESCRIPTOR`.
-pub const JUMP_TO_PRESENT: &str = "Jump to present";
+pub const JUMP_TO_PRESENT: &str = msg!("Jump to present");
 /// `.messageBottomPill { bottom: 0.625rem }`.
 pub const PILL_MARGIN: f32 = 10.0;
 /// `.newMessagesBar { min-height: 2.75rem; padding-block: 0.375rem; padding-inline: 0.875rem
@@ -89,7 +93,7 @@ pub fn new_messages_divider<'a, Message: 'a>() -> Element<'a, Message> {
             ..container::Style::default()
         });
     let badge = container(
-        text(NEW)
+        text(t(NEW_LABEL).to_uppercase())
             .size(BADGE_TEXT_SIZE)
             .font(FONT_SANS_BOLD)
             .line_height(Pixels(DIVIDER_HEIGHT)),
@@ -126,7 +130,8 @@ pub fn new_messages_divider<'a, Message: 'a>() -> Element<'a, Message> {
 
 /// The text of the new-messages bar: "1 new message since …", "{n} new messages since …",
 /// with the time the first of them was sent as the original's `getFormattedCompactDateTime`
-/// (`11/24/26, 2:30 PM`, or the account's date format: `flaxative_core::time::format`).
+/// (`11/24/26, 2:30 PM`, or the account's date format: `flaxative_core::time::format`); in
+/// the interface language.
 #[must_use]
 pub fn new_messages_text(
     count: usize,
@@ -134,12 +139,11 @@ pub fn new_messages_text(
     offset: UtcOffset,
     settings: TimeSettings,
 ) -> String {
-    let time = format::compact_date_time(since, offset, settings);
-    if count == 1 {
-        format!("1 new message since {time}")
-    } else {
-        format!("{count} new messages since {time}")
-    }
+    tf!(
+        "{unreadCount, plural, one {# new message} other {# new messages}} since {compactTime}",
+        unreadCount = count,
+        compactTime = format::compact_date_time(since, offset, settings)
+    )
 }
 
 /// The new-messages bar: `label` (a click sends `on_jump`) on the left, "Mark as read"
@@ -169,7 +173,7 @@ pub fn new_messages_bar<'a, Message: Clone + 'a>(
         .size(BANNER_TEXT_SIZE)
         .font(FONT_SANS_MEDIUM)
         .wrapping(text::Wrapping::None);
-    let action = text(MARK_AS_READ)
+    let action = text(t(MARK_AS_READ))
         .size(BANNER_TEXT_SIZE)
         .font(FONT_SANS_SEMIBOLD)
         .wrapping(text::Wrapping::None);
@@ -203,7 +207,7 @@ pub fn new_messages_bar<'a, Message: Clone + 'a>(
 /// the compact primary button, which sends `on_jump`.
 pub fn jump_to_present_bar<'a, Message: Clone + 'a>(on_jump: Message) -> Element<'a, Message> {
     let jump = button(
-        text(JUMP_TO_PRESENT)
+        text(t(JUMP_TO_PRESENT))
             .size(PILL_TEXT_SIZE)
             .font(FONT_SANS_SEMIBOLD)
             .wrapping(text::Wrapping::None),
@@ -219,7 +223,7 @@ pub fn jump_to_present_bar<'a, Message: Clone + 'a>(on_jump: Message) -> Element
     });
     container(
         row![
-            text(VIEWING_OLDER_MESSAGES)
+            text(t(VIEWING_OLDER_MESSAGES))
                 .size(PILL_TEXT_SIZE)
                 .line_height(1.25)
                 .font(FONT_SANS_MEDIUM)

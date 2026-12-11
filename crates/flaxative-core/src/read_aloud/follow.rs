@@ -207,7 +207,7 @@ fn machine_action(app: &mut App, action: ReadAloudAction, effects: &mut Vec<Effe
         ReadAloudAction::PlaySample => Some(Item {
             source: Source::Sample { account: key },
             kind: Kind::Manual,
-            text: SAMPLE_LINE.to_owned(),
+            text: flaxative_i18n::t(SAMPLE_LINE).to_owned(),
             locale: locale.clone(),
             rate,
         }),

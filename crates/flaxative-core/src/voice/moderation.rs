@@ -14,6 +14,7 @@
 
 use std::collections::VecDeque;
 
+use flaxative_i18n::{msg, t};
 use fluxer_proto::{ChannelType, Snowflake};
 
 use crate::App;
@@ -50,15 +51,15 @@ impl MemberVoiceChange {
     #[must_use]
     pub const fn label(&self) -> &'static str {
         match self {
-            Self::Mute(_) => "Community mute",
-            Self::Deaf(_) => "Community deafen",
+            Self::Mute(_) => msg!("Community mute"),
+            Self::Deaf(_) => msg!("Community deafen"),
             Self::Channel {
                 channel_id: None, ..
-            } => "Disconnect",
+            } => msg!("Disconnect"),
             Self::Channel {
                 channel_id: Some(_),
                 ..
-            } => "Move to…",
+            } => msg!("Move to…"),
         }
     }
 }
@@ -79,7 +80,7 @@ pub enum MemberModerationFailure {
 /// What the original's body says when the code is none of the known ones
 /// (`CommonErrorModalDescriptors.ts:5-8`).
 pub const MODERATION_FAILURE_GENERIC_BODY: &str =
-    "Something went wrong. Please try again in a moment.";
+    msg!("Something went wrong. Please try again in a moment.");
 
 impl MemberModerationFailure {
     /// The failure a refused request reports, by the API's error code.
@@ -103,16 +104,16 @@ impl MemberModerationFailure {
     pub const fn strings(self, change: &MemberVoiceChange) -> (&'static str, &'static str) {
         match self {
             Self::MissingPermissions => (
-                "You can't do that",
-                "You don't have permission to do this to this member.",
+                msg!("You can't do that"),
+                msg!("You don't have permission to do this to this member."),
             ),
             Self::UserNotInVoice => (
-                "They left the call",
-                "This member isn't connected to voice anymore.",
+                msg!("They left the call"),
+                msg!("This member isn't connected to voice anymore."),
             ),
             Self::UnknownMember => (
-                "Member not found",
-                "This member is no longer in the community. Refresh and try again.",
+                msg!("Member not found"),
+                msg!("This member is no longer in the community. Refresh and try again."),
             ),
             Self::Other => (change.label(), MODERATION_FAILURE_GENERIC_BODY),
         }
@@ -142,7 +143,15 @@ pub(crate) struct Moderation {
 /// [`UserAction::DismissModerationFailure`].
 #[must_use]
 pub fn moderation_failure(app: &App) -> Option<ModerationFailureModal> {
-    app.voice.moderation.failure
+    // Kept in source text; translated here, where it is shown.
+    app.voice
+        .moderation
+        .failure
+        .map(|failure| ModerationFailureModal {
+            title: t(failure.title),
+            body: t(failure.body),
+            ..failure
+        })
 }
 
 impl Voice {

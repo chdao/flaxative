@@ -1,0 +1,268 @@
+Search settings…
+YOUR ACCOUNT
+Profile
+Account
+Accounts
+Privacy
+Connections
+Authorized apps
+Blocked users
+Devices
+APP SETTINGS
+Appearance
+Themes
+Notifications
+Chat
+Voice & video
+Accessibility
+Language
+Shortcuts
+Desktop app
+Advanced
+DEVELOPER
+Applications
+Shortcuts
+Custom shortcuts
+Shortcuts are paused while recording.
+Toggle mute
+Add shortcut
+Ctrl
+Shift
+M
+Works while Flaxative is focused
+System-wide: Ctrl+Alt+M
+Toggle deafen
+Add shortcut
+Ctrl
+Shift
+D
+Works while Flaxative is focused
+System-wide: not assigned
+Push to talk
+Add shortcut
+No shortcut set
+Works while Flaxative is focused
+System-wide: F8
+Holding Shift, Ctrl or Alt blocks this shortcut. Add alternates in your system settings.
+Push to mute
+Add shortcut
+No shortcut set
+Works while Flaxative is focused
+System-wide: not assigned
+Toggle voice activity
+Add shortcut
+No shortcut set
+Works while Flaxative is focused
+System-wide: not assigned
+Disconnect from voice
+Add shortcut
+No shortcut set
+Works while Flaxative is focused
+System-wide: not assigned
+Answer the incoming call
+Add shortcut
+Ctrl
+Enter
+Decline the incoming call
+Add shortcut
+Esc
+Toggle the soundboard
+Add shortcut
+Ctrl
+Shift
+B
+Expand or collapse compact call view
+Add shortcut
+Ctrl
+Shift
+V
+Toggle camera
+Add shortcut
+No shortcut set
+Works while Flaxative is focused
+System-wide: not assigned
+Toggle voice overlay
+Add shortcut
+Ctrl
+Shift
+O
+Works while Flaxative is focused
+System-wide: not assigned
+Stream the game I'm playing
+Add shortcut
+No shortcut set
+Works while Flaxative is focused
+System-wide: not assigned
+System-wide shortcuts
+Your desktop runs these shortcuts even while Flaxative is not focused.
+Change in system settings
+Toggle mute
+Ctrl+Alt+M
+Toggle deafen
+Not assigned
+Push to talk
+F8
+Push to mute
+Not assigned
+Toggle voice activity
+Not assigned
+Disconnect from voice
+Not assigned
+Toggle camera
+Not assigned
+Toggle voice overlay
+Not assigned
+Stream the game I'm playing
+Not assigned
+To change the keys, go to System Settings > Keyboard > Shortcuts > Flaxative.
+Each key can run only one system-wide shortcut.
+Your desktop keeps these keys for Flaxative, so other apps can't use them. To use the same key in other apps, turn on direct input device access below.
+On KDE Plasma, push-to-talk through your desktop can let go when you press another key. For dependable push-to-talk, turn on direct input device access.
+Use direct input device access
+Lets Flaxative read your keyboard directly. Your system already allows this.
+Default shortcuts
+Show keyboard shortcuts list
+Ctrl
+/
+Navigation
+Toggle quick switcher
+Ctrl
+K
+Switch between communities
+Ctrl
+Alt
+▲
+Ctrl
+Alt
+▼
+Switch between channels
+Alt
+▲
+Alt
+▼
+Toggle between last community and DMs
+Ctrl
+Alt
+▶
+Move back through viewed channel history
+Alt
+◀
+Move forward through viewed channel history
+Alt
+▶
+Jump between unread channels
+Shift
+Alt
+▲
+Shift
+Alt
+▼
+Jump between unread channels with mentions
+Ctrl
+Shift
+Alt
+▲
+Ctrl
+Shift
+Alt
+▼
+Jump to the current call
+Ctrl
+Shift
+Alt
+V
+Create or join a community
+Ctrl
+Shift
+N
+Switch to previous community or DMs
+Ctrl
+Shift
+Tab
+Switch to next community or DMs
+Ctrl
+Tab
+Go to direct messages
+Ctrl
+1
+Go to first community
+Ctrl
+2
+Go to second community
+Ctrl
+3
+Go to third community
+Ctrl
+4
+Go to fourth community
+Ctrl
+5
+Go to fifth community
+Ctrl
+6
+Go to sixth community
+Ctrl
+7
+Go to seventh community
+Ctrl
+8
+Go to eighth community
+Ctrl
+9
+Chat
+Focus the text area
+Tab
+Upload a file
+Ctrl
+Shift
+U
+Toggle saved media
+Ctrl
+M
+Toggle pinned messages
+Ctrl
+P
+Toggle the inbox
+Ctrl
+I
+Toggle the member list or voice chat
+Ctrl
+U
+Scroll chat up
+Page up
+Scroll chat down
+Page down
+Jump to the oldest unread message
+Shift
+Page up
+Mark channel as read
+Esc
+Mark community as read
+Shift
+Esc
+Mark top inbox channel as read
+Ctrl
+Shift
+E
+Start a group DM
+Ctrl
+Shift
+T
+Copy channel link
+Ctrl
+Shift
+L
+Send voice message
+Ctrl
+Alt
+V
+Miscellaneous
+Search messages
+Ctrl
+F
+Open help
+Ctrl
+Shift
+H
+Other settings
+Not available in Flaxative yet.

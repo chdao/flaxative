@@ -32,6 +32,7 @@
 //! - Overview (`ProfileContent.tsx:35-69`): voice activity, local time, member since, roles,
 //!   connections, and the note ("Note", "Click to add a note").
 
+use flaxative_i18n::{msg, t, tf};
 use fluxer_proto::{
     ChannelType, GuildMember, Permissions, ProfileBadge, Snowflake, Timestamp, UserPartial,
     UserProfileResponse, UserStatus,
@@ -55,20 +56,22 @@ pub const DEFAULT_ACCENT_COLOR: u32 = 0x0046_41d9;
 /// Re-exported from `fluxer-proto` (Community profiles plan, Decision 8).
 pub use fluxer_proto::{MEMBER_AVATAR_UNSET as AVATAR_UNSET, MEMBER_BANNER_UNSET as BANNER_UNSET};
 /// `UserProfileDataWarning.tsx:10`.
-pub const LOAD_FAILED_WARNING: &str = "Unable to load profile banner, badges, and bio.";
+pub const LOAD_FAILED_WARNING: &str = msg!("Unable to load profile banner, badges, and bio.");
 /// `LimitedProfileNotice.tsx:10`.
-pub const LIMITED_NOTICE: &str = "This user has limited their profile. Some details are hidden from people who aren't their friends.";
+pub const LIMITED_NOTICE: &str = msg!(
+    "This user has limited their profile. Some details are hidden from people who aren't their friends."
+);
 /// `RuntimeConfig.productName`.
 pub const PRODUCT_NAME: &str = "Fluxer";
 /// `UserProfileShared.tsx:52-66`.
-pub const LOCAL_TIME_TITLE: &str = "Local time";
-pub const SAME_TIME_AS_YOU: &str = "Same time as you";
+pub const LOCAL_TIME_TITLE: &str = msg!("Local time");
+pub const SAME_TIME_AS_YOU: &str = msg!("Same time as you");
 /// `UserNoteEditor.tsx`.
-pub const NOTE_TITLE: &str = "Note";
-pub const NOTE_PLACEHOLDER: &str = "Click to add a note";
+pub const NOTE_TITLE: &str = msg!("Note");
+pub const NOTE_PLACEHOLDER: &str = msg!("Click to add a note");
 /// `ProfileBody.tsx`, `MutualItemsDescriptors.ts`.
-pub const NO_MUTUAL_FRIENDS: &str = "No mutual friends found.";
-pub const NO_MUTUAL_COMMUNITIES: &str = "No mutual communities found.";
+pub const NO_MUTUAL_FRIENDS: &str = msg!("No mutual friends found.");
+pub const NO_MUTUAL_COMMUNITIES: &str = msg!("No mutual communities found.");
 
 /// What the popout shows while it is open.
 #[derive(Clone, Debug, PartialEq)]
@@ -209,11 +212,11 @@ pub struct ProfileRole {
 /// The tooltip of a pill's remove button (`REMOVE_ROLE_DESCRIPTOR`).
 #[must_use]
 pub fn remove_role_label(name: &str) -> String {
-    format!("Remove role {name}")
+    tf!("Remove role {roleName}", roleName = name)
 }
 
 /// The tooltip of the roles section's add button (`ADD_ROLE_DESCRIPTOR`).
-pub const ADD_ROLE: &str = "Add role";
+pub const ADD_ROLE: &str = msg!("Add role");
 
 /// The footer button.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -252,7 +255,7 @@ pub fn has_guild_profile(app: &App) -> bool {
 
 /// The roles section of a member without roles, for whoever may manage roles
 /// (`UserProfileShared.tsx:453-455`).
-pub const NO_ROLES: &str = "This user has no roles in this community.";
+pub const NO_ROLES: &str = msg!("This user has no roles in this community.");
 
 /// The popout for `key`, opened at `anchor`.
 #[must_use]
@@ -337,22 +340,23 @@ fn model_as(app: &App, key: ProfileKey, anchor: ProfileAnchor, global: bool) -> 
     .into_iter()
     .flatten()
     .find(|name| !name.is_empty())
-    .unwrap_or(crate::selectors::members::UNKNOWN_USER_NAME)
+    .unwrap_or(t(crate::selectors::members::UNKNOWN_USER_NAME))
     .to_owned();
 
     let mut notices = Vec::new();
     if load == ProfileLoad::Failed {
-        notices.push(LOAD_FAILED_WARNING);
+        notices.push(t(LOAD_FAILED_WARNING));
     }
     if profile.is_some_and(|profile| profile.profile_limited) {
-        notices.push(LIMITED_NOTICE);
+        notices.push(t(LIMITED_NOTICE));
     }
 
-    let created = short_date(app.local(user_id.timestamp()));
+    let locale = crate::selectors::settings_pages::time_settings(app).locale;
+    let created = short_date_in(app.local(user_id.timestamp()), locale);
     let member_since = match (guild_id, guild, member) {
         (Some(guild_id), Some(record), Some(member)) => MemberSince::Guild {
             created,
-            joined: short_date(app.local(member.joined_at)),
+            joined: short_date_in(app.local(member.joined_at), locale),
             guild_id,
             guild_name: record.guild.name.clone(),
             guild_icon: endpoints
@@ -603,12 +607,12 @@ pub fn profile_modal(app: &App) -> Option<ProfileModalModel> {
 
     let mut tabs = vec![ProfileTabItem {
         tab: ProfileTab::Overview,
-        label: "Overview".to_owned(),
+        label: t(msg!("Overview")).to_owned(),
     }];
     if !header.bot {
         tabs.push(ProfileTabItem {
             tab: ProfileTab::MutualFriends,
-            label: format!("Mutual friends ({})", mutual_friends.len()),
+            label: tf!("Mutual friends ({count})", count = mutual_friends.len()),
         });
     }
     tabs.push(ProfileTabItem {
@@ -634,8 +638,8 @@ pub fn profile_modal(app: &App) -> Option<ProfileModalModel> {
             .get(&modal.user_id)
             .cloned()
             .unwrap_or_default(),
-        note_title: NOTE_TITLE,
-        note_placeholder: NOTE_PLACEHOLDER,
+        note_title: t(NOTE_TITLE),
+        note_placeholder: t(NOTE_PLACEHOLDER),
     };
 
     Some(ProfileModalModel {
@@ -647,19 +651,19 @@ pub fn profile_modal(app: &App) -> Option<ProfileModalModel> {
         overview,
         mutual_friends,
         mutual_places: groups.into_iter().chain(guilds).collect(),
-        empty_friends: NO_MUTUAL_FRIENDS,
-        empty_places: NO_MUTUAL_COMMUNITIES,
+        empty_friends: t(NO_MUTUAL_FRIENDS),
+        empty_places: t(NO_MUTUAL_COMMUNITIES),
     })
 }
 
 /// `getMutualItemsDescriptor(.., includeCount: true)`.
 fn mutual_places_label(communities: usize, groups: usize) -> String {
-    let kind = match (communities > 0, groups > 0) {
-        (true, true) => "places",
-        (false, true) => "groups",
-        _ => "communities",
-    };
-    format!("Mutual {kind} ({})", communities + groups)
+    let count = communities + groups;
+    match (communities > 0, groups > 0) {
+        (true, true) => tf!("Mutual places ({count})", count = count),
+        (false, true) => tf!("Mutual groups ({count})", count = count),
+        _ => tf!("Mutual communities ({count})", count = count),
+    }
 }
 
 /// The badges as drawn (`profileBadgeImageUrl`).
@@ -751,9 +755,19 @@ pub fn local_time(app: &App, offset_minutes: i32) -> LocalTime {
     let viewer_minutes = viewer.whole_minutes();
     let difference = i64::from(offset_minutes) - i64::from(viewer_minutes);
     let relative = match difference.cmp(&0) {
-        std::cmp::Ordering::Equal => SAME_TIME_AS_YOU.to_owned(),
-        std::cmp::Ordering::Greater => format!("{} ahead of you", offset_duration(difference)),
-        std::cmp::Ordering::Less => format!("{} behind you", offset_duration(difference)),
+        std::cmp::Ordering::Equal => t(SAME_TIME_AS_YOU).to_owned(),
+        std::cmp::Ordering::Greater => {
+            tf!(
+                "{duration} ahead of you",
+                duration = offset_duration(difference)
+            )
+        }
+        std::cmp::Ordering::Less => {
+            tf!(
+                "{duration} behind you",
+                duration = offset_duration(difference)
+            )
+        }
     };
     LocalTime {
         // `now + offset` is already the profile's wall clock, so it is written as UTC.
@@ -777,17 +791,20 @@ fn at_offset(now: Timestamp, offset_minutes: i32) -> OffsetDateTime {
 fn offset_duration(minutes: i64) -> String {
     let minutes = minutes.unsigned_abs();
     let (hours, rest) = (minutes / 60, minutes % 60);
-    let plural = |count: u64, unit: &str| {
-        if count == 1 {
-            format!("{count} {unit}")
-        } else {
-            format!("{count} {unit}s")
-        }
-    };
     match (hours, rest) {
-        (0, rest) => plural(rest, "minute"),
-        (hours, 0) => plural(hours, "hour"),
-        (hours, rest) => format!("{} {}", plural(hours, "hour"), plural(rest, "minute")),
+        (0, minutes) => tf!(
+            "{minutes, plural, one {# minute} other {# minutes}}",
+            minutes = minutes
+        ),
+        (hours, 0) => tf!(
+            "{hours, plural, one {# hour} other {# hours}}",
+            hours = hours
+        ),
+        (hours, minutes) => tf!(
+            "{hours, plural, one {# hour} other {# hours}} {minutes, plural, one {# minute} other {# minutes}}",
+            hours = hours,
+            minutes = minutes
+        ),
     }
 }
 
@@ -879,18 +896,24 @@ pub fn user_tag(user: &UserPartial, unique_usernames: bool) -> String {
 /// English, e.g. `Mar 4, 2024`.
 #[must_use]
 pub fn short_date(at: OffsetDateTime) -> String {
-    const MONTHS: [&str; 12] = [
-        "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec",
-    ];
-    let month = MONTHS[usize::from(u8::from(at.month())) - 1];
-    format!("{month} {}, {}", at.day(), at.year())
+    short_date_in(at, crate::format::FormatLocale::EN_US)
+}
+
+/// [`short_date`] written in `locale` (the account's regional format).
+#[must_use]
+pub fn short_date_in(at: OffsetDateTime, locale: crate::format::FormatLocale) -> String {
+    crate::time::format::short_date(
+        at,
+        at.offset(),
+        crate::time::TimeSettings::default().with_locale(locale),
+    )
 }
 
 /// A user the client has never seen and whose profile has not arrived.
 fn unknown_user(id: Snowflake) -> UserPartial {
     UserPartial {
         id,
-        username: crate::selectors::members::UNKNOWN_USER_NAME.to_owned(),
+        username: t(crate::selectors::members::UNKNOWN_USER_NAME).to_owned(),
         discriminator: "0000".to_owned(),
         global_name: None,
         avatar: None,

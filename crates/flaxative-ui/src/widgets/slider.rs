@@ -96,14 +96,17 @@ pub fn stops<'a, Message: Clone + 'a>(
     .height(HEIGHT);
     row![
         track,
-        text(format(value))
-            .size(VALUE_SIZE)
-            .line_height(Pixels(HEIGHT))
-            .width(VALUE_WIDTH)
-            .align_x(alignment::Horizontal::Right)
-            .style(|theme: &Theme| text::Style {
-                color: Some(theme.colors().text_primary_muted),
-            }),
+        // Right-aligned without the text's own alignment in a right-to-left language, where
+        // it draws nothing (`fonts::align_right`).
+        container(crate::theme::fonts::align_right(
+            text(format(value))
+                .size(VALUE_SIZE)
+                .line_height(Pixels(HEIGHT))
+                .style(|theme: &Theme| text::Style {
+                    color: Some(theme.colors().text_primary_muted),
+                }),
+        ))
+        .width(VALUE_WIDTH),
     ]
     .spacing(VALUE_GAP)
     .width(Fill)

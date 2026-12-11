@@ -63,6 +63,7 @@ use flaxative_core::admin::{AdminAction, FieldEdit, FormAction, ImageValue};
 use flaxative_core::chat::GifView;
 use flaxative_core::chat::port::{FileRef, FileSource};
 use flaxative_core::{App, UserAction};
+use flaxative_i18n::{msg, t, tf};
 use fluxer_proto::Snowflake;
 use fluxer_proto::models::MessageNotifications;
 use iced::widget::image::Handle;
@@ -82,59 +83,65 @@ use crate::widgets::text_input::{error_text, field, input, synced};
 use crate::widgets::{avatar, button as buttons, modal};
 
 /// The section titles (`<Trans>` of each section).
-pub const BRANDING: &str = "Branding";
-pub const IDLE_SETTINGS: &str = "Idle settings";
-pub const SYSTEM_WELCOME: &str = "System & welcome";
-pub const DEFAULT_NOTIFICATIONS: &str = "Default notifications";
+pub const BRANDING: &str = msg!("Branding");
+pub const IDLE_SETTINGS: &str = msg!("Idle settings");
+pub const SYSTEM_WELCOME: &str = msg!("System & welcome");
+pub const DEFAULT_NOTIFICATIONS: &str = msg!("Default notifications");
 /// `ADVANCED_DESCRIPTOR`: the collapsed group at the end (`index.tsx`).
-pub const ADVANCED: &str = "Advanced";
-pub const TEXT_CHANNEL_NAMES: &str = "Text channel names";
-pub const OWNER_CROWN: &str = "Community owner crown";
+pub const ADVANCED: &str = msg!("Advanced");
+pub const TEXT_CHANNEL_NAMES: &str = msg!("Text channel names");
+pub const OWNER_CROWN: &str = msg!("Community owner crown");
 /// `GuildIconUploadField.tsx`.
-pub const ICON: &str = "Icon";
-pub const UPLOAD_ICON: &str = "Upload icon";
-pub const REMOVE: &str = "Remove";
+pub const ICON: &str = msg!("Icon");
+pub const UPLOAD_ICON: &str = msg!("Upload icon");
+pub const REMOVE: &str = msg!("Remove");
 /// `BrandingSection.tsx`.
-pub const NAME: &str = "Name";
-pub const NAME_PLACEHOLDER: &str = "My awesome community";
-pub const DETACHED_BANNER: &str = "Detached banner";
+pub const NAME: &str = msg!("Name");
+pub const NAME_PLACEHOLDER: &str = msg!("My awesome community");
+pub const DETACHED_BANNER: &str = msg!("Detached banner");
 pub const DETACHED_BANNER_DESCRIPTION: &str =
-    "Shows the banner in its own section below the community header.";
+    msg!("Shows the banner in its own section below the community header.");
 /// `GuildBannerUploadField.tsx`.
-pub const BANNER: &str = "Banner";
-pub const UPLOAD_BANNER: &str = "Upload banner";
-pub const NO_BANNER: &str = "No community banner";
+pub const BANNER: &str = msg!("Banner");
+pub const UPLOAD_BANNER: &str = msg!("Upload banner");
+pub const NO_BANNER: &str = msg!("No community banner");
 /// `IdleSettingsSection.tsx`.
-pub const AFK_CHANNEL: &str = "AFK / idle channel";
-pub const NO_AFK_CHANNEL: &str = "No AFK channel";
-pub const AFK_TIMEOUT: &str = "AFK timeout";
+pub const AFK_CHANNEL: &str = msg!("AFK / idle channel");
+pub const NO_AFK_CHANNEL: &str = msg!("No AFK channel");
+pub const AFK_TIMEOUT: &str = msg!("AFK timeout");
 /// `SystemWelcomeSection.tsx`.
-pub const DESTINATION_CHANNEL: &str = "Destination channel";
-pub const NO_SYSTEM_CHANNEL: &str = "No system channel";
-pub const HIDE_JOIN_MESSAGES: &str = "Hide join messages";
+pub const DESTINATION_CHANNEL: &str = msg!("Destination channel");
+pub const NO_SYSTEM_CHANNEL: &str = msg!("No system channel");
+pub const HIDE_JOIN_MESSAGES: &str = msg!("Hide join messages");
 /// `DefaultNotificationsSection.tsx`.
-pub const NOTIFICATION_SETTINGS: &str = "Default notification settings";
-pub const ALL_MESSAGES: &str = "All messages";
-pub const MENTIONS_ONLY: &str = "Mentions only";
+pub const NOTIFICATION_SETTINGS: &str = msg!("Default notification settings");
+pub const ALL_MESSAGES: &str = msg!("All messages");
+pub const MENTIONS_ONLY: &str = msg!("Mentions only");
 /// `TextChannelNamesSection.tsx`.
-pub const FLEXIBLE_NAMES: &str = "Allow flexible text channel names";
-pub const FLEXIBLE_NAMES_DESCRIPTION: &str = "Allow capital letters and spaces in text channel names. Off restricts names to lowercase with hyphens and underscores.";
+pub const FLEXIBLE_NAMES: &str = msg!("Allow flexible text channel names");
+pub const FLEXIBLE_NAMES_DESCRIPTION: &str = msg!(
+    "Allow capital letters and spaces in text channel names. Off restricts names to lowercase with hyphens and underscores."
+);
 /// `OwnerCrownSection.tsx`.
-pub const HIDE_OWNER_CROWN: &str = "Hide community owner crown";
+pub const HIDE_OWNER_CROWN: &str = msg!("Hide community owner crown");
 /// `AssetCropModal.tsx` for `AssetType.GUILD_ICON` (minimum 256 × 256).
-pub const CROP_TITLE: &str = "Crop community icon";
-pub const CROP_DESCRIPTION: &str = "Drag to reposition your community icon and use the scroll wheel or pinch to zoom. The recommended minimum size is 256×256 pixels.";
+pub const CROP_TITLE: &str = msg!("Crop community icon");
+pub const CROP_DESCRIPTION: &str = msg!(
+    "Drag to reposition your community icon and use the scroll wheel or pinch to zoom. The recommended minimum size is 256×256 pixels."
+);
 /// `AssetCropModal.tsx` for `AssetType.GUILD_BANNER` (minimum 960 × 540).
-pub const BANNER_CROP_TITLE: &str = "Crop banner";
-pub const BANNER_CROP_DESCRIPTION: &str = "Drag to reposition your banner and use the scroll wheel or pinch to zoom. The recommended minimum size is 960×540 pixels (16:9).";
-pub const SAVE_BANNER: &str = "Save banner";
+pub const BANNER_CROP_TITLE: &str = msg!("Crop banner");
+pub const BANNER_CROP_DESCRIPTION: &str = msg!(
+    "Drag to reposition your banner and use the scroll wheel or pinch to zoom. The recommended minimum size is 960×540 pixels (16:9)."
+);
+pub const SAVE_BANNER: &str = msg!("Save banner");
 /// The source picker's titles (`CHANGE_ICON_DESCRIPTOR`, `CHANGE_BANNER_DESCRIPTOR`).
-pub const CHANGE_ICON: &str = "Change icon";
-pub const CHANGE_BANNER: &str = "Change banner";
+pub const CHANGE_ICON: &str = msg!("Change icon");
+pub const CHANGE_BANNER: &str = msg!("Change banner");
 /// `CHOOSE_A_GIF_DESCRIPTOR`: the GIF picker's modal.
-pub const CHOOSE_A_GIF: &str = "Choose a GIF";
+pub const CHOOSE_A_GIF: &str = msg!("Choose a GIF");
 /// `INVALID_IMAGE_TRY_ANOTHER_DESCRIPTOR`: a chosen GIF that could not be downloaded.
-pub const INVALID_IMAGE: &str = "That image is invalid. Try another one.";
+pub const INVALID_IMAGE: &str = msg!("That image is invalid. Try another one.");
 /// The GIF provider's name on its card when the instance names none
 /// (`DEFAULT_GIF_PROVIDER_INFO`'s).
 pub const GIF_PROVIDER_FALLBACK: &str = "GIFs";
@@ -149,8 +156,8 @@ pub const DOWNLOAD_CANDIDATES_MAX: usize = 8;
 const GIF_FORMATS: [&str; 3] = ["gif", "tinygif", "nanogif"];
 
 /// The confirmation before an animated picture is used uncropped.
-pub const CONTINUE: &str = "Continue";
-pub const CANCEL: &str = "Cancel";
+pub const CONTINUE: &str = msg!("Continue");
+pub const CANCEL: &str = msg!("Cancel");
 /// `AVATAR_RECOMMENDED_SIZE_LABEL`; the banner's minimum (`GUILD_BANNER`) and aspect
 /// (`WIDE_IMAGE_ASPECT_RATIO_LABEL`).
 const ICON_RECOMMENDED: &str = "512×512px";
@@ -863,18 +870,30 @@ pub fn upload_hint(slot: Slot, field: &ImageField) -> String {
     };
     let max = crate::widgets::message_content::file_card::format_size(field.max_size);
     match slot {
-        Slot::Icon => format!("{formats}. Max {max}. Recommended: {ICON_RECOMMENDED}"),
-        Slot::Banner => {
-            format!("{formats}. Max {max}. Minimum: {BANNER_MINIMUM} ({BANNER_ASPECT})")
-        }
+        Slot::Icon => tf!(
+            msg!("{formats}. Max {maxSize}. Recommended: {recommendedSize}"),
+            formats = formats,
+            maxSize = max,
+            recommendedSize = ICON_RECOMMENDED
+        ),
+        Slot::Banner => tf!(
+            msg!("{formats}. Max {maxSize}. Minimum: {minimumSize} ({aspectRatio})"),
+            formats = formats,
+            maxSize = max,
+            minimumSize = BANNER_MINIMUM,
+            aspectRatio = BANNER_ASPECT
+        ),
     }
 }
 
 /// The confirmation's text (`CROPPING_ANIMATED_FILES_ISN_T_SUPPORTED_YET_THE_DESCRIPTOR`).
 #[must_use]
 pub fn animated_notice(format: &str) -> String {
-    format!(
-        "Cropping animated {format} files isn't supported yet. The original image will be used."
+    tf!(
+        msg!(
+            "Cropping animated {format} files isn't supported yet. The original image will be used."
+        ),
+        format = format
     )
 }
 
@@ -895,10 +914,10 @@ pub fn over<'a, M: Clone + 'a>(
             Slot::Banner => model.banner.as_ref(),
         };
         if let Some(field) = field {
-            let title = match slot {
+            let title = t(match slot {
                 Slot::Icon => CHANGE_ICON,
                 Slot::Banner => CHANGE_BANNER,
-            };
+            });
             let gif = gif_allowed(app, slot).then(|| gif_card(app, map(Message::ChooseGif)));
             let card = crate::widgets::asset_source::view(
                 title,
@@ -916,11 +935,11 @@ pub fn over<'a, M: Clone + 'a>(
     }
     if state.gif_failed {
         let card = modal::card(
-            IMAGE_REFUSED,
+            t(IMAGE_REFUSED),
             Some(map(Message::DismissGifFailed)),
-            modal::description(INVALID_IMAGE.to_owned()),
+            modal::description(t(INVALID_IMAGE).to_owned()),
             vec![
-                buttons::primary(CLOSE)
+                buttons::primary(t(CLOSE))
                     .on_press(map(Message::DismissGifFailed))
                     .into(),
             ],
@@ -929,19 +948,19 @@ pub fn over<'a, M: Clone + 'a>(
         return modal::over(screen, card, map(Message::DismissGifFailed));
     }
     if let Some(pick) = &state.animated {
-        let title = match pick.slot {
+        let title = t(match pick.slot {
             Slot::Icon => CROP_TITLE,
             Slot::Banner => BANNER_CROP_TITLE,
-        };
+        });
         let card = modal::card(
             title,
             Some(map(Message::DropAnimated)),
             modal::description(animated_notice(pick.format)),
             vec![
-                buttons::secondary(CANCEL)
+                buttons::secondary(t(CANCEL))
                     .on_press(map(Message::DropAnimated))
                     .into(),
-                buttons::primary(CONTINUE)
+                buttons::primary(t(CONTINUE))
                     .on_press(map(Message::UseAnimated))
                     .into(),
             ],
@@ -952,13 +971,13 @@ pub fn over<'a, M: Clone + 'a>(
     if let Some(open) = &state.crop {
         let card = match open.slot {
             Slot::Icon => {
-                group_settings::crop_view_titled(&open.crop, CROP_TITLE, CROP_DESCRIPTION)
+                group_settings::crop_view_titled(&open.crop, t(CROP_TITLE), t(CROP_DESCRIPTION))
             }
             Slot::Banner => group_settings::crop_view_labelled(
                 &open.crop,
-                BANNER_CROP_TITLE,
-                BANNER_CROP_DESCRIPTION,
-                SAVE_BANNER,
+                t(BANNER_CROP_TITLE),
+                t(BANNER_CROP_DESCRIPTION),
+                t(SAVE_BANNER),
             ),
         }
         .map(move |message| map(Message::Crop(message)));
@@ -970,11 +989,11 @@ pub fn over<'a, M: Clone + 'a>(
     }
     if let Some(error) = refusal(state, app) {
         let card = modal::card(
-            IMAGE_REFUSED,
+            t(IMAGE_REFUSED),
             Some(map(Message::DismissError)),
             modal::description(error.to_owned()),
             vec![
-                buttons::primary(CLOSE)
+                buttons::primary(t(CLOSE))
                     .on_press(map(Message::DismissError))
                     .into(),
             ],
@@ -1022,7 +1041,7 @@ pub fn gif_picker_modal<'a, M: Clone + 'a>(
         .spacing(GIF_HEADER_GAP)
         .height(GIF_BODY_HEIGHT);
     modal::card(
-        CHOOSE_A_GIF,
+        t(CHOOSE_A_GIF),
         Some(close),
         body.into(),
         Vec::new(),
@@ -1065,14 +1084,14 @@ pub fn view<'a>(
         .spacing(BRANDING_GAP)
         .push(icon_field(app, guild_id, model, state, media));
     branding = branding.push(field(
-        NAME,
-        synced(NAME_PLACEHOLDER, &model.name).on_input(Message::Name),
+        t(NAME),
+        synced(t(NAME_PLACEHOLDER), &model.name).on_input(Message::Name),
         model.errors.name.clone(),
     ));
     if let Some(on) = model.detached_banner {
         branding = branding.push(switch(
-            DETACHED_BANNER,
-            Some(DETACHED_BANNER_DESCRIPTION),
+            t(DETACHED_BANNER),
+            Some(t(DETACHED_BANNER_DESCRIPTION)),
             on,
             Message::DetachedBanner,
         ));
@@ -1089,11 +1108,11 @@ pub fn view<'a>(
     }
 
     let afk_choices: Vec<Choice<Option<Snowflake>>> =
-        channel_choices(NO_AFK_CHANNEL, &model.afk_channels);
+        channel_choices(t(NO_AFK_CHANNEL), &model.afk_channels);
     let timeouts: Vec<Choice<u32>> = timeout_choices(model.afk_timeout);
     let idle = column![
         compact_row(
-            AFK_CHANNEL,
+            t(AFK_CHANNEL),
             WIDE,
             form::select(
                 &afk_choices,
@@ -1103,16 +1122,16 @@ pub fn view<'a>(
             .into(),
         ),
         compact_row(
-            AFK_TIMEOUT,
+            t(AFK_TIMEOUT),
             MEDIUM,
             form::dropdown(&timeouts, &model.afk_timeout, MEDIUM, Message::AfkTimeout),
         ),
     ];
 
-    let system_choices = channel_choices(NO_SYSTEM_CHANNEL, &model.system_channels);
+    let system_choices = channel_choices(t(NO_SYSTEM_CHANNEL), &model.system_channels);
     let system = column![
         compact_row(
-            DESTINATION_CHANNEL,
+            t(DESTINATION_CHANNEL),
             WIDE,
             form::select(
                 &system_choices,
@@ -1122,7 +1141,7 @@ pub fn view<'a>(
             .into(),
         ),
         switch(
-            HIDE_JOIN_MESSAGES,
+            t(HIDE_JOIN_MESSAGES),
             None,
             model.hide_join_messages,
             Message::HideJoinMessages,
@@ -1130,8 +1149,8 @@ pub fn view<'a>(
     ];
 
     let levels = [
-        Choice::new(MessageNotifications::AllMessages, ALL_MESSAGES),
-        Choice::new(MessageNotifications::OnlyMentions, MENTIONS_ONLY),
+        Choice::new(MessageNotifications::AllMessages, t(ALL_MESSAGES)),
+        Choice::new(MessageNotifications::OnlyMentions, t(MENTIONS_ONLY)),
     ];
     let level: Element<'a, Message> = if model.notifications_forced {
         // `disabled={guild.isLargeGuild}`: the value shown, not to be changed.
@@ -1149,13 +1168,13 @@ pub fn view<'a>(
     let notifications = Column::new()
         .spacing(DARK.spacing.s4)
         .push(model.notifications_forced.then(warning))
-        .push(compact_row(NOTIFICATION_SETTINGS, MEDIUM, level));
+        .push(compact_row(t(NOTIFICATION_SETTINGS), MEDIUM, level));
 
     let mut page = column![
-        form::section(BRANDING, None, Some(branding.into())),
-        form::section(IDLE_SETTINGS, None, Some(idle.into())),
-        form::section(SYSTEM_WELCOME, None, Some(system.into())),
-        form::section(DEFAULT_NOTIFICATIONS, None, Some(notifications.into())),
+        form::section(t(BRANDING), None, Some(branding.into())),
+        form::section(t(IDLE_SETTINGS), None, Some(idle.into())),
+        form::section(t(SYSTEM_WELCOME), None, Some(system.into())),
+        form::section(t(DEFAULT_NOTIFICATIONS), None, Some(notifications.into())),
         advanced_header(state.advanced),
     ]
     .spacing(SECTIONS_GAP)
@@ -1164,20 +1183,20 @@ pub fn view<'a>(
         page = page.push(
             column![
                 form::section(
-                    TEXT_CHANNEL_NAMES,
+                    t(TEXT_CHANNEL_NAMES),
                     None,
                     Some(switch(
-                        FLEXIBLE_NAMES,
-                        Some(FLEXIBLE_NAMES_DESCRIPTION),
+                        t(FLEXIBLE_NAMES),
+                        Some(t(FLEXIBLE_NAMES_DESCRIPTION)),
                         model.flexible_channel_names,
                         Message::FlexibleChannelNames,
                     )),
                 ),
                 form::section(
-                    OWNER_CROWN,
+                    t(OWNER_CROWN),
                     None,
                     Some(switch(
-                        HIDE_OWNER_CROWN,
+                        t(HIDE_OWNER_CROWN),
                         None,
                         model.hide_owner_crown,
                         Message::HideOwnerCrown,
@@ -1222,14 +1241,13 @@ fn channel_choices(none: &str, channels: &[ChannelChoice]) -> Vec<Choice<Option<
 fn timeout_choices(current: u32) -> Vec<Choice<u32>> {
     let mut choices: Vec<Choice<u32>> = AFK_TIMEOUTS
         .iter()
-        .map(|(seconds, label)| Choice::new(*seconds, *label))
+        .map(|(seconds, label)| Choice::new(*seconds, t(label)))
         .collect();
     if !AFK_TIMEOUTS.iter().any(|(seconds, _)| *seconds == current) {
-        let label = if current == 1 {
-            "1 second".to_owned()
-        } else {
-            format!("{current} seconds")
-        };
+        let label = tf!(
+            msg!("{seconds, plural, one {# second} other {# seconds}}"),
+            seconds = current
+        );
         choices.insert(0, Choice::new(current, label));
     }
     choices
@@ -1290,7 +1308,7 @@ fn warning<'a>() -> Element<'a, Message> {
                 .style(|theme: &Theme, _| svg::Style {
                     color: Some(theme.colors().status_warning),
                 }),
-            text(LARGE_GUILD_NOTIFICATIONS)
+            text(t(LARGE_GUILD_NOTIFICATIONS))
                 .size(14)
                 .line_height(Pixels(20.0))
                 .width(Fill),
@@ -1316,7 +1334,7 @@ fn warning<'a>() -> Element<'a, Message> {
 fn advanced_header<'a>(open: bool) -> Element<'a, Message> {
     button(
         row![
-            text(ADVANCED)
+            text(t(ADVANCED))
                 .size(18)
                 .line_height(1.3)
                 .font(FONT_SANS_SEMIBOLD)
@@ -1406,11 +1424,11 @@ fn icon_field<'a>(
     };
     let actions = Column::new()
         .spacing(BUTTONS_GAP)
-        .push(small(UPLOAD_ICON, true, Message::Upload(Slot::Icon)))
-        .push(has_image(&model.icon).then(|| small(REMOVE, false, Message::Remove(Slot::Icon))));
+        .push(small(t(UPLOAD_ICON), true, Message::Upload(Slot::Icon)))
+        .push(has_image(&model.icon).then(|| small(t(REMOVE), false, Message::Remove(Slot::Icon))));
     // `form.formState.errors.icon` under the field (#749).
     column![
-        field_label(ICON),
+        field_label(t(ICON)),
         container(row![preview, actions].spacing(ICON_GAP).align_y(Center))
             .height(Length::Shrink)
             .center_y(ICON_ROW_MIN),
@@ -1443,7 +1461,7 @@ fn banner_field<'a>(
             .height(BANNER_PREVIEW_HEIGHT)
             .content_fit(ContentFit::Contain)
             .into(),
-        None => text(if has_image(banner) { "" } else { NO_BANNER })
+        None => text(if has_image(banner) { "" } else { t(NO_BANNER) })
             .size(13)
             .style(palette::text::muted)
             .into(),
@@ -1458,11 +1476,11 @@ fn banner_field<'a>(
             border: border::rounded(8),
             ..container::Style::default()
         });
-    let actions = row![small(UPLOAD_BANNER, true, Message::Upload(Slot::Banner))]
-        .push(has_image(banner).then(|| small(REMOVE, false, Message::Remove(Slot::Banner))))
+    let actions = row![small(t(UPLOAD_BANNER), true, Message::Upload(Slot::Banner))]
+        .push(has_image(banner).then(|| small(t(REMOVE), false, Message::Remove(Slot::Banner))))
         .spacing(BUTTONS_GAP);
     column![
-        field_label(BANNER),
+        field_label(t(BANNER)),
         row![actions, space().width(Fill), preview]
             .spacing(ICON_GAP)
             .align_y(Center),

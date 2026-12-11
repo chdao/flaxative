@@ -8,12 +8,14 @@
 //! `ToggleSelfDeaf`, `LeaveVoice`). The `flaxative-status-api` crate parses the ops and the
 //! runtime hands each one to [`companion_action`], then applies the action it returns.
 
+use flaxative_i18n::{msg, tf};
+
 use crate::app::App;
 use crate::event::UserAction;
 use crate::voice::VoiceConnection;
 
 /// The label of the control switch (a new string, spec §11).
-pub const CONTROL_SWITCH: &str = "Let companion apps control your voice";
+pub const CONTROL_SWITCH: &str = msg!("Let companion apps control your voice");
 
 /// A control op a companion app sent over the status API's WebSocket (spec §11:
 /// `set_mute`, `set_deaf`, `toggle_mute`, `toggle_deaf`, `disconnect`).
@@ -61,7 +63,10 @@ pub fn companion_action(app: &App, op: CompanionOp) -> Option<UserAction> {
 /// (`DesktopStatusApiSection.tsx`, `PORT_IN_USE_DESCRIPTOR`).
 #[must_use]
 pub fn port_warning(port: u16) -> String {
-    format!("The status API can't start because another program is using port {port}.")
+    tf!(
+        "The status API can't start because another program is using port {port}.",
+        port = port
+    )
 }
 
 /// What the Companion apps section shows of the status API's state. The connection URL and

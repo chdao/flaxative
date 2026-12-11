@@ -1,0 +1,35 @@
+Search settings…
+YOUR ACCOUNT
+Profile
+Account
+Accounts
+Privacy
+Connections
+Authorized apps
+Blocked users
+Devices
+APP SETTINGS
+Appearance
+Themes
+Notifications
+Chat
+Voice & video
+Accessibility
+Language
+Shortcuts
+Desktop app
+Advanced
+DEVELOPER
+Applications
+Embed debugger
+Design system
+Appearance
+Keyboard hints
+Keybind hints in tooltips
+Voice channel join behavior
+Confirmation or double-click for community voice joins
+Require double-click to join voice channels
+Confirm before joining voice channels
+Developer
+Developer mode
+Enable developer mode

@@ -12,6 +12,7 @@ use std::time::Duration;
 
 use flaxative_core::social::{BlockedUserRow, BlockedUsersModel, FriendButton, blocked_users};
 use flaxative_core::{App, ProfileTab, UserAction};
+use flaxative_i18n::{msg, t};
 use fluxer_proto::Snowflake;
 use iced::widget::text::Wrapping;
 use iced::widget::{Column, button, column, container, row, svg, text};
@@ -27,9 +28,9 @@ use crate::widgets::context_menu::{self, Item, Menu};
 use crate::widgets::{avatar, popout};
 
 /// `VIEW_PROFILE_DESCRIPTOR`, `COPY_USERNAME_DESCRIPTOR`, `COPY_USER_ID_DESCRIPTOR`.
-pub const VIEW_PROFILE: &str = "View profile";
-pub const COPY_USERNAME: &str = "Copy username";
-pub const COPY_USER_ID: &str = "Copy user ID";
+pub const VIEW_PROFILE: &str = msg!("View profile");
+pub const COPY_USERNAME: &str = msg!("Copy username");
+pub const COPY_USER_ID: &str = msg!("Copy user ID");
 
 /// `StatusAwareAvatar size={32}`.
 const AVATAR: f32 = 32.0;
@@ -252,8 +253,8 @@ pub fn menu_over<'a, M: Clone + 'a>(
     let Some((user, anchor)) = state.menu else {
         return base;
     };
-    let action = |label: &str, message: Message| Item::Action {
-        label: label.to_owned(),
+    let action = |label: &'static str, message: Message| Item::Action {
+        label: t(label).to_owned(),
         on_press: wrap(message),
         danger: false,
         hint: None,

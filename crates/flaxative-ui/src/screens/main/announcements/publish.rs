@@ -13,20 +13,23 @@
 use flaxative_core::App;
 use flaxative_core::chat::{ActionsModel, MenuGroup, MenuItem, MessageAction};
 use flaxative_core::selectors::{announcement_actions, message_actions};
+use flaxative_i18n::msg;
 use fluxer_proto::Snowflake;
 
 /// `PUBLISH_DESCRIPTOR` (`MessageActionBar.tsx`), `PUBLISH_MESSAGE_DESCRIPTOR`
 /// (`MessageActionMenu.tsx`).
-pub const PUBLISH: &str = "Publish";
+pub const PUBLISH: &str = msg!("Publish");
 /// `PUBLISHED_DESCRIPTOR`: the disabled item of a published message.
-pub const PUBLISHED: &str = "Published";
+pub const PUBLISHED: &str = msg!("Published");
 /// `PUBLISH_MESSAGE_TITLE_DESCRIPTOR`.
-pub const CONFIRM_TITLE: &str = "Publish this message?";
+pub const CONFIRM_TITLE: &str = msg!("Publish this message?");
 /// `PUBLISH_MESSAGE_DESCRIPTION_DESCRIPTOR`.
-pub const CONFIRM_BODY: &str = "Every community that follows this channel gets a copy. If you \
-                                edit or delete it later, the copies change too.";
+pub const CONFIRM_BODY: &str = msg!(
+    "Every community that follows this channel gets a copy. If you \
+                                edit or delete it later, the copies change too."
+);
 /// The confirm's button (`PUBLISH_DESCRIPTOR` of the modal).
-pub const CONFIRM_PRIMARY: &str = "Publish";
+pub const CONFIRM_PRIMARY: &str = msg!("Publish");
 
 /// The items of the interaction group of the context menu.
 const INTERACTION: [MessageAction; 4] = [

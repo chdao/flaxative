@@ -25,6 +25,7 @@
 //! community each time it opens, and Escape (or the X) first cancels a confirm of the card.
 
 use flaxative_core::{App, UserAction};
+use flaxative_i18n::{msg, t};
 use fluxer_proto::Snowflake;
 use iced::widget::{column, container, row, scrollable, text};
 use iced::{Alignment, Fill, Length, Pixels};
@@ -43,10 +44,11 @@ use flaxative_core::selectors::cosmetics::personal_card;
 pub const TITLE: &str = flaxative_core::menus::guild::EDIT_COMMUNITY_PROFILE;
 /// The line of the row above the sections: what the community's profile page edits
 /// (Flaxative's own words, Community profiles spec §5.9; the sheet is Flaxative's own).
-pub const PROFILE_FIELDS_LINE: &str = "Nickname, avatar, banner, bio, pronouns and accent color";
+pub const PROFILE_FIELDS_LINE: &str =
+    msg!("Nickname, avatar, banner, bio, pronouns and accent color");
 /// The row's button: closes the sheet and opens Settings → Profile with the community as
 /// the scope (Flaxative's own words, Community profiles spec §5.9).
-pub const EDIT_IN_PROFILE_SETTINGS: &str = "Edit in Profile settings";
+pub const EDIT_IN_PROFILE_SETTINGS: &str = msg!("Edit in Profile settings");
 /// The row's line: as the community's name under the title.
 const LINK_SIZE: f32 = 14.0;
 const LINK_LINE: f32 = 20.0;
@@ -274,28 +276,28 @@ pub fn card_keyed<'a>(
         status,
         cosmetics_picker::action(
             app,
-            REMOVE,
+            t(REMOVE),
             false,
             cosmetics_picker::can_remove(&state.picker, app, guild),
             cosmetics_picker::Message::Remove,
         ),
         cosmetics_picker::action(
             app,
-            USE_IN_ALL_COMMUNITIES,
+            t(USE_IN_ALL_COMMUNITIES),
             false,
             cosmetics_picker::can_use_everywhere(&state.picker, app, Some(guild)),
             cosmetics_picker::Message::Everywhere,
         ),
         cosmetics_picker::action(
             app,
-            SAVE,
+            t(SAVE),
             true,
             cosmetics_picker::can_save(&state.picker, app, Some(guild)),
             cosmetics_picker::Message::Save,
         ),
     ];
     Some(modal::card(
-        TITLE,
+        t(TITLE),
         Some(Message::Close),
         content,
         footer
@@ -309,14 +311,14 @@ pub fn card_keyed<'a>(
 /// The row above the sections: [`PROFILE_FIELDS_LINE`] and the [`EDIT_IN_PROFILE_SETTINGS`]
 /// button, off while the card's upload is on its way ([`Message::EditInSettings`]).
 fn link_row<'a>(enabled: bool) -> Element<'a, Message> {
-    let button = buttons::secondary(EDIT_IN_PROFILE_SETTINGS).width(Length::Shrink);
+    let button = buttons::secondary(t(EDIT_IN_PROFILE_SETTINGS)).width(Length::Shrink);
     let button = if enabled {
         button.on_press(Message::EditInSettings)
     } else {
         button
     };
     row![
-        text(PROFILE_FIELDS_LINE)
+        text(t(PROFILE_FIELDS_LINE))
             .size(LINK_SIZE)
             .line_height(Pixels(LINK_LINE))
             .style(palette::text::muted)

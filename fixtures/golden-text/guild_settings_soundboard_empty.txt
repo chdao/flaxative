@@ -1,0 +1,20 @@
+Forked
+Overview
+Roles
+Moderation
+EXPRESSIONS
+Soundboard
+PEOPLE
+Members
+Invites
+Bans
+Delete community
+Soundboard
+Search sounds
+Sound slots
+0 / 200
+Upload sound
+Sounds can be up to 30 seconds long and must be 20MB or smaller. MP3, OGG, M4A, and WAV files work. You can trim longer files before uploading.
+Drag and drop an audio file here (one at a time)
+No sounds yet
+Upload short clips that members can play for everyone in voice channels.

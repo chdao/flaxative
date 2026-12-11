@@ -8,6 +8,7 @@ use flaxative_core::chat::autocomplete::{
     AutocompleteItem, AutocompleteModel, AutocompleteSection, SectionKind,
 };
 use flaxative_core::{App, Auth};
+use flaxative_i18n::{msg, t};
 use fluxer_proto::Snowflake;
 use iced::widget::{Column, button, container, image, row, scrollable, space, svg, text};
 use iced::{Center, Color, Fill, Padding, Pixels, Shadow, Vector, border};
@@ -49,13 +50,14 @@ const HEADING_SIZE: f32 = 12.0;
 const DIVIDER_MARGIN: f32 = 4.0;
 
 /// `AutocompleteMention.tsx:28-36`.
-pub const EVERYONE_DESCRIPTION: &str = "Notify everyone who has permission to view this channel.";
+pub const EVERYONE_DESCRIPTION: &str =
+    msg!("Notify everyone who has permission to view this channel.");
 pub const HERE_DESCRIPTION: &str =
-    "Notify everyone online who has permission to view this channel.";
+    msg!("Notify everyone online who has permission to view this channel.");
 pub const ROLE_DESCRIPTION: &str =
-    "Notify users with this role who have permission to view this channel.";
+    msg!("Notify users with this role who have permission to view this channel.");
 /// `AutocompleteEmoji.tsx:28`.
-pub const DEFAULT_EMOJI_DESCRIPTION: &str = "Default emoji";
+pub const DEFAULT_EMOJI_DESCRIPTION: &str = msg!("Default emoji");
 
 /// The heading over `section`, given the sections before it (`resolveAutocompleteHeading`):
 /// the mention kinds share one heading (Members, else Roles, else Mentions).
@@ -79,18 +81,18 @@ pub fn heading(sections: &[AutocompleteSection], index: usize) -> Option<&'stati
                 .map(|section| section.kind)
                 .collect();
             Some(if kinds.contains(&SectionKind::Members) {
-                "Members"
+                t(msg!("Members"))
             } else if kinds.contains(&SectionKind::Roles) {
-                "Roles"
+                t(msg!("Roles"))
             } else {
-                "Mentions"
+                t(msg!("Mentions"))
             })
         }
-        SectionKind::Channels => Some("Channels"),
-        SectionKind::Emoji => Some("Emojis"),
-        SectionKind::Stickers => Some("Stickers"),
-        SectionKind::Memes => Some("Media"),
-        SectionKind::Commands => Some("Commands"),
+        SectionKind::Channels => Some(t(msg!("Channels"))),
+        SectionKind::Emoji => Some(t(msg!("Emojis"))),
+        SectionKind::Stickers => Some(t(msg!("Stickers"))),
+        SectionKind::Memes => Some(t(msg!("Media"))),
+        SectionKind::Commands => Some(t(msg!("Commands"))),
         _ => None,
     }
 }
@@ -100,9 +102,9 @@ pub fn heading(sections: &[AutocompleteSection], index: usize) -> Option<&'stati
 pub fn row_text(app: &App, item: &AutocompleteItem) -> (String, String) {
     match item {
         AutocompleteItem::Member { name, username, .. } => (name.clone(), username.clone()),
-        AutocompleteItem::Role { name, .. } => (format!("@{name}"), ROLE_DESCRIPTION.to_owned()),
-        AutocompleteItem::Everyone => ("@everyone".to_owned(), EVERYONE_DESCRIPTION.to_owned()),
-        AutocompleteItem::Here => ("@here".to_owned(), HERE_DESCRIPTION.to_owned()),
+        AutocompleteItem::Role { name, .. } => (format!("@{name}"), t(ROLE_DESCRIPTION).to_owned()),
+        AutocompleteItem::Everyone => ("@everyone".to_owned(), t(EVERYONE_DESCRIPTION).to_owned()),
+        AutocompleteItem::Here => ("@here".to_owned(), t(HERE_DESCRIPTION).to_owned()),
         // Text cannot draw a custom emoji: its `:name:` (`item_row` draws the image).
         AutocompleteItem::Channel { name, .. } => (
             flaxative_core::channel_name::plain(name).into_owned(),
@@ -111,7 +113,9 @@ pub fn row_text(app: &App, item: &AutocompleteItem) -> (String, String) {
         AutocompleteItem::Emoji { emoji, name } => (
             format!(":{name}:"),
             match emoji {
-                flaxative_core::chat::EmojiRef::Unicode(_) => DEFAULT_EMOJI_DESCRIPTION.to_owned(),
+                flaxative_core::chat::EmojiRef::Unicode(_) => {
+                    t(DEFAULT_EMOJI_DESCRIPTION).to_owned()
+                }
                 flaxative_core::chat::EmojiRef::Custom { id, .. } => {
                     emoji_guild(app, *id).unwrap_or_default()
                 }

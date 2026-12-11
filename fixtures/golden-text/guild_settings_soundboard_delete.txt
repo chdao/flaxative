@@ -1,0 +1,33 @@
+Forked
+Overview
+Roles
+Moderation
+EXPRESSIONS
+Soundboard
+PEOPLE
+Members
+Invites
+Bans
+Delete community
+Soundboard
+Search sounds
+Sound slots
+4 / 200
+Upload sound
+Sounds can be up to 30 seconds long and must be 20MB or smaller. MP3, OGG, M4A, and WAV files work. You can trim longer files before uploading.
+Drag and drop an audio file here (one at a time)
+📯
+airhorn
+1.8s · 80% volume · Uploaded by ada
+sad trombone
+4.2s · 100% volume · Uploaded by Charlie
+👏
+applause
+2.5s · 100% volume · Uploaded by Charlie
+🥁
+drumroll
+6s · 100% volume · Uploaded by Charlie
+Delete sound
+Delete airhorn? Members will no longer be able to play it.
+Cancel
+Delete

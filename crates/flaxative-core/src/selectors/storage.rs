@@ -3,35 +3,42 @@
 //! is told that changes are not saved this time; nothing on disk is lost, and the next start
 //! tries again.
 
+use flaxative_i18n::{msg, t};
+
 use crate::app::App;
 use crate::shell::StorageProblem;
 
 /// After a failed upgrade, or a released profile whose settings could not be read.
-pub const UPGRADE_FAILED_NOTICE: &str = "Your settings could not be read or updated, so \
+pub const UPGRADE_FAILED_NOTICE: &str = msg!(
+    "Your settings could not be read or updated, so \
 nothing you change now will be saved, and if you sign in again you will have to sign in at \
-the next start too. Flaxative will try again the next time it starts.";
+the next start too. Flaxative will try again the next time it starts."
+);
 
 /// After a settings file that could not be read.
-pub const UNREADABLE_NOTICE: &str = "Your settings file could not be read, so changes to \
+pub const UNREADABLE_NOTICE: &str = msg!(
+    "Your settings file could not be read, so changes to \
 settings and to your list of accounts won't be saved this time, and an account you add \
-won't be kept. Flaxative will try again the next time it starts.";
+won't be kept. Flaxative will try again the next time it starts."
+);
 
 /// After one account's file that could not be read.
-pub const ACCOUNT_FILE_NOTICE: &str = "One account's saved data could not be read, so its \
+pub const ACCOUNT_FILE_NOTICE: &str = msg!(
+    "One account's saved data could not be read, so its \
 drafts and preferences won't be saved this time. Everything else is saved. Flaxative will \
-try again the next time it starts.";
+try again the next time it starts."
+);
 
 /// The banner's text while storage is read-only this session; `None` otherwise.
 #[must_use]
 pub fn storage_notice(app: &App) -> Option<&'static str> {
-    app.machine
-        .shell
-        .storage_problem
-        .map(|problem| match problem {
+    app.machine.shell.storage_problem.map(|problem| {
+        t(match problem {
             StorageProblem::UpgradeFailed => UPGRADE_FAILED_NOTICE,
             StorageProblem::SettingsUnreadable => UNREADABLE_NOTICE,
             StorageProblem::AccountFileUnreadable => ACCOUNT_FILE_NOTICE,
         })
+    })
 }
 
 #[cfg(test)]

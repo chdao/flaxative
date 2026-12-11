@@ -2,15 +2,17 @@
 
 use std::time::Duration;
 
+use flaxative_i18n::{msg, t};
 use fluxer_proto::models::{
     BanCreateRequest, ChannelInviteCreate, ChannelPosition, ChannelUpdateRequest,
     CreateGroupDmRequest, EditChannelRequest, EditMessageRequest, EditThreadRequest,
-    FollowChannelRequest, FriendRequestByTag, GuildChannelCreate, GuildUpdateRequest,
-    MemberProfilePatch, MemberSearchRequest, MemberUpdateRequest, MentionsQuery, MessageFilter,
-    MessageReport, NameplateFlags, PinsQuery, ReadStatesAck, ReportSubmission, ResetCosmetics,
-    RoleCreateRequest, RolePosition, RoleUpdateRequest, SearchRequest, SendMessageRequest,
-    SetCosmetics, StartForumPost, ThreadCreate, ThreadCreateFromMessage, ThreadMemberSettingsPatch,
-    ThreadSearchQuery, UserGuildSettingsPatch, UserNote, UserPatch, UserSettingsPatch,
+    FollowChannelRequest, ForumTagRequest, FriendRequestByTag, GuildChannelCreate,
+    GuildUpdateRequest, MemberProfilePatch, MemberSearchRequest, MemberUpdateRequest,
+    MentionsQuery, MessageFilter, MessageReport, NameplateFlags, PinsQuery, ReadStatesAck,
+    ReportSubmission, ResetCosmetics, RoleCreateRequest, RolePosition, RoleUpdateRequest,
+    SearchRequest, SendMessageRequest, SetCosmetics, StartForumPost, ThreadCreate,
+    ThreadCreateFromMessage, ThreadMemberSettingsPatch, ThreadSearchQuery, UserGuildSettingsPatch,
+    UserNote, UserPatch, UserSettingsPatch,
 };
 use fluxer_proto::stream::StreamKey;
 use fluxer_proto::{Envelope, ReactionEmoji, Snowflake, UpdateSoundboardSoundRequest};
@@ -134,6 +136,10 @@ pub enum Effect {
     /// come back as [`CoreEvent::VoiceNote`](crate::CoreEvent::VoiceNote). Its `Debug`
     /// names no path and no file.
     VoiceNote(crate::chat::voice_note::VoiceNoteCommand),
+    /// Appended (i18n Task 6, spec §5.5): make this the process's language
+    /// (`flaxative_i18n::set_language`), one of the 44 codes. Only the runtime sets it; the
+    /// store has written it to the machine's settings already when the user chose it.
+    ApplyLanguage(&'static str),
 }
 
 /// What [`Effect::Window`] asks for.
@@ -912,6 +918,25 @@ pub enum ApiRequest {
         channel_id: Snowflake,
         request: Box<ChannelUpdateRequest>,
     },
+    /// `POST /channels/{forum}/tags`: a forum or media channel's new tag (the tag editor's
+    /// "Save"). Answered with [`ApiResult::ForumTagsChanged`](crate::ApiResult::ForumTagsChanged).
+    CreateForumTag {
+        channel_id: Snowflake,
+        tag: ForumTagRequest,
+    },
+    /// `PUT /channels/{forum}/tags/{tag}`: the tag editor's "Save" on an existing tag.
+    /// Answered with [`ApiResult::ForumTagsChanged`](crate::ApiResult::ForumTagsChanged).
+    UpdateForumTag {
+        channel_id: Snowflake,
+        tag_id: Snowflake,
+        tag: ForumTagRequest,
+    },
+    /// `DELETE /channels/{forum}/tags/{tag}`: "Delete tag". Answered with
+    /// [`ApiResult::ForumTagsChanged`](crate::ApiResult::ForumTagsChanged).
+    DeleteForumTag {
+        channel_id: Snowflake,
+        tag_id: Snowflake,
+    },
     /// `PATCH /guilds/{id}/channels` (the original sends one element per drop). Answered
     /// with [`ApiResult::ChannelPositionsUpdated`](crate::ApiResult::ChannelPositionsUpdated).
     UpdateChannelPositions {
@@ -1509,6 +1534,9 @@ impl ApiRequest {
             | Self::DeleteRole { .. }
             | Self::UpdateRolePositions { .. }
             | Self::UpdateChannel { .. }
+            | Self::CreateForumTag { .. }
+            | Self::UpdateForumTag { .. }
+            | Self::DeleteForumTag { .. }
             | Self::UpdateChannelPositions { .. }
             | Self::FetchFollowerStats { .. }
             | Self::UpdateMember { .. }
@@ -1725,6 +1753,9 @@ impl ApiRequest {
             | Self::DeleteRole { .. }
             | Self::UpdateRolePositions { .. }
             | Self::UpdateChannel { .. }
+            | Self::CreateForumTag { .. }
+            | Self::UpdateForumTag { .. }
+            | Self::DeleteForumTag { .. }
             | Self::UpdateChannelPositions { .. }
             | Self::FetchFollowerStats { .. }
             | Self::UpdateMember { .. }
@@ -1781,7 +1812,7 @@ impl ApiRequest {
 /// The text of the failure a personal request dropped by the gate is answered with: the
 /// store's own words, naming nothing of the request.
 pub const PERSONAL_NOT_AVAILABLE: &str =
-    "Personal name banners are not available on this connection right now.";
+    msg!("Personal name banners are not available on this connection right now.");
 
 /// Takes the personal name banner parts out of `req` unless `live` (personal name banners
 /// client plan, Decision 1): what the store sends a server whose READY on this connection did
@@ -1863,7 +1894,7 @@ fn strip_nameplate_bits(request: &mut GuildUpdateRequest, bit: u32, other: bool)
 
 /// The text of the failure a flag request dropped by the gate is answered with.
 pub const FLAGS_NOT_AVAILABLE: &str =
-    "Flag banners are not available on this connection right now.";
+    msg!("Flag banners are not available on this connection right now.");
 
 /// Takes the flag banner parts out of `req` unless `live` (#1528, the rule of
 /// [`strip_personal_fields`] for `flag_banners`): `SetCosmetics.flag`, `ResetCosmetics.flag`
@@ -1919,7 +1950,7 @@ pub(crate) fn gate_flags(effects: &mut Vec<Effect>, live: bool) -> Vec<CoreEvent
             tracing::debug!("a flag banner request was held back: no live capability");
             failed.push(CoreEvent::EffectFailed {
                 id: *id,
-                error: CoreError::Other(FLAGS_NOT_AVAILABLE.to_owned()),
+                error: CoreError::Other(t(FLAGS_NOT_AVAILABLE).to_owned()),
             });
         }
         keep
@@ -1930,7 +1961,7 @@ pub(crate) fn gate_flags(effects: &mut Vec<Effect>, live: bool) -> Vec<CoreEvent
 /// The text of the failure a preset request dropped by the gate is answered with (preset
 /// banners spec §7.1).
 pub const PRESETS_NOT_AVAILABLE: &str =
-    "Built-in banners are not available on this connection right now.";
+    msg!("Built-in banners are not available on this connection right now.");
 
 /// Takes the preset part out of `req` unless `live` (preset banners spec §7.1, the rule of
 /// [`strip_flag_fields`] for `preset_banners`): `SetCosmetics.preset` goes. The moderator reset
@@ -1978,7 +2009,7 @@ pub(crate) fn gate_presets(effects: &mut Vec<Effect>, live: bool) -> Vec<CoreEve
             tracing::debug!("a preset banner request was held back: no live capability");
             failed.push(CoreEvent::EffectFailed {
                 id: *id,
-                error: CoreError::Other(PRESETS_NOT_AVAILABLE.to_owned()),
+                error: CoreError::Other(t(PRESETS_NOT_AVAILABLE).to_owned()),
             });
         }
         keep
@@ -1988,7 +2019,7 @@ pub(crate) fn gate_presets(effects: &mut Vec<Effect>, live: bool) -> Vec<CoreEve
 
 /// The text of the failure a community tag request dropped by the gate is answered with.
 pub const TAGS_NOT_AVAILABLE: &str =
-    "Community tags are not available on this connection right now.";
+    msg!("Community tags are not available on this connection right now.");
 
 /// Takes the community tag parts out of `req` unless `live` (#1530, the rule of
 /// [`strip_flag_fields`] for `guild_tags`): a tag request
@@ -2032,7 +2063,7 @@ pub(crate) fn gate_tags(effects: &mut Vec<Effect>, live: bool) -> Vec<CoreEvent>
             tracing::debug!("a community tag request was held back: no live capability");
             failed.push(CoreEvent::EffectFailed {
                 id: *id,
-                error: CoreError::Other(TAGS_NOT_AVAILABLE.to_owned()),
+                error: CoreError::Other(t(TAGS_NOT_AVAILABLE).to_owned()),
             });
         }
         keep
@@ -2043,7 +2074,7 @@ pub(crate) fn gate_tags(effects: &mut Vec<Effect>, live: bool) -> Vec<CoreEvent>
 /// The text of the failure a request dropped by the community banner switch gate is answered
 /// with (#1541).
 pub const SWITCHES_NOT_AVAILABLE: &str =
-    "These banner settings are not available on this connection right now.";
+    msg!("These banner settings are not available on this connection right now.");
 
 /// Takes `nameplate_flags` bits 1 and 4 (with their mask) out of a guild PATCH unless `live`
 /// (#1541, the rule of [`strip_tag_fields`] for `nameplate_switches_external`). Returns whether
@@ -2083,7 +2114,7 @@ pub(crate) fn gate_switches(effects: &mut Vec<Effect>, live: bool) -> Vec<CoreEv
             tracing::debug!("a banner switch request was held back: no live capability");
             failed.push(CoreEvent::EffectFailed {
                 id: *id,
-                error: CoreError::Other(SWITCHES_NOT_AVAILABLE.to_owned()),
+                error: CoreError::Other(t(SWITCHES_NOT_AVAILABLE).to_owned()),
             });
         }
         keep
@@ -2122,7 +2153,7 @@ pub(crate) fn gate_personal(
             tracing::debug!("a personal name banner request was held back: no live capability");
             failed.push(CoreEvent::EffectFailed {
                 id: *id,
-                error: CoreError::Other(PERSONAL_NOT_AVAILABLE.to_owned()),
+                error: CoreError::Other(t(PERSONAL_NOT_AVAILABLE).to_owned()),
             });
         }
         keep

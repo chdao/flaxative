@@ -11,6 +11,7 @@
 //! updated" toast; refused, it stays open under the store's error ([`follow`], #633).
 
 use flaxative_core::{App, FriendAction, FriendSurface, UserAction};
+use flaxative_i18n::{msg, t};
 use fluxer_proto::Snowflake;
 use iced::widget::{button as iced_button, container, stack, svg};
 use iced::{Fill, Padding, Right};
@@ -21,15 +22,15 @@ use crate::theme::icons::{self, IconName};
 use crate::widgets::{button, modal, text_input};
 
 /// `CHANGE_NICKNAME_DESCRIPTOR`.
-pub const TITLE: &str = "Change nickname";
+pub const TITLE: &str = msg!("Change nickname");
 /// `NICKNAME_DESCRIPTOR`: the field's label.
-pub const LABEL: &str = "Nickname";
+pub const LABEL: &str = msg!("Nickname");
 /// `CLEAR_NICKNAME_DESCRIPTOR`: the X in the field.
-pub const CLEAR: &str = "Clear nickname";
+pub const CLEAR: &str = msg!("Clear nickname");
 /// The footer's button.
-pub const SAVE: &str = "Save";
+pub const SAVE: &str = msg!("Save");
 /// `NICKNAME_MUST_NOT_EXCEED_32_CHARACTERS_DESCRIPTOR`.
-pub const TOO_LONG: &str = "Nickname must not exceed 32 characters";
+pub const TOO_LONG: &str = msg!("Nickname must not exceed 32 characters");
 /// `maxLength: 32`.
 pub const MAX_CHARS: usize = 32;
 
@@ -91,7 +92,7 @@ pub fn follow(form: &mut Option<Form>, saved: &mut u64, app: &App) -> Option<&'s
             open.sending = false;
         }
     }
-    took.then_some(flaxative_core::social::NICKNAME_UPDATED)
+    took.then(|| t(flaxative_core::social::NICKNAME_UPDATED))
 }
 
 /// What the modal shows.
@@ -141,13 +142,13 @@ pub fn model(app: &App, form: &Form) -> FriendNicknameModel {
         })
         .unwrap_or_default();
     FriendNicknameModel {
-        title: TITLE.to_owned(),
-        label: LABEL.to_owned(),
+        title: t(TITLE).to_owned(),
+        label: t(LABEL).to_owned(),
         placeholder,
         value: form.input.clone(),
         clear: !form.input.is_empty(),
         error: form.error.clone(),
-        save: SAVE.to_owned(),
+        save: t(SAVE).to_owned(),
         sending: form.sending,
     }
 }
@@ -177,7 +178,7 @@ pub fn update(form: &mut Option<Form>, message: Message) -> Vec<UserAction> {
         Message::Save => {
             let nickname = open.input.trim();
             if nickname.chars().count() > MAX_CHARS {
-                open.error = Some(TOO_LONG.to_owned());
+                open.error = Some(t(TOO_LONG).to_owned());
                 return Vec::new();
             }
             let nickname = (!nickname.is_empty()).then(|| nickname.to_owned());

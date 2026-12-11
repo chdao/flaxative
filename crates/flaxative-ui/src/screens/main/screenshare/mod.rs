@@ -40,6 +40,7 @@ use flaxative_core::voice::{
     AudioSourceMatch, LinuxAudioCaptureChange, SourceChoice, StreamingMode, VoiceSettingChange,
 };
 use flaxative_core::{App, SettingsTab, UserAction};
+use flaxative_i18n::{msg, t, tf};
 use iced::advanced::widget::{Operation, Tree};
 use iced::advanced::{Clipboard, Layout, Shell, Widget, layout, overlay, renderer};
 use iced::widget::text::Wrapping;
@@ -57,39 +58,39 @@ use crate::widgets::context_menu::{self, Item, Menu};
 use crate::widgets::inline_flow::measure_text;
 
 /// `VOICE_SHARE_SCREEN_DESCRIPTOR`.
-pub const SHARE_YOUR_SCREEN: &str = "Share your screen";
+pub const SHARE_YOUR_SCREEN: &str = msg!("Share your screen");
 /// `END_SCREEN_SHARE_DESCRIPTOR`.
-pub const END_SCREEN_SHARE: &str = "End screen share";
+pub const END_SCREEN_SHARE: &str = msg!("End screen share");
 /// `NO_SCREEN_SHARE_PERMISSION_DESCRIPTOR`.
-pub const NO_SCREEN_SHARE_PERMISSION: &str = "You can't share your screen in this channel";
+pub const NO_SCREEN_SHARE_PERMISSION: &str = msg!("You can't share your screen in this channel");
 /// `CONFIGURE_OR_END_SCREEN_SHARE_DESCRIPTOR`: the panel's button while sharing.
-pub const CONFIGURE_OR_END_SCREEN_SHARE: &str = "Configure or end screen share";
+pub const CONFIGURE_OR_END_SCREEN_SHARE: &str = msg!("Configure or end screen share");
 /// `WAITING_FOR_CONNECTION_DESCRIPTOR`: the panel's button before the room is up.
-pub const WAITING_FOR_CONNECTION: &str = "Waiting for connection...";
+pub const WAITING_FOR_CONNECTION: &str = msg!("Waiting for connection...");
 /// `VOICE_SCREEN_SHARE_SETTINGS_DESCRIPTOR`: the caret's tooltip and the menu's last row.
-pub const SCREEN_SHARE_SETTINGS: &str = "Screen share settings";
+pub const SCREEN_SHARE_SETTINGS: &str = msg!("Screen share settings");
 /// `STOP_STREAMING_DESCRIPTOR`.
-pub const STOP_STREAMING: &str = "Stop streaming";
+pub const STOP_STREAMING: &str = msg!("Stop streaming");
 /// `CHANGE_STREAM_DESCRIPTOR`.
-pub const CHANGE_STREAM: &str = "Change stream";
+pub const CHANGE_STREAM: &str = msg!("Change stream");
 /// `STREAM_QUALITY_DESCRIPTOR`: the compact live variant's submenu.
-pub const STREAM_QUALITY: &str = "Stream quality";
+pub const STREAM_QUALITY: &str = msg!("Stream quality");
 /// **New string** (Capture card spec §3): the share menus' row that opens the Devices-only
 /// picker where the in-app picker is not offered.
-pub const SHARE_CAPTURE_DEVICE: &str = "Share a capture device…";
+pub const SHARE_CAPTURE_DEVICE: &str = msg!("Share a capture device…");
 /// What a premium option says when it is picked without the entitlement. The original
 /// opens its Plutonium page there (`PremiumModalCommands.open`), which this client does not
 /// have; the notice stands in for it.
-pub const PREMIUM_REQUIRED: &str = "Requires Plutonium";
+pub const PREMIUM_REQUIRED: &str = msg!("Requires Plutonium");
 /// **New string** (Game activity spec §10): what "Stream <game>" and the "Stream the game
 /// I'm playing" shortcut say where the backend has no in-app picker (the portal's dialog
 /// opens, and cannot be skipped).
-pub const STREAM_SYSTEM_DIALOG: &str = "Opens your system's screen sharing dialog";
+pub const STREAM_SYSTEM_DIALOG: &str = msg!("Opens your system's screen sharing dialog");
 
 /// **New string** (Game activity spec §10): "Stream <game>".
 #[must_use]
 pub fn stream_game_label(name: &str) -> String {
-    format!("Stream {name}")
+    tf!(msg!("Stream {name}"), name = name)
 }
 
 /// "Stream <game>" (Game activity spec §10): the connection panel's button and the first
@@ -118,7 +119,7 @@ pub fn quick_share_button(app: &App) -> Option<QuickShareButton> {
     let offer = rules::quick_share(app)?;
     Some(QuickShareButton {
         label: stream_game_label(&offer.name),
-        tooltip: system_dialog(app).then_some(STREAM_SYSTEM_DIALOG),
+        tooltip: system_dialog(app).then_some(t(STREAM_SYSTEM_DIALOG)),
     })
 }
 
@@ -220,7 +221,7 @@ pub fn share_button(app: &App, origin: MenuOrigin) -> ShareButton {
     ShareButton {
         sharing,
         enabled: block.is_none(),
-        tooltip,
+        tooltip: t(tooltip),
     }
 }
 
@@ -488,7 +489,7 @@ pub fn offers_device_row(app: &App) -> bool {
 /// The row "Share a capture device…".
 pub(crate) fn device_row() -> Entry {
     Entry::Action {
-        label: SHARE_CAPTURE_DEVICE,
+        label: t(SHARE_CAPTURE_DEVICE),
         danger: false,
         on_press: Message::OpenDevicePicker,
     }
@@ -631,7 +632,7 @@ pub fn menu(app: &App, state: &State) -> Option<MenuModel> {
     let sharing = sharing(app);
     let mut entries = Vec::new();
     if open.premium_notice {
-        entries.push(Entry::Notice(PREMIUM_REQUIRED));
+        entries.push(Entry::Notice(t(PREMIUM_REQUIRED)));
         entries.push(Entry::Separator);
     }
     match open.origin {
@@ -668,7 +669,7 @@ pub fn menu(app: &App, state: &State) -> Option<MenuModel> {
             // `renderScreenShareMenu`: "Screen share settings" closes both menus.
             entries.push(Entry::Separator);
             entries.push(Entry::Action {
-                label: SCREEN_SHARE_SETTINGS,
+                label: t(SCREEN_SHARE_SETTINGS),
                 danger: false,
                 on_press: Message::OpenSettings,
             });

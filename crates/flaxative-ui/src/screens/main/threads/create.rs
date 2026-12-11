@@ -23,6 +23,7 @@ use flaxative_core::chat::threads::{
     ThreadStarter, can_create_private_thread, can_create_public_thread, suggested_name,
 };
 use flaxative_core::{App, UserAction};
+use flaxative_i18n::{msg, t};
 use fluxer_proto::Snowflake;
 use iced::widget::text::LineHeight;
 use iced::widget::{Column, column, container, row, space, svg, text, toggler};
@@ -38,23 +39,24 @@ use crate::widgets::text_input::{field, input};
 
 /// `NEW_THREAD_DESCRIPTOR`: the panel's title, and the name's placeholder without a
 /// suggestion.
-pub const NEW_THREAD: &str = "New thread";
+pub const NEW_THREAD: &str = msg!("New thread");
 /// `THREAD_NAME_DESCRIPTOR`.
-pub const THREAD_NAME: &str = "Thread name";
+pub const THREAD_NAME: &str = msg!("Thread name");
 /// `THREAD_NAME_REQUIRED_DESCRIPTOR`.
-pub const NAME_REQUIRED: &str = "Give the thread a name before you send.";
+pub const NAME_REQUIRED: &str = msg!("Give the thread a name before you send.");
 /// The button that starts the thread (the hover bar's "Create thread").
-pub const CREATE_THREAD: &str = "Create thread";
+pub const CREATE_THREAD: &str = msg!("Create thread");
 /// Closes the pane.
-pub const CANCEL: &str = "Cancel";
+pub const CANCEL: &str = msg!("Cancel");
 /// `PRIVATE_THREAD_DESCRIPTOR`: the switch that makes the new thread private.
-pub const PRIVATE_THREAD: &str = "Private thread";
+pub const PRIVATE_THREAD: &str = msg!("Private thread");
 /// `PRIVATE_THREAD_HINT_DESCRIPTOR`: under it.
-pub const PRIVATE_THREAD_HINT: &str = "Only people you invite and moderators can see this thread.";
+pub const PRIVATE_THREAD_HINT: &str =
+    msg!("Only people you invite and moderators can see this thread.");
 /// The widget id of the name field, for the keyboard focus.
 pub const NAME_ID: &str = "thread-create-name";
 /// `START_CONVERSATION_PLACEHOLDER_DESCRIPTOR`: the starter composer's placeholder.
-pub const STARTER_PLACEHOLDER: &str = "Enter a message to start the conversation!";
+pub const STARTER_PLACEHOLDER: &str = msg!("Enter a message to start the conversation!");
 /// The widget id of the starter composer.
 pub const STARTER_ID: &str = "thread-create-starter";
 /// `DEFAULT_THREAD_AUTO_ARCHIVE_DURATION` in minutes (`packages/constants/src/ThreadConstants.ts:120`):
@@ -170,7 +172,7 @@ pub fn placeholder(app: &App, state: &State) -> String {
     source_content(app, state)
         .map(suggested_name)
         .filter(|name| !name.is_empty())
-        .unwrap_or_else(|| NEW_THREAD.to_owned())
+        .unwrap_or_else(|| t(NEW_THREAD).to_owned())
 }
 
 /// Applies `message` to the pane (`None` closes it) and says what the store has to be told.
@@ -228,7 +230,7 @@ pub fn update(pane: &mut Option<State>, message: Message, app: &App) -> Vec<User
                 .map(suggested_name)
                 .is_some_and(|name| !name.is_empty());
             if name.is_empty() && !suggested {
-                state.error = Some(NAME_REQUIRED.to_owned());
+                state.error = Some(t(NAME_REQUIRED).to_owned());
                 return Vec::new();
             }
             vec![UserAction::CreateThread {
@@ -283,7 +285,7 @@ pub fn view_with<'a>(
         ..container::Style::default()
     });
     let name = field(
-        THREAD_NAME,
+        t(THREAD_NAME),
         input(&placeholder(app, state), &state.name)
             .id(NAME_ID)
             .on_input(Message::NameChanged)
@@ -338,7 +340,7 @@ pub fn view_with<'a>(
         .map(|tray| tray.map(Message::Tray));
     let text_row = row![
         buttons::upload(Message::Attach),
-        input(STARTER_PLACEHOLDER, &state.starter)
+        input(t(STARTER_PLACEHOLDER), &state.starter)
             .id(STARTER_ID)
             .on_input(Message::StarterChanged)
             .on_submit(Message::Submit)
@@ -374,8 +376,8 @@ pub fn view_with<'a>(
     });
     let buttons = row![
         space().width(Fill),
-        secondary(CANCEL).on_press(Message::Cancel),
-        primary(CREATE_THREAD).on_press(Message::Submit),
+        secondary(t(CANCEL)).on_press(Message::Cancel),
+        primary(t(CREATE_THREAD)).on_press(Message::Submit),
     ]
     .spacing(8)
     .align_y(Center)
@@ -399,14 +401,14 @@ pub fn view_with<'a>(
 /// on the right (`ThreadCreatePane.tsx` `.privateToggle`).
 fn private_switch<'a>(value: bool) -> Element<'a, Message> {
     let label = column![
-        text(PRIVATE_THREAD)
+        text(t(PRIVATE_THREAD))
             .size(SWITCH_LABEL_SIZE)
             .line_height(Pixels(SWITCH_LINE))
             .font(FONT_SANS_MEDIUM)
             .style(|theme: &Theme| text::Style {
                 color: Some(theme.colors().text_primary),
             }),
-        text(PRIVATE_THREAD_HINT)
+        text(t(PRIVATE_THREAD_HINT))
             .size(SWITCH_DESCRIPTION_SIZE)
             .line_height(Pixels(SWITCH_LINE))
             .style(crate::theme::palette::text::muted),

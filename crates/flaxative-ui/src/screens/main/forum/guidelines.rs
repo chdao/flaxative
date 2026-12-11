@@ -2,6 +2,7 @@
 //! collapsed under a toggle at first; expanded, its Markdown under the toggle.
 
 use flaxative_core::App;
+use flaxative_i18n::{msg, t};
 use fluxer_proto::Snowflake;
 use iced::widget::{button, column, container, row, text};
 use iced::{Center, Fill, Padding, Pixels, border};
@@ -14,11 +15,11 @@ use crate::theme::icons::IconName;
 use crate::widgets::rich_text;
 
 /// `GUIDELINES_DESCRIPTOR`.
-pub const TITLE: &str = "Post guidelines";
+pub const TITLE: &str = msg!("Post guidelines");
 /// `SHOW_GUIDELINES_DESCRIPTOR`, the toggle's label while collapsed.
-pub const SHOW: &str = "Show guidelines";
+pub const SHOW: &str = msg!("Show guidelines");
 /// `HIDE_GUIDELINES_DESCRIPTOR`, while expanded.
-pub const HIDE: &str = "Hide guidelines";
+pub const HIDE: &str = msg!("Hide guidelines");
 
 /// `.guidelines { border-radius: 0.5rem }`.
 const RADIUS: f32 = 8.0;
@@ -37,7 +38,7 @@ const BODY_LINE: f32 = 22.0;
 /// The toggle's accessible label: what a click does.
 #[must_use]
 pub fn toggle_label(expanded: bool) -> &'static str {
-    if expanded { HIDE } else { SHOW }
+    t(if expanded { HIDE } else { SHOW })
 }
 
 /// The guidelines card of a forum whose topic is `topic`.
@@ -46,7 +47,7 @@ pub fn view<'a>(app: &'a App, topic: &str, expanded: bool) -> Element<'a, Messag
     let toggle = button(
         row![
             glyph(IconName::Info, 18.0, muted),
-            text(TITLE)
+            text(t(TITLE))
                 .size(16)
                 .line_height(Pixels(20.0))
                 .font(FONT_SANS_SEMIBOLD)

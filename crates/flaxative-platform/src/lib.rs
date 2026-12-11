@@ -25,7 +25,10 @@
 //! `/proc` and Steam's files, the fake and the forbid switch). For streaming privacy:
 //! [`streamer`] (the capture-program detector over the games process reader, its fake). For
 //! the window: [`window_corners`] (whether its corners may be rounded, `FLUXER_SQUARE_WINDOW`)
-//! and [`display_check`] (whether there is a display to open it on, #98).
+//! and [`display_check`] (whether there is a display to open it on, #98). For the interface
+//! language: [`locale::system_locale`] (the system's locale, i18n Task 8). For spellcheck:
+//! [`spell_store`] (the dictionaries: the system's, the cache, the verified downloads; i18n
+//! Task 32).
 
 pub mod accounts;
 pub mod activation;
@@ -46,6 +49,8 @@ pub mod games;
 pub mod idle;
 pub mod images;
 pub mod keep_awake;
+// i18n Task 8.
+pub mod locale;
 pub mod media_source;
 pub mod notify;
 pub mod overlay;
@@ -55,6 +60,8 @@ pub mod session_end;
 pub mod settings;
 pub mod shortcuts;
 pub mod single_instance;
+// i18n Task 32.
+pub mod spell_store;
 pub mod svg_guard;
 pub mod template;
 pub mod thumbhash;

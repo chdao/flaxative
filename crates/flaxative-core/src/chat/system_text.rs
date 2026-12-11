@@ -7,61 +7,100 @@
 //! The thread starter (21) is not a system message here ([`model`] returns `None`), nor are
 //! plain messages, replies and the client's own system messages.
 
+use flaxative_i18n::{Arg, msg, t, tf};
 use fluxer_proto::{Message as ProtoMessage, MessageType, Snowflake, UserPartial};
 
 use crate::App;
+use crate::format::{FormatLocale, ListKind};
 use crate::selectors::members::display_name;
 use crate::voice::{VoiceConnection, VoiceTarget};
 
 /// The welcomes of `SystemMessageUtils.getGuildJoinMessage`, in its order; one is picked by
 /// the message id's timestamp modulo their number.
 pub const JOIN_MESSAGES: [&str; 17] = [
-    "Glad you're here, {username}!",
-    "Welcome, {username}! Make yourself at home.",
-    "Hello, {username}! Nice to have you here.",
-    "Hello, {username}! Jump in whenever you're ready.",
-    "Hey {username}, great to see you here!",
-    "Hey there, {username}! Hope you enjoy your stay.",
-    "Hey, {username}, welcome aboard!",
-    "Glad you made it, {username}!",
-    "Welcome in, {username}!",
-    "Welcome, {username}!",
-    "Welcome, {username}! We're glad you're here.",
-    "Welcome, {username}! Hope you enjoy your time here.",
-    "Welcome, {username}! Your next conversation starts here.",
-    "Welcome, {username}. We're happy to have you here.",
-    "Great to see you, {username}! Welcome in.",
-    "You're here, {username}! Good to have you with us.",
-    "You've arrived, {username}! Let's get started.",
+    msg!("Glad you're here, {username}!"),
+    msg!("Welcome, {username}! Make yourself at home."),
+    msg!("Hello, {username}! Nice to have you here."),
+    msg!("Hello, {username}! Jump in whenever you're ready."),
+    msg!("Hey {username}, great to see you here!"),
+    msg!("Hey there, {username}! Hope you enjoy your stay."),
+    msg!("Hey, {username}, welcome aboard!"),
+    msg!("Glad you made it, {username}!"),
+    msg!("Welcome in, {username}!"),
+    msg!("Welcome, {username}!"),
+    msg!("Welcome, {username}! We're glad you're here."),
+    msg!("Welcome, {username}! Hope you enjoy your time here."),
+    msg!("Welcome, {username}! Your next conversation starts here."),
+    msg!("Welcome, {username}. We're happy to have you here."),
+    msg!("Great to see you, {username}! Welcome in."),
+    msg!("You're here, {username}! Good to have you with us."),
+    msg!("You've arrived, {username}! Let's get started."),
 ];
 
 /// `SEE_ALL_THREADS_DESCRIPTOR`.
-pub const SEE_ALL_THREADS: &str = "See all threads";
+pub const SEE_ALL_THREADS: &str = msg!("See all threads");
 /// `JOIN_THE_CALL_DESCRIPTOR`: the link of a call message while its call goes on.
-pub const JOIN_THE_CALL: &str = "Join the call";
+pub const JOIN_THE_CALL: &str = msg!("Join the call");
+/// `STARTED_A_THREAD_DESCRIPTOR`: the thread created message's words after the author.
+pub const STARTED_A_THREAD: &str = msg!("started a thread");
 /// `A_FEW_SECONDS_DESCRIPTOR`: a call that lasted under a minute.
-pub const A_FEW_SECONDS: &str = "a few seconds";
+pub const A_FEW_SECONDS: &str = msg!("a few seconds");
+
+/// `A_MINUTE_DESCRIPTOR`: a call that lasted about a minute.
+const A_MINUTE: &str = msg!("a minute");
 
 /// `DURATION_UNITS` of `CallMessage.tsx`: each unit, its length in minutes, and its words for
-/// one and for more (`{countLabel} ...`).
+/// one (`MESSAGE_1_YEAR_DESCRIPTOR` …) and for more (`YEARS_DESCRIPTOR` …: `countLabel` is the
+/// count as the language writes it, `count` picks the plural form).
 const CALL_DURATION_UNITS: [(u64, &str, &str); 6] = [
-    (525_600, "1 year", "years"),
-    (43_800, "1 month", "months"),
-    (10_080, "1 week", "weeks"),
-    (1_440, "1 day", "days"),
-    (60, "1 hour", "hours"),
-    (1, "a minute", "minutes"),
+    (
+        525_600,
+        msg!("1 year"),
+        msg!("{count, plural, one {{countLabel} year} other {{countLabel} years}}"),
+    ),
+    (
+        43_800,
+        msg!("1 month"),
+        msg!("{count, plural, one {{countLabel} month} other {{countLabel} months}}"),
+    ),
+    (
+        10_080,
+        msg!("1 week"),
+        msg!("{count, plural, one {{countLabel} week} other {{countLabel} weeks}}"),
+    ),
+    (
+        1_440,
+        msg!("1 day"),
+        msg!("{count, plural, one {{countLabel} day} other {{countLabel} days}}"),
+    ),
+    (
+        60,
+        msg!("1 hour"),
+        msg!("{count, plural, one {{countLabel} hour} other {{countLabel} hours}}"),
+    ),
+    (
+        1,
+        A_MINUTE,
+        msg!("{count, plural, one {{countLabel} minute} other {{countLabel} minutes}}"),
+    ),
 ];
+
+/// The locale of the interface language, for its numbers and lists (`en-US` for a language
+/// ICU does not know, and for the pseudo-locale).
+fn language_locale() -> FormatLocale {
+    FormatLocale::from_tag(flaxative_i18n::language())
+}
 
 /// How long a call lasted, as a call message says it (`CallMessage.tsx`
 /// `formatCallDuration`): "a few seconds" under a minute, else the minutes rounded up, split
-/// into years, months, weeks, days, hours and minutes, each that is not zero, joined as an
-/// English list ("1 hour and 5 minutes").
+/// into years, months, weeks, days, hours and minutes, each that is not zero, joined as a
+/// list of the interface language ("1 hour and 5 minutes", [`conjunction`]).
 #[must_use]
 pub fn call_duration(seconds: u64) -> String {
     if seconds < 60 {
-        return A_FEW_SECONDS.to_owned();
+        return t(A_FEW_SECONDS).to_owned();
     }
+    let locale = language_locale();
     let mut remaining = seconds.div_ceil(60).max(1);
     let mut parts: Vec<String> = Vec::new();
     for (minutes, one, many) in CALL_DURATION_UNITS {
@@ -71,20 +110,32 @@ pub fn call_duration(seconds: u64) -> String {
         let count = remaining / minutes;
         remaining -= count * minutes;
         parts.push(if count == 1 {
-            one.to_owned()
+            t(one).to_owned()
         } else {
-            format!("{count} {many}")
+            // Plain digits in `en-US`, as before; the language's digits and grouping else.
+            let label = if locale.is_en_us() {
+                count.to_string()
+            } else {
+                crate::format::number(count as f64, &locale)
+            };
+            tf!(many, count = count, countLabel = label)
         });
     }
     if parts.is_empty() {
-        return "a minute".to_owned();
+        return t(A_MINUTE).to_owned();
     }
     conjunction(&parts)
 }
 
-/// `Intl.ListFormat('en', {type: 'conjunction', style: 'long'})`.
+/// `Intl.ListFormat(locale, {type: 'conjunction', style: 'long'})` in the interface language:
+/// in `en-US` "a and b", "a, b, and c" (written here, as before); else
+/// [`crate::format::list`].
 #[must_use]
 pub fn conjunction(parts: &[String]) -> String {
+    let locale = language_locale();
+    if !locale.is_en_us() {
+        return crate::format::list(parts, ListKind::And, &locale);
+    }
     match parts {
         [] => String::new(),
         [one] => one.clone(),
@@ -211,8 +262,96 @@ fn person(app: &App, guild: Option<Snowflake>, user: &UserPartial) -> Part {
     }
 }
 
-fn plain(text: &str) -> Part {
-    Part::Text(text.to_owned())
+/// What fills a numbered tag of a system message's sentence ([`sentence`]).
+enum Slot {
+    /// `<n/>`: this part (a person).
+    Part(Part),
+    /// `<n>…</n>`: a link whose label is the tag's text.
+    Link(Link),
+    /// `<n>…</n>`: the tag's text, not a link.
+    Text,
+}
+
+/// The first of the private-use characters that stand for a component argument while a
+/// sentence is rendered ([`sentence`]): `{nameComponent}` and the like are parts (a name drawn
+/// in bold), not text.
+const COMPONENT_MARK: u32 = 0xE000;
+
+/// The sentence `source` (one message of the original, with the author and the other people
+/// as numbered tags and the names as arguments) in the interface language, as parts: tag `n`
+/// is filled by `slots[n]`, the argument `components[i].0` by the part `components[i].1` (a
+/// [`Part::Text`] one is plain text of the sentence). The text between them is
+/// [`Part::Text`], as the pieces of the sentence were before it was one message.
+fn sentence(
+    source: &'static str,
+    slots: Vec<Slot>,
+    components: Vec<(&'static str, Part)>,
+) -> Vec<Part> {
+    let marks: Vec<String> = components
+        .iter()
+        .enumerate()
+        .map(|(index, (_, part))| match part {
+            Part::Text(text) => text.clone(),
+            _ => u32::try_from(index)
+                .ok()
+                .and_then(|index| char::from_u32(COMPONENT_MARK + index))
+                .map_or_else(String::new, String::from),
+        })
+        .collect();
+    let args: Vec<(&'static str, Arg<'_>)> = components
+        .iter()
+        .zip(&marks)
+        .map(|((name, _), mark)| (*name, Arg::Text(mark)))
+        .collect();
+    let mut slots: Vec<Option<Slot>> = slots.into_iter().map(Some).collect();
+    let mut components: Vec<Option<Part>> =
+        components.into_iter().map(|(_, part)| Some(part)).collect();
+    let mut parts = Vec::new();
+    for piece in flaxative_i18n::t_rich(source, &args) {
+        match piece {
+            flaxative_i18n::Part::Text(text) => {
+                split_components(&text, &mut components, &mut parts);
+            }
+            flaxative_i18n::Part::Tag(index, inner) => {
+                let label = tag_text(&inner);
+                match slots.get_mut(usize::from(index)).and_then(Option::take) {
+                    Some(Slot::Part(part)) => parts.push(part),
+                    Some(Slot::Link(link)) => parts.push(Part::Link { label, link }),
+                    Some(Slot::Text) | None => parts.push(Part::Text(label)),
+                }
+            }
+        }
+    }
+    parts
+}
+
+/// The text inside a tag, any tags within it left out.
+fn tag_text(parts: &[flaxative_i18n::Part]) -> String {
+    parts
+        .iter()
+        .map(|part| match part {
+            flaxative_i18n::Part::Text(text) => text.clone(),
+            flaxative_i18n::Part::Tag(_, inner) => tag_text(inner),
+        })
+        .collect()
+}
+
+/// `text` as parts: the marks of [`sentence`] replaced by their components, the rest
+/// [`Part::Text`].
+fn split_components(text: &str, components: &mut [Option<Part>], parts: &mut Vec<Part>) {
+    let mut rest = text;
+    while let Some((at, mark)) = rest
+        .char_indices()
+        .find(|(_, c)| (COMPONENT_MARK..COMPONENT_MARK + 0x100).contains(&u32::from(*c)))
+    {
+        parts.push(Part::Text(rest[..at].to_owned()));
+        let index = (u32::from(mark) - COMPONENT_MARK) as usize;
+        if let Some(part) = components.get_mut(index).and_then(Option::take) {
+            parts.push(part);
+        }
+        rest = &rest[at + mark.len_utf8()..];
+    }
+    parts.push(Part::Text(rest.to_owned()));
 }
 
 /// The system message `message` is, or `None` for a message the row draws as a user's.
@@ -224,8 +363,10 @@ pub fn model(app: &App, message: &ProtoMessage, guild: Option<Snowflake>) -> Opt
     let (icon, parts) = match message.r#type {
         MessageType::UserJoin => {
             let template = JOIN_MESSAGES[join_message_index(message.id)];
-            let (before, after) = template.split_once("{username}").unwrap_or((template, ""));
-            (SystemIcon::Join, vec![plain(before), author, plain(after)])
+            (
+                SystemIcon::Join,
+                sentence(template, Vec::new(), vec![("username", author)]),
+            )
         }
         MessageType::ChannelPinnedMessage => {
             let pinned = message.message_reference.as_ref().and_then(|reference| {
@@ -234,60 +375,66 @@ pub fn model(app: &App, message: &ProtoMessage, guild: Option<Snowflake>) -> Opt
                     message_id: reference.message_id?,
                 })
             });
-            let a_message = match pinned {
-                Some(link) => Part::Link {
-                    label: "a message".to_owned(),
-                    link,
-                },
-                None => plain("a message"),
-            };
+            let a_message = pinned.map_or(Slot::Text, Slot::Link);
             (
                 SystemIcon::Pin,
-                vec![
-                    author,
-                    plain(" pinned "),
-                    a_message,
-                    plain(" to this channel. See "),
-                    Part::Link {
-                        label: "all pinned messages".to_owned(),
-                        link: Link::OpenPins(channel_id),
-                    },
-                    plain("."),
-                ],
+                sentence(
+                    msg!(
+                        "<0/> pinned <1>a message</1> to this channel. See <2>all pinned messages</2>."
+                    ),
+                    vec![
+                        Slot::Part(author),
+                        a_message,
+                        Slot::Link(Link::OpenPins(channel_id)),
+                    ],
+                    Vec::new(),
+                ),
             )
         }
         MessageType::RecipientAdd => {
             let added = first_mention.filter(|user| app.users.get(user.id).is_some());
             let parts = match added {
-                Some(user) => vec![
-                    author,
-                    plain(" added "),
-                    person(app, guild, user),
-                    plain(" to the group."),
-                ],
-                None => vec![author, plain(" added someone to the group.")],
+                Some(user) => sentence(
+                    msg!("<0/> added <1/> to the group."),
+                    vec![Slot::Part(author), Slot::Part(person(app, guild, user))],
+                    Vec::new(),
+                ),
+                None => sentence(
+                    msg!("<0/> added someone to the group."),
+                    vec![Slot::Part(author)],
+                    Vec::new(),
+                ),
             };
             (SystemIcon::RecipientAdd, parts)
         }
         MessageType::RecipientRemove => {
             let removed = first_mention;
             let parts = match removed {
-                Some(user) if user.id == message.author.id => {
-                    vec![author, plain(" has left the group.")]
-                }
-                Some(user) if app.users.get(user.id).is_some() => vec![
-                    author,
-                    plain(" removed "),
-                    person(app, guild, user),
-                    plain(" from the group."),
-                ],
-                _ => vec![author, plain(" removed someone from the group.")],
+                Some(user) if user.id == message.author.id => sentence(
+                    msg!("<0/> has left the group."),
+                    vec![Slot::Part(author)],
+                    Vec::new(),
+                ),
+                Some(user) if app.users.get(user.id).is_some() => sentence(
+                    msg!("<0/> removed <1/> from the group."),
+                    vec![Slot::Part(author), Slot::Part(person(app, guild, user))],
+                    Vec::new(),
+                ),
+                _ => sentence(
+                    msg!("<0/> removed someone from the group."),
+                    vec![Slot::Part(author)],
+                    Vec::new(),
+                ),
             };
             (SystemIcon::RecipientRemove, parts)
         }
         MessageType::ChannelNameChange => {
             let parts = if message.content.is_empty() {
-                vec![author, plain(" changed the channel name.")]
+                sentence(
+                    msg!("<0/> changed the channel name."),
+                    vec![Slot::Part(author)],
+                    Vec::new(),
+                )
             } else {
                 // A guild channel's name may hold custom emoji; a group DM's is text.
                 let name = if guild.is_some() {
@@ -298,28 +445,32 @@ pub fn model(app: &App, message: &ProtoMessage, guild: Option<Snowflake>) -> Opt
                 } else {
                     Part::Name(message.content.clone())
                 };
-                vec![
-                    author,
-                    plain(" changed the channel name to "),
-                    name,
-                    plain("."),
-                ]
+                sentence(
+                    msg!("<0/> changed the channel name to {nameComponent}."),
+                    vec![Slot::Part(author)],
+                    vec![("nameComponent", name)],
+                )
             };
             (SystemIcon::NameChange, parts)
         }
         MessageType::ChannelIconChange => (
             SystemIcon::IconChange,
-            vec![author, plain(" changed the channel icon.")],
+            sentence(
+                msg!("<0/> changed the channel icon."),
+                vec![Slot::Part(author)],
+                Vec::new(),
+            ),
         ),
         MessageType::Call => call(app, message, author),
         MessageType::ChannelFollowAdd => (
             SystemIcon::FollowAdd,
-            vec![
-                author,
-                plain(" followed "),
-                Part::Name(message.content.clone()),
-                plain(" into this channel. Messages published there will appear here."),
-            ],
+            sentence(
+                msg!(
+                    "<0/> followed {sourceComponent} into this channel. Messages published there will appear here."
+                ),
+                vec![Slot::Part(author)],
+                vec![("sourceComponent", Part::Name(message.content.clone()))],
+            ),
         ),
         MessageType::ThreadCreated => {
             let thread = message
@@ -336,15 +487,16 @@ pub fn model(app: &App, message: &ProtoMessage, guild: Option<Snowflake>) -> Opt
                 name,
                 link: known.map(Link::OpenThread),
             };
+            // `ThreadSystemMessages.tsx` `ThreadCreatedMessage` draws it in pieces too.
             (
                 SystemIcon::ThreadCreated,
                 vec![
                     author,
-                    plain(" started a thread "),
+                    Part::Text(format!(" {} ", t(STARTED_A_THREAD))),
                     name,
-                    plain(". "),
+                    Part::Text(". ".to_owned()),
                     Part::Link {
-                        label: SEE_ALL_THREADS.to_owned(),
+                        label: t(SEE_ALL_THREADS).to_owned(),
                         link: Link::SeeAllThreads(channel_id),
                     },
                 ],
@@ -369,11 +521,15 @@ fn call(app: &App, message: &ProtoMessage, author: Part) -> (SystemIcon, Vec<Par
         .as_ref()
         .and_then(|call| call.ended_timestamp.map(|ended| (call, ended)));
     let Some((call, ended)) = ended else {
-        let mut parts = vec![author, plain(" started a call.")];
+        let mut parts = sentence(
+            msg!("<0/> started a call."),
+            vec![Slot::Part(author)],
+            Vec::new(),
+        );
         if call_joinable(app, message.channel_id) {
-            parts.push(plain(" "));
+            parts.push(Part::Text(" ".to_owned()));
             parts.push(Part::Link {
-                label: JOIN_THE_CALL.to_owned(),
+                label: t(JOIN_THE_CALL).to_owned(),
                 link: Link::JoinCall(message.channel_id),
             });
         }
@@ -386,19 +542,20 @@ fn call(app: &App, message: &ProtoMessage, author: Part) -> (SystemIcon, Vec<Par
     if missed {
         (
             SystemIcon::MissedCall,
-            vec![
-                plain("You missed a call from "),
-                author,
-                Part::Text(format!(" that lasted {duration}.")),
-            ],
+            sentence(
+                msg!("You missed a call from <0/> that lasted {durationText}."),
+                vec![Slot::Part(author)],
+                vec![("durationText", Part::Text(duration))],
+            ),
         )
     } else {
         (
             SystemIcon::Call,
-            vec![
-                author,
-                Part::Text(format!(" started a call that lasted {duration}.")),
-            ],
+            sentence(
+                msg!("<0/> started a call that lasted {durationText}."),
+                vec![Slot::Part(author)],
+                vec![("durationText", Part::Text(duration))],
+            ),
         )
     }
 }

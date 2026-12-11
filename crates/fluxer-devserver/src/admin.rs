@@ -42,7 +42,11 @@
 //!   channel, 204;
 //! - `DELETE /channels/{id}` for a guild channel or category: a category's channels lose
 //!   their parent first (each a `CHANNEL_UPDATE`), the channel's invites go, `CHANNEL_DELETE`;
-//! - `GET /channels/{id}/follower-stats`: the channels following it and their guilds.
+//! - `GET /channels/{id}/follower-stats`: the channels following it and their guilds;
+//! - a forum or media channel's fields in the same `PATCH` (the default reaction, sort order,
+//!   a forum's layout, the flags it may set, the thread defaults, a 4,096-character topic),
+//!   the 18+ setting and content warning of any channel, and its tags' routes
+//!   (`POST /channels/{id}/tags`, `PUT|DELETE /channels/{id}/tags/{tag}`).
 //!
 //! Members, bans and the member search are in [`moderation`](crate::moderation); the identity
 //! check, deleting the guild and transferring it are in [`sudo`](crate::sudo). Every accepted
@@ -1656,7 +1660,21 @@ impl World {
 // ---- channels (Task 21b) ---------------------------------------------------------------------
 
 const GUILD_CATEGORY: u64 = 4;
+const GUILD_FORUM: u64 = 15;
+const GUILD_MEDIA: u64 = 16;
 const GUILD_LINK: u64 = 998;
+/// `FORUM_TOPIC_MAX_LENGTH`: a forum's guidelines.
+const FORUM_TOPIC_MAX: usize = 4096;
+/// `THREAD_AUTO_ARCHIVE_DURATIONS`, in minutes.
+const AUTO_ARCHIVE_DURATIONS: [i64; 4] = [60, 1440, 4320, 10_080];
+/// `MAX_FORUM_TAGS_PER_CHANNEL`, `FORUM_TAG_NAME_MAX_LENGTH` and the emoji name's limit
+/// (`ForumRequestSchemas.ts`).
+const MAX_FORUM_TAGS: usize = 20;
+const FORUM_TAG_NAME_MAX: usize = 50;
+const EMOJI_NAME_MAX: usize = 64;
+/// `ChannelFlags.REQUIRE_TAG`, `HIDE_MEDIA_DOWNLOAD_OPTIONS` (`settableChannelFlags`).
+const REQUIRE_TAG: u64 = 1 << 4;
+const HIDE_MEDIA_DOWNLOAD_OPTIONS: u64 = 1 << 15;
 /// `VOICE_CHANNEL_BITRATE_MIN`, `…_MAX` (`LimitConstants.ts`).
 const BITRATE_MIN: i64 = 8_000;
 const BITRATE_MAX: i64 = 384_000;
@@ -2214,16 +2232,22 @@ impl World {
             channel["name"] = json!(crate::guild_channels::channel_name(as_kind, value)?);
         }
         if let Some(value) = fields.get("topic") {
+            // A forum's guidelines take `FORUM_TOPIC_MAX_LENGTH`.
+            let max = if matches!(kind, GUILD_FORUM | GUILD_MEDIA) {
+                FORUM_TOPIC_MAX
+            } else {
+                TOPIC_MAX
+            };
             channel["topic"] = match value {
                 Value::Null => Value::Null,
                 Value::String(topic) => {
                     let topic = topic.trim();
                     let length = topic.chars().count();
-                    if length == 0 || length > TOPIC_MAX {
+                    if length == 0 || length > max {
                         return Err(Refused::form_message(
                             "topic",
                             "STRING_LENGTH_INVALID",
-                            &format!("String length must be between 1 and {TOPIC_MAX} characters."),
+                            &format!("String length must be between 1 and {max} characters."),
                         ));
                     }
                     json!(topic)
@@ -2366,6 +2390,17 @@ impl World {
                 }
             }
             channel["parent_id"] = json!(parent.map(|parent| parent.to_string()));
+        }
+
+        safety_fields(fields, &mut channel)?;
+        if matches!(
+            kind,
+            GUILD_TEXT | GUILD_ANNOUNCEMENT | GUILD_FORUM | GUILD_MEDIA
+        ) {
+            thread_parent_fields(&mut channel, &nullable_int)?;
+        }
+        if matches!(kind, GUILD_FORUM | GUILD_MEDIA) {
+            forum_fields(fields, kind, &mut channel)?;
         }
 
         Self::store_channel(&mut mutable, guild, &channel);
@@ -2834,6 +2869,237 @@ fn now_unix_ms() -> i64 {
         .ok()
         .and_then(|now| i64::try_from(now.as_millis()).ok())
         .unwrap_or(0)
+}
+
+// ---- forum and media channels (`ForumRequestSchemas.ts`, `ThreadParentSettings.ts`) -------
+
+/// `ChannelContentWarningFields`: the 18+ setting and the content warning, on any guild
+/// channel or category.
+fn safety_fields(fields: &Map<String, Value>, channel: &mut Value) -> Result<(), Refused> {
+    if let Some(value) = fields.get("nsfw_override") {
+        if !matches!(value, Value::Null | Value::Bool(_)) {
+            return Err(invalid_format("nsfw_override"));
+        }
+        channel["nsfw_override"] = value.clone();
+    }
+    if let Some(value) = fields.get("content_warning_level") {
+        channel["content_warning_level"] = json!(int_in("content_warning_level", value, 0..=1)?);
+    }
+    if let Some(value) = fields.get("content_warning_text") {
+        channel["content_warning_text"] = match value {
+            Value::Null => Value::Null,
+            Value::String(text) if text.chars().count() <= CONTENT_WARNING_TEXT_MAX => {
+                json!(text)
+            }
+            _ => {
+                return Err(Refused::form_message(
+                    "content_warning_text",
+                    "STRING_LENGTH_INVALID",
+                    &format!(
+                        "String length must be between 0 and {CONTENT_WARNING_TEXT_MAX} characters."
+                    ),
+                ));
+            }
+        };
+    }
+    Ok(())
+}
+
+/// `ThreadParentDefaultsRequestFields`: the auto-archive duration (one of the four) and the
+/// slowmode copied onto new threads.
+fn thread_parent_fields(
+    channel: &mut Value,
+    nullable_int: &dyn Fn(
+        &'static str,
+        std::ops::RangeInclusive<i64>,
+    ) -> Result<Option<Option<i64>>, Refused>,
+) -> Result<(), Refused> {
+    if let Some(minutes) = nullable_int("default_auto_archive_duration", 60..=10_080)? {
+        if minutes.is_some_and(|minutes| !AUTO_ARCHIVE_DURATIONS.contains(&minutes)) {
+            return Err(invalid_format("default_auto_archive_duration"));
+        }
+        channel["default_auto_archive_duration"] = json!(minutes);
+    }
+    if let Some(seconds) = nullable_int("default_thread_rate_limit_per_user", 0..=RATE_LIMIT_MAX)? {
+        channel["default_thread_rate_limit_per_user"] = json!(seconds.unwrap_or(0));
+    }
+    Ok(())
+}
+
+/// `ForumChannelRequestFields`: the default reaction, sort order, a forum's layout and the
+/// flags a forum (`REQUIRE_TAG`) or media channel (and `HIDE_MEDIA_DOWNLOAD_OPTIONS`) may set.
+fn forum_fields(
+    fields: &Map<String, Value>,
+    kind: u64,
+    channel: &mut Value,
+) -> Result<(), Refused> {
+    if let Some(value) = fields.get("default_reaction_emoji") {
+        channel["default_reaction_emoji"] = match value {
+            Value::Null => Value::Null,
+            Value::Object(_) => {
+                let (emoji_id, emoji_name) = emoji_fields("default_reaction_emoji", value)?;
+                if emoji_id.is_none() && emoji_name.is_none() {
+                    Value::Null
+                } else {
+                    json!({
+                        "emoji_id": emoji_id.map(|id| id.to_string()),
+                        "emoji_name": emoji_name,
+                    })
+                }
+            }
+            _ => return Err(invalid_format("default_reaction_emoji")),
+        };
+    }
+    if let Some(value) = fields.get("default_sort_order") {
+        channel["default_sort_order"] = match value {
+            Value::Null => Value::Null,
+            value => json!(int_in("default_sort_order", value, 0..=1)?),
+        };
+    }
+    if let Some(value) = fields.get("default_forum_layout")
+        && kind == GUILD_FORUM
+    {
+        channel["default_forum_layout"] = match value {
+            Value::Null => Value::Null,
+            value => json!(int_in("default_forum_layout", value, 0..=2)?),
+        };
+    }
+    if let Some(value) = fields.get("flags") {
+        let wanted = u64::try_from(int_in("flags", value, 0..=i64::from(i32::MAX))?).unwrap_or(0);
+        let settable = if kind == GUILD_MEDIA {
+            REQUIRE_TAG | HIDE_MEDIA_DOWNLOAD_OPTIONS
+        } else {
+            REQUIRE_TAG
+        };
+        let current = channel["flags"].as_u64().unwrap_or(0);
+        channel["flags"] = json!((current & !settable) | (wanted & settable));
+    }
+    Ok(())
+}
+
+/// A tag's or the default reaction's emoji fields (`SnowflakeType.nullish()`,
+/// `createStringType(1, 64).nullish()`).
+fn emoji_fields(
+    path: &'static str,
+    value: &Value,
+) -> Result<(Option<Snowflake>, Option<String>), Refused> {
+    let emoji_id = match value.get("emoji_id") {
+        None => None,
+        Some(id) => nullable_snowflake(path, id)?,
+    };
+    let emoji_name = match value.get("emoji_name") {
+        None | Some(Value::Null) => None,
+        Some(name) => Some(self::name(path, name, EMOJI_NAME_MAX)?),
+    };
+    Ok((emoji_id, emoji_name))
+}
+
+/// One edit of a forum's tags (`ForumTagEdit`, `applyForumTagEdit`).
+pub(crate) enum ForumTagEdit<'a> {
+    Create(&'a Value),
+    Update(Snowflake, &'a Value),
+    Delete(Snowflake),
+}
+
+/// A tag as `ForumTagRequest` has it, read from `body`.
+fn forum_tag(id: Snowflake, body: &Value) -> Result<Value, Refused> {
+    object(body)?;
+    let name = name(
+        "name",
+        body.get("name").unwrap_or(&Value::Null),
+        FORUM_TAG_NAME_MAX,
+    )?;
+    let moderated = match body.get("moderated") {
+        None | Some(Value::Null) => false,
+        Some(Value::Bool(on)) => *on,
+        Some(_) => return Err(invalid_format("moderated")),
+    };
+    let (emoji_id, emoji_name) = emoji_fields("emoji_name", body)?;
+    Ok(json!({
+        "id": id.to_string(),
+        "name": name,
+        "moderated": moderated,
+        "emoji_id": emoji_id.map(|id| id.to_string()),
+        "emoji_name": if emoji_id.is_some() { None } else { emoji_name },
+    }))
+}
+
+impl World {
+    /// `POST /channels/{id}/tags`, `PUT|DELETE /channels/{id}/tags/{tag}`
+    /// (`ChannelRequestService.editForumTags`): a forum or media channel, `MANAGE_CHANNELS`,
+    /// at most 20 tags with distinct names; the forum as it is now, and `CHANNEL_UPDATE`.
+    pub(crate) fn edit_forum_tags(
+        &self,
+        channel_id: Snowflake,
+        edit: &ForumTagEdit<'_>,
+    ) -> Result<Value, Refused> {
+        let mut mutable = self.lock();
+        let (guild, view, current) = self.admin_channel(&mutable, channel_id)?;
+        let kind = current["type"].as_u64().unwrap_or(GUILD_TEXT);
+        if !matches!(kind, GUILD_FORUM | GUILD_MEDIA) {
+            return Err(Refused::new(
+                400,
+                "INVALID_CHANNEL_TYPE",
+                "Invalid channel type.",
+            ));
+        }
+        let mine = channel_permissions(&view, &current, self.me_id);
+        if !mine.contains(Permissions::VIEW_CHANNEL) {
+            return Err(missing_access());
+        }
+        if !mine.contains(Permissions::MANAGE_CHANNELS) {
+            return Err(missing_permissions());
+        }
+        let mut tags: Vec<Value> = current["available_tags"]
+            .as_array()
+            .cloned()
+            .unwrap_or_default();
+        let unknown = || Refused::new(404, "UNKNOWN_FORUM_TAG", "Tag wasn't found.");
+        let position = |tag_id: Snowflake| {
+            tags.iter()
+                .position(|tag| snowflake(&tag["id"]) == Some(tag_id))
+        };
+        match edit {
+            ForumTagEdit::Create(body) => {
+                let id = World::new_id(&mut mutable);
+                tags.push(forum_tag(id, body)?);
+            }
+            ForumTagEdit::Update(tag_id, body) => {
+                let index = position(*tag_id).ok_or_else(unknown)?;
+                tags[index] = forum_tag(*tag_id, body)?;
+            }
+            ForumTagEdit::Delete(tag_id) => {
+                let index = position(*tag_id).ok_or_else(unknown)?;
+                tags.remove(index);
+            }
+        }
+        if tags.len() > MAX_FORUM_TAGS {
+            return Err(Refused::new(
+                400,
+                "MAX_FORUM_TAGS",
+                &format!("This channel is at its tag limit of {MAX_FORUM_TAGS}."),
+            ));
+        }
+        let mut names = HashSet::new();
+        if !tags
+            .iter()
+            .all(|tag| names.insert(tag["name"].as_str().unwrap_or_default().to_owned()))
+        {
+            return Err(Refused::new(
+                400,
+                "FORUM_TAG_NAMES_MUST_BE_UNIQUE",
+                "Tag names must be unique.",
+            ));
+        }
+        let mut channel = current.clone();
+        channel["guild_id"] = json!(guild.to_string());
+        channel["available_tags"] = Value::Array(tags);
+        Self::store_channel(&mut mutable, guild, &channel);
+        drop(mutable);
+        self.administration_changed(guild);
+        self.dispatch("CHANNEL_UPDATE", channel.clone());
+        Ok(channel)
+    }
 }
 
 #[cfg(test)]

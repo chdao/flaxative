@@ -1073,7 +1073,7 @@ fn create_button<'a>(create: Message) -> Element<'a, Message> {
     .on_press(create);
     let plus = crate::widgets::tooltip::tooltip_for(
         plus,
-        channel_create::CREATE_CHANNEL,
+        flaxative_i18n::t(channel_create::CREATE_CHANNEL),
         iced::widget::tooltip::Position::Top,
     );
     container(

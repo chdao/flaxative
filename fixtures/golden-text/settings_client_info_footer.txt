@@ -1,0 +1,73 @@
+Search settings…
+YOUR ACCOUNT
+Profile
+Account
+Accounts
+Privacy
+Connections
+Authorized apps
+Blocked users
+Devices
+APP SETTINGS
+Appearance
+Themes
+Notifications
+Chat
+Voice & video
+Accessibility
+Language
+Shortcuts
+Desktop app
+Advanced
+DEVELOPER
+Applications
+Nightly Flaxative 2026.1101.7 (0123456789ab)
+Linux (x86_64)
+Copied
+Appearance
+Charlie
+2:30 PM
+2:31 PM
+2:32 PM
+Charlie
+2:40 PM
+2:41 PM
+Theme
+App zoom level
+50%
+75%
+100%
+125%
+150%
+175%
+200%
+Messages
+Chat font size
+16px
+12px
+
+
+16px
+
+
+24px
+Space between message groups
+16px
+0px
+
+
+16px
+24px
+Spacious layout with clear visual separation between messages.
+Maximizes visible messages with minimal spacing.
+Interface
+Not available in Flaxative yet.
+Channel list
+Show unread indicator on muted channels
+Active now
+Not available in Flaxative yet.
+Streaming privacy
+Not available in Flaxative yet.
+Window
+Use the system title bar
+Let the desktop draw the window's title bar and buttons instead of the app. On by default under tiling window managers.

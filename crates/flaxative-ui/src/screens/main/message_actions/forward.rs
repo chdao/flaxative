@@ -12,6 +12,7 @@
 //! which this client does not keep; a search looks at all of them, as here.)
 
 use flaxative_core::{App, MediaItem, UserAction};
+use flaxative_i18n::{msg, t, tf};
 use fluxer_proto::{Channel, ChannelType, Permissions, Snowflake};
 use iced::widget::text::LineHeight;
 use iced::widget::{
@@ -32,11 +33,11 @@ use crate::widgets::button as buttons;
 /// `MAX_FORWARD_DESTINATIONS`.
 pub const LIMIT: usize = 5;
 /// `FORWARD_MESSAGE_DESCRIPTOR`.
-pub const TITLE: &str = "Forward message";
+pub const TITLE: &str = msg!("Forward message");
 /// `SEARCH_DESCRIPTOR`.
-pub const SEARCH: &str = "Search";
+pub const SEARCH: &str = msg!("Search");
 /// `ADD_A_COMMENT_OPTIONAL_DESCRIPTOR`.
-pub const COMMENT_PLACEHOLDER: &str = "Add a comment (optional)";
+pub const COMMENT_PLACEHOLDER: &str = msg!("Add a comment (optional)");
 /// `.root.small { width: 27.5rem }`.
 pub const WIDTH: f32 = 440.0;
 /// The destination list's height.
@@ -158,7 +159,11 @@ pub enum Message {
 /// `SEND_SELECTED_COUNT_SELECTION_LIMIT_DESCRIPTOR`.
 #[must_use]
 pub fn send_label(count: usize, limit: usize) -> String {
-    format!("Send ({count}/{limit})")
+    tf!(
+        msg!("Send ({selectedCount}/{selectionLimit})"),
+        selectedCount = count,
+        selectionLimit = limit
+    )
 }
 
 /// Whether the user may send in `channel`: always in a DM, with VIEW_CHANNEL and
@@ -300,8 +305,8 @@ pub fn view_with<'a>(
     .padding(0)
     .style(|_: &Theme, _| button::Style::default())
     .on_press(Message::Close);
-    let header = row![title(TITLE), space().width(Fill), close].align_y(Center);
-    let search = text_input(SEARCH, &state.query)
+    let header = row![title(t(TITLE)), space().width(Fill), close].align_y(Center);
+    let search = text_input(t(SEARCH), &state.query)
         .on_input(Message::Query)
         .size(NAME_SIZE)
         .padding(INPUT_PADDING)
@@ -313,7 +318,7 @@ pub fn view_with<'a>(
             .map(|destination| destination_row(destination, names)),
     );
     let list = scrollable(rows).height(LIST_HEIGHT);
-    let comment = text_input(COMMENT_PLACEHOLDER, &state.comment)
+    let comment = text_input(t(COMMENT_PLACEHOLDER), &state.comment)
         .on_input(Message::Comment)
         .size(NAME_SIZE)
         .padding(INPUT_PADDING)
@@ -326,7 +331,7 @@ pub fn view_with<'a>(
     };
     let footer = row![
         space().width(Fill),
-        buttons::secondary(super::confirm::CANCEL).on_press(Message::Close),
+        buttons::secondary(t(super::confirm::CANCEL)).on_press(Message::Close),
         send,
     ]
     .spacing(8.0);

@@ -1120,6 +1120,10 @@ pub fn wanted(model: &MainModel, app: &App, local: &crate::app::Local) -> (Vec<U
     let (field_still, field_animated) = super::channel_name_field::wanted(app);
     still.extend(field_still);
     animated.extend(field_animated);
+    // A forum Overview's tags, default reaction and tag editor emoji.
+    still.extend(crate::screens::entity_settings::channel::overview::wanted(
+        app,
+    ));
     // The custom status emoji of the user area, the status popout and the member list, and
     // the custom status modal's (Daily use 32).
     let me = app.session.user().map(|me| me.id);
@@ -2307,7 +2311,9 @@ pub fn user_avatar(app: &App, user_id: Snowflake, guild_id: Option<Snowflake>) -
 /// New string (cosmetics re-check, finding 3): the menus' toast, once a run, when the loader
 /// holds back a member's name font because the client did not close properly twice in a row
 /// while it was in use. Those names are drawn in the default font until a run ends cleanly.
-pub const FONTS_HELD_BACK_NOTICE: &str = "Some name fonts are off for now: Flaxative did not close properly the last two times it showed them.";
+pub const FONTS_HELD_BACK_NOTICE: &str = flaxative_i18n::msg!(
+    "Some name fonts are off for now: Flaxative did not close properly the last two times it showed them."
+);
 
 /// A member name font's load failed with `error`: the first one this run held back after
 /// crashes puts up [`FONTS_HELD_BACK_NOTICE`] as the menus' toast. Returns whether it did.

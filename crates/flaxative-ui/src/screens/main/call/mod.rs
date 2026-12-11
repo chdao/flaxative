@@ -47,6 +47,7 @@ use flaxative_core::selectors::{VoiceParticipantRow, voice_channel_participants}
 use flaxative_core::voice::camera::{CameraAction, ConnectionRef, FocusDefault, tile_camera};
 use flaxative_core::voice::{CallLayout, VoiceConnection, VoiceSettingChange};
 use flaxative_core::{App, SettingsTab, UserAction};
+use flaxative_i18n::{msg, t, tf};
 use fluxer_proto::stream::StreamKey;
 use fluxer_proto::{ChannelType, Snowflake};
 use iced::widget::{Stack, button, column, container, responsive, text};
@@ -61,12 +62,12 @@ use crate::theme::fonts::FONT_SANS_SEMIBOLD;
 use crate::theme::{Theme, palette};
 use crate::widgets::voice_state_icons::VoiceStateIcons;
 
-pub const SOUNDBOARD: &str = "Soundboard";
-pub const DISCONNECT: &str = "Disconnect";
-pub const JOIN_VOICE: &str = "Join voice";
+pub const SOUNDBOARD: &str = msg!("Soundboard");
+pub const DISCONNECT: &str = msg!("Disconnect");
+pub const JOIN_VOICE: &str = msg!("Join voice");
 /// The header's chat button (`CompactCallHeightToggleButton.tsx`).
-pub const SHOW_CHAT: &str = "Show chat";
-pub const HIDE_CHAT: &str = "Hide chat";
+pub const SHOW_CHAT: &str = msg!("Show chat");
+pub const HIDE_CHAT: &str = msg!("Hide chat");
 
 /// `--voice-surface-0: #0d0d0f`, `--voice-surface-2: #1c1c1e` (`VoiceCallView.module.css`;
 /// the call view's own colours, not theme tokens).
@@ -758,26 +759,28 @@ pub fn join_view<'a>(
         .style(|_: &Theme| iced::widget::text::Style {
             color: Some(VOICE_TEXT_STRONG),
         });
-    let subtitle = text(match join.participants {
-        0 => "No one is in voice".to_owned(),
-        1 => "1 person is in voice".to_owned(),
-        n => format!("{n} people are in voice"),
-    })
+    let subtitle = text(tf!(
+        msg!(
+            "{count, plural, =0 {No one is in voice} one {# person is in voice} other {# people are in voice}}"
+        ),
+        count = join.participants
+    ))
     .size(SUBTITLE_SIZE)
     .line_height(Pixels(SUBTITLE_SIZE * 1.4))
     .color(VOICE_TEXT_MUTED);
-    let join_button = button(container(text(JOIN_VOICE).font(FONT_SANS_SEMIBOLD)).center_y(Fill))
-        .height(JOIN_BUTTON_HEIGHT)
-        .padding(Padding {
-            left: 16.0,
-            right: 16.0,
-            ..Padding::ZERO
-        })
-        .on_press(Message::Join {
-            guild_id: join.guild_id,
-            channel_id: join.channel_id,
-        })
-        .style(palette::button::primary);
+    let join_button =
+        button(container(text(t(JOIN_VOICE)).font(FONT_SANS_SEMIBOLD)).center_y(Fill))
+            .height(JOIN_BUTTON_HEIGHT)
+            .padding(Padding {
+                left: 16.0,
+                right: 16.0,
+                ..Padding::ZERO
+            })
+            .on_press(Message::Join {
+                guild_id: join.guild_id,
+                channel_id: join.channel_id,
+            })
+            .style(palette::button::primary);
     container(
         column![title, subtitle, join_button]
             .spacing(12)
@@ -786,6 +789,30 @@ pub fn join_view<'a>(
     .center(Fill)
     .style(surface)
     .into()
+}
+
+/// `label` aligned by its own `align_x` in a left-to-right language, exactly as before; in a
+/// right-to-left one at iced's default alignment, the column or container around it placing
+/// it, since `align_x(Center)` or `align_x(Right)` on a one-line right-to-left text draws
+/// nothing in iced 0.14 (i18n plan Task 9, as
+/// [`fonts::align_start`](crate::theme::fonts::align_start)). For a text as wide as its
+/// words, or one whose lines may start at the start edge in a right-to-left language.
+pub(crate) fn text_align_x<'a>(
+    label: iced::widget::Text<'a, Theme>,
+    align: impl Into<iced::widget::text::Alignment>,
+) -> iced::widget::Text<'a, Theme> {
+    match flaxative_i18n::direction() {
+        flaxative_i18n::Direction::Ltr => label.align_x(align),
+        flaxative_i18n::Direction::Rtl => label,
+    }
+}
+
+/// `label.center()` in a left-to-right language, exactly as before; in a right-to-left one
+/// only centred vertically ([`text_align_x`]).
+pub(crate) fn text_center<'a>(
+    label: iced::widget::Text<'a, Theme>,
+) -> iced::widget::Text<'a, Theme> {
+    text_align_x(label.align_y(Center), Center)
 }
 
 fn surface(_theme: &Theme) -> container::Style {

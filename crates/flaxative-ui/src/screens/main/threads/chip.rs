@@ -6,6 +6,7 @@
 
 use flaxative_core::App;
 use flaxative_core::selectors::thread_chip;
+use flaxative_i18n::{msg, t, tf};
 use fluxer_proto::{Message as ProtoMessage, Snowflake};
 use iced::widget::text::Wrapping;
 use iced::widget::{Column, button, container, row, svg, text};
@@ -19,7 +20,7 @@ use crate::widgets::emoji::EmojiImages;
 use crate::widgets::emoji_text;
 
 /// `NO_RECENT_MESSAGES_DESCRIPTOR`.
-pub const NO_RECENT_MESSAGES: &str = "There are no recent messages in this thread.";
+pub const NO_RECENT_MESSAGES: &str = msg!("There are no recent messages in this thread.");
 /// `.chip { max-width: 30rem }`.
 pub const MAX_WIDTH: f32 = 480.0;
 /// `.chip { margin-top: 0.25rem; padding: 0.5rem 0.75rem; border-radius: 0.5rem; gap: 0.25rem }`.
@@ -62,11 +63,10 @@ pub struct ChipModel {
 /// `MESSAGE_COUNT_DESCRIPTOR`: "1 message", "{n} messages".
 #[must_use]
 pub fn count_label(count: u32) -> String {
-    if count == 1 {
-        "1 message".to_owned()
-    } else {
-        format!("{count} messages")
-    }
+    tf!(
+        msg!("{count, plural, one {# message} other {# messages}}"),
+        count = count
+    )
 }
 
 /// The chip under `message`, when it started a thread the user can see
@@ -81,7 +81,7 @@ pub fn model(app: &App, message: &ProtoMessage) -> Option<ChipModel> {
             "{author}: {}",
             content.split_whitespace().collect::<Vec<_>>().join(" ")
         )),
-        None if chip.message_count == 0 => Some(NO_RECENT_MESSAGES.to_owned()),
+        None if chip.message_count == 0 => Some(t(NO_RECENT_MESSAGES).to_owned()),
         None => None,
     };
     Some(ChipModel {

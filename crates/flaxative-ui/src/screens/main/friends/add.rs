@@ -57,13 +57,12 @@ pub fn view<'a>(form: &AddFriendModel, input: &str) -> Element<'a, Message> {
         });
     }
     let enabled = !sending && !input.trim().is_empty();
-    let send = button(
+    let send = button(crate::theme::fonts::centre_lines(
         text(form.button.clone())
             .size(14)
             .line_height(LineHeight::Absolute(Pixels(16.0)))
-            .font(FONT_SANS_SEMIBOLD)
-            .align_x(Center),
-    )
+            .font(FONT_SANS_SEMIBOLD),
+    ))
     .height(BUTTON_HEIGHT)
     .padding([8, 12])
     .on_press_maybe(enabled.then_some(Message::Submit))
@@ -119,13 +118,12 @@ pub fn view<'a>(form: &AddFriendModel, input: &str) -> Element<'a, Message> {
             bottom: 8.0,
             ..Padding::ZERO
         }),
-        container(
+        container(crate::theme::fonts::centre_lines(
             text(form.description.clone())
                 .size(SUBTITLE_SIZE)
                 .line_height(Pixels(SUBTITLE_LINE))
-                .align_x(Center)
                 .style(palette::text::secondary)
-        )
+        ))
         .padding(Padding {
             bottom: 24.0,
             ..Padding::ZERO

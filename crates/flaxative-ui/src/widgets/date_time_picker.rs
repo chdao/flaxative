@@ -27,6 +27,7 @@
 //! month, the time being typed) is the caller's [`Picker`], so that it can be set from
 //! outside (a test, a screenshot).
 
+use flaxative_i18n::{msg, t, tc};
 use iced::widget::{Column, Row, button, column, container, row, space, svg, text, text_input};
 use iced::{Center, Fill, Length, Pixels, Shadow, Vector, border};
 use time::{Date, Month, PrimitiveDateTime, Time};
@@ -39,13 +40,58 @@ use crate::widgets::stateful::Stateful;
 use crate::widgets::text_input::error_text;
 
 /// `SELECT_A_DATE_AND_TIME_DESCRIPTOR`.
-pub const PLACEHOLDER: &str = "Select a date and time";
+pub const PLACEHOLDER: &str = msg!("Select a date and time");
 /// `TIME_DESCRIPTOR`.
-pub const TIME: &str = "Time";
+pub const TIME: &str = msg!("Time");
 /// `OPEN_DATE_PICKER_DESCRIPTOR`: the calendar button's tooltip.
-pub const OPEN_DATE_PICKER: &str = "Open date picker";
-/// The weekdays' heads (`react-day-picker`'s `en-US`, Sunday first).
-pub const WEEKDAYS: [&str; 7] = ["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"];
+pub const OPEN_DATE_PICKER: &str = msg!("Open date picker");
+/// The weekdays' heads (`react-day-picker`'s `en-US`, Sunday first), drawn with
+/// [`WEEKDAY_CONTEXT`] (the client's own messages: the original asks `Intl`).
+pub const WEEKDAYS: [&str; 7] = [
+    msg!(ctx: "calendar-weekday-short", "Su"),
+    msg!(ctx: "calendar-weekday-short", "Mo"),
+    msg!(ctx: "calendar-weekday-short", "Tu"),
+    msg!(ctx: "calendar-weekday-short", "We"),
+    msg!(ctx: "calendar-weekday-short", "Th"),
+    msg!(ctx: "calendar-weekday-short", "Fr"),
+    msg!(ctx: "calendar-weekday-short", "Sa"),
+];
+/// The context of [`WEEKDAYS`].
+const WEEKDAY_CONTEXT: &str = "calendar-weekday-short";
+/// The months' short names in the box's value, drawn with [`SHORT_MONTH_CONTEXT`].
+const SHORT_MONTHS: [&str; 12] = [
+    msg!(ctx: "calendar-month-short", "Jan"),
+    msg!(ctx: "calendar-month-short", "Feb"),
+    msg!(ctx: "calendar-month-short", "Mar"),
+    msg!(ctx: "calendar-month-short", "Apr"),
+    msg!(ctx: "calendar-month-short", "May"),
+    msg!(ctx: "calendar-month-short", "Jun"),
+    msg!(ctx: "calendar-month-short", "Jul"),
+    msg!(ctx: "calendar-month-short", "Aug"),
+    msg!(ctx: "calendar-month-short", "Sep"),
+    msg!(ctx: "calendar-month-short", "Oct"),
+    msg!(ctx: "calendar-month-short", "Nov"),
+    msg!(ctx: "calendar-month-short", "Dec"),
+];
+/// The context of [`SHORT_MONTHS`].
+const SHORT_MONTH_CONTEXT: &str = "calendar-month-short";
+/// The months' names in the calendar's caption, drawn with [`MONTH_CONTEXT`].
+const MONTHS: [&str; 12] = [
+    msg!(ctx: "calendar-month", "January"),
+    msg!(ctx: "calendar-month", "February"),
+    msg!(ctx: "calendar-month", "March"),
+    msg!(ctx: "calendar-month", "April"),
+    msg!(ctx: "calendar-month", "May"),
+    msg!(ctx: "calendar-month", "June"),
+    msg!(ctx: "calendar-month", "July"),
+    msg!(ctx: "calendar-month", "August"),
+    msg!(ctx: "calendar-month", "September"),
+    msg!(ctx: "calendar-month", "October"),
+    msg!(ctx: "calendar-month", "November"),
+    msg!(ctx: "calendar-month", "December"),
+];
+/// The context of [`MONTHS`].
+const MONTH_CONTEXT: &str = "calendar-month";
 
 /// `.inputWrapper { height: 2.75rem; border-radius: 0.5rem }`.
 const BOX_HEIGHT: f32 = 44.0;
@@ -117,10 +163,10 @@ pub fn parse_time(text: &str) -> Option<Time> {
 /// "Oct 1, 2026, 12:00 AM".
 #[must_use]
 pub fn display(value: PrimitiveDateTime) -> String {
-    const MONTHS: [&str; 12] = [
-        "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec",
-    ];
-    let month = MONTHS[usize::from(u8::from(value.month())) - 1];
+    let month = tc(
+        SHORT_MONTH_CONTEXT,
+        SHORT_MONTHS[usize::from(u8::from(value.month())) - 1],
+    );
     let (hour, minute) = (value.hour(), value.minute());
     let (twelve, half) = match hour {
         0 => (12, "AM"),
@@ -253,7 +299,7 @@ pub fn view<'a>(
 /// `.inputWrapper`: the value or the placeholder, the divider, the calendar button.
 fn input_box<'a>(shown: Option<String>, invalid: bool, open: bool) -> Element<'a, Event> {
     let has_value = shown.is_some();
-    let value = text(shown.unwrap_or_else(|| PLACEHOLDER.to_owned()))
+    let value = text(shown.unwrap_or_else(|| t(PLACEHOLDER).to_owned()))
         .size(14)
         .line_height(Pixels(20.0))
         .style(move |theme: &Theme| text::Style {
@@ -290,7 +336,7 @@ fn input_box<'a>(shown: Option<String>, invalid: bool, open: bool) -> Element<'a
         .padding(0)
         .style(|_: &Theme, _| button::Style::default())
         .on_press(Event::Toggle),
-        OPEN_DATE_PICKER,
+        t(OPEN_DATE_PICKER),
         iced::widget::tooltip::Position::Top,
     );
     container(
@@ -384,23 +430,12 @@ fn calendar<'a>(
             ..button::Style::default()
         })
     };
-    const MONTHS: [&str; 12] = [
-        "January",
-        "February",
-        "March",
-        "April",
-        "May",
-        "June",
-        "July",
-        "August",
-        "September",
-        "October",
-        "November",
-        "December",
-    ];
     let caption = text(format!(
         "{} {}",
-        MONTHS[usize::from(u8::from(month.month())) - 1],
+        tc(
+            MONTH_CONTEXT,
+            MONTHS[usize::from(u8::from(month.month())) - 1]
+        ),
         month.year()
     ))
     .size(14)
@@ -416,7 +451,7 @@ fn calendar<'a>(
     .align_y(Center);
     let weekdays = Row::with_children(WEEKDAYS.iter().map(|day| {
         container(
-            text(*day)
+            text(tc(WEEKDAY_CONTEXT, day))
                 .size(12)
                 .line_height(Pixels(16.0))
                 .font(FONT_SANS_MEDIUM)
@@ -441,7 +476,7 @@ fn calendar<'a>(
     }
     let time_row = container(
         row![
-            text(TIME)
+            text(t(TIME))
                 .size(13)
                 .line_height(Pixels(16.0))
                 .font(FONT_SANS_MEDIUM)

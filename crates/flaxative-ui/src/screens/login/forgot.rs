@@ -30,13 +30,14 @@ use flaxative_core::recovery::{
 };
 use flaxative_core::settings::account::PASSWORD_LENGTH;
 use flaxative_core::{App, Auth, RegistrationError, UserAction};
+use flaxative_i18n::{msg, t, tf};
 use iced::widget::{Column, column, container, space, text};
 use iced::{Border, Center, Fill, Pixels};
 use secrecy::{ExposeSecret, SecretString};
 
 use super::Message as LoginMessage;
 use super::register::rate_limited;
-use super::{CAPTCHA_MESSAGE, Form, title};
+use super::{CAPTCHA_MESSAGE, CONTACTING, Form, UNREACHABLE, centred, title};
 use crate::Element;
 use crate::screens::settings::recovery_kit_modal::{self, KitMessages};
 use crate::theme::Theme;
@@ -49,103 +50,110 @@ pub const FIRST_INPUT: &str = "forgot.first";
 
 /// `FORGOT_YOUR_PASSWORD_DESCRIPTOR` (`AuthMessageDescriptors.ts:5-8`): the link under the
 /// sign-in form's password (`AuthLoginLayout.tsx:1085-1101`).
-pub const FORGOT_YOUR_PASSWORD: &str = "Forgot your password?";
+pub const FORGOT_YOUR_PASSWORD: &str = msg!("Forgot your password?");
 /// `BACK_TO_SIGN_IN_DESCRIPTOR` (`CommonMessageDescriptors.ts:99-102`).
-pub const BACK_TO_SIGN_IN: &str = "Back to sign-in";
+pub const BACK_TO_SIGN_IN: &str = msg!("Back to sign-in");
 /// `RECOVER_ACCOUNT_DESCRIPTOR` (`RecoverAccountPage.tsx`).
-pub const RECOVER_TITLE: &str = "Recover your account";
+pub const RECOVER_TITLE: &str = msg!("Recover your account");
 /// `RecoverAccountPage.tsx`, `.description`.
-pub const RECOVER_DESCRIPTION: &str =
-    "Enter your username and the recovery key from your recovery kit, then choose a new password.";
+pub const RECOVER_DESCRIPTION: &str = msg!(
+    "Enter your username and the recovery key from your recovery kit, then choose a new password."
+);
 /// `USERNAME_DESCRIPTOR` (`CommonMessageDescriptors.ts:580-583`).
-pub const USERNAME: &str = "Username";
+pub const USERNAME: &str = msg!("Username");
 /// `RECOVERY_KEY_DESCRIPTOR` (`RecoverAccountPage.tsx`).
-pub const RECOVERY_KEY: &str = "Recovery key";
+pub const RECOVERY_KEY: &str = msg!("Recovery key");
 /// The recovery key's placeholder (`RecoverAccountPage.tsx`).
 pub const RECOVERY_KEY_PLACEHOLDER: &str = "XXXX-XXXX-XXXX-XXXX-XXXX-XXXX-XXXX-XXXX";
 /// `NEW_PASSWORD_DESCRIPTOR` (`CommonMessageDescriptors.ts:871-874`).
-pub const NEW_PASSWORD: &str = "New password";
+pub const NEW_PASSWORD: &str = msg!("New password");
 /// `CONFIRM_NEW_PASSWORD_DESCRIPTOR` (`CommonMessageDescriptors.ts:875-878`).
-pub const CONFIRM_NEW_PASSWORD: &str = "Confirm new password";
+pub const CONFIRM_NEW_PASSWORD: &str = msg!("Confirm new password");
 /// The kit page's own `PASSWORDS_DO_NOT_MATCH_DESCRIPTOR` (`RecoverAccountPage.tsx`).
-pub const KIT_PASSWORDS_DO_NOT_MATCH: &str = "Passwords do not match";
+pub const KIT_PASSWORDS_DO_NOT_MATCH: &str = msg!("Passwords do not match");
 /// `PASSWORDS_DO_NOT_MATCH_DESCRIPTOR` (`CommonMessageDescriptors.ts:879-882`), the reset
 /// page's.
-pub const PASSWORDS_DO_NOT_MATCH: &str = "The passwords don't match.";
+pub const PASSWORDS_DO_NOT_MATCH: &str = msg!("The passwords don't match.");
 /// The submit of both forms (`RecoverAccountPage.tsx`, `ResetPasswordPage.tsx`).
-pub const RESET_PASSWORD: &str = "Reset password";
+pub const RESET_PASSWORD: &str = msg!("Reset password");
 /// `RecoverAccountPage.tsx`, `.hint` (`no-kit-hint`).
 pub const NO_KIT_HINT: &str =
-    "No recovery kit? Ask an admin of this instance for a password reset link.";
+    msg!("No recovery kit? Ask an admin of this instance for a password reset link.");
 /// The way to the link's page from the kit's (new string: the web app opens the link
 /// itself, this client has the link pasted).
-pub const HAVE_RESET_LINK: &str = "I have a reset link from an admin";
+pub const HAVE_RESET_LINK: &str = msg!("I have a reset link from an admin");
 /// The link's page's title: `RESET_PASSWORD_DESCRIPTOR` (`ResetPasswordPage.tsx`, the page's
 /// document title).
-pub const RESET_TITLE: &str = "Reset password";
+pub const RESET_TITLE: &str = msg!("Reset password");
 /// The link's page on an instance that sends no email (new string).
-pub const PASTE_LINK: &str = "Paste the password reset link an admin of this instance gave you.";
+pub const PASTE_LINK: &str =
+    msg!("Paste the password reset link an admin of this instance gave you.");
 /// The link's page on an instance that sends email (new string).
 pub const PASTE_EMAILED_LINK: &str =
-    "If you already have a reset link, from the email or from an admin, paste it here.";
+    msg!("If you already have a reset link, from the email or from an admin, paste it here.");
 /// The email page's description (`ForgotPasswordForm.tsx`, `description--2`).
 pub const EMAIL_DESCRIPTION: &str =
-    "Enter your email address and we'll send you a link to reset your password.";
+    msg!("Enter your email address and we'll send you a link to reset your password.");
 /// `EMAIL_DESCRIPTOR` (`CommonMessageDescriptors.ts`): the email page's field.
-pub const EMAIL: &str = "Email";
+pub const EMAIL: &str = msg!("Email");
 /// The email page's submit (`ForgotPasswordForm.tsx`).
-pub const SEND_RESET_LINK: &str = "Send reset link";
+pub const SEND_RESET_LINK: &str = msg!("Send reset link");
 /// `CHECK_YOUR_EMAIL_DESCRIPTOR` (`ForgotPasswordForm.tsx`): the title once sent.
-pub const CHECK_YOUR_EMAIL: &str = "Check your email";
+pub const CHECK_YOUR_EMAIL: &str = msg!("Check your email");
 /// `ForgotPasswordForm.tsx`, `.description` once sent.
-pub const EMAIL_SENT: &str = "If an account uses that address, we've sent it password reset \
-                              instructions. Check your inbox for the reset link.";
+pub const EMAIL_SENT: &str = msg!(
+    "If an account uses that address, we've sent it password reset \
+     instructions. Check your inbox for the reset link."
+);
 /// `ForgotPasswordPage.tsx`, the `sentFooter` link.
-pub const RETURN_TO_SIGN_IN: &str = "Return to sign-in";
+pub const RETURN_TO_SIGN_IN: &str = msg!("Return to sign-in");
 /// `FORGOT_PASSWORD_SEND_FAILED_DESCRIPTOR` (`useForgotPasswordForm.ts`): any failure of the
 /// request, under the field.
-pub const SEND_FAILED: &str = "Failed to send reset link. Try again.";
+pub const SEND_FAILED: &str = msg!("Failed to send reset link. Try again.");
 /// `ForgotPasswordPage.tsx`, the `formFooter`'s "Don't have an account?" and
 /// `REGISTER_DESCRIPTOR`.
-pub const NO_ACCOUNT: &str = "Don't have an account?";
-pub const REGISTER: &str = "Register";
+pub const NO_ACCOUNT: &str = msg!("Don't have an account?");
+pub const REGISTER: &str = msg!("Register");
 /// The way from the email page to the link's (new string: the web app opens the emailed
 /// link itself).
-pub const HAVE_EMAILED_LINK: &str = "I have a reset link";
+pub const HAVE_EMAILED_LINK: &str = msg!("I have a reset link");
 /// `ResetPasswordPage.tsx`, under an expired link on an email instance, and this client's
 /// way from the link's page back to the email page.
-pub const REQUEST_NEW_LINK: &str = "Request a new reset link";
+pub const REQUEST_NEW_LINK: &str = msg!("Request a new reset link");
 /// The link's field (new string).
-pub const RESET_LINK: &str = "Reset link";
+pub const RESET_LINK: &str = msg!("Reset link");
 /// The link's submit (new string).
-pub const CONTINUE: &str = "Continue";
+pub const CONTINUE: &str = msg!("Continue");
 /// A pasted text that is not a reset link (new string).
-pub const NOT_A_RESET_LINK: &str = "This isn't a password reset link. Paste the whole link.";
+pub const NOT_A_RESET_LINK: &str = msg!("This isn't a password reset link. Paste the whole link.");
 /// A reset link for another instance (new string); `{host}` is its host.
-pub const OTHER_INSTANCE: &str =
-    "This reset link is for another instance ({host}). Open it on that instance's sign-in screen.";
+pub const OTHER_INSTANCE: &str = msg!(
+    "This reset link is for another instance ({host}). Open it on that instance's sign-in screen."
+);
 /// `ResetPasswordPage.tsx`, the title while checking and of the form.
-pub const SET_NEW_PASSWORD: &str = "Set new password";
+pub const SET_NEW_PASSWORD: &str = msg!("Set new password");
 /// `ResetPasswordPage.tsx`, `.statusMessage`.
-pub const VERIFYING: &str = "Verifying your reset link…";
+pub const VERIFYING: &str = msg!("Verifying your reset link…");
 /// `ResetPasswordPage.tsx`, `.description--2`.
-pub const SET_YOUR_NEW_PASSWORD: &str = "Set your new password.";
+pub const SET_YOUR_NEW_PASSWORD: &str = msg!("Set your new password.");
 /// `ResetPasswordPage.tsx`, `.title--2`.
-pub const INVALID_TITLE: &str = "Reset link invalid or expired";
+pub const INVALID_TITLE: &str = msg!("Reset link invalid or expired");
 /// `ResetPasswordPage.tsx`, `description--username`.
-pub const INVALID_USERNAME: &str = "This reset link has expired or was already used. Ask an \
-                                    admin for a new one, or use your recovery kit.";
+pub const INVALID_USERNAME: &str = msg!(
+    "This reset link has expired or was already used. Ask an \
+     admin for a new one, or use your recovery kit."
+);
 /// `ResetPasswordPage.tsx`, `.description` (email instances).
 pub const INVALID_EMAIL: &str =
-    "This reset link has expired. Reset links last 1 hour. Please request a new one.";
+    msg!("This reset link has expired. Reset links last 1 hour. Please request a new one.");
 /// `ResetPasswordPage.tsx`, `link--recover`.
-pub const USE_RECOVERY_KIT: &str = "Use your recovery kit";
+pub const USE_RECOVERY_KIT: &str = msg!("Use your recovery kit");
 /// The line under every recovery page's title: the instance the password goes to (new
 /// string, review of #1468, S2; the login form's "Instance" label).
-pub const INSTANCE_LINE: &str = "Instance: {host}";
+pub const INSTANCE_LINE: &str = msg!("Instance: {host}");
 /// What the client waits for while a new password is on its way (new string, as the
 /// registration's "Creating the account…").
-pub const RESETTING: &str = "Resetting your password…";
+pub const RESETTING: &str = msg!("Resetting your password…");
 
 /// The recovery key's text size.
 const KEY_SIZE: f32 = 13.0;
@@ -179,7 +187,7 @@ pub struct ForgotModel {
     pub link_error: Option<String>,
     /// A request is on its way: the fields and buttons are disabled.
     pub busy: bool,
-    /// What the client waits for while `busy`.
+    /// What the client waits for while `busy` (source text: the view translates it).
     pub status_text: Option<&'static str>,
 }
 
@@ -236,10 +244,8 @@ pub fn model(app: &App) -> ForgotModel {
     });
     let mut form_error = match &recovery.error {
         Some(RegistrationError::RateLimited(after)) => Some(rate_limited(*after)),
-        Some(RegistrationError::CaptchaRequired) => Some(CAPTCHA_MESSAGE.to_owned()),
-        Some(RegistrationError::Network(detail)) => {
-            Some(format!("Could not reach the instance: {detail}"))
-        }
+        Some(RegistrationError::CaptchaRequired) => Some(t(CAPTCHA_MESSAGE).to_owned()),
+        Some(RegistrationError::Network(detail)) => Some(tf!(UNREACHABLE, detail = detail)),
         Some(RegistrationError::Refused(message)) => Some(message.clone()),
         None => None,
     };
@@ -256,13 +262,13 @@ pub fn model(app: &App) -> ForgotModel {
         form_error = Some(elsewhere.join(" "));
     }
     let link_error = recovery.link_error.as_ref().map(|error| match error {
-        LinkError::NotAResetLink => NOT_A_RESET_LINK.to_owned(),
-        LinkError::OtherInstance { host } => OTHER_INSTANCE.replace("{host}", host),
+        LinkError::NotAResetLink => t(NOT_A_RESET_LINK).to_owned(),
+        LinkError::OtherInstance { host } => tf!(OTHER_INSTANCE, host = host),
     });
     let busy =
         session.request_in_flight() || matches!(session.auth, Auth::Discovering | Auth::Recovering);
     let status_text = match session.auth {
-        Auth::Discovering => Some("Contacting the instance…"),
+        Auth::Discovering => Some(CONTACTING),
         // The email page's button only spins, as the original's.
         Auth::Recovering if page == Some(Page::Email) => None,
         Auth::Recovering if recovery.link_step != LinkStep::Checking => Some(RESETTING),
@@ -276,7 +282,7 @@ pub fn model(app: &App) -> ForgotModel {
     };
     // `useForgotPasswordForm`: any failure of the request is one line under the field.
     if page == Some(Page::Email) && form_error.take().is_some() && field_errors.is_empty() {
-        field_errors.push(("email".to_owned(), SEND_FAILED.to_owned()));
+        field_errors.push(("email".to_owned(), t(SEND_FAILED).to_owned()));
     }
     ForgotModel {
         host,
@@ -617,24 +623,28 @@ fn kit_page<'a>(model: &ForgotModel, forgot: &ForgotForm) -> Element<'a, LoginMe
     .on_paste_maybe(editable.then(|| message(Message::KeyPasted)))
     .on_submit_maybe(submit.clone());
     let fields = column![
-        text_input::field(USERNAME, login, model.field_error("login")),
-        text_input::field(RECOVERY_KEY, key, model.field_error("recovery_key")),
+        text_input::field(t(USERNAME), login, model.field_error("login")),
+        text_input::field(t(RECOVERY_KEY), key, model.field_error("recovery_key")),
         password_fields(model, forgot, problem, submit.clone(), false),
     ]
     .spacing(24);
-    let mut page = header(model, RECOVER_TITLE, Some(RECOVER_DESCRIPTION.to_owned()));
+    let mut page = header(
+        model,
+        RECOVER_TITLE,
+        Some(t(RECOVER_DESCRIPTION).to_owned()),
+    );
     page = page.push(model.form_error.clone().map(error_box));
     page = page
         .push(column![fields, submit_button(model, submit)].spacing(24))
         .push(space().height(24))
         .push(
             column![
-                text(NO_KIT_HINT)
-                    .size(14.0)
-                    .line_height(Pixels(20.0))
-                    .width(Fill)
-                    .align_x(Center)
-                    .style(palette::text::muted),
+                centred(
+                    text(t(NO_KIT_HINT))
+                        .size(14.0)
+                        .line_height(Pixels(20.0))
+                        .style(palette::text::muted),
+                ),
                 space().height(16),
                 centred_link(HAVE_RESET_LINK, Message::UseLink, editable),
                 space().height(8),
@@ -662,9 +672,9 @@ fn link_page<'a>(model: &ForgotModel, forgot: &ForgotForm) -> Element<'a, LoginM
     match model.link_step {
         LinkStep::Entry => {
             let description = if model.emails_enabled {
-                PASTE_EMAILED_LINK.to_owned()
+                t(PASTE_EMAILED_LINK).to_owned()
             } else {
-                PASTE_LINK.to_owned()
+                t(PASTE_LINK).to_owned()
             };
             let link = text_input::input("https://", forgot.link.expose_secret())
                 .id(FIRST_INPUT)
@@ -674,7 +684,7 @@ fn link_page<'a>(model: &ForgotModel, forgot: &ForgotForm) -> Element<'a, LoginM
                 .push(model.form_error.clone().map(error_box))
                 .push(
                     column![
-                        text_input::field(RESET_LINK, link, model.link_error.clone()),
+                        text_input::field(t(RESET_LINK), link, model.link_error.clone()),
                         submit_button_labelled(model, CONTINUE, submit),
                     ]
                     .spacing(24),
@@ -684,14 +694,12 @@ fn link_page<'a>(model: &ForgotModel, forgot: &ForgotForm) -> Element<'a, LoginM
                 .into()
         }
         LinkStep::Checking => header(model, SET_NEW_PASSWORD, None)
-            .push(
-                text(VERIFYING)
+            .push(centred(
+                text(t(VERIFYING))
                     .size(14.0)
                     .line_height(Pixels(20.0))
-                    .width(Fill)
-                    .align_x(Center)
                     .style(palette::text::muted),
-            )
+            ))
             .into(),
         LinkStep::Invalid => {
             let description = if model.username_sign_in {
@@ -699,7 +707,7 @@ fn link_page<'a>(model: &ForgotModel, forgot: &ForgotForm) -> Element<'a, LoginM
             } else {
                 INVALID_EMAIL
             };
-            header(model, INVALID_TITLE, Some(description.to_owned()))
+            header(model, INVALID_TITLE, Some(t(description).to_owned()))
                 .push(footer_links(recover_link, back))
                 .into()
         }
@@ -708,7 +716,7 @@ fn link_page<'a>(model: &ForgotModel, forgot: &ForgotForm) -> Element<'a, LoginM
             header(
                 model,
                 SET_NEW_PASSWORD,
-                Some(SET_YOUR_NEW_PASSWORD.to_owned()),
+                Some(t(SET_YOUR_NEW_PASSWORD).to_owned()),
             )
             .push(model.form_error.clone().map(error_box))
             .push(
@@ -733,7 +741,7 @@ fn email_page<'a>(model: &ForgotModel, forgot: &ForgotForm) -> Element<'a, Login
     let editable = !model.busy;
     let have_link = centred_link(HAVE_EMAILED_LINK, Message::UseLink, editable);
     if model.email_sent {
-        return header(model, CHECK_YOUR_EMAIL, Some(EMAIL_SENT.to_owned()))
+        return header(model, CHECK_YOUR_EMAIL, Some(t(EMAIL_SENT).to_owned()))
             .push(footer_links(
                 Some(have_link),
                 centred_link(RETURN_TO_SIGN_IN, Message::Back, true),
@@ -749,11 +757,11 @@ fn email_page<'a>(model: &ForgotModel, forgot: &ForgotForm) -> Element<'a, Login
         .on_submit_maybe(submit.clone());
     let register = container(
         iced::widget::row![
-            text(NO_ACCOUNT)
+            text(t(NO_ACCOUNT))
                 .size(14.0)
                 .line_height(Pixels(20.0))
                 .style(palette::text::muted),
-            button::link(REGISTER)
+            button::link(t(REGISTER))
                 .on_press_maybe(editable.then_some(LoginMessage::Forgot(Message::Register))),
         ]
         .spacing(4)
@@ -763,12 +771,12 @@ fn email_page<'a>(model: &ForgotModel, forgot: &ForgotForm) -> Element<'a, Login
     header(
         model,
         FORGOT_YOUR_PASSWORD,
-        Some(EMAIL_DESCRIPTION.to_owned()),
+        Some(t(EMAIL_DESCRIPTION).to_owned()),
     )
     .push(model.form_error.clone().map(error_box))
     .push(
         column![
-            text_input::field(EMAIL, email, model.field_error("email")),
+            text_input::field(t(EMAIL), email, model.field_error("email")),
             submit_button_labelled(model, SEND_RESET_LINK, submit),
         ]
         .spacing(24),
@@ -807,15 +815,15 @@ fn password_fields<'a>(
     let error_of = |field: &str| {
         problem
             .filter(|(path, _)| *path == field)
-            .map(|(_, text)| text.to_owned())
+            .map(|(_, text)| t(text).to_owned())
     };
     column![
         text_input::field(
-            NEW_PASSWORD,
+            t(NEW_PASSWORD),
             password,
             error_of("password").or_else(|| model.field_error("password")),
         ),
-        text_input::field(CONFIRM_NEW_PASSWORD, confirm, error_of("confirm")),
+        text_input::field(t(CONFIRM_NEW_PASSWORD), confirm, error_of("confirm")),
     ]
     .spacing(24)
     .into()
@@ -823,7 +831,7 @@ fn password_fields<'a>(
 
 /// `.title` and `.description` (`RecoverAccountPage.module.css`): centred, 20 px semibold,
 /// then the instance the page sends to ([`INSTANCE_LINE`]), then 14 px `--text-tertiary`
-/// with 2 rem below.
+/// with 2 rem below. `label` is source text; `description` is already translated.
 fn header<'a>(
     model: &ForgotModel,
     label: &'static str,
@@ -832,22 +840,22 @@ fn header<'a>(
     column![
         title(label, TITLE_SIZE),
         space().height(4),
-        text(INSTANCE_LINE.replace("{host}", &model.host))
-            .size(14.0)
-            .line_height(Pixels(20.0))
-            .width(Fill)
-            .align_x(Center)
-            .style(palette::text::secondary),
+        centred(
+            text(tf!(INSTANCE_LINE, host = model.host))
+                .size(14.0)
+                .line_height(Pixels(20.0))
+                .style(palette::text::secondary),
+        ),
         space().height(8),
     ]
     .push(description.map(|description| {
         column![
-            text(description)
-                .size(14.0)
-                .line_height(Pixels(22.75))
-                .width(Fill)
-                .align_x(Center)
-                .style(palette::text::muted),
+            centred(
+                text(description)
+                    .size(14.0)
+                    .line_height(Pixels(22.75))
+                    .style(palette::text::muted),
+            ),
             space().height(32),
         ]
     }))
@@ -862,19 +870,20 @@ fn submit_button<'a>(
     submit_button_labelled(model, RESET_PASSWORD, submit)
 }
 
+/// `label` and the status are source text, drawn translated.
 fn submit_button_labelled<'a>(
     model: &ForgotModel,
-    label: &str,
+    label: &'static str,
     submit: Option<LoginMessage>,
 ) -> Element<'a, LoginMessage> {
     column![]
         .push(model.status_text.map(|status| {
-            text(status)
+            text(t(status))
                 .size(14.0)
                 .line_height(Pixels(20.0))
                 .style(palette::text::secondary)
         }))
-        .push(button::primary(label).width(Fill).on_press_maybe(submit))
+        .push(button::primary(t(label)).width(Fill).on_press_maybe(submit))
         .spacing(8)
         .into()
 }
@@ -892,28 +901,28 @@ fn footer_links<'a>(
 }
 
 /// `.link` (`RecoverAccountPage.module.css`): 14 px `--text-tertiary`, `--text-primary` when
-/// hovered, centred.
+/// hovered, centred; `label` is source text, drawn translated.
 fn centred_link<'a>(
     label: &'static str,
     on_press: Message,
     enabled: bool,
 ) -> Element<'a, LoginMessage> {
-    container(button::link(label).on_press_maybe(enabled.then_some(LoginMessage::Forgot(on_press))))
-        .center_x(Fill)
-        .into()
+    container(
+        button::link(t(label)).on_press_maybe(enabled.then_some(LoginMessage::Forgot(on_press))),
+    )
+    .center_x(Fill)
+    .into()
 }
 
 /// `.formError`: the error above the form, in a danger border (`RecoverAccountPage.module.css`).
 fn error_box<'a>(error: String) -> Element<'a, LoginMessage> {
     column![
-        container(
+        container(centred(
             text(error)
                 .size(14.0)
                 .line_height(Pixels(19.6))
-                .width(Fill)
-                .align_x(Center)
                 .style(palette::text::danger),
-        )
+        ),)
         .width(Fill)
         .padding([12, 16])
         .style(|theme: &Theme| {

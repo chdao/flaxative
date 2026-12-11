@@ -136,6 +136,18 @@ pub struct FileFilter {
     pub extensions: &'static [&'static str],
 }
 
+impl FileFilter {
+    /// The filter with its name (source text) in the interface language, as the dialog
+    /// shows it.
+    #[must_use]
+    pub fn translated(self) -> Self {
+        Self {
+            name: flaxative_i18n::t(self.name),
+            ..self
+        }
+    }
+}
+
 /// The native file dialogs. Implemented outside this crate.
 ///
 /// The returned futures must be runnable on any executor and must not block it; the dialog
@@ -191,7 +203,8 @@ impl fmt::Debug for SaveTarget {
 /// managers do).
 pub const SECRET_CLEAR_AFTER: Duration = Duration::from_secs(60);
 /// The line beside a secret's "Copy" (new string, #1469).
-pub const SECRET_CLEARED_NOTE: &str = "Copies are cleared from the clipboard after 60 seconds.";
+pub const SECRET_CLEARED_NOTE: &str =
+    flaxative_i18n::msg!("Copies are cleared from the clipboard after 60 seconds.");
 
 /// An encoded PNG image.
 pub type PngBytes = Vec<u8>;

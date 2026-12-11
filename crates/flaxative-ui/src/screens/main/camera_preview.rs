@@ -60,6 +60,7 @@ use flaxative_core::voice::camera::{NoticeView, OwnCamera, OwnCapture};
 use flaxative_core::voice::settings::{BLUR_STRENGTH_DEFAULT, BLUR_STRENGTH_MAX, CameraBackground};
 use flaxative_core::voice::{DeviceId, VoiceSettingChange};
 use flaxative_core::{App, UserAction};
+use flaxative_i18n::{msg, t};
 use flaxative_video::{FrameBus, VideoKey};
 use iced::widget::text::Wrapping;
 use iced::widget::tooltip::Position;
@@ -81,13 +82,13 @@ use crate::widgets::tooltip::tooltip_for;
 use crate::widgets::video::{Fit, video};
 
 /// `CAMERA_PREVIEW_DESCRIPTOR`: the modal's title.
-pub const CAMERA_PREVIEW: &str = "Camera preview";
+pub const CAMERA_PREVIEW: &str = msg!("Camera preview");
 /// The status over the picture until the first frame.
-pub const INITIALIZING: &str = "Initializing camera...";
+pub const INITIALIZING: &str = msg!("Initializing camera...");
 /// `.overlayText { margin-top: 0.75rem }`: between the spinner and the status.
 const SPINNER_GAP: f32 = 12.0;
 /// The footer's secondary button.
-pub const CANCEL: &str = "Cancel";
+pub const CANCEL: &str = msg!("Cancel");
 
 /// `.root.medium { width: 37.5rem }`.
 const WIDTH: f32 = 600.0;
@@ -119,14 +120,14 @@ const BUTTON_HEIGHT: f32 = 36.0;
 const SWITCH: f32 = 20.0;
 
 /// The Background row's label (`CameraPreviewModal.tsx:717`).
-pub const BACKGROUND: &str = "Background";
+pub const BACKGROUND: &str = msg!("Background");
 /// The button that opens the gallery (`CameraPreviewModal.tsx:730`).
-pub const CHANGE_BACKGROUND: &str = "Change background";
+pub const CHANGE_BACKGROUND: &str = msg!("Change background");
 /// `BLUR_STRENGTH_DESCRIPTOR` (`CameraPreviewModal.tsx:75-78`): the slider's label.
-pub const BLUR_STRENGTH: &str = "Blur strength";
+pub const BLUR_STRENGTH: &str = msg!("Blur strength");
 /// `RESET_SLIDER_TO_DEFAULT_VALUE_DESCRIPTOR` (`ui/components/Slider.tsx:24-25`): the reset
 /// button's label (`CameraPreviewModal.tsx:737`).
-pub const RESET_SLIDER: &str = "Reset slider to default value";
+pub const RESET_SLIDER: &str = msg!("Reset slider to default value");
 /// `.backgroundSection { gap: 0.75rem }`.
 const BACKGROUND_GAP: f32 = 12.0;
 /// `.backgroundLabel`, `.effectStrengthLabel { font-weight: 500; font-size: 0.875rem }`.
@@ -293,7 +294,7 @@ pub fn over<'a, M: Clone + 'a>(
         .map_or_else(DeviceId::system_default, |option| option.id.clone());
     let on_pick = wrap.clone();
     let device_box = column![
-        text(CAMERA)
+        text(t(CAMERA))
             .size(LABEL_SIZE)
             .font(FONT_SANS_MEDIUM)
             .style(palette::text::secondary),
@@ -313,7 +314,7 @@ pub fn over<'a, M: Clone + 'a>(
     let mirror = model.mirror;
     let on_mirror = wrap.clone();
     let switch = row![
-        text(MIRROR_CAMERA)
+        text(t(MIRROR_CAMERA))
             .size(LABEL_SIZE)
             .font(FONT_SANS_MEDIUM)
             .wrapping(Wrapping::None),
@@ -329,7 +330,7 @@ pub fn over<'a, M: Clone + 'a>(
     .align_y(Center);
     let mut footer: Vec<Element<'a, M>> = vec![
         container(switch).width(Fill).center_y(BUTTON_HEIGHT).into(),
-        crate::widgets::button::secondary(CANCEL)
+        crate::widgets::button::secondary(t(CANCEL))
             .on_press(wrap(Message::Cancel))
             .into(),
     ];
@@ -340,7 +341,7 @@ pub fn over<'a, M: Clone + 'a>(
     // for the whole modal (the Background row with the slider makes it about 674 px high,
     // above the window's 600 px minimum): the footer's buttons stay in reach.
     let card = modal::card_scrolling(
-        CAMERA_PREVIEW,
+        t(CAMERA_PREVIEW),
         Some(wrap(Message::Cancel)),
         content.into(),
         footer,
@@ -360,7 +361,7 @@ fn background_row<'a, M: Clone + 'a>(
     let mut section = Column::new()
         .spacing(BACKGROUND_GAP)
         .push(
-            text(BACKGROUND)
+            text(t(BACKGROUND))
                 .size(BACKGROUND_LABEL_SIZE)
                 .font(FONT_SANS_MEDIUM)
                 .style(|theme: &Theme| text::Style {
@@ -368,7 +369,7 @@ fn background_row<'a, M: Clone + 'a>(
                 }),
         )
         .push(
-            primary_with_icon(IconName::ImageFill, CHANGE_BACKGROUND, true)
+            primary_with_icon(IconName::ImageFill, t(CHANGE_BACKGROUND), true)
                 .on_press(wrap(Message::ChangeBackground)),
         );
     if let Some(strength) = row_model.slider {
@@ -376,7 +377,7 @@ fn background_row<'a, M: Clone + 'a>(
     }
     if row_model.unavailable {
         section = section.push(
-            text(backgrounds::UNAVAILABLE)
+            text(t(backgrounds::UNAVAILABLE))
                 .size(BACKGROUND_LABEL_SIZE)
                 .color(ERROR),
         );
@@ -392,7 +393,7 @@ fn blur_strength<'a, M: Clone + 'a>(
     wrap: impl Fn(Message) -> M + 'a,
 ) -> Element<'a, M> {
     let mut label_row = row![
-        text(BLUR_STRENGTH)
+        text(t(BLUR_STRENGTH))
             .size(BACKGROUND_LABEL_SIZE)
             .font(FONT_SANS_MEDIUM)
             .width(Fill)
@@ -405,7 +406,7 @@ fn blur_strength<'a, M: Clone + 'a>(
     if strength != BLUR_STRENGTH_DEFAULT {
         label_row = label_row.push(reset_button(
             wrap(Message::BlurStrength(BLUR_STRENGTH_DEFAULT)),
-            RESET_SLIDER,
+            t(RESET_SLIDER),
         ));
     }
     let track = slider(0..=BLUR_STRENGTH_MAX, strength, move |value| {
@@ -465,7 +466,7 @@ fn picture<'a, M: 'a>(picture: Picture, frames: Option<&FrameBus>) -> Element<'a
             frame(
                 column![
                     crate::screens::entity_settings::invite_list::spinner(),
-                    text(INITIALIZING)
+                    text(t(INITIALIZING))
                         .size(STATUS_SIZE)
                         .font(FONT_SANS_MEDIUM)
                         .color(Color::WHITE),
@@ -481,7 +482,7 @@ fn picture<'a, M: 'a>(picture: Picture, frames: Option<&FrameBus>) -> Element<'a
             black,
             frame(
                 column![
-                    text(CAMERA_ERROR)
+                    text(t(CAMERA_ERROR))
                         .size(ERROR_TITLE_SIZE)
                         .font(FONT_SANS_MEDIUM)
                         .color(ERROR),
@@ -540,7 +541,7 @@ fn primary_with_icon<'a, M: 'a>(
 /// "Turn on camera" with the camera icon (`Button` with `leftIcon`); disabled, it does
 /// nothing and its tooltip says why.
 fn turn_on_button<'a, M: Clone + 'a>(turn_on: &TurnOnButton, press: M) -> Element<'a, M> {
-    let face = primary_with_icon(IconName::Camera, TURN_ON_CAMERA, false)
+    let face = primary_with_icon(IconName::Camera, t(TURN_ON_CAMERA), false)
         .on_press_maybe(turn_on.enabled.then_some(press));
     match &turn_on.tooltip {
         Some(reason) => tooltip_for(face, reason, Position::Top).into(),

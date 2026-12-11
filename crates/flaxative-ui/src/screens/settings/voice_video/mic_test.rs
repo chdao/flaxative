@@ -23,6 +23,7 @@ use flaxative_core::machine::MachineVoice;
 use flaxative_core::voice::{
     GateThreshold, MAX_VAD_THRESHOLD, VoiceSettingChange, gate_threshold, gate_threshold_rms,
 };
+use flaxative_i18n::{msg, t};
 use iced::widget::{column, container, responsive, row, slider, space, stack, svg, text};
 use iced::{Background, Border, Center, Color, Fill, Padding, border};
 
@@ -32,22 +33,22 @@ use crate::theme::icons::{self, IconName};
 use crate::theme::{Theme, palette};
 
 /// The section's title (`MIC_TEST_DESCRIPTOR`).
-pub const TITLE: &str = "Mic test";
+pub const TITLE: &str = msg!("Mic test");
 /// The button's tooltips.
-pub const START: &str = "Start mic test";
-pub const STOP: &str = "Stop mic test";
+pub const START: &str = msg!("Start mic test");
+pub const STOP: &str = msg!("Stop mic test");
 /// The threshold mark's tooltip.
-pub const THRESHOLD_TIP: &str = "Activity threshold";
+pub const THRESHOLD_TIP: &str = msg!("Activity threshold");
 /// Next to the meter while the threshold follows the room.
-pub const AUTOMATIC: &str = "Automatic";
+pub const AUTOMATIC: &str = msg!("Automatic");
 /// What the settings search finds the section by, besides its title: the threshold it
 /// shows.
 pub const KEYWORDS: [&str; 5] = [
-    "Microphone test",
-    "Sensitivity",
-    "Mic sensitivity",
-    "Voice detection",
-    "Activity threshold",
+    msg!("Microphone test"),
+    msg!("Sensitivity"),
+    msg!("Mic sensitivity"),
+    msg!("Voice detection"),
+    msg!("Activity threshold"),
 ];
 
 /// The meter's scale: positions are thousandths of its width.
@@ -164,13 +165,13 @@ pub fn view<'a>(model: &MicTestModel) -> Element<'a, Message> {
     });
     let tooltip = crate::widgets::tooltip::tooltip_for(
         button,
-        if model.testing { STOP } else { START },
+        t(if model.testing { STOP } else { START }),
         iced::widget::tooltip::Position::Top,
     );
     let mut bar_row = row![meter(*model)].spacing(10).align_y(Center);
     if model.automatic {
         bar_row = bar_row.push(
-            text(AUTOMATIC)
+            text(t(AUTOMATIC))
                 .size(BODY_SIZE - 1.0)
                 .style(palette::text::muted),
         );
@@ -180,7 +181,7 @@ pub fn view<'a>(model: &MicTestModel) -> Element<'a, Message> {
         .padding(12)
         .width(Fill)
         .style(bar_style);
-    section(TITLE, None, Some(bar.into()))
+    section(t(TITLE), None, Some(bar.into()))
 }
 
 /// The level meter: a rail with the level filled in, the threshold marked over it, and on a
@@ -271,7 +272,7 @@ fn mark<'a>(x: f32, width: f32) -> Element<'a, Message> {
     .height(MARK_HEIGHT);
     let hover = crate::widgets::tooltip::tooltip_for(
         line,
-        THRESHOLD_TIP,
+        t(THRESHOLD_TIP),
         iced::widget::tooltip::Position::Top,
     );
     container(hover)

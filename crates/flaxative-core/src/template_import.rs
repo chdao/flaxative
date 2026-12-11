@@ -22,6 +22,7 @@
 //! that the server does not: bits Fluxer lacks are taken off and named in the preview, and
 //! Fluxer's own bits 53 and 54 (no Discord permission) are never set from a template.
 
+use flaxative_i18n::{msg, t, tf};
 use fluxer_proto::models::template::{
     OverwriteKind, SourceChannel, TemplateChannel, TemplateCode, TemplateDocument,
     TemplateForumTag, TemplateOverwrite, TemplateReactionEmoji, TemplateRole,
@@ -149,21 +150,22 @@ pub fn importable_permissions() -> u64 {
 }
 
 /// What a Discord permission bit Fluxer does not have is called, for the preview's "left
-/// out" list; `None` for a bit with no known name.
+/// out" list (its source text: [`LeftOut::text`] translates it); `None` for a bit with no
+/// known name.
 #[must_use]
 pub fn missing_permission_name(bit: u32) -> Option<&'static str> {
     Some(match bit {
-        19 => "View server insights",
-        31 => "Use application commands",
-        32 => "Request to speak",
-        33 => "Manage events",
-        39 => "Use activities",
-        41 => "View monetization analytics",
-        44 => "Create events",
-        46 => "Send voice messages",
-        48 => "Set voice channel status",
-        49 => "Create polls",
-        50 => "Use external apps",
+        19 => msg!("View server insights"),
+        31 => msg!("Use application commands"),
+        32 => msg!("Request to speak"),
+        33 => msg!("Manage events"),
+        39 => msg!("Use activities"),
+        41 => msg!("View monetization analytics"),
+        44 => msg!("Create events"),
+        46 => msg!("Send voice messages"),
+        48 => msg!("Set voice channel status"),
+        49 => msg!("Create polls"),
+        50 => msg!("Use external apps"),
         _ => return None,
     })
 }
@@ -220,83 +222,111 @@ impl LeftOut {
                     .collect::<Vec<_>>()
                     .join(", ");
                 if *count > names.len() {
-                    listed.push_str(&format!(" and {} more", count - names.len()));
+                    listed = tf!(
+                        msg!("{names} and {remainingCount} more"),
+                        names = listed,
+                        remainingCount = count - names.len()
+                    );
                 }
-                format!(
-                    "{} of a type Fluxer doesn't have: {listed}",
-                    plural(*count, "channel", "channels")
+                tf!(
+                    msg!(
+                        "{count, plural, one {# channel} other {# channels}} of a type Fluxer doesn't have: {listed}"
+                    ),
+                    count = *count,
+                    listed = listed
                 )
             }
-            Self::StageAsVoice(count) => format!(
-                "{} will be created as voice channels",
-                plural(*count, "stage channel", "stage channels")
+            Self::StageAsVoice(count) => tf!(
+                msg!(
+                    "{count, plural, one {# stage channel} other {# stage channels}} will be created as voice channels"
+                ),
+                count = *count
             ),
             Self::Permissions { names, unnamed } => {
-                let mut listed = names.join(", ");
+                let mut listed = names
+                    .iter()
+                    .map(|name| t(name))
+                    .collect::<Vec<_>>()
+                    .join(", ");
                 if *unnamed > 0 {
                     if !listed.is_empty() {
                         listed.push_str(", ");
                     }
-                    listed.push_str(&plural(
-                        *unnamed,
-                        "unknown permission",
-                        "unknown permissions",
+                    listed.push_str(&tf!(
+                        msg!(
+                            "{count, plural, one {# unknown permission} other {# unknown permissions}}"
+                        ),
+                        count = *unnamed
                     ));
                 }
-                format!("Permissions Fluxer doesn't have: {listed}")
+                tf!(
+                    msg!("Permissions Fluxer doesn't have: {listed}"),
+                    listed = listed
+                )
             }
-            Self::MemberOverwrites(count) => format!(
-                "{} for single members",
-                plural(*count, "channel permission", "channel permissions")
+            Self::MemberOverwrites(count) => tf!(
+                msg!(
+                    "{count, plural, one {# channel permission} other {# channel permissions}} for single members"
+                ),
+                count = *count
             ),
-            Self::UnknownOverwrites(count) => format!(
-                "{} for roles the template doesn't have",
-                plural(*count, "channel permission", "channel permissions")
+            Self::UnknownOverwrites(count) => tf!(
+                msg!(
+                    "{count, plural, one {# channel permission} other {# channel permissions}} for roles the template doesn't have"
+                ),
+                count = *count
             ),
-            Self::ChannelsOverLimit { dropped, limit } => format!(
-                "{} past Fluxer's limit of {limit}",
-                plural(*dropped, "channel", "channels")
+            Self::ChannelsOverLimit { dropped, limit } => tf!(
+                msg!(
+                    "{count, plural, one {# channel} other {# channels}} past Fluxer's limit of {limit}"
+                ),
+                count = *dropped,
+                limit = *limit
             ),
-            Self::RolesOverLimit { dropped, limit } => format!(
-                "{} past Fluxer's limit of {limit}",
-                plural(*dropped, "role", "roles")
+            Self::RolesOverLimit { dropped, limit } => tf!(
+                msg!(
+                    "{count, plural, one {# role} other {# roles}} past Fluxer's limit of {limit}"
+                ),
+                count = *dropped,
+                limit = *limit
             ),
-            Self::OverwritesOverLimit(count) => format!(
-                "{} past the limit of one channel",
-                plural(*count, "channel permission", "channel permissions")
+            Self::OverwritesOverLimit(count) => tf!(
+                msg!(
+                    "{count, plural, one {# channel permission} other {# channel permissions}} past the limit of one channel"
+                ),
+                count = *count
             ),
-            Self::Unreadable(count) => format!(
-                "{} that couldn't be read",
-                plural(*count, "entry", "entries")
+            Self::Unreadable(count) => tf!(
+                msg!("{count, plural, one {# entry} other {# entries}} that couldn't be read"),
+                count = *count
             ),
-            Self::NamesShortened(count) => format!(
-                "{} shortened to 100 characters",
-                plural(*count, "name", "names")
+            Self::NamesShortened(count) => tf!(
+                msg!("{count, plural, one {# name} other {# names}} shortened to 100 characters"),
+                count = *count
             ),
-            Self::TopicsShortened(count) => {
-                format!("{} shortened", plural(*count, "topic", "topics"))
-            }
-            Self::SlowmodeLowered(count) => format!(
-                "Slow mode lowered to 6 hours in {}",
-                plural(*count, "channel", "channels")
+            Self::TopicsShortened(count) => tf!(
+                msg!("{count, plural, one {# topic} other {# topics}} shortened"),
+                count = *count
             ),
-            Self::UnreadablePermissions(count) => format!(
-                "{} that couldn't be read (read as none)",
-                plural(*count, "permission value", "permission values")
+            Self::SlowmodeLowered(count) => tf!(
+                msg!(
+                    "Slow mode lowered to 6 hours in {count, plural, one {# channel} other {# channels}}"
+                ),
+                count = *count
             ),
-            Self::MovedOutOfCategory(count) => format!(
-                "{} placed outside any category",
-                plural(*count, "channel", "channels")
+            Self::UnreadablePermissions(count) => tf!(
+                msg!(
+                    "{count, plural, one {# permission value} other {# permission values}} that couldn't be read (read as none)"
+                ),
+                count = *count
+            ),
+            Self::MovedOutOfCategory(count) => tf!(
+                msg!(
+                    "{count, plural, one {# channel} other {# channels}} placed outside any category"
+                ),
+                count = *count
             ),
         }
-    }
-}
-
-fn plural(count: usize, one: &str, many: &str) -> String {
-    if count == 1 {
-        format!("1 {one}")
-    } else {
-        format!("{count} {many}")
     }
 }
 
@@ -360,14 +390,28 @@ impl PlanCounts {
     /// some, as `TEMPLATE_STATS_WITH_FORUMS_DESCRIPTOR`).
     #[must_use]
     pub fn text(&self) -> String {
-        let mut parts = vec![plural(self.text, "text channel", "text channels")];
         if self.forum > 0 {
-            parts.push(plural(self.forum, "forum channel", "forum channels"));
+            tf!(
+                msg!(
+                    "{textChannelCount, plural, one {# text channel} other {# text channels}}, {forumChannelCount, plural, one {# forum channel} other {# forum channels}}, {voiceChannelCount, plural, one {# voice channel} other {# voice channels}}, {categoryCount, plural, one {# category} other {# categories}}, {roleCount, plural, one {# role} other {# roles}}"
+                ),
+                textChannelCount = self.text,
+                forumChannelCount = self.forum,
+                voiceChannelCount = self.voice,
+                categoryCount = self.categories,
+                roleCount = self.roles
+            )
+        } else {
+            tf!(
+                msg!(
+                    "{textChannelCount, plural, one {# text channel} other {# text channels}}, {voiceChannelCount, plural, one {# voice channel} other {# voice channels}}, {categoryCount, plural, one {# category} other {# categories}}, {roleCount, plural, one {# role} other {# roles}}"
+                ),
+                textChannelCount = self.text,
+                voiceChannelCount = self.voice,
+                categoryCount = self.categories,
+                roleCount = self.roles
+            )
         }
-        parts.push(plural(self.voice, "voice channel", "voice channels"));
-        parts.push(plural(self.categories, "category", "categories"));
-        parts.push(plural(self.roles, "role", "roles"));
-        parts.join(", ")
     }
 }
 
@@ -391,7 +435,7 @@ pub struct ImportPlan {
     pub request: TemplateSerializedGuild,
     /// The powerful permissions ([`POWERFUL`]) everyone who joins would have, through
     /// `@everyone`'s role or an `@everyone` overwrite of any channel, by their names in the
-    /// role editor.
+    /// role editor (source text, translated when shown).
     pub everyone_powers: Vec<&'static str>,
     /// The roles other than `@everyone` that carry Administrator, highest first.
     pub administrator_roles: Vec<String>,
@@ -886,7 +930,10 @@ fn powers(request: &TemplateSerializedGuild) -> (Vec<&'static str>, Vec<String>)
         .iter()
         .filter(|p| everyone & p.bits() != 0)
         .filter_map(|p| {
-            crate::admin::perm_spec::title(*p, crate::admin::perm_spec::PermissionScope::Guild)
+            crate::admin::perm_spec::source_title(
+                *p,
+                crate::admin::perm_spec::PermissionScope::Guild,
+            )
         })
         .collect();
     let admin = Permissions::ADMINISTRATOR.bits();
@@ -1117,20 +1164,28 @@ impl ImportOutcome {
     #[must_use]
     pub fn text(&self) -> String {
         match self {
-            Self::Refused(reason) => format!(
-                "The community wasn't created: {reason} Nothing was created, so you can try again."
+            Self::Refused(reason) => tf!(
+                msg!(
+                    "The community wasn't created: {reason} Nothing was created, so you can try again."
+                ),
+                reason = reason
             ),
-            Self::Unknown => "The server didn't answer, so the community may or may not have been \
-                              created. Check your community list before trying again."
-                .to_owned(),
+            Self::Unknown => t(msg!(
+                "The server didn't answer, so the community may or may not have been created. Check your community list before trying again."
+            ))
+            .to_owned(),
             Self::Partial {
                 channels: (channels, expected_channels),
                 roles: (roles, expected_roles),
                 ..
-            } => format!(
-                "The community was created, but not everything in the template is in it: \
-                 {channels} of {expected_channels} channels and {roles} of {expected_roles} \
-                 roles (@everyone included)."
+            } => tf!(
+                msg!(
+                    "The community was created, but not everything in the template is in it: {channels} of {expectedChannels} channels and {roles} of {expectedRoles} roles (@everyone included)."
+                ),
+                channels = *channels,
+                expectedChannels = *expected_channels,
+                roles = *roles,
+                expectedRoles = *expected_roles
             ),
         }
     }
@@ -1143,19 +1198,28 @@ pub fn fetch_error_text(error: fluxer_proto::models::TemplateFetchError) -> (Str
     match error {
         E::InvalidCode => (invalid_link_text(), false),
         E::NotFound => (
-            format!(
-                "We couldn't find that {OTHER_PLATFORM} template. Check the link and try again."
+            tf!(
+                msg!(
+                    "We couldn't find that {theOtherPlatform} template. Check the link and try again."
+                ),
+                theOtherPlatform = OTHER_PLATFORM
             ),
             false,
         ),
         E::RateLimited { .. } => (
-            format!(
-                "{OTHER_PLATFORM} is limiting template lookups right now. Try again in a moment."
+            tf!(
+                msg!(
+                    "{theOtherPlatform} is limiting template lookups right now. Try again in a moment."
+                ),
+                theOtherPlatform = OTHER_PLATFORM
             ),
             false,
         ),
         E::TooLarge => (
-            format!("This {OTHER_PLATFORM} template is too large to import."),
+            tf!(
+                msg!("This {theOtherPlatform} template is too large to import."),
+                theOtherPlatform = OTHER_PLATFORM
+            ),
             false,
         ),
         E::Unreadable => (unreadable_text(), false),
@@ -1166,14 +1230,19 @@ pub fn fetch_error_text(error: fluxer_proto::models::TemplateFetchError) -> (Str
 /// `PLEASE_ENTER_A_VALID_THE_OTHER_PLATFORM_TEMPLATE_URL_OR_DESCRIPTOR`.
 #[must_use]
 pub fn invalid_link_text() -> String {
-    format!("Enter a valid {OTHER_PLATFORM} template URL or code.")
+    tf!(
+        msg!("Enter a valid {theOtherPlatform} template URL or code."),
+        theOtherPlatform = OTHER_PLATFORM
+    )
 }
 
 /// `THE_OTHER_PLATFORM_TEMPLATE_UNREADABLE_DESCRIPTOR`.
 #[must_use]
 pub fn unreadable_text() -> String {
-    format!(
-        "This {OTHER_PLATFORM} template couldn't be read. It may use a format Fluxer doesn't \
-         support yet."
+    tf!(
+        msg!(
+            "This {theOtherPlatform} template couldn't be read. It may use a format Fluxer doesn't support yet."
+        ),
+        theOtherPlatform = OTHER_PLATFORM
     )
 }

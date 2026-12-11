@@ -24,6 +24,7 @@
 use flaxative_core::chat::Lightbox;
 use flaxative_core::chat::media::{EmbedItem, LightboxItem, LightboxSource, lightbox_items};
 use flaxative_core::{App, MediaItem, UserAction};
+use flaxative_i18n::{msg, t};
 use fluxer_proto::{Attachment, Snowflake};
 use iced::widget::image::Handle;
 use iced::widget::text::{LineHeight, Wrapping};
@@ -82,46 +83,46 @@ const MAX_REQUEST: u32 = 2048;
 const DEFAULT_VIEWPORT: Size = Size::new(1280.0, 720.0);
 
 /// `CLOSE_MEDIA_VIEWER_DESCRIPTOR`.
-pub const CLOSE_TEXT: &str = "Close media viewer";
+pub const CLOSE_TEXT: &str = msg!("Close media viewer");
 /// `OPEN_IN_BROWSER_DESCRIPTOR`.
-pub const OPEN_IN_BROWSER_TEXT: &str = "Open in browser";
+pub const OPEN_IN_BROWSER_TEXT: &str = msg!("Open in browser");
 /// The link button's label.
-pub const COPY_LINK_TEXT: &str = "Copy link";
+pub const COPY_LINK_TEXT: &str = msg!("Copy link");
 /// What the lightbox shows in place of a picture that could not be loaded (#609); the
 /// original shows the browser's broken image.
-pub const LOAD_FAILED_TEXT: &str = "This image could not be loaded.";
+pub const LOAD_FAILED_TEXT: &str = msg!("This image could not be loaded.");
 /// `DOWNLOAD_MEDIA_DESCRIPTOR`.
-pub const DOWNLOAD_TEXT: &str = "Download media";
+pub const DOWNLOAD_TEXT: &str = msg!("Download media");
 /// `ROTATE_COUNTERCLOCKWISE_DESCRIPTOR`.
-pub const ROTATE_COUNTERCLOCKWISE_TEXT: &str = "Rotate counterclockwise";
+pub const ROTATE_COUNTERCLOCKWISE_TEXT: &str = msg!("Rotate counterclockwise");
 /// `ROTATE_CLOCKWISE_DESCRIPTOR`.
-pub const ROTATE_CLOCKWISE_TEXT: &str = "Rotate clockwise";
+pub const ROTATE_CLOCKWISE_TEXT: &str = msg!("Rotate clockwise");
 /// `RESET_MEDIA_POSITION_DESCRIPTOR`.
-pub const RESET_TEXT: &str = "Reset media position";
+pub const RESET_TEXT: &str = msg!("Reset media position");
 /// `ZOOM_IN_DESCRIPTOR`.
-pub const ZOOM_IN_TEXT: &str = "Zoom in";
+pub const ZOOM_IN_TEXT: &str = msg!("Zoom in");
 /// `ZOOM_OUT_DESCRIPTOR`.
-pub const ZOOM_OUT_TEXT: &str = "Zoom out";
+pub const ZOOM_OUT_TEXT: &str = msg!("Zoom out");
 /// `REPLY_TO_MEDIA_MESSAGE_DESCRIPTOR`.
-pub const REPLY_TEXT: &str = "Reply to message";
+pub const REPLY_TEXT: &str = msg!("Reply to message");
 /// `COPY_MEDIA_TO_CLIPBOARD_DESCRIPTOR`.
-pub const COPY_MEDIA_TEXT: &str = "Copy media to clipboard";
+pub const COPY_MEDIA_TEXT: &str = msg!("Copy media to clipboard");
 /// `ADD_TO_FAVORITES_DESCRIPTOR`, `REMOVE_FROM_FAVORITES_DESCRIPTOR`.
-pub const ADD_TO_FAVORITES_TEXT: &str = "Add to favorites";
-pub const REMOVE_FROM_FAVORITES_TEXT: &str = "Remove from favorites";
+pub const ADD_TO_FAVORITES_TEXT: &str = msg!("Add to favorites");
+pub const REMOVE_FROM_FAVORITES_TEXT: &str = msg!("Remove from favorites");
 /// `DELETE_ATTACHMENT_DESCRIPTOR`.
-pub const DELETE_ATTACHMENT_TEXT: &str = "Delete attachment";
+pub const DELETE_ATTACHMENT_TEXT: &str = msg!("Delete attachment");
 /// `FORWARD_MEDIA_DESCRIPTOR`.
-pub const FORWARD_TEXT: &str = "Forward media";
+pub const FORWARD_TEXT: &str = msg!("Forward media");
 /// `.overlayActionGap` (0.375 rem) and `.overlayActionLargeGap` (1 rem).
 const BAR_GROUP_GAP: f32 = 6.0;
 const BAR_LARGE_GAP: f32 = 16.0;
 /// `.controlButtonPrimaryActive`: a saved star's background.
 const CONTROL_ACTIVE: Color = palette::on_dark(0.16);
 /// `PREVIOUS_ATTACHMENT_DESCRIPTOR`.
-pub const PREVIOUS_TEXT: &str = "Previous attachment";
+pub const PREVIOUS_TEXT: &str = msg!("Previous attachment");
 /// `NEXT_ATTACHMENT_DESCRIPTOR`.
-pub const NEXT_TEXT: &str = "Next attachment";
+pub const NEXT_TEXT: &str = msg!("Next attachment");
 
 /// The window and the picture's fitted size, for the zoom and pan limits.
 #[derive(Clone, Copy, Debug, PartialEq)]
@@ -660,7 +661,7 @@ impl Tool {
     /// The tooltip; nothing for a gap.
     #[must_use]
     pub fn label(self) -> &'static str {
-        match self {
+        t(match self {
             Tool::Close => CLOSE_TEXT,
             Tool::OpenInBrowser => OPEN_IN_BROWSER_TEXT,
             Tool::CopyLink => COPY_LINK_TEXT,
@@ -677,7 +678,7 @@ impl Tool {
             Tool::Reply => REPLY_TEXT,
             Tool::Forward => FORWARD_TEXT,
             Tool::Gap | Tool::LargeGap => "",
-        }
+        })
     }
 }
 
@@ -1068,7 +1069,7 @@ fn control_in<'a>(
 fn load_failed<'a>() -> Element<'a, Message> {
     iced::widget::column![
         glyph_in(IconName::WarningCircle, 32.0, palette::on_dark(0.72)),
-        text(LOAD_FAILED_TEXT)
+        text(t(LOAD_FAILED_TEXT))
             .size(14)
             .line_height(LineHeight::Absolute(Pixels(20.0)))
             .color(palette::on_dark(0.72)),
@@ -1337,9 +1338,9 @@ pub fn over<'a, M: Clone + 'a>(
         };
         layers.push(
             row![
-                nav(IconName::CaretLeft, PREVIOUS_TEXT, Message::Previous),
+                nav(IconName::CaretLeft, t(PREVIOUS_TEXT), Message::Previous),
                 space().width(Fill),
-                nav(IconName::CaretRight, NEXT_TEXT, Message::Next),
+                nav(IconName::CaretRight, t(NEXT_TEXT), Message::Next),
             ]
             .height(Fill)
             .into(),

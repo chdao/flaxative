@@ -11,6 +11,7 @@
 use flaxative_core::chat::expressions::{FREQUENT_STICKERS_SECTION, sticker_section_id};
 use flaxative_core::selectors::{SectionIcon, StickerPickerModel, sticker_picker};
 use flaxative_core::{App, Auth, UserAction};
+use flaxative_i18n::{msg, t};
 use fluxer_proto::{Endpoints, GuildSticker, Snowflake};
 use iced::widget::scrollable::{Direction, Scrollbar};
 use iced::widget::{
@@ -38,13 +39,13 @@ pub const ROW_HEIGHT: f32 = TRACK + 8.0;
 const IMAGE_SIZE: u16 = 320;
 
 /// `FIND_THE_PERFECT_STICKER_DESCRIPTOR`.
-pub const PLACEHOLDER: &str = "Find the perfect sticker";
+pub const PLACEHOLDER: &str = msg!("Find the perfect sticker");
 /// `NO_STICKERS_AVAILABLE_DESCRIPTOR`.
-pub const NO_STICKERS: &str = "No stickers yet";
+pub const NO_STICKERS: &str = msg!("No stickers yet");
 /// `STICKERS_FROM_YOUR_COMMUNITIES_DESCRIPTOR`.
-pub const NO_STICKERS_HINT: &str = "Stickers added to your communities show up here.";
+pub const NO_STICKERS_HINT: &str = msg!("Stickers added to your communities show up here.");
 /// `NO_STICKERS_MATCH_YOUR_SEARCH_DESCRIPTOR`.
-pub const NO_MATCH: &str = "No stickers match that search";
+pub const NO_MATCH: &str = msg!("No stickers match that search");
 
 /// `getStickerGridColumns`: as many 120 px tracks with 8 px gaps as fit, at least one.
 #[must_use]
@@ -110,7 +111,7 @@ fn sections(model: &StickerPickerModel) -> Vec<Section<'_>> {
         out.push(Section {
             id: FREQUENT_STICKERS_SECTION.to_owned(),
             icon: SectionIcon::FrequentlyUsed,
-            label: FREQUENTLY_USED.to_owned(),
+            label: t(FREQUENTLY_USED).to_owned(),
             stickers: &model.frequently_used,
             collapsed: model.frequently_used_collapsed,
         });
@@ -362,7 +363,7 @@ pub fn wanted(
 /// The search bar (`StickerPickerSearchBar.tsx`).
 pub fn search_bar(state: &State) -> Element<'_, Message> {
     search_field_with(
-        PLACEHOLDER,
+        t(PLACEHOLDER),
         &state.query,
         Message::Query,
         Some(Message::Submit),
@@ -391,9 +392,9 @@ pub fn view<'a>(
     let rail = rail_view(app, entries, media, Message::Jump);
     if sections.is_empty() {
         let empty = if state.query.trim().is_empty() {
-            empty_state(NO_STICKERS, Some(NO_STICKERS_HINT))
+            empty_state(t(NO_STICKERS), Some(t(NO_STICKERS_HINT)))
         } else {
-            empty_state(NO_MATCH, None)
+            empty_state(t(NO_MATCH), None)
         };
         return row![
             rail,

@@ -34,6 +34,7 @@
 use std::collections::{BTreeMap, HashSet};
 use std::time::Duration;
 
+use flaxative_i18n::{msg, t, tf};
 use fluxer_proto::models::{
     ChannelUpdateRequest, MemberSearchRequest, MemberSearchResponse, MemberSearchResult,
     PermissionOverwrite,
@@ -55,35 +56,35 @@ use crate::menus::{MenuItem, MenuItemId, MenuModel};
 use crate::selectors::members::display_name;
 
 /// The toast after a save (`ChannelPermissionsTab.handleSave`).
-pub const CHANNEL_ACCESS_UPDATED: &str = "Channel access updated";
+pub const CHANNEL_ACCESS_UPDATED: &str = msg!("Channel access updated");
 /// The toast after "Sync with category" (`handleSyncWithParent`).
-pub const CHANNEL_SYNCED: &str = "Channel synced with parent category";
+pub const CHANNEL_SYNCED: &str = msg!("Channel synced with parent category");
 /// A refused save or sync (`ChannelPermissionsUpdateFailedModal.tsx`): the title, and
 /// [`TRY_AGAIN`] its body (`TRY_AGAIN_IN_A_MOMENT_DESCRIPTOR`).
-pub const UPDATE_FAILED: &str = "Couldn't update channel permissions";
-pub const TRY_AGAIN: &str = "Try again in a moment.";
+pub const UPDATE_FAILED: &str = msg!("Couldn't update channel permissions");
+pub const TRY_AGAIN: &str = msg!("Try again in a moment.");
 /// The list's title and its button (`ChannelPermissionsSidebar.tsx`).
-pub const ACCESS_OVERRIDES: &str = "Access overrides";
-pub const ADD_OVERRIDE: &str = "Add override";
+pub const ACCESS_OVERRIDES: &str = msg!("Access overrides");
+pub const ADD_OVERRIDE: &str = msg!("Add override");
 /// The sync banner's button (`SyncWithParentBanner.tsx`); its text is [`sync_text`].
-pub const SYNC_WITH_CATEGORY: &str = "Sync with category";
+pub const SYNC_WITH_CATEGORY: &str = msg!("Sync with category");
 /// The editor panel (`PermissionEditorPanel.tsx`).
-pub const REMOVE_OVERRIDE: &str = "Remove override";
-pub const SET_ALL_HINT: &str = "Use these buttons to quickly set all permissions.";
-pub const SEARCH_PERMISSIONS: &str = "Search permissions…";
-pub const NO_PERMISSIONS_FOUND: &str = "No permissions found";
+pub const REMOVE_OVERRIDE: &str = msg!("Remove override");
+pub const SET_ALL_HINT: &str = msg!("Use these buttons to quickly set all permissions.");
+pub const SEARCH_PERMISSIONS: &str = msg!("Search permissions…");
+pub const NO_PERMISSIONS_FOUND: &str = msg!("No permissions found");
 /// The add popout (`AddOverridePopout.tsx`).
-pub const SEARCH_ROLES_OR_MEMBERS: &str = "Search roles or members…";
-pub const ROLES: &str = "Roles";
-pub const MEMBERS: &str = "Members";
-pub const NO_MATCHES: &str = "No matches";
+pub const SEARCH_ROLES_OR_MEMBERS: &str = msg!("Search roles or members…");
+pub const ROLES: &str = msg!("Roles");
+pub const MEMBERS: &str = msg!("Members");
+pub const NO_MATCHES: &str = msg!("No matches");
 /// Row names (`ChannelPermissionsTab.getOverwriteName`).
 pub const EVERYONE: &str = "@everyone";
-pub const UNKNOWN_ROLE: &str = "Unknown role";
-pub const UNKNOWN_USER: &str = "Unknown user";
+pub const UNKNOWN_ROLE: &str = msg!("Unknown role");
+pub const UNKNOWN_USER: &str = msg!("Unknown user");
 /// The row menu's danger rows (`OverwriteContextMenu.tsx`).
-pub const DELETE_ROLE: &str = "Delete role";
-pub const DELETE_USER: &str = "Delete user";
+pub const DELETE_ROLE: &str = msg!("Delete role");
+pub const DELETE_USER: &str = msg!("Delete user");
 /// The most members the add popout lists (`MEMBERS_LIMIT`).
 pub const MEMBERS_LIMIT: usize = 10;
 /// How many members a server search asks for (`WORKER_RESULT_LIMIT`).
@@ -289,12 +290,14 @@ pub enum SyncState {
 #[must_use]
 pub fn sync_text(state: SyncState, category: &str) -> String {
     match state {
-        SyncState::Synced => {
-            format!("This channel is synced with the parent category {category}.")
-        }
-        SyncState::NotSynced => {
-            format!("This channel is not synced with the parent category {category}.")
-        }
+        SyncState::Synced => tf!(
+            msg!("This channel is synced with the parent category <0>{0}</0>."),
+            0 = category
+        ),
+        SyncState::NotSynced => tf!(
+            msg!("This channel is not synced with the parent category <0>{0}</0>."),
+            0 = category
+        ),
     }
 }
 
@@ -524,7 +527,7 @@ fn row_name(
         OverwriteTarget::Role(id) => record
             .roles
             .get(&id)
-            .map_or_else(|| UNKNOWN_ROLE.to_owned(), |role| role.name.clone()),
+            .map_or_else(|| t(UNKNOWN_ROLE).to_owned(), |role| role.name.clone()),
         OverwriteTarget::Member(id) if knows(app, record, id) => {
             display_name(app, id, Some(guild_id))
         }
@@ -532,7 +535,7 @@ fn row_name(
             .found_names
             .get(&id)
             .cloned()
-            .unwrap_or_else(|| UNKNOWN_USER.to_owned()),
+            .unwrap_or_else(|| t(UNKNOWN_USER).to_owned()),
     }
 }
 
@@ -631,14 +634,17 @@ fn editor_model(
     let everyone = target.id() == guild_id;
     Some(OverwriteEditorModel {
         target,
-        title: format!("Edit access for {}", row_name(app, record, editor, target)),
-        subtitle: if everyone {
-            "Configure base access for this channel"
+        title: tf!(
+            msg!("Edit access for {0}"),
+            0 = row_name(app, record, editor, target)
+        ),
+        subtitle: t(if everyone {
+            msg!("Configure base access for this channel")
         } else if target.kind() == 0 {
-            "Configure overrides for this role"
+            msg!("Configure overrides for this role")
         } else {
-            "Configure overrides for this member"
-        },
+            msg!("Configure overrides for this member")
+        }),
         groups,
         set_all,
         set_all_enabled: can_edit,
@@ -838,12 +844,12 @@ pub fn row_menu(app: &App, target: OverwriteTarget) -> MenuModel {
     match target {
         OverwriteTarget::Role(id) => copy.push(MenuItem::action(
             MenuItemId::COPY_ROLE_ID,
-            super::roles::COPY_ROLE_ID,
+            t(super::roles::COPY_ROLE_ID),
             UserAction::CopyId(IdKind::Role, id),
         )),
         OverwriteTarget::Member(id) if knows(app, record, id) => copy.push(MenuItem::action(
             "copy-user-id",
-            "Copy user ID",
+            t(msg!("Copy user ID")),
             UserAction::CopyId(IdKind::User, id),
         )),
         OverwriteTarget::Member(_) => {}
@@ -857,7 +863,7 @@ pub fn row_menu(app: &App, target: OverwriteTarget) -> MenuModel {
         delete.push(
             MenuItem::action(
                 id,
-                label,
+                t(label),
                 UserAction::Admin(AdminAction::Overwrite(OverwriteAction::Remove(target))),
             )
             .with_danger(),
@@ -1317,10 +1323,10 @@ fn on_saved(admin: &mut Admin, channel: &Channel) {
     editor.draft = editor.server.clone();
     editor.saving = false;
     admin.toast = Some(
-        match write {
+        t(match write {
             Write::Save => CHANNEL_ACCESS_UPDATED,
             Write::Sync { .. } => CHANNEL_SYNCED,
-        }
+        })
         .to_owned(),
     );
 }
@@ -1342,7 +1348,7 @@ fn on_failed(admin: &mut Admin, id: EffectId) {
     if let Write::Sync { before } = write {
         editor.draft = before;
     }
-    admin.error = Some(UPDATE_FAILED.to_owned());
+    admin.error = Some(t(UPDATE_FAILED).to_owned());
 }
 
 /// The channel changed elsewhere: a clean draft follows it; a dirty one is kept.

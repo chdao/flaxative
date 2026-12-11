@@ -14,6 +14,7 @@
 
 use std::fmt;
 
+use flaxative_i18n::{msg, t};
 use fluxer_proto::Snowflake;
 use fluxer_proto::errors::validation::{INVALID_CODE, INVALID_MFA_CODE};
 use fluxer_proto::models::{
@@ -32,27 +33,27 @@ use crate::ids::EffectId;
 use crate::selectors::profile::{PRODUCT_NAME, user_tag};
 
 /// The enable toast (`auth/components/modals/MfaTotpEnableModal.tsx:41`).
-pub const TOTP_ENABLED: &str = "Two-factor authentication enabled";
+pub const TOTP_ENABLED: &str = msg!("Two-factor authentication enabled");
 /// The disable toast (`auth/components/modals/MfaTotpDisableModal.tsx:31`).
-pub const TOTP_DISABLED: &str = "Two-factor authentication disabled";
+pub const TOTP_DISABLED: &str = msg!("Two-factor authentication disabled");
 /// A wrong code whose refusal has no text of its own: the server's text for `INVALID_CODE`
 /// (`packages/errors/src/i18n/ErrorI18nMessages.ts:194`).
-pub const INVALID_CODE_TEXT: &str = "Invalid code.";
+pub const INVALID_CODE_TEXT: &str = msg!("Invalid code.");
 /// The regenerate toast (`auth/components/modals/BackupCodesRegenerateModal.tsx:20`).
-pub const BACKUP_CODES_REGENERATED: &str = "Backup codes regenerated";
+pub const BACKUP_CODES_REGENERATED: &str = msg!("Backup codes regenerated");
 /// The backup codes failed to load (`auth/components/modals/BackupCodesViewModal.tsx:38`).
-pub const BACKUP_CODES_UNAVAILABLE: &str = "Unable to load backup codes";
+pub const BACKUP_CODES_UNAVAILABLE: &str = msg!("Unable to load backup codes");
 /// A passkey failed to delete (`account_security_tab/SecurityTab.tsx:53`).
-pub const PASSKEY_DELETE_FAILED: &str = "Couldn't delete passkey";
+pub const PASSKEY_DELETE_FAILED: &str = msg!("Couldn't delete passkey");
 /// The server's text for a name of the wrong length, with the passkey limits
 /// (`ErrorI18nMessages.ts:536`, `limits.string_length_invalid`).
-pub const PASSKEY_NAME_LENGTH: &str = "String length must be between 1 and 100 characters.";
+pub const PASSKEY_NAME_LENGTH: &str = msg!("String length must be between 1 and 100 characters.");
 /// Under the passkey list: adding one is not built (new string, Settings spec §8.5).
-pub const ADD_PASSKEYS_IN_WEB_APP: &str = "Add passkeys in the web app.";
+pub const ADD_PASSKEYS_IN_WEB_APP: &str = msg!("Add passkeys in the web app.");
 /// The sign-out toast (`auth/components/modals/DeviceRevokeModal.tsx:20`).
-pub const DEVICE_REVOKED: &str = "Device revoked";
+pub const DEVICE_REVOKED: &str = msg!("Device revoked");
 /// The revoke toast (`tabs/AuthorizedAppsTab.tsx:68`).
-pub const APPLICATION_ACCESS_REVOKED: &str = "Application access revoked";
+pub const APPLICATION_ACCESS_REVOKED: &str = msg!("Application access revoked");
 
 /// A list fetched when its page opens: in memory only.
 #[derive(Clone, Debug)]
@@ -501,7 +502,7 @@ fn on_action(
             // `data.name.trim()`; 1 to 100 characters (the server's limit).
             let name = name.0.trim();
             if !(1..=PASSKEY_NAME_MAX).contains(&name.chars().count()) {
-                rename.error = Some(PASSKEY_NAME_LENGTH.to_owned());
+                rename.error = Some(t(PASSKEY_NAME_LENGTH).to_owned());
                 return;
             }
             rename.error = None;
@@ -706,7 +707,7 @@ fn on_answer(
         ApiResult::SessionsLoggedOut => {
             state.sign_out = None;
             state.selected_sessions.clear();
-            admin.toast = Some(DEVICE_REVOKED.to_owned());
+            admin.toast = Some(t(DEVICE_REVOKED).to_owned());
             state.sessions.fetch(effects, ApiRequest::FetchSessions);
         }
         ApiResult::TotpSecretPrepared { otpauth } => match state.totp.as_mut() {
@@ -717,7 +718,7 @@ fn on_answer(
         ApiResult::TotpEnabled(codes) => {
             close_totp(state, effects);
             effects.push(Effect::Settings(SettingsCommand::DropSudoToken));
-            admin.toast = Some(TOTP_ENABLED.to_owned());
+            admin.toast = Some(t(TOTP_ENABLED).to_owned());
             state.backup_codes = Some(BackupCodesModal {
                 codes: codes.clone(),
                 regenerate_confirm: false,
@@ -726,11 +727,11 @@ fn on_answer(
         ApiResult::TotpDisabled => {
             close_totp(state, effects);
             effects.push(Effect::Settings(SettingsCommand::DropSudoToken));
-            admin.toast = Some(TOTP_DISABLED.to_owned());
+            admin.toast = Some(t(TOTP_DISABLED).to_owned());
         }
         ApiResult::BackupCodes(codes) => {
             if state.backup_codes_pending.take() == Some(true) {
-                admin.toast = Some(BACKUP_CODES_REGENERATED.to_owned());
+                admin.toast = Some(t(BACKUP_CODES_REGENERATED).to_owned());
             }
             state.backup_codes = Some(BackupCodesModal {
                 codes: codes.clone(),
@@ -773,7 +774,7 @@ fn on_answer(
                     !application_ids.contains(&authorization.application.id)
                 });
             }
-            admin.toast = Some(APPLICATION_ACCESS_REVOKED.to_owned());
+            admin.toast = Some(t(APPLICATION_ACCESS_REVOKED).to_owned());
         }
         _ => {}
     }
@@ -814,7 +815,7 @@ fn on_outcome(
             // way the modal stays for another try.
             form.error = failure.map(|error| {
                 if has_code(error, INVALID_CODE) || has_code(error, INVALID_MFA_CODE) {
-                    error_text(error, INVALID_CODE_TEXT)
+                    error_text(error, t(INVALID_CODE_TEXT))
                 } else {
                     error_text(error, &error.to_string())
                 }
@@ -826,7 +827,7 @@ fn on_outcome(
                 modal.regenerate_confirm = false;
             }
             if let Some(error) = failure {
-                admin.toast = Some(error_text(error, BACKUP_CODES_UNAVAILABLE));
+                admin.toast = Some(error_text(error, t(BACKUP_CODES_UNAVAILABLE)));
             }
         }
         ApiRequest::RenamePasskey { id, .. } => {
@@ -844,7 +845,7 @@ fn on_outcome(
                 delete.submitting = false;
                 if let Some(error) = failure {
                     state.passkey_delete = None;
-                    admin.toast = Some(error_text(error, PASSKEY_DELETE_FAILED));
+                    admin.toast = Some(error_text(error, t(PASSKEY_DELETE_FAILED)));
                 }
             }
         }

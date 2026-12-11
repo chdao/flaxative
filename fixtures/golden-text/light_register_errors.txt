@@ -1,0 +1,22 @@
+Create an account
+Instance
+https://fluxer.forked.io/
+Email
+ada@example.com
+Email is already in use.
+Display name (optional)
+Ada
+Username (optional)
+ada_lovelace
+Password
+••••••••••••••••••••••••••••
+Your password is too common. Please choose a less predictable password.
+Confirm password
+••••••••••••••••••••••••••••
+Date of birth
+12
+10
+1990
+Create account
+Already have an account?
+Sign in

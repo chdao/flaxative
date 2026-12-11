@@ -31,6 +31,7 @@ use std::time::Duration;
 
 use flaxative_core::UserAction;
 use flaxative_core::voice::SoundBytes;
+use flaxative_i18n::{msg, t, tf};
 use iced::widget::{Column, Space, container, row, svg, text};
 use iced::{Center, Fill, Pixels, border};
 
@@ -55,7 +56,7 @@ pub struct Config {
 /// `GuildSoundboardTab.tsx`: "Trim sound", `SOUNDBOARD_SOUND_MAX_DURATION_MS`,
 /// `SOUNDBOARD_SOUND_MAX_BYTES`, stereo kept.
 pub const SOUNDBOARD: Config = Config {
-    title: "Trim sound",
+    title: msg!("Trim sound"),
     max: Duration::from_secs(30),
     max_bytes: 20 * 1024 * 1024,
     mono: false,
@@ -64,7 +65,7 @@ pub const SOUNDBOARD: Config = Config {
 /// The trimmer's defaults: `ENTRANCE_SOUND_MAX_DURATION_MS`, `ENTRANCE_SOUND_MAX_BYTES`,
 /// downmixed to mono.
 pub const ENTRANCE: Config = Config {
-    title: "Trim entrance sound",
+    title: msg!("Trim entrance sound"),
     max: Duration::from_millis(5200),
     max_bytes: 1024 * 1024,
     mono: true,
@@ -90,18 +91,20 @@ const TITLE_SIZE: f32 = 18.0;
 const SMALL_SIZE: f32 = 13.0;
 
 /// Shown only with the entrance-sound limits.
-pub const ENTRANCE_HELP: &str = "Drag the handles to choose up to 5.2 seconds of audio. The selected region is what gets uploaded.";
-pub const USE_SELECTION: &str = "Use selection";
-pub const PLAY_SELECTION: &str = "Play selection";
+pub const ENTRANCE_HELP: &str = msg!(
+    "Drag the handles to choose up to 5.2 seconds of audio. The selected region is what gets uploaded."
+);
+pub const USE_SELECTION: &str = msg!("Use selection");
+pub const PLAY_SELECTION: &str = msg!("Play selection");
 /// `PAUSE_DESCRIPTOR`: the label of the play button while the selection plays.
-pub const PAUSE: &str = "Pause";
-pub const CANCEL: &str = "Cancel";
-pub const COULD_NOT_DECODE: &str = "Could not decode this audio file.";
+pub const PAUSE: &str = msg!("Pause");
+pub const CANCEL: &str = msg!("Cancel");
+pub const COULD_NOT_DECODE: &str = msg!("Could not decode this audio file.");
 /// Under the file name when the sound is longer than what is decoded of it (#410; the
 /// original has no such cap).
 pub const FIRST_TEN_MINUTES: &str =
-    "This file is longer than 10 minutes. Only its first 10 minutes can be trimmed.";
-pub const LOADING: &str = "Loading...";
+    msg!("This file is longer than 10 minutes. Only its first 10 minutes can be trimmed.");
+pub const LOADING: &str = msg!("Loading...");
 
 /// The content type of what the trimmer makes.
 const WAV: &str = "audio/wav";
@@ -137,17 +140,18 @@ fn seconds(duration: Duration) -> String {
 }
 
 /// "Selection must be at least {seconds, plural, one {# second} other {# seconds}}."
-fn too_short() -> String {
-    let seconds = MIN_SELECTION.as_secs_f64();
-    #[allow(clippy::float_cmp)]
-    let unit = if seconds == 1.0 { "second" } else { "seconds" };
-    format!("Selection must be at least {seconds} {unit}.")
+#[must_use]
+pub fn too_short() -> String {
+    tf!(
+        msg!("Selection must be at least {seconds, plural, one {# second} other {# seconds}}."),
+        seconds = MIN_SELECTION.as_secs_f64()
+    )
 }
 
 fn over_size(max_bytes: usize) -> String {
-    format!(
-        "Trimmed clip is over the {} size limit. Try a shorter selection.",
-        size_limit(max_bytes)
+    tf!(
+        msg!("Trimmed clip is over the {limit} size limit. Try a shorter selection."),
+        limit = size_limit(max_bytes)
     )
 }
 
@@ -464,7 +468,7 @@ pub fn update(state: &mut State, message: Message) -> Outcome {
             state.pending = None;
             match (purpose, result) {
                 (_, Err(_)) => {
-                    state.error = Some(COULD_NOT_DECODE.to_owned());
+                    state.error = Some(t(COULD_NOT_DECODE).to_owned());
                     Outcome::None
                 }
                 (Purpose::Play, Ok(bytes)) => {
@@ -642,26 +646,25 @@ pub fn model(state: &State, previewing: bool) -> TrimmerModel {
     let length = state.end.saturating_sub(state.start);
     let too_short = length < MIN_SELECTION;
     let too_long = length > config.max + Duration::from_millis(1);
-    let error = state
-        .error
-        .clone()
-        .or_else(|| matches!(state.outline, Outline::Failed).then(|| COULD_NOT_DECODE.to_owned()));
+    let error = state.error.clone().or_else(|| {
+        matches!(state.outline, Outline::Failed).then(|| t(COULD_NOT_DECODE).to_owned())
+    });
     let ratio =
         |at: Duration| duration.map_or(0.0, |total| State::x_of(at, total) / WAVEFORM_WIDTH);
     TrimmerModel {
-        title: config.title,
-        help: (config.max == ENTRANCE.max).then_some(ENTRANCE_HELP),
+        title: t(config.title),
+        help: (config.max == ENTRANCE.max).then_some(t(ENTRANCE_HELP)),
         file_name: state.file_name.clone(),
         notice: matches!(&state.outline, Outline::Ready(outline) if outline.truncated)
-            .then_some(FIRST_TEN_MINUTES),
+            .then_some(t(FIRST_TEN_MINUTES)),
         loading,
         bars,
         start: ratio(state.start),
         end: ratio(state.end),
-        readout: format!(
-            "Selection: {} (max {})",
-            seconds(length),
-            seconds(config.max)
+        readout: tf!(
+            msg!("Selection: {0} (max {1})"),
+            0 = seconds(length),
+            1 = seconds(config.max)
         ),
         readout_warning: too_short || too_long,
         range: format!("{} → {}", seconds(state.start), seconds(state.end)),
@@ -720,9 +723,13 @@ pub fn view<'a>(model: &TrimmerModel) -> Element<'a, Message> {
     }
     if model.loading {
         body = body.push(
-            container(text(LOADING).size(SMALL_SIZE).style(palette::text::muted))
-                .height(WAVEFORM_HEIGHT)
-                .center(Fill),
+            container(
+                text(t(LOADING))
+                    .size(SMALL_SIZE)
+                    .style(palette::text::muted),
+            )
+            .height(WAVEFORM_HEIGHT)
+            .center(Fill),
         );
     } else if !model.bars.is_empty() {
         body = body.push(waveform(model));
@@ -743,9 +750,9 @@ pub fn view<'a>(model: &TrimmerModel) -> Element<'a, Message> {
             .align_y(Center),
         );
         let (icon, label, message) = if model.playing {
-            (IconName::Pause, PAUSE, Message::Stop)
+            (IconName::Pause, t(PAUSE), Message::Stop)
         } else {
-            (IconName::Play, PLAY_SELECTION, Message::Play)
+            (IconName::Play, t(PLAY_SELECTION), Message::Play)
         };
         body = body.push(
             iced::widget::button(
@@ -772,8 +779,8 @@ pub fn view<'a>(model: &TrimmerModel) -> Element<'a, Message> {
     body = body.push(
         row![
             Space::new().width(Fill),
-            crate::widgets::button::secondary(CANCEL).on_press(Message::Cancel),
-            crate::widgets::button::primary(USE_SELECTION)
+            crate::widgets::button::secondary(t(CANCEL)).on_press(Message::Cancel),
+            crate::widgets::button::primary(t(USE_SELECTION))
                 .width(iced::Shrink)
                 .on_press_maybe(model.can_use.then_some(Message::Use)),
         ]

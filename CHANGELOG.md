@@ -41,40 +41,99 @@ How lines get their version (nothing to do per release):
 
 ### Highlights
 
-- Twenty built-in name banners to pick from, drawn by the app, on servers that have them.
-- Channel, thread, forum and category names can show custom emoji, animated ones included: add them in the channel's settings with the emoji button or by typing :name:, as in the web app
-- A built-in name banner can belong to one member only: only they can wear it, and it appears under "Yours" in their name style picker; everyone else sees it on their rows
-- About me in Settings → Profile highlights Markdown as you type, completes emoji after a colon and has an emoji button, as in the web app (#1098)
-- Camera: blur your background or put a picture or a looping video behind you, from Camera preview. (#993)
-- A community's icon in the community bar shows how many messages are unread there, from 1 to 99 and then 99+, in place of the small white unread mark, on servers that count them; elsewhere nothing changes
-- The member list of a community of any size now scrolls from its first member to its last: members load as you scroll, with grey placeholder rows for a moment where they have not arrived yet (#195)
-- The voice overlay can sit anywhere on the screen: Settings → Voice & video → Overlay has "Horizontal offset" and "Vertical offset" to move it away from its corner (#1059)
-- "Change avatar" and "Change banner" in Settings → Profile offer "Choose a GIF" beside "Upload a file", as in the web app (#1097)
-- In developer mode the menus have "Debug user", "Debug member", "Debug channel" and "Debug community", which show the record as JSON, as in the web app; a voice participant's menu has "Copy user ID", and the channel name in the voice panel opens the call's channel (#1243)
-- A community's icon and banner can be a GIF chosen from the GIF picker: "Choose a GIF" sits beside "Upload a file" where the community may use animated pictures (#1568)
-- Community settings have a Soundboard tab, as in the web app: search the community's sounds, see the free slots, upload a sound (also by dropping a file on the window), and preview, edit or delete each sound (#1573)
-- Read aloud: "Speak message", /tts heard from every channel you have not muted (queued, up to 10), automatic narration, and Text-to-speech settings. English uses a natural voice downloaded once (92 MB); other languages your system voice (#1239)
-- Send voice message in the plus menu, or Ctrl+Alt+V, records a voice message you can trim before sending. (#1238)
-- An admin's registration link (https://<instance>/register?registration_url=…, opened with --url or from another launch) now opens the registration form on that instance, also when public registration is closed, as in the web app (#1550)
-- Settings → Profile has "Badges": choose which of your badges other people see on your profile, and hide a badge's purchase date or pass count, as in the web app (#1095)
-- On an instance with four-digit tags you can now change your username in Settings → Profile; the tag shows beside it, and if the name is taken with your tag you are asked before it is rerolled (#1093)
-- The registration form suggests a username from your display name, and on an instance with unique usernames says whether the one you typed is available (#1351)
-- On an instance that sends email, "Forgot your password?" now asks the instance to email you a reset link, as the web app does; paste the emailed link with "I have a reset link" (#1461)
-- Settings → Profile has "Profile local time": choose your time zone and who may see your local time on your profile, as in the web app (#1094)
-- Settings → Advanced → Updates shows what's new in an available update, and in the version you run
-- Companion apps using the local status API (stream decks, overlays) are now told which game you are playing, unless game detection is off, the game is hidden, you are invisible or streaming privacy is on (#1146)
-- With the Move Members permission you can drag someone in a voice channel onto another voice channel in the channel list to move them there, as in the web app (#1555)
-- Flaxative no longer signs in to fluxer.forked.io by default: on a first start the instance field is empty, and nothing is sent anywhere until you type the address of your instance (accounts you already have keep theirs) (#1556)
-- With several accounts, click an account's name in the community bar (or Shift+Tab to it from the message box and press Enter) to collapse its group to its DM button, which then shows the unread and mention badges of everything hidden; it stays collapsed after a restart (#1576)
-- Settings → Profile can now edit your profile for one community: pick it under "Profile type" to give yourself a nickname, avatar, banner, bio, pronouns and accent color there (#1092)
+- Flaxative now speaks your language: choose it in Settings → Language. (#1240)
+- Spellcheck in the message box, in the languages you choose, with your personal dictionary. (#1240)
+- Forum and media channel settings now have everything the web app has: tags (with emoji, moderators only), required tags, default reaction, sort order and layout, hiding media downloads, thread defaults, age restriction, content warning and the Invites tab
+
+### Other
+
+- Flaxative's own settings and messages are translated too (machine translated, corrections welcome). (#1240)
+- Right-click in the message box for spelling suggestions, cut, copy and paste. (#1240)
+
+## 2026.1209.678
 
 ### Fixes
 
 - Forum and media channels' settings now have an Overview tab with the name field, post guidelines and post slowmode, so they can be renamed; their Permissions tab shows Create posts, Send messages in posts, Manage posts and the other message permissions
+
+## 2026.1209.676
+
+### Highlights
+
+- Channel, thread, forum and category names can show custom emoji, animated ones included: add them in the channel's settings with the emoji button or by typing :name:, as in the web app
+- A built-in name banner can belong to one member only: only they can wear it, and it appears under "Yours" in their name style picker; everyone else sees it on their rows
+
+### Fixes
+
 - The channel name field shows a custom emoji as :name: instead of its code; it still appears as the emoji in the channel list
+
+## 2026.1209.669
+
+### Highlights
+
+- Twenty built-in name banners to pick from, drawn by the app, on servers that have them.
+
+## 2026.1208.667
+
+### Highlights
+
+- About me in Settings → Profile highlights Markdown as you type, completes emoji after a colon and has an emoji button, as in the web app (#1098)
+- Camera: blur your background or put a picture or a looping video behind you, from Camera preview. (#993)
+
+### Other
+
+- A community profile's About me has the same Markdown highlighting, emoji completion and emoji button as the global one (#1098)
+
+## 2026.1207.659
+
+### Highlights
+
+- A community's icon in the community bar shows how many messages are unread there, from 1 to 99 and then 99+, in place of the small white unread mark, on servers that count them; elsewhere nothing changes
+
+### Fixes
+
 - The voice overlay now also hides while another app's window is in front of a detected game when "When" is "Whenever I am in a call", as in the other modes; with no game detected it still shows in every call (#1553)
+
+## 2026.1207.657
+
+### Highlights
+
+- Settings → Profile can now edit your profile for one community: pick it under "Profile type" to give yourself a nickname, avatar, banner, bio, pronouns and accent color there (#1092)
+
+### Other
+
+- "Edit community profile" in a community's menu now leads to your profile for that community in Settings → Profile (#1092)
+
+## 2026.1207.655
+
+### Highlights
+
+- The member list of a community of any size now scrolls from its first member to its last: members load as you scroll, with grey placeholder rows for a moment where they have not arrived yet (#195)
+
+### Other
+
+- Members in a community's member list sit a little further apart, as in the web app, and show at most one line under their name: with both a status and a game, the status stays and a small controller at the end of the row names the game when you point at it (#195)
+
+## 2026.1206.653
+
+### Highlights
+
+- The voice overlay can sit anywhere on the screen: Settings → Voice & video → Overlay has "Horizontal offset" and "Vertical offset" to move it away from its corner (#1059)
+
+### Fixes
+
 - On Windows and X11 desktops, while a game is detected, the voice overlay hides when another app's window is in front, instead of showing over every window; Wayland desktops are not covered yet (#1553)
 - The voice overlay is sharp on a Wayland desktop scaled to 125 % or 150 %: it is drawn at that scale instead of the next whole one and shrunk (#1061)
+
+## 2026.1206.650
+
+### Highlights
+
+- "Change avatar" and "Change banner" in Settings → Profile offer "Choose a GIF" beside "Upload a file", as in the web app (#1097)
+- In developer mode the menus have "Debug user", "Debug member", "Debug channel" and "Debug community", which show the record as JSON, as in the web app; a voice participant's menu has "Copy user ID", and the channel name in the voice panel opens the call's channel (#1243)
+
+### Fixes
+
 - Previews of text and code files have a copy button, and their "More options" menu offers Download and Wrap text; a CSV file's preview shows its rows as a table (#377)
 - A GIF from Tenor or another GIF site opens in the media viewer when clicked, playing there; and a video player keeps the keyboard shortcuts from a click on it until you click elsewhere, instead of only while the pointer is over it (#475)
 - Pictures in link previews and embeds, and each picture of an embed gallery, open in the media viewer when clicked, where you can step through the gallery, zoom, save or forward them (#319)
@@ -85,6 +144,15 @@ How lines get their version (nothing to do per release):
 - In a voice channel's call view, a participant without a camera is shown on their avatar's colour, dimmed, as in the web app, instead of the same grey for everyone (#212)
 - A profile banner is cropped to its 17:6 shape before it is used, and animated avatars and banners can be cropped too, every frame, as in the web app (#1096)
 - In the Light theme the image source picker's icons and hovered card border, and a voice message's played bars, use the stronger brand colour the web app uses there, so they read on the light surfaces (#1209)
+
+## 2026.1206.648
+
+### Highlights
+
+- A community's icon and banner can be a GIF chosen from the GIF picker: "Choose a GIF" sits beside "Upload a file" where the community may use animated pictures (#1568)
+
+### Fixes
+
 - Profiles open faster: resting on a member, a message author or a voice participant loads their profile ahead, as in the web app; a bio now shows its lists and reveals a spoiler when you click it (#218)
 - The full profile has the friend button (add, remove, accept, cancel or unblock) and a "More" menu with View global / community profile, calls, Copy username, Copy user ID, Remove friend and Block, as in the web app (#629)
 - With Manage Roles, a member's profile has the "Add role" button beside Roles and an X on each role you may manage, so you add and remove roles from the profile as in the web app (#217)
@@ -96,15 +164,71 @@ How lines get their version (nothing to do per release):
 - In the direct messages list, a conversation's status dot turns into the typing bubble while the other person (or someone in the group) is typing, as in the web app (#383)
 - Invite cards show the community's splash across the top, the invite window shows the community's splash (or the web app's pattern) behind it, and right-clicking an invite card offers Copy community ID and Copy channel ID (#632)
 - The buttons and the switch of the "Your banner" card can be reached with Tab and pressed with Enter or Space (#1567)
+
+### Other
+
+- Flaxative is free software under the GNU Affero General Public License, version 3 or later, the same licence as Fluxer.
+
+## 2026.1206.643
+
+### Fixes
+
 - The community bar shows the green voice badge with a speaker when people are in a community's voice channels (the camera or screen share icon when one is on), and on a direct message whose call has someone in it, as in the web app (#1579)
+
+## 2026.1206.641
+
+### Fixes
+
 - Muting a category or server right after unmuting a channel in it (or any two quick mute changes in one server) no longer sometimes loses the second change, which let muted messages notify and be read aloud (#1578)
+
+## 2026.1205.639
+
+### Fixes
+
 - Mentions of people in messages now draw the emoji in their names as pictures instead of empty boxes, and still open their profile and menu (#1566)
 - Windows: videos in VP8, VP9, AV1 or HEVC now play in the app, which could only play H.264 ones, and video playback can use the graphics card (#1577)
+- Quitting while a voice channel is still connecting, or while leaving a call takes too long, no longer risks a crash on the way out (#1572)
+
+## 2026.1205.636
+
+### Fixes
+
 - The "Upload sound" button in community settings has its label centred, instead of sitting at the top of the button
+
+## 2026.1205.634
+
+### Highlights
+
+- Community settings have a Soundboard tab, as in the web app: search the community's sounds, see the free slots, upload a sound (also by dropping a file on the window), and preview, edit or delete each sound (#1573)
+- Send voice message in the plus menu, or Ctrl+Alt+V, records a voice message you can trim before sending. (#1238)
+- With several accounts, click an account's name in the community bar (or Shift+Tab to it from the message box and press Enter) to collapse its group to its DM button, which then shows the unread and mention badges of everything hidden; it stays collapsed after a restart (#1576)
+
+### Fixes
+
 - Animated custom emoji now play in the emoji choice of the soundboard's upload and edit dialogs, as in the soundboard itself (#1575)
 - The soundboard's sound trimmer can be used in a narrow window: its dialog now opens over the whole window instead of being squeezed into the call, a handle keeps following the pointer past the waveform's edge, and a handle chosen with Tab moves with the arrow keys (#1574)
 - Quitting while in a voice call now leaves the call properly first, which avoids a crash on the way out
-- Quitting while a voice channel is still connecting, or while leaving a call takes too long, no longer risks a crash on the way out (#1572)
+
+### Other
+
+- In a call, recording a voice message mutes you and shows "Muted while recording"; your mute comes back afterwards. (#1238)
+- Voice messages show their waveform in the player. (#635)
+
+## 2026.1205.629
+
+### Highlights
+
+- Read aloud: "Speak message", /tts heard from every channel you have not muted (queued, up to 10), automatic narration, and Text-to-speech settings. English uses a natural voice downloaded once (92 MB); other languages your system voice (#1239)
+
+## 2026.1204.616
+
+### Highlights
+
+- An admin's registration link (https://<instance>/register?registration_url=…, opened with --url or from another launch) now opens the registration form on that instance, also when public registration is closed, as in the web app (#1550)
+- Settings → Profile has "Badges": choose which of your badges other people see on your profile, and hide a badge's purchase date or pass count, as in the web app (#1095)
+
+### Fixes
+
 - A tall or wide picture in chat is shown whole, scaled down to fit, instead of zoomed in with its edges cut off, and the viewer opened by clicking it shows the whole picture as large as fits the window (#1563)
 - The members page's "Custom date range" now picks its dates with a calendar and a time field, as in the web app, instead of dates typed as text (#1548)
 - Settings → Profile is disabled, with the reason, for an account that has to confirm its email, add an email or set a password first, or whose messaging is paused, as in the web app, instead of failing when saved; an unclaimed account also sees the "Unclaimed account" notice (#1099)
@@ -117,10 +241,39 @@ How lines get their version (nothing to do per release):
 - Channel and role mentions in messages now draw the emoji in their names as pictures instead of empty boxes (#655)
 - With a thread open beside the channel, the channel header keeps showing the channel's name: the topic is hidden and the search bar shrinks, down to a search button in a narrow window, as in the web app (#656)
 - "Create a community" now lets you crop the picked icon (zoom, move, rotate) before it is used, as in the web app (#604)
-- In a voice channel, after the server's AFK timeout without input or speaking, you are moved to the server's AFK channel, as in the web app (#1554)
 - A message deleted just after you sent it (for example by clearing your personal notes) no longer reappears a moment later (#1559)
 - "Stereo microphone" now sends your microphone in stereo to the others in the call (in a channel of 64 kbps or more), instead of mixing it down to mono; below that it is sent in mono again (#1562)
+
+### Other
+
+- The FFmpeg libraries Flaxative ships for video playback are rebuilt (revision 2): they now include libavdevice, with no device in it, and carry no paths of the build machine (#445)
+- Video playback now builds on the unmodified rsmpeg library instead of a patched copy (#458)
+- The automatic checks of Flaxative's screens now run on Windows too, as on Linux, so Windows-only differences are caught before a release (#93)
+
+## 2026.1204.611
+
+### Highlights
+
+- With the Move Members permission you can drag someone in a voice channel onto another voice channel in the channel list to move them there, as in the web app (#1555)
+- Flaxative no longer signs in to fluxer.forked.io by default: on a first start the instance field is empty, and nothing is sent anywhere until you type the address of your instance (accounts you already have keep theirs) (#1556)
+
+### Fixes
+
+- In a voice channel, after the server's AFK timeout without input or speaking, you are moved to the server's AFK channel, as in the web app (#1554)
 - A voice channel's quality (its bitrate in Channel settings) is now used for your microphone: when you join, and at once for everyone in the call when it is changed, instead of always 64 kbps (#1561)
+
+## 2026.1204.609
+
+### Highlights
+
+- On an instance with four-digit tags you can now change your username in Settings → Profile; the tag shows beside it, and if the name is taken with your tag you are asked before it is rerolled (#1093)
+- The registration form suggests a username from your display name, and on an instance with unique usernames says whether the one you typed is available (#1351)
+- On an instance that sends email, "Forgot your password?" now asks the instance to email you a reset link, as the web app does; paste the emailed link with "I have a reset link" (#1461)
+- Settings → Profile has "Profile local time": choose your time zone and who may see your local time on your profile, as in the web app (#1094)
+- Companion apps using the local status API (stream decks, overlays) are now told which game you are playing, unless game detection is off, the game is hidden, you are invisible or streaming privacy is on (#1146)
+
+### Fixes
+
 - "Add note" in a user's menu now opens their profile with the note ready to type in, as in the web app (#629)
 - A copied recovery key or backup codes are cleared from the clipboard after 60 seconds, if nothing else was copied since (#1469)
 - The settings search also finds a setting by the other words the web app knows it by, such as "tooltip shortcuts" for Keyboard hints (#1280)
@@ -161,21 +314,21 @@ How lines get their version (nothing to do per release):
 - Community settings: the members page's "…" lets you type a page number and the table scrolls sideways in a narrow window, voice regions show their flags and can be searched by id, the unsaved-changes bar fades in, and a role's permission override can copy its ID (#777)
 - Create channel has the "Private channel" switch again: it asks which members and roles may see the new channel, as in the web app (#776)
 - When the server refuses a community's Overview changes, its reasons now show under the name, icon or banner they concern instead of in the save bar (#749)
+- Opening a very long sound file (an hour-long recording, say) in the trimmer for the soundboard or an entrance sound no longer uses gigabytes of memory: only its first 10 minutes are shown and can be trimmed, and the trimmer says so (#410)
+- A video whose sound ends before its pictures no longer freezes when the sound ends, and no longer loads the rest of the video into memory while it plays (#469)
+- Muting or changing the notifications of a community or channel twice in quick succession no longer briefly undoes the second change when the server confirms the first (#559)
+- Stopped with SIGTERM (kill, systemctl --user stop) while it is shutting down, Flaxative now exits with code 143 as other programs do, not 130, which means Ctrl-C (#754)
+
+## 2026.1204.604
+
+### Fixes
+
 - When the connection to the server is lost long enough to start a new session (a server update, a longer network drop), you now stay in your voice channel instead of seeing "Connection failed" (#1410)
 - On an older instance, marking a community as read sends one request instead of one per channel (#623)
 - The voice card on someone's profile now opens the voice channel they are in, not only its community (#656)
-- Opening a very long sound file (an hour-long recording, say) in the trimmer for the soundboard or an entrance sound no longer uses gigabytes of memory: only its first 10 minutes are shown and can be trimmed, and the trimmer says so (#410)
 - A surround (5.1 or more) sound file trimmed to mono for an entrance sound or the soundboard now mixes all its channels instead of the first two, and its waveform in the trimmer shows all of them (#410)
 - On an instance that runs as a single community, the community everyone joins no longer offers "Delete community" in its settings, as in the web app (#725)
 - Links to your instance's marketing site and gift links now open without the external link warning, as other links of the instance do (#578)
-- Channels and communities you never set a notification level for now follow the community's default (or mentions only in large communities) instead of notifying for every message, and the quick switcher's Unread section follows it too (#558)
-- With an NVIDIA graphics card, H.264 and H.265 screen shares you watch no longer show each picture one frame late, and an H.265 share that changes size is shown at its new size instead of stretched (#366)
-- Shift+Insert pastes, Ctrl+Insert copies and Shift+Delete cuts in every text box
-- When someone changes their avatar, the member list and their earlier messages show the new one right away instead of after a restart (#1103)
-- A virtual microphone, such as a soundboard's, chosen as the input device in the voice settings is now used instead of the default microphone (#344)
-- On Wayland, opening Flaxative again or clicking one of its notifications now brings its window to the front instead of leaving it behind other windows, and a click on the tray icon brings back a minimised window (#941)
-- Quitting while a video is open, a screen share runs or the voice diagnostics are being gathered no longer risks a crash on the way out (#1389)
-- Your own name no longer goes missing from a voice channel's list of users when the server reports an earlier connection of yours there after you joined (#1543)
 - While you share your screen, your own stream tile now says "What you're sharing isn't updating" when the shared screen or window stops sending new pictures (#246)
 - Moving the progress bar of an audio file before playing it now makes it start from there (#577)
 - The playback speed you choose for an audio file now applies to every audio file, and the one for a voice message to every voice message, and both are remembered after a restart (#575)
@@ -184,31 +337,6 @@ How lines get their version (nothing to do per release):
 - The DM list's Friends entry now shows how many friend requests wait for you and stays highlighted while the friends page covers a DM, muted DMs look muted, and changing a friend's nickname waits for the server and then says "Nickname updated" (#633)
 - Changing the camera quality while your camera is on now also changes how much it sends, instead of keeping the old quality's bitrate until the camera is turned off and on (#997)
 - Create a community now shows the note about your instance's community guidelines with a link to them, and the invite window's Copied goes back to Copy after 3 seconds (#604)
-- Clicking the tray icon brings a window that's behind other windows to the front instead of hiding it; it still hides the window when it's already in front (#1545)
-- The message box of your personal notes now reads "Message Personal notes" instead of "Message #" (#451)
-- A message box hint too long for the box, such as a thread's in the side panel, now stays on one line and ends with "…" instead of being cut off halfway (#419)
-- Messages from blocked users that you reveal now sit on the same shaded background as their "blocked messages" row (#601)
-- "Mark as read" on the new messages bar now also scrolls the chat down to the newest messages when you had scrolled up (#418)
-- On Linux, when your desktop's autostart settings turn Flaxative off, it no longer turns itself back on at the next start; Settings → Desktop says it was turned off there (#926)
-- The Flaxative Preview names itself "Flaxative Preview" in its tray icon and menu, its system-wide shortcut instructions and, on Windows, in Task Manager, so it no longer looks like the daily Flaxative (#1319)
-- Changing the volume of videos and audio attachments step by step, with the keyboard or the slider, no longer writes your settings file at every step (#427)
-- On Linux, the "Audio sources" menu of a screen share no longer gets stuck waiting when the list of audio sources never comes; opening the menu again or "Refresh audio sources" asks again (#357)
-- Relative times such as "in 2 hours" in profile bios, forum post guidelines and the forum post preview now count from the current time instead of showing decades (#1003)
-- Without a custom status, the user area under your name now shows your status, such as "Online" or "Idle", as the original app does (#599)
-- A custom status with a community emoji now shows the emoji in the direct messages list instead of an empty box (#600)
-- A custom status whose emoji was sent as a name such as :smile: now shows the emoji instead of the name (#546)
-- While streaming privacy hides personal information, Settings → Accounts no longer shows your accounts' usernames and servers: it is hidden like My Account, Devices and Authorized apps (#1393)
-- Copying a picture's link in the image viewer and copying the channel link with Ctrl+Shift+L now confirm it with a message, shown above the image viewer when it is open (#638)
-- With "Encoder path" set to "Prefer software", screen shares no longer pick H.264 first, which drops many frames on busy screens in software; VP9 is preferred instead (#231)
-- Removing a message from Recent mentions in the inbox now works instead of failing (#362)
-- In a channel with slowmode, the countdown also starts from the wait the server reports while you type, not only after you send (#307)
-- Videos playing in chat now pause while the Flaxative window is minimised or hidden, and carry on when it is back (#420)
-- "Disable" under "Screen share previews are enabled." in the screen share picker now turns your stream previews off (#238)
-- An @everyone in a muted direct message now counts as a mention, as in the web app (#650)
-- While Flaxative's window is minimised or in the tray, watching a stream or showing a camera no longer keeps the screen from dimming and sleeping; your own screen share still does (#916)
-- With several accounts, sharing your screen, watching a stream or showing a camera in a call keeps the screen awake even when another account is in front (#1397)
-- A member banner or name font whose server redirects it to another host is no longer asked for again every minute (#1510)
-- When more than five people leave or join a call at once, the in-game overlay no longer shows "joined" and "left" notes for them, also when it was idle (#1083)
 - On X11 at a display scale other than 100 %, a window saved on a monitor that is no longer there now opens on a screen instead of off every screen (#1253)
 - With text smileys turned into emoji, a smiley inside a Markdown link such as [see :) here](https://example.org) is now left as typed, as in the original app (#347)
 - Typing a name after @ now lists the best matching members first instead of the people who spoke last; they still come first for a bare @ (#347)
@@ -237,27 +365,10 @@ How lines get their version (nothing to do per release):
 - Settings written by a newer version of Flaxative are no longer lost when an older version saves the settings file (#882)
 - On Windows, opening Flaxative again or opening a fluxer:// link hands it only to your own running Flaxative, never to a program another user of the computer started (#896)
 - Started where there is no display, Flaxative now says so and exits instead of crashing (#98)
-- A video whose sound ends before its pictures no longer freezes when the sound ends, and no longer loads the rest of the video into memory while it plays (#469)
-- Muting or changing the notifications of a community or channel twice in quick succession no longer briefly undoes the second change when the server confirms the first (#559)
-- Stopped with SIGTERM (kill, systemctl --user stop) while it is shutting down, Flaxative now exits with code 143 as other programs do, not 130, which means Ctrl-C (#754)
 
 ### Other
 
-- A community profile's About me has the same Markdown highlighting, emoji completion and emoji button as the global one (#1098)
-- Flaxative is free software under the GNU Affero General Public License, version 3 or later, the same licence as Fluxer.
-- In a call, recording a voice message mutes you and shows "Muted while recording"; your mute comes back afterwards. (#1238)
-- Voice messages show their waveform in the player. (#635)
-- The FFmpeg libraries Flaxative ships for video playback are rebuilt (revision 2): they now include libavdevice, with no device in it, and carry no paths of the build machine (#445)
-- Video playback now builds on the unmodified rsmpeg library instead of a patched copy (#458)
-- The automatic checks of Flaxative's screens now run on Windows too, as on Linux, so Windows-only differences are caught before a release (#93)
 - The camera test in Settings → Voice & video now opens the same Camera preview window as the camera button of a call (#991)
-- Flaxative now names itself "Flaxative" to the server when it connects, instead of its former name "Fluxer Native" (#425)
-- Ctrl+U shows or hides the member list while you type in the message box too, as in the original app, instead of underlining (#642)
-- Ctrl+I opens and closes the inbox from an empty message box, as in the original app (#641)
-- The window can no longer be made smaller than 800×600, as in the original app (#939)
-- On Linux, the launcher menu of Flaxative now has "New direct message" beside "Open settings", which opens the friend picker to start a conversation (#942)
-- In the settings search, the Up and Down arrow keys choose a result and Enter opens it (#1279)
-- Settings → Advanced → Media has "Hide my stream preview thumbnail", which stops uploading preview pictures of your screen shares (#240)
 - Soundboard sounds kept ready for replay now take at most about 64 MB of memory, and previewing a sound before uploading it no longer pushes them out (#119)
 - Resting the pointer on a server's icon or on a thread under a channel now loads its messages ahead, as channel rows already did, so they open at once (#1323)
 - Starting a thread in a text channel now offers the "Private thread" switch, so you can start a private thread that only the people you invite and moderators can see (#478)
@@ -267,8 +378,73 @@ How lines get their version (nothing to do per release):
 - Voice keys work while you type, as in the web app: a bare push-to-talk or mute key works from the message box (the letter is still typed), and Escape there declines a ringing call (#907)
 - Companion apps get a picture for people with the default avatar, and Settings warns when another program holds the companion apps' port (#889)
 - Starting Flaxative with --time-startup prints how long the start took, to the settings and to the first picture of the window; with --debug-info it then quits (#96)
-- "Edit community profile" in a community's menu now leads to your profile for that community in Settings → Profile (#1092)
-- Members in a community's member list sit a little further apart, as in the web app, and show at most one line under their name: with both a status and a game, the status stays and a small controller at the end of the row names the game when you point at it (#195)
+
+## 2026.1203.601
+
+### Fixes
+
+- Clicking the tray icon brings a window that's behind other windows to the front instead of hiding it; it still hides the window when it's already in front (#1545)
+- The message box of your personal notes now reads "Message Personal notes" instead of "Message #" (#451)
+- A message box hint too long for the box, such as a thread's in the side panel, now stays on one line and ends with "…" instead of being cut off halfway (#419)
+- Messages from blocked users that you reveal now sit on the same shaded background as their "blocked messages" row (#601)
+- "Mark as read" on the new messages bar now also scrolls the chat down to the newest messages when you had scrolled up (#418)
+- On Linux, when your desktop's autostart settings turn Flaxative off, it no longer turns itself back on at the next start; Settings → Desktop says it was turned off there (#926)
+- The Flaxative Preview names itself "Flaxative Preview" in its tray icon and menu, its system-wide shortcut instructions and, on Windows, in Task Manager, so it no longer looks like the daily Flaxative (#1319)
+- Changing the volume of videos and audio attachments step by step, with the keyboard or the slider, no longer writes your settings file at every step (#427)
+- On Linux, the "Audio sources" menu of a screen share no longer gets stuck waiting when the list of audio sources never comes; opening the menu again or "Refresh audio sources" asks again (#357)
+- Relative times such as "in 2 hours" in profile bios, forum post guidelines and the forum post preview now count from the current time instead of showing decades (#1003)
+- Without a custom status, the user area under your name now shows your status, such as "Online" or "Idle", as the original app does (#599)
+- A custom status with a community emoji now shows the emoji in the direct messages list instead of an empty box (#600)
+- A custom status whose emoji was sent as a name such as :smile: now shows the emoji instead of the name (#546)
+- While streaming privacy hides personal information, Settings → Accounts no longer shows your accounts' usernames and servers: it is hidden like My Account, Devices and Authorized apps (#1393)
+- Copying a picture's link in the image viewer and copying the channel link with Ctrl+Shift+L now confirm it with a message, shown above the image viewer when it is open (#638)
+- With "Encoder path" set to "Prefer software", screen shares no longer pick H.264 first, which drops many frames on busy screens in software; VP9 is preferred instead (#231)
+- Removing a message from Recent mentions in the inbox now works instead of failing (#362)
+- In a channel with slowmode, the countdown also starts from the wait the server reports while you type, not only after you send (#307)
+- Videos playing in chat now pause while the Flaxative window is minimised or hidden, and carry on when it is back (#420)
+- "Disable" under "Screen share previews are enabled." in the screen share picker now turns your stream previews off (#238)
+- An @everyone in a muted direct message now counts as a mention, as in the web app (#650)
+- While Flaxative's window is minimised or in the tray, watching a stream or showing a camera no longer keeps the screen from dimming and sleeping; your own screen share still does (#916)
+- With several accounts, sharing your screen, watching a stream or showing a camera in a call keeps the screen awake even when another account is in front (#1397)
+- A member banner or name font whose server redirects it to another host is no longer asked for again every minute (#1510)
+- When more than five people leave or join a call at once, the in-game overlay no longer shows "joined" and "left" notes for them, also when it was idle (#1083)
+
+### Other
+
+- Flaxative now names itself "Flaxative" to the server when it connects, instead of its former name "Fluxer Native" (#425)
+- Ctrl+U shows or hides the member list while you type in the message box too, as in the original app, instead of underlining (#642)
+- Ctrl+I opens and closes the inbox from an empty message box, as in the original app (#641)
+- The window can no longer be made smaller than 800×600, as in the original app (#939)
+- On Linux, the launcher menu of Flaxative now has "New direct message" beside "Open settings", which opens the friend picker to start a conversation (#942)
+- In the settings search, the Up and Down arrow keys choose a result and Enter opens it (#1279)
+- Settings → Advanced → Media has "Hide my stream preview thumbnail", which stops uploading preview pictures of your screen shares (#240)
+
+## 2026.1203.599
+
+### Fixes
+
+- With an NVIDIA graphics card, H.264 and H.265 screen shares you watch no longer show each picture one frame late, and an H.265 share that changes size is shown at its new size instead of stretched (#366)
+- On Wayland, opening Flaxative again or clicking one of its notifications now brings its window to the front instead of leaving it behind other windows, and a click on the tray icon brings back a minimised window (#941)
+- Quitting while a video is open, a screen share runs or the voice diagnostics are being gathered no longer risks a crash on the way out (#1389)
+- Your own name no longer goes missing from a voice channel's list of users when the server reports an earlier connection of yours there after you joined (#1543)
+
+## 2026.1203.597
+
+### Fixes
+
+- Channels and communities you never set a notification level for now follow the community's default (or mentions only in large communities) instead of notifying for every message, and the quick switcher's Unread section follows it too (#558)
+- When someone changes their avatar, the member list and their earlier messages show the new one right away instead of after a restart (#1103)
+- A virtual microphone, such as a soundboard's, chosen as the input device in the voice settings is now used instead of the default microphone (#344)
+
+## 2026.1202.595
+
+### Highlights
+
+- Settings → Advanced → Updates shows what's new in an available update, and in the version you run
+
+### Fixes
+
+- Shift+Insert pastes, Ctrl+Insert copies and Shift+Delete cuts in every text box
 
 ## 2026.1202.589
 

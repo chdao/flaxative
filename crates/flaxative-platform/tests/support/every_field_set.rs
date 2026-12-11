@@ -454,6 +454,8 @@ pub fn every_field_set() -> LocalSettings {
             theme_sync: !appearance.theme_sync,
             local_theme: other(&Theme::ALL, appearance.local_theme),
             system_title_bar: Some(!appearance.system_title_bar.unwrap_or(false)),
+            // Chosen on this machine (i18n Task 6).
+            language: flaxative_core::language::ChosenLanguage::from_code("pt-BR"),
         }),
         accessibility: Box::new(AccessibilityLocal {
             sync_reduced_motion: !access.sync_reduced_motion,

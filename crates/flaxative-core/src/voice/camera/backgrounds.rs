@@ -26,6 +26,7 @@
 use std::collections::BTreeSet;
 use std::fmt;
 
+use flaxative_i18n::{msg, t, tf};
 use fluxer_proto::GatewayEvent;
 use fluxer_proto::limits::MAX_CUSTOM_BACKGROUNDS;
 
@@ -47,37 +48,45 @@ pub const DEFAULT_MAX_BACKGROUNDS: u32 = 1;
 pub const MAX_BACKGROUND_BYTES: u64 = 10 * 1024 * 1024;
 
 /// `BackgroundImageGalleryModal.tsx:89`.
-pub const UNSUPPORTED: &str = "Unsupported file format.";
+pub const UNSUPPORTED: &str = msg!("Unsupported file format.");
 /// `BackgroundImageGalleryModal.tsx:93`, with the original's `{backgroundMediaMaxSizeLabel}`
 /// for 10 MiB.
-pub const TOO_LARGE: &str = "Background image is too large. Choose a file smaller than 10 MB.";
+pub const TOO_LARGE: &str =
+    msg!("Background image is too large. Choose a file smaller than 10 MB.");
 /// `BackgroundImageGalleryModal.tsx:98`.
-pub const REPLACED: &str = "Background image replaced successfully.";
+pub const REPLACED: &str = msg!("Background image replaced successfully.");
 /// `BackgroundImageGalleryModal.tsx:102`.
-pub const UPLOADED: &str = "Background image uploaded successfully.";
+pub const UPLOADED: &str = msg!("Background image uploaded successfully.");
 /// `BackgroundImageGalleryModal.tsx:106`.
-pub const ADD_FAILED: &str = "Failed to upload background image. Try again.";
+pub const ADD_FAILED: &str = msg!("Failed to upload background image. Try again.");
 /// `BackgroundImageGalleryModal.tsx:115`: the title of the confirm at the limit of one.
-pub const REPLACE_TITLE: &str = "Replace background?";
+pub const REPLACE_TITLE: &str = msg!("Replace background?");
 /// `BackgroundImageGalleryModal.tsx:586-587`: the confirm's text.
-pub const REPLACE_BODY: &str = "You can only have one custom background on the free tier. \
-                                Picking a new one will replace your existing background.";
+pub const REPLACE_BODY: &str = msg!(
+    "You can only have one custom background on the free tier. \
+                                Picking a new one will replace your existing background."
+);
 /// The confirm's button (`BackgroundImageGalleryModal.tsx`, the replace confirm).
-pub const REPLACE_BUTTON: &str = "Replace";
+pub const REPLACE_BUTTON: &str = msg!("Replace");
 /// `BackgroundImageGalleryModal.tsx:119`.
-pub const REMOVED: &str = "Background image removed.";
+pub const REMOVED: &str = msg!("Background image removed.");
 /// `BackgroundImageGalleryModal.tsx:124`.
-pub const REMOVE_FAILED: &str = "Failed to remove background image. Try again.";
+pub const REMOVE_FAILED: &str = msg!("Failed to remove background image. Try again.");
 /// **Ours** (spec §5.5; the original falls back to the raw camera silently): under the
 /// preview's Background row, or a toast while the camera is live with the preview closed.
-pub const UNAVAILABLE: &str = "Background effects aren't available right now. Your camera is \
-                               fully blurred until you choose \"No background\".";
+pub const UNAVAILABLE: &str = msg!(
+    "Background effects aren't available right now. Your camera is \
+                               fully blurred until you choose \"No background\"."
+);
 
 /// "You've reached the maximum of {max} backgrounds. Remove one to add a new background."
 /// (`BackgroundImageGalleryModal.tsx:110`).
 #[must_use]
 pub fn maximum_reached(max: u32) -> String {
-    format!("You've reached the maximum of {max} backgrounds. Remove one to add a new background.")
+    tf!(
+        "You've reached the maximum of {max} backgrounds. Remove one to add a new background.",
+        max = max
+    )
 }
 
 /// A custom background's id: 16 hex digits the runtime made (spec §7). `Debug` prints a
@@ -183,12 +192,12 @@ pub enum ImportFailure {
 impl ImportFailure {
     /// What the gallery says.
     #[must_use]
-    pub const fn message(self) -> &'static str {
-        match self {
+    pub fn message(self) -> &'static str {
+        t(match self {
             Self::Unsupported => UNSUPPORTED,
             Self::TooLarge => TOO_LARGE,
             Self::Failed => ADD_FAILED,
-        }
+        })
     }
 }
 
@@ -346,7 +355,7 @@ fn limit(session: &Session) -> u32 {
 /// The line under the preview's Background row: [`UNAVAILABLE`] while the effect cannot run.
 #[must_use]
 pub fn preview_line(app: &App) -> Option<&'static str> {
-    (app.machine.voice.backgrounds.fx == FxState::Unavailable).then_some(UNAVAILABLE)
+    (app.machine.voice.backgrounds.fx == FxState::Unavailable).then_some(t(UNAVAILABLE))
 }
 
 impl Voice {
@@ -390,9 +399,9 @@ impl Voice {
                 backgrounds.set_entries(entries);
                 backgrounds.gallery_open = false;
                 backgrounds.notice = Some(GalleryNotice::Toast(if *replaced {
-                    REPLACED
+                    t(REPLACED)
                 } else {
-                    UPLOADED
+                    t(UPLOADED)
                 }));
                 tracing::info!(id = ?entry.id, kind = ?entry.kind, replaced, "camera background added");
                 machine.settings.video.background = CameraBackground::Image(entry.id.clone());
@@ -404,13 +413,13 @@ impl Voice {
             }
             CameraFxEvent::Deleted(id) => {
                 backgrounds.remove(id);
-                backgrounds.notice = Some(GalleryNotice::Toast(REMOVED));
+                backgrounds.notice = Some(GalleryNotice::Toast(t(REMOVED)));
                 if machine.settings.video.background == CameraBackground::Image(id.clone()) {
                     machine.settings.video.background = CameraBackground::None;
                 }
             }
             CameraFxEvent::DeleteFailed => {
-                backgrounds.notice = Some(GalleryNotice::Error(REMOVE_FAILED.to_owned()));
+                backgrounds.notice = Some(GalleryNotice::Error(t(REMOVE_FAILED).to_owned()));
             }
             CameraFxEvent::State(state) => {
                 if !self.camera.capture_open() {

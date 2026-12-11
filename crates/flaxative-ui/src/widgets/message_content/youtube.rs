@@ -5,6 +5,7 @@
 //! Divergence (spec §15): there is no in-window player, so "Play video" opens the video in
 //! the browser as "Open in new tab" does.
 
+use flaxative_i18n::{msg, t};
 use iced::widget::image::Handle;
 use iced::widget::{center, stack, tooltip};
 
@@ -15,9 +16,9 @@ use crate::theme::icons::IconName;
 use crate::widgets::tooltip::tooltip_for;
 
 /// `PLAY_VIDEO_DESCRIPTOR`.
-pub const PLAY_VIDEO: &str = "Play video";
+pub const PLAY_VIDEO: &str = msg!("Play video");
 /// `OPEN_IN_NEW_TAB_DESCRIPTOR`.
-pub const OPEN_IN_NEW_TAB: &str = "Open in new tab";
+pub const OPEN_IN_NEW_TAB: &str = msg!("Open in new tab");
 /// The provider host the original recognises (`getUrlHostname(embed.provider?.url)`).
 const YOUTUBE_HOST: &str = "www.youtube.com";
 
@@ -42,13 +43,13 @@ pub fn view<'a>(
     let open = url.map(Message::OpenUrl);
     let play = tooltip_for(
         overlay_button(IconName::Play, open.clone()),
-        PLAY_VIDEO,
+        t(PLAY_VIDEO),
         tooltip::Position::Top,
     )
     .into();
     let new_tab = tooltip_for(
         overlay_button(IconName::ArrowSquareOut, open),
-        OPEN_IN_NEW_TAB,
+        t(OPEN_IN_NEW_TAB),
         tooltip::Position::Top,
     )
     .into();

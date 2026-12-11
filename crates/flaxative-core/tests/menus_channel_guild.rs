@@ -272,10 +272,10 @@ fn channel_menu_items() {
             DOCS,
             "invite-people open-link copy-link copy-channel-link | notification-settings | edit-channel duplicate-channel | copy-channel-id | delete-channel",
         ),
-        // A forum: no "Invite people" (`!channel.isThreadOnly()`).
+        // A forum too has "Invite people" (the original dropped `!channel.isThreadOnly()`).
         (
             FORUM,
-            "copy-channel-link | mute notification-settings | edit-channel duplicate-channel | copy-channel-id | delete-channel",
+            "invite-people copy-channel-link | mute notification-settings | edit-channel duplicate-channel | copy-channel-id | delete-channel",
         ),
         (
             LOUNGE,

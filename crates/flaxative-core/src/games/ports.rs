@@ -7,6 +7,7 @@
 //! detector's own types into these. None of them names a game, an executable, a process id or
 //! an app id in its `Debug` (spec §9.4).
 
+use flaxative_i18n::{msg, t};
 use std::fmt;
 
 use super::settings::{AddedGame, GameKey, GamesSettingChange};
@@ -107,20 +108,20 @@ impl Reason {
 
     /// What the settings say (spec §6.5, §9.2).
     #[must_use]
-    pub const fn sentence(self) -> &'static str {
-        match self {
-            Self::Forbidden => "Game detection is turned off for this run of Flaxative.",
-            Self::Off => "Game detection is turned off by the --no-games option.",
-            Self::Sandboxed => {
+    pub fn sentence(self) -> &'static str {
+        t(match self {
+            Self::Forbidden => msg!("Game detection is turned off for this run of Flaxative."),
+            Self::Off => msg!("Game detection is turned off by the --no-games option."),
+            Self::Sandboxed => msg!(
                 "Flaxative runs in a sandbox (Flatpak or Snap) and cannot see the programs you \
                  run."
-            }
-            Self::NoProc => "This system does not let Flaxative see the programs you run.",
-            Self::Unsupported => "Game detection is not available on this system.",
+            ),
+            Self::NoProc => msg!("This system does not let Flaxative see the programs you run."),
+            Self::Unsupported => msg!("Game detection is not available on this system."),
             Self::Failed => {
-                "Game detection stopped after an error. Turn it off and on again to retry."
+                msg!("Game detection stopped after an error. Turn it off and on again to retry.")
             }
-        }
+        })
     }
 }
 

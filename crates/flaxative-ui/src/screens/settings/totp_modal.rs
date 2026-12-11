@@ -22,6 +22,7 @@ use std::fmt;
 use flaxative_core::App;
 use flaxative_core::settings::Typed;
 use flaxative_core::settings::security::{SecurityAction, TotpModal, setup_key};
+use flaxative_i18n::{msg, t};
 use iced::widget::text::LineHeight;
 use iced::widget::{Column, button, column, container, row, svg, text};
 use iced::{Center, Fill, Length, Pixels, border};
@@ -36,21 +37,21 @@ use crate::theme::{Theme, palette};
 use crate::widgets::{button as buttons, modal, qr, text_input};
 
 /// `SETUP_AUTHENTICATOR_APP_DESCRIPTOR` (`MfaTotpEnableModal.tsx:37`).
-pub const SET_UP_AUTHENTICATOR_APP: &str = "Set up authenticator app";
+pub const SET_UP_AUTHENTICATOR_APP: &str = msg!("Set up authenticator app");
 /// `MfaTotpEnableModal.tsx:97` (the desktop text; the mobile one is for phones).
-pub const SCAN_THE_QR_CODE: &str = "Scan the QR code with your authenticator app.";
+pub const SCAN_THE_QR_CODE: &str = msg!("Scan the QR code with your authenticator app.");
 /// `SETUP_KEY_DESCRIPTOR` (`MfaTotpEnableModal.tsx:49`).
-pub const SETUP_KEY: &str = "Setup key";
+pub const SETUP_KEY: &str = msg!("Setup key");
 /// `CODE_DESCRIPTOR` (`i18n/utils/CommonMessageDescriptors.ts:868`).
-pub const CODE: &str = "Code";
+pub const CODE: &str = msg!("Code");
 /// `TOTP_ENABLE_CODE_HELPER_DESCRIPTOR` (`MfaTotpEnableModal.tsx:45`) with
 /// `MFA_CODE_DIGIT_COUNT = 6` (`app/config/I18nDisplayConstants.ts:75`).
-pub const ENABLE_HELPER: &str = "Enter the 6-digit code from your authenticator app.";
+pub const ENABLE_HELPER: &str = msg!("Enter the 6-digit code from your authenticator app.");
 /// `REMOVE_AUTHENTICATOR_APP_DESCRIPTOR` (`MfaTotpDisableModal.tsx:27`).
-pub const REMOVE_AUTHENTICATOR_APP: &str = "Remove authenticator app";
+pub const REMOVE_AUTHENTICATOR_APP: &str = msg!("Remove authenticator app");
 /// `TOTP_DISABLE_CODE_HELPER_DESCRIPTOR` (`MfaTotpDisableModal.tsx:35`) with six digits.
 pub const DISABLE_HELPER: &str =
-    "Enter the 6-digit code from your authenticator app or one of your backup codes.";
+    msg!("Enter the 6-digit code from your authenticator app or one of your backup codes.");
 /// `MFA_CODE_DIGIT_COUNT`.
 pub const DIGITS: usize = 6;
 /// The code field's widget id.
@@ -216,25 +217,25 @@ pub fn view<'a>(model: &TotpView) -> Element<'a, Message> {
         }
     }
     let field = Column::new()
-        .push(text_input::field(CODE, input, model.error.clone()))
-        .push(modal::description(helper.to_owned()))
+        .push(text_input::field(t(CODE), input, model.error.clone()))
+        .push(modal::description(t(helper).to_owned()))
         .spacing(FOOTER_GAP);
     let mut content = Column::new().spacing(CONTENT_GAP);
     if let Some(otpauth) = &model.setup {
         content = content.push(code_box(otpauth.as_ref()));
     }
     content = content.push(field);
-    let cancel = buttons::secondary(CANCEL)
+    let cancel = buttons::secondary(t(CANCEL))
         .width(Length::Shrink)
         .on_press(Message::Close);
     let submit = submit_button(
-        CONTINUE,
+        t(CONTINUE),
         Kind::Primary,
         model.submitting,
         ready.then_some(Message::Submit),
     );
     modal::card(
-        title,
+        t(title),
         Some(Message::Close),
         content.into(),
         vec![cancel.into(), submit],
@@ -261,7 +262,7 @@ fn code_box<'a>(otpauth: Option<&SecretString>) -> Element<'a, Message> {
             .into(),
     };
     let mut instructions = Column::new().spacing(INSTRUCTIONS_GAP).push(
-        text(SCAN_THE_QR_CODE)
+        text(t(SCAN_THE_QR_CODE))
             .size(DESCRIPTION_SIZE)
             .line_height(LineHeight::Absolute(Pixels(DESCRIPTION_LINE)))
             .style(|theme: &Theme| text::Style {
@@ -323,7 +324,7 @@ fn key_block<'a>(grouped_key: &str) -> Element<'a, Message> {
     .style(palette::button::secondary)
     .on_press(Message::CopyKey);
     column![
-        text(SETUP_KEY)
+        text(t(SETUP_KEY))
             .size(KEY_LABEL_SIZE)
             .line_height(LineHeight::Absolute(Pixels(KEY_LABEL_LINE)))
             .font(FONT_SANS_MEDIUM)

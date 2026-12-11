@@ -15,6 +15,7 @@
 //! name plate.
 
 pub use flaxative_core::voice::camera::{CameraVideoKey, TileCamera};
+use flaxative_i18n::{msg, t};
 use flaxative_video::{FrameBus, VideoKey};
 use fluxer_proto::Snowflake;
 use iced::widget::text::Wrapping;
@@ -43,9 +44,9 @@ use crate::widgets::voice_state_icons::{StateIcon, Tone, VoiceStateIcons};
 
 /// `CAMERA_BUFFERING_DESCRIPTOR`, `CAMERA_HIDDEN_DESCRIPTOR`, `SHOW_CAMERA_DESCRIPTOR`
 /// (`voice_participant_tile/shared.ts`).
-pub const CAMERA_LOADING: &str = "Camera loading";
-pub const CAMERA_HIDDEN: &str = "Camera hidden";
-pub const SHOW_CAMERA: &str = "Show camera";
+pub const CAMERA_LOADING: &str = msg!("Camera loading");
+pub const CAMERA_HIDDEN: &str = msg!("Camera hidden");
+pub const SHOW_CAMERA: &str = msg!("Show camera");
 
 /// `.lkParticipantTile { border-radius: 0.75rem }`.
 const RADIUS: f32 = 12.0;
@@ -234,7 +235,7 @@ pub fn view_in<'a>(
         TileCamera::Loading => (
             tooltip_for(
                 spinner(width, height, RADIUS),
-                CAMERA_LOADING,
+                t(CAMERA_LOADING),
                 Position::FollowCursor,
             )
             .into(),
@@ -242,9 +243,9 @@ pub fn view_in<'a>(
         ),
         TileCamera::Hidden => (
             feed_hidden(
-                CAMERA_HIDDEN,
+                t(CAMERA_HIDDEN),
                 (IconName::MonitorPlay, SHOW_CAMERA_ICON),
-                SHOW_CAMERA,
+                t(SHOW_CAMERA),
                 Message::ShowOwnCamera,
                 RADIUS,
             ),

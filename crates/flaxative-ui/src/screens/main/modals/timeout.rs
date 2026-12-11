@@ -22,6 +22,7 @@ use std::time::Duration;
 use flaxative_core::admin::members::{self, ModerationModalBody, TIMEOUT_DURATIONS};
 use flaxative_core::admin::{AdminAction, MemberAction};
 use flaxative_core::{App, UserAction};
+use flaxative_i18n::{msg, t, tc, tf};
 use fluxer_proto::Snowflake;
 use iced::widget::text::LineHeight;
 use iced::widget::{Column, column, rich_text, span, text};
@@ -35,17 +36,32 @@ use crate::widgets::form::{self, Choice};
 use crate::widgets::{button, modal, text_input};
 
 /// `TIMEOUT_DURATION_DESCRIPTOR`.
-pub const DURATION_LABEL: &str = "Timeout duration";
+pub const DURATION_LABEL: &str = msg!("Timeout duration");
 /// `HOW_LONG_THIS_USER_SHOULD_BE_TIMED_OUT_DESCRIPTOR`.
-pub const DURATION_HELP: &str = "How long they stay timed out.";
+pub const DURATION_HELP: &str = msg!("How long they stay timed out.");
 /// `REASON_OPTIONAL_DESCRIPTOR`.
-pub const REASON_LABEL: &str = "Reason (optional)";
+pub const REASON_LABEL: &str = msg!("Reason (optional)");
 /// The hint under the reason, with `formatGuildSettingsPath(i18n, 'audit_log')`.
 pub const REASON_HINT: &str =
-    "This reason will be displayed in the activity log in Community settings > Activity log.";
+    msg!("This reason will be displayed in the activity log in {activityLogSettingsPath}.");
+/// `GUILD_SETTINGS_LABEL_DESCRIPTOR` and the Activity log tab's label, joined by
+/// `formatGuildSettingsPath` with " > ".
+const COMMUNITY_SETTINGS: &str = msg!("Community settings");
+const ACTIVITY_LOG: &str = msg!(ctx: "community-settings-tab", "Activity log");
+
+/// The hint under the reason: [`REASON_HINT`] with the path to the activity log.
+#[must_use]
+pub fn reason_hint() -> String {
+    let path = format!(
+        "{} > {}",
+        t(COMMUNITY_SETTINGS),
+        tc("community-settings-tab", ACTIVITY_LOG)
+    );
+    tf!(REASON_HINT, activityLogSettingsPath = path)
+}
 /// The footer's buttons.
-pub const CANCEL: &str = "Cancel";
-pub const SUBMIT: &str = "Timeout";
+pub const CANCEL: &str = msg!("Cancel");
+pub const SUBMIT: &str = msg!("Timeout");
 /// `maxLength={512}`.
 pub const REASON_MAX: usize = members::REASON_MAX;
 /// `minRows={3}`.
@@ -124,9 +140,8 @@ fn matching(form: Option<&Form>, guild_id: Snowflake, user_id: Snowflake) -> Opt
 pub fn model(app: &App, form: Option<&Form>) -> Option<TimeoutModel> {
     let (modal, description, default_seconds) = open(app)?;
     let form = matching(form, modal.guild_id, modal.user_id);
-    let tag = modal
-        .title
-        .strip_prefix("Time out ")
+    let around = tf!(msg!("Time out {tag}"), tag = super::ARGUMENT_MARK);
+    let tag = super::argument_in(&modal.title, &around)
         .unwrap_or_default()
         .to_owned();
     Some(TimeoutModel {
@@ -256,11 +271,11 @@ pub fn view<'a>(model: &TimeoutModel) -> Element<'a, Message> {
     let choices: Vec<Choice<u64>> = model
         .durations
         .iter()
-        .map(|(seconds, label)| Choice::new(*seconds, *label))
+        .map(|(seconds, label)| Choice::new(*seconds, t(label)))
         .collect();
     let submitting = model.submitting;
     let duration = column![
-        label(DURATION_LABEL),
+        label(t(DURATION_LABEL)),
         // While the request is on its way, the store's answer decides and a pick does
         // nothing (`update`).
         form::dropdown(
@@ -269,12 +284,12 @@ pub fn view<'a>(model: &TimeoutModel) -> Element<'a, Message> {
             modal::SMALL - 32.0,
             Message::Duration
         ),
-        help(DURATION_HELP),
+        help(t(DURATION_HELP)),
     ]
     .spacing(FIELD_GAP);
     let reason: Element<'a, Message> =
         text_input::multiline(&model.reason, REASON_MAX, Message::Reason)
-            .label(REASON_LABEL)
+            .label(t(REASON_LABEL))
             .without_counter()
             .min_rows(REASON_ROWS)
             .into();
@@ -283,12 +298,12 @@ pub fn view<'a>(model: &TimeoutModel) -> Element<'a, Message> {
         .push(description(&model.description, &model.tag))
         .push(duration)
         .push(reason)
-        .push(modal::description(REASON_HINT.to_owned()));
+        .push(modal::description(reason_hint()));
     if let Some(error) = &model.error {
         content = content.push(text_input::error_text(error.clone()));
     }
-    let cancel = button::secondary(CANCEL).width(Shrink);
-    let submit = button::secondary(SUBMIT)
+    let cancel = button::secondary(t(CANCEL)).width(Shrink);
+    let submit = button::secondary(t(SUBMIT))
         .style(palette::button::danger)
         .width(Shrink);
     let (cancel, submit) = if submitting {

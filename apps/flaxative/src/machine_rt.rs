@@ -93,6 +93,12 @@ pub(crate) struct MachineRuntime {
     pub(crate) streamer: StreamerRuntime,
     /// Read aloud's speech threads (read aloud plan Task 13).
     pub(crate) speech: crate::speech_rt::SpeechRt,
+    /// The interface language (i18n plan Task 8): set at the startup load, then as the store
+    /// asks (`Effect::ApplyLanguage`).
+    pub(crate) language: crate::language_rt::LanguageRuntime,
+    /// The language changed during this event's effects: the shell's texts are made again
+    /// after them ([`Self::follow`]).
+    retranslate: bool,
     pub(crate) status: Option<Arc<StatusApi>>,
     /// The "Companion apps" switch and token the status API was last given.
     pub(crate) status_settings: Option<(bool, String)>,
@@ -172,6 +178,8 @@ impl MachineRuntime {
             games,
             streamer,
             speech,
+            language: crate::language_rt::LanguageRuntime::default(),
+            retranslate: false,
             status,
             status_settings: None,
             status_control: None,
@@ -347,6 +355,9 @@ impl MachineRuntime {
                     link.persistence().send(op);
                 }
             }
+            // The interface language (i18n spec §5.5): the machine's settings hold it already;
+            // the process takes it (`language_rt`).
+            Effect::ApplyLanguage(code) => self.retranslate |= self.language.apply(code),
             effect => {
                 match from {
                     Some(key) => {
@@ -363,6 +374,10 @@ impl MachineRuntime {
     /// client; the status API follows the call's account, not the front one (multi-instance
     /// spec §8). The overlay follows once per batch instead ([`Self::follow_overlay`]).
     pub(crate) fn follow(&mut self, client: &Client) {
+        if std::mem::take(&mut self.retranslate) {
+            self.shell
+                .retranslate(crate::language_rt::retranslated_tray(client));
+        }
         self.shell.follow(client.machine());
         self.shortcuts.follow(client.machine());
         self.publish_status(&client.view());

@@ -34,6 +34,7 @@
 //! [`window::request`], and the rule that a hidden window is shown again when the tray goes
 //! away (`D/DesktopTray.ts:594-600`) is the window module's, fed by [`ShellState::tray`].
 
+use flaxative_i18n::{msg, t, tf};
 use fluxer_proto::UserStatus;
 use fluxer_proto::update::Channel as ReleaseChannel;
 
@@ -60,24 +61,24 @@ pub const APP_NAME: &str = "Flaxative Preview";
 
 /// `desktop.tray.status*`, in the original's order (`D/DesktopTray.ts:458-463`).
 const STATUSES: [(UserStatus, &str); 4] = [
-    (UserStatus::Online, "Online"),
-    (UserStatus::Idle, "Idle"),
-    (UserStatus::Dnd, "Do not disturb"),
-    (UserStatus::Invisible, "Invisible"),
+    (UserStatus::Online, msg!("Online")),
+    (UserStatus::Idle, msg!("Idle")),
+    (UserStatus::Dnd, msg!("Do not disturb")),
+    (UserStatus::Invisible, msg!("Invisible")),
 ];
 
 /// The submenu that lists the accounts (`desktop.tray.accounts`; multi-instance spec §7).
-pub const ACCOUNTS: &str = "Accounts";
+pub const ACCOUNTS: &str = msg!("Accounts");
 
 /// The last row of [`ACCOUNTS`] (multi-instance spec §7, §6.3).
-pub const ADD_AN_ACCOUNT: &str = "Add an account";
+pub const ADD_AN_ACCOUNT: &str = msg!("Add an account");
 
 /// The tray row that turns the camera off, while it is on (a native addition: Camera spec
 /// §12, §16 D9; the window can be closed to the tray with the camera live).
-pub const TURN_OFF_CAMERA: &str = "Turn off camera";
+pub const TURN_OFF_CAMERA: &str = msg!("Turn off camera");
 
 /// What the tooltip ends with while the camera is on (Camera spec §13.3, §16 D9).
-pub const CAMERA_ON_SUFFIX: &str = " - Camera on";
+pub const CAMERA_ON_SUFFIX: &str = msg!(" - Camera on");
 
 /// Unicode's first strong isolate and pop directional isolate, around a channel name
 /// (`DC/BidiIsolation.ts`).
@@ -167,9 +168,9 @@ fn accounts_submenu(accounts: &[TrayAccount]) -> Option<TrayItem> {
         })
         .collect();
     items.push(TrayItem::Separator);
-    items.push(action(ADD_AN_ACCOUNT, TrayAction::AddAccount));
+    items.push(action(t(ADD_AN_ACCOUNT), TrayAction::AddAccount));
     Some(TrayItem::Submenu {
-        label: ACCOUNTS.to_owned(),
+        label: t(ACCOUNTS).to_owned(),
         items,
     })
 }
@@ -179,7 +180,7 @@ fn accounts_submenu(accounts: &[TrayAccount]) -> Option<TrayItem> {
 fn tooltip(badge: BadgeState, camera_on: bool) -> String {
     let mut tooltip = unread_tooltip(badge);
     if camera_on {
-        tooltip.push_str(CAMERA_ON_SUFFIX);
+        tooltip.push_str(t(CAMERA_ON_SUFFIX));
     }
     tooltip
 }
@@ -188,11 +189,15 @@ fn unread_tooltip(badge: BadgeState) -> String {
     match badge {
         BadgeState::None | BadgeState::Count(0) => APP_NAME.to_owned(),
         // `desktop.badge.unreadMessages`.
-        BadgeState::Dot => format!("{APP_NAME} - Unread messages"),
+        BadgeState::Dot => tf!("{appName} - Unread messages", appName = APP_NAME),
         // `desktop.badge.unreadMessagesCount`, the count as `toLocaleString` writes it in
         // English.
         BadgeState::Count(count) => {
-            format!("{APP_NAME} - Unread messages: {}", grouped(count))
+            tf!(
+                "{appName} - Unread messages: {count}",
+                appName = APP_NAME,
+                count = grouped(count)
+            )
         }
     }
 }
@@ -245,19 +250,25 @@ fn menu(
     let mut menu = Vec::new();
     // The window is shown and not minimised (as the window module knows it): the row hides it.
     if shell.window.shown() {
-        menu.push(action(format!("Hide {APP_NAME}"), TrayAction::HideWindow));
+        menu.push(action(
+            tf!("Hide {appName}", appName = APP_NAME),
+            TrayAction::HideWindow,
+        ));
     } else {
-        menu.push(action(format!("Show {APP_NAME}"), TrayAction::ShowWindow));
+        menu.push(action(
+            tf!("Show {appName}", appName = APP_NAME),
+            TrayAction::ShowWindow,
+        ));
     }
-    menu.push(action("Open settings", TrayAction::OpenSettings));
+    menu.push(action(t(msg!("Open settings")), TrayAction::OpenSettings));
     separator(&mut menu);
     let current = view.front_app().and_then(crate::presence::own_status);
     menu.push(TrayItem::Submenu {
-        label: "Status".to_owned(),
+        label: t(msg!("Status")).to_owned(),
         items: STATUSES
             .into_iter()
             .map(|(status, label)| TrayItem::Radio {
-                label: label.to_owned(),
+                label: t(label).to_owned(),
                 checked: current.as_ref() == Some(&status),
                 action: TrayAction::SetStatus(status),
             })
@@ -276,29 +287,29 @@ fn menu(
         let local = machine.voice.local;
         menu.push(action(
             if local.self_mute {
-                "Unmute microphone"
+                t(msg!("Unmute microphone"))
             } else {
-                "Mute microphone"
+                t(msg!("Mute microphone"))
             },
             TrayAction::ToggleMute,
         ));
         menu.push(action(
             if local.self_deaf {
-                "Undeafen"
+                t(msg!("Undeafen"))
             } else {
-                "Deafen"
+                t(msg!("Deafen"))
             },
             TrayAction::ToggleDeafen,
         ));
         // No "Turn on camera" row: the camera is never started from a menu that shows no
         // picture (Camera spec §12).
         if app.voice.camera.is_on() {
-            menu.push(action(TURN_OFF_CAMERA, TrayAction::TurnOffCamera));
+            menu.push(action(t(TURN_OFF_CAMERA), TrayAction::TurnOffCamera));
         }
         // "Stream <game>" while quick share is offered (Game activity spec §10).
         if let Some(offer) = crate::games::rules::quick_share(app) {
             menu.push(action(
-                format!("Stream {FSI}{}{PDI}", offer.name),
+                tf!("Stream {name}", name = format!("{FSI}{}{PDI}", offer.name)),
                 TrayAction::StreamGame,
             ));
         }
@@ -322,8 +333,11 @@ fn menu(
             });
         menu.push(action(
             match channel_name {
-                Some(name) => format!("Disconnect from {FSI}{name}{PDI}"),
-                None => "Disconnect from voice".to_owned(),
+                Some(name) => tf!(
+                    "Disconnect from {channel}",
+                    channel = format!("{FSI}{name}{PDI}")
+                ),
+                None => t(msg!("Disconnect from voice")).to_owned(),
             },
             TrayAction::DisconnectVoice,
         ));
@@ -331,24 +345,36 @@ fn menu(
         // The camera outlives the room only briefly (spec §6.1); the row stays while it does,
         // so that a hidden window keeps an indication (spec §13.3).
         separator(&mut menu);
-        menu.push(action(TURN_OFF_CAMERA, TrayAction::TurnOffCamera));
+        menu.push(action(t(TURN_OFF_CAMERA), TrayAction::TurnOffCamera));
     }
     separator(&mut menu);
     if update_offered(&machine.update) {
         menu.push(action(
-            format!("Update {APP_NAME} now"),
+            tf!("Update {appName} now", appName = APP_NAME),
             TrayAction::UpdateNow,
         ));
     }
     if !matches!(machine.update.status, UpdateStatus::Disabled(_)) {
-        menu.push(action("Check for updates", TrayAction::CheckForUpdates));
+        menu.push(action(
+            t(msg!("Check for updates")),
+            TrayAction::CheckForUpdates,
+        ));
     }
     if machine.update.build().is_some() {
-        menu.push(action("Copy build info", TrayAction::CopyBuildInfo));
+        menu.push(action(
+            t(msg!("Copy build info")),
+            TrayAction::CopyBuildInfo,
+        ));
     }
     separator(&mut menu);
-    menu.push(action(format!("Restart {APP_NAME}"), TrayAction::Restart));
-    menu.push(action(format!("Quit {APP_NAME}"), TrayAction::Quit));
+    menu.push(action(
+        tf!("Restart {appName}", appName = APP_NAME),
+        TrayAction::Restart,
+    ));
+    menu.push(action(
+        tf!("Quit {appName}", appName = APP_NAME),
+        TrayAction::Quit,
+    ));
     menu
 }
 

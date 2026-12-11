@@ -21,6 +21,7 @@ use flaxative_core::App;
 use flaxative_core::UserAction;
 use flaxative_core::chat::{GifRef, GifView};
 use flaxative_core::selectors::GifPickerModel;
+use flaxative_i18n::{msg, t, tf};
 use fluxer_proto::models::Gif;
 use iced::widget::scrollable::{Direction, Scrollbar};
 use iced::widget::{
@@ -139,24 +140,24 @@ pub const PREVIEW_FORMATS: [&str; 8] = [
 ];
 
 /// `FAVORITES_DESCRIPTOR`.
-pub const FAVORITES: &str = "Favorites";
+pub const FAVORITES: &str = msg!("Favorites");
 /// `TRENDING_GIFS_DESCRIPTOR`.
-pub const TRENDING_GIFS: &str = "Trending GIFs";
+pub const TRENDING_GIFS: &str = msg!("Trending GIFs");
 /// `FAVORITE_GIFS_DESCRIPTOR`.
-pub const FAVORITE_GIFS: &str = "Favorite GIFs";
+pub const FAVORITE_GIFS: &str = msg!("Favorite GIFs");
 /// `GIFS_DESCRIPTOR`: a category's title.
-pub const GIFS: &str = "GIFs";
+pub const GIFS: &str = msg!("GIFs");
 /// `BACK_TO_GIF_CATEGORIES_DESCRIPTOR`.
-pub const BACK: &str = "Back to GIF categories";
+pub const BACK: &str = msg!("Back to GIF categories");
 /// `NO_SEARCH_RESULTS_DESCRIPTOR` and its hint.
-pub const NO_RESULTS: &str = "No search results";
-pub const NO_RESULTS_HINT: &str = "Try another search term";
+pub const NO_RESULTS: &str = msg!("No search results");
+pub const NO_RESULTS_HINT: &str = msg!("Try another search term");
 /// `NO_FAVORITE_GIFS_YET_DESCRIPTOR` and its hint.
-pub const NO_FAVORITES: &str = "No favorite GIFs yet";
-pub const NO_FAVORITES_HINT: &str = "Star a GIF or import a list to see it here.";
+pub const NO_FAVORITES: &str = msg!("No favorite GIFs yet");
+pub const NO_FAVORITES_HINT: &str = msg!("Star a GIF or import a list to see it here.");
 /// `ADD_TO_FAVORITES_DESCRIPTOR`, `REMOVE_FROM_FAVORITES_DESCRIPTOR`.
-pub const ADD_TO_FAVORITES: &str = "Add to favorites";
-pub const REMOVE_FROM_FAVORITES: &str = "Remove from favorites";
+pub const ADD_TO_FAVORITES: &str = msg!("Add to favorites");
+pub const REMOVE_FROM_FAVORITES: &str = msg!("Remove from favorites");
 
 /// `computeMasonryColumns(width, 8, {minColumns: 2})`: 2 to 8 lanes of 200 px.
 #[must_use]
@@ -370,12 +371,12 @@ pub fn items(app: &App, model: &GifPickerModel, columns: usize) -> Vec<Item> {
             let mut tiles = vec![
                 Item::Category {
                     kind: CategoryKind::Favorites,
-                    title: FAVORITES.to_owned(),
+                    title: t(FAVORITES).to_owned(),
                     preview: newest_favorite,
                 },
                 Item::Category {
                     kind: CategoryKind::Trending,
-                    title: TRENDING_GIFS.to_owned(),
+                    title: t(TRENDING_GIFS).to_owned(),
                     preview: featured.and_then(|f| f.gifs.first()).and_then(preview),
                 },
             ];
@@ -438,16 +439,19 @@ pub fn body(app: &App, model: &GifPickerModel) -> Body {
 pub fn title(view: &GifView) -> Option<&'static str> {
     match view {
         GifView::Default => None,
-        GifView::Trending => Some(TRENDING_GIFS),
-        GifView::Favorites => Some(FAVORITE_GIFS),
-        GifView::Category(_) => Some(GIFS),
+        GifView::Trending => Some(t(TRENDING_GIFS)),
+        GifView::Favorites => Some(t(FAVORITE_GIFS)),
+        GifView::Category(_) => Some(t(GIFS)),
     }
 }
 
 /// "Search {gifProviderName}".
 #[must_use]
 pub fn search_placeholder(model: &GifPickerModel) -> String {
-    format!("Search {}", model.provider_name.as_deref().unwrap_or(GIFS))
+    tf!(
+        msg!("Search {gifProviderName}"),
+        gifProviderName = model.provider_name.as_deref().unwrap_or(t(GIFS))
+    )
 }
 
 /// The GIFs tab's view state.
@@ -645,9 +649,11 @@ pub fn view<'a>(
 ) -> Element<'a, Message> {
     match body(app, &model) {
         Body::NoFavorites => {
-            return empty_state(IconName::StarBold, NO_FAVORITES, NO_FAVORITES_HINT);
+            return empty_state(IconName::StarBold, t(NO_FAVORITES), t(NO_FAVORITES_HINT));
         }
-        Body::NoResults => return empty_state(IconName::SmileySad, NO_RESULTS, NO_RESULTS_HINT),
+        Body::NoResults => {
+            return empty_state(IconName::SmileySad, t(NO_RESULTS), t(NO_RESULTS_HINT));
+        }
         Body::Grid => {}
     }
     let lanes = columns(size.width);

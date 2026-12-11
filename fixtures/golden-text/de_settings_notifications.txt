@@ -1,0 +1,69 @@
+Einstellungen suchen …
+DEIN ACCOUNT
+Profil
+Account
+Accounts
+Datenschutz
+Verbindungen
+Autorisierte Apps
+Blockierte Nutzer
+Geräte
+APP-EINSTELLUNGEN
+Darstellung
+Themes
+Benachrichtigungen
+Chat
+Audio & Video
+Bedienungshilfen
+Sprache
+Tastenkombinationen
+Desktop-App
+Erweitert
+ENTWICKLER
+Anwendungen
+Benachrichtigungen
+Allgemein
+Desktop-Benachrichtigungen aktivieren
+Verwendet die Benachrichtigungszentrale des Betriebssystems. Für Benachrichtigungseinstellungen pro Kanal/Community klicke mit der rechten Maustaste auf ein Community-Symbol und öffne die Benachrichtigungseinstellungen.
+Kennzeichen für ungelesene Nachrichten aktivieren
+Inaktivitäts-Timeout für Push-Benachrichtigungen
+Fluxer verhindert, dass Push-Benachrichtigungen an deine mobilen Geräte gesendet werden, während du an deinem Computer aktiv bist. Wähle aus, wie lange du am Desktop inaktiv sein musst, bevor du Push-Benachrichtigungen erhältst.
+Erwähnung bei Antworten
+Entscheidung des Absenders übernehmen, keine Warnung, wenn die @-Erwähnung ausgeschaltet wird
+Dich in Antworten standardmäßig mit @ erwähnen und den Absender warnen, wenn er die Erwähnung deaktiviert
+Die @-Erwähnung in Antworten standardmäßig weglassen und den Absender warnen, wenn er sie aktiviert
+Töne
+Gesamtlautstärke
+Legt die Lautstärke für alle Soundeffekte fest. Einzelne Sound-Einstellungen ignorieren dies.
+150%
+0%
+50%
+100%
+150%
+200%
+Alle Benachrichtigungstöne deaktivieren
+Deine bestehenden Benachrichtigungston-Einstellungen bleiben erhalten.
+Im Sprachchat stummschalten
+Ton vorhören
+Stummschaltung im Sprachchat aufheben
+Ton vorhören
+Ton im Sprachchat ausschalten
+Ton vorhören
+Ton im Sprachchat einschalten
+Ton vorhören
+Eingehender Anruf
+Ton vorhören
+Mehr Soundeffekte anzeigen
+Text-to-Speech-Benachrichtigungen
+/tts-Sprachwiedergabe aktivieren
+Lass /tts deine Nachricht vorlesen. Wenn du die Einstellung deaktivierst, werden diese Befehle als normaler Text angezeigt.
+Wiedergabegeschwindigkeit in den
+Bedienungshilfen
+anpassen.
+Nachrichten automatisch vorlesen
+Wandelt eingehende Inhalte in Sprache um, unabhängig davon, ob sie von /tts stammen.
+Jede eingehende Nachricht vorlesen lassen, egal welcher Kanal geöffnet ist.
+Liest nur den Kanal vor, den du gerade ansiehst. Die Vorlesefunktion folgt dir beim Wechsel zwischen Kanälen.
+Bleibt still, außer jemand nutzt /tts in dem Kanal, den du gerade ansiehst.
+Weitere Einstellungen
+In Flaxative noch nicht verfügbar.

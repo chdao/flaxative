@@ -29,6 +29,7 @@ pub mod soundboard;
 
 use flaxative_core::voice::{DeviceId, MAX_VOLUME_PERCENT, VoiceSettingChange};
 use flaxative_core::{App, UserAction};
+use flaxative_i18n::{msg, t};
 use iced::widget::{Column, column, container, row, slider, text};
 use iced::{Center, Fill, Padding, Pixels};
 
@@ -45,9 +46,9 @@ use crate::theme::fonts::FONT_SANS_MEDIUM;
 use crate::theme::palette;
 
 /// "Volume" and its two sliders (`VoiceVideoTab.tsx`).
-pub const VOLUME: &str = "Volume";
-pub const INPUT_VOLUME: &str = "Input volume";
-pub const OUTPUT_VOLUME: &str = "Output volume";
+pub const VOLUME: &str = msg!("Volume");
+pub const INPUT_VOLUME: &str = msg!("Input volume");
+pub const OUTPUT_VOLUME: &str = msg!("Output volume");
 
 /// The sections of the page, top to bottom, with the original's titles. "Soundboard" is
 /// left out on an instance without the soundboard (#1407).
@@ -177,15 +178,15 @@ pub fn view<'a>(
 /// "Volume": input and output, 0–200 %, markers every 50.
 fn volume<'a>(input: u8, output: u8) -> Element<'a, Message> {
     let content = column![
-        percent_slider(INPUT_VOLUME, input, MAX_VOLUME_PERCENT, |value| {
+        percent_slider(t(INPUT_VOLUME), input, MAX_VOLUME_PERCENT, |value| {
             Message::Set(VoiceSettingChange::InputVolume(value))
         }),
-        percent_slider(OUTPUT_VOLUME, output, MAX_VOLUME_PERCENT, |value| {
+        percent_slider(t(OUTPUT_VOLUME), output, MAX_VOLUME_PERCENT, |value| {
             Message::Set(VoiceSettingChange::OutputVolume(value))
         }),
     ]
     .spacing(DARK.spacing.s4);
-    section(VOLUME, None, Some(content.into()))
+    section(t(VOLUME), None, Some(content.into()))
 }
 
 /// A slider with its label above it and the value, in percent, on the right

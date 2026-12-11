@@ -14,6 +14,7 @@ use std::fmt;
 
 use flaxative_core::games::{AddedGame, GamesAction};
 use flaxative_core::{App, UserAction};
+use flaxative_i18n::{msg, t};
 use iced::widget::text::Wrapping;
 use iced::widget::{Column, button as iced_button, column, container, scrollable, text};
 use iced::{Fill, Padding, Pixels, border};
@@ -23,23 +24,23 @@ use crate::theme::Theme;
 use crate::widgets::{button, modal, text_input};
 
 /// The modal's title.
-pub const TITLE: &str = "Add a game";
+pub const TITLE: &str = msg!("Add a game");
 /// What it says above the list.
 pub const DESCRIPTION: &str =
-    "Pick a program that is running now. Flaxative shows it as a game whenever it runs.";
+    msg!("Pick a program that is running now. Flaxative shows it as a game whenever it runs.");
 /// The filter box's placeholder.
-pub const FILTER_PLACEHOLDER: &str = "Search running programs";
+pub const FILTER_PLACEHOLDER: &str = msg!("Search running programs");
 /// The name field's label.
-pub const NAME_LABEL: &str = "Name to show";
+pub const NAME_LABEL: &str = msg!("Name to show");
 /// The name field's placeholder.
-pub const NAME_PLACEHOLDER: &str = "The game's name";
+pub const NAME_PLACEHOLDER: &str = msg!("The game's name");
 /// The list without any program.
-pub const NO_PROGRAMS: &str = "No running programs to add.";
+pub const NO_PROGRAMS: &str = msg!("No running programs to add.");
 /// The list when the filter matches none.
-pub const NO_MATCH: &str = "No running program matches.";
+pub const NO_MATCH: &str = msg!("No running program matches.");
 /// The footer's buttons.
-pub const ADD: &str = "Add";
-pub const CANCEL: &str = "Cancel";
+pub const ADD: &str = msg!("Add");
+pub const CANCEL: &str = msg!("Cancel");
 
 /// The list's height: about six programs, then it scrolls.
 const LIST_HEIGHT: f32 = 216.0;
@@ -261,10 +262,10 @@ pub fn over<'a, M: Clone + 'a>(
 
 /// The card: the description, the filter, the list, the name, "Cancel" and "Add".
 pub fn view<'a>(model: &AddGameModel) -> Element<'a, Message> {
-    let filter = text_input::input(FILTER_PLACEHOLDER, &model.filter).on_input(Message::Filter);
+    let filter = text_input::input(t(FILTER_PLACEHOLDER), &model.filter).on_input(Message::Filter);
     let list: Element<'a, Message> = match model.empty {
         Some(empty) => container(
-            text(empty)
+            text(t(empty))
                 .size(ROW_SIZE)
                 .line_height(Pixels(ROW_LINE_HEIGHT))
                 .style(|theme: &Theme| text::Style {
@@ -293,23 +294,23 @@ pub fn view<'a>(model: &AddGameModel) -> Element<'a, Message> {
                 ..container::Style::default()
             }
         });
-    let name = text_input::input(NAME_PLACEHOLDER, &model.name)
+    let name = text_input::input(t(NAME_PLACEHOLDER), &model.name)
         .on_input(Message::Name)
         .on_submit(Message::Add);
     let content = column![
-        modal::description(DESCRIPTION.to_owned()),
+        modal::description(t(DESCRIPTION).to_owned()),
         filter,
         list,
-        text_input::field(NAME_LABEL, name, None),
+        text_input::field(t(NAME_LABEL), name, None),
     ]
     .spacing(GAP);
     modal::card(
-        TITLE,
+        t(TITLE),
         Some(Message::Close),
         content.into(),
         vec![
-            button::secondary(CANCEL).on_press(Message::Close).into(),
-            button::primary(ADD)
+            button::secondary(t(CANCEL)).on_press(Message::Close).into(),
+            button::primary(t(ADD))
                 .on_press_maybe(model.add_enabled.then_some(Message::Add))
                 .into(),
         ],

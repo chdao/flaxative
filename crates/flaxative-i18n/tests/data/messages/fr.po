@@ -1,0 +1,29 @@
+# A test catalogue for flaxative-i18n's message tests: entries copied unchanged (comments and
+# source references left out) from the original's catalogue,
+# fluxer_app/src/features/i18n/locales/fr/messages.po of the fork at commit 92fbde20e.
+# AGPL-3.0-or-later, like the rest of the fork.
+msgid ""
+msgstr ""
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgctxt "short-relative-time"
+msgid "{count, plural, one {#d} other {#d}}"
+msgstr "{count, plural, one {# j} many {# j} other {# j}}"
+
+msgid "{count, plural, =0 {∞ No limit} one {# participant} other {# participants}}"
+msgstr "{count, plural, =0 {∞ Aucune limite} one {# participant} other {# participants}}"
+
+msgid "{0, plural, one {# member} other {# members}}"
+msgstr "{0, plural, one {# membre} other {# membres}}"
+
+msgid "<0>Kenji</0>, <1>Amara</1> and <2>Mateo</2> are typing..."
+msgstr "<0>Kenji</0>, <1>Amara</1> et <2>Mateo</2> sont en train d'écrire..."
+
+msgid "By paying, you agree to the <0>{OPERATOR_PASS_NAME} terms</0>."
+msgstr "En payant, vous acceptez les <0>conditions de l'{OPERATOR_PASS_NAME}</0>."
+
+msgid "{actor} deleted {count, plural, one {# message} other {# messages}}"
+msgstr "{actor} a supprimé {count, plural, one {# message} other {# messages}}"

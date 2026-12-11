@@ -10,8 +10,14 @@
 //!
 //! `crates/flaxative-ui/tests/settings_search.rs` checks that every label here is a row of the
 //! index, so a renamed row cannot silently lose its keywords.
+//!
+//! The labels are the rows' English labels, keys that are never shown (i18n plan Decision 7);
+//! the keywords are messages, which the index translates and, outside English, keeps in
+//! English too (i18n spec D14).
 
-/// The keywords of a row, by its label (as the page shows it).
+use flaxative_i18n::msg;
+
+/// The keywords of a row, in English, by its English label.
 #[must_use]
 pub fn for_label(label: &str) -> &'static [&'static str] {
     KEYWORDS
@@ -24,159 +30,161 @@ pub fn for_label(label: &str) -> &'static [&'static str] {
 #[rustfmt::skip]
 pub const KEYWORDS: &[(&str, &[&str])] = &[
     // `accessibility-confirm-calls`
-    ("Confirm before starting calls", &["Call confirmation", "Confirm calls", "Start call", "Video call", "Ring", "Silent call", "Shift"]),
+    ("Confirm before starting calls", &[msg!("Call confirmation"), msg!("Confirm calls"), msg!("Start call"), msg!("Video call"), msg!("Ring"), msg!("Silent call"), msg!("Shift")]),
     // `accessibility-underline-links`
-    ("Always underline links", &["Underline", "Underline links", "Link underline", "Hyperlink", "Link styling"]),
+    ("Always underline links", &[msg!("Underline"), msg!("Underline links"), msg!("Link underline"), msg!("Hyperlink"), msg!("Link styling")]),
     // `accessibility-dim-strikethrough-text`
-    ("Dim strikethrough text", &["Strikethrough", "Strike through", "Deleted text", "Gray text", "Markdown"]),
+    ("Dim strikethrough text", &[msg!("Strikethrough"), msg!("Strike through"), msg!("Deleted text"), msg!("Gray text"), msg!("Markdown")]),
     // `accessibility-dm-message-previews`
-    ("DM message previews", &["Direct message preview", "Direct message previews", "Direct message inbox preview", "Message preview", "Message previews", "Inbox preview"]),
+    ("DM message previews", &[msg!("Direct message preview"), msg!("Direct message previews"), msg!("Direct message inbox preview"), msg!("Message preview"), msg!("Message previews"), msg!("Inbox preview")]),
     // `accessibility-textarea-focus-ring`
-    ("Show focus ring on chat text area", &["Focus ring", "Text area", "Text area focus ring", "Message input", "Composer focus"]),
+    ("Show focus ring on chat text area", &[msg!("Focus ring"), msg!("Text area"), msg!("Text area focus ring"), msg!("Message input"), msg!("Composer focus")]),
     // `accessibility-stay-interactive-unfocused`
-    ("Stay fully interactive when unfocused", &["Unfocused", "Window focus", "Animations while unfocused", "Animation playback", "Hover effects", "Tooltips", "Power saving"]),
+    ("Stay fully interactive when unfocused", &[msg!("Unfocused"), msg!("Window focus"), msg!("Animations while unfocused"), msg!("Animation playback"), msg!("Hover effects"), msg!("Tooltips"), msg!("Power saving")]),
     // `accessibility-sync-reduced-motion`
-    ("Sync reduced motion setting with system", &["Sync motion", "Sync reduced motion", "System reduced motion", "System motion", "Prefers reduced motion"]),
+    ("Sync reduced motion setting with system", &[msg!("Sync motion"), msg!("Sync reduced motion"), msg!("System reduced motion"), msg!("System motion"), msg!("Prefers reduced motion")]),
     // `account-email`
-    ("Email address", &["Email", "Mail", "Address", "Contact"]),
+    ("Email address", &[msg!("Email"), msg!("Mail"), msg!("Address"), msg!("Contact")]),
     // `account-password`
-    ("Password", &["Credentials", "Login", "Security", "Change password"]),
+    ("Password", &[msg!("Credentials"), msg!("Login"), msg!("Security"), msg!("Change password")]),
     // `account-recovery-kit`
-    ("Recovery kit", &["Recovery", "Lost password", "Print", "Password"]),
+    ("Recovery kit", &[msg!("Recovery"), msg!("Lost password"), msg!("Print"), msg!("Password")]),
     // `account-2fa`
-    ("Two-factor authentication", &["Two-factor", "Multi-factor", "Authentication", "Authenticator", "One-time password", "Security"]),
+    ("Two-factor authentication", &[msg!("Two-factor"), msg!("Multi-factor"), msg!("Authentication"), msg!("Authenticator"), msg!("One-time password"), msg!("Security")]),
     // `account-backup-codes`
-    ("Backup codes", &["Recovery", "Codes", "Two-factor backup"]),
+    ("Backup codes", &[msg!("Recovery"), msg!("Codes"), msg!("Two-factor backup")]),
     // `account-passkeys`
-    ("Passkeys", &["Passkey", "Web authentication", "Passwordless", "Face recognition", "Biometric", "Biometrics", "Fingerprint", "Security key", "Hardware key", "Add passkey"]),
+    ("Passkeys", &[msg!("Passkey"), msg!("Web authentication"), msg!("Passwordless"), msg!("Face recognition"), msg!("Biometric"), msg!("Biometrics"), msg!("Fingerprint"), msg!("Security key"), msg!("Hardware key"), msg!("Add passkey")]),
     // `account-disable`
-    ("Disable account", &["Turn off", "Deactivate", "Suspend"]),
+    ("Disable account", &[msg!("Turn off"), msg!("Deactivate"), msg!("Suspend")]),
     // `account-delete`
-    ("Delete account", &["Close account", "Deactivate"]),
+    ("Delete account", &[msg!("Close account"), msg!("Deactivate")]),
     // `advanced-hide-blocked-messages`
-    ("Hide messages from blocked users", &["Blocked users", "EXPERIMENTAL"]),
+    ("Hide messages from blocked users", &[msg!("Blocked users"), msg!("EXPERIMENTAL")]),
     // `appearance-hide-keyboard-hints`
-    ("Keyboard hints", &["Hide keyboard hints", "Tooltip shortcuts", "Shortcut badges"]),
+    ("Keyboard hints", &[msg!("Hide keyboard hints"), msg!("Tooltip shortcuts"), msg!("Shortcut badges")]),
     // `appearance-voice-channel-join-behavior`
-    ("Voice channel join behavior", &["Confirm before joining voice channels", "Voice channel confirmation", "Confirm voice join", "Join voice", "voice channel", "Community voice", "Two clicks"]),
+    ("Voice channel join behavior", &[msg!("Confirm before joining voice channels"), msg!("Voice channel confirmation"), msg!("Confirm voice join"), msg!("Join voice"), msg!("voice channel"), msg!("Community voice"), msg!("Two clicks")]),
     // `applications-dev`
-    ("Applications", &["Bots", "Developer", "Interface", "Authorization", "Create application", "Documentation"]),
+    ("Applications", &[msg!("Bots"), msg!("Developer"), msg!("Interface"), msg!("Authorization"), msg!("Create application"), msg!("Documentation")]),
     // `authorized-apps`
-    ("Authorized apps", &["Applications", "Authorized", "Authorization", "Permissions", "Third party", "Integrations"]),
+    ("Authorized apps", &[msg!("Applications"), msg!("Authorized"), msg!("Authorization"), msg!("Permissions"), msg!("Third party"), msg!("Integrations")]),
     // `blocked-users`
-    ("Blocked users", &["Blocked", "Block", "Users", "Unblock"]),
+    ("Blocked users", &[msg!("Blocked"), msg!("Block"), msg!("Users"), msg!("Unblock")]),
     // `chat-settings-auto-send-gifs`
-    ("Automatically send GIFs when selected", &["Animation", "Animations", "Automatically send animation", "Automatically send animations", "Animation picker", "Animation behavior", "Send animation"]),
+    ("Automatically send GIFs when selected", &[msg!("Animation"), msg!("Animations"), msg!("Automatically send animation"), msg!("Automatically send animations"), msg!("Animation picker"), msg!("Animation behavior"), msg!("Send animation")]),
     // `chat-settings-save-gif-favorites`
-    ("Save GIF favorites as saved media", &["Animation", "Animations", "Favorite animation", "Favorite animations", "Animation favorites", "Saved media", "Star animation", "Animation behavior", "Animation saving", "Save animation"]),
+    ("Save GIF favorites as saved media", &[msg!("Animation"), msg!("Animations"), msg!("Favorite animation"), msg!("Favorite animations"), msg!("Animation favorites"), msg!("Saved media"), msg!("Star animation"), msg!("Animation behavior"), msg!("Animation saving"), msg!("Save animation")]),
     // `chat-settings-media-buttons`
-    ("Media buttons", &["Media attachment buttons", "Download button", "Favorite button", "GIF indicator"]),
+    ("Media buttons", &[msg!("Media attachment buttons"), msg!("Download button"), msg!("Favorite button"), msg!("GIF indicator")]),
     // `chat-settings-preupload-attachments`
-    ("Upload attachments before sending", &["Pre-upload attachments", "Early upload", "Attachment upload", "file upload", "Media attachment buttons"]),
+    ("Upload attachments before sending", &[msg!("Pre-upload attachments"), msg!("Early upload"), msg!("Attachment upload"), msg!("file upload"), msg!("Media attachment buttons")]),
     // `chat-settings-strip-tracking`
-    ("Strip tracking parameters from URLs", &["Tracking", "Tracking parameters", "Marketing parameters", "Referral parameters", "Clean link", "Sanitize link", "Strip tracking", "Strip parameters"]),
+    ("Strip tracking parameters from URLs", &[msg!("Tracking"), msg!("Tracking parameters"), msg!("Marketing parameters"), msg!("Referral parameters"), msg!("Clean link"), msg!("Sanitize link"), msg!("Strip tracking"), msg!("Strip parameters")]),
     // `chat-settings-trust-domains`
-    ("Trust all external links", &["Trust all", "Trust all links", "Trusted domains", "Trust domain", "External link warning", "Link warnings"]),
+    ("Trust all external links", &[msg!("Trust all"), msg!("Trust all links"), msg!("Trusted domains"), msg!("Trust domain"), msg!("External link warning"), msg!("Link warnings")]),
     // `chat-settings-message-action-bar`
-    ("Message action bar", &["Action bar", "Message hover", "Hover buttons", "Quick reactions", "Shift expand", "Expand action bar", "More button", "Message buttons"]),
+    ("Message action bar", &[msg!("Action bar"), msg!("Message hover"), msg!("Hover buttons"), msg!("Quick reactions"), msg!("Shift expand"), msg!("Expand action bar"), msg!("More button"), msg!("Message buttons")]),
     // `chat-settings-expression-autocomplete`
-    ("Expression autocomplete", &["Colon autocomplete", "Emoji autocomplete", "Sticker autocomplete", "Saved media"]),
+    ("Expression autocomplete", &[msg!("Colon autocomplete"), msg!("Emoji autocomplete"), msg!("Sticker autocomplete"), msg!("Saved media")]),
     // `chat-settings-input-buttons`
-    ("Message input buttons", &["Composer buttons", "GIF button", "Emoji button", "Send button", "Saved media"]),
+    ("Message input buttons", &[msg!("Composer buttons"), msg!("GIF button"), msg!("Emoji button"), msg!("Send button"), msg!("Saved media")]),
     // `chat-settings-convert-emoticons`
-    ("Turn text smileys into emoji", &["Emoticons", "Emoticon", "ASCII smileys", "Smiley face", "Text replacement", "Emoji autocomplete"]),
+    ("Turn text smileys into emoji", &[msg!("Emoticons"), msg!("Emoticon"), msg!("ASCII smileys"), msg!("Smiley face"), msg!("Text replacement"), msg!("Emoji autocomplete")]),
     // `chat-settings-keep-attachments-on-empty-edit`
-    ("Keep attachments when clearing an edit", &["Empty edit", "Clear message text", "Delete prompt", "Message editing", "Keep attachments"]),
+    ("Keep attachments when clearing an edit", &[msg!("Empty edit"), msg!("Clear message text"), msg!("Delete prompt"), msg!("Message editing"), msg!("Keep attachments")]),
     // `chat-settings-scroll-to-bottom-on-send`
-    ("Scroll to bottom when sending a message", &["Scroll to bottom", "Sent messages"]),
+    ("Scroll to bottom when sending a message", &[msg!("Scroll to bottom"), msg!("Sent messages")]),
     // `chat-settings-skip-mark-all-as-read-confirmation`
-    ("Skip \"Mark all as read\" confirmation", &["Mark all as read", "Mark as read", "Inbox", "Confirmation", "Confirm", "Prompt", "Skip"]),
+    ("Skip \"Mark all as read\" confirmation", &[msg!("Mark all as read"), msg!("Mark as read"), msg!("Inbox"), msg!("Confirmation"), msg!("Confirm"), msg!("Prompt"), msg!("Skip")]),
     // `chat-settings-double-click-message-actions`
-    ("Double-click a message to edit or reply", &["Double-click", "Quick reply", "Message editing"]),
+    ("Double-click a message to edit or reply", &[msg!("Double-click"), msg!("Quick reply"), msg!("Message editing")]),
     // `chat-settings-hide-muted-channels`
-    ("Hide muted channels by default", &["muted", "Muted channels", "Hide muted", "Hide muted channels", "New community muted"]),
+    ("Hide muted channels by default", &[msg!("muted"), msg!("Muted channels"), msg!("Hide muted"), msg!("Hide muted channels"), msg!("New community muted")]),
     // `chat-settings-sequential-file-send`
-    ("Send file messages in order", &["Sequential send", "File ordering", "Ordered upload", "Serial send", "file upload"]),
+    ("Send file messages in order", &[msg!("Sequential send"), msg!("File ordering"), msg!("Ordered upload"), msg!("Serial send"), msg!("file upload")]),
     // `client-developer-mode`
-    ("Developer mode", &["Developer", "Debug", "Copy identifier"]),
+    ("Developer mode", &[msg!("Developer"), msg!("Debug"), msg!("Copy identifier")]),
     // `advanced-autostart`
-    ("Launch Flaxative at login", &["Automatic start", "Launch at login", "Startup", "Desktop startup", "Run at login", "Start with computer", "Boot"]),
+    ("Launch Flaxative at login", &[msg!("Automatic start"), msg!("Launch at login"), msg!("Startup"), msg!("Desktop startup"), msg!("Run at login"), msg!("Start with computer"), msg!("Boot")]),
     // `advanced-start-minimized`
-    ("Start minimized", &["Minimize", "Startup", "Launch at login", "Tray", "Hide window", "Background"]),
+    ("Start minimized", &[msg!("Minimize"), msg!("Startup"), msg!("Launch at login"), msg!("Tray"), msg!("Hide window"), msg!("Background")]),
     // `advanced-remember-window-state`
-    ("Remember window size and position", &["Window", "Window state", "Window size", "Window position", "Remember window", "Desktop window", "Size", "Position", "Bounds"]),
+    ("Remember window size and position", &[msg!("Window"), msg!("Window state"), msg!("Window size"), msg!("Window position"), msg!("Remember window"), msg!("Desktop window"), msg!("Size"), msg!("Position"), msg!("Bounds")]),
     // `advanced-native-title-bar`
-    ("Use the system title bar", &["Title bar", "Native title bar", "Window chrome", "Window decorations", "Frame", "Custom title bar", "Desktop window"]),
+    ("Use the system title bar", &[msg!("Title bar"), msg!("Native title bar"), msg!("Window chrome"), msg!("Window decorations"), msg!("Frame"), msg!("Custom title bar"), msg!("Desktop window")]),
     // `advanced-tray-icon`
-    ("Show system tray icon", &["Tray", "Tray icon", "System tray", "Menu bar", "Status icon", "Notification area", "Desktop window"]),
+    ("Show system tray icon", &[msg!("Tray"), msg!("Tray icon"), msg!("System tray"), msg!("Menu bar"), msg!("Status icon"), msg!("Notification area"), msg!("Desktop window")]),
     // `advanced-minimize-to-tray`
-    ("Minimize to tray", &["Minimize", "Tray", "Hide window", "Background", "Desktop window"]),
+    ("Minimize to tray", &[msg!("Minimize"), msg!("Tray"), msg!("Hide window"), msg!("Background"), msg!("Desktop window")]),
     // `advanced-close-to-tray`
-    ("Close to tray", &["Close", "Tray", "Background", "Keep running", "Exit", "Desktop window"]),
+    ("Close to tray", &[msg!("Close"), msg!("Tray"), msg!("Background"), msg!("Keep running"), msg!("Exit"), msg!("Desktop window")]),
     // `devices-sessions`
-    ("Devices", &["Sessions", "Login", "Active", "Signed in", "Current device", "Other devices", "Linked devices"]),
+    ("Devices", &[msg!("Sessions"), msg!("Login"), msg!("Active"), msg!("Signed in"), msg!("Current device"), msg!("Other devices"), msg!("Linked devices")]),
     // `embed-debugger`
-    ("Embed debugger", &["Developer", "embed", "Unfurl", "URL"]),
+    ("Embed debugger", &[msg!("Developer"), msg!("embed"), msg!("Unfurl"), msg!("URL")]),
     // `gift-inventory`
-    ("Redeem a gift", &["Gifts", "Inventory", "Codes", "Redeem", "Gift codes", "Gift link"]),
+    ("Redeem a gift", &[msg!("Gifts"), msg!("Inventory"), msg!("Codes"), msg!("Redeem"), msg!("Gift codes"), msg!("Gift link")]),
     // `keybinds-shortcuts`
-    ("Shortcuts", &["Keyboard shortcuts", "Hotkeys", "Keyboard", "Keys", "Hotkey", "Shortcut", "Bind", "Bindings", "Quick switcher", "Mark read", "Mark as read", "Mark channel as read", "Bookmark", "Bookmark message", "Pin", "Pins popout", "Inbox", "Inbox popout", "Zoom in", "Zoom out", "Reload", "Navigate"]),
+    ("Shortcuts", &[msg!("Keyboard shortcuts"), msg!("Hotkeys"), msg!("Keyboard"), msg!("Keys"), msg!("Hotkey"), msg!("Shortcut"), msg!("Bind"), msg!("Bindings"), msg!("Quick switcher"), msg!("Mark read"), msg!("Mark as read"), msg!("Mark channel as read"), msg!("Bookmark"), msg!("Bookmark message"), msg!("Pin"), msg!("Pins popout"), msg!("Inbox"), msg!("Inbox popout"), msg!("Zoom in"), msg!("Zoom out"), msg!("Reload"), msg!("Navigate")]),
     // `keybinds-custom`
-    ("Custom shortcuts", &["Add a shortcut", "Reset to defaults", "Disable built-ins", "Sync shortcuts", "Shortcut conflicts"]),
+    ("Custom shortcuts", &[msg!("Add a shortcut"), msg!("Reset to defaults"), msg!("Disable built-ins"), msg!("Sync shortcuts"), msg!("Shortcut conflicts")]),
     // `keybinds-defaults`
-    ("Default shortcuts", &["Built-in shortcuts", "Message shortcuts", "Navigation shortcuts", "Chat shortcuts", "Voice and video shortcuts"]),
+    ("Default shortcuts", &[msg!("Built-in shortcuts"), msg!("Message shortcuts"), msg!("Navigation shortcuts"), msg!("Chat shortcuts"), msg!("Voice and video shortcuts")]),
     // `keybinds-ptt`
-    ("Push to talk", &["Shortcut", "Key"]),
+    ("Push to talk", &[msg!("Shortcut"), msg!("Key")]),
     // `keybinds-mute`
-    ("Toggle mute", &["Mute", "Shortcut"]),
+    ("Toggle mute", &[msg!("Mute"), msg!("Shortcut")]),
     // `keybinds-deafen`
-    ("Toggle deafen", &["Deafen", "Deafen shortcut"]),
+    ("Toggle deafen", &[msg!("Deafen"), msg!("Deafen shortcut")]),
     // `language-locale`
-    ("Interface language", &["Language", "Locale", "Translation", "Localization"]),
+    ("Interface language", &[msg!("Language"), msg!("Locale"), msg!("Translation"), msg!("Localization")]),
+    // `language-regional-format`
+    ("Regional format", &[msg!("Region"), msg!("Number format"), msg!("Locale"), msg!("System time format"), msg!("Browser time format")]),
     // `language-time-format`
-    ("Time format", &["Time", "Twelve-hour", "Twenty-four-hour", "Morning time", "Evening time", "Clock", "Military time", "System time format", "Browser time format", "Locale time format"]),
+    ("Time format", &[msg!("Time"), msg!("Twelve-hour"), msg!("Twenty-four-hour"), msg!("Morning time"), msg!("Evening time"), msg!("Clock"), msg!("Military time"), msg!("System time format"), msg!("Browser time format"), msg!("Locale time format")]),
     // `language-spellcheck`
-    ("Spellcheck", &["Spelling", "Dictionary", "Dictionaries", "Personal dictionary", "Automatic language detection", "Misspelled words"]),
+    ("Spellcheck", &[msg!("Spelling"), msg!("Dictionary"), msg!("Dictionaries"), msg!("Personal dictionary"), msg!("Automatic language detection"), msg!("Misspelled words")]),
     // `linked-accounts-connections`
-    ("Connections", &["Linked accounts", "Linked", "Accounts", "Bluesky", "Domain", "Verify", "Verification", "External", "Social"]),
+    ("Connections", &[msg!("Linked accounts"), msg!("Linked"), msg!("Accounts"), msg!("Bluesky"), msg!("Domain"), msg!("Verify"), msg!("Verification"), msg!("External"), msg!("Social")]),
     // `profile-avatar`
-    ("Avatar", &["Profile picture", "Photo", "Image", "Picture"]),
+    ("Avatar", &[msg!("Profile picture"), msg!("Photo"), msg!("Image"), msg!("Picture")]),
     // `profile-banner`
-    ("Banner", &["Cover", "Header", "Background"]),
+    ("Banner", &[msg!("Cover"), msg!("Header"), msg!("Background")]),
     // `profile-username`
-    ("Username", &["Name", "Display name", "User", "Handle", "Tag"]),
+    ("Username", &[msg!("Name"), msg!("Display name"), msg!("User"), msg!("Handle"), msg!("Tag")]),
     // `profile-display-name`
-    ("Display name", &["Global name", "Profile name", "Name"]),
+    ("Display name", &[msg!("Global name"), msg!("Profile name"), msg!("Name")]),
     // `profile-bio`
-    ("About me", &["Description", "Biography", "Bio", "About"]),
+    ("About me", &[msg!("Description"), msg!("Biography"), msg!("Bio"), msg!("About")]),
     // `profile-accent-color`
-    ("Accent color", &["Accent", "Color", "Theme color", "Profile color"]),
+    ("Accent color", &[msg!("Accent"), msg!("Color"), msg!("Theme color"), msg!("Profile color")]),
     // `profile-pronouns`
-    ("Pronouns", &["Identity", "He", "She", "They"]),
+    ("Pronouns", &[msg!("Identity"), msg!("He"), msg!("She"), msg!("They")]),
     // `profile-type`
-    ("Profile type", &["Global profile", "Community profile", "Per-community profile"]),
+    ("Profile type", &[msg!("Global profile"), msg!("Community profile"), msg!("Per-community profile")]),
     // `profile-community-nickname`
-    ("Community nickname", &["Nickname", "Profile nickname", "Per-community profile"]),
+    ("Community nickname", &[msg!("Nickname"), msg!("Profile nickname"), msg!("Per-community profile")]),
     // `notifications-unread-badge`
-    ("Enable unread message badge", &["unread", "Unread badge", "Unread message badge", "Application icon badge", "Message badge", "Dock badge", "Taskbar badge"]),
+    ("Enable unread message badge", &[msg!("unread"), msg!("Unread badge"), msg!("Unread message badge"), msg!("Application icon badge"), msg!("Message badge"), msg!("Dock badge"), msg!("Taskbar badge")]),
     // `notifications-afk-timeout`
-    ("Push notification inactive timeout", &["Idle", "Idle timeout", "Away", "Inactive", "Inactive timeout", "Mobile push timeout", "Push timeout", "Desktop away"]),
+    ("Push notification inactive timeout", &[msg!("Idle"), msg!("Idle timeout"), msg!("Away"), msg!("Inactive"), msg!("Inactive timeout"), msg!("Mobile push timeout"), msg!("Push timeout"), msg!("Desktop away")]),
     // `notifications-master-volume`
-    ("Master volume", &["Volume", "Output volume", "Notification volume"]),
+    ("Master volume", &[msg!("Volume"), msg!("Output volume"), msg!("Notification volume")]),
     // `voice-video-automatic-gain-control`
-    ("Automatic gain control", &["Gain control", "Microphone gain", "Custom voice processing"]),
+    ("Automatic gain control", &[msg!("Gain control"), msg!("Microphone gain"), msg!("Custom voice processing")]),
     // `voice-video-screen-share-codec`
-    ("Screen share codec", &["Screen sharing codec", "Codec", "Video codec"]),
+    ("Screen share codec", &[msg!("Screen sharing codec"), msg!("Codec"), msg!("Video codec")]),
     // `voice-video-screen-share-av1-opt-in`
-    ("Allow AV1 for screen sharing", &["AV1", "Codec", "Video codec"]),
+    ("Allow AV1 for screen sharing", &[msg!("AV1"), msg!("Codec"), msg!("Video codec")]),
     // `voice-video-screen-share-hevc-opt-in`
-    ("Allow H.265 (HEVC) for screen sharing", &["HEVC", "Codec", "Video codec"]),
+    ("Allow H.265 (HEVC) for screen sharing", &[msg!("HEVC"), msg!("Codec"), msg!("Video codec")]),
     // `voice-video-screen-share-preview-behavior`
-    ("Screen share preview behavior", &["Screen share preview", "Picture-in-picture", "PiP", "Stream preview"]),
+    ("Screen share preview behavior", &[msg!("Screen share preview"), msg!("Picture-in-picture"), msg!("PiP"), msg!("Stream preview")]),
     // `voice-video-screen-share-encoder-controls`
-    ("Screen share encoder controls", &["Encoder path", "Software encoder", "Hardware encoder", "SVC"]),
+    ("Screen share encoder controls", &[msg!("Encoder path"), msg!("Software encoder"), msg!("Hardware encoder"), msg!("SVC")]),
     // This client's own (camera backgrounds spec D11): the original's index has no entry for
     // the button, and Settings has no background row; the button opens "Camera preview",
     // whose Background row chooses the blur or a background.
-    ("Start camera test and configure effects", &["Background", "Blur", "Virtual background", "Camera effects"]),
+    ("Start camera test and configure effects", &[msg!("Background"), msg!("Blur"), msg!("Virtual background"), msg!("Camera effects")]),
 ];

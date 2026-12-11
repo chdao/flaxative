@@ -22,6 +22,7 @@ pub mod menu;
 use flaxative_core::chat::{CopyWhat, EmojiRef, MessageAction, PickTarget};
 use flaxative_core::selectors::message_actions;
 use flaxative_core::{App, MessageState, ReportAction, UserAction};
+use flaxative_i18n::{msg, t};
 use fluxer_proto::{ReactionEmoji, Snowflake};
 use iced::advanced::layout::{self, Layout};
 use iced::advanced::widget::{Operation, Tree, tree};
@@ -163,39 +164,40 @@ impl Outcome {
 }
 
 /// The original's name of an item (`CommonMessageDescriptors.ts`, `MessageActionMenu.tsx`,
-/// `MessageContextMenu.tsx`, `MessageActionBar.tsx`). The quick reactions have none.
+/// `MessageContextMenu.tsx`, `MessageActionBar.tsx`), in the interface language. The quick
+/// reactions have none.
 #[must_use]
-pub const fn label(action: MessageAction) -> &'static str {
-    match action {
-        MessageAction::QuickReactions(_) => "",
-        MessageAction::AddReaction => "Add reaction",
-        MessageAction::ViewReactions => "View reactions",
-        MessageAction::Edit => "Edit message",
-        MessageAction::Reply => "Reply",
-        MessageAction::Forward => "Forward",
-        MessageAction::CreateThread => "Create thread",
-        MessageAction::CopyText => "Copy text",
+pub fn label(action: MessageAction) -> &'static str {
+    t(match action {
+        MessageAction::QuickReactions(_) => return "",
+        MessageAction::AddReaction => msg!("Add reaction"),
+        MessageAction::ViewReactions => msg!("View reactions"),
+        MessageAction::Edit => msg!("Edit message"),
+        MessageAction::Reply => msg!("Reply"),
+        MessageAction::Forward => msg!("Forward"),
+        MessageAction::CreateThread => msg!("Create thread"),
+        MessageAction::CopyText => msg!("Copy text"),
         // `MessageActionMenu.tsx:407-421` (read aloud).
-        MessageAction::SpeakMessage => "Speak message",
-        MessageAction::StopSpeaking => "Stop speaking",
-        MessageAction::Pin => "Pin message",
-        MessageAction::Unpin => "Unpin message",
-        MessageAction::Bookmark => "Bookmark message",
-        MessageAction::RemoveBookmark => "Remove bookmark",
-        MessageAction::MarkUnread => "Mark as unread",
-        MessageAction::CopyLink => "Copy message link",
-        MessageAction::SuppressEmbeds => "Suppress embeds",
-        MessageAction::UnsuppressEmbeds => "Unsuppress embeds",
-        MessageAction::RemoveReactions => "Remove reactions",
-        MessageAction::RemoveAllReactions => "Remove all reactions",
-        MessageAction::Delete => "Delete message",
-        MessageAction::CopyId => "Copy message ID",
-        MessageAction::More => "More",
-        MessageAction::Retry => "Try again",
-        MessageAction::Publish => "Publish",
-        MessageAction::Published => "Published",
-        MessageAction::ReportMessage => "Report message",
-    }
+        MessageAction::SpeakMessage => msg!("Speak message"),
+        MessageAction::StopSpeaking => msg!("Stop speaking"),
+        MessageAction::Pin => msg!("Pin message"),
+        MessageAction::Unpin => msg!("Unpin message"),
+        MessageAction::Bookmark => msg!("Bookmark message"),
+        MessageAction::RemoveBookmark => msg!("Remove bookmark"),
+        MessageAction::MarkUnread => msg!("Mark as unread"),
+        MessageAction::CopyLink => msg!("Copy message link"),
+        MessageAction::SuppressEmbeds => msg!("Suppress embeds"),
+        MessageAction::UnsuppressEmbeds => msg!("Unsuppress embeds"),
+        MessageAction::RemoveReactions => msg!("Remove reactions"),
+        MessageAction::RemoveAllReactions => msg!("Remove all reactions"),
+        MessageAction::Delete => msg!("Delete message"),
+        MessageAction::CopyId => msg!("Copy message ID"),
+        MessageAction::More => msg!("More"),
+        MessageAction::Retry => msg!("Try again"),
+        MessageAction::Publish => msg!("Publish"),
+        MessageAction::Published => msg!("Published"),
+        MessageAction::ReportMessage => msg!("Report message"),
+    })
 }
 
 /// The icon of an item of the bar (`ContextMenuIcons.tsx`, drawn at 20 px).

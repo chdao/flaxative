@@ -3,6 +3,7 @@
 use std::collections::HashMap;
 use std::sync::atomic::{AtomicU32, Ordering};
 
+use flaxative_i18n::t;
 use zbus::Connection;
 use zbus::connection::Builder;
 use zbus::{OwnedObjectPath, Variant};
@@ -56,7 +57,7 @@ impl KeepAwake for SessionBus {
                         &connection,
                         SCREENSAVER,
                         SCREENSAVER_PATH,
-                        &(APP_DISPLAY_NAME, REASON),
+                        &(APP_DISPLAY_NAME, t(REASON)),
                     )
                     .await
                     {
@@ -67,7 +68,7 @@ impl KeepAwake for SessionBus {
                                 &connection,
                                 GNOME_SESSION,
                                 GNOME_SESSION_PATH,
-                                &(APP_ID, 0_u32, REASON, IDLE),
+                                &(APP_ID, 0_u32, t(REASON), IDLE),
                             )
                             .await
                             {
@@ -95,7 +96,7 @@ async fn portal(connection: &Connection) -> zbus::Result<OwnedObjectPath> {
     );
     let options: HashMap<&str, Variant<'_>> = HashMap::from([
         ("handle_token", Variant::from(token.as_str())),
-        ("reason", Variant::from(REASON)),
+        ("reason", Variant::from(t(REASON))),
     ]);
     let reply = connection
         .call_method(

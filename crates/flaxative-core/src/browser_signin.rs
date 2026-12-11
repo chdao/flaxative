@@ -21,6 +21,7 @@
 use std::fmt;
 use std::time::Duration;
 
+use flaxative_i18n::tf;
 use fluxer_proto::models::{format_handoff_code, parse_handoff_code};
 use fluxer_proto::{AuthToken, Endpoints, HandoffInitiateResponse, HandoffStatusResponse};
 use secrecy::SecretString;
@@ -319,7 +320,9 @@ impl BrowserSignIn {
         if self.failures >= MAX_POLL_FAILURES {
             self.stalled = Some(bounded(
                 &match error {
-                    CoreError::Network(detail) => format!("Could not reach the instance: {detail}"),
+                    CoreError::Network(detail) => {
+                        tf!("Could not reach the instance: {detail}", detail = detail)
+                    }
                     other => other.to_string(),
                 },
                 TEXT_MAX,

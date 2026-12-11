@@ -33,6 +33,7 @@ use flaxative_core::shell::{
     Desktop, PortalState, ShellAction, ShellSettingChange, ShortcutAction,
 };
 use flaxative_core::{App, UserAction};
+use flaxative_i18n::t;
 use iced::widget::{Column, Row, column, container, row, space, svg, text};
 use iced::{Border, Center, Color, Fill, Length, Padding, Pixels};
 
@@ -410,7 +411,7 @@ fn rows_card<'a>(rows: &[PortalRow]) -> Element<'a, Message> {
         let trigger: Element<'a, Message> = match &portal_row.trigger {
             Some(trigger) => chip(trigger),
             // `.defaultChipsEmpty`: muted, italic.
-            None => text(core::NOT_ASSIGNED)
+            None => text(t(core::NOT_ASSIGNED))
                 .size(SMALL_SIZE)
                 .font(FONT_SANS_ITALIC)
                 .style(muted)
@@ -510,7 +511,7 @@ fn direct_input_view<'a>(switch: &DirectInputSwitch) -> Element<'a, Message> {
 /// Windows: the title, the hook's state and the elevated-window note.
 fn windows_view<'a>(line: &WindowsLine) -> Element<'a, Message> {
     column![
-        text(core::TITLE)
+        text(t(core::TITLE))
             .size(TITLE_SIZE)
             .line_height(Pixels(TITLE_LINE_HEIGHT))
             .font(FONT_SANS_SEMIBOLD),

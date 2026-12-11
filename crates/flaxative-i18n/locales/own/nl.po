@@ -1,0 +1,2752 @@
+# Machine translated for Flaxative, not reviewed by a native speaker.
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: nl\n"
+
+msgid " - Camera on"
+msgstr " - Camera aan"
+
+msgid "\"Themes\""
+msgstr "\"Thema’s\""
+
+msgid "#000000, rgb(...), red"
+msgstr "#000000, rgb(...), red"
+
+msgid "+{count} more"
+msgstr "+{count} meer"
+
+msgid "1 to 4 letters or digits."
+msgstr "1 tot 4 letters of cijfers."
+
+msgid "3 Billion Devices Run Fluxer."
+msgstr "3 miljard apparaten draaien Fluxer."
+
+msgid "9/10 dentists recommend Fluxer."
+msgstr "9 op de 10 tandartsen raden Fluxer aan."
+
+msgid "A hardware encoder was expected for this codec."
+msgstr "Voor deze codec werd een hardware-encoder verwacht."
+
+msgid "A small panel shows who is in your call and who is talking while another app is in front."
+msgstr "Een klein paneel toont wie er in je gesprek zit en wie er praat terwijl een andere app op de voorgrond staat."
+
+msgid "A tag has at most 4 characters."
+msgstr "Een tag heeft maximaal 4 tekens."
+
+msgid "AV1 (turned off in settings)"
+msgstr "AV1 (uitgeschakeld in instellingen)"
+
+msgid "Add Reaction"
+msgstr "Reactie toevoegen"
+
+msgid "Add a game"
+msgstr "Een game toevoegen"
+
+msgid "Add a shortcut"
+msgstr "Een sneltoets toevoegen"
+
+msgid "Add passkeys in the web app."
+msgstr "Voeg passkeys toe in de web-app."
+
+msgid "Add shortcut"
+msgstr "Sneltoets toevoegen"
+
+msgid "Added"
+msgstr "Toegevoegd"
+
+msgid "Adjust each setting yourself: noise suppression, echo cancellation, and gain."
+msgstr "Pas elke instelling zelf aan: ruisonderdrukking, echo-onderdrukking en versterking."
+
+msgid "Adjust playback speed in"
+msgstr "Pas de afspeelsnelheid aan in"
+
+msgid "Admins paused invites — you can't join right now."
+msgstr "Beheerders hebben uitnodigingen gepauzeerd — je kunt nu niet deelnemen."
+
+msgid "After careful consideration, we have decided we did, in fact, need loading lines."
+msgstr "Na zorgvuldige overweging hebben we besloten dat we toch laadregels nodig hadden."
+
+msgid "Albanian (Albania)"
+msgstr "Albanees (Albanië)"
+
+msgid "Always show spoiler content in channels where you have the \"Manage messages\" permission"
+msgstr "Spoilerinhoud altijd tonen in kanalen waar je de machtiging \"Berichten beheren\" hebt"
+
+msgid "American English"
+msgstr "Amerikaans Engels"
+
+msgid "Animated"
+msgstr "Geanimeerd"
+
+msgid "Animated avatars (GIF, APNG, WebP) are not available on this instance. Upload a static image instead."
+msgstr "Geanimeerde avatars (GIF, APNG, WebP) zijn niet beschikbaar op deze instantie. Upload in plaats daarvan een statische afbeelding."
+
+msgid "Another {productName} window is installing the update."
+msgstr "Een ander {productName}-venster installeert de update."
+
+msgid "Any value from 60 to 63072000 seconds."
+msgstr "Elke waarde van 60 tot 63072000 seconden."
+
+msgid "Approve only on {host}. If the page is on another address, cancel."
+msgstr "Keur alleen goed op {host}. Als de pagina op een ander adres staat, annuleer dan."
+
+msgctxt "calendar-month-short"
+msgid "Apr"
+msgstr "apr"
+
+msgctxt "calendar-month"
+msgid "April"
+msgstr "april"
+
+msgid "Arabic (Egypt)"
+msgstr "Arabisch (Egypte)"
+
+msgid "Arabic (Saudi Arabia)"
+msgstr "Arabisch (Saoedi-Arabië)"
+
+msgid "Arabic (United Arab Emirates)"
+msgstr "Arabisch (Verenigde Arabische Emiraten)"
+
+msgid "Archived"
+msgstr "Gearchiveerd"
+
+msgid "Archived posts are hidden. Start a new post, or show them below."
+msgstr "Gearchiveerde posts zijn verborgen. Start een nieuwe post of toon ze hieronder."
+
+msgid "Are you sure you want to revoke the ban for {username}? They will be able to rejoin the community."
+msgstr "Weet je zeker dat je de ban voor {username} wilt intrekken? Diegene kan dan opnieuw lid worden van de community."
+
+msgid "Aren't you supposed to be sleeping?"
+msgstr "Zou jij niet moeten slapen?"
+
+msgid "Asking the instance for a code…"
+msgstr "De instantie om een code vragen…"
+
+msgid "Asking {host} for a sign-in code…"
+msgstr "{host} om een inlogcode vragen…"
+
+msgctxt "calendar-month-short"
+msgid "Aug"
+msgstr "aug"
+
+msgctxt "calendar-month"
+msgid "August"
+msgstr "augustus"
+
+msgid "Australian English"
+msgstr "Australisch Engels"
+
+msgid "Austrian German"
+msgstr "Oostenrijks Duits"
+
+msgid "Automatic uses the GPU your display is on, then another GPU (discrete before integrated), then the software encoder. A GPU picked here is tried alone, then the software encoder."
+msgstr "Automatisch gebruikt de GPU waarop je scherm draait, dan een andere GPU (eerst discreet, dan geïntegreerd), en daarna de software-encoder. Een hier gekozen GPU wordt alleen geprobeerd, daarna de software-encoder."
+
+msgid "Automatically play GIFs when Fluxer is focused"
+msgstr "GIF’s automatisch afspelen wanneer Fluxer de focus heeft"
+
+msgid "Automatically screen messages for explicit content in channels not marked for mature content."
+msgstr "Berichten automatisch controleren op expliciete inhoud in kanalen die niet als inhoud voor volwassenen zijn gemarkeerd."
+
+msgid "Awning"
+msgstr "Luifel"
+
+msgid "Background effects aren't available right now. Your camera is fully blurred until you choose \"No background\"."
+msgstr "Achtergrondeffecten zijn nu niet beschikbaar. Je camera is volledig vervaagd totdat je \"Geen achtergrond\" kiest."
+
+msgid "Background image is too large. Choose a file smaller than 10 MB."
+msgstr "Achtergrondafbeelding is te groot. Kies een bestand kleiner dan 10 MB."
+
+msgid "Backgrounds"
+msgstr "Achtergronden"
+
+msgid "Badge"
+msgstr "Badge"
+
+msgid "Bangla (Bangladesh)"
+msgstr "Bengaals (Bangladesh)"
+
+msgid "Bangla (India)"
+msgstr "Bengaals (India)"
+
+msgid "Banner and font reset."
+msgstr "Banner en lettertype opnieuw ingesteld."
+
+msgid "Banner blocked in this community."
+msgstr "Banner geblokkeerd in deze community."
+
+msgid "Banner file is too large. Choose a file smaller than {0}."
+msgstr "Bannerbestand is te groot. Kies een bestand kleiner dan {0}."
+
+msgid "Banner name"
+msgstr "Bannernaam"
+
+msgid "Banners"
+msgstr "Banners"
+
+msgid "Banners behind names and custom name fonts in the member list."
+msgstr "Banners achter namen en aangepaste naamlettertypen in de ledenlijst."
+
+msgid "Banners from other communities"
+msgstr "Banners uit andere communities"
+
+msgid "Bans"
+msgstr "Bans"
+
+msgid "Belarusian (Belarus)"
+msgstr "Wit-Russisch (Belarus)"
+
+msgid "Block banner"
+msgstr "Banner blokkeren"
+
+msgid "Block the banner “{banner}” in this community? Everyone wearing it here loses it, and unblocking it later does not give it back."
+msgstr "De banner “{banner}” blokkeren in deze community? Iedereen die hem hier draagt verliest hem, en later deblokkeren geeft hem niet terug."
+
+msgid "Block this banner here"
+msgstr "Deze banner hier blokkeren"
+
+msgid "Block this banner in this community? Everyone wearing it here loses it, and unblocking it later does not give it back."
+msgstr "Deze banner blokkeren in deze community? Iedereen die hem hier draagt verliest hem, en later deblokkeren geeft hem niet terug."
+
+msgid "Block this member's banner here"
+msgstr "De banner van dit lid hier blokkeren"
+
+msgid "Blueprint"
+msgstr "Blauwdruk"
+
+msgid "Borealis"
+msgstr "Noorderlicht"
+
+msgid "Bottom left"
+msgstr "Linksonder"
+
+msgid "Bottom right"
+msgstr "Rechtsonder"
+
+msgid "Brazilian Portuguese"
+msgstr "Braziliaans Portugees"
+
+msgid "British English"
+msgstr "Brits Engels"
+
+msgid "Browse…"
+msgstr "Bladeren…"
+
+msgid "Built-in banners"
+msgstr "Ingebouwde banners"
+
+msgid "Built-in banners are not available on this connection right now."
+msgstr "Ingebouwde banners zijn nu niet beschikbaar via deze verbinding."
+
+msgid "Built-in banners aren't available to you here."
+msgstr "Ingebouwde banners zijn hier niet beschikbaar voor jou."
+
+msgid "Built-in banners aren't shown right now. Members see the banner below instead."
+msgstr "Ingebouwde banners worden nu niet getoond. Leden zien in plaats daarvan de banner hieronder."
+
+msgid "Built-in shortcuts"
+msgstr "Ingebouwde sneltoetsen"
+
+msgid "Bulgarian (Bulgaria)"
+msgstr "Bulgaars (Bulgarije)"
+
+msgid "Camera capture isn't available on this system."
+msgstr "Camera-opname is niet beschikbaar op dit systeem."
+
+msgid "Camera limit reached — up to {voiceChannelCameraUserLimit} people can share video in this channel."
+msgstr "Cameralimiet bereikt — maximaal {voiceChannelCameraUserLimit} personen kunnen video delen in dit kanaal."
+
+msgid "Can't reach the instance"
+msgstr "Kan de instantie niet bereiken"
+
+msgid "Canadian English"
+msgstr "Canadees Engels"
+
+msgid "Canadian French"
+msgstr "Canadees Frans"
+
+msgid "Cancelled: a browser sign-in was started on another account."
+msgstr "Geannuleerd: er is een browserinlog gestart voor een ander account."
+
+msgid "Captured"
+msgstr "Vastgelegd"
+
+msgid "Carbon"
+msgstr "Carbon"
+
+msgid "Catalan (Spain)"
+msgstr "Catalaans (Spanje)"
+
+msgid "Change in Shortcuts"
+msgstr "Wijzigen in Sneltoetsen"
+
+msgid "Change your password in the web app."
+msgstr "Wijzig je wachtwoord in de web-app."
+
+msgid "Change…"
+msgstr "Wijzigen…"
+
+msgid "Channels with threads can't be converted to announcement channels."
+msgstr "Kanalen met threads kunnen niet worden omgezet naar aankondigingskanalen."
+
+msgid "Chat shortcuts"
+msgstr "Chatsneltoetsen"
+
+msgid "Checking the code…"
+msgstr "De code controleren…"
+
+msgid "Chinese (China)"
+msgstr "Chinees (China)"
+
+msgid "Chinese (Hong Kong SAR China)"
+msgstr "Chinees (Hongkong SAR China)"
+
+msgid "Chinese (Taiwan)"
+msgstr "Chinees (Taiwan)"
+
+msgid "Choose a flag…"
+msgstr "Kies een vlag…"
+
+msgid "Choose a sound file."
+msgstr "Kies een geluidsbestand."
+
+msgid "Choose the time zone Fluxer uses to calculate your UTC offset for profile local time."
+msgstr "Kies de tijdzone die Fluxer gebruikt om je UTC-verschil te berekenen voor de lokale tijd op je profiel."
+
+msgid "Cobalt"
+msgstr "Kobalt"
+
+msgid "Communities listed in Explore must scan messages from all members. You can't change this setting while your community is listed in Explore."
+msgstr "Communities die in Ontdekken staan, moeten berichten van alle leden scannen. Je kunt deze instelling niet wijzigen zolang je community in Ontdekken staat."
+
+msgid "Community tag"
+msgstr "Communitytag"
+
+msgid "Community tags"
+msgstr "Communitytags"
+
+msgid "Community tags are not available on this connection right now."
+msgstr "Communitytags zijn nu niet beschikbaar via deze verbinding."
+
+msgid "Congratulations! This is the special rare loading screen message!"
+msgstr "Gefeliciteerd! Dit is het speciale, zeldzame laadschermbericht!"
+
+msgid "Connecting"
+msgstr "Verbinden"
+
+msgid "Connecting to irc.fluxer.com:6667..."
+msgstr "Verbinden met irc.fluxer.com:6667..."
+
+msgid "Connection issues with {host}?"
+msgstr "Verbindingsproblemen met {host}?"
+
+msgid "Contacting the instance…"
+msgstr "Contact opnemen met de instantie…"
+
+msgid "Contours"
+msgstr "Contouren"
+
+msgid "Copies are cleared from the clipboard after 60 seconds."
+msgstr "Kopieën worden na 60 seconden van het klembord gewist."
+
+msgid "Could not block the banner: {reason}"
+msgstr "Kon de banner niet blokkeren: {reason}"
+
+msgid "Could not open the stream's audio device."
+msgstr "Kon het audioapparaat van de stream niet openen."
+
+msgid "Could not reach the instance: {detail}"
+msgstr "Kon de instantie niet bereiken: {detail}"
+
+msgid "Could not reset the banner and font: {reason}"
+msgstr "Kon banner en lettertype niet opnieuw instellen: {reason}"
+
+msgid "Could not save:"
+msgstr "Kon niet opslaan:"
+
+msgid "Couldn't change nickname"
+msgstr "Kon bijnaam niet wijzigen"
+
+msgid "Couldn't download the update"
+msgstr "Kon de update niet downloaden"
+
+msgid "Couldn't download. Try again."
+msgstr "Downloaden mislukt. Probeer het opnieuw."
+
+msgid "Couldn't install the update"
+msgstr "Kon de update niet installeren"
+
+msgid "Couldn't load this tag. Try again in a moment."
+msgstr "Kon deze tag niet laden. Probeer het zo meteen opnieuw."
+
+msgid "Couldn't start signing in with your browser: could not reach the instance ({detail})."
+msgstr "Kon niet beginnen met inloggen via je browser: de instantie was niet bereikbaar ({detail})."
+
+msgid "Couldn't start signing in with your browser: {detail}"
+msgstr "Kon niet beginnen met inloggen via je browser: {detail}"
+
+msgid "Create an invite that never expires (Invites) to offer \"Join\" on the tag card."
+msgstr "Maak een uitnodiging die nooit verloopt (Uitnodigingen) om \"Lid worden\" aan te bieden op de tagkaart."
+
+msgid "Create events"
+msgstr "Evenementen aanmaken"
+
+msgid "Create polls"
+msgstr "Peilingen aanmaken"
+
+msgid "Creating the account…"
+msgstr "Het account aanmaken…"
+
+msgid "Creating the community and everything in it…"
+msgstr "De community en alles erin aanmaken…"
+
+msgid "Crimson"
+msgstr "Karmozijn"
+
+msgid "Croatian (Croatia)"
+msgstr "Kroatisch (Kroatië)"
+
+msgid "Cropping animated {format} files isn't supported yet. The original image will be used."
+msgstr "Bijsnijden van geanimeerde {format}-bestanden wordt nog niet ondersteund. De originele afbeelding wordt gebruikt."
+
+msgid "Current version {version} ({channel})"
+msgstr "Huidige versie {version} ({channel})"
+
+msgid "Custom shortcuts"
+msgstr "Aangepaste sneltoetsen"
+
+msgid "Custom themes are not available in Flaxative yet."
+msgstr "Aangepaste thema’s zijn nog niet beschikbaar in Flaxative."
+
+msgid "Cut to 5:1 from the middle, as members will see it."
+msgstr "Vanuit het midden bijgesneden tot 5:1, zoals leden hem zien."
+
+msgid "Czech (Czechia)"
+msgstr "Tsjechisch (Tsjechië)"
+
+msgid "Danish (Denmark)"
+msgstr "Deens (Denemarken)"
+
+msgid "Deafen shortcut"
+msgstr "Sneltoets voor geluid uitschakelen"
+
+msgctxt "calendar-month-short"
+msgid "Dec"
+msgstr "dec"
+
+msgctxt "calendar-month"
+msgid "December"
+msgstr "december"
+
+msgid "Decoder"
+msgstr "Decoder"
+
+msgid "Default shortcuts"
+msgstr "Standaardsneltoetsen"
+
+msgid "Delete this banner? Everyone wearing it loses it."
+msgstr "Deze banner verwijderen? Iedereen die hem draagt verliest hem."
+
+msgid "Delete user"
+msgstr "Gebruiker verwijderen"
+
+msgid "Delete your banner? It comes off in every community where you wear it."
+msgstr "Je banner verwijderen? Hij verdwijnt in elke community waar je hem draagt."
+
+msgid "Delete {name} from your library? It stops playing wherever it is selected."
+msgstr "{name} uit je bibliotheek verwijderen? Het geluid stopt overal waar het is geselecteerd."
+
+msgid "Detect the games I run"
+msgstr "De games die ik speel detecteren"
+
+msgid "Detection is not available on this system."
+msgstr "Detectie is niet beschikbaar op dit systeem."
+
+msgid "Detection is turned off by the --no-games option."
+msgstr "Detectie is uitgeschakeld door de optie --no-games."
+
+msgid "Detection is turned off for this run of Flaxative."
+msgstr "Detectie is uitgeschakeld voor deze sessie van Flaxative."
+
+msgid "Detection stopped after an error. Turn it off and on again to retry."
+msgstr "Detectie is gestopt na een fout. Schakel het uit en weer in om het opnieuw te proberen."
+
+msgid "Development {product} ({commit})"
+msgstr "Ontwikkelversie {product} ({commit})"
+
+msgid "Did you know that Fluxer spelled backwards makes no sense? Why would you do that?"
+msgstr "Wist je dat Fluxer achterstevoren gespeld nergens op slaat? Waarom zou je dat doen?"
+
+msgid "Direct Messages"
+msgstr "Directe berichten"
+
+msgid "Don't show {name}"
+msgstr "{name} niet tonen"
+
+msgid "Download manually"
+msgstr "Handmatig downloaden"
+
+msgid "Downloading {version}…"
+msgstr "{version} downloaden…"
+
+msgid "Downloading {version}… {percent}%"
+msgstr "{version} downloaden… {percent}%"
+
+msgid "Downloading… {percent}%"
+msgstr "Downloaden… {percent}%"
+
+msgid "Drag to reposition your avatar and use the scroll wheel or pinch to zoom. The recommended minimum size is 256×256 pixels."
+msgstr "Sleep om je avatar te verplaatsen en gebruik het scrollwiel of knijp om te zoomen. De aanbevolen minimale grootte is 256×256 pixels."
+
+msgid "Drag to reposition your banner and use the scroll wheel or pinch to zoom. The recommended minimum size is 680×240 pixels (17:6)."
+msgstr "Sleep om je banner te verplaatsen en gebruik het scrollwiel of knijp om te zoomen. De aanbevolen minimale grootte is 680×240 pixels (17:6)."
+
+msgid "Drag to reposition your banner and use the scroll wheel or pinch to zoom. The recommended minimum size is 960×540 pixels (16:9)."
+msgstr "Sleep om je banner te verplaatsen en gebruik het scrollwiel of knijp om te zoomen. De aanbevolen minimale grootte is 960×540 pixels (16:9)."
+
+msgid "Drag to reposition your community icon and use the scroll wheel or pinch to zoom. The recommended minimum size is 256×256 pixels."
+msgstr "Sleep om je communitypictogram te verplaatsen en gebruik het scrollwiel of knijp om te zoomen. De aanbevolen minimale grootte is 256×256 pixels."
+
+msgid "Drag to reposition your group icon and use the scroll wheel or pinch to zoom. The recommended minimum size is 256×256 pixels."
+msgstr "Sleep om je groepspictogram te verplaatsen en gebruik het scrollwiel of knijp om te zoomen. De aanbevolen minimale grootte is 256×256 pixels."
+
+msgid "Draw the unread badge on the Flaxative taskbar button in dark gray instead of red."
+msgstr "De badge voor ongelezen berichten op de taakbalkknop van Flaxative in donkergrijs tonen in plaats van rood."
+
+msgid "Drawn by Flaxative. People on other apps see the banner below instead."
+msgstr "Getekend door Flaxative. Mensen in andere apps zien in plaats daarvan de banner hieronder."
+
+msgid "Dusk"
+msgstr "Schemering"
+
+msgid "Dutch (Netherlands)"
+msgstr "Nederlands (Nederland)"
+
+msgid "Each key can run only one system-wide shortcut."
+msgstr "Elke toets kan maar één systeembrede sneltoets uitvoeren."
+
+msgid "Edit in Profile settings"
+msgstr "Bewerken in Profielinstellingen"
+
+msgid "Edit shortcut"
+msgstr "Sneltoets bewerken"
+
+msgid "Email or username"
+msgstr "E-mailadres of gebruikersnaam"
+
+msgid "Ember"
+msgstr "Gloed"
+
+msgid "Emerald"
+msgstr "Smaragd"
+
+msgid "Encoder"
+msgstr "Encoder"
+
+msgid "Encoder preference for new screen shares. Prefer hardware uses the GPU's encoder once it has passed a self-test (experimental); Automatic uses software for now."
+msgstr "Encodervoorkeur voor nieuwe schermdeelsessies. Voorkeur voor hardware gebruikt de encoder van de GPU zodra die een zelftest heeft doorstaan (experimenteel); Automatisch gebruikt voorlopig software."
+
+msgid "Encoding GPU"
+msgstr "GPU voor encoderen"
+
+msgid "End-to-end encrypted voice"
+msgstr "End-to-end versleutelde spraak"
+
+msgid "English (India)"
+msgstr "Engels (India)"
+
+msgid "English (Ireland)"
+msgstr "Engels (Ierland)"
+
+msgid "English (New Zealand)"
+msgstr "Engels (Nieuw-Zeeland)"
+
+msgid "English (Philippines)"
+msgstr "Engels (Filipijnen)"
+
+msgid "English (Singapore)"
+msgstr "Engels (Singapore)"
+
+msgid "English (South Africa)"
+msgstr "Engels (Zuid-Afrika)"
+
+msgid "English (United Kingdom)"
+msgstr "Engels (Verenigd Koninkrijk)"
+
+msgid "English (United States)"
+msgstr "Engels (Verenigde Staten)"
+
+msgid "Enter 1 to 4 letters or digits."
+msgstr "Voer 1 tot 4 letters of cijfers in."
+
+msgid "Enter a date as YYYY-MM-DD HH:MM."
+msgstr "Voer een datum in als JJJJ-MM-DD UU:MM."
+
+msgid "Enter a valid username (Username#0000)."
+msgstr "Voer een geldige gebruikersnaam in (Gebruikersnaam#0000)."
+
+msgid "Enter the 6-digit code from your authenticator app or a backup code."
+msgstr "Voer de 6-cijferige code uit je authenticatie-app of een back-upcode in."
+
+msgid "Enter the 6-digit code from your authenticator app or one of your backup codes."
+msgstr "Voer de 6-cijferige code uit je authenticatie-app of een van je back-upcodes in."
+
+msgid "Enter the 6-digit code from your authenticator app."
+msgstr "Voer de 6-cijferige code uit je authenticatie-app in."
+
+msgid "Enter the address of a Fluxer instance, like https://your-instance.example."
+msgstr "Voer het adres van een Fluxer-instantie in, zoals https://your-instance.example."
+
+msgid "Estonian (Estonia)"
+msgstr "Ests (Estland)"
+
+msgid "European Portuguese"
+msgstr "Europees Portugees"
+
+msgid "European Spanish"
+msgstr "Europees Spaans"
+
+msgid "Every build that passes CI. Changes often and may break."
+msgstr "Elke build die door CI komt. Verandert vaak en kan stukgaan."
+
+msgid "Every day I'm fluxin' it."
+msgstr "Elke dag flux ik erop los."
+
+msgid "Every sound except voices: streams, call and notification sounds, soundboard, videos."
+msgstr "Elk geluid behalve stemmen: streams, gespreks- en meldingsgeluiden, soundboard, video’s."
+
+msgid "Everyone in the call"
+msgstr "Iedereen in het gesprek"
+
+msgid "Everyone who joins will have: {permissions}"
+msgstr "Iedereen die lid wordt, krijgt: {permissions}"
+
+msgid "Everything is in flux."
+msgstr "Alles is in flux."
+
+msgid "Experimental on GNOME"
+msgstr "Experimenteel op GNOME"
+
+msgid "Failed to send"
+msgstr "Verzenden mislukt"
+
+msgid "Features of this client that are not finished. They may not work with other clients."
+msgstr "Functies van deze client die nog niet af zijn. Ze werken mogelijk niet met andere clients."
+
+msgctxt "calendar-month-short"
+msgid "Feb"
+msgstr "feb"
+
+msgctxt "calendar-month"
+msgid "February"
+msgstr "februari"
+
+msgid "Feel that? That's Fluxer."
+msgstr "Voel je dat? Dat is Fluxer."
+
+msgid "Filipino (Philippines)"
+msgstr "Filipijns (Filipijnen)"
+
+msgid "Finnish (Finland)"
+msgstr "Fins (Finland)"
+
+msgid "Flag"
+msgstr "Vlag"
+
+msgid "Flag banners are not available on this connection right now."
+msgstr "Vlagbanners zijn nu niet beschikbaar via deze verbinding."
+
+msgid "Flags aren't available on your account right now, so this wasn't saved."
+msgstr "Vlaggen zijn nu niet beschikbaar voor je account, dus dit is niet opgeslagen."
+
+msgid "Flaxative looks at the programs you are running on this computer to see whether one is a game. Nothing leaves this computer unless the next switch is on."
+msgstr "Flaxative kijkt naar de programma’s die op deze computer draaien om te zien of er een game bij zit. Er verlaat niets deze computer, tenzij de volgende schakelaar aan staat."
+
+msgid "Flaxative runs in a sandbox (Flatpak or Snap) and cannot see the programs you run."
+msgstr "Flaxative draait in een sandbox (Flatpak of Snap) en kan de programma’s die je draait niet zien."
+
+msgid "Flemish"
+msgstr "Vlaams"
+
+msgid "Flux capacitors use 99.99% less water than your typical AI data center!"
+msgstr "Fluxcondensatoren gebruiken 99,99% minder water dan je gemiddelde AI-datacenter!"
+
+msgid "Fluxer Plutonium"
+msgstr "Fluxer Plutonium"
+
+msgid "Fluxer is 100% powered by flux capacitors. And furries. We don't forget about the furries."
+msgstr "Fluxer draait voor 100% op fluxcondensatoren. En furries. We vergeten de furries niet."
+
+msgid "For this shortcut, use a single key without Ctrl, Alt or Shift. With a combination, let go of the main key first or the shortcut can stay active."
+msgstr "Gebruik voor deze sneltoets één toets zonder Ctrl, Alt of Shift. Laat bij een combinatie eerst de hoofdtoets los, anders kan de sneltoets actief blijven."
+
+msgid "Forest"
+msgstr "Bos"
+
+msgid "Forwarded from"
+msgstr "Doorgestuurd van"
+
+msgctxt "calendar-weekday-short"
+msgid "Fr"
+msgstr "vr"
+
+msgid "Frames dropped"
+msgstr "Frames verloren"
+
+msgid "Freezes"
+msgstr "Haperingen"
+
+msgid "French (Belgium)"
+msgstr "Frans (België)"
+
+msgid "French (France)"
+msgstr "Frans (Frankrijk)"
+
+msgid "Friends & direct messages"
+msgstr "Vrienden en directe berichten"
+
+msgid "Game activity"
+msgstr "Gameactiviteit"
+
+msgid "Game activity settings"
+msgstr "Instellingen voor gameactiviteit"
+
+msgid "Game consoles: turn off HDCP in the console's settings, or the picture stays black."
+msgstr "Gameconsoles: schakel HDCP uit in de instellingen van de console, anders blijft het beeld zwart."
+
+msgid "Game detection is not available on this system."
+msgstr "Gamedetectie is niet beschikbaar op dit systeem."
+
+msgid "Game detection is turned off by the --no-games option."
+msgstr "Gamedetectie is uitgeschakeld door de optie --no-games."
+
+msgid "Game detection is turned off for this run of Flaxative."
+msgstr "Gamedetectie is uitgeschakeld voor deze sessie van Flaxative."
+
+msgid "Game detection stopped after an error. Turn it off and on again to retry."
+msgstr "Gamedetectie is gestopt na een fout. Schakel het uit en weer in om het opnieuw te proberen."
+
+msgid "Games"
+msgstr "Games"
+
+msgid "Games you play or add appear here."
+msgstr "Games die je speelt of toevoegt, verschijnen hier."
+
+msgid "Gaming preset"
+msgstr "Gamingvoorinstelling"
+
+msgid "German (Germany)"
+msgstr "Duits (Duitsland)"
+
+msgid "Get Plutonium to customize your tag or keep it when changing your username"
+msgstr "Neem Plutonium om je tag aan te passen of te behouden wanneer je je gebruikersnaam wijzigt"
+
+msgid "Global shortcut"
+msgstr "Globale sneltoets"
+
+msgid "Gold"
+msgstr "Goud"
+
+msgid "Grape"
+msgstr "Druif"
+
+msgid "Graphite"
+msgstr "Grafiet"
+
+msgid "Greek (Greece)"
+msgstr "Grieks (Griekenland)"
+
+msgid "Halftone"
+msgstr "Rasterpunt"
+
+msgid "Happy new year 1999!"
+msgstr "Gelukkig nieuwjaar 1999!"
+
+msgid "Hardware encoder unavailable"
+msgstr "Hardware-encoder niet beschikbaar"
+
+msgid "Have you considered touching grass while you wait?"
+msgstr "Heb je erover nagedacht om wat gras aan te raken terwijl je wacht?"
+
+msgid "Heating up the engine."
+msgstr "De motor wordt opgewarmd."
+
+msgid "Hebrew (Israel)"
+msgstr "Hebreeuws (Israël)"
+
+msgid "Hi! I'm a loading screen!"
+msgstr "Hoi! Ik ben een laadscherm!"
+
+msgid "Hide when you got your Operator Pass"
+msgstr "Verbergen wanneer je je Operator Pass hebt gekregen"
+
+msgid "Hindi (India)"
+msgstr "Hindi (India)"
+
+msgid "Holding Shift, Ctrl or Alt blocks this shortcut. Add alternates in your system settings."
+msgstr "Shift, Ctrl of Alt ingedrukt houden blokkeert deze sneltoets. Voeg alternatieven toe in je systeeminstellingen."
+
+msgid "Horizontal offset"
+msgstr "Horizontale verschuiving"
+
+msgid "Hungarian (Hungary)"
+msgstr "Hongaars (Hongarije)"
+
+msgid "Hyprland has no shortcut dialog. Add the lines for your Hyprland version to your Hyprland config and replace KEY with the key you want."
+msgstr "Hyprland heeft geen sneltoetsvenster. Voeg de regels voor jouw Hyprland-versie toe aan je Hyprland-configuratie en vervang KEY door de toets die je wilt."
+
+msgid "Hyprland has no shortcut dialog. Bind the keys in your Hyprland config."
+msgstr "Hyprland heeft geen sneltoetsvenster. Koppel de toetsen in je Hyprland-configuratie."
+
+msgid "I am the one who fluxes."
+msgstr "Ik ben degene die fluxt."
+
+msgid "I am the word"
+msgstr "Ik ben het woord"
+
+msgid "I have a reset link"
+msgstr "Ik heb een resetlink"
+
+msgid "I have a reset link from an admin"
+msgstr "Ik heb een resetlink van een beheerder"
+
+msgid "Icelandic (Iceland)"
+msgstr "IJslands (IJsland)"
+
+msgid "If it smells like chicken, you're holding the soldering iron wrong."
+msgstr "Als het naar kip ruikt, houd je de soldeerbout verkeerd vast."
+
+msgid "If no browser opened, enter the code at:"
+msgstr "Als er geen browser is geopend, voer de code dan in op:"
+
+msgid "If you already have a reset link, from the email or from an admin, paste it here."
+msgstr "Als je al een resetlink hebt, uit de e-mail of van een beheerder, plak hem dan hier."
+
+msgid "If you want to export your data or delete your messages first, please visit User settings > Privacy before proceeding."
+msgstr "Als je eerst je gegevens wilt exporteren of je berichten wilt verwijderen, ga dan naar Gebruikersinstellingen > Privacy voordat je verdergaat."
+
+msgid "Import a template"
+msgstr "Een sjabloon importeren"
+
+msgid "In use as your camera"
+msgstr "In gebruik als je camera"
+
+msgid "Indonesian (Indonesia)"
+msgstr "Indonesisch (Indonesië)"
+
+msgid "Install a font for this language to see it correctly."
+msgstr "Installeer een lettertype voor deze taal om hem correct te zien."
+
+msgid "Install it from the downloaded file to update {productName}."
+msgstr "Installeer het vanuit het gedownloade bestand om {productName} bij te werken."
+
+msgid "Install location"
+msgstr "Installatielocatie"
+
+msgid "Install updates automatically when quitting"
+msgstr "Updates automatisch installeren bij afsluiten"
+
+msgid "Installed"
+msgstr "Geïnstalleerd"
+
+msgid "Installing Fluxer on the nearest smart fridge..."
+msgstr "Fluxer wordt geïnstalleerd op de dichtstbijzijnde slimme koelkast..."
+
+msgid "Installing the update…"
+msgstr "De update installeren…"
+
+msgid "Instance: {host}"
+msgstr "Instantie: {host}"
+
+msgid "Invalid JSON. Paste the full response from the link above."
+msgstr "Ongeldige JSON. Plak de volledige reactie van de link hierboven."
+
+msgid "Invalid code."
+msgstr "Ongeldige code."
+
+msgid "Invalid login or password."
+msgstr "Ongeldige login of ongeldig wachtwoord."
+
+msgid "Invalid or expired code."
+msgstr "Ongeldige of verlopen code."
+
+msgid "Is Fluxer an instrument? No, Fluxer is a communication platform."
+msgstr "Is Fluxer een instrument? Nee, Fluxer is een communicatieplatform."
+
+msgid "Is Fluxer loading? Why are you asking me? I'm just a loading screen!"
+msgstr "Laadt Fluxer? Waarom vraag je dat aan mij? Ik ben maar een laadscherm!"
+
+msgid "Is this thing on?"
+msgstr "Staat dit ding aan?"
+
+msgid "Italian (Italy)"
+msgstr "Italiaans (Italië)"
+
+msgid "Italian (Switzerland)"
+msgstr "Italiaans (Zwitserland)"
+
+msgctxt "calendar-month-short"
+msgid "Jan"
+msgstr "jan"
+
+msgctxt "calendar-month"
+msgid "January"
+msgstr "januari"
+
+msgid "Japanese (Japan)"
+msgstr "Japans (Japan)"
+
+msgid "Join a voice channel to play sounds."
+msgstr "Neem deel aan een spraakkanaal om geluiden af te spelen."
+
+msgid "Join this voice channel and hear others. Denying it along with View channel for @everyone makes the channel private."
+msgstr "Neem deel aan dit spraakkanaal en hoor anderen. Als je dit samen met Kanaal bekijken weigert voor @everyone, wordt het kanaal privé."
+
+msgid "Join voice channels that require end-to-end encryption. Whether others hear you has not been verified with the other Fluxer apps. Changing this reconnects to the server."
+msgstr "Neem deel aan spraakkanalen die end-to-end versleuteling vereisen. Of anderen je horen, is niet geverifieerd met de andere Fluxer-apps. Als je dit wijzigt, wordt opnieuw verbinding gemaakt met de server."
+
+msgid "Joined Fluxer"
+msgstr "Lid van Fluxer sinds"
+
+msgctxt "calendar-month-short"
+msgid "Jul"
+msgstr "jul"
+
+msgctxt "calendar-month"
+msgid "July"
+msgstr "juli"
+
+msgctxt "calendar-month-short"
+msgid "Jun"
+msgstr "jun"
+
+msgctxt "calendar-month"
+msgid "June"
+msgstr "juni"
+
+msgid "Keyboard access couldn't start. Shortcuts only work while {productName} is focused."
+msgstr "Toetsenbordtoegang kon niet starten. Sneltoetsen werken alleen terwijl {productName} de focus heeft."
+
+msgid "Korean (South Korea)"
+msgstr "Koreaans (Zuid-Korea)"
+
+msgid "Latin American Spanish"
+msgstr "Latijns-Amerikaans Spaans"
+
+msgid "Latvian (Latvia)"
+msgstr "Lets (Letland)"
+
+msgid "Launch Flaxative at login"
+msgstr "Flaxative starten bij inloggen"
+
+msgid "Layer received"
+msgstr "Laag ontvangen"
+
+msgid "Layers"
+msgstr "Lagen"
+
+msgid "Left out"
+msgstr "Weggelaten"
+
+msgid "Let companion apps control your voice"
+msgstr "Companion-apps je spraak laten bedienen"
+
+msgid "Let members wear this community's banners elsewhere"
+msgstr "Leden de banners van deze community elders laten dragen"
+
+msgid "Let the desktop draw the window's title bar and buttons instead of the app. On by default under tiling window managers."
+msgstr "Laat de desktop de titelbalk en knoppen van het venster tekenen in plaats van de app. Standaard aan onder tegelende vensterbeheerders."
+
+msgid "Lets {productName} read your keyboard directly. Turn this off to set up shortcuts through your desktop instead."
+msgstr "Laat {productName} je toetsenbord rechtstreeks lezen. Schakel dit uit om sneltoetsen in plaats daarvan via je desktop in te stellen."
+
+msgid "Listen to this device"
+msgstr "Naar dit apparaat luisteren"
+
+msgid "Lithuanian (Lithuania)"
+msgstr "Litouws (Litouwen)"
+
+msgid "Loading invites…"
+msgstr "Uitnodigingen laden…"
+
+msgid "Log in"
+msgstr "Inloggen"
+
+msgid "Logging in…"
+msgstr "Inloggen…"
+
+msgid "Login failed: {detail}"
+msgstr "Inloggen mislukt: {detail}"
+
+msgid "Malay (Malaysia)"
+msgstr "Maleis (Maleisië)"
+
+msgid "Manage events"
+msgstr "Evenementen beheren"
+
+msgctxt "calendar-month-short"
+msgid "Mar"
+msgstr "mrt"
+
+msgctxt "calendar-month"
+msgid "March"
+msgstr "maart"
+
+msgctxt "calendar-month"
+msgid "May"
+msgstr "mei"
+
+msgctxt "calendar-month-short"
+msgid "May"
+msgstr "mei"
+
+msgid "May cause compatibility issues for viewers. We’re working on improving this."
+msgstr "Kan compatibiliteitsproblemen veroorzaken voor kijkers. We werken eraan om dit te verbeteren."
+
+msgid "Member wasn't found in this community."
+msgstr "Lid is niet gevonden in deze community."
+
+msgid "Members can upload a banner of their own and wear it in every community that shows them. Turn this off to show only instance and community banners here. Choices are kept."
+msgstr "Leden kunnen een eigen banner uploaden en die dragen in elke community die hem toont. Schakel dit uit om hier alleen banners van de instantie en de community te tonen. Keuzes blijven bewaard."
+
+msgid "Members can wear a banner from another community they belong to. Turn this off to show no banner from other communities here. Choices are kept."
+msgstr "Leden kunnen een banner dragen uit een andere community waar ze lid van zijn. Schakel dit uit om hier geen banners uit andere communities te tonen. Keuzes blijven bewaard."
+
+msgid "Members can wear the flag of a country or region behind their name. Turn this off to show their banner instead here. Choices are kept."
+msgstr "Leden kunnen de vlag van een land of regio achter hun naam dragen. Schakel dit uit om hier in plaats daarvan hun banner te tonen. Keuzes blijven bewaard."
+
+msgid "Members can wear the tag of another community after their name. Turn this off to show only this community's tag here. Choices are kept."
+msgstr "Leden kunnen de tag van een andere community achter hun naam dragen. Schakel dit uit om hier alleen de tag van deze community te tonen. Keuzes blijven bewaard."
+
+msgid "Members can wear this community's banners behind their name in the member list, here and in the other communities they are in. Banners are cut to 5:1 from the middle."
+msgstr "Leden kunnen de banners van deze community achter hun naam dragen in de ledenlijst, hier en in de andere communities waar ze lid van zijn. Banners worden vanuit het midden bijgesneden tot 5:1."
+
+msgid "Members can wear this community's banners in their other communities, where people outside it see the picture. Turning this off takes them off everywhere else."
+msgstr "Leden kunnen de banners van deze community dragen in hun andere communities, waar mensen van buiten de afbeelding zien. Als je dit uitschakelt, verdwijnen ze overal elders."
+
+msgid "Members can wear this community's tag after their name, in every community and in direct messages."
+msgstr "Leden kunnen de tag van deze community achter hun naam dragen, in elke community en in directe berichten."
+
+msgid "Members can't wear these banners here, and anyone wearing one here loses it. To block a banner, right-click a member who wears it and choose \"Block this banner here\"."
+msgstr "Leden kunnen deze banners hier niet dragen, en wie er hier een draagt, verliest hem. Om een banner te blokkeren, klik je met de rechtermuisknop op een lid dat hem draagt en kies je \"Deze banner hier blokkeren\"."
+
+msgid "Members with \"Pin messages\" can pin messages for everyone."
+msgstr "Leden met \"Berichten vastzetten\" kunnen berichten voor iedereen vastzetten."
+
+msgid "Mention @everyone?"
+msgstr "@everyone vermelden?"
+
+msgid "Mention @here?"
+msgstr "@here vermelden?"
+
+msgid "Message shortcuts"
+msgstr "Berichtsneltoetsen"
+
+msgid "Mexican Spanish"
+msgstr "Mexicaans Spaans"
+
+msgid "Mic sensitivity"
+msgstr "Microfoongevoeligheid"
+
+msgctxt "calendar-weekday-short"
+msgid "Mo"
+msgstr "ma"
+
+msgid "Muted while recording"
+msgstr "Gedempt tijdens opnemen"
+
+msgid "Muted, {audio}"
+msgstr "Gedempt, {audio}"
+
+msgid "My current stream settings"
+msgstr "Mijn huidige streaminstellingen"
+
+msgid "Name banner"
+msgstr "Naambanner"
+
+msgid "Name banner — shown here when your own banner isn't"
+msgstr "Naambanner — hier getoond wanneer je eigen banner niet wordt getoond"
+
+msgid "Name banners"
+msgstr "Naambanners"
+
+msgid "Name font"
+msgstr "Naamlettertype"
+
+msgid "Name style"
+msgstr "Naamstijl"
+
+msgid "Name to show"
+msgstr "Weer te geven naam"
+
+msgid "Name your banner"
+msgstr "Geef je banner een naam"
+
+msgid "Navigation shortcuts"
+msgstr "Navigatiesneltoetsen"
+
+msgid "Needs game detection (Privacy & safety → Game activity)"
+msgstr "Vereist gamedetectie (Privacy en veiligheid → Gameactiviteit)"
+
+msgid "New: show the game you're playing"
+msgstr "Nieuw: toon de game die je speelt"
+
+msgid "Next asks {theOtherPlatform} for this template's public outline once. {theOtherPlatform} sees your IP address, as any website does. No account data is sent. You'll see what will be created before anything is."
+msgstr "Volgende vraagt {theOtherPlatform} één keer om de openbare opzet van dit sjabloon. {theOtherPlatform} ziet je IP-adres, zoals elke website. Er worden geen accountgegevens verzonden. Je ziet wat er wordt aangemaakt voordat er iets wordt aangemaakt."
+
+msgid "Nickname, avatar, banner, bio, pronouns and accent color"
+msgstr "Bijnaam, avatar, banner, bio, voornaamwoorden en accentkleur"
+
+msgid "Nightly"
+msgstr "Nightly"
+
+msgid "No Notifications"
+msgstr "Geen meldingen"
+
+msgid "No badge"
+msgstr "Geen badge"
+
+msgid "No banners are blocked."
+msgstr "Er zijn geen banners geblokkeerd."
+
+msgid "No country or region matches."
+msgstr "Geen land of regio komt overeen."
+
+msgid "No data available"
+msgstr "Geen gegevens beschikbaar"
+
+msgid "No game detected"
+msgstr "Geen game gedetecteerd"
+
+msgid "No invisible or formatting characters."
+msgstr "Geen onzichtbare tekens of opmaaktekens."
+
+msgid "No invite"
+msgstr "Geen uitnodiging"
+
+msgid "No keycaps, circled letters or struck-through letters."
+msgstr "Geen toetsletters, omcirkelde letters of doorgestreepte letters."
+
+msgid "No picture from this device. Check that the source is on and that HDCP is off."
+msgstr "Geen beeld van dit apparaat. Controleer of de bron aan staat en HDCP uit staat."
+
+msgid "No running program matches."
+msgstr "Geen draaiend programma komt overeen."
+
+msgid "No running programs to add."
+msgstr "Geen draaiende programma’s om toe te voegen."
+
+msgid "No shortcut is set to work system-wide."
+msgstr "Er is geen sneltoets ingesteld die systeembreed werkt."
+
+msgid "No shortcut set"
+msgstr "Geen sneltoets ingesteld"
+
+msgid "No soldering skills required!"
+msgstr "Geen soldeerkunsten vereist!"
+
+msgid "No stable release yet"
+msgstr "Nog geen stabiele release"
+
+msgid "No thanks"
+msgstr "Nee, bedankt"
+
+msgid "None of your communities has a tag yet."
+msgstr "Geen van je communities heeft al een tag."
+
+msgid "Norwegian Bokmål (Norway)"
+msgstr "Noors Bokmål (Noorwegen)"
+
+msgid "Not available in Flaxative yet."
+msgstr "Nog niet beschikbaar in Flaxative."
+
+msgid "Not available in a development build."
+msgstr "Niet beschikbaar in een ontwikkelversie."
+
+msgid "Not shown over games in exclusive fullscreen. Use borderless or windowed mode."
+msgstr "Wordt niet getoond boven games in exclusief volledig scherm. Gebruik randloze of venstermodus."
+
+msgid "Not shown while you are invisible"
+msgstr "Niet getoond terwijl je onzichtbaar bent"
+
+msgctxt "calendar-month-short"
+msgid "Nov"
+msgstr "nov"
+
+msgctxt "calendar-month"
+msgid "November"
+msgstr "november"
+
+msgid "Now"
+msgstr "Nu"
+
+msgid "Now supports sending messages over the Internet!"
+msgstr "Ondersteunt nu het verzenden van berichten via het internet!"
+
+msgid "Nu är det dags för en fika."
+msgstr "Nu är det dags för en fika."
+
+msgid "Ocean"
+msgstr "Oceaan"
+
+msgctxt "calendar-month-short"
+msgid "Oct"
+msgstr "okt"
+
+msgctxt "calendar-month"
+msgid "October"
+msgstr "oktober"
+
+msgid "Offer 'Stream <game>' while I'm in a voice channel"
+msgstr "‘Stream <game>’ aanbieden terwijl ik in een spraakkanaal zit"
+
+msgid "On KDE Plasma, push-to-talk through your desktop can let go when you press another key. For dependable push-to-talk, turn on direct input device access."
+msgstr "Op KDE Plasma kan push-to-talk via je desktop loslaten wanneer je een andere toets indrukt. Schakel directe toegang tot invoerapparaten in voor betrouwbare push-to-talk."
+
+msgid "On, {audio}"
+msgstr "Aan, {audio}"
+
+msgid "On, {bitrate}, {audio}"
+msgstr "Aan, {bitrate}, {audio}"
+
+msgid "One account's saved data could not be read, so its drafts and preferences won't be saved this time. Everything else is saved. Flaxative will try again the next time it starts."
+msgstr "De opgeslagen gegevens van één account konden niet worden gelezen, dus de concepten en voorkeuren ervan worden deze keer niet opgeslagen. Al het andere wordt wel opgeslagen. Flaxative probeert het opnieuw bij de volgende start."
+
+msgid "One or more files you're trying to upload exceed the maximum size limit of {maxSizeFormatted} per file. This limit is configured by your instance administrator."
+msgstr "Een of meer bestanden die je probeert te uploaden, overschrijden de maximale grootte van {maxSizeFormatted} per bestand. Deze limiet is ingesteld door de beheerder van je instantie."
+
+msgid "Only available for an installed build."
+msgstr "Alleen beschikbaar voor een geïnstalleerde build."
+
+msgid "Only letters and digits (no spaces, punctuation or emoji)."
+msgstr "Alleen letters en cijfers (geen spaties, leestekens of emoji)."
+
+msgid "Only people speaking"
+msgstr "Alleen mensen die praten"
+
+msgid "Only report what you honestly believe breaks the rules. Misusing reports goes against our"
+msgstr "Meld alleen iets waarvan je oprecht denkt dat het de regels overtreedt. Misbruik van meldingen gaat in tegen onze"
+
+msgid "Only while Flaxative is not focused"
+msgstr "Alleen wanneer Flaxative niet de focus heeft"
+
+msgid "Only while a game is running"
+msgstr "Alleen terwijl er een game draait"
+
+msgid "Only you can see this"
+msgstr "Alleen jij kunt dit zien"
+
+msgid "Only you can see this — this server does not support game activity"
+msgstr "Alleen jij kunt dit zien — deze server ondersteunt geen gameactiviteit"
+
+msgid "Open folder"
+msgstr "Map openen"
+
+msgid "Open template document"
+msgstr "Sjabloondocument openen"
+
+msgid "Open the set-up again: the secret is gone."
+msgstr "Open de configuratie opnieuw: het geheim is verdwenen."
+
+msgid "Opens your system's screen sharing dialog"
+msgstr "Opent het systeemvenster voor scherm delen"
+
+msgid "Other people can only see your current UTC offset when you choose to share profile local time. They do not see your exact time zone identifier, such as America/New_York. Fluxer stores that identifier only so the offset can update automatically when daylight saving time changes."
+msgstr "Anderen kunnen alleen je huidige UTC-verschil zien wanneer je ervoor kiest de lokale tijd op je profiel te delen. Ze zien je exacte tijdzone-ID niet, zoals America/New_York. Fluxer slaat die ID alleen op zodat het verschil automatisch kan worden bijgewerkt wanneer de zomertijd verandert."
+
+msgid "Other settings"
+msgstr "Overige instellingen"
+
+msgid "Others see 'Playing <game>' and since when. For Steam games, Flaxative also tells the server which Steam game it is, so its icon can be shown. Nothing else is sent."
+msgstr "Anderen zien ‘Speelt <game>’ en sinds wanneer. Voor Steam-games vertelt Flaxative de server ook welke Steam-game het is, zodat het pictogram kan worden getoond. Er wordt niets anders verzonden."
+
+msgid "Others see 'Playing <game>' and since when. Nothing else is sent."
+msgstr "Anderen zien ‘Speelt <game>’ en sinds wanneer. Er wordt niets anders verzonden."
+
+msgid "Overlay"
+msgstr "Overlay"
+
+msgid "Packets lost"
+msgstr "Pakketten verloren"
+
+msgid "Paste a {theOtherPlatform} template link to import its structure into a new community."
+msgstr "Plak een sjabloonlink van {theOtherPlatform} om de structuur ervan in een nieuwe community te importeren."
+
+msgid "Paste from clipboard"
+msgstr "Plakken van klembord"
+
+msgid "Paste the password reset link an admin of this instance gave you."
+msgstr "Plak de link om je wachtwoord opnieuw in te stellen die een beheerder van deze instantie je heeft gegeven."
+
+msgid "Path to an MP3, OGG, M4A or WAV file, or drop one here"
+msgstr "Pad naar een MP3-, OGG-, M4A- of WAV-bestand, of zet er hier een neer"
+
+msgid "Pause preview when Fluxer isn’t focused"
+msgstr "Voorvertoning pauzeren wanneer Fluxer niet de focus heeft"
+
+msgid "Pearl"
+msgstr "Parel"
+
+msgid "People using the web app don't see game activity yet."
+msgstr "Mensen die de web-app gebruiken, zien gameactiviteit nog niet."
+
+msgid "People who already loaded it may still have a copy."
+msgstr "Mensen die het al hebben geladen, hebben mogelijk nog een kopie."
+
+msgid "Permissions Fluxer doesn't have: {listed}"
+msgstr "Machtigingen die Fluxer niet heeft: {listed}"
+
+msgid "Personal Notes"
+msgstr "Persoonlijke notities"
+
+msgid "Personal name banners are not available on this connection right now."
+msgstr "Persoonlijke naambanners zijn nu niet beschikbaar via deze verbinding."
+
+msgid "Pick a date after the after date."
+msgstr "Kies een datum na de na-datum."
+
+msgid "Pick a program that is running now. Flaxative shows it as a game whenever it runs."
+msgstr "Kies een programma dat nu draait. Flaxative toont het als game wanneer het draait."
+
+msgid "Playing"
+msgstr "Speelt"
+
+msgid "Playing {name}"
+msgstr "Speelt {name}"
+
+msgid "Please do not the Fluxer."
+msgstr "Gelieve de Fluxer niet te."
+
+msgid "Please enjoy this loading quote while you wait."
+msgstr "Geniet van dit laadcitaat terwijl je wacht."
+
+msgid "Please enter a URL."
+msgstr "Voer een URL in."
+
+msgid "Please fill out this field."
+msgstr "Vul dit veld in."
+
+msgid "Polish (Poland)"
+msgstr "Pools (Polen)"
+
+msgid "Pong!"
+msgstr "Pong!"
+
+msgid "Posts show up here once they are archived."
+msgstr "Posts verschijnen hier zodra ze zijn gearchiveerd."
+
+msgid "Prefer hardware (experimental)"
+msgstr "Voorkeur voor hardware (experimenteel)"
+
+msgid "Press a key or mouse button to bind. Escape cancels."
+msgstr "Druk op een toets of muisknop om te koppelen. Escape annuleert."
+
+msgid "Press a shortcut…"
+msgstr "Druk op een sneltoets…"
+
+msgid "Preview of your banner, cut to 5:1 from the middle"
+msgstr "Voorvertoning van je banner, vanuit het midden bijgesneden tot 5:1"
+
+msgid "Push-to-talk only works while {productName} is focused because your desktop didn't set up system-wide shortcuts."
+msgstr "Push-to-talk werkt alleen terwijl {productName} de focus heeft, omdat je desktop geen systeembrede sneltoetsen heeft ingesteld."
+
+msgid "Push-to-talk only works while {productName} is focused until you set up system-wide shortcuts."
+msgstr "Push-to-talk werkt alleen terwijl {productName} de focus heeft, totdat je systeembrede sneltoetsen instelt."
+
+msgid "Quality limit"
+msgstr "Kwaliteitslimiet"
+
+msgid "Read messages aloud with a lifelike voice that runs on this device. The voice model (92 MB) downloads the first time it is needed."
+msgstr "Lees berichten voor met een levensechte stem die op dit apparaat draait. Het stemmodel (92 MB) wordt gedownload wanneer het voor het eerst nodig is."
+
+msgid "Reading the picture…"
+msgstr "De afbeelding lezen…"
+
+msgid "Reading the statistics…"
+msgstr "De statistieken lezen…"
+
+msgid "Recipients will be taken to"
+msgstr "Ontvangers worden doorgestuurd naar"
+
+msgid "Registration is currently closed. Use a registration link from an admin to create an account."
+msgstr "Registratie is momenteel gesloten. Gebruik een registratielink van een beheerder om een account aan te maken."
+
+msgid "Reject"
+msgstr "Weigeren"
+
+msgid "Releases marked stable by hand."
+msgstr "Releases die handmatig als stabiel zijn gemarkeerd."
+
+msgid "Remember to hydrate! Or don't, I'm not the boss of you."
+msgstr "Vergeet niet te drinken! Of niet, ik ben je baas niet."
+
+msgid "Remove account"
+msgstr "Account verwijderen"
+
+msgid "Remove built-in banner"
+msgstr "Ingebouwde banner verwijderen"
+
+msgid "Remove flag"
+msgstr "Vlag verwijderen"
+
+msgid "Remove tag"
+msgstr "Tag verwijderen"
+
+msgid "Remove the followed channels posting here before converting it to an announcement channel."
+msgstr "Verwijder de gevolgde kanalen die hier posten voordat je het omzet naar een aankondigingskanaal."
+
+msgid "Remove these from @everyone"
+msgstr "Deze verwijderen bij @everyone"
+
+msgid "Remove this account"
+msgstr "Dit account verwijderen"
+
+msgid "Remove when you first bought {product} from your badge"
+msgstr "Verwijder van je badge wanneer je {product} voor het eerst hebt gekocht"
+
+msgid "Remove {name}"
+msgstr "{name} verwijderen"
+
+msgid "Removed Herobrine."
+msgstr "Herobrine verwijderd."
+
+msgid "Replace…"
+msgstr "Vervangen…"
+
+msgid "Replacing…"
+msgstr "Bezig met vervangen…"
+
+msgid "Requires Plutonium"
+msgstr "Vereist Plutonium"
+
+msgid "Reset banner and font"
+msgstr "Banner en lettertype opnieuw instellen"
+
+msgid "Reset banner, font and flag"
+msgstr "Banner, lettertype en vlag opnieuw instellen"
+
+msgid "Resetting your password…"
+msgstr "Je wachtwoord opnieuw instellen…"
+
+msgid "Restart"
+msgstr "Opnieuw starten"
+
+msgid "Restart to update?"
+msgstr "Opnieuw starten om bij te werken?"
+
+msgid "Revoked ban for {username}"
+msgstr "Ban voor {username} ingetrokken"
+
+msgid "Roles with Administrator: {roles}"
+msgstr "Rollen met Beheerder: {roles}"
+
+msgid "Romanian (Romania)"
+msgstr "Roemeens (Roemenië)"
+
+msgid "Round trip"
+msgstr "Retourtijd"
+
+msgid "Run the installer once to install {productName}; after that it updates itself."
+msgstr "Voer het installatieprogramma één keer uit om {productName} te installeren; daarna werkt het zichzelf bij."
+
+msgid "Russian (Russia)"
+msgstr "Russisch (Rusland)"
+
+msgctxt "calendar-weekday-short"
+msgid "Sa"
+msgstr "za"
+
+msgid "Same as output device"
+msgstr "Zelfde als uitvoerapparaat"
+
+msgid "Save without it"
+msgstr "Opslaan zonder"
+
+msgid "Save without the flag"
+msgstr "Opslaan zonder de vlag"
+
+msgid "Saved to Downloads:"
+msgstr "Opgeslagen in Downloads:"
+
+msgid "Saved:"
+msgstr "Opgeslagen:"
+
+msgid "Search countries and regions"
+msgstr "Landen en regio’s zoeken"
+
+msgid "Search emoji"
+msgstr "Emoji zoeken"
+
+msgid "Search running programs"
+msgstr "Draaiende programma’s zoeken"
+
+msgid "See this channel. Denying it for @everyone makes the channel private."
+msgstr "Dit kanaal zien. Als je dit weigert voor @everyone, wordt het kanaal privé."
+
+msgid "Send voice messages"
+msgstr "Spraakberichten verzenden"
+
+msgid "Sensitivity"
+msgstr "Gevoeligheid"
+
+msgctxt "calendar-month-short"
+msgid "Sep"
+msgstr "sep"
+
+msgctxt "calendar-month"
+msgid "September"
+msgstr "september"
+
+msgid "Serbian (Serbia)"
+msgstr "Servisch (Servië)"
+
+msgid "Set voice channel status"
+msgstr "Status van spraakkanaal instellen"
+
+msgid "Set your time zone once so Fluxer can keep your UTC offset current when daylight saving time changes. Other people can only see your UTC offset, not your exact time zone identifier."
+msgstr "Stel je tijdzone één keer in zodat Fluxer je UTC-verschil actueel kan houden wanneer de zomertijd verandert. Anderen kunnen alleen je UTC-verschil zien, niet je exacte tijdzone-ID."
+
+msgid "Share a capture device…"
+msgstr "Een opnameapparaat delen…"
+
+msgid "Sharp text at 720p, up to 30 FPS"
+msgstr "Scherpe tekst op 720p, tot 30 FPS"
+
+msgid "Sharp text at up to 4K, up to 15 FPS"
+msgstr "Scherpe tekst tot 4K, tot 15 FPS"
+
+msgid "Shortcut badges"
+msgstr "Sneltoetsbadges"
+
+msgid "Shortcut conflicts"
+msgstr "Sneltoetsconflicten"
+
+msgid "Shortcuts are paused while recording."
+msgstr "Sneltoetsen zijn gepauzeerd tijdens het opnemen."
+
+msgid "Shortcuts don't reach a window running as administrator unless Flaxative runs as administrator too."
+msgstr "Sneltoetsen bereiken geen venster dat als beheerder draait, tenzij Flaxative ook als beheerder draait."
+
+msgid "Show"
+msgstr "Tonen"
+
+msgid "Show a preview"
+msgstr "Een voorvertoning tonen"
+
+msgid "Show a voice overlay over games"
+msgstr "Een spraakoverlay boven games tonen"
+
+msgid "Show all ({count})"
+msgstr "Alle tonen ({count})"
+
+msgid "Show all changes"
+msgstr "Alle wijzigingen tonen"
+
+msgid "Show archived posts"
+msgstr "Gearchiveerde posts tonen"
+
+msgid "Show as activity"
+msgstr "Tonen als activiteit"
+
+msgid "Show banners from other communities"
+msgstr "Banners uit andere communities tonen"
+
+msgid "Show camera and stream marks"
+msgstr "Camera- en streammarkeringen tonen"
+
+msgid "Show community tags"
+msgstr "Communitytags tonen"
+
+msgid "Show fewer changes"
+msgstr "Minder wijzigingen tonen"
+
+msgid "Show flag banners"
+msgstr "Vlagbanners tonen"
+
+msgid "Show how long I've been playing"
+msgstr "Tonen hoe lang ik al speel"
+
+msgid "Show in screen captures"
+msgstr "Tonen in schermopnamen"
+
+msgid "Show keyboard shortcuts list"
+msgstr "Lijst met sneltoetsen tonen"
+
+msgid "Show large"
+msgstr "Groot tonen"
+
+msgid "Show less"
+msgstr "Minder tonen"
+
+msgid "Show member name styles"
+msgstr "Naamstijlen van leden tonen"
+
+msgid "Show members' own banners"
+msgstr "Eigen banners van leden tonen"
+
+msgid "Show myself"
+msgstr "Mezelf tonen"
+
+msgid "Show other communities' tags"
+msgstr "Tags van andere communities tonen"
+
+msgid "Show the ID of each voice connection next to people in calls and in voice channels. With it off, each device is named by its type instead."
+msgstr "Toon de ID van elke spraakverbinding naast mensen in gesprekken en in spraakkanalen. Als dit uit staat, wordt elk apparaat in plaats daarvan naar zijn type genoemd."
+
+msgid "Show the full-color Flaxative icon instead of a monochrome one that matches your taskbar."
+msgstr "Toon het Flaxative-pictogram in volle kleur in plaats van een monochroom pictogram dat bij je taakbalk past."
+
+msgid "Show what I'm playing to others"
+msgstr "Aan anderen tonen wat ik speel"
+
+msgid "Show when someone joins or leaves"
+msgstr "Tonen wanneer iemand deelneemt of vertrekt"
+
+msgid "Showing or sharing video"
+msgstr "Video tonen of delen"
+
+msgid "Showing {displayed} of {totalCount, plural, one {{total} total member} other {{total} total members}}"
+msgstr "{displayed} van {totalCount, plural, one {{total} lid in totaal} other {{total} leden in totaal}} getoond"
+
+msgid "Sign in at {host} in your browser and approve this app. Check that the page shows this code:"
+msgstr "Log in op {host} in je browser en keur deze app goed. Controleer of de pagina deze code toont:"
+
+msgid "Skip the system leave notice — nobody gets pinged."
+msgstr "Sla de systeemmelding over het vertrek over — niemand krijgt een ping."
+
+msgid "Slovak (Slovakia)"
+msgstr "Slowaaks (Slowakije)"
+
+msgid "Slovenian (Slovenia)"
+msgstr "Sloveens (Slovenië)"
+
+msgid "Slow down — wait a moment before trying again."
+msgstr "Rustig aan — wacht even voordat je het opnieuw probeert."
+
+msgid "Slow mode lowered to 6 hours in {count, plural, one {# channel} other {# channels}}"
+msgstr "Slowmodus verlaagd naar 6 uur in {count, plural, one {# kanaal} other {# kanalen}}"
+
+msgid "Smooth 30 FPS at up to 720p"
+msgstr "Vloeiend 30 FPS tot 720p"
+
+msgid "Smooth 60 FPS at up to 1440p"
+msgstr "Vloeiend 60 FPS tot 1440p"
+
+msgid "Some name fonts are off for now: Flaxative did not close properly the last two times it showed them."
+msgstr "Sommige naamlettertypen staan voorlopig uit: Flaxative is de laatste twee keer dat ze werden getoond niet goed afgesloten."
+
+msgid "Sound file"
+msgstr "Geluidsbestand"
+
+msgid "Sound file must be {size} MB or smaller."
+msgstr "Geluidsbestand mag maximaal {size} MB zijn."
+
+msgid "Sound must be an MP3, OGG, M4A or WAV file."
+msgstr "Geluid moet een MP3-, OGG-, M4A- of WAV-bestand zijn."
+
+msgid "Sound name must be between {min} and {max} characters."
+msgstr "Geluidsnaam moet tussen {min} en {max} tekens lang zijn."
+
+msgid "Sound uploaded."
+msgstr "Geluid geüpload."
+
+msgid "Sounds and streams output device"
+msgstr "Uitvoerapparaat voor geluiden en streams"
+
+msgid "Space City"
+msgstr "Space City"
+
+msgid "Spanish (Argentina)"
+msgstr "Spaans (Argentinië)"
+
+msgid "Spanish (Chile)"
+msgstr "Spaans (Chili)"
+
+msgid "Spanish (Colombia)"
+msgstr "Spaans (Colombia)"
+
+msgid "Spanish (United States)"
+msgstr "Spaans (Verenigde Staten)"
+
+msgid "Speak"
+msgstr "Spreken"
+
+msgid "Speak now. Press Stop when you are done — you can trim afterwards."
+msgstr "Spreek nu. Druk op Stoppen als je klaar bent — je kunt het daarna inkorten."
+
+msgid "Stable"
+msgstr "Stabiel"
+
+msgid "Stable ({0})"
+msgstr "Stabiel ({0})"
+
+msgid "Starfield"
+msgstr "Sterrenveld"
+
+msgid "Steam app {id}"
+msgstr "Steam-app {id}"
+
+msgid "Stop showing games"
+msgstr "Stoppen met games tonen"
+
+msgid "Stream button"
+msgstr "Streamknop"
+
+msgid "Stream details"
+msgstr "Streamdetails"
+
+msgid "Stream hidden"
+msgstr "Stream verborgen"
+
+msgid "Stream the game I'm playing"
+msgstr "De game streamen die ik speel"
+
+msgid "Stream with"
+msgstr "Streamen met"
+
+msgid "Stream {name}"
+msgstr "{name} streamen"
+
+msgid "Streaming privacy is on."
+msgstr "Streamingprivacy staat aan."
+
+msgid "String length must be between 1 and 100 characters."
+msgstr "Tekstlengte moet tussen 1 en 100 tekens liggen."
+
+msgid "String length must be between 8 and 256 characters."
+msgstr "Tekstlengte moet tussen 8 en 256 tekens liggen."
+
+msgctxt "calendar-weekday-short"
+msgid "Su"
+msgstr "zo"
+
+msgid "Sunset"
+msgstr "Zonsondergang"
+
+msgid "Suppress @everyone and @here"
+msgstr "@everyone en @here onderdrukken"
+
+msgid "Swedish (Finland)"
+msgstr "Zweeds (Finland)"
+
+msgid "Swedish (Sweden)"
+msgstr "Zweeds (Zweden)"
+
+msgid "Swiss French"
+msgstr "Zwitsers Frans"
+
+msgid "Swiss High German"
+msgstr "Zwitsers Hoogduits"
+
+msgid "Switch to"
+msgstr "Overschakelen naar"
+
+msgid "Sync shortcuts"
+msgstr "Sneltoetsen synchroniseren"
+
+msgid "Synthwave"
+msgstr "Synthwave"
+
+msgid "System-wide shortcuts"
+msgstr "Systeembrede sneltoetsen"
+
+msgid "System-wide shortcuts are on."
+msgstr "Systeembrede sneltoetsen staan aan."
+
+msgid "System-wide shortcuts could not be set up."
+msgstr "Systeembrede sneltoetsen konden niet worden ingesteld."
+
+msgid "Tag text"
+msgstr "Tagtekst"
+
+msgid "Take this member's banner and name font off in this community? They can choose them again."
+msgstr "De banner en het naamlettertype van dit lid in deze community verwijderen? Diegene kan ze opnieuw kiezen."
+
+msgid "Take {member}'s banner and name font off in this community? They can choose them again."
+msgstr "De banner en het naamlettertype van {member} in deze community verwijderen? Diegene kan ze opnieuw kiezen."
+
+msgid "Template link"
+msgstr "Sjabloonlink"
+
+msgid "Templates hold no messages, members, emoji, stickers or server icon."
+msgstr "Sjablonen bevatten geen berichten, leden, emoji, stickers of serverpictogram."
+
+msgctxt "calendar-weekday-short"
+msgid "Th"
+msgstr "do"
+
+msgid "Thai (Thailand)"
+msgstr "Thai (Thailand)"
+
+msgid "That badge isn't a single emoji. Pick another one."
+msgstr "Die badge is geen enkele emoji. Kies een andere."
+
+msgid "That banner is no longer available."
+msgstr "Die banner is niet meer beschikbaar."
+
+msgid "That banner or font is no longer available."
+msgstr "Die banner of dat lettertype is niet meer beschikbaar."
+
+msgid "That community has no tag any more."
+msgstr "Die community heeft geen tag meer."
+
+msgid "That emoji isn't one of this community's any more. Pick another badge."
+msgstr "Die emoji hoort niet meer bij deze community. Kies een andere badge."
+
+msgid "The URL includes your access token. Regenerating the token disconnects apps that use the current one."
+msgstr "De URL bevat je toegangstoken. Als je het token opnieuw genereert, wordt de verbinding verbroken met apps die het huidige token gebruiken."
+
+msgid "The community was created, but Flaxative couldn't check that everything in the template is in it."
+msgstr "De community is aangemaakt, maar Flaxative kon niet controleren of alles uit het sjabloon erin zit."
+
+msgid "The community was created, but not everything in the template is in it: {channels} of {expectedChannels} channels and {roles} of {expectedRoles} roles (@everyone included)."
+msgstr "De community is aangemaakt, maar niet alles uit het sjabloon zit erin: {channels} van {expectedChannels} kanalen en {roles} van {expectedRoles} rollen (inclusief @everyone)."
+
+msgid "The community wasn't created: {reason} Nothing was created, so you can try again."
+msgstr "De community is niet aangemaakt: {reason} Er is niets aangemaakt, dus je kunt het opnieuw proberen."
+
+msgid "The download did not match the release and was deleted."
+msgstr "De download kwam niet overeen met de release en is verwijderd."
+
+msgid "The encoder of the GPU picked under Encoding GPU couldn't start for this screen share, so it uses the software encoder."
+msgstr "De encoder van de GPU die bij GPU voor encoderen is gekozen, kon niet starten voor deze schermdeelsessie, dus wordt de software-encoder gebruikt."
+
+msgid "The game's name"
+msgstr "De naam van de game"
+
+msgid "The hardware encoder couldn't start for this screen share, so it uses the software encoder. Prefer hardware works like Automatic for now."
+msgstr "De hardware-encoder kon niet starten voor deze schermdeelsessie, dus wordt de software-encoder gebruikt. Voorkeur voor hardware werkt voorlopig als Automatisch."
+
+msgid "The hardware encoder failed its check or stopped working, so this screen share uses another encoder (the software encoder if no other works). To always use the software encoder, set Encoder path to Prefer software under Settings → Advanced → Media → Screen share encoder controls."
+msgstr "De hardware-encoder heeft zijn controle niet doorstaan of werkt niet meer, dus gebruikt deze schermdeelsessie een andere encoder (de software-encoder als niets anders werkt). Om altijd de software-encoder te gebruiken, stel je Encoderpad in op Voorkeur voor software onder Instellingen → Geavanceerd → Media → Encoderinstellingen voor schermdelen."
+
+msgid "The hardware encoder was given up: {reason}."
+msgstr "De hardware-encoder is opgegeven: {reason}."
+
+msgid "The instance's answer to the browser sign-in was not understood."
+msgstr "Het antwoord van de instantie op de browserinlog werd niet begrepen."
+
+msgid "The language changed on this device, but your account could not be updated."
+msgstr "De taal is op dit apparaat gewijzigd, maar je account kon niet worden bijgewerkt."
+
+msgid "The name must be between 2 and 32 characters."
+msgstr "De naam moet tussen 2 en 32 tekens lang zijn."
+
+msgid "The natural voice couldn't start on this device."
+msgstr "De natuurlijke stem kon niet starten op dit apparaat."
+
+msgid "The overlay could not start."
+msgstr "De overlay kon niet starten."
+
+msgid "The overlay does not work in a gamescope session (Steam Deck Game Mode) yet."
+msgstr "De overlay werkt nog niet in een gamescope-sessie (Steam Deck-gamemodus)."
+
+msgid "The overlay is not available on GNOME."
+msgstr "De overlay is niet beschikbaar op GNOME."
+
+msgid "The overlay is turned off by the --no-overlay option."
+msgstr "De overlay is uitgeschakeld door de optie --no-overlay."
+
+msgid "The overlay is turned off for this run of Flaxative."
+msgstr "De overlay is uitgeschakeld voor deze sessie van Flaxative."
+
+msgid "The overlay stopped after an error: {reason}. Turn it off and on again to retry."
+msgstr "De overlay is gestopt na een fout: {reason}. Schakel hem uit en weer in om het opnieuw te proberen."
+
+msgid "The overlay stopped after an internal error."
+msgstr "De overlay is gestopt na een interne fout."
+
+msgid "The real Fluxer was the friends we made along the way."
+msgstr "De echte Fluxer waren de vrienden die we onderweg hebben gemaakt."
+
+msgid "The server didn't answer, so the community may or may not have been created. Check your community list before trying again."
+msgstr "De server antwoordde niet, dus de community is misschien wel of niet aangemaakt. Controleer je communitylijst voordat je het opnieuw probeert."
+
+msgid "The server refused this tag. Check the text, and pick an invite that never expires and has no use limit."
+msgstr "De server heeft deze tag geweigerd. Controleer de tekst en kies een uitnodiging die nooit verloopt en geen gebruikslimiet heeft."
+
+msgid "The sign-in request expired before your browser approved it. Start again."
+msgstr "Het inlogverzoek is verlopen voordat je browser het goedkeurde. Begin opnieuw."
+
+msgid "The small community tag after members' names, everywhere they are shown."
+msgstr "De kleine communitytag achter de namen van leden, overal waar ze worden getoond."
+
+msgid "The stream's audio device was disconnected."
+msgstr "Het audioapparaat van de stream is losgekoppeld."
+
+msgid "The tag card shows \"Join\" with this invite."
+msgstr "De tagkaart toont \"Lid worden\" met deze uitnodiging."
+
+msgid "The update could not be downloaded. Try again from the update button when your connection is stable."
+msgstr "De update kon niet worden gedownload. Probeer het opnieuw via de updateknop wanneer je verbinding stabiel is."
+
+msgid "The username {tag} is already taken. Continuing will reroll your tag automatically."
+msgstr "De gebruikersnaam {tag} is al bezet. Als je doorgaat, wordt je tag automatisch opnieuw gekozen."
+
+msgid "The window follows {label}."
+msgstr "Het venster volgt {label}."
+
+msgid "The {channel} channel is at {latest}; you stay on {current} until it passes it."
+msgstr "Het kanaal {channel} staat op {latest}; je blijft op {current} totdat het die versie voorbij is."
+
+msgid "Their own banner is blocked here, and so is any picture they upload in its place."
+msgstr "Hun eigen banner is hier geblokkeerd, net als elke afbeelding die ze in plaats daarvan uploaden."
+
+msgid "There are no active posts"
+msgstr "Er zijn geen actieve posts"
+
+msgid "There are no archived posts"
+msgstr "Er zijn geen gearchiveerde posts"
+
+msgid "There is no cloud... only other people's computers."
+msgstr "Er is geen cloud... alleen de computers van andere mensen."
+
+msgid "There isn't enough free disk space to download the voice model, so your system voice is used for now."
+msgstr "Er is niet genoeg vrije schijfruimte om het stemmodel te downloaden, dus wordt voorlopig je systeemstem gebruikt."
+
+msgid "These banner settings are not available on this connection right now."
+msgstr "Deze bannerinstellingen zijn nu niet beschikbaar via deze verbinding."
+
+msgid "This account's second factor ({methods}) is one this app cannot ask for here. Sign in with your browser instead: select “Sign in with your browser” below."
+msgstr "De tweede factor van dit account ({methods}) kan deze app hier niet vragen. Log in plaats daarvan in met je browser: kies hieronder “Inloggen met je browser”."
+
+msgid "This account's second factor is a passkey or security key, which this app cannot use here. Recover the account in the web app, in your browser; then sign in here with “Sign in with your browser”."
+msgstr "De tweede factor van dit account is een passkey of beveiligingssleutel, die deze app hier niet kan gebruiken. Herstel het account in de web-app, in je browser; log daarna hier in met “Inloggen met je browser”."
+
+msgid "This account's second factor is a passkey or security key, which this app cannot use here. Sign in with your browser instead: select “Sign in with your browser” below, and your browser will ask for your passkey."
+msgstr "De tweede factor van dit account is een passkey of beveiligingssleutel, die deze app hier niet kan gebruiken. Log in plaats daarvan in met je browser: kies hieronder “Inloggen met je browser”, en je browser vraagt om je passkey."
+
+msgid "This app stopped checking whether your browser approved the sign-in. Your code still works. {stalled}"
+msgstr "Deze app controleert niet meer of je browser de inlog heeft goedgekeurd. Je code werkt nog steeds. {stalled}"
+
+msgid "This category already contains the maximum of 50 channels."
+msgstr "Deze categorie bevat al het maximum van 50 kanalen."
+
+msgid "This channel requires end-to-end encryption, which is experimental in this client. Enable it in Advanced settings."
+msgstr "Dit kanaal vereist end-to-end versleuteling, die in deze client experimenteel is. Schakel het in bij Geavanceerde instellingen."
+
+msgid "This community"
+msgstr "Deze community"
+
+msgid "This community already has {count, plural, one {# sound} other {# sounds}}."
+msgstr "Deze community heeft al {count, plural, one {# geluid} other {# geluiden}}."
+
+msgid "This community blocks that banner."
+msgstr "Deze community blokkeert die banner."
+
+msgid "This community blocks this banner."
+msgstr "Deze community blokkeert deze banner."
+
+msgid "This community blocks your banner."
+msgstr "Deze community blokkeert je banner."
+
+msgid "This community has no banners yet."
+msgstr "Deze community heeft nog geen banners."
+
+msgid "This community has reached its maximum member limit and is not accepting new members at this time."
+msgstr "Deze community heeft het maximale aantal leden bereikt en accepteert op dit moment geen nieuwe leden."
+
+msgid "This community is not available."
+msgstr "Deze community is niet beschikbaar."
+
+msgid "This community no longer has a tag."
+msgstr "Deze community heeft geen tag meer."
+
+msgid "This community's banners could not be loaded."
+msgstr "De banners van deze community konden niet worden geladen."
+
+msgid "This copy of {productName} was not started from an AppImage, so it can't update itself. Use the downloaded AppImage instead."
+msgstr "Deze kopie van {productName} is niet gestart vanuit een AppImage, dus kan ze zichzelf niet bijwerken. Gebruik in plaats daarvan de gedownloade AppImage."
+
+msgid "This desktop doesn't offer system-wide shortcuts. Push-to-talk only works while {productName} is focused."
+msgstr "Deze desktop biedt geen systeembrede sneltoetsen. Push-to-talk werkt alleen terwijl {productName} de focus heeft."
+
+msgid "This desktop doesn't offer system-wide shortcuts. Shortcuts still work while {productName} is focused."
+msgstr "Deze desktop biedt geen systeembrede sneltoetsen. Sneltoetsen werken nog steeds terwijl {productName} de focus heeft."
+
+msgid "This desktop offers no way to show a window above a game."
+msgstr "Deze desktop biedt geen manier om een venster boven een game te tonen."
+
+msgid "This device has no video format Flaxative can read."
+msgstr "Dit apparaat heeft geen videoformaat dat Flaxative kan lezen."
+
+msgid "This device is being streamed. Stop the stream to use it as your camera."
+msgstr "Dit apparaat wordt gestreamd. Stop de stream om het als camera te gebruiken."
+
+msgid "This feature cannot be toggled."
+msgstr "Deze functie kan niet worden in- of uitgeschakeld."
+
+msgid "This file is longer than 10 minutes. Only its first 10 minutes can be trimmed."
+msgstr "Dit bestand is langer dan 10 minuten. Alleen de eerste 10 minuten kunnen worden ingekort."
+
+msgid "This image could not be loaded."
+msgstr "Deze afbeelding kon niet worden geladen."
+
+msgid "This instance asked for a captcha check that the client could not complete. Try again; if it keeps failing, the instance may use a captcha this client does not support."
+msgstr "Deze instantie vroeg om een captcha-controle die de client niet kon voltooien. Probeer het opnieuw; als het blijft mislukken, gebruikt de instantie mogelijk een captcha die deze client niet ondersteunt."
+
+msgid "This instance does not offer signing in with a browser."
+msgstr "Deze instantie biedt geen inloggen via een browser."
+
+msgid "This instance does not publish a web address this app can open, so sign-in cannot be handed to a browser."
+msgstr "Deze instantie publiceert geen webadres dat deze app kan openen, dus het inloggen kan niet aan een browser worden overgedragen."
+
+msgid "This instance has no soundboard."
+msgstr "Deze instantie heeft geen soundboard."
+
+msgid "This instance says its API is at {api}, not at the address this app talks to, so sign-in cannot be handed to a browser safely. Instances that serve their API on a separate address are not supported for browser sign-in."
+msgstr "Deze instantie zegt dat haar API op {api} staat, niet op het adres waarmee deze app praat, dus het inloggen kan niet veilig aan een browser worden overgedragen. Instanties die hun API op een apart adres aanbieden, worden niet ondersteund voor inloggen via de browser."
+
+msgid "This instance's browser sign-in is too old to be used safely. Ask its administrator to update it."
+msgstr "Het inloggen via de browser van deze instantie is te oud om veilig te gebruiken. Vraag de beheerder om het bij te werken."
+
+msgid "This instance's web app at {host} could not be confirmed as this instance's, so sign-in cannot be handed to a browser. For an administrator: {host} must serve the instance's discovery document (/api/.well-known/fluxer) naming this instance's API."
+msgstr "De web-app van deze instantie op {host} kon niet worden bevestigd als die van deze instantie, dus het inloggen kan niet aan een browser worden overgedragen. Voor een beheerder: {host} moet het discovery-document van de instantie (/api/.well-known/fluxer) aanbieden met de API van deze instantie erin."
+
+msgid "This is a development build. It does not update itself."
+msgstr "Dit is een ontwikkelversie. Deze werkt zichzelf niet bij."
+
+msgid "This is a new login location. The instance sent you an e-mail: open the link in it to authorize this IP address, then log in again."
+msgstr "Dit is een nieuwe inloglocatie. De instantie heeft je een e-mail gestuurd: open de link erin om dit IP-adres te autoriseren en log daarna opnieuw in."
+
+msgid "This isn't a password reset link. Paste the whole link."
+msgstr "Dit is geen link om je wachtwoord opnieuw in te stellen. Plak de hele link."
+
+msgid "This picture has no preview. It can still be uploaded."
+msgstr "Deze afbeelding heeft geen voorvertoning. Ze kan nog steeds worden geüpload."
+
+msgid "This reset link is for another instance ({host}). Open it on that instance's sign-in screen."
+msgstr "Deze resetlink is voor een andere instantie ({host}). Open hem op het inlogscherm van die instantie."
+
+msgid "This server does not support game activity. Games are still detected for the stream button and the overlay."
+msgstr "Deze server ondersteunt geen gameactiviteit. Games worden nog steeds gedetecteerd voor de streamknop en de overlay."
+
+msgid "This system does not let Flaxative see the programs you run."
+msgstr "Dit systeem laat Flaxative de programma’s die je draait niet zien."
+
+msgid "This version of {productName} is too old to update itself. Install the new version from the downloaded file."
+msgstr "Deze versie van {productName} is te oud om zichzelf bij te werken. Installeer de nieuwe versie vanuit het gedownloade bestand."
+
+msgid "This voice channel has reached its user limit. Try again later or join a different channel."
+msgstr "Dit spraakkanaal heeft zijn gebruikerslimiet bereikt. Probeer het later opnieuw of neem deel aan een ander kanaal."
+
+msgid "This will remove the saved session for this account, and the drafts and other settings this computer keeps for it."
+msgstr "Hiermee worden de opgeslagen sessie van dit account verwijderd, en de concepten en andere instellingen die deze computer ervoor bewaart."
+
+msgid "This will revoke access for the selected {appCount, plural, one {application} other {applications}}. They will no longer be able to access your account."
+msgstr "Hiermee trek je de toegang in voor de geselecteerde {appCount, plural, one {applicatie} other {applicaties}}. Ze hebben dan geen toegang meer tot je account."
+
+msgid "This {theOtherPlatform} template is too large to import."
+msgstr "Dit sjabloon van {theOtherPlatform} is te groot om te importeren."
+
+msgid "Timeout can't be longer than 365 days from now."
+msgstr "Een time-out kan niet langer zijn dan 365 dagen vanaf nu."
+
+msgid "To connect or not to connect, that is the question."
+msgstr "Verbinden of niet verbinden, dat is de vraag."
+
+msgid "To transfer ownership, go to Community settings > Overview and use the transfer ownership option."
+msgstr "Om het eigendom over te dragen, ga je naar Community-instellingen > Overzicht en gebruik je de optie om het eigendom over te dragen."
+
+msgid "Today"
+msgstr "Vandaag"
+
+msgid "Toggle voice overlay"
+msgstr "Spraakoverlay aan/uit"
+
+msgid "Toggle with {shortcut}"
+msgstr "Aan/uit met {shortcut}"
+
+msgid "Too many accents on one letter."
+msgstr "Te veel accenten op één letter."
+
+msgid "Too many sign-in attempts. Try again in a few minutes."
+msgstr "Te veel inlogpogingen. Probeer het over een paar minuten opnieuw."
+
+msgid "Tooltip shortcuts"
+msgstr "Tooltipsneltoetsen"
+
+msgid "Top left"
+msgstr "Linksboven"
+
+msgid "Top right"
+msgstr "Rechtsboven"
+
+msgctxt "calendar-weekday-short"
+msgid "Tu"
+msgstr "di"
+
+msgid "Turkish (Türkiye)"
+msgstr "Turks (Turkije)"
+
+msgid "Turned off in Windows settings."
+msgstr "Uitgeschakeld in de Windows-instellingen."
+
+msgid "Turned off in your desktop's autostart settings."
+msgstr "Uitgeschakeld in de autostartinstellingen van je desktop."
+
+msgid "Two-factor authentication is required."
+msgstr "Tweefactorauthenticatie is vereist."
+
+msgid "Ukrainian (Ukraine)"
+msgstr "Oekraïens (Oekraïne)"
+
+msgid "Unable to decrypt loading quote."
+msgstr "Kan laadcitaat niet ontsleutelen."
+
+msgid "Unavailable"
+msgstr "Niet beschikbaar"
+
+msgid "Unfortunately, it doesn't run on regular unleaded gasoline. It requires something with a little more kick. Plutonium."
+msgstr "Helaas draait het niet op gewone loodvrije benzine. Het heeft iets nodig met wat meer pit. Plutonium."
+
+msgid "Unknown User"
+msgstr "Onbekende gebruiker"
+
+msgid "Unknown banner"
+msgstr "Onbekende banner"
+
+msgid "Update channel"
+msgstr "Updatekanaal"
+
+msgid "Update failed"
+msgstr "Update mislukt"
+
+msgid "Update {appName} now"
+msgstr "{appName} nu bijwerken"
+
+msgid "Updates are not available on this platform."
+msgstr "Updates zijn niet beschikbaar op dit platform."
+
+msgid "Updates download in the background and install when you quit {productName}. Off: they download and install only when you click the update button."
+msgstr "Updates worden op de achtergrond gedownload en geïnstalleerd wanneer je {productName} afsluit. Uit: ze worden alleen gedownload en geïnstalleerd wanneer je op de updateknop klikt."
+
+msgid "Updating… {percent}%"
+msgstr "Bijwerken… {percent}%"
+
+msgid "Upload banner…"
+msgstr "Banner uploaden…"
+
+msgid "Uploading..."
+msgstr "Uploaden..."
+
+msgid "Uploading…"
+msgstr "Uploaden…"
+
+msgid "Use @everyone/@here and @roles"
+msgstr "@everyone/@here en @rollen gebruiken"
+
+msgid "Use activities"
+msgstr "Activiteiten gebruiken"
+
+msgid "Use application commands"
+msgstr "Applicatieopdrachten gebruiken"
+
+msgid "Use external apps"
+msgstr "Externe apps gebruiken"
+
+msgid "Use headphones, or your microphone will pick it up."
+msgstr "Gebruik een koptelefoon, anders vangt je microfoon het op."
+
+msgid "Use in all communities"
+msgstr "Gebruiken in alle communities"
+
+msgid "Use in all my communities"
+msgstr "Gebruiken in al mijn communities"
+
+msgid "Use the system title bar"
+msgstr "De systeemtitelbalk gebruiken"
+
+msgid "Used when your GPU encodes AV1 and every viewer can play it."
+msgstr "Gebruikt wanneer je GPU AV1 encodeert en elke kijker het kan afspelen."
+
+msgid "User Settings"
+msgstr "Gebruikersinstellingen"
+
+msgid "User starts streaming"
+msgstr "Gebruiker begint met streamen"
+
+msgid "User stops streaming"
+msgstr "Gebruiker stopt met streamen"
+
+msgid "Username must be 32 characters or fewer"
+msgstr "Gebruikersnaam mag maximaal 32 tekens lang zijn"
+
+msgid "Version {version} is available"
+msgstr "Versie {version} is beschikbaar"
+
+msgid "Version {version} is ready: restart to update"
+msgstr "Versie {version} is klaar: start opnieuw om bij te werken"
+
+msgid "Vertical offset"
+msgstr "Verticale verschuiving"
+
+msgid "Vietnamese (Vietnam)"
+msgstr "Vietnamees (Vietnam)"
+
+msgid "View monetization analytics"
+msgstr "Monetisatieanalyses bekijken"
+
+msgid "View server insights"
+msgstr "Serverinzichten bekijken"
+
+msgid "Virtual background"
+msgstr "Virtuele achtergrond"
+
+msgid "Voice and video shortcuts"
+msgstr "Spraak- en videosneltoetsen"
+
+msgid "Voice detection"
+msgstr "Spraakdetectie"
+
+msgid "Wait between messages. Members with \"Bypass slowmode\" can bypass this."
+msgstr "Wacht tussen berichten. Leden met \"Slowmodus omzeilen\" kunnen dit omzeilen."
+
+msgid "Wait, hold on, I'm not ready yet!"
+msgstr "Wacht, wacht even, ik ben nog niet klaar!"
+
+msgid "Waiting for your browser…"
+msgstr "Wachten op je browser…"
+
+msgctxt "calendar-weekday-short"
+msgid "We"
+msgstr "wo"
+
+msgid "Wear it here"
+msgstr "Hier dragen"
+
+msgid "Wear the tag of one of your communities after your name, everywhere."
+msgstr "Draag de tag van een van je communities achter je naam, overal."
+
+msgid "Welcome back to 2015!"
+msgstr "Welkom terug in 2015!"
+
+msgid "What's new in {installed}"
+msgstr "Nieuw in {installed}"
+
+msgid "When"
+msgstr "Wanneer"
+
+msgid "When off, the overlay hides while you share a screen from Flaxative; on Wayland, during every share, since the system picker does not say whether you chose a screen or a window. When on, it stays, and viewers of a whole-screen share see it; window shares never include it. On Linux, other apps that record your whole screen will include the overlay."
+msgstr "Als dit uit staat, wordt de overlay verborgen terwijl je een scherm deelt vanuit Flaxative; op Wayland bij elke deelsessie, omdat de systeemkiezer niet vertelt of je een scherm of een venster hebt gekozen. Als dit aan staat, blijft hij zichtbaar en zien kijkers van een deelsessie van het hele scherm hem; vensterdeelsessies bevatten hem nooit. Op Linux nemen andere apps die je hele scherm opnemen de overlay mee."
+
+msgid "When off, the overlay hides while you share your screen from Flaxative. Other apps that record your screen will include it."
+msgstr "Als dit uit staat, wordt de overlay verborgen terwijl je je scherm deelt vanuit Flaxative. Andere apps die je scherm opnemen, nemen hem wel mee."
+
+msgid "When off, the overlay is left out of screenshots, recordings and screen shares, Flaxative's and other apps'."
+msgstr "Als dit uit staat, wordt de overlay weggelaten uit schermafbeeldingen, opnamen en schermdeelsessies, van Flaxative en van andere apps."
+
+msgid "When uploaded directly to Fluxer"
+msgstr "Wanneer direct geüpload naar Fluxer"
+
+msgid "Whenever I am in a call"
+msgstr "Altijd wanneer ik in een gesprek zit"
+
+msgid "While push-to-talk is on, your shortcut controls your microphone, so the mute button is disabled."
+msgstr "Terwijl push-to-talk aan staat, bedient je sneltoets je microfoon, dus de dempknop is uitgeschakeld."
+
+msgid "While this is on, Flaxative reads the names of the programs running on this computer every 15 seconds to look for OBS or XSplit. It is off until you turn it on."
+msgstr "Zolang dit aan staat, leest Flaxative elke 15 seconden de namen van de programma’s die op deze computer draaien om OBS of XSplit te vinden. Het staat uit totdat je het inschakelt."
+
+msgid "Worn by {count}"
+msgstr "Gedragen door {count}"
+
+msgid "Ya like Jazz?"
+msgstr "Hou je van jazz?"
+
+msgid "Yesterday"
+msgstr "Gisteren"
+
+msgid "You are about to transfer ownership of this community to {name}. This action is irreversible and you will lose all owner privileges."
+msgstr "Je staat op het punt het eigendom van deze community over te dragen aan {name}. Deze actie is onomkeerbaar en je verliest alle eigenaarsrechten."
+
+msgid "You are not in any community yet."
+msgstr "Je bent nog geen lid van een community."
+
+msgid "You can change this once you're connected again."
+msgstr "Je kunt dit wijzigen zodra je weer verbonden bent."
+
+msgid "You can pick a dark or light theme and change colors and quick CSS in "
+msgstr "Je kunt een donker of licht thema kiezen en kleuren en snelle CSS aanpassen in"
+
+msgid "You can try again now."
+msgstr "Je kunt het nu opnieuw proberen."
+
+msgid "You can't wear a community tag on this instance."
+msgstr "Je kunt geen communitytag dragen op deze instantie."
+
+msgid "You don't have the permissions required to perform this action."
+msgstr "Je hebt niet de vereiste machtigingen om deze actie uit te voeren."
+
+msgid "You must enable 2FA on your account before requiring it for moderators."
+msgstr "Je moet 2FA inschakelen voor je account voordat je het voor moderators kunt vereisen."
+
+msgid "You need Manage Community to change its tag."
+msgstr "Je hebt Community beheren nodig om de tag te wijzigen."
+
+msgid "You need the \"Manage channels\" permission to edit these permissions."
+msgstr "Je hebt de machtiging \"Kanalen beheren\" nodig om deze machtigingen te bewerken."
+
+msgid "You need the \"Manage roles\" permission to edit these permissions"
+msgstr "Je hebt de machtiging \"Rollen beheren\" nodig om deze machtigingen te bewerken"
+
+msgid "You need the \"Manage roles\" permission to edit these permissions."
+msgstr "Je hebt de machtiging \"Rollen beheren\" nodig om deze machtigingen te bewerken."
+
+msgid "You need two-factor authentication enabled to perform this action."
+msgstr "Je moet tweefactorauthenticatie hebben ingeschakeld om deze actie uit te voeren."
+
+msgid "You're doing that too often. Try again in a moment."
+msgstr "Je doet dat te vaak. Probeer het zo meteen opnieuw."
+
+msgid "You're doing that too often. Try again {when}."
+msgstr "Je doet dat te vaak. Probeer het {when} opnieuw."
+
+msgid "You're not a member of that community any more."
+msgstr "Je bent geen lid meer van die community."
+
+msgid "You're up to date"
+msgstr "Je bent up-to-date"
+
+msgid "You're up to date — {current}"
+msgstr "Je bent up-to-date — {current}"
+
+msgid "You've reached the end"
+msgstr "Je hebt het einde bereikt"
+
+msgid "You've reached the maximum number of communities you can join ({maxCount, plural, one {{max} community} other {{max} communities}}). Leave a community before joining another one."
+msgstr "Je hebt het maximale aantal communities bereikt waar je lid van kunt worden ({maxCount, plural, one {{max} community} other {{max} communities}}). Verlaat een community voordat je lid wordt van een andere."
+
+msgid "You've reached the maximum number of personal name banners."
+msgstr "Je hebt het maximale aantal persoonlijke naambanners bereikt."
+
+msgid "You've reached the maximum of {maxChannels} category channels."
+msgstr "Je hebt het maximum van {maxChannels} categoriekanalen bereikt."
+
+msgid "You've reached the maximum of {maxChannels} community channels."
+msgstr "Je hebt het maximum van {maxChannels} communitykanalen bereikt."
+
+msgid "You've reached the maximum of {maxRoles} community roles."
+msgstr "Je hebt het maximum van {maxRoles} communityrollen bereikt."
+
+msgid "You've reached the maximum of {max} backgrounds. Remove one to add a new background."
+msgstr "Je hebt het maximum van {max} achtergronden bereikt. Verwijder er een om een nieuwe achtergrond toe te voegen."
+
+msgid "You've reached this voice channel's connection limit."
+msgstr "Je hebt de verbindingslimiet van dit spraakkanaal bereikt."
+
+msgid "Your banner"
+msgstr "Je banner"
+
+msgid "Your banner could not be loaded."
+msgstr "Je banner kon niet worden geladen."
+
+msgid "Your banner, animated"
+msgstr "Je banner, geanimeerd"
+
+msgid "Your camera is being used by another app. Close it and try again."
+msgstr "Je camera wordt gebruikt door een andere app. Sluit die en probeer het opnieuw."
+
+msgid "Your camera was disconnected."
+msgstr "De verbinding met je camera is verbroken."
+
+msgid "Your community profile couldn't be loaded."
+msgstr "Je communityprofiel kon niet worden geladen."
+
+msgid "Your desktop didn't set up system-wide shortcuts."
+msgstr "Je desktop heeft geen systeembrede sneltoetsen ingesteld."
+
+msgid "Your desktop does not report a reduced motion preference, so use the switch below."
+msgstr "Je desktop geeft geen voorkeur voor minder beweging door, dus gebruik de schakelaar hieronder."
+
+msgid "Your desktop has no system tray. On GNOME, install the AppIndicator extension."
+msgstr "Je desktop heeft geen systeemvak. Installeer op GNOME de AppIndicator-extensie."
+
+msgid "Your desktop runs these shortcuts even while {productName} is not focused."
+msgstr "Je desktop voert deze sneltoetsen uit, ook als {productName} niet de focus heeft."
+
+msgid "Your flag shows where communities show flag banners."
+msgstr "Je vlag wordt getoond waar communities vlagbanners tonen."
+
+msgid "Your instance doesn't allow personal banners on your account right now. It isn't shown anywhere."
+msgstr "Je instantie staat op dit moment geen persoonlijke banners toe voor je account. Hij wordt nergens getoond."
+
+msgid "Your new banner replaces this one in every community where you wear it."
+msgstr "Je nieuwe banner vervangt deze in elke community waar je hem draagt."
+
+msgid "Your odds of landing on this particular loading quote were 1 in 40."
+msgstr "De kans dat je precies op dit laadcitaat uitkwam, was 1 op 40."
+
+msgid "Your old banner is still being removed. Try again in a moment."
+msgstr "Je oude banner wordt nog verwijderd. Probeer het zo meteen opnieuw."
+
+msgid "Your password was changed. This account signs in with a security key, which this app cannot use yet: sign in with your new password in the web app, or on a device where your security key works."
+msgstr "Je wachtwoord is gewijzigd. Dit account logt in met een beveiligingssleutel, die deze app nog niet kan gebruiken: log in met je nieuwe wachtwoord in de web-app, of op een apparaat waar je beveiligingssleutel werkt."
+
+msgid "Your screen share stops and does not come back by itself: share again after the restart."
+msgstr "Je schermdeelsessie stopt en komt niet vanzelf terug: deel opnieuw na het herstarten."
+
+msgid "Your session has expired. Log in again."
+msgstr "Je sessie is verlopen. Log opnieuw in."
+
+msgid "Your settings could not be read or updated, so nothing you change now will be saved, and if you sign in again you will have to sign in at the next start too. Flaxative will try again the next time it starts."
+msgstr "Je instellingen konden niet worden gelezen of bijgewerkt, dus niets wat je nu wijzigt wordt opgeslagen, en als je opnieuw inlogt, moet je bij de volgende start ook weer inloggen. Flaxative probeert het opnieuw bij de volgende start."
+
+msgid "Your settings file could not be read, so changes to settings and to your list of accounts won't be saved this time, and an account you add won't be kept. Flaxative will try again the next time it starts."
+msgstr "Je instellingenbestand kon niet worden gelezen, dus wijzigingen in instellingen en in je lijst met accounts worden deze keer niet opgeslagen, en een account dat je toevoegt, wordt niet bewaard. Flaxative probeert het opnieuw bij de volgende start."
+
+msgid "Yours"
+msgstr "Van jou"
+
+msgid "[system message]"
+msgstr "[systeembericht]"
+
+msgid "a hostname, e.g. example.com"
+msgstr "een hostnaam, bijv. example.com"
+
+msgid "asc or desc"
+msgstr "asc of desc"
+
+msgid "community guidelines"
+msgstr "communityrichtlijnen"
+
+msgid "decorations"
+msgstr "decoraties"
+
+msgid "discrete"
+msgstr "discreet"
+
+msgid "embed"
+msgstr "embed"
+
+msgid "exclude a hostname, e.g. example.com"
+msgstr "een hostnaam uitsluiten, bijv. example.com"
+
+msgid "exclude image, video, link, file, embed, sound, poll, sticker, or forward"
+msgstr "image, video, link, file, embed, sound, poll, sticker of forward uitsluiten"
+
+msgid "from <0>{guildName}</0>"
+msgstr "uit <0>{guildName}</0>"
+
+msgid "image, video, link, file, embed, sound, poll, sticker, or forward"
+msgstr "image, video, link, file, embed, sound, poll, sticker of forward"
+
+msgid "in a few seconds"
+msgstr "over een paar seconden"
+
+msgid "integrated"
+msgstr "geïntegreerd"
+
+msgid "irreversible"
+msgstr "onomkeerbaar"
+
+msgid "native title bar"
+msgstr "systeemtitelbalk"
+
+msgid "now"
+msgstr "nu"
+
+msgid "the call"
+msgstr "het gesprek"
+
+msgid "the instance advertises an unusable gateway URL: {0}"
+msgstr "de instantie adverteert een onbruikbare gateway-URL: {0}"
+
+msgid "the instance's endpoints are not known"
+msgstr "de endpoints van de instantie zijn niet bekend"
+
+msgid "timestamp or relevance"
+msgstr "timestamp of relevance"
+
+msgid "title bar"
+msgstr "titelbalk"
+
+msgid "today"
+msgstr "vandaag"
+
+msgid "tomorrow"
+msgstr "morgen"
+
+msgid "too many requests right now."
+msgstr "momenteel te veel verzoeken."
+
+msgid "true or false"
+msgstr "true of false"
+
+msgid "unknown type"
+msgstr "onbekend type"
+
+msgid "user, bot, or webhook"
+msgstr "user, bot of webhook"
+
+msgid "whole system"
+msgstr "hele systeem"
+
+msgid "window buttons"
+msgstr "vensterknoppen"
+
+msgid "{appName} - Unread messages"
+msgstr "{appName} - Ongelezen berichten"
+
+msgid "{appName} - Unread messages: {count}"
+msgstr "{appName} - Ongelezen berichten: {count}"
+
+msgid "{author} in #{name}"
+msgstr "{author} in #{name}"
+
+msgid "{author}: "
+msgstr "{author}:"
+
+msgid "{channel} {product} {version} ({commit})"
+msgstr "{channel} {product} {version} ({commit})"
+
+msgid "{codec} (software encoder)"
+msgstr "{codec} (software-encoder)"
+
+msgid "{community} doesn't show flag banners. Members here see the banner below instead."
+msgstr "{community} toont geen vlagbanners. Leden hier zien in plaats daarvan de banner hieronder."
+
+msgid "{community} doesn't show members' own banners. Members here see the banner below instead."
+msgstr "{community} toont geen eigen banners van leden. Leden hier zien in plaats daarvan de banner hieronder."
+
+msgid "{count, plural, =0 {No one is in voice} one {# person is in voice} other {# people are in voice}}"
+msgstr "{count, plural, =0 {Niemand zit in spraak} one {# persoon zit in spraak} other {# personen zitten in spraak}}"
+
+msgid "{count, plural, =1 {[1 attachment]} other {[# attachments]}}"
+msgstr "{count, plural, =1 {[1 bijlage]} other {[# bijlagen]}}"
+
+msgid "{count, plural, =1 {[embed]} other {[# embeds]}}"
+msgstr "{count, plural, =1 {[embed]} other {[# embeds]}}"
+
+msgid "{count, plural, =1 {[sticker]} other {[# stickers]}}"
+msgstr "{count, plural, =1 {[sticker]} other {[# stickers]}}"
+
+msgid "{count, plural, one {# application} other {# applications}}"
+msgstr "{count, plural, one {# applicatie} other {# applicaties}}"
+
+msgid "{count, plural, one {# channel permission} other {# channel permissions}} for roles the template doesn't have"
+msgstr "{count, plural, one {# kanaalmachtiging} other {# kanaalmachtigingen}} voor rollen die het sjabloon niet heeft"
+
+msgid "{count, plural, one {# channel permission} other {# channel permissions}} for single members"
+msgstr "{count, plural, one {# kanaalmachtiging} other {# kanaalmachtigingen}} voor afzonderlijke leden"
+
+msgid "{count, plural, one {# channel permission} other {# channel permissions}} past the limit of one channel"
+msgstr "{count, plural, one {# kanaalmachtiging} other {# kanaalmachtigingen}} boven de limiet van één kanaal"
+
+msgid "{count, plural, one {# channel} other {# channels}} of a type Fluxer doesn't have: {listed}"
+msgstr "{count, plural, one {# kanaal} other {# kanalen}} van een type dat Fluxer niet heeft: {listed}"
+
+msgid "{count, plural, one {# channel} other {# channels}} past Fluxer's limit of {limit}"
+msgstr "{count, plural, one {# kanaal} other {# kanalen}} boven de limiet van Fluxer van {limit}"
+
+msgid "{count, plural, one {# channel} other {# channels}} placed outside any category"
+msgstr "{count, plural, one {# kanaal} other {# kanalen}} buiten een categorie geplaatst"
+
+msgid "{count, plural, one {# community blocks this banner and was skipped.} other {# communities block this banner and were skipped.}}"
+msgstr "{count, plural, one {# community blokkeert deze banner en is overgeslagen.} other {# communities blokkeren deze banner en zijn overgeslagen.}}"
+
+msgid "{count, plural, one {# day ago} other {# days ago}}"
+msgstr "{count, plural, one {# dag geleden} other {# dagen geleden}}"
+
+msgid "{count, plural, one {# doesn't show banners from other communities.} other {# don't show banners from other communities.}}"
+msgstr "{count, plural, one {# toont geen banners uit andere communities.} other {# tonen geen banners uit andere communities.}}"
+
+msgid "{count, plural, one {# doesn't show members' own banners; your banner below shows there.} other {# don't show members' own banners; your banner below shows there.}}"
+msgstr "{count, plural, one {# toont geen eigen banners van leden; je banner hieronder wordt daar getoond.} other {# tonen geen eigen banners van leden; je banner hieronder wordt daar getoond.}}"
+
+msgid "{count, plural, one {# entry} other {# entries}} that couldn't be read"
+msgstr "{count, plural, one {# item} other {# items}} dat niet kon worden gelezen"
+
+msgid "{count, plural, one {# month ago} other {# months ago}}"
+msgstr "{count, plural, one {# maand geleden} other {# maanden geleden}}"
+
+msgid "{count, plural, one {# name} other {# names}} shortened to 100 characters"
+msgstr "{count, plural, one {# naam} other {# namen}} ingekort tot 100 tekens"
+
+msgid "{count, plural, one {# permission value} other {# permission values}} that couldn't be read (read as none)"
+msgstr "{count, plural, one {# machtigingswaarde} other {# machtigingswaarden}} die niet kon worden gelezen (gelezen als geen)"
+
+msgid "{count, plural, one {# role} other {# roles}} past Fluxer's limit of {limit}"
+msgstr "{count, plural, one {# rol} other {# rollen}} boven de limiet van Fluxer van {limit}"
+
+msgid "{count, plural, one {# second ago} other {# seconds ago}}"
+msgstr "{count, plural, one {# seconde geleden} other {# seconden geleden}}"
+
+msgid "{count, plural, one {# stage channel} other {# stage channels}} will be created as voice channels"
+msgstr "{count, plural, one {# podiumkanaal wordt} other {# podiumkanalen worden}} aangemaakt als spraakkanaal"
+
+msgid "{count, plural, one {# topic} other {# topics}} shortened"
+msgstr "{count, plural, one {# onderwerp} other {# onderwerpen}} ingekort"
+
+msgid "{count, plural, one {# unknown permission} other {# unknown permissions}}"
+msgstr "{count, plural, one {# onbekende machtiging} other {# onbekende machtigingen}}"
+
+msgid "{count, plural, one {# week ago} other {# weeks ago}}"
+msgstr "{count, plural, one {# week geleden} other {# weken geleden}}"
+
+msgid "{count, plural, one {# year ago} other {# years ago}}"
+msgstr "{count, plural, one {# jaar geleden} other {# jaar geleden}}"
+
+msgid "{count, plural, one {Applied in # community.} other {Applied in # communities.}}"
+msgstr "{count, plural, one {Toegepast in # community.} other {Toegepast in # communities.}}"
+
+msgid "{count, plural, one {For # day} other {For # days}}"
+msgstr "{count, plural, one {# dag lang} other {# dagen lang}}"
+
+msgid "{count, plural, one {For # hour} other {For # hours}}"
+msgstr "{count, plural, one {# uur lang} other {# uur lang}}"
+
+msgid "{count, plural, one {For # minute} other {For # minutes}}"
+msgstr "{count, plural, one {# minuut lang} other {# minuten lang}}"
+
+msgid "{count, plural, one {Not applied: # community blocks this banner.} other {Not applied: # communities block this banner.}}"
+msgstr "{count, plural, one {Niet toegepast: # community blokkeert deze banner.} other {Niet toegepast: # communities blokkeren deze banner.}}"
+
+msgid "{count, plural, one {in # day} other {in # days}}"
+msgstr "{count, plural, one {over # dag} other {over # dagen}}"
+
+msgid "{count, plural, one {in # month} other {in # months}}"
+msgstr "{count, plural, one {over # maand} other {over # maanden}}"
+
+msgid "{count, plural, one {in # week} other {in # weeks}}"
+msgstr "{count, plural, one {over # week} other {over # weken}}"
+
+msgid "{count, plural, one {in # year} other {in # years}}"
+msgstr "{count, plural, one {over # jaar} other {over # jaar}}"
+
+msgid "{count} simulcast: {sizes}"
+msgstr "{count} simulcast: {sizes}"
+
+msgid "{days, plural, one {Your invite link expires in {formatted} day.} other {Your invite link expires in {formatted} days.}}"
+msgstr "{days, plural, one {Je uitnodigingslink verloopt over {formatted} dag.} other {Je uitnodigingslink verloopt over {formatted} dagen.}}"
+
+msgid "{formatted} {count, plural, one {character} other {characters}} pasted"
+msgstr "{formatted} {count, plural, one {teken} other {tekens}} geplakt"
+
+msgid "{hours, plural, one {Your invite link expires in {formatted} hour.} other {Your invite link expires in {formatted} hours.}}"
+msgstr "{hours, plural, one {Je uitnodigingslink verloopt over {formatted} uur.} other {Je uitnodigingslink verloopt over {formatted} uur.}}"
+
+msgid "{hours, plural, one {in # hour} other {in # hours}}"
+msgstr "{hours, plural, one {over # uur} other {over # uur}}"
+
+msgid "{hours} hr"
+msgstr "{hours} u"
+
+msgid "{hours} hr {minutes} min"
+msgstr "{hours} u {minutes} min"
+
+msgid "{minutes, plural, one {Your invite link expires in {formatted} minute.} other {Your invite link expires in {formatted} minutes.}}"
+msgstr "{minutes, plural, one {Je uitnodigingslink verloopt over {formatted} minuut.} other {Je uitnodigingslink verloopt over {formatted} minuten.}}"
+
+msgid "{minutes, plural, one {in # minute} other {in # minutes}}"
+msgstr "{minutes, plural, one {over # minuut} other {over # minuten}}"
+
+msgid "{minutes} min"
+msgstr "{minutes} min"
+
+msgid "{minutes} min {rest} sec"
+msgstr "{minutes} min {rest} s"
+
+msgid "{names} and {remainingCount} more"
+msgstr "{names} en nog {remainingCount}"
+
+msgid "{name} ({kind})"
+msgstr "{name} ({kind})"
+
+msgid "{name} ({kind}, display)"
+msgstr "{name} ({kind}, beeldscherm)"
+
+msgid "{name} joined"
+msgstr "{name} is binnengekomen"
+
+msgid "{name} left"
+msgstr "{name} is vertrokken"
+
+msgid "{name}, hardware"
+msgstr "{name}, hardware"
+
+msgid "{name}, software"
+msgstr "{name}, software"
+
+msgid "{number} of {cap}"
+msgstr "{number} van {cap}"
+
+msgid "{productName} can ask your desktop to run its shortcuts while {productName} is not focused. Your desktop asks you to confirm and lets you pick the keys."
+msgstr "{productName} kan je desktop vragen om de sneltoetsen uit te voeren terwijl {productName} niet de focus heeft. Je desktop vraagt je om te bevestigen en laat je de toetsen kiezen."
+
+msgid "{productName} can no longer read your keyboard, so it listens for shortcuts through X11 instead."
+msgstr "{productName} kan je toetsenbord niet meer lezen en luistert daarom via X11 naar sneltoetsen."
+
+msgid "{productName} can no longer read your keyboard, so your desktop's shortcuts are used instead."
+msgstr "{productName} kan je toetsenbord niet meer lezen, dus worden de sneltoetsen van je desktop gebruikt."
+
+msgid "{productName} can no longer read your keyboard. Shortcuts only work while {productName} is focused."
+msgstr "{productName} kan je toetsenbord niet meer lezen. Sneltoetsen werken alleen terwijl {productName} de focus heeft."
+
+msgid "{productName} can register its shortcuts with Hyprland so they run while {productName} is not focused. You then bind the keys in your Hyprland config."
+msgstr "{productName} kan zijn sneltoetsen bij Hyprland registreren zodat ze werken terwijl {productName} niet de focus heeft. Daarna koppel je de toetsen in je Hyprland-configuratie."
+
+msgid "{productName} can't replace itself where it is. Replace it with the downloaded file."
+msgstr "{productName} kan zichzelf niet vervangen op de huidige locatie. Vervang het door het gedownloade bestand."
+
+msgid "{productName} could not install the update. Try again from the update button."
+msgstr "{productName} kon de update niet installeren. Probeer het opnieuw via de updateknop."
+
+msgid "{productName} could not reach the update service. Check your connection and try again."
+msgstr "{productName} kon de updateservice niet bereiken. Controleer je verbinding en probeer het opnieuw."
+
+msgid "{productName} registered its shortcuts with Hyprland. Bind them in your Hyprland config to use them while {productName} is not focused."
+msgstr "{productName} heeft zijn sneltoetsen bij Hyprland geregistreerd. Koppel ze in je Hyprland-configuratie om ze te gebruiken terwijl {productName} niet de focus heeft."
+
+msgid "{productName} restarts on {version} and puts you back in {channel}."
+msgstr "{productName} start opnieuw op {version} en zet je terug in {channel}."
+
+msgid "{productName} spotted a possible raid here. Invites are paused — try again later."
+msgstr "{productName} heeft hier een mogelijke raid opgemerkt. Uitnodigingen zijn gepauzeerd — probeer het later opnieuw."
+
+msgid "{productName} {version} is downloaded"
+msgstr "{productName} {version} is gedownload"
+
+msgid "{received} of {published}"
+msgstr "{received} van {published}"
+
+msgid "{remaining} characters left"
+msgstr "nog {remaining} tekens over"
+
+msgid "{requestedLabel} could not start: {reason}. Using {effectiveLabel} instead."
+msgstr "{requestedLabel} kon niet starten: {reason}. In plaats daarvan wordt {effectiveLabel} gebruikt."
+
+msgid "{resolvedName}'s Group"
+msgstr "Groep van {resolvedName}"
+
+msgid "{seconds, plural, one {# second ago} other {# seconds ago}}"
+msgstr "{seconds, plural, one {# seconde geleden} other {# seconden geleden}}"
+
+msgid "{seconds, plural, one {Your invite link expires in {formatted} second.} other {Your invite link expires in {formatted} seconds.}}"
+msgstr "{seconds, plural, one {Je uitnodigingslink verloopt over {formatted} seconde.} other {Je uitnodigingslink verloopt over {formatted} seconden.}}"
+
+msgid "{seconds, plural, one {in # second} other {in # seconds}}"
+msgstr "{seconds, plural, one {over # seconde} other {over # seconden}}"
+
+msgid "{seconds, plural, other {Too many sign-in attempts. Try again in # seconds.}}"
+msgstr "{seconds, plural, other {Te veel inlogpogingen. Probeer het over # seconden opnieuw.}}"
+
+msgid "{seconds, plural, other {You're doing that too often. Try again in # seconds.}}"
+msgstr "{seconds, plural, other {Je doet dat te vaak. Probeer het over # seconden opnieuw.}}"
+
+msgid "{seconds} sec"
+msgstr "{seconds} s"
+
+msgid "{sent} of {total}"
+msgstr "{sent} van {total}"
+
+msgid "{size}, {decoded} decoded of {received} received"
+msgstr "{size}, {decoded} gedecodeerd van {received} ontvangen"
+
+msgid "{tooltip} — click to install {version} now"
+msgstr "{tooltip} — klik om {version} nu te installeren"
+
+msgid "∞ No limit"
+msgstr "∞ Geen limiet"

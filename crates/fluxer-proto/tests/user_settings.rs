@@ -4,8 +4,8 @@ use std::path::{Path, PathBuf};
 
 use fluxer_proto::models::UserSettingsPatch;
 use fluxer_proto::{
-    FriendSourceFlags, GroupDmAddFlags, IncomingCallFlags, ProfilePrivacy, Snowflake, Theme,
-    TimeFormat, TimestampFormat, UserSettings,
+    FriendSourceFlags, GroupDmAddFlags, IncomingCallFlags, ProfilePrivacy, RegionalFormat,
+    Snowflake, Theme, TimeFormat, TimestampFormat, UserSettings,
 };
 use serde_json::{Value, json};
 
@@ -78,6 +78,7 @@ fn read(settings: &UserSettings, member: &str) -> Option<String> {
         "theme" => format!("{:?}", settings.theme()),
         "guild_positions" => format!("{:?}", settings.guild_positions()),
         "locale" => format!("{:?}", settings.locale()),
+        "regional_format" => format!("{:?}", settings.regional_format()),
         "restricted_guilds" => format!("{:?}", settings.restricted_guilds()),
         "bot_restricted_guilds" => format!("{:?}", settings.bot_restricted_guilds()),
         "default_guilds_restricted" => format!(
@@ -544,4 +545,121 @@ fn collect_rust_files(dir: &Path, files: &mut Vec<PathBuf>) {
             files.push(path);
         }
     }
+}
+
+// i18n Task 5 (#1240): the interface language and the regional format (spec §3.3, §3.4).
+
+#[test]
+fn regional_format_reads_null_system_and_tag() {
+    // `UserSettings.ts:244`: `null` is the server's default, "Same as language".
+    for value in [json!({}), json!({"regional_format": null})] {
+        assert_eq!(
+            settings(value).regional_format(),
+            RegionalFormat::SameAsLanguage
+        );
+    }
+    assert_eq!(
+        settings(json!({"regional_format": "system"})).regional_format(),
+        RegionalFormat::System
+    );
+    for tag in ["fr-CA", "es-419", "fil-PH", "en-US"] {
+        assert_eq!(
+            settings(json!({"regional_format": tag})).regional_format(),
+            RegionalFormat::Tag(tag.to_owned())
+        );
+    }
+    // The full fixture's value, through the accessor.
+    assert_eq!(
+        settings(fixture("user_settings_full.json")).regional_format(),
+        RegionalFormat::Tag("fr-CA".to_owned())
+    );
+    // The pattern is the server's, verbatim (`Locales.ts:78`).
+    assert_eq!(
+        RegionalFormat::PATTERN,
+        r"^(?:system|[a-z]{2,3}-(?:[A-Z]{2}|\d{3}))$"
+    );
+}
+
+#[test]
+fn an_invalid_regional_format_is_same_as_language() {
+    // What the server's pattern refuses (`UserSettingsValidation.test.ts:58-60` refuses "de"
+    // and "de-de"), and values that are not strings, read as the default.
+    for value in [
+        json!("de"),
+        json!("de-de"),
+        json!("DE-DE"),
+        json!("fr_CA"),
+        json!("fr-CAN"),
+        json!("fr-1234"),
+        json!("abcd-US"),
+        json!("x-US"),
+        json!("System"),
+        json!(" fr-CA"),
+        json!("fr-CA "),
+        json!("ér-CA"),
+        json!(""),
+        json!(42),
+        json!(true),
+        json!(["fr-CA"]),
+    ] {
+        assert_eq!(
+            settings(json!({"regional_format": value.clone()})).regional_format(),
+            RegionalFormat::SameAsLanguage,
+            "{value}"
+        );
+    }
+    assert_eq!(RegionalFormat::from_wire("de"), None);
+    assert!(serde_json::from_value::<RegionalFormat>(json!("de")).is_err());
+}
+
+#[test]
+fn patch_sends_only_the_members_set() {
+    // The language alone: one member, nothing else.
+    let language = UserSettingsPatch {
+        locale: Some("fr".to_owned()),
+        ..UserSettingsPatch::default()
+    };
+    assert_eq!(
+        serde_json::to_value(&language).unwrap(),
+        json!({"locale": "fr"})
+    );
+    // Each regional format alone, "Same as language" as `null` (`LanguageTab.tsx:464`).
+    for (format, wire) in [
+        (RegionalFormat::SameAsLanguage, Value::Null),
+        (RegionalFormat::System, json!("system")),
+        (RegionalFormat::Tag("fr-CA".to_owned()), json!("fr-CA")),
+    ] {
+        let patch = UserSettingsPatch {
+            regional_format: Some(format.clone()),
+            ..UserSettingsPatch::default()
+        };
+        let body = serde_json::to_value(&patch).unwrap();
+        assert_eq!(body, json!({ "regional_format": wire }));
+        // It reads back the same, `null` included.
+        let back: UserSettingsPatch = serde_json::from_value(body).unwrap();
+        assert_eq!(back, patch);
+    }
+    // Absent stays absent.
+    let back: UserSettingsPatch = serde_json::from_value(json!({"theme": "dark"})).unwrap();
+    assert_eq!(back.regional_format, None);
+    assert_eq!(back.locale, None);
+    // Both members are members of the schema.
+    for member in ["locale", "regional_format"] {
+        assert!(SCHEMA_MEMBERS.contains(&member));
+    }
+    // Applied to stored settings, the other members are kept.
+    let mut stored =
+        settings(json!({"theme": "light", "locale": "en-US", "regional_format": "de-DE"}));
+    stored.apply(&UserSettingsPatch {
+        locale: Some("fr".to_owned()),
+        regional_format: Some(RegionalFormat::SameAsLanguage),
+        ..UserSettingsPatch::default()
+    });
+    assert_eq!(stored.locale(), Some("fr"));
+    assert_eq!(stored.regional_format(), RegionalFormat::SameAsLanguage);
+    assert_eq!(stored.theme(), Theme::Light);
+    assert_eq!(
+        serde_json::to_value(&stored).unwrap(),
+        json!({"theme": "light", "locale": "fr", "regional_format": null})
+    );
 }

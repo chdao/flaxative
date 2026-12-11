@@ -55,6 +55,7 @@
 //! - [`tooltip`]: the web app's tooltip card (`features/ui/tooltip/Tooltip.module.css`).
 //! - [`tri_state`]: a permission's Deny / Neutral / Allow buttons (`PermissionStateButtons`).
 //! - [`speaking_ring`]: the green ring around the avatar of somebody who is speaking.
+//! - [`squiggles`]: the wavy underlines of misspelled words over a text area (i18n spec §8.5).
 //! - [`video`]: the latest frame of a `FrameBus` key, drawn by a wgpu shader (screen share).
 //! - [`video_player`]: the video player of attachments, embeds, the lightbox and
 //!   fullscreen, and GIFVs (Text chat 67).
@@ -110,6 +111,7 @@ pub mod round_image;
 pub mod skeleton;
 pub mod slider;
 pub mod speaking_ring;
+pub mod squiggles;
 pub mod stateful;
 pub mod tag_chip;
 pub mod text_input;

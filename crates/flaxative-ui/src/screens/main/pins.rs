@@ -15,6 +15,7 @@
 //! loaded; the card itself is not a jump on the desktop (only the mobile layout taps it).
 
 use flaxative_core::{App, UserAction};
+use flaxative_i18n::{msg, t};
 use fluxer_proto::{ChannelType, Message as ProtoMessage, Permissions, Snowflake};
 use iced::widget::{Column, button, column, container, row, scrollable, svg, text};
 use iced::{Border, Center, Fill, Length, Padding, Pixels};
@@ -146,23 +147,25 @@ pub fn model(app: &App) -> Option<PinsModel> {
         Body::Loading
     } else if cards.is_empty() {
         Body::Empty {
-            heading: "No pinned messages",
-            text: "Pinned messages show up here.",
+            heading: t(msg!("No pinned messages")),
+            text: t(msg!("Pinned messages show up here.")),
         }
     } else {
         Body::Cards
     };
     let end = (body == Body::Cards && !has_more).then_some((
-        "You've reached the end",
+        t(msg!("You've reached the end")),
         if channel.guild_id.is_some() {
-            "Members with \"Pin messages\" can pin messages for everyone."
+            t(msg!(
+                "Members with \"Pin messages\" can pin messages for everyone."
+            ))
         } else {
-            "Pin messages here for everyone to see."
+            t(msg!("Pin messages here for everyone to see."))
         },
     ));
     Some(PinsModel {
         channel_id,
-        title: "Pinned messages",
+        title: t(msg!("Pinned messages")),
         body,
         cards,
         has_more,
@@ -374,7 +377,7 @@ fn unpin_button<'a>(message: &ProtoMessage) -> Element<'a, Message> {
     });
     tooltip_for(
         button,
-        "Unpin message",
+        t(msg!("Unpin message")),
         iced::widget::tooltip::Position::Top,
     )
     .into()

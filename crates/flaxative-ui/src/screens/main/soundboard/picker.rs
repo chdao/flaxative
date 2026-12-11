@@ -15,6 +15,7 @@ use flaxative_core::selectors::{
     active_effects, can_manage_sound, can_upload_sound, soundboard_picker,
 };
 use flaxative_core::voice::{PickerSectionKind, SoundsStatus, favourite_key};
+use flaxative_i18n::{msg, t};
 use fluxer_proto::{Snowflake, SoundboardSound};
 use iced::widget::text::Wrapping;
 use iced::widget::tooltip::Position;
@@ -255,7 +256,7 @@ pub fn model(app: &App, state: &State) -> PopoutModel {
                 .collect();
             let (title, kind, icon, status) = match &section.kind {
                 PickerSectionKind::Favourites => (
-                    FAVOURITES.to_owned(),
+                    t(FAVOURITES).to_owned(),
                     SectionKind::Favourites,
                     SectionIcon::Favourites,
                     None,
@@ -276,7 +277,7 @@ pub fn model(app: &App, state: &State) -> PopoutModel {
                     Some(*status),
                 ),
                 PickerSectionKind::Defaults => (
-                    DEFAULT_SOUNDS.to_owned(),
+                    t(DEFAULT_SOUNDS).to_owned(),
                     SectionKind::Defaults,
                     SectionIcon::None,
                     None,
@@ -320,7 +321,7 @@ pub fn model(app: &App, state: &State) -> PopoutModel {
         .blocked
         .map(|block| block_notice(block, picker.cooldown));
     let hint = (notice.is_none() && !app.machine.voice.settings.soundboard_sounds_enabled)
-        .then_some(SOUNDBOARD_SOUNDS_OFF);
+        .then_some(t(SOUNDBOARD_SOUNDS_OFF));
     let empty_search = !query.is_empty() && sections.iter().all(|section| section.rows.is_empty());
     let menu = state.menu.as_ref().and_then(|menu| {
         let sound = app.voice.soundboard.sound(menu.guild_id, menu.sound_id)?;
@@ -439,7 +440,7 @@ pub fn view<'a>(
 ) -> Element<'a, Message> {
     let mut header = Column::new()
         .spacing(GAP)
-        .push(input(SEARCH_SOUNDS, &state.query).on_input(Message::Search));
+        .push(input(t(SEARCH_SOUNDS), &state.query).on_input(Message::Search));
     if let Some(notice) = &model.notice {
         header = header.push(
             text(notice.clone())
@@ -471,7 +472,7 @@ pub fn view<'a>(
     }
     if model.empty_search {
         sections = sections.push(
-            container(text(NO_SOUNDS_FOUND).size(TILE_TEXT).style(tertiary))
+            container(text(t(NO_SOUNDS_FOUND)).size(TILE_TEXT).style(tertiary))
                 .center_x(Fill)
                 .padding([16.0, 0.0]),
         );
@@ -570,7 +571,7 @@ fn section_view<'a>(
             .padding(0)
             .on_press(Message::OpenUpload)
             .style(crate::theme::palette::button::ghost),
-            UPLOAD_SOUND,
+            t(UPLOAD_SOUND),
             Position::Top,
         ));
     }
@@ -614,19 +615,27 @@ fn placeholder_view<'a>(placeholder: Placeholder) -> Element<'a, Message> {
             })
     };
     match placeholder {
-        Placeholder::Loading => status(row![text("Loading...").size(NOTICE_SIZE).style(tertiary)]),
+        Placeholder::Loading => status(row![
+            text(t(msg!("Loading...")))
+                .size(NOTICE_SIZE)
+                .style(tertiary)
+        ]),
         Placeholder::Failed => status(row![
             glyph(IconName::WarningCircle, 16.0, |theme| theme
                 .colors()
                 .text_tertiary),
-            text(COULD_NOT_LOAD_SOUNDS)
+            text(t(COULD_NOT_LOAD_SOUNDS))
                 .size(NOTICE_SIZE)
                 .style(tertiary),
-            link(TRY_AGAIN, Message::Retry),
+            link(t(TRY_AGAIN), Message::Retry),
         ]),
         Placeholder::Empty { can_upload } => status(
-            row![text(NO_COMMUNITY_SOUNDS).size(NOTICE_SIZE).style(tertiary)]
-                .push(can_upload.then(|| link(UPLOAD_SOUND, Message::OpenUpload))),
+            row![
+                text(t(NO_COMMUNITY_SOUNDS))
+                    .size(NOTICE_SIZE)
+                    .style(tertiary)
+            ]
+            .push(can_upload.then(|| link(t(UPLOAD_SOUND), Message::OpenUpload))),
         ),
     }
     .into()
@@ -768,11 +777,11 @@ fn tile_view<'a>(tile: &TileModel, images: &Images, elapsed: Duration) -> Elemen
             }
         },
         Message::ToggleFavourite(tile.favourite_key.clone()),
-        if favourite {
+        t(if favourite {
             REMOVE_FROM_FAVOURITES
         } else {
             ADD_TO_FAVOURITES
-        }
+        })
         .to_owned(),
     );
     let preview = tile.preview.then(|| {
@@ -818,7 +827,7 @@ fn tile_view<'a>(tile: &TileModel, images: &Images, elapsed: Duration) -> Elemen
         sound_id: tile.sound_id,
     });
     if tile.unavailable {
-        tooltip_for(body, SOUND_UNAVAILABLE, Position::Top).into()
+        tooltip_for(body, t(SOUND_UNAVAILABLE), Position::Top).into()
     } else {
         body.into()
     }
@@ -860,18 +869,18 @@ fn menu_view<'a>(menu: &MenuModel) -> Element<'a, Message> {
             .style(tertiary),
     );
     items = items.push(item(
-        if menu.favourite {
+        t(if menu.favourite {
             REMOVE_FROM_FAVOURITES
         } else {
             ADD_TO_FAVOURITES
-        }
+        })
         .to_owned(),
         Message::ToggleFavourite(menu.favourite_key.clone()),
         false,
     ));
     if menu.can_manage {
-        items = items.push(item(EDIT_SOUND.to_owned(), Message::OpenEdit, false));
-        items = items.push(item(DELETE_SOUND.to_owned(), Message::Delete, true));
+        items = items.push(item(t(EDIT_SOUND).to_owned(), Message::OpenEdit, false));
+        items = items.push(item(t(DELETE_SOUND).to_owned(), Message::Delete, true));
     }
     container(items)
         .width(MENU_WIDTH)

@@ -21,6 +21,7 @@
 //! An announcement channel has "Follow" after its name when the user may follow it
 //! somewhere ([`announcements::follow`], `ChannelHeader.tsx:873-878`).
 
+use flaxative_i18n::{msg, t, tf};
 use fluxer_proto::Snowflake;
 use iced::widget::text::Wrapping;
 use iced::widget::tooltip::Position;
@@ -109,19 +110,30 @@ pub fn search_width(panel: Option<PanelHeader>) -> f32 {
 }
 
 /// The pins button's shortcut (`chat_toggle_pins`, `ChannelPinsButton.tsx:70`).
-pub const PINS_KEYS: &[&str] = &["Ctrl", "P"];
+pub const PINS_KEYS: &[&str] = &[CTRL, "P"];
 /// The inbox button's shortcut (`chat_toggle_inbox`, `UtilityButtons.tsx:107`).
-pub const INBOX_KEYS: &[&str] = &["Ctrl", "I"];
+pub const INBOX_KEYS: &[&str] = &[CTRL, "I"];
+/// The Ctrl key's cap (`CTRL_DESCRIPTOR`), the one key name of the header's and the user
+/// area's shortcuts that is a message.
+pub(crate) const CTRL: &str = msg!("Ctrl");
+
+/// The key caps of `keys` in the interface language: [`CTRL`] translated, a letter or a sign
+/// as it is.
+pub(crate) fn key_caps<'k>(keys: &[&'k str]) -> Vec<&'k str> {
+    keys.iter()
+        .map(|key| if *key == CTRL { t(CTRL) } else { *key })
+        .collect()
+}
 
 /// The pins button's label (`PINNED_MESSAGES_DESCRIPTOR`).
-pub const PINS_LABEL: &str = "Pinned messages";
+pub const PINS_LABEL: &str = msg!("Pinned messages");
 /// The inbox button's label (`INBOX_DESCRIPTOR`).
-pub const INBOX_LABEL: &str = "Inbox";
+pub const INBOX_LABEL: &str = msg!("Inbox");
 /// `CHANNEL_HEADER_DM_AVATAR_SIZE_PX`.
 const DM_AVATAR: f32 = 32.0;
 /// `SHOW_MEMBERS_DESCRIPTOR` and `HIDE_MEMBERS_DESCRIPTOR` (`channel_header/shared.ts:62-66`).
-pub const SHOW_MEMBERS: &str = "Show members";
-pub const HIDE_MEMBERS: &str = "Hide members";
+pub const SHOW_MEMBERS: &str = msg!("Show members");
+pub const HIDE_MEMBERS: &str = msg!("Hide members");
 
 /// The header: `--layout-header-height` high, on `--background-secondary-lighter`.
 /// `chat` is whether the chat is shown, while the call view is; `calls` are a DM's call
@@ -230,11 +242,11 @@ pub fn view<'a>(
 
     let members_open = header.members_open;
     let toggle = (header.has_members && thread.is_none()).then(|| {
-        let label = if members_open {
+        let label = t(if members_open {
             HIDE_MEMBERS
         } else {
             SHOW_MEMBERS
-        };
+        });
         tool_button(IconName::Users, members_open, Message::ToggleMembers, label)
     });
     let unread = header.chat_unread;
@@ -301,7 +313,7 @@ pub fn view<'a>(
             IconName::PushPin,
             open,
             Message::TogglePins,
-            PINS_LABEL,
+            t(PINS_LABEL),
             tooltip::shown_keys(PINS_KEYS, hints),
         )
     });
@@ -315,7 +327,7 @@ pub fn view<'a>(
             IconName::Inbox,
             tools.inbox_open,
             Message::ToggleInbox,
-            INBOX_LABEL,
+            t(INBOX_LABEL),
             tooltip::shown_keys(INBOX_KEYS, hints),
         )
     });
@@ -327,7 +339,7 @@ pub fn view<'a>(
                     button.icon,
                     false,
                     Message::Dms(button.message.clone()),
-                    button.label,
+                    t(button.label),
                 ))
             })
     });
@@ -383,7 +395,7 @@ pub fn members_page<'a>(
             .style(|theme: &Theme, _| svg::Style {
                 color: Some(theme.colors().text_tertiary),
             }),
-        text(super::members_page::MEMBERS)
+        text(t(super::members_page::MEMBERS))
             .size(NAME_SIZE)
             .line_height(Pixels(24.0))
             .font(FONT_SANS_SEMIBOLD)
@@ -397,7 +409,7 @@ pub fn members_page<'a>(
             IconName::Inbox,
             inbox_open,
             Message::ToggleInbox,
-            INBOX_LABEL,
+            t(INBOX_LABEL),
         )
     });
     let bar = container(
@@ -428,14 +440,17 @@ const BADGE_HEIGHT: f32 = 14.0;
 const BADGE_TEXT: f32 = 9.0;
 
 /// The chat button's label (`CompactCallHeightToggleButton.tsx`): "Hide chat" while it is
-/// shown; "Show chat", with the unread messages when there are some.
+/// shown; "Show chat", with the unread messages when there are some; in the interface
+/// language.
 #[must_use]
 pub fn chat_label(open: bool, unread: u32) -> String {
     match (open, unread) {
-        (true, _) => call::HIDE_CHAT.to_owned(),
-        (false, 0) => call::SHOW_CHAT.to_owned(),
-        (false, 1) => "Show chat with 1 unread message".to_owned(),
-        (false, n) => format!("Show chat with {n} unread messages"),
+        (true, _) => t(call::HIDE_CHAT).to_owned(),
+        (false, 0) => t(call::SHOW_CHAT).to_owned(),
+        (false, count) => tf!(
+            "Show chat with {count, plural, one {# unread message} other {# unread messages}}",
+            count = count
+        ),
     }
 }
 
@@ -467,6 +482,8 @@ fn tool_button_with_keys<'a>(
     label: &str,
     keys: Option<&[&str]>,
 ) -> Element<'a, Message> {
+    let keys = keys.map(key_caps);
+    let keys = keys.as_deref();
     let button = button(
         container(
             svg(icons::svg(icon))

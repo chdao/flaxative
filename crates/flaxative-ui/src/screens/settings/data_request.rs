@@ -27,6 +27,7 @@ use flaxative_core::settings::Private;
 use flaxative_core::settings::data_requests::{
     DataRequestAction, DateMode, Kind, RequestKind, Scope, Step, Wizard, scope_choices,
 };
+use flaxative_i18n::{msg, t, tf};
 use fluxer_proto::models::data_requests::GuildFilterMode;
 use fluxer_proto::{Snowflake, Timestamp};
 use iced::widget::text::LineHeight;
@@ -45,74 +46,83 @@ use crate::widgets::form::{Choice, dropdown, radio_group};
 use crate::widgets::{button as buttons, modal, text_input};
 
 /// `DataRequestModal.tsx:58`, `:62`: the modal's titles.
-pub const EXPORT_TITLE: &str = "Export my data";
-pub const DELETE_TITLE: &str = "Delete my messages";
+pub const EXPORT_TITLE: &str = msg!("Export my data");
+pub const DELETE_TITLE: &str = msg!("Delete my messages");
 /// The scopes' names and descriptions (`DataRequestModal.tsx:91-120`).
-pub const EVERYTHING: &str = "Everything";
-pub const EVERYTHING_DESCRIPTION: &str = "Export every message you have ever sent, plus all of your account settings, memberships, and metadata.";
-pub const CUSTOM_SELECTION: &str = "Custom selection";
-pub const CUSTOM_SELECTION_DESCRIPTION: &str =
-    "Choose which conversation kinds, communities, and time window to include in the archive.";
-pub const CHOOSE_WHAT: &str = "Choose what to include";
-pub const CHOOSE_WHAT_DESCRIPTION: &str = "Pick which kinds of conversations to clean up.";
-pub const INACCESSIBLE_ONLY: &str = "Only places I can't access anymore";
+pub const EVERYTHING: &str = msg!("Everything");
+pub const EVERYTHING_DESCRIPTION: &str = msg!(
+    "Export every message you have ever sent, plus all of your account settings, memberships, and metadata."
+);
+pub const CUSTOM_SELECTION: &str = msg!("Custom selection");
+pub const CUSTOM_SELECTION_DESCRIPTION: &str = msg!(
+    "Choose which conversation kinds, communities, and time window to include in the archive."
+);
+pub const CHOOSE_WHAT: &str = msg!("Choose what to include");
+pub const CHOOSE_WHAT_DESCRIPTION: &str = msg!("Pick which kinds of conversations to clean up.");
+pub const INACCESSIBLE_ONLY: &str = msg!("Only places I can't access anymore");
 pub const INACCESSIBLE_ONLY_DESCRIPTION: &str =
-    "Only delete messages from communities and group DMs you have left or been removed from.";
+    msg!("Only delete messages from communities and group DMs you have left or been removed from.");
 /// The steps' titles (`DataRequestModal.tsx:124`, `:128`, `:132`, `:136`, `:141`;
 /// `DATE_MODE_LABEL_DESCRIPTOR`, `user/utils/UserMessageDescriptors.ts:741`).
-pub const WHAT_TO_INCLUDE: &str = "What to include";
-pub const WHICH_CONVERSATIONS: &str = "Which conversations";
-pub const WHICH_CONVERSATIONS_BODY: &str = "Toggle the kinds of conversations you want included.";
-pub const WHICH_COMMUNITIES: &str = "Which communities";
-pub const TIME_RANGE: &str = "Time range";
-pub const REVIEW_AND_CONFIRM: &str = "Review and confirm";
+pub const WHAT_TO_INCLUDE: &str = msg!("What to include");
+pub const WHICH_CONVERSATIONS: &str = msg!("Which conversations");
+pub const WHICH_CONVERSATIONS_BODY: &str =
+    msg!("Toggle the kinds of conversations you want included.");
+pub const WHICH_COMMUNITIES: &str = msg!("Which communities");
+pub const TIME_RANGE: &str = msg!("Time range");
+pub const REVIEW_AND_CONFIRM: &str = msg!("Review and confirm");
 /// The kinds (`DataRequestModal.tsx:185`, `:190`; `KIND_GROUP_DMS_LABEL_DESCRIPTOR`,
 /// `UserMessageDescriptors.ts:746`; `COMMUNITIES_DESCRIPTOR`,
 /// `i18n/utils/CommonMessageDescriptors.ts:235`).
-pub const OPEN_DMS: &str = "Open DMs";
-pub const CLOSED_DMS: &str = "Closed DMs";
-pub const GROUP_DMS: &str = "Group DMs";
-pub const COMMUNITIES: &str = "Communities";
+pub const OPEN_DMS: &str = msg!("Open DMs");
+pub const CLOSED_DMS: &str = msg!("Closed DMs");
+pub const GROUP_DMS: &str = msg!("Group DMs");
+pub const COMMUNITIES: &str = msg!("Communities");
 /// `DataRequestModal.tsx:196`, `:200`, `:204`, `:208`.
-pub const COMMUNITY_FILTER: &str = "Community filter";
-pub const ALL_EXCEPT_SELECTED: &str = "Include all except selected";
-pub const ONLY_SELECTED: &str = "Only the selected ones";
-pub const NO_COMMUNITIES: &str = "You aren't in any communities right now.";
+pub const COMMUNITY_FILTER: &str = msg!("Community filter");
+pub const ALL_EXCEPT_SELECTED: &str = msg!("Include all except selected");
+pub const ONLY_SELECTED: &str = msg!("Only the selected ones");
+pub const NO_COMMUNITIES: &str = msg!("You aren't in any communities right now.");
 /// `SUMMARY_ALL_TIME_DESCRIPTOR` (`UserMessageDescriptors.ts:751`), `DataRequestModal.tsx:213`,
 /// `:217`, `:221`, `:225`.
-pub const ALL_TIME: &str = "All time";
-pub const CUSTOM_RANGE: &str = "Custom range";
-pub const START_DATE: &str = "Start date";
-pub const END_DATE: &str = "End date";
-pub const DATE_HELPER: &str = "Leave either field blank to leave that end of the window unbounded.";
+pub const ALL_TIME: &str = msg!("All time");
+pub const CUSTOM_RANGE: &str = msg!("Custom range");
+pub const START_DATE: &str = msg!("Start date");
+pub const END_DATE: &str = msg!("End date");
+pub const DATE_HELPER: &str =
+    msg!("Leave either field blank to leave that end of the window unbounded.");
 /// The two validations (`DataRequestModal.tsx:229`, `:233`).
-pub const NEED_INCLUSION: &str = "Pick at least one kind of conversation to include.";
-pub const DATE_RANGE_ERROR: &str = "Start date must be earlier than end date.";
+pub const NEED_INCLUSION: &str = msg!("Pick at least one kind of conversation to include.");
+pub const DATE_RANGE_ERROR: &str = msg!("Start date must be earlier than end date.");
 /// The confirm step's texts on an instance without email (`DataRequestModal.tsx:156`,
 /// `:161`, `:165`), and the deletion's danger notice when the result comes as a direct
 /// message (`DELETE_DANGER_NOTICE_DESCRIPTORS.dm`, `:170`).
-pub const EXPORT_CONFIRM_EVERYTHING: &str = "We'll build a downloadable archive of every message you have ever sent. You can download it from this page when it's ready. The download expires after 7 days.";
-pub const EXPORT_CONFIRM_CUSTOM: &str = "We'll build a downloadable archive that matches the filters below. You can download it from this page when it's ready. The download expires after 7 days.";
+pub const EXPORT_CONFIRM_EVERYTHING: &str = msg!(
+    "We'll build a downloadable archive of every message you have ever sent. You can download it from this page when it's ready. The download expires after 7 days."
+);
+pub const EXPORT_CONFIRM_CUSTOM: &str = msg!(
+    "We'll build a downloadable archive that matches the filters below. You can download it from this page when it's ready. The download expires after 7 days."
+);
 pub const DELETE_CONFIRM: &str =
-    "Permanently delete the messages that match the filters below. This cannot be undone.";
+    msg!("Permanently delete the messages that match the filters below. This cannot be undone.");
 pub const DELETE_DANGER_NOTICE: &str =
-    "There is no recovery once this starts. We will DM you when it finishes.";
+    msg!("There is no recovery once this starts. We will DM you when it finishes.");
 /// The summary's labels and values (`DataRequestModal.tsx:242`, `:246`, `:271`, `:275`,
 /// `:279`; `SUMMARY_NONE_DESCRIPTOR`, `UserMessageDescriptors.ts:343`).
-pub const SCOPE: &str = "Scope";
-pub const CONVERSATIONS: &str = "Conversations";
-pub const OPEN_DIRECT_MESSAGES: &str = "Open direct messages";
-pub const CLOSED_DIRECT_MESSAGES: &str = "Closed direct messages";
-pub const ALL_DIRECT_MESSAGES: &str = "Direct messages (open and closed)";
-pub const NONE: &str = "None";
+pub const SCOPE: &str = msg!("Scope");
+pub const CONVERSATIONS: &str = msg!("Conversations");
+pub const OPEN_DIRECT_MESSAGES: &str = msg!("Open direct messages");
+pub const CLOSED_DIRECT_MESSAGES: &str = msg!("Closed direct messages");
+pub const ALL_DIRECT_MESSAGES: &str = msg!("Direct messages (open and closed)");
+pub const NONE: &str = msg!("None");
 /// The footer (`CANCEL_DESCRIPTOR`, `GO_BACK_DESCRIPTOR`, `CONTINUE_DESCRIPTOR` of
 /// `i18n/utils/CommonMessageDescriptors.ts:104,112,740`; `DataRequestModal.tsx:237`;
 /// `DELETE_MESSAGES_DESCRIPTOR`, `UserMessageDescriptors.ts:756`).
-pub const CANCEL: &str = "Cancel";
-pub const GO_BACK: &str = "Go back";
-pub const CONTINUE: &str = "Continue";
-pub const REQUEST_EXPORT: &str = "Request export";
-pub const DELETE_MESSAGES: &str = "Delete messages";
+pub const CANCEL: &str = msg!("Cancel");
+pub const GO_BACK: &str = msg!("Go back");
+pub const CONTINUE: &str = msg!("Continue");
+pub const REQUEST_EXPORT: &str = msg!("Request export");
+pub const DELETE_MESSAGES: &str = msg!("Delete messages");
 
 /// The date fields' widget ids.
 pub const START_ID: &str = "data-request-start";
@@ -300,8 +310,8 @@ const fn kind_on(wizard: &Wizard, kind: Kind) -> bool {
 }
 
 /// `.stepTitle`.
-fn step_title<'a>(title: &str) -> Element<'a, Message> {
-    text(title.to_owned())
+fn step_title<'a>(title: &'static str) -> Element<'a, Message> {
+    text(t(title))
         .size(STEP_TITLE_SIZE)
         .line_height(1.3)
         .font(FONT_SANS_BOLD)
@@ -312,8 +322,8 @@ fn step_title<'a>(title: &str) -> Element<'a, Message> {
 }
 
 /// `.errorText`: 12 px in `--status-danger`.
-fn error<'a>(content: &str) -> Element<'a, Message> {
-    text(content.to_owned())
+fn error<'a>(content: &'static str) -> Element<'a, Message> {
+    text(t(content))
         .size(SMALL_TEXT)
         .style(|theme: &Theme| text::Style {
             color: Some(theme.colors().status_danger),
@@ -374,7 +384,7 @@ pub fn view<'a>(app: &App, wizard: &Wizard, state: &State) -> Element<'a, Messag
     } else {
         (GO_BACK, Message::Back)
     };
-    let back = buttons::secondary(secondary)
+    let back = buttons::secondary(t(secondary))
         .width(Length::Shrink)
         .on_press_maybe((!submitting).then_some(back));
     let primary = if wizard.step == Step::Confirm {
@@ -382,10 +392,10 @@ pub fn view<'a>(app: &App, wizard: &Wizard, state: &State) -> Element<'a, Messag
             RequestKind::Export => (REQUEST_EXPORT, ButtonKind::Primary),
             RequestKind::Delete => (DELETE_MESSAGES, ButtonKind::Danger),
         };
-        submit_button(label, kind, submitting, Some(Message::Submit))
+        submit_button(t(label), kind, submitting, Some(Message::Submit))
     } else {
         let enabled = wizard.can_continue() && !fields_block(wizard, state, offset);
-        buttons::primary(CONTINUE)
+        buttons::primary(t(CONTINUE))
             .width(Length::Shrink)
             .on_press_maybe(enabled.then_some(Message::Next))
             .into()
@@ -395,7 +405,7 @@ pub fn view<'a>(app: &App, wizard: &Wizard, state: &State) -> Element<'a, Messag
         RequestKind::Delete => DELETE_TITLE,
     };
     modal::card(
-        title,
+        t(title),
         Some(Message::Close),
         content,
         vec![back.into(), primary],
@@ -408,7 +418,7 @@ fn scope_step<'a>(wizard: &Wizard) -> Element<'a, Message> {
         .into_iter()
         .map(|scope| {
             let (name, description) = scope_text(scope);
-            (scope, name, Some(description))
+            (scope, t(name), Some(t(description)))
         })
         .collect();
     column![
@@ -424,7 +434,7 @@ fn kinds_step<'a>(wizard: &Wizard) -> Element<'a, Message> {
         .into_iter()
         .map(|kind| {
             switch(
-                kind_label(kind),
+                t(kind_label(kind)),
                 None,
                 kind_on(wizard, kind),
                 true,
@@ -434,7 +444,7 @@ fn kinds_step<'a>(wizard: &Wizard) -> Element<'a, Message> {
         .collect();
     let mut step = column![
         step_title(WHICH_CONVERSATIONS),
-        super::body_text(WHICH_CONVERSATIONS_BODY),
+        super::body_text(t(WHICH_CONVERSATIONS_BODY)),
         switch_group(switches),
     ]
     .spacing(STEP_GAP);
@@ -446,14 +456,14 @@ fn kinds_step<'a>(wizard: &Wizard) -> Element<'a, Message> {
 
 fn communities_step<'a>(app: &App, wizard: &Wizard) -> Element<'a, Message> {
     let modes = [
-        Choice::new(GuildFilterMode::Exclude, ALL_EXCEPT_SELECTED),
-        Choice::new(GuildFilterMode::IncludeOnly, ONLY_SELECTED),
+        Choice::new(GuildFilterMode::Exclude, t(ALL_EXCEPT_SELECTED)),
+        Choice::new(GuildFilterMode::IncludeOnly, t(ONLY_SELECTED)),
     ];
     let guilds = settings_pages::data_request_guilds(app);
     let list: Element<'a, Message> = if guilds.is_empty() {
         // `.communityListEmpty`: 13 px in `--text-tertiary`, centred.
         container(
-            text(NO_COMMUNITIES)
+            text(t(NO_COMMUNITIES))
                 .size(NOTICE_TEXT)
                 .style(|theme: &Theme| text::Style {
                     color: Some(theme.colors().text_tertiary),
@@ -480,7 +490,7 @@ fn communities_step<'a>(app: &App, wizard: &Wizard) -> Element<'a, Message> {
     column![
         step_title(WHICH_COMMUNITIES),
         combobox(
-            COMMUNITY_FILTER,
+            t(COMMUNITY_FILTER),
             &modes,
             &wizard.guild_filter_mode,
             Message::FilterMode
@@ -493,12 +503,12 @@ fn communities_step<'a>(app: &App, wizard: &Wizard) -> Element<'a, Message> {
 
 fn when_step<'a>(wizard: &Wizard, state: &State, offset: UtcOffset) -> Element<'a, Message> {
     let modes = [
-        Choice::new(DateMode::AllTime, ALL_TIME),
-        Choice::new(DateMode::Custom, CUSTOM_RANGE),
+        Choice::new(DateMode::AllTime, t(ALL_TIME)),
+        Choice::new(DateMode::Custom, t(CUSTOM_RANGE)),
     ];
     let mut step = column![
         step_title(TIME_RANGE),
-        combobox(TIME_RANGE, &modes, &wizard.date_mode, Message::DateMode),
+        combobox(t(TIME_RANGE), &modes, &wizard.date_mode, Message::DateMode),
     ]
     .spacing(STEP_GAP);
     if wizard.date_mode == DateMode::Custom {
@@ -514,29 +524,29 @@ fn when_step<'a>(wizard: &Wizard, state: &State, offset: UtcOffset) -> Element<'
             |label: &str, value: String, id: &'static str, bad: bool, on: fn(String) -> Message| {
                 text_input::field(
                     label,
-                    text_input::input(date_range::PLACEHOLDER, &value)
+                    text_input::input(t(date_range::PLACEHOLDER), &value)
                         .id(id)
                         .on_input(on),
-                    bad.then(|| date_range::INVALID_DATE.to_owned()),
+                    bad.then(|| t(date_range::INVALID_DATE).to_owned()),
                 )
             };
         let mut fields = column![
             field(
-                START_DATE,
+                t(START_DATE),
                 shown(&state.start, wizard.start),
                 START_ID,
                 start_bad,
                 Message::Start
             ),
             field(
-                END_DATE,
+                t(END_DATE),
                 shown(&state.end, wizard.end),
                 END_ID,
                 end_bad,
                 Message::End
             ),
             // `.helper`: 12 px in `--text-tertiary`.
-            text(DATE_HELPER)
+            text(t(DATE_HELPER))
                 .size(SMALL_TEXT)
                 .line_height(1.4)
                 .style(|theme: &Theme| text::Style {
@@ -568,9 +578,9 @@ fn conversations(wizard: &Wizard) -> String {
         parts.push(COMMUNITIES);
     }
     if parts.is_empty() {
-        NONE.to_owned()
+        t(NONE).to_owned()
     } else {
-        parts.join(", ")
+        parts.into_iter().map(t).collect::<Vec<_>>().join(", ")
     }
 }
 
@@ -580,15 +590,16 @@ fn communities(wizard: &Wizard) -> String {
         GuildFilterMode::Exclude => (wizard.excluded_guild_ids.len(), true),
         GuildFilterMode::IncludeOnly => (wizard.included_guild_ids.len(), false),
     };
-    let noun = if count == 1 {
-        "community"
-    } else {
-        "communities"
-    };
     if exclude {
-        format!("All except {count} {noun}")
+        tf!(
+            msg!("All except {count, plural, one {# community} other {# communities}}"),
+            count = count
+        )
     } else {
-        format!("Only {count} {noun}")
+        tf!(
+            msg!("Only {count, plural, one {# community} other {# communities}}"),
+            count = count
+        )
     }
 }
 
@@ -603,20 +614,22 @@ fn time_range(app: &App, wizard: &Wizard) -> String {
         )
     };
     if wizard.date_mode == DateMode::AllTime {
-        return ALL_TIME.to_owned();
+        return t(ALL_TIME).to_owned();
     }
     match (wizard.start, wizard.end) {
-        (Some(start), Some(end)) => format!("{} to {}", day(start), day(end)),
-        (Some(start), None) => format!("From {}", day(start)),
-        (None, Some(end)) => format!("Until {}", day(end)),
-        (None, None) => ALL_TIME.to_owned(),
+        (Some(start), Some(end)) => {
+            tf!(msg!("{start} to {end}"), start = day(start), end = day(end))
+        }
+        (Some(start), None) => tf!(msg!("From {start}"), start = day(start)),
+        (None, Some(end)) => tf!(msg!("Until {end}"), end = day(end)),
+        (None, None) => t(ALL_TIME).to_owned(),
     }
 }
 
 /// `.summaryRow`: the label (12 px, semibold, `--text-tertiary`) over the value.
-fn summary_row<'a>(label: &str, value: String) -> Element<'a, Message> {
+fn summary_row<'a>(label: &'static str, value: String) -> Element<'a, Message> {
     column![
-        text(label.to_owned())
+        text(t(label))
             .size(SMALL_TEXT)
             .font(FONT_SANS_SEMIBOLD)
             .style(|theme: &Theme| text::Style {
@@ -643,7 +656,7 @@ fn confirm_step<'a>(app: &App, wizard: &Wizard) -> Element<'a, Message> {
     };
     let mut summary = Column::new()
         .spacing(SMALL_GAP)
-        .push(summary_row(SCOPE, scope_text(wizard.scope).0.to_owned()));
+        .push(summary_row(SCOPE, t(scope_text(wizard.scope).0).to_owned()));
     if custom {
         summary = summary.push(summary_row(CONVERSATIONS, conversations(wizard)));
     }
@@ -655,7 +668,7 @@ fn confirm_step<'a>(app: &App, wizard: &Wizard) -> Element<'a, Message> {
     }
     let mut step = column![
         step_title(REVIEW_AND_CONFIRM),
-        super::body_text(body),
+        super::body_text(t(body)),
         boxed(summary.into()),
     ]
     .spacing(STEP_GAP);
@@ -663,7 +676,7 @@ fn confirm_step<'a>(app: &App, wizard: &Wizard) -> Element<'a, Message> {
         // `.dangerNotice`: a `--status-danger` border around 13 px text.
         step = step.push(
             container(
-                text(DELETE_DANGER_NOTICE)
+                text(t(DELETE_DANGER_NOTICE))
                     .size(NOTICE_TEXT)
                     .line_height(LineHeight::Relative(1.5))
                     .style(|theme: &Theme| text::Style {

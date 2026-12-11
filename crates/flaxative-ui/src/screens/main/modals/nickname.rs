@@ -16,6 +16,7 @@
 use flaxative_core::admin::members::{self, ModerationModalBody};
 use flaxative_core::admin::{AdminAction, MemberAction};
 use flaxative_core::{App, UserAction};
+use flaxative_i18n::{msg, t};
 use fluxer_proto::Snowflake;
 use iced::widget::{button as iced_button, container, stack, svg};
 use iced::{Fill, Padding, Right};
@@ -26,13 +27,13 @@ use crate::theme::icons::{self, IconName};
 use crate::widgets::{button, modal, text_input};
 
 /// `CHANGE_NICKNAME_DESCRIPTOR`.
-pub const TITLE: &str = "Change nickname";
+pub const TITLE: &str = msg!("Change nickname");
 /// `NICKNAME_DESCRIPTOR`: the field's label.
-pub const LABEL: &str = "Nickname";
+pub const LABEL: &str = msg!("Nickname");
 /// `CLEAR_NICKNAME_DESCRIPTOR`: the X in the field.
-pub const CLEAR: &str = "Clear nickname";
+pub const CLEAR: &str = msg!("Clear nickname");
 /// The footer's button.
-pub const SAVE: &str = "Save";
+pub const SAVE: &str = msg!("Save");
 /// `maxLength={32}`.
 pub const MAX_CHARS: usize = members::NICKNAME_MAX;
 
@@ -111,13 +112,13 @@ pub fn model(app: &App, form: Option<&Form>) -> Option<NicknameModel> {
     let value =
         matching(form, modal.guild_id, modal.user_id).map_or(current, |form| form.input.clone());
     Some(NicknameModel {
-        title: TITLE.to_owned(),
-        label: LABEL.to_owned(),
+        title: t(TITLE).to_owned(),
+        label: t(LABEL).to_owned(),
         placeholder,
         clear: !value.is_empty(),
         value,
         error: modal.error,
-        save: SAVE.to_owned(),
+        save: t(SAVE).to_owned(),
         submitting: modal.submitting,
     })
 }

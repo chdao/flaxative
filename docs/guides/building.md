@@ -164,6 +164,7 @@ is reported as flaky and does not fail the run, and known-flaky tests are quaran
 | `crates/flaxative-onnx` | ONNX Runtime's loader and session settings, shared by read aloud and camera effects |
 | `crates/flaxative-speech` | read aloud: eSpeak NG phonemes and system voice, the Kokoro session, the voice catalogue, WinRT voices |
 | `crates/flaxative-emoji` | Unicode emoji data and the original client's emoji rules |
+| `crates/flaxative-i18n` | the interface language: messages, the original's locales, embedded catalogues, the active language; no I/O |
 | `crates/flaxative-status-api` | the companion-apps status server (`127.0.0.1:21863`) |
 | `crates/fluxer-devserver` | fixture server for development and tests |
 | `xtask` | repository tasks (`cargo xtask ...`) |

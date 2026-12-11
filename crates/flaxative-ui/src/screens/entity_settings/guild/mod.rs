@@ -36,6 +36,7 @@ use flaxative_core::admin::guild::{
 use flaxative_core::admin::invites::{COULDNT_REVOKE_INVITE, InviteScope, REVOKE_FAILED_TEXT};
 use flaxative_core::admin::{AdminAction, FormAction, SettingsTabRef};
 use flaxative_core::{App, Avatar, UserAction};
+use flaxative_i18n::{msg, t};
 use iced::widget::{column, space};
 
 use super::bar::BarModel;
@@ -50,10 +51,10 @@ use crate::screens::settings::nav::{self, RowLook};
 use crate::theme::icons::IconName;
 
 /// The bar's text (`UNSAVED_CHANGES_DESCRIPTOR`, `UnsavedChangesBannerContent.tsx`).
-pub const UNSAVED_CHANGES: &str = "You have unsaved changes.";
+pub const UNSAVED_CHANGES: &str = msg!("You have unsaved changes.");
 /// The bar's buttons (`RESET_DESCRIPTOR`, `SAVE_CHANGES_DESCRIPTOR`).
-pub const RESET: &str = "Reset";
-pub const SAVE_CHANGES: &str = "Save changes";
+pub const RESET: &str = msg!("Reset");
+pub const SAVE_CHANGES: &str = msg!("Save changes");
 
 /// The screen's own state: what the Overview keeps between frames, the Bans tab's open
 /// row menu.
@@ -157,9 +158,9 @@ pub fn tab_icon(tab: GuildTab) -> IconName {
 /// The bar as the shell draws it.
 fn bar(state: &BarState) -> BarModel {
     BarModel {
-        text: UNSAVED_CHANGES.to_owned(),
-        reset_label: RESET.to_owned(),
-        save_label: SAVE_CHANGES.to_owned(),
+        text: t(UNSAVED_CHANGES).to_owned(),
+        reset_label: t(RESET).to_owned(),
+        save_label: t(SAVE_CHANGES).to_owned(),
         saving: state.saving,
         error: state.error.clone(),
         flash: state.flash,
@@ -339,9 +340,10 @@ pub fn view<'a>(
 fn revoke_failure(app: &App) -> Option<confirm::ConfirmModel> {
     let tab = app.admin.guild_settings.as_ref()?.tab;
     let error = app.admin.error.as_deref()?;
+    // The store keeps the line in the interface language.
     let (title, body) = match tab {
-        GuildTab::Bans => (COULDNT_REVOKE_BAN, TRY_AGAIN_IN_A_MOMENT),
-        GuildTab::Invites => (COULDNT_REVOKE_INVITE, REVOKE_FAILED_TEXT),
+        GuildTab::Bans => (t(COULDNT_REVOKE_BAN), t(TRY_AGAIN_IN_A_MOMENT)),
+        GuildTab::Invites => (t(COULDNT_REVOKE_INVITE), t(REVOKE_FAILED_TEXT)),
         _ => return None,
     };
     (error == format!("{title}. {body}")).then(|| confirm::ConfirmModel {
@@ -349,7 +351,7 @@ fn revoke_failure(app: &App) -> Option<confirm::ConfirmModel> {
         message: None,
         title: title.to_owned(),
         body: body.to_owned(),
-        primary: confirm::CLOSE.to_owned(),
+        primary: t(confirm::CLOSE).to_owned(),
         danger: false,
         shift_tip: false,
         preview: false,

@@ -10,6 +10,7 @@
 
 use std::fmt;
 
+use flaxative_i18n::{msg, t};
 use iced::widget::{
     Column, button, column, container, image, pick_list, radio, row, scrollable, space, svg, text,
     text_input as iced_input, toggler,
@@ -45,10 +46,10 @@ const CARET: f32 = 16.0;
 const RADIUS: f32 = 8.0;
 /// What the select's list says when nothing matches the query (`FormCombobox`
 /// `NO_RESULTS_FOUND_DESCRIPTOR`).
-pub const NO_RESULTS: &str = "No results found";
+pub const NO_RESULTS: &str = msg!("No results found");
 /// What the select's field shows while nothing is chosen (`FormCombobox`
 /// `SELECT_DESCRIPTOR`).
-pub const SELECT_PLACEHOLDER: &str = "Select…";
+pub const SELECT_PLACEHOLDER: &str = msg!("Select…");
 
 /// A settings section (`SettingsSection.module.css`): its title, an optional description and
 /// its content.
@@ -364,6 +365,20 @@ pub struct Choice<T> {
     pub picture: Option<ChoicePicture>,
     /// More text a [`select`]'s search matches besides the label (a voice region's id).
     pub keywords: Option<String>,
+    /// Muted text at the end of the entry, in a [`select`] (a language's name in the current
+    /// language, a regional format's sample).
+    pub detail: Option<String>,
+    /// An image after the label and its detail, in a [`select`] (a language's flag).
+    pub mark: Option<ChoiceMark>,
+}
+
+/// The image at the end of a [`select`] entry ([`Choice::mark`]).
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub enum ChoiceMark {
+    /// Drawn in its own colours, contained in its box (a flag).
+    Image(svg::Handle),
+    /// A monochrome icon, in `--text-primary-muted` (`.languageMark`).
+    Icon(svg::Handle),
 }
 
 impl<T> Choice<T> {
@@ -376,7 +391,23 @@ impl<T> Choice<T> {
             icon: None,
             picture: None,
             keywords: None,
+            detail: None,
+            mark: None,
         }
+    }
+
+    /// With `detail` at its end, muted.
+    #[must_use]
+    pub fn detail(mut self, detail: impl Into<String>) -> Self {
+        self.detail = Some(detail.into());
+        self
+    }
+
+    /// With `mark` after its label and detail.
+    #[must_use]
+    pub fn mark(mut self, mark: Option<ChoiceMark>) -> Self {
+        self.mark = mark;
+        self
     }
 
     /// Listed, but cannot be picked when `disabled`.
@@ -417,6 +448,15 @@ impl<T> Choice<T> {
                 .keywords
                 .as_deref()
                 .is_some_and(|keywords| keywords.to_lowercase().contains(query))
+    }
+
+    /// Whether a [`select`]'s search finds it for `query` (as typed): `search`'s answer for
+    /// its keywords (its label when it has none), else [`Choice::matches`].
+    fn found(&self, query: &str, search: Option<SearchFn>) -> bool {
+        match search {
+            Some(search) => search(self.keywords.as_deref().unwrap_or(&self.label), query),
+            None => self.matches(&query.trim().to_lowercase()),
+        }
     }
 }
 
@@ -505,8 +545,14 @@ where
         selected: selected.cloned(),
         on_pick: Box::new(on_pick),
         disabled: false,
+        search: None,
+        search_placeholder: None,
     }
 }
+
+/// How a [`select`]'s search finds an entry ([`Select::search_with`]): the entry's keywords
+/// (its label when it has none) and the query as typed; whether the entry is listed.
+pub type SearchFn = fn(&str, &str) -> bool;
 
 /// A [`select`] being built; it becomes an [`Element`].
 pub struct Select<'a, T, M> {
@@ -514,6 +560,8 @@ pub struct Select<'a, T, M> {
     selected: Option<T>,
     on_pick: Box<dyn Fn(T) -> M + 'a>,
     disabled: bool,
+    search: Option<SearchFn>,
+    search_placeholder: Option<String>,
 }
 
 impl<T, M> Select<'_, T, M> {
@@ -522,6 +570,22 @@ impl<T, M> Select<'_, T, M> {
     #[must_use]
     pub fn disabled(mut self, disabled: bool) -> Self {
         self.disabled = disabled;
+        self
+    }
+
+    /// Finds entries with `search` instead of the label's and keywords' lower case (the
+    /// Language page's pickers ignore accents too, `normalizeLanguageSearchText`).
+    #[must_use]
+    pub fn search_with(mut self, search: SearchFn) -> Self {
+        self.search = Some(search);
+        self
+    }
+
+    /// While the list is open and nothing is typed, the field says `placeholder` ("Search
+    /// languages…", the original `Combobox`'s `placeholder`) in place of the chosen entry.
+    #[must_use]
+    pub fn search_placeholder(mut self, placeholder: impl Into<String>) -> Self {
+        self.search_placeholder = Some(placeholder.into());
         self
     }
 }
@@ -535,6 +599,8 @@ struct Chosen {
     label: String,
     icon: Option<svg::Handle>,
     picture: Option<ChoicePicture>,
+    detail: Option<String>,
+    mark: Option<ChoiceMark>,
 }
 
 impl<'a, T, M> From<Select<'a, T, M>> for Element<'a, M>
@@ -548,6 +614,8 @@ where
             selected,
             on_pick,
             disabled,
+            search,
+            search_placeholder,
         } = select;
         let chosen = selected
             .and_then(|selected| choices.iter().find(|choice| choice.value == selected))
@@ -555,12 +623,14 @@ where
                 label: choice.label.clone(),
                 icon: choice.icon.clone(),
                 picture: choice.picture.clone(),
+                detail: choice.detail.clone(),
+                mark: choice.mark.clone(),
             });
         if disabled {
             // No list, no search: the field alone, deaf.
             return Stateful::owned(
                 SelectState::default,
-                move |state: &SelectState| select_field(state, chosen.as_ref(), true),
+                move |state: &SelectState| select_field(state, chosen.as_ref(), None, true),
                 |_state: &mut SelectState, _event: SelectEvent| None,
             )
             .into();
@@ -568,7 +638,9 @@ where
         let listed = choices.clone();
         Stateful::owned(
             SelectState::default,
-            move |state: &SelectState| select_field(state, chosen.as_ref(), false),
+            move |state: &SelectState| {
+                select_field(state, chosen.as_ref(), search_placeholder.as_deref(), false)
+            },
             move |state: &mut SelectState, event: SelectEvent| match event {
                 SelectEvent::Query(query) => {
                     state.query = query;
@@ -595,7 +667,7 @@ where
         .overlay(move |state: &SelectState, anchor| {
             state
                 .open
-                .then(|| select_list(&listed, &state.query, anchor.width))
+                .then(|| select_list(&listed, &state.query, search, anchor.width))
         })
         .on_press(SelectEvent::Open)
         .on_press_outside(SelectEvent::Dismiss)
@@ -606,10 +678,13 @@ where
 
 /// The select's field: the query box, with the chosen entry as its placeholder (in
 /// `--text-primary` while the list is closed) or [`SELECT_PLACEHOLDER`] when there is
-/// none, and the caret. `disabled`: at half opacity, and the box takes no input.
+/// none, and the caret; while the list is open, `search_placeholder` when there is one. The
+/// chosen entry's detail and mark follow the box while the list is closed. `disabled`: at
+/// half opacity, and the box takes no input.
 fn select_field<'x>(
     state: &SelectState,
     chosen: Option<&Chosen>,
+    search_placeholder: Option<&str>,
     disabled: bool,
 ) -> Element<'x, SelectEvent> {
     // The chosen entry reads as a value while the list is closed; "Select…" as a placeholder.
@@ -642,30 +717,31 @@ fn select_field<'x>(
     } else {
         (BODY_SIZE, Padding::from([10, 12]))
     };
-    let mut input = iced_input(
-        chosen.map_or(SELECT_PLACEHOLDER, |chosen| chosen.label.as_str()),
-        &state.query,
-    )
-    .size(input_size)
-    .line_height(Pixels(20.0))
-    .padding(input_padding)
-    .width(Fill)
-    .style(move |theme: &Theme, _status| {
-        let colors = theme.colors();
-        iced_input::Style {
-            background: Background::Color(Color::TRANSPARENT),
-            border: Border::default(),
-            icon: colors.text_tertiary.scale_alpha(alpha),
-            placeholder: if muted {
-                colors.text_tertiary_muted
-            } else {
-                colors.text_primary
+    let placeholder = match (open, search_placeholder) {
+        (true, Some(search)) => search,
+        _ => chosen.map_or(t(SELECT_PLACEHOLDER), |chosen| chosen.label.as_str()),
+    };
+    let mut input = iced_input(placeholder, &state.query)
+        .size(input_size)
+        .line_height(Pixels(20.0))
+        .padding(input_padding)
+        .width(Fill)
+        .style(move |theme: &Theme, _status| {
+            let colors = theme.colors();
+            iced_input::Style {
+                background: Background::Color(Color::TRANSPARENT),
+                border: Border::default(),
+                icon: colors.text_tertiary.scale_alpha(alpha),
+                placeholder: if muted {
+                    colors.text_tertiary_muted
+                } else {
+                    colors.text_primary
+                }
+                .scale_alpha(alpha),
+                value: colors.text_primary.scale_alpha(alpha),
+                selection: colors.text_selection,
             }
-            .scale_alpha(alpha),
-            value: colors.text_primary.scale_alpha(alpha),
-            selection: colors.text_selection,
-        }
-    });
+        });
     if !disabled {
         input = input.on_input(SelectEvent::Query);
     }
@@ -687,11 +763,40 @@ fn select_field<'x>(
             ..Padding::ZERO
         })
     });
+    // `renderValue`'s details: the detail, muted, and the mark (`.languageOptionCompact`).
+    let detail = chosen
+        .and_then(|chosen| chosen.detail.clone())
+        .filter(|_| !open)
+        .map(|detail| {
+            text(detail)
+                .size(BODY_SIZE)
+                .line_height(Pixels(20.0))
+                .wrapping(text::Wrapping::None)
+                .style(move |theme: &Theme| text::Style {
+                    color: Some(theme.colors().text_primary_muted.scale_alpha(alpha)),
+                })
+        });
+    let mark = chosen
+        .and_then(|chosen| chosen.mark.clone())
+        .filter(|_| !open)
+        .map(|mark| choice_mark(mark, CHOICE_MARK, alpha));
+    let details = (detail.is_some() || mark.is_some()).then(|| {
+        row![]
+            .push(detail)
+            .push(mark)
+            .spacing(CHOICE_DETAILS_GAP)
+            .align_y(Center)
+            .padding(Padding {
+                right: CHOICE_DETAILS_GAP,
+                ..Padding::ZERO
+            })
+    });
     container(
         row![]
             .push(icon)
             .push(picture)
             .push(input)
+            .push(details)
             .push(caret)
             .align_y(Center)
             .padding(Padding {
@@ -722,6 +827,15 @@ fn select_field<'x>(
 /// `.regionOption { gap: 0.5rem }`, `.regionEmoji { 1.25rem }` (`RtcRegionSelect.module.css`).
 const CHOICE_ICON_GAP: f32 = 8.0;
 const CHOICE_ICON: f32 = 20.0;
+/// `.languageDetails { gap: 0.5rem }`, `.flagImage { --flag-size: 1.25rem }`: the chosen
+/// entry's detail and mark in the field.
+const CHOICE_DETAILS_GAP: f32 = 8.0;
+const CHOICE_MARK: f32 = 20.0;
+/// `.languageOptionMenu`: in the list, the detail at 0.8125rem, the mark at 1.125rem, 6 px
+/// apart.
+const CHOICE_DETAIL_SIZE: f32 = 13.0;
+const CHOICE_MENU_MARK: f32 = 18.0;
+const CHOICE_MENU_DETAILS_GAP: f32 = 6.0;
 /// `.guildAvatar, .guildAvatarPlaceholder { height: 1.75rem; width: 1.75rem }`
 /// (`ProfileTypeSelector.module.css:31-38`).
 pub const CHOICE_PICTURE: f32 = 28.0;
@@ -801,17 +915,67 @@ fn choice_picture<'x>(picture: ChoicePicture, alpha: f32) -> Element<'x, SelectE
         .into()
 }
 
-/// The select's open list: the entries matching `query`, `width` wide.
+/// `.languageOptionMenu .languageDetails`: an entry's detail (13 px, muted) and its mark
+/// (18 px), 6 px apart; nothing for an entry with neither.
+fn choice_details<'a, T>(choice: &Choice<T>) -> Option<Element<'a, SelectEvent>> {
+    if choice.detail.is_none() && choice.mark.is_none() {
+        return None;
+    }
+    let detail = choice.detail.clone().map(|detail| {
+        text(detail)
+            .size(CHOICE_DETAIL_SIZE)
+            .line_height(Pixels(20.0))
+            .wrapping(text::Wrapping::None)
+            .style(|theme: &Theme| text::Style {
+                color: Some(theme.colors().text_primary_muted),
+            })
+    });
+    let mark = choice
+        .mark
+        .clone()
+        .map(|mark| choice_mark(mark, CHOICE_MENU_MARK, 1.0));
+    Some(
+        row![]
+            .push(detail)
+            .push(mark)
+            .spacing(CHOICE_MENU_DETAILS_GAP)
+            .align_y(Center)
+            .into(),
+    )
+}
+
+/// An entry's mark, `size` square: the image contained in it, or the icon in
+/// `--text-primary-muted`.
+fn choice_mark<'x>(mark: ChoiceMark, size: f32, alpha: f32) -> Element<'x, SelectEvent> {
+    match mark {
+        ChoiceMark::Image(handle) => iced::widget::svg(handle)
+            .width(size)
+            .height(size)
+            .opacity(alpha)
+            .into(),
+        ChoiceMark::Icon(handle) => iced::widget::svg(handle)
+            .width(size)
+            .height(size)
+            .opacity(alpha)
+            .style(|theme: &Theme, _status| svg::Style {
+                color: Some(theme.colors().text_primary_muted),
+            })
+            .into(),
+    }
+}
+
+/// The select's open list: the entries `search` finds for `query` (else those
+/// [`Choice::matches`] finds), `width` wide.
 fn select_list<'a, T: 'a>(
     choices: &[Choice<T>],
     query: &str,
+    search: Option<SearchFn>,
     width: f32,
 ) -> Element<'a, SelectEvent> {
-    let query = query.trim().to_lowercase();
     let mut rows = Column::new().spacing(2).padding(4);
     let mut any = false;
     for (index, choice) in choices.iter().enumerate() {
-        if !choice.matches(&query) {
+        if !choice.found(query, search) {
             continue;
         }
         any = true;
@@ -835,6 +999,7 @@ fn select_list<'a, T: 'a>(
                         .map(|picture| choice_picture(picture, 1.0)),
                 )
                 .push(label)
+                .push(choice_details(choice))
                 .spacing(if pictured {
                     CHOICE_PICTURE_GAP
                 } else {
@@ -875,7 +1040,7 @@ fn select_list<'a, T: 'a>(
     if !any {
         rows = rows.push(
             container(
-                text(NO_RESULTS)
+                text(t(NO_RESULTS))
                     .size(BODY_SIZE)
                     .style(palette::text::secondary),
             )

@@ -25,13 +25,22 @@
 
 use std::collections::BTreeMap;
 
+use flaxative_i18n::{msg, t, tf};
+use fluxer_proto::models::forum::{ChannelFlags, MAX_TAGS_PER_CHANNEL, TAG_NAME_MAX};
 use fluxer_proto::models::{
-    ChannelUpdateRequest, GuildChannelCreate, InviteMetadata, PermissionOverwrite, guild_features,
+    AUTO_ARCHIVE_DURATIONS, CONTENT_WARNING_TEXT_MAX, ChannelUpdateRequest, DefaultReaction,
+    GuildChannelCreate, InviteMetadata, PermissionOverwrite, guild_features,
 };
-use fluxer_proto::{Channel, ChannelType, GatewayEvent, Permissions, RtcRegion, Snowflake, errors};
+use fluxer_proto::{
+    Channel, ChannelType, ContentWarningLevel, ForumLayout, ForumSortOrder, GatewayEvent,
+    Permissions, RtcRegion, Snowflake, errors,
+};
 use url::Url;
 
 use super::form::{FieldEdit, Form, FormAction, Guard, Unsaved, guard};
+use super::forum_settings::{
+    self, AgeRestrictionModel, ContentWarningModel, ForumModel, TagBusy, TagEditor, TagEditorModel,
+};
 use super::guild::BarState;
 use super::overwrites::OverwritesEditor;
 use super::{Admin, AdminAction, AdminCtx, Loadable, SettingsTabRef, perms};
@@ -47,18 +56,18 @@ use crate::guilds::Guilds;
 use crate::ids::EffectId;
 
 /// The toast after a save (`ChannelOverviewTab.tsx`, "Channel updated").
-pub const CHANNEL_UPDATED: &str = "Channel updated";
+pub const CHANNEL_UPDATED: &str = msg!("Channel updated");
 /// The toasts after a delete (`CHANNEL_DELETED_DESCRIPTOR`, `CATEGORY_DELETED_DESCRIPTOR`).
-pub const CHANNEL_DELETED: &str = "Channel deleted";
-pub const CATEGORY_DELETED: &str = "Category deleted";
+pub const CHANNEL_DELETED: &str = msg!("Channel deleted");
+pub const CATEGORY_DELETED: &str = msg!("Category deleted");
 /// The sidebar's danger row, the confirm's title and its button
 /// (`ChannelMessageDescriptors.ts`).
-pub const DELETE_CHANNEL: &str = "Delete channel";
-pub const DELETE_CATEGORY: &str = "Delete category";
+pub const DELETE_CHANNEL: &str = msg!("Delete channel");
+pub const DELETE_CATEGORY: &str = msg!("Delete category");
 /// A category's name field (`CATEGORY_NAME_DESCRIPTOR`, `MY_CATEGORY_DESCRIPTOR`); a
 /// channel's is [`CHANNEL_NAME`] with [`CHANNEL_NAME_PLACEHOLDER`].
-pub const CATEGORY_NAME: &str = "Category name";
-pub const CATEGORY_NAME_PLACEHOLDER: &str = "My category";
+pub const CATEGORY_NAME: &str = msg!("Category name");
+pub const CATEGORY_NAME_PLACEHOLDER: &str = msg!("My category");
 /// `EXAMPLE_GENERAL_CHANNEL_NAME`.
 pub const CHANNEL_NAME_PLACEHOLDER: &str = "general";
 /// The name field's `maxLength`; the topic's (`MAX_TOPIC_LENGTH`) and the URL's.
@@ -80,16 +89,16 @@ pub const CONNECTION_LIMIT_MIN: u16 = 1;
 pub const CONNECTION_LIMIT_MAX: u16 = 100;
 pub const CONNECTION_LIMIT_DEFAULT: u16 = 5;
 /// The region that lets the server choose (`AUTOMATIC_DESCRIPTOR`, `RtcRegionSelect.tsx`).
-pub const AUTOMATIC: &str = "Automatic";
+pub const AUTOMATIC: &str = msg!("Automatic");
 /// The regions request failed (`VoiceRegionsLoadFailedModal.tsx`).
-pub const VOICE_REGIONS_FAILED: &str = "Couldn't load voice regions";
+pub const VOICE_REGIONS_FAILED: &str = msg!("Couldn't load voice regions");
 /// The announcement-off confirm's title and button (`ChannelOverviewTab.tsx`); its body is
 /// [`announcement_off_text`].
-pub const STOP_BEING_ANNOUNCEMENT: &str = "Stop being an announcement channel?";
-pub const CONVERT: &str = "Convert";
+pub const STOP_BEING_ANNOUNCEMENT: &str = msg!("Stop being an announcement channel?");
+pub const CONVERT: &str = msg!("Convert");
 /// The duplicate modal's title (`DUPLICATE_CHANNEL_DESCRIPTOR`); its button is
 /// [`CREATE_CHANNEL`](crate::channel_create::CREATE_CHANNEL).
-pub const DUPLICATE_CHANNEL: &str = "Duplicate channel";
+pub const DUPLICATE_CHANNEL: &str = msg!("Duplicate channel");
 /// `MAX_GUILD_CHANNELS` and `MAX_CHANNELS_PER_CATEGORY`
 /// (`packages/constants/src/LimitConstants.ts:6-7`).
 pub const MAX_GUILD_CHANNELS: u32 = 500;
@@ -101,15 +110,17 @@ pub const MAX_CHANNELS_PER_CATEGORY: u32 = 50;
 const SAVE_REFUSALS: [(&str, &str); 3] = [
     (
         errors::MISSING_PERMISSIONS,
-        "You don't have the permissions required to perform this action.",
+        msg!("You don't have the permissions required to perform this action."),
     ),
     (
         "CHANNEL_HAS_FOLLOWED_CHANNELS",
-        "Remove the followed channels posting here before converting it to an announcement channel.",
+        msg!(
+            "Remove the followed channels posting here before converting it to an announcement channel."
+        ),
     ),
     (
         "CHANNEL_HAS_THREADS",
-        "Channels with threads can't be converted to announcement channels.",
+        msg!("Channels with threads can't be converted to announcement channels."),
     ),
 ];
 
@@ -126,11 +137,11 @@ impl ChannelTab {
     /// The tab's name in the sidebar and the header.
     #[must_use]
     pub fn label(self) -> &'static str {
-        match self {
-            Self::Overview => "Overview",
-            Self::Permissions => "Permissions",
-            Self::Invites => "Invites",
-        }
+        t(match self {
+            Self::Overview => msg!("Overview"),
+            Self::Permissions => msg!("Permissions"),
+            Self::Invites => msg!("Invites"),
+        })
     }
 }
 
@@ -149,6 +160,8 @@ pub struct ChannelSettings {
     /// The custom emoji the name field learnt by name from the names put in it (picks,
     /// completions); [`ChannelSettings::name_emoji`] adds the saved name's.
     pub learnt_name_emoji: crate::channel_name::EmojiNames,
+    /// A forum's tag editor, while open (`ForumTagEditModal`).
+    pub tag_editor: Option<TagEditor>,
 }
 
 impl ChannelSettings {
@@ -164,6 +177,7 @@ impl ChannelSettings {
             flash: 0,
             regions: Loadable::Idle,
             learnt_name_emoji: crate::channel_name::EmojiNames::default(),
+            tag_editor: None,
         }
     }
 
@@ -193,6 +207,25 @@ pub struct ChannelDraft {
     pub rtc_region: Option<String>,
     /// The announcement switch: the channel is an announcement channel.
     pub announcement: bool,
+    /// A forum or media channel's `REQUIRE_TAG` flag.
+    pub require_tag: bool,
+    /// A media channel's `HIDE_MEDIA_DOWNLOAD_OPTIONS` flag.
+    pub hide_media_download: bool,
+    /// A forum or media channel's default reaction.
+    pub default_reaction: Option<DefaultReaction>,
+    pub sort_order: ForumSortOrder,
+    /// A forum's `List` or `Grid` (a media channel's is always `Grid`).
+    pub layout: ForumLayout,
+    /// Thread parents: minutes before a quiet new thread is hidden.
+    pub auto_archive: u32,
+    /// Thread parents: seconds of slowmode copied onto new threads.
+    pub thread_slowmode: u32,
+    /// The 18+ choice: `None` follows the category, then the community.
+    pub nsfw_override: Option<bool>,
+    /// The channel has a content warning of its own.
+    pub content_warning: bool,
+    /// Its text; empty shows the default text.
+    pub content_warning_text: String,
 }
 
 impl ChannelDraft {
@@ -208,7 +241,7 @@ impl ChannelDraft {
             .map_or(BITRATE_DEFAULT / 1000, |bits| {
                 bits.saturating_add(500) / 1000
             });
-        Self {
+        let mut draft = Self {
             name: channel.name.clone().unwrap_or_default(),
             topic: channel.topic.clone().unwrap_or_default(),
             slowmode: channel.rate_limit_per_user.unwrap_or(0),
@@ -220,7 +253,15 @@ impl ChannelDraft {
                 .unwrap_or(CONNECTION_LIMIT_DEFAULT),
             rtc_region: channel.rtc_region.clone(),
             announcement: channel.r#type == ChannelType::GuildAnnouncement,
+            nsfw_override: channel.nsfw_override,
+            content_warning: channel.content_warning_level == ContentWarningLevel::ContentWarning,
+            content_warning_text: channel.content_warning_text.clone().unwrap_or_default(),
+            ..Self::default()
+        };
+        if thread_only(channel.r#type) {
+            forum_settings::fill_draft(&mut draft, channel);
         }
+        draft
     }
 }
 
@@ -240,6 +281,25 @@ pub enum ChannelAdminAction {
     /// draft; `confirmed` is the [`Confirm::AnnouncementOff`]'s "Convert", which sends the
     /// save the follower count held.
     SetAnnouncement { on: bool, confirmed: bool },
+    /// "Add tag" (`None`) or a tag's pencil: the tag editor of the open forum.
+    OpenTagEditor { tag_id: Option<Snowflake> },
+    /// A field of the open tag editor.
+    EditTag(TagEdit),
+    /// The tag editor's "Save".
+    SaveTag,
+    /// The tag editor's "Delete tag".
+    DeleteTag,
+}
+
+/// A field of the tag editor.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub enum TagEdit {
+    /// "Tag name", at most 50 characters.
+    Name(String),
+    /// "Only moderators can use this tag".
+    Moderated(bool),
+    /// The emoji picked, or (`None`) "Remove".
+    Emoji(Option<DefaultReaction>),
 }
 
 /// The duplicate-channel modal, while open.
@@ -269,6 +329,8 @@ enum ChannelWrite {
     },
     /// The duplicate's `POST /guilds/{id}/channels`; whether its modal is open.
     Duplicate { guild_id: Snowflake, modal: bool },
+    /// The tag editor's create, update or delete of a tag of this forum.
+    Tag(Snowflake),
 }
 
 /// The duplicate modal and the channel requests on their way (`app.admin.channel_admin`).
@@ -328,14 +390,15 @@ pub fn max_bitrate(features: &[String]) -> u32 {
 #[must_use]
 pub fn announcement_off_text(followers: u32) -> String {
     match followers {
-        0 => "Converting this channel to a text channel removes every channel that follows it."
-            .to_owned(),
-        1 => {
-            "1 channel follows this channel. Converting it to a text channel removes those follows."
-                .to_owned()
-        }
-        n => format!(
-            "{n} channels follow this channel. Converting it to a text channel removes those follows."
+        0 => t(msg!(
+            "Converting this channel to a text channel removes every channel that follows it."
+        ))
+        .to_owned(),
+        n => tf!(
+            msg!(
+                "{count, plural, one {# channel follows} other {# channels follow}} this channel. Converting it to a text channel removes those follows."
+            ),
+            count = n
         ),
     }
 }
@@ -389,6 +452,13 @@ pub struct ChannelOverviewModel {
     pub voice: Option<VoiceModel>,
     /// A voice channel, with UPDATE_RTC_REGION.
     pub region: Option<RegionModel>,
+    /// A forum or media channel where threads are active, with MANAGE_CHANNELS: tags,
+    /// default reaction, sort, layout, thread defaults (`ForumOverviewForm`).
+    pub forum: Option<ForumModel>,
+    /// A forum or media channel, with MANAGE_CHANNELS: the 18+ section.
+    pub age_restriction: Option<AgeRestrictionModel>,
+    /// A forum or media channel, with MANAGE_CHANNELS: the content warning section.
+    pub content_warning: Option<ContentWarningModel>,
 }
 
 /// The name field: its label and placeholder depend on the type.
@@ -496,6 +566,21 @@ fn thread_only(kind: ChannelType) -> bool {
     matches!(kind, ChannelType::GuildForum | ChannelType::GuildMedia)
 }
 
+/// The channels whose Overview has the 18+ and content warning sections: forum and media
+/// channels (`ForumOverviewTab`'s `AgeRestrictionSection`, `ContentWarningSection`). The
+/// other channels' and categories' are not built.
+fn has_safety(kind: ChannelType) -> bool {
+    thread_only(kind)
+}
+
+/// Where threads are active and the forum fields show.
+fn forum_fields(ctx: &AdminCtx<'_>, channel: &Channel) -> bool {
+    thread_only(channel.r#type)
+        && channel
+            .guild_id
+            .is_some_and(|guild_id| ctx.thread_guilds.contains(&guild_id))
+}
+
 /// The channels whose Overview has the topic (a forum's post guidelines) and slowmode.
 fn has_topic(kind: ChannelType) -> bool {
     text_based(kind) || thread_only(kind)
@@ -538,11 +623,11 @@ pub fn settings_model(app: &App) -> Option<ChannelSettingsModel> {
     let category = channel.r#type == ChannelType::GuildCategory;
     let danger = mine_in_app(app, channel)
         .contains(Permissions::MANAGE_CHANNELS)
-        .then_some(if category {
+        .then_some(t(if category {
             DELETE_CATEGORY
         } else {
             DELETE_CHANNEL
-        });
+        }));
     let bar = settings.unsaved().then(|| match settings.tab {
         // The overrides' failure is a modal (`ChannelPermissionsUpdateFailedModal`), not
         // the bar's (Server administration 17).
@@ -582,6 +667,11 @@ fn overview_model(
     channel: &Channel,
     settings: &ChannelSettings,
 ) -> ChannelOverviewModel {
+    let guild = channel
+        .guild_id
+        .and_then(|id| app.guilds.by_id.get(&id))
+        .map(|record| &record.guild);
+    let channel_of = |id: Snowflake| app.channels.by_id.get(&id);
     let draft = &settings.overview.draft;
     let kind = channel.r#type;
     let mine = mine_in_app(app, channel);
@@ -592,13 +682,13 @@ fn overview_model(
     ChannelOverviewModel {
         kind,
         name: manage.then(|| NameField {
-            label: if category {
+            label: t(if category {
                 CATEGORY_NAME
             } else {
                 CHANNEL_NAME
-            },
+            }),
             placeholder: if category {
-                CATEGORY_NAME_PLACEHOLDER
+                t(CATEGORY_NAME_PLACEHOLDER)
             } else {
                 CHANNEL_NAME_PLACEHOLDER
             },
@@ -615,13 +705,39 @@ fn overview_model(
             connection_limit: draft.connection_limit,
         }),
         region: region.then(|| region_model(draft, &settings.regions)),
+        forum: (manage
+            && thread_only(kind)
+            && channel
+                .guild_id
+                .is_some_and(|guild_id| perms::threads_active(app, guild_id)))
+        .then(|| forum_settings::forum_model(channel, draft)),
+        age_restriction: (manage && has_safety(kind)).then(|| {
+            forum_settings::age_restriction(channel, guild, draft.nsfw_override, channel_of)
+        }),
+        content_warning: (manage && has_safety(kind)).then(|| {
+            forum_settings::content_warning(
+                channel,
+                guild,
+                draft.content_warning,
+                &draft.content_warning_text,
+                channel_of,
+            )
+        }),
     }
+}
+
+/// The open forum's tag editor, while open.
+#[must_use]
+pub fn tag_editor_model(app: &App) -> Option<TagEditorModel> {
+    let settings = app.admin.channel_settings.as_ref()?;
+    let editor = settings.tag_editor.as_ref()?;
+    Some(TagEditorModel::of(settings.channel_id, editor))
 }
 
 fn region_model(draft: &ChannelDraft, regions: &Loadable<Vec<RtcRegion>>) -> RegionModel {
     let mut options = vec![RegionChoice {
         id: None,
-        name: AUTOMATIC.to_owned(),
+        name: t(AUTOMATIC).to_owned(),
         emoji: None,
     }];
     let mut value = draft.rtc_region.clone();
@@ -656,9 +772,12 @@ pub fn delete_confirm(app: &App, channel_id: Snowflake) -> Option<DeleteConfirm>
     let name = channel.name.clone().unwrap_or_default();
     if channel.r#type != ChannelType::GuildCategory {
         return Some(DeleteConfirm {
-            title: DELETE_CHANNEL,
-            body: format!("Are you sure you want to delete {name}? This cannot be undone."),
-            button: DELETE_CHANNEL,
+            title: t(DELETE_CHANNEL),
+            body: tf!(
+                msg!("Are you sure you want to delete {channelLabel}? This cannot be undone."),
+                channelLabel = name
+            ),
+            button: t(DELETE_CHANNEL),
         });
     }
     let children = app
@@ -673,18 +792,28 @@ pub fn delete_confirm(app: &App, channel_id: Snowflake) -> Option<DeleteConfirm>
         })
         .count();
     let body = match children {
-        0 => format!("Delete the category \"{name}\"? Can't be undone."),
-        1 => format!(
-            "Are you sure you want to delete the category \"{name}\"? The channel inside will be moved to the top of the channel list."
+        0 => tf!(
+            msg!("Delete the category \"{categoryName}\"? Can't be undone."),
+            categoryName = name
         ),
-        n => format!(
-            "Are you sure you want to delete the category \"{name}\"? All {n} channels inside will be moved to the top of the channel list."
+        1 => tf!(
+            msg!(
+                "Are you sure you want to delete the category \"{categoryName}\"? The channel inside will be moved to the top of the channel list."
+            ),
+            categoryName = name
+        ),
+        n => tf!(
+            msg!(
+                "Are you sure you want to delete the category \"{categoryName}\"? All {channelCount} channels inside will be moved to the top of the channel list."
+            ),
+            categoryName = name,
+            channelCount = n
         ),
     };
     Some(DeleteConfirm {
-        title: DELETE_CATEGORY,
+        title: t(DELETE_CATEGORY),
         body,
-        button: DELETE_CATEGORY,
+        button: t(DELETE_CATEGORY),
     })
 }
 
@@ -698,13 +827,22 @@ pub fn duplicate_model(app: &App) -> Option<DuplicateModel> {
         .name
         .as_ref()
         .filter(|name| !name.is_empty())
-        .map_or_else(|| "this channel".to_owned(), |name| format!("#{name}"));
+        .map_or_else(
+            || t(msg!("this channel")).to_owned(),
+            |name| format!("#{name}"),
+        );
     let helper = if channel.r#type == ChannelType::GuildVoice {
-        format!(
-            "The new voice channel will reuse the permissions, user limit, and bitrate from {label}."
+        tf!(
+            msg!(
+                "The new voice channel will reuse the permissions, user limit, and bitrate from <0>{channelLabel}</0>."
+            ),
+            channelLabel = label
         )
     } else {
-        format!("The new channel will reuse the permissions from {label}.")
+        tf!(
+            msg!("The new channel will reuse the permissions from <0>{channelLabel}</0>."),
+            channelLabel = label
+        )
     };
     Some(DuplicateModel {
         channel_id: modal.channel_id,
@@ -788,8 +926,36 @@ fn on_action(
             ChannelAdminAction::SetAnnouncement { on, confirmed } => {
                 set_announcement(admin, *on, *confirmed, ctx, confirm, effects);
             }
+            ChannelAdminAction::OpenTagEditor { tag_id } => open_tag_editor(admin, *tag_id, ctx),
+            ChannelAdminAction::EditTag(edit) => {
+                if let Some(editor) = admin
+                    .channel_settings
+                    .as_mut()
+                    .and_then(|settings| settings.tag_editor.as_mut())
+                    .filter(|editor| editor.busy.is_none())
+                {
+                    match edit {
+                        TagEdit::Name(name) => {
+                            editor.name = name.chars().take(TAG_NAME_MAX).collect();
+                        }
+                        TagEdit::Moderated(on) => editor.moderated = *on,
+                        TagEdit::Emoji(emoji) => {
+                            editor.emoji = emoji.as_ref().and_then(|emoji| {
+                                forum_settings::emoji_of(emoji.emoji_id, emoji.emoji_name.clone())
+                            });
+                        }
+                    }
+                }
+            }
+            ChannelAdminAction::SaveTag => send_tag(admin, TagBusy::Save, ctx, effects),
+            ChannelAdminAction::DeleteTag => send_tag(admin, TagBusy::Delete, ctx, effects),
         },
-        AdminAction::CloseModal => admin.channel_admin.duplicate = None,
+        AdminAction::CloseModal => {
+            admin.channel_admin.duplicate = None;
+            if let Some(settings) = admin.channel_settings.as_mut() {
+                settings.tag_editor = None;
+            }
+        }
         _ => {}
     }
 }
@@ -926,6 +1092,41 @@ fn edit_overview(
         FieldEdit::Region(region) if voice && mine.contains(Permissions::UPDATE_RTC_REGION) => {
             draft.rtc_region.clone_from(region);
         }
+        _ if !manage => {}
+        FieldEdit::RequireTag(on) if forum_fields(ctx, channel) => draft.require_tag = *on,
+        FieldEdit::HideMediaDownload(on)
+            if forum_fields(ctx, channel) && kind == ChannelType::GuildMedia =>
+        {
+            draft.hide_media_download = *on;
+        }
+        FieldEdit::DefaultReaction(emoji) if forum_fields(ctx, channel) => {
+            draft.default_reaction = emoji.as_ref().and_then(|emoji| {
+                forum_settings::emoji_of(emoji.emoji_id, emoji.emoji_name.clone())
+            });
+        }
+        FieldEdit::SortOrder(
+            order @ (ForumSortOrder::LatestActivity | ForumSortOrder::CreationTime),
+        ) if forum_fields(ctx, channel) => {
+            draft.sort_order = *order;
+        }
+        FieldEdit::Layout(layout @ (ForumLayout::List | ForumLayout::Grid))
+            if forum_fields(ctx, channel) && kind == ChannelType::GuildForum =>
+        {
+            draft.layout = *layout;
+        }
+        FieldEdit::AutoArchive(minutes)
+            if forum_fields(ctx, channel) && AUTO_ARCHIVE_DURATIONS.contains(minutes) =>
+        {
+            draft.auto_archive = *minutes;
+        }
+        FieldEdit::ThreadSlowmode(seconds) if forum_fields(ctx, channel) => {
+            draft.thread_slowmode = snap_slowmode(*seconds);
+        }
+        FieldEdit::AgeRestriction(value) if has_safety(kind) => draft.nsfw_override = *value,
+        FieldEdit::ContentWarning(on) if has_safety(kind) => draft.content_warning = *on,
+        FieldEdit::ContentWarningText(text) if has_safety(kind) => {
+            draft.content_warning_text = text.chars().take(CONTENT_WARNING_TEXT_MAX).collect();
+        }
         _ => {}
     }
 }
@@ -969,6 +1170,27 @@ fn overview_request(
         if kind == ChannelType::GuildLink && draft.url != server.url {
             request.url = Some(draft.url.clone());
         }
+        if thread_only(kind) {
+            forum_request(&mut request, draft, server, channel);
+        }
+        if has_safety(kind) {
+            if draft.nsfw_override != server.nsfw_override {
+                request.nsfw_override = Some(draft.nsfw_override);
+            }
+            if draft.content_warning != server.content_warning {
+                request.content_warning_level = Some(if draft.content_warning {
+                    ContentWarningLevel::ContentWarning
+                } else {
+                    ContentWarningLevel::Inherit
+                });
+            }
+            if draft.content_warning_text != server.content_warning_text {
+                // `ContentWarningSection`: trimmed, and empty is `null` (the default text).
+                let trimmed = draft.content_warning_text.trim();
+                request.content_warning_text =
+                    Some((!trimmed.is_empty()).then(|| trimmed.to_owned()));
+            }
+        }
         if convertible(kind) && draft.announcement != server.announcement {
             request.r#type = Some(if draft.announcement {
                 ChannelType::GuildAnnouncement
@@ -984,6 +1206,46 @@ fn overview_request(
         request.rtc_region = Some(draft.rtc_region.clone());
     }
     request
+}
+
+/// A forum's fields of the PATCH (`ForumOverviewForm.onSubmit`): the flags whole, the
+/// channel's other bits kept; a media channel sends no layout and never hides downloads
+/// unless asked.
+fn forum_request(
+    request: &mut ChannelUpdateRequest,
+    draft: &ChannelDraft,
+    server: &ChannelDraft,
+    channel: &Channel,
+) {
+    let media = channel.r#type == ChannelType::GuildMedia;
+    if draft.default_reaction != server.default_reaction {
+        request.default_reaction_emoji = Some(draft.default_reaction.clone());
+    }
+    if draft.sort_order != server.sort_order {
+        request.default_sort_order = Some(draft.sort_order);
+    }
+    if !media && draft.layout != server.layout {
+        request.default_forum_layout = Some(draft.layout);
+    }
+    if draft.require_tag != server.require_tag
+        || draft.hide_media_download != server.hide_media_download
+    {
+        let mut flags = channel.channel_flags()
+            - (ChannelFlags::REQUIRE_TAG | ChannelFlags::HIDE_MEDIA_DOWNLOAD_OPTIONS);
+        if draft.require_tag {
+            flags |= ChannelFlags::REQUIRE_TAG;
+        }
+        if media && draft.hide_media_download {
+            flags |= ChannelFlags::HIDE_MEDIA_DOWNLOAD_OPTIONS;
+        }
+        request.flags = Some(flags.bits());
+    }
+    if draft.auto_archive != server.auto_archive {
+        request.default_auto_archive_duration = Some(draft.auto_archive);
+    }
+    if draft.thread_slowmode != server.thread_slowmode {
+        request.default_thread_rate_limit_per_user = Some(draft.thread_slowmode);
+    }
 }
 
 /// "Save changes": the browser's checks, then the PATCH, or first the follower count when
@@ -1006,7 +1268,7 @@ fn save(admin: &mut Admin, ctx: &AdminCtx<'_>, effects: &mut Effects<'_>) {
         return;
     }
     if request.name.as_ref().is_some_and(String::is_empty) {
-        form.error = Some(FILL_OUT_THIS_FIELD.to_owned());
+        form.error = Some(t(FILL_OUT_THIS_FIELD).to_owned());
         return;
     }
     if request
@@ -1014,7 +1276,7 @@ fn save(admin: &mut Admin, ctx: &AdminCtx<'_>, effects: &mut Effects<'_>) {
         .as_ref()
         .is_some_and(|url| !url.is_empty() && Url::parse(url).is_err())
     {
-        form.error = Some(ENTER_A_URL.to_owned());
+        form.error = Some(t(ENTER_A_URL).to_owned());
         return;
     }
     form.begin_save();
@@ -1087,6 +1349,65 @@ fn set_announcement(
     send_save(admin, channel_id, request, effects);
 }
 
+/// "Add tag" or a tag's pencil: the editor, for a user who may manage the open forum where
+/// threads are active; a new tag only while the forum has fewer than 20.
+fn open_tag_editor(admin: &mut Admin, tag_id: Option<Snowflake>, ctx: &AdminCtx<'_>) {
+    let Some(settings) = admin.channel_settings.as_mut() else {
+        return;
+    };
+    let Some(channel) = ctx.channels.by_id.get(&settings.channel_id) else {
+        return;
+    };
+    if !forum_fields(ctx, channel)
+        || !mine(ctx, channel).contains(Permissions::MANAGE_CHANNELS)
+        || (tag_id.is_none() && channel.available_tags.len() >= MAX_TAGS_PER_CHANNEL)
+    {
+        return;
+    }
+    settings.tag_editor = TagEditor::open(channel, tag_id);
+}
+
+/// The tag editor's "Save" (a name is needed) or "Delete tag" (an existing tag): its request
+/// goes at once; the editor closes when the forum comes back.
+fn send_tag(admin: &mut Admin, busy: TagBusy, ctx: &AdminCtx<'_>, effects: &mut Effects<'_>) {
+    let Some(settings) = admin.channel_settings.as_mut() else {
+        return;
+    };
+    let channel_id = settings.channel_id;
+    let Some(channel) = ctx.channels.by_id.get(&channel_id) else {
+        return;
+    };
+    let Some(editor) = settings.tag_editor.as_mut() else {
+        return;
+    };
+    if editor.busy.is_some()
+        || !forum_fields(ctx, channel)
+        || !mine(ctx, channel).contains(Permissions::MANAGE_CHANNELS)
+    {
+        return;
+    }
+    let request = match (busy, editor.tag_id) {
+        (TagBusy::Save, _) if editor.name.trim().is_empty() => return,
+        (TagBusy::Save, None) => ApiRequest::CreateForumTag {
+            channel_id,
+            tag: editor.request(),
+        },
+        (TagBusy::Save, Some(tag_id)) => ApiRequest::UpdateForumTag {
+            channel_id,
+            tag_id,
+            tag: editor.request(),
+        },
+        (TagBusy::Delete, Some(tag_id)) => ApiRequest::DeleteForumTag { channel_id, tag_id },
+        (TagBusy::Delete, None) => return,
+    };
+    editor.busy = Some(busy);
+    let id = effects.api(request);
+    admin
+        .channel_admin
+        .writes
+        .insert(id, ChannelWrite::Tag(channel_id));
+}
+
 /// The channel `channel_id` when the user may duplicate it: a guild channel of a type the
 /// create modal offers (no category, no thread; forum and media only where threads are
 /// active) with MANAGE_CHANNELS.
@@ -1126,8 +1447,8 @@ fn duplicate(
     let name = crate::channel_name::truncate(name, NAME_MAX_CHARS);
     if name.is_empty() {
         match modal {
-            Some(modal) => modal.error = Some(FILL_OUT_THIS_FIELD.to_owned()),
-            None => admin.error = Some(FILL_OUT_THIS_FIELD.to_owned()),
+            Some(modal) => modal.error = Some(t(FILL_OUT_THIS_FIELD).to_owned()),
+            None => admin.error = Some(t(FILL_OUT_THIS_FIELD).to_owned()),
         }
         return;
     }
@@ -1255,9 +1576,20 @@ fn on_answer(
             let draft = ChannelDraft::from_channel(channel, features_of(ctx.guilds, channel));
             if settings.overview.saving {
                 settings.overview.saved(draft);
-                admin.toast = Some(CHANNEL_UPDATED.to_owned());
+                admin.toast = Some(t(CHANNEL_UPDATED).to_owned());
             } else {
                 settings.overview.resync(draft);
+            }
+        }
+        ApiResult::ForumTagsChanged(channel) => {
+            let Some((id, _)) =
+                channel_admin.pending(|write| *write == ChannelWrite::Tag(channel.id))
+            else {
+                return;
+            };
+            channel_admin.writes.remove(&id);
+            if let Some(settings) = settings_of(admin, channel.id) {
+                settings.tag_editor = None;
             }
         }
         ApiResult::FollowerStats { channel_id, stats } => {
@@ -1307,7 +1639,7 @@ fn on_answer(
                 } else {
                     CHANNEL_DELETED
                 };
-                admin.toast = Some(toast.to_owned());
+                admin.toast = Some(t(toast).to_owned());
             }
         }
         ApiResult::GuildChannelCreated(channel) => {
@@ -1378,9 +1710,18 @@ fn save_refusal(error: &CoreError) -> String {
         } => SAVE_REFUSALS
             .iter()
             .find(|(known, _)| known == code)
-            .map_or(UNEXPECTED_ERROR, |(_, text)| text)
+            .map_or(t(UNEXPECTED_ERROR), |(_, text)| t(text))
             .to_owned(),
-        _ => UNEXPECTED_ERROR.to_owned(),
+        _ => t(UNEXPECTED_ERROR).to_owned(),
+    }
+}
+
+/// The detail of a refused tag request (`FormUtils.extractErrorMessage`): the server's
+/// message, else the generic error.
+fn tag_refusal(error: &CoreError) -> String {
+    match error {
+        CoreError::Http { message, .. } if !message.trim().is_empty() => message.clone(),
+        _ => t(UNEXPECTED_ERROR).to_owned(),
     }
 }
 
@@ -1390,22 +1731,22 @@ fn delete_refusal(error: &CoreError, category: bool) -> &'static str {
         CoreError::Http { code, .. } => code.as_deref(),
         _ => None,
     };
-    match (code, category) {
+    t(match (code, category) {
         (Some(errors::MISSING_PERMISSIONS), false) => {
-            "You don't have permission to delete this channel."
+            msg!("You don't have permission to delete this channel.")
         }
         (Some(errors::MISSING_PERMISSIONS), true) => {
-            "You don't have permission to delete this category."
+            msg!("You don't have permission to delete this category.")
         }
         (Some("UNKNOWN_CHANNEL"), false) => {
-            "This channel no longer exists. It may have already been deleted."
+            msg!("This channel no longer exists. It may have already been deleted.")
         }
         (Some("UNKNOWN_CHANNEL"), true) => {
-            "This category no longer exists. It may have already been deleted."
+            msg!("This category no longer exists. It may have already been deleted.")
         }
-        (Some("RATE_LIMITED"), _) => "Please wait a moment and try again.",
-        _ => "Something went wrong. Please try again in a moment.",
-    }
+        (Some("RATE_LIMITED"), _) => msg!("Please wait a moment and try again."),
+        _ => msg!("Something went wrong. Please try again in a moment."),
+    })
 }
 
 /// What a refused duplicate shows under the name (`useFormSubmit`): the server's message,
@@ -1416,14 +1757,20 @@ fn duplicate_refusal(error: &CoreError) -> String {
         CoreError::Http {
             code: Some(code), ..
         } if code == errors::MAX_GUILD_CHANNELS => {
-            format!("You've reached the maximum of {MAX_GUILD_CHANNELS} community channels.")
+            tf!(
+                msg!("You've reached the maximum of {maxChannels} community channels."),
+                maxChannels = MAX_GUILD_CHANNELS
+            )
         }
         CoreError::Http {
             code: Some(code), ..
         } if code == errors::MAX_CATEGORY_CHANNELS => {
-            format!("You've reached the maximum of {MAX_CHANNELS_PER_CATEGORY} category channels.")
+            tf!(
+                msg!("You've reached the maximum of {maxChannels} category channels."),
+                maxChannels = MAX_CHANNELS_PER_CATEGORY
+            )
         }
-        _ => UNEXPECTED_ERROR.to_owned(),
+        _ => t(UNEXPECTED_ERROR).to_owned(),
     }
 }
 
@@ -1456,12 +1803,20 @@ fn on_failure(admin: &mut Admin, id: EffectId, error: &CoreError, confirm: &mut 
         }
         ChannelWrite::Regions(channel_id) => {
             if let Some(settings) = settings_of(admin, channel_id) {
-                settings.regions = Loadable::Failed(VOICE_REGIONS_FAILED.to_owned());
-                admin.error = Some(VOICE_REGIONS_FAILED.to_owned());
+                settings.regions = Loadable::Failed(t(VOICE_REGIONS_FAILED).to_owned());
+                admin.error = Some(t(VOICE_REGIONS_FAILED).to_owned());
             }
         }
         ChannelWrite::Delete { category, .. } => {
             admin.error = Some(delete_refusal(error, category).to_owned());
+        }
+        ChannelWrite::Tag(channel_id) => {
+            if let Some(editor) =
+                settings_of(admin, channel_id).and_then(|settings| settings.tag_editor.as_mut())
+            {
+                editor.busy = None;
+            }
+            admin.toast = Some(forum_settings::tag_save_failed(&tag_refusal(error)));
         }
         ChannelWrite::Duplicate { modal, .. } => {
             let message = duplicate_refusal(error);

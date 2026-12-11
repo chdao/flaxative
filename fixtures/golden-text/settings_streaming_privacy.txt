@@ -1,0 +1,34 @@
+Search settings…
+YOUR ACCOUNT
+Profile
+Account
+Accounts
+Privacy
+Connections
+Authorized apps
+Blocked users
+Devices
+APP SETTINGS
+Appearance
+Themes
+Notifications
+Chat
+Voice & video
+Accessibility
+Language
+Shortcuts
+Desktop app
+Advanced
+DEVELOPER
+Applications
+Streaming privacy
+Turn on streaming privacy
+Mask private details before sharing your screen or stream.
+Turn on automatically when OBS or XSplit is detected
+While this is on, Flaxative reads the names of the programs running on this computer every 15 seconds to look for OBS or XSplit. It is off until you turn it on.
+Flaxative runs in a sandbox (Flatpak or Snap) and cannot see the programs you run.
+When streaming privacy is on
+Mask private account details like email, linked accounts, and notes
+Mask community invite links
+Mute app sound effects
+Pause notifications

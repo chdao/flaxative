@@ -37,6 +37,7 @@ use std::collections::{BTreeMap, HashMap};
 use std::sync::OnceLock;
 use std::time::{Duration, Instant, SystemTime, UNIX_EPOCH};
 
+use flaxative_i18n::{msg, t, tf};
 use fluxer_proto::models::{
     ChannelOverride, MessageNotifications, MuteConfig, RelationshipType, ThreadMemberFlags,
     UserGuildSettings, UserGuildSettingsPatch,
@@ -1067,12 +1068,12 @@ pub fn all_categories_collapsed(app: &App, guild_id: Snowflake) -> bool {
 #[must_use]
 pub fn muted_text(app: &App, state: MuteState) -> String {
     let Some(end) = state.end_time else {
-        return "Muted".to_owned();
+        return t(msg!("Muted")).to_owned();
     };
     let offset = app.utc_offset();
-    format!(
-        "Muted until {}",
-        format_date_time(end, offset, settings_pages::time_settings(app))
+    tf!(
+        "Muted until {mutedUntil}",
+        mutedUntil = format_date_time(end, offset, settings_pages::time_settings(app))
     )
 }
 
@@ -1178,9 +1179,10 @@ fn is_category(channel: &Channel) -> bool {
     channel.r#type == ChannelType::GuildCategory
 }
 
-fn switch(label: &str, checked: bool) -> SwitchRow {
+/// `label` is a message in source text, translated here.
+fn switch(label: &'static str, checked: bool) -> SwitchRow {
     SwitchRow {
-        label: label.to_owned(),
+        label: t(label).to_owned(),
         description: None,
         checked,
     }
@@ -1246,8 +1248,9 @@ pub fn guild_settings_modal(app: &App, guild_id: Snowflake) -> Option<NotifModal
                 channel_id: channel.id,
                 name: name(channel),
                 is_category: is_category(channel),
-                category: (!is_category(channel))
-                    .then(|| category_name(channel).unwrap_or_else(|| "No category".to_owned())),
+                category: (!is_category(channel)).then(|| {
+                    category_name(channel).unwrap_or_else(|| t(msg!("No category")).to_owned())
+                }),
                 level: over.message_notifications,
                 checked: [
                     shown == MessageNotifications::AllMessages,
@@ -1261,38 +1264,50 @@ pub fn guild_settings_modal(app: &App, guild_id: Snowflake) -> Option<NotifModal
 
     Some(NotifModalModel {
         guild_id,
-        title: "Notification settings".to_owned(),
+        title: t(msg!("Notification settings")).to_owned(),
         mute: SwitchRow {
-            label: format!("Mute {}", guild.guild.name),
+            label: tf!("Mute {guildName}", guildName = guild.guild.name),
             description: Some(
-                "Muting a community hides its unread badge and prevents notifications from \
-                 appearing"
-                    .to_owned(),
+                t(msg!(
+                    "Muting a community hides its unread badge and prevents notifications from \
+                     appearing"
+                ))
+                .to_owned(),
             ),
             checked: settings.muted,
         },
-        level_title: "Community notification settings".to_owned(),
+        level_title: t(msg!("Community notification settings")).to_owned(),
         levels: [
-            (MessageNotifications::AllMessages, "All messages"),
-            (MessageNotifications::OnlyMentions, "Only mentions"),
-            (MessageNotifications::NoMessages, "Nothing"),
+            (MessageNotifications::AllMessages, msg!("All messages")),
+            (MessageNotifications::OnlyMentions, msg!("Only mentions")),
+            (MessageNotifications::NoMessages, msg!("Nothing")),
         ]
         .into_iter()
         .map(|(level, label)| LevelOption {
             level,
-            label: label.to_owned(),
+            label: t(label).to_owned(),
             selected: level == guild_level,
         })
         .collect(),
-        suppress_everyone: switch("Suppress @everyone and @here", settings.suppress_everyone),
-        suppress_roles: switch("Suppress all role mentions", settings.suppress_roles),
-        mobile_push: switch("Mobile push notifications", settings.mobile_push),
-        overrides_title: "Notification overrides".to_owned(),
-        picker_placeholder: "Select a channel or category".to_owned(),
+        suppress_everyone: switch(
+            msg!("Suppress @everyone and @here"),
+            settings.suppress_everyone,
+        ),
+        suppress_roles: switch(msg!("Suppress all role mentions"), settings.suppress_roles),
+        mobile_push: switch(msg!("Mobile push notifications"), settings.mobile_push),
+        overrides_title: t(msg!("Notification overrides")).to_owned(),
+        picker_placeholder: t(msg!("Select a channel or category")).to_owned(),
         picker,
-        columns: ["Channel or category", "All", "Mentions", "Nothing", "Mute"].map(str::to_owned),
+        columns: [
+            msg!("Channel or category"),
+            msg!("All"),
+            msg!("Mentions"),
+            msg!("Nothing"),
+            msg!("Mute"),
+        ]
+        .map(|column| t(column).to_owned()),
         overrides,
-        remove_label: "Remove override".to_owned(),
+        remove_label: t(msg!("Remove override")).to_owned(),
     })
 }
 

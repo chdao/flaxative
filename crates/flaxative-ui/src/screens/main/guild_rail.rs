@@ -29,6 +29,7 @@
 //! colour over the icon. The mention badge stays as it is. The selected community keeps its
 //! bar (spec §15 D7); the DM button and the DMs never take a number (D12).
 
+use flaxative_i18n::{msg, t};
 use iced::widget::tooltip::Position;
 use iced::widget::{
     button, column, container, image, mouse_area, pin, scrollable, space, stack, svg, text,
@@ -108,11 +109,11 @@ const LABEL_LINE: f32 = 14.0;
 /// The room a group label keeps from the rail's edges, and above it.
 const LABEL_INSET: f32 = 6.0;
 /// The tooltip of the add button at the end of a grouped rail (spec §6.3).
-pub const ADD_ACCOUNT: &str = "Add an account";
+pub const ADD_ACCOUNT: &str = msg!("Add an account");
 /// What a press on an open group's label does (#1576), its tooltip.
-pub const COLLAPSE: &str = "Collapse";
+pub const COLLAPSE: &str = msg!("Collapse");
 /// What a press on a collapsed group's label does (#1576), its tooltip.
-pub const EXPAND: &str = "Expand";
+pub const EXPAND: &str = msg!("Expand");
 /// The chevron before a group's label (▾ open, ▸ collapsed), with this gap to the text.
 const CHEVRON: f32 = 8.0;
 const CHEVRON_GAP: f32 = 2.0;
@@ -343,7 +344,7 @@ fn name_tip(label: &str, shown: &str, tooltip: Option<&str>) -> Option<String> {
 /// the whole label when it is cut, then what a press does.
 fn label_tooltip(label: &str, shown: &str, tooltip: Option<&str>, collapsed: bool) -> String {
     let name = name_tip(label, shown, tooltip);
-    let action = if collapsed { EXPAND } else { COLLAPSE };
+    let action = t(if collapsed { EXPAND } else { COLLAPSE });
     match name {
         Some(name) => format!("{name}\n{action}"),
         None => action.to_owned(),
@@ -370,7 +371,7 @@ fn add_account_item<'a>() -> Element<'a, Message> {
         });
     slot(
         icon_button(glyph.into(), false, 1.0, false).on_press(Message::AddAccount),
-        ADD_ACCOUNT,
+        t(ADD_ACCOUNT),
         None,
         LeftEdge::Nothing,
         0,
@@ -411,7 +412,7 @@ fn home_item<'a>(home: &HomeItem, mark: Option<HealthMark>) -> Element<'a, Messa
         });
     let item = slot(
         icon_button(glyph.into(), selected, 1.0, false).on_press(Message::SelectGuild(None)),
-        "Direct Messages",
+        t(msg!("Direct Messages")),
         None,
         // The DM button never takes a number (unread counts spec §15 D12).
         left_edge(selected, home.unread, None),
@@ -620,7 +621,7 @@ fn add_item<'a>(menu_open: bool) -> Element<'a, Message> {
     use super::modals::add_guild;
     let wrap = Message::AddGuild;
     let button = add_guild::rail_button(wrap(add_guild::Message::Open), menu_open);
-    let tip = tooltip_for(button, add_guild::TOOLTIP, Position::Right);
+    let tip = tooltip_for(button, t(add_guild::TOOLTIP), Position::Right);
     super::message_actions::row_input(
         container(tip)
             .center_x(Fill)

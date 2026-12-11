@@ -1,0 +1,65 @@
+Search settings…
+YOUR ACCOUNT
+Profile
+Account
+Accounts
+Privacy
+Connections
+Authorized apps
+Blocked users
+Devices
+APP SETTINGS
+Appearance
+Themes
+Notifications
+Chat
+Voice & video
+Accessibility
+Language
+Shortcuts
+Desktop app
+Advanced
+DEVELOPER
+Applications
+Profile
+Profile type
+Global profile
+Profile customization
+Edit your profile appearance and see a live preview
+Username
+charlie
+Change username
+Display name
+Charlie
+Pronouns
+
+Profile local time
+Set your time zone once so Fluxer can keep your UTC offset current when daylight saving time changes. Other people can only see your UTC offset, not your exact time zone identifier.
+Edit profile local time
+Avatar
+Change avatar
+Remove avatar
+Banner
+Change banner
+Accent color
+#4641D9
+Customizes the border and banner color on your profile
+About me
+Doc, I'm from the future. I came here in a time machine that you invented. Now, I need your help to get back to the year 1985.
+320
+You can use links, emoji, and Markdown.
+Charlie
+charlie
+Fluxer member since
+Sep 28, 2026
+Badges
+Choose which badges other people see on your profile.
+Fluxer Staff
+Premium subscriber since November 14, 2026
+Hide Plutonium purchase date
+Remove when you first bought Plutonium from your badge
+#42
+Early tester
+Couldn't upload avatar
+Avatar file is too large. Choose a file smaller than 10MB.
+Close

@@ -42,6 +42,7 @@
 use std::collections::HashMap;
 use std::time::Duration;
 
+use flaxative_i18n::{msg, t, tf};
 use fluxer_proto::models::{
     CatalogueLimits, NAMEPLATE_NAME_MAX, NAMEPLATE_NAME_MIN, Nameplate, NameplateBlocklist,
     ResetCosmetics, SetCosmetics,
@@ -70,7 +71,7 @@ pub const NAMEPLATE_UPLOAD_TYPES: [&str; 5] = [
 ];
 
 /// The refusal of a banner name outside 2–32 characters, before anything is sent.
-pub const NAMEPLATE_NAME_LENGTH: &str = "The name must be between 2 and 32 characters.";
+pub const NAMEPLATE_NAME_LENGTH: &str = msg!("The name must be between 2 and 32 characters.");
 
 /// What the picker's last save came to: "Save" or "Use in all communities".
 #[derive(Clone, Debug, Default, PartialEq, Eq)]
@@ -372,7 +373,7 @@ impl Cosmetics {
                 let Some(name) = checked_name(name) else {
                     self.banners_errors.insert(
                         *guild,
-                        CosmeticsError::Other(NAMEPLATE_NAME_LENGTH.to_owned()),
+                        CosmeticsError::Other(t(NAMEPLATE_NAME_LENGTH).to_owned()),
                     );
                     return;
                 };
@@ -397,7 +398,7 @@ impl Cosmetics {
                 let Some(name) = checked_name(name) else {
                     self.banners_errors.insert(
                         *guild,
-                        CosmeticsError::Other(NAMEPLATE_NAME_LENGTH.to_owned()),
+                        CosmeticsError::Other(t(NAMEPLATE_NAME_LENGTH).to_owned()),
                     );
                     return;
                 };
@@ -752,12 +753,12 @@ fn checked_name(name: &str) -> Option<String> {
 pub(super) fn refuse_image(file: &FileRef, limit: u64) -> Option<String> {
     let content_type = file.content_type.to_ascii_lowercase();
     if !NAMEPLATE_UPLOAD_TYPES.contains(&content_type.as_str()) {
-        return Some(INVALID_IMAGE_MESSAGE.to_owned());
+        return Some(t(INVALID_IMAGE_MESSAGE).to_owned());
     }
     (file.size > limit).then(|| {
-        format!(
-            "Banner file is too large. Choose a file smaller than {}.",
-            file_size(limit)
+        tf!(
+            "Banner file is too large. Choose a file smaller than {0}.",
+            0 = file_size(limit)
         )
     })
 }

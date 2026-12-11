@@ -15,6 +15,8 @@ use flaxative_core::admin::members::{
     COMMUNITY_OWNER, MemberRow, MembersColumn, MembersPageModel, MembersPageState, PageButton,
     ROWS_PER_PAGE, VIEW_ALL_ROLES,
 };
+use flaxative_core::time::{Style, TimeSettings};
+use flaxative_i18n::t;
 use fluxer_proto::{Snowflake, Timestamp};
 use iced::widget::text::{LineHeight, Wrapping};
 use iced::widget::tooltip::Position;
@@ -460,14 +462,13 @@ impl iced::advanced::Widget<Message, Theme, iced::Renderer> for Progress {
 
 /// `MembersTableEmptyState`: the notice in the middle of the table.
 fn empty_state<'a>(notice: String) -> Element<'a, Message> {
-    container(
+    container(crate::theme::fonts::centre_lines(
         text(notice)
             .size(BODY_SIZE)
-            .align_x(Center)
             .style(|theme: &Theme| text::Style {
                 color: Some(theme.colors().text_primary_muted),
             }),
-    )
+    ))
     .width(Fill)
     .height(Fill)
     .center(Fill)
@@ -490,6 +491,19 @@ pub fn absolute(at: Timestamp, offset: UtcOffset) -> String {
         when.hour(),
         when.minute()
     )
+}
+
+/// [`absolute`] in the locale of `settings`: `en-US` writes [`absolute`]'s form, any other
+/// locale its long date and time (`14 novembre 2026 à 18:15`, i18n plan Task 21).
+#[must_use]
+pub fn absolute_in(at: Timestamp, offset: UtcOffset, settings: TimeSettings) -> String {
+    if settings.locale.is_en_us() {
+        return absolute(at, offset);
+    }
+    let Ok(when) = OffsetDateTime::from_unix_timestamp(at.unix_millis().div_euclid(1000)) else {
+        return String::new();
+    };
+    flaxative_core::time::format::styled(when, offset, Style::ShortDateTime, settings)
 }
 
 /// `MemberTableRow`: a click opens the profile, a right click or "…" the member menu; the
@@ -530,7 +544,7 @@ fn member_row<'a>(
                 .style(|theme: &Theme, _| svg::Style {
                     color: Some(theme.colors().status_idle),
                 }),
-            COMMUNITY_OWNER,
+            t(COMMUNITY_OWNER),
             Position::Top,
         )
     });
@@ -556,8 +570,9 @@ fn member_row<'a>(
     .align_y(Center)
     .into();
 
-    let joined = date_cell(&member.joined, member.joined_at, utc_offset);
-    let created = date_cell(&member.created, member.created_at, utc_offset);
+    let time = flaxative_core::selectors::settings_pages::time_settings(app);
+    let joined = date_cell(&member.joined, member.joined_at, utc_offset, time);
+    let created = date_cell(&member.created, member.created_at, utc_offset, time);
     let method: Element<'a, Message> = container(
         text(member.join_method.clone())
             .size(PILL_SIZE)
@@ -606,7 +621,7 @@ fn member_row<'a>(
                 user_id,
                 bounds,
             }),
-            VIEW_ALL_ROLES,
+            t(VIEW_ALL_ROLES),
             Position::Top,
         ));
     }
@@ -669,7 +684,12 @@ fn member_row<'a>(
 }
 
 /// "Member since" or "Joined Fluxer": the relative time, the date as its tooltip.
-fn date_cell<'a>(relative: &str, at: Timestamp, utc_offset: UtcOffset) -> Element<'a, Message> {
+fn date_cell<'a>(
+    relative: &str,
+    at: Timestamp,
+    utc_offset: UtcOffset,
+    time: TimeSettings,
+) -> Element<'a, Message> {
     tooltip_for(
         text(relative.to_owned())
             .size(DATE_SIZE)
@@ -677,7 +697,7 @@ fn date_cell<'a>(relative: &str, at: Timestamp, utc_offset: UtcOffset) -> Elemen
             .style(|theme: &Theme| text::Style {
                 color: Some(theme.colors().text_primary_muted),
             }),
-        &absolute(at, utc_offset),
+        &absolute_in(at, utc_offset, time),
         Position::Top,
     )
     .into()
@@ -729,7 +749,7 @@ fn role_pill<'a>(name: &str, color: u32) -> Element<'a, Message> {
 
 /// `MembersTableFooter`: "Rows per page" and its select, the pager at the end.
 fn footer<'a>(model: &MembersPageModel, jump: Option<super::Jump>) -> Element<'a, Message> {
-    let label = text(ROWS_PER_PAGE)
+    let label = text(t(ROWS_PER_PAGE))
         .size(FOOTER_SIZE)
         .wrapping(Wrapping::None)
         .style(|theme: &Theme| text::Style {

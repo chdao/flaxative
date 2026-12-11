@@ -17,6 +17,7 @@
 
 use flaxative_core::voice::{RefusalModal, voice_refusal};
 use flaxative_core::{App, UserAction};
+use flaxative_i18n::t;
 
 use super::upload_errors::ErrorModal;
 use crate::Element;
@@ -33,8 +34,8 @@ pub enum Message {
 #[must_use]
 pub fn for_refusal(refusal: &RefusalModal) -> ErrorModal {
     ErrorModal {
-        title: refusal.title.to_owned(),
-        description: refusal.body.to_owned(),
+        title: t(refusal.title).to_owned(),
+        description: t(refusal.body).to_owned(),
     }
 }
 

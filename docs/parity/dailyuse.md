@@ -66,7 +66,7 @@ lightbox's "Copy link" toasts "Link copied to clipboard" over the lightbox, and 
 | --- | --- | --- | --- |
 | Channel menu | Mark as read (unread when opened) | done | `flaxative-core/src/menus/channel.rs` (Daily use 17, 29); screenshot `channel_menu` |
 | Channel menu | Add to favorites / Remove from favorites | later (20) | favourites are not built; the parity remainder (Settings spec §4.2, #1243) |
-| Channel menu | Invite people (can invite, not a forum) | done | opens the invite modal (Daily use 34b); screenshot `channel_menu` |
+| Channel menu | Invite people (can invite; a forum or media channel too, since the original dropped `!isThreadOnly()`) | done | opens the invite modal (Daily use 34b); screenshot `channel_menu` |
 | Channel menu | Follow channel (announcement, can follow) | done | the follow modal of Text chat 48 |
 | Channel menu | Open link / Copy link (link channels) | done | `menus/channel.rs` |
 | Channel menu | Copy channel link, toast "Channel link copied" | done | `Effect::Clipboard` (Daily use 17); screenshot `channel_menu` |

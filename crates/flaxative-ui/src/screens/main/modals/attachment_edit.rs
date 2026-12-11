@@ -7,6 +7,7 @@
 //! The form is view state ([`Form`]), opened from a tile of the upload tray.
 
 use flaxative_core::{App, UserAction};
+use flaxative_i18n::{msg, t};
 use fluxer_proto::Snowflake;
 use iced::widget::text::LineHeight;
 use iced::widget::text_editor::{self, Content};
@@ -19,15 +20,15 @@ use crate::theme::{Theme, palette};
 use crate::widgets::{button, modal, text_input};
 
 /// `EDIT_ATTACHMENT_DESCRIPTOR`.
-pub const TITLE: &str = "Edit attachment";
+pub const TITLE: &str = msg!("Edit attachment");
 /// `FILENAME_DESCRIPTOR`.
-pub const FILENAME: &str = "Filename";
+pub const FILENAME: &str = msg!("Filename");
 /// `ALT_TEXT_DESCRIPTION_DESCRIPTOR`.
-pub const ALT_TEXT: &str = "Alt text description";
+pub const ALT_TEXT: &str = msg!("Alt text description");
 /// `DESCRIBE_THIS_MEDIA_FOR_SCREEN_READERS_DESCRIPTOR`.
-pub const ALT_TEXT_PLACEHOLDER: &str = "Describe this media for screen readers";
+pub const ALT_TEXT_PLACEHOLDER: &str = msg!("Describe this media for screen readers");
 /// `MARK_AS_SPOILER_DESCRIPTOR`.
-pub const MARK_AS_SPOILER: &str = "Mark as spoiler";
+pub const MARK_AS_SPOILER: &str = msg!("Mark as spoiler");
 /// `<Input maxLength={512}>`.
 pub const MAX_FILENAME: usize = 512;
 /// `MAX_ATTACHMENT_ALT_TEXT_LENGTH`.
@@ -160,12 +161,16 @@ pub fn over<'a, M: Clone + 'a>(
     let cancel = wrap(Message::Cancel);
     let card = view(form).map(wrap.clone());
     let card = modal::card(
-        TITLE,
+        t(TITLE),
         Some(cancel.clone()),
         card,
         vec![
-            button::secondary("Cancel").on_press(cancel.clone()).into(),
-            button::primary("Save").on_press(wrap(Message::Save)).into(),
+            button::secondary(t(msg!("Cancel")))
+                .on_press(cancel.clone())
+                .into(),
+            button::primary(t(msg!("Save")))
+                .on_press(wrap(Message::Save))
+                .into(),
         ],
         modal::SMALL,
     );
@@ -183,7 +188,7 @@ fn label<'a>(content: &str) -> Element<'a, Message> {
 /// The fields.
 fn view(form: &Form) -> Element<'_, Message> {
     let filename = text_input::field(
-        FILENAME,
+        t(FILENAME),
         text_input::input("", &form.filename).on_input(Message::Filename),
         None,
     );
@@ -191,7 +196,7 @@ fn view(form: &Form) -> Element<'_, Message> {
     if form.alt_text {
         let count = form.description_text().chars().count();
         let area = editor(&form.description)
-            .placeholder(ALT_TEXT_PLACEHOLDER)
+            .placeholder(t(ALT_TEXT_PLACEHOLDER))
             .on_action(Message::Description)
             .size(text_input::TEXT_SIZE)
             .line_height(LineHeight::Absolute(Pixels(text_input::LINE_HEIGHT)))
@@ -208,7 +213,7 @@ fn view(form: &Form) -> Element<'_, Message> {
             });
         fields = fields.push(
             column![
-                label(ALT_TEXT),
+                label(t(ALT_TEXT)),
                 area,
                 container(counter).width(Fill).align_right(Fill)
             ]
@@ -216,7 +221,7 @@ fn view(form: &Form) -> Element<'_, Message> {
         );
     }
     let switch = row![
-        container(label(MARK_AS_SPOILER)).width(Fill),
+        container(label(t(MARK_AS_SPOILER))).width(Fill),
         toggler(form.spoiler).size(20).on_toggle(Message::Spoiler),
     ]
     .align_y(Center);

@@ -1,0 +1,1347 @@
+# Literals of non-test code that are not shown to the user as interface text, so the source
+# ratchet (`cargo xtask i18n check`, `unmigrated.toml`) does not count them (i18n plan, Task 3).
+#
+# One table per file, keyed by its path from the workspace root. In it, each literal (its value,
+# escapes resolved) maps to a one-word reason (`key`, `log`, `protocol`, `font`, `data`, …);
+# `"*"` covers the whole file. `cargo xtask i18n check` fails on an entry whose file or literal
+# no longer exists. Append-only for parallel tasks: on a conflict, keep both sides.
+
+# Time-zone names and search keywords, as the original's list writes them (plan, Task 25).
+["crates/flaxative-core/src/profile_edit/time_zones.rs"]
+"*" = "data"
+
+# The `Debug` lines of the spellcheck's view state (i18n Task 31): counts, never text.
+["crates/flaxative-ui/src/screens/main/composer/mod.rs"]
+"Check({target:?}, revision {revision}, {} bytes)" = "debug"
+"Suggest({target:?}, revision {revision}, {} bytes)" = "debug"
+"Checked({target:?}, revision {revision}, {} ranges)" = "debug"
+"Suggested({target:?}, revision {revision}, {} words)" = "debug"
+
+# The `Debug` lines of the text boxes' context menu (i18n Task 33): counts, never words.
+["crates/flaxative-ui/src/screens/main/composer/context_menu.rs"]
+"Wanted" = "debug"
+"Asked" = "debug"
+"Ready({} words)" = "debug"
+
+["crates/flaxative-ui/src/spell.rs"]
+"Marks(revision {}, {} ranges, asked {:?}, waiting {})" = "debug"
+
+# The bundled font families (i18n plan Task 9): names fontdb matches, never shown.
+["crates/flaxative-ui/src/theme/fonts.rs"]
+"Fluxer Sans" = "font"
+"Fluxer Mono" = "font"
+"Fluxer Sans Arabic" = "font"
+"Fluxer Sans Hebrew" = "font"
+"Fluxer Sans Thai Looped" = "font"
+"Fluxer Sans Devanagari" = "font"
+"Fluxer Sans Bengali" = "font"
+"Noto Sans CJK JP" = "font"
+"Noto Sans CJK KR" = "font"
+"Noto Sans CJK SC" = "font"
+"Noto Sans CJK TC" = "font"
+"Noto Sans CJK HK" = "font"
+"Noto Sans Mono CJK JP" = "font"
+"Noto Sans Mono CJK KR" = "font"
+"Noto Sans Mono CJK SC" = "font"
+"Noto Sans Mono CJK TC" = "font"
+"Noto Sans Mono CJK HK" = "font"
+
+# Debug output, keys and voice names (i18n plan, Task 23). Read aloud's narration is translated
+# since Task 28, as the original's.
+["crates/flaxative-core/src/chat/autocomplete.rs"]
+"custom:{}:{}" = "key"
+
+["crates/flaxative-core/src/chat/port.rs"]
+"<{} chars>" = "debug"
+"Clipboard" = "debug"
+"Text(<{} bytes>)" = "debug"
+
+["crates/flaxative-core/src/chat/rich_field.rs"]
+"RichField({} bytes, {} spans)" = "debug"
+
+["crates/flaxative-core/src/chat/video.rs"]
+"Open" = "debug"
+"Play" = "debug"
+"Pause" = "debug"
+"Seek" = "debug"
+"Close" = "debug"
+
+["crates/flaxative-core/src/chat/voice_note.rs"]
+"VoiceNoteFile(<{} bytes>)" = "debug"
+"Stopped({}, {total}, {} peaks)" = "debug"
+"Encoded({}, <{} bytes>, {duration_s:.2} s, <{} waveform bytes>)" = "debug"
+"Close({}, keep: {keep})" = "debug"
+"DeleteFile(<{} bytes>)" = "debug"
+
+["crates/flaxative-core/src/read_aloud/machine.rs"]
+"Item({kind}, {} chars)" = "debug"
+"Deleted({account}, {} messages)" = "debug"
+"Speak({id}, {engine:?}, {} chunks)" = "debug"
+
+["crates/flaxative-core/src/read_aloud/voices.rs"]
+"Heart" = "name"
+"Bella" = "name"
+"Nicole" = "name"
+"Sarah" = "name"
+"Kore" = "name"
+"Michael" = "name"
+"Fenrir" = "name"
+"Puck" = "name"
+"Emma" = "name"
+"Isabella" = "name"
+"George" = "name"
+"Fable" = "name"
+
+["crates/flaxative-core/src/chat/system_text.rs"]
+"{}, and {last}" = "list"
+
+# The login screen's `Debug` output (i18n plan Task 11): variant and type names, never shown.
+["crates/flaxative-ui/src/screens/login.rs"]
+"Form" = "debug"
+"Submit" = "debug"
+"Back" = "debug"
+"Register" = "debug"
+"Forgot" = "debug"
+"Leave" = "debug"
+
+["crates/flaxative-ui/src/screens/login/forgot.rs"]
+"EmailChanged(<{} bytes>)" = "debug"
+"Register" = "debug"
+"Submit" = "debug"
+"Back" = "debug"
+"Done" = "debug"
+
+["crates/flaxative-ui/src/screens/login/register.rs"]
+"Submit" = "debug"
+
+# The loading quotes' authors (i18n plan Task 11): people's names, never translated.
+["crates/flaxative-ui/src/screens/startup.rs"]
+"Siliconic" = "name"
+"Lilith" = "name"
+"Cookie" = "name"
+"Hugopuntocom" = "name"
+"Pufty" = "name"
+"Manfre" = "name"
+"Chip" = "name"
+"Caus" = "name"
+"Pan" = "name"
+"Vee" = "name"
+"Tea" = "name"
+"Chris" = "name"
+"Anonymous" = "name"
+"Alyx" = "name"
+"Ray" = "name"
+"Liminalis" = "name"
+"Bird" = "name"
+
+# The dictionary downloads' user agent (i18n Task 32): a protocol header, never shown.
+["crates/flaxative-platform/src/spell_store.rs"]
+"Flaxative" = "protocol"
+
+# Settings, account side (i18n Task 12): the `Debug` names of the pages' state and messages.
+["crates/flaxative-ui/src/screens/settings/account.rs"]
+"State" = "debug"
+
+["crates/flaxative-ui/src/screens/settings/security.rs"]
+"Manage" = "debug"
+"Totp" = "debug"
+"Devices" = "debug"
+"Apps" = "debug"
+
+["crates/flaxative-ui/src/screens/settings/data_request.rs"]
+"Close" = "debug"
+"Scope" = "debug"
+"Kind" = "debug"
+"Next" = "debug"
+"Back" = "debug"
+"Submit" = "debug"
+
+["crates/flaxative-ui/src/screens/settings/totp_modal.rs"]
+"Submit" = "debug"
+"Close" = "debug"
+
+["crates/flaxative-ui/src/screens/settings/username_modal.rs"]
+"Input(<{} bytes>)" = "debug"
+"Submit" = "debug"
+"Close" = "debug"
+"Tag" = "debug"
+
+# Core admin and invites (i18n plan Task 24): debug output, log reasons, an internal error
+# that is never shown, and the other platform's name (a brand, an argument of its messages).
+["crates/flaxative-core/src/admin/members.rs"]
+"timeout out of range" = "internal"
+
+["crates/flaxative-core/src/guild_tags.rs"]
+"Remove" = "debug"
+"<{} chars>" = "debug"
+"Loading" = "debug"
+"Failed" = "debug"
+"Join" = "debug"
+
+["crates/flaxative-core/src/report.rs"]
+"the start screen is missing" = "log"
+"the flow cannot be read" = "log"
+"an info screen leads to a missing screen" = "log"
+"an outcome names a missing screen" = "log"
+"an unknown outcome type" = "log"
+
+["crates/flaxative-core/src/template_import.rs"]
+"Discord" = "brand"
+# The `Debug` lines of Settings → Language → Spellcheck's state and messages (i18n plan Task
+# 34): names and counts, never a personal word.
+["crates/flaxative-ui/src/screens/settings/spellcheck.rs"]
+"State" = "debug"
+"Enabled" = "debug"
+"Toggle" = "debug"
+"Retry" = "debug"
+"Dictionaries" = "debug"
+
+["crates/flaxative-ui/src/screens/settings/profile.rs"]
+"<{} bytes>" = "debug"
+"Pronouns" = "debug"
+"Bio" = "debug"
+"Change" = "debug"
+"Remove" = "debug"
+"Picked" = "debug"
+"Read" = "debug"
+"Crop" = "debug"
+"Cropped" = "debug"
+"Gif" = "debug"
+"Done(<{} bytes>)" = "debug"
+"Preview" = "debug"
+"Scope" = "debug"
+"Nick" = "debug"
+"Mode" = "debug"
+"None" = "debug"
+"Action" = "debug"
+"Pick" = "debug"
+"Keep(<{} bytes>)" = "debug"
+"KeepGif(<{} bytes>, {name:?})" = "debug"
+"Actions" = "debug"
+"Download" = "debug"
+"Escape" = "debug"
+
+["crates/flaxative-ui/src/screens/settings/appearance.rs"]
+"Preview User" = "name"
+
+["crates/flaxative-ui/src/screens/settings/chat.rs"]
+"Fluxer" = "brand"
+
+["crates/flaxative-ui/src/screens/settings/advanced_chat.rs"]
+"Switch" = "debug"
+
+["crates/flaxative-ui/src/screens/settings/client_info.rs"]
+"Linux" = "brand"
+"Windows" = "brand"
+
+["crates/flaxative-ui/src/screens/settings/mod.rs"]
+"Action" = "debug"
+"Actions" = "debug"
+"None" = "debug"
+"KeepCroppedGif(<{} bytes>, {name:?})" = "debug"
+"KeepCroppedAvatar(<{} bytes>)" = "debug"
+"Reveal" = "debug"
+"Later" = "debug"
+"Client" = "debug"
+"Escape" = "debug"
+
+
+["crates/flaxative-core/src/recovery.rs"]
+"Recovery" = "debug"
+
+["crates/flaxative-core/src/profile_edit/bio.rs"]
+"Edited" = "debug"
+"Autocomplete" = "debug"
+"Emoji" = "debug"
+
+["crates/flaxative-core/src/profile_edit/community/mod.rs"]
+"Inherit" = "debug"
+"Unset" = "debug"
+"Custom" = "debug"
+"<file, {} bytes>" = "debug"
+"Nick" = "debug"
+"Pronouns" = "debug"
+"Bio" = "debug"
+"Avatar" = "debug"
+"Banner" = "debug"
+
+["crates/flaxative-core/src/profile_edit/mod.rs"]
+"Edit" = "debug"
+"Reset" = "debug"
+"Save" = "debug"
+"Username" = "debug"
+"Community" = "debug"
+"Bio" = "debug"
+"Pronouns" = "debug"
+"Avatar" = "debug"
+"Banner" = "debug"
+"Timezone" = "debug"
+"Open" = "debug"
+"Submit" = "debug"
+"Close" = "debug"
+"<{} bytes>" = "debug"
+
+["crates/flaxative-core/src/selectors/cosmetics.rs"]
+"Hidden" = "debug"
+"None" = "debug"
+
+["crates/flaxative-core/src/selectors/profile.rs"]
+"Fluxer" = "brand"
+
+["crates/flaxative-core/src/settings/data_requests.rs"]
+"Wizard" = "debug"
+
+["crates/flaxative-core/src/settings/echoes.rs"]
+"Echoes" = "debug"
+
+["crates/flaxative-core/src/settings/queue.rs"]
+"PrefsBase({} bytes)" = "debug"
+
+["crates/flaxative-core/src/selectors/profile_edit.rs"]
+"Plutonium" = "brand"
+"Visionary" = "brand"
+
+["crates/flaxative-core/src/menus/mute.rs"]
+"Mute " = "prefix"
+
+# Settings, voice and media (i18n Task 14): product, model and codec names, and the prefixes of
+# stored key names.
+["crates/flaxative-ui/src/screens/settings/voice_video/processing.rs"]
+"Speex" = "name"
+"Key" = "key"
+"Digit" = "key"
+
+["crates/flaxative-ui/src/screens/settings/voice_video/screenshare.rs"]
+"Plutonium" = "brand"
+
+["crates/flaxative-ui/src/screens/settings/advanced_media.rs"]
+"H.265 (HEVC)" = "name"
+
+["crates/flaxative-ui/src/screens/settings/game_activity.rs"]
+"Steam" = "brand"
+
+# Debug output, log reasons, keys, protocol words, made-up sample names and key names of the
+# voice, shell, overlay, games and other core modules (i18n plan, Task 26).
+["crates/flaxative-core/src/app.rs"]
+"logged out" = "log"
+
+["crates/flaxative-core/src/browser_signin.rs"]
+"Start" = "debug"
+"Retry" = "debug"
+"Cancel" = "debug"
+"Superseded" = "debug"
+
+["crates/flaxative-core/src/client/call.rs"]
+"the user is in voice on another account" = "log"
+
+["crates/flaxative-core/src/client/mod.rs"]
+"Account" = "debug"
+"Client" = "debug"
+
+["crates/flaxative-core/src/games/groups.rs"]
+"Player" = "debug"
+
+["crates/flaxative-core/src/games/rules.rs"]
+"Show" = "debug"
+"Not" = "debug"
+
+["crates/flaxative-core/src/machine/request.rs"]
+"Rejoin" = "debug"
+
+["crates/flaxative-core/src/overlay/presenter.rs"]
+"Juniper" = "name"
+"Marlow" = "name"
+"Sable" = "name"
+"Tamsin" = "name"
+"Wren" = "name"
+
+["crates/flaxative-core/src/overlay/visibility.rs"]
+"no back end" = "log"
+"not in call" = "log"
+"hidden by the toggle shortcut" = "log"
+"Flaxative focused" = "log"
+"sharing the screen" = "log"
+"no game running" = "log"
+"streaming privacy" = "log"
+"the game is not in front" = "log"
+
+["crates/flaxative-core/src/persist.rs"]
+"Navigation" = "debug"
+
+["crates/flaxative-core/src/rejoin.rs"]
+"the install failed" = "log"
+"the user is in voice already" = "log"
+"written by another account" = "log"
+"the channel is gone" = "log"
+"the channel is no longer a voice channel of the community" = "log"
+"no permission to connect" = "log"
+"the DM is gone" = "log"
+
+["crates/flaxative-core/src/start_place.rs"]
+"live READY" = "log"
+"cached READY" = "log"
+
+# The en-US regional format's own words; other formats are ICU's (i18n plan, Task 7).
+["crates/flaxative-core/src/time/format.rs"]
+"{}, {long_date} at {}" = "format"
+"Jan" = "format"
+"Feb" = "format"
+"Mar" = "format"
+"Apr" = "format"
+"May" = "format"
+"Jun" = "format"
+"Jul" = "format"
+"Aug" = "format"
+"Sep" = "format"
+"Oct" = "format"
+"Nov" = "format"
+"Dec" = "format"
+"January" = "format"
+"February" = "format"
+"March" = "format"
+"April" = "format"
+"June" = "format"
+"July" = "format"
+"August" = "format"
+"September" = "format"
+"October" = "format"
+"November" = "format"
+"December" = "format"
+"Monday" = "format"
+"Tuesday" = "format"
+"Wednesday" = "format"
+"Thursday" = "format"
+"Friday" = "format"
+"Saturday" = "format"
+"Sunday" = "format"
+
+["crates/flaxative-core/src/shell/keybinds.rs"]
+"Enter" = "key"
+"Escape" = "key"
+"Mouse{button}" = "key"
+"Mouse" = "key"
+"Space" = "key"
+"Minus" = "key"
+"Equal" = "key"
+"Comma" = "key"
+"Period" = "key"
+"Semicolon" = "key"
+"Quote" = "key"
+"Slash" = "key"
+"Backslash" = "key"
+"Backquote" = "key"
+"Spacebar" = "key"
+"Esc" = "key"
+"Return" = "key"
+"Break" = "key"
+"Pause" = "key"
+"Clear" = "key"
+"Apps" = "key"
+"Up" = "key"
+"Down" = "key"
+"Left" = "key"
+"Right" = "key"
+"Del" = "key"
+"Delete" = "key"
+"Key{c}" = "key"
+"Digit{c}" = "key"
+"Unidentified" = "key"
+"Dead" = "key"
+"Process" = "key"
+"Key{upper}" = "key"
+"Digit{upper}" = "key"
+"Numpad" = "key"
+"Matcher" = "debug"
+
+["crates/flaxative-core/src/shell/links.rs"]
+"Dms" = "debug"
+"Unknown" = "debug"
+"Settings" = "debug"
+
+["crates/flaxative-core/src/shell/ports.rs"]
+"Tray" = "debug"
+"Window" = "debug"
+"Link" = "debug"
+"Task" = "debug"
+"Keybind" = "debug"
+"Activate" = "debug"
+"Modifiers" = "debug"
+
+["crates/flaxative-core/src/shell/system_shortcuts.rs"]
+"Flaxative" = "name"
+"Flaxative Preview" = "name"
+"PortalTriggers({} assigned, …)" = "debug"
+"bind = , KEY, global, {PORTAL_APP_ID}:{id}" = "config"
+
+# "Copy build info" copies a diagnostic line, kept in English for bug reports.
+["crates/flaxative-core/src/shell/tray.rs"]
+"Flaxative" = "name"
+"Flaxative Preview" = "name"
+"Nightly" = "diagnostics"
+"Stable" = "diagnostics"
+"{channel} Desktop {version} ({})" = "diagnostics"
+
+["crates/flaxative-core/src/voice/connection.rs"]
+"unusable voice endpoint: {error}" = "log"
+
+# The name an entrance sound is uploaded under (sent to the server).
+["crates/flaxative-core/src/voice/entrance.rs"]
+"Entrance sound" = "data"
+
+["crates/flaxative-core/src/voice/gpu.rs"]
+"picked in settings" = "log"
+"display GPU" = "log"
+"other GPU, {}" = "log"
+"{} on {} ({rule})" = "log"
+"software (last resort)" = "log"
+" display GPU unknown: discrete before integrated" = "log"
+" picked GPU not found: automatic order" = "log"
+
+["crates/flaxative-core/src/voice/mod.rs"]
+"VOICE_STATE_UPDATE of another connection" = "log"
+"another dispatch" = "log"
+
+["crates/flaxative-core/src/voice/port.rs"]
+"left the room" = "log"
+"the connection joined from elsewhere" = "log"
+"removed from the room" = "log"
+"the room was closed" = "log"
+"the voice server is shutting down" = "log"
+"the connection was lost" = "log"
+"Source" = "debug"
+"Device" = "debug"
+"Props({} keys)" = "debug"
+"Start" = "debug"
+"Switch" = "debug"
+"Update" = "debug"
+"Stop" = "debug"
+"Sources" = "debug"
+"Started" = "debug"
+"Stalled" = "debug"
+"Resumed" = "debug"
+"Ended" = "debug"
+"Error" = "debug"
+
+["crates/flaxative-core/src/voice/camera/ports.rs"]
+"List" = "debug"
+"Watch" = "debug"
+"Start" = "debug"
+"Stop" = "debug"
+
+["crates/flaxative-core/src/voice/camera/own.rs"]
+"the camera did not start again" = "log"
+
+["crates/flaxative-core/src/voice/soundboard.rs"]
+"SoundBytes({} bytes)" = "debug"
+"soundboard:{}:{}:{url}" = "key"
+
+["crates/flaxative-core/src/voice/stream/audio_sources.rs"]
+"Video" = "protocol"
+"Midi" = "protocol"
+
+["crates/flaxative-core/src/voice/stream/device.rs"]
+"Chosen" = "debug"
+"Paired" = "debug"
+"None" = "debug"
+
+["crates/flaxative-core/src/voice/stream/golive.rs"]
+"starts with" = "log"
+"falls back to" = "log"
+"changes to" = "log"
+"no sound" = "log"
+"the entire system" = "log"
+"the applications chosen in the stream audio menu" = "log"
+"one application (the shared window's)" = "log"
+"a screen share (or the system's picker): the screen settings" = "log"
+"the share's sound switch is off" = "log"
+"a window share whose process is known" = "log"
+"Stream <game>: the game's processes" = "log"
+"a window share whose process is not known" = "log"
+"the application's own sound could not be captured" = "log"
+"the stream audio menu's choice for window shares" = "log"
+
+["crates/flaxative-core/src/voice/stream/params.rs"]
+"Settings" = "debug"
+"Game" = "debug"
+
+# Keybinds (i18n plan Task 15): `Debug` names, and the DOM's key names and codes a combo
+# carries (matched, never shown); the "Intl" keys' caps, which the original leaves untranslated.
+["crates/flaxative-ui/src/keybinds.rs"]
+"Chord" = "debug"
+"Key" = "debug"
+
+["crates/flaxative-ui/src/screens/settings/keybinds.rs"]
+"Record" = "debug"
+"Clear" = "debug"
+"Numpad" = "key"
+"Tab" = "key"
+"Escape" = "key"
+"Enter" = "key"
+"Shift" = "key"
+"Control" = "key"
+"Alt" = "key"
+"Meta" = "key"
+"Pause" = "key"
+"Break" = "key"
+"Home" = "key"
+"End" = "key"
+"Insert" = "key"
+"Delete" = "key"
+"Power" = "key"
+"Sleep" = "key"
+"Convert" = "key"
+"Decimal" = "key"
+"Add" = "key"
+"Subtract" = "key"
+"Multiply" = "key"
+"Divide" = "key"
+"Equal" = "key"
+"Comma" = "key"
+"Spacebar" = "key"
+"Space" = "key"
+"Backspace" = "key"
+"Return" = "key"
+"Backquote" = "key"
+"Quote" = "key"
+"Intl \\" = "key"
+"Intl Ro" = "key"
+"Intl Yen" = "key"
+"Key" = "key"
+"Digit" = "key"
+
+["crates/flaxative-ui/src/widgets/keybind_recorder.rs"]
+"Cancel" = "debug"
+"Capture" = "debug"
+"Meta" = "key"
+
+# Entity settings (i18n plan Task 17): the sync banner's English words before the category's
+# name, which tests look for (the banner draws the tagged sentence), and the image formats.
+["crates/flaxative-ui/src/screens/entity_settings/channel/permissions.rs"]
+"This channel is synced with the parent category" = "anchor"
+"This channel is not synced with the parent category" = "anchor"
+
+["crates/flaxative-ui/src/screens/entity_settings/guild/overview.rs"]
+"PNG, JPEG, WebP, GIF, APNG, AVIF, HEIC, HEIF, JXL, SVG" = "format"
+"PNG, JPEG, WebP, AVIF, HEIC, HEIF, JXL, SVG" = "format"
+
+# flaxative-platform and apps/flaxative (i18n plan Task 27): log lines, `--debug-info`'s diagnostics
+# (kept English), D-Bus and registry names, key names, SQL, desktop-entry keys, product names,
+# and the internal error strings of the runtimes (lower-case causes, logged or wrapped).
+["apps/flaxative/src/account_link.rs"]
+"no instance is named" = "error"
+"Api" = "log"
+"Persist" = "log"
+"Notify" = "log"
+"Schedule" = "log"
+"Voice" = "log"
+"Audio" = "log"
+"Capture" = "log"
+"Camera" = "log"
+"Upload" = "log"
+"Clipboard" = "log"
+"Media" = "log"
+"Update" = "log"
+"Window" = "log"
+"Shell" = "log"
+"Overlay" = "log"
+"Games" = "log"
+"Streamer" = "log"
+"Settings" = "log"
+"Speech" = "log"
+
+["apps/flaxative/src/account_rt.rs"]
+"not an account request" = "error"
+
+["apps/flaxative/src/admin_rt.rs"]
+"not a server administration request" = "error"
+
+["apps/flaxative/src/audio_rt.rs"]
+"noise suppression: DeepFilterNet could not start: {reason}" = "log"
+"noise suppression: DeepFilterNet did not start within 60 s" = "log"
+"noise suppression: DeepFilterNet stopped after {index} frames: {reason}" = "log"
+"noise suppression: DeepFilterNet ran but none of the last {} frames came back in time" = "log"
+"noise suppression: DeepFilterNet ran but lowered white noise by only {lowered_db:.1} dB" = "log"
+"noise suppression: DeepFilterNet ok: started in {} ms, first frame {first:?}, {per_frame:?} per 10 ms frame, {late} of {FRAMES} frames late, white noise lowered by {lowered_db:.1} dB" = "log"
+
+["apps/flaxative/src/camera_backgrounds_rt.rs"]
+"Checked" = "debug"
+"BackgroundStore({} entries)" = "debug"
+"too many players" = "error"
+"not yet" = "error"
+
+["apps/flaxative/src/camera_rt.rs"]
+"Media Foundation" = "diagnostics"
+"fake (camera test pattern)" = "diagnostics"
+"{} (cannot list the cameras: {error})" = "diagnostics"
+
+["apps/flaxative/src/capture_rt.rs"]
+"fake (test pattern)" = "diagnostics"
+"fake (440 Hz tone)" = "diagnostics"
+"fake (camera test pattern)" = "diagnostics"
+"no capture device back end" = "error"
+"Media Foundation" = "diagnostics"
+"desktop (libwebrtc, ScreenCast portal)" = "diagnostics"
+"desktop (libwebrtc, X11)" = "diagnostics"
+"desktop (libwebrtc)" = "diagnostics"
+"desktop (libwebrtc, WGC/DXGI)" = "diagnostics"
+"no screen capture backend in this build" = "error"
+"WASAPI process loopback" = "diagnostics"
+"no stream audio backend in this build" = "error"
+
+["apps/flaxative/src/config.rs"]
+"the scheme must be http or https" = "error"
+"there is no host" = "error"
+
+["apps/flaxative/src/dailyuse_rt.rs"]
+"the image cannot be read" = "error"
+"the image is too large" = "error"
+"data:{content_type};base64,{}" = "protocol"
+"not a daily-use request" = "error"
+
+["apps/flaxative/src/debug_info.rs"]
+"*" = "diagnostics"
+
+["apps/flaxative/src/desktop_rt.rs"]
+"Desktop" = "debug"
+"every name is taken" = "error"
+
+["apps/flaxative/src/games_rt.rs"]
+"every 5 s, 10 s while a game runs" = "diagnostics"
+"on change" = "diagnostics"
+"on (back end {}, scans {how})" = "diagnostics"
+"{state}; server capability: known once connected" = "diagnostics"
+
+["apps/flaxative/src/logging.rs"]
+"*" = "log"
+
+["apps/flaxative/src/main.rs"]
+"settings loaded" = "log"
+"startup: settings not loaded yet; the window opens with the defaults" = "log"
+"first frame" = "log"
+
+["apps/flaxative/src/overlay_rt.rs"]
+"{backend}; {}, show when {}, display {}, corner {}" = "diagnostics"
+" (automatic: the output active when the panel is shown, the one with the active window or the pointer)" = "diagnostics"
+"no surface" = "debug"
+"in call" = "debug"
+"no rows" = "debug"
+
+["apps/flaxative/src/preview_rt.rs"]
+"stream previews are switched off (Privacy & Safety)" = "error"
+"no frame has been captured yet" = "error"
+"the preview is larger than the server takes" = "error"
+"the preview encoder stopped: {error}" = "error"
+"the preview could not be encoded: {error}" = "error"
+"the preview decoder stopped: {error}" = "error"
+"the preview is not a readable JPEG: {error}" = "error"
+"the preview is empty" = "error"
+
+["apps/flaxative/src/profile_rt.rs"]
+"not a profile request" = "error"
+
+["apps/flaxative/src/record.rs"]
+"data:{kind},{REDACTED}" = "log"
+
+["apps/flaxative/src/runtime.rs"]
+"Runtime" = "debug"
+"logged out" = "diagnostics"
+"logged out ({error:?})" = "diagnostics"
+"discovering the instance" = "diagnostics"
+"logging in" = "diagnostics"
+"recovering the account" = "diagnostics"
+"waiting for a TOTP code" = "diagnostics"
+"waiting for the browser to approve the sign-in" = "diagnostics"
+"starting a browser sign-in" = "diagnostics"
+"logged in as {}" = "diagnostics"
+"{} at {}; gateway {}; {} guilds, {} channels{}" = "diagnostics"
+"the accounts" = "log"
+"the startup load" = "log"
+"this build has no fake capture (feature `capture-fake`)" = "error"
+"this build has no fake camera (feature `capture-fake`)" = "error"
+"not an entrance-sound scope" = "error"
+"not a text chat request" = "error"
+"the answer is not the expected name banner JSON" = "error"
+"Navigation" = "debug"
+"local storage was handed over to the next process; the writes left are dropped" = "log"
+"(no message)" = "log"
+
+["apps/flaxative/src/settings_rt.rs"]
+"not a settings request" = "error"
+
+["apps/flaxative/src/shell_rt.rs"]
+"this runtime does not relaunch" = "error"
+
+["apps/flaxative/src/shortcuts_rt.rs"]
+"Cancelled" = "debug"
+"Key" = "key"
+"Digit" = "key"
+"Space" = "key"
+"Minus" = "key"
+"Equal" = "key"
+"Comma" = "key"
+"Period" = "key"
+"Semicolon" = "key"
+"Quote" = "key"
+"Slash" = "key"
+"Backslash" = "key"
+"Backquote" = "key"
+"Control" = "key"
+"Shift" = "key"
+"Alt" = "key"
+"Meta" = "key"
+"Escape" = "key"
+
+["apps/flaxative/src/sound_edit_rt.rs"]
+"no tokio runtime to decode sounds on" = "error"
+
+["apps/flaxative/src/speech_rt.rs"]
+"Pcm({} Hz, {} samples)" = "debug"
+
+["apps/flaxative/src/storage_rt.rs"]
+"Revocation" = "debug"
+
+["apps/flaxative/src/update_rt.rs"]
+"the downloaded update is missing" = "error"
+"this copy cannot install updates by itself" = "error"
+"Velopack" = "name"
+"the download stopped" = "error"
+"the AppImage's folder is read-only" = "error"
+"not started from an AppImage" = "error"
+"not installed by the installer" = "error"
+"this build is below the minimum version" = "error"
+"the update is of an unknown kind" = "error"
+"nothing installs in place on this system" = "error"
+"restart in place" = "diagnostics"
+"manual ({})" = "diagnostics"
+
+["apps/flaxative/src/upload_rt.rs"]
+"the pasted image is no longer available" = "error"
+"cannot read a file: {error}" = "error"
+"no upload plan for file {index}" = "error"
+"a file was read twice" = "error"
+"an upload plan has no part size" = "error"
+"the upload plan has {} parts, the file needs {expected}" = "error"
+"the file is longer than its upload plan" = "error"
+"the file is shorter than its upload plan" = "error"
+"an upload part stopped: {error}" = "error"
+
+["apps/flaxative/src/voice_note_rt.rs"]
+"no randomness" = "error"
+
+["apps/flaxative/src/voice_rt.rs"]
+"<not a URL>" = "log"
+"the user left" = "log"
+"the user joined elsewhere" = "log"
+"a user action" = "log"
+"a room event" = "log"
+"the server removed or moved the connection" = "log"
+"the guild is gone" = "log"
+"a gateway event" = "log"
+"gateway error {}" = "log"
+"no answer from the server in time" = "log"
+"the session ended" = "log"
+
+["crates/flaxative-platform/src/appearance/linux.rs"]
+"Read" = "protocol"
+"no session bus" = "error"
+"no session bus address" = "error"
+
+["crates/flaxative-platform/src/autostart/linux.rs"]
+"[Desktop Entry]" = "key"
+"Exec" = "key"
+"Hidden" = "key"
+
+["crates/flaxative-platform/src/autostart/mod.rs"]
+"autostart is not offered for this build" = "error"
+"the executable's path cannot be written into an autostart entry" = "error"
+"fake failure" = "test"
+
+["crates/flaxative-platform/src/badge/image.rs"]
+"<circle cx=\"{centre}\" cy=\"{centre}\" r=\"{r}\" fill=\"{glyph}\"/>" = "markup"
+"<path transform=\"translate({at} 0)\" d=\"{}\"/>" = "markup"
+
+["crates/flaxative-platform/src/badge/linux.rs"]
+"Update" = "protocol"
+"the launcher badge signal failed twice" = "error"
+
+["crates/flaxative-platform/src/cache.rs"]
+"*" = "sql"
+
+["crates/flaxative-platform/src/clipboard.rs"]
+"the clipboard is not available" = "error"
+"not an image: {error}" = "error"
+
+["crates/flaxative-platform/src/cosmetic_fonts.rs"]
+"The quick brown fox 0123456789" = "sample"
+
+["crates/flaxative-platform/src/desktop_entry/linux.rs"]
+"not a URL scheme" = "error"
+"[Desktop Entry]" = "key"
+"Comment" = "key"
+"[Desktop Action open-settings]" = "key"
+"{quoted} --task open-settings" = "key"
+"[Desktop Action new-dm]" = "key"
+"{quoted} --task new-dm" = "key"
+"[Desktop Action " = "key"
+"no parent folder" = "error"
+"the tool did not answer" = "error"
+"the tool failed" = "error"
+
+["crates/flaxative-platform/src/desktop_entry/registry.rs"]
+"the value has another type" = "error"
+"the registry value keeps changing" = "error"
+
+["crates/flaxative-platform/src/desktop_entry/windows.rs"]
+"not a URL scheme" = "error"
+"the executable's path cannot be registered" = "error"
+"URL Protocol" = "key"
+
+["crates/flaxative-platform/src/disk.rs"]
+"no existing ancestor" = "error"
+"free space is not measured here" = "error"
+
+["crates/flaxative-platform/src/display_check.rs"]
+"cannot connect to the Wayland compositor (WAYLAND_DISPLAY={display})" = "error"
+"cannot find the Wayland compositor's socket (WAYLAND_DISPLAY={display}, XDG_RUNTIME_DIR is not set)" = "error"
+"cannot open the X11 display (DISPLAY={display})" = "error"
+"no display: neither WAYLAND_DISPLAY nor DISPLAY is set" = "error"
+
+["crates/flaxative-platform/src/files.rs"]
+"no tokio runtime to read files on" = "error"
+
+["crates/flaxative-platform/src/games/linux.rs"]
+"Uid:" = "data"
+
+["crates/flaxative-platform/src/games/steam/libraries.rs"]
+"Library({} apps)" = "debug"
+
+["crates/flaxative-platform/src/games/steam/vdf.rs"]
+"Block({} items)" = "debug"
+
+["crates/flaxative-platform/src/games/windows.rs"]
+"Running" = "protocol"
+
+["crates/flaxative-platform/src/idle.rs"]
+"Wayland ext-idle-notify-v1" = "diagnostics"
+"none (input in the client's own windows)" = "diagnostics"
+
+["crates/flaxative-platform/src/images.rs"]
+"no tokio runtime for the image cache" = "error"
+"cosmetics load" = "error"
+"cache path has no parent" = "error"
+
+["crates/flaxative-platform/src/keep_awake/fake.rs"]
+"the fake refuses" = "test"
+
+["crates/flaxative-platform/src/keep_awake/linux.rs"]
+"Inhibit" = "protocol"
+"Close" = "protocol"
+"Uninhibit" = "protocol"
+
+["crates/flaxative-platform/src/lib.rs"]
+"Flaxative" = "name"
+"Flaxative Preview" = "name"
+"Store" = "key"
+
+["crates/flaxative-platform/src/media_source.rs"]
+"*" = "error"
+
+["crates/flaxative-platform/src/notify/linux.rs"]
+"Notify" = "protocol"
+
+["crates/flaxative-platform/src/notify/state_linux.rs"]
+"Get" = "protocol"
+"Inhibited" = "protocol"
+"Read" = "protocol"
+
+["crates/flaxative-platform/src/overlay/layer_shell.rs"]
+"FLUXER_OVERLAY_FORBID is set" = "error"
+"the compositor did not configure the overlay" = "error"
+
+["crates/flaxative-platform/src/overlay/lock_linux.rs"]
+"Lock" = "protocol"
+"Unlock" = "protocol"
+"Display" = "protocol"
+"the user has no graphical session" = "error"
+
+["crates/flaxative-platform/src/overlay/windows.rs"]
+"Flaxative overlay" = "name"
+"FLUXER_OVERLAY_FORBID is set" = "error"
+"the overlay thread ended while starting" = "error"
+"RegisterClassExW failed ({})" = "error"
+"the overlay bitmap cannot be a DIB" = "error"
+"CreateCompatibleDC failed" = "error"
+"CreateDIBSection gave no pixels" = "error"
+
+["crates/flaxative-platform/src/overlay/x11.rs"]
+"FLUXER_OVERLAY_FORBID is set" = "error"
+"the X server has no such screen" = "error"
+"no XFixes: {error}" = "error"
+"XFixes 2 or later is needed" = "error"
+
+["crates/flaxative-platform/src/paths.rs"]
+"copied, but the old folder could not be removed: {leftover}" = "error"
+"{} is neither a file nor a folder" = "error"
+"{} is a link" = "error"
+
+["crates/flaxative-platform/src/secrets.rs"]
+"Secrets" = "key"
+"the test keyring is locked" = "test"
+
+["crates/flaxative-platform/src/settings.rs"]
+"Key" = "key"
+"Digit" = "key"
+
+["crates/flaxative-platform/src/shortcuts/evdev.rs"]
+"Running" = "protocol"
+"Display" = "protocol"
+"user has no display session" = "error"
+"Active" = "protocol"
+
+["crates/flaxative-platform/src/shortcuts/hook_windows.rs"]
+"Session" = "debug"
+"Lost" = "debug"
+"Key" = "key"
+"Digit" = "key"
+"Watchdog" = "debug"
+
+["crates/flaxative-platform/src/shortcuts/keys.rs"]
+"*" = "key"
+
+["crates/flaxative-platform/src/shortcuts/mod.rs"]
+"Version" = "protocol"
+"Unregistered" = "protocol"
+"Bound" = "protocol"
+"Denied" = "protocol"
+"Triggers" = "protocol"
+"Reconnecting" = "protocol"
+"Shell" = "debug"
+
+["crates/flaxative-platform/src/shortcuts/portal.rs"]
+"Definition" = "protocol"
+"already associated" = "error"
+"Register" = "protocol"
+"no unique name" = "error"
+"Response" = "protocol"
+"Close" = "protocol"
+"Closed" = "protocol"
+"subscription failed" = "error"
+
+["crates/flaxative-platform/src/shortcuts/xrecord.rs"]
+"*" = "key"
+
+["crates/flaxative-platform/src/single_instance/mod.rs"]
+"Reply" = "protocol"
+"no answer" = "error"
+"the instance listener did not start" = "error"
+"frame too long" = "error"
+
+["crates/flaxative-platform/src/single_instance/unix.rs"]
+"the instance socket belongs to another user" = "error"
+
+["crates/flaxative-platform/src/single_instance/windows.rs"]
+"token information too large" = "error"
+"the user's SID is not text" = "error"
+"the instance pipe belongs to another user" = "error"
+
+["crates/flaxative-platform/src/streamer/mod.rs"]
+"capture program" = "name"
+
+["crates/flaxative-platform/src/template.rs"]
+"*" = "protocol"
+
+["crates/flaxative-platform/src/tray/fake.rs"]
+"the fake was told to fail" = "error"
+
+["crates/flaxative-platform/src/tray/linux.rs"]
+"the tray item stopped" = "error"
+"Get" = "protocol"
+
+["crates/flaxative-platform/src/tray/windows.rs"]
+"the tray thread stopped" = "error"
+
+["crates/flaxative-platform/src/update/appimage.rs"]
+"AppImages exist on Linux only" = "error"
+
+["crates/flaxative-platform/src/update/download.rs"]
+"the checksum task stopped" = "error"
+
+["crates/flaxative-platform/src/update/velopack.rs"]
+"the download stopped" = "error"
+"a file is missing" = "error"
+"a file could not be read or written" = "error"
+"a checksum did not match" = "error"
+"a size did not match" = "error"
+"a package could not be unpacked" = "error"
+"the update server could not be reached" = "error"
+"the update feed could not be read" = "error"
+"a version could not be read" = "error"
+"the update package is invalid" = "error"
+"this copy is not installed" = "error"
+"this is not supported" = "error"
+"Windows refused" = "error"
+"something went wrong" = "error"
+
+["crates/flaxative-platform/src/upload_files.rs"]
+"not a regular file" = "error"
+"the file became shorter while it was read" = "error"
+
+["crates/flaxative-platform/src/webp_shape.rs"]
+"*" = "error"
+
+
+# The rows the original's keywords belong to, by their English label: keys the index looks
+# keywords up by, never shown from here (i18n plan Task 16, Decision 7).
+["crates/flaxative-ui/src/screens/settings/search_keywords.rs"]
+"Confirm before starting calls" = "key"
+"Always underline links" = "key"
+"Dim strikethrough text" = "key"
+"DM message previews" = "key"
+"Show focus ring on chat text area" = "key"
+"Stay fully interactive when unfocused" = "key"
+"Sync reduced motion setting with system" = "key"
+"Email address" = "key"
+"Password" = "key"
+"Recovery kit" = "key"
+"Two-factor authentication" = "key"
+"Backup codes" = "key"
+"Passkeys" = "key"
+"Disable account" = "key"
+"Delete account" = "key"
+"Hide messages from blocked users" = "key"
+"Keyboard hints" = "key"
+"Voice channel join behavior" = "key"
+"Applications" = "key"
+"Authorized apps" = "key"
+"Blocked users" = "key"
+"Automatically send GIFs when selected" = "key"
+"Save GIF favorites as saved media" = "key"
+"Media buttons" = "key"
+"Upload attachments before sending" = "key"
+"Strip tracking parameters from URLs" = "key"
+"Trust all external links" = "key"
+"Message action bar" = "key"
+"Expression autocomplete" = "key"
+"Message input buttons" = "key"
+"Turn text smileys into emoji" = "key"
+"Keep attachments when clearing an edit" = "key"
+"Scroll to bottom when sending a message" = "key"
+"Skip \"Mark all as read\" confirmation" = "key"
+"Double-click a message to edit or reply" = "key"
+"Hide muted channels by default" = "key"
+"Send file messages in order" = "key"
+"Developer mode" = "key"
+"Launch Flaxative at login" = "key"
+"Start minimized" = "key"
+"Remember window size and position" = "key"
+"Use the system title bar" = "key"
+"Show system tray icon" = "key"
+"Minimize to tray" = "key"
+"Close to tray" = "key"
+"Devices" = "key"
+"Embed debugger" = "key"
+"Redeem a gift" = "key"
+"Shortcuts" = "key"
+"Custom shortcuts" = "key"
+"Default shortcuts" = "key"
+"Push to talk" = "key"
+"Toggle mute" = "key"
+"Toggle deafen" = "key"
+"Interface language" = "key"
+"Regional format" = "key"
+"Time format" = "key"
+"Spellcheck" = "key"
+"Connections" = "key"
+"Avatar" = "key"
+"Banner" = "key"
+"Username" = "key"
+"Display name" = "key"
+"About me" = "key"
+"Accent color" = "key"
+"Pronouns" = "key"
+"Profile type" = "key"
+"Community nickname" = "key"
+"Enable unread message badge" = "key"
+"Push notification inactive timeout" = "key"
+"Master volume" = "key"
+"Automatic gain control" = "key"
+"Screen share codec" = "key"
+"Allow AV1 for screen sharing" = "key"
+"Allow H.265 (HEVC) for screen sharing" = "key"
+"Screen share preview behavior" = "key"
+"Screen share encoder controls" = "key"
+"Start camera test and configure effects" = "key"
+
+# The Shift tip as it reads in English, kept for the tests; it is drawn from
+# `SHIFT_TIP_SENTENCE` (i18n Task 18).
+["crates/flaxative-ui/src/screens/main/message_actions/confirm.rs"]
+"Hold Shift while choosing this action to skip this confirmation." = "anchor"
+
+# The `Debug` lines, a product name and the en-US list of the modals, threads and forum (i18n Task 19).
+["crates/flaxative-ui/src/screens/main/modals/add_game.rs"]
+"Form" = "debug"
+"Add" = "debug"
+"Close" = "debug"
+["crates/flaxative-ui/src/screens/main/modals/sudo.rs"]
+"State" = "debug"
+"Submit" = "debug"
+"Cancel" = "debug"
+["crates/flaxative-ui/src/screens/main/expressions/mod.rs"]
+"Plutonium" = "product"
+["crates/flaxative-ui/src/screens/main/threads/settings.rs"]
+"{}, and {last}" = "en-US"
+
+# The voice panel's signal arcs and the voice connection popout's ping chart (i18n Task 20):
+# SVG markup drawn as images, never text.
+["crates/flaxative-ui/src/screens/main/voice_panel.rs"]
+"<path d=\"M {origin_x} {} A {radius} {radius} 0 0 1 {} {origin_y}\" fill=\"none\" stroke-width=\"{STROKE}\" stroke-linecap=\"round\" {}/>" = "markup"
+
+["crates/flaxative-ui/src/screens/main/voice_details.rs"]
+"<line x1=\"0\" y1=\"{y}\" x2=\"{plot}\" y2=\"{y}\" stroke-width=\"1\" opacity=\"0.3\" {}/>" = "markup"
+"<line x1=\"0\" y1=\"{bottom}\" x2=\"{plot}\" y2=\"{bottom}\" stroke-width=\"1\" {0}/><line x1=\"0\" y1=\"{CHART_TOP}\" x2=\"0\" y2=\"{bottom}\" stroke-width=\"1\" {0}/>" = "markup"
+"<path d=\"{path}\" fill=\"none\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" {}/>" = "markup"
+"<circle cx=\"{x}\" cy=\"{y}\" r=\"2\" {}/>" = "markup"
+
+# The `Debug` lines of the DMs', status popout's and "Your banner" card's state, the crop
+# writer's I/O error, and the quick switcher's English footer pieces kept as test anchors
+# (i18n Task 21).
+["crates/flaxative-ui/src/screens/main/dms/animated_crop.rs"]
+"Job" = "debug"
+"over the size limit" = "error"
+
+["crates/flaxative-ui/src/screens/main/status_popout.rs"]
+"Custom" = "debug"
+"Playing" = "debug"
+
+["crates/flaxative-ui/src/screens/main/quick_switcher.rs"]
+"Start searches with" = "anchor"
+"to narrow down results." = "anchor"
+
+["crates/flaxative-ui/src/screens/main/personal_banner.rs"]
+"Upload" = "debug"
+"Replace" = "debug"
+"Picked" = "debug"
+"Read" = "debug"
+"Submit" = "debug"
+"Delete" = "debug"
+"Wear" = "debug"
+"Everywhere" = "debug"
+"Hover" = "debug"
+"Retry" = "debug"
+
+# Widgets, message content and the files no other scope names (i18n Task 22): `Debug` lines,
+# GPU labels and a shader, font and syntax names, errors that stay English, the product name,
+# a size written in the original's format and the inline edit box's English test anchor.
+["crates/flaxative-ui/src/app.rs"]
+"Flaxative" = "brand"
+"Flaxative Preview" = "brand"
+["crates/flaxative-ui/src/cosmetic_fonts.rs"]
+"*" = "font"
+["crates/flaxative-ui/src/files.rs"]
+"the file is too large" = "error"
+"the sound cannot be read" = "error"
+"Chosen" = "debug"
+"Cancelled" = "debug"
+"Unavailable" = "debug"
+["crates/flaxative-ui/src/images.rs"]
+"a font where an image was asked for" = "error"
+"an image where a font was asked for" = "error"
+"Images" = "debug"
+["crates/flaxative-ui/src/message.rs"]
+"Focused" = "debug"
+"Unfocused" = "debug"
+"Escape" = "debug"
+"Modifiers" = "debug"
+"Key" = "debug"
+"Chord" = "debug"
+"Close" = "debug"
+"Input" = "debug"
+["crates/flaxative-ui/src/offscreen.rs"]
+"iced_wgpu [headless]" = "debug"
+["crates/flaxative-ui/src/screens/main/background_gallery.rs"]
+"10 MB" = "format"
+"Max size: 10 MB." = "anchor"
+"State" = "debug"
+["crates/flaxative-ui/src/theme/palette.rs"]
+"Fluxer Dark" = "name"
+"Fluxer Dark (legacy)" = "name"
+"Fluxer Coal" = "name"
+"Fluxer Light" = "name"
+["crates/flaxative-ui/src/widgets/composer.rs"]
+"Escape to " = "anchor"
+"Enter to " = "anchor"
+"Mirror({} bytes, {} unechoed, expecting: {}, {:?})" = "debug"
+["crates/flaxative-ui/src/widgets/flag_banner/raster.rs"]
+"Job" = "debug"
+["crates/flaxative-ui/src/widgets/flag_banner/wave.rs"]
+"fluxer flag banner" = "debug"
+"fluxer flag banner texture" = "debug"
+"fluxer flag banner wave" = "debug"
+["crates/flaxative-ui/src/widgets/game_icon.rs"]
+"Image" = "debug"
+"Glyph" = "debug"
+["crates/flaxative-ui/src/widgets/message_content/attachments.rs"]
+"Download" = "debug"
+"Media" = "debug"
+["crates/flaxative-ui/src/widgets/qr.rs"]
+"Modules" = "debug"
+"Qr" = "debug"
+["crates/flaxative-ui/src/widgets/rich_field.rs"]
+"Insert" = "debug"
+"Paste" = "debug"
+"Enter" = "debug"
+"Indent" = "debug"
+"Unindent" = "debug"
+"Backspace" = "debug"
+"Delete" = "debug"
+"Key" = "debug"
+"Select" = "debug"
+"Nothing" = "debug"
+"Edited" = "debug"
+"Autocomplete" = "debug"
+["crates/flaxative-ui/src/widgets/rich_text/highlight.rs"]
+"Bourne Again Shell (bash)" = "syntax"
+"Diff" = "syntax"
+"Go" = "syntax"
+"Java" = "syntax"
+"Lua" = "syntax"
+"Markdown" = "syntax"
+"Python" = "syntax"
+"Ruby" = "syntax"
+"Rust" = "syntax"
+"Dockerfile" = "syntax"
+"Kotlin" = "syntax"
+"Nix" = "syntax"
+"Swift" = "syntax"
+"Zig" = "syntax"
+["crates/flaxative-ui/src/widgets/text_selection.rs"]
+"SelectedText({} chars)" = "debug"
+["crates/flaxative-ui/src/widgets/title_bar.rs"]
+"Bar" = "debug"
+["crates/flaxative-ui/src/widgets/video.rs"]
+"Watch" = "debug"
+"fluxer video" = "debug"
+"fluxer video planes" = "debug"
+"fluxer video view" = "debug"
+"fluxer video y" = "debug"
+"fluxer video u" = "debug"
+"fluxer video v" = "debug"
+["crates/flaxative-ui/src/widgets/video_player/mod.rs"]
+"Play" = "debug"
+"Pointer" = "debug"
+"Moved" = "debug"
+"Focus" = "debug"
+"Blur" = "debug"
+"Videos" = "debug"
+"Inline" = "debug"
+["crates/flaxative-ui/src/widgets/window_corners.rs"]
+"*" = "shader"
+
+# The preset banners' `Debug` lines and GPU labels (merge of settings into feat-i18n, Task 28).
+["crates/flaxative-ui/src/widgets/preset_banner/raster.rs"]
+"Banner" = "debug"
+"Job" = "debug"
+["crates/flaxative-ui/src/widgets/preset_banner/motion.rs"]
+"fluxer preset banner" = "debug"
+"fluxer preset banner texture" = "debug"
+"fluxer preset banner motion" = "debug"

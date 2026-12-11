@@ -11,6 +11,7 @@
 use flaxative_core::chat::thread_admin::MemberRow;
 use flaxative_core::selectors::thread_members;
 use flaxative_core::{App, Avatar, UserAction};
+use flaxative_i18n::{msg, t};
 use fluxer_proto::{Snowflake, UserStatus};
 use iced::widget::text::Wrapping;
 use iced::widget::tooltip::Position;
@@ -31,9 +32,9 @@ pub const WIDTH: f32 = 264.0;
 /// `--thread-members-popout-max-height: 30rem`.
 pub const MAX_HEIGHT: f32 = 480.0;
 /// `REMOVE_FROM_THREAD_DESCRIPTOR`.
-pub const REMOVE: &str = "Remove from thread";
-pub const ONLINE: &str = "Online";
-pub const OFFLINE: &str = "Offline";
+pub const REMOVE: &str = msg!("Remove from thread");
+pub const ONLINE: &str = msg!("Online");
+pub const OFFLINE: &str = msg!("Offline");
 const AVATAR: f32 = 32.0;
 const NAME_SIZE: f32 = 16.0;
 const NAME_LINE: f32 = 20.0;
@@ -107,7 +108,7 @@ pub fn view<'a>(
     for group in groups {
         list = list.push(
             container(
-                text(format!("{} — {}", group.label, group.rows.len()))
+                text(format!("{} — {}", t(group.label), group.rows.len()))
                     .size(GROUP_SIZE)
                     .line_height(Pixels(16.0))
                     .font(FONT_SANS_SEMIBOLD)
@@ -194,7 +195,7 @@ fn member_row<'a>(
                 user: member.user_id,
             })
             .style(crate::theme::palette::button::ghost),
-            REMOVE,
+            t(REMOVE),
             Position::Left,
         )
     });

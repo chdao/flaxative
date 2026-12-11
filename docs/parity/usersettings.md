@@ -65,11 +65,11 @@ download or for printing (§13.1); streaming privacy does not shorten user names
 
 | Area | Original | Status | Native client |
 | --- | --- | --- | --- |
-| Language (19) | "Interface language": 44 locales (`T/LanguageTab.tsx:549`) | later (17) | English only, no string catalogue; the section is a placeholder; interface language and spellcheck (#1240) |
-| Language (20) | "Regional format" (`LanguageTab.tsx:460-584`) | later (17) | with row 19 (#1240) |
+| Language (19) | "Interface language": 44 locales (`T/LanguageTab.tsx:549`) | done | `ui/language.rs` (i18n Tasks 10, 28; #1240): the 44 locales with native names and flags, searched by name, native name and code; the original's translations (fork `d44075ebb`) and the client's own strings machine translated for 33 locales (`own/*.po`). Screenshots `settings_language_full`, `settings_language_picker_open`, `fr_settings_language`, `ar_settings_language`, `th_settings_language`. Partial: right-to-left text is not mirrored (i18n spec §7.2, D8); CJK fonts are bundled (deviation from D9) |
+| Language (20) | "Regional format" (`LanguageTab.tsx:460-584`) | done | `ui/language.rs` (i18n Tasks 7, 10): "Same as language", "System format" and the 72 tags with their samples, ICU4X formats; screenshot `settings_regional_format_open` |
 | Language (21) | "Time format": Auto / 12-hour / 24-hour (`LanguageTab.tsx:596-599`) | done | `ui/language.rs` (Settings 12), every time through `flaxative_core::time::format` (Settings 10, 11); Auto is 12-hour (D5). Screenshots `settings_language`, `chat_24_hour`. The profile's local time too (#1213) |
 | Language (22) | "Date format": Auto / ISO 8601 / Day first / Month first (`LanguageTab.tsx:610-613`) | done | `ui/language.rs`. Screenshots `settings_language`, `chat_day_first`. Partial: the members page's "joined" dates stay 24-hour, as the original's `MemberTableRow.tsx` |
-| Language (23) | Spellcheck (`LanguageTab.tsx:625-846`) | later (17) | the section is a placeholder; interface language and spellcheck (#1240) |
+| Language (23) | Spellcheck (`LanguageTab.tsx:625-846`) | done | `ui/spellcheck.rs` (i18n Task 34): "Enable spellcheck", "Detect while typing", the 43 languages, the personal dictionary; `flaxative-spell` over `spellbook`. Screenshot `settings_spellcheck_manual`. Partial: no engine choice (one engine, i18n spec §8.2); Turkish's dictionary does not load |
 
 ## Account, with Devices and Authorized apps
 
@@ -219,7 +219,7 @@ Flaxative yet." (spec §14).
 | D22 | "Switch accounts" | built by Multiple instances and accounts (sub-project 14, #1278, Multi-instance 22): deviation, it opens the Accounts tab (`docs/parity/multi-instance.md`) |
 | D23 | Favourites | 20 (#1243) |
 | D24 | "Hide messages from blocked users", the faded option for muted channels, unread badge customization | the first two built (rows 71, 16); the third 20 (#1243) |
-| D25 | Spellcheck, full i18n | 17 (#1240) |
+| D25 | Spellcheck, full i18n | built in 17 (#1240; `docs/acceptance/i18n.md`) |
 | D26 | Mature-content gate | 20 (#1243) |
 | D27 | Hardware acceleration, portable mode, jump list, the shell's other `later (7)` rows; stats for nerds; the overlay, activity and camera `later (7)` rows | 20 (#1243), each row keeping its issue |
 
@@ -252,7 +252,7 @@ Reused, not new: "Enter a date as YYYY-MM-DD HH:MM." (the data-request wizard's 
 | 14 Multiple accounts | #1237, built as Multiple instances and accounts (#1278; `docs/parity/multi-instance.md`, `docs/acceptance/multi-instance.md`) |
 | 15 Voice messages | #1238, built (voice messages spec and plan of 2026-12-04; `docs/acceptance/voice-messages.md`) |
 | 16 Read aloud | #1239 (with #928), built (`docs/acceptance/read-aloud.md`) |
-| 17 Interface language and spellcheck | #1240 |
+| 17 Interface language and spellcheck | #1240, built (i18n spec and plan of 2026-12-06; `docs/acceptance/i18n.md`) |
 | 18 Theme files and sharing | #1241 |
 | 19 Keyboard | #1242 (with #937, #938) |
 | 20 Parity remainder | #1243 (with #142, #994, #1092, #1094, #1095 and the rows' own issues; #993, camera backgrounds, built) |

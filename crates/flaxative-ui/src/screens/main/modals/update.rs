@@ -23,6 +23,7 @@ use flaxative_core::update::{
     InstallCapability, ManualReason, UpdateAction, UpdateError, UpdatePhase, UpdateStatus,
 };
 use flaxative_core::voice::stream::GoLive;
+use flaxative_i18n::{msg, t, tf};
 use iced::Pixels;
 use iced::widget::{column, text};
 
@@ -65,12 +66,20 @@ pub struct UpdateModal {
 
 /// `UPDATE_CHECK_FAILED_BODY_DESCRIPTOR`.
 fn check_failed_body() -> String {
-    format!("{PRODUCT} could not reach the update service. Check your connection and try again.")
+    tf!(
+        msg!(
+            "{productName} could not reach the update service. Check your connection and try \
+             again."
+        ),
+        productName = PRODUCT
+    )
 }
 
 /// `DESKTOP_UPDATE_DOWNLOAD_FAILED_BODY_DESCRIPTOR`, without "desktop".
-const DOWNLOAD_FAILED_BODY: &str = "The update could not be downloaded. Try again from the \
-     update button when your connection is stable.";
+const DOWNLOAD_FAILED_BODY: &str = msg!(
+    "The update could not be downloaded. Try again from the update button when your \
+     connection is stable."
+);
 
 /// The modal the store has open, if any; the restart confirmation first, then the manual
 /// download, then the error.
@@ -89,9 +98,10 @@ pub fn model(app: &App) -> Option<UpdateModal> {
     None
 }
 
-fn action(label: &str, action: UpdateAction, primary: bool) -> ModalButton {
+/// A footer button; `label` is source text, kept translated.
+fn action(label: &'static str, action: UpdateAction, primary: bool) -> ModalButton {
     ModalButton {
-        label: label.to_owned(),
+        label: t(label).to_owned(),
         action,
         primary,
     }
@@ -110,26 +120,30 @@ fn confirm_restart(app: &App) -> Option<UpdateModal> {
     let channel = voice_status(app)
         .and_then(|status| status.channel)
         .and_then(|channel| channel.channel_name)
-        .unwrap_or_else(|| "the call".to_owned());
-    let mut text = format!(
-        "{PRODUCT} restarts on {} and puts you back in {channel}.",
-        release.version
+        .unwrap_or_else(|| t(msg!("the call")).to_owned());
+    let mut text = tf!(
+        msg!("{productName} restarts on {version} and puts you back in {channel}."),
+        productName = PRODUCT,
+        version = release.version.to_string(),
+        channel = channel
     );
     // The restart joins the call again, never the share: that needs the picker and the
     // user's consent again (#784).
     if sharing(app) {
-        text.push_str(
-            "\n\nYour screen share stops and does not come back by itself: share again after the restart.",
-        );
+        text.push_str("\n\n");
+        text.push_str(t(msg!(
+            "Your screen share stops and does not come back by itself: share again after the \
+             restart."
+        )));
     }
     Some(UpdateModal {
         kind: ModalKind::ConfirmRestart,
-        title: "Restart to update?".to_owned(),
+        title: t(msg!("Restart to update?")).to_owned(),
         text,
         path: None,
         buttons: vec![
-            action("Later", UpdateAction::CancelRestart, false),
-            action("Restart", UpdateAction::ConfirmRestart, true),
+            action(msg!("Later"), UpdateAction::CancelRestart, false),
+            action(msg!("Restart"), UpdateAction::ConfirmRestart, true),
         ],
         close: UpdateAction::CancelRestart,
     })
@@ -158,20 +172,32 @@ fn error(app: &App) -> Option<UpdateModal> {
         return None;
     };
     let (title, body) = match during {
-        UpdatePhase::Check => ("Couldn't check for updates", check_failed_body()),
+        UpdatePhase::Check => (msg!("Couldn't check for updates"), check_failed_body()),
         UpdatePhase::Download => (
-            "Couldn't download the update",
-            DOWNLOAD_FAILED_BODY.to_owned(),
+            msg!("Couldn't download the update"),
+            t(DOWNLOAD_FAILED_BODY).to_owned(),
         ),
         UpdatePhase::Apply => (
-            "Couldn't install the update",
-            format!("{PRODUCT} could not install the update. Try again from the update button."),
+            msg!("Couldn't install the update"),
+            tf!(
+                msg!(
+                    "{productName} could not install the update. Try again from the update \
+                     button."
+                ),
+                productName = PRODUCT
+            ),
         ),
     };
     let detail = match error {
-        UpdateError::Verify => "The download did not match the release and was deleted.".to_owned(),
+        UpdateError::Verify => t(msg!(
+            "The download did not match the release and was deleted."
+        ))
+        .to_owned(),
         // Never shown by the store (another copy of the app is updating); worded anyway.
-        UpdateError::Busy => format!("Another {PRODUCT} window is installing the update."),
+        UpdateError::Busy => tf!(
+            msg!("Another {productName} window is installing the update."),
+            productName = PRODUCT
+        ),
         UpdateError::Feed(detail) | UpdateError::Download(detail) | UpdateError::Apply(detail) => {
             detail.trim().to_owned()
         }
@@ -186,12 +212,16 @@ fn error(app: &App) -> Option<UpdateModal> {
         .as_ref()
         .is_some_and(|release| release.notes_url.is_some())
     {
-        buttons.push(action("Download manually", UpdateAction::OpenNotes, false));
+        buttons.push(action(
+            msg!("Download manually"),
+            UpdateAction::OpenNotes,
+            false,
+        ));
     }
-    buttons.push(action("Try again", UpdateAction::ButtonClicked, true));
+    buttons.push(action(msg!("Try again"), UpdateAction::ButtonClicked, true));
     Some(UpdateModal {
         kind: ModalKind::Error,
-        title: title.to_owned(),
+        title: t(title).to_owned(),
         text,
         path: None,
         buttons,
@@ -225,32 +255,58 @@ fn downloaded(app: &App, path: String) -> Option<UpdateModal> {
     };
     let why = match install {
         InstallCapability::Manual(ManualReason::PackageFormatChanged) => {
-            format!("Run the installer once to install {PRODUCT}; after that it updates itself.")
+            tf!(
+                msg!(
+                    "Run the installer once to install {productName}; after that it updates itself."
+                ),
+                productName = PRODUCT
+            )
         }
-        InstallCapability::Manual(ManualReason::BelowMinimumVersion) => format!(
-            "This version of {PRODUCT} is too old to update itself. Install the new version \
-             from the downloaded file."
+        InstallCapability::Manual(ManualReason::BelowMinimumVersion) => tf!(
+            msg!(
+                "This version of {productName} is too old to update itself. Install the new \
+                 version from the downloaded file."
+            ),
+            productName = PRODUCT
         ),
-        InstallCapability::Manual(ManualReason::ReadOnlyLocation) => format!(
-            "{PRODUCT} can't replace itself where it is. Replace it with the downloaded file."
+        InstallCapability::Manual(ManualReason::ReadOnlyLocation) => tf!(
+            msg!(
+                "{productName} can't replace itself where it is. Replace it with the downloaded \
+                 file."
+            ),
+            productName = PRODUCT
         ),
-        InstallCapability::Manual(ManualReason::NotAnAppImage) => format!(
-            "This copy of {PRODUCT} was not started from an AppImage, so it can't update \
-             itself. Use the downloaded AppImage instead."
+        InstallCapability::Manual(ManualReason::NotAnAppImage) => tf!(
+            msg!(
+                "This copy of {productName} was not started from an AppImage, so it can't \
+                 update itself. Use the downloaded AppImage instead."
+            ),
+            productName = PRODUCT
         ),
         InstallCapability::Manual(ManualReason::UnknownKind | ManualReason::Unsupported)
         | InstallCapability::Restart => {
-            format!("Install it from the downloaded file to update {PRODUCT}.")
+            tf!(
+                msg!("Install it from the downloaded file to update {productName}."),
+                productName = PRODUCT
+            )
         }
     };
     let mut buttons = Vec::new();
     if release.notes_url.is_some() {
-        buttons.push(action("What's new", UpdateAction::OpenNotes, false));
+        buttons.push(action(msg!("What's new"), UpdateAction::OpenNotes, false));
     }
-    buttons.push(action("Show in folder", UpdateAction::RevealDownload, true));
+    buttons.push(action(
+        msg!("Show in folder"),
+        UpdateAction::RevealDownload,
+        true,
+    ));
     Some(UpdateModal {
         kind: ModalKind::Downloaded,
-        title: format!("{PRODUCT} {} is downloaded", release.version),
+        title: tf!(
+            msg!("{productName} {version} is downloaded"),
+            productName = PRODUCT,
+            version = release.version.to_string()
+        ),
         text: why,
         path: Some(path),
         buttons,

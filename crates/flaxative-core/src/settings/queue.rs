@@ -314,6 +314,8 @@ struct Batch {
     picker: PickerParts,
     /// The tickets of the picker writes this batch carries.
     tickets: Vec<u64>,
+    /// The spellcheck actions (i18n Task 30), in order, laid over the snapshot each time.
+    spellcheck: Vec<super::spellcheck::SpellcheckAction>,
 }
 
 impl Batch {
@@ -321,11 +323,12 @@ impl Batch {
         self.patch == UserSettingsPatch::default()
             && self.prefs.is_empty()
             && self.picker.is_empty()
+            && self.spellcheck.is_empty()
     }
 
     /// Whether the batch writes the synced preferences.
     fn writes_prefs(&self) -> bool {
-        !self.prefs.is_empty() || !self.picker.is_empty()
+        !self.prefs.is_empty() || !self.picker.is_empty() || !self.spellcheck.is_empty()
     }
 
     /// Takes `later` in: its members replace this batch's, member by member.
@@ -336,6 +339,7 @@ impl Batch {
         }
         self.picker.merge(&later.picker);
         self.tickets.extend_from_slice(&later.tickets);
+        self.spellcheck.extend_from_slice(&later.spellcheck);
     }
 
     /// Writes the synced members into a snapshot.
@@ -344,6 +348,7 @@ impl Batch {
         for change in &self.prefs {
             change.apply_to(prefs);
         }
+        super::spellcheck::apply_to(&self.spellcheck, prefs);
     }
 
     fn push_pref(&mut self, change: PrefsChange) {
@@ -446,6 +451,17 @@ impl SettingsQueue {
         for change in changes {
             self.pending.push_pref(*change);
         }
+        self.rebuild();
+        self.pump(effects);
+    }
+
+    /// Queues a spellcheck action (i18n Task 30): applied on the newest snapshot.
+    pub(crate) fn change_spellcheck(
+        &mut self,
+        action: super::spellcheck::SpellcheckAction,
+        effects: &mut Effects<'_>,
+    ) {
+        self.pending.spellcheck.push(action);
         self.rebuild();
         self.pump(effects);
     }
@@ -668,6 +684,7 @@ impl SettingsQueue {
                     self.pending.prefs = std::mem::take(&mut batch.prefs);
                     self.pending.picker = std::mem::take(&mut batch.picker);
                     self.pending.tickets = std::mem::take(&mut batch.tickets);
+                    self.pending.spellcheck = std::mem::take(&mut batch.spellcheck);
                 }
             }
         }

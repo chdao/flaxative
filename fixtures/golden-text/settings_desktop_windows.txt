@@ -1,0 +1,36 @@
+Search settings…
+YOUR ACCOUNT
+Profile
+Account
+Accounts
+Privacy
+Connections
+Authorized apps
+Blocked users
+Devices
+APP SETTINGS
+Appearance
+Themes
+Notifications
+Chat
+Voice & video
+Accessibility
+Language
+Shortcuts
+Desktop app
+Advanced
+DEVELOPER
+Applications
+Desktop window
+Launch Flaxative at login
+Turned off in Windows settings.
+Start minimized
+When launched at login, start in the system tray instead of opening the window
+Remember window size and position
+Show system tray icon
+Use colored tray icon
+Show the full-color Flaxative icon instead of a monochrome one that matches your taskbar.
+Use dark taskbar badge
+Draw the unread badge on the Flaxative taskbar button in dark gray instead of red.
+Minimize to tray
+Close to tray

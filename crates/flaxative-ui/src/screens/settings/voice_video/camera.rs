@@ -28,6 +28,7 @@ use flaxative_core::voice::camera::{CameraAction, CameraDeviceInfo};
 use flaxative_core::voice::stream::entitlement;
 use flaxative_core::voice::{CameraResolution, DeviceId, VoiceSettingChange};
 use flaxative_core::{App, SettingsTab, UserAction};
+use flaxative_i18n::{msg, t, tc};
 use iced::widget::{Column, column, container, row, space, text, toggler};
 use iced::{Border, Center, Fill, Padding, Pixels};
 
@@ -42,20 +43,22 @@ use crate::widgets::button as buttons;
 
 /// `CAMERA_DESCRIPTOR` (`CommonMessageDescriptors.ts:743`): the dropdown's label, and the
 /// preview's device box.
-pub const CAMERA_LABEL: &str = "Camera";
+pub const CAMERA_LABEL: &str = msg!("Camera");
 /// The system's camera (`DEFAULT_3_DESCRIPTOR`, "Default" in the device-option context).
-pub const DEFAULT_LABEL: &str = "Default";
+pub const DEFAULT_LABEL: &str = msg!(ctx: "device-option", "Default");
+/// [`DEFAULT_LABEL`]'s context.
+const DEVICE_OPTION: &str = "device-option";
 /// A camera without a name (`CAMERA_DESCRIPTOR` as the fallback label).
-pub const FALLBACK_NAME: &str = "Camera";
+pub const FALLBACK_NAME: &str = msg!("Camera");
 /// `MIRROR_CAMERA_DESCRIPTOR`.
-pub const MIRROR_LABEL: &str = "Mirror camera";
+pub const MIRROR_LABEL: &str = msg!("Mirror camera");
 /// The test button (`UserVideoTab.tsx:306`).
-pub const TEST_LABEL: &str = "Start camera test and configure effects";
+pub const TEST_LABEL: &str = msg!("Start camera test and configure effects");
 /// `CAMERA_QUALITY_DESCRIPTOR` (`UserMessageDescriptors.ts:265`).
-pub const QUALITY_LABEL: &str = "Camera quality";
+pub const QUALITY_LABEL: &str = msg!("Camera quality");
 /// The notice without a camera (`UserVideoTab.tsx:241,256`).
-pub const NO_CAMERA_TITLE: &str = "No camera found";
-pub const NO_CAMERA_DESCRIPTION: &str = "Connect a camera and try again.";
+pub const NO_CAMERA_TITLE: &str = msg!("No camera found");
+pub const NO_CAMERA_DESCRIPTION: &str = msg!("Connect a camera and try again.");
 /// `CAMERA_PREVIEW_DESCRIPTOR` (`CameraPreviewModal.tsx:70`): the test's modal is Camera
 /// 14's (#991).
 pub const PREVIEW_TITLE: &str = camera_preview::CAMERA_PREVIEW;
@@ -113,7 +116,7 @@ pub fn device_picker(devices: &[CameraDeviceInfo], stored: &DeviceId) -> DeviceP
         .map(|device| DeviceOption {
             id: device.id.clone(),
             label: if device.name.trim().is_empty() {
-                FALLBACK_NAME.to_owned()
+                t(FALLBACK_NAME).to_owned()
             } else {
                 device.name.clone()
             },
@@ -129,7 +132,7 @@ pub fn device_picker(devices: &[CameraDeviceInfo], stored: &DeviceId) -> DeviceP
         0,
         DeviceOption {
             id: DeviceId::system_default(),
-            label: DEFAULT_LABEL.to_owned(),
+            label: tc(DEVICE_OPTION, DEFAULT_LABEL).to_owned(),
         },
     );
     let selected = if options.iter().any(|option| option.id == *stored) {
@@ -220,7 +223,7 @@ pub fn view<'a>(model: &CameraModel) -> Element<'a, Message> {
     // `.controlGroup { gap: 0.375rem }`
     let mut group = Column::new().spacing(6.0);
     if let Some(picker) = &model.devices {
-        group = group.push(control_row(CAMERA_LABEL, None, device_dropdown(picker)));
+        group = group.push(control_row(t(CAMERA_LABEL), None, device_dropdown(picker)));
     }
     // `.cameraControlGroup { min-height: 2.75rem; padding: 0.25rem 0; gap: 1rem }`
     let mut controls = row![mirror_switch(model.mirror)]
@@ -240,7 +243,7 @@ pub fn view<'a>(model: &CameraModel) -> Element<'a, Message> {
             .center_y(44.0),
     );
     group = group.push(control_row(
-        QUALITY_LABEL,
+        t(QUALITY_LABEL),
         None,
         dropdown(&model.qualities, &model.quality, SMALL, Message::Quality),
     ));
@@ -265,7 +268,7 @@ pub fn view<'a>(model: &CameraModel) -> Element<'a, Message> {
 /// 36 px high).
 fn test_button<'a>() -> Element<'a, Message> {
     iced::widget::button(
-        text(TEST_LABEL)
+        text(t(TEST_LABEL))
             .size(13.0)
             .line_height(Pixels(18.0))
             .font(FONT_SANS_SEMIBOLD)
@@ -286,7 +289,7 @@ fn test_button<'a>() -> Element<'a, Message> {
 /// The form `Switch`: "Mirror camera" and the switch after it.
 fn mirror_switch<'a>(on: bool) -> Element<'a, Message> {
     row![
-        text(MIRROR_LABEL)
+        text(t(MIRROR_LABEL))
             .size(BODY_SIZE)
             .line_height(Pixels(BODY_LINE_HEIGHT))
             .font(FONT_SANS_MEDIUM),
@@ -314,11 +317,11 @@ fn no_camera_notice<'a>() -> Element<'a, Message> {
     let spacing = DARK.spacing;
     container(
         column![
-            text(NO_CAMERA_TITLE)
+            text(t(NO_CAMERA_TITLE))
                 .size(BODY_SIZE)
                 .line_height(Pixels(BODY_LINE_HEIGHT))
                 .font(FONT_SANS_SEMIBOLD),
-            text(NO_CAMERA_DESCRIPTION)
+            text(t(NO_CAMERA_DESCRIPTION))
                 .size(NOTICE_DESCRIPTION_SIZE)
                 .style(|theme: &Theme| text::Style {
                     color: Some(theme.colors().text_primary_muted),

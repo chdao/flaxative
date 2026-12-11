@@ -1,0 +1,13 @@
+# A test catalogue for flaxative-i18n's message tests: entries copied unchanged (comments and
+# source references left out) from the original's catalogue,
+# fluxer_app/src/features/i18n/locales/he/messages.po of the fork at commit 92fbde20e.
+# AGPL-3.0-or-later, like the rest of the fork.
+msgid ""
+msgstr ""
+"Language: he\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "{username} changed the channel icon."
+msgstr "{username} שינה/שינתה את אייקון הערוץ."

@@ -6,6 +6,7 @@
 //! is the testable half, the icons in the order they are drawn; [`view`] draws them, each
 //! with the web app's tooltip.
 
+use flaxative_i18n::{msg, t, tc};
 use iced::widget::tooltip::Position;
 use iced::widget::{Row, svg};
 use iced::{Center, Color};
@@ -26,8 +27,6 @@ pub(crate) const GAP: f32 = 4.0;
 pub const GUILD_ACTION_COLOR: Color = palette::RED_500;
 /// `.liveBadge { background-color: rgb(220 38 38) }`, see [`live_badge`].
 pub const LIVE_COLOR: Color = live_badge::COLOR;
-/// The badge's text, see [`live_badge`].
-pub const LIVE_LABEL: &str = live_badge::LABEL;
 
 /// What a participant's voice state says, as far as the icons go.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
@@ -93,31 +92,31 @@ impl VoiceStateIcons {
     }
 
     /// The tooltip of the microphone icon; `current_user` when the row is the logged-in
-    /// user's own.
+    /// user's own. In the interface language.
     #[must_use]
     pub fn mute_label(&self, current_user: bool) -> &'static str {
         if self.server_mute {
-            "Muted by moderators"
+            t(msg!("Muted by moderators"))
         } else if self.permission_mute {
             if current_user {
-                "You can't speak in this channel"
+                t(msg!("You can't speak in this channel"))
             } else {
-                "This participant can't speak in this channel"
+                t(msg!("This participant can't speak in this channel"))
             }
         } else {
-            "Muted"
+            tc("microphone-state", msg!(ctx: "microphone-state", "Muted"))
         }
     }
 
-    /// The tooltip of the speaker icon.
+    /// The tooltip of the speaker icon, in the interface language.
     #[must_use]
     pub fn deafen_label(&self, current_user: bool) -> &'static str {
-        match (self.server_deaf, current_user) {
-            (true, true) => "You were deafened by moderators",
-            (true, false) => "This participant was deafened by moderators",
-            (false, true) => "You are deafened",
-            (false, false) => "This participant is deafened",
-        }
+        t(match (self.server_deaf, current_user) {
+            (true, true) => msg!("You were deafened by moderators"),
+            (true, false) => msg!("This participant was deafened by moderators"),
+            (false, true) => msg!("You are deafened"),
+            (false, false) => msg!("This participant is deafened"),
+        })
     }
 }
 
@@ -128,7 +127,9 @@ pub fn view<'a, Message: 'a>(icons: VoiceStateIcons, current_user: bool) -> Elem
         .into_iter()
         .fold(Row::new().spacing(GAP).align_y(Center), |row, icon| {
             row.push(match icon {
-                StateIcon::Camera => glyph(IconName::VideoCamera, Tone::Muted, "Camera on"),
+                StateIcon::Camera => {
+                    glyph(IconName::VideoCamera, Tone::Muted, t(msg!("Camera on")))
+                }
                 StateIcon::Microphone(tone) => glyph(
                     IconName::MicrophoneSlash,
                     tone,

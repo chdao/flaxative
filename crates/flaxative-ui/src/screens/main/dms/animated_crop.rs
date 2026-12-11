@@ -12,6 +12,7 @@
 use std::io::Cursor;
 use std::sync::Arc;
 
+use flaxative_i18n::{msg, t, tf};
 use iced::futures::Stream;
 use iced::futures::channel::mpsc;
 use image::codecs::gif::{GifDecoder, GifEncoder, Repeat};
@@ -72,22 +73,22 @@ pub enum CropError {
 
 /// `COULDN_T_CROP_IMAGE_DESCRIPTOR` and the bodies of `getCropErrorMessage`
 /// (`ImageCropModal.tsx`).
-pub const CROP_FAILED_TITLE: &str = "Couldn't crop image";
+pub const CROP_FAILED_TITLE: &str = msg!("Couldn't crop image");
 pub const BUDGET_EXCEEDED: &str =
-    "This animation is too long or too large to crop. Try a shorter or smaller file.";
-pub const DECODE_FAILED: &str = "This image couldn't be read. It may be damaged.";
+    msg!("This animation is too long or too large to crop. Try a shorter or smaller file.");
+pub const DECODE_FAILED: &str = msg!("This image couldn't be read. It may be damaged.");
 
 impl CropError {
-    /// The error modal's body.
+    /// The error modal's body, in the interface language (`fallback` is shown as it is).
     #[must_use]
     pub fn message(self, fallback: &str) -> String {
         match self {
-            Self::TooLarge(max) => format!(
-                "Cropped image is too large. Choose a smaller area or a smaller file (max {}).",
-                crate::widgets::message_content::file_card::format_size(max)
+            Self::TooLarge(max) => tf!(
+                "Cropped image is too large. Choose a smaller area or a smaller file (max {maxSizeLabel}).",
+                maxSizeLabel = crate::widgets::message_content::file_card::format_size(max)
             ),
-            Self::Budget => BUDGET_EXCEEDED.to_owned(),
-            Self::Decode => DECODE_FAILED.to_owned(),
+            Self::Budget => t(BUDGET_EXCEEDED).to_owned(),
+            Self::Decode => t(DECODE_FAILED).to_owned(),
             Self::Encode => fallback.to_owned(),
         }
     }
@@ -105,12 +106,12 @@ pub enum Progress {
 }
 
 /// `CROP_PROGRESS_PREPARING_DESCRIPTOR`, `CROP_PROGRESS_CROPPING_DESCRIPTOR`: the save
-/// button's label while the crop runs.
+/// button's label while the crop runs, in the interface language.
 #[must_use]
 pub fn progress_label(progress: &Progress) -> String {
     match progress {
-        Progress::Preparing | Progress::Done(_) => "Preparing".to_owned(),
-        Progress::Cropping(percent) => format!("Cropping {percent}%"),
+        Progress::Preparing | Progress::Done(_) => t(msg!("Preparing")).to_owned(),
+        Progress::Cropping(percent) => tf!("Cropping {percent}%", percent = *percent),
     }
 }
 

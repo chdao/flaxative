@@ -35,6 +35,7 @@ use flaxative_core::admin::channel::{
     VoiceModel,
 };
 use flaxative_core::admin::{AdminAction, FieldEdit, FormAction};
+use flaxative_i18n::{Direction, msg, t, tf};
 use iced::widget::{
     Column, button, column, container, row, slider as iced_slider, space, svg, text,
 };
@@ -52,19 +53,19 @@ use crate::widgets::stateful::Stateful;
 
 /// `VOICE_QUALITY_DESCRIPTOR`, `PARTICIPANT_LIMIT_LABEL_DESCRIPTOR`,
 /// `CONNECTION_LIMIT_LABEL_DESCRIPTOR` and its description (`VoiceSettings.tsx`).
-pub const VOICE_QUALITY: &str = "Voice quality";
-pub const PARTICIPANT_LIMIT: &str = "Participant limit";
-pub const CONNECTION_LIMIT: &str = "Connection limit";
-pub const CONNECTION_LIMIT_DESCRIPTION: &str = "Per member, across all devices.";
+pub const VOICE_QUALITY: &str = msg!("Voice quality");
+pub const PARTICIPANT_LIMIT: &str = msg!("Participant limit");
+pub const CONNECTION_LIMIT: &str = msg!("Connection limit");
+pub const CONNECTION_LIMIT_DESCRIPTION: &str = msg!("Per member, across all devices.");
 /// `VOICE_REGION_DESCRIPTOR` and `AUTOMATIC_DESCRIPTOR` (`RtcRegionSelect.tsx`).
-pub const VOICE_REGION: &str = "Voice region";
+pub const VOICE_REGION: &str = msg!("Voice region");
 pub const AUTOMATIC: &str = AUTOMATIC_REGION;
 /// The folded section's title (`ChannelOverviewTab.tsx`, `<Trans>Advanced</Trans>`).
-pub const ADVANCED: &str = "Advanced";
+pub const ADVANCED: &str = msg!("Advanced");
 /// The reset button's label (`RESET_SLIDER_TO_DEFAULT_VALUE_DESCRIPTOR`, `Slider.tsx`).
-pub const RESET_SLIDER: &str = "Reset slider to default value";
+pub const RESET_SLIDER: &str = msg!("Reset slider to default value");
 /// The participant limit's value at 0 (`PARTICIPANT_LIMIT_VALUE_DESCRIPTOR`).
-pub const NO_LIMIT: &str = "∞ No limit";
+pub const NO_LIMIT: &str = msg!("∞ No limit");
 /// The participant and connection limits' markers (`VoiceSettings.tsx`).
 pub const USER_LIMIT_MARKERS: [u32; 5] = [0, 25, 50, 75, 99];
 pub const CONNECTION_LIMIT_MARKERS: [u32; 6] = [1, 5, 25, 50, 75, 100];
@@ -124,27 +125,26 @@ pub fn update(message: Message) -> Vec<UserAction> {
 /// `KBPS_DESCRIPTOR`: "{kilobits} kbps".
 #[must_use]
 pub fn kbps_text(kbps: u32) -> String {
-    format!("{kbps} kbps")
+    tf!(msg!("{kilobits} kbps"), kilobits = kbps)
 }
 
-/// `PARTICIPANT_LIMIT_VALUE_DESCRIPTOR`: "∞ No limit" at 0, else the participants.
+/// `PARTICIPANT_LIMIT_VALUE_DESCRIPTOR`: "∞ No limit" ([`NO_LIMIT`]) at 0, else the
+/// participants.
 #[must_use]
 pub fn participant_limit_text(limit: u16) -> String {
-    match limit {
-        0 => NO_LIMIT.to_owned(),
-        1 => "1 participant".to_owned(),
-        n => format!("{n} participants"),
-    }
+    tf!(
+        msg!("{count, plural, =0 {∞ No limit} one {# participant} other {# participants}}"),
+        count = limit
+    )
 }
 
 /// `CONNECTION_LIMIT_VALUE_DESCRIPTOR`.
 #[must_use]
 pub fn connection_limit_text(limit: u16) -> String {
-    if limit == 1 {
-        "1 connection".to_owned()
-    } else {
-        format!("{limit} connections")
-    }
+    tf!(
+        msg!("{count, plural, one {# connection} other {# connections}}"),
+        count = limit
+    )
 }
 
 /// `getBitrateKbpsMarkers`: 8, 64, 128 and 256 where they are under the maximum, then the
@@ -236,7 +236,7 @@ enum Advanced {
 fn advanced_section<'a>(open: bool, limit: u16) -> Element<'a, Advanced> {
     let header = button(
         row![
-            text(ADVANCED)
+            text(t(ADVANCED))
                 .size(SECTION_TITLE_SIZE)
                 .line_height(1.3)
                 .font(FONT_SANS_SEMIBOLD)
@@ -265,8 +265,8 @@ fn advanced_section<'a>(open: bool, limit: u16) -> Element<'a, Advanced> {
     if open {
         section = section.push(
             control_row(
-                CONNECTION_LIMIT,
-                Some(CONNECTION_LIMIT_DESCRIPTION),
+                t(CONNECTION_LIMIT),
+                Some(t(CONNECTION_LIMIT_DESCRIPTION)),
                 marked_slider(Slider {
                     value: u32::from(limit),
                     min: u32::from(CONNECTION_LIMIT_MIN),
@@ -296,7 +296,7 @@ fn bitrate<'a>(voice: &VoiceModel) -> Element<'a, Message> {
     let max = (voice.max_bitrate / 1000).max(BITRATE_MIN / 1000);
     let kbps = (voice.bitrate / 1000).clamp(BITRATE_MIN / 1000, max);
     control_row(
-        VOICE_QUALITY,
+        t(VOICE_QUALITY),
         None,
         marked_slider(Slider {
             value: kbps,
@@ -314,7 +314,7 @@ fn bitrate<'a>(voice: &VoiceModel) -> Element<'a, Message> {
 /// The participant limit: 0 ("∞") to 99, its factory default 0.
 fn user_limit<'a>(voice: &VoiceModel) -> Element<'a, Message> {
     control_row(
-        PARTICIPANT_LIMIT,
+        t(PARTICIPANT_LIMIT),
         None,
         marked_slider(Slider {
             value: u32::from(voice.user_limit),
@@ -340,7 +340,7 @@ fn user_limit<'a>(voice: &VoiceModel) -> Element<'a, Message> {
 fn region_row<'a>(region: &RegionModel, images: Option<&EmojiImages<'_>>) -> Element<'a, Message> {
     let choices = region_choices(region, images);
     row![
-        text(VOICE_REGION)
+        text(t(VOICE_REGION))
             .size(LABEL_SIZE)
             .line_height(Pixels(LINE))
             .font(FONT_SANS_MEDIUM)
@@ -436,7 +436,7 @@ where
             .height(slider::RESET_SLOT)
             .into()
     } else {
-        slider::reset_button(on_change(factory_default), RESET_SLIDER)
+        slider::reset_button(on_change(factory_default), t(RESET_SLIDER))
     };
     let marks: Vec<(u32, String)> = markers
         .iter()
@@ -453,16 +453,14 @@ where
             ..Padding::ZERO
         }),
         column![marks, track].width(Fill),
-        container(
+        container(right_aligned(
             text(value_text)
                 .size(VALUE_SIZE)
                 .line_height(Pixels(CONTROL_HEIGHT))
-                .width(VALUE_WIDTH)
-                .align_x(alignment::Horizontal::Right)
                 .style(|theme: &Theme| text::Style {
                     color: Some(theme.colors().text_primary_muted),
-                }),
-        )
+                })
+        ))
         .padding(Padding {
             top: MARK_SPACE,
             ..Padding::ZERO
@@ -471,4 +469,22 @@ where
     .spacing(SLIDER_GAP)
     .width(Fill)
     .into()
+}
+
+/// The slider's value at the right of its [`VALUE_WIDTH`] box: the text's own alignment in a
+/// left-to-right language, exactly as before; in a right-to-left one the text keeps iced's
+/// default alignment and its container is aligned instead, since `align_x(Right)` on a
+/// one-line right-to-left text draws nothing in iced 0.14 (i18n plan Task 9, as
+/// [`fonts::align_start`](crate::theme::fonts::align_start)).
+fn right_aligned<'a>(value: iced::widget::Text<'a, Theme>) -> Element<'a, Message> {
+    match flaxative_i18n::direction() {
+        Direction::Ltr => value
+            .width(VALUE_WIDTH)
+            .align_x(alignment::Horizontal::Right)
+            .into(),
+        Direction::Rtl => container(value)
+            .width(VALUE_WIDTH)
+            .align_x(alignment::Horizontal::Right)
+            .into(),
+    }
 }

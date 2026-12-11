@@ -26,6 +26,7 @@ use std::collections::{HashMap, HashSet};
 use flaxative_core::chat::{FileKind, FileRef, FileSource, UploadState};
 use flaxative_core::selectors::upload_tray;
 use flaxative_core::{App, UserAction};
+use flaxative_i18n::{msg, t};
 use fluxer_proto::Snowflake;
 use iced::widget::image::Handle;
 use iced::widget::text::{LineHeight, Wrapping};
@@ -45,17 +46,17 @@ use crate::widgets::message_content::file_card::format_size;
 use crate::widgets::tooltip::tooltip_for;
 
 /// `SPOILER_DESCRIPTOR`.
-pub const SPOILER: &str = "Spoiler";
+pub const SPOILER: &str = msg!("Spoiler");
 /// `SPOILER_ATTACHMENT_DESCRIPTOR`.
-pub const SPOILER_ATTACHMENT: &str = "Spoiler attachment";
+pub const SPOILER_ATTACHMENT: &str = msg!("Spoiler attachment");
 /// `REMOVE_SPOILER_DESCRIPTOR`.
-pub const REMOVE_SPOILER: &str = "Remove spoiler";
+pub const REMOVE_SPOILER: &str = msg!("Remove spoiler");
 /// `EDIT_ATTACHMENT_DESCRIPTOR`.
-pub const EDIT_ATTACHMENT: &str = "Edit attachment";
+pub const EDIT_ATTACHMENT: &str = msg!("Edit attachment");
 /// `REMOVE_ATTACHMENT_DESCRIPTOR`.
-pub const REMOVE_ATTACHMENT: &str = "Remove attachment";
+pub const REMOVE_ATTACHMENT: &str = msg!("Remove attachment");
 /// `CANCEL_UPLOAD_DESCRIPTOR`.
-pub const CANCEL_UPLOAD: &str = "Cancel upload";
+pub const CANCEL_UPLOAD: &str = msg!("Cancel upload");
 
 /// `.upload { min-width: 12.5rem; min-height: 12.5rem; padding: 0.5rem }`.
 pub const TILE: f32 = 200.0;
@@ -593,7 +594,7 @@ fn tile_view<'a>(
     let glyph: Element<'a, Message> = if hidden {
         // `.spoiler { filter: blur(2.75rem) }` leaves only a haze of the icon: the cover.
         container(
-            text(SPOILER.to_uppercase())
+            text(t(SPOILER).to_uppercase())
                 .size(15.0)
                 .font(FONT_SANS_SEMIBOLD)
                 .style(|_: &Theme| text::Style {
@@ -629,7 +630,7 @@ fn tile_view<'a>(
         media = media.push(
             container(
                 container(
-                    text(SPOILER.to_uppercase())
+                    text(t(SPOILER).to_uppercase())
                         .size(10.0)
                         .font(FONT_SANS_SEMIBOLD)
                         .style(|_: &Theme| text::Style {
@@ -777,9 +778,9 @@ fn tile_view<'a>(
 /// `AttachmentActionBar`: spoiler, edit, remove (remove alone unless `full`).
 fn action_bar<'a>(index: usize, spoiler: bool, full: bool) -> Element<'a, Message> {
     let (spoiler_icon, spoiler_label) = if spoiler {
-        (IconName::EyeSlash, REMOVE_SPOILER)
+        (IconName::EyeSlash, t(REMOVE_SPOILER))
     } else {
-        (IconName::Eye, SPOILER_ATTACHMENT)
+        (IconName::Eye, t(SPOILER_ATTACHMENT))
     };
     let mut bar = Row::new().spacing(BAR_GAP);
     if full {
@@ -792,14 +793,14 @@ fn action_bar<'a>(index: usize, spoiler: bool, full: bool) -> Element<'a, Messag
             ))
             .push(bar_button(
                 IconName::Pencil,
-                EDIT_ATTACHMENT,
+                t(EDIT_ATTACHMENT),
                 Message::Edit(index),
                 false,
             ));
     }
     let bar = bar.push(bar_button(
         IconName::Trash,
-        REMOVE_ATTACHMENT,
+        t(REMOVE_ATTACHMENT),
         Message::Remove(index),
         true,
     ));
@@ -1024,7 +1025,7 @@ fn progress_card<'a, M: Clone + 'a>(model: &ProgressRow, cancel: M) -> Element<'
             ..button::Style::default()
         })
         .on_press(cancel),
-        CANCEL_UPLOAD,
+        t(CANCEL_UPLOAD),
         Position::Top,
     );
     container(

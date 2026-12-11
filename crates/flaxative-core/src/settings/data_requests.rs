@@ -19,6 +19,7 @@
 use std::fmt;
 use std::time::Duration;
 
+use flaxative_i18n::{msg, t};
 use fluxer_proto::models::data_requests::{
     FilterScope, GuildFilterMode, Harvest, HarvestStatus, MessageFilter,
 };
@@ -40,13 +41,15 @@ use crate::ui::UiState;
 pub const POLL_INTERVAL: Duration = Duration::from_secs(10);
 
 /// `DataExportTab.tsx:27` (`DOWNLOAD_FAILED_DESCRIPTOR`).
-pub const DOWNLOAD_FAILED: &str = "Could not download your data export";
+pub const DOWNLOAD_FAILED: &str = msg!("Could not download your data export");
 /// `DataRequestModal.tsx:71` (`EXPORT_SUCCESS_IN_APP_DESCRIPTOR`: no email reaches the
 /// account on this instance).
-pub const EXPORT_REQUESTED: &str = "We'll process this as soon as possible. Check back here to download your archive when it's ready.";
+pub const EXPORT_REQUESTED: &str = msg!(
+    "We'll process this as soon as possible. Check back here to download your archive when it's ready."
+);
 /// `DataRequestModal.tsx:76` (`DELETE_SUCCESS_DESCRIPTORS.dm`: direct messages are on).
 pub const DELETION_REQUESTED: &str =
-    "We'll process this as soon as possible. You'll get a DM from us when it's done.";
+    msg!("We'll process this as soon as possible. You'll get a DM from us when it's done.");
 
 /// Which of the two the wizard builds (`DataRequestVariant`).
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
@@ -493,7 +496,7 @@ pub(crate) fn reduce(
         match &outcome.outcome {
             SudoOutcome::Done => {
                 requests.wizard = None;
-                admin.toast = Some(DELETION_REQUESTED.to_owned());
+                admin.toast = Some(t(DELETION_REQUESTED).to_owned());
             }
             SudoOutcome::Failed(error) => {
                 admin.toast = Some(error_text(error));
@@ -525,7 +528,7 @@ pub(crate) fn reduce(
         CoreEvent::Api(ApiResult::HarvestRequested(_)) => {
             if requests.export_request.take().is_some() {
                 requests.wizard = None;
-                admin.toast = Some(EXPORT_REQUESTED.to_owned());
+                admin.toast = Some(t(EXPORT_REQUESTED).to_owned());
                 if requests.page_open {
                     requests.fetch_latest(effects);
                 }
@@ -536,7 +539,7 @@ pub(crate) fn reduce(
                 // Opened at once and not kept: neither the link nor the URL stays here.
                 match Url::parse(download.download_url.expose_secret()) {
                     Ok(url) => effects.push(Effect::OpenUrl(url)),
-                    Err(_) => admin.toast = Some(DOWNLOAD_FAILED.to_owned()),
+                    Err(_) => admin.toast = Some(t(DOWNLOAD_FAILED).to_owned()),
                 }
             }
         }
@@ -546,7 +549,7 @@ pub(crate) fn reduce(
                 requests.fetch = None;
             } else if requests.download == Some(*id) {
                 requests.download = None;
-                admin.toast = Some(DOWNLOAD_FAILED.to_owned());
+                admin.toast = Some(t(DOWNLOAD_FAILED).to_owned());
             } else if requests.export_request == Some(*id) {
                 requests.export_request = None;
                 admin.toast = Some(error_text(error));

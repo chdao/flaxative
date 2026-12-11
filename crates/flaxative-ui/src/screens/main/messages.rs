@@ -1576,7 +1576,10 @@ fn row_view<'a>(
     item: &MessageListItem<'a>,
 ) -> Element<'a, Message> {
     match item {
-        MessageListItem::DaySeparator(day) => day_separator::view(*day),
+        MessageListItem::DaySeparator(day) => day_separator::view(
+            *day,
+            flaxative_core::selectors::settings_pages::time_settings(app),
+        ),
         MessageListItem::NewMessagesMarker => dividers::new_messages_divider(),
         MessageListItem::BlockedGroup {
             first_id,

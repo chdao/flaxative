@@ -23,6 +23,7 @@ use flaxative_core::admin::bans::{self as core_bans, BansModel, ListState, SEARC
 use flaxative_core::admin::{AdminAction, BanListAction};
 use flaxative_core::menus::{MenuItemKind, MenuRow};
 use flaxative_core::{App, Avatar, UserAction, user_avatar};
+use flaxative_i18n::{Direction, t};
 use fluxer_proto::Snowflake;
 use iced::widget::text::{LineHeight, Wrapping};
 use iced::widget::{Column, button, column, container, row, space, stack, svg, text};
@@ -156,7 +157,7 @@ pub fn view<'a>(
         return container(
             column![
                 invite_list::spinner(),
-                text(core_bans::LOADING_BANNED_USERS)
+                text(t(core_bans::LOADING_BANNED_USERS))
                     .size(BODY_SIZE)
                     .line_height(LineHeight::Absolute(Pixels(20.0)))
                     .style(muted),
@@ -180,17 +181,19 @@ pub fn view<'a>(
             page = page.push(invite_list::slate(IconName::Prohibit, notice, None));
         }
         (_, Some(notice)) => {
+            let description = text(notice.description).size(16).style(muted);
+            // Centred by the text's own alignment in a left-to-right language, exactly as
+            // before; in a right-to-left one by its container, since `align_x(Center)` on a
+            // one-line right-to-left text draws nothing in iced 0.14 (i18n plan Task 9).
+            let description: Element<'a, Message> = match flaxative_i18n::direction() {
+                Direction::Ltr => description.align_x(Center).width(Fill).into(),
+                Direction::Rtl => container(description).center_x(Fill).into(),
+            };
             page = page.push(
-                container(
-                    text(notice.description)
-                        .size(16)
-                        .align_x(Center)
-                        .width(Fill)
-                        .style(muted),
-                )
-                .width(Fill)
-                .padding(NOTICE_PADDING)
-                .style(group_style),
+                container(description)
+                    .width(Fill)
+                    .padding(NOTICE_PADDING)
+                    .style(group_style),
             );
         }
         (ListState::Rows(rows), None) => {
@@ -266,7 +269,7 @@ pub fn menu_over<'a, M: Clone + 'a>(
 
 /// The search field with its glass (`Input leftIcon`).
 fn search<'a>(query: &str) -> Element<'a, Message> {
-    let field = synced(SEARCH_BANS, query)
+    let field = synced(t(SEARCH_BANS), query)
         .on_input(Message::Search)
         .padding(Padding {
             top: 10.0,
@@ -353,7 +356,7 @@ fn ban_row<'a>(
     });
     let more = tooltip_for(
         popout::trigger(more, move |bounds| Message::More { user_id, bounds }),
-        MORE_OPTIONS,
+        t(MORE_OPTIONS),
         iced::widget::tooltip::Position::Top,
     );
     let content = container(

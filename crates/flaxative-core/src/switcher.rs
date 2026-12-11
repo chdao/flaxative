@@ -42,6 +42,7 @@
 use std::cmp::Ordering;
 use std::collections::{HashMap, HashSet};
 
+use flaxative_i18n::{msg, t, tf};
 use fluxer_proto::models::{MessageNotifications, RelationshipType};
 use fluxer_proto::{Channel, ChannelType, Permissions, Snowflake, UserPartial};
 use url::Url;
@@ -61,22 +62,23 @@ use crate::selectors::sidebar::{
 use crate::ui::UiState;
 
 /// The search field's placeholder.
-pub const PLACEHOLDER: &str = "Search for channels, people, or communities";
+pub const PLACEHOLDER: &str = msg!("Search for channels, people, or communities");
 /// The empty state's title.
-pub const NO_MATCHES: &str = "No matches found";
+pub const NO_MATCHES: &str = msg!("No matches found");
 /// The empty state's hint.
 pub const NO_MATCHES_HINT: &str =
-    "Try a different name or use @ / # / ! / * prefixes to filter results.";
+    msg!("Try a different name or use @ / # / ! / * prefixes to filter results.");
 /// The section of the recently visited channels.
-pub const PREVIOUS_CHANNELS: &str = "Previous channels";
+pub const PREVIOUS_CHANNELS: &str = msg!("Previous channels");
 /// The section of the channels with mentions.
-pub const MENTIONS: &str = "Mentions";
+pub const MENTIONS: &str = msg!("Mentions");
 /// The section of the current guild's unread channels.
-pub const UNREAD_CHANNELS: &str = "Unread channels";
+pub const UNREAD_CHANNELS: &str = msg!("Unread channels");
 /// The title of a link row.
-pub const GO_TO_MESSAGE: &str = "Go to message";
-/// The start of an account row's title, "Switch to {label}" (multi-instance spec §6.2).
-pub const SWITCH_TO: &str = "Switch to";
+pub const GO_TO_MESSAGE: &str = msg!("Go to message");
+/// The start of an account row's title in English, "Switch to {accountName}" (multi-instance
+/// spec §6.2).
+pub const SWITCH_TO: &str = msg!("Switch to");
 
 /// `HISTORY_LIMIT`: the visits looked at, the current channel included.
 const HISTORY_LIMIT: usize = 8;
@@ -438,7 +440,7 @@ pub enum SwitcherIcon {
 pub fn switcher(app: &App) -> SwitcherModel {
     let state = &app.switcher;
     let mut model = SwitcherModel {
-        placeholder: PLACEHOLDER.to_owned(),
+        placeholder: t(PLACEHOLDER).to_owned(),
         ..SwitcherModel::default()
     };
     if !state.open {
@@ -469,7 +471,7 @@ pub fn switcher(app: &App) -> SwitcherModel {
         .sum();
     model.selected = (count > 0).then(|| state.selected.min(count - 1));
     if count == 0 && !state.query.trim().is_empty() {
-        model.empty = Some((NO_MATCHES.to_owned(), NO_MATCHES_HINT.to_owned()));
+        model.empty = Some((t(NO_MATCHES).to_owned(), t(NO_MATCHES_HINT).to_owned()));
     }
     model
 }
@@ -1106,7 +1108,7 @@ impl<'a> Ctx<'a> {
             },
             title: dm_name(self.app, channel),
             subtitle: Some(if names.is_empty() {
-                "Group message".to_owned()
+                t(msg!("Group message")).to_owned()
             } else {
                 names.join(", ")
             }),
@@ -1148,7 +1150,7 @@ impl<'a> Ctx<'a> {
                         .name
                         .clone()
                         .filter(|name| !name.is_empty())
-                        .unwrap_or_else(|| "Unknown channel".to_owned()),
+                        .unwrap_or_else(|| t(msg!("Unknown channel")).to_owned()),
                     subtitle: None,
                 })
             }
@@ -1162,7 +1164,7 @@ impl<'a> Ctx<'a> {
                     title: channel
                         .name
                         .clone()
-                        .unwrap_or_else(|| "Voice channel".to_owned()),
+                        .unwrap_or_else(|| t(msg!("Voice channel")).to_owned()),
                     subtitle: None,
                 })
             }
@@ -1499,7 +1501,7 @@ fn account_entries(app: &App, query: &str) -> Vec<Entry> {
         })
         .map(|brief| Entry {
             kind: SwitcherRowKind::Account { key: brief.key },
-            title: format!("{SWITCH_TO} {}", brief.label),
+            title: tf!("Switch to {accountName}", accountName = brief.label),
             subtitle: brief.tooltip.clone(),
         })
         .collect()
@@ -1537,7 +1539,7 @@ fn default_results(ctx: &Ctx<'_>) -> Sections {
     let mentioned: Vec<Snowflake> = mentioned.into_iter().map(|channel| channel.id).collect();
     let mentions = ctx.collect(&mentioned, &mut seen);
     if !mentions.is_empty() {
-        sections.push((Some(MENTIONS.to_owned()), mentions));
+        sections.push((Some(t(MENTIONS).to_owned()), mentions));
     }
     if let Some(guild_id) = ctx.current_guild {
         let mut unread: Vec<&Channel> = app
@@ -1553,7 +1555,7 @@ fn default_results(ctx: &Ctx<'_>) -> Sections {
         let unread: Vec<Snowflake> = unread.into_iter().map(|channel| channel.id).collect();
         let unread = ctx.collect(&unread, &mut seen);
         if !unread.is_empty() {
-            sections.push((Some(UNREAD_CHANNELS.to_owned()), unread));
+            sections.push((Some(t(UNREAD_CHANNELS).to_owned()), unread));
         }
     }
     let cap = if sections.is_empty() {
@@ -1563,7 +1565,7 @@ fn default_results(ctx: &Ctx<'_>) -> Sections {
     };
     let shown: Vec<Entry> = previous.into_iter().take(cap).collect();
     if !shown.is_empty() {
-        sections.insert(0, (Some(PREVIOUS_CHANNELS.to_owned()), shown));
+        sections.insert(0, (Some(t(PREVIOUS_CHANNELS).to_owned()), shown));
     }
     sections
 }
@@ -1646,15 +1648,15 @@ fn general_results(ctx: &Ctx<'_>, search: &str) -> Vec<Entry> {
 fn mode_results(ctx: &Ctx<'_>, mode: Mode, search: &str) -> (String, Vec<Entry>) {
     let header = match mode {
         Mode::Users { all } => match ctx.current_guild.filter(|_| !all) {
-            Some(guild) => format!(
-                "Searching friends and members of {}",
-                ctx.guild_name(guild).unwrap_or_default()
+            Some(guild) => tf!(
+                "Searching friends and members of {communityName}",
+                communityName = ctx.guild_name(guild).unwrap_or_default()
             ),
-            None => "Searching all users".to_owned(),
+            None => t(msg!("Searching all users")).to_owned(),
         },
-        Mode::Text => "Searching text channels".to_owned(),
-        Mode::Voice => "Searching voice channels".to_owned(),
-        Mode::Guilds => "Searching communities".to_owned(),
+        Mode::Text => t(msg!("Searching text channels")).to_owned(),
+        Mode::Voice => t(msg!("Searching voice channels")).to_owned(),
+        Mode::Guilds => t(msg!("Searching communities")).to_owned(),
     };
     if search.is_empty() {
         let entries = match mode {
@@ -1822,7 +1824,7 @@ fn link_entry(ctx: &Ctx<'_>, query: &str) -> Option<Entry> {
             channel_id,
             message_id,
         },
-        title: GO_TO_MESSAGE.to_owned(),
+        title: t(GO_TO_MESSAGE).to_owned(),
         subtitle: Some(query.to_owned()),
     })
 }

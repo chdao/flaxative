@@ -22,6 +22,7 @@
 use std::collections::BTreeMap;
 use std::fmt;
 
+use flaxative_i18n::{msg, t};
 use fluxer_proto::Timestamp;
 use fluxer_proto::errors::validation::{INVALID_MFA_CODE, INVALID_PASSWORD};
 use fluxer_proto::models::{Secret, SudoVerification, UserPrivate};
@@ -36,29 +37,31 @@ use crate::event::{ApiResult, CoreEvent, UserAction};
 use crate::ids::EffectId;
 
 /// "Verify it's you" (`VERIFY_IT_S_YOU_DESCRIPTOR`, `SudoVerificationModal.tsx`).
-pub const VERIFY_ITS_YOU: &str = "Verify it's you";
+pub const VERIFY_ITS_YOU: &str = msg!("Verify it's you");
 /// The modal's description (`SudoVerificationModal.tsx`).
-pub const SUDO_DESCRIPTION: &str = "For your security, please confirm it's you to continue.";
+pub const SUDO_DESCRIPTION: &str = msg!("For your security, please confirm it's you to continue.");
 /// The password field's label (`PASSWORD_DESCRIPTOR`).
-pub const PASSWORD: &str = "Password";
+pub const PASSWORD: &str = msg!("Password");
 /// The code field's label (`AUTHENTICATOR_CODE_DESCRIPTOR`).
-pub const AUTHENTICATOR_CODE: &str = "Authenticator code";
+pub const AUTHENTICATOR_CODE: &str = msg!("Authenticator code");
 /// The code field's placeholder (`MESSAGE_6_DIGIT_CODE_DESCRIPTOR`).
-pub const CODE_PLACEHOLDER: &str = "6-digit code";
+pub const CODE_PLACEHOLDER: &str = msg!("6-digit code");
 /// "Continue" (`VERIFY_DESCRIPTOR`).
-pub const VERIFY: &str = "Verify";
+pub const VERIFY: &str = msg!("Verify");
 /// The secondary button, and the only one when no method is available.
-pub const CANCEL: &str = "Cancel";
+pub const CANCEL: &str = msg!("Cancel");
 /// An empty password (`ENTER_YOUR_PASSWORD_DESCRIPTOR`).
-pub const ENTER_YOUR_PASSWORD: &str = "Enter your password.";
+pub const ENTER_YOUR_PASSWORD: &str = msg!("Enter your password.");
 /// An empty code (`ENTER_THE_CODE_FROM_YOUR_AUTHENTICATOR_APP_DESCRIPTOR`).
-pub const ENTER_THE_CODE: &str = "Enter the code from your authenticator app.";
+pub const ENTER_THE_CODE: &str = msg!("Enter the code from your authenticator app.");
 /// A wrong answer whose refusal has no message of its own (`VERIFICATION_FAILED_DESCRIPTOR`).
-pub const VERIFICATION_FAILED: &str = "Verification failed";
+pub const VERIFICATION_FAILED: &str = msg!("Verification failed");
 /// The title when the account has no method this client offers.
-pub const NO_METHODS_TITLE: &str = "No verification methods available";
+pub const NO_METHODS_TITLE: &str = msg!("No verification methods available");
 /// Its body, the self-hosted wording (`RuntimeConfig.isSelfHosted()`).
-pub const NO_METHODS_BODY: &str = "Your account requires multi-factor authentication, but no supported methods are set up on this device. Sign in on a device with your authenticator app or security key, or contact the administrators of this instance.";
+pub const NO_METHODS_BODY: &str = msg!(
+    "Your account requires multi-factor authentication, but no supported methods are set up on this device. Sign in on a device with your authenticator app or security key, or contact the administrators of this instance."
+);
 
 /// How many times a wrong answer asks again before the action fails (spec §3.9).
 pub const MAX_REPROMPTS: u8 = 2;
@@ -261,21 +264,23 @@ pub fn model(app: &App) -> Option<SudoModel> {
     let prompt = sudo.prompt.as_ref()?;
     let method = prompt.methods.first().copied();
     Some(SudoModel {
-        title: VERIFY_ITS_YOU,
-        description: SUDO_DESCRIPTION,
+        title: t(VERIFY_ITS_YOU),
+        description: t(SUDO_DESCRIPTION),
         method,
-        field_label: method.map(|method| match method {
-            SudoMethod::Password => PASSWORD,
-            SudoMethod::Totp => AUTHENTICATOR_CODE,
+        field_label: method.map(|method| {
+            t(match method {
+                SudoMethod::Password => PASSWORD,
+                SudoMethod::Totp => AUTHENTICATOR_CODE,
+            })
         }),
-        placeholder: (method == Some(SudoMethod::Totp)).then_some(CODE_PLACEHOLDER),
+        placeholder: (method == Some(SudoMethod::Totp)).then(|| t(CODE_PLACEHOLDER)),
         unavailable: method
             .is_none()
-            .then_some((NO_METHODS_TITLE, NO_METHODS_BODY)),
+            .then(|| (t(NO_METHODS_TITLE), t(NO_METHODS_BODY))),
         error: prompt.error.clone(),
         submitting: sudo.submitting(),
-        cancel: CANCEL,
-        submit: method.map(|_| VERIFY),
+        cancel: t(CANCEL),
+        submit: method.map(|_| t(VERIFY)),
     })
 }
 
@@ -500,10 +505,10 @@ fn on_submit(admin: &mut Admin, answer: &SudoAnswer, effects: &mut Effects<'_>) 
     };
     if empty {
         prompt.error = Some(
-            match answer.method() {
+            t(match answer.method() {
                 SudoMethod::Password => ENTER_YOUR_PASSWORD,
                 SudoMethod::Totp => ENTER_THE_CODE,
-            }
+            })
             .to_owned(),
         );
         return;
@@ -599,7 +604,7 @@ fn on_failure(admin: &mut Admin, id: EffectId, error: &CoreError, ctx: &AdminCtx
     }
     prompt.error = Some(match error {
         CoreError::Http { message, .. } if wrong && !message.trim().is_empty() => message.clone(),
-        _ => VERIFICATION_FAILED.to_owned(),
+        _ => t(VERIFICATION_FAILED).to_owned(),
     });
 }
 

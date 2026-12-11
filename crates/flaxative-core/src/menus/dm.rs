@@ -7,6 +7,7 @@
 //! built (spec §3.2 "O"); the developer items are "Debug user" and "Debug channel"
 //! ([`crate::record_debug`], #1243).
 
+use flaxative_i18n::{msg, t};
 use fluxer_proto::models::RelationshipType;
 use fluxer_proto::{ChannelType, Snowflake};
 
@@ -55,7 +56,7 @@ pub fn dm(app: &App, channel_id: Snowflake) -> MenuModel {
     if read_state::has_unread_messages(app, channel_id) {
         groups.push(vec![MenuItem::action(
             "mark-read",
-            "Mark as read",
+            t(msg!("Mark as read")),
             UserAction::MarkRead(channel_id),
         )]);
     }
@@ -65,7 +66,7 @@ pub fn dm(app: &App, channel_id: Snowflake) -> MenuModel {
         if !restricted && !bot && !app.voice.calls.by_channel.contains_key(&channel_id) {
             rows.push(MenuItem::action(
                 "voice-call",
-                "Voice call",
+                t(msg!("Voice call")),
                 UserAction::StartCall(channel_id),
             ));
         }
@@ -80,10 +81,10 @@ pub fn dm(app: &App, channel_id: Snowflake) -> MenuModel {
 
     let pinned = dms::is_pinned(app, channel_id);
     let (id, label) = match (group, pinned) {
-        (false, false) => ("pin-dm", "Pin DM"),
-        (false, true) => ("unpin-dm", "Unpin DM"),
-        (true, false) => ("pin-group-dm", "Pin group DM"),
-        (true, true) => ("unpin-group-dm", "Unpin group DM"),
+        (false, false) => ("pin-dm", t(msg!("Pin DM"))),
+        (false, true) => ("unpin-dm", t(msg!("Unpin DM"))),
+        (true, false) => ("pin-group-dm", t(msg!("Pin group DM"))),
+        (true, true) => ("unpin-group-dm", t(msg!("Unpin group DM"))),
     };
     groups.push(vec![MenuItem::action(
         id,
@@ -106,20 +107,20 @@ pub fn dm(app: &App, channel_id: Snowflake) -> MenuModel {
             Some(RelationshipType::Friend) => rows.push(
                 friend_row(
                     "remove-friend",
-                    "Remove friend",
+                    t(msg!("Remove friend")),
                     FriendAction::Remove(user.id),
                 )
                 .with_danger(),
             ),
             Some(RelationshipType::IncomingRequest) => rows.push(friend_row(
                 "accept-friend-request",
-                "Accept friend request",
+                t(msg!("Accept friend request")),
                 FriendAction::Accept(user.id),
             )),
             Some(RelationshipType::OutgoingRequest | RelationshipType::Blocked) => {}
             Some(RelationshipType::Unknown(_)) | None => rows.push(friend_row(
                 "add-friend",
-                "Add friend",
+                t(msg!("Add friend")),
                 FriendAction::Send(user.id),
             )),
         }
@@ -133,7 +134,7 @@ pub fn dm(app: &App, channel_id: Snowflake) -> MenuModel {
     groups.push(vec![if group {
         MenuItem::action(
             "leave-group",
-            "Leave group",
+            t(msg!("Leave group")),
             UserAction::LeaveGroup {
                 channel_id,
                 silent: false,
@@ -166,19 +167,19 @@ pub fn dm(app: &App, channel_id: Snowflake) -> MenuModel {
     }
     copies.push(MenuItem::action(
         "copy-channel-id",
-        "Copy channel ID",
+        t(msg!("Copy channel ID")),
         UserAction::CopyId(IdKind::Channel, channel_id),
     ));
     groups.push(copies);
 
     // `MuteDMMenuItem`: "@{name}" for a DM, the group's name for a group.
     let name = dm_name(app, channel);
-    let label = if group {
-        format!("Mute {name}")
-    } else {
-        format!("Mute @{name}")
-    };
-    groups.push(vec![mute::item(app, MuteTarget::Dm(channel_id), &label)]);
+    let label = if group { name } else { format!("@{name}") };
+    groups.push(vec![mute::item_named(
+        app,
+        MuteTarget::Dm(channel_id),
+        &label,
+    )]);
 
     MenuModel { groups }
 }

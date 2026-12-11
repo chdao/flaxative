@@ -1086,3 +1086,180 @@ fn channel_invites_rows_and_create() {
         .count();
     assert_eq!(creates, 2, "{texts:?}");
 }
+
+/// What `message` tells the store, applied; the effects.
+fn send(app: &mut App, message: Message) -> Vec<Effect> {
+    let actions = channel::update(message, app);
+    apply(app, actions)
+}
+
+#[test]
+fn forum_overview_has_the_forum_sections() {
+    // Threads are active in "Forked": the tags with "Add tag" and the requirement switch,
+    // the default reaction (its "Remove", as one is set), sort order and layout, the thread
+    // defaults, "Age restriction" and "Content warning" (`ForumOverviewTab`). The radios'
+    // labels are drawn by the radio widget, which the harness does not read.
+    let app = settings_of(IDEAS);
+    let texts = texts_of(&app);
+    for shown in [
+        "Tags",
+        "Tags help people find posts. You can add up to 20 tags.",
+        "Bug",
+        "Feature",
+        "Announcement",
+        "Add tag",
+        "Require people to select tags when posting",
+        "Default reaction",
+        "Shown on every post so people can react with one click.",
+        "Remove",
+        "Default sort order",
+        "Default layout",
+        "Default hide after inactivity",
+        "Default thread slowmode",
+        "Age restriction",
+        "Who can open this channel",
+        "Content warning",
+        "Show a content warning",
+    ] {
+        assert!(has(&texts, shown), "{shown}: {texts:?}");
+    }
+    assert!(!has(&texts, "Hide media download options"));
+    assert!(!has(&texts, "Warning text"));
+
+    // A media channel: the download switch instead of the layout; no reaction, no "Remove".
+    let app = settings_of(GALLERY);
+    let texts = texts_of(&app);
+    for shown in ["Screenshot", "Clip", "Hide media download options"] {
+        assert!(has(&texts, shown), "{shown}: {texts:?}");
+    }
+    for gone in ["Default layout", "Remove"] {
+        assert!(!has(&texts, gone), "{gone}: {texts:?}");
+    }
+}
+
+#[test]
+fn forum_overview_controls_tell_the_store() {
+    use fluxer_proto::ForumSortOrder;
+    let app = settings_of(IDEAS);
+    // "Add tag" and a choice: what they publish, and what the store is told.
+    assert_actions!(
+        click(&app, "Add tag"),
+        [Message::Overview(overview::Message::AddTag)]
+    );
+    assert_actions!(
+        channel::update(
+            Message::Overview(overview::Message::SortOrder(ForumSortOrder::CreationTime)),
+            &app
+        ),
+        [UserAction::Admin(AdminAction::Form(FormAction::Edit(
+            FieldEdit::SortOrder(ForumSortOrder::CreationTime)
+        )))]
+    );
+    assert_actions!(
+        channel::update(
+            Message::Overview(overview::Message::AutoArchive(10_080)),
+            &app
+        ),
+        [UserAction::Admin(AdminAction::Form(FormAction::Edit(
+            FieldEdit::AutoArchive(10_080)
+        )))]
+    );
+    assert_actions!(
+        channel::update(
+            Message::Overview(overview::Message::AgeRestriction(Some(true))),
+            &app
+        ),
+        [UserAction::Admin(AdminAction::Form(FormAction::Edit(
+            FieldEdit::AgeRestriction(Some(true))
+        )))]
+    );
+    assert_actions!(
+        channel::update(Message::Overview(overview::Message::AddTag), &app),
+        [UserAction::Admin(AdminAction::Channel(
+            ChannelAdminAction::OpenTagEditor { tag_id: None }
+        ))]
+    );
+    assert_actions!(
+        channel::update(Message::Overview(overview::Message::RemoveReaction), &app),
+        [UserAction::Admin(AdminAction::Form(FormAction::Edit(
+            FieldEdit::DefaultReaction(None)
+        )))]
+    );
+    // The emoji button is the shell's: it opens the picker.
+    assert!(
+        channel::update(
+            Message::Overview(overview::Message::ReactionEmoji(Rectangle::default())),
+            &app
+        )
+        .is_empty()
+    );
+
+    // "Show a content warning" on: the text field, the default text as its placeholder.
+    let mut app = settings_of(IDEAS);
+    send(
+        &mut app,
+        Message::Overview(overview::Message::ContentWarning(true)),
+    );
+    let texts = texts_of(&app);
+    assert!(has(&texts, "Warning text"), "{texts:?}");
+}
+
+#[test]
+fn tag_editor_over_the_settings() {
+    use flaxative_ui::screens::entity_settings::channel::tag_editor;
+    // A tag's pencil: "Edit tag" with its values and "Delete tag"; Escape closes it before
+    // the screen.
+    let mut app = settings_of(IDEAS);
+    send(
+        &mut app,
+        Message::Overview(overview::Message::EditTag(Snowflake(
+            1_554_245_923_565_994_004,
+        ))),
+    );
+    let texts = texts_of(&app);
+    for shown in [
+        "Edit tag",
+        "Tag name",
+        "Emoji",
+        "Only moderators can use this tag",
+        "Members who can manage posts can add or remove it.",
+        "Delete tag",
+        "Cancel",
+        "Save",
+    ] {
+        assert!(has(&texts, shown), "{shown}: {texts:?}");
+    }
+    assert_actions!(
+        channel::escape(&app),
+        [UserAction::Admin(AdminAction::CloseModal)]
+    );
+    assert_actions!(
+        click(&app, "Delete tag"),
+        [Message::TagEditor(tag_editor::Message::Delete)]
+    );
+    let effects = send(&mut app, Message::TagEditor(tag_editor::Message::Delete));
+    assert!(
+        effects.iter().any(|effect| matches!(
+            effect,
+            Effect::Api {
+                req: ApiRequest::DeleteForumTag { .. },
+                ..
+            }
+        )),
+        "{effects:?}"
+    );
+
+    // "Add tag": "Create tag", no "Delete tag"; a name typed is the store's.
+    let mut app = settings_of(IDEAS);
+    send(&mut app, Message::Overview(overview::Message::AddTag));
+    let texts = texts_of(&app);
+    assert!(has(&texts, "Create tag"), "{texts:?}");
+    assert!(!has(&texts, "Delete tag"), "{texts:?}");
+    send(
+        &mut app,
+        Message::TagEditor(tag_editor::Message::Name("Question".to_owned())),
+    );
+    assert_eq!(tag_editor::model(&app).expect("open").name, "Question");
+    send(&mut app, Message::TagEditor(tag_editor::Message::Close));
+    assert!(tag_editor::model(&app).is_none());
+}

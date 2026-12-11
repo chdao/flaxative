@@ -31,6 +31,7 @@ use flaxative_core::selectors::members::display_name;
 use flaxative_core::selectors::settings_pages::{self, MessageDisplay};
 use flaxative_core::time::format;
 use flaxative_core::{App, Auth, Avatar, MessageRecord, MessageState};
+use flaxative_i18n::{msg, t};
 use fluxer_markdown_parser::Node;
 use fluxer_proto::Permissions;
 use fluxer_proto::{Message as ProtoMessage, MessageType, Snowflake, UserPartial};
@@ -59,11 +60,11 @@ use crate::widgets::tooltip::tooltip_for;
 use crate::widgets::{avatar, popout};
 
 /// The label of a message that could not be sent.
-pub const FAILED_TEXT: &str = "Failed to send";
+pub const FAILED_TEXT: &str = msg!("Failed to send");
 /// The button next to it; it sends the message again.
-pub const RETRY_TEXT: &str = "Retry";
+pub const RETRY_TEXT: &str = msg!("Retry");
 /// Shown under a message that was edited.
-pub const EDITED_TEXT: &str = "(edited)";
+pub const EDITED_TEXT: &str = msg!("(edited)");
 /// `--message-sending-opacity`.
 pub const SENDING_OPACITY: f32 = 0.5;
 /// The "(edited)" tooltip (`TimestampWithTooltip`) opens after this long.
@@ -408,11 +409,11 @@ pub fn model(record: &MessageRecord, grouped: bool, ctx: &RowCtx<'_>) -> RowMode
     let settings = settings_pages::time_settings(ctx.app);
     let at = message.timestamp.as_offset_date_time();
     let time = format::time(at, ctx.utc_offset, settings);
-    // The tooltips: the day separator's date, then the time.
+    // The tooltips: the day separator's date (in the regional format), then the time.
     let dated = |at: time::OffsetDateTime| {
         format!(
             "{} {}",
-            format::day_label(at, ctx.utc_offset),
+            format::day_label_in(at, ctx.utc_offset, settings),
             format::time(at, ctx.utc_offset, settings)
         )
     };
@@ -438,7 +439,7 @@ pub fn model(record: &MessageRecord, grouped: bool, ctx: &RowCtx<'_>) -> RowMode
         mentioned: mentions_me(ctx.app, message),
         highlighted,
         nonce: message.id.to_string(),
-        tag: crosspost_card::is_copy(message).then_some(crosspost_card::COMMUNITY_TAG),
+        tag: crosspost_card::is_copy(message).then(|| t(crosspost_card::COMMUNITY_TAG)),
         guild_tag: (!crosspost_card::is_copy(message))
             .then(|| {
                 flaxative_core::guild_tags::tag_chip(
@@ -473,12 +474,13 @@ fn is_reply(message: &ProtoMessage) -> bool {
         && !crosspost_card::is_copy(message)
 }
 
-/// The text a row draws: the message's, or "[Original message deleted]" for a crossposted
-/// copy whose source is gone (`getDisplayedContent`, `UserMessage.tsx:74`).
+/// The text a row draws: the message's, or "[Original message deleted]" in the interface
+/// language for a crossposted copy whose source is gone (`getDisplayedContent`,
+/// `UserMessage.tsx:74`).
 #[must_use]
 pub fn displayed_content(message: &ProtoMessage) -> &str {
     if crosspost_card::source_deleted(message) {
-        crosspost_card::SOURCE_DELETED
+        t(crosspost_card::SOURCE_DELETED)
     } else {
         &message.content
     }
@@ -654,7 +656,7 @@ fn placeholder(message: &ProtoMessage) -> Option<String> {
     if matches!(message.r#type, MessageType::Default | MessageType::Reply) {
         return None;
     }
-    Some("[system message]".to_owned())
+    Some(t(msg!("[system message]")).to_owned())
 }
 
 /// An estimate of the row's height at `width` in the Comfy layout at the defaults
@@ -944,7 +946,7 @@ fn view_with<'a>(
         }
     }
     if model.edited && !editing {
-        let label = text(EDITED_TEXT)
+        let label = text(t(EDITED_TEXT))
             .size(EDITED_SIZE)
             .line_height(LineHeight::Absolute(Pixels(EDITED_LINE)))
             .style(palette::text::muted);
@@ -1556,6 +1558,12 @@ pub fn layout_metrics(app: &App) -> u64 {
     hasher.finish()
 }
 
+/// The name of a channel mention the store does not know (`#unknown-channel`), the
+/// original's `MentionRenderer.tsx` fallback.
+pub const UNKNOWN_CHANNEL: &str = msg!("unknown-channel");
+/// The name of a role mention the community does not have (`@unknown-role`).
+pub const UNKNOWN_ROLE: &str = msg!("unknown-role");
+
 /// Runs `f` with the rendering context of the row: names of users, channels and roles, the
 /// user's revealed spoilers, the clock and the emoji images.
 pub(crate) fn with_render_ctx<R>(ctx: &RowCtx<'_>, f: impl FnOnce(&RenderCtx<'_>) -> R) -> R {
@@ -1567,14 +1575,14 @@ pub(crate) fn with_render_ctx<R>(ctx: &RowCtx<'_>, f: impl FnOnce(&RenderCtx<'_>
     let resolve_user = |id: Snowflake| display_name(app, id, guild);
     let resolve_channel = |id: Snowflake| {
         app.channels.by_id.get(&id).map_or_else(
-            || "unknown-channel".to_owned(),
+            || t(UNKNOWN_CHANNEL).to_owned(),
             flaxative_core::channels::name_or_type_label,
         )
     };
     let resolve_role = |id: Snowflake| {
         roles
             .and_then(|roles| roles.get(&id))
-            .map_or_else(|| "unknown-role".to_owned(), |role| role.name.clone())
+            .map_or_else(|| t(UNKNOWN_ROLE).to_owned(), |role| role.name.clone())
     };
     let resolve_role_color = |id: Snowflake| {
         roles
@@ -1694,14 +1702,14 @@ pub(crate) fn emoji_images<'c>(ctx: &RowCtx<'c>) -> Option<EmojiImages<'c>> {
 /// `.failedFooter`: "Failed to send — Retry", in `--status-danger`.
 fn failed_footer<'a>(model: &RowModel) -> Element<'a, Message> {
     let label = |content: &'static str| {
-        text(content)
+        text(t(content))
             .size(FAILED_SIZE)
             .line_height(LineHeight::Absolute(Pixels(FAILED_LINE)))
             .font(FONT_SANS_MEDIUM)
             .style(palette::text::danger)
     };
     let retry = button(
-        text(RETRY_TEXT)
+        text(t(RETRY_TEXT))
             .size(FAILED_SIZE)
             .line_height(LineHeight::Absolute(Pixels(FAILED_LINE)))
             .font(FONT_SANS_MEDIUM),

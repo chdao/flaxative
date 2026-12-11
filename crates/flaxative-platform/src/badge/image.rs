@@ -16,6 +16,7 @@
 
 use std::fmt::Write as _;
 
+use flaxative_i18n::{msg, t, tf};
 use image::RgbaImage;
 use resvg::{tiny_skia, usvg};
 
@@ -64,13 +65,16 @@ pub fn shows(state: BadgeState) -> bool {
 
 /// The overlay's description for screen readers (`getOverlayIconData`, with
 /// `describeUnreadBadge`'s strings, `D/MainI18n.ts:116-117`): "Unread messages", "Unread
-/// messages: {count}" (grouped by thousands, as the tray's tooltip), "No Notifications".
+/// messages: {count}" (grouped by thousands, as the tray's tooltip), "No Notifications", in
+/// the interface language.
 #[must_use]
 pub fn description(state: BadgeState) -> String {
     match state {
-        BadgeState::Dot => "Unread messages".to_owned(),
-        BadgeState::Count(count @ 1..) => format!("Unread messages: {}", grouped(count)),
-        BadgeState::Count(0) | BadgeState::None => "No Notifications".to_owned(),
+        BadgeState::Dot => t(msg!("Unread messages")).to_owned(),
+        BadgeState::Count(count @ 1..) => {
+            tf!("Unread messages: {count}", count = grouped(count))
+        }
+        BadgeState::Count(0) | BadgeState::None => t(msg!("No Notifications")).to_owned(),
     }
 }
 

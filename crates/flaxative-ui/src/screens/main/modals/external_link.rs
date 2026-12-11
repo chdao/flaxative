@@ -23,6 +23,7 @@
 
 use flaxative_core::selectors::profile::PRODUCT_NAME;
 use flaxative_core::{App, UserAction};
+use flaxative_i18n::{Arg, msg, t, t_rich, tf};
 use iced::widget::text::{Rich, Span, Wrapping};
 use iced::widget::{checkbox, column, container, row, svg, text};
 use iced::{Center, Color, Fill, Padding, Pixels, border};
@@ -34,14 +35,14 @@ use crate::theme::{Theme, palette};
 use crate::widgets::{button, modal};
 
 /// `EXTERNAL_LINK_WARNING_DESCRIPTOR`: the card's title.
-pub const TITLE: &str = "External link warning";
+pub const TITLE: &str = msg!("External link warning");
 /// "External links can be dangerous. Be careful."
-pub const CAUTION: &str = "External links can be dangerous. Be careful.";
+pub const CAUTION: &str = msg!("External links can be dangerous. Be careful.");
 /// "Destination URL:"
-pub const DESTINATION: &str = "Destination URL:";
+pub const DESTINATION: &str = msg!("Destination URL:");
 /// The buttons.
-pub const CANCEL: &str = "Cancel";
-pub const VISIT_SITE: &str = "Visit site";
+pub const CANCEL: &str = msg!("Cancel");
+pub const VISIT_SITE: &str = msg!("Visit site");
 
 /// `.iconCircle { width: 3rem }`, the warning 24 px.
 const ICON_DISC: f32 = 48.0;
@@ -101,7 +102,10 @@ pub enum Message {
 /// `LEAVING_PRODUCT_DESCRIPTOR`.
 #[must_use]
 pub fn leaving() -> String {
-    format!("You are about to leave {PRODUCT_NAME}")
+    tf!(
+        msg!("You are about to leave {productName}"),
+        productName = PRODUCT_NAME
+    )
 }
 
 /// The warning the store asks for, if any.
@@ -112,11 +116,10 @@ pub fn model(app: &App, state: &State) -> Option<WarningModel> {
         leaving: leaving(),
         url: warning.url.clone(),
         host: warning.host.clone(),
-        trust_label: [
-            "Always trust ".to_owned(),
-            warning.host.clone(),
-            " and skip this warning next time".to_owned(),
-        ],
+        trust_label: super::around_tag(t_rich(
+            msg!("Always trust <0>{hostname}</0> and skip this warning next time"),
+            &[("hostname", Arg::Text(&warning.host))],
+        )),
         trust: state.trust,
     })
 }
@@ -148,12 +151,12 @@ pub fn over<'a, M: Clone + 'a>(
 ) -> Element<'a, M> {
     let cancel = wrap(Message::Cancel);
     let card = modal::card(
-        TITLE,
+        t(TITLE),
         Some(cancel.clone()),
         view(model).map(wrap.clone()),
         vec![
-            button::secondary(CANCEL).on_press(cancel.clone()).into(),
-            button::primary(VISIT_SITE)
+            button::secondary(t(CANCEL)).on_press(cancel.clone()).into(),
+            button::primary(t(VISIT_SITE))
                 .width(iced::Shrink)
                 .on_press(wrap(Message::Visit))
                 .into(),
@@ -180,21 +183,23 @@ fn view<'a>(model: &WarningModel) -> Element<'a, Message> {
         ..container::Style::default()
     });
     let heading = column![
-        text(model.leaving.clone())
-            .size(LEAVING_SIZE)
-            .font(FONT_SANS_SEMIBOLD)
-            .align_x(Center)
-            .style(palette::text::default),
-        text(CAUTION)
-            .size(SMALL_SIZE)
-            .align_x(Center)
-            .style(palette::text::secondary),
+        super::centre_lines(
+            text(model.leaving.clone())
+                .size(LEAVING_SIZE)
+                .font(FONT_SANS_SEMIBOLD)
+                .style(palette::text::default)
+        ),
+        super::centre_lines(
+            text(t(CAUTION))
+                .size(SMALL_SIZE)
+                .style(palette::text::secondary)
+        ),
     ]
     .spacing(4)
     .align_x(Center)
     .width(Fill);
     let destination = column![
-        text(DESTINATION)
+        text(t(DESTINATION))
             .size(SMALL_SIZE)
             .font(FONT_SANS_MEDIUM)
             .style(palette::text::secondary),

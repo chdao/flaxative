@@ -10,6 +10,7 @@
 
 use flaxative_core::App;
 use flaxative_core::selectors::client_info;
+use flaxative_i18n::{msg, t};
 use iced::widget::{Column, button, container, text};
 use iced::{Padding, Pixels};
 
@@ -24,9 +25,9 @@ const LINE_HEIGHT: f32 = 14.0;
 /// `.button { gap: 0.125rem }`.
 const GAP: f32 = 2.0;
 /// The tooltip of the original, shown here as the last line.
-pub const CLICK_TO_COPY: &str = "Click to copy";
+pub const CLICK_TO_COPY: &str = msg!("Click to copy");
 /// What the hint says once the build info is on the clipboard.
-pub const COPIED: &str = "Copied";
+pub const COPIED: &str = msg!("Copied");
 
 /// The OS line: "Linux (x86_64)".
 #[must_use]
@@ -52,7 +53,7 @@ pub fn model(app: &App) -> Option<String> {
 
 /// The footer: `line`'s lines, then the hint ("Copied" once `copied`).
 pub fn view<'a>(line: &str, copied: bool) -> Element<'a, Message> {
-    let hint = if copied { COPIED } else { CLICK_TO_COPY };
+    let hint = t(if copied { COPIED } else { CLICK_TO_COPY });
     let lines = line
         .lines()
         .chain([hint])

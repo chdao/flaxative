@@ -1,0 +1,69 @@
+Search settings…
+YOUR ACCOUNT
+Profile
+Account
+Accounts
+Privacy
+Connections
+Authorized apps
+Blocked users
+Devices
+APP SETTINGS
+Appearance
+Themes
+Notifications
+Chat
+Voice & video
+Accessibility
+Language
+Shortcuts
+Desktop app
+Advanced
+DEVELOPER
+Applications
+Notifications
+General
+Enable desktop notifications
+Uses the OS notification center. For per-channel/per-community controls, right-click a community icon and open notification settings.
+Enable unread message badge
+Push notification inactive timeout
+Fluxer avoids sending push notifications to your mobile devices when you are at your computer. Choose how long you need to be inactive on desktop before you receive push notifications.
+Mention preference
+Respect the sender's intent, with no warning when they toggle the @mention
+Default replies to @mention you, and warn the sender if they disable it
+Default replies to omit the @mention, and warn the sender if they enable it
+Sounds
+Master volume
+Sets the level for every sound effect. Per-sound overrides ignore this.
+150%
+0%
+50%
+100%
+150%
+200%
+Disable all notification sounds
+Your existing notification sound settings will be preserved.
+Voice mute
+Preview sound
+Voice unmute
+Preview sound
+Voice deafen
+Preview sound
+Voice undeafen
+Preview sound
+Incoming call
+Preview sound
+Show more sound effects
+Text-to-speech notifications
+Enable /tts speech playback
+Let /tts read your message aloud. Disabling the setting keeps those commands as regular text.
+Adjust playback speed in
+Accessibility
+.
+Automatic message narration
+Converts incoming content to speech, regardless of whether it came from /tts.
+Let every incoming message be spoken, regardless of which channel is open.
+Narrates only the channel you're viewing. Narration follows you between channels.
+Remain silent unless someone runs /tts in the channel you're viewing.
+Other settings
+Not available in Flaxative yet.

@@ -1,0 +1,30 @@
+elsewhere.example
+Search settings…
+YOUR ACCOUNT
+Profile
+Account
+Accounts
+Privacy
+Connections
+Authorized apps
+Blocked users
+Devices
+APP SETTINGS
+Appearance
+Themes
+Notifications
+Chat
+Voice & video
+Accessibility
+Language
+Shortcuts
+Desktop app
+Advanced
+DEVELOPER
+Applications
+Themes
+This account
+Use the desktop app theme for this account
+The window follows fluxer.forked.io.
+Base theme
+Custom themes are not available in Flaxative yet.

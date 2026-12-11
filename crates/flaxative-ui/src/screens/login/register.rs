@@ -29,12 +29,16 @@ use std::time::Duration;
 
 use flaxative_core::registration::{self, Availability, UsernameError};
 use flaxative_core::{App, Auth, RegistrationError, RegistrationForm, UserAction};
+use flaxative_i18n::{Part, msg, t, t_rich, tf};
 use iced::widget::{Column, column, container, row, space, text};
 use iced::{Border, Center, Fill, Pixels};
 use secrecy::SecretString;
 
 use super::Message as LoginMessage;
-use super::{CAPTCHA_MESSAGE, Form, INSTANCE_PLACEHOLDER, edited_instance, instance_text, title};
+use super::{
+    CAPTCHA_MESSAGE, CONTACTING, Form, INSTANCE_PLACEHOLDER, UNREACHABLE, centred, edited_instance,
+    instance_text, title,
+};
 use crate::Element;
 use crate::theme::Theme;
 use crate::theme::palette;
@@ -43,28 +47,37 @@ use crate::widgets::text_input;
 /// Widget id of the first input of the form (Email, or Display name on username instances).
 pub const FIRST_INPUT: &str = "register.first";
 
-/// `RATE_LIMITED_DURATION_BODY_DESCRIPTOR`.
-const RATE_LIMITED: &str = "You're being rate limited. Wait {duration} before trying again.";
+/// `RATE_LIMITED_DURATION_BODY_DESCRIPTOR`; `{duration}` is [`SECONDS`], [`MINUTES`] or
+/// [`MINUTES_AND_SECONDS`].
+const RATE_LIMITED: &str = msg!("You're being rate limited. Wait {duration} before trying again.");
 /// `PASSWORDS_DO_NOT_MATCH_DESCRIPTOR`.
-pub const PASSWORDS_DO_NOT_MATCH: &str = "The passwords don't match.";
+pub const PASSWORDS_DO_NOT_MATCH: &str = msg!("The passwords don't match.");
 /// `ENTER_YOUR_REAL_DATE_OF_BIRTH_DESCRIPTOR` (`DateOfBirthField.tsx`).
-pub const ENTER_REAL_DATE_OF_BIRTH: &str = "Enter your real date of birth.";
+pub const ENTER_REAL_DATE_OF_BIRTH: &str = msg!("Enter your real date of birth.");
 /// The notice of a closed instance that hands out registration links.
-pub const CLOSED_WITH_LINKS: &str =
-    "Registration is currently closed. Use a registration link from an admin to create an account.";
+pub const CLOSED_WITH_LINKS: &str = msg!(
+    "Registration is currently closed. Use a registration link from an admin to create an account."
+);
 /// The notice of a closed instance without registration links.
-pub const CLOSED: &str = "Registration is currently closed.";
+pub const CLOSED: &str = msg!("Registration is currently closed.");
 /// `USERNAME_TAKEN_DESCRIPTOR`, `USERNAME_AVAILABLE_DESCRIPTOR` (`AuthRegisterFormCore.tsx`).
-pub const USERNAME_TAKEN: &str = "This username is already taken";
-pub const USERNAME_AVAILABLE: &str = "This username is available";
+pub const USERNAME_TAKEN: &str = msg!("This username is already taken");
+pub const USERNAME_AVAILABLE: &str = msg!("This username is available");
 /// The suggestion's line before the name (`AuthRegisterFormCore.tsx`, `<Trans>How about:`).
-pub const HOW_ABOUT: &str = "How about:";
+pub const HOW_ABOUT: &str = msg!("How about:");
 /// `AGE_BLOCKED_BODY_DESCRIPTOR` (`AgeBlockedNotice.tsx`): above the form for a day after an
 /// instance refused a date of birth under its minimum age (#1352).
-pub const AGE_BLOCKED: &str = "You need to be a little older to have an account.";
+pub const AGE_BLOCKED: &str = msg!("You need to be a little older to have an account.");
 /// The notice after an `approval` instance registered the account.
 pub const PENDING_APPROVAL: &str =
-    "Your account request is pending approval. You can sign in after an admin approves it.";
+    msg!("Your account request is pending approval. You can sign in after an admin approves it.");
+
+/// The generic durations of `CommonMessageDescriptors.ts` (`formatRateLimitDuration`).
+const SECONDS: &str = msg!("{seconds, plural, one {# second} other {# seconds}}");
+const MINUTES: &str = msg!("{minutes, plural, one {# minute} other {# minutes}}");
+const MINUTES_AND_SECONDS: &str = msg!(
+    "{minutes, plural, one {# minute} other {# minutes}} and {seconds, plural, one {# second} other {# seconds}}"
+);
 
 /// The fields the server's errors can name, as the form shows them; an error for another
 /// field (`consent`, `date_of_birth` while the field is not shown) goes above the form.
@@ -152,11 +165,8 @@ pub fn model(app: &App, today: time::Date) -> RegisterModel {
     };
     let (form_error, first_field_error) = match &registration.error {
         Some(RegistrationError::RateLimited(after)) => (Some(rate_limited(*after)), None),
-        Some(RegistrationError::CaptchaRequired) => (None, Some(CAPTCHA_MESSAGE.to_owned())),
-        Some(RegistrationError::Network(detail)) => (
-            None,
-            Some(format!("Could not reach the instance: {detail}")),
-        ),
+        Some(RegistrationError::CaptchaRequired) => (None, Some(t(CAPTCHA_MESSAGE).to_owned())),
+        Some(RegistrationError::Network(detail)) => (None, Some(tf!(UNREACHABLE, detail = detail))),
         Some(RegistrationError::Refused(message)) => (None, Some(message.clone())),
         None => (None, None),
     };
@@ -178,8 +188,8 @@ pub fn model(app: &App, today: time::Date) -> RegisterModel {
     let busy = session.request_in_flight()
         || matches!(session.auth, Auth::Discovering | Auth::Registering);
     let status_text = match session.auth {
-        Auth::Discovering => Some("Contacting the instance…"),
-        Auth::Registering => Some("Creating the account…"),
+        Auth::Discovering => Some(CONTACTING),
+        Auth::Registering => Some(msg!("Creating the account…")),
         _ => None,
     };
     RegisterModel {
@@ -211,15 +221,9 @@ pub fn model(app: &App, today: time::Date) -> RegisterModel {
     }
 }
 
-/// `formatRateLimitDuration` in `RATE_LIMITED_DURATION_BODY_DESCRIPTOR`.
+/// `formatRateLimitDuration` in `RATE_LIMITED_DURATION_BODY_DESCRIPTOR`, in the interface
+/// language.
 pub(super) fn rate_limited(after: Duration) -> String {
-    let plural = |count: u64, unit: &str| {
-        if count == 1 {
-            format!("1 {unit}")
-        } else {
-            format!("{count} {unit}s")
-        }
-    };
     let total = after.as_secs_f64().ceil().max(1.0);
     // Whole seconds of a `Duration`: at most `u64::MAX`, which a cast saturates to.
     #[expect(
@@ -229,17 +233,17 @@ pub(super) fn rate_limited(after: Duration) -> String {
     )]
     let total = total as u64;
     let duration = if total < 60 {
-        plural(total, "second")
+        tf!(SECONDS, seconds = total)
     } else if total.is_multiple_of(60) {
-        plural(total / 60, "minute")
+        tf!(MINUTES, minutes = total / 60)
     } else {
-        format!(
-            "{} and {}",
-            plural(total / 60, "minute"),
-            plural(total % 60, "second")
+        tf!(
+            MINUTES_AND_SECONDS,
+            minutes = total / 60,
+            seconds = total % 60
         )
     };
-    RATE_LIMITED.replace("{duration}", &duration)
+    tf!(RATE_LIMITED, duration = duration)
 }
 
 /// What has been typed into the registration form. View-local, like the sign-in form's.
@@ -296,7 +300,8 @@ impl RegisterForm {
         registration::date_of_birth(&self.year, &self.month, &self.day, today)
     }
 
-    /// "Enter your real date of birth.": all three typed, and not a plausible date.
+    /// "Enter your real date of birth.": all three typed, and not a plausible date (source
+    /// text: the view translates it).
     #[must_use]
     pub fn date_of_birth_error(&self, today: time::Date) -> Option<&'static str> {
         let typed = [&self.year, &self.month, &self.day]
@@ -313,12 +318,12 @@ impl RegisterForm {
         }
     }
 
-    /// The username helper's error.
+    /// The username helper's error (source text: the view translates it).
     #[must_use]
     pub fn username_error(&self) -> Option<&'static str> {
         registration::username_error(&self.username).map(|error| match error {
-            UsernameError::TooLong => "Username must be 32 characters or fewer",
-            UsernameError::Characters => "Only letters, numbers, and underscores",
+            UsernameError::TooLong => msg!("Username must be 32 characters or fewer"),
+            UsernameError::Characters => msg!("Only letters, numbers, and underscores"),
         })
     }
 
@@ -489,16 +494,16 @@ pub fn view<'a>(model: &RegisterModel, form: &Form) -> Element<'a, LoginMessage>
     .on_submit_maybe(editable.then_some(LoginMessage::Register(Message::Submit)));
 
     let mut fields: Column<'a, LoginMessage, Theme> = column![text_input::field(
-        "Instance",
+        t(msg!("Instance")),
         instance,
-        form.instance_error().map(str::to_owned)
+        form.instance_error().map(|error| t(error).to_owned())
     )]
     .spacing(18);
 
     if let Some(notice) = model.notice {
-        fields = fields.push(notice_box(notice.to_owned()));
+        fields = fields.push(notice_box(t(notice).to_owned()));
         return column![
-            title("Create an account", 20.0),
+            title(msg!("Create an account"), 20.0),
             space().height(20),
             fields,
             space().height(16),
@@ -518,23 +523,30 @@ pub fn view<'a>(model: &RegisterModel, form: &Form) -> Element<'a, LoginMessage>
         fields = fields.push(notice_box(error.clone()));
     }
     if model.age_blocked {
-        fields = fields.push(notice_box(AGE_BLOCKED.to_owned()));
+        fields = fields.push(notice_box(t(AGE_BLOCKED).to_owned()));
     }
     if !model.username_sign_in {
         let email = text_input::input("", &register.email)
             .id(FIRST_INPUT)
             .on_input_maybe(on(Message::EmailChanged))
             .on_submit_maybe(submit.clone());
-        fields = fields.push(text_input::field("Email", email, first_error("email")));
+        fields = fields.push(text_input::field(
+            t(msg!("Email")),
+            email,
+            first_error("email"),
+        ));
     }
-    let mut global_name = text_input::input("What should people call you?", &register.global_name)
-        .on_input_maybe(on(Message::GlobalNameChanged))
-        .on_submit_maybe(submit.clone());
+    let mut global_name = text_input::input(
+        t(msg!("What should people call you?")),
+        &register.global_name,
+    )
+    .on_input_maybe(on(Message::GlobalNameChanged))
+    .on_submit_maybe(submit.clone());
     if model.username_sign_in {
         global_name = global_name.id(FIRST_INPUT);
     }
     fields = fields.push(text_input::field(
-        "Display name (optional)",
+        t(msg!("Display name (optional)")),
         global_name,
         model.field_error("global_name"),
     ));
@@ -550,7 +562,7 @@ pub fn view<'a>(model: &RegisterModel, form: &Form) -> Element<'a, LoginMessage>
         .on_input_maybe(on(Message::PasswordChanged))
         .on_submit_maybe(submit.clone());
     fields = fields.push(text_input::field(
-        "Password",
+        t(msg!("Password")),
         password,
         model.field_error("password"),
     ));
@@ -559,9 +571,11 @@ pub fn view<'a>(model: &RegisterModel, form: &Form) -> Element<'a, LoginMessage>
         .on_input_maybe(on(Message::ConfirmPasswordChanged))
         .on_submit_maybe(submit.clone());
     fields = fields.push(text_input::field(
-        "Confirm password",
+        t(msg!("Confirm password")),
         confirm,
-        register.mismatch.then(|| PASSWORDS_DO_NOT_MATCH.to_owned()),
+        register
+            .mismatch
+            .then(|| t(PASSWORDS_DO_NOT_MATCH).to_owned()),
     ));
     if model.collect_date_of_birth {
         fields = fields.push(date_of_birth_field(
@@ -575,19 +589,19 @@ pub fn view<'a>(model: &RegisterModel, form: &Form) -> Element<'a, LoginMessage>
     // `<Button type="submit" fitContainer>`: the whole width; what the client waits for
     // above it while a request is on its way.
     fields = fields.push(model.status_text.map(|status| {
-        text(status)
+        text(t(status))
             .size(14.0)
             .line_height(Pixels(20.0))
             .style(palette::text::secondary)
     }));
     fields = fields.push(
-        crate::widgets::button::primary("Create account")
+        crate::widgets::button::primary(t(msg!("Create account")))
             .width(Fill)
             .on_press_maybe(submit),
     );
 
     column![
-        title("Create an account", 20.0),
+        title(msg!("Create an account"), 20.0),
         space().height(20),
         fields,
         space().height(16),
@@ -606,9 +620,12 @@ fn username_field<'a>(
     editable: bool,
 ) -> Element<'a, LoginMessage> {
     let (label, placeholder) = if model.username_sign_in {
-        ("Username", "")
+        (t(msg!("Username")), "")
     } else {
-        ("Username (optional)", "Leave blank for a random username")
+        (
+            t(msg!("Username (optional)")),
+            t(msg!("Leave blank for a random username")),
+        )
     };
     let input = text_input::input(placeholder, &register.username)
         .on_input_maybe(
@@ -630,7 +647,7 @@ fn username_field<'a>(
             .clone()
             .map(|name| suggestion_line(name, editable)),
         None if model.username_sign_in && model.first_field_error.is_none() => Some(helper_text(
-            "You sign in with this username. Pick one you will remember.",
+            msg!("You sign in with this username. Pick one you will remember."),
             false,
         )),
         None => None,
@@ -658,9 +675,10 @@ fn suggestion_line<'a>(name: String, editable: bool) -> Element<'a, LoginMessage
         .into()
 }
 
-/// `.usernameHint` / `.usernameError`: 12 px under the field.
+/// `.usernameHint` / `.usernameError`: 12 px under the field; `label` is source text, drawn
+/// translated.
 fn helper_text<'a>(label: &'static str, error: bool) -> Element<'a, LoginMessage> {
-    text(label)
+    text(t(label))
         .size(12.0)
         .line_height(Pixels(16.0))
         .style(move |theme: &Theme| {
@@ -692,19 +710,21 @@ fn date_of_birth_field<'a>(
             .on_submit_maybe(submit.clone())
             .width(Fill)
     };
-    let error = model
-        .field_error("date_of_birth")
-        .or_else(|| register.date_of_birth_error(model.today).map(str::to_owned));
+    let error = model.field_error("date_of_birth").or_else(|| {
+        register
+            .date_of_birth_error(model.today)
+            .map(|error| t(error).to_owned())
+    });
     // `.fieldset { gap: 0.5rem }`, `.fieldsRow { gap: 0.5rem }`.
     column![
-        text("Date of birth")
+        text(t(msg!("Date of birth")))
             .size(text_input::TEXT_SIZE)
             .line_height(Pixels(text_input::LINE_HEIGHT))
             .font(crate::theme::fonts::FONT_SANS_MEDIUM),
         row![
-            part("Month", &register.month, Message::MonthChanged),
-            part("Day", &register.day, Message::DayChanged),
-            part("Year", &register.year, Message::YearChanged),
+            part(t(msg!("Month")), &register.month, Message::MonthChanged),
+            part(t(msg!("Day")), &register.day, Message::DayChanged),
+            part(t(msg!("Year")), &register.year, Message::YearChanged),
         ]
         .spacing(8),
     ]
@@ -720,33 +740,41 @@ fn legal_notice<'a>(model: &RegisterModel) -> Option<Element<'a, LoginMessage>> 
     use iced::widget::span;
     use iced::widget::text::{Rich, Span};
 
-    let link = |label: &'static str, url: &url::Url| -> Span<'a, LoginMessage, iced::Font> {
+    let link = |label: String, url: &url::Url| -> Span<'a, LoginMessage, iced::Font> {
         span(label)
             .link(LoginMessage::Register(Message::OpenLink(url.clone())))
             .underline(true)
             .color(palette::view_color(|colors| colors.text_link))
     };
-    let spans: Vec<Span<'a, LoginMessage, iced::Font>> =
-        match (&model.terms_url, &model.privacy_url) {
-            (Some(terms), Some(privacy)) => vec![
-                span("By creating an account, you agree to the "),
-                link("terms of service", terms),
-                span(". The "),
-                link("privacy policy", privacy),
-                span(" explains how we handle your data."),
-            ],
-            (Some(terms), None) => vec![
-                span("By creating an account, you agree to the "),
-                link("terms of service", terms),
-                span("."),
-            ],
-            (None, Some(privacy)) => vec![
-                span("The "),
-                link("privacy policy", privacy),
-                span(" explains how we handle your data."),
-            ],
-            (None, None) => return None,
-        };
+    // `RegistrationLegalNotice.tsx`'s three messages; the tags are the links, in the order of
+    // `links`.
+    let message = match (&model.terms_url, &model.privacy_url) {
+        (Some(_), Some(_)) => msg!(
+            "By creating an account, you agree to the <0>terms of service</0>. The <1>privacy policy</1> explains how we handle your data."
+        ),
+        (Some(_), None) => {
+            msg!("By creating an account, you agree to the <0>terms of service</0>.")
+        }
+        (None, Some(_)) => msg!("The <0>privacy policy</0> explains how we handle your data."),
+        (None, None) => return None,
+    };
+    let links: Vec<&url::Url> = [&model.terms_url, &model.privacy_url]
+        .into_iter()
+        .flatten()
+        .collect();
+    let spans: Vec<Span<'a, LoginMessage, iced::Font>> = t_rich(message, &[])
+        .into_iter()
+        .filter_map(|part| match part {
+            Part::Text(content) => (!content.is_empty()).then(|| span(content)),
+            Part::Tag(index, inner) => {
+                let label = plain_text(&inner);
+                Some(match links.get(usize::from(index)) {
+                    Some(url) => link(label, url),
+                    None => span(label),
+                })
+            }
+        })
+        .collect();
     let rich: Rich<'a, LoginMessage, LoginMessage, Theme> = iced::widget::rich_text(spans)
         .on_link_click(std::convert::identity)
         .size(14.0)
@@ -757,37 +785,43 @@ fn legal_notice<'a>(model: &RegisterModel) -> Option<Element<'a, LoginMessage>> 
     Some(rich.into())
 }
 
+/// The text of a message's parts, its tags' contents included.
+fn plain_text(parts: &[Part]) -> String {
+    let mut out = String::new();
+    for part in parts {
+        match part {
+            Part::Text(content) => out.push_str(content),
+            Part::Tag(_, inner) => out.push_str(&plain_text(inner)),
+        }
+    }
+    out
+}
+
 /// `.registrationNotice`: a bordered box, centred text.
 pub(super) fn notice_box<'a>(notice: String) -> Element<'a, LoginMessage> {
-    container(
-        text(notice)
-            .size(14.0)
-            .line_height(Pixels(20.0))
-            .width(Fill)
-            .align_x(Center),
-    )
-    .width(Fill)
-    .padding([12, 16])
-    .style(|theme: &Theme| {
-        let colors = theme.colors();
-        container::Style {
-            border: Border {
-                color: colors.background_modifier_accent,
-                width: 1.0,
-                radius: 8.0.into(),
-            },
-            text_color: Some(colors.text_primary),
-            ..palette::container::secondary(theme)
-        }
-    })
-    .into()
+    container(centred(text(notice).size(14.0).line_height(Pixels(20.0))))
+        .width(Fill)
+        .padding([12, 16])
+        .style(|theme: &Theme| {
+            let colors = theme.colors();
+            container::Style {
+                border: Border {
+                    color: colors.background_modifier_accent,
+                    width: 1.0,
+                    radius: 8.0.into(),
+                },
+                text_color: Some(colors.text_primary),
+                ..palette::container::secondary(theme)
+            }
+        })
+        .into()
 }
 
 /// `AuthBottomLink` `variant="login"`: "Already have an account? Sign in".
 fn bottom_link<'a>() -> Element<'a, LoginMessage> {
     super::bottom_link(
-        "Already have an account?",
-        "Sign in",
+        msg!("Already have an account?"),
+        msg!("Sign in"),
         Some(LoginMessage::Register(Message::SignIn)),
     )
 }

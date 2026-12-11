@@ -28,6 +28,7 @@
 //! ([`COPYING_IMAGE`], [`IMAGE_COPIED`]) are not sent yet: the runtime does not report a
 //! copy's end.
 
+use flaxative_i18n::{msg, t};
 use std::collections::{HashMap, HashSet};
 
 use fluxer_proto::models::{Attachment, Embed, EmbedMedia, FavoriteMeme};
@@ -46,25 +47,27 @@ use crate::messages::{MessageState, Messages};
 use crate::social::ConfirmText;
 
 /// The confirm's title and button (`DELETE_ATTACHMENT_DESCRIPTOR`).
-pub const DELETE_ATTACHMENT: &str = "Delete attachment";
+pub const DELETE_ATTACHMENT: &str = msg!("Delete attachment");
 /// The confirm's body (`useDeleteAttachment.tsx:41-45`).
-pub const DELETE_ATTACHMENT_BODY: &str = "Are you sure you want to delete this attachment? This action cannot be undone and will remove the attachment from this message.";
+pub const DELETE_ATTACHMENT_BODY: &str = msg!(
+    "Are you sure you want to delete this attachment? This action cannot be undone and will remove the attachment from this message."
+);
 /// The saved media modal's title (`AddFavoriteMemeModal.tsx:17`).
-pub const ADD_TO_SAVED_MEDIA: &str = "Add to saved media";
+pub const ADD_TO_SAVED_MEDIA: &str = msg!("Add to saved media");
 /// Toasts of `FavoriteMemeCommands.tsx:19-30`.
-pub const ADDED_TO_SAVED_MEDIA: &str = "Added to saved media";
-pub const REMOVED_FROM_SAVED_MEDIA: &str = "Removed from saved media";
+pub const ADDED_TO_SAVED_MEDIA: &str = msg!("Added to saved media");
+pub const REMOVED_FROM_SAVED_MEDIA: &str = msg!("Removed from saved media");
 /// Toasts of `MediaMenuData.tsx:140-165` and `CommonMessageDescriptors.ts:395`.
-pub const COPYING_IMAGE: &str = "Copying image...";
-pub const IMAGE_COPIED: &str = "Image copied to clipboard";
-pub const URL_COPIED: &str = "URL copied to clipboard";
-pub const LINK_COPIED: &str = "Link copied to clipboard";
+pub const COPYING_IMAGE: &str = msg!("Copying image...");
+pub const IMAGE_COPIED: &str = msg!("Image copied to clipboard");
+pub const URL_COPIED: &str = msg!("URL copied to clipboard");
+pub const LINK_COPIED: &str = msg!("Link copied to clipboard");
 /// The toasts of a save (#1211), followed by the file's name ([`saved_toast`]). New strings:
 /// the original shows a download's end in the desktop shell's Downloads panel
 /// (`NativeDownloads.tsx:54-72`, "Completed", "Failed"), which this client does not have.
-pub const SAVED: &str = "Saved:";
-pub const SAVED_TO_DOWNLOADS: &str = "Saved to Downloads:";
-pub const COULD_NOT_SAVE: &str = "Could not save:";
+pub const SAVED: &str = msg!("Saved:");
+pub const SAVED_TO_DOWNLOADS: &str = msg!("Saved to Downloads:");
+pub const COULD_NOT_SAVE: &str = msg!("Could not save:");
 
 /// The toast of a save's outcome: what happened and the file's name.
 #[must_use]
@@ -74,7 +77,8 @@ pub fn saved_toast(outcome: &MediaSaved) -> String {
         MediaSaved::SavedToDownloads { name } => (SAVED_TO_DOWNLOADS, name),
         MediaSaved::Failed { name } => (COULD_NOT_SAVE, name),
     };
-    format!("{what} {name}")
+    // The label then the name, as the toast showed it before (a label in every language).
+    format!("{} {name}", t(what))
 }
 
 /// Attachment actions waiting for their answer (`app.chat.attachments`).
@@ -274,17 +278,17 @@ fn url_name(url: &str) -> Option<String> {
 
 fn type_name(content_type: Option<&str>) -> String {
     let content_type = content_type.unwrap_or_default();
-    if content_type.starts_with("image/gif") {
-        "GIF"
+    t(if content_type.starts_with("image/gif") {
+        msg!("GIF")
     } else if content_type.starts_with("image/") {
-        "Image"
+        msg!("Image")
     } else if content_type.starts_with("video/") {
-        "Video"
+        msg!("Video")
     } else if content_type.starts_with("audio/") {
-        "Audio"
+        msg!("Audio")
     } else {
-        "Media"
-    }
+        msg!("Media")
+    })
     .to_owned()
 }
 
@@ -292,10 +296,10 @@ fn type_name(content_type: Option<&str>) -> String {
 #[must_use]
 pub fn confirm_text(confirm: &Confirm) -> Option<ConfirmText> {
     matches!(confirm, Confirm::DeleteAttachment { .. }).then(|| ConfirmText {
-        title: DELETE_ATTACHMENT.to_owned(),
-        body: DELETE_ATTACHMENT_BODY.to_owned(),
-        confirm: DELETE_ATTACHMENT.to_owned(),
-        cancel: "Cancel".to_owned(),
+        title: t(DELETE_ATTACHMENT).to_owned(),
+        body: t(DELETE_ATTACHMENT_BODY).to_owned(),
+        confirm: t(DELETE_ATTACHMENT).to_owned(),
+        cancel: t(msg!("Cancel")).to_owned(),
         danger: true,
         switch: None,
     })
@@ -464,20 +468,20 @@ impl AttachmentActions {
                     .filter(|url| !url.is_empty());
                 if let Some(url) = url {
                     effects.push(Effect::Clipboard(ClipboardWrite::Text(url)));
-                    self.put_toast(LINK_COPIED.to_owned());
+                    self.put_toast(t(LINK_COPIED).to_owned());
                 }
             }
             CoreEvent::Api(ApiResult::MemeSaved(_)) => {
                 if let Some(id) = self.saving.iter().next().copied() {
                     self.saving.remove(&id);
-                    self.put_toast(ADDED_TO_SAVED_MEDIA.to_owned());
+                    self.put_toast(t(ADDED_TO_SAVED_MEDIA).to_owned());
                 }
             }
             CoreEvent::Api(ApiResult::MemeDeleted { meme_id }) => {
                 let before = self.removing.len();
                 self.removing.retain(|_, removing| removing != meme_id);
                 if self.removing.len() < before {
-                    self.put_toast(REMOVED_FROM_SAVED_MEDIA.to_owned());
+                    self.put_toast(t(REMOVED_FROM_SAVED_MEDIA).to_owned());
                 }
             }
             CoreEvent::EffectFailed { id, .. } => {
@@ -628,6 +632,6 @@ impl AttachmentActions {
         }
         effects.push(Effect::Clipboard(ClipboardWrite::Text(original.to_owned())));
         let media = content_type.starts_with("video/") || content_type.starts_with("audio/");
-        self.put_toast(if media { URL_COPIED } else { LINK_COPIED }.to_owned());
+        self.put_toast(t(if media { URL_COPIED } else { LINK_COPIED }).to_owned());
     }
 }

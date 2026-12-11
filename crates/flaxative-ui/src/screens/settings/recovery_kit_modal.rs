@@ -14,6 +14,7 @@ use flaxative_core::App;
 use flaxative_core::settings::account::{
     NEW_KIT_CONFIRM, NEW_KIT_DESCRIPTION, NEW_KIT_TITLE, RecoveryKitModal,
 };
+use flaxative_i18n::{msg, t};
 use iced::widget::text::LineHeight;
 use iced::widget::{Column, Row, checkbox, column, container, row, text};
 use iced::{Center, Fill, Length, Padding, Pixels, border};
@@ -26,29 +27,30 @@ use crate::theme::{Theme, palette};
 use crate::widgets::{button, modal};
 
 /// `YOUR_RECOVERY_KIT_DESCRIPTOR` (`RecoveryKitModal.tsx:43`).
-pub const TITLE: &str = "Your recovery kit";
+pub const TITLE: &str = msg!("Your recovery kit");
 /// `RECOVERY_KIT_CREATED_DESCRIPTOR` (`RecoveryKitModal.tsx:47-48`).
-pub const DESCRIPTION: &str = "If you forget your password, this kit is the only way back into \
-                               your account. Store it somewhere safe, like a password manager \
-                               or a printed copy.";
+pub const DESCRIPTION: &str = msg!(
+    "If you forget your password, this kit is the only way back into your account. Store it somewhere safe, like a password manager or a printed copy."
+);
 /// `RECOVERY_KIT_REPLACED_DESCRIPTOR` (`RecoveryKitModal.tsx:51-52`): the new kit replaced
 /// an older one ([`RecoveryKitModal::replaced`]).
 pub const REPLACED_DESCRIPTION: &str =
-    "Your old recovery kit no longer works. Store this new one somewhere safe.";
+    msg!("Your old recovery kit no longer works. Store this new one somewhere safe.");
 /// `RECOVERY_KIT_RECOVERED_DESCRIPTOR` (`RecoveryKitModal.tsx:55-56`): the kit an account
 /// recovery made (reason `recovered`), shown by the login screen's recovery (#1350).
-pub const RECOVERED_DESCRIPTION: &str = "Your password is reset. Your old recovery kit no longer \
-                                         works. Store this new one somewhere safe.";
+pub const RECOVERED_DESCRIPTION: &str = msg!(
+    "Your password is reset. Your old recovery kit no longer works. Store this new one somewhere safe."
+);
 /// `RECOVERY_KIT_WARNING_DESCRIPTOR` (`RecoveryKitModal.tsx:60`).
-pub const WARNING: &str = "Anyone with this key can reset your password. Never share it.";
+pub const WARNING: &str = msg!("Anyone with this key can reset your password. Never share it.");
 /// The "Copy" button (`RecoveryKitModal.tsx:418`).
-pub const COPY: &str = "Copy";
+pub const COPY: &str = msg!("Copy");
 /// The tick (`RecoveryKitModal.tsx:440`).
-pub const STORED: &str = "I've stored my recovery kit somewhere safe";
+pub const STORED: &str = msg!("I've stored my recovery kit somewhere safe");
 /// The footer (`RecoveryKitModal.tsx:448`).
-pub const DONE: &str = "Done";
+pub const DONE: &str = msg!("Done");
 /// The confirm's "Cancel" (`ConfirmModal`).
-pub const CANCEL: &str = "Cancel";
+pub const CANCEL: &str = msg!("Cancel");
 /// `RECOVERY_KEY_SEPARATOR` (`packages/constants/src/RecoveryKeyUtils.ts:7`).
 const SEPARATOR: char = '-';
 
@@ -191,11 +193,11 @@ pub fn card<'a, M: Clone + 'a>(
                 ..container::Style::default()
             }
         });
-    let warning = text(WARNING)
+    let warning = text(t(WARNING))
         .size(SMALL_SIZE)
         .line_height(LineHeight::Absolute(Pixels(SMALL_LINE)))
         .style(palette::text::muted);
-    let copy = button::secondary(COPY)
+    let copy = button::secondary(t(COPY))
         .width(Length::Shrink)
         .height(SMALL_BUTTON_HEIGHT)
         .padding([0, 12])
@@ -203,7 +205,7 @@ pub fn card<'a, M: Clone + 'a>(
     // The copy is cleared after a while (#1469): said beside the button.
     let copy = row![
         copy,
-        text(crate::files::SECRET_CLEARED_NOTE)
+        text(t(crate::files::SECRET_CLEARED_NOTE))
             .size(12.0)
             .line_height(LineHeight::Absolute(Pixels(16.0)))
             .width(Fill)
@@ -216,7 +218,7 @@ pub fn card<'a, M: Clone + 'a>(
             .on_toggle(messages.set_saved)
             .size(16)
             .style(palette::checkbox::default),
-        text(STORED)
+        text(t(STORED))
             .size(SMALL_SIZE)
             .line_height(LineHeight::Absolute(Pixels(SMALL_LINE)))
             .width(Fill),
@@ -232,15 +234,21 @@ pub fn card<'a, M: Clone + 'a>(
         }),
     ];
     let content = column![
-        modal::description(description.to_owned()),
+        modal::description(t(description).to_owned()),
         grid,
         warning,
         copy,
         options,
     ]
     .spacing(CONTENT_GAP);
-    let done = button::primary(DONE).on_press_maybe(saved.then_some(messages.done));
-    modal::card(TITLE, None, content.into(), vec![done.into()], modal::SMALL)
+    let done = button::primary(t(DONE)).on_press_maybe(saved.then_some(messages.done));
+    modal::card(
+        t(TITLE),
+        None,
+        content.into(),
+        vec![done.into()],
+        modal::SMALL,
+    )
 }
 
 /// The description under the title: `reason === 'replaced'` chooses the replaced text
@@ -258,8 +266,8 @@ pub fn description(replaced: bool) -> &'static str {
 /// "Create a new recovery kit?": the original's `ConfirmModal`, "Cancel" and "Create a new
 /// kit".
 pub fn confirm_view<'a>(creating: bool) -> Element<'a, AccountMessage> {
-    let cancel = button::secondary(CANCEL);
-    let confirm = button::primary(NEW_KIT_CONFIRM).width(Length::Shrink);
+    let cancel = button::secondary(t(CANCEL));
+    let confirm = button::primary(t(NEW_KIT_CONFIRM)).width(Length::Shrink);
     let footer: Vec<Element<'a, AccountMessage>> = if creating {
         vec![
             cancel.into(),
@@ -272,9 +280,9 @@ pub fn confirm_view<'a>(creating: bool) -> Element<'a, AccountMessage> {
         ]
     };
     modal::card(
-        NEW_KIT_TITLE,
+        t(NEW_KIT_TITLE),
         Some(AccountMessage::CancelNewKit),
-        modal::description(NEW_KIT_DESCRIPTION.to_owned()),
+        modal::description(t(NEW_KIT_DESCRIPTION).to_owned()),
         footer,
         modal::SMALL,
     )

@@ -1,0 +1,21 @@
+releases
+Overview
+Permissions
+Invites
+Delete channel
+You have unsaved changes.
+Reset
+Save changes
+Channel name
+releases
+Topic
+65/1,024
+Slowmode
+Wait between messages. Members with "Bypass slowmode" can bypass this.
+Off
+Announcement channel
+Lets other communities follow this channel and get copies of what you publish.
+Stop being an announcement channel?
+3 channels follow this channel. Converting it to a text channel removes those follows.
+Cancel
+Convert

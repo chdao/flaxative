@@ -1,0 +1,6 @@
+msgid ""
+msgstr ""
+"Language: de\n"
+
+msgid "Time format"
+msgstr "Zeitformat"

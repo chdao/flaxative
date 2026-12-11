@@ -23,6 +23,7 @@
 use flaxative_core::selectors::members::status_of;
 use flaxative_core::selectors::{FriendPickerModel, FriendRow, friend_picker};
 use flaxative_core::{App, UserAction};
+use flaxative_i18n::{msg, t};
 use fluxer_proto::{Snowflake, UserStatus};
 use iced::widget::text::Wrapping;
 use iced::widget::{
@@ -39,19 +40,19 @@ use crate::widgets::avatar;
 use crate::widgets::text_input::input;
 
 /// `SELECT_FRIENDS_DESCRIPTOR`.
-pub const TITLE: &str = "Select friends";
+pub const TITLE: &str = msg!("Select friends");
 /// `CHOOSE_FRIENDS_TO_MESSAGE_DESCRIPTOR`: the subtitle of a new DM.
-pub const SUBTITLE: &str = "Choose friends to message.";
+pub const SUBTITLE: &str = msg!("Choose friends to message.");
 /// `SEARCH_FRIENDS_DESCRIPTOR`.
-pub const SEARCH: &str = "Search friends";
+pub const SEARCH: &str = msg!("Search friends");
 /// The buttons (`CreateDMModalUtils.tsx:231-239`, `AddFriendsToGroupModal.tsx:84`).
-pub const CREATE_DM: &str = "Create DM";
-pub const CREATE_GROUP_DM: &str = "Create group DM";
-pub const ADD: &str = "Add";
-pub const CANCEL: &str = "Cancel";
+pub const CREATE_DM: &str = msg!("Create DM");
+pub const CREATE_GROUP_DM: &str = msg!("Create group DM");
+pub const ADD: &str = msg!("Add");
+pub const CANCEL: &str = msg!("Cancel");
 /// `NO_FRIENDS_FOUND_DESCRIPTOR` and `YOU_HAVE_NO_FRIENDS_YET_DESCRIPTOR`.
-pub const NO_FRIENDS_FOUND: &str = "No friends found";
-pub const NO_FRIENDS_YET: &str = "You have no friends yet";
+pub const NO_FRIENDS_FOUND: &str = msg!("No friends found");
+pub const NO_FRIENDS_YET: &str = msg!("You have no friends yet");
 
 /// `.root.small { width: 27.5rem }`.
 pub const WIDTH: f32 = 440.0;
@@ -246,12 +247,12 @@ pub fn avatars(model: &PickerModel) -> Vec<flaxative_core::Avatar> {
 
 /// The modal card.
 pub fn view<'a>(model: &PickerModel, media: &media::State) -> Element<'a, Message> {
-    let title = text(TITLE)
+    let title = text(t(TITLE))
         .size(TITLE_SIZE)
         .line_height(Pixels(24.0))
         .font(FONT_SANS_SEMIBOLD);
     let subtitle = (model.mode == Mode::Create).then(|| {
-        text(SUBTITLE)
+        text(t(SUBTITLE))
             .size(SUBTITLE_SIZE)
             .line_height(Pixels(20.0))
             .style(palette::text::muted)
@@ -261,7 +262,7 @@ pub fn view<'a>(model: &PickerModel, media: &media::State) -> Element<'a, Messag
             .width(SEARCH_ICON)
             .height(SEARCH_ICON)
             .style(palette::svg::icon_muted),
-        input(SEARCH, &model.query)
+        input(t(SEARCH), &model.query)
             .on_input(Message::Query)
             .width(Fill),
     ]
@@ -273,7 +274,7 @@ pub fn view<'a>(model: &PickerModel, media: &media::State) -> Element<'a, Messag
         .spacing(HEADER_GAP);
 
     let body: Element<'a, Message> = match model.empty {
-        Some(empty) => container(text(empty).size(16).style(palette::text::muted))
+        Some(empty) => container(text(t(empty)).size(16).style(palette::text::muted))
             .center_x(Fill)
             .center_y(LIST_HEIGHT)
             .into(),
@@ -290,8 +291,8 @@ pub fn view<'a>(model: &PickerModel, media: &media::State) -> Element<'a, Messag
     };
     let footer = row![
         Space::new().width(Fill),
-        crate::widgets::button::secondary(CANCEL).on_press(Message::Cancel),
-        crate::widgets::button::primary(model.button)
+        crate::widgets::button::secondary(t(CANCEL)).on_press(Message::Cancel),
+        crate::widgets::button::primary(t(model.button))
             .width(iced::Length::Shrink)
             .on_press_maybe(model.can_submit.then_some(Message::Submit)),
     ]

@@ -1,0 +1,111 @@
+# Lines of `cargo xtask i18n coverage` that equal a message of `source.pot` but are data, not
+# interface text shown without `t` (i18n plan, Task 28): a scene's channel, role or member
+# named like a message, a widget scene whose labels the test writes, server text, a language's
+# own name.
+#
+# One table per scene, or per scene prefix ending in `*`; in it each text maps to a one-word
+# reason (`fixture`: written by the test or its fixtures; `server`: the server's text;
+# `native`: a language's name in that language; `tag`: the text of a tag inside a message that
+# went through `t`, laid out as its own line; `localized`: a scene drawn in another language,
+# whose words may equal English ones). The text `*` allows every line of the scene.
+
+# Widget scenes whose labels the test writes (`tests/screenshots.rs`).
+["theme_swatch_*"]
+"Muted" = "fixture"
+"Link" = "fixture"
+"Header" = "fixture"
+
+["entity_settings_*"]
+"Overview" = "fixture"
+"Roles" = "fixture"
+"Moderation" = "fixture"
+"Members" = "fixture"
+"Invites" = "fixture"
+"Bans" = "fixture"
+"Delete community" = "fixture"
+"Community name" = "fixture"
+"Reset" = "fixture"
+"Save changes" = "fixture"
+"You have unsaved changes." = "fixture"
+
+["form_rows"]
+"Overview" = "fixture"
+"Region" = "fixture"
+"Automatic" = "fixture"
+
+["color_field"]
+"Role color" = "fixture"
+
+["context_menu_*"]
+"Mark as read" = "fixture"
+"Unmute channel" = "fixture"
+"Notification settings" = "fixture"
+"Mute channel" = "fixture"
+"Hide muted channels" = "fixture"
+"Until I turn it back on" = "fixture"
+"Leave community" = "fixture"
+
+# The fixtures' forum tag "Announcement", role "Members" and member "Ember".
+["forum_*"]
+"Announcement" = "fixture"
+
+["light_forum_*"]
+"Announcement" = "fixture"
+
+["members_*"]
+"Members" = "fixture"
+"Ember" = "fixture"
+
+["member_menu_roles_checkboxes"]
+"Members" = "fixture"
+
+["channel_permissions_add_override"]
+"Members" = "fixture"
+
+["role_*"]
+"Members" = "fixture"
+
+["roles_tab*"]
+"Members" = "fixture"
+
+# The embed provider of the fixtures' link.
+["gifv_embed_playing"]
+"Bluesky" = "fixture"
+
+["message_*"]
+"Bluesky" = "fixture"
+
+# The report flow is the server's (`fixtures/dailyuse/report_flow.json`).
+["report_*"]
+"Email address" = "server"
+"Report message" = "server"
+
+# The spellcheck grid names each language in itself.
+["settings_spellcheck_manual"]
+"English (US)" = "native"
+
+["light_settings_spellcheck_manual"]
+"English (US)" = "native"
+
+# "Adjust playback speed in <0>Accessibility</0>.": one message, its link a line of its own.
+["settings_notifications*"]
+"Accessibility" = "tag"
+
+["settings_language_picker_open"]
+"English (US)" = "native"
+"English" = "native"
+"Filipino" = "native"
+
+# The localized scenes (i18n plan Task 28 step 5) are drawn in their language, not the
+# pseudo-locale: "Notifications" is French too.
+["fr_*"]
+"*" = "localized"
+
+["de_*"]
+"*" = "localized"
+
+["ar_*"]
+"*" = "localized"
+
+["th_*"]
+"*" = "localized"

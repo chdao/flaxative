@@ -25,6 +25,8 @@
 use std::collections::{BTreeMap, BTreeSet};
 use std::fmt;
 
+use flaxative_i18n::{msg, t};
+
 use super::ShellState;
 use super::ports::{
     BackendStatus, KeyCombo, KeybindAction, Modifiers, SessionEvent, ShellAction, ShellEvent,
@@ -84,21 +86,28 @@ impl ShortcutAction {
     /// The original's label (`feat/input/state/input_keybind/shared.ts`,
     /// `feat/voice/utils/VoiceMessageDescriptors.ts`).
     #[must_use]
-    pub const fn label(self) -> &'static str {
+    pub fn label(self) -> &'static str {
+        t(self.source_label())
+    }
+
+    /// [`Self::label`]'s source text (en-US), for models that keep source text and translate
+    /// where they draw it (i18n plan, Decision 5).
+    #[must_use]
+    pub const fn source_label(self) -> &'static str {
         match self {
-            Self::ToggleMute => "Toggle mute",
-            Self::ToggleDeafen => "Toggle deafen",
-            Self::PushToTalk => "Push to talk",
-            Self::PushToMute => "Push to mute",
-            Self::ToggleVoiceActivity => "Toggle voice activity",
-            Self::Disconnect => "Disconnect from voice",
-            Self::AnswerCall => "Answer the incoming call",
-            Self::DeclineCall => "Decline the incoming call",
-            Self::ToggleSoundboard => "Toggle the soundboard",
-            Self::ToggleCompactCallView => "Expand or collapse compact call view",
-            Self::VoiceToggleCamera => "Toggle camera",
-            Self::ToggleOverlay => "Toggle voice overlay",
-            Self::QuickShareGame => "Stream the game I'm playing",
+            Self::ToggleMute => msg!("Toggle mute"),
+            Self::ToggleDeafen => msg!("Toggle deafen"),
+            Self::PushToTalk => msg!("Push to talk"),
+            Self::PushToMute => msg!("Push to mute"),
+            Self::ToggleVoiceActivity => msg!("Toggle voice activity"),
+            Self::Disconnect => msg!("Disconnect from voice"),
+            Self::AnswerCall => msg!("Answer the incoming call"),
+            Self::DeclineCall => msg!("Decline the incoming call"),
+            Self::ToggleSoundboard => msg!("Toggle the soundboard"),
+            Self::ToggleCompactCallView => msg!("Expand or collapse compact call view"),
+            Self::VoiceToggleCamera => msg!("Toggle camera"),
+            Self::ToggleOverlay => msg!("Toggle voice overlay"),
+            Self::QuickShareGame => msg!("Stream the game I'm playing"),
         }
     }
 

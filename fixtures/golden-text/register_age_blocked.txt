@@ -1,0 +1,22 @@
+Create an account
+Instance
+https://fluxer.forked.io/
+You need to be a little older to have an account.
+Email
+ada@example.com
+Display name (optional)
+Ada
+Username (optional)
+ada_lovelace
+Password
+••••••••••••••••••••••••••••
+Confirm password
+••••••••••••••••••••••••••••
+Date of birth
+12
+10
+2020
+You must be at least 13 years old to create an account.
+Create account
+Already have an account?
+Sign in

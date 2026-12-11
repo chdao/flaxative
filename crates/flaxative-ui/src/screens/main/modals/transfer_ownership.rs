@@ -16,6 +16,7 @@
 use flaxative_core::admin::guild::{self, TransferModel};
 use flaxative_core::admin::{AdminAction, MemberAction};
 use flaxative_core::{App, UserAction};
+use flaxative_i18n::{msg, t};
 use iced::widget::text::LineHeight;
 use iced::widget::{container, rich_text, span, text};
 use iced::{Fill, Pixels, border};
@@ -27,7 +28,7 @@ use crate::theme::{Theme, palette};
 use crate::widgets::{button, modal};
 
 /// The bold word of the warning (`<strong>irreversible</strong>`).
-pub const IRREVERSIBLE: &str = "irreversible";
+pub const IRREVERSIBLE: &str = msg!("irreversible");
 
 /// `.warningBox { border-radius: 0.375rem; padding: 1rem }`.
 const WARNING_RADIUS: f32 = 6.0;
@@ -126,7 +127,7 @@ pub fn view<'a>(model: &TransferModel) -> Element<'a, Message> {
 pub fn warning_parts(body: &str, name: &str) -> Vec<(String, bool)> {
     let mut parts = Vec::new();
     let mut rest = body;
-    for bold in [name, IRREVERSIBLE] {
+    for bold in [name, t(IRREVERSIBLE)] {
         if bold.is_empty() {
             continue;
         }

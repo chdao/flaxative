@@ -19,12 +19,13 @@
 //!
 //! Deviations: the original's connection-issues links go to its hosted status page, which a
 //! self-hosted instance does not have; here the row offers "Log out" instead, the way back
-//! to the login form (it forgets the saved login). Only the English quotes exist (the client
-//! has no translations).
+//! to the login form (it forgets the saved login). The quotes are the client's own messages
+//! (the original's catalogue no longer has them); their authors' names are not translated.
 
 use std::time::Duration;
 
 use flaxative_core::{App, Auth, GatewayState, UserAction};
+use flaxative_i18n::{msg, t, tf};
 use iced::advanced::widget::Tree;
 use iced::advanced::{Layout, Widget, layout, renderer};
 use iced::widget::{button, column, container, row, stack, svg, text};
@@ -36,9 +37,9 @@ use crate::theme::icons::{self, IconName};
 use crate::theme::{Theme, palette};
 
 /// The original's "Connection issues?" prompt.
-pub const CONNECTION_ISSUES: &str = "Connection issues?";
+pub const CONNECTION_ISSUES: &str = msg!("Connection issues?");
 /// The link that ends the attempt and returns to the login form.
-pub const LOG_OUT: &str = "Log out";
+pub const LOG_OUT: &str = msg!("Log out");
 
 /// `SplashScreen.tsx` `PROBLEMS_DELAY`: how long the screen is up before the
 /// connection-issues row shows, whatever the connection state.
@@ -72,7 +73,7 @@ const PULSE_OPACITY: f32 = 0.75;
 const PULSE_GROWTH: f32 = 1.0;
 const PULSE_ACTIVE: f32 = 0.75;
 
-/// A loading quote and who wrote it.
+/// A loading quote (source text: the view translates it) and who wrote it.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct Quote {
     pub text: &'static str,
@@ -87,94 +88,104 @@ const fn quote(text: &'static str, source: &'static str) -> Quote {
 /// `PREMIUM_PRODUCT_NAME` = "Plutonium", `SPLASH_IRC_SERVER` = "irc.fluxer.com:6667"), in its
 /// order; the last one counts them all.
 pub const QUOTES: [Quote; 40] = [
-    quote("Aren't you supposed to be sleeping?", "kitkatz"),
+    quote(msg!("Aren't you supposed to be sleeping?"), "kitkatz"),
     quote(
-        "After careful consideration, we have decided we did, in fact, need loading lines.",
+        msg!("After careful consideration, we have decided we did, in fact, need loading lines."),
         "vky",
     ),
     quote(
-        "There is no cloud... only other people's computers.",
+        msg!("There is no cloud... only other people's computers."),
         "Siliconic",
     ),
     quote(
-        "Did you know that Fluxer spelled backwards makes no sense? Why would you do that?",
+        msg!("Did you know that Fluxer spelled backwards makes no sense? Why would you do that?"),
         "jackzie",
     ),
     quote(
-        "Have you considered touching grass while you wait?",
+        msg!("Have you considered touching grass while you wait?"),
         "Lilith",
     ),
     quote(
-        "Unfortunately, it doesn't run on regular unleaded gasoline. It requires something with \
-         a little more kick. Plutonium.",
+        msg!(
+            "Unfortunately, it doesn't run on regular unleaded gasoline. It requires something with \
+             a little more kick. Plutonium."
+        ),
         "Cookie",
     ),
-    quote("9/10 dentists recommend Fluxer.", "Hugopuntocom"),
-    quote("Is this thing on?", "Pufty"),
-    quote("Now supports sending messages over the Internet!", "99"),
+    quote(msg!("9/10 dentists recommend Fluxer."), "Hugopuntocom"),
+    quote(msg!("Is this thing on?"), "Pufty"),
     quote(
-        "Flux capacitors use 99.99% less water than your typical AI data center!",
+        msg!("Now supports sending messages over the Internet!"),
+        "99",
+    ),
+    quote(
+        msg!("Flux capacitors use 99.99% less water than your typical AI data center!"),
         "snappyapple632",
     ),
-    quote("No soldering skills required!", "99"),
-    quote("Removed Herobrine.", "Manfre"),
+    quote(msg!("No soldering skills required!"), "99"),
+    quote(msg!("Removed Herobrine."), "Manfre"),
     quote(
-        "Please enjoy this loading quote while you wait.",
+        msg!("Please enjoy this loading quote while you wait."),
         "illspirit",
     ),
     quote(
-        "Fluxer is 100% powered by flux capacitors. And furries. We don't forget about the \
-         furries.",
+        msg!(
+            "Fluxer is 100% powered by flux capacitors. And furries. We don't forget about the \
+             furries."
+        ),
         "jb",
     ),
-    quote("Unable to decrypt loading quote.", "SteveLinkNoah"),
+    quote(msg!("Unable to decrypt loading quote."), "SteveLinkNoah"),
     quote(
-        "Remember to hydrate! Or don't, I'm not the boss of you.",
+        msg!("Remember to hydrate! Or don't, I'm not the boss of you."),
         "jb",
     ),
     quote(
-        "Congratulations! This is the special rare loading screen message!",
+        msg!("Congratulations! This is the special rare loading screen message!"),
         "jb",
     ),
-    quote("Nu \u{e4}r det dags f\u{f6}r en fika.", "Chip"),
+    quote(msg!("Nu \u{e4}r det dags f\u{f6}r en fika."), "Chip"),
     quote(
-        "Is Fluxer loading? Why are you asking me? I'm just a loading screen!",
+        msg!("Is Fluxer loading? Why are you asking me? I'm just a loading screen!"),
         "Caus",
     ),
-    quote("Welcome back to 2015!", "Pan"),
-    quote("Connecting to irc.fluxer.com:6667...", "viriona"),
-    quote("Wait, hold on, I'm not ready yet!", "Vee"),
-    quote("Feel that? That's Fluxer.", "TheFastestBoy"),
+    quote(msg!("Welcome back to 2015!"), "Pan"),
+    quote(msg!("Connecting to irc.fluxer.com:6667..."), "viriona"),
+    quote(msg!("Wait, hold on, I'm not ready yet!"), "Vee"),
+    quote(msg!("Feel that? That's Fluxer."), "TheFastestBoy"),
     quote(
-        "The real Fluxer was the friends we made along the way.",
+        msg!("The real Fluxer was the friends we made along the way."),
         "viriona",
     ),
     quote(
-        "Is Fluxer an instrument? No, Fluxer is a communication platform.",
+        msg!("Is Fluxer an instrument? No, Fluxer is a communication platform."),
         "Comfy_Deer",
     ),
-    quote("Hi! I'm a loading screen!", "jackzie"),
-    quote("3 Billion Devices Run Fluxer.", "jackzie"),
-    quote("To connect or not to connect, that is the question.", "Tea"),
-    quote("Please do not the Fluxer.", "Chris"),
-    quote("I am the one who fluxes.", "Anonymous"),
+    quote(msg!("Hi! I'm a loading screen!"), "jackzie"),
+    quote(msg!("3 Billion Devices Run Fluxer."), "jackzie"),
     quote(
-        "Installing Fluxer on the nearest smart fridge...",
+        msg!("To connect or not to connect, that is the question."),
+        "Tea",
+    ),
+    quote(msg!("Please do not the Fluxer."), "Chris"),
+    quote(msg!("I am the one who fluxes."), "Anonymous"),
+    quote(
+        msg!("Installing Fluxer on the nearest smart fridge..."),
         "TyphonBagrid",
     ),
-    quote("Ya like Jazz?", "catnaros"),
+    quote(msg!("Ya like Jazz?"), "catnaros"),
     quote(
-        "If it smells like chicken, you're holding the soldering iron wrong.",
+        msg!("If it smells like chicken, you're holding the soldering iron wrong."),
         "viriona",
     ),
-    quote("Everything is in flux.", "Alyx"),
-    quote("Happy new year 1999!", "99"),
-    quote("Heating up the engine.", "Ray"),
-    quote("Pong!", "Cookie"),
-    quote("Every day I'm fluxin' it.", "Liminalis"),
-    quote("I am the word", "Bird"),
+    quote(msg!("Everything is in flux."), "Alyx"),
+    quote(msg!("Happy new year 1999!"), "99"),
+    quote(msg!("Heating up the engine."), "Ray"),
+    quote(msg!("Pong!"), "Cookie"),
+    quote(msg!("Every day I'm fluxin' it."), "Liminalis"),
+    quote(msg!("I am the word"), "Bird"),
     quote(
-        "Your odds of landing on this particular loading quote were 1 in 40.",
+        msg!("Your odds of landing on this particular loading quote were 1 in 40."),
         "vky",
     ),
 ];
@@ -224,13 +235,13 @@ impl StartupModel {
         StartupModel { host, ..self }
     }
 
-    /// The connection-issues row's prompt: "Connection issues?", or with the host
-    /// "Connection issues with elsewhere.example?".
+    /// The connection-issues row's prompt in the interface language: "Connection issues?",
+    /// or with the host "Connection issues with elsewhere.example?".
     #[must_use]
     pub fn issues_text(&self) -> String {
         match &self.host {
-            Some(host) => format!("Connection issues with {host}?"),
-            None => CONNECTION_ISSUES.to_owned(),
+            Some(host) => tf!("Connection issues with {host}?", host = host),
+            None => t(CONNECTION_ISSUES).to_owned(),
         }
     }
 }
@@ -331,13 +342,13 @@ pub fn view<'a>(
 
     let quote = container(
         column![
-            text(model.quote.text)
-                .size(QUOTE_SIZE)
-                .line_height(1.4)
-                .font(FONT_SANS_ITALIC)
-                .width(Fill)
-                .align_x(Center)
-                .style(palette::text::secondary),
+            crate::screens::login::centred(
+                text(t(model.quote.text))
+                    .size(QUOTE_SIZE)
+                    .line_height(1.4)
+                    .font(FONT_SANS_ITALIC)
+                    .style(palette::text::secondary),
+            ),
             // `.quoteSource { text-transform: uppercase; letter-spacing: 0.05em;
             // font-weight: 600 }`.
             text(model.quote.source.to_uppercase())
@@ -372,7 +383,7 @@ pub fn view<'a>(
                     .line_height(1.4)
                     .style(palette::text::secondary),
                 row![
-                    button(text(LOG_OUT).size(ISSUES_SIZE))
+                    button(text(t(LOG_OUT)).size(ISSUES_SIZE))
                         .padding(0)
                         .style(link_style)
                         .on_press(Message::LogOut),

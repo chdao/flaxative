@@ -19,12 +19,15 @@ use std::path::PathBuf;
 use flaxative_core::App;
 use flaxative_core::chat::FilePurpose;
 use flaxative_core::selectors::composer as core_composer;
+use flaxative_i18n::{msg, t, tf};
 use fluxer_proto::{ChannelType, Snowflake};
 use iced::widget::text::LineHeight;
 use iced::widget::{column, container, opaque, row, space, stack, svg, text};
 use iced::{Center, Color, Fill, Pixels, Shadow, Vector, border};
 
+use super::{ARGUMENT_MARK, argument_in};
 use crate::Element;
+use crate::screens::login::centred;
 use crate::theme::Theme;
 use crate::theme::fonts::FONT_SANS_SEMIBOLD;
 use crate::theme::icons::{self, IconName};
@@ -161,28 +164,31 @@ pub fn model(app: &App, channel: Snowflake, state: &State) -> Option<DropView> {
     let name = display_name(app, channel);
     let (title, description) = if direct {
         (
-            format!("Upload directly to {name}"),
-            "Files will be sent immediately without preview.",
+            tf!(msg!("Upload directly to {displayName}"), displayName = name),
+            msg!("Files will be sent immediately without preview."),
         )
     } else if slowmode {
         (
-            format!("Upload to {name}"),
-            "You can add comments before uploading. Direct upload is disabled during slowmode.",
+            tf!(msg!("Upload to {displayName}"), displayName = name),
+            msg!(
+                "You can add comments before uploading. Direct upload is disabled during \
+                 slowmode."
+            ),
         )
     } else {
         (
-            format!("Upload to {name}"),
-            "You can add comments before uploading. Hold Shift to upload directly.",
+            tf!(msg!("Upload to {displayName}"), displayName = name),
+            msg!("You can add comments before uploading. Hold Shift to upload directly."),
         )
     };
     Some(DropView {
         title,
-        description: description.to_owned(),
-        banner: if direct {
-            "Direct upload active"
+        description: t(description).to_owned(),
+        banner: t(if direct {
+            msg!("Direct upload active")
         } else {
-            "Hold for instant upload"
-        }
+            msg!("Hold for instant upload")
+        })
         .to_owned(),
         direct,
     })
@@ -191,27 +197,34 @@ pub fn model(app: &App, channel: Snowflake, state: &State) -> Option<DropView> {
 /// `#name` of a guild channel, the DM's name (`getDMDisplayName`), else "Unknown channel".
 fn display_name(app: &App, channel: Snowflake) -> String {
     let Some(record) = app.channels.by_id.get(&channel) else {
-        return "Unknown channel".to_owned();
+        return t(UNKNOWN_CHANNEL).to_owned();
     };
     let placeholder = || core_composer::composer(app, channel).placeholder;
     match record.r#type {
-        // The placeholders are "Message @name" and "Message name".
-        ChannelType::Dm => placeholder()
-            .strip_prefix("Message @")
-            .map(str::to_owned)
-            .unwrap_or_default(),
-        ChannelType::GroupDm => placeholder()
-            .strip_prefix("Message ")
-            .map(str::to_owned)
-            .unwrap_or_default(),
+        // The placeholders are "Message @name" and "Message name", in the interface language.
+        ChannelType::Dm => {
+            let around = tf!(msg!("Message @{userName}"), userName = ARGUMENT_MARK);
+            argument_in(&placeholder(), &around)
+                .map(str::to_owned)
+                .unwrap_or_default()
+        }
+        ChannelType::GroupDm => {
+            let around = tf!(msg!("Message {groupName}"), groupName = ARGUMENT_MARK);
+            argument_in(&placeholder(), &around)
+                .map(str::to_owned)
+                .unwrap_or_default()
+        }
         _ => match &record.name {
             Some(name) if !name.is_empty() => {
                 format!("#{}", flaxative_core::channel_name::plain(name))
             }
-            _ => "Unknown channel".to_owned(),
+            _ => t(UNKNOWN_CHANNEL).to_owned(),
         },
     }
 }
+
+/// `UNKNOWN_CHANNEL_DESCRIPTOR`.
+const UNKNOWN_CHANNEL: &str = msg!("Unknown channel");
 
 /// `base` dimmed under the card. The overlay takes no input: the drop is the window's.
 pub fn over<'a, M: 'a>(base: Element<'a, M>, view: &DropView) -> Element<'a, M> {
@@ -232,22 +245,22 @@ pub fn over<'a, M: 'a>(base: Element<'a, M>, view: &DropView) -> Element<'a, M> 
             .color(theme.colors().background_header_secondary),
         ..container::Style::default()
     });
-    let title = text(view.title.clone())
-        .size(TITLE_SIZE)
-        .font(FONT_SANS_SEMIBOLD)
-        .align_x(Center)
-        .width(Fill)
-        .style(|theme: &Theme| text::Style {
-            color: Some(theme.colors().text_primary),
-        });
-    let description = text(view.description.clone())
-        .size(DESCRIPTION_SIZE)
-        .line_height(LineHeight::Absolute(Pixels(DESCRIPTION_LINE)))
-        .align_x(Center)
-        .width(Fill)
-        .style(|theme: &Theme| text::Style {
-            color: Some(theme.colors().text_primary_muted),
-        });
+    let title = centred(
+        text(view.title.clone())
+            .size(TITLE_SIZE)
+            .font(FONT_SANS_SEMIBOLD)
+            .style(|theme: &Theme| text::Style {
+                color: Some(theme.colors().text_primary),
+            }),
+    );
+    let description = centred(
+        text(view.description.clone())
+            .size(DESCRIPTION_SIZE)
+            .line_height(LineHeight::Absolute(Pixels(DESCRIPTION_LINE)))
+            .style(|theme: &Theme| text::Style {
+                color: Some(theme.colors().text_primary_muted),
+            }),
+    );
     let direct = view.direct;
     let indicator = container(
         svg(icons::svg(IconName::ArrowFatUp))

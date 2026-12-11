@@ -21,6 +21,7 @@ use std::fmt;
 
 use flaxative_core::browser_signin::{BrowserAction, BrowserFailure};
 use flaxative_core::{App, Auth, AuthError, UserAction};
+use flaxative_i18n::{Direction, msg, t, tf};
 use iced::widget::{column, container, row, rule, scrollable, space, text};
 use iced::{Border, Center, Fill, Pixels};
 use secrecy::SecretString;
@@ -35,35 +36,41 @@ use crate::widgets::{button, text_input};
 /// Shown when the instance asked for a captcha that the client could not solve. The usual
 /// ALTCHA proof of work is solved by `fluxer-api` while the screen shows "Logging in…"; this
 /// is only for an unknown kind of captcha, a solve that timed out, or repeated rejections.
-pub const CAPTCHA_MESSAGE: &str = "This instance asked for a captcha check that the client could \
-     not complete. Try again; if it keeps failing, the instance may use a captcha this client \
-     does not support.";
+pub const CAPTCHA_MESSAGE: &str = msg!(
+    "This instance asked for a captcha check that the client could not complete. Try again; if \
+     it keeps failing, the instance may use a captcha this client does not support."
+);
 
 /// "Sign in with your browser" (#1534; `SIGN_IN_WITH_BROWSER_DESCRIPTOR`,
 /// `fork:fluxer_app/src/features/auth/AuthMessageDescriptors.ts:26`).
-pub const SIGN_IN_WITH_BROWSER: &str = "Sign in with your browser";
+pub const SIGN_IN_WITH_BROWSER: &str = msg!("Sign in with your browser");
 /// The waiting card's title (`AuthLoginBrowserStep.tsx`, "Continue in your browser").
-pub const CONTINUE_IN_BROWSER: &str = "Continue in your browser";
+pub const CONTINUE_IN_BROWSER: &str = msg!("Continue in your browser");
 /// "Open browser again" (`OPEN_BROWSER_AGAIN_DESCRIPTOR`).
-pub const OPEN_BROWSER_AGAIN: &str = "Open browser again";
+pub const OPEN_BROWSER_AGAIN: &str = msg!("Open browser again");
 /// "Try again" after the client stopped checking.
-pub const TRY_AGAIN: &str = "Try again";
+pub const TRY_AGAIN: &str = msg!("Try again");
 /// Leaves the waiting card; the code is withdrawn.
-pub const CANCEL: &str = "Cancel";
+pub const CANCEL: &str = msg!("Cancel");
 /// The waiting card's warning under its first line: approve only on the web app's own host.
 #[must_use]
 pub fn approve_only_on(host: &str) -> String {
-    format!("Approve only on {host}. If the page is on another address, cancel.")
+    tf!(
+        "Approve only on {host}. If the page is on another address, cancel.",
+        host = host
+    )
 }
 
 /// Above the web address on the waiting card.
-pub const NO_BROWSER_OPENED: &str = "If no browser opened, enter the code at:";
+pub const NO_BROWSER_OPENED: &str = msg!("If no browser opened, enter the code at:");
 /// The waiting card's footer button ("Open browser again", "Try again").
 const BROWSER_BUTTON_WIDTH: f32 = 160.0;
 /// The login error of an account whose second factor this client cannot answer (#1534).
-pub const SECOND_FACTOR_PASSKEY: &str = "This account's second factor is a passkey or security \
-     key, which this app cannot use here. Sign in with your browser instead: select “Sign in \
-     with your browser” below, and your browser will ask for your passkey.";
+pub const SECOND_FACTOR_PASSKEY: &str = msg!(
+    "This account's second factor is a passkey or security key, which this app cannot use \
+     here. Sign in with your browser instead: select “Sign in with your browser” below, and \
+     your browser will ask for your passkey."
+);
 
 /// Widget id of the login (e-mail or username) input; focused when the screen opens.
 pub const LOGIN_INPUT: &str = "login.login";
@@ -76,7 +83,12 @@ const CARD_WIDTH: f32 = 420.0;
 pub const INSTANCE_PLACEHOLDER: &str = "https://your-instance.example";
 /// Under an instance field whose text is not an instance's address.
 pub const INSTANCE_ERROR: &str =
-    "Enter the address of a Fluxer instance, like https://your-instance.example.";
+    msg!("Enter the address of a Fluxer instance, like https://your-instance.example.");
+/// A request could not reach the instance (the sign-in, registration and recovery forms).
+const UNREACHABLE: &str = msg!("Could not reach the instance: {detail}");
+/// What the sign-in, registration and recovery forms wait for while the instance is asked
+/// for its settings.
+const CONTACTING: &str = msg!("Contacting the instance…");
 
 /// Space above the scrolled registration card.
 const REGISTER_TOP: f32 = 48.0;
@@ -97,7 +109,7 @@ pub struct LoginModel {
     pub error_text: Option<String>,
     /// A request is on its way: the fields and the submit button are disabled.
     pub busy: bool,
-    /// What the client is waiting for while `busy`.
+    /// What the client is waiting for while `busy` (source text: the view translates it).
     pub status_text: Option<&'static str>,
     /// The registration form is shown instead of the sign-in form (#1349).
     pub show_registration: bool,
@@ -142,11 +154,15 @@ pub fn model(app: &App) -> LoginModel {
     };
     let in_flight = session.request_in_flight();
     let status_text = match session.auth {
-        Auth::Discovering => Some("Contacting the instance…"),
-        Auth::LoggingIn => Some("Logging in…"),
-        Auth::AwaitingTotp { .. } if in_flight => Some("Checking the code…"),
-        Auth::Browser if session.browser.code.is_none() => Some("Asking the instance for a code…"),
-        Auth::Browser if session.browser.stalled.is_none() => Some("Waiting for your browser…"),
+        Auth::Discovering => Some(CONTACTING),
+        Auth::LoggingIn => Some(msg!("Logging in…")),
+        Auth::AwaitingTotp { .. } if in_flight => Some(msg!("Checking the code…")),
+        Auth::Browser if session.browser.code.is_none() => {
+            Some(msg!("Asking the instance for a code…"))
+        }
+        Auth::Browser if session.browser.stalled.is_none() => {
+            Some(msg!("Waiting for your browser…"))
+        }
         Auth::AwaitingTotp { .. }
         | Auth::LoggedOut { .. }
         | Auth::Registering
@@ -198,36 +214,40 @@ pub fn today(app: &App) -> time::Date {
         .date()
 }
 
-/// The wording of an [`AuthError`]; `totp` says whether it answers a TOTP code.
+/// The wording of an [`AuthError`] in the interface language; `totp` says whether it answers
+/// a TOTP code.
 fn error_text(error: &AuthError, totp: bool) -> String {
     match error {
-        AuthError::InvalidCredentials if totp => "Invalid or expired code.".to_owned(),
-        AuthError::InvalidCredentials => "Invalid login or password.".to_owned(),
-        AuthError::CaptchaRequired => CAPTCHA_MESSAGE.to_owned(),
-        AuthError::IpAuthorizationRequired => "This is a new login location. The instance sent \
-             you an e-mail: open the link in it to authorize this IP address, then log in again."
-            .to_owned(),
-        AuthError::Network(detail) => format!("Could not reach the instance: {detail}"),
-        AuthError::SessionExpired => "Your session has expired. Log in again.".to_owned(),
+        AuthError::InvalidCredentials if totp => t(msg!("Invalid or expired code.")).to_owned(),
+        AuthError::InvalidCredentials => t(msg!("Invalid login or password.")).to_owned(),
+        AuthError::CaptchaRequired => t(CAPTCHA_MESSAGE).to_owned(),
+        AuthError::IpAuthorizationRequired => t(msg!(
+            "This is a new login location. The instance sent you an e-mail: open the link in it \
+             to authorize this IP address, then log in again."
+        ))
+        .to_owned(),
+        AuthError::Network(detail) => tf!(UNREACHABLE, detail = detail),
+        AuthError::SessionExpired => t(msg!("Your session has expired. Log in again.")).to_owned(),
         AuthError::SecondFactorUnsupported { methods } => {
             if methods.is_empty() || methods.iter().any(|method| method == "webauthn") {
-                SECOND_FACTOR_PASSKEY.to_owned()
+                t(SECOND_FACTOR_PASSKEY).to_owned()
             } else {
-                format!(
-                    "This account's second factor ({}) is one this app cannot ask for here. \
-                     Sign in with your browser instead: select “Sign in with your browser” \
-                     below.",
-                    methods.join(", ")
+                // The methods are the instance's protocol words (`totp`, `sms`), not text.
+                tf!(
+                    "This account's second factor ({methods}) is one this app cannot ask for \
+                     here. Sign in with your browser instead: select “Sign in with your \
+                     browser” below.",
+                    methods = methods.join(", ")
                 )
             }
         }
         AuthError::Browser(failure) => browser_failure_text(failure),
-        AuthError::Other(detail) => format!("Login failed: {detail}"),
+        AuthError::Other(detail) => tf!("Login failed: {detail}", detail = detail),
     }
 }
 
 /// Why "Sign in with your browser" ended without a session (#1534; the original's
-/// `BrowserHandoffDescriptors.ts` where it has a text).
+/// `BrowserHandoffDescriptors.ts` where it has a text), in the interface language.
 fn browser_failure_text(failure: &BrowserFailure) -> String {
     use flaxative_core::browser_signin::{HOST_MAX, TEXT_MAX, bounded};
     // Server-supplied parts are bounded here too, whoever built the failure.
@@ -243,48 +263,65 @@ fn browser_failure_text(failure: &BrowserFailure) -> String {
         other => other.clone(),
     };
     match failure {
-        BrowserFailure::Unavailable => {
-            "This instance does not offer signing in with a browser.".to_owned()
-        }
-        BrowserFailure::NoWebApp => "This instance does not publish a web address this app can \
-             open, so sign-in cannot be handed to a browser."
-            .to_owned(),
-        BrowserFailure::Outdated => "This instance's browser sign-in is too old to be used \
-             safely. Ask its administrator to update it."
-            .to_owned(),
-        BrowserFailure::Denied => "The sign-in was cancelled in your browser.".to_owned(),
-        BrowserFailure::Expired => "The sign-in request expired before your browser approved \
-             it. Start again."
-            .to_owned(),
+        BrowserFailure::Unavailable => t(msg!(
+            "This instance does not offer signing in with a browser."
+        ))
+        .to_owned(),
+        BrowserFailure::NoWebApp => t(msg!(
+            "This instance does not publish a web address this app can open, so sign-in cannot \
+             be handed to a browser."
+        ))
+        .to_owned(),
+        BrowserFailure::Outdated => t(msg!(
+            "This instance's browser sign-in is too old to be used safely. Ask its administrator \
+             to update it."
+        ))
+        .to_owned(),
+        BrowserFailure::Denied => t(msg!("The sign-in was cancelled in your browser.")).to_owned(),
+        BrowserFailure::Expired => t(msg!(
+            "The sign-in request expired before your browser approved it. Start again."
+        ))
+        .to_owned(),
+        // English keeps "1 seconds" (the wait is at least one second): a plural with only
+        // `other` writes today's text, and a language with more forms adds its branches.
         BrowserFailure::TooManyAttempts { retry_after } => match retry_after {
-            Some(wait) => format!(
-                "Too many sign-in attempts. Try again in {} seconds.",
-                wait.as_secs().max(1)
+            Some(wait) => tf!(
+                "{seconds, plural, other {Too many sign-in attempts. Try again in # seconds.}}",
+                seconds = wait.as_secs().max(1)
             ),
-            None => "Too many sign-in attempts. Try again in a few minutes.".to_owned(),
+            None => t(msg!(
+                "Too many sign-in attempts. Try again in a few minutes."
+            ))
+            .to_owned(),
         },
-        BrowserFailure::BadAnswer => {
-            "The instance's answer to the browser sign-in was not understood.".to_owned()
-        }
-        BrowserFailure::Network(detail) => format!(
+        BrowserFailure::BadAnswer => t(msg!(
+            "The instance's answer to the browser sign-in was not understood."
+        ))
+        .to_owned(),
+        BrowserFailure::Network(detail) => tf!(
             "Couldn't start signing in with your browser: could not reach the instance \
-             ({detail})."
+             ({detail}).",
+            detail = detail
         ),
-        BrowserFailure::Refused(detail) => {
-            format!("Couldn't start signing in with your browser: {detail}")
-        }
-        BrowserFailure::ForeignApi { api } => format!(
+        BrowserFailure::Refused(detail) => tf!(
+            "Couldn't start signing in with your browser: {detail}",
+            detail = detail
+        ),
+        BrowserFailure::ForeignApi { api } => tf!(
             "This instance says its API is at {api}, not at the address this app talks to, so \
              sign-in cannot be handed to a browser safely. Instances that serve their API on a \
-             separate address are not supported for browser sign-in."
+             separate address are not supported for browser sign-in.",
+            api = api
         ),
-        BrowserFailure::Superseded => {
-            "Cancelled: a browser sign-in was started on another account.".to_owned()
-        }
-        BrowserFailure::UnconfirmedWebApp { host } => format!(
+        BrowserFailure::Superseded => t(msg!(
+            "Cancelled: a browser sign-in was started on another account."
+        ))
+        .to_owned(),
+        BrowserFailure::UnconfirmedWebApp { host } => tf!(
             "This instance's web app at {host} could not be confirmed as this instance's, so \
              sign-in cannot be handed to a browser. For an administrator: {host} must serve the \
-             instance's discovery document (/api/.well-known/fluxer) naming this instance's API."
+             instance's discovery document (/api/.well-known/fluxer) naming this instance's API.",
+            host = host
         ),
     }
 }
@@ -301,9 +338,9 @@ pub struct Options {
 }
 
 /// "Back": leaves the account being added (multi-instance spec §6.3).
-pub const BACK: &str = "Back";
+pub const BACK: &str = msg!("Back");
 /// Removes the account whose token the instance refused (multi-instance spec §6.4).
-pub const REMOVE_ACCOUNT: &str = "Remove this account";
+pub const REMOVE_ACCOUNT: &str = msg!("Remove this account");
 
 /// What has been typed into the login screen and not yet submitted. View-local: the store
 /// never sees a password before `SubmitLogin`.
@@ -735,37 +772,37 @@ fn credentials_step<'a>(model: &LoginModel, form: &Form, options: Options) -> El
         .on_submit_maybe(submit.clone());
 
     column![
-        title("Welcome back", 20.0),
+        title(msg!("Welcome back"), 20.0),
         space().height(20),
         // `.form { gap: 1.125rem }`
         column![
             text_input::field(
-                "Instance",
+                t(msg!("Instance")),
                 instance,
-                form.instance_error().map(str::to_owned)
+                form.instance_error().map(|error| t(error).to_owned())
             ),
-            text_input::field("Email or username", login, None),
-            text_input::field("Password", password, None),
+            text_input::field(t(msg!("Email or username")), login, None),
+            text_input::field(t(msg!("Password")), password, None),
             // `.formLinks` (`AuthLoginEmailPasswordForm.tsx:92-96`): under the password.
             container(
-                button::link(forgot::FORGOT_YOUR_PASSWORD)
+                button::link(t(forgot::FORGOT_YOUR_PASSWORD))
                     .on_press_maybe(ready.then_some(Message::OpenForgot)),
             ),
         ]
         .push(model.error_text.clone().map(text_input::error_text))
-        .push(footer(model.status_text, "Log in", submit))
+        .push(footer(model.status_text, msg!("Log in"), submit))
         .spacing(18),
         space().height(16),
         // A secondary action under the form, as the original's method step lists it
         // (`AuthLoginMethodStep.tsx` `showBrowserOption`): any second factor the web app
         // supports, a passkey included (#1534).
-        button::secondary(SIGN_IN_WITH_BROWSER)
+        button::secondary(t(SIGN_IN_WITH_BROWSER))
             .width(Fill)
             .on_press_maybe(ready.then_some(Message::SignInWithBrowser)),
         space().height(16),
         bottom_link(
-            "Need an account?",
-            "Register",
+            msg!("Need an account?"),
+            msg!("Register"),
             ready.then_some(Message::OpenRegistration)
         ),
     ]
@@ -778,24 +815,28 @@ fn credentials_step<'a>(model: &LoginModel, form: &Form, options: Options) -> El
 /// "Open browser again", and "Cancel"; "Try again" once the client stopped checking.
 fn browser_step<'a>(browser: &BrowserModel, status: Option<&'static str>) -> Element<'a, Message> {
     let muted = |content: String| {
-        text(content)
-            .wrapping(text::Wrapping::WordOrGlyph)
-            .size(14.0)
-            .line_height(Pixels(20.0))
-            .width(Fill)
-            .align_x(Center)
-            .style(palette::text::muted)
+        centred(
+            text(content)
+                .wrapping(text::Wrapping::WordOrGlyph)
+                .size(14.0)
+                .line_height(Pixels(20.0))
+                .style(palette::text::muted),
+        )
     };
     let intro = match (&browser.code, &browser.stalled) {
-        (None, _) => format!("Asking {} for a sign-in code…", browser.instance_host),
-        (Some(_), Some(stalled)) => format!(
-            "This app stopped checking whether your browser approved the sign-in. Your code \
-             still works. {stalled}"
+        (None, _) => tf!(
+            "Asking {host} for a sign-in code…",
+            host = browser.instance_host
         ),
-        (Some(_), None) => format!(
-            "Sign in at {} in your browser and approve this app. Check that the page shows \
+        (Some(_), Some(stalled)) => tf!(
+            "This app stopped checking whether your browser approved the sign-in. Your code \
+             still works. {stalled}",
+            stalled = stalled
+        ),
+        (Some(_), None) => tf!(
+            "Sign in at {host} in your browser and approve this app. Check that the page shows \
              this code:",
-            browser
+            host = browser
                 .web_host
                 .as_deref()
                 .unwrap_or(&browser.instance_host)
@@ -806,18 +847,18 @@ fn browser_step<'a>(browser: &BrowserModel, status: Option<&'static str>) -> Ele
         .as_ref()
         .filter(|_| browser.stalled.is_none())
         .map(|_| {
-            text(approve_only_on(
-                browser
-                    .web_host
-                    .as_deref()
-                    .unwrap_or(&browser.instance_host),
-            ))
-            .wrapping(text::Wrapping::WordOrGlyph)
-            .size(14.0)
-            .line_height(Pixels(20.0))
-            .width(Fill)
-            .align_x(Center)
-            .style(palette::text::secondary)
+            centred(
+                text(approve_only_on(
+                    browser
+                        .web_host
+                        .as_deref()
+                        .unwrap_or(&browser.instance_host),
+                ))
+                .wrapping(text::Wrapping::WordOrGlyph)
+                .size(14.0)
+                .line_height(Pixels(20.0))
+                .style(palette::text::secondary),
+            )
         });
     let code = browser.code.clone().map(|code| {
         container(
@@ -838,7 +879,7 @@ fn browser_step<'a>(browser: &BrowserModel, status: Option<&'static str>) -> Ele
         .filter(|_| browser.code.is_some())
         .map(|address| {
             column![
-                muted(NO_BROWSER_OPENED.to_owned()),
+                muted(t(NO_BROWSER_OPENED).to_owned()),
                 text(address)
                     .wrapping(text::Wrapping::WordOrGlyph)
                     .size(14.0)
@@ -852,9 +893,9 @@ fn browser_step<'a>(browser: &BrowserModel, status: Option<&'static str>) -> Ele
     // Wide enough for "Open browser again" on one line (`.footer > * { min-width: 7rem }`
     // is too narrow for it).
     let again = if browser.stalled.is_some() {
-        button::primary(TRY_AGAIN).on_press(Message::RetryBrowser)
+        button::primary(t(TRY_AGAIN)).on_press(Message::RetryBrowser)
     } else {
-        button::secondary(OPEN_BROWSER_AGAIN)
+        button::secondary(t(OPEN_BROWSER_AGAIN))
             .on_press_maybe(waiting.then_some(Message::OpenBrowserAgain))
     }
     .width(BROWSER_BUTTON_WIDTH);
@@ -873,7 +914,7 @@ fn browser_step<'a>(browser: &BrowserModel, status: Option<&'static str>) -> Ele
         column![
             rule::horizontal(1).style(footer_rule),
             row![
-                text(status.unwrap_or_default())
+                text(status.map(t).unwrap_or_default())
                     .size(14.0)
                     .width(Fill)
                     .style(palette::text::secondary),
@@ -885,7 +926,7 @@ fn browser_step<'a>(browser: &BrowserModel, status: Option<&'static str>) -> Ele
         .spacing(14),
     )
     .push(space().height(16))
-    .push(container(button::link(CANCEL).on_press(Message::CancelBrowser)).center_x(Fill))
+    .push(container(button::link(t(CANCEL)).on_press(Message::CancelBrowser)).center_x(Fill))
     .into()
 }
 
@@ -912,10 +953,10 @@ fn account_links<'a>(options: Options) -> Option<Element<'a, Message>> {
         .push(
             options
                 .back
-                .then(|| button::link(BACK).on_press(Message::Leave)),
+                .then(|| button::link(t(BACK)).on_press(Message::Leave)),
         )
         .push(options.remove.then(|| {
-            iced::widget::button(text(REMOVE_ACCOUNT).size(14.0).line_height(Pixels(20.0)))
+            iced::widget::button(text(t(REMOVE_ACCOUNT)).size(14.0).line_height(Pixels(20.0)))
                 .padding(0)
                 .style(|theme: &Theme, _status| iced::widget::button::Style {
                     background: None,
@@ -941,21 +982,27 @@ fn totp_step<'a>(model: &LoginModel, form: &Form) -> Element<'a, Message> {
         .on_submit_maybe(submit.clone());
 
     column![
-        title("Two-factor authentication", 18.0),
+        title(msg!("Two-factor authentication"), 18.0),
         space().height(6),
-        text("Enter the 6-digit code from your authenticator app or a backup code.")
+        centred(
+            text(t(msg!(
+                "Enter the 6-digit code from your authenticator app or a backup code."
+            )))
             .size(14.0)
             .line_height(Pixels(20.0))
-            .width(Fill)
-            .align_x(Center)
             .style(palette::text::muted),
+        ),
         space().height(20),
         // `.form { gap: 1rem }`
-        column![text_input::field("Code", code, model.error_text.clone())]
-            .push(footer(model.status_text, "Verify", submit))
-            .spacing(16),
+        column![text_input::field(
+            t(msg!("Code")),
+            code,
+            model.error_text.clone()
+        )]
+        .push(footer(model.status_text, msg!("Verify"), submit))
+        .spacing(16),
         space().height(16),
-        container(button::link("Back to sign-in").on_press(Message::Back)).center_x(Fill),
+        container(button::link(t(msg!("Back to sign-in"))).on_press(Message::Back)).center_x(Fill),
     ]
     .into()
 }
@@ -964,13 +1011,13 @@ fn totp_step<'a>(model: &LoginModel, form: &Form) -> Element<'a, Message> {
 /// (14 px, `--text-tertiary`), a space, and the `.bottomLinkAnchor` (14 px, `--text-link`; the
 /// hover underline is not drawn: iced's text has none).
 /// `on_press` is `None` while the link cannot be followed (no instance named, #1556): the
-/// anchor is then muted.
+/// anchor is then muted. `prompt` and `link` are source text, drawn translated.
 fn bottom_link<'a>(
     prompt: &'static str,
     link: &'static str,
     on_press: Option<Message>,
 ) -> Element<'a, Message> {
-    let anchor = iced::widget::button(text(link).size(14.0).line_height(Pixels(20.0)))
+    let anchor = iced::widget::button(text(t(link)).size(14.0).line_height(Pixels(20.0)))
         .padding(0)
         .style(|theme: &Theme, status| iced::widget::button::Style {
             background: None,
@@ -982,7 +1029,7 @@ fn bottom_link<'a>(
         })
         .on_press_maybe(on_press);
     row![
-        text(prompt)
+        text(t(prompt))
             .size(14.0)
             .line_height(Pixels(20.0))
             .style(palette::text::muted),
@@ -993,24 +1040,32 @@ fn bottom_link<'a>(
     .into()
 }
 
-/// `.title`: centred, semibold.
+/// `.title`: centred, semibold; `label` is source text, drawn translated.
 fn title<'a>(label: &'static str, size: f32) -> Element<'a, Message> {
-    text(label)
-        .size(size)
-        .font(FONT_SANS_SEMIBOLD)
-        .width(Fill)
-        .align_x(Center)
-        .into()
+    centred(text(t(label)).size(size).font(FONT_SANS_SEMIBOLD))
+}
+
+/// `label` centred in the width it is given: the text's own alignment in a left-to-right
+/// language, exactly as before; in a right-to-left one the text keeps iced's default
+/// alignment and its container is centred instead, since `align_x(Center)` on a one-line
+/// right-to-left text draws nothing in iced 0.14 (i18n plan Task 9, as
+/// [`fonts::align_start`](crate::theme::fonts::align_start)).
+pub(crate) fn centred<'a, M: 'a>(label: iced::widget::Text<'a, Theme>) -> Element<'a, M> {
+    match flaxative_i18n::direction() {
+        Direction::Ltr => label.width(Fill).align_x(Center).into(),
+        Direction::Rtl => container(label).center_x(Fill).into(),
+    }
 }
 
 /// The form's footer: a rule, then the status on the left and the submit button on the
-/// right (`AuthLoginEmailPasswordForm.module.css`, `.footer`).
+/// right (`AuthLoginEmailPasswordForm.module.css`, `.footer`). Both texts are source text,
+/// drawn translated.
 fn footer<'a>(
     status_text: Option<&'static str>,
-    submit_label: &str,
+    submit_label: &'static str,
     submit: Option<Message>,
 ) -> Element<'a, Message> {
-    let status = text(status_text.unwrap_or_default())
+    let status = text(status_text.map(t).unwrap_or_default())
         .size(14.0)
         .width(Fill)
         .style(palette::text::secondary);
@@ -1018,7 +1073,7 @@ fn footer<'a>(
         rule::horizontal(1).style(footer_rule),
         row![
             status,
-            button::primary(submit_label)
+            button::primary(t(submit_label))
                 .width(SUBMIT_WIDTH)
                 .on_press_maybe(submit),
         ]

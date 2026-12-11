@@ -8,6 +8,7 @@
 //! as the server's wire form ([`fluxer_proto`]'s types serialised): the same data, in the
 //! API's field names. The rows show only in developer mode ([`rows_shown`]).
 
+use flaxative_i18n::{msg, t};
 use fluxer_proto::Snowflake;
 use serde_json::Value;
 
@@ -16,15 +17,15 @@ use crate::event::{CoreEvent, UserAction};
 use crate::menus::MenuItem;
 
 /// `DEBUG_USER_DESCRIPTOR`.
-pub const DEBUG_USER: &str = "Debug user";
+pub const DEBUG_USER: &str = msg!("Debug user");
 /// `DEBUG_MEMBER_DESCRIPTOR`.
-pub const DEBUG_MEMBER: &str = "Debug member";
+pub const DEBUG_MEMBER: &str = msg!("Debug member");
 /// `DEBUG_CHANNEL_DESCRIPTOR`.
-pub const DEBUG_CHANNEL: &str = "Debug channel";
+pub const DEBUG_CHANNEL: &str = msg!("Debug channel");
 /// `DEBUG_COMMUNITY_DESCRIPTOR`.
-pub const DEBUG_COMMUNITY: &str = "Debug community";
+pub const DEBUG_COMMUNITY: &str = msg!("Debug community");
 /// `NO_DATA_AVAILABLE`: what the code block says when the record is gone.
-pub const NO_DATA: &str = "No data available";
+pub const NO_DATA: &str = msg!("No data available");
 
 /// Which record a dialog shows.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -50,10 +51,10 @@ impl RecordDebug {
     #[must_use]
     pub fn title(self) -> &'static str {
         match self.kind {
-            RecordKind::User => "User debug",
-            RecordKind::Member { .. } => "Community member debug",
-            RecordKind::Channel => "Channel debug",
-            RecordKind::Community => "Community debug",
+            RecordKind::User => t(msg!("User debug")),
+            RecordKind::Member { .. } => t(msg!("Community member debug")),
+            RecordKind::Channel => t(msg!("Channel debug")),
+            RecordKind::Community => t(msg!("Community debug")),
         }
     }
 
@@ -62,10 +63,10 @@ impl RecordDebug {
     #[must_use]
     pub fn label(self) -> &'static str {
         match self.kind {
-            RecordKind::User => "User record",
-            RecordKind::Member { .. } => "Community member record",
-            RecordKind::Channel => "Channel record",
-            RecordKind::Community => "Community record",
+            RecordKind::User => t(msg!("User record")),
+            RecordKind::Member { .. } => t(msg!("Community member record")),
+            RecordKind::Channel => t(msg!("Channel record")),
+            RecordKind::Community => t(msg!("Community record")),
         }
     }
 
@@ -73,10 +74,10 @@ impl RecordDebug {
     #[must_use]
     pub fn row_label(self) -> &'static str {
         match self.kind {
-            RecordKind::User => DEBUG_USER,
-            RecordKind::Member { .. } => DEBUG_MEMBER,
-            RecordKind::Channel => DEBUG_CHANNEL,
-            RecordKind::Community => DEBUG_COMMUNITY,
+            RecordKind::User => t(DEBUG_USER),
+            RecordKind::Member { .. } => t(DEBUG_MEMBER),
+            RecordKind::Channel => t(DEBUG_CHANNEL),
+            RecordKind::Community => t(DEBUG_COMMUNITY),
         }
     }
 
@@ -86,7 +87,7 @@ impl RecordDebug {
     pub fn json(self, app: &App) -> String {
         self.value(app)
             .and_then(|value| serde_json::to_string_pretty(&value).ok())
-            .unwrap_or_else(|| NO_DATA.to_owned())
+            .unwrap_or_else(|| t(NO_DATA).to_owned())
     }
 
     fn value(self, app: &App) -> Option<Value> {

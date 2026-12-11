@@ -66,6 +66,7 @@
 pub mod layout;
 pub mod windowed;
 
+use flaxative_i18n::{msg, t, tf};
 use iced::widget::text::Wrapping;
 use iced::widget::tooltip::Position;
 use std::time::Duration;
@@ -134,7 +135,7 @@ const CROWN: f32 = 14.0;
 pub const ROW_GAME_GLYPH: f32 = 12.0;
 pub const ROW_GAME_GLYPH_GAP: f32 = 4.0;
 /// The Activity section's header label (`"Activity — N"`).
-pub const ACTIVITY_LABEL: &str = "Activity";
+pub const ACTIVITY_LABEL: &str = msg!("Activity");
 /// How many cards the Activity section shows until "Show all (N)" is pressed.
 pub const ACTIVITY_CAP: usize = 3;
 /// A card's padding (12 px at the left and right, 6 px above and below: Charles 2026-11-29),
@@ -1708,7 +1709,7 @@ fn activity_section<'a>(
     };
     Some(
         Column::new()
-            .push(group_header(ACTIVITY_LABEL, players as u64, None))
+            .push(group_header(t(ACTIVITY_LABEL), players as u64, None))
             .push(column)
             .width(Fill)
             .into(),
@@ -1716,13 +1717,16 @@ fn activity_section<'a>(
 }
 
 /// The label of a game card's last row for `players` (#1536): "+N more" (the players not
-/// listed), or "Show less" while `expanded`.
+/// listed), or "Show less" while `expanded`; in the interface language.
 #[must_use]
 pub fn more_label(players: usize, expanded: bool) -> String {
     if expanded {
-        SHOW_LESS.to_owned()
+        t(SHOW_LESS).to_owned()
     } else {
-        format!("+{} more", players.saturating_sub(GROUP_ROW_CAP))
+        tf!(
+            "{remaining, plural, one {+# more} other {+# more}}",
+            remaining = players.saturating_sub(GROUP_ROW_CAP)
+        )
     }
 }
 
@@ -1913,16 +1917,16 @@ fn more_row<'a>(key: PlayKey, players: usize, expanded: bool) -> Element<'a, Mes
 }
 
 /// "Show less", the expanded section's button.
-pub const SHOW_LESS: &str = "Show less";
+pub const SHOW_LESS: &str = msg!("Show less");
 
 /// The label of the section's button for `count` players: "Show all (N)", or "Show less"
-/// while `expanded`.
+/// while `expanded`; in the interface language.
 #[must_use]
 pub fn show_all_label(count: usize, expanded: bool) -> String {
     if expanded {
-        SHOW_LESS.to_owned()
+        t(SHOW_LESS).to_owned()
     } else {
-        format!("Show all ({count})")
+        tf!("Show all ({count})", count = count)
     }
 }
 

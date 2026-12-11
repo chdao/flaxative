@@ -54,6 +54,7 @@ use flaxative_core::overlay::{
 };
 use flaxative_core::shell::{SessionEvent, ShellEvent};
 use flaxative_core::{App, CoreEvent};
+use flaxative_i18n::{msg, t};
 use flaxative_platform::overlay::{
     Choice, DEFAULT_MARGIN, DesktopFacts, OverlayBitmap, OverlayError, OverlayOptions,
     OverlaySurface, Placement, SurfaceEvent, choose, forbidden, system_overlay,
@@ -72,7 +73,8 @@ const SYNC_LIMIT: Duration = Duration::from_secs(10);
 /// many the list starts again.
 const MAX_REQUESTED: usize = 256;
 /// The reason reported after a panic. Fixed: a panic's own message could carry a name.
-const FAULT: &str = "The overlay stopped after an internal error.";
+/// Reported in the interface language of the moment (the store keeps the text as given).
+const FAULT: &str = msg!("The overlay stopped after an internal error.");
 
 /// Makes the overlay's surface, or says why none can be made.
 pub type SurfaceFactory = Box<dyn FnMut() -> Result<Box<dyn OverlaySurface>, Unavailable> + Send>;
@@ -548,7 +550,9 @@ impl OverlayRuntime {
                 self.off = true;
                 if let Some(sink) = &self.sink {
                     sink(CoreEvent::Overlay(OverlayEvent::Availability(
-                        OverlayAvailability::Failed("The overlay could not start.".to_owned()),
+                        OverlayAvailability::Failed(
+                            t(msg!("The overlay could not start.")).to_owned(),
+                        ),
                     )));
                 }
             }
@@ -698,7 +702,7 @@ impl Worker {
             let handled = panic::catch_unwind(AssertUnwindSafe(|| self.handle(msgs)));
             if handled.is_err() {
                 self.presenter = Presenter::new();
-                self.fail(FAULT);
+                self.fail(t(FAULT));
             }
             for reply in replies {
                 let _ = reply.send(());

@@ -1,0 +1,33 @@
+#
+msgid ""
+msgstr ""
+"Language: fr\n"
+"X-Generator: @lingui/cli\n"
+
+#. A comment for translators.
+#: src/features/a/Settings.tsx
+msgid "Time format"
+msgstr "Format de l’heure"
+
+#: src/features/a/Menu.tsx
+msgid "Delete"
+msgstr "Supprimer"
+
+#. The Delete key.
+#: src/features/a/Keys.tsx
+msgctxt "keyboard-key-name"
+msgid "Delete"
+msgstr "Suppr"
+
+#: src/features/a/Other.tsx
+msgid "Unused message"
+msgstr "Message inutilisé"
+
+#: src/features/a/Welcome.tsx
+msgid "Welcome back, {name}!"
+msgstr ""
+
+#: src/features/forum/Card.tsx
+msgctxt "forum-card-footer"
+msgid "{count, plural, one {# new} other {# new}}"
+msgstr "{count, plural, one {# nouveau} many {# nouveaux} other {# nouveaux}}"

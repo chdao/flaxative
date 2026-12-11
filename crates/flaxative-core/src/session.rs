@@ -31,6 +31,7 @@
 //! a state that is not waiting for it (the user cancelled meanwhile) is dropped. Failures do
 //! carry the [`EffectId`] and are matched by it.
 
+use flaxative_i18n::{msg, t, tf};
 use fluxer_proto::limits::LimitConfig;
 use fluxer_proto::models::GifConfig;
 use fluxer_proto::{
@@ -55,16 +56,20 @@ use crate::registration::{
 
 /// A recovery kit answered with a second factor this client cannot answer (a passkey or a
 /// security key, #1534): the recovery is finished in the web app.
-pub const RECOVERY_SECOND_FACTOR: &str = "This account's second factor is a passkey or security \
+pub const RECOVERY_SECOND_FACTOR: &str = msg!(
+    "This account's second factor is a passkey or security \
      key, which this app cannot use here. Recover the account in the web app, in your browser; \
-     then sign in here with “Sign in with your browser”.";
+     then sign in here with “Sign in with your browser”."
+);
 
 /// After a reset link answered a second factor this client cannot answer (a security key):
 /// the password is changed, and the sign-in is finished elsewhere (new string, review of
 /// #1468, N4).
-pub const PASSWORD_CHANGED_SECOND_FACTOR: &str = "Your password was changed. This account \
+pub const PASSWORD_CHANGED_SECOND_FACTOR: &str = msg!(
+    "Your password was changed. This account \
      signs in with a security key, which this app cannot use yet: sign in with your new \
-     password in the web app, or on a device where your security key works.";
+     password in the web app, or on a device where your security key works."
+);
 
 /// The wait before the stored token is checked again after the instance could not be asked;
 /// doubled per failed attempt (as the runtime's `CONNECT_BACKOFF`).
@@ -1755,11 +1760,11 @@ impl Session {
             let message = if password_changed {
                 self.recovery.link_step = LinkStep::Entry;
                 self.recovery.token = None;
-                PASSWORD_CHANGED_SECOND_FACTOR.to_owned()
+                t(PASSWORD_CHANGED_SECOND_FACTOR).to_owned()
             } else {
                 // A passkey or a security key (#1534): the web app can finish the recovery.
                 tracing::debug!(methods = ?allowed_methods, "a second factor this client cannot answer");
-                RECOVERY_SECOND_FACTOR.to_owned()
+                t(RECOVERY_SECOND_FACTOR).to_owned()
             };
             self.recovery.error = Some(RegistrationError::Refused(message));
             false
@@ -2050,16 +2055,16 @@ impl Session {
     fn gateway_endpoint(&mut self) -> Option<(Endpoints, Url)> {
         let Some(endpoints) = self.endpoints.clone() else {
             self.log_out(Some(AuthError::Other(
-                "the instance's endpoints are not known".to_owned(),
+                t(msg!("the instance's endpoints are not known")).to_owned(),
             )));
             return None;
         };
         match Url::parse(&endpoints.gateway) {
             Ok(url) if matches!(url.scheme(), "ws" | "wss") => Some((endpoints, url)),
             _ => {
-                self.log_out(Some(AuthError::Other(format!(
-                    "the instance advertises an unusable gateway URL: {}",
-                    endpoints.gateway
+                self.log_out(Some(AuthError::Other(tf!(
+                    "the instance advertises an unusable gateway URL: {0}",
+                    0 = endpoints.gateway
                 ))));
                 None
             }

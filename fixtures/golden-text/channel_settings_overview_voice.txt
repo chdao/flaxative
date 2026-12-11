@@ -1,0 +1,28 @@
+Hangout
+Overview
+Permissions
+Invites
+Delete channel
+Overview
+Channel name
+Hangout
+Topic
+0/1,024
+Slowmode
+Wait between messages. Members with "Bypass slowmode" can bypass this.
+Off
+Voice quality
+8
+64
+96
+64 kbps
+Participant limit
+∞
+25
+50
+75
+99
+∞ No limit
+Voice region
+Automatic
+Advanced

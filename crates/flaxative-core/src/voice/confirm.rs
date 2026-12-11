@@ -43,6 +43,7 @@
 
 use std::collections::VecDeque;
 
+use flaxative_i18n::{msg, t, tf};
 use fluxer_proto::Snowflake;
 use fluxer_proto::gateway::VoiceStateUpdateParams;
 use fluxer_proto::stream::StreamKey;
@@ -54,14 +55,14 @@ use crate::machine::MachineVoice;
 use crate::voice::{Voice, VoiceConnection, VoiceTarget};
 
 /// The modal's title (`VOICE_CONNECTION_CONFIRMATION_DESCRIPTOR`).
-pub const TITLE: &str = "Voice connection confirmation";
+pub const TITLE: &str = msg!("Voice connection confirmation");
 /// The primary button (`<Trans>Switch to this device</Trans>`).
-pub const SWITCH_DEVICE: &str = "Switch to this device";
+pub const SWITCH_DEVICE: &str = msg!("Switch to this device");
 /// The second button, left out at the connection limit
 /// (`<Trans>Just join (keep other connections)</Trans>`).
-pub const JUST_JOIN: &str = "Just join (keep other connections)";
+pub const JUST_JOIN: &str = msg!("Just join (keep other connections)");
 /// The last button (`<Trans>Do nothing, I don't want to join</Trans>`).
-pub const CANCEL: &str = "Do nothing, I don't want to join";
+pub const CANCEL: &str = msg!("Do nothing, I don't want to join");
 
 /// A channel's connections per user when it names none
 /// (`VOICE_CHANNEL_CONNECTION_LIMIT_DEFAULT`, also for DM calls).
@@ -76,24 +77,14 @@ const OWN_SESSIONS: usize = 16;
 #[must_use]
 pub fn body(others: usize, limit: u16) -> String {
     if allows_just_join(others, limit) {
-        if others == 1 {
-            "You're already connected to this voice channel from 1 other device. What would \
-             you like to do?"
-                .to_owned()
-        } else {
-            format!(
-                "You're already connected to this voice channel from {others} other devices. \
-                 What would you like to do?"
-            )
-        }
-    } else if limit == 1 {
-        "You're already using the one allowed connection for this voice channel. Switch to \
-         this device or cancel."
-            .to_owned()
+        tf!(
+            "{count, plural, one {You're already connected to this voice channel from # other device. What would you like to do?} other {You're already connected to this voice channel from # other devices. What would you like to do?}}",
+            count = others
+        )
     } else {
-        format!(
-            "You're already using all {limit} allowed connections for this voice channel. \
-             Switch to this device or cancel."
+        tf!(
+            "{count, plural, one {You're already using the one allowed connection for this voice channel. Switch to this device or cancel.} other {You're already using all # allowed connections for this voice channel. Switch to this device or cancel.}}",
+            count = limit
         )
     }
 }
@@ -140,7 +131,7 @@ pub fn connection_confirm(app: &App) -> Option<ConnectionConfirmModal> {
         target: pending.target,
         others,
         limit,
-        title: TITLE,
+        title: t(TITLE),
         body: body(others, limit),
         just_join: allows_just_join(others, limit),
     })

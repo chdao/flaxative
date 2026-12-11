@@ -22,6 +22,8 @@
 //! 0.19); the detail on the right (the painter fades every overlay in over `u` 0.22 to 0.50,
 //! under the name the row's dimming covers anyway); nothing finer than 1.5 px at the row's size.
 
+use flaxative_i18n::msg;
+
 /// The picker's groups, shown in this order: the owner's personal recipes first, then the
 /// three shared groups.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
@@ -171,7 +173,7 @@ pub const MAX_PERSONAL_OVERLAYS: usize = 6;
 pub struct Recipe {
     /// The wire code.
     pub code: &'static str,
-    /// The picker's name (English, as the flag list's country names are).
+    /// The picker's name, source text (marked with `msg!`; the picker shows it with `t`).
     pub name: &'static str,
     pub group: Group,
     pub base: Base,
@@ -207,7 +209,7 @@ static ALL: [Recipe; 20] = [
     // Gradients.
     Recipe {
         code: "borealis",
-        name: "Borealis",
+        name: msg!("Borealis"),
         group: Group::Gradient,
         base: Base::Linear {
             angle: 10.0,
@@ -241,7 +243,7 @@ static ALL: [Recipe; 20] = [
     },
     Recipe {
         code: "sunset",
-        name: "Sunset",
+        name: msg!("Sunset"),
         group: Group::Gradient,
         base: Base::Linear {
             angle: 0.0,
@@ -257,7 +259,7 @@ static ALL: [Recipe; 20] = [
     },
     Recipe {
         code: "ocean",
-        name: "Ocean",
+        name: msg!("Ocean"),
         group: Group::Gradient,
         base: Base::Linear {
             angle: 15.0,
@@ -278,7 +280,7 @@ static ALL: [Recipe; 20] = [
     },
     Recipe {
         code: "ember",
-        name: "Ember",
+        name: msg!("Ember"),
         group: Group::Gradient,
         base: Base::Radial {
             centre: (1.0, 1.15),
@@ -302,7 +304,7 @@ static ALL: [Recipe; 20] = [
     },
     Recipe {
         code: "forest",
-        name: "Forest",
+        name: msg!("Forest"),
         group: Group::Gradient,
         base: Base::Linear {
             angle: 15.0,
@@ -321,7 +323,7 @@ static ALL: [Recipe; 20] = [
     },
     Recipe {
         code: "dusk",
-        name: "Dusk",
+        name: msg!("Dusk"),
         group: Group::Gradient,
         base: Base::Linear {
             angle: 30.0,
@@ -333,7 +335,7 @@ static ALL: [Recipe; 20] = [
     },
     Recipe {
         code: "grape",
-        name: "Grape",
+        name: msg!("Grape"),
         group: Group::Gradient,
         base: Base::Linear {
             angle: 0.0,
@@ -353,7 +355,7 @@ static ALL: [Recipe; 20] = [
     // Patterns.
     Recipe {
         code: "carbon",
-        name: "Carbon",
+        name: msg!("Carbon"),
         group: Group::Pattern,
         base: Base::Linear {
             angle: 0.0,
@@ -369,7 +371,7 @@ static ALL: [Recipe; 20] = [
     },
     Recipe {
         code: "blueprint",
-        name: "Blueprint",
+        name: msg!("Blueprint"),
         group: Group::Pattern,
         base: Base::Linear {
             angle: 0.0,
@@ -388,7 +390,7 @@ static ALL: [Recipe; 20] = [
     },
     Recipe {
         code: "halftone",
-        name: "Halftone",
+        name: msg!("Halftone"),
         group: Group::Pattern,
         base: Base::Linear {
             angle: 0.0,
@@ -407,7 +409,7 @@ static ALL: [Recipe; 20] = [
     },
     Recipe {
         code: "awning",
-        name: "Awning",
+        name: msg!("Awning"),
         group: Group::Pattern,
         base: Base::Linear {
             angle: 0.0,
@@ -427,7 +429,7 @@ static ALL: [Recipe; 20] = [
     },
     Recipe {
         code: "starfield",
-        name: "Starfield",
+        name: msg!("Starfield"),
         group: Group::Pattern,
         base: Base::Linear {
             angle: 0.0,
@@ -457,7 +459,7 @@ static ALL: [Recipe; 20] = [
     },
     Recipe {
         code: "topo",
-        name: "Contours",
+        name: msg!("Contours"),
         group: Group::Pattern,
         base: Base::Linear {
             angle: 0.0,
@@ -478,7 +480,7 @@ static ALL: [Recipe; 20] = [
     },
     Recipe {
         code: "synthwave",
-        name: "Synthwave",
+        name: msg!("Synthwave"),
         group: Group::Pattern,
         base: Base::Linear {
             angle: 0.0,
@@ -508,7 +510,7 @@ static ALL: [Recipe; 20] = [
     // Tones.
     Recipe {
         code: "graphite",
-        name: "Graphite",
+        name: msg!("Graphite"),
         group: Group::Tone,
         base: Base::Linear {
             angle: 20.0,
@@ -523,7 +525,7 @@ static ALL: [Recipe; 20] = [
     },
     Recipe {
         code: "crimson",
-        name: "Crimson",
+        name: msg!("Crimson"),
         group: Group::Tone,
         base: Base::Linear {
             angle: 35.0,
@@ -535,7 +537,7 @@ static ALL: [Recipe; 20] = [
     },
     Recipe {
         code: "cobalt",
-        name: "Cobalt",
+        name: msg!("Cobalt"),
         group: Group::Tone,
         base: Base::Linear {
             angle: 35.0,
@@ -547,7 +549,7 @@ static ALL: [Recipe; 20] = [
     },
     Recipe {
         code: "emerald",
-        name: "Emerald",
+        name: msg!("Emerald"),
         group: Group::Tone,
         base: Base::Linear {
             angle: 35.0,
@@ -559,7 +561,7 @@ static ALL: [Recipe; 20] = [
     },
     Recipe {
         code: "gold",
-        name: "Gold",
+        name: msg!("Gold"),
         group: Group::Tone,
         base: Base::Linear {
             angle: 0.0,
@@ -583,7 +585,7 @@ static ALL: [Recipe; 20] = [
     },
     Recipe {
         code: "pearl",
-        name: "Pearl",
+        name: msg!("Pearl"),
         group: Group::Tone,
         base: Base::Linear {
             angle: 0.0,
@@ -620,7 +622,7 @@ static ALL: [Recipe; 20] = [
 /// catalogue's rules.
 static PERSONAL: [Recipe; 1] = [Recipe {
     code: "spacecity",
-    name: "Space City",
+    name: msg!("Space City"),
     group: Group::Personal,
     // The night sky: a magenta horizon at the bottom, violet, then deep indigo at the top.
     base: Base::Linear {

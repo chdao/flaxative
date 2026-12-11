@@ -7,9 +7,11 @@
 
 use serde::{Deserialize, Deserializer, Serialize, Serializer};
 
-use super::PermissionOverwrite;
+use super::{DefaultReaction, PermissionOverwrite};
 use crate::lenient::lenient_default;
-use crate::{ChannelType, Permissions, Snowflake};
+use crate::{
+    ChannelType, ContentWarningLevel, ForumLayout, ForumSortOrder, Permissions, Snowflake,
+};
 
 /// `PATCH /channels/{id}` for a guild channel or category (`ChannelUpdateRequestBody`,
 /// `ChannelRequestSchemas.ts:63-152`, `:395-407`), as the original's channel settings send it
@@ -63,6 +65,79 @@ pub struct ChannelUpdateRequest {
     /// replaces the channel's list with it. `Some(vec![])` removes every override.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub permission_overwrites: Option<Vec<PermissionOverwrite>>,
+    /// The 18+ setting (`nsfw_override`, `:114-119`). `None`: unchanged. `Some(None)`: the
+    /// same as the category, then the community (`null`). `Some(Some(_))`: 18+ or not.
+    #[serde(
+        default,
+        deserialize_with = "super::present",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub nsfw_override: Option<Option<bool>>,
+    /// The channel's own content warning on or off (`content_warning_level`, `:120-122`).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub content_warning_level: Option<ContentWarningLevel>,
+    /// Its text, at most [`CONTENT_WARNING_TEXT_MAX`] characters (`:123-127`). `Some(None)`:
+    /// the default text (`null`).
+    #[serde(
+        default,
+        deserialize_with = "super::present",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub content_warning_text: Option<Option<String>>,
+    /// Forum and media channels: the reaction shown on every post
+    /// (`default_reaction_emoji`, `ForumRequestSchemas.ts:110`). `Some(None)`: none (`null`).
+    #[serde(
+        default,
+        deserialize_with = "super::present",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub default_reaction_emoji: Option<Option<DefaultReaction>>,
+    /// Forum and media channels: the default sort order (`default_sort_order`).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub default_sort_order: Option<ForumSortOrder>,
+    /// Forum channels only (the media channel's body has no such field):
+    /// `default_forum_layout`.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub default_forum_layout: Option<ForumLayout>,
+    /// Forum and media channels: the whole flags (`REQUIRE_TAG`,
+    /// `HIDE_MEDIA_DOWNLOAD_OPTIONS`, and the bits the client does not change).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub flags: Option<u32>,
+    /// Thread parents: minutes before a quiet new thread is hidden, one of
+    /// [`AUTO_ARCHIVE_DURATIONS`] (`default_auto_archive_duration`).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub default_auto_archive_duration: Option<u32>,
+    /// Thread parents: the slowmode copied onto new threads, 0–21600 seconds
+    /// (`default_thread_rate_limit_per_user`).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub default_thread_rate_limit_per_user: Option<u32>,
+}
+
+/// Characters in a content warning's text (`CONTENT_WARNING_TEXT_MAX_LENGTH`,
+/// `C/GuildConstants.ts:120`).
+pub const CONTENT_WARNING_TEXT_MAX: usize = 200;
+
+/// The minutes a thread parent may hide its quiet new threads after
+/// (`THREAD_AUTO_ARCHIVE_DURATIONS`, `C/ThreadConstants.ts:117`): 1 hour, 24 hours, 3 days,
+/// 1 week.
+pub const AUTO_ARCHIVE_DURATIONS: [u32; 4] = [60, 1440, 4320, 10080];
+
+/// What a thread parent without one uses (`DEFAULT_THREAD_AUTO_ARCHIVE_DURATION`, 3 days).
+pub const DEFAULT_AUTO_ARCHIVE_DURATION: u32 = 4320;
+
+/// `POST /channels/{id}/tags` and `PUT /channels/{id}/tags/{tag}` (`ForumTagRequest`,
+/// `ForumRequestSchemas.ts:41-49`), as the original's tag editor sends them
+/// (`ForumCommands.createForumTag` / `updateForumTag`): every field, the emoji fields `null`
+/// when unset. The server answers with the forum's [`Channel`](super::Channel).
+#[derive(Clone, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
+pub struct ForumTagRequest {
+    /// 1–50 characters.
+    pub name: String,
+    pub moderated: bool,
+    #[serde(default)]
+    pub emoji_id: Option<Snowflake>,
+    #[serde(default)]
+    pub emoji_name: Option<String>,
 }
 
 /// One element of `PATCH /guilds/{id}/channels` (`ChannelPositionUpdateRequest`,

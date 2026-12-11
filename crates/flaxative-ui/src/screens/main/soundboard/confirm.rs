@@ -6,6 +6,7 @@
 //! `GuildSoundboardTab.tsx`'s `handleDelete`); the entrance-sound library before deleting
 //! one of its sounds. Only the action's button does anything.
 
+use flaxative_i18n::{msg, t, tf};
 use iced::widget::{Space, column, container, row, text};
 use iced::{Center, Fill, Pixels, border};
 
@@ -14,9 +15,9 @@ use crate::theme::Theme;
 use crate::theme::fonts::FONT_SANS_SEMIBOLD;
 use crate::theme::palette;
 
-pub const CANCEL: &str = "Cancel";
-pub const DELETE: &str = "Delete";
-pub const DELETE_SOUND_TITLE: &str = "Delete sound";
+pub const CANCEL: &str = msg!("Cancel");
+pub const DELETE: &str = msg!("Delete");
+pub const DELETE_SOUND_TITLE: &str = msg!("Delete sound");
 
 /// `.modal { width: 27.5rem }`-sized card.
 const WIDTH: f32 = 440.0;
@@ -40,10 +41,13 @@ pub struct Confirm {
 #[must_use]
 pub fn delete_sound(name: &str) -> Confirm {
     Confirm {
-        title: DELETE_SOUND_TITLE.to_owned(),
-        body: format!("Delete {name}? Members will no longer be able to play it."),
-        confirm: DELETE.to_owned(),
-        cancel: CANCEL.to_owned(),
+        title: t(DELETE_SOUND_TITLE).to_owned(),
+        body: tf!(
+            msg!("Delete {name}? Members will no longer be able to play it."),
+            name = name
+        ),
+        confirm: t(DELETE).to_owned(),
+        cancel: t(CANCEL).to_owned(),
         danger: true,
     }
 }

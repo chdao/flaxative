@@ -25,6 +25,7 @@
 use flaxative_core::App;
 use flaxative_core::chat::{EmojiRef, MessageAction};
 use flaxative_core::selectors::quick_reactions;
+use flaxative_i18n::{msg, t};
 use fluxer_proto::{ReactionEmoji, Snowflake};
 use iced::widget::text::LineHeight;
 use iced::widget::{Row, button, container, row, text};
@@ -43,10 +44,10 @@ use crate::widgets::emoji::{self, EmojiImages};
 use crate::widgets::text_selection::SelectedText;
 
 /// `COPY_DESCRIPTOR` (`MessageContextMenu.tsx`): copies the selected text.
-pub const COPY: &str = "Copy";
+pub const COPY: &str = msg!("Copy");
 
 /// `OTHER_REACTION_DESCRIPTOR`.
-pub const OTHER_REACTION: &str = "Other reaction…";
+pub const OTHER_REACTION: &str = msg!("Other reaction…");
 /// How many emoji the "Add reaction" submenu offers.
 pub const ADD_REACTION_COUNT: usize = 16;
 /// How many quick reactions the menu's first row has.
@@ -83,8 +84,8 @@ pub struct State {
 }
 
 /// `COPY_COMMUNITY_ID_DESCRIPTOR` and `COPY_CHANNEL_ID_DESCRIPTOR`: the invite card's rows.
-pub const COPY_COMMUNITY_ID: &str = "Copy community ID";
-pub const COPY_CHANNEL_ID: &str = "Copy channel ID";
+pub const COPY_COMMUNITY_ID: &str = msg!("Copy community ID");
+pub const COPY_CHANNEL_ID: &str = msg!("Copy channel ID");
 
 /// What an invite card's menu can copy (`InviteEmbed.tsx` `handleContextMenu`): the
 /// invite's guild, and its channel (a guild's or the group DM).
@@ -271,7 +272,7 @@ pub fn over<'a, M: Clone + 'a>(
     let mut items: Vec<Item<'a, M>> = Vec::new();
     if state.copy.is_some() {
         items.push(Item::Action {
-            label: COPY.to_owned(),
+            label: t(COPY).to_owned(),
             on_press: wrap(Message::CopySelection),
             danger: false,
             hint: None,
@@ -323,7 +324,7 @@ pub fn over<'a, M: Clone + 'a>(
                     // The picker opens where the menu is.
                     let anchor = Rectangle::new(state.position, Size::ZERO);
                     rows.push(Item::Action {
-                        label: OTHER_REACTION.to_owned(),
+                        label: t(OTHER_REACTION).to_owned(),
                         on_press: action(MessageAction::AddReaction, Some(anchor)),
                         danger: false,
                         hint: None,
@@ -366,7 +367,7 @@ pub fn over<'a, M: Clone + 'a>(
     }
     for (label, kind, id) in invite {
         items.push(Item::Action {
-            label: label.to_owned(),
+            label: t(label).to_owned(),
             on_press: wrap(Message::CopyId(kind, id)),
             danger: false,
             hint: None,

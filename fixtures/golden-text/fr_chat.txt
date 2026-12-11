@@ -1,0 +1,44 @@
+1
+staff
+Lobby
+general
+1
+news
+Hangout
+Forked
+Charlie
+En ligne
+general
+Say hello
+Rechercher des messages
+10 novembre 2026
+Charlie
+23:52
+ada
+23:53
+relay
+23:55
+11 novembre 2026
+Charlie
+13:50
+ada
+13:51
+relay
+13:53
+Charlie
+13:54
+ada
+13:56
+NOUVEAU
+14:02
+
+Envoyer un message dans #general
+1 nouveau message depuis 11/11/2026 14:02
+Marquer comme lu
+Moderators — 1
+Charlie
+En ligne — 1
+ada
+heads down
+Hors ligne — 1
+relay

@@ -24,13 +24,14 @@ pub mod list;
 
 use flaxative_core::social::{FriendButton, friend_more_menu};
 use flaxative_core::{App, FriendsTab, ProfileTab, UserAction};
+use flaxative_i18n::{msg, t};
 use fluxer_proto::Snowflake;
 use iced::{Point, Rectangle};
 
 use crate::Element;
 
 /// "Friends", the DM list's entry for the page (`DirectMessageList.tsx`, `FRIENDS_DESCRIPTOR`).
-pub const FRIENDS: &str = "Friends";
+pub const FRIENDS: &str = msg!("Friends");
 
 /// The page's own state.
 #[derive(Clone, Debug, Default, PartialEq)]
@@ -231,7 +232,7 @@ pub fn more_menu(app: &App, user_id: Snowflake) -> flaxative_core::menus::MenuMo
                 index + 1,
                 MenuItem::action(
                     "start-video-call",
-                    "Start video call",
+                    t(msg!("Start video call")),
                     UserAction::StartCall(channel_id),
                 ),
             );

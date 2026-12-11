@@ -15,6 +15,7 @@
 //! for after a `GUILD_MEMBER_UPDATE`, or any other) is the server's word and is resynced as a
 //! gateway update would be, except while a save is out, whose answer is newer.
 
+use flaxative_i18n::t;
 use fluxer_proto::errors::ApiFieldError;
 use fluxer_proto::{GuildMember, Snowflake, UserProfileResponse};
 
@@ -347,7 +348,7 @@ pub(crate) fn saved(
     };
     community.write = None;
     community.errors = CommunityFieldErrors::default();
-    *toast = Some(COMMUNITY_PROFILE_UPDATED.to_owned());
+    *toast = Some(t(COMMUNITY_PROFILE_UPDATED).to_owned());
     let Some(form) = community.form.as_mut() else {
         return;
     };

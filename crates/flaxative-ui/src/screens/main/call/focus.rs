@@ -23,6 +23,7 @@
 //! [`view`] draws it. The control bar and the corner controls are the call view's
 //! ([`super::view`]).
 
+use flaxative_i18n::{msg, t, tf};
 use iced::widget::text::Wrapping;
 use iced::widget::tooltip::Position;
 use iced::widget::{Column, Row, Stack, button, container, responsive, scrollable, svg, text};
@@ -43,28 +44,31 @@ use crate::widgets::avatar;
 use crate::widgets::tooltip::tooltip_for;
 
 /// `HIDE_PARTICIPANTS_DESCRIPTOR`, `SHOW_PARTICIPANTS_DESCRIPTOR`: the toggle in the window.
-pub const HIDE_PARTICIPANTS: &str = "Hide participants";
-pub const SHOW_PARTICIPANTS: &str = "Show participants";
+pub const HIDE_PARTICIPANTS: &str = msg!("Hide participants");
+pub const SHOW_PARTICIPANTS: &str = msg!("Show participants");
 /// `HIDE_MEMBERS_DESCRIPTOR`, `SHOW_MEMBERS_DESCRIPTOR`: the toggle in fullscreen.
-pub const HIDE_MEMBERS: &str = "Hide members";
-pub const SHOW_MEMBERS: &str = "Show members";
+pub const HIDE_MEMBERS: &str = msg!("Hide members");
+pub const SHOW_MEMBERS: &str = msg!("Show members");
 
 /// `S_SCREEN_DESCRIPTOR`: the header over a focused stream.
 #[must_use]
 pub fn screen_title(name: &str) -> String {
-    format!("{name}'s screen")
+    tf!(
+        msg!("{streamerDisplayName}'s screen"),
+        streamerDisplayName = name
+    )
 }
 
 /// The participants toggle's label, in fullscreen or in the window, while they are hidden
 /// or shown.
 #[must_use]
 pub fn participants_label(fullscreen: bool, hidden: bool) -> &'static str {
-    match (fullscreen, hidden) {
+    t(match (fullscreen, hidden) {
         (false, false) => HIDE_PARTICIPANTS,
         (false, true) => SHOW_PARTICIPANTS,
         (true, false) => HIDE_MEMBERS,
         (true, true) => SHOW_MEMBERS,
-    }
+    })
 }
 
 /// `--focus-main-aspect-ratio-value`.

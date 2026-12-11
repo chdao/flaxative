@@ -18,6 +18,7 @@ use std::fmt;
 use flaxative_core::settings::Private;
 use flaxative_core::settings::security::SecurityAction;
 use flaxative_core::{App, UserAction};
+use flaxative_i18n::{msg, t, tf};
 use fluxer_proto::models::{AuthSession, SessionDevice};
 use iced::widget::text::LineHeight;
 use iced::widget::{Column, Row, button, checkbox, column, container, row, svg, text};
@@ -32,50 +33,52 @@ use crate::theme::{DARK, Theme, palette};
 use crate::widgets::modal;
 
 /// `DevicesTab.tsx:399`.
-pub const CURRENT_DEVICE: &str = "Current device";
+pub const CURRENT_DEVICE: &str = msg!("Current device");
 /// `DevicesTab.tsx:409`.
-pub const OTHER_DEVICES: &str = "Other devices";
+pub const OTHER_DEVICES: &str = msg!("Other devices");
 /// `UNKNOWN_DEVICE_DESCRIPTOR` (`user/utils/UserMessageDescriptors.ts:196`).
-pub const UNKNOWN_DEVICE: &str = "Unknown device";
+pub const UNKNOWN_DEVICE: &str = msg!("Unknown device");
 /// `UNKNOWN_DESCRIPTOR` (`i18n/utils/CommonMessageDescriptors.ts:784`).
-pub const UNKNOWN: &str = "Unknown";
+pub const UNKNOWN: &str = msg!("Unknown");
 /// `VIEW_DEVICE_DETAILS_DESCRIPTOR` (`DevicesTab.tsx:48`).
-pub const VIEW_DETAILS: &str = "View details";
+pub const VIEW_DETAILS: &str = msg!("View details");
 /// `REVOKE_DEVICE_DESCRIPTOR` (`user/utils/UserMessageDescriptors.ts:191`).
-pub const REVOKE_DEVICE: &str = "Revoke device";
+pub const REVOKE_DEVICE: &str = msg!("Revoke device");
 /// `DeviceRevokeModal.tsx:16` and `DevicesTab.tsx:469`.
-pub const SIGN_OUT_ALL_OTHER_DEVICES: &str = "Sign out all other devices";
+pub const SIGN_OUT_ALL_OTHER_DEVICES: &str = msg!("Sign out all other devices");
 /// `NETWORK_ERROR_DESCRIPTOR` (`DevicesTab.tsx:52`).
-pub const NETWORK_ERROR: &str = "Network error";
+pub const NETWORK_ERROR: &str = msg!("Network error");
 /// `WE_RE_HAVING_TROUBLE_CONNECTING_TO_THE_SPACE_DESCRIPTOR` (`DevicesTab.tsx:56`).
-pub const TROUBLE_CONNECTING: &str = "We're having trouble connecting to the space-time continuum. Check your connection and try again.";
+pub const TROUBLE_CONNECTING: &str = msg!(
+    "We're having trouble connecting to the space-time continuum. Check your connection and try again."
+);
 /// The details modal (`DevicesTab.tsx:118-161`).
-pub const DEVICE_DETAILS: &str = "Device details";
-pub const DEVICE: &str = "Device";
-pub const CLIENT: &str = "Client";
-pub const LOCATION: &str = "Location";
-pub const IP_ADDRESS: &str = "IP address";
-pub const LAST_USED: &str = "Last used";
-pub const CURRENT_SESSION: &str = "Current session";
+pub const DEVICE_DETAILS: &str = msg!("Device details");
+pub const DEVICE: &str = msg!("Device");
+pub const CLIENT: &str = msg!("Client");
+pub const LOCATION: &str = msg!("Location");
+pub const IP_ADDRESS: &str = msg!("IP address");
+pub const LAST_USED: &str = msg!("Last used");
+pub const CURRENT_SESSION: &str = msg!("Current session");
 
 /// `SIGN_OUT_SELECTED_DEVICES_DESCRIPTOR` (`DevicesTab.tsx:61`) and the revoke modal's
 /// title (`DeviceRevokeModal.tsx:36-41`): "Sign out 1 device", "Sign out 3 devices".
 #[must_use]
 pub fn sign_out_n(count: usize) -> String {
-    if count == 1 {
-        "Sign out 1 device".to_owned()
-    } else {
-        format!("Sign out {count} devices")
-    }
+    tf!(
+        msg!("{count, plural, one {Sign out # device} other {Sign out # devices}}"),
+        count = count
+    )
 }
 
 /// The revoke modal's text (`DeviceRevokeModal.tsx:64-67`).
 #[must_use]
 pub fn sign_out_description(count: usize) -> String {
-    let devices = if count == 1 { "device" } else { "devices" };
-    format!(
-        "This will sign out the selected {devices} from your account. You will need to sign in \
-         again on each device."
+    tf!(
+        msg!(
+            "This will sign out the selected {sessionCount, plural, one {device} other {devices}} from your account. You will need to sign in again on each device."
+        ),
+        sessionCount = count
     )
 }
 
@@ -209,7 +212,7 @@ fn location(session: &AuthSession) -> Option<String> {
 /// `formatAuthSessionLastUsed`: how long ago, or "Unknown".
 fn last_used(app: &App, session: &AuthSession) -> String {
     session.approx_last_used_at.map_or_else(
-        || UNKNOWN.to_owned(),
+        || t(UNKNOWN).to_owned(),
         |at| flaxative_core::admin::members::recent_or_relative(at, app.notif_settings.now()),
     )
 }
@@ -219,9 +222,9 @@ fn os_and_platform(session: &AuthSession) -> (String, String) {
     let info = session.client_info.as_ref();
     (
         info.and_then(|info| info.os.clone())
-            .unwrap_or_else(|| UNKNOWN_DEVICE.to_owned()),
+            .unwrap_or_else(|| t(UNKNOWN_DEVICE).to_owned()),
         info.and_then(|info| info.platform.clone())
-            .unwrap_or_else(|| UNKNOWN.to_owned()),
+            .unwrap_or_else(|| t(UNKNOWN).to_owned()),
     )
 }
 
@@ -450,20 +453,20 @@ pub fn view<'a>(model: &DevicesModel) -> Element<'a, Message> {
         return crate::screens::entity_settings::invite_list::slate(
             IconName::WarningCircle,
             &flaxative_core::admin::bans::Notice {
-                title: Some(NETWORK_ERROR),
-                description: TROUBLE_CONNECTING,
+                title: Some(t(NETWORK_ERROR)),
+                description: t(TROUBLE_CONNECTING),
             },
-            Some((TRY_AGAIN, Message::Retry)),
+            Some((t(TRY_AGAIN), Message::Retry)),
         );
     };
     let mut page = Column::new().spacing(spacing.s6).width(Fill).push(section(
-        CURRENT_DEVICE,
+        t(CURRENT_DEVICE),
         None,
         Some(device_card(current)),
     ));
     if !model.others.is_empty() {
         let list = Column::with_children(model.others.iter().map(device_card)).spacing(LIST_GAP);
-        page = page.push(section(OTHER_DEVICES, None, Some(list.into())));
+        page = page.push(section(t(OTHER_DEVICES), None, Some(list.into())));
     }
     let footer = if model.selected > 0 {
         Some(small_button(
@@ -473,7 +476,7 @@ pub fn view<'a>(model: &DevicesModel) -> Element<'a, Message> {
         ))
     } else if model.sign_out_all {
         Some(small_button(
-            SIGN_OUT_ALL_OTHER_DEVICES,
+            t(SIGN_OUT_ALL_OTHER_DEVICES),
             Kind::Danger,
             Some(Message::SignOutAll),
         ))
@@ -515,7 +518,7 @@ pub fn details(app: &App, state: &State) -> Option<DetailsView> {
     rows.push((
         LAST_USED,
         if session.current {
-            CURRENT_SESSION.to_owned()
+            t(CURRENT_SESSION).to_owned()
         } else {
             last_used(app, session)
         },
@@ -536,7 +539,7 @@ pub fn details_view<'a>(model: &DetailsView) -> Element<'a, Message> {
             value
         };
         row![
-            text(*label)
+            text(t(label))
                 .size(12.0)
                 .line_height(LineHeight::Absolute(Pixels(16.0)))
                 .width(DETAIL_LABEL_WIDTH)
@@ -551,7 +554,7 @@ pub fn details_view<'a>(model: &DetailsView) -> Element<'a, Message> {
     }))
     .spacing(DETAIL_LIST_GAP);
     modal::card(
-        DEVICE_DETAILS,
+        t(DEVICE_DETAILS),
         Some(Message::CloseDetails),
         column![list].width(Length::Fill).into(),
         Vec::new(),
@@ -572,7 +575,7 @@ pub fn over<'a, M: Clone + 'a>(
         let card = confirm_card(
             &sign_out_n(count),
             sign_out_description(count),
-            (CONTINUE, Kind::Primary),
+            (t(CONTINUE), Kind::Primary),
             confirm.submitting,
             (Message::ConfirmSignOut, Message::CancelSignOut),
         )

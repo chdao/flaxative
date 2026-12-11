@@ -17,6 +17,7 @@
 //! [`perms::channel_tabs`] has a tab to open, and "Duplicate channel" only for a type the
 //! client can create ([`channel_create::channel_types`]).
 
+use flaxative_i18n::{msg, t};
 use fluxer_proto::{Channel, ChannelType, Permissions, Snowflake};
 
 use super::{MenuItem, MenuItemId, MenuItemKind, MenuModel, mute};
@@ -30,15 +31,15 @@ use crate::session::Session;
 use crate::{channel_create, invites, notif_settings, read_state, selectors};
 
 /// `EDIT_CHANNEL_DESCRIPTOR`.
-pub const EDIT_CHANNEL: &str = "Edit channel";
+pub const EDIT_CHANNEL: &str = msg!("Edit channel");
 /// `DUPLICATE_CHANNEL_DESCRIPTOR`.
-pub const DUPLICATE_CHANNEL: &str = "Duplicate channel";
+pub const DUPLICATE_CHANNEL: &str = msg!("Duplicate channel");
 /// `DELETE_CHANNEL_DESCRIPTOR` (`ChannelMessageDescriptors.ts:29`).
-pub const DELETE_CHANNEL: &str = "Delete channel";
+pub const DELETE_CHANNEL: &str = msg!("Delete channel");
 /// `EDIT_CATEGORY_DESCRIPTOR`.
-pub const EDIT_CATEGORY: &str = "Edit category";
+pub const EDIT_CATEGORY: &str = msg!("Edit category");
 /// `DELETE_CATEGORY_DESCRIPTOR` (`ChannelMessageDescriptors.ts:33`).
-pub const DELETE_CATEGORY: &str = "Delete category";
+pub const DELETE_CATEGORY: &str = msg!("Delete category");
 
 /// The menu of a text, announcement, voice, link, forum or media channel of a guild; empty
 /// for anything else (a thread has the thread menu, a DM the DM menu).
@@ -66,7 +67,7 @@ pub fn channel(app: &App, channel_id: Snowflake) -> MenuModel {
     if voice {
         voice_items.push(MenuItem::action(
             "open-chat",
-            "Open chat",
+            t(msg!("Open chat")),
             UserAction::SelectChannel(channel_id),
         ));
     }
@@ -75,16 +76,18 @@ pub fn channel(app: &App, channel_id: Snowflake) -> MenuModel {
     if read_state::has_unread_messages(app, channel_id) {
         meta.push(MenuItem::action(
             "mark-read",
-            "Mark as read",
+            t(msg!("Mark as read")),
             UserAction::MarkRead(channel_id),
         ));
     }
 
     let mut invite = Vec::new();
-    if !thread_only && invites::can_invite(app, channel_id) {
+    // A forum or media channel too: the original dropped `!channel.isThreadOnly()`
+    // (fork 32c9d9a8d, `ChannelMenuData.tsx`).
+    if invites::can_invite(app, channel_id) {
         invite.push(MenuItem::action(
             "invite-people",
-            "Invite people",
+            t(msg!("Invite people")),
             UserAction::Invite(InviteAction::Create { channel_id }),
         ));
     }
@@ -92,27 +95,27 @@ pub fn channel(app: &App, channel_id: Snowflake) -> MenuModel {
     if kind == ChannelType::GuildAnnouncement && selectors::can_follow(app) {
         invite.push(MenuItem::action(
             "follow-channel",
-            "Follow channel",
+            t(msg!("Follow channel")),
             UserAction::OpenFollowChannel { channel_id },
         ));
     }
     if link && let Some(url) = link_url(channel) {
         invite.push(MenuItem::action(
             "open-link",
-            "Open link",
+            t(msg!("Open link")),
             UserAction::OpenExternal {
                 url: url.to_owned(),
             },
         ));
         invite.push(MenuItem::action(
             "copy-link",
-            "Copy link",
+            t(msg!("Copy link")),
             UserAction::CopyLinkChannelUrl(channel_id),
         ));
     }
     invite.push(MenuItem::action(
         "copy-channel-link",
-        "Copy channel link",
+        t(msg!("Copy channel link")),
         UserAction::CopyChannelLink(channel_id),
     ));
 
@@ -123,12 +126,12 @@ pub fn channel(app: &App, channel_id: Snowflake) -> MenuModel {
         notifications.push(mute::item(
             app,
             MuteTarget::Channel(channel_id),
-            "Mute channel",
+            mute::MUTE_CHANNEL,
         ));
     }
     notifications.push(MenuItem::action(
         "notification-settings",
-        "Notification settings",
+        t(msg!("Notification settings")),
         UserAction::OpenNotificationSettings { guild_id },
     ));
 
@@ -138,7 +141,7 @@ pub fn channel(app: &App, channel_id: Snowflake) -> MenuModel {
     let mut ids: Vec<MenuItem> = debug_channel(app, channel_id).into_iter().collect();
     ids.push(MenuItem::action(
         "copy-channel-id",
-        "Copy channel ID",
+        t(msg!("Copy channel ID")),
         UserAction::CopyId(IdKind::Channel, channel_id),
     ));
 
@@ -199,7 +202,7 @@ fn channel_admin_rows(app: &App, channel: &Channel) -> (Vec<MenuItem>, Vec<MenuI
     if can_edit && !perms::channel_tabs(app, channel.id).is_empty() {
         manage.push(MenuItem::action(
             MenuItemId::EDIT_CHANNEL,
-            EDIT_CHANNEL,
+            t(EDIT_CHANNEL),
             open_settings(channel.id),
         ));
     }
@@ -209,7 +212,7 @@ fn channel_admin_rows(app: &App, channel: &Channel) -> (Vec<MenuItem>, Vec<MenuI
     if manage_channels && channel_create::channel_types(threads).contains(&channel.r#type) {
         manage.push(MenuItem::action(
             MenuItemId::DUPLICATE_CHANNEL,
-            DUPLICATE_CHANNEL,
+            t(DUPLICATE_CHANNEL),
             UserAction::Admin(AdminAction::Channel(ChannelAdminAction::OpenDuplicate {
                 channel_id: channel.id,
             })),
@@ -220,7 +223,7 @@ fn channel_admin_rows(app: &App, channel: &Channel) -> (Vec<MenuItem>, Vec<MenuI
         destructive.push(
             MenuItem::action(
                 MenuItemId::DELETE_CHANNEL,
-                DELETE_CHANNEL,
+                t(DELETE_CHANNEL),
                 delete(channel.id),
             )
             .with_danger(),
@@ -270,13 +273,13 @@ pub fn category(app: &App, category_id: Snowflake) -> MenuModel {
     let mark_read = if read_state::category_has_unread(app, category_id) {
         MenuItem::action(
             "mark-read",
-            "Mark as read",
+            t(msg!("Mark as read")),
             UserAction::MarkCategoryRead(category_id),
         )
     } else {
         MenuItem {
             id: "mark-read".into(),
-            label: "Mark as read".to_owned(),
+            label: t(msg!("Mark as read")).to_owned(),
             kind: MenuItemKind::Disabled,
             danger: false,
             hint: None,
@@ -289,9 +292,9 @@ pub fn category(app: &App, category_id: Snowflake) -> MenuModel {
         MenuItem::action(
             "toggle-collapse",
             if collapsed {
-                "Expand category"
+                t(msg!("Expand category"))
             } else {
-                "Collapse category"
+                t(msg!("Collapse category"))
             },
             UserAction::ToggleCategory {
                 channel_id: category_id,
@@ -300,9 +303,9 @@ pub fn category(app: &App, category_id: Snowflake) -> MenuModel {
         MenuItem::action(
             "toggle-collapse-all",
             if all_collapsed {
-                "Expand all categories"
+                t(msg!("Expand all categories"))
             } else {
-                "Collapse all categories"
+                t(msg!("Collapse all categories"))
             },
             UserAction::CollapseAllCategories {
                 guild_id,
@@ -316,14 +319,14 @@ pub fn category(app: &App, category_id: Snowflake) -> MenuModel {
         if !perms::channel_tabs(app, category_id).is_empty() {
             manage.push(MenuItem::action(
                 MenuItemId::EDIT_CATEGORY,
-                EDIT_CATEGORY,
+                t(EDIT_CATEGORY),
                 open_settings(category_id),
             ));
         }
         manage.push(
             MenuItem::action(
                 MenuItemId::DELETE_CATEGORY,
-                DELETE_CATEGORY,
+                t(DELETE_CATEGORY),
                 delete(category_id),
             )
             .with_danger(),
@@ -334,14 +337,14 @@ pub fn category(app: &App, category_id: Snowflake) -> MenuModel {
     let mut ids: Vec<MenuItem> = debug_channel(app, category_id).into_iter().collect();
     ids.push(MenuItem::action(
         "copy-category-id",
-        "Copy category ID",
+        t(msg!("Copy category ID")),
         UserAction::CopyId(IdKind::Category, category_id),
     ));
 
     let mute = vec![mute::item(
         app,
         MuteTarget::Category(category_id),
-        "Mute category",
+        mute::MUTE_CATEGORY,
     )];
 
     MenuModel {

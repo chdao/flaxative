@@ -1,0 +1,22 @@
+1
+?
+staff
+Lobby
+general
+1
+news
+Hangout
+Forked
+Charlie
+Online
+general
+Say hello
+Search messages
+
+Message #general
+Moderators — 1
+Charlie
+Online — 1
+ada
+Offline — 1
+relay

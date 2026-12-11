@@ -1,0 +1,10 @@
+Overview
+The rows the community and channel settings share.
+Show join messages
+Region
+Automatic
+Must have a verified email on their account.
+Must also be registered for longer than 5 minutes.
+general
+Channel topic
+34/1,024

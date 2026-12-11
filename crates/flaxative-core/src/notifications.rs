@@ -34,6 +34,7 @@
 //!
 //! [`LocalSettings::notifications_enabled`]: crate::LocalSettings::notifications_enabled
 
+use flaxative_i18n::{t, tf};
 use fluxer_proto::models::{MessageFlags, MessageNotifications};
 use fluxer_proto::{Channel, GatewayEvent, Message, MessageType, Snowflake, UserStatus};
 
@@ -225,10 +226,11 @@ fn should_notify(app: &App, channel: &Channel, message: &Message) -> bool {
 /// `<author> in #channel` for a guild channel, `<author>` for a DM.
 fn title(app: &App, message: &Message, channel: &Channel) -> String {
     let author = user_name(app, message, message.author.id, channel.guild_id)
-        .unwrap_or_else(|| UNKNOWN_USER_NAME.to_owned());
+        .unwrap_or_else(|| t(UNKNOWN_USER_NAME).to_owned());
     match channel.name.as_deref() {
         Some(name) if channel.guild_id.is_some() && !name.is_empty() => {
-            format!("{author} in #{}", crate::channel_name::plain(name))
+            let name = crate::channel_name::plain(name);
+            tf!("{author} in #{name}", author = author, name = &*name)
         }
         _ => author,
     }
@@ -250,7 +252,7 @@ fn attachment_preview(message: &Message) -> String {
     message
         .attachments
         .first()
-        .map(|attachment| format!("Attachment: {}", attachment.filename))
+        .map(|attachment| tf!("Attachment: {filename}", filename = attachment.filename))
         .unwrap_or_default()
 }
 

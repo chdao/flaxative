@@ -13,6 +13,7 @@ use std::fmt;
 
 use flaxative_core::App;
 use flaxative_core::settings::security::SecurityAction;
+use flaxative_i18n::{msg, t};
 use iced::widget::text::{LineHeight, Span};
 use iced::widget::{Column, Row, column, container, rich_text, row, space, svg};
 use iced::{Center, Color, Fill, Padding, Pixels, border};
@@ -27,22 +28,22 @@ use crate::theme::{Theme, palette};
 use crate::widgets::modal;
 
 /// `BACKUP_CODES_DESCRIPTOR` (`BackupCodesModal.tsx:20`).
-pub const BACKUP_CODES: &str = "Backup codes";
+pub const BACKUP_CODES: &str = msg!("Backup codes");
 /// `BackupCodesModal.tsx:38`.
 pub const USE_THESE_CODES: &str =
-    "Use these codes to sign in if you lose your authenticator app or passkey.";
+    msg!("Use these codes to sign in if you lose your authenticator app or passkey.");
 /// `BackupCodesModal.tsx:41`.
 pub const SAVE_THEM_NOW: &str =
-    "We recommend saving these codes now so that you don't get locked out of your account.";
+    msg!("We recommend saving these codes now so that you don't get locked out of your account.");
 /// `BackupCodesModal.tsx:94`.
-pub const COPY: &str = "Copy";
+pub const COPY: &str = msg!("Copy");
 /// `BackupCodesModal.tsx:113`.
-pub const REGENERATE: &str = "Regenerate";
+pub const REGENERATE: &str = msg!("Regenerate");
 /// `REGENERATE_BACKUP_CODES_DESCRIPTOR` (`BackupCodesRegenerateModal.tsx:24`).
-pub const REGENERATE_BACKUP_CODES: &str = "Regenerate backup codes";
+pub const REGENERATE_BACKUP_CODES: &str = msg!("Regenerate backup codes");
 /// `BackupCodesRegenerateModal.tsx:89`.
 pub const REGENERATE_WARNING: &str =
-    "This will invalidate your existing backup codes and generate new ones.";
+    msg!("This will invalidate your existing backup codes and generate new ones.");
 
 /// `.codesGrid { margin: 1rem 0; gap: 0.75rem }` (two columns from 640 px).
 const GRID_GAP: f32 = 12.0;
@@ -173,7 +174,7 @@ pub fn view<'a>(model: &CodesView) -> Element<'a, Message> {
                 .width(BUTTON_ICON)
                 .height(BUTTON_ICON)
                 .style(palette::svg::icon),
-            iced::widget::text(COPY)
+            iced::widget::text(t(COPY))
                 .size(13.0)
                 .font(crate::theme::fonts::FONT_SANS_SEMIBOLD),
         ]
@@ -186,21 +187,21 @@ pub fn view<'a>(model: &CodesView) -> Element<'a, Message> {
     .on_press(Message::Copy);
     let buttons = row![
         copy,
-        small_button(REGENERATE, Kind::Danger, Some(Message::Regenerate)),
+        small_button(t(REGENERATE), Kind::Danger, Some(Message::Regenerate)),
     ]
     .spacing(BUTTON_GAP)
     .align_y(Center);
     let buttons = column![
         buttons,
-        iced::widget::text(crate::files::SECRET_CLEARED_NOTE)
+        iced::widget::text(t(crate::files::SECRET_CLEARED_NOTE))
             .size(12.0)
             .style(palette::text::muted),
     ]
     .spacing(6.0);
     let content = Column::new()
         .spacing(CONTENT_GAP)
-        .push(modal::description(USE_THESE_CODES.to_owned()))
-        .push(modal::description(SAVE_THEM_NOW.to_owned()))
+        .push(modal::description(t(USE_THESE_CODES).to_owned()))
+        .push(modal::description(t(SAVE_THEM_NOW).to_owned()))
         .push(container(grid).padding(Padding {
             top: GRID_MARGIN - CONTENT_GAP,
             bottom: GRID_MARGIN - CONTENT_GAP,
@@ -208,7 +209,7 @@ pub fn view<'a>(model: &CodesView) -> Element<'a, Message> {
         }))
         .push(buttons);
     modal::card(
-        BACKUP_CODES,
+        t(BACKUP_CODES),
         Some(Message::Close),
         content.into(),
         Vec::new(),
@@ -279,9 +280,9 @@ fn code_item<'a>(code: &CodeRow) -> Element<'a, Message> {
 /// new codes are on their way.
 pub fn regenerate_view<'a>(pending: bool) -> Element<'a, Message> {
     confirm_card(
-        REGENERATE_BACKUP_CODES,
-        REGENERATE_WARNING.to_owned(),
-        (CONTINUE, Kind::Primary),
+        t(REGENERATE_BACKUP_CODES),
+        t(REGENERATE_WARNING).to_owned(),
+        (t(CONTINUE), Kind::Primary),
         pending,
         (Message::ConfirmRegenerate, Message::CancelRegenerate),
     )

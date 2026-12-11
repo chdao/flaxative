@@ -24,6 +24,7 @@ use flaxative_core::App;
 use flaxative_core::UserAction;
 use flaxative_core::chat::links::trusts_all_links;
 use flaxative_core::chat::settings::{ChatSettingChange, ChatSettings, display};
+use flaxative_i18n::{msg, t};
 use iced::widget::text::LineHeight;
 use iced::widget::{
     Column, button, column, container, mouse_area, opaque, row, space, stack, svg, text, toggler,
@@ -42,9 +43,9 @@ use crate::theme::icons::{self, IconName};
 use crate::theme::{DARK, Theme, palette};
 
 /// The section's heading (the Advanced tab's chat category, `MESSAGES_AND_MEDIA_DESCRIPTOR`).
-pub const TITLE: &str = "Chat";
+pub const TITLE: &str = msg!("Chat");
 /// `CONFIGURE_DESCRIPTOR`.
-pub const CONFIGURE: &str = "Configure";
+pub const CONFIGURE: &str = msg!("Configure");
 
 /// `.root.medium { width: 37.5rem }`.
 const DIALOG_WIDTH: f32 = 600.0;
@@ -66,10 +67,10 @@ impl Group {
     #[must_use]
     pub const fn label(self) -> &'static str {
         match self {
-            Self::MediaButtons => "Media buttons",
-            Self::MessageActionBar => "Message action bar",
-            Self::ExpressionAutocomplete => "Expression autocomplete",
-            Self::InputButtons => "Message input buttons",
+            Self::MediaButtons => msg!("Media buttons"),
+            Self::MessageActionBar => msg!("Message action bar"),
+            Self::ExpressionAutocomplete => msg!("Expression autocomplete"),
+            Self::InputButtons => msg!("Message input buttons"),
         }
     }
 
@@ -78,15 +79,17 @@ impl Group {
     pub const fn description(self) -> &'static str {
         match self {
             Self::MediaButtons => {
-                "Customize which buttons and indicators appear on media attachments and embeds"
+                msg!(
+                    "Customize which buttons and indicators appear on media attachments and embeds"
+                )
             }
             Self::MessageActionBar => {
-                "Customize the action bar that appears when hovering over messages"
+                msg!("Customize the action bar that appears when hovering over messages")
             }
             Self::ExpressionAutocomplete => {
-                "Pick what appears when you type a colon in the message input"
+                msg!("Pick what appears when you type a colon in the message input")
             }
-            Self::InputButtons => "Pick which buttons show in the message input",
+            Self::InputButtons => msg!("Pick which buttons show in the message input"),
         }
     }
 }
@@ -142,37 +145,38 @@ impl Confirm {
     pub const fn model(self) -> ConfirmModel {
         match self {
             Self::TrustAllLinks(true) => ConfirmModel {
-                title: "Trust all external links?",
-                body: "This will trust all external links and skip the warning for every \
-                       domain. Your existing trusted domains will be replaced. This is less \
-                       secure.",
-                primary: "Trust all",
+                title: msg!("Trust all external links?"),
+                body: msg!(
+                    "This will trust all external links and skip the warning for every domain. Your existing trusted domains will be replaced. This is less secure."
+                ),
+                primary: msg!("Trust all"),
                 danger: true,
                 secondary: confirm_modal::CANCEL,
             },
             Self::TrustAllLinks(false) => ConfirmModel {
-                title: "Stop trusting all links?",
-                body: "External link warnings will be shown again. You will need to add \
-                       trusted domains individually.",
-                primary: "Disable trust all",
+                title: msg!("Stop trusting all links?"),
+                body: msg!(
+                    "External link warnings will be shown again. You will need to add trusted domains individually."
+                ),
+                primary: msg!("Disable trust all"),
                 danger: false,
                 secondary: confirm_modal::CANCEL,
             },
             Self::HideMutedChannelsByDefault(true) => ConfirmModel {
-                title: "Hide muted channels by default?",
-                body: "New communities you join will automatically have muted channels \
-                       hidden. Would you also like to apply this setting to all your existing \
-                       communities?",
-                primary: "Apply to all communities",
+                title: msg!("Hide muted channels by default?"),
+                body: msg!(
+                    "New communities you join will automatically have muted channels hidden. Would you also like to apply this setting to all your existing communities?"
+                ),
+                primary: msg!("Apply to all communities"),
                 danger: false,
                 secondary: NEW_COMMUNITIES_ONLY,
             },
             Self::HideMutedChannelsByDefault(false) => ConfirmModel {
-                title: "Stop hiding muted channels by default?",
-                body: "New communities you join will no longer have muted channels hidden \
-                       automatically. Would you also like to show muted channels in all your \
-                       existing communities?",
-                primary: "Show in all communities",
+                title: msg!("Stop hiding muted channels by default?"),
+                body: msg!(
+                    "New communities you join will no longer have muted channels hidden automatically. Would you also like to show muted channels in all your existing communities?"
+                ),
+                primary: msg!("Show in all communities"),
                 danger: false,
                 secondary: NEW_COMMUNITIES_ONLY,
             },
@@ -198,7 +202,7 @@ impl Confirm {
 }
 
 /// `NEW_COMMUNITIES_ONLY_DESCRIPTOR`.
-pub const NEW_COMMUNITIES_ONLY: &str = "New communities only";
+pub const NEW_COMMUNITIES_ONLY: &str = msg!("New communities only");
 
 /// What the user did in the section or a dialog.
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -235,8 +239,8 @@ impl SettingRow {
     #[must_use]
     pub const fn label(self) -> &'static str {
         match self {
-            Self::SequentialFileSend => "Send file messages in order",
-            Self::HideBlockedMessages => "Hide messages from blocked users",
+            Self::SequentialFileSend => msg!("Send file messages in order"),
+            Self::HideBlockedMessages => msg!("Hide messages from blocked users"),
         }
     }
 
@@ -246,9 +250,11 @@ impl SettingRow {
     #[must_use]
     pub const fn description(self) -> &'static str {
         match self {
-            Self::SequentialFileSend => "Ensures file messages appear in the order you sent them",
+            Self::SequentialFileSend => {
+                msg!("Ensures file messages appear in the order you sent them")
+            }
             Self::HideBlockedMessages => {
-                "Messages from people you've blocked don't show up in channels at all"
+                msg!("Messages from people you've blocked don't show up in channels at all")
             }
         }
     }
@@ -356,74 +362,77 @@ pub fn model(app: &App) -> AdvancedChatModel {
     };
     let rows = vec![
         switch(
-            "Automatically send GIFs when selected",
+            msg!("Automatically send GIFs when selected"),
             settings.auto_send_gifs,
-            "Automatically send GIFs from the picker without confirmation",
+            msg!("Automatically send GIFs from the picker without confirmation"),
             ChatSettingChange::AutoSendGifs,
         ),
         switch(
-            "Save GIF favorites as saved media",
+            msg!("Save GIF favorites as saved media"),
             settings.save_gif_favorites_as_saved_media,
-            "Choose how starred GIF favorites are stored",
+            msg!("Choose how starred GIF favorites are stored"),
             ChatSettingChange::SaveGifFavoritesAsSavedMedia,
         ),
         Row::Configure(Group::MediaButtons),
         switch(
-            "Upload attachments before sending",
+            msg!("Upload attachments before sending"),
             settings.uploads_before_sending(me),
-            "Start uploading attachments as soon as they are added to the message input",
+            msg!("Start uploading attachments as soon as they are added to the message input"),
             ChatSettingChange::UploadAttachmentsBeforeSending,
         ),
         switch(
-            "Strip tracking parameters from URLs",
+            msg!("Strip tracking parameters from URLs"),
             display(app).sanitize_urls,
-            "Automatically remove tracking parameters from URLs in messages you send",
+            msg!("Automatically remove tracking parameters from URLs in messages you send"),
             ChatSettingChange::SanitizeUrls,
         ),
         switch(
-            "Trust all external links",
+            msg!("Trust all external links"),
             trusts_all_links(app),
-            "Skip the external link warning for all domains",
+            msg!("Skip the external link warning for all domains"),
             ChatSettingChange::TrustAllLinks,
         ),
         Row::Configure(Group::MessageActionBar),
         Row::Configure(Group::ExpressionAutocomplete),
         Row::Configure(Group::InputButtons),
         switch(
-            "Turn text smileys into emoji",
+            msg!("Turn text smileys into emoji"),
             settings.convert_emoticons,
-            "Swap common text faces such as :) and <3 for emoji when sending messages",
+            msg!("Swap common text faces such as :) and <3 for emoji when sending messages"),
             ChatSettingChange::ConvertEmoticons,
         ),
         switch(
-            "Keep attachments when clearing an edit",
+            msg!("Keep attachments when clearing an edit"),
             settings.keep_attachments_on_empty_edit,
-            "When this is off, clearing the text of a message with attachments asks you to \
-             delete the message",
+            msg!(
+                "When this is off, clearing the text of a message with attachments asks you to delete the message"
+            ),
             ChatSettingChange::KeepAttachmentsOnEmptyEdit,
         ),
         switch(
-            "Scroll to bottom when sending a message",
+            msg!("Scroll to bottom when sending a message"),
             settings.scroll_to_bottom_on_send,
-            "Choose how chat moves after you send a message",
+            msg!("Choose how chat moves after you send a message"),
             ChatSettingChange::ScrollToBottomOnSend,
         ),
         switch(
-            "Skip \"Mark all as read\" confirmation",
+            msg!("Skip \"Mark all as read\" confirmation"),
             settings.skip_mark_all_read_confirmation,
-            "Mark all unread inbox channels as read immediately, without asking to confirm",
+            msg!("Mark all unread inbox channels as read immediately, without asking to confirm"),
             ChatSettingChange::SkipMarkAllReadConfirmation,
         ),
         switch(
-            "Double-click a message to edit or reply",
+            msg!("Double-click a message to edit or reply"),
             settings.message_double_click_actions,
-            "Double-click your own message to edit it, or someone else's message to reply to it",
+            msg!(
+                "Double-click your own message to edit it, or someone else's message to reply to it"
+            ),
             ChatSettingChange::MessageDoubleClickActions,
         ),
         switch(
-            "Hide muted channels by default",
+            msg!("Hide muted channels by default"),
             display(app).default_hide_muted_channels,
-            "Hide channels you've muted from community sidebars",
+            msg!("Hide channels you've muted from community sidebars"),
             ChatSettingChange::HideMutedChannelsByDefault,
         ),
         // The Advanced rows (Settings plan Task 20), in the original's order: the chat
@@ -446,14 +455,14 @@ pub fn model(app: &App) -> AdvancedChatModel {
     let only_more = settings.show_message_action_bar_only_more;
     let message_action_bar = vec![
         Switch::new(
-            "Show message action bar",
+            msg!("Show message action bar"),
             bar,
             ChatSettingChange::ShowMessageActionBar,
         ),
         Switch {
             disabled: !bar,
             ..Switch::new(
-                "Show only the more button",
+                msg!("Show only the more button"),
                 only_more,
                 ChatSettingChange::ShowMessageActionBarOnlyMore,
             )
@@ -461,7 +470,7 @@ pub fn model(app: &App) -> AdvancedChatModel {
         Switch {
             disabled: !bar || only_more,
             ..Switch::new(
-                "Show quick reactions",
+                msg!("Show quick reactions"),
                 settings.show_message_action_bar_quick_reactions,
                 ChatSettingChange::ShowMessageActionBarQuickReactions,
             )
@@ -469,7 +478,7 @@ pub fn model(app: &App) -> AdvancedChatModel {
         Switch {
             disabled: !bar || only_more,
             ..Switch::new(
-                "Enable Shift to expand",
+                msg!("Enable Shift to expand"),
                 settings.show_message_action_bar_shift_expand,
                 ChatSettingChange::ShowMessageActionBarShiftExpand,
             )
@@ -477,81 +486,81 @@ pub fn model(app: &App) -> AdvancedChatModel {
     ];
     let media_buttons = vec![
         Switch::new(
-            "Show GIF indicator",
+            msg!("Show GIF indicator"),
             settings.show_gif_indicator,
             ChatSettingChange::ShowGifIndicator,
         ),
         Switch::new(
-            "Show attachment expiration indicator",
+            msg!("Show attachment expiration indicator"),
             settings.show_attachment_expiry_indicator,
             ChatSettingChange::ShowAttachmentExpiryIndicator,
         ),
         Switch::new(
-            "Show delete button",
+            msg!("Show delete button"),
             settings.show_media_delete_button,
             ChatSettingChange::ShowMediaDeleteButton,
         ),
         Switch::new(
-            "Show download button",
+            msg!("Show download button"),
             settings.show_media_download_button,
             ChatSettingChange::ShowMediaDownloadButton,
         ),
         Switch::new(
-            "Show favorite button",
+            msg!("Show favorite button"),
             settings.show_media_favorite_button,
             ChatSettingChange::ShowMediaFavoriteButton,
         ),
         Switch::new(
-            "Show suppress embeds button",
+            msg!("Show suppress embeds button"),
             settings.show_suppress_embeds_button,
             ChatSettingChange::ShowSuppressEmbedsButton,
         ),
     ];
     let expression_autocomplete = vec![
         Switch::new(
-            "Show default emojis in expression autocomplete",
+            msg!("Show default emojis in expression autocomplete"),
             settings.autocomplete_default_emojis,
             ChatSettingChange::AutocompleteDefaultEmojis,
         ),
         Switch::new(
-            "Show custom emojis in expression autocomplete",
+            msg!("Show custom emojis in expression autocomplete"),
             settings.autocomplete_custom_emojis,
             ChatSettingChange::AutocompleteCustomEmojis,
         ),
         Switch::new(
-            "Show stickers in expression autocomplete",
+            msg!("Show stickers in expression autocomplete"),
             settings.autocomplete_stickers,
             ChatSettingChange::AutocompleteStickers,
         ),
         Switch::new(
-            "Show saved media in expression autocomplete",
+            msg!("Show saved media in expression autocomplete"),
             settings.autocomplete_memes,
             ChatSettingChange::AutocompleteMemes,
         ),
     ];
     let input_buttons = vec![
         Switch::new(
-            "Show GIFs button",
+            msg!("Show GIFs button"),
             settings.show_gif_button,
             ChatSettingChange::ShowGifButton,
         ),
         Switch::new(
-            "Show media button",
+            msg!("Show media button"),
             settings.show_memes_button,
             ChatSettingChange::ShowMemesButton,
         ),
         Switch::new(
-            "Show stickers button",
+            msg!("Show stickers button"),
             settings.show_stickers_button,
             ChatSettingChange::ShowStickersButton,
         ),
         Switch::new(
-            "Show emoji button",
+            msg!("Show emoji button"),
             settings.show_emoji_button,
             ChatSettingChange::ShowEmojiButton,
         ),
         Switch::new(
-            "Show send button",
+            msg!("Show send button"),
             settings.show_send_button,
             ChatSettingChange::ShowSendButton,
         ),
@@ -619,22 +628,24 @@ pub fn view<'a>(model: &AdvancedChatModel) -> Element<'a, Message> {
             Row::Switch {
                 switch,
                 description,
-            } => control_row(switch.label, Some(description), toggle(switch)),
-            Row::Configure(group) => {
-                control_row(group.label(), Some(group.description()), configure(*group))
-            }
+            } => control_row(t(switch.label), Some(t(description)), toggle(switch)),
+            Row::Configure(group) => control_row(
+                t(group.label()),
+                Some(t(group.description())),
+                configure(*group),
+            ),
             Row::Setting { row, value } => {
                 let row = *row;
                 control_row(
-                    row.label(),
-                    Some(row.description()),
+                    t(row.label()),
+                    Some(t(row.description())),
                     compact_switch(*value, false, move |on| Message::Setting(row, on)),
                 )
             }
         };
         content = content.push(row);
     }
-    section(TITLE, None, Some(content.into()))
+    section(t(TITLE), None, Some(content.into()))
 }
 
 /// "Configure", with its gear (`<Button variant="secondary" compact leftIcon={<GearIcon/>}>`).
@@ -647,7 +658,7 @@ fn configure<'a>(group: Group) -> Element<'a, Message> {
                 .style(|theme: &Theme, _| svg::Style {
                     color: Some(theme.colors().button_secondary_text),
                 }),
-            text(CONFIGURE).size(BODY_SIZE),
+            text(t(CONFIGURE)).size(BODY_SIZE),
         ]
         .spacing(6.0)
         .align_y(Center),
@@ -661,7 +672,7 @@ fn configure<'a>(group: Group) -> Element<'a, Message> {
 fn group_switch<'a>(switch: &Switch) -> Element<'a, Message> {
     let disabled = switch.disabled;
     row![
-        text(switch.label)
+        text(t(switch.label))
             .size(BODY_SIZE)
             .line_height(Pixels(BODY_LINE_HEIGHT))
             .width(Fill)
@@ -712,7 +723,7 @@ fn dialog<'a>(model: &AdvancedChatModel, group: Group) -> Element<'a, Message> {
     .on_press(Message::Close)
     .style(palette::button::ghost);
     let header = row![
-        text(group.label())
+        text(t(group.label()))
             .size(DIALOG_TITLE_SIZE)
             .font(FONT_SANS_SEMIBOLD)
             .width(Fill),
@@ -784,20 +795,21 @@ fn confirm_card<'a>(confirm: Confirm) -> Element<'a, Message> {
 
     let model = confirm.model();
     let primary = if model.danger {
-        buttons::secondary(model.primary).style(palette::button::danger)
+        buttons::secondary(t(model.primary)).style(palette::button::danger)
     } else {
-        buttons::primary(model.primary)
+        buttons::primary(t(model.primary))
     };
     let footer = row![
         space().width(Fill),
-        buttons::secondary(model.secondary).on_press(Message::Answer(confirm, Choice::Secondary)),
+        buttons::secondary(t(model.secondary))
+            .on_press(Message::Answer(confirm, Choice::Secondary)),
         primary.on_press(Message::Answer(confirm, Choice::Primary)),
     ]
     .spacing(CONFIRM_FOOTER_GAP);
     container(column![
-        container(confirm_modal::title(model.title)).padding(CONFIRM_PADDING),
+        container(confirm_modal::title(t(model.title))).padding(CONFIRM_PADDING),
         container(
-            text(model.body)
+            text(t(model.body))
                 .size(CONFIRM_BODY_SIZE)
                 .line_height(LineHeight::Relative(1.4))
                 .style(|theme: &Theme| text::Style {

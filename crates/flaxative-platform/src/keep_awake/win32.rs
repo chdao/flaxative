@@ -22,7 +22,10 @@ pub(super) struct PowerRequests;
 
 impl KeepAwake for PowerRequests {
     fn acquire(&self) -> Result<Box<dyn Inhibition>, KeepAwakeError> {
-        let mut reason: Vec<u16> = REASON.encode_utf16().chain(std::iter::once(0)).collect();
+        let mut reason: Vec<u16> = flaxative_i18n::t(REASON)
+            .encode_utf16()
+            .chain(std::iter::once(0))
+            .collect();
         let context = REASON_CONTEXT {
             Version: CONTEXT_VERSION,
             Flags: POWER_REQUEST_CONTEXT_SIMPLE_STRING,

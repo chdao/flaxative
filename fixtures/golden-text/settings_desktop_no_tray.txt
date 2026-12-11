@@ -1,0 +1,44 @@
+Search settings…
+YOUR ACCOUNT
+Profile
+Account
+Accounts
+Privacy
+Connections
+Authorized apps
+Blocked users
+Devices
+APP SETTINGS
+Appearance
+Themes
+Notifications
+Chat
+Voice & video
+Accessibility
+Language
+Shortcuts
+Desktop app
+Advanced
+DEVELOPER
+Applications
+Desktop app
+Desktop window
+Launch Flaxative at login
+Start minimized
+When launched at login, start in the system tray instead of opening the window
+Your desktop has no system tray. On GNOME, install the AppIndicator extension.
+Remember window size and position
+Show system tray icon
+Your desktop has no system tray. On GNOME, install the AppIndicator extension.
+Use colored tray icon
+Show the full-color Flaxative icon instead of a monochrome one that matches your taskbar.
+Your desktop has no system tray. On GNOME, install the AppIndicator extension.
+Minimize to tray
+Your desktop has no system tray. On GNOME, install the AppIndicator extension.
+Close to tray
+Your desktop has no system tray. On GNOME, install the AppIndicator extension.
+Companion apps
+Lets apps on this computer, such as stream deck plugins, see your voice status: who is in your channel and who is talking.
+Enable local status API
+Other settings
+Not available in Flaxative yet.

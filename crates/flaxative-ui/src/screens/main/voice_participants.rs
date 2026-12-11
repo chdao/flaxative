@@ -40,6 +40,7 @@ use flaxative_core::selectors::{
     voice_channels_participants,
 };
 use flaxative_core::{App, Avatar};
+use flaxative_i18n::{msg, t, tf};
 use fluxer_proto::Snowflake;
 use fluxer_proto::stream::StreamKey;
 use iced::advanced::widget::{Operation, Tree, tree};
@@ -166,8 +167,8 @@ const COLLAPSED_CHANNEL_PADDING: Padding = Padding {
 const COLLAPSED_ICON_SIZE: f32 = 20.0;
 
 /// The device rows' names (`VoiceParticipantItem.tsx`).
-pub const DESKTOP_DEVICE: &str = "Desktop device";
-pub const MOBILE_DEVICE: &str = "Mobile device";
+pub const DESKTOP_DEVICE: &str = msg!("Desktop device");
+pub const MOBILE_DEVICE: &str = msg!("Mobile device");
 
 /// Whose devices are shown, per voice channel, and whose game tiles are near the sidebar's
 /// viewport. View state: it is forgotten with the window.
@@ -354,11 +355,11 @@ impl DeviceModel {
     /// The device row's name.
     #[must_use]
     pub fn label(&self) -> &'static str {
-        if self.mobile {
+        t(if self.mobile {
             MOBILE_DEVICE
         } else {
             DESKTOP_DEVICE
-        }
+        })
     }
 }
 
@@ -772,6 +773,23 @@ fn streaming<'a>(row: Element<'a, Message>, stream: Option<&StreamKey>) -> Eleme
     }
 }
 
+/// The tooltip of the "(N)" button of a user on `count` devices: "Hide N devices" while they
+/// are listed, else "Show N devices".
+#[must_use]
+pub fn devices_hint(expanded: bool, count: usize) -> String {
+    if expanded {
+        tf!(
+            msg!("{count, plural, one {Hide # device} other {Hide # devices}}"),
+            count = count
+        )
+    } else {
+        tf!(
+            msg!("{count, plural, one {Show # device} other {Show # devices}}"),
+            count = count
+        )
+    }
+}
+
 /// A user on several devices: their row with the "(N)" button and, when expanded, one row
 /// per device under it.
 fn group_view<'a>(
@@ -797,11 +815,7 @@ fn group_view<'a>(
         user_id,
     })
     .style(|_theme: &Theme, _status| button::Style::default());
-    let hint = if participant.expanded {
-        format!("Hide {count} devices")
-    } else {
-        format!("Show {count} devices")
-    };
+    let hint = devices_hint(participant.expanded, count);
 
     // The community tag (#1530): the name cut first, then the chip dropped
     // ([`tag_chip::fit`]), in what the "(N)" leaves.

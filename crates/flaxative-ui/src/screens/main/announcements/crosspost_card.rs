@@ -20,6 +20,7 @@
 use flaxative_core::chat::SourceCard;
 use flaxative_core::selectors::crosspost_card;
 use flaxative_core::{App, UserAction};
+use flaxative_i18n::{msg, t, tf};
 use fluxer_proto::models::MessageFlags;
 use fluxer_proto::{Message as ProtoMessage, Snowflake};
 use iced::widget::text::{LineHeight, Wrapping};
@@ -34,17 +35,17 @@ use crate::theme::{Theme, palette};
 use crate::widgets::button as buttons;
 
 /// The author badge of a copy (`UserTag variant="community"`).
-pub const COMMUNITY_TAG: &str = "Community";
+pub const COMMUNITY_TAG: &str = msg!("Community");
 /// `SOURCE_DELETED_CONTENT_DESCRIPTOR`: a copy's text once its source was deleted.
-pub const SOURCE_DELETED: &str = "[Original message deleted]";
+pub const SOURCE_DELETED: &str = msg!("[Original message deleted]");
 /// `GO_TO_COMMUNITY_DESCRIPTOR`.
-pub const GO_TO: &str = "Go to community";
+pub const GO_TO: &str = msg!("Go to community");
 /// `JOIN_COMMUNITY_DESCRIPTOR`.
-pub const JOIN: &str = "Join community";
+pub const JOIN: &str = msg!("Join community");
 /// `COMMUNITY_UNAVAILABLE_DESCRIPTOR`.
-pub const UNAVAILABLE: &str = "This community is no longer available";
+pub const UNAVAILABLE: &str = msg!("This community is no longer available");
 /// `COMMUNITY_LOAD_FAILED_DESCRIPTOR`.
-pub const FAILED: &str = "Couldn't load this community. Try again in a moment.";
+pub const FAILED: &str = msg!("Couldn't load this community. Try again in a moment.");
 
 /// `.card { width: 18.75rem; --crosspost-card-banner-height: 7.5rem }`.
 pub const WIDTH: f32 = 300.0;
@@ -172,10 +173,16 @@ pub fn model(app: &App, channel_id: Snowflake, message_id: Snowflake) -> Option<
         ))
     });
     let (online, members) = counts.map_or((None, None), |(online, members)| {
-        let noun = if members == 1 { "member" } else { "members" };
         (
-            Some(format!("{} online", grouped(online))),
-            Some(format!("{} {noun}", grouped(members))),
+            Some(tf!(
+                msg!("{renderedOnlineCount} online"),
+                renderedOnlineCount = grouped(online)
+            )),
+            Some(tf!(
+                msg!("{renderedMemberCount} {memberCount, plural, one {member} other {members}}"),
+                renderedMemberCount = grouped(members),
+                memberCount = members
+            )),
         )
     });
     let fallback = community_name(&message.author.username);
@@ -295,7 +302,7 @@ pub fn view<'a>(model: &CardModel) -> Element<'a, Message> {
         CardState::Unavailable | CardState::Failed => {
             if let Some(notice) = model.notice {
                 body = body.push(
-                    text(notice)
+                    text(t(notice))
                         .size(BODY_SIZE)
                         .line_height(LineHeight::Relative(1.3))
                         .style(|theme: &Theme| text::Style {
@@ -370,8 +377,8 @@ pub fn view<'a>(model: &CardModel) -> Element<'a, Message> {
     }
     if let Some(action) = model.action {
         let (label, message) = match action {
-            CardAction::GoTo(guild) => (GO_TO, Message::GoTo(guild)),
-            CardAction::Join(guild) => (JOIN, Message::Join(guild)),
+            CardAction::GoTo(guild) => (t(GO_TO), Message::GoTo(guild)),
+            CardAction::Join(guild) => (t(JOIN), Message::Join(guild)),
         };
         card = card.push(
             container(buttons::primary(label).width(Fill).on_press(message)).padding(Padding {

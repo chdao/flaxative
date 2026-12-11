@@ -89,7 +89,10 @@ pub use channel::{
     EditChannelRequest, FollowChannelRequest, FollowedChannel, GuildChannelCreate,
     PermissionOverwrite, PurgeResult,
 };
-pub use channel_admin::{ChannelPosition, ChannelUpdateRequest, FollowerStats, OverwriteType};
+pub use channel_admin::{
+    AUTO_ARCHIVE_DURATIONS, CONTENT_WARNING_TEXT_MAX, ChannelPosition, ChannelUpdateRequest,
+    DEFAULT_AUTO_ARCHIVE_DURATION, FollowerStats, ForumTagRequest, OverwriteType,
+};
 pub use cosmetics::{
     AssetHash, CatalogueLimits, CosmeticFont, CosmeticsCatalogue, EverywhereAccepted,
     FONT_ATTRIBUTION_MAX, FONT_DISPLAY_NAME_MAX, FONT_FAMILY_MAX, FONT_LICENCE_MAX,
@@ -182,7 +185,8 @@ pub use session_list::{
     SessionLocation,
 };
 pub use settings::{
-    AFK_TIMEOUT_MAX, AFK_TIMEOUT_MIN, RenderSpoilers, UserSettings, UserSettingsPatch,
+    AFK_TIMEOUT_MAX, AFK_TIMEOUT_MIN, RegionalFormat, RenderSpoilers, UserSettings,
+    UserSettingsPatch,
 };
 pub use soundboard::{
     CallEligibility, CallRingRequest, CreateSoundboardSoundRequest, EntranceSound,

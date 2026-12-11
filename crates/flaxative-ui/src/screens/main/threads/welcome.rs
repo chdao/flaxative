@@ -8,6 +8,7 @@
 use flaxative_core::App;
 use flaxative_core::chat::thread_admin::WelcomeModel;
 use flaxative_core::selectors::thread_welcome;
+use flaxative_i18n::{msg, tf};
 use fluxer_proto::Snowflake;
 use iced::widget::{column, container, svg, text};
 use iced::{Center, Fill, Padding, Pixels, border};
@@ -47,7 +48,7 @@ pub const HEIGHT: f32 =
 /// `THREAD_STARTED_BY_DESCRIPTOR`.
 #[must_use]
 pub fn started_by(name: &str) -> String {
-    format!("Started by {name}")
+    tf!(msg!("Started by {name}"), name = name)
 }
 
 /// The welcome section of `channel` when it is a thread the store knows.

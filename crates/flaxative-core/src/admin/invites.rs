@@ -16,6 +16,7 @@
 use std::collections::BTreeMap;
 use std::time::Duration;
 
+use flaxative_i18n::{msg, t, tc, tf};
 use fluxer_proto::models::{InviteMetadata, UserPartial, guild_features};
 use fluxer_proto::{ChannelType, GatewayEvent, Permissions, Snowflake, Timestamp};
 
@@ -30,60 +31,65 @@ use crate::ids::{EffectId, TimerId};
 use crate::invites::{can_invite, invite_url};
 
 /// Both tabs' heading.
-pub const INVITES: &str = "Invites";
+pub const INVITES: &str = msg!("Invites");
 /// The community tab's line under the heading (`GuildInvitesTab.tsx`).
-pub const GUILD_INVITES_SUBTITLE: &str = "View all invites for this community. To create a new invite, go to a channel and use the invite button.";
+pub const GUILD_INVITES_SUBTITLE: &str = msg!(
+    "View all invites for this community. To create a new invite, go to a channel and use the invite button."
+);
 /// The channel tab's line under the heading (`ChannelInvitesTab.tsx`).
-pub const CHANNEL_INVITES_SUBTITLE: &str = "Manage invite links for this channel.";
+pub const CHANNEL_INVITES_SUBTITLE: &str = msg!("Manage invite links for this channel.");
 /// The channel tab's button and its empty slate's action.
-pub const CREATE_INVITE: &str = "Create invite";
+pub const CREATE_INVITE: &str = msg!("Create invite");
 /// The date toggle (`InviteDateToggle.tsx`).
-pub const SHOW_CREATED_DATE: &str = "Show creation date instead of expiration date";
+pub const SHOW_CREATED_DATE: &str = msg!("Show creation date instead of expiration date");
 /// The column headings (`InviteListHeader`).
-pub const INVITER: &str = "Inviter";
-pub const CHANNEL: &str = "Channel";
-pub const CODE: &str = "Code";
-pub const USES: &str = "Uses";
-pub const CREATED: &str = "Created";
-pub const EXPIRES: &str = "Expires";
+pub const INVITER: &str = msg!("Inviter");
+pub const CHANNEL: &str = msg!("Channel");
+pub const CODE: &str = msg!("Code");
+pub const USES: &str = msg!("Uses");
+pub const CREATED: &str = msg!("Created");
+pub const EXPIRES: &str = msg!("Expires");
 /// The inviter the client does not know (`UNKNOWN_DESCRIPTOR`).
-pub const UNKNOWN: &str = "Unknown";
+pub const UNKNOWN: &str = msg!("Unknown");
 /// Under a channel that is in no category (`NO_CATEGORY_DESCRIPTOR`).
-pub const NO_CATEGORY: &str = "No category";
+pub const NO_CATEGORY: &str = msg!("No category");
 /// The date of an invite that never expires (`NEVER_DESCRIPTOR`).
-pub const NEVER: &str = "Never";
+pub const NEVER: &str = msg!("Never");
 /// The countdown of an invite that has run out (`EXPIRED_DESCRIPTOR`).
-pub const EXPIRED: &str = "Expired";
+pub const EXPIRED: &str = msg!("Expired");
 /// The copy button's tooltip (`COPY_INVITE_LINK_DESCRIPTOR`).
-pub const COPY_INVITE_LINK: &str = "Copy invite link";
+pub const COPY_INVITE_LINK: &str = msg!("Copy invite link");
 /// The revoke button's tooltip (`REVOKE_INVITE_DESCRIPTOR`).
-pub const REVOKE_INVITE: &str = "Revoke invite";
+pub const REVOKE_INVITE: &str = msg!("Revoke invite");
 /// The toast after a copy (`TextCopyCommands.copy`).
-pub const COPIED_TO_CLIPBOARD: &str = "Copied to clipboard";
+pub const COPIED_TO_CLIPBOARD: &str = msg!("Copied to clipboard");
 /// The revoke confirm's title and button (`ChannelInvitesTab.tsx`, `DELETE_INVITE_DESCRIPTOR`).
-pub const DELETE_INVITE: &str = "Delete invite";
+pub const DELETE_INVITE: &str = msg!("Delete invite");
 /// The revoke confirm's text (`ARE_YOU_SURE_YOU_WANT_TO_DELETE_THIS_DESCRIPTOR`).
-pub const DELETE_INVITE_TEXT: &str = "Delete this invite? Can't be undone.";
+pub const DELETE_INVITE_TEXT: &str = msg!("Delete this invite? Can't be undone.");
 /// The empty slates' title.
-pub const NO_INVITE_LINKS: &str = "No invite links";
+pub const NO_INVITE_LINKS: &str = msg!("No invite links");
 /// The community tab's empty slate.
-pub const GUILD_NO_INVITES_TEXT: &str = "This community doesn't have any invite links yet. Go to a channel and create an invite to invite people.";
+pub const GUILD_NO_INVITES_TEXT: &str = msg!(
+    "This community doesn't have any invite links yet. Go to a channel and create an invite to invite people."
+);
 /// The channel tab's empty slate.
-pub const CHANNEL_NO_INVITES_TEXT: &str =
-    "This channel doesn't have any invite links yet. Create one to invite people to this channel.";
+pub const CHANNEL_NO_INVITES_TEXT: &str = msg!(
+    "This channel doesn't have any invite links yet. Create one to invite people to this channel."
+);
 /// The failure slates' title.
-pub const FAILED_TO_LOAD_INVITES: &str = "Failed to load invites";
+pub const FAILED_TO_LOAD_INVITES: &str = msg!("Failed to load invites");
 /// The community tab's failure slate.
-pub const GUILD_LOAD_FAILED_TEXT: &str = "There was an error loading the invites. Try again.";
+pub const GUILD_LOAD_FAILED_TEXT: &str = msg!("There was an error loading the invites. Try again.");
 /// The channel tab's failure slate.
 pub const CHANNEL_LOAD_FAILED_TEXT: &str =
-    "There was an error loading the invite links for this channel. Try again.";
+    msg!("There was an error loading the invite links for this channel. Try again.");
 /// The failure slates' button (`TRY_AGAIN_DESCRIPTOR`).
-pub const TRY_AGAIN: &str = "Try again";
+pub const TRY_AGAIN: &str = msg!("Try again");
 /// The error modal's title when a revoke fails (`useInviteRevoke`).
-pub const COULDNT_REVOKE_INVITE: &str = "Couldn't revoke invite";
+pub const COULDNT_REVOKE_INVITE: &str = msg!("Couldn't revoke invite");
 /// The error modal's text when a revoke fails.
-pub const REVOKE_FAILED_TEXT: &str = "The link may still work. Try again in a moment.";
+pub const REVOKE_FAILED_TEXT: &str = msg!("The link may still work. Try again in a moment.");
 
 /// How often the countdown is recomputed (`useInviteCountdown`'s interval).
 pub const TICK: Duration = Duration::from_secs(1);
@@ -303,12 +309,12 @@ pub fn list_model(app: &App, scope: InviteScope) -> Option<InviteListModel> {
         Loadable::Idle | Loadable::Loading => (super::bans::ListState::Loading, None),
         Loadable::Failed(_) => (
             super::bans::ListState::Failed(super::bans::Notice {
-                title: Some(FAILED_TO_LOAD_INVITES),
-                description: if guild_scope {
+                title: Some(t(FAILED_TO_LOAD_INVITES)),
+                description: t(if guild_scope {
                     GUILD_LOAD_FAILED_TEXT
                 } else {
                     CHANNEL_LOAD_FAILED_TEXT
-                },
+                }),
             }),
             None,
         ),
@@ -319,12 +325,12 @@ pub fn list_model(app: &App, scope: InviteScope) -> Option<InviteListModel> {
                 .map(|invite| row(app, guild_id, invite, guild_scope, date_column, now))
                 .collect();
             let empty = rows.is_empty().then_some(super::bans::Notice {
-                title: Some(NO_INVITE_LINKS),
-                description: if guild_scope {
+                title: Some(t(NO_INVITE_LINKS)),
+                description: t(if guild_scope {
                     GUILD_NO_INVITES_TEXT
                 } else {
                     CHANNEL_NO_INVITES_TEXT
-                },
+                }),
             });
             (super::bans::ListState::Rows(rows), empty)
         }
@@ -333,12 +339,12 @@ pub fn list_model(app: &App, scope: InviteScope) -> Option<InviteListModel> {
         scope,
         guild_id,
         channel_id,
-        title: INVITES,
-        subtitle: if guild_scope {
+        title: t(INVITES),
+        subtitle: t(if guild_scope {
             GUILD_INVITES_SUBTITLE
         } else {
             CHANNEL_INVITES_SUBTITLE
-        },
+        }),
         state,
         empty_text,
         date_column,
@@ -363,7 +369,7 @@ fn row(
     let code = invite.invite.code.clone();
     let inviter = invite.invite.inviter.clone();
     let inviter_name = inviter.as_ref().map_or_else(
-        || UNKNOWN.to_owned(),
+        || t(UNKNOWN).to_owned(),
         |user| {
             if app.users.get(user.id).is_some() {
                 crate::selectors::members::display_name(app, user.id, Some(guild_id))
@@ -384,7 +390,7 @@ fn row(
     let (date_text, date_monospace) = match date_column {
         DateColumn::Created => (short_relative_time(invite.created_at, now), false),
         DateColumn::Expires => expires.as_ref().map_or_else(
-            || (NEVER.to_owned(), false),
+            || (t(NEVER).to_owned(), false),
             |countdown| (countdown.text.clone(), countdown.monospace),
         ),
     };
@@ -425,7 +431,7 @@ fn channel_cell(app: &App, channel_id: Snowflake) -> Option<ChannelCell> {
             .parent_id
             .and_then(|parent| app.channels.by_id.get(&parent))
             .map_or_else(
-                || NO_CATEGORY.to_owned(),
+                || t(NO_CATEGORY).to_owned(),
                 |parent| parent.name.clone().unwrap_or_default(),
             )
     });
@@ -443,7 +449,7 @@ fn countdown(expires_at: Timestamp, now: Timestamp) -> Countdown {
     let remaining = expires_at.unix_millis() - now.unix_millis();
     if remaining <= 0 {
         return Countdown {
-            text: EXPIRED.to_owned(),
+            text: t(EXPIRED).to_owned(),
             monospace: false,
         };
     }
@@ -472,20 +478,21 @@ pub fn short_relative_time(at: Timestamp, now: Timestamp) -> String {
     let minutes = seconds / 60;
     let hours = minutes / 60;
     let days = hours / 24;
+    const CTX: &str = "short-relative-time";
     if seconds < 60 {
-        "now".to_owned()
+        tc(CTX, msg!(ctx: "short-relative-time", "now")).to_owned()
     } else if minutes < 60 {
-        format!("{minutes}m")
+        tf!(ctx: CTX, msg!(ctx: "short-relative-time", "{count, plural, one {#m} other {#m}}"), count = minutes)
     } else if hours < 24 {
-        format!("{hours}h")
+        tf!(ctx: CTX, msg!(ctx: "short-relative-time", "{count, plural, one {#h} other {#h}}"), count = hours)
     } else if days < 7 {
-        format!("{days}d")
+        tf!(ctx: CTX, msg!(ctx: "short-relative-time", "{count, plural, one {#d} other {#d}}"), count = days)
     } else if days < 30 {
-        format!("{}w", days / 7)
+        tf!(ctx: CTX, msg!(ctx: "short-relative-time", "{count, plural, one {#w} other {#w}}"), count = days / 7)
     } else if days < 365 {
-        format!("{}mo", days / 30)
+        tf!(ctx: CTX, msg!(ctx: "short-relative-time", "{count, plural, one {#mo} other {#mo}}"), count = days / 30)
     } else {
-        format!("{}y", days / 365)
+        tf!(ctx: CTX, msg!(ctx: "short-relative-time", "{count, plural, one {#y} other {#y}}"), count = days / 365)
     }
 }
 
@@ -592,10 +599,14 @@ pub(crate) fn reduce(
                 if let Some(loadable) = loadable
                     && matches!(loadable, Loadable::Loading)
                 {
-                    *loadable = Loadable::Failed(FAILED_TO_LOAD_INVITES.to_owned());
+                    *loadable = Loadable::Failed(t(FAILED_TO_LOAD_INVITES).to_owned());
                 }
             } else if admin.invites_tab.revoking.remove(id).is_some() {
-                admin.error = Some(format!("{COULDNT_REVOKE_INVITE}. {REVOKE_FAILED_TEXT}"));
+                admin.error = Some(format!(
+                    "{}. {}",
+                    t(COULDNT_REVOKE_INVITE),
+                    t(REVOKE_FAILED_TEXT)
+                ));
             }
         }
         CoreEvent::Timer(id) if admin.invites_tab.tick == Some(*id) => {
@@ -639,7 +650,7 @@ fn on_action(
                 effects.push(Effect::Clipboard(ClipboardWrite::Text(invite_url(
                     endpoints, code,
                 ))));
-                admin.toast = Some(COPIED_TO_CLIPBOARD.to_owned());
+                admin.toast = Some(t(COPIED_TO_CLIPBOARD).to_owned());
             }
         }
         InviteListAction::ShowCreatedDate(on) => {

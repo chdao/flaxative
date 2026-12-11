@@ -1,0 +1,2752 @@
+# Machine translated for Flaxative, not reviewed by a native speaker.
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: fr\n"
+
+msgid " - Camera on"
+msgstr " - Caméra activée"
+
+msgid "\"Themes\""
+msgstr "« Thèmes »"
+
+msgid "#000000, rgb(...), red"
+msgstr "#000000, rgb(...), red"
+
+msgid "+{count} more"
+msgstr "+{count} de plus"
+
+msgid "1 to 4 letters or digits."
+msgstr "1 à 4 lettres ou chiffres."
+
+msgid "3 Billion Devices Run Fluxer."
+msgstr "3 milliards d’appareils exécutent Fluxer."
+
+msgid "9/10 dentists recommend Fluxer."
+msgstr "9 dentistes sur 10 recommandent Fluxer."
+
+msgid "A hardware encoder was expected for this codec."
+msgstr "Un encodeur matériel était attendu pour ce codec."
+
+msgid "A small panel shows who is in your call and who is talking while another app is in front."
+msgstr "Un petit panneau montre qui est dans votre appel et qui parle pendant qu’une autre application est au premier plan."
+
+msgid "A tag has at most 4 characters."
+msgstr "Un tag compte au plus 4 caractères."
+
+msgid "AV1 (turned off in settings)"
+msgstr "AV1 (désactivé dans les paramètres)"
+
+msgid "Add Reaction"
+msgstr "Ajouter une réaction"
+
+msgid "Add a game"
+msgstr "Ajouter un jeu"
+
+msgid "Add a shortcut"
+msgstr "Ajouter un raccourci"
+
+msgid "Add passkeys in the web app."
+msgstr "Ajoutez des clés d’accès dans l’application web."
+
+msgid "Add shortcut"
+msgstr "Ajouter un raccourci"
+
+msgid "Added"
+msgstr "Ajouté"
+
+msgid "Adjust each setting yourself: noise suppression, echo cancellation, and gain."
+msgstr "Réglez vous-même chaque paramètre : suppression du bruit, annulation de l’écho et gain."
+
+msgid "Adjust playback speed in"
+msgstr "Ajustez la vitesse de lecture dans"
+
+msgid "Admins paused invites — you can't join right now."
+msgstr "Les admins ont mis les invitations en pause — vous ne pouvez pas rejoindre pour le moment."
+
+msgid "After careful consideration, we have decided we did, in fact, need loading lines."
+msgstr "Après mûre réflexion, nous avons décidé qu’il nous fallait finalement des phrases de chargement."
+
+msgid "Albanian (Albania)"
+msgstr "Albanais (Albanie)"
+
+msgid "Always show spoiler content in channels where you have the \"Manage messages\" permission"
+msgstr "Toujours afficher les spoilers dans les salons où vous avez la permission « Gérer les messages »"
+
+msgid "American English"
+msgstr "Anglais américain"
+
+msgid "Animated"
+msgstr "Animée"
+
+msgid "Animated avatars (GIF, APNG, WebP) are not available on this instance. Upload a static image instead."
+msgstr "Les avatars animés (GIF, APNG, WebP) ne sont pas disponibles sur cette instance. Importez plutôt une image statique."
+
+msgid "Another {productName} window is installing the update."
+msgstr "Une autre fenêtre de {productName} installe la mise à jour."
+
+msgid "Any value from 60 to 63072000 seconds."
+msgstr "Toute valeur de 60 à 63072000 secondes."
+
+msgid "Approve only on {host}. If the page is on another address, cancel."
+msgstr "N’approuvez que sur {host}. Si la page est à une autre adresse, annulez."
+
+msgctxt "calendar-month-short"
+msgid "Apr"
+msgstr "avr."
+
+msgctxt "calendar-month"
+msgid "April"
+msgstr "avril"
+
+msgid "Arabic (Egypt)"
+msgstr "Arabe (Égypte)"
+
+msgid "Arabic (Saudi Arabia)"
+msgstr "Arabe (Arabie saoudite)"
+
+msgid "Arabic (United Arab Emirates)"
+msgstr "Arabe (Émirats arabes unis)"
+
+msgid "Archived"
+msgstr "Archivées"
+
+msgid "Archived posts are hidden. Start a new post, or show them below."
+msgstr "Les publications archivées sont masquées. Créez une nouvelle publication ou affichez-les ci-dessous."
+
+msgid "Are you sure you want to revoke the ban for {username}? They will be able to rejoin the community."
+msgstr "Voulez-vous vraiment révoquer le bannissement de {username} ? Cette personne pourra rejoindre à nouveau la communauté."
+
+msgid "Aren't you supposed to be sleeping?"
+msgstr "Vous ne devriez pas être en train de dormir ?"
+
+msgid "Asking the instance for a code…"
+msgstr "Demande d’un code à l’instance…"
+
+msgid "Asking {host} for a sign-in code…"
+msgstr "Demande d’un code de connexion à {host}…"
+
+msgctxt "calendar-month-short"
+msgid "Aug"
+msgstr "août"
+
+msgctxt "calendar-month"
+msgid "August"
+msgstr "août"
+
+msgid "Australian English"
+msgstr "Anglais australien"
+
+msgid "Austrian German"
+msgstr "Allemand autrichien"
+
+msgid "Automatic uses the GPU your display is on, then another GPU (discrete before integrated), then the software encoder. A GPU picked here is tried alone, then the software encoder."
+msgstr "« Automatique » utilise le GPU auquel votre écran est relié, puis un autre GPU (dédié avant intégré), puis l’encodeur logiciel. Un GPU choisi ici est essayé seul, puis l’encodeur logiciel."
+
+msgid "Automatically play GIFs when Fluxer is focused"
+msgstr "Lire automatiquement les GIF lorsque Fluxer est au premier plan"
+
+msgid "Automatically screen messages for explicit content in channels not marked for mature content."
+msgstr "Analyser automatiquement les messages pour détecter le contenu explicite dans les salons qui ne sont pas réservés aux adultes."
+
+msgid "Awning"
+msgstr "Auvent"
+
+msgid "Background effects aren't available right now. Your camera is fully blurred until you choose \"No background\"."
+msgstr "Les effets d’arrière-plan ne sont pas disponibles pour le moment. Votre caméra est entièrement floutée jusqu’à ce que vous choisissiez « Aucun arrière-plan »."
+
+msgid "Background image is too large. Choose a file smaller than 10 MB."
+msgstr "L’image d’arrière-plan est trop volumineuse. Choisissez un fichier de moins de 10 Mo."
+
+msgid "Backgrounds"
+msgstr "Arrière-plans"
+
+msgid "Badge"
+msgstr "Badge"
+
+msgid "Bangla (Bangladesh)"
+msgstr "Bengali (Bangladesh)"
+
+msgid "Bangla (India)"
+msgstr "Bengali (Inde)"
+
+msgid "Banner and font reset."
+msgstr "Bannière et police réinitialisées."
+
+msgid "Banner blocked in this community."
+msgstr "Bannière bloquée dans cette communauté."
+
+msgid "Banner file is too large. Choose a file smaller than {0}."
+msgstr "Le fichier de la bannière est trop volumineux. Choisissez un fichier de taille inférieure à {0}."
+
+msgid "Banner name"
+msgstr "Nom de la bannière"
+
+msgid "Banners"
+msgstr "Bannières"
+
+msgid "Banners behind names and custom name fonts in the member list."
+msgstr "Bannières derrière les noms et polices de nom personnalisées dans la liste des membres."
+
+msgid "Banners from other communities"
+msgstr "Bannières d’autres communautés"
+
+msgid "Bans"
+msgstr "Bannissements"
+
+msgid "Belarusian (Belarus)"
+msgstr "Biélorusse (Biélorussie)"
+
+msgid "Block banner"
+msgstr "Bloquer la bannière"
+
+msgid "Block the banner “{banner}” in this community? Everyone wearing it here loses it, and unblocking it later does not give it back."
+msgstr "Bloquer la bannière « {banner} » dans cette communauté ? Tous ceux qui la portent ici la perdent, et la débloquer plus tard ne la leur rend pas."
+
+msgid "Block this banner here"
+msgstr "Bloquer cette bannière ici"
+
+msgid "Block this banner in this community? Everyone wearing it here loses it, and unblocking it later does not give it back."
+msgstr "Bloquer cette bannière dans cette communauté ? Tous ceux qui la portent ici la perdent, et la débloquer plus tard ne la leur rend pas."
+
+msgid "Block this member's banner here"
+msgstr "Bloquer la bannière de ce membre ici"
+
+msgid "Blueprint"
+msgstr "Plan d’architecte"
+
+msgid "Borealis"
+msgstr "Aurore boréale"
+
+msgid "Bottom left"
+msgstr "En bas à gauche"
+
+msgid "Bottom right"
+msgstr "En bas à droite"
+
+msgid "Brazilian Portuguese"
+msgstr "Portugais brésilien"
+
+msgid "British English"
+msgstr "Anglais britannique"
+
+msgid "Browse…"
+msgstr "Parcourir…"
+
+msgid "Built-in banners"
+msgstr "Bannières intégrées"
+
+msgid "Built-in banners are not available on this connection right now."
+msgstr "Les bannières intégrées ne sont pas disponibles sur cette connexion pour le moment."
+
+msgid "Built-in banners aren't available to you here."
+msgstr "Les bannières intégrées ne vous sont pas proposées ici."
+
+msgid "Built-in banners aren't shown right now. Members see the banner below instead."
+msgstr "Les bannières intégrées ne sont pas affichées pour le moment. Les membres voient plutôt la bannière ci-dessous."
+
+msgid "Built-in shortcuts"
+msgstr "Raccourcis intégrés"
+
+msgid "Bulgarian (Bulgaria)"
+msgstr "Bulgare (Bulgarie)"
+
+msgid "Camera capture isn't available on this system."
+msgstr "La capture de caméra n’est pas disponible sur ce système."
+
+msgid "Camera limit reached — up to {voiceChannelCameraUserLimit} people can share video in this channel."
+msgstr "Limite de caméras atteinte — jusqu’à {voiceChannelCameraUserLimit} personnes peuvent partager leur vidéo dans ce salon."
+
+msgid "Can't reach the instance"
+msgstr "Impossible de joindre l’instance"
+
+msgid "Canadian English"
+msgstr "Anglais canadien"
+
+msgid "Canadian French"
+msgstr "Français canadien"
+
+msgid "Cancelled: a browser sign-in was started on another account."
+msgstr "Annulé : une connexion par navigateur a été lancée sur un autre compte."
+
+msgid "Captured"
+msgstr "Capture"
+
+msgid "Carbon"
+msgstr "Carbone"
+
+msgid "Catalan (Spain)"
+msgstr "Catalan (Espagne)"
+
+msgid "Change in Shortcuts"
+msgstr "Modifier dans Raccourcis"
+
+msgid "Change your password in the web app."
+msgstr "Changez votre mot de passe dans l’application web."
+
+msgid "Change…"
+msgstr "Changer…"
+
+msgid "Channels with threads can't be converted to announcement channels."
+msgstr "Les salons qui contiennent des fils ne peuvent pas être convertis en salons d’annonces."
+
+msgid "Chat shortcuts"
+msgstr "Raccourcis du chat"
+
+msgid "Checking the code…"
+msgstr "Vérification du code…"
+
+msgid "Chinese (China)"
+msgstr "Chinois (Chine)"
+
+msgid "Chinese (Hong Kong SAR China)"
+msgstr "Chinois (R.A.S. de Hong Kong, Chine)"
+
+msgid "Chinese (Taiwan)"
+msgstr "Chinois (Taïwan)"
+
+msgid "Choose a flag…"
+msgstr "Choisir un drapeau…"
+
+msgid "Choose a sound file."
+msgstr "Choisissez un fichier audio."
+
+msgid "Choose the time zone Fluxer uses to calculate your UTC offset for profile local time."
+msgstr "Choisissez le fuseau horaire que Fluxer utilise pour calculer votre décalage UTC pour l’heure locale du profil."
+
+msgid "Cobalt"
+msgstr "Cobalt"
+
+msgid "Communities listed in Explore must scan messages from all members. You can't change this setting while your community is listed in Explore."
+msgstr "Les communautés répertoriées dans Explorer doivent analyser les messages de tous les membres. Vous ne pouvez pas modifier ce paramètre tant que votre communauté est répertoriée dans Explorer."
+
+msgid "Community tag"
+msgstr "Tag de communauté"
+
+msgid "Community tags"
+msgstr "Tags de communauté"
+
+msgid "Community tags are not available on this connection right now."
+msgstr "Les tags de communauté ne sont pas disponibles sur cette connexion pour le moment."
+
+msgid "Congratulations! This is the special rare loading screen message!"
+msgstr "Félicitations ! Voici le message rare et spécial de l’écran de chargement !"
+
+msgid "Connecting"
+msgstr "Connexion"
+
+msgid "Connecting to irc.fluxer.com:6667..."
+msgstr "Connexion à irc.fluxer.com:6667..."
+
+msgid "Connection issues with {host}?"
+msgstr "Problèmes de connexion avec {host} ?"
+
+msgid "Contacting the instance…"
+msgstr "Contact de l’instance…"
+
+msgid "Contours"
+msgstr "Courbes de niveau"
+
+msgid "Copies are cleared from the clipboard after 60 seconds."
+msgstr "Les copies sont effacées du presse-papiers après 60 secondes."
+
+msgid "Could not block the banner: {reason}"
+msgstr "Impossible de bloquer la bannière : {reason}"
+
+msgid "Could not open the stream's audio device."
+msgstr "Impossible d’ouvrir le périphérique audio de la diffusion."
+
+msgid "Could not reach the instance: {detail}"
+msgstr "Impossible de joindre l’instance : {detail}"
+
+msgid "Could not reset the banner and font: {reason}"
+msgstr "Impossible de réinitialiser la bannière et la police : {reason}"
+
+msgid "Could not save:"
+msgstr "Impossible d’enregistrer :"
+
+msgid "Couldn't change nickname"
+msgstr "Impossible de modifier le surnom"
+
+msgid "Couldn't download the update"
+msgstr "Impossible de télécharger la mise à jour"
+
+msgid "Couldn't download. Try again."
+msgstr "Impossible de télécharger. Réessayez."
+
+msgid "Couldn't install the update"
+msgstr "Impossible d’installer la mise à jour"
+
+msgid "Couldn't load this tag. Try again in a moment."
+msgstr "Impossible de charger ce tag. Réessayez dans un instant."
+
+msgid "Couldn't start signing in with your browser: could not reach the instance ({detail})."
+msgstr "Impossible de lancer la connexion avec votre navigateur : l’instance est injoignable ({detail})."
+
+msgid "Couldn't start signing in with your browser: {detail}"
+msgstr "Impossible de lancer la connexion avec votre navigateur : {detail}"
+
+msgid "Create an invite that never expires (Invites) to offer \"Join\" on the tag card."
+msgstr "Créez une invitation qui n’expire jamais (Invitations) pour proposer « Rejoindre » sur la carte du tag."
+
+msgid "Create events"
+msgstr "Créer des événements"
+
+msgid "Create polls"
+msgstr "Créer des sondages"
+
+msgid "Creating the account…"
+msgstr "Création du compte…"
+
+msgid "Creating the community and everything in it…"
+msgstr "Création de la communauté et de tout son contenu…"
+
+msgid "Crimson"
+msgstr "Cramoisi"
+
+msgid "Croatian (Croatia)"
+msgstr "Croate (Croatie)"
+
+msgid "Cropping animated {format} files isn't supported yet. The original image will be used."
+msgstr "Le recadrage des fichiers {format} animés n’est pas encore pris en charge. L’image d’origine sera utilisée."
+
+msgid "Current version {version} ({channel})"
+msgstr "Version actuelle {version} ({channel})"
+
+msgid "Custom shortcuts"
+msgstr "Raccourcis personnalisés"
+
+msgid "Custom themes are not available in Flaxative yet."
+msgstr "Les thèmes personnalisés ne sont pas encore disponibles dans Flaxative."
+
+msgid "Cut to 5:1 from the middle, as members will see it."
+msgstr "Recadrée au format 5:1 depuis le centre, telle que les membres la verront."
+
+msgid "Czech (Czechia)"
+msgstr "Tchèque (Tchéquie)"
+
+msgid "Danish (Denmark)"
+msgstr "Danois (Danemark)"
+
+msgid "Deafen shortcut"
+msgstr "Raccourci pour désactiver le son"
+
+msgctxt "calendar-month-short"
+msgid "Dec"
+msgstr "déc."
+
+msgctxt "calendar-month"
+msgid "December"
+msgstr "décembre"
+
+msgid "Decoder"
+msgstr "Décodeur"
+
+msgid "Default shortcuts"
+msgstr "Raccourcis par défaut"
+
+msgid "Delete this banner? Everyone wearing it loses it."
+msgstr "Supprimer cette bannière ? Tous ceux qui la portent la perdent."
+
+msgid "Delete user"
+msgstr "Supprimer l’utilisateur"
+
+msgid "Delete your banner? It comes off in every community where you wear it."
+msgstr "Supprimer votre bannière ? Elle disparaît de toutes les communautés où vous la portez."
+
+msgid "Delete {name} from your library? It stops playing wherever it is selected."
+msgstr "Supprimer {name} de votre bibliothèque ? Il cessera d’être joué partout où il est sélectionné."
+
+msgid "Detect the games I run"
+msgstr "Détecter les jeux que je lance"
+
+msgid "Detection is not available on this system."
+msgstr "La détection n’est pas disponible sur ce système."
+
+msgid "Detection is turned off by the --no-games option."
+msgstr "La détection est désactivée par l’option --no-games."
+
+msgid "Detection is turned off for this run of Flaxative."
+msgstr "La détection est désactivée pour cette exécution de Flaxative."
+
+msgid "Detection stopped after an error. Turn it off and on again to retry."
+msgstr "La détection s’est arrêtée après une erreur. Désactivez-la puis réactivez-la pour réessayer."
+
+msgid "Development {product} ({commit})"
+msgstr "{product} de développement ({commit})"
+
+msgid "Did you know that Fluxer spelled backwards makes no sense? Why would you do that?"
+msgstr "Saviez-vous que Fluxer écrit à l’envers n’a aucun sens ? Pourquoi feriez-vous ça ?"
+
+msgid "Direct Messages"
+msgstr "Messages privés"
+
+msgid "Don't show {name}"
+msgstr "Ne pas afficher {name}"
+
+msgid "Download manually"
+msgstr "Télécharger manuellement"
+
+msgid "Downloading {version}…"
+msgstr "Téléchargement de {version}…"
+
+msgid "Downloading {version}… {percent}%"
+msgstr "Téléchargement de {version}… {percent} %"
+
+msgid "Downloading… {percent}%"
+msgstr "Téléchargement… {percent} %"
+
+msgid "Drag to reposition your avatar and use the scroll wheel or pinch to zoom. The recommended minimum size is 256×256 pixels."
+msgstr "Faites glisser pour repositionner votre avatar et utilisez la molette ou pincez pour zoomer. La taille minimale recommandée est de 256×256 pixels."
+
+msgid "Drag to reposition your banner and use the scroll wheel or pinch to zoom. The recommended minimum size is 680×240 pixels (17:6)."
+msgstr "Faites glisser pour repositionner votre bannière et utilisez la molette ou pincez pour zoomer. La taille minimale recommandée est de 680×240 pixels (17:6)."
+
+msgid "Drag to reposition your banner and use the scroll wheel or pinch to zoom. The recommended minimum size is 960×540 pixels (16:9)."
+msgstr "Faites glisser pour repositionner votre bannière et utilisez la molette ou pincez pour zoomer. La taille minimale recommandée est de 960×540 pixels (16:9)."
+
+msgid "Drag to reposition your community icon and use the scroll wheel or pinch to zoom. The recommended minimum size is 256×256 pixels."
+msgstr "Faites glisser pour repositionner l’icône de votre communauté et utilisez la molette ou pincez pour zoomer. La taille minimale recommandée est de 256×256 pixels."
+
+msgid "Drag to reposition your group icon and use the scroll wheel or pinch to zoom. The recommended minimum size is 256×256 pixels."
+msgstr "Faites glisser pour repositionner l’icône de votre groupe et utilisez la molette ou pincez pour zoomer. La taille minimale recommandée est de 256×256 pixels."
+
+msgid "Draw the unread badge on the Flaxative taskbar button in dark gray instead of red."
+msgstr "Afficher le badge de messages non lus sur le bouton de Flaxative dans la barre des tâches en gris foncé plutôt qu’en rouge."
+
+msgid "Drawn by Flaxative. People on other apps see the banner below instead."
+msgstr "Dessinée par Flaxative. Les personnes utilisant d’autres applications voient plutôt la bannière ci-dessous."
+
+msgid "Dusk"
+msgstr "Crépuscule"
+
+msgid "Dutch (Netherlands)"
+msgstr "Néerlandais (Pays-Bas)"
+
+msgid "Each key can run only one system-wide shortcut."
+msgstr "Chaque touche ne peut déclencher qu’un seul raccourci système."
+
+msgid "Edit in Profile settings"
+msgstr "Modifier dans les paramètres du profil"
+
+msgid "Edit shortcut"
+msgstr "Modifier le raccourci"
+
+msgid "Email or username"
+msgstr "E-mail ou nom d’utilisateur"
+
+msgid "Ember"
+msgstr "Braise"
+
+msgid "Emerald"
+msgstr "Émeraude"
+
+msgid "Encoder"
+msgstr "Encodeur"
+
+msgid "Encoder preference for new screen shares. Prefer hardware uses the GPU's encoder once it has passed a self-test (experimental); Automatic uses software for now."
+msgstr "Préférence d’encodeur pour les nouveaux partages d’écran. « Préférer le matériel » utilise l’encodeur du GPU une fois qu’il a réussi un autotest (expérimental) ; « Automatique » utilise le logiciel pour l’instant."
+
+msgid "Encoding GPU"
+msgstr "GPU d’encodage"
+
+msgid "End-to-end encrypted voice"
+msgstr "Voix chiffrée de bout en bout"
+
+msgid "English (India)"
+msgstr "Anglais (Inde)"
+
+msgid "English (Ireland)"
+msgstr "Anglais (Irlande)"
+
+msgid "English (New Zealand)"
+msgstr "Anglais (Nouvelle-Zélande)"
+
+msgid "English (Philippines)"
+msgstr "Anglais (Philippines)"
+
+msgid "English (Singapore)"
+msgstr "Anglais (Singapour)"
+
+msgid "English (South Africa)"
+msgstr "Anglais (Afrique du Sud)"
+
+msgid "English (United Kingdom)"
+msgstr "Anglais (Royaume-Uni)"
+
+msgid "English (United States)"
+msgstr "Anglais (États-Unis)"
+
+msgid "Enter 1 to 4 letters or digits."
+msgstr "Saisissez 1 à 4 lettres ou chiffres."
+
+msgid "Enter a date as YYYY-MM-DD HH:MM."
+msgstr "Saisissez une date au format AAAA-MM-JJ HH:MM."
+
+msgid "Enter a valid username (Username#0000)."
+msgstr "Saisissez un nom d’utilisateur valide (NomUtilisateur#0000)."
+
+msgid "Enter the 6-digit code from your authenticator app or a backup code."
+msgstr "Saisissez le code à 6 chiffres de votre application d’authentification ou un code de secours."
+
+msgid "Enter the 6-digit code from your authenticator app or one of your backup codes."
+msgstr "Saisissez le code à 6 chiffres de votre application d’authentification ou l’un de vos codes de secours."
+
+msgid "Enter the 6-digit code from your authenticator app."
+msgstr "Saisissez le code à 6 chiffres de votre application d’authentification."
+
+msgid "Enter the address of a Fluxer instance, like https://your-instance.example."
+msgstr "Saisissez l’adresse d’une instance Fluxer, par exemple https://your-instance.example."
+
+msgid "Estonian (Estonia)"
+msgstr "Estonien (Estonie)"
+
+msgid "European Portuguese"
+msgstr "Portugais européen"
+
+msgid "European Spanish"
+msgstr "Espagnol européen"
+
+msgid "Every build that passes CI. Changes often and may break."
+msgstr "Chaque build qui passe la CI. Change souvent et peut casser."
+
+msgid "Every day I'm fluxin' it."
+msgstr "Tous les jours, je fluxe."
+
+msgid "Every sound except voices: streams, call and notification sounds, soundboard, videos."
+msgstr "Tous les sons sauf les voix : diffusions, sons d’appel et de notification, boîte à sons, vidéos."
+
+msgid "Everyone in the call"
+msgstr "Tout le monde dans l’appel"
+
+msgid "Everyone who joins will have: {permissions}"
+msgstr "Toute personne qui rejoint aura : {permissions}"
+
+msgid "Everything is in flux."
+msgstr "Tout est en flux."
+
+msgid "Experimental on GNOME"
+msgstr "Expérimental sur GNOME"
+
+msgid "Failed to send"
+msgstr "Échec de l’envoi"
+
+msgid "Features of this client that are not finished. They may not work with other clients."
+msgstr "Fonctionnalités de ce client qui ne sont pas terminées. Elles peuvent ne pas fonctionner avec d’autres clients."
+
+msgctxt "calendar-month-short"
+msgid "Feb"
+msgstr "févr."
+
+msgctxt "calendar-month"
+msgid "February"
+msgstr "février"
+
+msgid "Feel that? That's Fluxer."
+msgstr "Vous sentez ça ? C’est Fluxer."
+
+msgid "Filipino (Philippines)"
+msgstr "Filipino (Philippines)"
+
+msgid "Finnish (Finland)"
+msgstr "Finnois (Finlande)"
+
+msgid "Flag"
+msgstr "Drapeau"
+
+msgid "Flag banners are not available on this connection right now."
+msgstr "Les bannières de drapeau ne sont pas disponibles sur cette connexion pour le moment."
+
+msgid "Flags aren't available on your account right now, so this wasn't saved."
+msgstr "Les drapeaux ne sont pas disponibles sur votre compte pour le moment, cela n’a donc pas été enregistré."
+
+msgid "Flaxative looks at the programs you are running on this computer to see whether one is a game. Nothing leaves this computer unless the next switch is on."
+msgstr "Flaxative regarde les programmes en cours d’exécution sur cet ordinateur pour savoir si l’un d’eux est un jeu. Rien ne quitte cet ordinateur, sauf si l’interrupteur suivant est activé."
+
+msgid "Flaxative runs in a sandbox (Flatpak or Snap) and cannot see the programs you run."
+msgstr "Flaxative s’exécute dans un bac à sable (Flatpak ou Snap) et ne peut pas voir les programmes que vous lancez."
+
+msgid "Flemish"
+msgstr "Flamand"
+
+msgid "Flux capacitors use 99.99% less water than your typical AI data center!"
+msgstr "Les convecteurs temporels consomment 99,99 % d’eau en moins qu’un centre de données IA typique !"
+
+msgid "Fluxer Plutonium"
+msgstr "Fluxer Plutonium"
+
+msgid "Fluxer is 100% powered by flux capacitors. And furries. We don't forget about the furries."
+msgstr "Fluxer est alimenté à 100 % par des convecteurs temporels. Et par des furries. On n’oublie pas les furries."
+
+msgid "For this shortcut, use a single key without Ctrl, Alt or Shift. With a combination, let go of the main key first or the shortcut can stay active."
+msgstr "Pour ce raccourci, utilisez une seule touche sans Ctrl, Alt ni Shift. Avec une combinaison, relâchez d’abord la touche principale, sinon le raccourci peut rester actif."
+
+msgid "Forest"
+msgstr "Forêt"
+
+msgid "Forwarded from"
+msgstr "Transféré depuis"
+
+msgctxt "calendar-weekday-short"
+msgid "Fr"
+msgstr "ve"
+
+msgid "Frames dropped"
+msgstr "Images perdues"
+
+msgid "Freezes"
+msgstr "Gels"
+
+msgid "French (Belgium)"
+msgstr "Français (Belgique)"
+
+msgid "French (France)"
+msgstr "Français (France)"
+
+msgid "Friends & direct messages"
+msgstr "Amis et messages privés"
+
+msgid "Game activity"
+msgstr "Activité de jeu"
+
+msgid "Game activity settings"
+msgstr "Paramètres de l’activité de jeu"
+
+msgid "Game consoles: turn off HDCP in the console's settings, or the picture stays black."
+msgstr "Consoles de jeu : désactivez le HDCP dans les paramètres de la console, sinon l’image reste noire."
+
+msgid "Game detection is not available on this system."
+msgstr "La détection des jeux n’est pas disponible sur ce système."
+
+msgid "Game detection is turned off by the --no-games option."
+msgstr "La détection des jeux est désactivée par l’option --no-games."
+
+msgid "Game detection is turned off for this run of Flaxative."
+msgstr "La détection des jeux est désactivée pour cette exécution de Flaxative."
+
+msgid "Game detection stopped after an error. Turn it off and on again to retry."
+msgstr "La détection des jeux s’est arrêtée après une erreur. Désactivez-la puis réactivez-la pour réessayer."
+
+msgid "Games"
+msgstr "Jeux"
+
+msgid "Games you play or add appear here."
+msgstr "Les jeux auxquels vous jouez ou que vous ajoutez apparaissent ici."
+
+msgid "Gaming preset"
+msgstr "Préréglage « Jeux vidéo »"
+
+msgid "German (Germany)"
+msgstr "Allemand (Allemagne)"
+
+msgid "Get Plutonium to customize your tag or keep it when changing your username"
+msgstr "Obtenez Plutonium pour personnaliser votre tag ou le conserver lorsque vous changez de nom d’utilisateur"
+
+msgid "Global shortcut"
+msgstr "Raccourci global"
+
+msgid "Gold"
+msgstr "Or"
+
+msgid "Grape"
+msgstr "Raisin"
+
+msgid "Graphite"
+msgstr "Graphite"
+
+msgid "Greek (Greece)"
+msgstr "Grec (Grèce)"
+
+msgid "Halftone"
+msgstr "Trame"
+
+msgid "Happy new year 1999!"
+msgstr "Bonne année 1999 !"
+
+msgid "Hardware encoder unavailable"
+msgstr "Encodeur matériel indisponible"
+
+msgid "Have you considered touching grass while you wait?"
+msgstr "Avez-vous pensé à aller toucher de l’herbe en attendant ?"
+
+msgid "Heating up the engine."
+msgstr "Le moteur chauffe."
+
+msgid "Hebrew (Israel)"
+msgstr "Hébreu (Israël)"
+
+msgid "Hi! I'm a loading screen!"
+msgstr "Salut ! Je suis un écran de chargement !"
+
+msgid "Hide when you got your Operator Pass"
+msgstr "Masquer la date d’obtention de votre Operator Pass"
+
+msgid "Hindi (India)"
+msgstr "Hindi (Inde)"
+
+msgid "Holding Shift, Ctrl or Alt blocks this shortcut. Add alternates in your system settings."
+msgstr "Maintenir Shift, Ctrl ou Alt bloque ce raccourci. Ajoutez des variantes dans les paramètres de votre système."
+
+msgid "Horizontal offset"
+msgstr "Décalage horizontal"
+
+msgid "Hungarian (Hungary)"
+msgstr "Hongrois (Hongrie)"
+
+msgid "Hyprland has no shortcut dialog. Add the lines for your Hyprland version to your Hyprland config and replace KEY with the key you want."
+msgstr "Hyprland n’a pas de fenêtre de raccourcis. Ajoutez les lignes correspondant à votre version de Hyprland à votre configuration Hyprland et remplacez KEY par la touche de votre choix."
+
+msgid "Hyprland has no shortcut dialog. Bind the keys in your Hyprland config."
+msgstr "Hyprland n’a pas de fenêtre de raccourcis. Associez les touches dans votre configuration Hyprland."
+
+msgid "I am the one who fluxes."
+msgstr "C’est moi qui fluxe."
+
+msgid "I am the word"
+msgstr "Je suis le mot"
+
+msgid "I have a reset link"
+msgstr "J’ai un lien de réinitialisation"
+
+msgid "I have a reset link from an admin"
+msgstr "J’ai un lien de réinitialisation fourni par un admin"
+
+msgid "Icelandic (Iceland)"
+msgstr "Islandais (Islande)"
+
+msgid "If it smells like chicken, you're holding the soldering iron wrong."
+msgstr "Si ça sent le poulet, vous tenez le fer à souder à l’envers."
+
+msgid "If no browser opened, enter the code at:"
+msgstr "Si aucun navigateur ne s’est ouvert, saisissez le code à l’adresse :"
+
+msgid "If you already have a reset link, from the email or from an admin, paste it here."
+msgstr "Si vous avez déjà un lien de réinitialisation, reçu par e-mail ou fourni par un admin, collez-le ici."
+
+msgid "If you want to export your data or delete your messages first, please visit User settings > Privacy before proceeding."
+msgstr "Si vous souhaitez d’abord exporter vos données ou supprimer vos messages, rendez-vous dans Paramètres utilisateur > Confidentialité avant de continuer."
+
+msgid "Import a template"
+msgstr "Importer un modèle"
+
+msgid "In use as your camera"
+msgstr "Utilisé comme caméra"
+
+msgid "Indonesian (Indonesia)"
+msgstr "Indonésien (Indonésie)"
+
+msgid "Install a font for this language to see it correctly."
+msgstr "Installez une police pour cette langue afin de l’afficher correctement."
+
+msgid "Install it from the downloaded file to update {productName}."
+msgstr "Installez-la à partir du fichier téléchargé pour mettre à jour {productName}."
+
+msgid "Install location"
+msgstr "Emplacement d’installation"
+
+msgid "Install updates automatically when quitting"
+msgstr "Installer les mises à jour automatiquement en quittant"
+
+msgid "Installed"
+msgstr "Installés"
+
+msgid "Installing Fluxer on the nearest smart fridge..."
+msgstr "Installation de Fluxer sur le frigo connecté le plus proche..."
+
+msgid "Installing the update…"
+msgstr "Installation de la mise à jour…"
+
+msgid "Instance: {host}"
+msgstr "Instance : {host}"
+
+msgid "Invalid JSON. Paste the full response from the link above."
+msgstr "JSON non valide. Collez la réponse complète du lien ci-dessus."
+
+msgid "Invalid code."
+msgstr "Code non valide."
+
+msgid "Invalid login or password."
+msgstr "Identifiant ou mot de passe non valide."
+
+msgid "Invalid or expired code."
+msgstr "Code non valide ou expiré."
+
+msgid "Is Fluxer an instrument? No, Fluxer is a communication platform."
+msgstr "Fluxer est-il un instrument ? Non, Fluxer est une plateforme de communication."
+
+msgid "Is Fluxer loading? Why are you asking me? I'm just a loading screen!"
+msgstr "Fluxer est en train de charger ? Pourquoi me demander ça ? Je ne suis qu’un écran de chargement !"
+
+msgid "Is this thing on?"
+msgstr "Ce truc est allumé ?"
+
+msgid "Italian (Italy)"
+msgstr "Italien (Italie)"
+
+msgid "Italian (Switzerland)"
+msgstr "Italien (Suisse)"
+
+msgctxt "calendar-month-short"
+msgid "Jan"
+msgstr "janv."
+
+msgctxt "calendar-month"
+msgid "January"
+msgstr "janvier"
+
+msgid "Japanese (Japan)"
+msgstr "Japonais (Japon)"
+
+msgid "Join a voice channel to play sounds."
+msgstr "Rejoignez un salon vocal pour jouer des sons."
+
+msgid "Join this voice channel and hear others. Denying it along with View channel for @everyone makes the channel private."
+msgstr "Rejoindre ce salon vocal et entendre les autres. Refuser cette permission avec « Voir le salon » pour @everyone rend le salon privé."
+
+msgid "Join voice channels that require end-to-end encryption. Whether others hear you has not been verified with the other Fluxer apps. Changing this reconnects to the server."
+msgstr "Rejoindre les salons vocaux qui exigent le chiffrement de bout en bout. Le fait que les autres vous entendent n’a pas été vérifié avec les autres applications Fluxer. Modifier ce paramètre reconnecte au serveur."
+
+msgid "Joined Fluxer"
+msgstr "Inscription sur Fluxer"
+
+msgctxt "calendar-month-short"
+msgid "Jul"
+msgstr "juil."
+
+msgctxt "calendar-month"
+msgid "July"
+msgstr "juillet"
+
+msgctxt "calendar-month-short"
+msgid "Jun"
+msgstr "juin"
+
+msgctxt "calendar-month"
+msgid "June"
+msgstr "juin"
+
+msgid "Keyboard access couldn't start. Shortcuts only work while {productName} is focused."
+msgstr "L’accès au clavier n’a pas pu démarrer. Les raccourcis ne fonctionnent que lorsque {productName} est au premier plan."
+
+msgid "Korean (South Korea)"
+msgstr "Coréen (Corée du Sud)"
+
+msgid "Latin American Spanish"
+msgstr "Espagnol d’Amérique latine"
+
+msgid "Latvian (Latvia)"
+msgstr "Letton (Lettonie)"
+
+msgid "Launch Flaxative at login"
+msgstr "Lancer Flaxative à la connexion"
+
+msgid "Layer received"
+msgstr "Couche reçue"
+
+msgid "Layers"
+msgstr "Couches"
+
+msgid "Left out"
+msgstr "Exclu"
+
+msgid "Let companion apps control your voice"
+msgstr "Laisser les applications compagnons contrôler votre voix"
+
+msgid "Let members wear this community's banners elsewhere"
+msgstr "Permettre aux membres de porter les bannières de cette communauté ailleurs"
+
+msgid "Let the desktop draw the window's title bar and buttons instead of the app. On by default under tiling window managers."
+msgstr "Laisser le bureau dessiner la barre de titre et les boutons de la fenêtre à la place de l’application. Activé par défaut avec les gestionnaires de fenêtres en mosaïque."
+
+msgid "Lets {productName} read your keyboard directly. Turn this off to set up shortcuts through your desktop instead."
+msgstr "Permet à {productName} de lire directement votre clavier. Désactivez cette option pour configurer les raccourcis via votre bureau."
+
+msgid "Listen to this device"
+msgstr "Écouter cet appareil"
+
+msgid "Lithuanian (Lithuania)"
+msgstr "Lituanien (Lituanie)"
+
+msgid "Loading invites…"
+msgstr "Chargement des invitations…"
+
+msgid "Log in"
+msgstr "Se connecter"
+
+msgid "Logging in…"
+msgstr "Connexion…"
+
+msgid "Login failed: {detail}"
+msgstr "Échec de la connexion : {detail}"
+
+msgid "Malay (Malaysia)"
+msgstr "Malais (Malaisie)"
+
+msgid "Manage events"
+msgstr "Gérer les événements"
+
+msgctxt "calendar-month-short"
+msgid "Mar"
+msgstr "mars"
+
+msgctxt "calendar-month"
+msgid "March"
+msgstr "mars"
+
+msgctxt "calendar-month"
+msgid "May"
+msgstr "mai"
+
+msgctxt "calendar-month-short"
+msgid "May"
+msgstr "mai"
+
+msgid "May cause compatibility issues for viewers. We’re working on improving this."
+msgstr "Peut causer des problèmes de compatibilité pour les spectateurs. Nous travaillons à l’améliorer."
+
+msgid "Member wasn't found in this community."
+msgstr "Ce membre est introuvable dans cette communauté."
+
+msgid "Members can upload a banner of their own and wear it in every community that shows them. Turn this off to show only instance and community banners here. Choices are kept."
+msgstr "Les membres peuvent importer leur propre bannière et la porter dans toutes les communautés qui l’affichent. Désactivez cette option pour n’afficher ici que les bannières de l’instance et de la communauté. Les choix sont conservés."
+
+msgid "Members can wear a banner from another community they belong to. Turn this off to show no banner from other communities here. Choices are kept."
+msgstr "Les membres peuvent porter une bannière d’une autre communauté dont ils font partie. Désactivez cette option pour n’afficher ici aucune bannière d’autres communautés. Les choix sont conservés."
+
+msgid "Members can wear the flag of a country or region behind their name. Turn this off to show their banner instead here. Choices are kept."
+msgstr "Les membres peuvent porter le drapeau d’un pays ou d’une région derrière leur nom. Désactivez cette option pour afficher plutôt leur bannière ici. Les choix sont conservés."
+
+msgid "Members can wear the tag of another community after their name. Turn this off to show only this community's tag here. Choices are kept."
+msgstr "Les membres peuvent porter le tag d’une autre communauté après leur nom. Désactivez cette option pour n’afficher ici que le tag de cette communauté. Les choix sont conservés."
+
+msgid "Members can wear this community's banners behind their name in the member list, here and in the other communities they are in. Banners are cut to 5:1 from the middle."
+msgstr "Les membres peuvent porter les bannières de cette communauté derrière leur nom dans la liste des membres, ici et dans les autres communautés dont ils font partie. Les bannières sont recadrées au format 5:1 depuis le centre."
+
+msgid "Members can wear this community's banners in their other communities, where people outside it see the picture. Turning this off takes them off everywhere else."
+msgstr "Les membres peuvent porter les bannières de cette communauté dans leurs autres communautés, où les personnes extérieures voient l’image. Désactiver cette option les retire partout ailleurs."
+
+msgid "Members can wear this community's tag after their name, in every community and in direct messages."
+msgstr "Les membres peuvent porter le tag de cette communauté après leur nom, dans toutes les communautés et dans les messages privés."
+
+msgid "Members can't wear these banners here, and anyone wearing one here loses it. To block a banner, right-click a member who wears it and choose \"Block this banner here\"."
+msgstr "Les membres ne peuvent pas porter ces bannières ici, et quiconque en porte une ici la perd. Pour bloquer une bannière, faites un clic droit sur un membre qui la porte et choisissez « Bloquer cette bannière ici »."
+
+msgid "Members with \"Pin messages\" can pin messages for everyone."
+msgstr "Les membres ayant la permission « Épingler des messages » peuvent épingler des messages pour tout le monde."
+
+msgid "Mention @everyone?"
+msgstr "Mentionner @everyone ?"
+
+msgid "Mention @here?"
+msgstr "Mentionner @here ?"
+
+msgid "Message shortcuts"
+msgstr "Raccourcis des messages"
+
+msgid "Mexican Spanish"
+msgstr "Espagnol mexicain"
+
+msgid "Mic sensitivity"
+msgstr "Sensibilité du micro"
+
+msgctxt "calendar-weekday-short"
+msgid "Mo"
+msgstr "lu"
+
+msgid "Muted while recording"
+msgstr "Micro coupé pendant l’enregistrement"
+
+msgid "Muted, {audio}"
+msgstr "Coupé, {audio}"
+
+msgid "My current stream settings"
+msgstr "Mes paramètres de diffusion actuels"
+
+msgid "Name banner"
+msgstr "Bannière de nom"
+
+msgid "Name banner — shown here when your own banner isn't"
+msgstr "Bannière de nom — affichée ici quand votre propre bannière ne l’est pas"
+
+msgid "Name banners"
+msgstr "Bannières de nom"
+
+msgid "Name font"
+msgstr "Police du nom"
+
+msgid "Name style"
+msgstr "Style du nom"
+
+msgid "Name to show"
+msgstr "Nom à afficher"
+
+msgid "Name your banner"
+msgstr "Nommez votre bannière"
+
+msgid "Navigation shortcuts"
+msgstr "Raccourcis de navigation"
+
+msgid "Needs game detection (Privacy & safety → Game activity)"
+msgstr "Nécessite la détection des jeux (Confidentialité et sécurité → Activité de jeu)"
+
+msgid "New: show the game you're playing"
+msgstr "Nouveau : affichez le jeu auquel vous jouez"
+
+msgid "Next asks {theOtherPlatform} for this template's public outline once. {theOtherPlatform} sees your IP address, as any website does. No account data is sent. You'll see what will be created before anything is."
+msgstr "« Suivant » demande une seule fois à {theOtherPlatform} le plan public de ce modèle. {theOtherPlatform} voit votre adresse IP, comme n’importe quel site web. Aucune donnée de compte n’est envoyée. Vous verrez ce qui sera créé avant que quoi que ce soit ne le soit."
+
+msgid "Nickname, avatar, banner, bio, pronouns and accent color"
+msgstr "Surnom, avatar, bannière, bio, pronoms et couleur d’accentuation"
+
+msgid "Nightly"
+msgstr "Nightly"
+
+msgid "No Notifications"
+msgstr "Aucune notification"
+
+msgid "No badge"
+msgstr "Aucun badge"
+
+msgid "No banners are blocked."
+msgstr "Aucune bannière n’est bloquée."
+
+msgid "No country or region matches."
+msgstr "Aucun pays ni aucune région ne correspond."
+
+msgid "No data available"
+msgstr "Aucune donnée disponible"
+
+msgid "No game detected"
+msgstr "Aucun jeu détecté"
+
+msgid "No invisible or formatting characters."
+msgstr "Aucun caractère invisible ou de mise en forme."
+
+msgid "No invite"
+msgstr "Aucune invitation"
+
+msgid "No keycaps, circled letters or struck-through letters."
+msgstr "Pas de touches de clavier, de lettres cerclées ni de lettres barrées."
+
+msgid "No picture from this device. Check that the source is on and that HDCP is off."
+msgstr "Aucune image de cet appareil. Vérifiez que la source est allumée et que le HDCP est désactivé."
+
+msgid "No running program matches."
+msgstr "Aucun programme en cours d’exécution ne correspond."
+
+msgid "No running programs to add."
+msgstr "Aucun programme en cours d’exécution à ajouter."
+
+msgid "No shortcut is set to work system-wide."
+msgstr "Aucun raccourci n’est configuré pour fonctionner dans tout le système."
+
+msgid "No shortcut set"
+msgstr "Aucun raccourci défini"
+
+msgid "No soldering skills required!"
+msgstr "Aucune compétence en soudure requise !"
+
+msgid "No stable release yet"
+msgstr "Pas encore de version stable"
+
+msgid "No thanks"
+msgstr "Non merci"
+
+msgid "None of your communities has a tag yet."
+msgstr "Aucune de vos communautés n’a encore de tag."
+
+msgid "Norwegian Bokmål (Norway)"
+msgstr "Norvégien bokmål (Norvège)"
+
+msgid "Not available in Flaxative yet."
+msgstr "Pas encore disponible dans Flaxative."
+
+msgid "Not available in a development build."
+msgstr "Non disponible dans un build de développement."
+
+msgid "Not shown over games in exclusive fullscreen. Use borderless or windowed mode."
+msgstr "Non affiché par-dessus les jeux en plein écran exclusif. Utilisez le mode sans bordure ou fenêtré."
+
+msgid "Not shown while you are invisible"
+msgstr "Non affiché lorsque vous êtes invisible"
+
+msgctxt "calendar-month-short"
+msgid "Nov"
+msgstr "nov."
+
+msgctxt "calendar-month"
+msgid "November"
+msgstr "novembre"
+
+msgid "Now"
+msgstr "Maintenant"
+
+msgid "Now supports sending messages over the Internet!"
+msgstr "Prend désormais en charge l’envoi de messages par Internet !"
+
+msgid "Nu är det dags för en fika."
+msgstr "Nu är det dags för en fika."
+
+msgid "Ocean"
+msgstr "Océan"
+
+msgctxt "calendar-month-short"
+msgid "Oct"
+msgstr "oct."
+
+msgctxt "calendar-month"
+msgid "October"
+msgstr "octobre"
+
+msgid "Offer 'Stream <game>' while I'm in a voice channel"
+msgstr "Proposer « Diffuser <jeu> » lorsque je suis dans un salon vocal"
+
+msgid "On KDE Plasma, push-to-talk through your desktop can let go when you press another key. For dependable push-to-talk, turn on direct input device access."
+msgstr "Sur KDE Plasma, « Appuyer pour parler » via votre bureau peut se relâcher quand vous appuyez sur une autre touche. Pour un « Appuyer pour parler » fiable, activez l’accès direct aux périphériques d’entrée."
+
+msgid "On, {audio}"
+msgstr "Activé, {audio}"
+
+msgid "On, {bitrate}, {audio}"
+msgstr "Activé, {bitrate}, {audio}"
+
+msgid "One account's saved data could not be read, so its drafts and preferences won't be saved this time. Everything else is saved. Flaxative will try again the next time it starts."
+msgstr "Les données enregistrées d’un compte n’ont pas pu être lues : ses brouillons et préférences ne seront donc pas enregistrés cette fois-ci. Tout le reste est enregistré. Flaxative réessaiera au prochain démarrage."
+
+msgid "One or more files you're trying to upload exceed the maximum size limit of {maxSizeFormatted} per file. This limit is configured by your instance administrator."
+msgstr "Un ou plusieurs fichiers que vous essayez d’envoyer dépassent la taille maximale de {maxSizeFormatted} par fichier. Cette limite est configurée par l’administrateur de votre instance."
+
+msgid "Only available for an installed build."
+msgstr "Disponible uniquement pour une version installée."
+
+msgid "Only letters and digits (no spaces, punctuation or emoji)."
+msgstr "Uniquement des lettres et des chiffres (pas d’espaces, de ponctuation ni d’emoji)."
+
+msgid "Only people speaking"
+msgstr "Seulement les personnes qui parlent"
+
+msgid "Only report what you honestly believe breaks the rules. Misusing reports goes against our"
+msgstr "Ne signalez que ce qui, selon vous, enfreint réellement les règles. L’utilisation abusive des signalements va à l’encontre de nos"
+
+msgid "Only while Flaxative is not focused"
+msgstr "Seulement lorsque Flaxative n’est pas au premier plan"
+
+msgid "Only while a game is running"
+msgstr "Seulement lorsqu’un jeu est en cours d’exécution"
+
+msgid "Only you can see this"
+msgstr "Vous seul pouvez voir ceci"
+
+msgid "Only you can see this — this server does not support game activity"
+msgstr "Vous seul pouvez voir ceci — ce serveur ne prend pas en charge l’activité de jeu"
+
+msgid "Open folder"
+msgstr "Ouvrir le dossier"
+
+msgid "Open template document"
+msgstr "Ouvrir le document du modèle"
+
+msgid "Open the set-up again: the secret is gone."
+msgstr "Recommencez la configuration : le secret a disparu."
+
+msgid "Opens your system's screen sharing dialog"
+msgstr "Ouvre la fenêtre de partage d’écran de votre système"
+
+msgid "Other people can only see your current UTC offset when you choose to share profile local time. They do not see your exact time zone identifier, such as America/New_York. Fluxer stores that identifier only so the offset can update automatically when daylight saving time changes."
+msgstr "Les autres ne peuvent voir votre décalage UTC actuel que si vous choisissez de partager l’heure locale de votre profil. Ils ne voient pas l’identifiant exact de votre fuseau horaire, comme America/New_York. Fluxer ne stocke cet identifiant que pour que le décalage se mette à jour automatiquement lors des changements d’heure."
+
+msgid "Other settings"
+msgstr "Autres paramètres"
+
+msgid "Others see 'Playing <game>' and since when. For Steam games, Flaxative also tells the server which Steam game it is, so its icon can be shown. Nothing else is sent."
+msgstr "Les autres voient « Joue à <jeu> » et depuis quand. Pour les jeux Steam, Flaxative indique aussi au serveur de quel jeu Steam il s’agit, afin d’afficher son icône. Rien d’autre n’est envoyé."
+
+msgid "Others see 'Playing <game>' and since when. Nothing else is sent."
+msgstr "Les autres voient « Joue à <jeu> » et depuis quand. Rien d’autre n’est envoyé."
+
+msgid "Overlay"
+msgstr "Overlay"
+
+msgid "Packets lost"
+msgstr "Paquets perdus"
+
+msgid "Paste a {theOtherPlatform} template link to import its structure into a new community."
+msgstr "Collez un lien de modèle {theOtherPlatform} pour importer sa structure dans une nouvelle communauté."
+
+msgid "Paste from clipboard"
+msgstr "Coller depuis le presse-papiers"
+
+msgid "Paste the password reset link an admin of this instance gave you."
+msgstr "Collez le lien de réinitialisation du mot de passe qu’un admin de cette instance vous a donné."
+
+msgid "Path to an MP3, OGG, M4A or WAV file, or drop one here"
+msgstr "Chemin vers un fichier MP3, OGG, M4A ou WAV, ou déposez-en un ici"
+
+msgid "Pause preview when Fluxer isn’t focused"
+msgstr "Mettre l’aperçu en pause lorsque Fluxer n’est pas au premier plan"
+
+msgid "Pearl"
+msgstr "Perle"
+
+msgid "People using the web app don't see game activity yet."
+msgstr "Les personnes qui utilisent l’application web ne voient pas encore l’activité de jeu."
+
+msgid "People who already loaded it may still have a copy."
+msgstr "Les personnes qui l’ont déjà chargée peuvent encore en avoir une copie."
+
+msgid "Permissions Fluxer doesn't have: {listed}"
+msgstr "Permissions que Fluxer n’a pas : {listed}"
+
+msgid "Personal Notes"
+msgstr "Notes personnelles"
+
+msgid "Personal name banners are not available on this connection right now."
+msgstr "Les bannières de nom personnelles ne sont pas disponibles sur cette connexion pour le moment."
+
+msgid "Pick a date after the after date."
+msgstr "Choisissez une date postérieure à la date « après »."
+
+msgid "Pick a program that is running now. Flaxative shows it as a game whenever it runs."
+msgstr "Choisissez un programme en cours d’exécution. Flaxative l’affiche comme un jeu chaque fois qu’il s’exécute."
+
+msgid "Playing"
+msgstr "En jeu"
+
+msgid "Playing {name}"
+msgstr "Joue à {name}"
+
+msgid "Please do not the Fluxer."
+msgstr "Veuillez ne pas le Fluxer."
+
+msgid "Please enjoy this loading quote while you wait."
+msgstr "Profitez de cette citation de chargement en attendant."
+
+msgid "Please enter a URL."
+msgstr "Veuillez saisir une URL."
+
+msgid "Please fill out this field."
+msgstr "Veuillez remplir ce champ."
+
+msgid "Polish (Poland)"
+msgstr "Polonais (Pologne)"
+
+msgid "Pong!"
+msgstr "Pong !"
+
+msgid "Posts show up here once they are archived."
+msgstr "Les publications apparaissent ici une fois archivées."
+
+msgid "Prefer hardware (experimental)"
+msgstr "Préférer le matériel (expérimental)"
+
+msgid "Press a key or mouse button to bind. Escape cancels."
+msgstr "Appuyez sur une touche ou un bouton de souris pour l’associer. Échap pour annuler."
+
+msgid "Press a shortcut…"
+msgstr "Appuyez sur un raccourci…"
+
+msgid "Preview of your banner, cut to 5:1 from the middle"
+msgstr "Aperçu de votre bannière, recadrée au format 5:1 depuis le centre"
+
+msgid "Push-to-talk only works while {productName} is focused because your desktop didn't set up system-wide shortcuts."
+msgstr "« Appuyer pour parler » ne fonctionne que lorsque {productName} est au premier plan, car votre bureau n’a pas configuré de raccourcis système."
+
+msgid "Push-to-talk only works while {productName} is focused until you set up system-wide shortcuts."
+msgstr "« Appuyer pour parler » ne fonctionne que lorsque {productName} est au premier plan tant que vous n’avez pas configuré de raccourcis système."
+
+msgid "Quality limit"
+msgstr "Limite de qualité"
+
+msgid "Read messages aloud with a lifelike voice that runs on this device. The voice model (92 MB) downloads the first time it is needed."
+msgstr "Lire les messages à voix haute avec une voix naturelle qui fonctionne sur cet appareil. Le modèle de voix (92 Mo) est téléchargé la première fois qu’il est nécessaire."
+
+msgid "Reading the picture…"
+msgstr "Lecture de l’image…"
+
+msgid "Reading the statistics…"
+msgstr "Lecture des statistiques…"
+
+msgid "Recipients will be taken to"
+msgstr "Les destinataires arriveront dans"
+
+msgid "Registration is currently closed. Use a registration link from an admin to create an account."
+msgstr "Les inscriptions sont actuellement fermées. Utilisez un lien d’inscription fourni par un admin pour créer un compte."
+
+msgid "Reject"
+msgstr "Refuser"
+
+msgid "Releases marked stable by hand."
+msgstr "Versions marquées comme stables manuellement."
+
+msgid "Remember to hydrate! Or don't, I'm not the boss of you."
+msgstr "N’oubliez pas de vous hydrater ! Ou pas, je ne suis pas votre patron."
+
+msgid "Remove account"
+msgstr "Retirer le compte"
+
+msgid "Remove built-in banner"
+msgstr "Retirer la bannière intégrée"
+
+msgid "Remove flag"
+msgstr "Retirer le drapeau"
+
+msgid "Remove tag"
+msgstr "Retirer le tag"
+
+msgid "Remove the followed channels posting here before converting it to an announcement channel."
+msgstr "Retirez les salons suivis qui publient ici avant de le convertir en salon d’annonces."
+
+msgid "Remove these from @everyone"
+msgstr "Retirer ces permissions à @everyone"
+
+msgid "Remove this account"
+msgstr "Retirer ce compte"
+
+msgid "Remove when you first bought {product} from your badge"
+msgstr "Retirer de votre badge la date de votre premier achat de {product}"
+
+msgid "Remove {name}"
+msgstr "Retirer {name}"
+
+msgid "Removed Herobrine."
+msgstr "Herobrine supprimé."
+
+msgid "Replace…"
+msgstr "Remplacer…"
+
+msgid "Replacing…"
+msgstr "Remplacement…"
+
+msgid "Requires Plutonium"
+msgstr "Nécessite Plutonium"
+
+msgid "Reset banner and font"
+msgstr "Réinitialiser la bannière et la police"
+
+msgid "Reset banner, font and flag"
+msgstr "Réinitialiser la bannière, la police et le drapeau"
+
+msgid "Resetting your password…"
+msgstr "Réinitialisation de votre mot de passe…"
+
+msgid "Restart"
+msgstr "Redémarrer"
+
+msgid "Restart to update?"
+msgstr "Redémarrer pour mettre à jour ?"
+
+msgid "Revoked ban for {username}"
+msgstr "Bannissement de {username} révoqué"
+
+msgid "Roles with Administrator: {roles}"
+msgstr "Rôles avec Administrateur : {roles}"
+
+msgid "Romanian (Romania)"
+msgstr "Roumain (Roumanie)"
+
+msgid "Round trip"
+msgstr "Aller-retour"
+
+msgid "Run the installer once to install {productName}; after that it updates itself."
+msgstr "Exécutez le programme d’installation une fois pour installer {productName} ; ensuite, il se met à jour tout seul."
+
+msgid "Russian (Russia)"
+msgstr "Russe (Russie)"
+
+msgctxt "calendar-weekday-short"
+msgid "Sa"
+msgstr "sa"
+
+msgid "Same as output device"
+msgstr "Identique au périphérique de sortie"
+
+msgid "Save without it"
+msgstr "Enregistrer sans"
+
+msgid "Save without the flag"
+msgstr "Enregistrer sans le drapeau"
+
+msgid "Saved to Downloads:"
+msgstr "Enregistré dans Téléchargements :"
+
+msgid "Saved:"
+msgstr "Enregistré :"
+
+msgid "Search countries and regions"
+msgstr "Rechercher des pays et régions"
+
+msgid "Search emoji"
+msgstr "Rechercher des emojis"
+
+msgid "Search running programs"
+msgstr "Rechercher des programmes en cours d’exécution"
+
+msgid "See this channel. Denying it for @everyone makes the channel private."
+msgstr "Voir ce salon. Refuser cette permission pour @everyone rend le salon privé."
+
+msgid "Send voice messages"
+msgstr "Envoyer des messages vocaux"
+
+msgid "Sensitivity"
+msgstr "Sensibilité"
+
+msgctxt "calendar-month-short"
+msgid "Sep"
+msgstr "sept."
+
+msgctxt "calendar-month"
+msgid "September"
+msgstr "septembre"
+
+msgid "Serbian (Serbia)"
+msgstr "Serbe (Serbie)"
+
+msgid "Set voice channel status"
+msgstr "Définir le statut du salon vocal"
+
+msgid "Set your time zone once so Fluxer can keep your UTC offset current when daylight saving time changes. Other people can only see your UTC offset, not your exact time zone identifier."
+msgstr "Définissez votre fuseau horaire une seule fois pour que Fluxer garde votre décalage UTC à jour lors des changements d’heure. Les autres ne peuvent voir que votre décalage UTC, pas l’identifiant exact de votre fuseau horaire."
+
+msgid "Share a capture device…"
+msgstr "Partager un périphérique de capture…"
+
+msgid "Sharp text at 720p, up to 30 FPS"
+msgstr "Texte net en 720p, jusqu’à 30 ips"
+
+msgid "Sharp text at up to 4K, up to 15 FPS"
+msgstr "Texte net jusqu’en 4K, jusqu’à 15 ips"
+
+msgid "Shortcut badges"
+msgstr "Badges de raccourcis"
+
+msgid "Shortcut conflicts"
+msgstr "Conflits de raccourcis"
+
+msgid "Shortcuts are paused while recording."
+msgstr "Les raccourcis sont en pause pendant l’enregistrement."
+
+msgid "Shortcuts don't reach a window running as administrator unless Flaxative runs as administrator too."
+msgstr "Les raccourcis n’atteignent pas une fenêtre exécutée en tant qu’administrateur, sauf si Flaxative est aussi exécuté en tant qu’administrateur."
+
+msgid "Show"
+msgstr "Afficher"
+
+msgid "Show a preview"
+msgstr "Afficher un aperçu"
+
+msgid "Show a voice overlay over games"
+msgstr "Afficher un overlay vocal par-dessus les jeux"
+
+msgid "Show all ({count})"
+msgstr "Tout afficher ({count})"
+
+msgid "Show all changes"
+msgstr "Afficher toutes les modifications"
+
+msgid "Show archived posts"
+msgstr "Afficher les publications archivées"
+
+msgid "Show as activity"
+msgstr "Afficher comme activité"
+
+msgid "Show banners from other communities"
+msgstr "Afficher les bannières d’autres communautés"
+
+msgid "Show camera and stream marks"
+msgstr "Afficher les indicateurs de caméra et de diffusion"
+
+msgid "Show community tags"
+msgstr "Afficher les tags de communauté"
+
+msgid "Show fewer changes"
+msgstr "Afficher moins de modifications"
+
+msgid "Show flag banners"
+msgstr "Afficher les bannières de drapeau"
+
+msgid "Show how long I've been playing"
+msgstr "Afficher depuis combien de temps je joue"
+
+msgid "Show in screen captures"
+msgstr "Afficher dans les captures d’écran"
+
+msgid "Show keyboard shortcuts list"
+msgstr "Afficher la liste des raccourcis clavier"
+
+msgid "Show large"
+msgstr "Afficher en grand"
+
+msgid "Show less"
+msgstr "Afficher moins"
+
+msgid "Show member name styles"
+msgstr "Afficher les styles de nom des membres"
+
+msgid "Show members' own banners"
+msgstr "Afficher les bannières personnelles des membres"
+
+msgid "Show myself"
+msgstr "M’afficher"
+
+msgid "Show other communities' tags"
+msgstr "Afficher les tags d’autres communautés"
+
+msgid "Show the ID of each voice connection next to people in calls and in voice channels. With it off, each device is named by its type instead."
+msgstr "Afficher l’ID de chaque connexion vocale à côté des personnes dans les appels et les salons vocaux. Si cette option est désactivée, chaque appareil est plutôt désigné par son type."
+
+msgid "Show the full-color Flaxative icon instead of a monochrome one that matches your taskbar."
+msgstr "Afficher l’icône Flaxative en couleur plutôt qu’une icône monochrome assortie à votre barre des tâches."
+
+msgid "Show what I'm playing to others"
+msgstr "Montrer aux autres à quoi je joue"
+
+msgid "Show when someone joins or leaves"
+msgstr "Afficher quand quelqu’un rejoint ou quitte"
+
+msgid "Showing or sharing video"
+msgstr "Montrer ou partager une vidéo"
+
+msgid "Showing {displayed} of {totalCount, plural, one {{total} total member} other {{total} total members}}"
+msgstr "Affichage de {displayed} sur {totalCount, plural, one {{total} membre au total} many {{total} membres au total} other {{total} membres au total}}"
+
+msgid "Sign in at {host} in your browser and approve this app. Check that the page shows this code:"
+msgstr "Connectez-vous sur {host} dans votre navigateur et approuvez cette application. Vérifiez que la page affiche ce code :"
+
+msgid "Skip the system leave notice — nobody gets pinged."
+msgstr "Ignorer l’avis de départ du système — personne n’est notifié."
+
+msgid "Slovak (Slovakia)"
+msgstr "Slovaque (Slovaquie)"
+
+msgid "Slovenian (Slovenia)"
+msgstr "Slovène (Slovénie)"
+
+msgid "Slow down — wait a moment before trying again."
+msgstr "Doucement — attendez un instant avant de réessayer."
+
+msgid "Slow mode lowered to 6 hours in {count, plural, one {# channel} other {# channels}}"
+msgstr "Mode lent abaissé à 6 heures dans {count, plural, one {# salon} many {# salons} other {# salons}}"
+
+msgid "Smooth 30 FPS at up to 720p"
+msgstr "30 ips fluides jusqu’en 720p"
+
+msgid "Smooth 60 FPS at up to 1440p"
+msgstr "60 ips fluides jusqu’en 1440p"
+
+msgid "Some name fonts are off for now: Flaxative did not close properly the last two times it showed them."
+msgstr "Certaines polices de nom sont désactivées pour l’instant : Flaxative ne s’est pas fermé correctement les deux dernières fois qu’il les a affichées."
+
+msgid "Sound file"
+msgstr "Fichier audio"
+
+msgid "Sound file must be {size} MB or smaller."
+msgstr "Le fichier audio doit faire {size} Mo ou moins."
+
+msgid "Sound must be an MP3, OGG, M4A or WAV file."
+msgstr "Le son doit être un fichier MP3, OGG, M4A ou WAV."
+
+msgid "Sound name must be between {min} and {max} characters."
+msgstr "Le nom du son doit comporter entre {min} et {max} caractères."
+
+msgid "Sound uploaded."
+msgstr "Son importé."
+
+msgid "Sounds and streams output device"
+msgstr "Périphérique de sortie des sons et des diffusions"
+
+msgid "Space City"
+msgstr "Space City"
+
+msgid "Spanish (Argentina)"
+msgstr "Espagnol (Argentine)"
+
+msgid "Spanish (Chile)"
+msgstr "Espagnol (Chili)"
+
+msgid "Spanish (Colombia)"
+msgstr "Espagnol (Colombie)"
+
+msgid "Spanish (United States)"
+msgstr "Espagnol (États-Unis)"
+
+msgid "Speak"
+msgstr "Parler"
+
+msgid "Speak now. Press Stop when you are done — you can trim afterwards."
+msgstr "Parlez maintenant. Appuyez sur « Arrêter » quand vous avez terminé — vous pourrez raccourcir ensuite."
+
+msgid "Stable"
+msgstr "Stable"
+
+msgid "Stable ({0})"
+msgstr "Stable ({0})"
+
+msgid "Starfield"
+msgstr "Champ d’étoiles"
+
+msgid "Steam app {id}"
+msgstr "Application Steam {id}"
+
+msgid "Stop showing games"
+msgstr "Ne plus afficher les jeux"
+
+msgid "Stream button"
+msgstr "Bouton de diffusion"
+
+msgid "Stream details"
+msgstr "Détails de la diffusion"
+
+msgid "Stream hidden"
+msgstr "Diffusion masquée"
+
+msgid "Stream the game I'm playing"
+msgstr "Diffuser le jeu auquel je joue"
+
+msgid "Stream with"
+msgstr "Diffuser avec"
+
+msgid "Stream {name}"
+msgstr "Diffuser {name}"
+
+msgid "Streaming privacy is on."
+msgstr "La confidentialité de la diffusion est activée."
+
+msgid "String length must be between 1 and 100 characters."
+msgstr "La longueur doit être comprise entre 1 et 100 caractères."
+
+msgid "String length must be between 8 and 256 characters."
+msgstr "La longueur doit être comprise entre 8 et 256 caractères."
+
+msgctxt "calendar-weekday-short"
+msgid "Su"
+msgstr "di"
+
+msgid "Sunset"
+msgstr "Coucher de soleil"
+
+msgid "Suppress @everyone and @here"
+msgstr "Bloquer @everyone et @here"
+
+msgid "Swedish (Finland)"
+msgstr "Suédois (Finlande)"
+
+msgid "Swedish (Sweden)"
+msgstr "Suédois (Suède)"
+
+msgid "Swiss French"
+msgstr "Français suisse"
+
+msgid "Swiss High German"
+msgstr "Allemand standard suisse"
+
+msgid "Switch to"
+msgstr "Basculer vers"
+
+msgid "Sync shortcuts"
+msgstr "Synchroniser les raccourcis"
+
+msgid "Synthwave"
+msgstr "Synthwave"
+
+msgid "System-wide shortcuts"
+msgstr "Raccourcis système"
+
+msgid "System-wide shortcuts are on."
+msgstr "Les raccourcis système sont activés."
+
+msgid "System-wide shortcuts could not be set up."
+msgstr "Les raccourcis système n’ont pas pu être configurés."
+
+msgid "Tag text"
+msgstr "Texte du tag"
+
+msgid "Take this member's banner and name font off in this community? They can choose them again."
+msgstr "Retirer la bannière et la police de nom de ce membre dans cette communauté ? Il pourra les choisir à nouveau."
+
+msgid "Take {member}'s banner and name font off in this community? They can choose them again."
+msgstr "Retirer la bannière et la police de nom de {member} dans cette communauté ? Ce membre pourra les choisir à nouveau."
+
+msgid "Template link"
+msgstr "Lien du modèle"
+
+msgid "Templates hold no messages, members, emoji, stickers or server icon."
+msgstr "Les modèles ne contiennent ni messages, ni membres, ni emojis, ni stickers, ni icône de serveur."
+
+msgctxt "calendar-weekday-short"
+msgid "Th"
+msgstr "je"
+
+msgid "Thai (Thailand)"
+msgstr "Thaï (Thaïlande)"
+
+msgid "That badge isn't a single emoji. Pick another one."
+msgstr "Ce badge n’est pas un emoji unique. Choisissez-en un autre."
+
+msgid "That banner is no longer available."
+msgstr "Cette bannière n’est plus disponible."
+
+msgid "That banner or font is no longer available."
+msgstr "Cette bannière ou cette police n’est plus disponible."
+
+msgid "That community has no tag any more."
+msgstr "Cette communauté n’a plus de tag."
+
+msgid "That emoji isn't one of this community's any more. Pick another badge."
+msgstr "Cet emoji ne fait plus partie de cette communauté. Choisissez un autre badge."
+
+msgid "The URL includes your access token. Regenerating the token disconnects apps that use the current one."
+msgstr "L’URL contient votre jeton d’accès. Régénérer le jeton déconnecte les applications qui utilisent le jeton actuel."
+
+msgid "The community was created, but Flaxative couldn't check that everything in the template is in it."
+msgstr "La communauté a été créée, mais Flaxative n’a pas pu vérifier qu’elle contient tout ce que prévoit le modèle."
+
+msgid "The community was created, but not everything in the template is in it: {channels} of {expectedChannels} channels and {roles} of {expectedRoles} roles (@everyone included)."
+msgstr "La communauté a été créée, mais elle ne contient pas tout ce que prévoit le modèle : {channels} salons sur {expectedChannels} et {roles} rôles sur {expectedRoles} (@everyone compris)."
+
+msgid "The community wasn't created: {reason} Nothing was created, so you can try again."
+msgstr "La communauté n’a pas été créée : {reason} Rien n’a été créé, vous pouvez donc réessayer."
+
+msgid "The download did not match the release and was deleted."
+msgstr "Le téléchargement ne correspondait pas à la version publiée et a été supprimé."
+
+msgid "The encoder of the GPU picked under Encoding GPU couldn't start for this screen share, so it uses the software encoder."
+msgstr "L’encodeur du GPU choisi sous « GPU d’encodage » n’a pas pu démarrer pour ce partage d’écran, l’encodeur logiciel est donc utilisé."
+
+msgid "The game's name"
+msgstr "Le nom du jeu"
+
+msgid "The hardware encoder couldn't start for this screen share, so it uses the software encoder. Prefer hardware works like Automatic for now."
+msgstr "L’encodeur matériel n’a pas pu démarrer pour ce partage d’écran, l’encodeur logiciel est donc utilisé. « Préférer le matériel » fonctionne comme « Automatique » pour l’instant."
+
+msgid "The hardware encoder failed its check or stopped working, so this screen share uses another encoder (the software encoder if no other works). To always use the software encoder, set Encoder path to Prefer software under Settings → Advanced → Media → Screen share encoder controls."
+msgstr "L’encodeur matériel a échoué à sa vérification ou a cessé de fonctionner : ce partage d’écran utilise donc un autre encodeur (l’encodeur logiciel si aucun autre ne fonctionne). Pour toujours utiliser l’encodeur logiciel, réglez « Chemin de l’encodeur » sur « Préférer le logiciel » dans Paramètres → Avancé → Médias → Commandes de l’encodeur de partage d’écran."
+
+msgid "The hardware encoder was given up: {reason}."
+msgstr "L’encodeur matériel a été abandonné : {reason}."
+
+msgid "The instance's answer to the browser sign-in was not understood."
+msgstr "La réponse de l’instance à la connexion par navigateur n’a pas été comprise."
+
+msgid "The language changed on this device, but your account could not be updated."
+msgstr "La langue a été modifiée sur cet appareil, mais votre compte n’a pas pu être mis à jour."
+
+msgid "The name must be between 2 and 32 characters."
+msgstr "Le nom doit comporter entre 2 et 32 caractères."
+
+msgid "The natural voice couldn't start on this device."
+msgstr "La voix naturelle n’a pas pu démarrer sur cet appareil."
+
+msgid "The overlay could not start."
+msgstr "L’overlay n’a pas pu démarrer."
+
+msgid "The overlay does not work in a gamescope session (Steam Deck Game Mode) yet."
+msgstr "L’overlay ne fonctionne pas encore dans une session gamescope (mode Jeu du Steam Deck)."
+
+msgid "The overlay is not available on GNOME."
+msgstr "L’overlay n’est pas disponible sur GNOME."
+
+msgid "The overlay is turned off by the --no-overlay option."
+msgstr "L’overlay est désactivé par l’option --no-overlay."
+
+msgid "The overlay is turned off for this run of Flaxative."
+msgstr "L’overlay est désactivé pour cette exécution de Flaxative."
+
+msgid "The overlay stopped after an error: {reason}. Turn it off and on again to retry."
+msgstr "L’overlay s’est arrêté après une erreur : {reason}. Désactivez-le puis réactivez-le pour réessayer."
+
+msgid "The overlay stopped after an internal error."
+msgstr "L’overlay s’est arrêté après une erreur interne."
+
+msgid "The real Fluxer was the friends we made along the way."
+msgstr "Le vrai Fluxer, c’étaient les amis qu’on s’est faits en chemin."
+
+msgid "The server didn't answer, so the community may or may not have been created. Check your community list before trying again."
+msgstr "Le serveur n’a pas répondu : la communauté a peut-être été créée, ou peut-être pas. Vérifiez votre liste de communautés avant de réessayer."
+
+msgid "The server refused this tag. Check the text, and pick an invite that never expires and has no use limit."
+msgstr "Le serveur a refusé ce tag. Vérifiez le texte et choisissez une invitation qui n’expire jamais et n’a pas de limite d’utilisations."
+
+msgid "The sign-in request expired before your browser approved it. Start again."
+msgstr "La demande de connexion a expiré avant que votre navigateur ne l’approuve. Recommencez."
+
+msgid "The small community tag after members' names, everywhere they are shown."
+msgstr "Le petit tag de communauté après le nom des membres, partout où il s’affiche."
+
+msgid "The stream's audio device was disconnected."
+msgstr "Le périphérique audio de la diffusion a été déconnecté."
+
+msgid "The tag card shows \"Join\" with this invite."
+msgstr "La carte du tag affiche « Rejoindre » avec cette invitation."
+
+msgid "The update could not be downloaded. Try again from the update button when your connection is stable."
+msgstr "La mise à jour n’a pas pu être téléchargée. Réessayez depuis le bouton de mise à jour quand votre connexion sera stable."
+
+msgid "The username {tag} is already taken. Continuing will reroll your tag automatically."
+msgstr "Le nom d’utilisateur {tag} est déjà pris. Si vous continuez, votre tag sera automatiquement régénéré."
+
+msgid "The window follows {label}."
+msgstr "La fenêtre suit {label}."
+
+msgid "The {channel} channel is at {latest}; you stay on {current} until it passes it."
+msgstr "Le canal {channel} est à {latest} ; vous restez sur {current} jusqu’à ce qu’il la dépasse."
+
+msgid "Their own banner is blocked here, and so is any picture they upload in its place."
+msgstr "Sa propre bannière est bloquée ici, tout comme toute image importée pour la remplacer."
+
+msgid "There are no active posts"
+msgstr "Il n’y a aucune publication active"
+
+msgid "There are no archived posts"
+msgstr "Il n’y a aucune publication archivée"
+
+msgid "There is no cloud... only other people's computers."
+msgstr "Il n’y a pas de cloud... seulement les ordinateurs des autres."
+
+msgid "There isn't enough free disk space to download the voice model, so your system voice is used for now."
+msgstr "Il n’y a pas assez d’espace disque libre pour télécharger le modèle de voix, la voix du système est donc utilisée pour l’instant."
+
+msgid "These banner settings are not available on this connection right now."
+msgstr "Ces paramètres de bannière ne sont pas disponibles sur cette connexion pour le moment."
+
+msgid "This account's second factor ({methods}) is one this app cannot ask for here. Sign in with your browser instead: select “Sign in with your browser” below."
+msgstr "La deuxième étape d’authentification de ce compte ({methods}) ne peut pas être demandée par cette application ici. Connectez-vous plutôt avec votre navigateur : sélectionnez « Se connecter avec votre navigateur » ci-dessous."
+
+msgid "This account's second factor is a passkey or security key, which this app cannot use here. Recover the account in the web app, in your browser; then sign in here with “Sign in with your browser”."
+msgstr "La deuxième étape d’authentification de ce compte est une clé d’accès ou une clé de sécurité, que cette application ne peut pas utiliser ici. Récupérez le compte dans l’application web, dans votre navigateur, puis connectez-vous ici avec « Se connecter avec votre navigateur »."
+
+msgid "This account's second factor is a passkey or security key, which this app cannot use here. Sign in with your browser instead: select “Sign in with your browser” below, and your browser will ask for your passkey."
+msgstr "La deuxième étape d’authentification de ce compte est une clé d’accès ou une clé de sécurité, que cette application ne peut pas utiliser ici. Connectez-vous plutôt avec votre navigateur : sélectionnez « Se connecter avec votre navigateur » ci-dessous, et votre navigateur vous demandera votre clé d’accès."
+
+msgid "This app stopped checking whether your browser approved the sign-in. Your code still works. {stalled}"
+msgstr "Cette application a cessé de vérifier si votre navigateur a approuvé la connexion. Votre code fonctionne toujours. {stalled}"
+
+msgid "This category already contains the maximum of 50 channels."
+msgstr "Cette catégorie contient déjà le maximum de 50 salons."
+
+msgid "This channel requires end-to-end encryption, which is experimental in this client. Enable it in Advanced settings."
+msgstr "Ce salon exige le chiffrement de bout en bout, qui est expérimental dans ce client. Activez-le dans les paramètres avancés."
+
+msgid "This community"
+msgstr "Cette communauté"
+
+msgid "This community already has {count, plural, one {# sound} other {# sounds}}."
+msgstr "Cette communauté a déjà {count, plural, one {# son} many {# sons} other {# sons}}."
+
+msgid "This community blocks that banner."
+msgstr "Cette communauté bloque cette bannière."
+
+msgid "This community blocks this banner."
+msgstr "Cette communauté bloque cette bannière."
+
+msgid "This community blocks your banner."
+msgstr "Cette communauté bloque votre bannière."
+
+msgid "This community has no banners yet."
+msgstr "Cette communauté n’a pas encore de bannières."
+
+msgid "This community has reached its maximum member limit and is not accepting new members at this time."
+msgstr "Cette communauté a atteint sa limite maximale de membres et n’accepte pas de nouveaux membres pour le moment."
+
+msgid "This community is not available."
+msgstr "Cette communauté n’est pas disponible."
+
+msgid "This community no longer has a tag."
+msgstr "Cette communauté n’a plus de tag."
+
+msgid "This community's banners could not be loaded."
+msgstr "Les bannières de cette communauté n’ont pas pu être chargées."
+
+msgid "This copy of {productName} was not started from an AppImage, so it can't update itself. Use the downloaded AppImage instead."
+msgstr "Cette copie de {productName} n’a pas été lancée depuis une AppImage, elle ne peut donc pas se mettre à jour elle-même. Utilisez plutôt l’AppImage téléchargée."
+
+msgid "This desktop doesn't offer system-wide shortcuts. Push-to-talk only works while {productName} is focused."
+msgstr "Ce bureau ne propose pas de raccourcis système. « Appuyer pour parler » ne fonctionne que lorsque {productName} est au premier plan."
+
+msgid "This desktop doesn't offer system-wide shortcuts. Shortcuts still work while {productName} is focused."
+msgstr "Ce bureau ne propose pas de raccourcis système. Les raccourcis fonctionnent quand même lorsque {productName} est au premier plan."
+
+msgid "This desktop offers no way to show a window above a game."
+msgstr "Ce bureau ne permet pas d’afficher une fenêtre par-dessus un jeu."
+
+msgid "This device has no video format Flaxative can read."
+msgstr "Cet appareil n’a aucun format vidéo que Flaxative peut lire."
+
+msgid "This device is being streamed. Stop the stream to use it as your camera."
+msgstr "Cet appareil est en cours de diffusion. Arrêtez la diffusion pour l’utiliser comme caméra."
+
+msgid "This feature cannot be toggled."
+msgstr "Cette fonctionnalité ne peut pas être activée ou désactivée."
+
+msgid "This file is longer than 10 minutes. Only its first 10 minutes can be trimmed."
+msgstr "Ce fichier dure plus de 10 minutes. Seules ses 10 premières minutes peuvent être raccourcies."
+
+msgid "This image could not be loaded."
+msgstr "Cette image n’a pas pu être chargée."
+
+msgid "This instance asked for a captcha check that the client could not complete. Try again; if it keeps failing, the instance may use a captcha this client does not support."
+msgstr "Cette instance a demandé une vérification captcha que le client n’a pas pu effectuer. Réessayez ; si l’échec persiste, l’instance utilise peut-être un captcha que ce client ne prend pas en charge."
+
+msgid "This instance does not offer signing in with a browser."
+msgstr "Cette instance ne propose pas la connexion par navigateur."
+
+msgid "This instance does not publish a web address this app can open, so sign-in cannot be handed to a browser."
+msgstr "Cette instance ne publie pas d’adresse web que cette application peut ouvrir : la connexion ne peut donc pas être confiée à un navigateur."
+
+msgid "This instance has no soundboard."
+msgstr "Cette instance n’a pas de boîte à sons."
+
+msgid "This instance says its API is at {api}, not at the address this app talks to, so sign-in cannot be handed to a browser safely. Instances that serve their API on a separate address are not supported for browser sign-in."
+msgstr "Cette instance indique que son API se trouve à {api}, et non à l’adresse à laquelle cette application s’adresse : la connexion ne peut donc pas être confiée à un navigateur en toute sécurité. Les instances qui servent leur API à une adresse distincte ne sont pas prises en charge pour la connexion par navigateur."
+
+msgid "This instance's browser sign-in is too old to be used safely. Ask its administrator to update it."
+msgstr "La connexion par navigateur de cette instance est trop ancienne pour être utilisée en toute sécurité. Demandez à son administrateur de la mettre à jour."
+
+msgid "This instance's web app at {host} could not be confirmed as this instance's, so sign-in cannot be handed to a browser. For an administrator: {host} must serve the instance's discovery document (/api/.well-known/fluxer) naming this instance's API."
+msgstr "L’application web de cette instance à {host} n’a pas pu être confirmée comme appartenant à cette instance : la connexion ne peut donc pas être confiée à un navigateur. Pour un administrateur : {host} doit servir le document de découverte de l’instance (/api/.well-known/fluxer) qui indique l’API de cette instance."
+
+msgid "This is a development build. It does not update itself."
+msgstr "Ceci est un build de développement. Il ne se met pas à jour tout seul."
+
+msgid "This is a new login location. The instance sent you an e-mail: open the link in it to authorize this IP address, then log in again."
+msgstr "Cet emplacement de connexion est nouveau. L’instance vous a envoyé un e-mail : ouvrez le lien qu’il contient pour autoriser cette adresse IP, puis reconnectez-vous."
+
+msgid "This isn't a password reset link. Paste the whole link."
+msgstr "Ce n’est pas un lien de réinitialisation de mot de passe. Collez le lien en entier."
+
+msgid "This picture has no preview. It can still be uploaded."
+msgstr "Cette image n’a pas d’aperçu. Elle peut quand même être importée."
+
+msgid "This reset link is for another instance ({host}). Open it on that instance's sign-in screen."
+msgstr "Ce lien de réinitialisation concerne une autre instance ({host}). Ouvrez-le sur l’écran de connexion de cette instance."
+
+msgid "This server does not support game activity. Games are still detected for the stream button and the overlay."
+msgstr "Ce serveur ne prend pas en charge l’activité de jeu. Les jeux sont toujours détectés pour le bouton de diffusion et l’overlay."
+
+msgid "This system does not let Flaxative see the programs you run."
+msgstr "Ce système ne permet pas à Flaxative de voir les programmes que vous lancez."
+
+msgid "This version of {productName} is too old to update itself. Install the new version from the downloaded file."
+msgstr "Cette version de {productName} est trop ancienne pour se mettre à jour elle-même. Installez la nouvelle version à partir du fichier téléchargé."
+
+msgid "This voice channel has reached its user limit. Try again later or join a different channel."
+msgstr "Ce salon vocal a atteint sa limite d’utilisateurs. Réessayez plus tard ou rejoignez un autre salon."
+
+msgid "This will remove the saved session for this account, and the drafts and other settings this computer keeps for it."
+msgstr "Cela supprimera la session enregistrée de ce compte, ainsi que les brouillons et autres paramètres que cet ordinateur conserve pour lui."
+
+msgid "This will revoke access for the selected {appCount, plural, one {application} other {applications}}. They will no longer be able to access your account."
+msgstr "Cela révoquera l’accès {appCount, plural, one {de l’application sélectionnée} many {des applications sélectionnées} other {des applications sélectionnées}}. Elles ne pourront plus accéder à votre compte."
+
+msgid "This {theOtherPlatform} template is too large to import."
+msgstr "Ce modèle {theOtherPlatform} est trop volumineux pour être importé."
+
+msgid "Timeout can't be longer than 365 days from now."
+msgstr "La restriction temporaire ne peut pas dépasser 365 jours à partir de maintenant."
+
+msgid "To connect or not to connect, that is the question."
+msgstr "Se connecter ou ne pas se connecter, telle est la question."
+
+msgid "To transfer ownership, go to Community settings > Overview and use the transfer ownership option."
+msgstr "Pour transférer la propriété, allez dans Paramètres de la communauté > Vue d’ensemble et utilisez l’option de transfert de propriété."
+
+msgid "Today"
+msgstr "Aujourd’hui"
+
+msgid "Toggle voice overlay"
+msgstr "Activer/désactiver l’overlay vocal"
+
+msgid "Toggle with {shortcut}"
+msgstr "Activer/désactiver avec {shortcut}"
+
+msgid "Too many accents on one letter."
+msgstr "Trop d’accents sur une même lettre."
+
+msgid "Too many sign-in attempts. Try again in a few minutes."
+msgstr "Trop de tentatives de connexion. Réessayez dans quelques minutes."
+
+msgid "Tooltip shortcuts"
+msgstr "Raccourcis des infobulles"
+
+msgid "Top left"
+msgstr "En haut à gauche"
+
+msgid "Top right"
+msgstr "En haut à droite"
+
+msgctxt "calendar-weekday-short"
+msgid "Tu"
+msgstr "ma"
+
+msgid "Turkish (Türkiye)"
+msgstr "Turc (Turquie)"
+
+msgid "Turned off in Windows settings."
+msgstr "Désactivé dans les paramètres de Windows."
+
+msgid "Turned off in your desktop's autostart settings."
+msgstr "Désactivé dans les paramètres de démarrage automatique de votre bureau."
+
+msgid "Two-factor authentication is required."
+msgstr "L’authentification à deux facteurs est requise."
+
+msgid "Ukrainian (Ukraine)"
+msgstr "Ukrainien (Ukraine)"
+
+msgid "Unable to decrypt loading quote."
+msgstr "Impossible de déchiffrer la citation de chargement."
+
+msgid "Unavailable"
+msgstr "Indisponible"
+
+msgid "Unfortunately, it doesn't run on regular unleaded gasoline. It requires something with a little more kick. Plutonium."
+msgstr "Malheureusement, il ne roule pas au sans-plomb ordinaire. Il lui faut quelque chose d’un peu plus costaud. Du plutonium."
+
+msgid "Unknown User"
+msgstr "Utilisateur inconnu"
+
+msgid "Unknown banner"
+msgstr "Bannière inconnue"
+
+msgid "Update channel"
+msgstr "Canal de mise à jour"
+
+msgid "Update failed"
+msgstr "Échec de la mise à jour"
+
+msgid "Update {appName} now"
+msgstr "Mettre à jour {appName} maintenant"
+
+msgid "Updates are not available on this platform."
+msgstr "Les mises à jour ne sont pas disponibles sur cette plateforme."
+
+msgid "Updates download in the background and install when you quit {productName}. Off: they download and install only when you click the update button."
+msgstr "Les mises à jour se téléchargent en arrière-plan et s’installent lorsque vous quittez {productName}. Désactivé : elles se téléchargent et s’installent uniquement lorsque vous cliquez sur le bouton de mise à jour."
+
+msgid "Updating… {percent}%"
+msgstr "Mise à jour… {percent} %"
+
+msgid "Upload banner…"
+msgstr "Importer une bannière…"
+
+msgid "Uploading..."
+msgstr "Envoi..."
+
+msgid "Uploading…"
+msgstr "Envoi…"
+
+msgid "Use @everyone/@here and @roles"
+msgstr "Utiliser @everyone/@here et @rôles"
+
+msgid "Use activities"
+msgstr "Utiliser les activités"
+
+msgid "Use application commands"
+msgstr "Utiliser les commandes d’application"
+
+msgid "Use external apps"
+msgstr "Utiliser des applications externes"
+
+msgid "Use headphones, or your microphone will pick it up."
+msgstr "Utilisez un casque, sinon votre micro le captera."
+
+msgid "Use in all communities"
+msgstr "Utiliser dans toutes les communautés"
+
+msgid "Use in all my communities"
+msgstr "Utiliser dans toutes mes communautés"
+
+msgid "Use the system title bar"
+msgstr "Utiliser la barre de titre du système"
+
+msgid "Used when your GPU encodes AV1 and every viewer can play it."
+msgstr "Utilisé lorsque votre GPU encode en AV1 et que tous les spectateurs peuvent le lire."
+
+msgid "User Settings"
+msgstr "Paramètres utilisateur"
+
+msgid "User starts streaming"
+msgstr "Un utilisateur commence une diffusion"
+
+msgid "User stops streaming"
+msgstr "Un utilisateur arrête une diffusion"
+
+msgid "Username must be 32 characters or fewer"
+msgstr "Le nom d’utilisateur doit comporter 32 caractères ou moins"
+
+msgid "Version {version} is available"
+msgstr "La version {version} est disponible"
+
+msgid "Version {version} is ready: restart to update"
+msgstr "La version {version} est prête : redémarrez pour mettre à jour"
+
+msgid "Vertical offset"
+msgstr "Décalage vertical"
+
+msgid "Vietnamese (Vietnam)"
+msgstr "Vietnamien (Viêt Nam)"
+
+msgid "View monetization analytics"
+msgstr "Voir les statistiques de monétisation"
+
+msgid "View server insights"
+msgstr "Voir les statistiques du serveur"
+
+msgid "Virtual background"
+msgstr "Arrière-plan virtuel"
+
+msgid "Voice and video shortcuts"
+msgstr "Raccourcis voix et vidéo"
+
+msgid "Voice detection"
+msgstr "Détection de la voix"
+
+msgid "Wait between messages. Members with \"Bypass slowmode\" can bypass this."
+msgstr "Attente entre les messages. Les membres ayant la permission « Ignorer le mode lent » ne sont pas concernés."
+
+msgid "Wait, hold on, I'm not ready yet!"
+msgstr "Attendez, une seconde, je ne suis pas encore prêt !"
+
+msgid "Waiting for your browser…"
+msgstr "En attente de votre navigateur…"
+
+msgctxt "calendar-weekday-short"
+msgid "We"
+msgstr "me"
+
+msgid "Wear it here"
+msgstr "La porter ici"
+
+msgid "Wear the tag of one of your communities after your name, everywhere."
+msgstr "Portez le tag de l’une de vos communautés après votre nom, partout."
+
+msgid "Welcome back to 2015!"
+msgstr "Bon retour en 2015 !"
+
+msgid "What's new in {installed}"
+msgstr "Nouveautés de la version {installed}"
+
+msgid "When"
+msgstr "Quand"
+
+msgid "When off, the overlay hides while you share a screen from Flaxative; on Wayland, during every share, since the system picker does not say whether you chose a screen or a window. When on, it stays, and viewers of a whole-screen share see it; window shares never include it. On Linux, other apps that record your whole screen will include the overlay."
+msgstr "Lorsque cette option est désactivée, l’overlay se masque pendant que vous partagez un écran depuis Flaxative ; sous Wayland, pendant chaque partage, car le sélecteur du système n’indique pas si vous avez choisi un écran ou une fenêtre. Lorsqu’elle est activée, il reste affiché et les spectateurs d’un partage d’écran entier le voient ; les partages de fenêtre ne l’incluent jamais. Sous Linux, les autres applications qui enregistrent tout votre écran incluront l’overlay."
+
+msgid "When off, the overlay hides while you share your screen from Flaxative. Other apps that record your screen will include it."
+msgstr "Lorsque cette option est désactivée, l’overlay se masque pendant que vous partagez votre écran depuis Flaxative. Les autres applications qui enregistrent votre écran l’incluront."
+
+msgid "When off, the overlay is left out of screenshots, recordings and screen shares, Flaxative's and other apps'."
+msgstr "Lorsque cette option est désactivée, l’overlay est exclu des captures d’écran, des enregistrements et des partages d’écran, ceux de Flaxative comme ceux des autres applications."
+
+msgid "When uploaded directly to Fluxer"
+msgstr "Lorsqu’il est importé directement sur Fluxer"
+
+msgid "Whenever I am in a call"
+msgstr "Chaque fois que je suis dans un appel"
+
+msgid "While push-to-talk is on, your shortcut controls your microphone, so the mute button is disabled."
+msgstr "Lorsque « Appuyer pour parler » est activé, votre raccourci contrôle votre micro : le bouton de sourdine est donc désactivé."
+
+msgid "While this is on, Flaxative reads the names of the programs running on this computer every 15 seconds to look for OBS or XSplit. It is off until you turn it on."
+msgstr "Lorsque cette option est activée, Flaxative lit les noms des programmes en cours d’exécution sur cet ordinateur toutes les 15 secondes pour rechercher OBS ou XSplit. Elle reste désactivée tant que vous ne l’activez pas."
+
+msgid "Worn by {count}"
+msgstr "Portée par {count}"
+
+msgid "Ya like Jazz?"
+msgstr "Vous aimez le jazz ?"
+
+msgid "Yesterday"
+msgstr "Hier"
+
+msgid "You are about to transfer ownership of this community to {name}. This action is irreversible and you will lose all owner privileges."
+msgstr "Vous êtes sur le point de transférer la propriété de cette communauté à {name}. Cette action est irréversible et vous perdrez tous vos privilèges de propriétaire."
+
+msgid "You are not in any community yet."
+msgstr "Vous n’êtes encore dans aucune communauté."
+
+msgid "You can change this once you're connected again."
+msgstr "Vous pourrez modifier cela une fois reconnecté."
+
+msgid "You can pick a dark or light theme and change colors and quick CSS in "
+msgstr "Vous pouvez choisir un thème sombre ou clair et modifier les couleurs et le CSS rapide dans "
+
+msgid "You can try again now."
+msgstr "Vous pouvez réessayer maintenant."
+
+msgid "You can't wear a community tag on this instance."
+msgstr "Vous ne pouvez pas porter de tag de communauté sur cette instance."
+
+msgid "You don't have the permissions required to perform this action."
+msgstr "Vous n’avez pas les permissions nécessaires pour effectuer cette action."
+
+msgid "You must enable 2FA on your account before requiring it for moderators."
+msgstr "Vous devez activer la 2FA sur votre compte avant de l’exiger pour les modérateurs."
+
+msgid "You need Manage Community to change its tag."
+msgstr "Vous devez avoir la permission « Gérer la communauté » pour modifier son tag."
+
+msgid "You need the \"Manage channels\" permission to edit these permissions."
+msgstr "Vous devez avoir la permission « Gérer les salons » pour modifier ces permissions."
+
+msgid "You need the \"Manage roles\" permission to edit these permissions"
+msgstr "Vous devez avoir la permission « Gérer les rôles » pour modifier ces permissions"
+
+msgid "You need the \"Manage roles\" permission to edit these permissions."
+msgstr "Vous devez avoir la permission « Gérer les rôles » pour modifier ces permissions."
+
+msgid "You need two-factor authentication enabled to perform this action."
+msgstr "Vous devez activer l’authentification à deux facteurs pour effectuer cette action."
+
+msgid "You're doing that too often. Try again in a moment."
+msgstr "Vous faites ça trop souvent. Réessayez dans un instant."
+
+msgid "You're doing that too often. Try again {when}."
+msgstr "Vous faites ça trop souvent. Réessayez {when}."
+
+msgid "You're not a member of that community any more."
+msgstr "Vous n’êtes plus membre de cette communauté."
+
+msgid "You're up to date"
+msgstr "Vous êtes à jour"
+
+msgid "You're up to date — {current}"
+msgstr "Vous êtes à jour — {current}"
+
+msgid "You've reached the end"
+msgstr "Vous êtes arrivé au bout"
+
+msgid "You've reached the maximum number of communities you can join ({maxCount, plural, one {{max} community} other {{max} communities}}). Leave a community before joining another one."
+msgstr "Vous avez atteint le nombre maximal de communautés que vous pouvez rejoindre ({maxCount, plural, one {{max} communauté} many {{max} communautés} other {{max} communautés}}). Quittez une communauté avant d’en rejoindre une autre."
+
+msgid "You've reached the maximum number of personal name banners."
+msgstr "Vous avez atteint le nombre maximal de bannières de nom personnelles."
+
+msgid "You've reached the maximum of {maxChannels} category channels."
+msgstr "Vous avez atteint le maximum de {maxChannels} catégories."
+
+msgid "You've reached the maximum of {maxChannels} community channels."
+msgstr "Vous avez atteint le maximum de {maxChannels} salons de communauté."
+
+msgid "You've reached the maximum of {maxRoles} community roles."
+msgstr "Vous avez atteint le maximum de {maxRoles} rôles de communauté."
+
+msgid "You've reached the maximum of {max} backgrounds. Remove one to add a new background."
+msgstr "Vous avez atteint le maximum de {max} arrière-plans. Supprimez-en un pour ajouter un nouvel arrière-plan."
+
+msgid "You've reached this voice channel's connection limit."
+msgstr "Vous avez atteint la limite de connexions de ce salon vocal."
+
+msgid "Your banner"
+msgstr "Votre bannière"
+
+msgid "Your banner could not be loaded."
+msgstr "Votre bannière n’a pas pu être chargée."
+
+msgid "Your banner, animated"
+msgstr "Votre bannière, animée"
+
+msgid "Your camera is being used by another app. Close it and try again."
+msgstr "Votre caméra est utilisée par une autre application. Fermez-la et réessayez."
+
+msgid "Your camera was disconnected."
+msgstr "Votre caméra a été déconnectée."
+
+msgid "Your community profile couldn't be loaded."
+msgstr "Votre profil dans la communauté n’a pas pu être chargé."
+
+msgid "Your desktop didn't set up system-wide shortcuts."
+msgstr "Votre bureau n’a pas configuré de raccourcis système."
+
+msgid "Your desktop does not report a reduced motion preference, so use the switch below."
+msgstr "Votre bureau n’indique pas de préférence de réduction des animations, utilisez donc l’interrupteur ci-dessous."
+
+msgid "Your desktop has no system tray. On GNOME, install the AppIndicator extension."
+msgstr "Votre bureau n’a pas de zone de notification. Sur GNOME, installez l’extension AppIndicator."
+
+msgid "Your desktop runs these shortcuts even while {productName} is not focused."
+msgstr "Votre bureau exécute ces raccourcis même lorsque {productName} n’est pas au premier plan."
+
+msgid "Your flag shows where communities show flag banners."
+msgstr "Votre drapeau s’affiche là où les communautés affichent les bannières de drapeau."
+
+msgid "Your instance doesn't allow personal banners on your account right now. It isn't shown anywhere."
+msgstr "Votre instance n’autorise pas les bannières personnelles sur votre compte pour le moment. Elle n’est affichée nulle part."
+
+msgid "Your new banner replaces this one in every community where you wear it."
+msgstr "Votre nouvelle bannière remplace celle-ci dans toutes les communautés où vous la portez."
+
+msgid "Your odds of landing on this particular loading quote were 1 in 40."
+msgstr "Vous aviez 1 chance sur 40 de tomber sur cette citation de chargement."
+
+msgid "Your old banner is still being removed. Try again in a moment."
+msgstr "Votre ancienne bannière est encore en cours de suppression. Réessayez dans un instant."
+
+msgid "Your password was changed. This account signs in with a security key, which this app cannot use yet: sign in with your new password in the web app, or on a device where your security key works."
+msgstr "Votre mot de passe a été modifié. Ce compte se connecte avec une clé de sécurité, que cette application ne peut pas encore utiliser : connectez-vous avec votre nouveau mot de passe dans l’application web, ou sur un appareil où votre clé de sécurité fonctionne."
+
+msgid "Your screen share stops and does not come back by itself: share again after the restart."
+msgstr "Votre partage d’écran s’arrête et ne reprend pas tout seul : partagez à nouveau après le redémarrage."
+
+msgid "Your session has expired. Log in again."
+msgstr "Votre session a expiré. Reconnectez-vous."
+
+msgid "Your settings could not be read or updated, so nothing you change now will be saved, and if you sign in again you will have to sign in at the next start too. Flaxative will try again the next time it starts."
+msgstr "Vos paramètres n’ont pas pu être lus ni mis à jour : rien de ce que vous modifiez maintenant ne sera enregistré, et si vous vous reconnectez, vous devrez aussi vous reconnecter au prochain démarrage. Flaxative réessaiera au prochain démarrage."
+
+msgid "Your settings file could not be read, so changes to settings and to your list of accounts won't be saved this time, and an account you add won't be kept. Flaxative will try again the next time it starts."
+msgstr "Votre fichier de paramètres n’a pas pu être lu : les modifications des paramètres et de votre liste de comptes ne seront pas enregistrées cette fois-ci, et un compte que vous ajoutez ne sera pas conservé. Flaxative réessaiera au prochain démarrage."
+
+msgid "Yours"
+msgstr "Les vôtres"
+
+msgid "[system message]"
+msgstr "[message système]"
+
+msgid "a hostname, e.g. example.com"
+msgstr "un nom d’hôte, p. ex. example.com"
+
+msgid "asc or desc"
+msgstr "asc ou desc"
+
+msgid "community guidelines"
+msgstr "règles de la communauté"
+
+msgid "decorations"
+msgstr "décorations"
+
+msgid "discrete"
+msgstr "dédié"
+
+msgid "embed"
+msgstr "intégration"
+
+msgid "exclude a hostname, e.g. example.com"
+msgstr "exclure un nom d’hôte, p. ex. example.com"
+
+msgid "exclude image, video, link, file, embed, sound, poll, sticker, or forward"
+msgstr "exclure image, video, link, file, embed, sound, poll, sticker ou forward"
+
+msgid "from <0>{guildName}</0>"
+msgstr "de <0>{guildName}</0>"
+
+msgid "image, video, link, file, embed, sound, poll, sticker, or forward"
+msgstr "image, video, link, file, embed, sound, poll, sticker ou forward"
+
+msgid "in a few seconds"
+msgstr "dans quelques secondes"
+
+msgid "integrated"
+msgstr "intégré"
+
+msgid "irreversible"
+msgstr "irréversible"
+
+msgid "native title bar"
+msgstr "barre de titre native"
+
+msgid "now"
+msgstr "maintenant"
+
+msgid "the call"
+msgstr "l’appel"
+
+msgid "the instance advertises an unusable gateway URL: {0}"
+msgstr "l’instance annonce une URL de passerelle inutilisable : {0}"
+
+msgid "the instance's endpoints are not known"
+msgstr "les points de terminaison de l’instance ne sont pas connus"
+
+msgid "timestamp or relevance"
+msgstr "timestamp ou relevance"
+
+msgid "title bar"
+msgstr "barre de titre"
+
+msgid "today"
+msgstr "aujourd’hui"
+
+msgid "tomorrow"
+msgstr "demain"
+
+msgid "too many requests right now."
+msgstr "trop de requêtes pour le moment."
+
+msgid "true or false"
+msgstr "true ou false"
+
+msgid "unknown type"
+msgstr "type inconnu"
+
+msgid "user, bot, or webhook"
+msgstr "user, bot ou webhook"
+
+msgid "whole system"
+msgstr "tout le système"
+
+msgid "window buttons"
+msgstr "boutons de fenêtre"
+
+msgid "{appName} - Unread messages"
+msgstr "{appName} - Messages non lus"
+
+msgid "{appName} - Unread messages: {count}"
+msgstr "{appName} - Messages non lus : {count}"
+
+msgid "{author} in #{name}"
+msgstr "{author} dans #{name}"
+
+msgid "{author}: "
+msgstr "{author} : "
+
+msgid "{channel} {product} {version} ({commit})"
+msgstr "{channel} {product} {version} ({commit})"
+
+msgid "{codec} (software encoder)"
+msgstr "{codec} (encodeur logiciel)"
+
+msgid "{community} doesn't show flag banners. Members here see the banner below instead."
+msgstr "{community} n’affiche pas les bannières de drapeau. Les membres ici voient plutôt la bannière ci-dessous."
+
+msgid "{community} doesn't show members' own banners. Members here see the banner below instead."
+msgstr "{community} n’affiche pas les bannières personnelles des membres. Les membres ici voient plutôt la bannière ci-dessous."
+
+msgid "{count, plural, =0 {No one is in voice} one {# person is in voice} other {# people are in voice}}"
+msgstr "{count, plural, =0 {Personne n’est en vocal} one {# personne est en vocal} many {# personnes sont en vocal} other {# personnes sont en vocal}}"
+
+msgid "{count, plural, =1 {[1 attachment]} other {[# attachments]}}"
+msgstr "{count, plural, =1 {[1 pièce jointe]} one {[# pièce jointe]} many {[# pièces jointes]} other {[# pièces jointes]}}"
+
+msgid "{count, plural, =1 {[embed]} other {[# embeds]}}"
+msgstr "{count, plural, =1 {[intégration]} one {[# intégration]} many {[# intégrations]} other {[# intégrations]}}"
+
+msgid "{count, plural, =1 {[sticker]} other {[# stickers]}}"
+msgstr "{count, plural, =1 {[sticker]} one {[# sticker]} many {[# stickers]} other {[# stickers]}}"
+
+msgid "{count, plural, one {# application} other {# applications}}"
+msgstr "{count, plural, one {# application} many {# applications} other {# applications}}"
+
+msgid "{count, plural, one {# channel permission} other {# channel permissions}} for roles the template doesn't have"
+msgstr "{count, plural, one {# permission de salon} many {# permissions de salon} other {# permissions de salon}} pour des rôles que le modèle n’a pas"
+
+msgid "{count, plural, one {# channel permission} other {# channel permissions}} for single members"
+msgstr "{count, plural, one {# permission de salon} many {# permissions de salon} other {# permissions de salon}} pour des membres individuels"
+
+msgid "{count, plural, one {# channel permission} other {# channel permissions}} past the limit of one channel"
+msgstr "{count, plural, one {# permission de salon} many {# permissions de salon} other {# permissions de salon}} au-delà de la limite d’un salon"
+
+msgid "{count, plural, one {# channel} other {# channels}} of a type Fluxer doesn't have: {listed}"
+msgstr "{count, plural, one {# salon} many {# salons} other {# salons}} d’un type que Fluxer n’a pas : {listed}"
+
+msgid "{count, plural, one {# channel} other {# channels}} past Fluxer's limit of {limit}"
+msgstr "{count, plural, one {# salon} many {# salons} other {# salons}} au-delà de la limite de {limit} de Fluxer"
+
+msgid "{count, plural, one {# channel} other {# channels}} placed outside any category"
+msgstr "{count, plural, one {# salon placé} many {# salons placés} other {# salons placés}} hors de toute catégorie"
+
+msgid "{count, plural, one {# community blocks this banner and was skipped.} other {# communities block this banner and were skipped.}}"
+msgstr "{count, plural, one {# communauté bloque cette bannière et a été ignorée.} many {# communautés bloquent cette bannière et ont été ignorées.} other {# communautés bloquent cette bannière et ont été ignorées.}}"
+
+msgid "{count, plural, one {# day ago} other {# days ago}}"
+msgstr "{count, plural, one {il y a # jour} many {il y a # jours} other {il y a # jours}}"
+
+msgid "{count, plural, one {# doesn't show banners from other communities.} other {# don't show banners from other communities.}}"
+msgstr "{count, plural, one {# n’affiche pas les bannières d’autres communautés.} many {# n’affichent pas les bannières d’autres communautés.} other {# n’affichent pas les bannières d’autres communautés.}}"
+
+msgid "{count, plural, one {# doesn't show members' own banners; your banner below shows there.} other {# don't show members' own banners; your banner below shows there.}}"
+msgstr "{count, plural, one {# n’affiche pas les bannières personnelles des membres ; votre bannière ci-dessous y est affichée.} many {# n’affichent pas les bannières personnelles des membres ; votre bannière ci-dessous y est affichée.} other {# n’affichent pas les bannières personnelles des membres ; votre bannière ci-dessous y est affichée.}}"
+
+msgid "{count, plural, one {# entry} other {# entries}} that couldn't be read"
+msgstr "{count, plural, one {# entrée illisible} many {# entrées illisibles} other {# entrées illisibles}}"
+
+msgid "{count, plural, one {# month ago} other {# months ago}}"
+msgstr "{count, plural, one {il y a # mois} many {il y a # mois} other {il y a # mois}}"
+
+msgid "{count, plural, one {# name} other {# names}} shortened to 100 characters"
+msgstr "{count, plural, one {# nom raccourci} many {# noms raccourcis} other {# noms raccourcis}} à 100 caractères"
+
+msgid "{count, plural, one {# permission value} other {# permission values}} that couldn't be read (read as none)"
+msgstr "{count, plural, one {# valeur de permission illisible} many {# valeurs de permission illisibles} other {# valeurs de permission illisibles}} (lues comme aucune)"
+
+msgid "{count, plural, one {# role} other {# roles}} past Fluxer's limit of {limit}"
+msgstr "{count, plural, one {# rôle} many {# rôles} other {# rôles}} au-delà de la limite de {limit} de Fluxer"
+
+msgid "{count, plural, one {# second ago} other {# seconds ago}}"
+msgstr "{count, plural, one {il y a # seconde} many {il y a # secondes} other {il y a # secondes}}"
+
+msgid "{count, plural, one {# stage channel} other {# stage channels}} will be created as voice channels"
+msgstr "{count, plural, one {# salon de conférence sera créé} many {# salons de conférence seront créés} other {# salons de conférence seront créés}} en tant que salon vocal"
+
+msgid "{count, plural, one {# topic} other {# topics}} shortened"
+msgstr "{count, plural, one {# sujet raccourci} many {# sujets raccourcis} other {# sujets raccourcis}}"
+
+msgid "{count, plural, one {# unknown permission} other {# unknown permissions}}"
+msgstr "{count, plural, one {# permission inconnue} many {# permissions inconnues} other {# permissions inconnues}}"
+
+msgid "{count, plural, one {# week ago} other {# weeks ago}}"
+msgstr "{count, plural, one {il y a # semaine} many {il y a # semaines} other {il y a # semaines}}"
+
+msgid "{count, plural, one {# year ago} other {# years ago}}"
+msgstr "{count, plural, one {il y a # an} many {il y a # ans} other {il y a # ans}}"
+
+msgid "{count, plural, one {Applied in # community.} other {Applied in # communities.}}"
+msgstr "{count, plural, one {Appliquée dans # communauté.} many {Appliquée dans # communautés.} other {Appliquée dans # communautés.}}"
+
+msgid "{count, plural, one {For # day} other {For # days}}"
+msgstr "{count, plural, one {Pendant # jour} many {Pendant # jours} other {Pendant # jours}}"
+
+msgid "{count, plural, one {For # hour} other {For # hours}}"
+msgstr "{count, plural, one {Pendant # heure} many {Pendant # heures} other {Pendant # heures}}"
+
+msgid "{count, plural, one {For # minute} other {For # minutes}}"
+msgstr "{count, plural, one {Pendant # minute} many {Pendant # minutes} other {Pendant # minutes}}"
+
+msgid "{count, plural, one {Not applied: # community blocks this banner.} other {Not applied: # communities block this banner.}}"
+msgstr "{count, plural, one {Non appliquée : # communauté bloque cette bannière.} many {Non appliquée : # communautés bloquent cette bannière.} other {Non appliquée : # communautés bloquent cette bannière.}}"
+
+msgid "{count, plural, one {in # day} other {in # days}}"
+msgstr "{count, plural, one {dans # jour} many {dans # jours} other {dans # jours}}"
+
+msgid "{count, plural, one {in # month} other {in # months}}"
+msgstr "{count, plural, one {dans # mois} many {dans # mois} other {dans # mois}}"
+
+msgid "{count, plural, one {in # week} other {in # weeks}}"
+msgstr "{count, plural, one {dans # semaine} many {dans # semaines} other {dans # semaines}}"
+
+msgid "{count, plural, one {in # year} other {in # years}}"
+msgstr "{count, plural, one {dans # an} many {dans # ans} other {dans # ans}}"
+
+msgid "{count} simulcast: {sizes}"
+msgstr "{count} couches en simulcast : {sizes}"
+
+msgid "{days, plural, one {Your invite link expires in {formatted} day.} other {Your invite link expires in {formatted} days.}}"
+msgstr "{days, plural, one {Votre lien d’invitation expire dans {formatted} jour.} many {Votre lien d’invitation expire dans {formatted} jours.} other {Votre lien d’invitation expire dans {formatted} jours.}}"
+
+msgid "{formatted} {count, plural, one {character} other {characters}} pasted"
+msgstr "{formatted} {count, plural, one {caractère collé} many {caractères collés} other {caractères collés}}"
+
+msgid "{hours, plural, one {Your invite link expires in {formatted} hour.} other {Your invite link expires in {formatted} hours.}}"
+msgstr "{hours, plural, one {Votre lien d’invitation expire dans {formatted} heure.} many {Votre lien d’invitation expire dans {formatted} heures.} other {Votre lien d’invitation expire dans {formatted} heures.}}"
+
+msgid "{hours, plural, one {in # hour} other {in # hours}}"
+msgstr "{hours, plural, one {dans # heure} many {dans # heures} other {dans # heures}}"
+
+msgid "{hours} hr"
+msgstr "{hours} h"
+
+msgid "{hours} hr {minutes} min"
+msgstr "{hours} h {minutes} min"
+
+msgid "{minutes, plural, one {Your invite link expires in {formatted} minute.} other {Your invite link expires in {formatted} minutes.}}"
+msgstr "{minutes, plural, one {Votre lien d’invitation expire dans {formatted} minute.} many {Votre lien d’invitation expire dans {formatted} minutes.} other {Votre lien d’invitation expire dans {formatted} minutes.}}"
+
+msgid "{minutes, plural, one {in # minute} other {in # minutes}}"
+msgstr "{minutes, plural, one {dans # minute} many {dans # minutes} other {dans # minutes}}"
+
+msgid "{minutes} min"
+msgstr "{minutes} min"
+
+msgid "{minutes} min {rest} sec"
+msgstr "{minutes} min {rest} s"
+
+msgid "{names} and {remainingCount} more"
+msgstr "{names} et {remainingCount} de plus"
+
+msgid "{name} ({kind})"
+msgstr "{name} ({kind})"
+
+msgid "{name} ({kind}, display)"
+msgstr "{name} ({kind}, écran)"
+
+msgid "{name} joined"
+msgstr "{name} a rejoint"
+
+msgid "{name} left"
+msgstr "{name} est parti"
+
+msgid "{name}, hardware"
+msgstr "{name}, matériel"
+
+msgid "{name}, software"
+msgstr "{name}, logiciel"
+
+msgid "{number} of {cap}"
+msgstr "{number} sur {cap}"
+
+msgid "{productName} can ask your desktop to run its shortcuts while {productName} is not focused. Your desktop asks you to confirm and lets you pick the keys."
+msgstr "{productName} peut demander à votre bureau d’exécuter ses raccourcis lorsque {productName} n’est pas au premier plan. Votre bureau vous demande de confirmer et vous laisse choisir les touches."
+
+msgid "{productName} can no longer read your keyboard, so it listens for shortcuts through X11 instead."
+msgstr "{productName} ne peut plus lire votre clavier : il écoute donc les raccourcis via X11."
+
+msgid "{productName} can no longer read your keyboard, so your desktop's shortcuts are used instead."
+msgstr "{productName} ne peut plus lire votre clavier : les raccourcis de votre bureau sont donc utilisés."
+
+msgid "{productName} can no longer read your keyboard. Shortcuts only work while {productName} is focused."
+msgstr "{productName} ne peut plus lire votre clavier. Les raccourcis ne fonctionnent que lorsque {productName} est au premier plan."
+
+msgid "{productName} can register its shortcuts with Hyprland so they run while {productName} is not focused. You then bind the keys in your Hyprland config."
+msgstr "{productName} peut enregistrer ses raccourcis auprès de Hyprland pour qu’ils fonctionnent lorsque {productName} n’est pas au premier plan. Vous associez ensuite les touches dans votre configuration Hyprland."
+
+msgid "{productName} can't replace itself where it is. Replace it with the downloaded file."
+msgstr "{productName} ne peut pas se remplacer là où il se trouve. Remplacez-le par le fichier téléchargé."
+
+msgid "{productName} could not install the update. Try again from the update button."
+msgstr "{productName} n’a pas pu installer la mise à jour. Réessayez depuis le bouton de mise à jour."
+
+msgid "{productName} could not reach the update service. Check your connection and try again."
+msgstr "{productName} n’a pas pu joindre le service de mise à jour. Vérifiez votre connexion et réessayez."
+
+msgid "{productName} registered its shortcuts with Hyprland. Bind them in your Hyprland config to use them while {productName} is not focused."
+msgstr "{productName} a enregistré ses raccourcis auprès de Hyprland. Associez-les dans votre configuration Hyprland pour les utiliser lorsque {productName} n’est pas au premier plan."
+
+msgid "{productName} restarts on {version} and puts you back in {channel}."
+msgstr "{productName} redémarre sur {version} et vous ramène dans {channel}."
+
+msgid "{productName} spotted a possible raid here. Invites are paused — try again later."
+msgstr "{productName} a repéré un possible raid ici. Les invitations sont suspendues — réessayez plus tard."
+
+msgid "{productName} {version} is downloaded"
+msgstr "{productName} {version} est téléchargé"
+
+msgid "{received} of {published}"
+msgstr "{received} sur {published}"
+
+msgid "{remaining} characters left"
+msgstr "{remaining} caractères restants"
+
+msgid "{requestedLabel} could not start: {reason}. Using {effectiveLabel} instead."
+msgstr "{requestedLabel} n’a pas pu démarrer : {reason}. Utilisation de {effectiveLabel} à la place."
+
+msgid "{resolvedName}'s Group"
+msgstr "Groupe de {resolvedName}"
+
+msgid "{seconds, plural, one {# second ago} other {# seconds ago}}"
+msgstr "{seconds, plural, one {il y a # seconde} many {il y a # secondes} other {il y a # secondes}}"
+
+msgid "{seconds, plural, one {Your invite link expires in {formatted} second.} other {Your invite link expires in {formatted} seconds.}}"
+msgstr "{seconds, plural, one {Votre lien d’invitation expire dans {formatted} seconde.} many {Votre lien d’invitation expire dans {formatted} secondes.} other {Votre lien d’invitation expire dans {formatted} secondes.}}"
+
+msgid "{seconds, plural, one {in # second} other {in # seconds}}"
+msgstr "{seconds, plural, one {dans # seconde} many {dans # secondes} other {dans # secondes}}"
+
+msgid "{seconds, plural, other {Too many sign-in attempts. Try again in # seconds.}}"
+msgstr "{seconds, plural, one {Trop de tentatives de connexion. Réessayez dans # seconde.} many {Trop de tentatives de connexion. Réessayez dans # secondes.} other {Trop de tentatives de connexion. Réessayez dans # secondes.}}"
+
+msgid "{seconds, plural, other {You're doing that too often. Try again in # seconds.}}"
+msgstr "{seconds, plural, one {Vous faites ça trop souvent. Réessayez dans # seconde.} many {Vous faites ça trop souvent. Réessayez dans # secondes.} other {Vous faites ça trop souvent. Réessayez dans # secondes.}}"
+
+msgid "{seconds} sec"
+msgstr "{seconds} s"
+
+msgid "{sent} of {total}"
+msgstr "{sent} sur {total}"
+
+msgid "{size}, {decoded} decoded of {received} received"
+msgstr "{size}, {decoded} décodées sur {received} reçues"
+
+msgid "{tooltip} — click to install {version} now"
+msgstr "{tooltip} — cliquez pour installer {version} maintenant"
+
+msgid "∞ No limit"
+msgstr "∞ Aucune limite"

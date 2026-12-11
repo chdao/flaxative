@@ -36,6 +36,8 @@
 
 use std::fmt;
 
+use flaxative_i18n::{msg, t};
+
 use crate::app::App;
 use crate::machine::MachineVoice;
 use crate::voice::Voice;
@@ -770,13 +772,13 @@ pub struct StreamSettingsModel {
 
 /// The menu's label of a resolution.
 #[must_use]
-pub const fn resolution_label(resolution: ScreenshareResolution) -> &'static str {
+pub fn resolution_label(resolution: ScreenshareResolution) -> &'static str {
     match resolution {
         ScreenshareResolution::Low240p | ScreenshareResolution::Low480p => "480p",
         ScreenshareResolution::Medium => "720p",
         ScreenshareResolution::High => "1080p",
         ScreenshareResolution::Ultra => "1440p",
-        ScreenshareResolution::Source => "Source",
+        ScreenshareResolution::Source => t(msg!("Source")),
     }
 }
 
@@ -793,23 +795,27 @@ fn settings_model(video: &VideoSettings, quality: QualityEntitlement) -> StreamS
     let modes = [
         (
             StreamingMode::Gaming,
-            "Gaming",
+            t(msg!("Gaming")),
             if entitled {
-                "Smooth 60 FPS at up to 1440p"
+                t(msg!("Smooth 60 FPS at up to 1440p"))
             } else {
-                "Smooth 30 FPS at up to 720p"
+                t(msg!("Smooth 30 FPS at up to 720p"))
             },
         ),
         (
             StreamingMode::Screenshare,
-            "Screen share",
+            t(msg!("Screen share")),
             if entitled {
-                "Sharp text at up to 4K, up to 15 FPS"
+                t(msg!("Sharp text at up to 4K, up to 15 FPS"))
             } else {
-                "Sharp text at 720p, up to 30 FPS"
+                t(msg!("Sharp text at 720p, up to 30 FPS"))
             },
         ),
-        (StreamingMode::Custom, "Custom", "Dial in your own numbers"),
+        (
+            StreamingMode::Custom,
+            t(msg!("Custom")),
+            t(msg!("Dial in your own numbers")),
+        ),
     ]
     .into_iter()
     .map(|(value, label, description)| ModeOption {

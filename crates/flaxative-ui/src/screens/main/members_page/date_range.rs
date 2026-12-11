@@ -18,6 +18,7 @@ use flaxative_core::admin::AdminAction;
 use flaxative_core::admin::members::{
     CUSTOM_RANGE_AFTER, CUSTOM_RANGE_BEFORE, CUSTOM_RANGE_TITLE, DateFilter, MembersPageAction,
 };
+use flaxative_i18n::{msg, t};
 use iced::widget::column;
 use time::{Date, Month, OffsetDateTime, PrimitiveDateTime, Time, UtcOffset};
 
@@ -28,12 +29,12 @@ use crate::widgets::{button, modal};
 /// `SELECT_A_DATE_AND_TIME_DESCRIPTOR`: an empty field's placeholder.
 pub const PLACEHOLDER: &str = date_time_picker::PLACEHOLDER;
 /// The footer's buttons.
-pub const CLEAR: &str = "Clear";
-pub const APPLY: &str = "Apply";
+pub const CLEAR: &str = msg!("Clear");
+pub const APPLY: &str = msg!("Apply");
 /// Under a text date field that is not a date (the data-request wizard's).
-pub const INVALID_DATE: &str = "Enter a date as YYYY-MM-DD HH:MM.";
+pub const INVALID_DATE: &str = msg!("Enter a date as YYYY-MM-DD HH:MM.");
 /// Under "Before date" when it is earlier than "After date" on the same day.
-pub const OUT_OF_ORDER: &str = "Pick a date after the after date.";
+pub const OUT_OF_ORDER: &str = msg!("Pick a date after the after date.");
 
 /// `Modal.Content`'s gap between the two fields (`gap: 1rem`).
 const FIELD_GAP: f32 = 16.0;
@@ -249,7 +250,7 @@ pub fn view<'a>(form: &Form) -> Element<'a, Message> {
     let before_day = form.before.map(|before| before.date());
     let fields = column![
         date_time_picker::view(
-            CUSTOM_RANGE_AFTER,
+            t(CUSTOM_RANGE_AFTER),
             form.after,
             &form.after_picker,
             None,
@@ -259,24 +260,24 @@ pub fn view<'a>(form: &Form) -> Element<'a, Message> {
         )
         .map(Message::After),
         date_time_picker::view(
-            CUSTOM_RANGE_BEFORE,
+            t(CUSTOM_RANGE_BEFORE),
             form.before,
             &form.before_picker,
             after_day,
             None,
             today,
-            form.out_of_order.then(|| OUT_OF_ORDER.to_owned()),
+            form.out_of_order.then(|| t(OUT_OF_ORDER).to_owned()),
         )
         .map(Message::Before),
     ]
     .spacing(FIELD_GAP);
     modal::card(
-        CUSTOM_RANGE_TITLE,
+        t(CUSTOM_RANGE_TITLE),
         Some(Message::Close),
         fields.into(),
         vec![
-            button::secondary(CLEAR).on_press(Message::Clear).into(),
-            button::primary(APPLY).on_press(Message::Apply).into(),
+            button::secondary(t(CLEAR)).on_press(Message::Clear).into(),
+            button::primary(t(APPLY)).on_press(Message::Apply).into(),
         ],
         modal::SMALL,
     )

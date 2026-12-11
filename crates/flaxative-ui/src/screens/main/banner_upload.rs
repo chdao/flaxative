@@ -26,6 +26,7 @@
 use std::path::PathBuf;
 
 use flaxative_core::chat::port::{FileRef, FileSource};
+use flaxative_i18n::{msg, t, tf};
 use fluxer_proto::models::NAMEPLATE_NAME_MAX;
 use iced::widget::image::Handle;
 use iced::widget::text::LineHeight;
@@ -37,9 +38,9 @@ use crate::theme::Theme;
 use crate::theme::palette;
 
 /// The open dialog's filter of an upload: the types a banner may have (spec §5.2,
-/// `NAMEPLATE_UPLOAD_TYPES`).
+/// `NAMEPLATE_UPLOAD_TYPES`). Its name is source text: the dialog shows `t(name)`.
 pub const IMAGE_FILTER: crate::files::FileFilter = crate::files::FileFilter {
-    name: "Images",
+    name: msg!("Images"),
     extensions: &["png", "apng", "jpg", "jpeg", "webp", "gif"],
 };
 
@@ -51,12 +52,12 @@ pub const PREVIEW_WIDTH: f32 = 320.0;
 pub const PREVIEW_HEIGHT: f32 = 64.0;
 
 /// The Banners tab's line under the preview (and its text alternative).
-pub const CROP_NOTE: &str = "Cut to 5:1 from the middle, as members will see it.";
+pub const CROP_NOTE: &str = msg!("Cut to 5:1 from the middle, as members will see it.");
 /// The "Your banner" card's (spec §8.6, word for word).
-pub const PERSONAL_PREVIEW: &str = "Preview of your banner, cut to 5:1 from the middle";
+pub const PERSONAL_PREVIEW: &str = msg!("Preview of your banner, cut to 5:1 from the middle");
 /// While the file is read, and when it has no preview.
-pub const READING: &str = "Reading the picture…";
-pub const NO_PREVIEW: &str = "This picture has no preview. It can still be uploaded.";
+pub const READING: &str = msg!("Reading the picture…");
+pub const NO_PREVIEW: &str = msg!("This picture has no preview. It can still be uploaded.");
 
 const RADIUS: f32 = 8.0;
 const GAP: f32 = 6.0;
@@ -72,13 +73,14 @@ pub enum Host {
 }
 
 impl Host {
-    /// The preview's text alternative, which the line under it says once it is decoded.
+    /// The preview's text alternative, which the line under it says once it is decoded; in
+    /// the interface language.
     #[must_use]
     pub fn preview_text(self) -> &'static str {
-        match self {
+        t(match self {
             Self::BannersTab => CROP_NOTE,
             Self::Personal => PERSONAL_PREVIEW,
-        }
+        })
     }
 }
 
@@ -133,12 +135,12 @@ pub fn refusal(file: &FileRef, limit: u64) -> Option<String> {
     let content_type = file.content_type.to_ascii_lowercase();
     if !flaxative_core::cosmetics::actions::NAMEPLATE_UPLOAD_TYPES.contains(&content_type.as_str())
     {
-        return Some(flaxative_core::chat::dms::INVALID_IMAGE_MESSAGE.to_owned());
+        return Some(t(flaxative_core::chat::dms::INVALID_IMAGE_MESSAGE).to_owned());
     }
     (file.size > limit).then(|| {
-        format!(
-            "Banner file is too large. Choose a file smaller than {}.",
-            file_size(limit)
+        tf!(
+            "Banner file is too large. Choose a file smaller than {imageMaxSizeLabel}.",
+            imageMaxSizeLabel = file_size(limit)
         )
     })
 }
@@ -344,11 +346,11 @@ pub fn note_text(form: &UploadForm, host: Host) -> String {
         return refused.clone();
     }
     if form.reading {
-        READING
+        t(READING)
     } else if form.preview.is_some() {
         host.preview_text()
     } else {
-        NO_PREVIEW
+        t(NO_PREVIEW)
     }
     .to_owned()
 }

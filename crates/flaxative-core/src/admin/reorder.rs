@@ -19,6 +19,7 @@ use std::cmp::Ordering;
 use std::collections::{HashMap, HashSet};
 use std::time::Duration;
 
+use flaxative_i18n::{msg, t};
 use fluxer_proto::models::ChannelPosition;
 use fluxer_proto::{Channel, ChannelType, Permissions, Snowflake};
 
@@ -36,10 +37,11 @@ use crate::session::Session;
 /// Channels a category holds at most (`MAX_CHANNELS_PER_CATEGORY`, `C/LimitConstants.ts`).
 pub const MAX_CATEGORY_CHANNELS: usize = 50;
 /// The title of the refusal (`CATEGORY_FULL_DESCRIPTOR`, `ChannelListContent.tsx:81`).
-pub const CATEGORY_FULL_TITLE: &str = "Category full";
+pub const CATEGORY_FULL_TITLE: &str = msg!("Category full");
 /// Its text (`THIS_CATEGORY_ALREADY_CONTAINS_THE_MAXIMUM_OF_CHANNELS_DESCRIPTOR`,
 /// `ChannelListContent.tsx:85`), with the limit filled in.
-pub const CATEGORY_FULL_TEXT: &str = "This category already contains the maximum of 50 channels.";
+pub const CATEGORY_FULL_TEXT: &str =
+    msg!("This category already contains the maximum of 50 channels.");
 /// The API error code of that refusal.
 const MAX_CATEGORY_CHANNELS_CODE: &str = fluxer_proto::errors::MAX_CATEGORY_CHANNELS;
 
@@ -658,7 +660,7 @@ pub(crate) fn reduce(
             } = error
                 && code == MAX_CATEGORY_CHANNELS_CODE
             {
-                admin.error = Some(CATEGORY_FULL_TEXT.to_owned());
+                admin.error = Some(t(CATEGORY_FULL_TEXT).to_owned());
             }
         }
         CoreEvent::Timer(id) => {
@@ -699,7 +701,7 @@ fn drop_channel(
         && channel.parent_id != Some(parent)
         && children_of(ctx.guilds, ctx.channels, guild_id, parent) >= MAX_CATEGORY_CHANNELS
     {
-        admin.error = Some(CATEGORY_FULL_TEXT.to_owned());
+        admin.error = Some(t(CATEGORY_FULL_TEXT).to_owned());
         return;
     }
     let mut pending = PendingMove {

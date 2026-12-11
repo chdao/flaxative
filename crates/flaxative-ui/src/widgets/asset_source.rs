@@ -15,19 +15,21 @@
 //! +-------------------------------------------+
 //! ```
 
+use flaxative_i18n::{msg, t};
 use iced::widget::{Row, button, column, container, svg, text};
 use iced::{Center, Fill, Pixels, border};
 
 use crate::Element;
+use crate::screens::main::modals::centre_lines;
 use crate::theme::fonts::FONT_SANS_SEMIBOLD;
 use crate::theme::icons::{self, IconName};
 use crate::theme::{Theme, palette};
 use crate::widgets::modal;
 
 /// `UPLOAD_A_FILE_DESCRIPTOR`.
-pub const UPLOAD_A_FILE: &str = "Upload a file";
+pub const UPLOAD_A_FILE: &str = msg!("Upload a file");
 /// `SEARCH_AND_PICK_A_GIF_DESCRIPTOR`.
-pub const SEARCH_GIFS: &str = "Search GIFs and pick your favorite";
+pub const SEARCH_GIFS: &str = msg!("Search GIFs and pick your favorite");
 
 /// `.cards { gap: 0.75rem }`.
 const CARDS_GAP: f32 = 12.0;
@@ -58,7 +60,7 @@ pub fn view<'a, M: Clone + 'a>(
 ) -> Element<'a, M> {
     let mut cards = Row::new().spacing(CARDS_GAP).push(card(
         IconName::UploadSimpleBold,
-        UPLOAD_A_FILE.to_owned(),
+        t(UPLOAD_A_FILE).to_owned(),
         hint,
         on_upload,
     ));
@@ -66,7 +68,7 @@ pub fn view<'a, M: Clone + 'a>(
         cards = cards.push(card(
             IconName::Gif,
             gif.provider,
-            SEARCH_GIFS.to_owned(),
+            t(SEARCH_GIFS).to_owned(),
             gif.on_press,
         ));
     }
@@ -104,16 +106,18 @@ fn card<'a, M: Clone + 'a>(
     });
     let content = column![
         glyph,
-        text(label)
-            .size(15)
-            .line_height(Pixels(20.0))
-            .font(FONT_SANS_SEMIBOLD)
-            .align_x(Center),
-        text(hint)
-            .size(12)
-            .line_height(Pixels(16.0))
-            .style(palette::text::muted)
-            .align_x(Center),
+        centre_lines(
+            text(label)
+                .size(15)
+                .line_height(Pixels(20.0))
+                .font(FONT_SANS_SEMIBOLD)
+        ),
+        centre_lines(
+            text(hint)
+                .size(12)
+                .line_height(Pixels(16.0))
+                .style(palette::text::muted)
+        ),
     ]
     .spacing(CARD_GAP)
     .align_x(Center)

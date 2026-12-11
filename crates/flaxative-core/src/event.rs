@@ -632,6 +632,10 @@ pub enum ApiResult {
     },
     /// The channel after [`ApiRequest::UpdateChannel`](crate::ApiRequest::UpdateChannel).
     ChannelUpdated(Box<Channel>),
+    /// The forum after [`ApiRequest::CreateForumTag`](crate::ApiRequest::CreateForumTag),
+    /// [`UpdateForumTag`](crate::ApiRequest::UpdateForumTag) or
+    /// [`DeleteForumTag`](crate::ApiRequest::DeleteForumTag).
+    ForumTagsChanged(Box<Channel>),
     /// The server answered 204; `CHANNEL_UPDATE_BULK` carries the new order.
     ChannelPositionsUpdated {
         guild_id: Snowflake,
@@ -2108,6 +2112,9 @@ pub enum UserAction {
         last: u64,
         buffer: u16,
     },
+    /// Appended (i18n Task 6, spec §5.5): the interface language picked, or the system's
+    /// locale as the runtime read it ([`crate::language`]).
+    Language(crate::language::LanguageAction),
 }
 
 /// The tabs of the settings screen, in the web app's display order

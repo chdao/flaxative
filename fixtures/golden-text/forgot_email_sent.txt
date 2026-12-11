@@ -1,0 +1,5 @@
+Check your email
+Instance: fluxer.forked.io
+If an account uses that address, we've sent it password reset instructions. Check your inbox for the reset link.
+I have a reset link
+Return to sign-in

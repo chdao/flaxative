@@ -44,6 +44,7 @@ use std::sync::Arc;
 use flaxative_core::chat::dms::{DmRefusal, GROUP_NAME_MAX_CHARS};
 use flaxative_core::chat::port::{FileDialog, FileRef};
 use flaxative_core::{App, Auth, UserAction};
+use flaxative_i18n::{msg, t};
 use fluxer_proto::{ChannelType, Snowflake};
 use iced::widget::image::Handle;
 use iced::widget::{
@@ -60,31 +61,33 @@ use crate::widgets::avatar;
 use crate::widgets::text_input::{error_text, field, input};
 
 /// `EDIT_GROUP_DESCRIPTOR`.
-pub const TITLE: &str = "Edit group";
-pub const ICON_LABEL: &str = "Group icon";
-pub const CHANGE_ICON: &str = "Change icon";
-pub const UPLOAD_ICON: &str = "Upload icon";
-pub const REMOVE_ICON: &str = "Remove icon";
+pub const TITLE: &str = msg!("Edit group");
+pub const ICON_LABEL: &str = msg!("Group icon");
+pub const CHANGE_ICON: &str = msg!("Change icon");
+pub const UPLOAD_ICON: &str = msg!("Upload icon");
+pub const REMOVE_ICON: &str = msg!("Remove icon");
 /// `GROUP_NAME_DESCRIPTOR` and `MY_GROUP_DESCRIPTOR` (the placeholder of a group named
 /// after nobody).
-pub const NAME_LABEL: &str = "Group name";
-pub const NAME_PLACEHOLDER: &str = "My group";
-pub const NAME_TOO_LONG: &str = "Group name must not exceed 100 characters";
-pub const CANCEL: &str = "Cancel";
-pub const SAVE: &str = "Save";
+pub const NAME_LABEL: &str = msg!("Group name");
+pub const NAME_PLACEHOLDER: &str = msg!("My group");
+pub const NAME_TOO_LONG: &str = msg!("Group name must not exceed 100 characters");
+pub const CANCEL: &str = msg!("Cancel");
+pub const SAVE: &str = msg!("Save");
 /// The icon errors (`EditGroupModal.tsx:21-55`).
-pub const ICON_UNSUPPORTED: &str = "Unsupported icon format";
-pub const ICON_ANIMATED: &str = "Animated icons are not supported. Use a static image.";
+pub const ICON_UNSUPPORTED: &str = msg!("Unsupported icon format");
+pub const ICON_ANIMATED: &str = msg!("Animated icons are not supported. Use a static image.");
 /// The crop step (`AssetCropModal.tsx`, `ImageCropModal.tsx`).
-pub const CROP_TITLE: &str = "Crop group icon";
-pub const CROP_DESCRIPTION: &str = "Drag to reposition your group icon and use the scroll wheel or pinch to zoom. The recommended minimum size is 256×256 pixels.";
-pub const SAVE_ICON: &str = "Save icon";
-pub const SKIP_CROPPING: &str = "Skip cropping";
-pub const RESET: &str = "Reset";
-pub const ZOOM: &str = "Zoom";
+pub const CROP_TITLE: &str = msg!("Crop group icon");
+pub const CROP_DESCRIPTION: &str = msg!(
+    "Drag to reposition your group icon and use the scroll wheel or pinch to zoom. The recommended minimum size is 256×256 pixels."
+);
+pub const SAVE_ICON: &str = msg!("Save icon");
+pub const SKIP_CROPPING: &str = msg!("Skip cropping");
+pub const RESET: &str = msg!("Reset");
+pub const ZOOM: &str = msg!("Zoom");
 /// The "Height" slider of a rectangle whose height may change (`heightSliderEnabled`).
-pub const HEIGHT: &str = "Height";
-pub const ROTATE_CLOCKWISE: &str = "Rotate clockwise";
+pub const HEIGHT: &str = msg!("Height");
+pub const ROTATE_CLOCKWISE: &str = msg!("Rotate clockwise");
 /// `CHANNEL_ICON`'s `maxWidth`/`maxHeight` (its `minWidth` of 256 is only recommended).
 pub const CROP_MAX: u32 = 1024;
 /// `MIN_ZOOM`, `MAX_ZOOM` of `ImageCropModal.tsx`.
@@ -828,7 +831,7 @@ pub fn model(app: &App, form: &Form) -> SettingsModel {
     let placeholder = flaxative_core::selectors::dm_row(app, form.channel_id)
         .map(|row| row.name)
         .filter(|name| !name.is_empty())
-        .unwrap_or_else(|| NAME_PLACEHOLDER.to_owned());
+        .unwrap_or_else(|| t(NAME_PLACEHOLDER).to_owned());
     // The store's refusal with the original's message (`EditGroupModal.tsx:20-64`); a
     // picture this client cannot read is an unsupported format (`canCropFile`).
     let icon_error = match app.chat.dms.refusal {
@@ -836,7 +839,7 @@ pub fn model(app: &App, form: &Form) -> SettingsModel {
             Some(refusal.title().to_owned())
         }
         Some(DmRefusal::Icon(refusal)) => Some(refusal.message()),
-        _ => form.unreadable.then(|| ICON_UNSUPPORTED.to_owned()),
+        _ => form.unreadable.then(|| t(ICON_UNSUPPORTED).to_owned()),
     };
     let preview = form
         .chosen
@@ -891,12 +894,12 @@ pub fn view<'a>(
         .into(),
     };
     let buttons = row![
-        crate::widgets::button::secondary(model.change_label)
+        crate::widgets::button::secondary(t(model.change_label))
             .width(iced::Length::Shrink)
             .on_press(Message::ChangeIcon)
     ]
     .push(model.can_remove.then(|| {
-        crate::widgets::button::secondary(REMOVE_ICON)
+        crate::widgets::button::secondary(t(REMOVE_ICON))
             .width(iced::Length::Shrink)
             .on_press(Message::RemoveIcon)
     }))
@@ -916,7 +919,7 @@ pub fn view<'a>(
         )
         .spacing(8);
     let icon_section = column![
-        text(ICON_LABEL)
+        text(t(ICON_LABEL))
             .size(14)
             .line_height(Pixels(20.0))
             .font(FONT_SANS_MEDIUM),
@@ -926,20 +929,20 @@ pub fn view<'a>(
     .push(model.icon_error.clone().map(error_text))
     .spacing(8);
     let name = field(
-        NAME_LABEL,
+        t(NAME_LABEL),
         input(&model.placeholder, &model.name).on_input(Message::Name),
         None,
     );
     let footer = row![
         Space::new().width(Fill),
-        crate::widgets::button::secondary(CANCEL).on_press(Message::Cancel),
-        crate::widgets::button::primary(SAVE).on_press(Message::Save),
+        crate::widgets::button::secondary(t(CANCEL)).on_press(Message::Cancel),
+        crate::widgets::button::primary(t(SAVE)).on_press(Message::Save),
     ]
     .spacing(8)
     .align_y(Center);
     container(
         column![
-            text(TITLE)
+            text(t(TITLE))
                 .size(TITLE_SIZE)
                 .line_height(Pixels(24.0))
                 .font(FONT_SANS_SEMIBOLD),
@@ -1024,7 +1027,7 @@ fn height_slider<'a>(crop: &Crop) -> Element<'a, Message> {
     };
     let (min, max) = crop.shape.height_ratios;
     column![
-        text(HEIGHT)
+        text(t(HEIGHT))
             .size(12)
             .line_height(Pixels(16.0))
             .font(FONT_SANS_MEDIUM)
@@ -1046,13 +1049,13 @@ fn height_slider<'a>(crop: &Crop) -> Element<'a, Message> {
 /// mask, the zoom slider and the rotate button; "Reset", "Cancel", "Skip cropping" (when it
 /// is offered) and "Save icon".
 pub fn crop_view<'a>(crop: &Crop) -> Element<'a, Message> {
-    crop_view_titled(crop, CROP_TITLE, CROP_DESCRIPTION)
+    crop_view_titled(crop, t(CROP_TITLE), t(CROP_DESCRIPTION))
 }
 
 /// The crop step under another `title` and `description` (`AssetCropModal.tsx`'s
 /// `getTitle`, `getDescription`: the community icon's, Server administration 23).
 pub fn crop_view_titled<'a>(crop: &Crop, title: &str, description: &str) -> Element<'a, Message> {
-    crop_view_labelled(crop, title, description, SAVE_ICON)
+    crop_view_labelled(crop, title, description, t(SAVE_ICON))
 }
 
 /// The crop step under another `title`, `description` and primary button `save`
@@ -1129,7 +1132,7 @@ pub fn crop_view_busy<'a>(
             })
     };
     let zoom = column![
-        text(ZOOM)
+        text(t(ZOOM))
             .size(12)
             .line_height(Pixels(16.0))
             .font(FONT_SANS_MEDIUM)
@@ -1164,7 +1167,7 @@ pub fn crop_view_busy<'a>(
         .padding(6)
         .style(|_theme: &Theme, _| iced::widget::button::Style::default())
         .on_press(Message::CropRotate),
-        ROTATE_CLOCKWISE,
+        t(ROTATE_CLOCKWISE),
         iced::widget::tooltip::Position::Top,
     );
     let controls = row![sliders, rotate]
@@ -1181,16 +1184,16 @@ pub fn crop_view_busy<'a>(
     ]
     .spacing(16);
     let mut footer: Vec<Element<'a, Message>> = vec![
-        crate::widgets::button::secondary(RESET)
+        crate::widgets::button::secondary(t(RESET))
             .on_press_maybe((idle && crop.has_edits()).then_some(Message::CropReset))
             .into(),
-        crate::widgets::button::secondary(CANCEL)
+        crate::widgets::button::secondary(t(CANCEL))
             .on_press(Message::CropCancel)
             .into(),
     ];
     if crop.skip {
         footer.push(
-            crate::widgets::button::secondary(SKIP_CROPPING)
+            crate::widgets::button::secondary(t(SKIP_CROPPING))
                 .on_press_maybe(idle.then_some(Message::CropSkip))
                 .into(),
         );
@@ -1198,8 +1201,9 @@ pub fn crop_view_busy<'a>(
     let primary = crate::widgets::button::primary(busy.unwrap_or(save))
         .on_press_maybe(idle.then_some(Message::CropSave));
     // The original's button grows with its label: a label longer than "Save icon" ("Save
-    // avatar") would wrap in the 72 px minimum the icon steps are drawn with.
-    footer.push(if save == SAVE_ICON {
+    // avatar") would wrap in the 72 px minimum the icon steps are drawn with. The labels
+    // come translated.
+    footer.push(if save == t(SAVE_ICON) {
         primary.into()
     } else {
         primary.width(iced::Length::Shrink).into()

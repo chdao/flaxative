@@ -6,26 +6,30 @@
 //! A refusal is an [`ImageNotice`]: the page shows the original's alert with
 //! [`ImageNotice::title`] and [`ImageNotice::message`], and the draft is left alone.
 
+use flaxative_i18n::{msg, t, tf};
+
 use crate::chat::dms::file_size;
 use crate::chat::port::FileRef;
 
 use super::{ImageNotice, ImageSlot, ProfileLimits};
 
 /// `COULDN_T_UPLOAD_AVATAR_DESCRIPTOR` (`AvatarUploader.tsx:90`): the alert's title.
-pub const COULDNT_UPLOAD_AVATAR: &str = "Couldn't upload avatar";
+pub const COULDNT_UPLOAD_AVATAR: &str = msg!("Couldn't upload avatar");
 /// `COULDN_T_UPLOAD_BANNER_DESCRIPTOR` (`BannerUploader.tsx:87`): the alert's title.
-pub const COULDNT_UPLOAD_BANNER: &str = "Couldn't upload banner";
+pub const COULDNT_UPLOAD_BANNER: &str = msg!("Couldn't upload banner");
 /// `ANIMATED_AVATARS_NOT_AVAILABLE_DESCRIPTOR` (`AvatarUploader.tsx:82`): the title of the
 /// alert for an animated avatar on an instance without premium features.
-pub const ANIMATED_AVATARS_NOT_AVAILABLE: &str = "Animated avatars not available";
+pub const ANIMATED_AVATARS_NOT_AVAILABLE: &str = msg!("Animated avatars not available");
 /// The message of that alert (`AvatarUploader.tsx:208`, the branch without premium
 /// features), with `ANIMATED_AVATAR_FORMATS` (`formatKnownAnimatedAssetExtensions('avatar')`:
 /// GIF, APNG, WebP) in place.
-pub const ANIMATED_AVATARS_NOT_AVAILABLE_MESSAGE: &str = "Animated avatars (GIF, APNG, WebP) are not available on this instance. Upload a static image instead.";
+pub const ANIMATED_AVATARS_NOT_AVAILABLE_MESSAGE: &str = msg!(
+    "Animated avatars (GIF, APNG, WebP) are not available on this instance. Upload a static image instead."
+);
 /// `PROFILE_BANNERS_NOT_ENABLED_DESCRIPTOR` (`BannerUploader.tsx:65`): the banner row's
 /// sentence on an instance that does not grant banners, and the alert's message for a
 /// banner picked there.
-pub const BANNERS_NOT_ENABLED: &str = "Profile banners are not enabled on this instance.";
+pub const BANNERS_NOT_ENABLED: &str = msg!("Profile banners are not enabled on this instance.");
 /// `INVALID_IMAGE_TRY_ANOTHER_DESCRIPTOR` (`CommonMessageDescriptors.ts:299`): a file that
 /// is not an image the client knows.
 pub const INVALID_IMAGE_TRY_ANOTHER: &str = crate::chat::dms::INVALID_IMAGE_MESSAGE;
@@ -95,14 +99,14 @@ impl ImageNotice {
     #[must_use]
     pub fn title(&self) -> &'static str {
         match self {
-            Self::AnimatedAvatarNotAllowed => ANIMATED_AVATARS_NOT_AVAILABLE,
+            Self::AnimatedAvatarNotAllowed => t(ANIMATED_AVATARS_NOT_AVAILABLE),
             Self::TooLarge {
                 slot: ImageSlot::Avatar,
                 ..
             }
             | Self::InvalidImage {
                 slot: ImageSlot::Avatar,
-            } => COULDNT_UPLOAD_AVATAR,
+            } => t(COULDNT_UPLOAD_AVATAR),
             Self::TooLarge {
                 slot: ImageSlot::Banner,
                 ..
@@ -110,7 +114,7 @@ impl ImageNotice {
             | Self::InvalidImage {
                 slot: ImageSlot::Banner,
             }
-            | Self::BannerNotAllowed => COULDNT_UPLOAD_BANNER,
+            | Self::BannerNotAllowed => t(COULDNT_UPLOAD_BANNER),
         }
     }
 
@@ -122,18 +126,21 @@ impl ImageNotice {
     pub fn message(&self) -> String {
         match self {
             Self::TooLarge { slot, max } => {
-                let what = match slot {
-                    ImageSlot::Avatar => "Avatar",
-                    ImageSlot::Banner => "Banner",
-                };
-                format!(
-                    "{what} file is too large. Choose a file smaller than {}.",
-                    file_size(*max)
-                )
+                let size = file_size(*max);
+                match slot {
+                    ImageSlot::Avatar => tf!(
+                        "Avatar file is too large. Choose a file smaller than {imageMaxSizeLabel}.",
+                        imageMaxSizeLabel = size
+                    ),
+                    ImageSlot::Banner => tf!(
+                        "Banner file is too large. Choose a file smaller than {imageMaxSizeLabel}.",
+                        imageMaxSizeLabel = size
+                    ),
+                }
             }
-            Self::AnimatedAvatarNotAllowed => ANIMATED_AVATARS_NOT_AVAILABLE_MESSAGE.to_owned(),
-            Self::InvalidImage { .. } => INVALID_IMAGE_TRY_ANOTHER.to_owned(),
-            Self::BannerNotAllowed => BANNERS_NOT_ENABLED.to_owned(),
+            Self::AnimatedAvatarNotAllowed => t(ANIMATED_AVATARS_NOT_AVAILABLE_MESSAGE).to_owned(),
+            Self::InvalidImage { .. } => t(INVALID_IMAGE_TRY_ANOTHER).to_owned(),
+            Self::BannerNotAllowed => t(BANNERS_NOT_ENABLED).to_owned(),
         }
     }
 }

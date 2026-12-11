@@ -1,0 +1,76 @@
+Search settings…
+YOUR ACCOUNT
+Profile
+Account
+Accounts
+Privacy
+Connections
+Authorized apps
+Blocked users
+Devices
+APP SETTINGS
+Appearance
+Themes
+Notifications
+Chat
+Voice & video
+Accessibility
+Language
+Shortcuts
+Desktop app
+Advanced
+DEVELOPER
+Applications
+Account
+Sign-in details
+Password
+Last changed: never
+Change password
+Recovery kit
+Lets you reset your password if you forget it.
+Create a new kit
+Log out
+Security
+Two-factor authentication
+Ask for a second step after your password when you sign in.
+Authenticator app
+Codes from your authenticator app are your second step when you sign in.
+Turn off
+Backup codes
+View and manage your backup codes for account recovery
+View codes
+Passkeys
+Use passkeys to sign in without a password
+Example security key
+Added 10/1/2026, 12:00 PM, last used Yesterday at 7:15 AM
+Rename
+Delete
+Example phone
+Added 10/2/2026, 12:00 PM, never used
+Rename
+Delete
+Add passkeys in the web app.
+Apps and devices
+Manage apps and devices with access to your account
+Authorized apps
+Review apps that can access your account.
+Manage
+Devices
+Review signed-in devices and sign out of sessions you don't recognize.
+Manage
+Blocked users
+No blocked users
+You haven't blocked anyone yet.
+Danger zone
+Disable account
+Temporarily disable your account. You can reactivate it later by signing back in.
+Disable account
+Delete account
+Permanently delete your account and all associated data. This action cannot be undone.
+Delete account
+Backup codes
+Use these codes to sign in if you lose your authenticator app or passkey.
+We recommend saving these codes now so that you don't get locked out of your account.
+Copy
+Regenerate
+Copies are cleared from the clipboard after 60 seconds.

@@ -8,6 +8,7 @@
 //! client does not model (timeouts, MFA-gated moderation): a moderator is whoever has
 //! MANAGE_THREADS in the parent (the guild's owner and administrators have every permission).
 
+use flaxative_i18n::{msg, t, tf};
 use std::collections::HashMap;
 use std::time::Duration;
 
@@ -54,17 +55,21 @@ const SEARCH_RETRY_MAX_DELAY: Duration = Duration::from_secs(60);
 const SEARCH_NAME_MAX_CHARS: usize = 100;
 
 /// The toast after a thread was deleted.
-pub const THREAD_DELETED: &str = "Thread deleted";
+pub const THREAD_DELETED: &str = msg!("Thread deleted");
 /// The alert when purging personal notes failed.
-pub const PURGE_FAILED: &str = "Couldn't clear personal notes";
+pub const PURGE_FAILED: &str = msg!("Couldn't clear personal notes");
 
 /// The toast after "Purge personal notes" (`DirectMessageList.tsx:82-89`).
 #[must_use]
 pub fn purge_toast(deleted: u64) -> String {
     match deleted {
-        0 => "Personal notes were already empty".to_owned(),
-        1 => "Purged 1 message from personal notes".to_owned(),
-        n => format!("Purged {n} messages from personal notes"),
+        0 => t(msg!("Personal notes were already empty")).to_owned(),
+        n => tf!(
+            msg!(
+                "Purged {deletedCount, plural, one {# message} other {# messages}} from personal notes"
+            ),
+            deletedCount = n
+        ),
     }
 }
 
@@ -940,7 +945,7 @@ impl ThreadAdmin {
                 if self.requests.values().any(|kind| *kind == Request::Delete) =>
             {
                 self.requests.retain(|_, kind| *kind != Request::Delete);
-                self.toast = Some(THREAD_DELETED.to_owned());
+                self.toast = Some(t(THREAD_DELETED).to_owned());
             }
             _ => {}
         }
@@ -980,13 +985,13 @@ impl ThreadAdmin {
             }
         }
         match self.requests.remove(&id) {
-            Some(Request::Purge) => self.toast = Some(PURGE_FAILED.to_owned()),
+            Some(Request::Purge) => self.toast = Some(t(PURGE_FAILED).to_owned()),
             Some(Request::Delete | Request::Other) => {
                 let detail = match error {
                     CoreError::Http { message, .. } if !message.is_empty() => message.clone(),
                     other => other.to_string(),
                 };
-                self.toast = Some(format!("Something went wrong: {detail}"));
+                self.toast = Some(tf!(msg!("Something went wrong: {detail}"), detail = detail));
             }
             None => {}
         }
@@ -1101,14 +1106,14 @@ pub enum ThreadNotice {
 impl ThreadNotice {
     /// The notice's text.
     #[must_use]
-    pub const fn text(self) -> &'static str {
-        match self {
-            Self::Locked => "This thread is locked. Only moderators can send messages.",
-            Self::Closed => "This thread is closed. Sending a message will open it again.",
+    pub fn text(self) -> &'static str {
+        t(match self {
+            Self::Locked => msg!("This thread is locked. Only moderators can send messages."),
+            Self::Closed => msg!("This thread is closed. Sending a message will open it again."),
             Self::Join => {
-                "Join this thread to follow it in your channel list and get notifications."
+                msg!("Join this thread to follow it in your channel list and get notifications.")
             }
-        }
+        })
     }
 
     /// The notice replaces the composer.

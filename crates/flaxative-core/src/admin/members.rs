@@ -39,6 +39,7 @@
 
 use std::time::Duration;
 
+use flaxative_i18n::{msg, t, tf};
 use fluxer_proto::models::guild_admin::guild_features;
 use fluxer_proto::models::{
     BanCreateRequest, JoinSourceType, MemberSearchRequest, MemberSearchResponse,
@@ -174,7 +175,7 @@ pub const NICKNAME_MAX: usize = MemberUpdateRequest::NICK_MAX;
 /// The longest timeout or ban reason, in characters.
 pub const REASON_MAX: usize = MemberUpdateRequest::TIMEOUT_REASON_MAX;
 /// A nickname over [`NICKNAME_MAX`] (`NICKNAME_MUST_NOT_EXCEED_32_CHARACTERS_DESCRIPTOR`).
-pub const NICKNAME_TOO_LONG: &str = "Nickname must not exceed 32 characters";
+pub const NICKNAME_TOO_LONG: &str = msg!("Nickname must not exceed 32 characters");
 
 /// One choice of a duration list.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -187,27 +188,27 @@ pub struct DurationChoice {
 pub const TIMEOUT_DURATIONS: [DurationChoice; 6] = [
     DurationChoice {
         seconds: 60,
-        label: "60 seconds",
+        label: msg!("60 seconds"),
     },
     DurationChoice {
         seconds: 5 * 60,
-        label: "5 minutes",
+        label: msg!("5 minutes"),
     },
     DurationChoice {
         seconds: 10 * 60,
-        label: "10 minutes",
+        label: msg!("10 minutes"),
     },
     DurationChoice {
         seconds: 60 * 60,
-        label: "1 hour",
+        label: msg!("1 hour"),
     },
     DurationChoice {
         seconds: 24 * 60 * 60,
-        label: "1 day",
+        label: msg!("1 day"),
     },
     DurationChoice {
         seconds: 7 * 24 * 60 * 60,
-        label: "1 week",
+        label: msg!("1 week"),
     },
 ];
 
@@ -238,49 +239,49 @@ const DAY: u64 = 24 * 60 * 60;
 pub const BAN_DURATIONS: [BanDurationChoice; 10] = [
     BanDurationChoice {
         value: BanDuration::Seconds(0),
-        label: "Permanent",
+        label: msg!("Permanent"),
     },
     BanDurationChoice {
         value: BanDuration::Seconds(60 * 60),
-        label: "1 hour",
+        label: msg!("1 hour"),
     },
     BanDurationChoice {
         value: BanDuration::Seconds(12 * 60 * 60),
-        label: "12 hours",
+        label: msg!("12 hours"),
     },
     BanDurationChoice {
         value: BanDuration::Seconds(DAY),
-        label: "1 day",
+        label: msg!("1 day"),
     },
     BanDurationChoice {
         value: BanDuration::Seconds(3 * DAY),
-        label: "3 days",
+        label: msg!("3 days"),
     },
     BanDurationChoice {
         value: BanDuration::Seconds(5 * DAY),
-        label: "5 days",
+        label: msg!("5 days"),
     },
     BanDurationChoice {
         value: BanDuration::Seconds(7 * DAY),
-        label: "1 week",
+        label: msg!("1 week"),
     },
     BanDurationChoice {
         value: BanDuration::Seconds(14 * DAY),
-        label: "2 weeks",
+        label: msg!("2 weeks"),
     },
     BanDurationChoice {
         value: BanDuration::Seconds(30 * DAY),
-        label: "1 month",
+        label: msg!("1 month"),
     },
     BanDurationChoice {
         value: BanDuration::Custom,
-        label: "Custom…",
+        label: msg!("Custom…"),
     },
 ];
 
 /// The custom ban duration field's label and helper text.
-pub const CUSTOM_BAN_DURATION_LABEL: &str = "Custom ban duration (seconds)";
-pub const CUSTOM_BAN_DURATION_HELP: &str = "Any value from 60 to 63072000 seconds.";
+pub const CUSTOM_BAN_DURATION_LABEL: &str = msg!("Custom ban duration (seconds)");
+pub const CUSTOM_BAN_DURATION_HELP: &str = msg!("Any value from 60 to 63072000 seconds.");
 
 /// One choice of "Delete message history".
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -293,31 +294,31 @@ pub struct HistoryChoice {
 pub const BAN_HISTORY: [HistoryChoice; 7] = [
     HistoryChoice {
         seconds: 0,
-        label: "Don't delete any",
+        label: msg!("Don't delete any"),
     },
     HistoryChoice {
         seconds: 3600,
-        label: "Previous hour",
+        label: msg!("Previous hour"),
     },
     HistoryChoice {
         seconds: 21_600,
-        label: "Previous 6 hours",
+        label: msg!("Previous 6 hours"),
     },
     HistoryChoice {
         seconds: 43_200,
-        label: "Previous 12 hours",
+        label: msg!("Previous 12 hours"),
     },
     HistoryChoice {
         seconds: 86_400,
-        label: "Previous 24 hours",
+        label: msg!("Previous 24 hours"),
     },
     HistoryChoice {
         seconds: 259_200,
-        label: "Previous 3 days",
+        label: msg!("Previous 3 days"),
     },
     HistoryChoice {
         seconds: 604_800,
-        label: "Previous 7 days",
+        label: msg!("Previous 7 days"),
     },
 ];
 
@@ -391,9 +392,9 @@ pub fn modal(app: &App) -> Option<ModerationModalModel> {
                         .unwrap_or(&user.username)
                         .to_owned()
                 })
-                .unwrap_or_else(|| UNKNOWN_USER_NAME.to_owned());
+                .unwrap_or_else(|| t(UNKNOWN_USER_NAME).to_owned());
             (
-                "Change nickname".to_owned(),
+                t(msg!("Change nickname")).to_owned(),
                 ModerationModalBody::Nickname {
                     current: member
                         .and_then(|member| member.nick.clone())
@@ -403,15 +404,18 @@ pub fn modal(app: &App) -> Option<ModerationModalModel> {
             )
         }
         ModerationRequest::Timeout => (
-            format!("Time out {tag}"),
+            tf!(msg!("Time out {tag}"), tag = tag),
             ModerationModalBody::Timeout {
-                description: format!(
-                    "Prevent {tag} from sending messages, reacting, and joining voice channels for the specified duration."
+                description: tf!(
+                    msg!(
+                        "Prevent <0>{targetUserTag}</0> from sending messages, reacting, and joining voice channels for the specified duration."
+                    ),
+                    targetUserTag = tag
                 ),
                 default_seconds: DEFAULT_TIMEOUT_SECONDS,
             },
         ),
-        ModerationRequest::Ban => (format!("Ban {tag}"), ModerationModalBody::Ban),
+        ModerationRequest::Ban => (tf!(msg!("Ban {tag}"), tag = tag), ModerationModalBody::Ban),
         ModerationRequest::RemoveTimeout | ModerationRequest::Kick | ModerationRequest::Role => {
             return None;
         }
@@ -517,25 +521,31 @@ pub fn confirm_text(app: &App, confirm: &Confirm) -> Option<ConfirmText> {
     );
     let (title, body, button) = match confirm {
         Confirm::KickMember { .. } => (
-            "Kick member",
-            format!(
-                "Are you sure you want to kick {tag} from the community? They will be able to rejoin with a new invite."
+            msg!("Kick member"),
+            tf!(
+                msg!(
+                    "Are you sure you want to kick <0>{targetUserTag}</0> from the community? They will be able to rejoin with a new invite."
+                ),
+                targetUserTag = tag
             ),
-            "Kick",
+            msg!("Kick"),
         ),
         _ => (
-            "Remove timeout",
-            format!(
-                "Removing the timeout will allow {tag} to send messages, react, and join voice channels again."
+            msg!("Remove timeout"),
+            tf!(
+                msg!(
+                    "Removing the timeout will allow <0>{targetUserTag}</0> to send messages, react, and join voice channels again."
+                ),
+                targetUserTag = tag
             ),
-            "Remove timeout",
+            msg!("Remove timeout"),
         ),
     };
     Some(ConfirmText {
-        title: title.to_owned(),
+        title: t(title).to_owned(),
         body,
-        confirm: button.to_owned(),
-        cancel: "Cancel".to_owned(),
+        confirm: t(button).to_owned(),
+        cancel: t(msg!("Cancel")).to_owned(),
         danger: true,
         switch: None,
     })
@@ -573,18 +583,18 @@ pub fn failure_text(action: ModerationRequest, error: &CoreError) -> String {
     } = error
     {
         let known = match code.as_str() {
-            "MISSING_PERMISSIONS" => {
-                Some("You don't have the permissions required to perform this action.")
-            }
-            "UNKNOWN_MEMBER" => Some("Member wasn't found in this community."),
+            "MISSING_PERMISSIONS" => Some(msg!(
+                "You don't have the permissions required to perform this action."
+            )),
+            "UNKNOWN_MEMBER" => Some(msg!("Member wasn't found in this community.")),
             "TIMEOUT_CANNOT_EXCEED_365_DAYS" => {
-                Some("Timeout can't be longer than 365 days from now.")
+                Some(msg!("Timeout can't be longer than 365 days from now."))
             }
-            "TWO_FACTOR_REQUIRED" => Some("Two-factor authentication is required."),
+            "TWO_FACTOR_REQUIRED" => Some(msg!("Two-factor authentication is required.")),
             _ => None,
         };
         if let Some(text) = known {
-            return text.to_owned();
+            return t(text).to_owned();
         }
     }
     match action {
@@ -594,13 +604,15 @@ pub fn failure_text(action: ModerationRequest, error: &CoreError) -> String {
                 message,
                 ..
             } if !message.trim().is_empty() => message.clone(),
-            _ => UNEXPECTED_ERROR.to_owned(),
+            _ => t(UNEXPECTED_ERROR).to_owned(),
         },
-        ModerationRequest::Role => UNEXPECTED_ERROR.to_owned(),
-        ModerationRequest::Timeout => "Failed to time out member. Try again.".to_owned(),
-        ModerationRequest::RemoveTimeout => "Failed to remove timeout. Try again.".to_owned(),
-        ModerationRequest::Kick => "Failed to kick member. Try again.".to_owned(),
-        ModerationRequest::Ban => "Failed to ban member. Try again.".to_owned(),
+        ModerationRequest::Role => t(UNEXPECTED_ERROR).to_owned(),
+        ModerationRequest::Timeout => t(msg!("Failed to time out member. Try again.")).to_owned(),
+        ModerationRequest::RemoveTimeout => {
+            t(msg!("Failed to remove timeout. Try again.")).to_owned()
+        }
+        ModerationRequest::Kick => t(msg!("Failed to kick member. Try again.")).to_owned(),
+        ModerationRequest::Ban => t(msg!("Failed to ban member. Try again.")).to_owned(),
     }
 }
 
@@ -719,7 +731,7 @@ fn tag(
                 .and_then(|member| member.user.full())
         })
         .map_or_else(
-            || UNKNOWN_USER_NAME.to_owned(),
+            || t(UNKNOWN_USER_NAME).to_owned(),
             |user| user_tag(user, unique_usernames),
         )
 }
@@ -770,47 +782,47 @@ pub const DEFAULT_PAGE_SIZE: u32 = MemberSearchRequest::DEFAULT_LIMIT;
 pub const MAX_VISIBLE_PAGES: u32 = 7;
 
 /// The page's heading (`MembersTableToolbar.tsx`).
-pub const MEMBERS_PAGE_TITLE: &str = "Recent members";
+pub const MEMBERS_PAGE_TITLE: &str = msg!("Recent members");
 /// The search field's placeholder.
-pub const SEARCH_PLACEHOLDER: &str = "Search by username or ID";
+pub const SEARCH_PLACEHOLDER: &str = msg!("Search by username or ID");
 /// The sort button.
-pub const SORT_LABEL: &str = "Sort";
+pub const SORT_LABEL: &str = msg!("Sort");
 /// The footer's page-size label (`MembersTableFooter.tsx`).
-pub const ROWS_PER_PAGE: &str = "Rows per page";
+pub const ROWS_PER_PAGE: &str = msg!("Rows per page");
 /// The roles filter's first row (`RolesFilterMenuContent.tsx`).
-pub const CLEAR_ALL: &str = "Clear all";
+pub const CLEAR_ALL: &str = msg!("Clear all");
 /// The last choice of the date filter, which opens the date range modal.
-pub const CUSTOM_RANGE: &str = "Custom range...";
+pub const CUSTOM_RANGE: &str = msg!("Custom range...");
 /// The date range modal (`GuildMembersDateRangeModal.tsx`).
-pub const CUSTOM_RANGE_TITLE: &str = "Custom date range";
-pub const CUSTOM_RANGE_AFTER: &str = "After date";
-pub const CUSTOM_RANGE_BEFORE: &str = "Before date";
+pub const CUSTOM_RANGE_TITLE: &str = msg!("Custom date range");
+pub const CUSTOM_RANGE_AFTER: &str = msg!("After date");
+pub const CUSTOM_RANGE_BEFORE: &str = msg!("Before date");
 /// The owner's crown tooltip (`MemberTableRow.tsx`).
-pub const COMMUNITY_OWNER: &str = "Community owner";
+pub const COMMUNITY_OWNER: &str = msg!("Community owner");
 /// The "+N" tooltip.
-pub const VIEW_ALL_ROLES: &str = "View all roles";
+pub const VIEW_ALL_ROLES: &str = msg!("View all roles");
 /// A failed search (`MembersTableEmptyState.tsx`).
-pub const SEARCH_FAILED: &str = "Something went wrong loading members. Try again later.";
+pub const SEARCH_FAILED: &str = msg!("Something went wrong loading members. Try again later.");
 /// A search with no match.
-pub const NO_MATCH: &str = "Nobody matches that search.";
+pub const NO_MATCH: &str = msg!("Nobody matches that search.");
 
 /// The sort menu (`handleSortMenuOpen`), in order.
 pub const SORT_OPTIONS: [(MemberPageSort, &str); 2] = [
-    (MemberPageSort::Newest, "Newest first"),
-    (MemberPageSort::Oldest, "Oldest first"),
+    (MemberPageSort::Newest, msg!("Newest first")),
+    (MemberPageSort::Oldest, msg!("Oldest first")),
 ];
 
 /// The "Member since" filter's presets (`openDateRangeFilter`), in order; [`CUSTOM_RANGE`]
 /// follows them.
 pub const JOINED_FILTERS: [(DateFilter, &str); 8] = [
-    (DateFilter::Any, "All"),
-    (DateFilter::PastHour, "Past 1 hour"),
-    (DateFilter::Past24h, "Past 24 hours"),
-    (DateFilter::Past7d, "Past 7 days"),
-    (DateFilter::Past2w, "Past 2 weeks"),
-    (DateFilter::Past3w, "Past 3 weeks"),
-    (DateFilter::Past4w, "Past 4 weeks"),
-    (DateFilter::Past3m, "Past 3 months"),
+    (DateFilter::Any, msg!("All")),
+    (DateFilter::PastHour, msg!("Past 1 hour")),
+    (DateFilter::Past24h, msg!("Past 24 hours")),
+    (DateFilter::Past7d, msg!("Past 7 days")),
+    (DateFilter::Past2w, msg!("Past 2 weeks")),
+    (DateFilter::Past3w, msg!("Past 3 weeks")),
+    (DateFilter::Past4w, msg!("Past 4 weeks")),
+    (DateFilter::Past3m, msg!("Past 3 months")),
 ];
 
 const HOUR_SECONDS: i64 = 3600;
@@ -1173,18 +1185,21 @@ pub fn page_buttons(current: u32, total: u32) -> Vec<PageButton> {
 /// not know, or none (the server sends `null` without MANAGE_GUILD), reads "Invite" as there.
 #[must_use]
 pub fn join_method_text(source: Option<JoinSourceType>, invite_code: Option<&str>) -> String {
-    match source {
-        Some(JoinSourceType::Creator) => "Community creator".to_owned(),
+    let text = match source {
+        Some(JoinSourceType::Creator) => msg!("Community creator"),
         Some(JoinSourceType::InstantInvite) => match invite_code.filter(|code| !code.is_empty()) {
-            Some(code) => format!("Invite ({code})"),
-            None => "Invite".to_owned(),
+            Some(code) => {
+                return tf!(msg!("Invite ({sourceInviteCode})"), sourceInviteCode = code);
+            }
+            None => msg!("Invite"),
         },
-        Some(JoinSourceType::VanityUrl) => "Vanity URL".to_owned(),
-        Some(JoinSourceType::BotInvite) => "Bot invite".to_owned(),
-        Some(JoinSourceType::AdminForceAdd) => "Platform admin".to_owned(),
-        Some(JoinSourceType::Discovery) => "Explore".to_owned(),
-        Some(JoinSourceType::Unknown(_)) | None => "Invite".to_owned(),
-    }
+        Some(JoinSourceType::VanityUrl) => msg!("Vanity URL"),
+        Some(JoinSourceType::BotInvite) => msg!("Bot invite"),
+        Some(JoinSourceType::AdminForceAdd) => msg!("Platform admin"),
+        Some(JoinSourceType::Discovery) => msg!("Explore"),
+        Some(JoinSourceType::Unknown(_)) | None => msg!("Invite"),
+    };
+    t(text).to_owned()
 }
 
 /// `formatRecentOrFallback`: within a day, "N minutes ago" (at least 1) or "N hours ago";
@@ -1195,26 +1210,38 @@ pub fn recent_or_relative(at: Timestamp, now: Timestamp) -> String {
     if ago < DAY_SECONDS {
         let minutes = (ago / 60).max(1);
         if minutes < 60 {
-            return plural(minutes, "minute");
+            return tf!(
+                msg!("{minutes, plural, one {# minute ago} other {# minutes ago}}"),
+                minutes = minutes
+            );
         }
-        return plural(minutes / 60, "hour");
+        return tf!(
+            msg!("{hours, plural, one {# hour ago} other {# hours ago}}"),
+            hours = minutes / 60
+        );
     }
     let days = ago / DAY_SECONDS;
-    let (count, unit) = if days >= 365 {
-        (days / 365, "year")
+    if days >= 365 {
+        tf!(
+            msg!("{count, plural, one {# year ago} other {# years ago}}"),
+            count = days / 365
+        )
     } else if days >= 30 {
-        (days / 30, "month")
+        tf!(
+            msg!("{count, plural, one {# month ago} other {# months ago}}"),
+            count = days / 30
+        )
     } else if days >= 7 {
-        (days / 7, "week")
+        tf!(
+            msg!("{count, plural, one {# week ago} other {# weeks ago}}"),
+            count = days / 7
+        )
     } else {
-        (days, "day")
-    };
-    plural(count, unit)
-}
-
-fn plural(count: i64, unit: &str) -> String {
-    let s = if count == 1 { "" } else { "s" };
-    format!("{count} {unit}{s} ago")
+        tf!(
+            msg!("{count, plural, one {# day ago} other {# days ago}}"),
+            count = days
+        )
+    }
 }
 
 /// `{n, number}` in English: thousands grouped with commas.
@@ -1243,7 +1270,7 @@ pub fn page_model(app: &App) -> Option<MembersPageModel> {
             Loadable::Idle | Loadable::Loading => MembersPageState::Loading,
             Loadable::Failed(text) => MembersPageState::Failed(text.clone()),
             Loadable::Loaded(response) if response.members.is_empty() => {
-                MembersPageState::Empty(NO_MATCH.to_owned())
+                MembersPageState::Empty(t(NO_MATCH).to_owned())
             }
             Loadable::Loaded(_) => MembersPageState::Rows,
         }
@@ -1267,39 +1294,41 @@ pub fn page_model(app: &App) -> Option<MembersPageModel> {
         Vec::new()
     };
     let subtitle = footer.then(|| {
-        let members = if total == 1 { "member" } else { "members" };
-        format!(
-            "Showing {} of {} total {members}",
-            grouped(u32::try_from(rows.len()).unwrap_or(u32::MAX)),
-            grouped(total)
+        tf!(
+            msg!(
+                "Showing {displayed} of {totalCount, plural, one {{total} total member} other {{total} total members}}"
+            ),
+            displayed = grouped(u32::try_from(rows.len()).unwrap_or(u32::MAX)),
+            totalCount = total,
+            total = grouped(total)
         )
     });
     let columns = vec![
         MembersColumn {
-            label: "Name".to_owned(),
+            label: t(msg!("Name")).to_owned(),
             filter: None,
         },
         MembersColumn {
-            label: "Member since".to_owned(),
+            label: t(msg!("Member since")).to_owned(),
             filter: Some(ColumnFilter {
                 kind: MembersFilter::MemberSince,
-                label: "Filter by member since",
+                label: t(msg!("Filter by member since")),
                 active: page.filters.joined != DateFilter::Any,
             }),
         },
         MembersColumn {
-            label: "Joined Fluxer".to_owned(),
+            label: t(msg!("Joined Fluxer")).to_owned(),
             filter: None,
         },
         MembersColumn {
-            label: "Join method".to_owned(),
+            label: t(msg!("Join method")).to_owned(),
             filter: None,
         },
         MembersColumn {
-            label: "Roles".to_owned(),
+            label: t(msg!("Roles")).to_owned(),
             filter: Some(ColumnFilter {
                 kind: MembersFilter::Roles,
-                label: "Filter by roles",
+                label: t(msg!("Filter by roles")),
                 active: !page.filters.roles.is_empty(),
             }),
         },
@@ -1316,11 +1345,11 @@ pub fn page_model(app: &App) -> Option<MembersPageModel> {
     Some(MembersPageModel {
         guild_id: page.guild_id,
         toolbar: MembersToolbar {
-            title: MEMBERS_PAGE_TITLE,
+            title: t(MEMBERS_PAGE_TITLE),
             subtitle,
             query: page.query.clone(),
-            placeholder: SEARCH_PLACEHOLDER,
-            sort_label: SORT_LABEL,
+            placeholder: t(SEARCH_PLACEHOLDER),
+            sort_label: t(SORT_LABEL),
             disabled: page.indexing,
         },
         columns,
@@ -1393,12 +1422,17 @@ fn row(app: &App, record: &GuildRecord, found: &MemberSearchResult, now: Timesta
     let created_at = found.user_created_at();
     let source = found.supplemental.join_source_type;
     let join_method_tooltip = match source {
-        Some(JoinSourceType::InstantInvite) => found
-            .supplemental
-            .inviter_id
-            .map(|inviter| format!("Invited by {}", inviter_name(app, record, inviter))),
+        Some(JoinSourceType::InstantInvite) => found.supplemental.inviter_id.map(|inviter| {
+            tf!(
+                msg!("Invited by {inviterDisplay}"),
+                inviterDisplay = inviter_name(app, record, inviter)
+            )
+        }),
         Some(JoinSourceType::AdminForceAdd) => Some(
-            "This user was force-added to this community by a platform administrator.".to_owned(),
+            t(msg!(
+                "This user was force-added to this community by a platform administrator."
+            ))
+            .to_owned(),
         ),
         _ => None,
     };
@@ -1450,7 +1484,7 @@ fn inviter_name(app: &App, record: &GuildRecord, inviter: Snowflake) -> String {
         .get(inviter)
         .or_else(|| member.and_then(|member| member.user.full()))
     else {
-        return "Unknown user".to_owned();
+        return t(msg!("Unknown user")).to_owned();
     };
     member
         .and_then(|member| member.nick.as_deref())
@@ -1549,7 +1583,7 @@ fn reduce_page(
                 && page.in_flight.is_some_and(|(sent, _)| sent == *id)
             {
                 page.in_flight = None;
-                page.result = Loadable::Failed(SEARCH_FAILED.to_owned());
+                page.result = Loadable::Failed(t(SEARCH_FAILED).to_owned());
             }
         }
         CoreEvent::Gateway(GatewayEvent::GuildMemberRemove { guild_id, user }) => {
@@ -1786,7 +1820,7 @@ fn on_action(
                 return;
             };
             if nick.chars().count() > NICKNAME_MAX {
-                admin.member_moderation.error = Some(NICKNAME_TOO_LONG.to_owned());
+                admin.member_moderation.error = Some(t(NICKNAME_TOO_LONG).to_owned());
                 return;
             }
             let request = Box::new(MemberUpdateRequest::nick(nick));
@@ -2100,11 +2134,23 @@ fn on_answer(
         return;
     };
     admin.toast = Some(match request.kind {
-        ModerationRequest::Nickname => "Nickname updated".to_owned(),
-        ModerationRequest::Timeout => format!("Timed out {}", request.tag),
-        ModerationRequest::RemoveTimeout => format!("Removed timeout from {}", request.tag),
-        ModerationRequest::Kick => format!("Kicked {} from the community", request.tag),
-        ModerationRequest::Ban => format!("Banned {} from the community", request.tag),
+        ModerationRequest::Nickname => t(msg!("Nickname updated")).to_owned(),
+        ModerationRequest::Timeout => tf!(
+            msg!("Timed out {targetUserTag}"),
+            targetUserTag = request.tag
+        ),
+        ModerationRequest::RemoveTimeout => tf!(
+            msg!("Removed timeout from {targetUserTag}"),
+            targetUserTag = request.tag
+        ),
+        ModerationRequest::Kick => tf!(
+            msg!("Kicked {targetUserTag} from the community"),
+            targetUserTag = request.tag
+        ),
+        ModerationRequest::Ban => tf!(
+            msg!("Banned {targetUserTag} from the community"),
+            targetUserTag = request.tag
+        ),
         ModerationRequest::Role => return,
     });
     finish(admin, &request, confirm);

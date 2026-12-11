@@ -1,0 +1,2752 @@
+# Machine translated for Flaxative, not reviewed by a native speaker.
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: he\n"
+
+msgid " - Camera on"
+msgstr " - מצלמה פועלת"
+
+msgid "\"Themes\""
+msgstr "\"ערכות נושא\""
+
+msgid "#000000, rgb(...), red"
+msgstr "#000000, rgb(...), red"
+
+msgid "+{count} more"
+msgstr "+{count} נוספים"
+
+msgid "1 to 4 letters or digits."
+msgstr "1 עד 4 אותיות או ספרות."
+
+msgid "3 Billion Devices Run Fluxer."
+msgstr "3 מיליארד מכשירים מריצים את Fluxer."
+
+msgid "9/10 dentists recommend Fluxer."
+msgstr "9 מתוך 10 רופאי שיניים ממליצים על Fluxer."
+
+msgid "A hardware encoder was expected for this codec."
+msgstr "היה צפוי מקודד חומרה עבור הקודק הזה."
+
+msgid "A small panel shows who is in your call and who is talking while another app is in front."
+msgstr "חלונית קטנה מציגה מי בשיחה ומי מדבר בזמן שאפליקציה אחרת בחזית."
+
+msgid "A tag has at most 4 characters."
+msgstr "תגית יכולה להכיל עד 4 תווים."
+
+msgid "AV1 (turned off in settings)"
+msgstr "AV1 (מושבת בהגדרות)"
+
+msgid "Add Reaction"
+msgstr "הוספת ריאקציה"
+
+msgid "Add a game"
+msgstr "הוספת משחק"
+
+msgid "Add a shortcut"
+msgstr "הוספת קיצור דרך"
+
+msgid "Add passkeys in the web app."
+msgstr "אפשר להוסיף מפתחות גישה באפליקציית הרשת."
+
+msgid "Add shortcut"
+msgstr "הוספת קיצור דרך"
+
+msgid "Added"
+msgstr "נוסף"
+
+msgid "Adjust each setting yourself: noise suppression, echo cancellation, and gain."
+msgstr "כוונון ידני של כל הגדרה: דיכוי רעשים, ביטול הד והגברה."
+
+msgid "Adjust playback speed in"
+msgstr "כוונון מהירות ההשמעה ב"
+
+msgid "Admins paused invites — you can't join right now."
+msgstr "המנהלים השהו את ההזמנות — לא ניתן להצטרף כרגע."
+
+msgid "After careful consideration, we have decided we did, in fact, need loading lines."
+msgstr "אחרי שיקול דעת מעמיק, החלטנו שבעצם כן צריך שורות טעינה."
+
+msgid "Albanian (Albania)"
+msgstr "אלבנית (אלבניה)"
+
+msgid "Always show spoiler content in channels where you have the \"Manage messages\" permission"
+msgstr "תוכן ספוילר יוצג תמיד בערוצים שבהם יש לך הרשאת \"ניהול הודעות\""
+
+msgid "American English"
+msgstr "אנגלית אמריקאית"
+
+msgid "Animated"
+msgstr "מונפש"
+
+msgid "Animated avatars (GIF, APNG, WebP) are not available on this instance. Upload a static image instead."
+msgstr "תמונות פרופיל מונפשות (GIF, APNG, WebP) אינן זמינות במופע זה. יש להעלות תמונה סטטית במקום."
+
+msgid "Another {productName} window is installing the update."
+msgstr "חלון אחר של {productName} מתקין את העדכון."
+
+msgid "Any value from 60 to 63072000 seconds."
+msgstr "כל ערך בין 60 ל-63072000 שניות."
+
+msgid "Approve only on {host}. If the page is on another address, cancel."
+msgstr "יש לאשר רק ב-{host}. אם הדף נמצא בכתובת אחרת, יש לבטל."
+
+msgctxt "calendar-month-short"
+msgid "Apr"
+msgstr "אפר׳"
+
+msgctxt "calendar-month"
+msgid "April"
+msgstr "אפריל"
+
+msgid "Arabic (Egypt)"
+msgstr "ערבית (מצרים)"
+
+msgid "Arabic (Saudi Arabia)"
+msgstr "ערבית (ערב הסעודית)"
+
+msgid "Arabic (United Arab Emirates)"
+msgstr "ערבית (איחוד האמירויות)"
+
+msgid "Archived"
+msgstr "בארכיון"
+
+msgid "Archived posts are hidden. Start a new post, or show them below."
+msgstr "פוסטים בארכיון מוסתרים. אפשר להתחיל פוסט חדש, או להציג אותם למטה."
+
+msgid "Are you sure you want to revoke the ban for {username}? They will be able to rejoin the community."
+msgstr "האם לבטל את החסימה של {username}? המשתמש יוכל להצטרף שוב לקהילה."
+
+msgid "Aren't you supposed to be sleeping?"
+msgstr "לא היית אמור/ה לישון עכשיו?"
+
+msgid "Asking the instance for a code…"
+msgstr "מבקש קוד מהמופע…"
+
+msgid "Asking {host} for a sign-in code…"
+msgstr "מבקש קוד כניסה מ-{host}…"
+
+msgctxt "calendar-month-short"
+msgid "Aug"
+msgstr "אוג׳"
+
+msgctxt "calendar-month"
+msgid "August"
+msgstr "אוגוסט"
+
+msgid "Australian English"
+msgstr "אנגלית אוסטרלית"
+
+msgid "Austrian German"
+msgstr "גרמנית אוסטרית"
+
+msgid "Automatic uses the GPU your display is on, then another GPU (discrete before integrated), then the software encoder. A GPU picked here is tried alone, then the software encoder."
+msgstr "במצב אוטומטי נעשה שימוש ב-GPU שהמסך מחובר אליו, אחר כך ב-GPU אחר (ייעודי לפני משולב), ולבסוף במקודד התוכנה. GPU שנבחר כאן ינוסה לבדו, ואחריו מקודד התוכנה."
+
+msgid "Automatically play GIFs when Fluxer is focused"
+msgstr "הפעלה אוטומטית של GIF כש-Fluxer בפוקוס"
+
+msgid "Automatically screen messages for explicit content in channels not marked for mature content."
+msgstr "סריקה אוטומטית של הודעות לאיתור תוכן בוטה בערוצים שאינם מסומנים לתוכן למבוגרים."
+
+msgid "Awning"
+msgstr "סוכך"
+
+msgid "Background effects aren't available right now. Your camera is fully blurred until you choose \"No background\"."
+msgstr "אפקטי רקע אינם זמינים כרגע. המצלמה שלך מטושטשת לגמרי עד שתבחר/י \"ללא רקע\"."
+
+msgid "Background image is too large. Choose a file smaller than 10 MB."
+msgstr "תמונת הרקע גדולה מדי. יש לבחור קובץ קטן מ-10 MB."
+
+msgid "Backgrounds"
+msgstr "רקעים"
+
+msgid "Badge"
+msgstr "תג"
+
+msgid "Bangla (Bangladesh)"
+msgstr "בנגלית (בנגלדש)"
+
+msgid "Bangla (India)"
+msgstr "בנגלית (הודו)"
+
+msgid "Banner and font reset."
+msgstr "הבאנר והגופן אופסו."
+
+msgid "Banner blocked in this community."
+msgstr "הבאנר חסום בקהילה הזו."
+
+msgid "Banner file is too large. Choose a file smaller than {0}."
+msgstr "קובץ הבאנר גדול מדי. יש לבחור קובץ קטן מ-{0}."
+
+msgid "Banner name"
+msgstr "שם הבאנר"
+
+msgid "Banners"
+msgstr "באנרים"
+
+msgid "Banners behind names and custom name fonts in the member list."
+msgstr "באנרים מאחורי שמות וגופני שם מותאמים ברשימת החברים."
+
+msgid "Banners from other communities"
+msgstr "באנרים מקהילות אחרות"
+
+msgid "Bans"
+msgstr "חסימות"
+
+msgid "Belarusian (Belarus)"
+msgstr "בלארוסית (בלארוס)"
+
+msgid "Block banner"
+msgstr "חסימת באנר"
+
+msgid "Block the banner “{banner}” in this community? Everyone wearing it here loses it, and unblocking it later does not give it back."
+msgstr "לחסום את הבאנר „{banner}” בקהילה הזו? כל מי שעונד/ת אותו כאן יאבד אותו, וביטול החסימה מאוחר יותר לא יחזיר אותו."
+
+msgid "Block this banner here"
+msgstr "חסימת הבאנר הזה כאן"
+
+msgid "Block this banner in this community? Everyone wearing it here loses it, and unblocking it later does not give it back."
+msgstr "לחסום את הבאנר הזה בקהילה הזו? כל מי שעונד/ת אותו כאן יאבד אותו, וביטול החסימה מאוחר יותר לא יחזיר אותו."
+
+msgid "Block this member's banner here"
+msgstr "חסימת הבאנר של החבר הזה כאן"
+
+msgid "Blueprint"
+msgstr "שרטוט"
+
+msgid "Borealis"
+msgstr "זוהר צפוני"
+
+msgid "Bottom left"
+msgstr "שמאל למטה"
+
+msgid "Bottom right"
+msgstr "ימין למטה"
+
+msgid "Brazilian Portuguese"
+msgstr "פורטוגזית ברזילאית"
+
+msgid "British English"
+msgstr "אנגלית בריטית"
+
+msgid "Browse…"
+msgstr "עיון…"
+
+msgid "Built-in banners"
+msgstr "באנרים מובנים"
+
+msgid "Built-in banners are not available on this connection right now."
+msgstr "באנרים מובנים אינם זמינים בחיבור הזה כרגע."
+
+msgid "Built-in banners aren't available to you here."
+msgstr "באנרים מובנים אינם זמינים לך כאן."
+
+msgid "Built-in banners aren't shown right now. Members see the banner below instead."
+msgstr "באנרים מובנים אינם מוצגים כרגע. החברים רואים במקום זאת את הבאנר שלמטה."
+
+msgid "Built-in shortcuts"
+msgstr "קיצורי דרך מובנים"
+
+msgid "Bulgarian (Bulgaria)"
+msgstr "בולגרית (בולגריה)"
+
+msgid "Camera capture isn't available on this system."
+msgstr "צילום ממצלמה אינו זמין במערכת זו."
+
+msgid "Camera limit reached — up to {voiceChannelCameraUserLimit} people can share video in this channel."
+msgstr "הגעת למגבלת המצלמות — עד {voiceChannelCameraUserLimit} אנשים יכולים לשתף וידאו בערוץ הזה."
+
+msgid "Can't reach the instance"
+msgstr "לא ניתן להתחבר למופע"
+
+msgid "Canadian English"
+msgstr "אנגלית קנדית"
+
+msgid "Canadian French"
+msgstr "צרפתית קנדית"
+
+msgid "Cancelled: a browser sign-in was started on another account."
+msgstr "בוטל: התחברות דרך הדפדפן החלה בחשבון אחר."
+
+msgid "Captured"
+msgstr "נלכד"
+
+msgid "Carbon"
+msgstr "פחם"
+
+msgid "Catalan (Spain)"
+msgstr "קטלאנית (ספרד)"
+
+msgid "Change in Shortcuts"
+msgstr "שינוי בקיצורי הדרך"
+
+msgid "Change your password in the web app."
+msgstr "אפשר לשנות את הסיסמה באפליקציית הרשת."
+
+msgid "Change…"
+msgstr "שינוי…"
+
+msgid "Channels with threads can't be converted to announcement channels."
+msgstr "לא ניתן להמיר ערוצים עם שרשורים לערוצי הכרזות."
+
+msgid "Chat shortcuts"
+msgstr "קיצורי צ׳אט"
+
+msgid "Checking the code…"
+msgstr "בודק את הקוד…"
+
+msgid "Chinese (China)"
+msgstr "סינית (סין)"
+
+msgid "Chinese (Hong Kong SAR China)"
+msgstr "סינית (הונג קונג SAR סין)"
+
+msgid "Chinese (Taiwan)"
+msgstr "סינית (טייוואן)"
+
+msgid "Choose a flag…"
+msgstr "בחירת דגל…"
+
+msgid "Choose a sound file."
+msgstr "יש לבחור קובץ צליל."
+
+msgid "Choose the time zone Fluxer uses to calculate your UTC offset for profile local time."
+msgstr "יש לבחור את אזור הזמן ש-Fluxer משתמש בו כדי לחשב את היסט ה-UTC שלך עבור השעה המקומית בפרופיל."
+
+msgid "Cobalt"
+msgstr "קובלט"
+
+msgid "Communities listed in Explore must scan messages from all members. You can't change this setting while your community is listed in Explore."
+msgstr "קהילות שמופיעות ב\"גילוי\" חייבות לסרוק הודעות מכל החברים. לא ניתן לשנות הגדרה זו כל עוד הקהילה שלך מופיעה ב\"גילוי\"."
+
+msgid "Community tag"
+msgstr "תגית קהילה"
+
+msgid "Community tags"
+msgstr "תגיות קהילה"
+
+msgid "Community tags are not available on this connection right now."
+msgstr "תגיות קהילה אינן זמינות בחיבור הזה כרגע."
+
+msgid "Congratulations! This is the special rare loading screen message!"
+msgstr "מזל טוב! זו הודעת מסך הטעינה הנדירה המיוחדת!"
+
+msgid "Connecting"
+msgstr "מתחבר"
+
+msgid "Connecting to irc.fluxer.com:6667..."
+msgstr "מתחבר ל-irc.fluxer.com:6667..."
+
+msgid "Connection issues with {host}?"
+msgstr "בעיות חיבור עם {host}?"
+
+msgid "Contacting the instance…"
+msgstr "יוצר קשר עם המופע…"
+
+msgid "Contours"
+msgstr "קווי מתאר"
+
+msgid "Copies are cleared from the clipboard after 60 seconds."
+msgstr "עותקים נמחקים מהלוח אחרי 60 שניות."
+
+msgid "Could not block the banner: {reason}"
+msgstr "לא ניתן לחסום את הבאנר: {reason}"
+
+msgid "Could not open the stream's audio device."
+msgstr "לא ניתן לפתוח את התקן השמע של השידור."
+
+msgid "Could not reach the instance: {detail}"
+msgstr "לא ניתן להתחבר למופע: {detail}"
+
+msgid "Could not reset the banner and font: {reason}"
+msgstr "לא ניתן לאפס את הבאנר והגופן: {reason}"
+
+msgid "Could not save:"
+msgstr "לא ניתן לשמור:"
+
+msgid "Couldn't change nickname"
+msgstr "לא ניתן לשנות את הכינוי"
+
+msgid "Couldn't download the update"
+msgstr "לא ניתן להוריד את העדכון"
+
+msgid "Couldn't download. Try again."
+msgstr "לא ניתן להוריד. יש לנסות שוב."
+
+msgid "Couldn't install the update"
+msgstr "לא ניתן להתקין את העדכון"
+
+msgid "Couldn't load this tag. Try again in a moment."
+msgstr "לא ניתן לטעון את התגית. יש לנסות שוב בעוד רגע."
+
+msgid "Couldn't start signing in with your browser: could not reach the instance ({detail})."
+msgstr "לא ניתן להתחיל התחברות דרך הדפדפן: לא ניתן להתחבר למופע ({detail})."
+
+msgid "Couldn't start signing in with your browser: {detail}"
+msgstr "לא ניתן להתחיל התחברות דרך הדפדפן: {detail}"
+
+msgid "Create an invite that never expires (Invites) to offer \"Join\" on the tag card."
+msgstr "יש ליצור הזמנה שאינה פגה לעולם (הזמנות) כדי להציע \"הצטרפות\" בכרטיס התגית."
+
+msgid "Create events"
+msgstr "יצירת אירועים"
+
+msgid "Create polls"
+msgstr "יצירת סקרים"
+
+msgid "Creating the account…"
+msgstr "יוצר את החשבון…"
+
+msgid "Creating the community and everything in it…"
+msgstr "יוצר את הקהילה ואת כל מה שבתוכה…"
+
+msgid "Crimson"
+msgstr "ארגמן"
+
+msgid "Croatian (Croatia)"
+msgstr "קרואטית (קרואטיה)"
+
+msgid "Cropping animated {format} files isn't supported yet. The original image will be used."
+msgstr "חיתוך קובצי {format} מונפשים עדיין אינו נתמך. ייעשה שימוש בתמונה המקורית."
+
+msgid "Current version {version} ({channel})"
+msgstr "גרסה נוכחית {version} ({channel})"
+
+msgid "Custom shortcuts"
+msgstr "קיצורי דרך מותאמים אישית"
+
+msgid "Custom themes are not available in Flaxative yet."
+msgstr "ערכות נושא מותאמות אישית עדיין אינן זמינות ב-Flaxative."
+
+msgid "Cut to 5:1 from the middle, as members will see it."
+msgstr "חיתוך ליחס 5:1 מהאמצע, כפי שהחברים יראו אותו."
+
+msgid "Czech (Czechia)"
+msgstr "צ׳כית (צ׳כיה)"
+
+msgid "Danish (Denmark)"
+msgstr "דנית (דנמרק)"
+
+msgid "Deafen shortcut"
+msgstr "קיצור דרך להשתקת שמע"
+
+msgctxt "calendar-month-short"
+msgid "Dec"
+msgstr "דצמ׳"
+
+msgctxt "calendar-month"
+msgid "December"
+msgstr "דצמבר"
+
+msgid "Decoder"
+msgstr "מפענח"
+
+msgid "Default shortcuts"
+msgstr "קיצורי דרך ברירת מחדל"
+
+msgid "Delete this banner? Everyone wearing it loses it."
+msgstr "למחוק את הבאנר הזה? כל מי שעונד/ת אותו יאבד אותו."
+
+msgid "Delete user"
+msgstr "מחיקת משתמש"
+
+msgid "Delete your banner? It comes off in every community where you wear it."
+msgstr "למחוק את הבאנר שלך? הוא יוסר מכל קהילה שבה הוא מוצג אצלך."
+
+msgid "Delete {name} from your library? It stops playing wherever it is selected."
+msgstr "למחוק את {name} מהספרייה שלך? הוא יפסיק להתנגן בכל מקום שבו הוא נבחר."
+
+msgid "Detect the games I run"
+msgstr "זיהוי המשחקים שאני מריץ/ה"
+
+msgid "Detection is not available on this system."
+msgstr "הזיהוי אינו זמין במערכת זו."
+
+msgid "Detection is turned off by the --no-games option."
+msgstr "הזיהוי מושבת על ידי האפשרות --no-games."
+
+msgid "Detection is turned off for this run of Flaxative."
+msgstr "הזיהוי מושבת בהרצה הנוכחית של Flaxative."
+
+msgid "Detection stopped after an error. Turn it off and on again to retry."
+msgstr "הזיהוי נעצר לאחר שגיאה. יש לכבות ולהפעיל אותו מחדש כדי לנסות שוב."
+
+msgid "Development {product} ({commit})"
+msgstr "{product} לפיתוח ({commit})"
+
+msgid "Did you know that Fluxer spelled backwards makes no sense? Why would you do that?"
+msgstr "הידעת ש-Fluxer הפוך לא אומר כלום? למה שתעשה דבר כזה?"
+
+msgid "Direct Messages"
+msgstr "הודעות פרטיות"
+
+msgid "Don't show {name}"
+msgstr "לא להציג את {name}"
+
+msgid "Download manually"
+msgstr "הורדה ידנית"
+
+msgid "Downloading {version}…"
+msgstr "מוריד את {version}…"
+
+msgid "Downloading {version}… {percent}%"
+msgstr "מוריד את {version}… {percent}%"
+
+msgid "Downloading… {percent}%"
+msgstr "מוריד… {percent}%"
+
+msgid "Drag to reposition your avatar and use the scroll wheel or pinch to zoom. The recommended minimum size is 256×256 pixels."
+msgstr "יש לגרור כדי למקם מחדש את תמונת הפרופיל, ולהשתמש בגלגלת או בצביטה כדי לשנות זום. הגודל המינימלי המומלץ הוא 256×256 פיקסלים."
+
+msgid "Drag to reposition your banner and use the scroll wheel or pinch to zoom. The recommended minimum size is 680×240 pixels (17:6)."
+msgstr "יש לגרור כדי למקם מחדש את הבאנר, ולהשתמש בגלגלת או בצביטה כדי לשנות זום. הגודל המינימלי המומלץ הוא 680×240 פיקסלים (17:6)."
+
+msgid "Drag to reposition your banner and use the scroll wheel or pinch to zoom. The recommended minimum size is 960×540 pixels (16:9)."
+msgstr "יש לגרור כדי למקם מחדש את הבאנר, ולהשתמש בגלגלת או בצביטה כדי לשנות זום. הגודל המינימלי המומלץ הוא 960×540 פיקסלים (16:9)."
+
+msgid "Drag to reposition your community icon and use the scroll wheel or pinch to zoom. The recommended minimum size is 256×256 pixels."
+msgstr "יש לגרור כדי למקם מחדש את סמל הקהילה, ולהשתמש בגלגלת או בצביטה כדי לשנות זום. הגודל המינימלי המומלץ הוא 256×256 פיקסלים."
+
+msgid "Drag to reposition your group icon and use the scroll wheel or pinch to zoom. The recommended minimum size is 256×256 pixels."
+msgstr "יש לגרור כדי למקם מחדש את סמל הקבוצה, ולהשתמש בגלגלת או בצביטה כדי לשנות זום. הגודל המינימלי המומלץ הוא 256×256 פיקסלים."
+
+msgid "Draw the unread badge on the Flaxative taskbar button in dark gray instead of red."
+msgstr "הצגת תג ההודעות שלא נקראו על כפתור Flaxative בשורת המשימות באפור כהה במקום באדום."
+
+msgid "Drawn by Flaxative. People on other apps see the banner below instead."
+msgstr "מצויר על ידי Flaxative. אנשים באפליקציות אחרות רואים במקום זאת את הבאנר שלמטה."
+
+msgid "Dusk"
+msgstr "דמדומים"
+
+msgid "Dutch (Netherlands)"
+msgstr "הולנדית (הולנד)"
+
+msgid "Each key can run only one system-wide shortcut."
+msgstr "כל מקש יכול להפעיל רק קיצור דרך מערכתי אחד."
+
+msgid "Edit in Profile settings"
+msgstr "עריכה בהגדרות הפרופיל"
+
+msgid "Edit shortcut"
+msgstr "עריכת קיצור דרך"
+
+msgid "Email or username"
+msgstr "אימייל או שם משתמש"
+
+msgid "Ember"
+msgstr "גחלת"
+
+msgid "Emerald"
+msgstr "אזמרגד"
+
+msgid "Encoder"
+msgstr "מקודד"
+
+msgid "Encoder preference for new screen shares. Prefer hardware uses the GPU's encoder once it has passed a self-test (experimental); Automatic uses software for now."
+msgstr "העדפת מקודד לשיתופי מסך חדשים. \"העדפת חומרה\" משתמשת במקודד של ה-GPU לאחר שעבר בדיקה עצמית (ניסיוני); \"אוטומטי\" משתמש בתוכנה בינתיים."
+
+msgid "Encoding GPU"
+msgstr "GPU לקידוד"
+
+msgid "End-to-end encrypted voice"
+msgstr "שמע מוצפן מקצה לקצה"
+
+msgid "English (India)"
+msgstr "אנגלית (הודו)"
+
+msgid "English (Ireland)"
+msgstr "אנגלית (אירלנד)"
+
+msgid "English (New Zealand)"
+msgstr "אנגלית (ניו זילנד)"
+
+msgid "English (Philippines)"
+msgstr "אנגלית (הפיליפינים)"
+
+msgid "English (Singapore)"
+msgstr "אנגלית (סינגפור)"
+
+msgid "English (South Africa)"
+msgstr "אנגלית (דרום אפריקה)"
+
+msgid "English (United Kingdom)"
+msgstr "אנגלית (בריטניה)"
+
+msgid "English (United States)"
+msgstr "אנגלית (ארצות הברית)"
+
+msgid "Enter 1 to 4 letters or digits."
+msgstr "יש להזין 1 עד 4 אותיות או ספרות."
+
+msgid "Enter a date as YYYY-MM-DD HH:MM."
+msgstr "יש להזין תאריך בפורמט YYYY-MM-DD HH:MM."
+
+msgid "Enter a valid username (Username#0000)."
+msgstr "יש להזין שם משתמש תקין (Username#0000)."
+
+msgid "Enter the 6-digit code from your authenticator app or a backup code."
+msgstr "יש להזין את הקוד בן 6 הספרות מאפליקציית האימות או קוד גיבוי."
+
+msgid "Enter the 6-digit code from your authenticator app or one of your backup codes."
+msgstr "יש להזין את הקוד בן 6 הספרות מאפליקציית האימות או אחד מקודי הגיבוי שלך."
+
+msgid "Enter the 6-digit code from your authenticator app."
+msgstr "יש להזין את הקוד בן 6 הספרות מאפליקציית האימות."
+
+msgid "Enter the address of a Fluxer instance, like https://your-instance.example."
+msgstr "יש להזין כתובת של מופע Fluxer, למשל https://your-instance.example."
+
+msgid "Estonian (Estonia)"
+msgstr "אסטונית (אסטוניה)"
+
+msgid "European Portuguese"
+msgstr "פורטוגזית אירופית"
+
+msgid "European Spanish"
+msgstr "ספרדית אירופית"
+
+msgid "Every build that passes CI. Changes often and may break."
+msgstr "כל גרסה שעוברת CI. משתנה לעיתים קרובות ועלולה להישבר."
+
+msgid "Every day I'm fluxin' it."
+msgstr "כל יום אני מפלקס את זה."
+
+msgid "Every sound except voices: streams, call and notification sounds, soundboard, videos."
+msgstr "כל צליל מלבד קולות: שידורים, צלילי שיחה והתראות, סאונדבורד, סרטונים."
+
+msgid "Everyone in the call"
+msgstr "כל מי שבשיחה"
+
+msgid "Everyone who joins will have: {permissions}"
+msgstr "כל מי שמצטרף יקבל: {permissions}"
+
+msgid "Everything is in flux."
+msgstr "הכול בתנועה."
+
+msgid "Experimental on GNOME"
+msgstr "ניסיוני ב-GNOME"
+
+msgid "Failed to send"
+msgstr "השליחה נכשלה"
+
+msgid "Features of this client that are not finished. They may not work with other clients."
+msgstr "תכונות של לקוח זה שעדיין לא הושלמו. ייתכן שלא יעבדו עם לקוחות אחרים."
+
+msgctxt "calendar-month-short"
+msgid "Feb"
+msgstr "פבר׳"
+
+msgctxt "calendar-month"
+msgid "February"
+msgstr "פברואר"
+
+msgid "Feel that? That's Fluxer."
+msgstr "מרגיש/ה את זה? זה Fluxer."
+
+msgid "Filipino (Philippines)"
+msgstr "פיליפינית (הפיליפינים)"
+
+msgid "Finnish (Finland)"
+msgstr "פינית (פינלנד)"
+
+msgid "Flag"
+msgstr "דגל"
+
+msgid "Flag banners are not available on this connection right now."
+msgstr "באנרים של דגלים אינם זמינים בחיבור הזה כרגע."
+
+msgid "Flags aren't available on your account right now, so this wasn't saved."
+msgstr "דגלים אינם זמינים בחשבון שלך כרגע, ולכן זה לא נשמר."
+
+msgid "Flaxative looks at the programs you are running on this computer to see whether one is a game. Nothing leaves this computer unless the next switch is on."
+msgstr "Flaxative בודק את התוכנות שפועלות במחשב הזה כדי לזהות אם אחת מהן היא משחק. שום דבר לא יוצא מהמחשב הזה אלא אם המתג הבא מופעל."
+
+msgid "Flaxative runs in a sandbox (Flatpak or Snap) and cannot see the programs you run."
+msgstr "Flaxative פועל בארגז חול (Flatpak או Snap) ואינו יכול לראות את התוכנות שפועלות אצלך."
+
+msgid "Flemish"
+msgstr "פלמית"
+
+msgid "Flux capacitors use 99.99% less water than your typical AI data center!"
+msgstr "קבלי שטף צורכים 99.99% פחות מים ממרכז נתונים טיפוסי של בינה מלאכותית!"
+
+msgid "Fluxer Plutonium"
+msgstr "Fluxer Plutonium"
+
+msgid "Fluxer is 100% powered by flux capacitors. And furries. We don't forget about the furries."
+msgstr "Fluxer מונע ב-100% על ידי קבלי שטף. וגם פרוותנים. אנחנו לא שוכחים את הפרוותנים."
+
+msgid "For this shortcut, use a single key without Ctrl, Alt or Shift. With a combination, let go of the main key first or the shortcut can stay active."
+msgstr "לקיצור הדרך הזה יש להשתמש במקש יחיד ללא Ctrl, Alt או Shift. בשילוב מקשים יש לשחרר קודם את המקש הראשי, אחרת קיצור הדרך עלול להישאר פעיל."
+
+msgid "Forest"
+msgstr "יער"
+
+msgid "Forwarded from"
+msgstr "הועבר מ"
+
+msgctxt "calendar-weekday-short"
+msgid "Fr"
+msgstr "ו׳"
+
+msgid "Frames dropped"
+msgstr "פריימים שנפלו"
+
+msgid "Freezes"
+msgstr "קפיאות"
+
+msgid "French (Belgium)"
+msgstr "צרפתית (בלגיה)"
+
+msgid "French (France)"
+msgstr "צרפתית (צרפת)"
+
+msgid "Friends & direct messages"
+msgstr "חברים והודעות פרטיות"
+
+msgid "Game activity"
+msgstr "פעילות משחק"
+
+msgid "Game activity settings"
+msgstr "הגדרות פעילות משחק"
+
+msgid "Game consoles: turn off HDCP in the console's settings, or the picture stays black."
+msgstr "קונסולות משחק: יש לכבות HDCP בהגדרות הקונסולה, אחרת התמונה תישאר שחורה."
+
+msgid "Game detection is not available on this system."
+msgstr "זיהוי משחקים אינו זמין במערכת זו."
+
+msgid "Game detection is turned off by the --no-games option."
+msgstr "זיהוי משחקים מושבת על ידי האפשרות --no-games."
+
+msgid "Game detection is turned off for this run of Flaxative."
+msgstr "זיהוי משחקים מושבת בהרצה הנוכחית של Flaxative."
+
+msgid "Game detection stopped after an error. Turn it off and on again to retry."
+msgstr "זיהוי המשחקים נעצר לאחר שגיאה. יש לכבות ולהפעיל אותו מחדש כדי לנסות שוב."
+
+msgid "Games"
+msgstr "משחקים"
+
+msgid "Games you play or add appear here."
+msgstr "משחקים שמשחקים בהם או שמוסיפים יופיעו כאן."
+
+msgid "Gaming preset"
+msgstr "הגדרה מוכנה לגיימינג"
+
+msgid "German (Germany)"
+msgstr "גרמנית (גרמניה)"
+
+msgid "Get Plutonium to customize your tag or keep it when changing your username"
+msgstr "אפשר לקבל Plutonium כדי להתאים אישית את התגית או לשמור עליה בעת שינוי שם המשתמש"
+
+msgid "Global shortcut"
+msgstr "קיצור דרך מערכתי"
+
+msgid "Gold"
+msgstr "זהב"
+
+msgid "Grape"
+msgstr "ענב"
+
+msgid "Graphite"
+msgstr "גרפיט"
+
+msgid "Greek (Greece)"
+msgstr "יוונית (יוון)"
+
+msgid "Halftone"
+msgstr "רשת נקודות"
+
+msgid "Happy new year 1999!"
+msgstr "שנה טובה 1999!"
+
+msgid "Hardware encoder unavailable"
+msgstr "מקודד החומרה אינו זמין"
+
+msgid "Have you considered touching grass while you wait?"
+msgstr "שקלת לגעת קצת בדשא בזמן ההמתנה?"
+
+msgid "Heating up the engine."
+msgstr "מחממים את המנוע."
+
+msgid "Hebrew (Israel)"
+msgstr "עברית (ישראל)"
+
+msgid "Hi! I'm a loading screen!"
+msgstr "היי! אני מסך טעינה!"
+
+msgid "Hide when you got your Operator Pass"
+msgstr "הסתרה כשקיבלת את ה-Operator Pass שלך"
+
+msgid "Hindi (India)"
+msgstr "הינדי (הודו)"
+
+msgid "Holding Shift, Ctrl or Alt blocks this shortcut. Add alternates in your system settings."
+msgstr "החזקת Shift,‏ Ctrl או Alt חוסמת את קיצור הדרך הזה. אפשר להוסיף חלופות בהגדרות המערכת."
+
+msgid "Horizontal offset"
+msgstr "היסט אופקי"
+
+msgid "Hungarian (Hungary)"
+msgstr "הונגרית (הונגריה)"
+
+msgid "Hyprland has no shortcut dialog. Add the lines for your Hyprland version to your Hyprland config and replace KEY with the key you want."
+msgstr "ל-Hyprland אין חלון לקיצורי דרך. יש להוסיף את השורות המתאימות לגרסת ה-Hyprland שלך לקובץ התצורה של Hyprland, ולהחליף את KEY במקש הרצוי."
+
+msgid "Hyprland has no shortcut dialog. Bind the keys in your Hyprland config."
+msgstr "ל-Hyprland אין חלון לקיצורי דרך. יש להגדיר את המקשים בקובץ התצורה של Hyprland."
+
+msgid "I am the one who fluxes."
+msgstr "אני זה שמפלקס."
+
+msgid "I am the word"
+msgstr "אני המילה"
+
+msgid "I have a reset link"
+msgstr "יש לי קישור לאיפוס"
+
+msgid "I have a reset link from an admin"
+msgstr "יש לי קישור לאיפוס ממנהל"
+
+msgid "Icelandic (Iceland)"
+msgstr "איסלנדית (איסלנד)"
+
+msgid "If it smells like chicken, you're holding the soldering iron wrong."
+msgstr "אם מריח כמו עוף, את/ה מחזיק/ה את המלחם הפוך."
+
+msgid "If no browser opened, enter the code at:"
+msgstr "אם לא נפתח דפדפן, יש להזין את הקוד בכתובת:"
+
+msgid "If you already have a reset link, from the email or from an admin, paste it here."
+msgstr "אם כבר יש לך קישור לאיפוס, מהאימייל או ממנהל, אפשר להדביק אותו כאן."
+
+msgid "If you want to export your data or delete your messages first, please visit User settings > Privacy before proceeding."
+msgstr "כדי לייצא את הנתונים שלך או למחוק קודם את ההודעות שלך, יש לעבור אל הגדרות משתמש > פרטיות לפני שממשיכים."
+
+msgid "Import a template"
+msgstr "ייבוא תבנית"
+
+msgid "In use as your camera"
+msgstr "בשימוש כמצלמה שלך"
+
+msgid "Indonesian (Indonesia)"
+msgstr "אינדונזית (אינדונזיה)"
+
+msgid "Install a font for this language to see it correctly."
+msgstr "יש להתקין גופן לשפה זו כדי לראות אותה כראוי."
+
+msgid "Install it from the downloaded file to update {productName}."
+msgstr "יש להתקין אותו מהקובץ שהורד כדי לעדכן את {productName}."
+
+msgid "Install location"
+msgstr "מיקום ההתקנה"
+
+msgid "Install updates automatically when quitting"
+msgstr "התקנת עדכונים אוטומטית ביציאה"
+
+msgid "Installed"
+msgstr "מותקן"
+
+msgid "Installing Fluxer on the nearest smart fridge..."
+msgstr "מתקין את Fluxer על המקרר החכם הקרוב..."
+
+msgid "Installing the update…"
+msgstr "מתקין את העדכון…"
+
+msgid "Instance: {host}"
+msgstr "מופע: {host}"
+
+msgid "Invalid JSON. Paste the full response from the link above."
+msgstr "JSON לא תקין. יש להדביק את התגובה המלאה מהקישור שלמעלה."
+
+msgid "Invalid code."
+msgstr "קוד לא תקין."
+
+msgid "Invalid login or password."
+msgstr "פרטי התחברות או סיסמה שגויים."
+
+msgid "Invalid or expired code."
+msgstr "קוד לא תקין או שפג תוקפו."
+
+msgid "Is Fluxer an instrument? No, Fluxer is a communication platform."
+msgstr "האם Fluxer הוא כלי נגינה? לא, Fluxer הוא פלטפורמת תקשורת."
+
+msgid "Is Fluxer loading? Why are you asking me? I'm just a loading screen!"
+msgstr "האם Fluxer נטען? למה את/ה שואל/ת אותי? אני רק מסך טעינה!"
+
+msgid "Is this thing on?"
+msgstr "זה דולק?"
+
+msgid "Italian (Italy)"
+msgstr "איטלקית (איטליה)"
+
+msgid "Italian (Switzerland)"
+msgstr "איטלקית (שווייץ)"
+
+msgctxt "calendar-month-short"
+msgid "Jan"
+msgstr "ינו׳"
+
+msgctxt "calendar-month"
+msgid "January"
+msgstr "ינואר"
+
+msgid "Japanese (Japan)"
+msgstr "יפנית (יפן)"
+
+msgid "Join a voice channel to play sounds."
+msgstr "יש להצטרף לערוץ קולי כדי להשמיע צלילים."
+
+msgid "Join this voice channel and hear others. Denying it along with View channel for @everyone makes the channel private."
+msgstr "הצטרפות לערוץ הקולי הזה ושמיעת אחרים. שלילת הרשאה זו יחד עם \"צפייה בערוץ\" עבור @everyone הופכת את הערוץ לפרטי."
+
+msgid "Join voice channels that require end-to-end encryption. Whether others hear you has not been verified with the other Fluxer apps. Changing this reconnects to the server."
+msgstr "הצטרפות לערוצים קוליים שדורשים הצפנה מקצה לקצה. עדיין לא אומת מול אפליקציות Fluxer האחרות שאחרים שומעים אותך. שינוי ההגדרה יחבר מחדש לשרת."
+
+msgid "Joined Fluxer"
+msgstr "הצטרפות ל-Fluxer"
+
+msgctxt "calendar-month-short"
+msgid "Jul"
+msgstr "יולי"
+
+msgctxt "calendar-month"
+msgid "July"
+msgstr "יולי"
+
+msgctxt "calendar-month-short"
+msgid "Jun"
+msgstr "יוני"
+
+msgctxt "calendar-month"
+msgid "June"
+msgstr "יוני"
+
+msgid "Keyboard access couldn't start. Shortcuts only work while {productName} is focused."
+msgstr "הגישה למקלדת לא הצליחה להתחיל. קיצורי הדרך פועלים רק כש-{productName} בפוקוס."
+
+msgid "Korean (South Korea)"
+msgstr "קוריאנית (דרום קוריאה)"
+
+msgid "Latin American Spanish"
+msgstr "ספרדית אמריקה הלטינית"
+
+msgid "Latvian (Latvia)"
+msgstr "לטבית (לטביה)"
+
+msgid "Launch Flaxative at login"
+msgstr "הפעלת Flaxative בכניסה למערכת"
+
+msgid "Layer received"
+msgstr "שכבה שהתקבלה"
+
+msgid "Layers"
+msgstr "שכבות"
+
+msgid "Left out"
+msgstr "לא נכלל"
+
+msgid "Let companion apps control your voice"
+msgstr "מתן אפשרות לאפליקציות נלוות לשלוט בקול שלך"
+
+msgid "Let members wear this community's banners elsewhere"
+msgstr "מתן אפשרות לחברים לענוד את הבאנרים של הקהילה הזו במקומות אחרים"
+
+msgid "Let the desktop draw the window's title bar and buttons instead of the app. On by default under tiling window managers."
+msgstr "שולחן העבודה יצייר את שורת הכותרת והכפתורים של החלון במקום האפליקציה. מופעל כברירת מחדל במנהלי חלונות מרצפים."
+
+msgid "Lets {productName} read your keyboard directly. Turn this off to set up shortcuts through your desktop instead."
+msgstr "מאפשר ל-{productName} לקרוא את המקלדת ישירות. יש לכבות זאת כדי להגדיר קיצורי דרך דרך שולחן העבודה במקום."
+
+msgid "Listen to this device"
+msgstr "האזנה להתקן הזה"
+
+msgid "Lithuanian (Lithuania)"
+msgstr "ליטאית (ליטא)"
+
+msgid "Loading invites…"
+msgstr "טוען הזמנות…"
+
+msgid "Log in"
+msgstr "כניסה"
+
+msgid "Logging in…"
+msgstr "נכנס…"
+
+msgid "Login failed: {detail}"
+msgstr "הכניסה נכשלה: {detail}"
+
+msgid "Malay (Malaysia)"
+msgstr "מלאית (מלזיה)"
+
+msgid "Manage events"
+msgstr "ניהול אירועים"
+
+msgctxt "calendar-month-short"
+msgid "Mar"
+msgstr "מרץ"
+
+msgctxt "calendar-month"
+msgid "March"
+msgstr "מרץ"
+
+msgctxt "calendar-month"
+msgid "May"
+msgstr "מאי"
+
+msgctxt "calendar-month-short"
+msgid "May"
+msgstr "מאי"
+
+msgid "May cause compatibility issues for viewers. We’re working on improving this."
+msgstr "עלול לגרום לבעיות תאימות אצל הצופים. אנחנו עובדים על שיפור זה."
+
+msgid "Member wasn't found in this community."
+msgstr "החבר לא נמצא בקהילה הזו."
+
+msgid "Members can upload a banner of their own and wear it in every community that shows them. Turn this off to show only instance and community banners here. Choices are kept."
+msgstr "חברים יכולים להעלות באנר משלהם ולענוד אותו בכל קהילה שמציגה אותם. יש לכבות זאת כדי להציג כאן רק באנרים של המופע והקהילה. הבחירות נשמרות."
+
+msgid "Members can wear a banner from another community they belong to. Turn this off to show no banner from other communities here. Choices are kept."
+msgstr "חברים יכולים לענוד באנר מקהילה אחרת שהם חברים בה. יש לכבות זאת כדי לא להציג כאן באנרים מקהילות אחרות. הבחירות נשמרות."
+
+msgid "Members can wear the flag of a country or region behind their name. Turn this off to show their banner instead here. Choices are kept."
+msgstr "חברים יכולים לענוד דגל של מדינה או אזור מאחורי השם שלהם. יש לכבות זאת כדי להציג כאן את הבאנר שלהם במקום. הבחירות נשמרות."
+
+msgid "Members can wear the tag of another community after their name. Turn this off to show only this community's tag here. Choices are kept."
+msgstr "חברים יכולים לענוד את התגית של קהילה אחרת אחרי השם שלהם. יש לכבות זאת כדי להציג כאן רק את התגית של הקהילה הזו. הבחירות נשמרות."
+
+msgid "Members can wear this community's banners behind their name in the member list, here and in the other communities they are in. Banners are cut to 5:1 from the middle."
+msgstr "חברים יכולים לענוד את הבאנרים של הקהילה הזו מאחורי השם שלהם ברשימת החברים, כאן ובקהילות האחרות שהם חברים בהן. הבאנרים נחתכים ליחס 5:1 מהאמצע."
+
+msgid "Members can wear this community's banners in their other communities, where people outside it see the picture. Turning this off takes them off everywhere else."
+msgstr "חברים יכולים לענוד את הבאנרים של הקהילה הזו בקהילות האחרות שלהם, שם אנשים מחוצה לה רואים את התמונה. כיבוי האפשרות מסיר אותם מכל מקום אחר."
+
+msgid "Members can wear this community's tag after their name, in every community and in direct messages."
+msgstr "חברים יכולים לענוד את התגית של הקהילה הזו אחרי השם שלהם, בכל קהילה ובהודעות פרטיות."
+
+msgid "Members can't wear these banners here, and anyone wearing one here loses it. To block a banner, right-click a member who wears it and choose \"Block this banner here\"."
+msgstr "חברים לא יכולים לענוד את הבאנרים האלה כאן, וכל מי שעונד/ת אחד מהם כאן יאבד אותו. כדי לחסום באנר, יש ללחוץ לחיצה ימנית על חבר שעונד אותו ולבחור \"חסימת הבאנר הזה כאן\"."
+
+msgid "Members with \"Pin messages\" can pin messages for everyone."
+msgstr "חברים עם הרשאת \"הצמדת הודעות\" יכולים להצמיד הודעות לכולם."
+
+msgid "Mention @everyone?"
+msgstr "לאזכר את @everyone?"
+
+msgid "Mention @here?"
+msgstr "לאזכר את @here?"
+
+msgid "Message shortcuts"
+msgstr "קיצורי הודעות"
+
+msgid "Mexican Spanish"
+msgstr "ספרדית מקסיקנית"
+
+msgid "Mic sensitivity"
+msgstr "רגישות המיקרופון"
+
+msgctxt "calendar-weekday-short"
+msgid "Mo"
+msgstr "ב׳"
+
+msgid "Muted while recording"
+msgstr "מושתק בזמן הקלטה"
+
+msgid "Muted, {audio}"
+msgstr "מושתק, {audio}"
+
+msgid "My current stream settings"
+msgstr "הגדרות השידור הנוכחיות שלי"
+
+msgid "Name banner"
+msgstr "באנר שם"
+
+msgid "Name banner — shown here when your own banner isn't"
+msgstr "באנר שם — מוצג כאן כשהבאנר שלך אינו מוצג"
+
+msgid "Name banners"
+msgstr "באנרי שם"
+
+msgid "Name font"
+msgstr "גופן השם"
+
+msgid "Name style"
+msgstr "סגנון השם"
+
+msgid "Name to show"
+msgstr "השם להצגה"
+
+msgid "Name your banner"
+msgstr "מתן שם לבאנר"
+
+msgid "Navigation shortcuts"
+msgstr "קיצורי ניווט"
+
+msgid "Needs game detection (Privacy & safety → Game activity)"
+msgstr "נדרש זיהוי משחקים (פרטיות ובטיחות ← פעילות משחק)"
+
+msgid "New: show the game you're playing"
+msgstr "חדש: הצגת המשחק שבו את/ה משחק/ת"
+
+msgid "Next asks {theOtherPlatform} for this template's public outline once. {theOtherPlatform} sees your IP address, as any website does. No account data is sent. You'll see what will be created before anything is."
+msgstr "\"הבא\" שולח בקשה חד-פעמית ל-{theOtherPlatform} לקבלת המבנה הציבורי של התבנית. {theOtherPlatform} רואה את כתובת ה-IP שלך, כמו כל אתר. לא נשלחים נתוני חשבון. יוצג לך מה ייווצר לפני שמשהו נוצר."
+
+msgid "Nickname, avatar, banner, bio, pronouns and accent color"
+msgstr "כינוי, תמונת פרופיל, באנר, ביוגרפיה, כינויי גוף וצבע הדגשה"
+
+msgid "Nightly"
+msgstr "לילית"
+
+msgid "No Notifications"
+msgstr "ללא התראות"
+
+msgid "No badge"
+msgstr "ללא תג"
+
+msgid "No banners are blocked."
+msgstr "אין באנרים חסומים."
+
+msgid "No country or region matches."
+msgstr "אין מדינה או אזור תואמים."
+
+msgid "No data available"
+msgstr "אין נתונים זמינים"
+
+msgid "No game detected"
+msgstr "לא זוהה משחק"
+
+msgid "No invisible or formatting characters."
+msgstr "ללא תווים בלתי נראים או תווי עיצוב."
+
+msgid "No invite"
+msgstr "אין הזמנה"
+
+msgid "No keycaps, circled letters or struck-through letters."
+msgstr "ללא מקשי מקלדת, אותיות מוקפות או אותיות מחוקות."
+
+msgid "No picture from this device. Check that the source is on and that HDCP is off."
+msgstr "אין תמונה מההתקן הזה. יש לוודא שהמקור פועל ושה-HDCP כבוי."
+
+msgid "No running program matches."
+msgstr "אין תוכנה פועלת תואמת."
+
+msgid "No running programs to add."
+msgstr "אין תוכנות פועלות להוספה."
+
+msgid "No shortcut is set to work system-wide."
+msgstr "לא הוגדר קיצור דרך שפועל ברמת המערכת."
+
+msgid "No shortcut set"
+msgstr "לא הוגדר קיצור דרך"
+
+msgid "No soldering skills required!"
+msgstr "לא נדרשים כישורי הלחמה!"
+
+msgid "No stable release yet"
+msgstr "אין עדיין גרסה יציבה"
+
+msgid "No thanks"
+msgstr "לא תודה"
+
+msgid "None of your communities has a tag yet."
+msgstr "לאף אחת מהקהילות שלך אין עדיין תגית."
+
+msgid "Norwegian Bokmål (Norway)"
+msgstr "נורווגית ספרותית (נורווגיה)"
+
+msgid "Not available in Flaxative yet."
+msgstr "עדיין לא זמין ב-Flaxative."
+
+msgid "Not available in a development build."
+msgstr "לא זמין בגרסת פיתוח."
+
+msgid "Not shown over games in exclusive fullscreen. Use borderless or windowed mode."
+msgstr "לא מוצג מעל משחקים במסך מלא בלעדי. יש להשתמש במצב ללא גבולות או בחלון."
+
+msgid "Not shown while you are invisible"
+msgstr "לא מוצג כשהסטטוס שלך בלתי נראה"
+
+msgctxt "calendar-month-short"
+msgid "Nov"
+msgstr "נוב׳"
+
+msgctxt "calendar-month"
+msgid "November"
+msgstr "נובמבר"
+
+msgid "Now"
+msgstr "עכשיו"
+
+msgid "Now supports sending messages over the Internet!"
+msgstr "עכשיו תומך בשליחת הודעות דרך האינטרנט!"
+
+msgid "Nu är det dags för en fika."
+msgstr "Nu är det dags för en fika."
+
+msgid "Ocean"
+msgstr "אוקיינוס"
+
+msgctxt "calendar-month-short"
+msgid "Oct"
+msgstr "אוק׳"
+
+msgctxt "calendar-month"
+msgid "October"
+msgstr "אוקטובר"
+
+msgid "Offer 'Stream <game>' while I'm in a voice channel"
+msgstr "הצעה \"לשדר את <game>\" כשאני בערוץ קולי"
+
+msgid "On KDE Plasma, push-to-talk through your desktop can let go when you press another key. For dependable push-to-talk, turn on direct input device access."
+msgstr "ב-KDE Plasma, דיבור בלחיצה דרך שולחן העבודה עלול להשתחרר כשלוחצים על מקש אחר. לדיבור בלחיצה אמין, יש להפעיל גישה ישירה להתקני קלט."
+
+msgid "On, {audio}"
+msgstr "מופעל, {audio}"
+
+msgid "On, {bitrate}, {audio}"
+msgstr "מופעל, {bitrate}, {audio}"
+
+msgid "One account's saved data could not be read, so its drafts and preferences won't be saved this time. Everything else is saved. Flaxative will try again the next time it starts."
+msgstr "לא ניתן היה לקרוא את הנתונים השמורים של אחד החשבונות, ולכן הטיוטות וההעדפות שלו לא יישמרו הפעם. כל השאר נשמר. Flaxative ינסה שוב בהפעלה הבאה."
+
+msgid "One or more files you're trying to upload exceed the maximum size limit of {maxSizeFormatted} per file. This limit is configured by your instance administrator."
+msgstr "קובץ אחד או יותר שניסית להעלות חורגים ממגבלת הגודל המרבית של {maxSizeFormatted} לקובץ. מגבלה זו מוגדרת על ידי מנהל המופע שלך."
+
+msgid "Only available for an installed build."
+msgstr "זמין רק בגרסה מותקנת."
+
+msgid "Only letters and digits (no spaces, punctuation or emoji)."
+msgstr "אותיות וספרות בלבד (ללא רווחים, סימני פיסוק או אימוג׳י)."
+
+msgid "Only people speaking"
+msgstr "רק אנשים שמדברים"
+
+msgid "Only report what you honestly believe breaks the rules. Misusing reports goes against our"
+msgstr "יש לדווח רק על מה שלדעתך באמת מפר את הכללים. שימוש לרעה בדיווחים מנוגד ל"
+
+msgid "Only while Flaxative is not focused"
+msgstr "רק כש-Flaxative אינו בפוקוס"
+
+msgid "Only while a game is running"
+msgstr "רק כשמשחק פועל"
+
+msgid "Only you can see this"
+msgstr "רק את/ה יכול/ה לראות את זה"
+
+msgid "Only you can see this — this server does not support game activity"
+msgstr "רק את/ה יכול/ה לראות את זה — השרת הזה אינו תומך בפעילות משחק"
+
+msgid "Open folder"
+msgstr "פתיחת תיקייה"
+
+msgid "Open template document"
+msgstr "פתיחת מסמך התבנית"
+
+msgid "Open the set-up again: the secret is gone."
+msgstr "יש לפתוח שוב את ההגדרה: הסוד אבד."
+
+msgid "Opens your system's screen sharing dialog"
+msgstr "פותח את חלון שיתוף המסך של המערכת"
+
+msgid "Other people can only see your current UTC offset when you choose to share profile local time. They do not see your exact time zone identifier, such as America/New_York. Fluxer stores that identifier only so the offset can update automatically when daylight saving time changes."
+msgstr "אנשים אחרים יכולים לראות רק את היסט ה-UTC הנוכחי שלך, כשבחרת לשתף את השעה המקומית בפרופיל. הם לא רואים את מזהה אזור הזמן המדויק שלך, כמו America/New_York. Fluxer שומר את המזהה הזה רק כדי שההיסט יתעדכן אוטומטית במעבר לשעון קיץ או חורף."
+
+msgid "Other settings"
+msgstr "הגדרות אחרות"
+
+msgid "Others see 'Playing <game>' and since when. For Steam games, Flaxative also tells the server which Steam game it is, so its icon can be shown. Nothing else is sent."
+msgstr "אחרים רואים \"משחק/ת ב-<game>\" וממתי. במשחקי Steam, Flaxative גם מודיע לשרת באיזה משחק Steam מדובר, כדי שיוצג הסמל שלו. שום דבר אחר לא נשלח."
+
+msgid "Others see 'Playing <game>' and since when. Nothing else is sent."
+msgstr "אחרים רואים \"משחק/ת ב-<game>\" וממתי. שום דבר אחר לא נשלח."
+
+msgid "Overlay"
+msgstr "שכבת-על"
+
+msgid "Packets lost"
+msgstr "מנות שאבדו"
+
+msgid "Paste a {theOtherPlatform} template link to import its structure into a new community."
+msgstr "יש להדביק קישור לתבנית של {theOtherPlatform} כדי לייבא את המבנה שלה לקהילה חדשה."
+
+msgid "Paste from clipboard"
+msgstr "הדבקה מהלוח"
+
+msgid "Paste the password reset link an admin of this instance gave you."
+msgstr "יש להדביק את קישור איפוס הסיסמה שקיבלת ממנהל המופע הזה."
+
+msgid "Path to an MP3, OGG, M4A or WAV file, or drop one here"
+msgstr "נתיב לקובץ MP3,‏ OGG,‏ M4A או WAV, או לגרור קובץ לכאן"
+
+msgid "Pause preview when Fluxer isn’t focused"
+msgstr "השהיית התצוגה המקדימה כש-Fluxer אינו בפוקוס"
+
+msgid "Pearl"
+msgstr "פנינה"
+
+msgid "People using the web app don't see game activity yet."
+msgstr "משתמשי אפליקציית הרשת עדיין לא רואים פעילות משחק."
+
+msgid "People who already loaded it may still have a copy."
+msgstr "ייתכן שלאנשים שכבר טענו אותו עדיין יש עותק."
+
+msgid "Permissions Fluxer doesn't have: {listed}"
+msgstr "הרשאות שאין ל-Fluxer: {listed}"
+
+msgid "Personal Notes"
+msgstr "הערות אישיות"
+
+msgid "Personal name banners are not available on this connection right now."
+msgstr "באנרי שם אישיים אינם זמינים בחיבור הזה כרגע."
+
+msgid "Pick a date after the after date."
+msgstr "יש לבחור תאריך אחרי תאריך ה\"אחרי\"."
+
+msgid "Pick a program that is running now. Flaxative shows it as a game whenever it runs."
+msgstr "יש לבחור תוכנה שפועלת כעת. Flaxative יציג אותה כמשחק בכל פעם שהיא פועלת."
+
+msgid "Playing"
+msgstr "משחק/ת"
+
+msgid "Playing {name}"
+msgstr "משחק/ת ב-{name}"
+
+msgid "Please do not the Fluxer."
+msgstr "נא לא את ה-Fluxer."
+
+msgid "Please enjoy this loading quote while you wait."
+msgstr "בבקשה, תהנו מציטוט הטעינה הזה בזמן ההמתנה."
+
+msgid "Please enter a URL."
+msgstr "יש להזין כתובת URL."
+
+msgid "Please fill out this field."
+msgstr "יש למלא את השדה הזה."
+
+msgid "Polish (Poland)"
+msgstr "פולנית (פולין)"
+
+msgid "Pong!"
+msgstr "פונג!"
+
+msgid "Posts show up here once they are archived."
+msgstr "פוסטים יופיעו כאן לאחר שיועברו לארכיון."
+
+msgid "Prefer hardware (experimental)"
+msgstr "העדפת חומרה (ניסיוני)"
+
+msgid "Press a key or mouse button to bind. Escape cancels."
+msgstr "יש ללחוץ על מקש או על כפתור עכבר כדי לשייך. Escape מבטל."
+
+msgid "Press a shortcut…"
+msgstr "יש ללחוץ על קיצור דרך…"
+
+msgid "Preview of your banner, cut to 5:1 from the middle"
+msgstr "תצוגה מקדימה של הבאנר שלך, חתוך ליחס 5:1 מהאמצע"
+
+msgid "Push-to-talk only works while {productName} is focused because your desktop didn't set up system-wide shortcuts."
+msgstr "דיבור בלחיצה פועל רק כש-{productName} בפוקוס, כי שולחן העבודה שלך לא הגדיר קיצורי דרך מערכתיים."
+
+msgid "Push-to-talk only works while {productName} is focused until you set up system-wide shortcuts."
+msgstr "דיבור בלחיצה פועל רק כש-{productName} בפוקוס, עד שיוגדרו קיצורי דרך מערכתיים."
+
+msgid "Quality limit"
+msgstr "מגבלת איכות"
+
+msgid "Read messages aloud with a lifelike voice that runs on this device. The voice model (92 MB) downloads the first time it is needed."
+msgstr "הקראת הודעות בקול טבעי שפועל במכשיר הזה. מודל הקול (92 MB) יורד בפעם הראשונה שהוא נדרש."
+
+msgid "Reading the picture…"
+msgstr "קורא את התמונה…"
+
+msgid "Reading the statistics…"
+msgstr "קורא את הנתונים הסטטיסטיים…"
+
+msgid "Recipients will be taken to"
+msgstr "הנמענים יועברו אל"
+
+msgid "Registration is currently closed. Use a registration link from an admin to create an account."
+msgstr "ההרשמה סגורה כרגע. יש להשתמש בקישור הרשמה ממנהל כדי ליצור חשבון."
+
+msgid "Reject"
+msgstr "דחייה"
+
+msgid "Releases marked stable by hand."
+msgstr "גרסאות שסומנו ידנית כיציבות."
+
+msgid "Remember to hydrate! Or don't, I'm not the boss of you."
+msgstr "לא לשכוח לשתות! או שכן, אני לא הבוס שלך."
+
+msgid "Remove account"
+msgstr "הסרת חשבון"
+
+msgid "Remove built-in banner"
+msgstr "הסרת באנר מובנה"
+
+msgid "Remove flag"
+msgstr "הסרת דגל"
+
+msgid "Remove tag"
+msgstr "הסרת תגית"
+
+msgid "Remove the followed channels posting here before converting it to an announcement channel."
+msgstr "יש להסיר את הערוצים הנעקבים שמפרסמים כאן לפני ההמרה לערוץ הכרזות."
+
+msgid "Remove these from @everyone"
+msgstr "הסרת אלה מ-@everyone"
+
+msgid "Remove this account"
+msgstr "הסרת החשבון הזה"
+
+msgid "Remove when you first bought {product} from your badge"
+msgstr "הסרת מועד הרכישה הראשונה של {product} מהתג שלך"
+
+msgid "Remove {name}"
+msgstr "הסרת {name}"
+
+msgid "Removed Herobrine."
+msgstr "הרובריין הוסר."
+
+msgid "Replace…"
+msgstr "החלפה…"
+
+msgid "Replacing…"
+msgstr "מחליף…"
+
+msgid "Requires Plutonium"
+msgstr "דורש Plutonium"
+
+msgid "Reset banner and font"
+msgstr "איפוס באנר וגופן"
+
+msgid "Reset banner, font and flag"
+msgstr "איפוס באנר, גופן ודגל"
+
+msgid "Resetting your password…"
+msgstr "מאפס את הסיסמה שלך…"
+
+msgid "Restart"
+msgstr "הפעלה מחדש"
+
+msgid "Restart to update?"
+msgstr "להפעיל מחדש כדי לעדכן?"
+
+msgid "Revoked ban for {username}"
+msgstr "החסימה של {username} בוטלה"
+
+msgid "Roles with Administrator: {roles}"
+msgstr "תפקידים עם הרשאת מנהל: {roles}"
+
+msgid "Romanian (Romania)"
+msgstr "רומנית (רומניה)"
+
+msgid "Round trip"
+msgstr "זמן הלוך ושוב"
+
+msgid "Run the installer once to install {productName}; after that it updates itself."
+msgstr "יש להריץ את תוכנית ההתקנה פעם אחת כדי להתקין את {productName}; לאחר מכן הוא יתעדכן בעצמו."
+
+msgid "Russian (Russia)"
+msgstr "רוסית (רוסיה)"
+
+msgctxt "calendar-weekday-short"
+msgid "Sa"
+msgstr "ש׳"
+
+msgid "Same as output device"
+msgstr "זהה להתקן הפלט"
+
+msgid "Save without it"
+msgstr "שמירה בלעדיו"
+
+msgid "Save without the flag"
+msgstr "שמירה בלי הדגל"
+
+msgid "Saved to Downloads:"
+msgstr "נשמר בהורדות:"
+
+msgid "Saved:"
+msgstr "נשמר:"
+
+msgid "Search countries and regions"
+msgstr "חיפוש מדינות ואזורים"
+
+msgid "Search emoji"
+msgstr "חיפוש אימוג׳י"
+
+msgid "Search running programs"
+msgstr "חיפוש תוכנות פועלות"
+
+msgid "See this channel. Denying it for @everyone makes the channel private."
+msgstr "צפייה בערוץ הזה. שלילת הרשאה זו עבור @everyone הופכת את הערוץ לפרטי."
+
+msgid "Send voice messages"
+msgstr "שליחת הודעות קוליות"
+
+msgid "Sensitivity"
+msgstr "רגישות"
+
+msgctxt "calendar-month-short"
+msgid "Sep"
+msgstr "ספט׳"
+
+msgctxt "calendar-month"
+msgid "September"
+msgstr "ספטמבר"
+
+msgid "Serbian (Serbia)"
+msgstr "סרבית (סרביה)"
+
+msgid "Set voice channel status"
+msgstr "הגדרת סטטוס ערוץ קולי"
+
+msgid "Set your time zone once so Fluxer can keep your UTC offset current when daylight saving time changes. Other people can only see your UTC offset, not your exact time zone identifier."
+msgstr "יש להגדיר את אזור הזמן שלך פעם אחת כדי ש-Fluxer יוכל לעדכן את היסט ה-UTC שלך במעבר לשעון קיץ או חורף. אנשים אחרים יכולים לראות רק את היסט ה-UTC שלך, ולא את מזהה אזור הזמן המדויק."
+
+msgid "Share a capture device…"
+msgstr "שיתוף התקן לכידה…"
+
+msgid "Sharp text at 720p, up to 30 FPS"
+msgstr "טקסט חד ב-720p, עד 30 FPS"
+
+msgid "Sharp text at up to 4K, up to 15 FPS"
+msgstr "טקסט חד עד 4K, עד 15 FPS"
+
+msgid "Shortcut badges"
+msgstr "תגי קיצורי דרך"
+
+msgid "Shortcut conflicts"
+msgstr "התנגשויות בקיצורי דרך"
+
+msgid "Shortcuts are paused while recording."
+msgstr "קיצורי הדרך מושהים בזמן הקלטה."
+
+msgid "Shortcuts don't reach a window running as administrator unless Flaxative runs as administrator too."
+msgstr "קיצורי דרך לא מגיעים לחלון שפועל כמנהל מערכת, אלא אם גם Flaxative פועל כמנהל מערכת."
+
+msgid "Show"
+msgstr "הצגה"
+
+msgid "Show a preview"
+msgstr "הצגת תצוגה מקדימה"
+
+msgid "Show a voice overlay over games"
+msgstr "הצגת שכבת-על קולית מעל משחקים"
+
+msgid "Show all ({count})"
+msgstr "הצגת הכול ({count})"
+
+msgid "Show all changes"
+msgstr "הצגת כל השינויים"
+
+msgid "Show archived posts"
+msgstr "הצגת פוסטים בארכיון"
+
+msgid "Show as activity"
+msgstr "הצגה כפעילות"
+
+msgid "Show banners from other communities"
+msgstr "הצגת באנרים מקהילות אחרות"
+
+msgid "Show camera and stream marks"
+msgstr "הצגת סימוני מצלמה ושידור"
+
+msgid "Show community tags"
+msgstr "הצגת תגיות קהילה"
+
+msgid "Show fewer changes"
+msgstr "הצגת פחות שינויים"
+
+msgid "Show flag banners"
+msgstr "הצגת באנרים של דגלים"
+
+msgid "Show how long I've been playing"
+msgstr "הצגת משך הזמן שאני משחק/ת"
+
+msgid "Show in screen captures"
+msgstr "הצגה בצילומי מסך"
+
+msgid "Show keyboard shortcuts list"
+msgstr "הצגת רשימת קיצורי המקלדת"
+
+msgid "Show large"
+msgstr "הצגה בגדול"
+
+msgid "Show less"
+msgstr "הצגת פחות"
+
+msgid "Show member name styles"
+msgstr "הצגת סגנונות השמות של החברים"
+
+msgid "Show members' own banners"
+msgstr "הצגת הבאנרים האישיים של החברים"
+
+msgid "Show myself"
+msgstr "הצגה של עצמי"
+
+msgid "Show other communities' tags"
+msgstr "הצגת תגיות של קהילות אחרות"
+
+msgid "Show the ID of each voice connection next to people in calls and in voice channels. With it off, each device is named by its type instead."
+msgstr "הצגת המזהה של כל חיבור קולי ליד אנשים בשיחות ובערוצים קוליים. כשהאפשרות כבויה, כל מכשיר מזוהה לפי הסוג שלו."
+
+msgid "Show the full-color Flaxative icon instead of a monochrome one that matches your taskbar."
+msgstr "הצגת סמל Flaxative בצבע מלא במקום סמל מונוכרומטי שמתאים לשורת המשימות."
+
+msgid "Show what I'm playing to others"
+msgstr "הצגת המשחק שלי לאחרים"
+
+msgid "Show when someone joins or leaves"
+msgstr "הצגה כשמישהו מצטרף או עוזב"
+
+msgid "Showing or sharing video"
+msgstr "הצגה או שיתוף של וידאו"
+
+msgid "Showing {displayed} of {totalCount, plural, one {{total} total member} other {{total} total members}}"
+msgstr "מוצגים {displayed} מתוך {totalCount, plural, one {{total} חבר בסך הכול} two {{total} חברים בסך הכול} other {{total} חברים בסך הכול}}"
+
+msgid "Sign in at {host} in your browser and approve this app. Check that the page shows this code:"
+msgstr "יש להתחבר ב-{host} בדפדפן ולאשר את האפליקציה הזו. יש לוודא שהדף מציג את הקוד הזה:"
+
+msgid "Skip the system leave notice — nobody gets pinged."
+msgstr "דילוג על הודעת העזיבה של המערכת — אף אחד לא מקבל התראה."
+
+msgid "Slovak (Slovakia)"
+msgstr "סלובקית (סלובקיה)"
+
+msgid "Slovenian (Slovenia)"
+msgstr "סלובנית (סלובניה)"
+
+msgid "Slow down — wait a moment before trying again."
+msgstr "לאט לאט — יש להמתין רגע לפני שמנסים שוב."
+
+msgid "Slow mode lowered to 6 hours in {count, plural, one {# channel} other {# channels}}"
+msgstr "מצב איטי הופחת ל-6 שעות ב{count, plural, one {ערוץ אחד} two {-# ערוצים} other {-# ערוצים}}"
+
+msgid "Smooth 30 FPS at up to 720p"
+msgstr "30 FPS חלק עד 720p"
+
+msgid "Smooth 60 FPS at up to 1440p"
+msgstr "60 FPS חלק עד 1440p"
+
+msgid "Some name fonts are off for now: Flaxative did not close properly the last two times it showed them."
+msgstr "חלק מגופני השמות כבויים כרגע: Flaxative לא נסגר כראוי בשתי הפעמים האחרונות שהציג אותם."
+
+msgid "Sound file"
+msgstr "קובץ צליל"
+
+msgid "Sound file must be {size} MB or smaller."
+msgstr "קובץ הצליל חייב להיות בגודל {size} MB או פחות."
+
+msgid "Sound must be an MP3, OGG, M4A or WAV file."
+msgstr "הצליל חייב להיות קובץ MP3,‏ OGG,‏ M4A או WAV."
+
+msgid "Sound name must be between {min} and {max} characters."
+msgstr "שם הצליל חייב להכיל בין {min} ל-{max} תווים."
+
+msgid "Sound uploaded."
+msgstr "הצליל הועלה."
+
+msgid "Sounds and streams output device"
+msgstr "התקן פלט לצלילים ושידורים"
+
+msgid "Space City"
+msgstr "Space City"
+
+msgid "Spanish (Argentina)"
+msgstr "ספרדית (ארגנטינה)"
+
+msgid "Spanish (Chile)"
+msgstr "ספרדית (צ׳ילה)"
+
+msgid "Spanish (Colombia)"
+msgstr "ספרדית (קולומביה)"
+
+msgid "Spanish (United States)"
+msgstr "ספרדית (ארצות הברית)"
+
+msgid "Speak"
+msgstr "דיבור"
+
+msgid "Speak now. Press Stop when you are done — you can trim afterwards."
+msgstr "אפשר לדבר עכשיו. בסיום יש ללחוץ על \"עצירה\" — אפשר לקצץ אחר כך."
+
+msgid "Stable"
+msgstr "יציב"
+
+msgid "Stable ({0})"
+msgstr "יציב ({0})"
+
+msgid "Starfield"
+msgstr "שדה כוכבים"
+
+msgid "Steam app {id}"
+msgstr "אפליקציית Steam {id}"
+
+msgid "Stop showing games"
+msgstr "הפסקת הצגת משחקים"
+
+msgid "Stream button"
+msgstr "כפתור שידור"
+
+msgid "Stream details"
+msgstr "פרטי השידור"
+
+msgid "Stream hidden"
+msgstr "השידור מוסתר"
+
+msgid "Stream the game I'm playing"
+msgstr "שידור המשחק שבו אני משחק/ת"
+
+msgid "Stream with"
+msgstr "שידור עם"
+
+msgid "Stream {name}"
+msgstr "שידור {name}"
+
+msgid "Streaming privacy is on."
+msgstr "פרטיות השידור מופעלת."
+
+msgid "String length must be between 1 and 100 characters."
+msgstr "אורך המחרוזת חייב להיות בין 1 ל-100 תווים."
+
+msgid "String length must be between 8 and 256 characters."
+msgstr "אורך המחרוזת חייב להיות בין 8 ל-256 תווים."
+
+msgctxt "calendar-weekday-short"
+msgid "Su"
+msgstr "א׳"
+
+msgid "Sunset"
+msgstr "שקיעה"
+
+msgid "Suppress @everyone and @here"
+msgstr "השתקת @everyone ו-@here"
+
+msgid "Swedish (Finland)"
+msgstr "שוודית (פינלנד)"
+
+msgid "Swedish (Sweden)"
+msgstr "שוודית (שוודיה)"
+
+msgid "Swiss French"
+msgstr "צרפתית שווייצרית"
+
+msgid "Swiss High German"
+msgstr "גרמנית שווייצרית תקנית"
+
+msgid "Switch to"
+msgstr "מעבר אל"
+
+msgid "Sync shortcuts"
+msgstr "סנכרון קיצורי דרך"
+
+msgid "Synthwave"
+msgstr "סינת׳ווייב"
+
+msgid "System-wide shortcuts"
+msgstr "קיצורי דרך מערכתיים"
+
+msgid "System-wide shortcuts are on."
+msgstr "קיצורי הדרך המערכתיים מופעלים."
+
+msgid "System-wide shortcuts could not be set up."
+msgstr "לא ניתן היה להגדיר קיצורי דרך מערכתיים."
+
+msgid "Tag text"
+msgstr "טקסט התגית"
+
+msgid "Take this member's banner and name font off in this community? They can choose them again."
+msgstr "להסיר את הבאנר וגופן השם של החבר הזה בקהילה הזו? הוא יוכל לבחור אותם שוב."
+
+msgid "Take {member}'s banner and name font off in this community? They can choose them again."
+msgstr "להסיר את הבאנר וגופן השם של {member} בקהילה הזו? הוא יוכל לבחור אותם שוב."
+
+msgid "Template link"
+msgstr "קישור לתבנית"
+
+msgid "Templates hold no messages, members, emoji, stickers or server icon."
+msgstr "תבניות אינן כוללות הודעות, חברים, אימוג׳י, מדבקות או סמל שרת."
+
+msgctxt "calendar-weekday-short"
+msgid "Th"
+msgstr "ה׳"
+
+msgid "Thai (Thailand)"
+msgstr "תאית (תאילנד)"
+
+msgid "That badge isn't a single emoji. Pick another one."
+msgstr "התג הזה אינו אימוג׳י יחיד. יש לבחור אחר."
+
+msgid "That banner is no longer available."
+msgstr "הבאנר הזה כבר אינו זמין."
+
+msgid "That banner or font is no longer available."
+msgstr "הבאנר או הגופן הזה כבר אינו זמין."
+
+msgid "That community has no tag any more."
+msgstr "לקהילה הזו כבר אין תגית."
+
+msgid "That emoji isn't one of this community's any more. Pick another badge."
+msgstr "האימוג׳י הזה כבר אינו שייך לקהילה הזו. יש לבחור תג אחר."
+
+msgid "The URL includes your access token. Regenerating the token disconnects apps that use the current one."
+msgstr "כתובת ה-URL כוללת את אסימון הגישה שלך. יצירת אסימון חדש תנתק אפליקציות שמשתמשות באסימון הנוכחי."
+
+msgid "The community was created, but Flaxative couldn't check that everything in the template is in it."
+msgstr "הקהילה נוצרה, אבל Flaxative לא הצליח לוודא שכל מה שבתבנית נמצא בה."
+
+msgid "The community was created, but not everything in the template is in it: {channels} of {expectedChannels} channels and {roles} of {expectedRoles} roles (@everyone included)."
+msgstr "הקהילה נוצרה, אבל לא כל מה שבתבנית נמצא בה: {channels} מתוך {expectedChannels} ערוצים ו-{roles} מתוך {expectedRoles} תפקידים (כולל @everyone)."
+
+msgid "The community wasn't created: {reason} Nothing was created, so you can try again."
+msgstr "הקהילה לא נוצרה: {reason} שום דבר לא נוצר, כך שאפשר לנסות שוב."
+
+msgid "The download did not match the release and was deleted."
+msgstr "ההורדה לא תאמה לגרסה ונמחקה."
+
+msgid "The encoder of the GPU picked under Encoding GPU couldn't start for this screen share, so it uses the software encoder."
+msgstr "המקודד של ה-GPU שנבחר תחת \"GPU לקידוד\" לא הצליח להתחיל עבור שיתוף המסך הזה, ולכן נעשה שימוש במקודד התוכנה."
+
+msgid "The game's name"
+msgstr "שם המשחק"
+
+msgid "The hardware encoder couldn't start for this screen share, so it uses the software encoder. Prefer hardware works like Automatic for now."
+msgstr "מקודד החומרה לא הצליח להתחיל עבור שיתוף המסך הזה, ולכן נעשה שימוש במקודד התוכנה. \"העדפת חומרה\" פועלת בינתיים כמו \"אוטומטי\"."
+
+msgid "The hardware encoder failed its check or stopped working, so this screen share uses another encoder (the software encoder if no other works). To always use the software encoder, set Encoder path to Prefer software under Settings → Advanced → Media → Screen share encoder controls."
+msgstr "מקודד החומרה נכשל בבדיקה או הפסיק לעבוד, ולכן שיתוף המסך הזה משתמש במקודד אחר (מקודד התוכנה אם אף אחד אחר לא עובד). כדי להשתמש תמיד במקודד התוכנה, יש להגדיר את \"נתיב המקודד\" ל\"העדפת תוכנה\" תחת הגדרות ← מתקדם ← מדיה ← בקרות מקודד שיתוף מסך."
+
+msgid "The hardware encoder was given up: {reason}."
+msgstr "נעשה ויתור על מקודד החומרה: {reason}."
+
+msgid "The instance's answer to the browser sign-in was not understood."
+msgstr "התשובה של המופע להתחברות דרך הדפדפן לא הובנה."
+
+msgid "The language changed on this device, but your account could not be updated."
+msgstr "השפה שונתה במכשיר הזה, אבל לא ניתן היה לעדכן את החשבון שלך."
+
+msgid "The name must be between 2 and 32 characters."
+msgstr "השם חייב להכיל בין 2 ל-32 תווים."
+
+msgid "The natural voice couldn't start on this device."
+msgstr "הקול הטבעי לא הצליח להתחיל במכשיר הזה."
+
+msgid "The overlay could not start."
+msgstr "לא ניתן היה להפעיל את שכבת-העל."
+
+msgid "The overlay does not work in a gamescope session (Steam Deck Game Mode) yet."
+msgstr "שכבת-העל עדיין לא פועלת בהפעלת gamescope (מצב משחק של Steam Deck)."
+
+msgid "The overlay is not available on GNOME."
+msgstr "שכבת-העל אינה זמינה ב-GNOME."
+
+msgid "The overlay is turned off by the --no-overlay option."
+msgstr "שכבת-העל מושבתת על ידי האפשרות --no-overlay."
+
+msgid "The overlay is turned off for this run of Flaxative."
+msgstr "שכבת-העל מושבתת בהרצה הנוכחית של Flaxative."
+
+msgid "The overlay stopped after an error: {reason}. Turn it off and on again to retry."
+msgstr "שכבת-העל נעצרה לאחר שגיאה: {reason}. יש לכבות ולהפעיל אותה מחדש כדי לנסות שוב."
+
+msgid "The overlay stopped after an internal error."
+msgstr "שכבת-העל נעצרה לאחר שגיאה פנימית."
+
+msgid "The real Fluxer was the friends we made along the way."
+msgstr "ה-Fluxer האמיתי היה החברים שהכרנו בדרך."
+
+msgid "The server didn't answer, so the community may or may not have been created. Check your community list before trying again."
+msgstr "השרת לא ענה, כך שייתכן שהקהילה נוצרה וייתכן שלא. יש לבדוק את רשימת הקהילות לפני שמנסים שוב."
+
+msgid "The server refused this tag. Check the text, and pick an invite that never expires and has no use limit."
+msgstr "השרת דחה את התגית הזו. יש לבדוק את הטקסט ולבחור הזמנה שאינה פגה לעולם וללא מגבלת שימושים."
+
+msgid "The sign-in request expired before your browser approved it. Start again."
+msgstr "תוקף בקשת ההתחברות פג לפני שהדפדפן אישר אותה. יש להתחיל מחדש."
+
+msgid "The small community tag after members' names, everywhere they are shown."
+msgstr "תגית הקהילה הקטנה אחרי שמות החברים, בכל מקום שבו הם מוצגים."
+
+msgid "The stream's audio device was disconnected."
+msgstr "התקן השמע של השידור נותק."
+
+msgid "The tag card shows \"Join\" with this invite."
+msgstr "כרטיס התגית מציג \"הצטרפות\" עם ההזמנה הזו."
+
+msgid "The update could not be downloaded. Try again from the update button when your connection is stable."
+msgstr "לא ניתן היה להוריד את העדכון. יש לנסות שוב מכפתור העדכון כשהחיבור יציב."
+
+msgid "The username {tag} is already taken. Continuing will reroll your tag automatically."
+msgstr "שם המשתמש {tag} כבר תפוס. המשך יגריל את התגית שלך מחדש באופן אוטומטי."
+
+msgid "The window follows {label}."
+msgstr "החלון עוקב אחר {label}."
+
+msgid "The {channel} channel is at {latest}; you stay on {current} until it passes it."
+msgstr "ערוץ {channel} נמצא בגרסה {latest}; הגרסה שלך תישאר {current} עד שהוא יעבור אותה."
+
+msgid "Their own banner is blocked here, and so is any picture they upload in its place."
+msgstr "הבאנר האישי שלהם חסום כאן, וכך גם כל תמונה שהם מעלים במקומו."
+
+msgid "There are no active posts"
+msgstr "אין פוסטים פעילים"
+
+msgid "There are no archived posts"
+msgstr "אין פוסטים בארכיון"
+
+msgid "There is no cloud... only other people's computers."
+msgstr "אין ענן... יש רק מחשבים של אנשים אחרים."
+
+msgid "There isn't enough free disk space to download the voice model, so your system voice is used for now."
+msgstr "אין מספיק מקום פנוי בדיסק כדי להוריד את מודל הקול, ולכן בינתיים נעשה שימוש בקול של המערכת."
+
+msgid "These banner settings are not available on this connection right now."
+msgstr "הגדרות הבאנר האלה אינן זמינות בחיבור הזה כרגע."
+
+msgid "This account's second factor ({methods}) is one this app cannot ask for here. Sign in with your browser instead: select “Sign in with your browser” below."
+msgstr "הגורם השני של החשבון הזה ({methods}) הוא כזה שהאפליקציה לא יכולה לבקש כאן. יש להתחבר דרך הדפדפן במקום: לבחור למטה ב„התחברות דרך הדפדפן”."
+
+msgid "This account's second factor is a passkey or security key, which this app cannot use here. Recover the account in the web app, in your browser; then sign in here with “Sign in with your browser”."
+msgstr "הגורם השני של החשבון הזה הוא מפתח גישה או מפתח אבטחה, שהאפליקציה לא יכולה להשתמש בו כאן. יש לשחזר את החשבון באפליקציית הרשת, בדפדפן; ואז להתחבר כאן עם „התחברות דרך הדפדפן”."
+
+msgid "This account's second factor is a passkey or security key, which this app cannot use here. Sign in with your browser instead: select “Sign in with your browser” below, and your browser will ask for your passkey."
+msgstr "הגורם השני של החשבון הזה הוא מפתח גישה או מפתח אבטחה, שהאפליקציה לא יכולה להשתמש בו כאן. יש להתחבר דרך הדפדפן במקום: לבחור למטה ב„התחברות דרך הדפדפן”, והדפדפן יבקש את מפתח הגישה שלך."
+
+msgid "This app stopped checking whether your browser approved the sign-in. Your code still works. {stalled}"
+msgstr "האפליקציה הפסיקה לבדוק אם הדפדפן אישר את ההתחברות. הקוד שלך עדיין תקף. {stalled}"
+
+msgid "This category already contains the maximum of 50 channels."
+msgstr "הקטגוריה הזו כבר מכילה את המספר המרבי של 50 ערוצים."
+
+msgid "This channel requires end-to-end encryption, which is experimental in this client. Enable it in Advanced settings."
+msgstr "הערוץ הזה דורש הצפנה מקצה לקצה, שהיא ניסיונית בלקוח זה. אפשר להפעיל אותה בהגדרות המתקדמות."
+
+msgid "This community"
+msgstr "הקהילה הזו"
+
+msgid "This community already has {count, plural, one {# sound} other {# sounds}}."
+msgstr "בקהילה הזו כבר יש {count, plural, one {צליל אחד} two {# צלילים} other {# צלילים}}."
+
+msgid "This community blocks that banner."
+msgstr "הקהילה הזו חוסמת את הבאנר הזה."
+
+msgid "This community blocks this banner."
+msgstr "הקהילה הזו חוסמת את הבאנר הזה."
+
+msgid "This community blocks your banner."
+msgstr "הקהילה הזו חוסמת את הבאנר שלך."
+
+msgid "This community has no banners yet."
+msgstr "לקהילה הזו עדיין אין באנרים."
+
+msgid "This community has reached its maximum member limit and is not accepting new members at this time."
+msgstr "הקהילה הזו הגיעה למגבלת החברים המרבית ואינה מקבלת חברים חדשים כרגע."
+
+msgid "This community is not available."
+msgstr "הקהילה הזו אינה זמינה."
+
+msgid "This community no longer has a tag."
+msgstr "לקהילה הזו כבר אין תגית."
+
+msgid "This community's banners could not be loaded."
+msgstr "לא ניתן היה לטעון את הבאנרים של הקהילה הזו."
+
+msgid "This copy of {productName} was not started from an AppImage, so it can't update itself. Use the downloaded AppImage instead."
+msgstr "עותק זה של {productName} לא הופעל מ-AppImage, ולכן אינו יכול להתעדכן בעצמו. יש להשתמש ב-AppImage שהורד במקום."
+
+msgid "This desktop doesn't offer system-wide shortcuts. Push-to-talk only works while {productName} is focused."
+msgstr "שולחן העבודה הזה אינו מציע קיצורי דרך מערכתיים. דיבור בלחיצה פועל רק כש-{productName} בפוקוס."
+
+msgid "This desktop doesn't offer system-wide shortcuts. Shortcuts still work while {productName} is focused."
+msgstr "שולחן העבודה הזה אינו מציע קיצורי דרך מערכתיים. קיצורי הדרך עדיין פועלים כש-{productName} בפוקוס."
+
+msgid "This desktop offers no way to show a window above a game."
+msgstr "שולחן העבודה הזה אינו מאפשר להציג חלון מעל משחק."
+
+msgid "This device has no video format Flaxative can read."
+msgstr "אין בהתקן הזה פורמט וידאו ש-Flaxative יכול לקרוא."
+
+msgid "This device is being streamed. Stop the stream to use it as your camera."
+msgstr "ההתקן הזה משודר כעת. יש לעצור את השידור כדי להשתמש בו כמצלמה."
+
+msgid "This feature cannot be toggled."
+msgstr "לא ניתן להפעיל או לכבות תכונה זו."
+
+msgid "This file is longer than 10 minutes. Only its first 10 minutes can be trimmed."
+msgstr "הקובץ הזה ארוך מ-10 דקות. אפשר לקצץ רק את 10 הדקות הראשונות שלו."
+
+msgid "This image could not be loaded."
+msgstr "לא ניתן היה לטעון את התמונה הזו."
+
+msgid "This instance asked for a captcha check that the client could not complete. Try again; if it keeps failing, the instance may use a captcha this client does not support."
+msgstr "המופע הזה ביקש בדיקת CAPTCHA שהלקוח לא הצליח להשלים. יש לנסות שוב; אם זה ממשיך להיכשל, ייתכן שהמופע משתמש ב-CAPTCHA שלקוח זה אינו תומך בו."
+
+msgid "This instance does not offer signing in with a browser."
+msgstr "המופע הזה אינו מציע התחברות דרך דפדפן."
+
+msgid "This instance does not publish a web address this app can open, so sign-in cannot be handed to a browser."
+msgstr "המופע הזה אינו מפרסם כתובת אינטרנט שהאפליקציה יכולה לפתוח, ולכן לא ניתן להעביר את ההתחברות לדפדפן."
+
+msgid "This instance has no soundboard."
+msgstr "למופע הזה אין סאונדבורד."
+
+msgid "This instance says its API is at {api}, not at the address this app talks to, so sign-in cannot be handed to a browser safely. Instances that serve their API on a separate address are not supported for browser sign-in."
+msgstr "המופע הזה מדווח שה-API שלו נמצא ב-{api}, ולא בכתובת שהאפליקציה מתקשרת איתה, ולכן לא ניתן להעביר את ההתחברות לדפדפן באופן בטוח. מופעים שמגישים את ה-API שלהם בכתובת נפרדת אינם נתמכים בהתחברות דרך דפדפן."
+
+msgid "This instance's browser sign-in is too old to be used safely. Ask its administrator to update it."
+msgstr "ההתחברות דרך הדפדפן של המופע הזה ישנה מדי לשימוש בטוח. יש לבקש מהמנהל שלו לעדכן אותה."
+
+msgid "This instance's web app at {host} could not be confirmed as this instance's, so sign-in cannot be handed to a browser. For an administrator: {host} must serve the instance's discovery document (/api/.well-known/fluxer) naming this instance's API."
+msgstr "לא ניתן היה לאשר שאפליקציית הרשת ב-{host} שייכת למופע הזה, ולכן לא ניתן להעביר את ההתחברות לדפדפן. למנהל המערכת: {host} חייב להגיש את מסמך הגילוי של המופע (/api/.well-known/fluxer) שמציין את ה-API של המופע הזה."
+
+msgid "This is a development build. It does not update itself."
+msgstr "זוהי גרסת פיתוח. היא אינה מתעדכנת בעצמה."
+
+msgid "This is a new login location. The instance sent you an e-mail: open the link in it to authorize this IP address, then log in again."
+msgstr "זהו מיקום התחברות חדש. המופע שלח לך אימייל: יש לפתוח את הקישור שבו כדי לאשר את כתובת ה-IP הזו, ואז להתחבר שוב."
+
+msgid "This isn't a password reset link. Paste the whole link."
+msgstr "זה אינו קישור לאיפוס סיסמה. יש להדביק את הקישור המלא."
+
+msgid "This picture has no preview. It can still be uploaded."
+msgstr "לתמונה הזו אין תצוגה מקדימה. עדיין אפשר להעלות אותה."
+
+msgid "This reset link is for another instance ({host}). Open it on that instance's sign-in screen."
+msgstr "קישור האיפוס הזה שייך למופע אחר ({host}). יש לפתוח אותו במסך ההתחברות של אותו מופע."
+
+msgid "This server does not support game activity. Games are still detected for the stream button and the overlay."
+msgstr "השרת הזה אינו תומך בפעילות משחק. משחקים עדיין מזוהים עבור כפתור השידור ושכבת-העל."
+
+msgid "This system does not let Flaxative see the programs you run."
+msgstr "המערכת הזו אינה מאפשרת ל-Flaxative לראות את התוכנות שפועלות אצלך."
+
+msgid "This version of {productName} is too old to update itself. Install the new version from the downloaded file."
+msgstr "גרסה זו של {productName} ישנה מדי כדי להתעדכן בעצמה. יש להתקין את הגרסה החדשה מהקובץ שהורד."
+
+msgid "This voice channel has reached its user limit. Try again later or join a different channel."
+msgstr "הערוץ הקולי הזה הגיע למגבלת המשתמשים שלו. יש לנסות שוב מאוחר יותר או להצטרף לערוץ אחר."
+
+msgid "This will remove the saved session for this account, and the drafts and other settings this computer keeps for it."
+msgstr "פעולה זו תסיר את ההפעלה השמורה של החשבון הזה, ואת הטיוטות וההגדרות האחרות שהמחשב הזה שומר עבורו."
+
+msgid "This will revoke access for the selected {appCount, plural, one {application} other {applications}}. They will no longer be able to access your account."
+msgstr "פעולה זו תבטל את הגישה {appCount, plural, one {לאפליקציה שנבחרה} two {לאפליקציות שנבחרו} other {לאפליקציות שנבחרו}}. הן לא יוכלו עוד לגשת לחשבון שלך."
+
+msgid "This {theOtherPlatform} template is too large to import."
+msgstr "התבנית הזו של {theOtherPlatform} גדולה מדי לייבוא."
+
+msgid "Timeout can't be longer than 365 days from now."
+msgstr "השעיה לא יכולה להיות ארוכה מ-365 ימים מעכשיו."
+
+msgid "To connect or not to connect, that is the question."
+msgstr "להתחבר או לא להתחבר, זו השאלה."
+
+msgid "To transfer ownership, go to Community settings > Overview and use the transfer ownership option."
+msgstr "כדי להעביר בעלות, יש לעבור אל הגדרות קהילה > סקירה כללית ולהשתמש באפשרות העברת הבעלות."
+
+msgid "Today"
+msgstr "היום"
+
+msgid "Toggle voice overlay"
+msgstr "הפעלה/כיבוי של שכבת-העל הקולית"
+
+msgid "Toggle with {shortcut}"
+msgstr "הפעלה/כיבוי עם {shortcut}"
+
+msgid "Too many accents on one letter."
+msgstr "יותר מדי סימנים דיאקריטיים על אות אחת."
+
+msgid "Too many sign-in attempts. Try again in a few minutes."
+msgstr "יותר מדי ניסיונות התחברות. יש לנסות שוב בעוד כמה דקות."
+
+msgid "Tooltip shortcuts"
+msgstr "קיצורי דרך בתיאורי כלים"
+
+msgid "Top left"
+msgstr "שמאל למעלה"
+
+msgid "Top right"
+msgstr "ימין למעלה"
+
+msgctxt "calendar-weekday-short"
+msgid "Tu"
+msgstr "ג׳"
+
+msgid "Turkish (Türkiye)"
+msgstr "טורקית (טורקיה)"
+
+msgid "Turned off in Windows settings."
+msgstr "מושבת בהגדרות Windows."
+
+msgid "Turned off in your desktop's autostart settings."
+msgstr "מושבת בהגדרות ההפעלה האוטומטית של שולחן העבודה."
+
+msgid "Two-factor authentication is required."
+msgstr "נדרש אימות דו-שלבי."
+
+msgid "Ukrainian (Ukraine)"
+msgstr "אוקראינית (אוקראינה)"
+
+msgid "Unable to decrypt loading quote."
+msgstr "לא ניתן לפענח את ציטוט הטעינה."
+
+msgid "Unavailable"
+msgstr "לא זמין"
+
+msgid "Unfortunately, it doesn't run on regular unleaded gasoline. It requires something with a little more kick. Plutonium."
+msgstr "לצערנו, הוא לא פועל על בנזין רגיל נטול עופרת. הוא צריך משהו עם קצת יותר בעיטה. פלוטוניום."
+
+msgid "Unknown User"
+msgstr "משתמש לא ידוע"
+
+msgid "Unknown banner"
+msgstr "באנר לא ידוע"
+
+msgid "Update channel"
+msgstr "ערוץ עדכונים"
+
+msgid "Update failed"
+msgstr "העדכון נכשל"
+
+msgid "Update {appName} now"
+msgstr "עדכון {appName} עכשיו"
+
+msgid "Updates are not available on this platform."
+msgstr "עדכונים אינם זמינים בפלטפורמה זו."
+
+msgid "Updates download in the background and install when you quit {productName}. Off: they download and install only when you click the update button."
+msgstr "עדכונים יורדים ברקע ומותקנים ביציאה מ-{productName}. כשהאפשרות כבויה: הם יורדים ומותקנים רק בלחיצה על כפתור העדכון."
+
+msgid "Updating… {percent}%"
+msgstr "מעדכן… {percent}%"
+
+msgid "Upload banner…"
+msgstr "העלאת באנר…"
+
+msgid "Uploading..."
+msgstr "מעלה..."
+
+msgid "Uploading…"
+msgstr "מעלה…"
+
+msgid "Use @everyone/@here and @roles"
+msgstr "שימוש ב-@everyone/@here וב-@תפקידים"
+
+msgid "Use activities"
+msgstr "שימוש בפעילויות"
+
+msgid "Use application commands"
+msgstr "שימוש בפקודות אפליקציה"
+
+msgid "Use external apps"
+msgstr "שימוש באפליקציות חיצוניות"
+
+msgid "Use headphones, or your microphone will pick it up."
+msgstr "יש להשתמש באוזניות, אחרת המיקרופון יקלוט את זה."
+
+msgid "Use in all communities"
+msgstr "שימוש בכל הקהילות"
+
+msgid "Use in all my communities"
+msgstr "שימוש בכל הקהילות שלי"
+
+msgid "Use the system title bar"
+msgstr "שימוש בשורת הכותרת של המערכת"
+
+msgid "Used when your GPU encodes AV1 and every viewer can play it."
+msgstr "בשימוש כשה-GPU שלך מקודד AV1 וכל הצופים יכולים לנגן אותו."
+
+msgid "User Settings"
+msgstr "הגדרות משתמש"
+
+msgid "User starts streaming"
+msgstr "משתמש מתחיל לשדר"
+
+msgid "User stops streaming"
+msgstr "משתמש מפסיק לשדר"
+
+msgid "Username must be 32 characters or fewer"
+msgstr "שם המשתמש חייב להכיל 32 תווים לכל היותר"
+
+msgid "Version {version} is available"
+msgstr "גרסה {version} זמינה"
+
+msgid "Version {version} is ready: restart to update"
+msgstr "גרסה {version} מוכנה: יש להפעיל מחדש כדי לעדכן"
+
+msgid "Vertical offset"
+msgstr "היסט אנכי"
+
+msgid "Vietnamese (Vietnam)"
+msgstr "וייטנאמית (וייטנאם)"
+
+msgid "View monetization analytics"
+msgstr "צפייה בניתוח נתוני מונטיזציה"
+
+msgid "View server insights"
+msgstr "צפייה בתובנות השרת"
+
+msgid "Virtual background"
+msgstr "רקע וירטואלי"
+
+msgid "Voice and video shortcuts"
+msgstr "קיצורי קול ווידאו"
+
+msgid "Voice detection"
+msgstr "זיהוי קול"
+
+msgid "Wait between messages. Members with \"Bypass slowmode\" can bypass this."
+msgstr "המתנה בין הודעות. חברים עם הרשאת \"עקיפת מצב איטי\" יכולים לעקוף זאת."
+
+msgid "Wait, hold on, I'm not ready yet!"
+msgstr "רגע, חכו, אני עוד לא מוכן!"
+
+msgid "Waiting for your browser…"
+msgstr "ממתין לדפדפן…"
+
+msgctxt "calendar-weekday-short"
+msgid "We"
+msgstr "ד׳"
+
+msgid "Wear it here"
+msgstr "ענידה כאן"
+
+msgid "Wear the tag of one of your communities after your name, everywhere."
+msgstr "ענידת התגית של אחת הקהילות שלך אחרי השם שלך, בכל מקום."
+
+msgid "Welcome back to 2015!"
+msgstr "ברוכים השבים ל-2015!"
+
+msgid "What's new in {installed}"
+msgstr "מה חדש ב-{installed}"
+
+msgid "When"
+msgstr "מתי"
+
+msgid "When off, the overlay hides while you share a screen from Flaxative; on Wayland, during every share, since the system picker does not say whether you chose a screen or a window. When on, it stays, and viewers of a whole-screen share see it; window shares never include it. On Linux, other apps that record your whole screen will include the overlay."
+msgstr "כשהאפשרות כבויה, שכבת-העל מוסתרת בזמן שיתוף מסך מ-Flaxative; ב-Wayland, בכל שיתוף, כי בורר המערכת לא מציין אם בחרת מסך או חלון. כשהאפשרות מופעלת, היא נשארת, וצופים בשיתוף של מסך שלם רואים אותה; שיתופי חלון לעולם לא כוללים אותה. ב-Linux, אפליקציות אחרות שמקליטות את כל המסך יכללו את שכבת-העל."
+
+msgid "When off, the overlay hides while you share your screen from Flaxative. Other apps that record your screen will include it."
+msgstr "כשהאפשרות כבויה, שכבת-העל מוסתרת בזמן שיתוף המסך מ-Flaxative. אפליקציות אחרות שמקליטות את המסך יכללו אותה."
+
+msgid "When off, the overlay is left out of screenshots, recordings and screen shares, Flaxative's and other apps'."
+msgstr "כשהאפשרות כבויה, שכבת-העל אינה נכללת בצילומי מסך, בהקלטות ובשיתופי מסך, של Flaxative ושל אפליקציות אחרות."
+
+msgid "When uploaded directly to Fluxer"
+msgstr "בהעלאה ישירה ל-Fluxer"
+
+msgid "Whenever I am in a call"
+msgstr "בכל פעם שאני בשיחה"
+
+msgid "While push-to-talk is on, your shortcut controls your microphone, so the mute button is disabled."
+msgstr "כשדיבור בלחיצה מופעל, קיצור הדרך שלך שולט במיקרופון, ולכן כפתור ההשתקה מושבת."
+
+msgid "While this is on, Flaxative reads the names of the programs running on this computer every 15 seconds to look for OBS or XSplit. It is off until you turn it on."
+msgstr "כשהאפשרות מופעלת, Flaxative קורא כל 15 שניות את שמות התוכנות שפועלות במחשב הזה כדי לחפש את OBS או XSplit. היא כבויה עד שמפעילים אותה."
+
+msgid "Worn by {count}"
+msgstr "נענד על ידי {count}"
+
+msgid "Ya like Jazz?"
+msgstr "אוהבים ג׳אז?"
+
+msgid "Yesterday"
+msgstr "אתמול"
+
+msgid "You are about to transfer ownership of this community to {name}. This action is irreversible and you will lose all owner privileges."
+msgstr "פעולה זו תעביר את הבעלות על הקהילה הזו ל-{name}. לא ניתן לבטל פעולה זו, וכל הרשאות הבעלים שלך יאבדו."
+
+msgid "You are not in any community yet."
+msgstr "עדיין אינך חבר/ה באף קהילה."
+
+msgid "You can change this once you're connected again."
+msgstr "אפשר לשנות זאת לאחר שהחיבור יחזור."
+
+msgid "You can pick a dark or light theme and change colors and quick CSS in "
+msgstr "אפשר לבחור ערכת נושא כהה או בהירה ולשנות צבעים ו-CSS מהיר ב"
+
+msgid "You can try again now."
+msgstr "אפשר לנסות שוב עכשיו."
+
+msgid "You can't wear a community tag on this instance."
+msgstr "לא ניתן לענוד תגית קהילה במופע זה."
+
+msgid "You don't have the permissions required to perform this action."
+msgstr "אין לך את ההרשאות הנדרשות לביצוע פעולה זו."
+
+msgid "You must enable 2FA on your account before requiring it for moderators."
+msgstr "יש להפעיל אימות דו-שלבי בחשבון שלך לפני שדורשים אותו ממנחים."
+
+msgid "You need Manage Community to change its tag."
+msgstr "נדרשת הרשאת \"ניהול קהילה\" כדי לשנות את התגית שלה."
+
+msgid "You need the \"Manage channels\" permission to edit these permissions."
+msgstr "נדרשת הרשאת \"ניהול ערוצים\" כדי לערוך הרשאות אלה."
+
+msgid "You need the \"Manage roles\" permission to edit these permissions"
+msgstr "נדרשת הרשאת \"ניהול תפקידים\" כדי לערוך הרשאות אלה"
+
+msgid "You need the \"Manage roles\" permission to edit these permissions."
+msgstr "נדרשת הרשאת \"ניהול תפקידים\" כדי לערוך הרשאות אלה."
+
+msgid "You need two-factor authentication enabled to perform this action."
+msgstr "נדרש אימות דו-שלבי מופעל כדי לבצע פעולה זו."
+
+msgid "You're doing that too often. Try again in a moment."
+msgstr "הפעולה מתבצעת לעיתים קרובות מדי. יש לנסות שוב בעוד רגע."
+
+msgid "You're doing that too often. Try again {when}."
+msgstr "הפעולה מתבצעת לעיתים קרובות מדי. יש לנסות שוב {when}."
+
+msgid "You're not a member of that community any more."
+msgstr "כבר אינך חבר/ה בקהילה הזו."
+
+msgid "You're up to date"
+msgstr "הגרסה שלך עדכנית"
+
+msgid "You're up to date — {current}"
+msgstr "הגרסה שלך עדכנית — {current}"
+
+msgid "You've reached the end"
+msgstr "הגעת לסוף"
+
+msgid "You've reached the maximum number of communities you can join ({maxCount, plural, one {{max} community} other {{max} communities}}). Leave a community before joining another one."
+msgstr "הגעת למספר המרבי של קהילות שאפשר להצטרף אליהן ({maxCount, plural, one {קהילה אחת} two {{max} קהילות} other {{max} קהילות}}). יש לעזוב קהילה לפני ההצטרפות לאחרת."
+
+msgid "You've reached the maximum number of personal name banners."
+msgstr "הגעת למספר המרבי של באנרי שם אישיים."
+
+msgid "You've reached the maximum of {maxChannels} category channels."
+msgstr "הגעת למספר המרבי של {maxChannels} ערוצים בקטגוריה."
+
+msgid "You've reached the maximum of {maxChannels} community channels."
+msgstr "הגעת למספר המרבי של {maxChannels} ערוצים בקהילה."
+
+msgid "You've reached the maximum of {maxRoles} community roles."
+msgstr "הגעת למספר המרבי של {maxRoles} תפקידים בקהילה."
+
+msgid "You've reached the maximum of {max} backgrounds. Remove one to add a new background."
+msgstr "הגעת למספר המרבי של {max} רקעים. יש להסיר אחד כדי להוסיף רקע חדש."
+
+msgid "You've reached this voice channel's connection limit."
+msgstr "הגעת למגבלת החיבורים של הערוץ הקולי הזה."
+
+msgid "Your banner"
+msgstr "הבאנר שלך"
+
+msgid "Your banner could not be loaded."
+msgstr "לא ניתן היה לטעון את הבאנר שלך."
+
+msgid "Your banner, animated"
+msgstr "הבאנר שלך, מונפש"
+
+msgid "Your camera is being used by another app. Close it and try again."
+msgstr "המצלמה שלך בשימוש של אפליקציה אחרת. יש לסגור אותה ולנסות שוב."
+
+msgid "Your camera was disconnected."
+msgstr "המצלמה שלך נותקה."
+
+msgid "Your community profile couldn't be loaded."
+msgstr "לא ניתן היה לטעון את הפרופיל הקהילתי שלך."
+
+msgid "Your desktop didn't set up system-wide shortcuts."
+msgstr "שולחן העבודה שלך לא הגדיר קיצורי דרך מערכתיים."
+
+msgid "Your desktop does not report a reduced motion preference, so use the switch below."
+msgstr "שולחן העבודה שלך אינו מדווח על העדפה לתנועה מופחתת, ולכן יש להשתמש במתג שלמטה."
+
+msgid "Your desktop has no system tray. On GNOME, install the AppIndicator extension."
+msgstr "לשולחן העבודה שלך אין מגש מערכת. ב-GNOME יש להתקין את התוסף AppIndicator."
+
+msgid "Your desktop runs these shortcuts even while {productName} is not focused."
+msgstr "שולחן העבודה שלך מפעיל את קיצורי הדרך האלה גם כש-{productName} אינו בפוקוס."
+
+msgid "Your flag shows where communities show flag banners."
+msgstr "הדגל שלך מוצג בקהילות שמציגות באנרים של דגלים."
+
+msgid "Your instance doesn't allow personal banners on your account right now. It isn't shown anywhere."
+msgstr "המופע שלך אינו מאפשר כרגע באנרים אישיים בחשבון שלך. הוא אינו מוצג בשום מקום."
+
+msgid "Your new banner replaces this one in every community where you wear it."
+msgstr "הבאנר החדש שלך יחליף את זה בכל קהילה שבה הוא מוצג אצלך."
+
+msgid "Your odds of landing on this particular loading quote were 1 in 40."
+msgstr "הסיכוי שלך לקבל את ציטוט הטעינה הזה היה 1 ל-40."
+
+msgid "Your old banner is still being removed. Try again in a moment."
+msgstr "הבאנר הישן שלך עדיין בתהליך הסרה. יש לנסות שוב בעוד רגע."
+
+msgid "Your password was changed. This account signs in with a security key, which this app cannot use yet: sign in with your new password in the web app, or on a device where your security key works."
+msgstr "הסיסמה שלך שונתה. החשבון הזה מתחבר עם מפתח אבטחה, שהאפליקציה עדיין לא יכולה להשתמש בו: יש להתחבר עם הסיסמה החדשה באפליקציית הרשת, או במכשיר שבו מפתח האבטחה שלך עובד."
+
+msgid "Your screen share stops and does not come back by itself: share again after the restart."
+msgstr "שיתוף המסך שלך ייעצר ולא יחזור מעצמו: יש לשתף שוב לאחר ההפעלה מחדש."
+
+msgid "Your session has expired. Log in again."
+msgstr "פג תוקף ההפעלה שלך. יש להתחבר שוב."
+
+msgid "Your settings could not be read or updated, so nothing you change now will be saved, and if you sign in again you will have to sign in at the next start too. Flaxative will try again the next time it starts."
+msgstr "לא ניתן היה לקרוא או לעדכן את ההגדרות שלך, ולכן שום שינוי שתבצע/י עכשיו לא יישמר, ואם תתחבר/י שוב, יהיה צורך להתחבר שוב גם בהפעלה הבאה. Flaxative ינסה שוב בהפעלה הבאה."
+
+msgid "Your settings file could not be read, so changes to settings and to your list of accounts won't be saved this time, and an account you add won't be kept. Flaxative will try again the next time it starts."
+msgstr "לא ניתן היה לקרוא את קובץ ההגדרות שלך, ולכן שינויים בהגדרות וברשימת החשבונות לא יישמרו הפעם, וחשבון שתוסיף/י לא יישמר. Flaxative ינסה שוב בהפעלה הבאה."
+
+msgid "Yours"
+msgstr "שלך"
+
+msgid "[system message]"
+msgstr "[הודעת מערכת]"
+
+msgid "a hostname, e.g. example.com"
+msgstr "שם מארח, למשל example.com"
+
+msgid "asc or desc"
+msgstr "asc או desc"
+
+msgid "community guidelines"
+msgstr "הנחיות הקהילה"
+
+msgid "decorations"
+msgstr "קישוטים"
+
+msgid "discrete"
+msgstr "ייעודי"
+
+msgid "embed"
+msgstr "הטמעה"
+
+msgid "exclude a hostname, e.g. example.com"
+msgstr "החרגת שם מארח, למשל example.com"
+
+msgid "exclude image, video, link, file, embed, sound, poll, sticker, or forward"
+msgstr "החרגת image,‏ video,‏ link,‏ file,‏ embed,‏ sound,‏ poll,‏ sticker או forward"
+
+msgid "from <0>{guildName}</0>"
+msgstr "מ-<0>{guildName}</0>"
+
+msgid "image, video, link, file, embed, sound, poll, sticker, or forward"
+msgstr "image,‏ video,‏ link,‏ file,‏ embed,‏ sound,‏ poll,‏ sticker או forward"
+
+msgid "in a few seconds"
+msgstr "בעוד כמה שניות"
+
+msgid "integrated"
+msgstr "משולב"
+
+msgid "irreversible"
+msgstr "בלתי הפיך"
+
+msgid "native title bar"
+msgstr "שורת כותרת של המערכת"
+
+msgid "now"
+msgstr "עכשיו"
+
+msgid "the call"
+msgstr "השיחה"
+
+msgid "the instance advertises an unusable gateway URL: {0}"
+msgstr "המופע מפרסם כתובת URL לא שמישה לשער: {0}"
+
+msgid "the instance's endpoints are not known"
+msgstr "נקודות הקצה של המופע אינן ידועות"
+
+msgid "timestamp or relevance"
+msgstr "timestamp או relevance"
+
+msgid "title bar"
+msgstr "שורת כותרת"
+
+msgid "today"
+msgstr "היום"
+
+msgid "tomorrow"
+msgstr "מחר"
+
+msgid "too many requests right now."
+msgstr "יותר מדי בקשות כרגע."
+
+msgid "true or false"
+msgstr "true או false"
+
+msgid "unknown type"
+msgstr "סוג לא ידוע"
+
+msgid "user, bot, or webhook"
+msgstr "user,‏ bot או webhook"
+
+msgid "whole system"
+msgstr "כל המערכת"
+
+msgid "window buttons"
+msgstr "כפתורי חלון"
+
+msgid "{appName} - Unread messages"
+msgstr "{appName} - הודעות שלא נקראו"
+
+msgid "{appName} - Unread messages: {count}"
+msgstr "{appName} - הודעות שלא נקראו: {count}"
+
+msgid "{author} in #{name}"
+msgstr "{author} ב-#{name}"
+
+msgid "{author}: "
+msgstr "{author}: "
+
+msgid "{channel} {product} {version} ({commit})"
+msgstr "{channel} {product} {version} ({commit})"
+
+msgid "{codec} (software encoder)"
+msgstr "{codec} (מקודד תוכנה)"
+
+msgid "{community} doesn't show flag banners. Members here see the banner below instead."
+msgstr "{community} אינה מציגה באנרים של דגלים. החברים כאן רואים במקום זאת את הבאנר שלמטה."
+
+msgid "{community} doesn't show members' own banners. Members here see the banner below instead."
+msgstr "{community} אינה מציגה את הבאנרים האישיים של החברים. החברים כאן רואים במקום זאת את הבאנר שלמטה."
+
+msgid "{count, plural, =0 {No one is in voice} one {# person is in voice} other {# people are in voice}}"
+msgstr "{count, plural, =0 {אף אחד לא בערוץ קולי} one {אדם אחד בערוץ קולי} two {# אנשים בערוץ קולי} other {# אנשים בערוץ קולי}}"
+
+msgid "{count, plural, =1 {[1 attachment]} other {[# attachments]}}"
+msgstr "{count, plural, =1 {[קובץ מצורף אחד]} two {[# קבצים מצורפים]} other {[# קבצים מצורפים]}}"
+
+msgid "{count, plural, =1 {[embed]} other {[# embeds]}}"
+msgstr "{count, plural, =1 {[הטמעה]} two {[# הטמעות]} other {[# הטמעות]}}"
+
+msgid "{count, plural, =1 {[sticker]} other {[# stickers]}}"
+msgstr "{count, plural, =1 {[מדבקה]} two {[# מדבקות]} other {[# מדבקות]}}"
+
+msgid "{count, plural, one {# application} other {# applications}}"
+msgstr "{count, plural, one {אפליקציה אחת} two {# אפליקציות} other {# אפליקציות}}"
+
+msgid "{count, plural, one {# channel permission} other {# channel permissions}} for roles the template doesn't have"
+msgstr "{count, plural, one {הרשאת ערוץ אחת} two {# הרשאות ערוץ} other {# הרשאות ערוץ}} לתפקידים שאינם בתבנית"
+
+msgid "{count, plural, one {# channel permission} other {# channel permissions}} for single members"
+msgstr "{count, plural, one {הרשאת ערוץ אחת} two {# הרשאות ערוץ} other {# הרשאות ערוץ}} לחברים בודדים"
+
+msgid "{count, plural, one {# channel permission} other {# channel permissions}} past the limit of one channel"
+msgstr "{count, plural, one {הרשאת ערוץ אחת} two {# הרשאות ערוץ} other {# הרשאות ערוץ}} מעבר למגבלה של ערוץ אחד"
+
+msgid "{count, plural, one {# channel} other {# channels}} of a type Fluxer doesn't have: {listed}"
+msgstr "{count, plural, one {ערוץ אחד} two {# ערוצים} other {# ערוצים}} מסוג שאין ב-Fluxer: {listed}"
+
+msgid "{count, plural, one {# channel} other {# channels}} past Fluxer's limit of {limit}"
+msgstr "{count, plural, one {ערוץ אחד} two {# ערוצים} other {# ערוצים}} מעבר למגבלה של Fluxer, שהיא {limit}"
+
+msgid "{count, plural, one {# channel} other {# channels}} placed outside any category"
+msgstr "{count, plural, one {ערוץ אחד} two {# ערוצים} other {# ערוצים}} שמוקמו מחוץ לכל קטגוריה"
+
+msgid "{count, plural, one {# community blocks this banner and was skipped.} other {# communities block this banner and were skipped.}}"
+msgstr "{count, plural, one {קהילה אחת חוסמת את הבאנר הזה ודולגה.} two {# קהילות חוסמות את הבאנר הזה ודולגו.} other {# קהילות חוסמות את הבאנר הזה ודולגו.}}"
+
+msgid "{count, plural, one {# day ago} other {# days ago}}"
+msgstr "{count, plural, one {לפני יום} two {לפני יומיים} other {לפני # ימים}}"
+
+msgid "{count, plural, one {# doesn't show banners from other communities.} other {# don't show banners from other communities.}}"
+msgstr "{count, plural, one {קהילה אחת אינה מציגה באנרים מקהילות אחרות.} two {# קהילות אינן מציגות באנרים מקהילות אחרות.} other {# קהילות אינן מציגות באנרים מקהילות אחרות.}}"
+
+msgid "{count, plural, one {# doesn't show members' own banners; your banner below shows there.} other {# don't show members' own banners; your banner below shows there.}}"
+msgstr "{count, plural, one {קהילה אחת אינה מציגה את הבאנרים האישיים של החברים; הבאנר שלך שלמטה מוצג שם.} two {# קהילות אינן מציגות את הבאנרים האישיים של החברים; הבאנר שלך שלמטה מוצג שם.} other {# קהילות אינן מציגות את הבאנרים האישיים של החברים; הבאנר שלך שלמטה מוצג שם.}}"
+
+msgid "{count, plural, one {# entry} other {# entries}} that couldn't be read"
+msgstr "{count, plural, one {רשומה אחת} two {# רשומות} other {# רשומות}} שלא ניתן היה לקרוא"
+
+msgid "{count, plural, one {# month ago} other {# months ago}}"
+msgstr "{count, plural, one {לפני חודש} two {לפני חודשיים} other {לפני # חודשים}}"
+
+msgid "{count, plural, one {# name} other {# names}} shortened to 100 characters"
+msgstr "{count, plural, one {שם אחד קוצר} two {# שמות קוצרו} other {# שמות קוצרו}} ל-100 תווים"
+
+msgid "{count, plural, one {# permission value} other {# permission values}} that couldn't be read (read as none)"
+msgstr "{count, plural, one {ערך הרשאה אחד} two {# ערכי הרשאה} other {# ערכי הרשאה}} שלא ניתן היה לקרוא (נקראו כריקים)"
+
+msgid "{count, plural, one {# role} other {# roles}} past Fluxer's limit of {limit}"
+msgstr "{count, plural, one {תפקיד אחד} two {# תפקידים} other {# תפקידים}} מעבר למגבלה של Fluxer, שהיא {limit}"
+
+msgid "{count, plural, one {# second ago} other {# seconds ago}}"
+msgstr "{count, plural, one {לפני שנייה} two {לפני שתי שניות} other {לפני # שניות}}"
+
+msgid "{count, plural, one {# stage channel} other {# stage channels}} will be created as voice channels"
+msgstr "{count, plural, one {ערוץ במה אחד ייווצר כערוץ קולי} two {# ערוצי במה ייווצרו כערוצים קוליים} other {# ערוצי במה ייווצרו כערוצים קוליים}}"
+
+msgid "{count, plural, one {# topic} other {# topics}} shortened"
+msgstr "{count, plural, one {נושא אחד קוצר} two {# נושאים קוצרו} other {# נושאים קוצרו}}"
+
+msgid "{count, plural, one {# unknown permission} other {# unknown permissions}}"
+msgstr "{count, plural, one {הרשאה לא ידועה אחת} two {# הרשאות לא ידועות} other {# הרשאות לא ידועות}}"
+
+msgid "{count, plural, one {# week ago} other {# weeks ago}}"
+msgstr "{count, plural, one {לפני שבוע} two {לפני שבועיים} other {לפני # שבועות}}"
+
+msgid "{count, plural, one {# year ago} other {# years ago}}"
+msgstr "{count, plural, one {לפני שנה} two {לפני שנתיים} other {לפני # שנים}}"
+
+msgid "{count, plural, one {Applied in # community.} other {Applied in # communities.}}"
+msgstr "{count, plural, one {הוחל בקהילה אחת.} two {הוחל ב-# קהילות.} other {הוחל ב-# קהילות.}}"
+
+msgid "{count, plural, one {For # day} other {For # days}}"
+msgstr "{count, plural, one {למשך יום} two {למשך יומיים} other {למשך # ימים}}"
+
+msgid "{count, plural, one {For # hour} other {For # hours}}"
+msgstr "{count, plural, one {למשך שעה} two {למשך שעתיים} other {למשך # שעות}}"
+
+msgid "{count, plural, one {For # minute} other {For # minutes}}"
+msgstr "{count, plural, one {למשך דקה} two {למשך שתי דקות} other {למשך # דקות}}"
+
+msgid "{count, plural, one {Not applied: # community blocks this banner.} other {Not applied: # communities block this banner.}}"
+msgstr "{count, plural, one {לא הוחל: קהילה אחת חוסמת את הבאנר הזה.} two {לא הוחל: # קהילות חוסמות את הבאנר הזה.} other {לא הוחל: # קהילות חוסמות את הבאנר הזה.}}"
+
+msgid "{count, plural, one {in # day} other {in # days}}"
+msgstr "{count, plural, one {בעוד יום} two {בעוד יומיים} other {בעוד # ימים}}"
+
+msgid "{count, plural, one {in # month} other {in # months}}"
+msgstr "{count, plural, one {בעוד חודש} two {בעוד חודשיים} other {בעוד # חודשים}}"
+
+msgid "{count, plural, one {in # week} other {in # weeks}}"
+msgstr "{count, plural, one {בעוד שבוע} two {בעוד שבועיים} other {בעוד # שבועות}}"
+
+msgid "{count, plural, one {in # year} other {in # years}}"
+msgstr "{count, plural, one {בעוד שנה} two {בעוד שנתיים} other {בעוד # שנים}}"
+
+msgid "{count} simulcast: {sizes}"
+msgstr "{count} סימולקאסט: {sizes}"
+
+msgid "{days, plural, one {Your invite link expires in {formatted} day.} other {Your invite link expires in {formatted} days.}}"
+msgstr "{days, plural, one {קישור ההזמנה שלך יפוג בעוד {formatted} יום.} two {קישור ההזמנה שלך יפוג בעוד {formatted} ימים.} other {קישור ההזמנה שלך יפוג בעוד {formatted} ימים.}}"
+
+msgid "{formatted} {count, plural, one {character} other {characters}} pasted"
+msgstr "{formatted} {count, plural, one {תו הודבק} two {תווים הודבקו} other {תווים הודבקו}}"
+
+msgid "{hours, plural, one {Your invite link expires in {formatted} hour.} other {Your invite link expires in {formatted} hours.}}"
+msgstr "{hours, plural, one {קישור ההזמנה שלך יפוג בעוד {formatted} שעה.} two {קישור ההזמנה שלך יפוג בעוד {formatted} שעות.} other {קישור ההזמנה שלך יפוג בעוד {formatted} שעות.}}"
+
+msgid "{hours, plural, one {in # hour} other {in # hours}}"
+msgstr "{hours, plural, one {בעוד שעה} two {בעוד שעתיים} other {בעוד # שעות}}"
+
+msgid "{hours} hr"
+msgstr "{hours} שע׳"
+
+msgid "{hours} hr {minutes} min"
+msgstr "{hours} שע׳ {minutes} דק׳"
+
+msgid "{minutes, plural, one {Your invite link expires in {formatted} minute.} other {Your invite link expires in {formatted} minutes.}}"
+msgstr "{minutes, plural, one {קישור ההזמנה שלך יפוג בעוד {formatted} דקה.} two {קישור ההזמנה שלך יפוג בעוד {formatted} דקות.} other {קישור ההזמנה שלך יפוג בעוד {formatted} דקות.}}"
+
+msgid "{minutes, plural, one {in # minute} other {in # minutes}}"
+msgstr "{minutes, plural, one {בעוד דקה} two {בעוד שתי דקות} other {בעוד # דקות}}"
+
+msgid "{minutes} min"
+msgstr "{minutes} דק׳"
+
+msgid "{minutes} min {rest} sec"
+msgstr "{minutes} דק׳ {rest} שנ׳"
+
+msgid "{names} and {remainingCount} more"
+msgstr "{names} ועוד {remainingCount}"
+
+msgid "{name} ({kind})"
+msgstr "{name} ({kind})"
+
+msgid "{name} ({kind}, display)"
+msgstr "{name} ({kind}, מסך)"
+
+msgid "{name} joined"
+msgstr "{name} הצטרף/ה"
+
+msgid "{name} left"
+msgstr "{name} עזב/ה"
+
+msgid "{name}, hardware"
+msgstr "{name}, חומרה"
+
+msgid "{name}, software"
+msgstr "{name}, תוכנה"
+
+msgid "{number} of {cap}"
+msgstr "{number} מתוך {cap}"
+
+msgid "{productName} can ask your desktop to run its shortcuts while {productName} is not focused. Your desktop asks you to confirm and lets you pick the keys."
+msgstr "{productName} יכול לבקש משולחן העבודה להפעיל את קיצורי הדרך שלו כש-{productName} אינו בפוקוס. שולחן העבודה יבקש ממך אישור ויאפשר לך לבחור את המקשים."
+
+msgid "{productName} can no longer read your keyboard, so it listens for shortcuts through X11 instead."
+msgstr "{productName} כבר לא יכול לקרוא את המקלדת שלך, ולכן הוא מאזין לקיצורי דרך דרך X11 במקום."
+
+msgid "{productName} can no longer read your keyboard, so your desktop's shortcuts are used instead."
+msgstr "{productName} כבר לא יכול לקרוא את המקלדת שלך, ולכן נעשה שימוש בקיצורי הדרך של שולחן העבודה במקום."
+
+msgid "{productName} can no longer read your keyboard. Shortcuts only work while {productName} is focused."
+msgstr "{productName} כבר לא יכול לקרוא את המקלדת שלך. קיצורי הדרך פועלים רק כש-{productName} בפוקוס."
+
+msgid "{productName} can register its shortcuts with Hyprland so they run while {productName} is not focused. You then bind the keys in your Hyprland config."
+msgstr "{productName} יכול לרשום את קיצורי הדרך שלו ב-Hyprland כדי שיפעלו כש-{productName} אינו בפוקוס. לאחר מכן יש להגדיר את המקשים בקובץ התצורה של Hyprland."
+
+msgid "{productName} can't replace itself where it is. Replace it with the downloaded file."
+msgstr "{productName} לא יכול להחליף את עצמו במיקום הנוכחי. יש להחליף אותו בקובץ שהורד."
+
+msgid "{productName} could not install the update. Try again from the update button."
+msgstr "{productName} לא הצליח להתקין את העדכון. יש לנסות שוב מכפתור העדכון."
+
+msgid "{productName} could not reach the update service. Check your connection and try again."
+msgstr "{productName} לא הצליח להתחבר לשירות העדכונים. יש לבדוק את החיבור ולנסות שוב."
+
+msgid "{productName} registered its shortcuts with Hyprland. Bind them in your Hyprland config to use them while {productName} is not focused."
+msgstr "{productName} רשם את קיצורי הדרך שלו ב-Hyprland. יש להגדיר אותם בקובץ התצורה של Hyprland כדי להשתמש בהם כש-{productName} אינו בפוקוס."
+
+msgid "{productName} restarts on {version} and puts you back in {channel}."
+msgstr "{productName} יופעל מחדש בגרסה {version} ויחזיר אותך לערוץ {channel}."
+
+msgid "{productName} spotted a possible raid here. Invites are paused — try again later."
+msgstr "{productName} זיהה כאן פשיטה אפשרית. ההזמנות מושהות — יש לנסות שוב מאוחר יותר."
+
+msgid "{productName} {version} is downloaded"
+msgstr "{productName} {version} הורד"
+
+msgid "{received} of {published}"
+msgstr "{received} מתוך {published}"
+
+msgid "{remaining} characters left"
+msgstr "נותרו {remaining} תווים"
+
+msgid "{requestedLabel} could not start: {reason}. Using {effectiveLabel} instead."
+msgstr "לא ניתן היה להפעיל את {requestedLabel}: {reason}. נעשה שימוש ב-{effectiveLabel} במקום."
+
+msgid "{resolvedName}'s Group"
+msgstr "הקבוצה של {resolvedName}"
+
+msgid "{seconds, plural, one {# second ago} other {# seconds ago}}"
+msgstr "{seconds, plural, one {לפני שנייה} two {לפני שתי שניות} other {לפני # שניות}}"
+
+msgid "{seconds, plural, one {Your invite link expires in {formatted} second.} other {Your invite link expires in {formatted} seconds.}}"
+msgstr "{seconds, plural, one {קישור ההזמנה שלך יפוג בעוד {formatted} שנייה.} two {קישור ההזמנה שלך יפוג בעוד {formatted} שניות.} other {קישור ההזמנה שלך יפוג בעוד {formatted} שניות.}}"
+
+msgid "{seconds, plural, one {in # second} other {in # seconds}}"
+msgstr "{seconds, plural, one {בעוד שנייה} two {בעוד שתי שניות} other {בעוד # שניות}}"
+
+msgid "{seconds, plural, other {Too many sign-in attempts. Try again in # seconds.}}"
+msgstr "{seconds, plural, one {יותר מדי ניסיונות התחברות. יש לנסות שוב בעוד שנייה.} two {יותר מדי ניסיונות התחברות. יש לנסות שוב בעוד שתי שניות.} other {יותר מדי ניסיונות התחברות. יש לנסות שוב בעוד # שניות.}}"
+
+msgid "{seconds, plural, other {You're doing that too often. Try again in # seconds.}}"
+msgstr "{seconds, plural, one {הפעולה מתבצעת לעיתים קרובות מדי. יש לנסות שוב בעוד שנייה.} two {הפעולה מתבצעת לעיתים קרובות מדי. יש לנסות שוב בעוד שתי שניות.} other {הפעולה מתבצעת לעיתים קרובות מדי. יש לנסות שוב בעוד # שניות.}}"
+
+msgid "{seconds} sec"
+msgstr "{seconds} שנ׳"
+
+msgid "{sent} of {total}"
+msgstr "{sent} מתוך {total}"
+
+msgid "{size}, {decoded} decoded of {received} received"
+msgstr "{size}, {decoded} פוענחו מתוך {received} שהתקבלו"
+
+msgid "{tooltip} — click to install {version} now"
+msgstr "{tooltip} — יש ללחוץ כדי להתקין את {version} עכשיו"
+
+msgid "∞ No limit"
+msgstr "∞ ללא הגבלה"

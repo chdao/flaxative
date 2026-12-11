@@ -40,6 +40,7 @@ use flaxative_core::media_urls::user_avatar;
 use flaxative_core::selectors::members::status_of;
 use flaxative_core::selectors::sidebar::{DmAvatar, dm_row, row_icon};
 use flaxative_core::{App, InviteAction, InviteSettings, UserAction};
+use flaxative_i18n::{msg, t};
 use fluxer_proto::Snowflake;
 use iced::widget::text::{LineHeight, Wrapping};
 use iced::widget::{Column, button, column, container, row, scrollable, space, svg, text, toggler};
@@ -56,13 +57,13 @@ use crate::widgets::text_input::{field, input};
 use crate::widgets::{avatar, button as buttons, modal};
 
 /// `COPY_DESCRIPTOR`, `COPIED_DESCRIPTOR`.
-pub const COPY: &str = "Copy";
-pub const COPIED: &str = "Copied";
+pub const COPY: &str = msg!("Copy");
+pub const COPIED: &str = msg!("Copied");
 /// `LINK_HIDDEN_WHILE_SHARING_DESCRIPTOR` (`invite/components/modals/InviteModal.tsx:
 /// 149-152`): the link's place while streaming privacy masks invite links.
-pub const LINK_HIDDEN: &str = "Link hidden while sharing";
+pub const LINK_HIDDEN: &str = msg!("Link hidden while sharing");
 /// `INVITE_LINK_HIDDEN_LABEL_DESCRIPTOR` (`InviteModal.tsx:153-156`): the label over it.
-pub const LINK_HIDDEN_LABEL: &str = "Invite link is hidden while sharing:";
+pub const LINK_HIDDEN_LABEL: &str = msg!("Invite link is hidden while sharing:");
 
 /// `.root.small { width: 27.5rem }`.
 const WIDTH: f32 = modal::SMALL;
@@ -295,7 +296,7 @@ pub fn model(app: &App, state: &State) -> Option<InviteView> {
             recipients,
             empty,
             link: view.link.clone(),
-            copy: if copied { COPIED } else { COPY }.to_owned(),
+            copy: t(if copied { COPIED } else { COPY }).to_owned(),
             expiry_text: view.expiry_text.clone(),
             masked: flaxative_core::settings::streamer::masks(app).invite_links,
             modal: view,
@@ -682,7 +683,7 @@ fn friends_card<'a>(
         .padding([0, 12])
         .on_press_maybe((has_link && !friends.masked).then_some(Message::Copy));
     let shown_link = match &friends.link {
-        Some(_) if friends.masked => LINK_HIDDEN.to_owned(),
+        Some(_) if friends.masked => t(LINK_HIDDEN).to_owned(),
         Some(link) => link.clone(),
         None => view.link_placeholder.clone(),
     };
@@ -747,7 +748,7 @@ fn friends_card<'a>(
     .align_y(Center);
     let footer = column![
         text(if friends.masked {
-            LINK_HIDDEN_LABEL.to_owned()
+            t(LINK_HIDDEN_LABEL).to_owned()
         } else {
             view.link_label.clone()
         })

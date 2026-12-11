@@ -18,6 +18,7 @@ use std::collections::HashMap;
 use std::sync::OnceLock;
 
 use flaxative_core::shell::ActivationToken;
+use flaxative_i18n::{msg, t};
 use futures_util::StreamExt;
 use notify_rust::{Hint, Image, Urgency};
 use zbus::Variant;
@@ -43,8 +44,8 @@ const ACTIVATION_TOKEN: &str = "ActivationToken";
 /// The action a click on the notification itself invokes (notification specification).
 const DEFAULT_ACTION: &str = "default";
 /// The label of the default action, for servers that show it as a button (the original's
-/// `desktop.notifications.open`).
-const DEFAULT_ACTION_LABEL: &str = "Open";
+/// `desktop.notifications.open`), in the interface language.
+const DEFAULT_ACTION_LABEL: &str = msg!("Open");
 /// The notification category the original sends for a message.
 const CATEGORY: &str = "im";
 
@@ -154,7 +155,7 @@ fn build(
     }
     if capabilities.actions {
         // Shown as a button by servers that have no notion of a default action.
-        toast.action(DEFAULT_ACTION, DEFAULT_ACTION_LABEL);
+        toast.action(DEFAULT_ACTION, t(DEFAULT_ACTION_LABEL));
     }
     toast
 }

@@ -25,6 +25,7 @@
 use flaxative_core::guild_tags::{EditorModel, GuildTagAction, InviteChoices, TagChip};
 use flaxative_core::selectors::{PickerFilter, emoji_picker};
 use flaxative_core::{App, UserAction};
+use flaxative_i18n::{msg, t};
 use fluxer_proto::Snowflake;
 use fluxer_proto::models::{TAG_TEXT_MAX, TagBadge, TagTextError, check_tag_text};
 use iced::widget::text::{LineHeight, Wrapping};
@@ -41,34 +42,37 @@ use crate::widgets::form::{self, Choice};
 use crate::widgets::tag_chip::{self, ChipSize};
 use crate::widgets::text_input;
 
-pub const TITLE: &str = "Tag";
-pub const DESCRIPTION: &str = "Members can wear this community's tag after their name, in every community and in direct messages.";
-pub const TEXT_LABEL: &str = "Tag text";
+pub const TITLE: &str = msg!("Tag");
+pub const DESCRIPTION: &str = msg!(
+    "Members can wear this community's tag after their name, in every community and in direct messages."
+);
+pub const TEXT_LABEL: &str = msg!("Tag text");
 pub const TEXT_PLACEHOLDER: &str = "CUBE";
-pub const TEXT_HINT: &str = "1 to 4 letters or digits.";
-pub const BADGE_LABEL: &str = "Badge";
-pub const NO_BADGE: &str = "No badge";
+pub const TEXT_HINT: &str = msg!("1 to 4 letters or digits.");
+pub const BADGE_LABEL: &str = msg!("Badge");
+pub const NO_BADGE: &str = msg!("No badge");
 /// The width of the "No badge" button.
 const NO_BADGE_WIDTH: f32 = 96.0;
-pub const BADGE_SEARCH: &str = "Search emoji";
-pub const THIS_COMMUNITY: &str = "This community";
-pub const UNICODE: &str = "Emoji";
-pub const INVITE_LABEL: &str = "Invite";
-pub const NO_INVITE: &str = "No invite";
-pub const INVITE_HINT: &str = "The tag card shows \"Join\" with this invite.";
+pub const BADGE_SEARCH: &str = msg!("Search emoji");
+pub const THIS_COMMUNITY: &str = msg!("This community");
+pub const UNICODE: &str = msg!("Emoji");
+pub const INVITE_LABEL: &str = msg!("Invite");
+pub const NO_INVITE: &str = msg!("No invite");
+pub const INVITE_HINT: &str = msg!("The tag card shows \"Join\" with this invite.");
 pub const NO_INVITES_HINT: &str =
-    "Create an invite that never expires (Invites) to offer \"Join\" on the tag card.";
-pub const INVITES_LOADING: &str = "Loading invites…";
-pub const PREVIEW_LABEL: &str = "Preview";
-pub const SAVE: &str = "Save";
-pub const REMOVE: &str = "Remove tag";
-pub const NOT_LIVE: &str = "You can change this once you're connected again.";
-pub const EMPTY: &str = "Enter 1 to 4 letters or digits.";
-pub const TOO_LONG: &str = "A tag has at most 4 characters.";
-pub const INVISIBLE: &str = "No invisible or formatting characters.";
-pub const STACKED_MARKS: &str = "Too many accents on one letter.";
-pub const ENCLOSED_OR_STRUCK: &str = "No keycaps, circled letters or struck-through letters.";
-pub const NOT_LETTER_OR_DIGIT: &str = "Only letters and digits (no spaces, punctuation or emoji).";
+    msg!("Create an invite that never expires (Invites) to offer \"Join\" on the tag card.");
+pub const INVITES_LOADING: &str = msg!("Loading invites…");
+pub const PREVIEW_LABEL: &str = msg!("Preview");
+pub const SAVE: &str = msg!("Save");
+pub const REMOVE: &str = msg!("Remove tag");
+pub const NOT_LIVE: &str = msg!("You can change this once you're connected again.");
+pub const EMPTY: &str = msg!("Enter 1 to 4 letters or digits.");
+pub const TOO_LONG: &str = msg!("A tag has at most 4 characters.");
+pub const INVISIBLE: &str = msg!("No invisible or formatting characters.");
+pub const STACKED_MARKS: &str = msg!("Too many accents on one letter.");
+pub const ENCLOSED_OR_STRUCK: &str = msg!("No keycaps, circled letters or struck-through letters.");
+pub const NOT_LETTER_OR_DIGIT: &str =
+    msg!("Only letters and digits (no spaces, punctuation or emoji).");
 
 /// How many Unicode emoji the picker offers without a search.
 pub const UNICODE_SHOWN: usize = 48;
@@ -143,13 +147,15 @@ pub fn changed(draft: &Draft, model: &EditorModel) -> bool {
 /// The line under the text field: the refusal of the server's rule, as the client checks it.
 #[must_use]
 pub fn refusal(text: &str) -> Option<&'static str> {
-    check_tag_text(text).err().map(|error| match error {
-        TagTextError::Empty => EMPTY,
-        TagTextError::TooManyGraphemes | TagTextError::TooLong => TOO_LONG,
-        TagTextError::NotLetterOrDigit => NOT_LETTER_OR_DIGIT,
-        TagTextError::InvisibleOrFormat => INVISIBLE,
-        TagTextError::GraphemeTooLong | TagTextError::TooManyMarks => STACKED_MARKS,
-        TagTextError::EnclosingOrOverlayMark => ENCLOSED_OR_STRUCK,
+    check_tag_text(text).err().map(|error| {
+        t(match error {
+            TagTextError::Empty => EMPTY,
+            TagTextError::TooManyGraphemes | TagTextError::TooLong => TOO_LONG,
+            TagTextError::NotLetterOrDigit => NOT_LETTER_OR_DIGIT,
+            TagTextError::InvisibleOrFormat => INVISIBLE,
+            TagTextError::GraphemeTooLong | TagTextError::TooManyMarks => STACKED_MARKS,
+            TagTextError::EnclosingOrOverlayMark => ENCLOSED_OR_STRUCK,
+        })
     })
 }
 
@@ -294,7 +300,7 @@ pub fn view<'a>(
     // The text, its count and its refusal.
     let refused = refusal(&draft.text);
     let field = text_input::field(
-        TEXT_LABEL,
+        t(TEXT_LABEL),
         text_input::input(TEXT_PLACEHOLDER, &draft.text)
             .on_input(Message::Text)
             .width(TEXT_WIDTH),
@@ -322,7 +328,7 @@ pub fn view<'a>(
             })
         ]
         .spacing(spacing.s3),
-        form::body_text(TEXT_HINT),
+        form::body_text(t(TEXT_HINT)),
     ]
     .spacing(spacing.s1);
 
@@ -331,11 +337,11 @@ pub fn view<'a>(
 
     // The invite.
     let invite_block: Element<'a, Message> = match &model.invites {
-        InviteChoices::Loading => form::body_text(INVITES_LOADING),
+        InviteChoices::Loading => form::body_text(t(INVITES_LOADING)),
         InviteChoices::Failed(why) => form::body_text(why),
-        InviteChoices::Loaded(codes) if codes.is_empty() => form::body_text(NO_INVITES_HINT),
+        InviteChoices::Loaded(codes) if codes.is_empty() => form::body_text(t(NO_INVITES_HINT)),
         InviteChoices::Loaded(codes) => {
-            let mut choices = vec![Choice::new(None, NO_INVITE)];
+            let mut choices = vec![Choice::new(None, t(NO_INVITE))];
             choices.extend(
                 codes
                     .iter()
@@ -348,7 +354,7 @@ pub fn view<'a>(
             }
             column![
                 form::dropdown(&choices, &draft.invite, 240.0, Message::Invite),
-                form::body_text(INVITE_HINT),
+                form::body_text(t(INVITE_HINT)),
             ]
             .spacing(spacing.s1)
             .into()
@@ -387,7 +393,7 @@ pub fn view<'a>(
         .align_y(Center)
         .into()
     } else {
-        form::body_text(EMPTY)
+        form::body_text(t(EMPTY))
     };
     let preview = container(preview)
         .padding(Padding::new(spacing.s3))
@@ -399,11 +405,11 @@ pub fn view<'a>(
         });
 
     // The buttons.
-    let mut save = buttons::primary(SAVE);
+    let mut save = buttons::primary(t(SAVE));
     if can_save(&draft, model) {
         save = save.on_press(Message::Save);
     }
-    let mut remove = buttons::secondary(REMOVE);
+    let mut remove = buttons::secondary(t(REMOVE));
     if model.live && !model.saving && model.current.is_some() {
         remove = remove.on_press(Message::Remove);
     }
@@ -412,7 +418,7 @@ pub fn view<'a>(
         .push(save)
         .spacing(spacing.s2)
         .align_y(Center);
-    let notice = (!model.live).then(|| form::body_text(NOT_LIVE));
+    let notice = (!model.live).then(|| form::body_text(t(NOT_LIVE)));
     let error = model.error.clone().map(|why| {
         text(why)
             .size(form::BODY_SIZE)
@@ -424,13 +430,13 @@ pub fn view<'a>(
     let content = Column::new()
         .spacing(spacing.s6)
         .push(text_block)
-        .push(form::section(BADGE_LABEL, None, Some(badge_block)))
-        .push(form::section(INVITE_LABEL, None, Some(invite_block)))
-        .push(form::section(PREVIEW_LABEL, None, Some(preview.into())))
+        .push(form::section(t(BADGE_LABEL), None, Some(badge_block)))
+        .push(form::section(t(INVITE_LABEL), None, Some(invite_block)))
+        .push(form::section(t(PREVIEW_LABEL), None, Some(preview.into())))
         .push(notice)
         .push(error)
         .push(actions);
-    form::section(TITLE, Some(DESCRIPTION), Some(content.into()))
+    form::section(t(TITLE), Some(t(DESCRIPTION)), Some(content.into()))
 }
 
 fn draft_too_long(text: &str) -> bool {
@@ -500,11 +506,11 @@ fn badge_picker<'a>(
     };
     let mut lists = Column::new().spacing(spacing.s2);
     if !custom.is_empty() {
-        lists = lists.push(heading(THIS_COMMUNITY)).push(grid(&custom));
+        lists = lists.push(heading(t(THIS_COMMUNITY))).push(grid(&custom));
     }
-    lists = lists.push(heading(UNICODE)).push(grid(&unicode));
+    lists = lists.push(heading(t(UNICODE))).push(grid(&unicode));
     // Wide enough for its label on one line (the shared minimum wraps it).
-    let mut none = buttons::secondary(NO_BADGE).width(NO_BADGE_WIDTH);
+    let mut none = buttons::secondary(t(NO_BADGE)).width(NO_BADGE_WIDTH);
     if draft.badge.is_some() {
         none = none.on_press(Message::Badge(None));
     }
@@ -519,7 +525,7 @@ fn badge_picker<'a>(
         row![
             container(chosen).center(CELL),
             none,
-            text_input::input(BADGE_SEARCH, &state.query)
+            text_input::input(t(BADGE_SEARCH), &state.query)
                 .on_input(Message::Query)
                 .width(220),
         ]

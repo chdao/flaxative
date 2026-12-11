@@ -1,0 +1,4 @@
+View Channels
+Send Messages
+Attach Files
+Manage Roles

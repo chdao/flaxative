@@ -1,0 +1,96 @@
+Search settings…
+YOUR ACCOUNT
+Profile
+Account
+Accounts
+Privacy
+Connections
+Authorized apps
+Blocked users
+Devices
+APP SETTINGS
+Appearance
+Themes
+Notifications
+Chat
+Voice & video
+Accessibility
+Language
+Shortcuts
+Desktop app
+Advanced
+DEVELOPER
+Applications
+Advanced
+Experimental
+Features of this client that are not finished. They may not work with other clients.
+End-to-end encrypted voice
+Join voice channels that require end-to-end encryption. Whether others hear you has not been verified with the other Fluxer apps. Changing this reconnects to the server.
+Appearance
+Keyboard hints
+Keybind hints in tooltips
+Voice channel join behavior
+Confirmation or double-click for community voice joins
+Require double-click to join voice channels
+Confirm before joining voice channels
+Media
+Screen share codec
+Video codec for screen sharing
+Allow AV1 for screen sharing
+Used when your GPU encodes AV1 and every viewer can play it.
+Allow H.265 (HEVC) for screen sharing
+May cause compatibility issues for viewers. We’re working on improving this.
+Screen share preview behavior
+Preview, popout, and stream thumbnail behavior
+Pause my screen share preview in the background
+Disable picture-in-picture popout for screen shares
+Hide my stream preview thumbnail
+Screen share encoder controls
+Encoder path, SVC mode, and content hint
+Configure
+Chat
+Automatically send GIFs when selected
+Automatically send GIFs from the picker without confirmation
+Save GIF favorites as saved media
+Choose how starred GIF favorites are stored
+Media buttons
+Customize which buttons and indicators appear on media attachments and embeds
+Configure
+Upload attachments before sending
+Start uploading attachments as soon as they are added to the message input
+Strip tracking parameters from URLs
+Automatically remove tracking parameters from URLs in messages you send
+Trust all external links
+Skip the external link warning for all domains
+Message action bar
+Customize the action bar that appears when hovering over messages
+Configure
+Expression autocomplete
+Pick what appears when you type a colon in the message input
+Configure
+Message input buttons
+Pick which buttons show in the message input
+Configure
+Turn text smileys into emoji
+Swap common text faces such as :) and <3 for emoji when sending messages
+Keep attachments when clearing an edit
+When this is off, clearing the text of a message with attachments asks you to delete the message
+Scroll to bottom when sending a message
+Choose how chat moves after you send a message
+Skip "Mark all as read" confirmation
+Mark all unread inbox channels as read immediately, without asking to confirm
+Double-click a message to edit or reply
+Double-click your own message to edit it, or someone else's message to reply to it
+Hide muted channels by default
+Hide channels you've muted from community sidebars
+Send file messages in order
+Ensures file messages appear in the order you sent them
+Hide messages from blocked users
+Messages from people you've blocked don't show up in channels at all
+Developer
+Developer mode
+Enable developer mode
+Updates
+This is a development build. It does not update itself.
+Advanced
+Not available in Flaxative yet.

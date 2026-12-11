@@ -1,0 +1,17 @@
+[package]
+name = "flaxative-spell"
+description = "Spellcheck engine: Hunspell dictionaries through spellbook, word finding, language detection and the original's dictionary table; no I/O"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+spellbook.workspace = true
+whatlang.workspace = true
+
+[dev-dependencies]
+proptest.workspace = true
+sha2.workspace = true

@@ -52,6 +52,8 @@ fn round_trip() {
         local_theme: Theme::Coal,
         // #1500: written only once chosen.
         system_title_bar: Some(true),
+        // i18n Task 6: written only once chosen.
+        language: flaxative_core::language::ChosenLanguage::from_code("fr"),
     };
     // The three keep switches (Settings plan Task 19) travel with the table.
     let accessibility = AccessibilityLocal {

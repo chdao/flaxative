@@ -14,6 +14,7 @@
 use flaxative_core::App;
 use flaxative_core::settings::Typed;
 use flaxative_core::settings::account::{PasswordError, check_password};
+use flaxative_i18n::{msg, t};
 use iced::widget::Column;
 
 use super::account::{AccountMessage, PasswordField, State};
@@ -22,16 +23,16 @@ use crate::theme::palette;
 use crate::widgets::{button, modal, text_input};
 
 /// `UPDATE_YOUR_PASSWORD_DESCRIPTOR` (`PasswordChangeModal.tsx:42`).
-pub const TITLE: &str = "Update your password";
+pub const TITLE: &str = msg!("Update your password");
 /// `PasswordChangeModal.tsx:201`.
-pub const DESCRIPTION: &str = "Choose a new password.";
+pub const DESCRIPTION: &str = msg!("Choose a new password.");
 /// `NEW_PASSWORD_DESCRIPTOR` (`i18n/utils/CommonMessageDescriptors.ts:872`).
-pub const NEW_PASSWORD: &str = "New password";
+pub const NEW_PASSWORD: &str = msg!("New password");
 /// `CONFIRM_NEW_PASSWORD_DESCRIPTOR` (`CommonMessageDescriptors.ts:876`).
-pub const CONFIRM_NEW_PASSWORD: &str = "Confirm new password";
+pub const CONFIRM_NEW_PASSWORD: &str = msg!("Confirm new password");
 /// The footer (`PasswordChangeModal.tsx:277,284`).
-pub const CANCEL: &str = "Cancel";
-pub const CHANGE_PASSWORD: &str = "Change password";
+pub const CANCEL: &str = msg!("Cancel");
+pub const CHANGE_PASSWORD: &str = msg!("Change password");
 /// The widget ids of the fields; the first takes the keyboard focus when the modal opens.
 pub const NEW_PASSWORD_ID: &str = "password-modal-new";
 pub const CONFIRM_ID: &str = "password-modal-confirm";
@@ -52,6 +53,13 @@ pub struct FieldModel {
     pub error: Option<String>,
 }
 
+/// A core message as shown, in the interface language (the core's text is source text).
+fn shown(text: &str) -> String {
+    flaxative_i18n::lookup(None, text)
+        .unwrap_or(text)
+        .to_owned()
+}
+
 /// What the modal shows. It never holds what was typed.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct PasswordModalModel {
@@ -70,8 +78,8 @@ pub struct PasswordModalModel {
 pub fn model(app: &App, state: &State) -> Option<PasswordModalModel> {
     let open = app.user_settings.account.password.as_ref()?;
     let (new_error, confirm_error) = match &open.error {
-        Some(PasswordError::Mismatch) => (None, Some(PasswordError::Mismatch.text().to_owned())),
-        Some(error) => (Some(error.text().to_owned()), None),
+        Some(PasswordError::Mismatch) => (None, Some(shown(PasswordError::Mismatch.text()))),
+        Some(error) => (Some(shown(error.text())), None),
         None => (None, None),
     };
     let field = |label, error| FieldModel {
@@ -102,7 +110,7 @@ pub fn model(app: &App, state: &State) -> Option<PasswordModalModel> {
 pub fn view<'a>(model: &PasswordModalModel, state: &State) -> Element<'a, AccountMessage> {
     let mut content = Column::new()
         .spacing(CONTENT_GAP)
-        .push(modal::description(model.description.to_owned()));
+        .push(modal::description(t(model.description).to_owned()));
     for (field, (which, id)) in model.fields.iter().zip([
         (PasswordField::New, NEW_PASSWORD_ID),
         (PasswordField::Confirm, CONFIRM_ID),
@@ -115,16 +123,20 @@ pub fn view<'a>(model: &PasswordModalModel, state: &State) -> Element<'a, Accoun
             input =
                 input.on_input(move |text| AccountMessage::PasswordInput(which, Typed::new(text)));
         }
-        content = content.push(text_input::field(field.label, input, field.error.clone()));
+        content = content.push(text_input::field(
+            t(field.label),
+            input,
+            field.error.clone(),
+        ));
     }
-    let cancel = button::secondary(CANCEL);
+    let cancel = button::secondary(t(CANCEL));
     let submit: Element<'a, AccountMessage> = if model.submitting {
         super::account::spinning(
-            button::primary(CHANGE_PASSWORD).width(iced::Length::Shrink),
+            button::primary(t(CHANGE_PASSWORD)).width(iced::Length::Shrink),
             palette::button::primary,
         )
     } else {
-        button::primary(CHANGE_PASSWORD)
+        button::primary(t(CHANGE_PASSWORD))
             .width(iced::Length::Shrink)
             .on_press_maybe(model.can_submit.then_some(AccountMessage::SubmitPassword))
             .into()
@@ -135,7 +147,7 @@ pub fn view<'a>(model: &PasswordModalModel, state: &State) -> Element<'a, Accoun
         cancel.on_press(AccountMessage::ClosePassword)
     };
     modal::card(
-        model.title,
+        t(model.title),
         Some(AccountMessage::ClosePassword),
         content.into(),
         vec![cancel.into(), submit],

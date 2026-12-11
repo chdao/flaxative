@@ -1,0 +1,2752 @@
+# Machine translated for Flaxative, not reviewed by a native speaker.
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ar\n"
+
+msgid " - Camera on"
+msgstr " - الكاميرا قيد التشغيل"
+
+msgid "\"Themes\""
+msgstr "\"السمات\""
+
+msgid "#000000, rgb(...), red"
+msgstr "#000000، rgb(...)، red"
+
+msgid "+{count} more"
+msgstr "+{count} أخرى"
+
+msgid "1 to 4 letters or digits."
+msgstr "من 1 إلى 4 أحرف أو أرقام."
+
+msgid "3 Billion Devices Run Fluxer."
+msgstr "3 مليارات جهاز تشغّل Fluxer."
+
+msgid "9/10 dentists recommend Fluxer."
+msgstr "9 من كل 10 أطباء أسنان يوصون بـ Fluxer."
+
+msgid "A hardware encoder was expected for this codec."
+msgstr "كان من المتوقع وجود مُرمِّز عتادي لهذا الترميز."
+
+msgid "A small panel shows who is in your call and who is talking while another app is in front."
+msgstr "تعرض لوحة صغيرة من في مكالمتك ومن يتحدث بينما يكون تطبيق آخر في المقدمة."
+
+msgid "A tag has at most 4 characters."
+msgstr "تتكوّن العلامة من 4 أحرف كحدّ أقصى."
+
+msgid "AV1 (turned off in settings)"
+msgstr "AV1 (معطّل في الإعدادات)"
+
+msgid "Add Reaction"
+msgstr "إضافة تفاعل"
+
+msgid "Add a game"
+msgstr "إضافة لعبة"
+
+msgid "Add a shortcut"
+msgstr "إضافة اختصار"
+
+msgid "Add passkeys in the web app."
+msgstr "أضف مفاتيح المرور في تطبيق الويب."
+
+msgid "Add shortcut"
+msgstr "إضافة اختصار"
+
+msgid "Added"
+msgstr "تمت الإضافة"
+
+msgid "Adjust each setting yourself: noise suppression, echo cancellation, and gain."
+msgstr "اضبط كل إعداد بنفسك: إزالة الضوضاء، وإلغاء الصدى، والكسب."
+
+msgid "Adjust playback speed in"
+msgstr "اضبط سرعة التشغيل في"
+
+msgid "Admins paused invites — you can't join right now."
+msgstr "أوقف المسؤولون الدعوات مؤقتًا — لا يمكنك الانضمام الآن."
+
+msgid "After careful consideration, we have decided we did, in fact, need loading lines."
+msgstr "بعد دراسة متأنية، قررنا أننا بحاجة فعلًا إلى عبارات التحميل."
+
+msgid "Albanian (Albania)"
+msgstr "الألبانية (ألبانيا)"
+
+msgid "Always show spoiler content in channels where you have the \"Manage messages\" permission"
+msgstr "إظهار المحتوى المخفي دائمًا في القنوات التي تملك فيها إذن \"إدارة الرسائل\""
+
+msgid "American English"
+msgstr "الإنجليزية الأمريكية"
+
+msgid "Animated"
+msgstr "متحركة"
+
+msgid "Animated avatars (GIF, APNG, WebP) are not available on this instance. Upload a static image instead."
+msgstr "الصور الرمزية المتحركة (GIF وAPNG وWebP) غير متاحة في هذا المثيل. ارفع صورة ثابتة بدلًا منها."
+
+msgid "Another {productName} window is installing the update."
+msgstr "نافذة أخرى من {productName} تثبّت التحديث."
+
+msgid "Any value from 60 to 63072000 seconds."
+msgstr "أي قيمة من 60 إلى 63072000 ثانية."
+
+msgid "Approve only on {host}. If the page is on another address, cancel."
+msgstr "وافق فقط على {host}. إذا كانت الصفحة على عنوان آخر، فألغِ."
+
+msgctxt "calendar-month-short"
+msgid "Apr"
+msgstr "أبريل"
+
+msgctxt "calendar-month"
+msgid "April"
+msgstr "أبريل"
+
+msgid "Arabic (Egypt)"
+msgstr "العربية (مصر)"
+
+msgid "Arabic (Saudi Arabia)"
+msgstr "العربية (المملكة العربية السعودية)"
+
+msgid "Arabic (United Arab Emirates)"
+msgstr "العربية (الإمارات العربية المتحدة)"
+
+msgid "Archived"
+msgstr "مؤرشف"
+
+msgid "Archived posts are hidden. Start a new post, or show them below."
+msgstr "المنشورات المؤرشفة مخفية. ابدأ منشورًا جديدًا، أو اعرضها أدناه."
+
+msgid "Are you sure you want to revoke the ban for {username}? They will be able to rejoin the community."
+msgstr "هل أنت متأكد أنك تريد إلغاء حظر {username}؟ سيتمكن من الانضمام إلى المجتمع مجددًا."
+
+msgid "Aren't you supposed to be sleeping?"
+msgstr "ألا يُفترض أن تكون نائمًا؟"
+
+msgid "Asking the instance for a code…"
+msgstr "جارٍ طلب رمز من المثيل…"
+
+msgid "Asking {host} for a sign-in code…"
+msgstr "جارٍ طلب رمز تسجيل الدخول من {host}…"
+
+msgctxt "calendar-month-short"
+msgid "Aug"
+msgstr "أغسطس"
+
+msgctxt "calendar-month"
+msgid "August"
+msgstr "أغسطس"
+
+msgid "Australian English"
+msgstr "الإنجليزية الأسترالية"
+
+msgid "Austrian German"
+msgstr "الألمانية النمساوية"
+
+msgid "Automatic uses the GPU your display is on, then another GPU (discrete before integrated), then the software encoder. A GPU picked here is tried alone, then the software encoder."
+msgstr "يستخدم الوضع التلقائي وحدة معالجة الرسومات التي تعمل عليها شاشتك، ثم وحدة أخرى (المنفصلة قبل المدمجة)، ثم المُرمِّز البرمجي. أما الوحدة المختارة هنا فتُجرَّب وحدها، ثم المُرمِّز البرمجي."
+
+msgid "Automatically play GIFs when Fluxer is focused"
+msgstr "تشغيل صور GIF تلقائيًا عندما يكون Fluxer في المقدمة"
+
+msgid "Automatically screen messages for explicit content in channels not marked for mature content."
+msgstr "فحص الرسائل تلقائيًا بحثًا عن المحتوى الصريح في القنوات غير المصنّفة للمحتوى المخصص للبالغين."
+
+msgid "Awning"
+msgstr "مظلة"
+
+msgid "Background effects aren't available right now. Your camera is fully blurred until you choose \"No background\"."
+msgstr "تأثيرات الخلفية غير متاحة الآن. ستبقى كاميرتك مموّهة بالكامل حتى تختار \"بلا خلفية\"."
+
+msgid "Background image is too large. Choose a file smaller than 10 MB."
+msgstr "صورة الخلفية كبيرة جدًا. اختر ملفًا أصغر من 10 ميغابايت."
+
+msgid "Backgrounds"
+msgstr "الخلفيات"
+
+msgid "Badge"
+msgstr "شارة"
+
+msgid "Bangla (Bangladesh)"
+msgstr "البنغالية (بنغلاديش)"
+
+msgid "Bangla (India)"
+msgstr "البنغالية (الهند)"
+
+msgid "Banner and font reset."
+msgstr "تمت إعادة تعيين اللافتة والخط."
+
+msgid "Banner blocked in this community."
+msgstr "اللافتة محظورة في هذا المجتمع."
+
+msgid "Banner file is too large. Choose a file smaller than {0}."
+msgstr "ملف اللافتة كبير جدًا. اختر ملفًا أصغر من {0}."
+
+msgid "Banner name"
+msgstr "اسم اللافتة"
+
+msgid "Banners"
+msgstr "اللافتات"
+
+msgid "Banners behind names and custom name fonts in the member list."
+msgstr "لافتات خلف الأسماء وخطوط أسماء مخصصة في قائمة الأعضاء."
+
+msgid "Banners from other communities"
+msgstr "لافتات من مجتمعات أخرى"
+
+msgid "Bans"
+msgstr "المحظورون"
+
+msgid "Belarusian (Belarus)"
+msgstr "البيلاروسية (بيلاروسيا)"
+
+msgid "Block banner"
+msgstr "حظر اللافتة"
+
+msgid "Block the banner “{banner}” in this community? Everyone wearing it here loses it, and unblocking it later does not give it back."
+msgstr "حظر اللافتة \"{banner}\" في هذا المجتمع؟ سيفقدها كل من يرتديها هنا، ولن يعيدها إلغاء الحظر لاحقًا."
+
+msgid "Block this banner here"
+msgstr "حظر هذه اللافتة هنا"
+
+msgid "Block this banner in this community? Everyone wearing it here loses it, and unblocking it later does not give it back."
+msgstr "حظر هذه اللافتة في هذا المجتمع؟ سيفقدها كل من يرتديها هنا، ولن يعيدها إلغاء الحظر لاحقًا."
+
+msgid "Block this member's banner here"
+msgstr "حظر لافتة هذا العضو هنا"
+
+msgid "Blueprint"
+msgstr "مخطط أزرق"
+
+msgid "Borealis"
+msgstr "الشفق القطبي"
+
+msgid "Bottom left"
+msgstr "أسفل اليسار"
+
+msgid "Bottom right"
+msgstr "أسفل اليمين"
+
+msgid "Brazilian Portuguese"
+msgstr "البرتغالية البرازيلية"
+
+msgid "British English"
+msgstr "الإنجليزية البريطانية"
+
+msgid "Browse…"
+msgstr "استعراض…"
+
+msgid "Built-in banners"
+msgstr "اللافتات المضمّنة"
+
+msgid "Built-in banners are not available on this connection right now."
+msgstr "اللافتات المضمّنة غير متاحة على هذا الاتصال الآن."
+
+msgid "Built-in banners aren't available to you here."
+msgstr "اللافتات المضمّنة غير متاحة لك هنا."
+
+msgid "Built-in banners aren't shown right now. Members see the banner below instead."
+msgstr "اللافتات المضمّنة لا تُعرض الآن. يرى الأعضاء اللافتة أدناه بدلًا منها."
+
+msgid "Built-in shortcuts"
+msgstr "الاختصارات المضمّنة"
+
+msgid "Bulgarian (Bulgaria)"
+msgstr "البلغارية (بلغاريا)"
+
+msgid "Camera capture isn't available on this system."
+msgstr "التقاط الكاميرا غير متاح على هذا النظام."
+
+msgid "Camera limit reached — up to {voiceChannelCameraUserLimit} people can share video in this channel."
+msgstr "تم بلوغ حدّ الكاميرات — يمكن لما يصل إلى {voiceChannelCameraUserLimit} أشخاص مشاركة الفيديو في هذه القناة."
+
+msgid "Can't reach the instance"
+msgstr "تعذّر الوصول إلى المثيل"
+
+msgid "Canadian English"
+msgstr "الإنجليزية الكندية"
+
+msgid "Canadian French"
+msgstr "الفرنسية الكندية"
+
+msgid "Cancelled: a browser sign-in was started on another account."
+msgstr "أُلغي: بدأ تسجيل دخول عبر المتصفح على حساب آخر."
+
+msgid "Captured"
+msgstr "تم الالتقاط"
+
+msgid "Carbon"
+msgstr "كربون"
+
+msgid "Catalan (Spain)"
+msgstr "الكتالونية (إسبانيا)"
+
+msgid "Change in Shortcuts"
+msgstr "التغيير في الاختصارات"
+
+msgid "Change your password in the web app."
+msgstr "غيّر كلمة المرور في تطبيق الويب."
+
+msgid "Change…"
+msgstr "تغيير…"
+
+msgid "Channels with threads can't be converted to announcement channels."
+msgstr "لا يمكن تحويل القنوات التي تحتوي على سلاسل رسائل إلى قنوات إعلانات."
+
+msgid "Chat shortcuts"
+msgstr "اختصارات الدردشة"
+
+msgid "Checking the code…"
+msgstr "جارٍ التحقق من الرمز…"
+
+msgid "Chinese (China)"
+msgstr "الصينية (الصين)"
+
+msgid "Chinese (Hong Kong SAR China)"
+msgstr "الصينية (هونغ كونغ الصينية)"
+
+msgid "Chinese (Taiwan)"
+msgstr "الصينية (تايوان)"
+
+msgid "Choose a flag…"
+msgstr "اختر علمًا…"
+
+msgid "Choose a sound file."
+msgstr "اختر ملفًا صوتيًا."
+
+msgid "Choose the time zone Fluxer uses to calculate your UTC offset for profile local time."
+msgstr "اختر المنطقة الزمنية التي يستخدمها Fluxer لحساب فارق التوقيت عن UTC للتوقيت المحلي في ملفك الشخصي."
+
+msgid "Cobalt"
+msgstr "كوبالت"
+
+msgid "Communities listed in Explore must scan messages from all members. You can't change this setting while your community is listed in Explore."
+msgstr "يجب على المجتمعات المدرجة في \"استكشاف\" فحص رسائل جميع الأعضاء. لا يمكنك تغيير هذا الإعداد ما دام مجتمعك مدرجًا في \"استكشاف\"."
+
+msgid "Community tag"
+msgstr "علامة المجتمع"
+
+msgid "Community tags"
+msgstr "علامات المجتمعات"
+
+msgid "Community tags are not available on this connection right now."
+msgstr "علامات المجتمعات غير متاحة على هذا الاتصال الآن."
+
+msgid "Congratulations! This is the special rare loading screen message!"
+msgstr "تهانينا! هذه هي رسالة شاشة التحميل النادرة الخاصة!"
+
+msgid "Connecting"
+msgstr "جارٍ الاتصال"
+
+msgid "Connecting to irc.fluxer.com:6667..."
+msgstr "جارٍ الاتصال بـ irc.fluxer.com:6667..."
+
+msgid "Connection issues with {host}?"
+msgstr "مشاكل في الاتصال بـ {host}؟"
+
+msgid "Contacting the instance…"
+msgstr "جارٍ التواصل مع المثيل…"
+
+msgid "Contours"
+msgstr "خطوط كنتورية"
+
+msgid "Copies are cleared from the clipboard after 60 seconds."
+msgstr "تُمسح النسخ من الحافظة بعد 60 ثانية."
+
+msgid "Could not block the banner: {reason}"
+msgstr "تعذّر حظر اللافتة: {reason}"
+
+msgid "Could not open the stream's audio device."
+msgstr "تعذّر فتح جهاز الصوت الخاص بالبث."
+
+msgid "Could not reach the instance: {detail}"
+msgstr "تعذّر الوصول إلى المثيل: {detail}"
+
+msgid "Could not reset the banner and font: {reason}"
+msgstr "تعذّرت إعادة تعيين اللافتة والخط: {reason}"
+
+msgid "Could not save:"
+msgstr "تعذّر الحفظ:"
+
+msgid "Couldn't change nickname"
+msgstr "تعذّر تغيير الاسم المستعار"
+
+msgid "Couldn't download the update"
+msgstr "تعذّر تنزيل التحديث"
+
+msgid "Couldn't download. Try again."
+msgstr "تعذّر التنزيل. حاول مرة أخرى."
+
+msgid "Couldn't install the update"
+msgstr "تعذّر تثبيت التحديث"
+
+msgid "Couldn't load this tag. Try again in a moment."
+msgstr "تعذّر تحميل هذه العلامة. حاول مرة أخرى بعد قليل."
+
+msgid "Couldn't start signing in with your browser: could not reach the instance ({detail})."
+msgstr "تعذّر بدء تسجيل الدخول عبر المتصفح: تعذّر الوصول إلى المثيل ({detail})."
+
+msgid "Couldn't start signing in with your browser: {detail}"
+msgstr "تعذّر بدء تسجيل الدخول عبر المتصفح: {detail}"
+
+msgid "Create an invite that never expires (Invites) to offer \"Join\" on the tag card."
+msgstr "أنشئ دعوة لا تنتهي صلاحيتها أبدًا (الدعوات) لعرض زر \"انضمام\" على بطاقة العلامة."
+
+msgid "Create events"
+msgstr "إنشاء الفعاليات"
+
+msgid "Create polls"
+msgstr "إنشاء استطلاعات الرأي"
+
+msgid "Creating the account…"
+msgstr "جارٍ إنشاء الحساب…"
+
+msgid "Creating the community and everything in it…"
+msgstr "جارٍ إنشاء المجتمع وكل ما فيه…"
+
+msgid "Crimson"
+msgstr "قرمزي"
+
+msgid "Croatian (Croatia)"
+msgstr "الكرواتية (كرواتيا)"
+
+msgid "Cropping animated {format} files isn't supported yet. The original image will be used."
+msgstr "اقتصاص ملفات {format} المتحركة غير مدعوم بعد. ستُستخدم الصورة الأصلية."
+
+msgid "Current version {version} ({channel})"
+msgstr "الإصدار الحالي {version} ({channel})"
+
+msgid "Custom shortcuts"
+msgstr "الاختصارات المخصصة"
+
+msgid "Custom themes are not available in Flaxative yet."
+msgstr "السمات المخصصة غير متاحة في Flaxative بعد."
+
+msgid "Cut to 5:1 from the middle, as members will see it."
+msgstr "مقصوصة بنسبة 5:1 من المنتصف، كما سيراها الأعضاء."
+
+msgid "Czech (Czechia)"
+msgstr "التشيكية (التشيك)"
+
+msgid "Danish (Denmark)"
+msgstr "الدنماركية (الدنمارك)"
+
+msgid "Deafen shortcut"
+msgstr "اختصار تعطيل السمع"
+
+msgctxt "calendar-month-short"
+msgid "Dec"
+msgstr "ديسمبر"
+
+msgctxt "calendar-month"
+msgid "December"
+msgstr "ديسمبر"
+
+msgid "Decoder"
+msgstr "مفكّك الترميز"
+
+msgid "Default shortcuts"
+msgstr "الاختصارات الافتراضية"
+
+msgid "Delete this banner? Everyone wearing it loses it."
+msgstr "حذف هذه اللافتة؟ سيفقدها كل من يرتديها."
+
+msgid "Delete user"
+msgstr "حذف المستخدم"
+
+msgid "Delete your banner? It comes off in every community where you wear it."
+msgstr "حذف لافتتك؟ ستُزال من كل مجتمع ترتديها فيه."
+
+msgid "Delete {name} from your library? It stops playing wherever it is selected."
+msgstr "حذف {name} من مكتبتك؟ سيتوقف تشغيله أينما كان محددًا."
+
+msgid "Detect the games I run"
+msgstr "اكتشاف الألعاب التي أشغّلها"
+
+msgid "Detection is not available on this system."
+msgstr "الاكتشاف غير متاح على هذا النظام."
+
+msgid "Detection is turned off by the --no-games option."
+msgstr "الاكتشاف معطّل بواسطة الخيار --no-games."
+
+msgid "Detection is turned off for this run of Flaxative."
+msgstr "الاكتشاف معطّل في هذا التشغيل لـ Flaxative."
+
+msgid "Detection stopped after an error. Turn it off and on again to retry."
+msgstr "توقف الاكتشاف بعد حدوث خطأ. أوقفه ثم شغّله مجددًا لإعادة المحاولة."
+
+msgid "Development {product} ({commit})"
+msgstr "{product} التطويري ({commit})"
+
+msgid "Did you know that Fluxer spelled backwards makes no sense? Why would you do that?"
+msgstr "هل تعلم أن كلمة Fluxer معكوسةً لا معنى لها؟ لماذا قد تفعل ذلك أصلًا؟"
+
+msgid "Direct Messages"
+msgstr "الرسائل المباشرة"
+
+msgid "Don't show {name}"
+msgstr "عدم إظهار {name}"
+
+msgid "Download manually"
+msgstr "التنزيل يدويًا"
+
+msgid "Downloading {version}…"
+msgstr "جارٍ تنزيل {version}…"
+
+msgid "Downloading {version}… {percent}%"
+msgstr "جارٍ تنزيل {version}… {percent}%"
+
+msgid "Downloading… {percent}%"
+msgstr "جارٍ التنزيل… {percent}%"
+
+msgid "Drag to reposition your avatar and use the scroll wheel or pinch to zoom. The recommended minimum size is 256×256 pixels."
+msgstr "اسحب لتغيير موضع صورتك الرمزية واستخدم عجلة التمرير أو قرص الإصبعين للتكبير. الحد الأدنى الموصى به للحجم هو 256×256 بكسل."
+
+msgid "Drag to reposition your banner and use the scroll wheel or pinch to zoom. The recommended minimum size is 680×240 pixels (17:6)."
+msgstr "اسحب لتغيير موضع لافتتك واستخدم عجلة التمرير أو قرص الإصبعين للتكبير. الحد الأدنى الموصى به للحجم هو 680×240 بكسل (17:6)."
+
+msgid "Drag to reposition your banner and use the scroll wheel or pinch to zoom. The recommended minimum size is 960×540 pixels (16:9)."
+msgstr "اسحب لتغيير موضع لافتتك واستخدم عجلة التمرير أو قرص الإصبعين للتكبير. الحد الأدنى الموصى به للحجم هو 960×540 بكسل (16:9)."
+
+msgid "Drag to reposition your community icon and use the scroll wheel or pinch to zoom. The recommended minimum size is 256×256 pixels."
+msgstr "اسحب لتغيير موضع أيقونة مجتمعك واستخدم عجلة التمرير أو قرص الإصبعين للتكبير. الحد الأدنى الموصى به للحجم هو 256×256 بكسل."
+
+msgid "Drag to reposition your group icon and use the scroll wheel or pinch to zoom. The recommended minimum size is 256×256 pixels."
+msgstr "اسحب لتغيير موضع أيقونة مجموعتك واستخدم عجلة التمرير أو قرص الإصبعين للتكبير. الحد الأدنى الموصى به للحجم هو 256×256 بكسل."
+
+msgid "Draw the unread badge on the Flaxative taskbar button in dark gray instead of red."
+msgstr "رسم شارة الرسائل غير المقروءة على زر Flaxative في شريط المهام باللون الرمادي الداكن بدلًا من الأحمر."
+
+msgid "Drawn by Flaxative. People on other apps see the banner below instead."
+msgstr "يرسمها Flaxative. يرى مستخدمو التطبيقات الأخرى اللافتة أدناه بدلًا منها."
+
+msgid "Dusk"
+msgstr "الغسق"
+
+msgid "Dutch (Netherlands)"
+msgstr "الهولندية (هولندا)"
+
+msgid "Each key can run only one system-wide shortcut."
+msgstr "يمكن لكل مفتاح تشغيل اختصار واحد فقط على مستوى النظام."
+
+msgid "Edit in Profile settings"
+msgstr "التعديل في إعدادات الملف الشخصي"
+
+msgid "Edit shortcut"
+msgstr "تعديل الاختصار"
+
+msgid "Email or username"
+msgstr "البريد الإلكتروني أو اسم المستخدم"
+
+msgid "Ember"
+msgstr "جمر"
+
+msgid "Emerald"
+msgstr "زمرد"
+
+msgid "Encoder"
+msgstr "المُرمِّز"
+
+msgid "Encoder preference for new screen shares. Prefer hardware uses the GPU's encoder once it has passed a self-test (experimental); Automatic uses software for now."
+msgstr "تفضيل المُرمِّز لعمليات مشاركة الشاشة الجديدة. يستخدم خيار \"تفضيل العتاد\" مُرمِّز وحدة معالجة الرسومات بعد اجتيازه اختبارًا ذاتيًا (تجريبي)؛ أما الوضع التلقائي فيستخدم البرمجي حاليًا."
+
+msgid "Encoding GPU"
+msgstr "وحدة معالجة الرسومات للترميز"
+
+msgid "End-to-end encrypted voice"
+msgstr "صوت مشفّر من طرف إلى طرف"
+
+msgid "English (India)"
+msgstr "الإنجليزية (الهند)"
+
+msgid "English (Ireland)"
+msgstr "الإنجليزية (أيرلندا)"
+
+msgid "English (New Zealand)"
+msgstr "الإنجليزية (نيوزيلندا)"
+
+msgid "English (Philippines)"
+msgstr "الإنجليزية (الفلبين)"
+
+msgid "English (Singapore)"
+msgstr "الإنجليزية (سنغافورة)"
+
+msgid "English (South Africa)"
+msgstr "الإنجليزية (جنوب أفريقيا)"
+
+msgid "English (United Kingdom)"
+msgstr "الإنجليزية (المملكة المتحدة)"
+
+msgid "English (United States)"
+msgstr "الإنجليزية (الولايات المتحدة)"
+
+msgid "Enter 1 to 4 letters or digits."
+msgstr "أدخل من 1 إلى 4 أحرف أو أرقام."
+
+msgid "Enter a date as YYYY-MM-DD HH:MM."
+msgstr "أدخل تاريخًا بالصيغة YYYY-MM-DD HH:MM."
+
+msgid "Enter a valid username (Username#0000)."
+msgstr "أدخل اسم مستخدم صالحًا (Username#0000)."
+
+msgid "Enter the 6-digit code from your authenticator app or a backup code."
+msgstr "أدخل الرمز المكوّن من 6 أرقام من تطبيق المصادقة أو رمزًا احتياطيًا."
+
+msgid "Enter the 6-digit code from your authenticator app or one of your backup codes."
+msgstr "أدخل الرمز المكوّن من 6 أرقام من تطبيق المصادقة أو أحد رموزك الاحتياطية."
+
+msgid "Enter the 6-digit code from your authenticator app."
+msgstr "أدخل الرمز المكوّن من 6 أرقام من تطبيق المصادقة."
+
+msgid "Enter the address of a Fluxer instance, like https://your-instance.example."
+msgstr "أدخل عنوان مثيل Fluxer، مثل https://your-instance.example."
+
+msgid "Estonian (Estonia)"
+msgstr "الإستونية (إستونيا)"
+
+msgid "European Portuguese"
+msgstr "البرتغالية الأوروبية"
+
+msgid "European Spanish"
+msgstr "الإسبانية الأوروبية"
+
+msgid "Every build that passes CI. Changes often and may break."
+msgstr "كل إصدار يجتاز التكامل المستمر (CI). يتغير كثيرًا وقد يتعطل."
+
+msgid "Every day I'm fluxin' it."
+msgstr "أتدفّق كل يوم."
+
+msgid "Every sound except voices: streams, call and notification sounds, soundboard, videos."
+msgstr "كل الأصوات باستثناء الأصوات البشرية: البث، وأصوات المكالمات والإشعارات، ولوحة الأصوات، ومقاطع الفيديو."
+
+msgid "Everyone in the call"
+msgstr "كل من في المكالمة"
+
+msgid "Everyone who joins will have: {permissions}"
+msgstr "كل من ينضم سيحصل على: {permissions}"
+
+msgid "Everything is in flux."
+msgstr "كل شيء في حالة تدفّق."
+
+msgid "Experimental on GNOME"
+msgstr "تجريبي على GNOME"
+
+msgid "Failed to send"
+msgstr "فشل الإرسال"
+
+msgid "Features of this client that are not finished. They may not work with other clients."
+msgstr "ميزات غير مكتملة في هذا العميل. قد لا تعمل مع العملاء الآخرين."
+
+msgctxt "calendar-month-short"
+msgid "Feb"
+msgstr "فبراير"
+
+msgctxt "calendar-month"
+msgid "February"
+msgstr "فبراير"
+
+msgid "Feel that? That's Fluxer."
+msgstr "هل تشعر بذلك؟ هذا هو Fluxer."
+
+msgid "Filipino (Philippines)"
+msgstr "الفلبينية (الفلبين)"
+
+msgid "Finnish (Finland)"
+msgstr "الفنلندية (فنلندا)"
+
+msgid "Flag"
+msgstr "العلم"
+
+msgid "Flag banners are not available on this connection right now."
+msgstr "لافتات الأعلام غير متاحة على هذا الاتصال الآن."
+
+msgid "Flags aren't available on your account right now, so this wasn't saved."
+msgstr "الأعلام غير متاحة لحسابك الآن، لذا لم يُحفظ هذا."
+
+msgid "Flaxative looks at the programs you are running on this computer to see whether one is a game. Nothing leaves this computer unless the next switch is on."
+msgstr "يفحص Flaxative البرامج التي تشغّلها على هذا الكمبيوتر لمعرفة ما إذا كان أحدها لعبة. لا يغادر أي شيء هذا الكمبيوتر إلا إذا كان المفتاح التالي مفعّلًا."
+
+msgid "Flaxative runs in a sandbox (Flatpak or Snap) and cannot see the programs you run."
+msgstr "يعمل Flaxative داخل بيئة معزولة (Flatpak أو Snap) ولا يمكنه رؤية البرامج التي تشغّلها."
+
+msgid "Flemish"
+msgstr "الفلمنكية"
+
+msgid "Flux capacitors use 99.99% less water than your typical AI data center!"
+msgstr "مكثّفات التدفق تستهلك مياهًا أقل بنسبة 99.99% من مركز بيانات الذكاء الاصطناعي المعتاد!"
+
+msgid "Fluxer Plutonium"
+msgstr "Fluxer Plutonium"
+
+msgid "Fluxer is 100% powered by flux capacitors. And furries. We don't forget about the furries."
+msgstr "يعمل Fluxer بالكامل بمكثّفات التدفق. وبالفُرّيز. لا ننسى الفُرّيز أبدًا."
+
+msgid "For this shortcut, use a single key without Ctrl, Alt or Shift. With a combination, let go of the main key first or the shortcut can stay active."
+msgstr "لهذا الاختصار، استخدم مفتاحًا واحدًا دون Ctrl أو Alt أو Shift. مع التركيبة، اترك المفتاح الرئيسي أولًا وإلا فقد يبقى الاختصار نشطًا."
+
+msgid "Forest"
+msgstr "غابة"
+
+msgid "Forwarded from"
+msgstr "تمت إعادة التوجيه من"
+
+msgctxt "calendar-weekday-short"
+msgid "Fr"
+msgstr "ج"
+
+msgid "Frames dropped"
+msgstr "الإطارات المفقودة"
+
+msgid "Freezes"
+msgstr "حالات التجمّد"
+
+msgid "French (Belgium)"
+msgstr "الفرنسية (بلجيكا)"
+
+msgid "French (France)"
+msgstr "الفرنسية (فرنسا)"
+
+msgid "Friends & direct messages"
+msgstr "الأصدقاء والرسائل المباشرة"
+
+msgid "Game activity"
+msgstr "نشاط الألعاب"
+
+msgid "Game activity settings"
+msgstr "إعدادات نشاط الألعاب"
+
+msgid "Game consoles: turn off HDCP in the console's settings, or the picture stays black."
+msgstr "أجهزة الألعاب: أوقف HDCP في إعدادات الجهاز، وإلا ستبقى الصورة سوداء."
+
+msgid "Game detection is not available on this system."
+msgstr "اكتشاف الألعاب غير متاح على هذا النظام."
+
+msgid "Game detection is turned off by the --no-games option."
+msgstr "اكتشاف الألعاب معطّل بواسطة الخيار --no-games."
+
+msgid "Game detection is turned off for this run of Flaxative."
+msgstr "اكتشاف الألعاب معطّل في هذا التشغيل لـ Flaxative."
+
+msgid "Game detection stopped after an error. Turn it off and on again to retry."
+msgstr "توقف اكتشاف الألعاب بعد حدوث خطأ. أوقفه ثم شغّله مجددًا لإعادة المحاولة."
+
+msgid "Games"
+msgstr "الألعاب"
+
+msgid "Games you play or add appear here."
+msgstr "تظهر هنا الألعاب التي تلعبها أو تضيفها."
+
+msgid "Gaming preset"
+msgstr "إعداد مسبق للألعاب"
+
+msgid "German (Germany)"
+msgstr "الألمانية (ألمانيا)"
+
+msgid "Get Plutonium to customize your tag or keep it when changing your username"
+msgstr "احصل على Plutonium لتخصيص علامتك أو الاحتفاظ بها عند تغيير اسم المستخدم"
+
+msgid "Global shortcut"
+msgstr "اختصار عام"
+
+msgid "Gold"
+msgstr "ذهبي"
+
+msgid "Grape"
+msgstr "عنبي"
+
+msgid "Graphite"
+msgstr "غرافيت"
+
+msgid "Greek (Greece)"
+msgstr "اليونانية (اليونان)"
+
+msgid "Halftone"
+msgstr "نقاط نصف لونية"
+
+msgid "Happy new year 1999!"
+msgstr "سنة جديدة سعيدة 1999!"
+
+msgid "Hardware encoder unavailable"
+msgstr "المُرمِّز العتادي غير متاح"
+
+msgid "Have you considered touching grass while you wait?"
+msgstr "هل فكرت في لمس العشب أثناء الانتظار؟"
+
+msgid "Heating up the engine."
+msgstr "جارٍ تسخين المحرك."
+
+msgid "Hebrew (Israel)"
+msgstr "العبرية (إسرائيل)"
+
+msgid "Hi! I'm a loading screen!"
+msgstr "مرحبًا! أنا شاشة تحميل!"
+
+msgid "Hide when you got your Operator Pass"
+msgstr "الإخفاء عند حصولك على Operator Pass"
+
+msgid "Hindi (India)"
+msgstr "الهندية (الهند)"
+
+msgid "Holding Shift, Ctrl or Alt blocks this shortcut. Add alternates in your system settings."
+msgstr "الضغط على Shift أو Ctrl أو Alt يمنع هذا الاختصار. أضف بدائل في إعدادات نظامك."
+
+msgid "Horizontal offset"
+msgstr "الإزاحة الأفقية"
+
+msgid "Hungarian (Hungary)"
+msgstr "المجرية (المجر)"
+
+msgid "Hyprland has no shortcut dialog. Add the lines for your Hyprland version to your Hyprland config and replace KEY with the key you want."
+msgstr "لا يحتوي Hyprland على نافذة للاختصارات. أضف الأسطر الخاصة بإصدار Hyprland لديك إلى ملف إعداد Hyprland واستبدل KEY بالمفتاح الذي تريده."
+
+msgid "Hyprland has no shortcut dialog. Bind the keys in your Hyprland config."
+msgstr "لا يحتوي Hyprland على نافذة للاختصارات. اربط المفاتيح في ملف إعداد Hyprland."
+
+msgid "I am the one who fluxes."
+msgstr "أنا من يتدفّق."
+
+msgid "I am the word"
+msgstr "أنا الكلمة"
+
+msgid "I have a reset link"
+msgstr "لدي رابط إعادة تعيين"
+
+msgid "I have a reset link from an admin"
+msgstr "لدي رابط إعادة تعيين من مسؤول"
+
+msgid "Icelandic (Iceland)"
+msgstr "الآيسلندية (آيسلندا)"
+
+msgid "If it smells like chicken, you're holding the soldering iron wrong."
+msgstr "إذا كانت الرائحة كرائحة الدجاج، فأنت تمسك مكواة اللحام بالطريقة الخاطئة."
+
+msgid "If no browser opened, enter the code at:"
+msgstr "إذا لم يُفتح أي متصفح، فأدخل الرمز في:"
+
+msgid "If you already have a reset link, from the email or from an admin, paste it here."
+msgstr "إذا كان لديك رابط إعادة تعيين بالفعل، من البريد الإلكتروني أو من مسؤول، فالصقه هنا."
+
+msgid "If you want to export your data or delete your messages first, please visit User settings > Privacy before proceeding."
+msgstr "إذا كنت تريد تصدير بياناتك أو حذف رسائلك أولًا، فيُرجى زيارة إعدادات المستخدم > الخصوصية قبل المتابعة."
+
+msgid "Import a template"
+msgstr "استيراد قالب"
+
+msgid "In use as your camera"
+msgstr "مستخدم ككاميرا"
+
+msgid "Indonesian (Indonesia)"
+msgstr "الإندونيسية (إندونيسيا)"
+
+msgid "Install a font for this language to see it correctly."
+msgstr "ثبّت خطًا لهذه اللغة لعرضها بشكل صحيح."
+
+msgid "Install it from the downloaded file to update {productName}."
+msgstr "ثبّته من الملف الذي تم تنزيله لتحديث {productName}."
+
+msgid "Install location"
+msgstr "موقع التثبيت"
+
+msgid "Install updates automatically when quitting"
+msgstr "تثبيت التحديثات تلقائيًا عند الخروج"
+
+msgid "Installed"
+msgstr "مثبّت"
+
+msgid "Installing Fluxer on the nearest smart fridge..."
+msgstr "جارٍ تثبيت Fluxer على أقرب ثلاجة ذكية..."
+
+msgid "Installing the update…"
+msgstr "جارٍ تثبيت التحديث…"
+
+msgid "Instance: {host}"
+msgstr "المثيل: {host}"
+
+msgid "Invalid JSON. Paste the full response from the link above."
+msgstr "JSON غير صالح. الصق الاستجابة الكاملة من الرابط أعلاه."
+
+msgid "Invalid code."
+msgstr "رمز غير صالح."
+
+msgid "Invalid login or password."
+msgstr "بيانات تسجيل الدخول أو كلمة المرور غير صالحة."
+
+msgid "Invalid or expired code."
+msgstr "رمز غير صالح أو منتهي الصلاحية."
+
+msgid "Is Fluxer an instrument? No, Fluxer is a communication platform."
+msgstr "هل Fluxer آلة موسيقية؟ لا، Fluxer منصة تواصل."
+
+msgid "Is Fluxer loading? Why are you asking me? I'm just a loading screen!"
+msgstr "هل يتم تحميل Fluxer؟ لماذا تسألني؟ أنا مجرد شاشة تحميل!"
+
+msgid "Is this thing on?"
+msgstr "هل هذا الشيء يعمل؟"
+
+msgid "Italian (Italy)"
+msgstr "الإيطالية (إيطاليا)"
+
+msgid "Italian (Switzerland)"
+msgstr "الإيطالية (سويسرا)"
+
+msgctxt "calendar-month-short"
+msgid "Jan"
+msgstr "يناير"
+
+msgctxt "calendar-month"
+msgid "January"
+msgstr "يناير"
+
+msgid "Japanese (Japan)"
+msgstr "اليابانية (اليابان)"
+
+msgid "Join a voice channel to play sounds."
+msgstr "انضم إلى قناة صوتية لتشغيل الأصوات."
+
+msgid "Join this voice channel and hear others. Denying it along with View channel for @everyone makes the channel private."
+msgstr "الانضمام إلى هذه القناة الصوتية والاستماع إلى الآخرين. رفض هذا الإذن مع إذن عرض القناة لـ @everyone يجعل القناة خاصة."
+
+msgid "Join voice channels that require end-to-end encryption. Whether others hear you has not been verified with the other Fluxer apps. Changing this reconnects to the server."
+msgstr "الانضمام إلى القنوات الصوتية التي تتطلب تشفيرًا من طرف إلى طرف. لم يُتحقق بعد مما إذا كان الآخرون يسمعونك في تطبيقات Fluxer الأخرى. يؤدي تغيير هذا إلى إعادة الاتصال بالخادم."
+
+msgid "Joined Fluxer"
+msgstr "انضم إلى Fluxer"
+
+msgctxt "calendar-month-short"
+msgid "Jul"
+msgstr "يوليو"
+
+msgctxt "calendar-month"
+msgid "July"
+msgstr "يوليو"
+
+msgctxt "calendar-month-short"
+msgid "Jun"
+msgstr "يونيو"
+
+msgctxt "calendar-month"
+msgid "June"
+msgstr "يونيو"
+
+msgid "Keyboard access couldn't start. Shortcuts only work while {productName} is focused."
+msgstr "تعذّر بدء الوصول إلى لوحة المفاتيح. لا تعمل الاختصارات إلا عندما يكون {productName} في المقدمة."
+
+msgid "Korean (South Korea)"
+msgstr "الكورية (كوريا الجنوبية)"
+
+msgid "Latin American Spanish"
+msgstr "الإسبانية (أمريكا اللاتينية)"
+
+msgid "Latvian (Latvia)"
+msgstr "اللاتفية (لاتفيا)"
+
+msgid "Launch Flaxative at login"
+msgstr "تشغيل Flaxative عند تسجيل الدخول"
+
+msgid "Layer received"
+msgstr "الطبقة المستلمة"
+
+msgid "Layers"
+msgstr "الطبقات"
+
+msgid "Left out"
+msgstr "مستبعد"
+
+msgid "Let companion apps control your voice"
+msgstr "السماح للتطبيقات المرافقة بالتحكم في صوتك"
+
+msgid "Let members wear this community's banners elsewhere"
+msgstr "السماح للأعضاء بارتداء لافتات هذا المجتمع في أماكن أخرى"
+
+msgid "Let the desktop draw the window's title bar and buttons instead of the app. On by default under tiling window managers."
+msgstr "السماح لسطح المكتب برسم شريط عنوان النافذة وأزرارها بدلًا من التطبيق. مفعّل افتراضيًا في مديري النوافذ المتجانبة."
+
+msgid "Lets {productName} read your keyboard directly. Turn this off to set up shortcuts through your desktop instead."
+msgstr "يتيح لـ {productName} قراءة لوحة المفاتيح مباشرة. أوقف هذا لإعداد الاختصارات عبر سطح المكتب بدلًا من ذلك."
+
+msgid "Listen to this device"
+msgstr "الاستماع إلى هذا الجهاز"
+
+msgid "Lithuanian (Lithuania)"
+msgstr "الليتوانية (ليتوانيا)"
+
+msgid "Loading invites…"
+msgstr "جارٍ تحميل الدعوات…"
+
+msgid "Log in"
+msgstr "تسجيل الدخول"
+
+msgid "Logging in…"
+msgstr "جارٍ تسجيل الدخول…"
+
+msgid "Login failed: {detail}"
+msgstr "فشل تسجيل الدخول: {detail}"
+
+msgid "Malay (Malaysia)"
+msgstr "الملايوية (ماليزيا)"
+
+msgid "Manage events"
+msgstr "إدارة الفعاليات"
+
+msgctxt "calendar-month-short"
+msgid "Mar"
+msgstr "مارس"
+
+msgctxt "calendar-month"
+msgid "March"
+msgstr "مارس"
+
+msgctxt "calendar-month"
+msgid "May"
+msgstr "مايو"
+
+msgctxt "calendar-month-short"
+msgid "May"
+msgstr "مايو"
+
+msgid "May cause compatibility issues for viewers. We’re working on improving this."
+msgstr "قد يسبب مشاكل توافق للمشاهدين. نعمل على تحسين ذلك."
+
+msgid "Member wasn't found in this community."
+msgstr "لم يُعثر على العضو في هذا المجتمع."
+
+msgid "Members can upload a banner of their own and wear it in every community that shows them. Turn this off to show only instance and community banners here. Choices are kept."
+msgstr "يمكن للأعضاء رفع لافتة خاصة بهم وارتداؤها في كل مجتمع يعرضها. أوقف هذا لإظهار لافتات المثيل والمجتمع فقط هنا. تُحفظ الاختيارات."
+
+msgid "Members can wear a banner from another community they belong to. Turn this off to show no banner from other communities here. Choices are kept."
+msgstr "يمكن للأعضاء ارتداء لافتة من مجتمع آخر ينتمون إليه. أوقف هذا لعدم إظهار أي لافتة من مجتمعات أخرى هنا. تُحفظ الاختيارات."
+
+msgid "Members can wear the flag of a country or region behind their name. Turn this off to show their banner instead here. Choices are kept."
+msgstr "يمكن للأعضاء ارتداء علم دولة أو منطقة خلف أسمائهم. أوقف هذا لإظهار لافتتهم بدلًا منه هنا. تُحفظ الاختيارات."
+
+msgid "Members can wear the tag of another community after their name. Turn this off to show only this community's tag here. Choices are kept."
+msgstr "يمكن للأعضاء ارتداء علامة مجتمع آخر بعد أسمائهم. أوقف هذا لإظهار علامة هذا المجتمع فقط هنا. تُحفظ الاختيارات."
+
+msgid "Members can wear this community's banners behind their name in the member list, here and in the other communities they are in. Banners are cut to 5:1 from the middle."
+msgstr "يمكن للأعضاء ارتداء لافتات هذا المجتمع خلف أسمائهم في قائمة الأعضاء، هنا وفي المجتمعات الأخرى التي ينتمون إليها. تُقص اللافتات بنسبة 5:1 من المنتصف."
+
+msgid "Members can wear this community's banners in their other communities, where people outside it see the picture. Turning this off takes them off everywhere else."
+msgstr "يمكن للأعضاء ارتداء لافتات هذا المجتمع في مجتمعاتهم الأخرى، حيث يرى الأشخاص من خارجه الصورة. إيقاف هذا يزيلها من كل مكان آخر."
+
+msgid "Members can wear this community's tag after their name, in every community and in direct messages."
+msgstr "يمكن للأعضاء ارتداء علامة هذا المجتمع بعد أسمائهم، في كل مجتمع وفي الرسائل المباشرة."
+
+msgid "Members can't wear these banners here, and anyone wearing one here loses it. To block a banner, right-click a member who wears it and choose \"Block this banner here\"."
+msgstr "لا يمكن للأعضاء ارتداء هذه اللافتات هنا، ويفقدها كل من يرتدي إحداها هنا. لحظر لافتة، انقر بزر الماوس الأيمن على عضو يرتديها واختر \"حظر هذه اللافتة هنا\"."
+
+msgid "Members with \"Pin messages\" can pin messages for everyone."
+msgstr "يمكن للأعضاء الذين لديهم إذن \"تثبيت الرسائل\" تثبيت الرسائل للجميع."
+
+msgid "Mention @everyone?"
+msgstr "الإشارة إلى @everyone؟"
+
+msgid "Mention @here?"
+msgstr "الإشارة إلى @here؟"
+
+msgid "Message shortcuts"
+msgstr "اختصارات الرسائل"
+
+msgid "Mexican Spanish"
+msgstr "الإسبانية المكسيكية"
+
+msgid "Mic sensitivity"
+msgstr "حساسية الميكروفون"
+
+msgctxt "calendar-weekday-short"
+msgid "Mo"
+msgstr "ن"
+
+msgid "Muted while recording"
+msgstr "مكتوم أثناء التسجيل"
+
+msgid "Muted, {audio}"
+msgstr "مكتوم، {audio}"
+
+msgid "My current stream settings"
+msgstr "إعدادات البث الحالية الخاصة بي"
+
+msgid "Name banner"
+msgstr "لافتة الاسم"
+
+msgid "Name banner — shown here when your own banner isn't"
+msgstr "لافتة الاسم — تظهر هنا عندما لا تظهر لافتتك الخاصة"
+
+msgid "Name banners"
+msgstr "لافتات الأسماء"
+
+msgid "Name font"
+msgstr "خط الاسم"
+
+msgid "Name style"
+msgstr "نمط الاسم"
+
+msgid "Name to show"
+msgstr "الاسم المعروض"
+
+msgid "Name your banner"
+msgstr "سمِّ لافتتك"
+
+msgid "Navigation shortcuts"
+msgstr "اختصارات التنقل"
+
+msgid "Needs game detection (Privacy & safety → Game activity)"
+msgstr "يتطلب اكتشاف الألعاب (الخصوصية والأمان ← نشاط الألعاب)"
+
+msgid "New: show the game you're playing"
+msgstr "جديد: أظهر اللعبة التي تلعبها"
+
+msgid "Next asks {theOtherPlatform} for this template's public outline once. {theOtherPlatform} sees your IP address, as any website does. No account data is sent. You'll see what will be created before anything is."
+msgstr "سيطلب زر \"التالي\" من {theOtherPlatform} المخطط العام لهذا القالب مرة واحدة. سيرى {theOtherPlatform} عنوان IP الخاص بك، كما يفعل أي موقع ويب. لا تُرسل أي بيانات حساب. سترى ما سيتم إنشاؤه قبل إنشاء أي شيء."
+
+msgid "Nickname, avatar, banner, bio, pronouns and accent color"
+msgstr "الاسم المستعار، والصورة الرمزية، واللافتة، والنبذة، والضمائر، ولون التمييز"
+
+msgid "Nightly"
+msgstr "ليلي"
+
+msgid "No Notifications"
+msgstr "بلا إشعارات"
+
+msgid "No badge"
+msgstr "بلا شارة"
+
+msgid "No banners are blocked."
+msgstr "لا توجد لافتات محظورة."
+
+msgid "No country or region matches."
+msgstr "لا توجد دولة أو منطقة مطابقة."
+
+msgid "No data available"
+msgstr "لا توجد بيانات متاحة"
+
+msgid "No game detected"
+msgstr "لم تُكتشف أي لعبة"
+
+msgid "No invisible or formatting characters."
+msgstr "بلا أحرف غير مرئية أو أحرف تنسيق."
+
+msgid "No invite"
+msgstr "بلا دعوة"
+
+msgid "No keycaps, circled letters or struck-through letters."
+msgstr "بلا أغطية مفاتيح أو أحرف داخل دوائر أو أحرف مشطوبة."
+
+msgid "No picture from this device. Check that the source is on and that HDCP is off."
+msgstr "لا توجد صورة من هذا الجهاز. تحقق من أن المصدر قيد التشغيل وأن HDCP متوقف."
+
+msgid "No running program matches."
+msgstr "لا يوجد برنامج قيد التشغيل مطابق."
+
+msgid "No running programs to add."
+msgstr "لا توجد برامج قيد التشغيل لإضافتها."
+
+msgid "No shortcut is set to work system-wide."
+msgstr "لم يُعيَّن أي اختصار للعمل على مستوى النظام."
+
+msgid "No shortcut set"
+msgstr "لم يُعيَّن اختصار"
+
+msgid "No soldering skills required!"
+msgstr "لا حاجة لمهارات اللحام!"
+
+msgid "No stable release yet"
+msgstr "لا يوجد إصدار مستقر بعد"
+
+msgid "No thanks"
+msgstr "لا، شكرًا"
+
+msgid "None of your communities has a tag yet."
+msgstr "لا يملك أي من مجتمعاتك علامة بعد."
+
+msgid "Norwegian Bokmål (Norway)"
+msgstr "النرويجية بوكمال (النرويج)"
+
+msgid "Not available in Flaxative yet."
+msgstr "غير متاح في Flaxative بعد."
+
+msgid "Not available in a development build."
+msgstr "غير متاح في إصدار التطوير."
+
+msgid "Not shown over games in exclusive fullscreen. Use borderless or windowed mode."
+msgstr "لا يظهر فوق الألعاب في وضع ملء الشاشة الحصري. استخدم وضع النافذة بلا حدود أو وضع النافذة."
+
+msgid "Not shown while you are invisible"
+msgstr "لا يظهر أثناء ظهورك بحالة غير مرئي"
+
+msgctxt "calendar-month-short"
+msgid "Nov"
+msgstr "نوفمبر"
+
+msgctxt "calendar-month"
+msgid "November"
+msgstr "نوفمبر"
+
+msgid "Now"
+msgstr "الآن"
+
+msgid "Now supports sending messages over the Internet!"
+msgstr "يدعم الآن إرسال الرسائل عبر الإنترنت!"
+
+msgid "Nu är det dags för en fika."
+msgstr "Nu är det dags för en fika."
+
+msgid "Ocean"
+msgstr "محيط"
+
+msgctxt "calendar-month-short"
+msgid "Oct"
+msgstr "أكتوبر"
+
+msgctxt "calendar-month"
+msgid "October"
+msgstr "أكتوبر"
+
+msgid "Offer 'Stream <game>' while I'm in a voice channel"
+msgstr "عرض \"بث <game>\" عندما أكون في قناة صوتية"
+
+msgid "On KDE Plasma, push-to-talk through your desktop can let go when you press another key. For dependable push-to-talk, turn on direct input device access."
+msgstr "على KDE Plasma، قد يتحرر الضغط للتحدث عبر سطح المكتب عند الضغط على مفتاح آخر. للحصول على ضغط للتحدث موثوق، فعّل الوصول المباشر إلى أجهزة الإدخال."
+
+msgid "On, {audio}"
+msgstr "مفعّل، {audio}"
+
+msgid "On, {bitrate}, {audio}"
+msgstr "مفعّل، {bitrate}، {audio}"
+
+msgid "One account's saved data could not be read, so its drafts and preferences won't be saved this time. Everything else is saved. Flaxative will try again the next time it starts."
+msgstr "تعذّرت قراءة البيانات المحفوظة لأحد الحسابات، لذا لن تُحفظ مسوداته وتفضيلاته هذه المرة. كل شيء آخر محفوظ. سيحاول Flaxative مرة أخرى عند تشغيله في المرة القادمة."
+
+msgid "One or more files you're trying to upload exceed the maximum size limit of {maxSizeFormatted} per file. This limit is configured by your instance administrator."
+msgstr "ملف واحد أو أكثر من الملفات التي تحاول رفعها يتجاوز الحد الأقصى للحجم البالغ {maxSizeFormatted} لكل ملف. يضبط هذا الحد مسؤول المثيل لديك."
+
+msgid "Only available for an installed build."
+msgstr "متاح فقط لإصدار مثبّت."
+
+msgid "Only letters and digits (no spaces, punctuation or emoji)."
+msgstr "أحرف وأرقام فقط (بلا مسافات أو علامات ترقيم أو رموز تعبيرية)."
+
+msgid "Only people speaking"
+msgstr "المتحدثون فقط"
+
+msgid "Only report what you honestly believe breaks the rules. Misusing reports goes against our"
+msgstr "أبلغ فقط عمّا تعتقد بصدق أنه يخالف القواعد. إساءة استخدام البلاغات تخالف"
+
+msgid "Only while Flaxative is not focused"
+msgstr "فقط عندما لا يكون Flaxative في المقدمة"
+
+msgid "Only while a game is running"
+msgstr "فقط أثناء تشغيل لعبة"
+
+msgid "Only you can see this"
+msgstr "أنت فقط من يمكنه رؤية هذا"
+
+msgid "Only you can see this — this server does not support game activity"
+msgstr "أنت فقط من يمكنه رؤية هذا — هذا الخادم لا يدعم نشاط الألعاب"
+
+msgid "Open folder"
+msgstr "فتح المجلد"
+
+msgid "Open template document"
+msgstr "فتح مستند القالب"
+
+msgid "Open the set-up again: the secret is gone."
+msgstr "افتح الإعداد مرة أخرى: لقد ضاع السر."
+
+msgid "Opens your system's screen sharing dialog"
+msgstr "يفتح نافذة مشاركة الشاشة في نظامك"
+
+msgid "Other people can only see your current UTC offset when you choose to share profile local time. They do not see your exact time zone identifier, such as America/New_York. Fluxer stores that identifier only so the offset can update automatically when daylight saving time changes."
+msgstr "لا يمكن للآخرين رؤية فارق توقيتك الحالي عن UTC إلا عندما تختار مشاركة التوقيت المحلي في ملفك الشخصي. لا يرون معرّف منطقتك الزمنية الدقيق، مثل America/New_York. يخزّن Fluxer هذا المعرّف فقط لكي يتحدّث الفارق تلقائيًا عند تغيّر التوقيت الصيفي."
+
+msgid "Other settings"
+msgstr "إعدادات أخرى"
+
+msgid "Others see 'Playing <game>' and since when. For Steam games, Flaxative also tells the server which Steam game it is, so its icon can be shown. Nothing else is sent."
+msgstr "يرى الآخرون \"يلعب <game>\" ومنذ متى. بالنسبة لألعاب Steam، يخبر Flaxative الخادم أيضًا بلعبة Steam المعنية، لكي تُعرض أيقونتها. لا يُرسل أي شيء آخر."
+
+msgid "Others see 'Playing <game>' and since when. Nothing else is sent."
+msgstr "يرى الآخرون \"يلعب <game>\" ومنذ متى. لا يُرسل أي شيء آخر."
+
+msgid "Overlay"
+msgstr "الطبقة العلوية"
+
+msgid "Packets lost"
+msgstr "الحزم المفقودة"
+
+msgid "Paste a {theOtherPlatform} template link to import its structure into a new community."
+msgstr "الصق رابط قالب من {theOtherPlatform} لاستيراد بنيته إلى مجتمع جديد."
+
+msgid "Paste from clipboard"
+msgstr "لصق من الحافظة"
+
+msgid "Paste the password reset link an admin of this instance gave you."
+msgstr "الصق رابط إعادة تعيين كلمة المرور الذي أعطاك إياه مسؤول هذا المثيل."
+
+msgid "Path to an MP3, OGG, M4A or WAV file, or drop one here"
+msgstr "مسار ملف MP3 أو OGG أو M4A أو WAV، أو أفلِت ملفًا هنا"
+
+msgid "Pause preview when Fluxer isn’t focused"
+msgstr "إيقاف المعاينة مؤقتًا عندما لا يكون Fluxer في المقدمة"
+
+msgid "Pearl"
+msgstr "لؤلؤي"
+
+msgid "People using the web app don't see game activity yet."
+msgstr "لا يرى مستخدمو تطبيق الويب نشاط الألعاب بعد."
+
+msgid "People who already loaded it may still have a copy."
+msgstr "قد يظل لدى من حمّلوها بالفعل نسخة منها."
+
+msgid "Permissions Fluxer doesn't have: {listed}"
+msgstr "أذونات لا يملكها Fluxer: {listed}"
+
+msgid "Personal Notes"
+msgstr "الملاحظات الشخصية"
+
+msgid "Personal name banners are not available on this connection right now."
+msgstr "لافتات الأسماء الشخصية غير متاحة على هذا الاتصال الآن."
+
+msgid "Pick a date after the after date."
+msgstr "اختر تاريخًا بعد تاريخ \"بعد\"."
+
+msgid "Pick a program that is running now. Flaxative shows it as a game whenever it runs."
+msgstr "اختر برنامجًا قيد التشغيل الآن. سيعرضه Flaxative كلعبة كلما عمل."
+
+msgid "Playing"
+msgstr "يلعب"
+
+msgid "Playing {name}"
+msgstr "يلعب {name}"
+
+msgid "Please do not the Fluxer."
+msgstr "من فضلك لا تـ Fluxer."
+
+msgid "Please enjoy this loading quote while you wait."
+msgstr "استمتع باقتباس التحميل هذا أثناء الانتظار."
+
+msgid "Please enter a URL."
+msgstr "يُرجى إدخال عنوان URL."
+
+msgid "Please fill out this field."
+msgstr "يُرجى ملء هذا الحقل."
+
+msgid "Polish (Poland)"
+msgstr "البولندية (بولندا)"
+
+msgid "Pong!"
+msgstr "بونغ!"
+
+msgid "Posts show up here once they are archived."
+msgstr "تظهر المنشورات هنا بعد أرشفتها."
+
+msgid "Prefer hardware (experimental)"
+msgstr "تفضيل العتاد (تجريبي)"
+
+msgid "Press a key or mouse button to bind. Escape cancels."
+msgstr "اضغط على مفتاح أو زر في الماوس للربط. Escape للإلغاء."
+
+msgid "Press a shortcut…"
+msgstr "اضغط على اختصار…"
+
+msgid "Preview of your banner, cut to 5:1 from the middle"
+msgstr "معاينة لافتتك، مقصوصة بنسبة 5:1 من المنتصف"
+
+msgid "Push-to-talk only works while {productName} is focused because your desktop didn't set up system-wide shortcuts."
+msgstr "لا يعمل الضغط للتحدث إلا عندما يكون {productName} في المقدمة لأن سطح المكتب لم يُعدّ الاختصارات على مستوى النظام."
+
+msgid "Push-to-talk only works while {productName} is focused until you set up system-wide shortcuts."
+msgstr "لا يعمل الضغط للتحدث إلا عندما يكون {productName} في المقدمة حتى تُعدّ الاختصارات على مستوى النظام."
+
+msgid "Quality limit"
+msgstr "حد الجودة"
+
+msgid "Read messages aloud with a lifelike voice that runs on this device. The voice model (92 MB) downloads the first time it is needed."
+msgstr "قراءة الرسائل بصوت عالٍ بصوت طبيعي يعمل على هذا الجهاز. يُنزَّل نموذج الصوت (92 ميغابايت) في أول مرة يُحتاج إليه."
+
+msgid "Reading the picture…"
+msgstr "جارٍ قراءة الصورة…"
+
+msgid "Reading the statistics…"
+msgstr "جارٍ قراءة الإحصاءات…"
+
+msgid "Recipients will be taken to"
+msgstr "سيُنقل المستلمون إلى"
+
+msgid "Registration is currently closed. Use a registration link from an admin to create an account."
+msgstr "التسجيل مغلق حاليًا. استخدم رابط تسجيل من مسؤول لإنشاء حساب."
+
+msgid "Reject"
+msgstr "رفض"
+
+msgid "Releases marked stable by hand."
+msgstr "إصدارات وُسمت كمستقرة يدويًا."
+
+msgid "Remember to hydrate! Or don't, I'm not the boss of you."
+msgstr "تذكّر أن تشرب الماء! أو لا تفعل، لست مديرك."
+
+msgid "Remove account"
+msgstr "إزالة الحساب"
+
+msgid "Remove built-in banner"
+msgstr "إزالة اللافتة المضمّنة"
+
+msgid "Remove flag"
+msgstr "إزالة العلم"
+
+msgid "Remove tag"
+msgstr "إزالة العلامة"
+
+msgid "Remove the followed channels posting here before converting it to an announcement channel."
+msgstr "أزل القنوات المتابَعة التي تنشر هنا قبل تحويلها إلى قناة إعلانات."
+
+msgid "Remove these from @everyone"
+msgstr "إزالة هذه من @everyone"
+
+msgid "Remove this account"
+msgstr "إزالة هذا الحساب"
+
+msgid "Remove when you first bought {product} from your badge"
+msgstr "إزالة تاريخ أول شراء لـ {product} من شارتك"
+
+msgid "Remove {name}"
+msgstr "إزالة {name}"
+
+msgid "Removed Herobrine."
+msgstr "تمت إزالة Herobrine."
+
+msgid "Replace…"
+msgstr "استبدال…"
+
+msgid "Replacing…"
+msgstr "جارٍ الاستبدال…"
+
+msgid "Requires Plutonium"
+msgstr "يتطلب Plutonium"
+
+msgid "Reset banner and font"
+msgstr "إعادة تعيين اللافتة والخط"
+
+msgid "Reset banner, font and flag"
+msgstr "إعادة تعيين اللافتة والخط والعلم"
+
+msgid "Resetting your password…"
+msgstr "جارٍ إعادة تعيين كلمة المرور…"
+
+msgid "Restart"
+msgstr "إعادة التشغيل"
+
+msgid "Restart to update?"
+msgstr "إعادة التشغيل للتحديث؟"
+
+msgid "Revoked ban for {username}"
+msgstr "تم إلغاء حظر {username}"
+
+msgid "Roles with Administrator: {roles}"
+msgstr "الأدوار التي تملك صلاحية المسؤول: {roles}"
+
+msgid "Romanian (Romania)"
+msgstr "الرومانية (رومانيا)"
+
+msgid "Round trip"
+msgstr "زمن الذهاب والإياب"
+
+msgid "Run the installer once to install {productName}; after that it updates itself."
+msgstr "شغّل المثبّت مرة واحدة لتثبيت {productName}؛ بعد ذلك سيحدّث نفسه بنفسه."
+
+msgid "Russian (Russia)"
+msgstr "الروسية (روسيا)"
+
+msgctxt "calendar-weekday-short"
+msgid "Sa"
+msgstr "س"
+
+msgid "Same as output device"
+msgstr "مثل جهاز الإخراج"
+
+msgid "Save without it"
+msgstr "الحفظ بدونه"
+
+msgid "Save without the flag"
+msgstr "الحفظ بدون العلم"
+
+msgid "Saved to Downloads:"
+msgstr "تم الحفظ في التنزيلات:"
+
+msgid "Saved:"
+msgstr "تم الحفظ:"
+
+msgid "Search countries and regions"
+msgstr "البحث في الدول والمناطق"
+
+msgid "Search emoji"
+msgstr "البحث في الرموز التعبيرية"
+
+msgid "Search running programs"
+msgstr "البحث في البرامج قيد التشغيل"
+
+msgid "See this channel. Denying it for @everyone makes the channel private."
+msgstr "رؤية هذه القناة. رفض هذا الإذن لـ @everyone يجعل القناة خاصة."
+
+msgid "Send voice messages"
+msgstr "إرسال رسائل صوتية"
+
+msgid "Sensitivity"
+msgstr "الحساسية"
+
+msgctxt "calendar-month-short"
+msgid "Sep"
+msgstr "سبتمبر"
+
+msgctxt "calendar-month"
+msgid "September"
+msgstr "سبتمبر"
+
+msgid "Serbian (Serbia)"
+msgstr "الصربية (صربيا)"
+
+msgid "Set voice channel status"
+msgstr "تعيين حالة القناة الصوتية"
+
+msgid "Set your time zone once so Fluxer can keep your UTC offset current when daylight saving time changes. Other people can only see your UTC offset, not your exact time zone identifier."
+msgstr "عيّن منطقتك الزمنية مرة واحدة ليتمكن Fluxer من إبقاء فارق توقيتك عن UTC محدّثًا عند تغيّر التوقيت الصيفي. لا يرى الآخرون إلا فارق توقيتك عن UTC، وليس معرّف منطقتك الزمنية الدقيق."
+
+msgid "Share a capture device…"
+msgstr "مشاركة جهاز التقاط…"
+
+msgid "Sharp text at 720p, up to 30 FPS"
+msgstr "نص واضح بدقة 720p، حتى 30 إطارًا في الثانية"
+
+msgid "Sharp text at up to 4K, up to 15 FPS"
+msgstr "نص واضح بدقة تصل إلى 4K، حتى 15 إطارًا في الثانية"
+
+msgid "Shortcut badges"
+msgstr "شارات الاختصارات"
+
+msgid "Shortcut conflicts"
+msgstr "تعارضات الاختصارات"
+
+msgid "Shortcuts are paused while recording."
+msgstr "الاختصارات متوقفة مؤقتًا أثناء التسجيل."
+
+msgid "Shortcuts don't reach a window running as administrator unless Flaxative runs as administrator too."
+msgstr "لا تصل الاختصارات إلى نافذة تعمل بصلاحيات المسؤول ما لم يعمل Flaxative بصلاحيات المسؤول أيضًا."
+
+msgid "Show"
+msgstr "إظهار"
+
+msgid "Show a preview"
+msgstr "إظهار معاينة"
+
+msgid "Show a voice overlay over games"
+msgstr "إظهار الطبقة العلوية الصوتية فوق الألعاب"
+
+msgid "Show all ({count})"
+msgstr "إظهار الكل ({count})"
+
+msgid "Show all changes"
+msgstr "إظهار كل التغييرات"
+
+msgid "Show archived posts"
+msgstr "إظهار المنشورات المؤرشفة"
+
+msgid "Show as activity"
+msgstr "إظهار كنشاط"
+
+msgid "Show banners from other communities"
+msgstr "إظهار اللافتات من المجتمعات الأخرى"
+
+msgid "Show camera and stream marks"
+msgstr "إظهار علامات الكاميرا والبث"
+
+msgid "Show community tags"
+msgstr "إظهار علامات المجتمعات"
+
+msgid "Show fewer changes"
+msgstr "إظهار تغييرات أقل"
+
+msgid "Show flag banners"
+msgstr "إظهار لافتات الأعلام"
+
+msgid "Show how long I've been playing"
+msgstr "إظهار المدة التي ألعب فيها"
+
+msgid "Show in screen captures"
+msgstr "الإظهار في لقطات الشاشة"
+
+msgid "Show keyboard shortcuts list"
+msgstr "إظهار قائمة اختصارات لوحة المفاتيح"
+
+msgid "Show large"
+msgstr "إظهار بحجم كبير"
+
+msgid "Show less"
+msgstr "إظهار أقل"
+
+msgid "Show member name styles"
+msgstr "إظهار أنماط أسماء الأعضاء"
+
+msgid "Show members' own banners"
+msgstr "إظهار لافتات الأعضاء الخاصة"
+
+msgid "Show myself"
+msgstr "إظهاري أنا"
+
+msgid "Show other communities' tags"
+msgstr "إظهار علامات المجتمعات الأخرى"
+
+msgid "Show the ID of each voice connection next to people in calls and in voice channels. With it off, each device is named by its type instead."
+msgstr "إظهار معرّف كل اتصال صوتي بجانب الأشخاص في المكالمات والقنوات الصوتية. عند إيقافه، يُسمّى كل جهاز حسب نوعه بدلًا من ذلك."
+
+msgid "Show the full-color Flaxative icon instead of a monochrome one that matches your taskbar."
+msgstr "إظهار أيقونة Flaxative الملونة بالكامل بدلًا من أيقونة أحادية اللون تتناسب مع شريط المهام."
+
+msgid "Show what I'm playing to others"
+msgstr "إظهار ما ألعبه للآخرين"
+
+msgid "Show when someone joins or leaves"
+msgstr "الإظهار عند انضمام أحد أو مغادرته"
+
+msgid "Showing or sharing video"
+msgstr "عرض الفيديو أو مشاركته"
+
+msgid "Showing {displayed} of {totalCount, plural, one {{total} total member} other {{total} total members}}"
+msgstr "عرض {displayed} من أصل {totalCount, plural, zero {{total} عضو إجمالًا} one {{total} عضو إجمالًا} two {{total} عضوين إجمالًا} few {{total} أعضاء إجمالًا} many {{total} عضوًا إجمالًا} other {{total} عضو إجمالًا}}"
+
+msgid "Sign in at {host} in your browser and approve this app. Check that the page shows this code:"
+msgstr "سجّل الدخول في {host} من متصفحك ووافق على هذا التطبيق. تحقق من أن الصفحة تعرض هذا الرمز:"
+
+msgid "Skip the system leave notice — nobody gets pinged."
+msgstr "تخطي إشعار المغادرة من النظام — لن يتلقى أحد تنبيهًا."
+
+msgid "Slovak (Slovakia)"
+msgstr "السلوفاكية (سلوفاكيا)"
+
+msgid "Slovenian (Slovenia)"
+msgstr "السلوفينية (سلوفينيا)"
+
+msgid "Slow down — wait a moment before trying again."
+msgstr "تمهّل — انتظر لحظة قبل المحاولة مرة أخرى."
+
+msgid "Slow mode lowered to 6 hours in {count, plural, one {# channel} other {# channels}}"
+msgstr "تم خفض الوضع البطيء إلى 6 ساعات في {count, plural, zero {# قناة} one {قناة واحدة} two {قناتين} few {# قنوات} many {# قناة} other {# قناة}}"
+
+msgid "Smooth 30 FPS at up to 720p"
+msgstr "30 إطارًا في الثانية بسلاسة بدقة تصل إلى 720p"
+
+msgid "Smooth 60 FPS at up to 1440p"
+msgstr "60 إطارًا في الثانية بسلاسة بدقة تصل إلى 1440p"
+
+msgid "Some name fonts are off for now: Flaxative did not close properly the last two times it showed them."
+msgstr "بعض خطوط الأسماء معطّلة حاليًا: لم يُغلق Flaxative بشكل صحيح في آخر مرتين عرضها فيهما."
+
+msgid "Sound file"
+msgstr "ملف الصوت"
+
+msgid "Sound file must be {size} MB or smaller."
+msgstr "يجب أن يكون ملف الصوت {size} ميغابايت أو أصغر."
+
+msgid "Sound must be an MP3, OGG, M4A or WAV file."
+msgstr "يجب أن يكون الصوت ملف MP3 أو OGG أو M4A أو WAV."
+
+msgid "Sound name must be between {min} and {max} characters."
+msgstr "يجب أن يتراوح اسم الصوت بين {min} و{max} حرفًا."
+
+msgid "Sound uploaded."
+msgstr "تم رفع الصوت."
+
+msgid "Sounds and streams output device"
+msgstr "جهاز الإخراج للأصوات والبث"
+
+msgid "Space City"
+msgstr "Space City"
+
+msgid "Spanish (Argentina)"
+msgstr "الإسبانية (الأرجنتين)"
+
+msgid "Spanish (Chile)"
+msgstr "الإسبانية (تشيلي)"
+
+msgid "Spanish (Colombia)"
+msgstr "الإسبانية (كولومبيا)"
+
+msgid "Spanish (United States)"
+msgstr "الإسبانية (الولايات المتحدة)"
+
+msgid "Speak"
+msgstr "تحدّث"
+
+msgid "Speak now. Press Stop when you are done — you can trim afterwards."
+msgstr "تحدّث الآن. اضغط \"إيقاف\" عند الانتهاء — يمكنك القص بعد ذلك."
+
+msgid "Stable"
+msgstr "مستقر"
+
+msgid "Stable ({0})"
+msgstr "مستقر ({0})"
+
+msgid "Starfield"
+msgstr "حقل النجوم"
+
+msgid "Steam app {id}"
+msgstr "تطبيق Steam {id}"
+
+msgid "Stop showing games"
+msgstr "إيقاف إظهار الألعاب"
+
+msgid "Stream button"
+msgstr "زر البث"
+
+msgid "Stream details"
+msgstr "تفاصيل البث"
+
+msgid "Stream hidden"
+msgstr "البث مخفي"
+
+msgid "Stream the game I'm playing"
+msgstr "بث اللعبة التي ألعبها"
+
+msgid "Stream with"
+msgstr "البث باستخدام"
+
+msgid "Stream {name}"
+msgstr "بث {name}"
+
+msgid "Streaming privacy is on."
+msgstr "خصوصية البث مفعّلة."
+
+msgid "String length must be between 1 and 100 characters."
+msgstr "يجب أن يتراوح طول النص بين 1 و100 حرف."
+
+msgid "String length must be between 8 and 256 characters."
+msgstr "يجب أن يتراوح طول النص بين 8 و256 حرفًا."
+
+msgctxt "calendar-weekday-short"
+msgid "Su"
+msgstr "ح"
+
+msgid "Sunset"
+msgstr "غروب الشمس"
+
+msgid "Suppress @everyone and @here"
+msgstr "كتم @everyone و@here"
+
+msgid "Swedish (Finland)"
+msgstr "السويدية (فنلندا)"
+
+msgid "Swedish (Sweden)"
+msgstr "السويدية (السويد)"
+
+msgid "Swiss French"
+msgstr "الفرنسية السويسرية"
+
+msgid "Swiss High German"
+msgstr "الألمانية الفصحى السويسرية"
+
+msgid "Switch to"
+msgstr "التبديل إلى"
+
+msgid "Sync shortcuts"
+msgstr "مزامنة الاختصارات"
+
+msgid "Synthwave"
+msgstr "سينثويف"
+
+msgid "System-wide shortcuts"
+msgstr "اختصارات على مستوى النظام"
+
+msgid "System-wide shortcuts are on."
+msgstr "الاختصارات على مستوى النظام مفعّلة."
+
+msgid "System-wide shortcuts could not be set up."
+msgstr "تعذّر إعداد الاختصارات على مستوى النظام."
+
+msgid "Tag text"
+msgstr "نص العلامة"
+
+msgid "Take this member's banner and name font off in this community? They can choose them again."
+msgstr "إزالة لافتة هذا العضو وخط اسمه في هذا المجتمع؟ يمكنه اختيارهما مجددًا."
+
+msgid "Take {member}'s banner and name font off in this community? They can choose them again."
+msgstr "إزالة لافتة {member} وخط اسمه في هذا المجتمع؟ يمكنه اختيارهما مجددًا."
+
+msgid "Template link"
+msgstr "رابط القالب"
+
+msgid "Templates hold no messages, members, emoji, stickers or server icon."
+msgstr "لا تحتوي القوالب على رسائل أو أعضاء أو رموز تعبيرية أو ملصقات أو أيقونة الخادم."
+
+msgctxt "calendar-weekday-short"
+msgid "Th"
+msgstr "خ"
+
+msgid "Thai (Thailand)"
+msgstr "التايلاندية (تايلاند)"
+
+msgid "That badge isn't a single emoji. Pick another one."
+msgstr "هذه الشارة ليست رمزًا تعبيريًا واحدًا. اختر شارة أخرى."
+
+msgid "That banner is no longer available."
+msgstr "تلك اللافتة لم تعد متاحة."
+
+msgid "That banner or font is no longer available."
+msgstr "تلك اللافتة أو الخط لم يعد متاحًا."
+
+msgid "That community has no tag any more."
+msgstr "لم يعد لذلك المجتمع علامة."
+
+msgid "That emoji isn't one of this community's any more. Pick another badge."
+msgstr "لم يعد هذا الرمز التعبيري من رموز هذا المجتمع. اختر شارة أخرى."
+
+msgid "The URL includes your access token. Regenerating the token disconnects apps that use the current one."
+msgstr "يتضمن عنوان URL رمز الوصول الخاص بك. يؤدي تجديد الرمز إلى قطع اتصال التطبيقات التي تستخدم الرمز الحالي."
+
+msgid "The community was created, but Flaxative couldn't check that everything in the template is in it."
+msgstr "تم إنشاء المجتمع، لكن تعذّر على Flaxative التحقق من أن كل ما في القالب موجود فيه."
+
+msgid "The community was created, but not everything in the template is in it: {channels} of {expectedChannels} channels and {roles} of {expectedRoles} roles (@everyone included)."
+msgstr "تم إنشاء المجتمع، لكن ليس كل ما في القالب موجودًا فيه: {channels} من {expectedChannels} قناة و{roles} من {expectedRoles} دور (بما في ذلك @everyone)."
+
+msgid "The community wasn't created: {reason} Nothing was created, so you can try again."
+msgstr "لم يُنشأ المجتمع: {reason} لم يُنشأ أي شيء، لذا يمكنك المحاولة مرة أخرى."
+
+msgid "The download did not match the release and was deleted."
+msgstr "لم يتطابق التنزيل مع الإصدار فتم حذفه."
+
+msgid "The encoder of the GPU picked under Encoding GPU couldn't start for this screen share, so it uses the software encoder."
+msgstr "تعذّر تشغيل مُرمِّز وحدة معالجة الرسومات المختارة في \"وحدة معالجة الرسومات للترميز\" لمشاركة الشاشة هذه، لذا يُستخدم المُرمِّز البرمجي."
+
+msgid "The game's name"
+msgstr "اسم اللعبة"
+
+msgid "The hardware encoder couldn't start for this screen share, so it uses the software encoder. Prefer hardware works like Automatic for now."
+msgstr "تعذّر تشغيل المُرمِّز العتادي لمشاركة الشاشة هذه، لذا يُستخدم المُرمِّز البرمجي. يعمل خيار \"تفضيل العتاد\" مثل الوضع التلقائي حاليًا."
+
+msgid "The hardware encoder failed its check or stopped working, so this screen share uses another encoder (the software encoder if no other works). To always use the software encoder, set Encoder path to Prefer software under Settings → Advanced → Media → Screen share encoder controls."
+msgstr "فشل المُرمِّز العتادي في الفحص أو توقف عن العمل، لذا تستخدم مشاركة الشاشة هذه مُرمِّزًا آخر (المُرمِّز البرمجي إن لم يعمل غيره). لاستخدام المُرمِّز البرمجي دائمًا، اضبط \"مسار المُرمِّز\" على \"تفضيل البرمجي\" ضمن الإعدادات ← متقدم ← الوسائط ← عناصر التحكم في مُرمِّز مشاركة الشاشة."
+
+msgid "The hardware encoder was given up: {reason}."
+msgstr "تم التخلي عن المُرمِّز العتادي: {reason}."
+
+msgid "The instance's answer to the browser sign-in was not understood."
+msgstr "لم يُفهم رد المثيل على تسجيل الدخول عبر المتصفح."
+
+msgid "The language changed on this device, but your account could not be updated."
+msgstr "تغيّرت اللغة على هذا الجهاز، لكن تعذّر تحديث حسابك."
+
+msgid "The name must be between 2 and 32 characters."
+msgstr "يجب أن يتراوح الاسم بين 2 و32 حرفًا."
+
+msgid "The natural voice couldn't start on this device."
+msgstr "تعذّر تشغيل الصوت الطبيعي على هذا الجهاز."
+
+msgid "The overlay could not start."
+msgstr "تعذّر تشغيل الطبقة العلوية."
+
+msgid "The overlay does not work in a gamescope session (Steam Deck Game Mode) yet."
+msgstr "لا تعمل الطبقة العلوية في جلسة gamescope (وضع الألعاب في Steam Deck) بعد."
+
+msgid "The overlay is not available on GNOME."
+msgstr "الطبقة العلوية غير متاحة على GNOME."
+
+msgid "The overlay is turned off by the --no-overlay option."
+msgstr "الطبقة العلوية معطّلة بواسطة الخيار --no-overlay."
+
+msgid "The overlay is turned off for this run of Flaxative."
+msgstr "الطبقة العلوية معطّلة في هذا التشغيل لـ Flaxative."
+
+msgid "The overlay stopped after an error: {reason}. Turn it off and on again to retry."
+msgstr "توقفت الطبقة العلوية بعد حدوث خطأ: {reason}. أوقفها ثم شغّلها مجددًا لإعادة المحاولة."
+
+msgid "The overlay stopped after an internal error."
+msgstr "توقفت الطبقة العلوية بعد حدوث خطأ داخلي."
+
+msgid "The real Fluxer was the friends we made along the way."
+msgstr "Fluxer الحقيقي كان الأصدقاء الذين تعرّفنا عليهم في الطريق."
+
+msgid "The server didn't answer, so the community may or may not have been created. Check your community list before trying again."
+msgstr "لم يستجب الخادم، لذا ربما أُنشئ المجتمع وربما لا. تحقق من قائمة مجتمعاتك قبل المحاولة مرة أخرى."
+
+msgid "The server refused this tag. Check the text, and pick an invite that never expires and has no use limit."
+msgstr "رفض الخادم هذه العلامة. تحقق من النص، واختر دعوة لا تنتهي صلاحيتها وبلا حد للاستخدام."
+
+msgid "The sign-in request expired before your browser approved it. Start again."
+msgstr "انتهت صلاحية طلب تسجيل الدخول قبل أن يوافق عليه متصفحك. ابدأ من جديد."
+
+msgid "The small community tag after members' names, everywhere they are shown."
+msgstr "علامة المجتمع الصغيرة بعد أسماء الأعضاء، في كل مكان تظهر فيه."
+
+msgid "The stream's audio device was disconnected."
+msgstr "انقطع اتصال جهاز الصوت الخاص بالبث."
+
+msgid "The tag card shows \"Join\" with this invite."
+msgstr "تعرض بطاقة العلامة زر \"انضمام\" مع هذه الدعوة."
+
+msgid "The update could not be downloaded. Try again from the update button when your connection is stable."
+msgstr "تعذّر تنزيل التحديث. حاول مرة أخرى من زر التحديث عندما يكون اتصالك مستقرًا."
+
+msgid "The username {tag} is already taken. Continuing will reroll your tag automatically."
+msgstr "اسم المستخدم {tag} مأخوذ بالفعل. المتابعة ستغيّر علامتك عشوائيًا تلقائيًا."
+
+msgid "The window follows {label}."
+msgstr "تتبع النافذة {label}."
+
+msgid "The {channel} channel is at {latest}; you stay on {current} until it passes it."
+msgstr "القناة {channel} على الإصدار {latest}؛ ستبقى على {current} حتى تتجاوزه."
+
+msgid "Their own banner is blocked here, and so is any picture they upload in its place."
+msgstr "لافتته الخاصة محظورة هنا، وكذلك أي صورة يرفعها بدلًا منها."
+
+msgid "There are no active posts"
+msgstr "لا توجد منشورات نشطة"
+
+msgid "There are no archived posts"
+msgstr "لا توجد منشورات مؤرشفة"
+
+msgid "There is no cloud... only other people's computers."
+msgstr "لا توجد سحابة... بل فقط حواسيب أشخاص آخرين."
+
+msgid "There isn't enough free disk space to download the voice model, so your system voice is used for now."
+msgstr "لا توجد مساحة كافية على القرص لتنزيل نموذج الصوت، لذا يُستخدم صوت النظام حاليًا."
+
+msgid "These banner settings are not available on this connection right now."
+msgstr "إعدادات اللافتات هذه غير متاحة على هذا الاتصال الآن."
+
+msgid "This account's second factor ({methods}) is one this app cannot ask for here. Sign in with your browser instead: select “Sign in with your browser” below."
+msgstr "العامل الثاني لهذا الحساب ({methods}) لا يستطيع هذا التطبيق طلبه هنا. سجّل الدخول عبر متصفحك بدلًا من ذلك: اختر \"تسجيل الدخول عبر المتصفح\" أدناه."
+
+msgid "This account's second factor is a passkey or security key, which this app cannot use here. Recover the account in the web app, in your browser; then sign in here with “Sign in with your browser”."
+msgstr "العامل الثاني لهذا الحساب هو مفتاح مرور أو مفتاح أمان، ولا يستطيع هذا التطبيق استخدامه هنا. استرجع الحساب في تطبيق الويب من متصفحك، ثم سجّل الدخول هنا باستخدام \"تسجيل الدخول عبر المتصفح\"."
+
+msgid "This account's second factor is a passkey or security key, which this app cannot use here. Sign in with your browser instead: select “Sign in with your browser” below, and your browser will ask for your passkey."
+msgstr "العامل الثاني لهذا الحساب هو مفتاح مرور أو مفتاح أمان، ولا يستطيع هذا التطبيق استخدامه هنا. سجّل الدخول عبر متصفحك بدلًا من ذلك: اختر \"تسجيل الدخول عبر المتصفح\" أدناه، وسيطلب متصفحك مفتاح المرور."
+
+msgid "This app stopped checking whether your browser approved the sign-in. Your code still works. {stalled}"
+msgstr "توقف هذا التطبيق عن التحقق مما إذا كان متصفحك قد وافق على تسجيل الدخول. لا يزال رمزك صالحًا. {stalled}"
+
+msgid "This category already contains the maximum of 50 channels."
+msgstr "تحتوي هذه الفئة بالفعل على الحد الأقصى البالغ 50 قناة."
+
+msgid "This channel requires end-to-end encryption, which is experimental in this client. Enable it in Advanced settings."
+msgstr "تتطلب هذه القناة تشفيرًا من طرف إلى طرف، وهو تجريبي في هذا العميل. فعّله في الإعدادات المتقدمة."
+
+msgid "This community"
+msgstr "هذا المجتمع"
+
+msgid "This community already has {count, plural, one {# sound} other {# sounds}}."
+msgstr "يحتوي هذا المجتمع بالفعل على {count, plural, zero {# صوت} one {صوت واحد} two {صوتين} few {# أصوات} many {# صوتًا} other {# صوت}}."
+
+msgid "This community blocks that banner."
+msgstr "يحظر هذا المجتمع تلك اللافتة."
+
+msgid "This community blocks this banner."
+msgstr "يحظر هذا المجتمع هذه اللافتة."
+
+msgid "This community blocks your banner."
+msgstr "يحظر هذا المجتمع لافتتك."
+
+msgid "This community has no banners yet."
+msgstr "لا توجد لافتات في هذا المجتمع بعد."
+
+msgid "This community has reached its maximum member limit and is not accepting new members at this time."
+msgstr "وصل هذا المجتمع إلى الحد الأقصى لعدد الأعضاء ولا يقبل أعضاء جددًا في الوقت الحالي."
+
+msgid "This community is not available."
+msgstr "هذا المجتمع غير متاح."
+
+msgid "This community no longer has a tag."
+msgstr "لم يعد لهذا المجتمع علامة."
+
+msgid "This community's banners could not be loaded."
+msgstr "تعذّر تحميل لافتات هذا المجتمع."
+
+msgid "This copy of {productName} was not started from an AppImage, so it can't update itself. Use the downloaded AppImage instead."
+msgstr "لم تُشغَّل هذه النسخة من {productName} من AppImage، لذا لا يمكنها تحديث نفسها. استخدم ملف AppImage الذي تم تنزيله بدلًا من ذلك."
+
+msgid "This desktop doesn't offer system-wide shortcuts. Push-to-talk only works while {productName} is focused."
+msgstr "لا يوفر سطح المكتب هذا اختصارات على مستوى النظام. لا يعمل الضغط للتحدث إلا عندما يكون {productName} في المقدمة."
+
+msgid "This desktop doesn't offer system-wide shortcuts. Shortcuts still work while {productName} is focused."
+msgstr "لا يوفر سطح المكتب هذا اختصارات على مستوى النظام. لا تزال الاختصارات تعمل عندما يكون {productName} في المقدمة."
+
+msgid "This desktop offers no way to show a window above a game."
+msgstr "لا يوفر سطح المكتب هذا أي طريقة لإظهار نافذة فوق لعبة."
+
+msgid "This device has no video format Flaxative can read."
+msgstr "لا يحتوي هذا الجهاز على تنسيق فيديو يستطيع Flaxative قراءته."
+
+msgid "This device is being streamed. Stop the stream to use it as your camera."
+msgstr "يتم بث هذا الجهاز. أوقف البث لاستخدامه ككاميرا."
+
+msgid "This feature cannot be toggled."
+msgstr "لا يمكن تبديل هذه الميزة."
+
+msgid "This file is longer than 10 minutes. Only its first 10 minutes can be trimmed."
+msgstr "هذا الملف أطول من 10 دقائق. يمكن قص أول 10 دقائق منه فقط."
+
+msgid "This image could not be loaded."
+msgstr "تعذّر تحميل هذه الصورة."
+
+msgid "This instance asked for a captcha check that the client could not complete. Try again; if it keeps failing, the instance may use a captcha this client does not support."
+msgstr "طلب هذا المثيل التحقق عبر captcha لم يتمكن العميل من إكماله. حاول مرة أخرى؛ إذا استمر الفشل، فقد يستخدم المثيل captcha لا يدعمها هذا العميل."
+
+msgid "This instance does not offer signing in with a browser."
+msgstr "لا يوفر هذا المثيل تسجيل الدخول عبر المتصفح."
+
+msgid "This instance does not publish a web address this app can open, so sign-in cannot be handed to a browser."
+msgstr "لا ينشر هذا المثيل عنوان ويب يستطيع هذا التطبيق فتحه، لذا لا يمكن تسليم تسجيل الدخول إلى متصفح."
+
+msgid "This instance has no soundboard."
+msgstr "لا توجد لوحة أصوات في هذا المثيل."
+
+msgid "This instance says its API is at {api}, not at the address this app talks to, so sign-in cannot be handed to a browser safely. Instances that serve their API on a separate address are not supported for browser sign-in."
+msgstr "يقول هذا المثيل إن واجهة API الخاصة به على {api}، وليس على العنوان الذي يتواصل معه هذا التطبيق، لذا لا يمكن تسليم تسجيل الدخول إلى متصفح بأمان. المثيلات التي تقدم واجهة API على عنوان منفصل غير مدعومة لتسجيل الدخول عبر المتصفح."
+
+msgid "This instance's browser sign-in is too old to be used safely. Ask its administrator to update it."
+msgstr "تسجيل الدخول عبر المتصفح في هذا المثيل قديم جدًا بحيث لا يمكن استخدامه بأمان. اطلب من مسؤوله تحديثه."
+
+msgid "This instance's web app at {host} could not be confirmed as this instance's, so sign-in cannot be handed to a browser. For an administrator: {host} must serve the instance's discovery document (/api/.well-known/fluxer) naming this instance's API."
+msgstr "تعذّر التأكد من أن تطبيق الويب على {host} تابع لهذا المثيل، لذا لا يمكن تسليم تسجيل الدخول إلى متصفح. للمسؤول: يجب أن يقدم {host} مستند الاكتشاف الخاص بالمثيل (/api/.well-known/fluxer) الذي يسمّي واجهة API لهذا المثيل."
+
+msgid "This is a development build. It does not update itself."
+msgstr "هذا إصدار تطوير. لا يحدّث نفسه."
+
+msgid "This is a new login location. The instance sent you an e-mail: open the link in it to authorize this IP address, then log in again."
+msgstr "هذا موقع تسجيل دخول جديد. أرسل إليك المثيل بريدًا إلكترونيًا: افتح الرابط الموجود فيه لتفويض عنوان IP هذا، ثم سجّل الدخول مرة أخرى."
+
+msgid "This isn't a password reset link. Paste the whole link."
+msgstr "هذا ليس رابط إعادة تعيين كلمة المرور. الصق الرابط كاملًا."
+
+msgid "This picture has no preview. It can still be uploaded."
+msgstr "لا توجد معاينة لهذه الصورة. لا يزال بالإمكان رفعها."
+
+msgid "This reset link is for another instance ({host}). Open it on that instance's sign-in screen."
+msgstr "رابط إعادة التعيين هذا لمثيل آخر ({host}). افتحه في شاشة تسجيل الدخول لذلك المثيل."
+
+msgid "This server does not support game activity. Games are still detected for the stream button and the overlay."
+msgstr "لا يدعم هذا الخادم نشاط الألعاب. لا تزال الألعاب تُكتشف لزر البث والطبقة العلوية."
+
+msgid "This system does not let Flaxative see the programs you run."
+msgstr "لا يسمح هذا النظام لـ Flaxative برؤية البرامج التي تشغّلها."
+
+msgid "This version of {productName} is too old to update itself. Install the new version from the downloaded file."
+msgstr "هذا الإصدار من {productName} قديم جدًا بحيث لا يمكنه تحديث نفسه. ثبّت الإصدار الجديد من الملف الذي تم تنزيله."
+
+msgid "This voice channel has reached its user limit. Try again later or join a different channel."
+msgstr "وصلت هذه القناة الصوتية إلى الحد الأقصى للمستخدمين. حاول مرة أخرى لاحقًا أو انضم إلى قناة أخرى."
+
+msgid "This will remove the saved session for this account, and the drafts and other settings this computer keeps for it."
+msgstr "سيؤدي هذا إلى إزالة الجلسة المحفوظة لهذا الحساب، والمسودات والإعدادات الأخرى التي يحتفظ بها هذا الكمبيوتر له."
+
+msgid "This will revoke access for the selected {appCount, plural, one {application} other {applications}}. They will no longer be able to access your account."
+msgstr "سيؤدي هذا إلى إلغاء وصول {appCount, plural, zero {التطبيقات المحددة} one {التطبيق المحدد} two {التطبيقين المحددين} few {التطبيقات المحددة} many {التطبيقات المحددة} other {التطبيقات المحددة}}. لن تتمكن بعد ذلك من الوصول إلى حسابك."
+
+msgid "This {theOtherPlatform} template is too large to import."
+msgstr "قالب {theOtherPlatform} هذا كبير جدًا بحيث لا يمكن استيراده."
+
+msgid "Timeout can't be longer than 365 days from now."
+msgstr "لا يمكن أن تتجاوز المهلة 365 يومًا من الآن."
+
+msgid "To connect or not to connect, that is the question."
+msgstr "أن تتصل أو لا تتصل، هذا هو السؤال."
+
+msgid "To transfer ownership, go to Community settings > Overview and use the transfer ownership option."
+msgstr "لنقل الملكية، انتقل إلى إعدادات المجتمع > نظرة عامة واستخدم خيار نقل الملكية."
+
+msgid "Today"
+msgstr "اليوم"
+
+msgid "Toggle voice overlay"
+msgstr "تبديل الطبقة العلوية الصوتية"
+
+msgid "Toggle with {shortcut}"
+msgstr "التبديل باستخدام {shortcut}"
+
+msgid "Too many accents on one letter."
+msgstr "علامات تشكيل كثيرة جدًا على حرف واحد."
+
+msgid "Too many sign-in attempts. Try again in a few minutes."
+msgstr "محاولات تسجيل دخول كثيرة جدًا. حاول مرة أخرى بعد بضع دقائق."
+
+msgid "Tooltip shortcuts"
+msgstr "اختصارات التلميحات"
+
+msgid "Top left"
+msgstr "أعلى اليسار"
+
+msgid "Top right"
+msgstr "أعلى اليمين"
+
+msgctxt "calendar-weekday-short"
+msgid "Tu"
+msgstr "ث"
+
+msgid "Turkish (Türkiye)"
+msgstr "التركية (تركيا)"
+
+msgid "Turned off in Windows settings."
+msgstr "معطّل في إعدادات Windows."
+
+msgid "Turned off in your desktop's autostart settings."
+msgstr "معطّل في إعدادات التشغيل التلقائي لسطح المكتب."
+
+msgid "Two-factor authentication is required."
+msgstr "المصادقة الثنائية مطلوبة."
+
+msgid "Ukrainian (Ukraine)"
+msgstr "الأوكرانية (أوكرانيا)"
+
+msgid "Unable to decrypt loading quote."
+msgstr "تعذّر فك تشفير اقتباس التحميل."
+
+msgid "Unavailable"
+msgstr "غير متاح"
+
+msgid "Unfortunately, it doesn't run on regular unleaded gasoline. It requires something with a little more kick. Plutonium."
+msgstr "للأسف، لا يعمل بالبنزين العادي الخالي من الرصاص. يحتاج إلى شيء أقوى قليلًا. البلوتونيوم."
+
+msgid "Unknown User"
+msgstr "مستخدم غير معروف"
+
+msgid "Unknown banner"
+msgstr "لافتة غير معروفة"
+
+msgid "Update channel"
+msgstr "قناة التحديث"
+
+msgid "Update failed"
+msgstr "فشل التحديث"
+
+msgid "Update {appName} now"
+msgstr "تحديث {appName} الآن"
+
+msgid "Updates are not available on this platform."
+msgstr "التحديثات غير متاحة على هذه المنصة."
+
+msgid "Updates download in the background and install when you quit {productName}. Off: they download and install only when you click the update button."
+msgstr "تُنزَّل التحديثات في الخلفية وتُثبَّت عند الخروج من {productName}. عند الإيقاف: تُنزَّل وتُثبَّت فقط عند النقر على زر التحديث."
+
+msgid "Updating… {percent}%"
+msgstr "جارٍ التحديث… {percent}%"
+
+msgid "Upload banner…"
+msgstr "رفع لافتة…"
+
+msgid "Uploading..."
+msgstr "جارٍ الرفع..."
+
+msgid "Uploading…"
+msgstr "جارٍ الرفع…"
+
+msgid "Use @everyone/@here and @roles"
+msgstr "استخدام @everyone/@here و@الأدوار"
+
+msgid "Use activities"
+msgstr "استخدام الأنشطة"
+
+msgid "Use application commands"
+msgstr "استخدام أوامر التطبيقات"
+
+msgid "Use external apps"
+msgstr "استخدام التطبيقات الخارجية"
+
+msgid "Use headphones, or your microphone will pick it up."
+msgstr "استخدم سماعات الرأس، وإلا سيلتقطه الميكروفون."
+
+msgid "Use in all communities"
+msgstr "الاستخدام في جميع المجتمعات"
+
+msgid "Use in all my communities"
+msgstr "الاستخدام في جميع مجتمعاتي"
+
+msgid "Use the system title bar"
+msgstr "استخدام شريط عنوان النظام"
+
+msgid "Used when your GPU encodes AV1 and every viewer can play it."
+msgstr "يُستخدم عندما ترمّز وحدة معالجة الرسومات بصيغة AV1 ويستطيع كل المشاهدين تشغيله."
+
+msgid "User Settings"
+msgstr "إعدادات المستخدم"
+
+msgid "User starts streaming"
+msgstr "مستخدم يبدأ البث"
+
+msgid "User stops streaming"
+msgstr "مستخدم يوقف البث"
+
+msgid "Username must be 32 characters or fewer"
+msgstr "يجب أن يتكون اسم المستخدم من 32 حرفًا أو أقل"
+
+msgid "Version {version} is available"
+msgstr "الإصدار {version} متاح"
+
+msgid "Version {version} is ready: restart to update"
+msgstr "الإصدار {version} جاهز: أعد التشغيل للتحديث"
+
+msgid "Vertical offset"
+msgstr "الإزاحة الرأسية"
+
+msgid "Vietnamese (Vietnam)"
+msgstr "الفيتنامية (فيتنام)"
+
+msgid "View monetization analytics"
+msgstr "عرض تحليلات تحقيق الدخل"
+
+msgid "View server insights"
+msgstr "عرض إحصاءات الخادم"
+
+msgid "Virtual background"
+msgstr "خلفية افتراضية"
+
+msgid "Voice and video shortcuts"
+msgstr "اختصارات الصوت والفيديو"
+
+msgid "Voice detection"
+msgstr "اكتشاف الصوت"
+
+msgid "Wait between messages. Members with \"Bypass slowmode\" can bypass this."
+msgstr "الانتظار بين الرسائل. يمكن للأعضاء الذين لديهم إذن \"تجاوز الوضع البطيء\" تجاوز ذلك."
+
+msgid "Wait, hold on, I'm not ready yet!"
+msgstr "انتظر، مهلًا، لست جاهزًا بعد!"
+
+msgid "Waiting for your browser…"
+msgstr "في انتظار متصفحك…"
+
+msgctxt "calendar-weekday-short"
+msgid "We"
+msgstr "ر"
+
+msgid "Wear it here"
+msgstr "ارتدها هنا"
+
+msgid "Wear the tag of one of your communities after your name, everywhere."
+msgstr "ارتدِ علامة أحد مجتمعاتك بعد اسمك، في كل مكان."
+
+msgid "Welcome back to 2015!"
+msgstr "مرحبًا بعودتك إلى 2015!"
+
+msgid "What's new in {installed}"
+msgstr "ما الجديد في {installed}"
+
+msgid "When"
+msgstr "متى"
+
+msgid "When off, the overlay hides while you share a screen from Flaxative; on Wayland, during every share, since the system picker does not say whether you chose a screen or a window. When on, it stays, and viewers of a whole-screen share see it; window shares never include it. On Linux, other apps that record your whole screen will include the overlay."
+msgstr "عند الإيقاف، تختفي الطبقة العلوية أثناء مشاركة الشاشة من Flaxative؛ وعلى Wayland، أثناء كل مشاركة، لأن أداة الاختيار في النظام لا تخبر ما إذا اخترت شاشة أو نافذة. عند التفعيل، تبقى ظاهرة، ويراها مشاهدو مشاركة الشاشة الكاملة؛ أما مشاركات النوافذ فلا تتضمنها أبدًا. على Linux، ستتضمن التطبيقات الأخرى التي تسجّل شاشتك بالكامل الطبقة العلوية."
+
+msgid "When off, the overlay hides while you share your screen from Flaxative. Other apps that record your screen will include it."
+msgstr "عند الإيقاف، تختفي الطبقة العلوية أثناء مشاركة شاشتك من Flaxative. ستتضمنها التطبيقات الأخرى التي تسجّل شاشتك."
+
+msgid "When off, the overlay is left out of screenshots, recordings and screen shares, Flaxative's and other apps'."
+msgstr "عند الإيقاف، تُستبعد الطبقة العلوية من لقطات الشاشة والتسجيلات ومشاركات الشاشة، سواء من Flaxative أو من التطبيقات الأخرى."
+
+msgid "When uploaded directly to Fluxer"
+msgstr "عند الرفع مباشرة إلى Fluxer"
+
+msgid "Whenever I am in a call"
+msgstr "كلما كنت في مكالمة"
+
+msgid "While push-to-talk is on, your shortcut controls your microphone, so the mute button is disabled."
+msgstr "أثناء تفعيل الضغط للتحدث، يتحكم اختصارك في الميكروفون، لذا يتم تعطيل زر الكتم."
+
+msgid "While this is on, Flaxative reads the names of the programs running on this computer every 15 seconds to look for OBS or XSplit. It is off until you turn it on."
+msgstr "أثناء تفعيل هذا، يقرأ Flaxative أسماء البرامج التي تعمل على هذا الكمبيوتر كل 15 ثانية للبحث عن OBS أو XSplit. يبقى معطّلًا حتى تفعّله."
+
+msgid "Worn by {count}"
+msgstr "يرتديها {count}"
+
+msgid "Ya like Jazz?"
+msgstr "هل تحب الجاز؟"
+
+msgid "Yesterday"
+msgstr "أمس"
+
+msgid "You are about to transfer ownership of this community to {name}. This action is irreversible and you will lose all owner privileges."
+msgstr "أنت على وشك نقل ملكية هذا المجتمع إلى {name}. لا يمكن التراجع عن هذا الإجراء وستفقد جميع امتيازات المالك."
+
+msgid "You are not in any community yet."
+msgstr "لست في أي مجتمع بعد."
+
+msgid "You can change this once you're connected again."
+msgstr "يمكنك تغيير هذا بمجرد أن تتصل مجددًا."
+
+msgid "You can pick a dark or light theme and change colors and quick CSS in "
+msgstr "يمكنك اختيار سمة داكنة أو فاتحة وتغيير الألوان وCSS السريع في "
+
+msgid "You can try again now."
+msgstr "يمكنك المحاولة مرة أخرى الآن."
+
+msgid "You can't wear a community tag on this instance."
+msgstr "لا يمكنك ارتداء علامة مجتمع على هذا المثيل."
+
+msgid "You don't have the permissions required to perform this action."
+msgstr "ليست لديك الأذونات المطلوبة لتنفيذ هذا الإجراء."
+
+msgid "You must enable 2FA on your account before requiring it for moderators."
+msgstr "يجب تفعيل المصادقة الثنائية على حسابك قبل فرضها على المشرفين."
+
+msgid "You need Manage Community to change its tag."
+msgstr "تحتاج إلى إذن \"إدارة المجتمع\" لتغيير علامته."
+
+msgid "You need the \"Manage channels\" permission to edit these permissions."
+msgstr "تحتاج إلى إذن \"إدارة القنوات\" لتعديل هذه الأذونات."
+
+msgid "You need the \"Manage roles\" permission to edit these permissions"
+msgstr "تحتاج إلى إذن \"إدارة الأدوار\" لتعديل هذه الأذونات"
+
+msgid "You need the \"Manage roles\" permission to edit these permissions."
+msgstr "تحتاج إلى إذن \"إدارة الأدوار\" لتعديل هذه الأذونات."
+
+msgid "You need two-factor authentication enabled to perform this action."
+msgstr "يجب تفعيل المصادقة الثنائية لتنفيذ هذا الإجراء."
+
+msgid "You're doing that too often. Try again in a moment."
+msgstr "أنت تفعل ذلك كثيرًا. حاول مرة أخرى بعد لحظة."
+
+msgid "You're doing that too often. Try again {when}."
+msgstr "أنت تفعل ذلك كثيرًا. حاول مرة أخرى {when}."
+
+msgid "You're not a member of that community any more."
+msgstr "لم تعد عضوًا في ذلك المجتمع."
+
+msgid "You're up to date"
+msgstr "أنت تستخدم أحدث إصدار"
+
+msgid "You're up to date — {current}"
+msgstr "أنت تستخدم أحدث إصدار — {current}"
+
+msgid "You've reached the end"
+msgstr "لقد وصلت إلى النهاية"
+
+msgid "You've reached the maximum number of communities you can join ({maxCount, plural, one {{max} community} other {{max} communities}}). Leave a community before joining another one."
+msgstr "لقد وصلت إلى الحد الأقصى لعدد المجتمعات التي يمكنك الانضمام إليها ({maxCount, plural, zero {{max} مجتمع} one {{max} مجتمع} two {{max} مجتمعين} few {{max} مجتمعات} many {{max} مجتمعًا} other {{max} مجتمع}}). غادر مجتمعًا قبل الانضمام إلى آخر."
+
+msgid "You've reached the maximum number of personal name banners."
+msgstr "لقد وصلت إلى الحد الأقصى لعدد لافتات الأسماء الشخصية."
+
+msgid "You've reached the maximum of {maxChannels} category channels."
+msgstr "لقد وصلت إلى الحد الأقصى البالغ {maxChannels} من قنوات الفئات."
+
+msgid "You've reached the maximum of {maxChannels} community channels."
+msgstr "لقد وصلت إلى الحد الأقصى البالغ {maxChannels} من قنوات المجتمع."
+
+msgid "You've reached the maximum of {maxRoles} community roles."
+msgstr "لقد وصلت إلى الحد الأقصى البالغ {maxRoles} من أدوار المجتمع."
+
+msgid "You've reached the maximum of {max} backgrounds. Remove one to add a new background."
+msgstr "لقد وصلت إلى الحد الأقصى البالغ {max} من الخلفيات. أزل واحدة لإضافة خلفية جديدة."
+
+msgid "You've reached this voice channel's connection limit."
+msgstr "لقد وصلت إلى حد الاتصالات في هذه القناة الصوتية."
+
+msgid "Your banner"
+msgstr "لافتتك"
+
+msgid "Your banner could not be loaded."
+msgstr "تعذّر تحميل لافتتك."
+
+msgid "Your banner, animated"
+msgstr "لافتتك، متحركة"
+
+msgid "Your camera is being used by another app. Close it and try again."
+msgstr "تطبيق آخر يستخدم كاميرتك. أغلقه وحاول مرة أخرى."
+
+msgid "Your camera was disconnected."
+msgstr "انقطع اتصال كاميرتك."
+
+msgid "Your community profile couldn't be loaded."
+msgstr "تعذّر تحميل ملفك الشخصي في المجتمع."
+
+msgid "Your desktop didn't set up system-wide shortcuts."
+msgstr "لم يُعدّ سطح المكتب لديك الاختصارات على مستوى النظام."
+
+msgid "Your desktop does not report a reduced motion preference, so use the switch below."
+msgstr "لا يُبلغ سطح المكتب لديك عن تفضيل تقليل الحركة، لذا استخدم المفتاح أدناه."
+
+msgid "Your desktop has no system tray. On GNOME, install the AppIndicator extension."
+msgstr "لا يحتوي سطح المكتب لديك على علبة نظام. على GNOME، ثبّت إضافة AppIndicator."
+
+msgid "Your desktop runs these shortcuts even while {productName} is not focused."
+msgstr "يشغّل سطح المكتب لديك هذه الاختصارات حتى عندما لا يكون {productName} في المقدمة."
+
+msgid "Your flag shows where communities show flag banners."
+msgstr "يظهر علمك حيث تعرض المجتمعات لافتات الأعلام."
+
+msgid "Your instance doesn't allow personal banners on your account right now. It isn't shown anywhere."
+msgstr "لا يسمح مثيلك باللافتات الشخصية على حسابك الآن. لن تظهر في أي مكان."
+
+msgid "Your new banner replaces this one in every community where you wear it."
+msgstr "ستحل لافتتك الجديدة محل هذه في كل مجتمع ترتديها فيه."
+
+msgid "Your odds of landing on this particular loading quote were 1 in 40."
+msgstr "كانت فرصة ظهور اقتباس التحميل هذا تحديدًا 1 من 40."
+
+msgid "Your old banner is still being removed. Try again in a moment."
+msgstr "لا تزال لافتتك القديمة قيد الإزالة. حاول مرة أخرى بعد لحظة."
+
+msgid "Your password was changed. This account signs in with a security key, which this app cannot use yet: sign in with your new password in the web app, or on a device where your security key works."
+msgstr "تم تغيير كلمة المرور. يسجّل هذا الحساب الدخول باستخدام مفتاح أمان لا يستطيع هذا التطبيق استخدامه بعد: سجّل الدخول بكلمة المرور الجديدة في تطبيق الويب، أو على جهاز يعمل عليه مفتاح الأمان."
+
+msgid "Your screen share stops and does not come back by itself: share again after the restart."
+msgstr "ستتوقف مشاركة شاشتك ولن تعود من تلقاء نفسها: شارك مجددًا بعد إعادة التشغيل."
+
+msgid "Your session has expired. Log in again."
+msgstr "انتهت صلاحية جلستك. سجّل الدخول مرة أخرى."
+
+msgid "Your settings could not be read or updated, so nothing you change now will be saved, and if you sign in again you will have to sign in at the next start too. Flaxative will try again the next time it starts."
+msgstr "تعذّرت قراءة إعداداتك أو تحديثها، لذا لن يُحفظ أي شيء تغيّره الآن، وإذا سجّلت الدخول مجددًا فسيتعيّن عليك تسجيل الدخول عند التشغيل التالي أيضًا. سيحاول Flaxative مرة أخرى عند تشغيله في المرة القادمة."
+
+msgid "Your settings file could not be read, so changes to settings and to your list of accounts won't be saved this time, and an account you add won't be kept. Flaxative will try again the next time it starts."
+msgstr "تعذّرت قراءة ملف إعداداتك، لذا لن تُحفظ التغييرات على الإعدادات وعلى قائمة حساباتك هذه المرة، ولن يُحتفظ بأي حساب تضيفه. سيحاول Flaxative مرة أخرى عند تشغيله في المرة القادمة."
+
+msgid "Yours"
+msgstr "الخاصة بك"
+
+msgid "[system message]"
+msgstr "[رسالة نظام]"
+
+msgid "a hostname, e.g. example.com"
+msgstr "اسم مضيف، مثل example.com"
+
+msgid "asc or desc"
+msgstr "asc أو desc"
+
+msgid "community guidelines"
+msgstr "إرشادات المجتمع"
+
+msgid "decorations"
+msgstr "الزخارف"
+
+msgid "discrete"
+msgstr "منفصلة"
+
+msgid "embed"
+msgstr "تضمين"
+
+msgid "exclude a hostname, e.g. example.com"
+msgstr "استبعاد اسم مضيف، مثل example.com"
+
+msgid "exclude image, video, link, file, embed, sound, poll, sticker, or forward"
+msgstr "استبعاد image أو video أو link أو file أو embed أو sound أو poll أو sticker أو forward"
+
+msgid "from <0>{guildName}</0>"
+msgstr "من <0>{guildName}</0>"
+
+msgid "image, video, link, file, embed, sound, poll, sticker, or forward"
+msgstr "image أو video أو link أو file أو embed أو sound أو poll أو sticker أو forward"
+
+msgid "in a few seconds"
+msgstr "خلال بضع ثوانٍ"
+
+msgid "integrated"
+msgstr "مدمجة"
+
+msgid "irreversible"
+msgstr "لا رجعة فيه"
+
+msgid "native title bar"
+msgstr "شريط العنوان الأصلي"
+
+msgid "now"
+msgstr "الآن"
+
+msgid "the call"
+msgstr "المكالمة"
+
+msgid "the instance advertises an unusable gateway URL: {0}"
+msgstr "يعلن المثيل عن عنوان URL غير صالح للبوابة: {0}"
+
+msgid "the instance's endpoints are not known"
+msgstr "نقاط نهاية المثيل غير معروفة"
+
+msgid "timestamp or relevance"
+msgstr "timestamp أو relevance"
+
+msgid "title bar"
+msgstr "شريط العنوان"
+
+msgid "today"
+msgstr "اليوم"
+
+msgid "tomorrow"
+msgstr "غدًا"
+
+msgid "too many requests right now."
+msgstr "طلبات كثيرة جدًا الآن."
+
+msgid "true or false"
+msgstr "true أو false"
+
+msgid "unknown type"
+msgstr "نوع غير معروف"
+
+msgid "user, bot, or webhook"
+msgstr "user أو bot أو webhook"
+
+msgid "whole system"
+msgstr "النظام بأكمله"
+
+msgid "window buttons"
+msgstr "أزرار النافذة"
+
+msgid "{appName} - Unread messages"
+msgstr "{appName} - رسائل غير مقروءة"
+
+msgid "{appName} - Unread messages: {count}"
+msgstr "{appName} - رسائل غير مقروءة: {count}"
+
+msgid "{author} in #{name}"
+msgstr "{author} في #{name}"
+
+msgid "{author}: "
+msgstr "{author}: "
+
+msgid "{channel} {product} {version} ({commit})"
+msgstr "{channel} {product} {version} ({commit})"
+
+msgid "{codec} (software encoder)"
+msgstr "{codec} (مُرمِّز برمجي)"
+
+msgid "{community} doesn't show flag banners. Members here see the banner below instead."
+msgstr "لا يعرض {community} لافتات الأعلام. يرى الأعضاء هنا اللافتة أدناه بدلًا منها."
+
+msgid "{community} doesn't show members' own banners. Members here see the banner below instead."
+msgstr "لا يعرض {community} لافتات الأعضاء الخاصة. يرى الأعضاء هنا اللافتة أدناه بدلًا منها."
+
+msgid "{count, plural, =0 {No one is in voice} one {# person is in voice} other {# people are in voice}}"
+msgstr "{count, plural, =0 {لا أحد في القناة الصوتية} zero {لا أحد في القناة الصوتية} one {شخص واحد في القناة الصوتية} two {شخصان في القناة الصوتية} few {# أشخاص في القناة الصوتية} many {# شخصًا في القناة الصوتية} other {# شخص في القناة الصوتية}}"
+
+msgid "{count, plural, =1 {[1 attachment]} other {[# attachments]}}"
+msgstr "{count, plural, =1 {[مرفق واحد]} zero {[# مرفق]} one {[مرفق واحد]} two {[مرفقان]} few {[# مرفقات]} many {[# مرفقًا]} other {[# مرفق]}}"
+
+msgid "{count, plural, =1 {[embed]} other {[# embeds]}}"
+msgstr "{count, plural, =1 {[تضمين]} zero {[# تضمين]} one {[تضمين]} two {[تضمينان]} few {[# تضمينات]} many {[# تضمينًا]} other {[# تضمين]}}"
+
+msgid "{count, plural, =1 {[sticker]} other {[# stickers]}}"
+msgstr "{count, plural, =1 {[ملصق]} zero {[# ملصق]} one {[ملصق]} two {[ملصقان]} few {[# ملصقات]} many {[# ملصقًا]} other {[# ملصق]}}"
+
+msgid "{count, plural, one {# application} other {# applications}}"
+msgstr "{count, plural, zero {# تطبيق} one {تطبيق واحد} two {تطبيقان} few {# تطبيقات} many {# تطبيقًا} other {# تطبيق}}"
+
+msgid "{count, plural, one {# channel permission} other {# channel permissions}} for roles the template doesn't have"
+msgstr "{count, plural, zero {# إذن قناة} one {إذن قناة واحد} two {إذنا قناة} few {# أذونات قنوات} many {# إذن قناة} other {# إذن قناة}} لأدوار غير موجودة في القالب"
+
+msgid "{count, plural, one {# channel permission} other {# channel permissions}} for single members"
+msgstr "{count, plural, zero {# إذن قناة} one {إذن قناة واحد} two {إذنا قناة} few {# أذونات قنوات} many {# إذن قناة} other {# إذن قناة}} لأعضاء منفردين"
+
+msgid "{count, plural, one {# channel permission} other {# channel permissions}} past the limit of one channel"
+msgstr "{count, plural, zero {# إذن قناة} one {إذن قناة واحد} two {إذنا قناة} few {# أذونات قنوات} many {# إذن قناة} other {# إذن قناة}} تتجاوز حد القناة الواحدة"
+
+msgid "{count, plural, one {# channel} other {# channels}} of a type Fluxer doesn't have: {listed}"
+msgstr "{count, plural, zero {# قناة} one {قناة واحدة} two {قناتان} few {# قنوات} many {# قناة} other {# قناة}} من نوع لا يدعمه Fluxer: {listed}"
+
+msgid "{count, plural, one {# channel} other {# channels}} past Fluxer's limit of {limit}"
+msgstr "{count, plural, zero {# قناة} one {قناة واحدة} two {قناتان} few {# قنوات} many {# قناة} other {# قناة}} تتجاوز حد Fluxer البالغ {limit}"
+
+msgid "{count, plural, one {# channel} other {# channels}} placed outside any category"
+msgstr "{count, plural, zero {# قناة} one {قناة واحدة} two {قناتان} few {# قنوات} many {# قناة} other {# قناة}} موضوعة خارج أي فئة"
+
+msgid "{count, plural, one {# community blocks this banner and was skipped.} other {# communities block this banner and were skipped.}}"
+msgstr "{count, plural, zero {لا مجتمعات تحظر هذه اللافتة.} one {مجتمع واحد يحظر هذه اللافتة وتم تخطيه.} two {مجتمعان يحظران هذه اللافتة وتم تخطيهما.} few {# مجتمعات تحظر هذه اللافتة وتم تخطيها.} many {# مجتمعًا يحظر هذه اللافتة وتم تخطيها.} other {# مجتمع يحظر هذه اللافتة وتم تخطيها.}}"
+
+msgid "{count, plural, one {# day ago} other {# days ago}}"
+msgstr "{count, plural, zero {منذ # يوم} one {منذ يوم واحد} two {منذ يومين} few {منذ # أيام} many {منذ # يومًا} other {منذ # يوم}}"
+
+msgid "{count, plural, one {# doesn't show banners from other communities.} other {# don't show banners from other communities.}}"
+msgstr "{count, plural, zero {# مجتمع لا يعرض لافتات من مجتمعات أخرى.} one {مجتمع واحد لا يعرض لافتات من مجتمعات أخرى.} two {مجتمعان لا يعرضان لافتات من مجتمعات أخرى.} few {# مجتمعات لا تعرض لافتات من مجتمعات أخرى.} many {# مجتمعًا لا يعرض لافتات من مجتمعات أخرى.} other {# مجتمع لا يعرض لافتات من مجتمعات أخرى.}}"
+
+msgid "{count, plural, one {# doesn't show members' own banners; your banner below shows there.} other {# don't show members' own banners; your banner below shows there.}}"
+msgstr "{count, plural, zero {# مجتمع لا يعرض لافتات الأعضاء الخاصة؛ ستظهر لافتتك أدناه هناك.} one {مجتمع واحد لا يعرض لافتات الأعضاء الخاصة؛ ستظهر لافتتك أدناه هناك.} two {مجتمعان لا يعرضان لافتات الأعضاء الخاصة؛ ستظهر لافتتك أدناه هناك.} few {# مجتمعات لا تعرض لافتات الأعضاء الخاصة؛ ستظهر لافتتك أدناه هناك.} many {# مجتمعًا لا يعرض لافتات الأعضاء الخاصة؛ ستظهر لافتتك أدناه هناك.} other {# مجتمع لا يعرض لافتات الأعضاء الخاصة؛ ستظهر لافتتك أدناه هناك.}}"
+
+msgid "{count, plural, one {# entry} other {# entries}} that couldn't be read"
+msgstr "{count, plural, zero {# إدخال} one {إدخال واحد} two {إدخالان} few {# إدخالات} many {# إدخالًا} other {# إدخال}} تعذّرت قراءته"
+
+msgid "{count, plural, one {# month ago} other {# months ago}}"
+msgstr "{count, plural, zero {منذ # شهر} one {منذ شهر واحد} two {منذ شهرين} few {منذ # أشهر} many {منذ # شهرًا} other {منذ # شهر}}"
+
+msgid "{count, plural, one {# name} other {# names}} shortened to 100 characters"
+msgstr "{count, plural, zero {# اسم} one {اسم واحد} two {اسمان} few {# أسماء} many {# اسمًا} other {# اسم}} اختُصر إلى 100 حرف"
+
+msgid "{count, plural, one {# permission value} other {# permission values}} that couldn't be read (read as none)"
+msgstr "{count, plural, zero {# قيمة إذن} one {قيمة إذن واحدة} two {قيمتا إذن} few {# قيم أذونات} many {# قيمة إذن} other {# قيمة إذن}} تعذّرت قراءتها (قُرئت كلا شيء)"
+
+msgid "{count, plural, one {# role} other {# roles}} past Fluxer's limit of {limit}"
+msgstr "{count, plural, zero {# دور} one {دور واحد} two {دوران} few {# أدوار} many {# دورًا} other {# دور}} تتجاوز حد Fluxer البالغ {limit}"
+
+msgid "{count, plural, one {# second ago} other {# seconds ago}}"
+msgstr "{count, plural, zero {منذ # ثانية} one {منذ ثانية واحدة} two {منذ ثانيتين} few {منذ # ثوانٍ} many {منذ # ثانية} other {منذ # ثانية}}"
+
+msgid "{count, plural, one {# stage channel} other {# stage channels}} will be created as voice channels"
+msgstr "{count, plural, zero {# قناة منصة} one {قناة منصة واحدة} two {قناتا منصة} few {# قنوات منصة} many {# قناة منصة} other {# قناة منصة}} ستُنشأ كقنوات صوتية"
+
+msgid "{count, plural, one {# topic} other {# topics}} shortened"
+msgstr "{count, plural, zero {# موضوع} one {موضوع واحد} two {موضوعان} few {# مواضيع} many {# موضوعًا} other {# موضوع}} اختُصر"
+
+msgid "{count, plural, one {# unknown permission} other {# unknown permissions}}"
+msgstr "{count, plural, zero {# إذن غير معروف} one {إذن واحد غير معروف} two {إذنان غير معروفين} few {# أذونات غير معروفة} many {# إذنًا غير معروف} other {# إذن غير معروف}}"
+
+msgid "{count, plural, one {# week ago} other {# weeks ago}}"
+msgstr "{count, plural, zero {منذ # أسبوع} one {منذ أسبوع واحد} two {منذ أسبوعين} few {منذ # أسابيع} many {منذ # أسبوعًا} other {منذ # أسبوع}}"
+
+msgid "{count, plural, one {# year ago} other {# years ago}}"
+msgstr "{count, plural, zero {منذ # سنة} one {منذ سنة واحدة} two {منذ سنتين} few {منذ # سنوات} many {منذ # سنة} other {منذ # سنة}}"
+
+msgid "{count, plural, one {Applied in # community.} other {Applied in # communities.}}"
+msgstr "{count, plural, zero {طُبّقت في # مجتمع.} one {طُبّقت في مجتمع واحد.} two {طُبّقت في مجتمعين.} few {طُبّقت في # مجتمعات.} many {طُبّقت في # مجتمعًا.} other {طُبّقت في # مجتمع.}}"
+
+msgid "{count, plural, one {For # day} other {For # days}}"
+msgstr "{count, plural, zero {لمدة # يوم} one {لمدة يوم واحد} two {لمدة يومين} few {لمدة # أيام} many {لمدة # يومًا} other {لمدة # يوم}}"
+
+msgid "{count, plural, one {For # hour} other {For # hours}}"
+msgstr "{count, plural, zero {لمدة # ساعة} one {لمدة ساعة واحدة} two {لمدة ساعتين} few {لمدة # ساعات} many {لمدة # ساعة} other {لمدة # ساعة}}"
+
+msgid "{count, plural, one {For # minute} other {For # minutes}}"
+msgstr "{count, plural, zero {لمدة # دقيقة} one {لمدة دقيقة واحدة} two {لمدة دقيقتين} few {لمدة # دقائق} many {لمدة # دقيقة} other {لمدة # دقيقة}}"
+
+msgid "{count, plural, one {Not applied: # community blocks this banner.} other {Not applied: # communities block this banner.}}"
+msgstr "{count, plural, zero {لم تُطبَّق: # مجتمع يحظر هذه اللافتة.} one {لم تُطبَّق: مجتمع واحد يحظر هذه اللافتة.} two {لم تُطبَّق: مجتمعان يحظران هذه اللافتة.} few {لم تُطبَّق: # مجتمعات تحظر هذه اللافتة.} many {لم تُطبَّق: # مجتمعًا يحظر هذه اللافتة.} other {لم تُطبَّق: # مجتمع يحظر هذه اللافتة.}}"
+
+msgid "{count, plural, one {in # day} other {in # days}}"
+msgstr "{count, plural, zero {خلال # يوم} one {خلال يوم واحد} two {خلال يومين} few {خلال # أيام} many {خلال # يومًا} other {خلال # يوم}}"
+
+msgid "{count, plural, one {in # month} other {in # months}}"
+msgstr "{count, plural, zero {خلال # شهر} one {خلال شهر واحد} two {خلال شهرين} few {خلال # أشهر} many {خلال # شهرًا} other {خلال # شهر}}"
+
+msgid "{count, plural, one {in # week} other {in # weeks}}"
+msgstr "{count, plural, zero {خلال # أسبوع} one {خلال أسبوع واحد} two {خلال أسبوعين} few {خلال # أسابيع} many {خلال # أسبوعًا} other {خلال # أسبوع}}"
+
+msgid "{count, plural, one {in # year} other {in # years}}"
+msgstr "{count, plural, zero {خلال # سنة} one {خلال سنة واحدة} two {خلال سنتين} few {خلال # سنوات} many {خلال # سنة} other {خلال # سنة}}"
+
+msgid "{count} simulcast: {sizes}"
+msgstr "{count} بث متزامن: {sizes}"
+
+msgid "{days, plural, one {Your invite link expires in {formatted} day.} other {Your invite link expires in {formatted} days.}}"
+msgstr "{days, plural, zero {تنتهي صلاحية رابط دعوتك خلال {formatted} يوم.} one {تنتهي صلاحية رابط دعوتك خلال {formatted} يوم.} two {تنتهي صلاحية رابط دعوتك خلال {formatted} يومين.} few {تنتهي صلاحية رابط دعوتك خلال {formatted} أيام.} many {تنتهي صلاحية رابط دعوتك خلال {formatted} يومًا.} other {تنتهي صلاحية رابط دعوتك خلال {formatted} يوم.}}"
+
+msgid "{formatted} {count, plural, one {character} other {characters}} pasted"
+msgstr "تم لصق {formatted} {count, plural, zero {حرف} one {حرف} two {حرفين} few {أحرف} many {حرفًا} other {حرف}}"
+
+msgid "{hours, plural, one {Your invite link expires in {formatted} hour.} other {Your invite link expires in {formatted} hours.}}"
+msgstr "{hours, plural, zero {تنتهي صلاحية رابط دعوتك خلال {formatted} ساعة.} one {تنتهي صلاحية رابط دعوتك خلال {formatted} ساعة.} two {تنتهي صلاحية رابط دعوتك خلال {formatted} ساعتين.} few {تنتهي صلاحية رابط دعوتك خلال {formatted} ساعات.} many {تنتهي صلاحية رابط دعوتك خلال {formatted} ساعة.} other {تنتهي صلاحية رابط دعوتك خلال {formatted} ساعة.}}"
+
+msgid "{hours, plural, one {in # hour} other {in # hours}}"
+msgstr "{hours, plural, zero {خلال # ساعة} one {خلال ساعة واحدة} two {خلال ساعتين} few {خلال # ساعات} many {خلال # ساعة} other {خلال # ساعة}}"
+
+msgid "{hours} hr"
+msgstr "{hours} س"
+
+msgid "{hours} hr {minutes} min"
+msgstr "{hours} س {minutes} د"
+
+msgid "{minutes, plural, one {Your invite link expires in {formatted} minute.} other {Your invite link expires in {formatted} minutes.}}"
+msgstr "{minutes, plural, zero {تنتهي صلاحية رابط دعوتك خلال {formatted} دقيقة.} one {تنتهي صلاحية رابط دعوتك خلال {formatted} دقيقة.} two {تنتهي صلاحية رابط دعوتك خلال {formatted} دقيقتين.} few {تنتهي صلاحية رابط دعوتك خلال {formatted} دقائق.} many {تنتهي صلاحية رابط دعوتك خلال {formatted} دقيقة.} other {تنتهي صلاحية رابط دعوتك خلال {formatted} دقيقة.}}"
+
+msgid "{minutes, plural, one {in # minute} other {in # minutes}}"
+msgstr "{minutes, plural, zero {خلال # دقيقة} one {خلال دقيقة واحدة} two {خلال دقيقتين} few {خلال # دقائق} many {خلال # دقيقة} other {خلال # دقيقة}}"
+
+msgid "{minutes} min"
+msgstr "{minutes} د"
+
+msgid "{minutes} min {rest} sec"
+msgstr "{minutes} د {rest} ث"
+
+msgid "{names} and {remainingCount} more"
+msgstr "{names} و{remainingCount} آخرون"
+
+msgid "{name} ({kind})"
+msgstr "{name} ({kind})"
+
+msgid "{name} ({kind}, display)"
+msgstr "{name} ({kind}، شاشة)"
+
+msgid "{name} joined"
+msgstr "انضم {name}"
+
+msgid "{name} left"
+msgstr "غادر {name}"
+
+msgid "{name}, hardware"
+msgstr "{name}، عتادي"
+
+msgid "{name}, software"
+msgstr "{name}، برمجي"
+
+msgid "{number} of {cap}"
+msgstr "{number} من {cap}"
+
+msgid "{productName} can ask your desktop to run its shortcuts while {productName} is not focused. Your desktop asks you to confirm and lets you pick the keys."
+msgstr "يمكن لـ {productName} أن يطلب من سطح المكتب تشغيل اختصاراته عندما لا يكون {productName} في المقدمة. سيطلب منك سطح المكتب التأكيد ويتيح لك اختيار المفاتيح."
+
+msgid "{productName} can no longer read your keyboard, so it listens for shortcuts through X11 instead."
+msgstr "لم يعد بإمكان {productName} قراءة لوحة المفاتيح، لذا يستمع إلى الاختصارات عبر X11 بدلًا من ذلك."
+
+msgid "{productName} can no longer read your keyboard, so your desktop's shortcuts are used instead."
+msgstr "لم يعد بإمكان {productName} قراءة لوحة المفاتيح، لذا تُستخدم اختصارات سطح المكتب بدلًا من ذلك."
+
+msgid "{productName} can no longer read your keyboard. Shortcuts only work while {productName} is focused."
+msgstr "لم يعد بإمكان {productName} قراءة لوحة المفاتيح. لا تعمل الاختصارات إلا عندما يكون {productName} في المقدمة."
+
+msgid "{productName} can register its shortcuts with Hyprland so they run while {productName} is not focused. You then bind the keys in your Hyprland config."
+msgstr "يمكن لـ {productName} تسجيل اختصاراته لدى Hyprland لتعمل عندما لا يكون {productName} في المقدمة. بعد ذلك تربط المفاتيح في ملف إعداد Hyprland."
+
+msgid "{productName} can't replace itself where it is. Replace it with the downloaded file."
+msgstr "لا يمكن لـ {productName} استبدال نفسه في مكانه الحالي. استبدله بالملف الذي تم تنزيله."
+
+msgid "{productName} could not install the update. Try again from the update button."
+msgstr "تعذّر على {productName} تثبيت التحديث. حاول مرة أخرى من زر التحديث."
+
+msgid "{productName} could not reach the update service. Check your connection and try again."
+msgstr "تعذّر على {productName} الوصول إلى خدمة التحديث. تحقق من اتصالك وحاول مرة أخرى."
+
+msgid "{productName} registered its shortcuts with Hyprland. Bind them in your Hyprland config to use them while {productName} is not focused."
+msgstr "سجّل {productName} اختصاراته لدى Hyprland. اربطها في ملف إعداد Hyprland لاستخدامها عندما لا يكون {productName} في المقدمة."
+
+msgid "{productName} restarts on {version} and puts you back in {channel}."
+msgstr "سيُعاد تشغيل {productName} على الإصدار {version} ويعيدك إلى {channel}."
+
+msgid "{productName} spotted a possible raid here. Invites are paused — try again later."
+msgstr "رصد {productName} غارة محتملة هنا. الدعوات متوقفة مؤقتًا — حاول مرة أخرى لاحقًا."
+
+msgid "{productName} {version} is downloaded"
+msgstr "تم تنزيل {productName} {version}"
+
+msgid "{received} of {published}"
+msgstr "{received} من {published}"
+
+msgid "{remaining} characters left"
+msgstr "تبقّى {remaining} حرف"
+
+msgid "{requestedLabel} could not start: {reason}. Using {effectiveLabel} instead."
+msgstr "تعذّر تشغيل {requestedLabel}: {reason}. يُستخدم {effectiveLabel} بدلًا منه."
+
+msgid "{resolvedName}'s Group"
+msgstr "مجموعة {resolvedName}"
+
+msgid "{seconds, plural, one {# second ago} other {# seconds ago}}"
+msgstr "{seconds, plural, zero {منذ # ثانية} one {منذ ثانية واحدة} two {منذ ثانيتين} few {منذ # ثوانٍ} many {منذ # ثانية} other {منذ # ثانية}}"
+
+msgid "{seconds, plural, one {Your invite link expires in {formatted} second.} other {Your invite link expires in {formatted} seconds.}}"
+msgstr "{seconds, plural, zero {تنتهي صلاحية رابط دعوتك خلال {formatted} ثانية.} one {تنتهي صلاحية رابط دعوتك خلال {formatted} ثانية.} two {تنتهي صلاحية رابط دعوتك خلال {formatted} ثانيتين.} few {تنتهي صلاحية رابط دعوتك خلال {formatted} ثوانٍ.} many {تنتهي صلاحية رابط دعوتك خلال {formatted} ثانية.} other {تنتهي صلاحية رابط دعوتك خلال {formatted} ثانية.}}"
+
+msgid "{seconds, plural, one {in # second} other {in # seconds}}"
+msgstr "{seconds, plural, zero {خلال # ثانية} one {خلال ثانية واحدة} two {خلال ثانيتين} few {خلال # ثوانٍ} many {خلال # ثانية} other {خلال # ثانية}}"
+
+msgid "{seconds, plural, other {Too many sign-in attempts. Try again in # seconds.}}"
+msgstr "{seconds, plural, zero {محاولات تسجيل دخول كثيرة جدًا. حاول مرة أخرى بعد # ثانية.} one {محاولات تسجيل دخول كثيرة جدًا. حاول مرة أخرى بعد ثانية واحدة.} two {محاولات تسجيل دخول كثيرة جدًا. حاول مرة أخرى بعد ثانيتين.} few {محاولات تسجيل دخول كثيرة جدًا. حاول مرة أخرى بعد # ثوانٍ.} many {محاولات تسجيل دخول كثيرة جدًا. حاول مرة أخرى بعد # ثانية.} other {محاولات تسجيل دخول كثيرة جدًا. حاول مرة أخرى بعد # ثانية.}}"
+
+msgid "{seconds, plural, other {You're doing that too often. Try again in # seconds.}}"
+msgstr "{seconds, plural, zero {أنت تفعل ذلك كثيرًا. حاول مرة أخرى بعد # ثانية.} one {أنت تفعل ذلك كثيرًا. حاول مرة أخرى بعد ثانية واحدة.} two {أنت تفعل ذلك كثيرًا. حاول مرة أخرى بعد ثانيتين.} few {أنت تفعل ذلك كثيرًا. حاول مرة أخرى بعد # ثوانٍ.} many {أنت تفعل ذلك كثيرًا. حاول مرة أخرى بعد # ثانية.} other {أنت تفعل ذلك كثيرًا. حاول مرة أخرى بعد # ثانية.}}"
+
+msgid "{seconds} sec"
+msgstr "{seconds} ث"
+
+msgid "{sent} of {total}"
+msgstr "{sent} من {total}"
+
+msgid "{size}, {decoded} decoded of {received} received"
+msgstr "{size}، فُكّ ترميز {decoded} من أصل {received} مستلمة"
+
+msgid "{tooltip} — click to install {version} now"
+msgstr "{tooltip} — انقر لتثبيت {version} الآن"
+
+msgid "∞ No limit"
+msgstr "∞ بلا حد"

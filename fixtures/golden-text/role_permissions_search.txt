@@ -1,0 +1,74 @@
+Forked
+Back to settings
+ROLES
+Create role
+Admins
+Moderators
+Helpers
+Members
+@everyone
+Roles
+Edit "Helpers"
+Configure role settings and permissions
+Delete role
+DISPLAY
+Role name
+Helpers
+Role color
+#2ECC71
+Type a color (hex, rgb(), hsl(), or name) or use the picker.
+Show this role separately
+Lists members with this role in their own section in the member list.
+Allow mentions for this role
+Members with the "Use @everyone/@here and @roles" permission can always mention roles, regardless of this setting.
+Use this button to quickly clear all permissions.
+Clear permissions
+PERMISSIONS
+ban
+COMMUNITY-WIDE
+Ban members
+Ban members from the community, with the option to delete their recent messages.
+Manage community
+Edit global settings like name, description, and icon.
+Administrator
+Grants all permissions and bypasses channel restrictions. Highly sensitive.
+Kick members
+Remove members from the community. They can rejoin with a new invite.
+Manage roles
+Create, edit, or delete roles below your highest role. Also allows editing channel permission overwrites.
+CHANNEL ACCESS
+View channel
+See channels by default. Channels that deny it stay hidden.
+View channel members
+See the member list for channels in this community.
+MESSAGES & MEDIA
+Manage messages
+Delete other members' messages. Pinning is controlled separately.
+Read message history
+Read messages sent before opening a channel. Without this permission, members only see messages that arrive while they have the channel open.
+Send messages in threads
+Allows members to send messages in threads.
+Create private threads
+Allows members to start threads that only invited members and moderators can see.
+Manage threads
+Allows members to rename, close, lock and delete threads, and to view private threads.
+Create public threads
+Allows members to start threads that everyone in the channel can see.
+MODERATION
+Time out members
+Prevent members from sending messages, reacting, and joining voice for a duration.
+AUDIO & VIDEO
+Use soundboard
+Play sounds from the soundboard in voice channels.
+Use external sounds
+Play soundboard sounds from other communities.
+Deafen members
+Deafen other members in voice channels, so they cannot hear or speak.
+Mute members
+Mute other members in voice channels for everyone.
+Speak
+Talk in voice channels. Without this permission, members stay muted until someone with the "Mute members" permission unmutes them.
+Move members
+Drag members between voice channels they can access, and disconnect them from voice.
+Priority speaker
+Be heard over other members while holding the push to talk (priority) keybind.

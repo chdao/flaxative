@@ -1,0 +1,39 @@
+1
+staff
+Lobby
+general
+1
+news
+Hangout
+ada
+(2)
+Charlie
+relay
+Forked
+In voice chat
+Hangout / Forked
+Charlie
+Online
+Hangout
+Search messages
+ada
+ada
+Charlie
+relay
+Moderators — 1
+Charlie
+Online — 1
+ada
+heads down
+Offline — 1
+relay
+Applications
+Entire screen
+Devices
+Choose a window in your system picker
+Wayland's xdg-desktop-portal owns the picker and shows every window and display together. There is no flag that filters it to windows only. Press "Open system picker", then choose a window there to get per-app audio.
+Open system picker
+Screen share
+Clearer text • 720p • 30 FPS • Entire system
+Screen share previews are enabled.
+Disable

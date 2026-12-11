@@ -28,6 +28,7 @@ use flaxative_core::machine::AccountHealth;
 use flaxative_core::media_urls::{Avatar, AvatarSource, default_avatar_index};
 use flaxative_core::selectors::accounts::{AccountRow, accounts_tab};
 use flaxative_core::{AccountKey, App, ClientAction, ClientSnapshot, ClientView};
+use flaxative_i18n::{msg, t, tf};
 use iced::widget::text::Wrapping;
 use iced::widget::{Column, button, column, container, row, svg, text};
 use iced::{Center, Color, Fill, Length, Padding, Pixels, border};
@@ -43,32 +44,32 @@ use crate::theme::{DARK, Theme, palette};
 use crate::widgets::avatar;
 
 /// The footer's button (`AccountSwitcherModal.tsx`, spec §6.3).
-pub const ADD_AN_ACCOUNT: &str = "Add an account";
+pub const ADD_AN_ACCOUNT: &str = msg!("Add an account");
 /// A row's buttons (spec §6.5).
-pub const SWITCH_TO: &str = "Switch to";
-pub const MOVE_UP: &str = "Move up";
-pub const MOVE_DOWN: &str = "Move down";
+pub const SWITCH_TO: &str = msg!("Switch to");
+pub const MOVE_UP: &str = msg!("Move up");
+pub const MOVE_DOWN: &str = msg!("Move down");
 /// Signs the account out and keeps it: the user settings' "Log out" ([`super::account::LOG_OUT`]).
 pub const LOG_OUT: &str = super::account::LOG_OUT;
 /// Removes the account and its local data, after [`over`]'s confirm.
-pub const REMOVE_ACCOUNT: &str = "Remove account";
+pub const REMOVE_ACCOUNT: &str = msg!("Remove account");
 /// The confirm's title (`AccountSelector.tsx`: "Remove {displayName}").
-pub const REMOVE_TITLE: &str = "Remove {name}";
+pub const REMOVE_TITLE: &str = msg!("Remove {name}");
 /// The confirm's text: the original's "This will remove the saved session for this
 /// account.", with what this client also deletes.
-pub const REMOVE_DESCRIPTION: &str = "This will remove the saved session for this account, \
-                                      and the drafts and other settings this computer keeps \
-                                      for it.";
+pub const REMOVE_DESCRIPTION: &str = msg!(
+    "This will remove the saved session for this account, and the drafts and other settings this computer keeps for it."
+);
 /// The confirm's buttons (`AccountSelector.tsx`, `ConfirmModal`).
-pub const REMOVE: &str = "Remove";
-pub const CANCEL: &str = "Cancel";
+pub const REMOVE: &str = msg!("Remove");
+pub const CANCEL: &str = msg!("Cancel");
 /// Under the name of the account in front (`AccountRow.tsx`, `.currentFlag`).
-pub const ACTIVE_ACCOUNT: &str = "Active account";
+pub const ACTIVE_ACCOUNT: &str = msg!("Active account");
 /// A refused token (`AccountRow.tsx` `EXPIRED_DESCRIPTOR`, `.expired`).
-pub const EXPIRED: &str = "Expired";
+pub const EXPIRED: &str = msg!("Expired");
 /// The other states, which the original's row does not have.
-pub const CONNECTING: &str = "Connecting";
-pub const UNREACHABLE: &str = "Can't reach the instance";
+pub const CONNECTING: &str = msg!("Connecting");
+pub const UNREACHABLE: &str = msg!("Can't reach the instance");
 
 /// `MockAvatar size={40}`.
 const AVATAR: f32 = 40.0;
@@ -260,18 +261,18 @@ pub fn over<'a, M: Clone + 'a>(
         return base;
     };
     let footer: Vec<Element<'a, Message>> = vec![
-        crate::widgets::button::secondary(CANCEL)
+        crate::widgets::button::secondary(t(CANCEL))
             .on_press(Message::CancelRemove)
             .into(),
-        crate::widgets::button::secondary(REMOVE)
+        crate::widgets::button::secondary(t(REMOVE))
             .style(palette::button::danger)
             .on_press(Message::ConfirmRemove(removing.key))
             .into(),
     ];
     let card = crate::widgets::modal::card(
-        &REMOVE_TITLE.replace("{name}", &removing.name),
+        &tf!(REMOVE_TITLE, name = removing.name),
         Some(Message::CancelRemove),
-        crate::widgets::modal::description(REMOVE_DESCRIPTION.to_owned()),
+        crate::widgets::modal::description(t(REMOVE_DESCRIPTION).to_owned()),
         footer,
         crate::widgets::modal::SMALL,
     );
@@ -292,7 +293,7 @@ pub fn view<'a>(model: &AccountsModel, media: Option<&media::State>) -> Element<
                 .style(|theme: &Theme, _| svg::Style {
                     color: Some(theme.colors().text_primary),
                 }),
-            text(ADD_AN_ACCOUNT)
+            text(t(ADD_AN_ACCOUNT))
                 .size(13.0)
                 .line_height(Pixels(18.0))
                 .font(FONT_SANS_SEMIBOLD),
@@ -345,22 +346,22 @@ fn account_row<'a>(model: &RowModel, media: Option<&media::State>) -> Element<'a
         .spacing(BODY_GAP)
         .width(Fill);
     if let Some((label, color)) = state_line(row_model) {
-        body = body.push(meta(label.to_owned(), color));
+        body = body.push(meta(t(label).to_owned(), color));
     }
     let buttons = row![]
         .push(
             (!front)
-                .then(|| small_button(SWITCH_TO, Kind::Secondary, Some(Message::SwitchTo(key)))),
+                .then(|| small_button(t(SWITCH_TO), Kind::Secondary, Some(Message::SwitchTo(key)))),
         )
         .push(small_button(
-            MOVE_UP,
+            t(MOVE_UP),
             Kind::Secondary,
             row_model
                 .can_move_up
                 .then_some(Message::Move { key, up: true }),
         ))
         .push(small_button(
-            MOVE_DOWN,
+            t(MOVE_DOWN),
             Kind::Secondary,
             row_model
                 .can_move_down
@@ -368,10 +369,10 @@ fn account_row<'a>(model: &RowModel, media: Option<&media::State>) -> Element<'a
         ))
         .push(
             (row_model.health != AccountHealth::Rejected)
-                .then(|| small_button(LOG_OUT, Kind::Secondary, Some(Message::LogOut(key)))),
+                .then(|| small_button(t(LOG_OUT), Kind::Secondary, Some(Message::LogOut(key)))),
         )
         .push(small_button(
-            REMOVE_ACCOUNT,
+            t(REMOVE_ACCOUNT),
             Kind::Danger,
             Some(Message::Remove(key)),
         ))

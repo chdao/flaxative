@@ -46,6 +46,8 @@ flaxative-capture = { path = "../../crates/flaxative-capture" }
 # seam (`camera_rt::FxStage`).
 flaxative-camera-fx = { path = "../../crates/flaxative-camera-fx" }
 flaxative-core = { path = "../../crates/flaxative-core" }
+# The interface language (i18n Task 8): `language_rt` sets it, the only crate that does.
+flaxative-i18n = { path = "../../crates/flaxative-i18n" }
 fluxer-devserver = { path = "../../crates/fluxer-devserver", optional = true }
 fluxer-gateway = { path = "../../crates/fluxer-gateway" }
 # In-client video playback (Text chat 68): the crate that links FFmpeg (`flaxative-voice` uses
@@ -54,6 +56,8 @@ flaxative-media-playback = { path = "../../crates/flaxative-media-playback" }
 flaxative-platform = { path = "../../crates/flaxative-platform" }
 # Read aloud's speech runtime (`speech_rt.rs`): eSpeak NG, Kokoro, WinRT.
 flaxative-speech = { path = "../../crates/flaxative-speech" }
+# Spellcheck (`spell_rt.rs`, i18n Task 32): the engine and the dictionary table.
+flaxative-spell = { path = "../../crates/flaxative-spell" }
 # Where ONNX Runtime's library is (`library_path`), shared by read aloud and camera effects.
 flaxative-onnx = { path = "../../crates/flaxative-onnx" }
 fluxer-proto = { path = "../../crates/fluxer-proto" }

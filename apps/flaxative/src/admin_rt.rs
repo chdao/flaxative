@@ -210,6 +210,9 @@ pub fn handles(req: &ApiRequest) -> bool {
             | ApiRequest::DeleteRole { .. }
             | ApiRequest::UpdateRolePositions { .. }
             | ApiRequest::UpdateChannel { .. }
+            | ApiRequest::CreateForumTag { .. }
+            | ApiRequest::UpdateForumTag { .. }
+            | ApiRequest::DeleteForumTag { .. }
             | ApiRequest::UpdateChannelPositions { .. }
             | ApiRequest::FetchFollowerStats { .. }
             | ApiRequest::UpdateMember { .. }
@@ -333,6 +336,19 @@ pub async fn perform(
         } => {
             ApiResult::ChannelUpdated(Box::new(client.update_channel(channel_id, &request).await?))
         }
+        ApiRequest::CreateForumTag { channel_id, tag } => {
+            ApiResult::ForumTagsChanged(Box::new(client.create_forum_tag(channel_id, &tag).await?))
+        }
+        ApiRequest::UpdateForumTag {
+            channel_id,
+            tag_id,
+            tag,
+        } => ApiResult::ForumTagsChanged(Box::new(
+            client.update_forum_tag(channel_id, tag_id, &tag).await?,
+        )),
+        ApiRequest::DeleteForumTag { channel_id, tag_id } => ApiResult::ForumTagsChanged(Box::new(
+            client.delete_forum_tag(channel_id, tag_id).await?,
+        )),
         ApiRequest::UpdateChannelPositions {
             guild_id,
             positions,

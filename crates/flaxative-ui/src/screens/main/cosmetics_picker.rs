@@ -47,6 +47,7 @@ use flaxative_core::selectors::cosmetics::{
     picker_fonts, picker_presets, row_banner, tiles_are_fallback, worn_preset,
 };
 use flaxative_core::{Auth, UserAction};
+use flaxative_i18n::{msg, t, tf};
 use fluxer_proto::Snowflake;
 use fluxer_proto::models::{FlagCode, Patch, PresetCode, SetCosmetics};
 use iced::widget::text::Wrapping;
@@ -64,25 +65,25 @@ use crate::theme::palette;
 use crate::widgets::button as buttons;
 
 /// The sections' titles (spec §5.8, the plan's strings).
-pub const NAME_BANNER: &str = "Name banner";
-pub const NAME_FONT: &str = "Name font";
-pub const INSTANCE: &str = "Instance";
+pub const NAME_BANNER: &str = msg!("Name banner");
+pub const NAME_FONT: &str = msg!("Name font");
+pub const INSTANCE: &str = msg!("Instance");
 /// The buttons.
-pub const SAVE: &str = "Save";
-pub const REMOVE: &str = "Remove";
-pub const USE_IN_ALL_COMMUNITIES: &str = "Use in all communities";
+pub const SAVE: &str = msg!("Save");
+pub const REMOVE: &str = msg!("Remove");
+pub const USE_IN_ALL_COMMUNITIES: &str = msg!("Use in all communities");
 /// What a font the client refused shows instead of its licence line.
-pub const UNAVAILABLE: &str = "Unavailable";
+pub const UNAVAILABLE: &str = msg!("Unavailable");
 /// What the last save came to (the error texts of this task).
-pub const BLOCKED_SAVE: &str = "This community blocks this banner.";
-pub const UNKNOWN_SAVE: &str = "That banner or font is no longer available.";
+pub const BLOCKED_SAVE: &str = msg!("This community blocks this banner.");
+pub const UNKNOWN_SAVE: &str = msg!("That banner or font is no longer available.");
 /// A 429 that named no wait ([`rate_limited_text`]).
-pub const RATE_LIMITED_SAVE: &str = "You're doing that too often. Try again in a moment.";
+pub const RATE_LIMITED_SAVE: &str = msg!("You're doing that too often. Try again in a moment.");
 /// A 429 whose wait is over by the time it is shown.
-pub const RATE_LIMIT_OVER: &str = "You can try again now.";
-pub const SAVED: &str = "Saved.";
+pub const RATE_LIMIT_OVER: &str = msg!("You can try again now.");
+pub const SAVED: &str = msg!("Saved.");
 /// "Use in all my communities" by a user in none.
-pub const NO_COMMUNITIES: &str = "You are not in any community yet.";
+pub const NO_COMMUNITIES: &str = msg!("You are not in any community yet.");
 
 /// A banner tile: 5:1, half the stored 320 px picture.
 pub const TILE_WIDTH: f32 = 160.0;
@@ -759,19 +760,21 @@ pub fn status(app: &App, state: &State) -> Option<String> {
     let outcome = &app.cosmetics.picker;
     if let Some(error) = &outcome.error {
         return Some(match error {
-            CosmeticsError::Blocked => BLOCKED_SAVE.to_owned(),
-            CosmeticsError::Unknown => UNKNOWN_SAVE.to_owned(),
+            CosmeticsError::Blocked => t(BLOCKED_SAVE).to_owned(),
+            CosmeticsError::Unknown => t(UNKNOWN_SAVE).to_owned(),
             CosmeticsError::RateLimited { .. } => {
                 rate_limited_text(error.retry_in(app.notif_settings.now()))
             }
             CosmeticsError::Other(message) if !message.trim().is_empty() => message.clone(),
-            CosmeticsError::Other(_) => flaxative_core::channel_create::UNEXPECTED_ERROR.to_owned(),
+            CosmeticsError::Other(_) => {
+                t(flaxative_core::channel_create::UNEXPECTED_ERROR).to_owned()
+            }
             // Only the personal banner requests answer these (personal name banners).
             CosmeticsError::MaxPersonal => {
-                flaxative_core::cosmetics::personal::PERSONAL_MAX.to_owned()
+                t(flaxative_core::cosmetics::personal::PERSONAL_MAX).to_owned()
             }
             CosmeticsError::Busy { .. } => {
-                flaxative_core::cosmetics::personal::PERSONAL_BUSY.to_owned()
+                t(flaxative_core::cosmetics::personal::PERSONAL_BUSY).to_owned()
             }
         });
     }
@@ -790,7 +793,7 @@ pub fn status(app: &App, state: &State) -> Option<String> {
             result.hidden,
             state.everywhere_hidden,
         )),
-        _ => Some(SAVED.to_owned()),
+        _ => Some(t(SAVED).to_owned()),
     }
 }
 
@@ -803,8 +806,8 @@ pub fn status(app: &App, state: &State) -> Option<String> {
 #[must_use]
 pub fn rate_limited_text(left: Option<Duration>) -> String {
     match left {
-        None => RATE_LIMITED_SAVE.to_owned(),
-        Some(left) if left.is_zero() => RATE_LIMIT_OVER.to_owned(),
+        None => t(RATE_LIMITED_SAVE).to_owned(),
+        Some(left) if left.is_zero() => t(RATE_LIMIT_OVER).to_owned(),
         Some(left) => flaxative_core::time::too_often_text(left),
     }
 }
@@ -813,31 +816,30 @@ pub fn rate_limited_text(left: Option<Duration>) -> String {
 /// texts).
 pub use flaxative_core::time::try_again_in;
 
-/// "Applied in 3 communities." with, when some block the banner, how many were skipped.
+/// "Applied in 3 communities." with, when some block the banner, how many were skipped; in
+/// the interface language, a sentence each, joined by a space.
 #[must_use]
 pub fn everywhere_text(applied: u32, skipped: u32) -> String {
-    let communities = |n: u32| {
-        if n == 1 {
-            "1 community".to_owned()
-        } else {
-            format!("{n} communities")
-        }
-    };
     // Nobody is told "Applied in 0 communities." (UI review finding 17).
     if applied == 0 {
         return match skipped {
-            0 => NO_COMMUNITIES.to_owned(),
-            1 => "Not applied: 1 community blocks this banner.".to_owned(),
-            n => format!("Not applied: {n} communities block this banner."),
+            0 => t(NO_COMMUNITIES).to_owned(),
+            count => tf!(
+                "{count, plural, one {Not applied: # community blocks this banner.} other {Not applied: # communities block this banner.}}",
+                count = count
+            ),
         };
     }
-    let mut line = format!("Applied in {}.", communities(applied));
-    match skipped {
-        0 => {}
-        1 => line.push_str(" 1 community blocks this banner and was skipped."),
-        n => line.push_str(&format!(
-            " {n} communities block this banner and were skipped."
-        )),
+    let mut line = tf!(
+        "{count, plural, one {Applied in # community.} other {Applied in # communities.}}",
+        count = applied
+    );
+    if skipped > 0 {
+        line.push(' ');
+        line.push_str(&tf!(
+            "{count, plural, one {# community blocks this banner and was skipped.} other {# communities block this banner and were skipped.}}",
+            count = skipped
+        ));
     }
     line
 }
@@ -849,9 +851,10 @@ pub fn everywhere_text(applied: u32, skipped: u32) -> String {
 pub fn everywhere_text_with_hidden(applied: u32, skipped: u32, hidden: u32) -> String {
     let mut line = everywhere_text(applied, skipped);
     if applied > 0 && hidden > 0 {
-        let verb = if hidden == 1 { "doesn't" } else { "don't" };
-        line.push_str(&format!(
-            " {hidden} {verb} show members' own banners; your banner below shows there."
+        line.push(' ');
+        line.push_str(&tf!(
+            "{count, plural, one {# doesn't show members' own banners; your banner below shows there.} other {# don't show members' own banners; your banner below shows there.}}",
+            count = hidden
         ));
     }
     line
@@ -873,9 +876,10 @@ pub fn everywhere_text_hidden_by(
         HiddenKind::OtherCommunity => {
             let mut line = everywhere_text(applied, skipped);
             if applied > 0 && hidden > 0 {
-                let verb = if hidden == 1 { "doesn't" } else { "don't" };
-                line.push_str(&format!(
-                    " {hidden} {verb} show banners from other communities."
+                line.push(' ');
+                line.push_str(&tf!(
+                    "{count, plural, one {# doesn't show banners from other communities.} other {# don't show banners from other communities.}}",
+                    count = hidden
                 ));
             }
             line
@@ -1519,15 +1523,17 @@ pub fn banners<'a>(cx: Context<'_>) -> Element<'a, Message> {
     let chosen = cx.highlighted(cx.state.banner, |worn| worn.banner);
     // While the user wears their own banner here, the tiles choose the fallback.
     let title = match cx.guild {
-        Some(guild) if tiles_are_fallback(cx.app, guild, &cx.state.draft()) => NAME_BANNER_FALLBACK,
-        _ => NAME_BANNER,
+        Some(guild) if tiles_are_fallback(cx.app, guild, &cx.state.draft()) => {
+            t(NAME_BANNER_FALLBACK)
+        }
+        _ => t(NAME_BANNER),
     };
     let mut column = Column::new().spacing(ITEMS_GAP).push(section_title(title));
     for section in sections(cx.app, cx.guild) {
         match &section.title {
             // The "None" tile names itself.
             PickerTitle::None => {}
-            PickerTitle::Instance => column = column.push(subtitle(INSTANCE)),
+            PickerTitle::Instance => column = column.push(subtitle(t(INSTANCE))),
             PickerTitle::Community { name, .. } => column = column.push(subtitle(name)),
         }
         let tiles: Vec<Element<'a, Message>> = section
@@ -1579,7 +1585,7 @@ fn font_row<'a>(
     let (font, unavailable) = row_font_for(cx, option, name);
     let mut detail = option.display_name.clone();
     if unavailable {
-        detail = format!("{detail} · {UNAVAILABLE}");
+        detail = format!("{detail} · {}", t(UNAVAILABLE));
     } else if !option.licence_line.is_empty() {
         detail = format!("{detail} · {}", option.licence_line);
     }
@@ -1641,7 +1647,7 @@ pub fn fonts<'a>(cx: Context<'_>) -> Element<'a, Message> {
         .fold(
             Column::new()
                 .spacing(ITEMS_GAP)
-                .push(section_title(NAME_FONT)),
+                .push(section_title(t(NAME_FONT))),
             |column, option| column.push(font_row(cx, option, &name, chosen == Some(option.id))),
         )
         .into()

@@ -1,0 +1,14 @@
+Welcome back
+Instance
+https://fluxer.forked.io/
+Email or username
+
+Password
+
+Forgot your password?
+This account's second factor is a passkey or security key, which this app cannot use here. Sign in with your browser instead: select “Sign in with your browser” below, and your browser will ask for your passkey.
+
+Log in
+Sign in with your browser
+Need an account?
+Register

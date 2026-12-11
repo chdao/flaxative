@@ -9,6 +9,7 @@
 use flaxative_core::UserAction;
 use flaxative_core::chat::ForumAction;
 use flaxative_core::selectors::ForumComposerModel;
+use flaxative_i18n::{msg, t, tf};
 use fluxer_proto::Snowflake;
 use fluxer_proto::models::ForumTag;
 use iced::widget::{Row, column, container, text};
@@ -22,9 +23,9 @@ use crate::widgets::emoji::EmojiImages;
 use crate::widgets::popout;
 
 /// `ADD_TAGS_DESCRIPTOR`.
-pub const ADD_TAGS: &str = "Add tags";
+pub const ADD_TAGS: &str = msg!("Add tags");
 /// `TAGS_REQUIRED_DESCRIPTOR`.
-pub const REQUIRED: &str = "Required";
+pub const REQUIRED: &str = msg!("Required");
 
 /// `.tagPopout { max-width: 22rem; padding: 0.75rem }`.
 const POPOUT_MAX_WIDTH: f32 = 352.0;
@@ -42,7 +43,7 @@ const HINT_LINE: f32 = 16.0;
 /// `TAG_LIMIT_DESCRIPTOR`.
 #[must_use]
 pub fn limit_hint(count: usize) -> String {
-    format!("You can pick up to {count} tags.")
+    tf!(msg!("You can pick up to {count} tags."), count = count)
 }
 
 /// A tag of the picker.
@@ -130,7 +131,7 @@ pub fn bar<'a, M: Clone + 'a>(
     on: impl Fn(Message) -> M + 'a,
 ) -> Element<'a, M> {
     let add = popout::trigger(
-        small_button(Some(IconName::TagBold), ADD_TAGS, None, None, false, 4.0),
+        small_button(Some(IconName::TagBold), t(ADD_TAGS), None, None, false, 4.0),
         on_open,
     );
     let mut row = Row::new().spacing(GAP).align_y(Center).push(add);
@@ -143,7 +144,7 @@ pub fn bar<'a, M: Clone + 'a>(
         ));
     }
     if show_required(model) {
-        row = row.push(hint(REQUIRED.to_owned()));
+        row = row.push(hint(t(REQUIRED).to_owned()));
     }
     container(row.wrap().vertical_spacing(GAP))
         .padding(Padding {

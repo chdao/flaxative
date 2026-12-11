@@ -1,0 +1,76 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: tok\n"
+"X-Generator: cargo xtask i18n sync\n"
+"X-Source-Commit: d44075ebbdb4eaa89d87f38da4d1e357e50f7b12\n"
+
+msgid "Accept"
+msgstr "o lon e ni"
+
+msgid "Block"
+msgstr "o pake"
+
+msgid "Blocked"
+msgstr "jan pake"
+
+msgid "Blur"
+msgstr "lukin pi pona ala"
+
+msgid "Convert"
+msgstr "o ante"
+
+msgid "Delete"
+msgstr "o weka"
+
+msgid "Disconnect"
+msgstr "o tawa weka"
+
+msgid "Display"
+msgstr "lukin"
+
+msgctxt "chat-settings-section"
+msgid "Display"
+msgstr "lukin"
+
+msgid "Input"
+msgstr "kama"
+
+msgid "Invite"
+msgstr "o kama e jan"
+
+msgid "Message"
+msgstr "toki"
+
+msgid "Mute"
+msgstr "o pini e sona sin"
+
+msgctxt "playback-control-action"
+msgid "Mute"
+msgstr "o pini e kalama"
+
+msgid "Muted"
+msgstr "kalama li pini"
+
+msgid "Next"
+msgstr "o tawa sinpin"
+
+msgid "Preview"
+msgstr "lukin lili"
+
+msgid "Show in folder"
+msgstr "o lukin e poki lipu"
+
+msgid "Transfer community ownership"
+msgstr "o pana e lawa kulupu"
+
+msgid "Transfer ownership"
+msgstr "o pana e lawa"
+
+msgctxt "playback-control-action"
+msgid "Unmute"
+msgstr "o open e kalama"
+
+msgid "Zoom"
+msgstr "suli lukin"

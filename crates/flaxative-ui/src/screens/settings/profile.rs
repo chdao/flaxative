@@ -130,46 +130,48 @@ use crate::theme::palette;
 use crate::widgets::text_input::{error_text, field, synced};
 use crate::widgets::{button as buttons, color_field, form, modal, rich_field};
 use flaxative_core::selectors::cosmetics::personal_card;
+use flaxative_i18n::{msg, t, tf};
 
 /// `PROFILE_CUSTOMIZATION_DESCRIPTOR` (`UserMessageDescriptors.ts:236`): the section's title.
-pub const PROFILE_CUSTOMIZATION: &str = "Profile customization";
+pub const PROFILE_CUSTOMIZATION: &str = msg!("Profile customization");
 /// `EDIT_YOUR_PROFILE_APPEARANCE_AND_SEE_A_LIVE_DESCRIPTOR` (`MyProfileTab.tsx:114`).
-pub const DESCRIPTION: &str = "Edit your profile appearance and see a live preview";
+pub const DESCRIPTION: &str = msg!("Edit your profile appearance and see a live preview");
 /// `PROFILE_TYPE_DESCRIPTOR` (`UserMessageDescriptors.ts:688`): the selector's label.
 pub const PROFILE_TYPE: &str = profile_edit::PROFILE_TYPE;
 /// `SWITCH_BETWEEN_YOUR_GLOBAL_PROFILE_AND_PER_COMMUNITY_DESCRIPTOR`
 /// (`MyProfileIndex.ts:100-103`): the search row's description of "Profile type".
 pub const PROFILE_TYPE_DESCRIPTION: &str =
-    "Switch between your global profile and per-community profiles";
+    msg!("Switch between your global profile and per-community profiles");
 /// `COMMUNITY_NICKNAME_DESCRIPTOR` (`MyProfileTab.tsx:840-862`): the community form's first
 /// field, and its search row.
-pub const COMMUNITY_NICKNAME: &str = "Community nickname";
+pub const COMMUNITY_NICKNAME: &str = msg!("Community nickname");
 /// `CHANGE_YOUR_NICKNAME_FOR_A_COMMUNITY_PROFILE_DESCRIPTOR` (`MyProfileIndex.ts:108-111`):
 /// the search row's description of "Community nickname".
-pub const COMMUNITY_NICKNAME_DESCRIPTION: &str = "Change your nickname for a community profile";
+pub const COMMUNITY_NICKNAME_DESCRIPTION: &str =
+    msg!("Change your nickname for a community profile");
 /// `THIS_NICKNAME_WILL_ONLY_BE_VISIBLE_IN_THIS_COMMUNITY_DESCRIPTOR` (`MyProfileTab.tsx:855-860`):
 /// the community nickname's footer.
-pub const NICKNAME_FOOTER: &str = "This nickname will only be visible in this community";
+pub const NICKNAME_FOOTER: &str = msg!("This nickname will only be visible in this community");
 /// `YOU_CAN_T_CHANGE_YOUR_NICKNAME_HERE_DESCRIPTOR` (`MyProfileTab.tsx:146-153, 855-860`): its
 /// footer without `CHANGE_NICKNAME` (or timed out), the field greyed.
-pub const NICKNAME_NOT_ALLOWED: &str = "You can't change your nickname here";
+pub const NICKNAME_NOT_ALLOWED: &str = msg!("You can't change your nickname here");
 /// The three choices of a community picture (`UserMessageDescriptors.ts:663-675`,
 /// `AvatarUploader.tsx:337-357`, `BannerUploader.tsx:133-152`).
-pub const USE_GLOBAL_PROFILE: &str = "Use global profile";
-pub const USE_CUSTOM_IMAGE: &str = "Use custom image";
-pub const DONT_SHOW: &str = "Don't show";
+pub const USE_GLOBAL_PROFILE: &str = msg!("Use global profile");
+pub const USE_CUSTOM_IMAGE: &str = msg!("Use custom image");
+pub const DONT_SHOW: &str = msg!("Don't show");
 /// The avatar's choices' descriptions, in the order "Use global profile", "Use custom image",
 /// "Don't show" (`AvatarUploader.tsx:30-42`).
 pub const AVATAR_MODE_DESCRIPTIONS: [&str; 3] = [
-    "Show your global profile avatar in this community",
-    "Upload a custom avatar for this community",
-    "Show default avatar, ignoring your global profile",
+    msg!("Show your global profile avatar in this community"),
+    msg!("Upload a custom avatar for this community"),
+    msg!("Show default avatar, ignoring your global profile"),
 ];
 /// The banner's (`BannerUploader.tsx:52-70`).
 pub const BANNER_MODE_DESCRIPTIONS: [&str; 3] = [
-    "Show your global profile banner in this community",
-    "Upload a custom banner for this community",
-    "Show accent color only, ignoring your global profile",
+    msg!("Show your global profile banner in this community"),
+    msg!("Upload a custom banner for this community"),
+    msg!("Show accent color only, ignoring your global profile"),
 ];
 /// The notice without per-community profiles (`MyProfileTab.tsx:902-904`).
 pub const NOT_ENABLED_NOTICE: &str = profile_edit::NOT_ENABLED_NOTICE;
@@ -179,49 +181,57 @@ pub const NOT_ENABLED_NOTICE: &str = profile_edit::NOT_ENABLED_NOTICE;
 #[must_use]
 pub fn customization_title(guild_name: Option<&str>) -> String {
     match guild_name {
-        Some(name) => format!("{PROFILE_CUSTOMIZATION} for {name}"),
-        None => PROFILE_CUSTOMIZATION.to_owned(),
+        Some(name) => tf!(
+            msg!("Profile customization for {selectedGuildName}"),
+            selectedGuildName = name
+        ),
+        None => t(PROFILE_CUSTOMIZATION).to_owned(),
     }
 }
 /// `MyProfileTabUsernameSection.tsx:74`.
-pub const USERNAME: &str = "Username";
+pub const USERNAME: &str = msg!("Username");
 /// `MyProfileTabUsernameSection.tsx:101`.
 pub const CHANGE_USERNAME: &str = flaxative_core::profile_edit::username::CHANGE_USERNAME;
 /// `DISPLAY_NAME_DESCRIPTOR` (`UserMessageDescriptors.ts:251`).
-pub const DISPLAY_NAME: &str = "Display name";
+pub const DISPLAY_NAME: &str = msg!("Display name");
 /// `PRONOUNS_DESCRIPTOR` (`SharedDescriptors.ts:787`).
-pub const PRONOUNS: &str = "Pronouns";
+pub const PRONOUNS: &str = msg!("Pronouns");
 /// `AvatarUploader.tsx:423, 433, 443`.
-pub const AVATAR: &str = "Avatar";
-pub const CHANGE_AVATAR: &str = "Change avatar";
-pub const REMOVE_AVATAR: &str = "Remove avatar";
+pub const AVATAR: &str = msg!("Avatar");
+pub const CHANGE_AVATAR: &str = msg!("Change avatar");
+pub const REMOVE_AVATAR: &str = msg!("Remove avatar");
 /// `BannerUploader.tsx:342, 354, 365`.
-pub const BANNER: &str = "Banner";
-pub const CHANGE_BANNER: &str = "Change banner";
-pub const REMOVE_BANNER: &str = "Remove banner";
+pub const BANNER: &str = msg!("Banner");
+pub const CHANGE_BANNER: &str = msg!("Change banner");
+pub const REMOVE_BANNER: &str = msg!("Remove banner");
 /// `ACCENT_COLOR_DESCRIPTOR` (`UserMessageDescriptors.ts:659`).
-pub const ACCENT_COLOR: &str = "Accent color";
+pub const ACCENT_COLOR: &str = msg!("Accent color");
 /// `CUSTOMIZES_THE_BORDER_AND_BANNER_COLOR_ON_YOUR_DESCRIPTOR` (`AccentColorPicker.tsx:14`).
-pub const ACCENT_COLOR_DESCRIPTION: &str = "Customizes the border and banner color on your profile";
+pub const ACCENT_COLOR_DESCRIPTION: &str =
+    msg!("Customizes the border and banner color on your profile");
 /// `DEFAULT_PROFILE_ACCENT_COLOR` (`AccentColorPicker.tsx:11`): what the field shows while
 /// the accent colour is the default (`null`).
 pub const DEFAULT_ACCENT_COLOR: u32 = 0x0046_41D9;
 /// `ABOUT_ME_DESCRIPTOR` (`UserMessageDescriptors.ts:679`): the bio's label.
-pub const ABOUT_ME: &str = "About me";
+pub const ABOUT_ME: &str = msg!("About me");
 /// `BioEditor.tsx:289`: the line under the bio.
-pub const BIO_DESCRIPTION: &str = "You can use links, emoji, and Markdown.";
+pub const BIO_DESCRIPTION: &str = msg!("You can use links, emoji, and Markdown.");
 /// `CROP_AVATAR_TITLE_DESCRIPTOR`, `AVATAR_CROP_DESCRIPTION_DESCRIPTOR` with the avatar's
 /// recommended minimum (256 × 256), `SAVE_AVATAR_DESCRIPTOR` (`AssetCropModal.tsx:35, 68,
 /// 115`).
-pub const CROP_TITLE: &str = "Crop avatar";
-pub const CROP_DESCRIPTION: &str = "Drag to reposition your avatar and use the scroll wheel or pinch to zoom. The recommended minimum size is 256×256 pixels.";
-pub const SAVE_AVATAR: &str = "Save avatar";
+pub const CROP_TITLE: &str = msg!("Crop avatar");
+pub const CROP_DESCRIPTION: &str = msg!(
+    "Drag to reposition your avatar and use the scroll wheel or pinch to zoom. The recommended minimum size is 256×256 pixels."
+);
+pub const SAVE_AVATAR: &str = msg!("Save avatar");
 /// `CROP_PROFILE_BANNER_TITLE_DESCRIPTOR`, `PROFILE_BANNER_CROP_DESCRIPTION_DESCRIPTOR` with
 /// the banner's recommended minimum (680 × 240), `SAVE_BANNER_DESCRIPTOR`
 /// (`AssetCropModal.tsx:53, 98, 123`; #1096).
-pub const CROP_BANNER_TITLE: &str = "Crop profile banner";
-pub const CROP_BANNER_DESCRIPTION: &str = "Drag to reposition your banner and use the scroll wheel or pinch to zoom. The recommended minimum size is 680×240 pixels (17:6).";
-pub const SAVE_BANNER: &str = "Save banner";
+pub const CROP_BANNER_TITLE: &str = msg!("Crop profile banner");
+pub const CROP_BANNER_DESCRIPTION: &str = msg!(
+    "Drag to reposition your banner and use the scroll wheel or pinch to zoom. The recommended minimum size is 680×240 pixels (17:6)."
+);
+pub const SAVE_BANNER: &str = msg!("Save banner");
 /// `AVATAR_RECOMMENDED_SIZE_LABEL`, `BANNER_MINIMUM_SIZE_LABEL`, `BANNER_ASPECT_RATIO_LABEL`
 /// (`I18nDisplayConstants.ts:73-75`): the source picker's hints (#1097).
 pub const AVATAR_RECOMMENDED_SIZE: &str = "512×512px";
@@ -229,37 +239,35 @@ pub const BANNER_MINIMUM_SIZE: &str = "680×240px";
 pub const BANNER_ASPECT_RATIO: &str = "17:6";
 /// `FAILED_TO_CROP_AVATAR_PLEASE_TRY_AGAIN_DESCRIPTOR`,
 /// `FAILED_TO_CROP_BANNER_PLEASE_TRY_AGAIN_DESCRIPTOR`: the crop error's fallback body.
-pub const CROP_AVATAR_FAILED: &str = "Failed to crop avatar. Try again.";
-pub const CROP_BANNER_FAILED: &str = "Failed to crop banner. Try again.";
+pub const CROP_AVATAR_FAILED: &str = msg!("Failed to crop avatar. Try again.");
+pub const CROP_BANNER_FAILED: &str = msg!("Failed to crop banner. Try again.");
 /// The member cosmetics card (spec §5.8, the plan's strings).
-pub const NAME_STYLE: &str = "Name style";
-pub const USE_IN_ALL_MY_COMMUNITIES: &str = "Use in all my communities";
+pub const NAME_STYLE: &str = msg!("Name style");
+pub const USE_IN_ALL_MY_COMMUNITIES: &str = msg!("Use in all my communities");
 /// Profile local time (#1094; `MP/my_profile_tab/TimezoneProfileSettings.tsx`): the row's
 /// title and line, its button, and the modal's strings ("Fluxer" is the instance's product
 /// name, `RuntimeConfig.productName`).
-pub const PROFILE_LOCAL_TIME: &str = "Profile local time";
-pub const LOCAL_TIME_SUMMARY: &str = "Set your time zone once so Fluxer can keep your UTC offset \
-                                      current when daylight saving time changes. Other people \
-                                      can only see your UTC offset, not your exact time zone \
-                                      identifier.";
-pub const EDIT_LOCAL_TIME: &str = "Edit profile local time";
-pub const TIME_ZONE: &str = "Time zone";
-pub const SEARCH_TIME_ZONES: &str = "Search time zones";
-pub const NOT_SET: &str = "Not set";
+pub const PROFILE_LOCAL_TIME: &str = msg!("Profile local time");
+pub const LOCAL_TIME_SUMMARY: &str = msg!(
+    "Set your time zone once so Fluxer can keep your UTC offset current when daylight saving time changes. Other people can only see your UTC offset, not your exact time zone identifier."
+);
+pub const EDIT_LOCAL_TIME: &str = msg!("Edit profile local time");
+pub const TIME_ZONE: &str = msg!("Time zone");
+pub const SEARCH_TIME_ZONES: &str = msg!("Search time zones");
+pub const NOT_SET: &str = msg!("Not set");
 pub const TIME_ZONE_HELP: &str =
-    "Choose the time zone Fluxer uses to calculate your UTC offset for profile local time.";
-pub const TIME_ZONE_PRIVACY_NOTE: &str = "Other people can only see your current UTC offset when \
-     you choose to share profile local time. They do not see your exact time zone identifier, \
-     such as America/New_York. Fluxer stores that identifier only so the offset can update \
-     automatically when daylight saving time changes.";
-pub const EVERYONE: &str = "Everyone";
+    msg!("Choose the time zone Fluxer uses to calculate your UTC offset for profile local time.");
+pub const TIME_ZONE_PRIVACY_NOTE: &str = msg!(
+    "Other people can only see your current UTC offset when you choose to share profile local time. They do not see your exact time zone identifier, such as America/New_York. Fluxer stores that identifier only so the offset can update automatically when daylight saving time changes."
+);
+pub const EVERYONE: &str = msg!("Everyone");
 pub const EVERYONE_DESCRIPTION: &str =
-    "Allow anyone who can view your full profile to see your local time";
-pub const FRIENDS: &str = "Friends";
-pub const FRIENDS_DESCRIPTION: &str = "Allow your friends to see your local time";
-pub const COMMUNITY_MEMBERS: &str = "Community members";
+    msg!("Allow anyone who can view your full profile to see your local time");
+pub const FRIENDS: &str = msg!("Friends");
+pub const FRIENDS_DESCRIPTION: &str = msg!("Allow your friends to see your local time");
+pub const COMMUNITY_MEMBERS: &str = msg!("Community members");
 pub const COMMUNITY_MEMBERS_DESCRIPTION: &str =
-    "Allow members from communities you're in to see your local time";
+    msg!("Allow members from communities you're in to see your local time");
 /// The refused-image alert's button, as the community Overview's alert.
 pub const CLOSE: &str = crate::screens::main::message_actions::confirm::CLOSE;
 
@@ -990,11 +998,19 @@ pub fn upload_hint(
             } else {
                 overview::STATIC_FORMATS
             };
-            format!("{formats}. Max {max}. Recommended: {AVATAR_RECOMMENDED_SIZE}")
+            tf!(
+                msg!("{formats}. Max {maxSize}. Recommended: {recommendedSize}"),
+                formats = formats,
+                maxSize = max,
+                recommendedSize = AVATAR_RECOMMENDED_SIZE
+            )
         }
-        ImageSlot::Banner => format!(
-            "{}. Max {max}. Minimum: {BANNER_MINIMUM_SIZE} ({BANNER_ASPECT_RATIO})",
-            overview::ANIMATED_FORMATS
+        ImageSlot::Banner => tf!(
+            msg!("{formats}. Max {maxSize}. Minimum: {minimumSize} ({aspectRatio})"),
+            formats = overview::ANIMATED_FORMATS,
+            maxSize = max,
+            minimumSize = BANNER_MINIMUM_SIZE,
+            aspectRatio = BANNER_ASPECT_RATIO
         ),
     }
 }
@@ -1179,7 +1195,7 @@ fn cropping(state: &mut State, file_id: u64, progress: Progress) -> Outcome {
                 ImageSlot::Avatar => CROP_AVATAR_FAILED,
                 ImageSlot::Banner => CROP_BANNER_FAILED,
             };
-            state.crop_error = Some(error.message(fallback));
+            state.crop_error = Some(error.message(t(fallback)));
             Outcome::None
         }
     }
@@ -1397,8 +1413,8 @@ pub fn over<'a, M: Clone + 'a>(
     if let Some(slot) = state.source {
         let limits = flaxative_core::profile_edit::limits(&app.session);
         let title = match slot {
-            ImageSlot::Avatar => CHANGE_AVATAR,
-            ImageSlot::Banner => CHANGE_BANNER,
+            ImageSlot::Avatar => t(CHANGE_AVATAR),
+            ImageSlot::Banner => t(CHANGE_BANNER),
         };
         let gif = gif_allowed(app).then(|| overview::gif_card(app, map(Message::ChooseGif)));
         let card = crate::widgets::asset_source::view(
@@ -1412,15 +1428,15 @@ pub fn over<'a, M: Clone + 'a>(
     }
     if let Some(slot) = state.gif_failed {
         let title = match slot {
-            ImageSlot::Avatar => flaxative_core::profile_edit::images::COULDNT_UPLOAD_AVATAR,
-            ImageSlot::Banner => flaxative_core::profile_edit::images::COULDNT_UPLOAD_BANNER,
+            ImageSlot::Avatar => t(flaxative_core::profile_edit::images::COULDNT_UPLOAD_AVATAR),
+            ImageSlot::Banner => t(flaxative_core::profile_edit::images::COULDNT_UPLOAD_BANNER),
         };
         let card = modal::card(
             title,
             Some(map(Message::DismissGifFailed)),
-            modal::description(overview::INVALID_IMAGE.to_owned()),
+            modal::description(t(overview::INVALID_IMAGE).to_owned()),
             vec![
-                buttons::primary(CLOSE)
+                buttons::primary(t(CLOSE))
                     .on_press(map(Message::DismissGifFailed))
                     .into(),
             ],
@@ -1430,11 +1446,11 @@ pub fn over<'a, M: Clone + 'a>(
     }
     if let Some(error) = &state.crop_error {
         let card = modal::card(
-            animated_crop::CROP_FAILED_TITLE,
+            t(animated_crop::CROP_FAILED_TITLE),
             Some(map(Message::DismissCropError)),
             modal::description(error.clone()),
             vec![
-                buttons::primary(CLOSE)
+                buttons::primary(t(CLOSE))
                     .on_press(map(Message::DismissCropError))
                     .into(),
             ],
@@ -1444,8 +1460,12 @@ pub fn over<'a, M: Clone + 'a>(
     }
     if let Some(open) = &state.crop {
         let (title, description, save) = match open.slot {
-            ImageSlot::Avatar => (CROP_TITLE, CROP_DESCRIPTION, SAVE_AVATAR),
-            ImageSlot::Banner => (CROP_BANNER_TITLE, CROP_BANNER_DESCRIPTION, SAVE_BANNER),
+            ImageSlot::Avatar => (t(CROP_TITLE), t(CROP_DESCRIPTION), t(SAVE_AVATAR)),
+            ImageSlot::Banner => (
+                t(CROP_BANNER_TITLE),
+                t(CROP_BANNER_DESCRIPTION),
+                t(SAVE_BANNER),
+            ),
         };
         let busy = open.busy.as_ref().map(animated_crop::progress_label);
         let card =
@@ -1465,11 +1485,11 @@ pub fn over<'a, M: Clone + 'a>(
     // "About me is too long" (`BioEditor.tsx:29-36, 106-112`): a pick that does not fit.
     if too_long(app) {
         let card = modal::card(
-            TOO_LONG_TITLE,
+            t(TOO_LONG_TITLE),
             Some(map(Message::BioTooLongDismissed)),
-            modal::description(TOO_LONG_BODY.to_owned()),
+            modal::description(t(TOO_LONG_BODY).to_owned()),
             vec![
-                buttons::primary(CLOSE)
+                buttons::primary(t(CLOSE))
                     .on_press(map(Message::BioTooLongDismissed))
                     .into(),
             ],
@@ -1483,7 +1503,7 @@ pub fn over<'a, M: Clone + 'a>(
             Some(map(Message::DismissNotice)),
             modal::description(notice.message()),
             vec![
-                buttons::primary(CLOSE)
+                buttons::primary(t(CLOSE))
                     .on_press(map(Message::DismissNotice))
                     .into(),
             ],
@@ -1615,15 +1635,15 @@ pub fn view<'a>(
 }
 
 /// "Community tag" (#1530): the section's title and its line.
-pub const COMMUNITY_TAG: &str = "Community tag";
+pub const COMMUNITY_TAG: &str = msg!("Community tag");
 pub const COMMUNITY_TAG_DESCRIPTION: &str =
-    "Wear the tag of one of your communities after your name, everywhere.";
+    msg!("Wear the tag of one of your communities after your name, everywhere.");
 /// The row that wears none.
-pub const NO_TAG: &str = "None";
+pub const NO_TAG: &str = msg!("None");
 /// Shown when no community of the user's has a tag.
-pub const NO_TAGGED_COMMUNITIES: &str = "None of your communities has a tag yet.";
+pub const NO_TAGGED_COMMUNITIES: &str = msg!("None of your communities has a tag yet.");
 /// Under the rows while the connection is not live.
-pub const TAG_NOT_LIVE: &str = "You can change this once you're connected again.";
+pub const TAG_NOT_LIVE: &str = msg!("You can change this once you're connected again.");
 /// The height of a "Community tag" row.
 const TAG_ROW_HEIGHT: f32 = 40.0;
 const TAG_ICON: f32 = 24.0;
@@ -1682,7 +1702,7 @@ pub fn community_tag<'a>(app: &App, media: &media::State) -> Option<Element<'a, 
     };
     let mut rows = iced::widget::Column::new().spacing(2).push(row_of(
         None,
-        text(NO_TAG)
+        text(t(NO_TAG))
             .size(form::BODY_SIZE)
             .line_height(iced::Pixels(form::BODY_LINE_HEIGHT))
             .into(),
@@ -1738,10 +1758,10 @@ pub fn community_tag<'a>(app: &App, media: &media::State) -> Option<Element<'a, 
         .spacing(DARK.spacing.s2)
         .push(rows);
     if model.options.is_empty() {
-        content = content.push(form::body_text(NO_TAGGED_COMMUNITIES));
+        content = content.push(form::body_text(t(NO_TAGGED_COMMUNITIES)));
     }
     if !model.live {
-        content = content.push(form::body_text(TAG_NOT_LIVE));
+        content = content.push(form::body_text(t(TAG_NOT_LIVE)));
     }
     if let Some(error) = model.error {
         content =
@@ -1754,8 +1774,8 @@ pub fn community_tag<'a>(app: &App, media: &media::State) -> Option<Element<'a, 
             );
     }
     Some(form::section(
-        COMMUNITY_TAG,
-        Some(COMMUNITY_TAG_DESCRIPTION),
+        t(COMMUNITY_TAG),
+        Some(t(COMMUNITY_TAG_DESCRIPTION)),
         Some(content.into()),
     ))
 }
@@ -1800,7 +1820,7 @@ pub fn name_style<'a>(
         container(cosmetics_picker::status_line(app, &state.name_style)).width(Fill),
         cosmetics_picker::action(
             app,
-            USE_IN_ALL_MY_COMMUNITIES,
+            t(USE_IN_ALL_MY_COMMUNITIES),
             true,
             cosmetics_picker::can_use_everywhere(&state.name_style, app, None),
             cosmetics_picker::Message::Everywhere,
@@ -1818,7 +1838,7 @@ pub fn name_style<'a>(
                 .color(theme.colors().background_header_secondary),
             ..container::Style::default()
         });
-    Some(form::section(NAME_STYLE, None, Some(card.into())))
+    Some(form::section(t(NAME_STYLE), None, Some(card.into())))
 }
 
 /// The page without its preview: what a view that does not hold the store for its whole
@@ -1853,7 +1873,7 @@ pub const COMMUNITY_LOADING_ID: &str = "settings-profile-community-loading";
 fn scope_selector<'a>(row: &ScopeRow, media: Option<&media::State>) -> Element<'a, Message> {
     let mut choices = vec![form::Choice::new(
         ProfileScope::Global,
-        profile_edit::GLOBAL_PROFILE,
+        t(profile_edit::GLOBAL_PROFILE),
     )];
     choices.extend(row.communities.iter().map(|community| {
         let image = community
@@ -1873,7 +1893,7 @@ fn scope_selector<'a>(row: &ScopeRow, media: Option<&media::State>) -> Element<'
     }));
     // `.label.disabled`: the label greys with the field.
     let alpha = if row.disabled { 0.5 } else { 1.0 };
-    let title = text(PROFILE_TYPE)
+    let title = text(t(PROFILE_TYPE))
         .size(LABEL_SIZE)
         .line_height(Pixels(LABEL_LINE_HEIGHT))
         .font(FONT_SANS_MEDIUM)
@@ -1882,7 +1902,7 @@ fn scope_selector<'a>(row: &ScopeRow, media: Option<&media::State>) -> Element<'
         });
     let select = form::select(&choices, Some(&row.selected), Message::Scope).disabled(row.disabled);
     let line = matches!(row.selected, ProfileScope::Community(_))
-        .then(|| note(profile_edit::EDITING_COMMUNITY_PROFILE));
+        .then(|| note(t(profile_edit::EDITING_COMMUNITY_PROFILE)));
     column![title, select]
         .push(line)
         .spacing(LABEL_GAP)
@@ -1909,8 +1929,8 @@ fn community_body<'a>(
                 .into()
         }
         CommunityPage::Failed => row![
-            note(COMMUNITY_LOAD_FAILED),
-            small(TRY_AGAIN, false, Some(Message::RetryCommunity)),
+            note(t(COMMUNITY_LOAD_FAILED)),
+            small(t(TRY_AGAIN), false, Some(Message::RetryCommunity)),
         ]
         .spacing(BADGE_ITEM_GAP)
         .align_y(Center)
@@ -1931,25 +1951,25 @@ fn community_rows<'a>(form: &CommunityForm, bio: Element<'a, Message>) -> Elemen
     let per_guild = form.rights.per_guild;
     let nick = column![
         field(
-            COMMUNITY_NICKNAME,
+            t(COMMUNITY_NICKNAME),
             synced(&form.nick_placeholder, &form.nick)
                 .on_input_maybe((open && form.can_change_nick).then_some(Message::Nick)),
             form.errors.nick.clone(),
         ),
         note(if form.can_change_nick {
-            NICKNAME_FOOTER
+            t(NICKNAME_FOOTER)
         } else {
-            NICKNAME_NOT_ALLOWED
+            t(NICKNAME_NOT_ALLOWED)
         }),
     ]
     .spacing(LABEL_GAP);
     let pronouns = field(
-        PRONOUNS,
+        t(PRONOUNS),
         synced("", &form.pronouns).on_input_maybe(open.then_some(Message::CommunityPronouns)),
         form.errors.pronouns.clone(),
     );
     let notice = (!per_guild).then(|| {
-        crate::screens::settings::system_shortcuts::warning_alert(None, NOT_ENABLED_NOTICE, None)
+        crate::screens::settings::system_shortcuts::warning_alert(None, t(NOT_ENABLED_NOTICE), None)
     });
     let accent = Column::new()
         .push(
@@ -1957,8 +1977,8 @@ fn community_rows<'a>(form: &CommunityForm, bio: Element<'a, Message>) -> Elemen
                 form.accent_color.unwrap_or(DEFAULT_ACCENT_COLOR),
                 Message::CommunityAccent,
             )
-            .label(ACCENT_COLOR)
-            .description(ACCENT_COLOR_DESCRIPTION)
+            .label(t(ACCENT_COLOR))
+            .description(t(ACCENT_COLOR_DESCRIPTION))
             .reset_to(DEFAULT_ACCENT_COLOR, Message::CommunityAccentReset)
             .disabled(!open || !per_guild),
         )
@@ -1985,30 +2005,34 @@ fn mode_row<'a>(slot: ImageSlot, form: &CommunityForm) -> Element<'a, Message> {
     let open = form.locked.is_none();
     let (title, mode, has_picture, custom, descriptions, change, remove, error) = match slot {
         ImageSlot::Avatar => (
-            AVATAR,
+            t(AVATAR),
             form.avatar,
             form.has_avatar,
             form.rights.custom_avatar(),
             AVATAR_MODE_DESCRIPTIONS,
-            CHANGE_AVATAR,
-            REMOVE_AVATAR,
+            t(CHANGE_AVATAR),
+            t(REMOVE_AVATAR),
             form.errors.avatar.clone(),
         ),
         ImageSlot::Banner => (
-            BANNER,
+            t(BANNER),
             form.banner,
             form.has_banner,
             form.rights.custom_banner(),
             BANNER_MODE_DESCRIPTIONS,
-            CHANGE_BANNER,
-            REMOVE_BANNER,
+            t(CHANGE_BANNER),
+            t(REMOVE_BANNER),
             form.errors.banner.clone(),
         ),
     };
     let options = [
-        (AssetMode::Inherit, USE_GLOBAL_PROFILE, descriptions[0]),
-        (AssetMode::Custom, USE_CUSTOM_IMAGE, descriptions[1]),
-        (AssetMode::Unset, DONT_SHOW, descriptions[2]),
+        (
+            AssetMode::Inherit,
+            t(USE_GLOBAL_PROFILE),
+            t(descriptions[0]),
+        ),
+        (AssetMode::Custom, t(USE_CUSTOM_IMAGE), t(descriptions[1])),
+        (AssetMode::Unset, t(DONT_SHOW), t(descriptions[2])),
     ]
     .map(|(value, label, description)| form::RadioOption {
         value,
@@ -2092,8 +2116,8 @@ fn layout<'a>(
     // place (#1099); in a community scope with its own wording for the email.
     let section = match &panel.community {
         None => form::section(
-            PROFILE_CUSTOMIZATION,
-            Some(page.locked.unwrap_or(DESCRIPTION)),
+            t(PROFILE_CUSTOMIZATION),
+            Some(page.locked.unwrap_or_else(|| t(DESCRIPTION))),
             Some(beside(
                 rows(page, bio_row(&panel.bio, live)),
                 preview,
@@ -2112,9 +2136,10 @@ fn layout<'a>(
                             ProfileScope::Community(choice.guild_id) == panel.scope.selected
                         })
                         .map(|choice| choice.name.clone()),
+                    // `page.locked` is translated: compare with the translation.
                     page.locked.map(|line| {
-                        if line == profile_edit::CONFIRM_EMAIL_TO_EDIT {
-                            profile_edit::CONFIRM_EMAIL_TO_EDIT_COMMUNITY
+                        if line == t(profile_edit::CONFIRM_EMAIL_TO_EDIT) {
+                            t(profile_edit::CONFIRM_EMAIL_TO_EDIT_COMMUNITY)
                         } else {
                             line
                         }
@@ -2123,7 +2148,7 @@ fn layout<'a>(
             };
             form::section(
                 &customization_title(name.as_deref()),
-                Some(locked.unwrap_or(DESCRIPTION)),
+                Some(locked.unwrap_or_else(|| t(DESCRIPTION))),
                 Some(community_body(
                     community,
                     bio_row(&panel.bio, live),
@@ -2140,7 +2165,7 @@ fn layout<'a>(
     match page.unclaimed {
         Some(message) => column![
             crate::screens::settings::system_shortcuts::warning_alert(
-                Some(profile_edit::UNCLAIMED_ACCOUNT),
+                Some(t(profile_edit::UNCLAIMED_ACCOUNT)),
                 message,
                 None,
             ),
@@ -2159,13 +2184,13 @@ fn rows<'a>(page: &ProfilePage, bio: Element<'a, Message>) -> Element<'a, Messag
     column![
         username_row(page),
         field(
-            DISPLAY_NAME,
+            t(DISPLAY_NAME),
             synced(display_name_placeholder(page), &page.global_name)
                 .on_input_maybe(open.then_some(Message::GlobalName)),
             page.errors.global_name.clone(),
         ),
         field(
-            PRONOUNS,
+            t(PRONOUNS),
             synced("", &page.pronouns).on_input_maybe(open.then_some(Message::Pronouns)),
             page.errors.pronouns.clone(),
         ),
@@ -2178,8 +2203,8 @@ fn rows<'a>(page: &ProfilePage, bio: Element<'a, Message>) -> Element<'a, Messag
                     page.accent_color.unwrap_or(DEFAULT_ACCENT_COLOR),
                     Message::AccentColor,
                 )
-                .label(ACCENT_COLOR)
-                .description(ACCENT_COLOR_DESCRIPTION)
+                .label(t(ACCENT_COLOR))
+                .description(t(ACCENT_COLOR_DESCRIPTION))
                 .reset_to(DEFAULT_ACCENT_COLOR, Message::AccentReset)
                 .disabled(!open),
             )
@@ -2261,7 +2286,7 @@ fn username_row<'a>(page: &ProfilePage) -> Element<'a, Message> {
     let actions = row![name]
         .push(page.username.can_change.then(|| {
             small(
-                CHANGE_USERNAME,
+                t(CHANGE_USERNAME),
                 true,
                 page.locked.is_none().then_some(Message::ChangeUsername),
             )
@@ -2270,7 +2295,7 @@ fn username_row<'a>(page: &ProfilePage) -> Element<'a, Message> {
         .align_y(Center);
     // `.actions { margin-bottom: 0.75rem }`.
     column![
-        label(USERNAME),
+        label(t(USERNAME)),
         container(actions).padding(iced::Padding {
             bottom: BUTTONS_BOTTOM,
             ..iced::Padding::ZERO
@@ -2284,13 +2309,13 @@ fn username_row<'a>(page: &ProfilePage) -> Element<'a, Message> {
 /// its line and "Edit profile local time", which opens [`local_time_modal`].
 fn local_time_row<'a>(page: &ProfilePage) -> Element<'a, Message> {
     form::section(
-        PROFILE_LOCAL_TIME,
-        Some(LOCAL_TIME_SUMMARY),
+        t(PROFILE_LOCAL_TIME),
+        Some(t(LOCAL_TIME_SUMMARY)),
         Some(
             Column::new()
                 .push(
                     container(small(
-                        EDIT_LOCAL_TIME,
+                        t(EDIT_LOCAL_TIME),
                         false,
                         page.locked.is_none().then_some(Message::OpenLocalTime),
                     ))
@@ -2312,7 +2337,7 @@ pub fn local_time_modal<'a>(page: &ProfilePage) -> Element<'a, Message> {
     use fluxer_proto::{
         PROFILE_FIELD_EVERYONE, PROFILE_FIELD_FRIENDS, PROFILE_FIELD_MUTUAL_GUILDS,
     };
-    let mut choices = vec![form::Choice::new(None, NOT_SET)];
+    let mut choices = vec![form::Choice::new(None, t(NOT_SET))];
     choices.extend(TIME_ZONES.iter().map(|zone| {
         form::Choice::new(Some(zone.name.to_owned()), zone.label).keywords(zone.search)
     }));
@@ -2322,9 +2347,9 @@ pub fn local_time_modal<'a>(page: &ProfilePage) -> Element<'a, Message> {
             .map_or_else(|| saved.to_owned(), |zone| zone.name.to_owned())
     });
     let picker = column![
-        label(TIME_ZONE),
+        label(t(TIME_ZONE)),
         form::select(&choices, Some(&selected), Message::TimeZone),
-        note(TIME_ZONE_HELP),
+        note(t(TIME_ZONE_HELP)),
     ]
     .spacing(LABEL_GAP);
     let set = page.timezone.is_some();
@@ -2342,22 +2367,22 @@ pub fn local_time_modal<'a>(page: &ProfilePage) -> Element<'a, Message> {
     };
     let switches = column![
         switch(
-            EVERYONE,
-            EVERYONE_DESCRIPTION,
+            t(EVERYONE),
+            t(EVERYONE_DESCRIPTION),
             PROFILE_FIELD_EVERYONE,
             set && everyone,
             set,
         ),
         switch(
-            FRIENDS,
-            FRIENDS_DESCRIPTION,
+            t(FRIENDS),
+            t(FRIENDS_DESCRIPTION),
             PROFILE_FIELD_FRIENDS,
             set && (everyone || has(PROFILE_FIELD_FRIENDS)),
             set && !everyone,
         ),
         switch(
-            COMMUNITY_MEMBERS,
-            COMMUNITY_MEMBERS_DESCRIPTION,
+            t(COMMUNITY_MEMBERS),
+            t(COMMUNITY_MEMBERS_DESCRIPTION),
             PROFILE_FIELD_MUTUAL_GUILDS,
             set && (everyone || has(PROFILE_FIELD_MUTUAL_GUILDS)),
             set && !everyone,
@@ -2365,13 +2390,13 @@ pub fn local_time_modal<'a>(page: &ProfilePage) -> Element<'a, Message> {
     ]
     .spacing(16);
     let content = column![
-        modal::description(TIME_ZONE_PRIVACY_NOTE.to_owned()),
+        modal::description(t(TIME_ZONE_PRIVACY_NOTE).to_owned()),
         picker,
         switches,
     ]
     .spacing(16);
     modal::card(
-        PROFILE_LOCAL_TIME,
+        t(PROFILE_LOCAL_TIME),
         Some(Message::CloseLocalTime),
         content.into(),
         Vec::new(),
@@ -2382,18 +2407,22 @@ pub fn local_time_modal<'a>(page: &ProfilePage) -> Element<'a, Message> {
 fn avatar_row<'a>(page: &ProfilePage) -> Element<'a, Message> {
     let open = page.locked.is_none();
     let mut buttons = vec![small(
-        CHANGE_AVATAR,
+        t(CHANGE_AVATAR),
         true,
         open.then_some(Message::Change(ImageSlot::Avatar)),
     )];
     if page.has_avatar {
         buttons.push(small(
-            REMOVE_AVATAR,
+            t(REMOVE_AVATAR),
             false,
             open.then_some(Message::Remove(ImageSlot::Avatar)),
         ));
     }
-    uploader(AVATAR, buttons, page.errors.avatar.clone().map(error_text))
+    uploader(
+        t(AVATAR),
+        buttons,
+        page.errors.avatar.clone().map(error_text),
+    )
 }
 
 /// `BannerUploader` with `hideUploadWhenMissingEntitlement`: without the grant, no "Change
@@ -2403,25 +2432,25 @@ fn banner_row<'a>(page: &ProfilePage) -> Element<'a, Message> {
     let mut buttons = Vec::new();
     if page.limits.banner {
         buttons.push(small(
-            CHANGE_BANNER,
+            t(CHANGE_BANNER),
             true,
             open.then_some(Message::Change(ImageSlot::Banner)),
         ));
     }
     if page.has_banner {
         buttons.push(small(
-            REMOVE_BANNER,
+            t(REMOVE_BANNER),
             false,
             open.then_some(Message::Remove(ImageSlot::Banner)),
         ));
     }
-    let sentence = (!page.limits.banner).then(|| note(BANNERS_NOT_ENABLED));
+    let sentence = (!page.limits.banner).then(|| note(t(BANNERS_NOT_ENABLED)));
     let error = page.errors.banner.clone().map(error_text);
     let after = match (sentence, error) {
         (Some(sentence), Some(error)) => Some(column![sentence, error].spacing(LABEL_GAP).into()),
         (sentence, error) => sentence.or(error),
     };
-    uploader(BANNER, buttons, after)
+    uploader(t(BANNER), buttons, after)
 }
 
 /// `BioEditor` (`MP/my_profile_tab/BioEditor.tsx`): "About me" as the rich field of `model`
@@ -2429,8 +2458,8 @@ fn banner_row<'a>(page: &ProfilePage) -> Element<'a, Message> {
 /// picker is open for it. Without `live` the field shows its text and takes no input.
 fn bio_row<'a>(model: &BioEditorModel, live: Option<BioLive<'a>>) -> Element<'a, Message> {
     let texts = rich_field::Texts {
-        label: ABOUT_ME,
-        description: BIO_DESCRIPTION,
+        label: t(ABOUT_ME),
+        description: t(BIO_DESCRIPTION),
     };
     let field = match live {
         Some(BioLive { app, state, media }) => rich_field::with_popup(
@@ -2463,15 +2492,15 @@ pub fn badges_view<'a>(
         VISIONARY_NUMBER_NEEDS_VISIONARY,
     };
     let body: Element<'a, Message> = match section {
-        BadgesSection::Loading => note(crate::screens::main::personal_banner::LOADING),
+        BadgesSection::Loading => note(t(crate::screens::main::personal_banner::LOADING)),
         BadgesSection::Failed => row![
-            note(BADGES_LOAD_FAILED),
-            small(TRY_AGAIN, false, Some(Message::RetryBadges)),
+            note(t(BADGES_LOAD_FAILED)),
+            small(t(TRY_AGAIN), false, Some(Message::RetryBadges)),
         ]
         .spacing(BADGE_ITEM_GAP)
         .align_y(Center)
         .into(),
-        BadgesSection::Empty => note(NO_BADGES),
+        BadgesSection::Empty => note(t(NO_BADGES)),
         BadgesSection::Loaded(rows) => Column::with_children(rows.iter().map(|badge| {
             let key = badge.key.clone();
             let switch = iced::widget::toggler(badge.shown).size(20).on_toggle_maybe(
@@ -2495,7 +2524,7 @@ pub fn badges_view<'a>(
             .align_y(Center);
             let mut item = Column::new().spacing(BADGE_ITEM_GAP).push(line);
             if badge.needs_visionary {
-                item = item.push(indented(note(VISIONARY_NUMBER_NEEDS_VISIONARY)));
+                item = item.push(indented(note(t(VISIONARY_NUMBER_NEEDS_VISIONARY))));
             }
             for variant in &badge.variants {
                 let which = variant.variant;
@@ -2525,7 +2554,7 @@ pub fn badges_view<'a>(
         .spacing(BADGE_LIST_GAP)
         .into(),
     };
-    form::section(BADGES, Some(BADGES_DESCRIPTION), Some(body))
+    form::section(t(BADGES), Some(t(BADGES_DESCRIPTION)), Some(body))
 }
 
 /// `content` under the badge's art (`padding-inline-start: 3.25rem`).

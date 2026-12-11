@@ -1,0 +1,45 @@
+Forked
+Overview
+Roles
+Moderation
+EXPRESSIONS
+Soundboard
+Banners
+PEOPLE
+Members
+Invites
+Bans
+Delete community
+Moderation
+Member verification
+Choose what members must have before they can post or DM community members. Members with roles can bypass these checks. For public spaces, we recommend enabling verification.
+None
+No verification is required.
+Low
+Requires a verified email address.
+Medium
+Requires a verified email address and an account that's at least 5 minutes old.
+High
+Requires everything in medium, plus being a member of the community for at least 10 minutes.
+Content filtering
+Automatically screen messages for explicit content in channels not marked for mature content.
+Off
+Let the community self-moderate
+Filter members without roles
+Suggested for most communities
+Filter everyone
+Maximum protection for family-friendly spaces
+2FA requirement
+Require two-factor authentication for moderators before they can ban, kick, time out, or remove messages.
+Require 2FA for moderation actions
+Name banners
+Show members' own banners
+Members can upload a banner of their own and wear it in every community that shows them. Turn this off to show only instance and community banners here. Choices are kept.
+Banners from other communities
+Members can't wear these banners here, and anyone wearing one here loses it. To block a banner, right-click a member who wears it and choose "Block this banner here".
+Aurora
+1560000000000000101
+Remove
+Unknown banner
+1560000000000000301
+Remove

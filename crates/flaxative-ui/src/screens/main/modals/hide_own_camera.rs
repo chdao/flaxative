@@ -19,6 +19,7 @@
 
 use flaxative_core::UserAction;
 use flaxative_core::voice::VoiceSettingChange;
+use flaxative_i18n::{msg, t};
 use iced::widget::text::LineHeight;
 use iced::widget::{button as iced_button, checkbox, column, row, text};
 use iced::{Center, Pixels};
@@ -28,16 +29,18 @@ use crate::theme::{Theme, palette};
 use crate::widgets::{button, modal};
 
 /// The title (`<Trans>Hide your own camera?</Trans>`).
-pub const TITLE: &str = "Hide your own camera?";
+pub const TITLE: &str = msg!("Hide your own camera?");
 /// `Modal.Description`.
-pub const DESCRIPTION: &str = "Turning this off only hides your camera from your own view. \
-                               Others in the call can still see your camera feed.";
+pub const DESCRIPTION: &str = msg!(
+    "Turning this off only hides your camera from your own view. \
+                               Others in the call can still see your camera feed."
+);
 /// The checkbox's label (`<Trans>Don't ask me again</Trans>`).
-pub const DONT_ASK: &str = "Don't ask me again";
+pub const DONT_ASK: &str = msg!("Don't ask me again");
 /// `CANCEL_DESCRIPTOR`.
-pub const CANCEL: &str = "Cancel";
+pub const CANCEL: &str = msg!("Cancel");
 /// `HIDE_DESCRIPTOR`.
-pub const HIDE: &str = "Hide";
+pub const HIDE: &str = msg!("Hide");
 
 /// `.checkboxContainer { gap: 0.5rem }`, `.checkboxLabel { font-size: 0.875rem }`, the
 /// small checkbox.
@@ -105,12 +108,12 @@ pub fn over<'a, M: Clone + 'a>(
 ) -> Element<'a, M> {
     let cancel = wrap(Message::Cancel);
     let card = modal::card(
-        TITLE,
+        t(TITLE),
         None,
         view(*state).map(wrap.clone()),
         vec![
-            button::secondary(CANCEL).on_press(cancel.clone()).into(),
-            button::primary(HIDE)
+            button::secondary(t(CANCEL)).on_press(cancel.clone()).into(),
+            button::primary(t(HIDE))
                 .width(iced::Shrink)
                 .on_press(wrap(Message::Hide))
                 .into(),
@@ -129,7 +132,7 @@ fn view<'a>(state: State) -> Element<'a, Message> {
             .size(CHECKBOX_SIZE)
             .style(palette::checkbox::default),
         iced_button(
-            text(DONT_ASK)
+            text(t(DONT_ASK))
                 .size(LABEL_SIZE)
                 .line_height(LineHeight::Absolute(Pixels(LABEL_LINE)))
         )
@@ -142,7 +145,7 @@ fn view<'a>(state: State) -> Element<'a, Message> {
     ]
     .spacing(CHECKBOX_GAP)
     .align_y(Center);
-    column![modal::description(DESCRIPTION.to_owned()), dont_ask]
+    column![modal::description(t(DESCRIPTION).to_owned()), dont_ask]
         .spacing(CONTENT_GAP)
         .into()
 }

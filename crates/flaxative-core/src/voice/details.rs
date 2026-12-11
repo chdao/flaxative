@@ -27,6 +27,8 @@
 use std::fmt::Write as _;
 use std::time::Duration;
 
+use flaxative_i18n::{msg, t, tf};
+
 use crate::App;
 use crate::effect::{Effect, Effects};
 use crate::event::{CoreEvent, UserAction};
@@ -41,30 +43,30 @@ use crate::voice::{ShareId, Voice};
 pub const POLL_INTERVAL: Duration = Duration::from_secs(1);
 
 /// The panel's title, and the mark's tooltip.
-pub const TITLE: &str = "Stream details";
+pub const TITLE: &str = msg!("Stream details");
 /// The panel's button that copies the rows.
-pub const COPY: &str = "Copy";
+pub const COPY: &str = msg!("Copy");
 
 /// The rows' labels.
-pub const RESOLUTION: &str = "Resolution";
-pub const CAPTURED: &str = "Captured";
-pub const CODEC: &str = "Codec";
-pub const ENCODER: &str = "Encoder";
-pub const DECODER: &str = "Decoder";
-pub const BITRATE: &str = "Bitrate";
-pub const QUALITY_LIMIT: &str = "Quality limit";
-pub const LAYERS: &str = "Layers";
-pub const LAYER_RECEIVED: &str = "Layer received";
-pub const AUDIO: &str = "Audio";
-pub const ROUND_TRIP: &str = "Round trip";
-pub const PACKETS_LOST: &str = "Packets lost";
-pub const JITTER: &str = "Jitter";
-pub const FRAMES_DROPPED: &str = "Frames dropped";
-pub const FREEZES: &str = "Freezes";
+pub const RESOLUTION: &str = msg!("Resolution");
+pub const CAPTURED: &str = msg!("Captured");
+pub const CODEC: &str = msg!("Codec");
+pub const ENCODER: &str = msg!("Encoder");
+pub const DECODER: &str = msg!("Decoder");
+pub const BITRATE: &str = msg!("Bitrate");
+pub const QUALITY_LIMIT: &str = msg!("Quality limit");
+pub const LAYERS: &str = msg!("Layers");
+pub const LAYER_RECEIVED: &str = msg!("Layer received");
+pub const AUDIO: &str = msg!("Audio");
+pub const ROUND_TRIP: &str = msg!("Round trip");
+pub const PACKETS_LOST: &str = msg!("Packets lost");
+pub const JITTER: &str = msg!("Jitter");
+pub const FRAMES_DROPPED: &str = msg!("Frames dropped");
+pub const FREEZES: &str = msg!("Freezes");
 
 /// The sentence under a software encoder that runs where a hardware one was expected and
 /// nothing said why.
-const SOFTWARE_EXPECTED_HARDWARE: &str = "A hardware encoder was expected for this codec.";
+const SOFTWARE_EXPECTED_HARDWARE: &str = msg!("A hardware encoder was expected for this codec.");
 
 /// Which video a panel is about.
 #[derive(Clone, Debug, PartialEq, Eq, Hash)]
@@ -447,7 +449,7 @@ pub struct DetailRow {
 impl DetailRow {
     fn new(label: &'static str, value: impl Into<String>) -> Self {
         Self {
-            label,
+            label: t(label),
             value: value.into(),
             warning: false,
             note: None,
@@ -468,7 +470,7 @@ impl DetailsModel {
     /// per row, a note indented under its row.
     #[must_use]
     pub fn copy_text(&self) -> String {
-        let mut out = String::from(TITLE);
+        let mut out = String::from(t(TITLE));
         out.push('\n');
         for row in &self.rows {
             let _ = writeln!(out, "{}: {}", row.label, row.value);
@@ -524,6 +526,15 @@ pub const fn codec_label(codec: VideoCodec) -> &'static str {
     }
 }
 
+/// An encoder's or decoder's name and whether it is hardware: `NVENC, hardware`.
+fn hardware_label(name: &str, hardware: bool) -> String {
+    if hardware {
+        tf!("{name}, hardware", name = name)
+    } else {
+        tf!("{name}, software", name = name)
+    }
+}
+
 /// `2560 × 1440`.
 #[must_use]
 pub fn size_label(width: u32, height: u32) -> String {
@@ -548,9 +559,17 @@ pub fn bitrate_of_label(bits_per_second: f64, cap: f64) -> String {
         .strip_suffix(".0")
         .map_or(cap_number.clone(), str::to_owned);
     if unit == cap_unit {
-        format!("{number} of {cap_number} {cap_unit}")
+        tf!(
+            "{number} of {cap}",
+            number = number,
+            cap = format!("{cap_number} {cap_unit}")
+        )
     } else {
-        format!("{number} {unit} of {cap_number} {cap_unit}")
+        tf!(
+            "{number} of {cap}",
+            number = format!("{number} {unit}"),
+            cap = format!("{cap_number} {cap_unit}")
+        )
     }
 }
 
@@ -670,18 +689,15 @@ pub fn sent_rows(
             .map(|top| (top.encoder.clone(), top.hardware))
     });
     if let Some((name, hardware)) = encoder {
-        let mut row = DetailRow::new(
-            ENCODER,
-            format!("{name}, {}", if hardware { "hardware" } else { "software" }),
-        );
+        let mut row = DetailRow::new(ENCODER, hardware_label(&name, hardware));
         if context.hardware_expected && !hardware {
             row.warning = true;
             row.note = Some(match &context.given_up {
-                Some(reason) => format!(
-                    "The hardware encoder was given up: {}.",
-                    reason.trim().trim_end_matches('.')
+                Some(reason) => tf!(
+                    "The hardware encoder was given up: {reason}.",
+                    reason = reason.trim().trim_end_matches('.')
                 ),
-                None => SOFTWARE_EXPECTED_HARDWARE.to_owned(),
+                None => t(SOFTWARE_EXPECTED_HARDWARE).to_owned(),
             });
         }
         rows.push(row);
@@ -714,10 +730,10 @@ pub fn sent_rows(
         rows.push(DetailRow::new(
             QUALITY_LIMIT,
             match top.limitation {
-                QualityLimit::None => "None",
+                QualityLimit::None => t(msg!("None")),
                 QualityLimit::Cpu => "CPU",
-                QualityLimit::Bandwidth => "Bandwidth",
-                QualityLimit::Other => "Other",
+                QualityLimit::Bandwidth => t(msg!("Bandwidth")),
+                QualityLimit::Other => t(msg!("Other")),
             },
         ));
     }
@@ -733,7 +749,11 @@ pub fn sent_rows(
             .collect();
         rows.push(DetailRow::new(
             LAYERS,
-            format!("{} simulcast: {}", layers.len(), sizes.join(", ")),
+            tf!(
+                "{count} simulcast: {sizes}",
+                count = layers.len(),
+                sizes = sizes.join(", ")
+            ),
         ));
     } else {
         let mode = context
@@ -761,16 +781,22 @@ pub fn sent_rows(
                 })
             });
         let carries = |carries: AudioCarries| match carries {
-            AudioCarries::System => "whole system".to_owned(),
-            AudioCarries::Applications(1) => "1 application".to_owned(),
-            AudioCarries::Applications(count) => format!("{count} applications"),
+            AudioCarries::System => t(msg!("whole system")).to_owned(),
+            AudioCarries::Applications(count) => tf!(
+                "{count, plural, one {# application} other {# applications}}",
+                count = count
+            ),
         };
         let value = match audio {
-            ShareAudioInfo::Off => "Off".to_owned(),
-            ShareAudioInfo::Muted(what) => format!("Muted, {}", carries(what)),
+            ShareAudioInfo::Off => t(msg!("Off")).to_owned(),
+            ShareAudioInfo::Muted(what) => tf!("Muted, {audio}", audio = carries(what)),
             ShareAudioInfo::On(what) => match bitrate {
-                Some(bits) => format!("On, {}, {}", bitrate_label(bits), carries(what)),
-                None => format!("On, {}", carries(what)),
+                Some(bits) => tf!(
+                    "On, {bitrate}, {audio}",
+                    bitrate = bitrate_label(bits),
+                    audio = carries(what)
+                ),
+                None => tf!("On, {audio}", audio = carries(what)),
             },
         };
         rows.push(DetailRow::new(AUDIO, value));
@@ -807,10 +833,11 @@ pub fn received_rows(before: Option<&ReceivedStats>, now: &ReceivedStats) -> Vec
             .map(|(frames, seconds)| per_second(frames, seconds));
         let size = size_label(now.width, now.height);
         let value = match (decoded, received) {
-            (Some(decoded), Some(received)) if (received - decoded).abs() >= 1.0 => format!(
-                "{size}, {} decoded of {} received",
-                fps_label(decoded),
-                fps_label(received)
+            (Some(decoded), Some(received)) if (received - decoded).abs() >= 1.0 => tf!(
+                "{size}, {decoded} decoded of {received} received",
+                size = size,
+                decoded = fps_label(decoded),
+                received = fps_label(received)
             ),
             (Some(fps), _) | (None, Some(fps)) => format!("{size}, {}", fps_label(fps)),
             (None, None) => size,
@@ -824,11 +851,7 @@ pub fn received_rows(before: Option<&ReceivedStats>, now: &ReceivedStats) -> Vec
     if !now.decoder.is_empty() {
         rows.push(DetailRow::new(
             DECODER,
-            format!(
-                "{}, {}",
-                now.decoder,
-                if now.hardware { "hardware" } else { "software" }
-            ),
+            hardware_label(&now.decoder, now.hardware),
         ));
     }
     if let Some((bytes, seconds)) = delta(|stats| stats.bytes_received) {
@@ -863,10 +886,10 @@ pub fn received_rows(before: Option<&ReceivedStats>, now: &ReceivedStats) -> Vec
     {
         rows.push(DetailRow::new(
             LAYER_RECEIVED,
-            format!(
-                "{} of {}",
-                size_label(now.width, now.height),
-                size_label(width, height)
+            tf!(
+                "{received} of {published}",
+                received = size_label(now.width, now.height),
+                published = size_label(width, height)
             ),
         ));
     }

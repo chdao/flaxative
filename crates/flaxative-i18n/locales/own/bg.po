@@ -1,0 +1,2752 @@
+# Machine translated for Flaxative, not reviewed by a native speaker.
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: bg\n"
+
+msgid " - Camera on"
+msgstr " - Камерата е включена"
+
+msgid "\"Themes\""
+msgstr "„Теми“"
+
+msgid "#000000, rgb(...), red"
+msgstr "#000000, rgb(...), red"
+
+msgid "+{count} more"
+msgstr "+още {count}"
+
+msgid "1 to 4 letters or digits."
+msgstr "От 1 до 4 букви или цифри."
+
+msgid "3 Billion Devices Run Fluxer."
+msgstr "3 милиарда устройства работят с Fluxer."
+
+msgid "9/10 dentists recommend Fluxer."
+msgstr "9 от 10 зъболекари препоръчват Fluxer."
+
+msgid "A hardware encoder was expected for this codec."
+msgstr "За този кодек се очакваше хардуерен енкодер."
+
+msgid "A small panel shows who is in your call and who is talking while another app is in front."
+msgstr "Малък панел показва кой е в разговора ти и кой говори, докато друго приложение е отпред."
+
+msgid "A tag has at most 4 characters."
+msgstr "Етикетът може да е най-много 4 знака."
+
+msgid "AV1 (turned off in settings)"
+msgstr "AV1 (изключен в настройките)"
+
+msgid "Add Reaction"
+msgstr "Добавяне на реакция"
+
+msgid "Add a game"
+msgstr "Добавяне на игра"
+
+msgid "Add a shortcut"
+msgstr "Добавяне на клавишна комбинация"
+
+msgid "Add passkeys in the web app."
+msgstr "Добави ключове за достъп в уеб приложението."
+
+msgid "Add shortcut"
+msgstr "Добавяне на клавишна комбинация"
+
+msgid "Added"
+msgstr "Добавено"
+
+msgid "Adjust each setting yourself: noise suppression, echo cancellation, and gain."
+msgstr "Настрой всяка настройка сам: потискане на шума, потискане на ехото и усилване."
+
+msgid "Adjust playback speed in"
+msgstr "Настрой скоростта на възпроизвеждане в"
+
+msgid "Admins paused invites — you can't join right now."
+msgstr "Администраторите спряха поканите — в момента не можеш да се присъединиш."
+
+msgid "After careful consideration, we have decided we did, in fact, need loading lines."
+msgstr "След внимателно обмисляне решихме, че всъщност имаме нужда от реплики при зареждане."
+
+msgid "Albanian (Albania)"
+msgstr "Албански (Албания)"
+
+msgid "Always show spoiler content in channels where you have the \"Manage messages\" permission"
+msgstr "Винаги показвай съдържанието със спойлер в каналите, в които имаш разрешението „Управление на съобщения“"
+
+msgid "American English"
+msgstr "Американски английски"
+
+msgid "Animated"
+msgstr "Анимиран"
+
+msgid "Animated avatars (GIF, APNG, WebP) are not available on this instance. Upload a static image instead."
+msgstr "Анимираните аватари (GIF, APNG, WebP) не са налични в тази инстанция. Качи статично изображение."
+
+msgid "Another {productName} window is installing the update."
+msgstr "Друг прозорец на {productName} инсталира актуализацията."
+
+msgid "Any value from 60 to 63072000 seconds."
+msgstr "Всяка стойност от 60 до 63072000 секунди."
+
+msgid "Approve only on {host}. If the page is on another address, cancel."
+msgstr "Одобри само на {host}. Ако страницата е на друг адрес, откажи."
+
+msgctxt "calendar-month-short"
+msgid "Apr"
+msgstr "апр"
+
+msgctxt "calendar-month"
+msgid "April"
+msgstr "април"
+
+msgid "Arabic (Egypt)"
+msgstr "Арабски (Египет)"
+
+msgid "Arabic (Saudi Arabia)"
+msgstr "Арабски (Саудитска Арабия)"
+
+msgid "Arabic (United Arab Emirates)"
+msgstr "Арабски (Обединени арабски емирства)"
+
+msgid "Archived"
+msgstr "Архивирани"
+
+msgid "Archived posts are hidden. Start a new post, or show them below."
+msgstr "Архивираните публикации са скрити. Започни нова публикация или ги покажи по-долу."
+
+msgid "Are you sure you want to revoke the ban for {username}? They will be able to rejoin the community."
+msgstr "Сигурен ли си, че искаш да отмениш забраната за {username}? Ще може отново да се присъедини към общността."
+
+msgid "Aren't you supposed to be sleeping?"
+msgstr "Не трябваше ли да спиш?"
+
+msgid "Asking the instance for a code…"
+msgstr "Искане на код от инстанцията…"
+
+msgid "Asking {host} for a sign-in code…"
+msgstr "Искане на код за вход от {host}…"
+
+msgctxt "calendar-month-short"
+msgid "Aug"
+msgstr "авг"
+
+msgctxt "calendar-month"
+msgid "August"
+msgstr "август"
+
+msgid "Australian English"
+msgstr "Австралийски английски"
+
+msgid "Austrian German"
+msgstr "Австрийски немски"
+
+msgid "Automatic uses the GPU your display is on, then another GPU (discrete before integrated), then the software encoder. A GPU picked here is tried alone, then the software encoder."
+msgstr "„Автоматично“ използва GPU-то, към което е свързан дисплеят ти, след това друго GPU (първо дискретното, после интегрираното) и накрая софтуерния енкодер. GPU, избрано тук, се опитва самостоятелно, след това софтуерният енкодер."
+
+msgid "Automatically play GIFs when Fluxer is focused"
+msgstr "Автоматично възпроизвеждане на GIF, когато Fluxer е на фокус"
+
+msgid "Automatically screen messages for explicit content in channels not marked for mature content."
+msgstr "Автоматично сканиране на съобщенията за явно съдържание в каналите, които не са отбелязани като съдържание за възрастни."
+
+msgid "Awning"
+msgstr "Тента"
+
+msgid "Background effects aren't available right now. Your camera is fully blurred until you choose \"No background\"."
+msgstr "Ефектите за фон в момента не са налични. Камерата ти е напълно замъглена, докато не избереш „Без фон“."
+
+msgid "Background image is too large. Choose a file smaller than 10 MB."
+msgstr "Фоновото изображение е твърде голямо. Избери файл, по-малък от 10 MB."
+
+msgid "Backgrounds"
+msgstr "Фонове"
+
+msgid "Badge"
+msgstr "Значка"
+
+msgid "Bangla (Bangladesh)"
+msgstr "Бенгалски (Бангладеш)"
+
+msgid "Bangla (India)"
+msgstr "Бенгалски (Индия)"
+
+msgid "Banner and font reset."
+msgstr "Банерът и шрифтът са нулирани."
+
+msgid "Banner blocked in this community."
+msgstr "Банерът е блокиран в тази общност."
+
+msgid "Banner file is too large. Choose a file smaller than {0}."
+msgstr "Файлът на банера е твърде голям. Избери файл, по-малък от {0}."
+
+msgid "Banner name"
+msgstr "Име на банера"
+
+msgid "Banners"
+msgstr "Банери"
+
+msgid "Banners behind names and custom name fonts in the member list."
+msgstr "Банери зад имената и персонализирани шрифтове за имена в списъка с членове."
+
+msgid "Banners from other communities"
+msgstr "Банери от други общности"
+
+msgid "Bans"
+msgstr "Забрани"
+
+msgid "Belarusian (Belarus)"
+msgstr "Беларуски (Беларус)"
+
+msgid "Block banner"
+msgstr "Блокиране на банера"
+
+msgid "Block the banner “{banner}” in this community? Everyone wearing it here loses it, and unblocking it later does not give it back."
+msgstr "Да блокираш ли банера „{banner}“ в тази общност? Всеки, който го носи тук, го губи, а деблокирането по-късно не го връща."
+
+msgid "Block this banner here"
+msgstr "Блокиране на този банер тук"
+
+msgid "Block this banner in this community? Everyone wearing it here loses it, and unblocking it later does not give it back."
+msgstr "Да блокираш ли този банер в тази общност? Всеки, който го носи тук, го губи, а деблокирането по-късно не го връща."
+
+msgid "Block this member's banner here"
+msgstr "Блокиране на банера на този член тук"
+
+msgid "Blueprint"
+msgstr "Чертеж"
+
+msgid "Borealis"
+msgstr "Северно сияние"
+
+msgid "Bottom left"
+msgstr "Долу вляво"
+
+msgid "Bottom right"
+msgstr "Долу вдясно"
+
+msgid "Brazilian Portuguese"
+msgstr "Бразилски португалски"
+
+msgid "British English"
+msgstr "Британски английски"
+
+msgid "Browse…"
+msgstr "Преглед…"
+
+msgid "Built-in banners"
+msgstr "Вградени банери"
+
+msgid "Built-in banners are not available on this connection right now."
+msgstr "Вградените банери в момента не са налични за тази връзка."
+
+msgid "Built-in banners aren't available to you here."
+msgstr "Вградените банери не са достъпни за теб тук."
+
+msgid "Built-in banners aren't shown right now. Members see the banner below instead."
+msgstr "Вградените банери в момента не се показват. Вместо тях членовете виждат банера по-долу."
+
+msgid "Built-in shortcuts"
+msgstr "Вградени клавишни комбинации"
+
+msgid "Bulgarian (Bulgaria)"
+msgstr "Български (България)"
+
+msgid "Camera capture isn't available on this system."
+msgstr "Заснемането с камера не е налично на тази система."
+
+msgid "Camera limit reached — up to {voiceChannelCameraUserLimit} people can share video in this channel."
+msgstr "Достигнат е лимитът за камери — до {voiceChannelCameraUserLimit} души могат да споделят видео в този канал."
+
+msgid "Can't reach the instance"
+msgstr "Инстанцията не може да бъде достигната"
+
+msgid "Canadian English"
+msgstr "Канадски английски"
+
+msgid "Canadian French"
+msgstr "Канадски френски"
+
+msgid "Cancelled: a browser sign-in was started on another account."
+msgstr "Отменено: в друг акаунт беше започнат вход през браузъра."
+
+msgid "Captured"
+msgstr "Заснето"
+
+msgid "Carbon"
+msgstr "Въглерод"
+
+msgid "Catalan (Spain)"
+msgstr "Каталонски (Испания)"
+
+msgid "Change in Shortcuts"
+msgstr "Промяна в „Клавишни комбинации“"
+
+msgid "Change your password in the web app."
+msgstr "Смени паролата си в уеб приложението."
+
+msgid "Change…"
+msgstr "Промяна…"
+
+msgid "Channels with threads can't be converted to announcement channels."
+msgstr "Каналите с нишки не могат да бъдат превърнати в канали за обявления."
+
+msgid "Chat shortcuts"
+msgstr "Клавишни комбинации за чата"
+
+msgid "Checking the code…"
+msgstr "Проверка на кода…"
+
+msgid "Chinese (China)"
+msgstr "Китайски (Китай)"
+
+msgid "Chinese (Hong Kong SAR China)"
+msgstr "Китайски (Хонконг, САР Китай)"
+
+msgid "Chinese (Taiwan)"
+msgstr "Китайски (Тайван)"
+
+msgid "Choose a flag…"
+msgstr "Избери знаме…"
+
+msgid "Choose a sound file."
+msgstr "Избери звуков файл."
+
+msgid "Choose the time zone Fluxer uses to calculate your UTC offset for profile local time."
+msgstr "Избери часовата зона, която Fluxer използва, за да изчисли отместването ти спрямо UTC за местното време в профила."
+
+msgid "Cobalt"
+msgstr "Кобалт"
+
+msgid "Communities listed in Explore must scan messages from all members. You can't change this setting while your community is listed in Explore."
+msgstr "Общностите, включени в „Разглеждане“, трябва да сканират съобщенията от всички членове. Не можеш да промениш тази настройка, докато общността ти е включена в „Разглеждане“."
+
+msgid "Community tag"
+msgstr "Етикет на общността"
+
+msgid "Community tags"
+msgstr "Етикети на общности"
+
+msgid "Community tags are not available on this connection right now."
+msgstr "Етикетите на общности в момента не са налични за тази връзка."
+
+msgid "Congratulations! This is the special rare loading screen message!"
+msgstr "Поздравления! Това е специалното рядко съобщение на екрана за зареждане!"
+
+msgid "Connecting"
+msgstr "Свързване"
+
+msgid "Connecting to irc.fluxer.com:6667..."
+msgstr "Свързване с irc.fluxer.com:6667..."
+
+msgid "Connection issues with {host}?"
+msgstr "Проблеми с връзката с {host}?"
+
+msgid "Contacting the instance…"
+msgstr "Свързване с инстанцията…"
+
+msgid "Contours"
+msgstr "Контури"
+
+msgid "Copies are cleared from the clipboard after 60 seconds."
+msgstr "Копираното се изчиства от клипборда след 60 секунди."
+
+msgid "Could not block the banner: {reason}"
+msgstr "Банерът не можа да бъде блокиран: {reason}"
+
+msgid "Could not open the stream's audio device."
+msgstr "Аудиоустройството на стрийма не можа да бъде отворено."
+
+msgid "Could not reach the instance: {detail}"
+msgstr "Инстанцията не можа да бъде достигната: {detail}"
+
+msgid "Could not reset the banner and font: {reason}"
+msgstr "Банерът и шрифтът не можаха да бъдат нулирани: {reason}"
+
+msgid "Could not save:"
+msgstr "Не можа да се запази:"
+
+msgid "Couldn't change nickname"
+msgstr "Прякорът не можа да бъде сменен"
+
+msgid "Couldn't download the update"
+msgstr "Актуализацията не можа да бъде изтеглена"
+
+msgid "Couldn't download. Try again."
+msgstr "Изтеглянето не бе успешно. Опитай отново."
+
+msgid "Couldn't install the update"
+msgstr "Актуализацията не можа да бъде инсталирана"
+
+msgid "Couldn't load this tag. Try again in a moment."
+msgstr "Този етикет не можа да се зареди. Опитай отново след малко."
+
+msgid "Couldn't start signing in with your browser: could not reach the instance ({detail})."
+msgstr "Входът с браузъра не можа да започне: инстанцията не може да бъде достигната ({detail})."
+
+msgid "Couldn't start signing in with your browser: {detail}"
+msgstr "Входът с браузъра не можа да започне: {detail}"
+
+msgid "Create an invite that never expires (Invites) to offer \"Join\" on the tag card."
+msgstr "Създай покана, която никога не изтича („Покани“), за да предложиш „Присъединяване“ в картата на етикета."
+
+msgid "Create events"
+msgstr "Създаване на събития"
+
+msgid "Create polls"
+msgstr "Създаване на анкети"
+
+msgid "Creating the account…"
+msgstr "Създаване на акаунта…"
+
+msgid "Creating the community and everything in it…"
+msgstr "Създаване на общността и всичко в нея…"
+
+msgid "Crimson"
+msgstr "Пурпур"
+
+msgid "Croatian (Croatia)"
+msgstr "Хърватски (Хърватия)"
+
+msgid "Cropping animated {format} files isn't supported yet. The original image will be used."
+msgstr "Изрязването на анимирани файлове {format} все още не се поддържа. Ще бъде използвано оригиналното изображение."
+
+msgid "Current version {version} ({channel})"
+msgstr "Текуща версия {version} ({channel})"
+
+msgid "Custom shortcuts"
+msgstr "Персонализирани клавишни комбинации"
+
+msgid "Custom themes are not available in Flaxative yet."
+msgstr "Персонализираните теми все още не са налични във Flaxative."
+
+msgid "Cut to 5:1 from the middle, as members will see it."
+msgstr "Изрязано до 5:1 от средата, както ще го виждат членовете."
+
+msgid "Czech (Czechia)"
+msgstr "Чешки (Чехия)"
+
+msgid "Danish (Denmark)"
+msgstr "Датски (Дания)"
+
+msgid "Deafen shortcut"
+msgstr "Клавишна комбинация за изключване на звука"
+
+msgctxt "calendar-month-short"
+msgid "Dec"
+msgstr "дек"
+
+msgctxt "calendar-month"
+msgid "December"
+msgstr "декември"
+
+msgid "Decoder"
+msgstr "Декодер"
+
+msgid "Default shortcuts"
+msgstr "Клавишни комбинации по подразбиране"
+
+msgid "Delete this banner? Everyone wearing it loses it."
+msgstr "Да изтриеш ли този банер? Всеки, който го носи, го губи."
+
+msgid "Delete user"
+msgstr "Изтриване на потребителя"
+
+msgid "Delete your banner? It comes off in every community where you wear it."
+msgstr "Да изтриеш ли банера си? Той се премахва във всяка общност, където го носиш."
+
+msgid "Delete {name} from your library? It stops playing wherever it is selected."
+msgstr "Да изтриеш ли {name} от библиотеката си? Звукът спира да се възпроизвежда навсякъде, където е избран."
+
+msgid "Detect the games I run"
+msgstr "Откривай игрите, които пускам"
+
+msgid "Detection is not available on this system."
+msgstr "Откриването не е налично на тази система."
+
+msgid "Detection is turned off by the --no-games option."
+msgstr "Откриването е изключено чрез опцията --no-games."
+
+msgid "Detection is turned off for this run of Flaxative."
+msgstr "Откриването е изключено за това стартиране на Flaxative."
+
+msgid "Detection stopped after an error. Turn it off and on again to retry."
+msgstr "Откриването спря след грешка. Изключи го и го включи отново, за да опиташ пак."
+
+msgid "Development {product} ({commit})"
+msgstr "Версия за разработка на {product} ({commit})"
+
+msgid "Did you know that Fluxer spelled backwards makes no sense? Why would you do that?"
+msgstr "Знаеше ли, че Fluxer, изписано отзад напред, няма смисъл? Защо би го направил?"
+
+msgid "Direct Messages"
+msgstr "Лични съобщения"
+
+msgid "Don't show {name}"
+msgstr "Не показвай {name}"
+
+msgid "Download manually"
+msgstr "Ръчно изтегляне"
+
+msgid "Downloading {version}…"
+msgstr "Изтегляне на {version}…"
+
+msgid "Downloading {version}… {percent}%"
+msgstr "Изтегляне на {version}… {percent}%"
+
+msgid "Downloading… {percent}%"
+msgstr "Изтегляне… {percent}%"
+
+msgid "Drag to reposition your avatar and use the scroll wheel or pinch to zoom. The recommended minimum size is 256×256 pixels."
+msgstr "Плъзни, за да преместиш аватара си, и използвай колелцето на мишката или щипване за мащабиране. Препоръчителният минимален размер е 256×256 пиксела."
+
+msgid "Drag to reposition your banner and use the scroll wheel or pinch to zoom. The recommended minimum size is 680×240 pixels (17:6)."
+msgstr "Плъзни, за да преместиш банера си, и използвай колелцето на мишката или щипване за мащабиране. Препоръчителният минимален размер е 680×240 пиксела (17:6)."
+
+msgid "Drag to reposition your banner and use the scroll wheel or pinch to zoom. The recommended minimum size is 960×540 pixels (16:9)."
+msgstr "Плъзни, за да преместиш банера си, и използвай колелцето на мишката или щипване за мащабиране. Препоръчителният минимален размер е 960×540 пиксела (16:9)."
+
+msgid "Drag to reposition your community icon and use the scroll wheel or pinch to zoom. The recommended minimum size is 256×256 pixels."
+msgstr "Плъзни, за да преместиш иконата на общността си, и използвай колелцето на мишката или щипване за мащабиране. Препоръчителният минимален размер е 256×256 пиксела."
+
+msgid "Drag to reposition your group icon and use the scroll wheel or pinch to zoom. The recommended minimum size is 256×256 pixels."
+msgstr "Плъзни, за да преместиш иконата на групата си, и използвай колелцето на мишката или щипване за мащабиране. Препоръчителният минимален размер е 256×256 пиксела."
+
+msgid "Draw the unread badge on the Flaxative taskbar button in dark gray instead of red."
+msgstr "Значката за непрочетени върху бутона на Flaxative в лентата на задачите се показва в тъмносиво вместо в червено."
+
+msgid "Drawn by Flaxative. People on other apps see the banner below instead."
+msgstr "Изрисуван от Flaxative. Хората в други приложения виждат вместо него банера по-долу."
+
+msgid "Dusk"
+msgstr "Здрач"
+
+msgid "Dutch (Netherlands)"
+msgstr "Нидерландски (Нидерландия)"
+
+msgid "Each key can run only one system-wide shortcut."
+msgstr "Всеки клавиш може да изпълнява само една общосистемна клавишна комбинация."
+
+msgid "Edit in Profile settings"
+msgstr "Редактиране в настройките на профила"
+
+msgid "Edit shortcut"
+msgstr "Редактиране на клавишната комбинация"
+
+msgid "Email or username"
+msgstr "Имейл или потребителско име"
+
+msgid "Ember"
+msgstr "Жарава"
+
+msgid "Emerald"
+msgstr "Изумруд"
+
+msgid "Encoder"
+msgstr "Енкодер"
+
+msgid "Encoder preference for new screen shares. Prefer hardware uses the GPU's encoder once it has passed a self-test (experimental); Automatic uses software for now."
+msgstr "Предпочитан енкодер за нови споделяния на екрана. „Предпочитай хардуерен“ използва енкодера на GPU-то, след като е преминал самотест (експериментално); „Автоматично“ засега използва софтуерен."
+
+msgid "Encoding GPU"
+msgstr "GPU за кодиране"
+
+msgid "End-to-end encrypted voice"
+msgstr "Глас с шифроване от край до край"
+
+msgid "English (India)"
+msgstr "Английски (Индия)"
+
+msgid "English (Ireland)"
+msgstr "Английски (Ирландия)"
+
+msgid "English (New Zealand)"
+msgstr "Английски (Нова Зеландия)"
+
+msgid "English (Philippines)"
+msgstr "Английски (Филипини)"
+
+msgid "English (Singapore)"
+msgstr "Английски (Сингапур)"
+
+msgid "English (South Africa)"
+msgstr "Английски (Южна Африка)"
+
+msgid "English (United Kingdom)"
+msgstr "Английски (Обединено кралство)"
+
+msgid "English (United States)"
+msgstr "Английски (Съединени щати)"
+
+msgid "Enter 1 to 4 letters or digits."
+msgstr "Въведи от 1 до 4 букви или цифри."
+
+msgid "Enter a date as YYYY-MM-DD HH:MM."
+msgstr "Въведи дата във формат ГГГГ-ММ-ДД ЧЧ:ММ."
+
+msgid "Enter a valid username (Username#0000)."
+msgstr "Въведи валидно потребителско име (Username#0000)."
+
+msgid "Enter the 6-digit code from your authenticator app or a backup code."
+msgstr "Въведи 6-цифрения код от приложението за удостоверяване или резервен код."
+
+msgid "Enter the 6-digit code from your authenticator app or one of your backup codes."
+msgstr "Въведи 6-цифрения код от приложението за удостоверяване или някой от резервните си кодове."
+
+msgid "Enter the 6-digit code from your authenticator app."
+msgstr "Въведи 6-цифрения код от приложението за удостоверяване."
+
+msgid "Enter the address of a Fluxer instance, like https://your-instance.example."
+msgstr "Въведи адреса на инстанция на Fluxer, например https://your-instance.example."
+
+msgid "Estonian (Estonia)"
+msgstr "Естонски (Естония)"
+
+msgid "European Portuguese"
+msgstr "Европейски португалски"
+
+msgid "European Spanish"
+msgstr "Европейски испански"
+
+msgid "Every build that passes CI. Changes often and may break."
+msgstr "Всяка компилация, която минава CI. Променя се често и може да се счупи."
+
+msgid "Every day I'm fluxin' it."
+msgstr "Всеки ден fluxвам."
+
+msgid "Every sound except voices: streams, call and notification sounds, soundboard, videos."
+msgstr "Всички звуци без гласовете: стриймове, звуци от разговори и известия, звуков панел, видеа."
+
+msgid "Everyone in the call"
+msgstr "Всички в разговора"
+
+msgid "Everyone who joins will have: {permissions}"
+msgstr "Всеки, който се присъедини, ще има: {permissions}"
+
+msgid "Everything is in flux."
+msgstr "Всичко е в движение."
+
+msgid "Experimental on GNOME"
+msgstr "Експериментално в GNOME"
+
+msgid "Failed to send"
+msgstr "Неуспешно изпращане"
+
+msgid "Features of this client that are not finished. They may not work with other clients."
+msgstr "Функции на този клиент, които не са завършени. Може да не работят с други клиенти."
+
+msgctxt "calendar-month-short"
+msgid "Feb"
+msgstr "фев"
+
+msgctxt "calendar-month"
+msgid "February"
+msgstr "февруари"
+
+msgid "Feel that? That's Fluxer."
+msgstr "Усещаш ли това? Това е Fluxer."
+
+msgid "Filipino (Philippines)"
+msgstr "Филипински (Филипини)"
+
+msgid "Finnish (Finland)"
+msgstr "Фински (Финландия)"
+
+msgid "Flag"
+msgstr "Знаме"
+
+msgid "Flag banners are not available on this connection right now."
+msgstr "Банерите със знамена в момента не са налични за тази връзка."
+
+msgid "Flags aren't available on your account right now, so this wasn't saved."
+msgstr "Знамената в момента не са налични за акаунта ти, затова това не беше запазено."
+
+msgid "Flaxative looks at the programs you are running on this computer to see whether one is a game. Nothing leaves this computer unless the next switch is on."
+msgstr "Flaxative проверява програмите, които изпълняваш на този компютър, за да види дали някоя е игра. Нищо не напуска този компютър, освен ако следващият превключвател не е включен."
+
+msgid "Flaxative runs in a sandbox (Flatpak or Snap) and cannot see the programs you run."
+msgstr "Flaxative работи в изолирана среда (Flatpak или Snap) и не може да вижда програмите, които изпълняваш."
+
+msgid "Flemish"
+msgstr "Фламандски"
+
+msgid "Flux capacitors use 99.99% less water than your typical AI data center!"
+msgstr "Флукс кондензаторите използват 99,99% по-малко вода от типичния център за данни за ИИ!"
+
+msgid "Fluxer Plutonium"
+msgstr "Fluxer Plutonium"
+
+msgid "Fluxer is 100% powered by flux capacitors. And furries. We don't forget about the furries."
+msgstr "Fluxer се захранва 100% от флукс кондензатори. И от фърита. Не забравяме фъритата."
+
+msgid "For this shortcut, use a single key without Ctrl, Alt or Shift. With a combination, let go of the main key first or the shortcut can stay active."
+msgstr "За тази клавишна комбинация използвай един клавиш без Ctrl, Alt или Shift. При комбинация пусни първо основния клавиш, иначе клавишната комбинация може да остане активна."
+
+msgid "Forest"
+msgstr "Гора"
+
+msgid "Forwarded from"
+msgstr "Препратено от"
+
+msgctxt "calendar-weekday-short"
+msgid "Fr"
+msgstr "Пт"
+
+msgid "Frames dropped"
+msgstr "Изпуснати кадри"
+
+msgid "Freezes"
+msgstr "Замръзвания"
+
+msgid "French (Belgium)"
+msgstr "Френски (Белгия)"
+
+msgid "French (France)"
+msgstr "Френски (Франция)"
+
+msgid "Friends & direct messages"
+msgstr "Приятели и лични съобщения"
+
+msgid "Game activity"
+msgstr "Игрова активност"
+
+msgid "Game activity settings"
+msgstr "Настройки на игровата активност"
+
+msgid "Game consoles: turn off HDCP in the console's settings, or the picture stays black."
+msgstr "Игрови конзоли: изключи HDCP в настройките на конзолата, иначе картината остава черна."
+
+msgid "Game detection is not available on this system."
+msgstr "Откриването на игри не е налично на тази система."
+
+msgid "Game detection is turned off by the --no-games option."
+msgstr "Откриването на игри е изключено чрез опцията --no-games."
+
+msgid "Game detection is turned off for this run of Flaxative."
+msgstr "Откриването на игри е изключено за това стартиране на Flaxative."
+
+msgid "Game detection stopped after an error. Turn it off and on again to retry."
+msgstr "Откриването на игри спря след грешка. Изключи го и го включи отново, за да опиташ пак."
+
+msgid "Games"
+msgstr "Игри"
+
+msgid "Games you play or add appear here."
+msgstr "Игрите, които играеш или добавиш, се показват тук."
+
+msgid "Gaming preset"
+msgstr "Готова настройка „Игри“"
+
+msgid "German (Germany)"
+msgstr "Немски (Германия)"
+
+msgid "Get Plutonium to customize your tag or keep it when changing your username"
+msgstr "Вземи Plutonium, за да персонализираш етикета си или да го запазиш при смяна на потребителското име"
+
+msgid "Global shortcut"
+msgstr "Глобална клавишна комбинация"
+
+msgid "Gold"
+msgstr "Злато"
+
+msgid "Grape"
+msgstr "Грозде"
+
+msgid "Graphite"
+msgstr "Графит"
+
+msgid "Greek (Greece)"
+msgstr "Гръцки (Гърция)"
+
+msgid "Halftone"
+msgstr "Полутон"
+
+msgid "Happy new year 1999!"
+msgstr "Честита нова 1999 година!"
+
+msgid "Hardware encoder unavailable"
+msgstr "Хардуерният енкодер не е наличен"
+
+msgid "Have you considered touching grass while you wait?"
+msgstr "Обмислял ли си да докоснеш трева, докато чакаш?"
+
+msgid "Heating up the engine."
+msgstr "Загряваме двигателя."
+
+msgid "Hebrew (Israel)"
+msgstr "Иврит (Израел)"
+
+msgid "Hi! I'm a loading screen!"
+msgstr "Здрасти! Аз съм екран за зареждане!"
+
+msgid "Hide when you got your Operator Pass"
+msgstr "Скриване, след като получиш своя Operator Pass"
+
+msgid "Hindi (India)"
+msgstr "Хинди (Индия)"
+
+msgid "Holding Shift, Ctrl or Alt blocks this shortcut. Add alternates in your system settings."
+msgstr "Задържането на Shift, Ctrl или Alt блокира тази клавишна комбинация. Добави алтернативи в системните настройки."
+
+msgid "Horizontal offset"
+msgstr "Хоризонтално отместване"
+
+msgid "Hungarian (Hungary)"
+msgstr "Унгарски (Унгария)"
+
+msgid "Hyprland has no shortcut dialog. Add the lines for your Hyprland version to your Hyprland config and replace KEY with the key you want."
+msgstr "Hyprland няма диалог за клавишни комбинации. Добави редовете за твоята версия на Hyprland в конфигурацията на Hyprland и замени KEY с желания клавиш."
+
+msgid "Hyprland has no shortcut dialog. Bind the keys in your Hyprland config."
+msgstr "Hyprland няма диалог за клавишни комбинации. Задай клавишите в конфигурацията на Hyprland."
+
+msgid "I am the one who fluxes."
+msgstr "Аз съм този, който fluxва."
+
+msgid "I am the word"
+msgstr "Аз съм словото"
+
+msgid "I have a reset link"
+msgstr "Имам линк за нулиране"
+
+msgid "I have a reset link from an admin"
+msgstr "Имам линк за нулиране от администратор"
+
+msgid "Icelandic (Iceland)"
+msgstr "Исландски (Исландия)"
+
+msgid "If it smells like chicken, you're holding the soldering iron wrong."
+msgstr "Ако мирише на пиле, държиш поялника наопаки."
+
+msgid "If no browser opened, enter the code at:"
+msgstr "Ако не се е отворил браузър, въведи кода на:"
+
+msgid "If you already have a reset link, from the email or from an admin, paste it here."
+msgstr "Ако вече имаш линк за нулиране от имейла или от администратор, постави го тук."
+
+msgid "If you want to export your data or delete your messages first, please visit User settings > Privacy before proceeding."
+msgstr "Ако искаш първо да експортираш данните си или да изтриеш съобщенията си, отиди в Потребителски настройки > Поверителност, преди да продължиш."
+
+msgid "Import a template"
+msgstr "Импортиране на шаблон"
+
+msgid "In use as your camera"
+msgstr "Използва се като твоя камера"
+
+msgid "Indonesian (Indonesia)"
+msgstr "Индонезийски (Индонезия)"
+
+msgid "Install a font for this language to see it correctly."
+msgstr "Инсталирай шрифт за този език, за да се показва правилно."
+
+msgid "Install it from the downloaded file to update {productName}."
+msgstr "Инсталирай я от изтегления файл, за да актуализираш {productName}."
+
+msgid "Install location"
+msgstr "Място на инсталиране"
+
+msgid "Install updates automatically when quitting"
+msgstr "Автоматично инсталиране на актуализациите при излизане"
+
+msgid "Installed"
+msgstr "Инсталирано"
+
+msgid "Installing Fluxer on the nearest smart fridge..."
+msgstr "Инсталиране на Fluxer на най-близкия умен хладилник..."
+
+msgid "Installing the update…"
+msgstr "Инсталиране на актуализацията…"
+
+msgid "Instance: {host}"
+msgstr "Инстанция: {host}"
+
+msgid "Invalid JSON. Paste the full response from the link above."
+msgstr "Невалиден JSON. Постави целия отговор от линка по-горе."
+
+msgid "Invalid code."
+msgstr "Невалиден код."
+
+msgid "Invalid login or password."
+msgstr "Невалидно потребителско име или парола."
+
+msgid "Invalid or expired code."
+msgstr "Невалиден или изтекъл код."
+
+msgid "Is Fluxer an instrument? No, Fluxer is a communication platform."
+msgstr "Fluxer инструмент ли е? Не, Fluxer е платформа за комуникация."
+
+msgid "Is Fluxer loading? Why are you asking me? I'm just a loading screen!"
+msgstr "Зарежда ли се Fluxer? Защо питаш мен? Аз съм само екран за зареждане!"
+
+msgid "Is this thing on?"
+msgstr "Включено ли е това нещо?"
+
+msgid "Italian (Italy)"
+msgstr "Италиански (Италия)"
+
+msgid "Italian (Switzerland)"
+msgstr "Италиански (Швейцария)"
+
+msgctxt "calendar-month-short"
+msgid "Jan"
+msgstr "яну"
+
+msgctxt "calendar-month"
+msgid "January"
+msgstr "януари"
+
+msgid "Japanese (Japan)"
+msgstr "Японски (Япония)"
+
+msgid "Join a voice channel to play sounds."
+msgstr "Присъедини се към гласов канал, за да пускаш звуци."
+
+msgid "Join this voice channel and hear others. Denying it along with View channel for @everyone makes the channel private."
+msgstr "Присъединяване към този гласов канал и слушане на другите. Отказването му заедно с „Преглед на канала“ за @everyone прави канала частен."
+
+msgid "Join voice channels that require end-to-end encryption. Whether others hear you has not been verified with the other Fluxer apps. Changing this reconnects to the server."
+msgstr "Присъединяване към гласови канали, които изискват шифроване от край до край. Дали другите те чуват, не е проверено с другите приложения на Fluxer. Промяната на това води до повторно свързване със сървъра."
+
+msgid "Joined Fluxer"
+msgstr "Присъединил се към Fluxer"
+
+msgctxt "calendar-month-short"
+msgid "Jul"
+msgstr "юли"
+
+msgctxt "calendar-month"
+msgid "July"
+msgstr "юли"
+
+msgctxt "calendar-month-short"
+msgid "Jun"
+msgstr "юни"
+
+msgctxt "calendar-month"
+msgid "June"
+msgstr "юни"
+
+msgid "Keyboard access couldn't start. Shortcuts only work while {productName} is focused."
+msgstr "Достъпът до клавиатурата не можа да започне. Клавишните комбинации работят само докато {productName} е на фокус."
+
+msgid "Korean (South Korea)"
+msgstr "Корейски (Южна Корея)"
+
+msgid "Latin American Spanish"
+msgstr "Латиноамерикански испански"
+
+msgid "Latvian (Latvia)"
+msgstr "Латвийски (Латвия)"
+
+msgid "Launch Flaxative at login"
+msgstr "Стартиране на Flaxative при влизане"
+
+msgid "Layer received"
+msgstr "Получен слой"
+
+msgid "Layers"
+msgstr "Слоеве"
+
+msgid "Left out"
+msgstr "Изключени"
+
+msgid "Let companion apps control your voice"
+msgstr "Позволи на придружаващи приложения да управляват гласа ти"
+
+msgid "Let members wear this community's banners elsewhere"
+msgstr "Позволи на членовете да носят банерите на тази общност и другаде"
+
+msgid "Let the desktop draw the window's title bar and buttons instead of the app. On by default under tiling window managers."
+msgstr "Нека работната среда рисува заглавната лента и бутоните на прозореца вместо приложението. Включено по подразбиране при мозаечни мениджъри на прозорци."
+
+msgid "Lets {productName} read your keyboard directly. Turn this off to set up shortcuts through your desktop instead."
+msgstr "Позволява на {productName} да чете клавиатурата ти директно. Изключи това, за да настроиш клавишните комбинации чрез работната си среда."
+
+msgid "Listen to this device"
+msgstr "Слушане на това устройство"
+
+msgid "Lithuanian (Lithuania)"
+msgstr "Литовски (Литва)"
+
+msgid "Loading invites…"
+msgstr "Зареждане на поканите…"
+
+msgid "Log in"
+msgstr "Вход"
+
+msgid "Logging in…"
+msgstr "Влизане…"
+
+msgid "Login failed: {detail}"
+msgstr "Неуспешен вход: {detail}"
+
+msgid "Malay (Malaysia)"
+msgstr "Малайски (Малайзия)"
+
+msgid "Manage events"
+msgstr "Управление на събития"
+
+msgctxt "calendar-month-short"
+msgid "Mar"
+msgstr "мар"
+
+msgctxt "calendar-month"
+msgid "March"
+msgstr "март"
+
+msgctxt "calendar-month"
+msgid "May"
+msgstr "май"
+
+msgctxt "calendar-month-short"
+msgid "May"
+msgstr "май"
+
+msgid "May cause compatibility issues for viewers. We’re working on improving this."
+msgstr "Може да причини проблеми със съвместимостта при зрителите. Работим по подобряването на това."
+
+msgid "Member wasn't found in this community."
+msgstr "Членът не беше намерен в тази общност."
+
+msgid "Members can upload a banner of their own and wear it in every community that shows them. Turn this off to show only instance and community banners here. Choices are kept."
+msgstr "Членовете могат да качат собствен банер и да го носят във всяка общност, която го показва. Изключи това, за да се показват тук само банерите на инстанцията и на общността. Изборите се запазват."
+
+msgid "Members can wear a banner from another community they belong to. Turn this off to show no banner from other communities here. Choices are kept."
+msgstr "Членовете могат да носят банер от друга общност, в която членуват. Изключи това, за да не се показва тук банер от други общности. Изборите се запазват."
+
+msgid "Members can wear the flag of a country or region behind their name. Turn this off to show their banner instead here. Choices are kept."
+msgstr "Членовете могат да носят знамето на държава или регион зад името си. Изключи това, за да се показва тук вместо това банерът им. Изборите се запазват."
+
+msgid "Members can wear the tag of another community after their name. Turn this off to show only this community's tag here. Choices are kept."
+msgstr "Членовете могат да носят етикета на друга общност след името си. Изключи това, за да се показва тук само етикетът на тази общност. Изборите се запазват."
+
+msgid "Members can wear this community's banners behind their name in the member list, here and in the other communities they are in. Banners are cut to 5:1 from the middle."
+msgstr "Членовете могат да носят банерите на тази общност зад името си в списъка с членове — тук и в другите общности, в които са. Банерите се изрязват до 5:1 от средата."
+
+msgid "Members can wear this community's banners in their other communities, where people outside it see the picture. Turning this off takes them off everywhere else."
+msgstr "Членовете могат да носят банерите на тази общност в другите си общности, където хората извън нея виждат картината. Изключването на това ги премахва навсякъде другаде."
+
+msgid "Members can wear this community's tag after their name, in every community and in direct messages."
+msgstr "Членовете могат да носят етикета на тази общност след името си във всяка общност и в личните съобщения."
+
+msgid "Members can't wear these banners here, and anyone wearing one here loses it. To block a banner, right-click a member who wears it and choose \"Block this banner here\"."
+msgstr "Членовете не могат да носят тези банери тук и всеки, който носи такъв тук, го губи. За да блокираш банер, щракни с десния бутон върху член, който го носи, и избери „Блокиране на този банер тук“."
+
+msgid "Members with \"Pin messages\" can pin messages for everyone."
+msgstr "Членовете с „Закачане на съобщения“ могат да закачат съобщения за всички."
+
+msgid "Mention @everyone?"
+msgstr "Да споменеш ли @everyone?"
+
+msgid "Mention @here?"
+msgstr "Да споменеш ли @here?"
+
+msgid "Message shortcuts"
+msgstr "Клавишни комбинации за съобщения"
+
+msgid "Mexican Spanish"
+msgstr "Мексикански испански"
+
+msgid "Mic sensitivity"
+msgstr "Чувствителност на микрофона"
+
+msgctxt "calendar-weekday-short"
+msgid "Mo"
+msgstr "Пн"
+
+msgid "Muted while recording"
+msgstr "Заглушен по време на запис"
+
+msgid "Muted, {audio}"
+msgstr "Заглушен, {audio}"
+
+msgid "My current stream settings"
+msgstr "Текущите ми настройки за стрийм"
+
+msgid "Name banner"
+msgstr "Банер за името"
+
+msgid "Name banner — shown here when your own banner isn't"
+msgstr "Банер за името — показва се тук, когато собственият ти банер не се показва"
+
+msgid "Name banners"
+msgstr "Банери за имена"
+
+msgid "Name font"
+msgstr "Шрифт на името"
+
+msgid "Name style"
+msgstr "Стил на името"
+
+msgid "Name to show"
+msgstr "Показвано име"
+
+msgid "Name your banner"
+msgstr "Наименувай банера си"
+
+msgid "Navigation shortcuts"
+msgstr "Клавишни комбинации за навигация"
+
+msgid "Needs game detection (Privacy & safety → Game activity)"
+msgstr "Изисква откриване на игри (Поверителност и безопасност → Игрова активност)"
+
+msgid "New: show the game you're playing"
+msgstr "Ново: показвай играта, която играеш"
+
+msgid "Next asks {theOtherPlatform} for this template's public outline once. {theOtherPlatform} sees your IP address, as any website does. No account data is sent. You'll see what will be created before anything is."
+msgstr "„Напред“ ще поиска веднъж от {theOtherPlatform} публичната структура на този шаблон. {theOtherPlatform} вижда IP адреса ти, както всеки уебсайт. Не се изпращат данни за акаунта. Ще видиш какво ще бъде създадено, преди да се създаде каквото и да е."
+
+msgid "Nickname, avatar, banner, bio, pronouns and accent color"
+msgstr "Прякор, аватар, банер, биография, местоимения и акцентен цвят"
+
+msgid "Nightly"
+msgstr "Nightly"
+
+msgid "No Notifications"
+msgstr "Без известия"
+
+msgid "No badge"
+msgstr "Без значка"
+
+msgid "No banners are blocked."
+msgstr "Няма блокирани банери."
+
+msgid "No country or region matches."
+msgstr "Няма съвпадаща държава или регион."
+
+msgid "No data available"
+msgstr "Няма налични данни"
+
+msgid "No game detected"
+msgstr "Не е открита игра"
+
+msgid "No invisible or formatting characters."
+msgstr "Без невидими или форматиращи знаци."
+
+msgid "No invite"
+msgstr "Без покана"
+
+msgid "No keycaps, circled letters or struck-through letters."
+msgstr "Без клавишни капачки, букви в кръг или зачертани букви."
+
+msgid "No picture from this device. Check that the source is on and that HDCP is off."
+msgstr "Няма картина от това устройство. Провери дали източникът е включен и дали HDCP е изключен."
+
+msgid "No running program matches."
+msgstr "Няма съвпадаща работеща програма."
+
+msgid "No running programs to add."
+msgstr "Няма работещи програми за добавяне."
+
+msgid "No shortcut is set to work system-wide."
+msgstr "Няма клавишна комбинация, зададена да работи в цялата система."
+
+msgid "No shortcut set"
+msgstr "Няма зададена клавишна комбинация"
+
+msgid "No soldering skills required!"
+msgstr "Не се изискват умения за запояване!"
+
+msgid "No stable release yet"
+msgstr "Все още няма стабилна версия"
+
+msgid "No thanks"
+msgstr "Не, благодаря"
+
+msgid "None of your communities has a tag yet."
+msgstr "Никоя от общностите ти все още няма етикет."
+
+msgid "Norwegian Bokmål (Norway)"
+msgstr "Норвежки букмол (Норвегия)"
+
+msgid "Not available in Flaxative yet."
+msgstr "Все още не е налично във Flaxative."
+
+msgid "Not available in a development build."
+msgstr "Не е налично в компилация за разработка."
+
+msgid "Not shown over games in exclusive fullscreen. Use borderless or windowed mode."
+msgstr "Не се показва върху игри в ексклузивен цял екран. Използвай режим без рамка или прозоречен режим."
+
+msgid "Not shown while you are invisible"
+msgstr "Не се показва, докато си невидим"
+
+msgctxt "calendar-month-short"
+msgid "Nov"
+msgstr "ное"
+
+msgctxt "calendar-month"
+msgid "November"
+msgstr "ноември"
+
+msgid "Now"
+msgstr "Сега"
+
+msgid "Now supports sending messages over the Internet!"
+msgstr "Вече поддържа изпращане на съобщения през интернет!"
+
+msgid "Nu är det dags för en fika."
+msgstr "Nu är det dags för en fika."
+
+msgid "Ocean"
+msgstr "Океан"
+
+msgctxt "calendar-month-short"
+msgid "Oct"
+msgstr "окт"
+
+msgctxt "calendar-month"
+msgid "October"
+msgstr "октомври"
+
+msgid "Offer 'Stream <game>' while I'm in a voice channel"
+msgstr "Предлагай „Стрийм на <game>“, докато съм в гласов канал"
+
+msgid "On KDE Plasma, push-to-talk through your desktop can let go when you press another key. For dependable push-to-talk, turn on direct input device access."
+msgstr "В KDE Plasma „Натисни и говори“ през работната среда може да се отпусне, когато натиснеш друг клавиш. За надеждно „Натисни и говори“ включи директния достъп до входните устройства."
+
+msgid "On, {audio}"
+msgstr "Вкл., {audio}"
+
+msgid "On, {bitrate}, {audio}"
+msgstr "Вкл., {bitrate}, {audio}"
+
+msgid "One account's saved data could not be read, so its drafts and preferences won't be saved this time. Everything else is saved. Flaxative will try again the next time it starts."
+msgstr "Запазените данни на един акаунт не можаха да бъдат прочетени, затова черновите и предпочитанията му няма да бъдат запазени този път. Всичко останало се запазва. Flaxative ще опита отново при следващото стартиране."
+
+msgid "One or more files you're trying to upload exceed the maximum size limit of {maxSizeFormatted} per file. This limit is configured by your instance administrator."
+msgstr "Един или повече файлове, които се опитваш да качиш, надвишават максималния размер от {maxSizeFormatted} на файл. Това ограничение е зададено от администратора на инстанцията ти."
+
+msgid "Only available for an installed build."
+msgstr "Налично само за инсталирана компилация."
+
+msgid "Only letters and digits (no spaces, punctuation or emoji)."
+msgstr "Само букви и цифри (без интервали, пунктуация или емоджи)."
+
+msgid "Only people speaking"
+msgstr "Само хората, които говорят"
+
+msgid "Only report what you honestly believe breaks the rules. Misusing reports goes against our"
+msgstr "Докладвай само това, което честно смяташ, че нарушава правилата. Злоупотребата с доклади противоречи на нашите"
+
+msgid "Only while Flaxative is not focused"
+msgstr "Само когато Flaxative не е на фокус"
+
+msgid "Only while a game is running"
+msgstr "Само докато се изпълнява игра"
+
+msgid "Only you can see this"
+msgstr "Само ти виждаш това"
+
+msgid "Only you can see this — this server does not support game activity"
+msgstr "Само ти виждаш това — този сървър не поддържа игрова активност"
+
+msgid "Open folder"
+msgstr "Отваряне на папката"
+
+msgid "Open template document"
+msgstr "Отваряне на документа на шаблона"
+
+msgid "Open the set-up again: the secret is gone."
+msgstr "Отвори настройването отново: тайният ключ вече го няма."
+
+msgid "Opens your system's screen sharing dialog"
+msgstr "Отваря системния диалог за споделяне на екрана"
+
+msgid "Other people can only see your current UTC offset when you choose to share profile local time. They do not see your exact time zone identifier, such as America/New_York. Fluxer stores that identifier only so the offset can update automatically when daylight saving time changes."
+msgstr "Другите хора могат да виждат само текущото ти отместване спрямо UTC, когато избереш да споделяш местното време в профила. Те не виждат точния идентификатор на часовата ти зона, например America/New_York. Fluxer съхранява този идентификатор само за да може отместването да се актуализира автоматично при смяна на лятното часово време."
+
+msgid "Other settings"
+msgstr "Други настройки"
+
+msgid "Others see 'Playing <game>' and since when. For Steam games, Flaxative also tells the server which Steam game it is, so its icon can be shown. Nothing else is sent."
+msgstr "Другите виждат „Играе <game>“ и от кога. За игри от Steam Flaxative също така казва на сървъра коя игра от Steam е, за да може да се покаже иконата ѝ. Нищо друго не се изпраща."
+
+msgid "Others see 'Playing <game>' and since when. Nothing else is sent."
+msgstr "Другите виждат „Играе <game>“ и от кога. Нищо друго не се изпраща."
+
+msgid "Overlay"
+msgstr "Оверлей"
+
+msgid "Packets lost"
+msgstr "Загубени пакети"
+
+msgid "Paste a {theOtherPlatform} template link to import its structure into a new community."
+msgstr "Постави линк към шаблон от {theOtherPlatform}, за да импортираш структурата му в нова общност."
+
+msgid "Paste from clipboard"
+msgstr "Поставяне от клипборда"
+
+msgid "Paste the password reset link an admin of this instance gave you."
+msgstr "Постави линка за нулиране на паролата, който ти е дал администратор на тази инстанция."
+
+msgid "Path to an MP3, OGG, M4A or WAV file, or drop one here"
+msgstr "Път до файл MP3, OGG, M4A или WAV, или пусни такъв тук"
+
+msgid "Pause preview when Fluxer isn’t focused"
+msgstr "Пауза на визуализацията, когато Fluxer не е на фокус"
+
+msgid "Pearl"
+msgstr "Перла"
+
+msgid "People using the web app don't see game activity yet."
+msgstr "Хората, които използват уеб приложението, все още не виждат игрова активност."
+
+msgid "People who already loaded it may still have a copy."
+msgstr "Хората, които вече са го заредили, може все още да имат копие."
+
+msgid "Permissions Fluxer doesn't have: {listed}"
+msgstr "Разрешения, които Fluxer няма: {listed}"
+
+msgid "Personal Notes"
+msgstr "Лични бележки"
+
+msgid "Personal name banners are not available on this connection right now."
+msgstr "Личните банери за имена в момента не са налични за тази връзка."
+
+msgid "Pick a date after the after date."
+msgstr "Избери дата след началната дата."
+
+msgid "Pick a program that is running now. Flaxative shows it as a game whenever it runs."
+msgstr "Избери програма, която работи в момента. Flaxative я показва като игра всеки път, когато работи."
+
+msgid "Playing"
+msgstr "Играе"
+
+msgid "Playing {name}"
+msgstr "Играе {name}"
+
+msgid "Please do not the Fluxer."
+msgstr "Моля, не Fluxer-а."
+
+msgid "Please enjoy this loading quote while you wait."
+msgstr "Моля, наслади се на този цитат за зареждане, докато чакаш."
+
+msgid "Please enter a URL."
+msgstr "Моля, въведи URL адрес."
+
+msgid "Please fill out this field."
+msgstr "Моля, попълни това поле."
+
+msgid "Polish (Poland)"
+msgstr "Полски (Полша)"
+
+msgid "Pong!"
+msgstr "Понг!"
+
+msgid "Posts show up here once they are archived."
+msgstr "Публикациите се показват тук, след като бъдат архивирани."
+
+msgid "Prefer hardware (experimental)"
+msgstr "Предпочитай хардуерен (експериментално)"
+
+msgid "Press a key or mouse button to bind. Escape cancels."
+msgstr "Натисни клавиш или бутон на мишката за задаване. Escape отменя."
+
+msgid "Press a shortcut…"
+msgstr "Натисни клавишна комбинация…"
+
+msgid "Preview of your banner, cut to 5:1 from the middle"
+msgstr "Визуализация на банера ти, изрязан до 5:1 от средата"
+
+msgid "Push-to-talk only works while {productName} is focused because your desktop didn't set up system-wide shortcuts."
+msgstr "„Натисни и говори“ работи само докато {productName} е на фокус, защото работната ти среда не настрои общосистемни клавишни комбинации."
+
+msgid "Push-to-talk only works while {productName} is focused until you set up system-wide shortcuts."
+msgstr "„Натисни и говори“ работи само докато {productName} е на фокус, докато не настроиш общосистемни клавишни комбинации."
+
+msgid "Quality limit"
+msgstr "Ограничение на качеството"
+
+msgid "Read messages aloud with a lifelike voice that runs on this device. The voice model (92 MB) downloads the first time it is needed."
+msgstr "Чети съобщенията на глас с реалистичен глас, който работи на това устройство. Гласовият модел (92 MB) се изтегля първия път, когато е нужен."
+
+msgid "Reading the picture…"
+msgstr "Четене на картината…"
+
+msgid "Reading the statistics…"
+msgstr "Четене на статистиката…"
+
+msgid "Recipients will be taken to"
+msgstr "Получателите ще бъдат отведени до"
+
+msgid "Registration is currently closed. Use a registration link from an admin to create an account."
+msgstr "Регистрацията в момента е затворена. Използвай линк за регистрация от администратор, за да създадеш акаунт."
+
+msgid "Reject"
+msgstr "Отхвърляне"
+
+msgid "Releases marked stable by hand."
+msgstr "Версии, отбелязани като стабилни ръчно."
+
+msgid "Remember to hydrate! Or don't, I'm not the boss of you."
+msgstr "Не забравяй да пиеш вода! Или недей, не съм ти шеф."
+
+msgid "Remove account"
+msgstr "Премахване на акаунта"
+
+msgid "Remove built-in banner"
+msgstr "Премахване на вградения банер"
+
+msgid "Remove flag"
+msgstr "Премахване на знамето"
+
+msgid "Remove tag"
+msgstr "Премахване на етикета"
+
+msgid "Remove the followed channels posting here before converting it to an announcement channel."
+msgstr "Премахни следваните канали, които публикуват тук, преди да го превърнеш в канал за обявления."
+
+msgid "Remove these from @everyone"
+msgstr "Премахване на тези от @everyone"
+
+msgid "Remove this account"
+msgstr "Премахване на този акаунт"
+
+msgid "Remove when you first bought {product} from your badge"
+msgstr "Премахни от значката си кога за първи път си купил {product}"
+
+msgid "Remove {name}"
+msgstr "Премахване на {name}"
+
+msgid "Removed Herobrine."
+msgstr "Herobrine е премахнат."
+
+msgid "Replace…"
+msgstr "Замяна…"
+
+msgid "Replacing…"
+msgstr "Заменяне…"
+
+msgid "Requires Plutonium"
+msgstr "Изисква Plutonium"
+
+msgid "Reset banner and font"
+msgstr "Нулиране на банера и шрифта"
+
+msgid "Reset banner, font and flag"
+msgstr "Нулиране на банера, шрифта и знамето"
+
+msgid "Resetting your password…"
+msgstr "Нулиране на паролата ти…"
+
+msgid "Restart"
+msgstr "Рестартиране"
+
+msgid "Restart to update?"
+msgstr "Рестартиране за актуализация?"
+
+msgid "Revoked ban for {username}"
+msgstr "Забраната за {username} е отменена"
+
+msgid "Roles with Administrator: {roles}"
+msgstr "Роли с „Администратор“: {roles}"
+
+msgid "Romanian (Romania)"
+msgstr "Румънски (Румъния)"
+
+msgid "Round trip"
+msgstr "Двупосочно време"
+
+msgid "Run the installer once to install {productName}; after that it updates itself."
+msgstr "Стартирай инсталатора веднъж, за да инсталираш {productName}; след това се актуализира сам."
+
+msgid "Russian (Russia)"
+msgstr "Руски (Русия)"
+
+msgctxt "calendar-weekday-short"
+msgid "Sa"
+msgstr "Сб"
+
+msgid "Same as output device"
+msgstr "Като изходното устройство"
+
+msgid "Save without it"
+msgstr "Запазване без него"
+
+msgid "Save without the flag"
+msgstr "Запазване без знамето"
+
+msgid "Saved to Downloads:"
+msgstr "Запазено в „Изтегляния“:"
+
+msgid "Saved:"
+msgstr "Запазено:"
+
+msgid "Search countries and regions"
+msgstr "Търсене на държави и региони"
+
+msgid "Search emoji"
+msgstr "Търсене на емоджи"
+
+msgid "Search running programs"
+msgstr "Търсене на работещи програми"
+
+msgid "See this channel. Denying it for @everyone makes the channel private."
+msgstr "Виждане на този канал. Отказването му за @everyone прави канала частен."
+
+msgid "Send voice messages"
+msgstr "Изпращане на гласови съобщения"
+
+msgid "Sensitivity"
+msgstr "Чувствителност"
+
+msgctxt "calendar-month-short"
+msgid "Sep"
+msgstr "сеп"
+
+msgctxt "calendar-month"
+msgid "September"
+msgstr "септември"
+
+msgid "Serbian (Serbia)"
+msgstr "Сръбски (Сърбия)"
+
+msgid "Set voice channel status"
+msgstr "Задаване на статус на гласовия канал"
+
+msgid "Set your time zone once so Fluxer can keep your UTC offset current when daylight saving time changes. Other people can only see your UTC offset, not your exact time zone identifier."
+msgstr "Задай часовата си зона веднъж, за да може Fluxer да поддържа отместването ти спрямо UTC актуално при смяна на лятното часово време. Другите хора виждат само отместването ти спрямо UTC, а не точния идентификатор на часовата ти зона."
+
+msgid "Share a capture device…"
+msgstr "Споделяне на устройство за заснемане…"
+
+msgid "Sharp text at 720p, up to 30 FPS"
+msgstr "Ясен текст при 720p, до 30 FPS"
+
+msgid "Sharp text at up to 4K, up to 15 FPS"
+msgstr "Ясен текст при до 4K, до 15 FPS"
+
+msgid "Shortcut badges"
+msgstr "Значки за клавишни комбинации"
+
+msgid "Shortcut conflicts"
+msgstr "Конфликти на клавишни комбинации"
+
+msgid "Shortcuts are paused while recording."
+msgstr "Клавишните комбинации са на пауза по време на запис."
+
+msgid "Shortcuts don't reach a window running as administrator unless Flaxative runs as administrator too."
+msgstr "Клавишните комбинации не достигат до прозорец, работещ като администратор, освен ако Flaxative също не работи като администратор."
+
+msgid "Show"
+msgstr "Показване"
+
+msgid "Show a preview"
+msgstr "Показване на визуализация"
+
+msgid "Show a voice overlay over games"
+msgstr "Показване на гласов оверлей върху игрите"
+
+msgid "Show all ({count})"
+msgstr "Показване на всички ({count})"
+
+msgid "Show all changes"
+msgstr "Показване на всички промени"
+
+msgid "Show archived posts"
+msgstr "Показване на архивираните публикации"
+
+msgid "Show as activity"
+msgstr "Показване като активност"
+
+msgid "Show banners from other communities"
+msgstr "Показване на банери от други общности"
+
+msgid "Show camera and stream marks"
+msgstr "Показване на знаци за камера и стрийм"
+
+msgid "Show community tags"
+msgstr "Показване на етикетите на общностите"
+
+msgid "Show fewer changes"
+msgstr "Показване на по-малко промени"
+
+msgid "Show flag banners"
+msgstr "Показване на банери със знамена"
+
+msgid "Show how long I've been playing"
+msgstr "Показване откога играя"
+
+msgid "Show in screen captures"
+msgstr "Показване в заснемания на екрана"
+
+msgid "Show keyboard shortcuts list"
+msgstr "Показване на списъка с клавишни комбинации"
+
+msgid "Show large"
+msgstr "Показване в голям размер"
+
+msgid "Show less"
+msgstr "Показване на по-малко"
+
+msgid "Show member name styles"
+msgstr "Показване на стиловете на имената на членовете"
+
+msgid "Show members' own banners"
+msgstr "Показване на собствените банери на членовете"
+
+msgid "Show myself"
+msgstr "Показване на мен самия"
+
+msgid "Show other communities' tags"
+msgstr "Показване на етикетите на други общности"
+
+msgid "Show the ID of each voice connection next to people in calls and in voice channels. With it off, each device is named by its type instead."
+msgstr "Показване на ID на всяка гласова връзка до хората в разговори и в гласови канали. Когато е изключено, всяко устройство се назовава според типа си."
+
+msgid "Show the full-color Flaxative icon instead of a monochrome one that matches your taskbar."
+msgstr "Показване на цветната икона на Flaxative вместо едноцветна, която съответства на лентата на задачите."
+
+msgid "Show what I'm playing to others"
+msgstr "Показване на другите какво играя"
+
+msgid "Show when someone joins or leaves"
+msgstr "Показване, когато някой се присъедини или напусне"
+
+msgid "Showing or sharing video"
+msgstr "Показване или споделяне на видео"
+
+msgid "Showing {displayed} of {totalCount, plural, one {{total} total member} other {{total} total members}}"
+msgstr "Показани {displayed} от {totalCount, plural, one {общо {total} член} other {общо {total} члена}}"
+
+msgid "Sign in at {host} in your browser and approve this app. Check that the page shows this code:"
+msgstr "Влез в {host} в браузъра си и одобри това приложение. Провери дали страницата показва този код:"
+
+msgid "Skip the system leave notice — nobody gets pinged."
+msgstr "Пропусни системното известие за напускане — никой не получава пинг."
+
+msgid "Slovak (Slovakia)"
+msgstr "Словашки (Словакия)"
+
+msgid "Slovenian (Slovenia)"
+msgstr "Словенски (Словения)"
+
+msgid "Slow down — wait a moment before trying again."
+msgstr "По-бавно — изчакай малко, преди да опиташ отново."
+
+msgid "Slow mode lowered to 6 hours in {count, plural, one {# channel} other {# channels}}"
+msgstr "Бавният режим е намален на 6 часа в {count, plural, one {# канал} other {# канала}}"
+
+msgid "Smooth 30 FPS at up to 720p"
+msgstr "Плавни 30 FPS при до 720p"
+
+msgid "Smooth 60 FPS at up to 1440p"
+msgstr "Плавни 60 FPS при до 1440p"
+
+msgid "Some name fonts are off for now: Flaxative did not close properly the last two times it showed them."
+msgstr "Някои шрифтове за имена засега са изключени: Flaxative не се затвори правилно последните два пъти, когато ги показа."
+
+msgid "Sound file"
+msgstr "Звуков файл"
+
+msgid "Sound file must be {size} MB or smaller."
+msgstr "Звуковият файл трябва да е {size} MB или по-малък."
+
+msgid "Sound must be an MP3, OGG, M4A or WAV file."
+msgstr "Звукът трябва да е файл MP3, OGG, M4A или WAV."
+
+msgid "Sound name must be between {min} and {max} characters."
+msgstr "Името на звука трябва да е между {min} и {max} знака."
+
+msgid "Sound uploaded."
+msgstr "Звукът е качен."
+
+msgid "Sounds and streams output device"
+msgstr "Изходно устройство за звуци и стриймове"
+
+msgid "Space City"
+msgstr "Space City"
+
+msgid "Spanish (Argentina)"
+msgstr "Испански (Аржентина)"
+
+msgid "Spanish (Chile)"
+msgstr "Испански (Чили)"
+
+msgid "Spanish (Colombia)"
+msgstr "Испански (Колумбия)"
+
+msgid "Spanish (United States)"
+msgstr "Испански (Съединени щати)"
+
+msgid "Speak"
+msgstr "Говорене"
+
+msgid "Speak now. Press Stop when you are done — you can trim afterwards."
+msgstr "Говори сега. Натисни „Стоп“, когато приключиш — после можеш да изрежеш."
+
+msgid "Stable"
+msgstr "Стабилна"
+
+msgid "Stable ({0})"
+msgstr "Стабилна ({0})"
+
+msgid "Starfield"
+msgstr "Звездно поле"
+
+msgid "Steam app {id}"
+msgstr "Steam приложение {id}"
+
+msgid "Stop showing games"
+msgstr "Спиране на показването на игри"
+
+msgid "Stream button"
+msgstr "Бутон за стрийм"
+
+msgid "Stream details"
+msgstr "Подробности за стрийма"
+
+msgid "Stream hidden"
+msgstr "Стриймът е скрит"
+
+msgid "Stream the game I'm playing"
+msgstr "Стрийм на играта, която играя"
+
+msgid "Stream with"
+msgstr "Стрийм с"
+
+msgid "Stream {name}"
+msgstr "Стрийм на {name}"
+
+msgid "Streaming privacy is on."
+msgstr "Поверителността при стриймване е включена."
+
+msgid "String length must be between 1 and 100 characters."
+msgstr "Дължината на низа трябва да е между 1 и 100 знака."
+
+msgid "String length must be between 8 and 256 characters."
+msgstr "Дължината на низа трябва да е между 8 и 256 знака."
+
+msgctxt "calendar-weekday-short"
+msgid "Su"
+msgstr "Нд"
+
+msgid "Sunset"
+msgstr "Залез"
+
+msgid "Suppress @everyone and @here"
+msgstr "Потискане на @everyone и @here"
+
+msgid "Swedish (Finland)"
+msgstr "Шведски (Финландия)"
+
+msgid "Swedish (Sweden)"
+msgstr "Шведски (Швеция)"
+
+msgid "Swiss French"
+msgstr "Швейцарски френски"
+
+msgid "Swiss High German"
+msgstr "Швейцарски книжовен немски"
+
+msgid "Switch to"
+msgstr "Превключване към"
+
+msgid "Sync shortcuts"
+msgstr "Синхронизиране на клавишните комбинации"
+
+msgid "Synthwave"
+msgstr "Synthwave"
+
+msgid "System-wide shortcuts"
+msgstr "Общосистемни клавишни комбинации"
+
+msgid "System-wide shortcuts are on."
+msgstr "Общосистемните клавишни комбинации са включени."
+
+msgid "System-wide shortcuts could not be set up."
+msgstr "Общосистемните клавишни комбинации не можаха да бъдат настроени."
+
+msgid "Tag text"
+msgstr "Текст на етикета"
+
+msgid "Take this member's banner and name font off in this community? They can choose them again."
+msgstr "Да премахнеш ли банера и шрифта на името на този член в тази общност? Може да ги избере отново."
+
+msgid "Take {member}'s banner and name font off in this community? They can choose them again."
+msgstr "Да премахнеш ли банера и шрифта на името на {member} в тази общност? Може да ги избере отново."
+
+msgid "Template link"
+msgstr "Линк към шаблон"
+
+msgid "Templates hold no messages, members, emoji, stickers or server icon."
+msgstr "Шаблоните не съдържат съобщения, членове, емоджи, стикери или икона на сървъра."
+
+msgctxt "calendar-weekday-short"
+msgid "Th"
+msgstr "Чт"
+
+msgid "Thai (Thailand)"
+msgstr "Тайландски (Тайланд)"
+
+msgid "That badge isn't a single emoji. Pick another one."
+msgstr "Тази значка не е едно емоджи. Избери друга."
+
+msgid "That banner is no longer available."
+msgstr "Този банер вече не е наличен."
+
+msgid "That banner or font is no longer available."
+msgstr "Този банер или шрифт вече не е наличен."
+
+msgid "That community has no tag any more."
+msgstr "Тази общност вече няма етикет."
+
+msgid "That emoji isn't one of this community's any more. Pick another badge."
+msgstr "Това емоджи вече не е от тази общност. Избери друга значка."
+
+msgid "The URL includes your access token. Regenerating the token disconnects apps that use the current one."
+msgstr "URL адресът съдържа твоя токен за достъп. Генерирането на нов токен прекъсва връзката с приложенията, които използват текущия."
+
+msgid "The community was created, but Flaxative couldn't check that everything in the template is in it."
+msgstr "Общността беше създадена, но Flaxative не можа да провери дали всичко от шаблона е в нея."
+
+msgid "The community was created, but not everything in the template is in it: {channels} of {expectedChannels} channels and {roles} of {expectedRoles} roles (@everyone included)."
+msgstr "Общността беше създадена, но не всичко от шаблона е в нея: {channels} от {expectedChannels} канала и {roles} от {expectedRoles} роли (включително @everyone)."
+
+msgid "The community wasn't created: {reason} Nothing was created, so you can try again."
+msgstr "Общността не беше създадена: {reason} Нищо не беше създадено, така че можеш да опиташ отново."
+
+msgid "The download did not match the release and was deleted."
+msgstr "Изтегленото не съответстваше на версията и беше изтрито."
+
+msgid "The encoder of the GPU picked under Encoding GPU couldn't start for this screen share, so it uses the software encoder."
+msgstr "Енкодерът на GPU-то, избрано в „GPU за кодиране“, не можа да започне за това споделяне на екрана, затова се използва софтуерният енкодер."
+
+msgid "The game's name"
+msgstr "Името на играта"
+
+msgid "The hardware encoder couldn't start for this screen share, so it uses the software encoder. Prefer hardware works like Automatic for now."
+msgstr "Хардуерният енкодер не можа да започне за това споделяне на екрана, затова се използва софтуерният енкодер. „Предпочитай хардуерен“ засега работи като „Автоматично“."
+
+msgid "The hardware encoder failed its check or stopped working, so this screen share uses another encoder (the software encoder if no other works). To always use the software encoder, set Encoder path to Prefer software under Settings → Advanced → Media → Screen share encoder controls."
+msgstr "Хардуерният енкодер не премина проверката си или спря да работи, затова това споделяне на екрана използва друг енкодер (софтуерния, ако никой друг не работи). За да използваш винаги софтуерния енкодер, задай „Път на енкодера“ на „Предпочитай софтуерен“ в Настройки → Разширени → Медия → Контроли за кодиране на споделяне на екрана."
+
+msgid "The hardware encoder was given up: {reason}."
+msgstr "Хардуерният енкодер беше изоставен: {reason}."
+
+msgid "The instance's answer to the browser sign-in was not understood."
+msgstr "Отговорът на инстанцията за входа през браузъра не беше разбран."
+
+msgid "The language changed on this device, but your account could not be updated."
+msgstr "Езикът беше сменен на това устройство, но акаунтът ти не можа да бъде актуализиран."
+
+msgid "The name must be between 2 and 32 characters."
+msgstr "Името трябва да е между 2 и 32 знака."
+
+msgid "The natural voice couldn't start on this device."
+msgstr "Естественият глас не можа да започне на това устройство."
+
+msgid "The overlay could not start."
+msgstr "Оверлеят не можа да започне."
+
+msgid "The overlay does not work in a gamescope session (Steam Deck Game Mode) yet."
+msgstr "Оверлеят все още не работи в сесия на gamescope (Game Mode на Steam Deck)."
+
+msgid "The overlay is not available on GNOME."
+msgstr "Оверлеят не е наличен в GNOME."
+
+msgid "The overlay is turned off by the --no-overlay option."
+msgstr "Оверлеят е изключен чрез опцията --no-overlay."
+
+msgid "The overlay is turned off for this run of Flaxative."
+msgstr "Оверлеят е изключен за това стартиране на Flaxative."
+
+msgid "The overlay stopped after an error: {reason}. Turn it off and on again to retry."
+msgstr "Оверлеят спря след грешка: {reason}. Изключи го и го включи отново, за да опиташ пак."
+
+msgid "The overlay stopped after an internal error."
+msgstr "Оверлеят спря след вътрешна грешка."
+
+msgid "The real Fluxer was the friends we made along the way."
+msgstr "Истинският Fluxer бяха приятелите, които създадохме по пътя."
+
+msgid "The server didn't answer, so the community may or may not have been created. Check your community list before trying again."
+msgstr "Сървърът не отговори, така че общността може да е създадена, а може и да не е. Провери списъка с общностите си, преди да опиташ отново."
+
+msgid "The server refused this tag. Check the text, and pick an invite that never expires and has no use limit."
+msgstr "Сървърът отказа този етикет. Провери текста и избери покана, която никога не изтича и няма ограничение за използване."
+
+msgid "The sign-in request expired before your browser approved it. Start again."
+msgstr "Заявката за вход изтече, преди браузърът ти да я одобри. Започни отначало."
+
+msgid "The small community tag after members' names, everywhere they are shown."
+msgstr "Малкият етикет на общността след имената на членовете, навсякъде, където се показват."
+
+msgid "The stream's audio device was disconnected."
+msgstr "Аудиоустройството на стрийма беше изключено."
+
+msgid "The tag card shows \"Join\" with this invite."
+msgstr "Картата на етикета показва „Присъединяване“ с тази покана."
+
+msgid "The update could not be downloaded. Try again from the update button when your connection is stable."
+msgstr "Актуализацията не можа да бъде изтеглена. Опитай отново от бутона за актуализация, когато връзката ти е стабилна."
+
+msgid "The username {tag} is already taken. Continuing will reroll your tag automatically."
+msgstr "Потребителското име {tag} вече е заето. Ако продължиш, етикетът ти ще бъде генериран наново автоматично."
+
+msgid "The window follows {label}."
+msgstr "Прозорецът следва {label}."
+
+msgid "The {channel} channel is at {latest}; you stay on {current} until it passes it."
+msgstr "Каналът {channel} е на {latest}; оставаш на {current}, докато не я надмине."
+
+msgid "Their own banner is blocked here, and so is any picture they upload in its place."
+msgstr "Собственият им банер е блокиран тук, както и всяка картина, която качат на негово място."
+
+msgid "There are no active posts"
+msgstr "Няма активни публикации"
+
+msgid "There are no archived posts"
+msgstr "Няма архивирани публикации"
+
+msgid "There is no cloud... only other people's computers."
+msgstr "Няма облак... има само чужди компютри."
+
+msgid "There isn't enough free disk space to download the voice model, so your system voice is used for now."
+msgstr "Няма достатъчно свободно място на диска, за да се изтегли гласовият модел, затова засега се използва системният глас."
+
+msgid "These banner settings are not available on this connection right now."
+msgstr "Тези настройки за банери в момента не са налични за тази връзка."
+
+msgid "This account's second factor ({methods}) is one this app cannot ask for here. Sign in with your browser instead: select “Sign in with your browser” below."
+msgstr "Вторият фактор на този акаунт ({methods}) е такъв, който това приложение не може да поиска тук. Вместо това влез с браузъра си: избери „Влез с браузъра си“ по-долу."
+
+msgid "This account's second factor is a passkey or security key, which this app cannot use here. Recover the account in the web app, in your browser; then sign in here with “Sign in with your browser”."
+msgstr "Вторият фактор на този акаунт е ключ за достъп или ключ за сигурност, който това приложение не може да използва тук. Възстанови акаунта в уеб приложението, в браузъра си; след това влез тук с „Влез с браузъра си“."
+
+msgid "This account's second factor is a passkey or security key, which this app cannot use here. Sign in with your browser instead: select “Sign in with your browser” below, and your browser will ask for your passkey."
+msgstr "Вторият фактор на този акаунт е ключ за достъп или ключ за сигурност, който това приложение не може да използва тук. Вместо това влез с браузъра си: избери „Влез с браузъра си“ по-долу и браузърът ще поиска ключа ти за достъп."
+
+msgid "This app stopped checking whether your browser approved the sign-in. Your code still works. {stalled}"
+msgstr "Това приложение спря да проверява дали браузърът ти е одобрил входа. Кодът ти все още работи. {stalled}"
+
+msgid "This category already contains the maximum of 50 channels."
+msgstr "Тази категория вече съдържа максималния брой от 50 канала."
+
+msgid "This channel requires end-to-end encryption, which is experimental in this client. Enable it in Advanced settings."
+msgstr "Този канал изисква шифроване от край до край, което е експериментално в този клиент. Включи го в разширените настройки."
+
+msgid "This community"
+msgstr "Тази общност"
+
+msgid "This community already has {count, plural, one {# sound} other {# sounds}}."
+msgstr "Тази общност вече има {count, plural, one {# звук} other {# звука}}."
+
+msgid "This community blocks that banner."
+msgstr "Тази общност блокира този банер."
+
+msgid "This community blocks this banner."
+msgstr "Тази общност блокира този банер."
+
+msgid "This community blocks your banner."
+msgstr "Тази общност блокира банера ти."
+
+msgid "This community has no banners yet."
+msgstr "Тази общност все още няма банери."
+
+msgid "This community has reached its maximum member limit and is not accepting new members at this time."
+msgstr "Тази общност е достигнала максималния брой членове и в момента не приема нови членове."
+
+msgid "This community is not available."
+msgstr "Тази общност не е налична."
+
+msgid "This community no longer has a tag."
+msgstr "Тази общност вече няма етикет."
+
+msgid "This community's banners could not be loaded."
+msgstr "Банерите на тази общност не можаха да бъдат заредени."
+
+msgid "This copy of {productName} was not started from an AppImage, so it can't update itself. Use the downloaded AppImage instead."
+msgstr "Това копие на {productName} не е стартирано от AppImage, затова не може да се актуализира само. Използвай изтегления AppImage."
+
+msgid "This desktop doesn't offer system-wide shortcuts. Push-to-talk only works while {productName} is focused."
+msgstr "Тази работна среда не предлага общосистемни клавишни комбинации. „Натисни и говори“ работи само докато {productName} е на фокус."
+
+msgid "This desktop doesn't offer system-wide shortcuts. Shortcuts still work while {productName} is focused."
+msgstr "Тази работна среда не предлага общосистемни клавишни комбинации. Клавишните комбинации все пак работят, докато {productName} е на фокус."
+
+msgid "This desktop offers no way to show a window above a game."
+msgstr "Тази работна среда не предлага начин да се покаже прозорец над игра."
+
+msgid "This device has no video format Flaxative can read."
+msgstr "Това устройство няма видеоформат, който Flaxative може да прочете."
+
+msgid "This device is being streamed. Stop the stream to use it as your camera."
+msgstr "Това устройство се стриймва. Спри стрийма, за да го използваш като камера."
+
+msgid "This feature cannot be toggled."
+msgstr "Тази функция не може да бъде включвана и изключвана."
+
+msgid "This file is longer than 10 minutes. Only its first 10 minutes can be trimmed."
+msgstr "Този файл е по-дълъг от 10 минути. Могат да бъдат изрязани само първите му 10 минути."
+
+msgid "This image could not be loaded."
+msgstr "Това изображение не можа да бъде заредено."
+
+msgid "This instance asked for a captcha check that the client could not complete. Try again; if it keeps failing, the instance may use a captcha this client does not support."
+msgstr "Тази инстанция поиска проверка с captcha, която клиентът не можа да завърши. Опитай отново; ако продължава да не успява, инстанцията може да използва captcha, която този клиент не поддържа."
+
+msgid "This instance does not offer signing in with a browser."
+msgstr "Тази инстанция не предлага вход с браузър."
+
+msgid "This instance does not publish a web address this app can open, so sign-in cannot be handed to a browser."
+msgstr "Тази инстанция не публикува уеб адрес, който това приложение може да отвори, затова входът не може да бъде предаден на браузър."
+
+msgid "This instance has no soundboard."
+msgstr "Тази инстанция няма звуков панел."
+
+msgid "This instance says its API is at {api}, not at the address this app talks to, so sign-in cannot be handed to a browser safely. Instances that serve their API on a separate address are not supported for browser sign-in."
+msgstr "Тази инстанция казва, че API-то ѝ е на {api}, а не на адреса, с който комуникира това приложение, затова входът не може да бъде предаден безопасно на браузър. Инстанции, които обслужват API-то си на отделен адрес, не се поддържат за вход през браузър."
+
+msgid "This instance's browser sign-in is too old to be used safely. Ask its administrator to update it."
+msgstr "Входът през браузър на тази инстанция е твърде стар, за да се използва безопасно. Помоли администратора ѝ да го актуализира."
+
+msgid "This instance's web app at {host} could not be confirmed as this instance's, so sign-in cannot be handed to a browser. For an administrator: {host} must serve the instance's discovery document (/api/.well-known/fluxer) naming this instance's API."
+msgstr "Уеб приложението на тази инстанция на {host} не можа да бъде потвърдено като принадлежащо на тази инстанция, затова входът не може да бъде предаден на браузър. За администратор: {host} трябва да обслужва документа за откриване на инстанцията (/api/.well-known/fluxer), който посочва API-то на тази инстанция."
+
+msgid "This is a development build. It does not update itself."
+msgstr "Това е компилация за разработка. Тя не се актуализира сама."
+
+msgid "This is a new login location. The instance sent you an e-mail: open the link in it to authorize this IP address, then log in again."
+msgstr "Това е ново местоположение за вход. Инстанцията ти изпрати имейл: отвори линка в него, за да разрешиш този IP адрес, след което влез отново."
+
+msgid "This isn't a password reset link. Paste the whole link."
+msgstr "Това не е линк за нулиране на парола. Постави целия линк."
+
+msgid "This picture has no preview. It can still be uploaded."
+msgstr "Тази картина няма визуализация. Все пак може да бъде качена."
+
+msgid "This reset link is for another instance ({host}). Open it on that instance's sign-in screen."
+msgstr "Този линк за нулиране е за друга инстанция ({host}). Отвори го на екрана за вход на тази инстанция."
+
+msgid "This server does not support game activity. Games are still detected for the stream button and the overlay."
+msgstr "Този сървър не поддържа игрова активност. Игрите все пак се откриват за бутона за стрийм и за оверлея."
+
+msgid "This system does not let Flaxative see the programs you run."
+msgstr "Тази система не позволява на Flaxative да вижда програмите, които изпълняваш."
+
+msgid "This version of {productName} is too old to update itself. Install the new version from the downloaded file."
+msgstr "Тази версия на {productName} е твърде стара, за да се актуализира сама. Инсталирай новата версия от изтегления файл."
+
+msgid "This voice channel has reached its user limit. Try again later or join a different channel."
+msgstr "Този гласов канал е достигнал лимита си за потребители. Опитай отново по-късно или се присъедини към друг канал."
+
+msgid "This will remove the saved session for this account, and the drafts and other settings this computer keeps for it."
+msgstr "Това ще премахне запазената сесия за този акаунт, както и черновите и другите настройки, които този компютър пази за него."
+
+msgid "This will revoke access for the selected {appCount, plural, one {application} other {applications}}. They will no longer be able to access your account."
+msgstr "Това ще отнеме достъпа на {appCount, plural, one {избраното приложение} other {избраните приложения}}. Те вече няма да имат достъп до акаунта ти."
+
+msgid "This {theOtherPlatform} template is too large to import."
+msgstr "Този шаблон от {theOtherPlatform} е твърде голям за импортиране."
+
+msgid "Timeout can't be longer than 365 days from now."
+msgstr "Временното ограничение не може да е по-дълго от 365 дни от сега."
+
+msgid "To connect or not to connect, that is the question."
+msgstr "Да се свържеш или да не се свържеш — това е въпросът."
+
+msgid "To transfer ownership, go to Community settings > Overview and use the transfer ownership option."
+msgstr "За да прехвърлиш собствеността, отиди в Настройки на общността > Преглед и използвай опцията за прехвърляне на собственост."
+
+msgid "Today"
+msgstr "Днес"
+
+msgid "Toggle voice overlay"
+msgstr "Показване/скриване на гласовия оверлей"
+
+msgid "Toggle with {shortcut}"
+msgstr "Превключване с {shortcut}"
+
+msgid "Too many accents on one letter."
+msgstr "Твърде много ударения върху една буква."
+
+msgid "Too many sign-in attempts. Try again in a few minutes."
+msgstr "Твърде много опити за вход. Опитай отново след няколко минути."
+
+msgid "Tooltip shortcuts"
+msgstr "Клавишни комбинации в подсказките"
+
+msgid "Top left"
+msgstr "Горе вляво"
+
+msgid "Top right"
+msgstr "Горе вдясно"
+
+msgctxt "calendar-weekday-short"
+msgid "Tu"
+msgstr "Вт"
+
+msgid "Turkish (Türkiye)"
+msgstr "Турски (Турция)"
+
+msgid "Turned off in Windows settings."
+msgstr "Изключено в настройките на Windows."
+
+msgid "Turned off in your desktop's autostart settings."
+msgstr "Изключено в настройките за автоматично стартиране на работната среда."
+
+msgid "Two-factor authentication is required."
+msgstr "Изисква се двуфакторно удостоверяване."
+
+msgid "Ukrainian (Ukraine)"
+msgstr "Украински (Украйна)"
+
+msgid "Unable to decrypt loading quote."
+msgstr "Цитатът за зареждане не може да бъде дешифриран."
+
+msgid "Unavailable"
+msgstr "Неналично"
+
+msgid "Unfortunately, it doesn't run on regular unleaded gasoline. It requires something with a little more kick. Plutonium."
+msgstr "За съжаление не работи с обикновен безоловен бензин. Нужно е нещо с малко повече мощ. Plutonium."
+
+msgid "Unknown User"
+msgstr "Неизвестен потребител"
+
+msgid "Unknown banner"
+msgstr "Неизвестен банер"
+
+msgid "Update channel"
+msgstr "Канал за актуализации"
+
+msgid "Update failed"
+msgstr "Неуспешна актуализация"
+
+msgid "Update {appName} now"
+msgstr "Актуализиране на {appName} сега"
+
+msgid "Updates are not available on this platform."
+msgstr "Актуализациите не са налични на тази платформа."
+
+msgid "Updates download in the background and install when you quit {productName}. Off: they download and install only when you click the update button."
+msgstr "Актуализациите се изтеглят на заден план и се инсталират, когато излезеш от {productName}. Изключено: изтеглят се и се инсталират само когато щракнеш бутона за актуализация."
+
+msgid "Updating… {percent}%"
+msgstr "Актуализиране… {percent}%"
+
+msgid "Upload banner…"
+msgstr "Качване на банер…"
+
+msgid "Uploading..."
+msgstr "Качване…"
+
+msgid "Uploading…"
+msgstr "Качване…"
+
+msgid "Use @everyone/@here and @roles"
+msgstr "Използване на @everyone/@here и @роли"
+
+msgid "Use activities"
+msgstr "Използване на активности"
+
+msgid "Use application commands"
+msgstr "Използване на команди на приложения"
+
+msgid "Use external apps"
+msgstr "Използване на външни приложения"
+
+msgid "Use headphones, or your microphone will pick it up."
+msgstr "Използвай слушалки, иначе микрофонът ти ще го улови."
+
+msgid "Use in all communities"
+msgstr "Използване във всички общности"
+
+msgid "Use in all my communities"
+msgstr "Използване във всичките ми общности"
+
+msgid "Use the system title bar"
+msgstr "Използване на системната заглавна лента"
+
+msgid "Used when your GPU encodes AV1 and every viewer can play it."
+msgstr "Използва се, когато GPU-то ти кодира AV1 и всеки зрител може да го възпроизведе."
+
+msgid "User Settings"
+msgstr "Потребителски настройки"
+
+msgid "User starts streaming"
+msgstr "Потребител започва стрийм"
+
+msgid "User stops streaming"
+msgstr "Потребител спира стрийм"
+
+msgid "Username must be 32 characters or fewer"
+msgstr "Потребителското име трябва да е до 32 знака"
+
+msgid "Version {version} is available"
+msgstr "Налична е версия {version}"
+
+msgid "Version {version} is ready: restart to update"
+msgstr "Версия {version} е готова: рестартирай, за да актуализираш"
+
+msgid "Vertical offset"
+msgstr "Вертикално отместване"
+
+msgid "Vietnamese (Vietnam)"
+msgstr "Виетнамски (Виетнам)"
+
+msgid "View monetization analytics"
+msgstr "Преглед на анализите за монетизация"
+
+msgid "View server insights"
+msgstr "Преглед на статистиката за сървъра"
+
+msgid "Virtual background"
+msgstr "Виртуален фон"
+
+msgid "Voice and video shortcuts"
+msgstr "Клавишни комбинации за глас и видео"
+
+msgid "Voice detection"
+msgstr "Разпознаване на глас"
+
+msgid "Wait between messages. Members with \"Bypass slowmode\" can bypass this."
+msgstr "Изчакване между съобщенията. Членовете със „Заобикаляне на бавен режим“ могат да го заобикалят."
+
+msgid "Wait, hold on, I'm not ready yet!"
+msgstr "Чакай, спри, още не съм готов!"
+
+msgid "Waiting for your browser…"
+msgstr "Изчакване на браузъра ти…"
+
+msgctxt "calendar-weekday-short"
+msgid "We"
+msgstr "Ср"
+
+msgid "Wear it here"
+msgstr "Носи го тук"
+
+msgid "Wear the tag of one of your communities after your name, everywhere."
+msgstr "Носи етикета на една от общностите си след името си, навсякъде."
+
+msgid "Welcome back to 2015!"
+msgstr "Добре дошъл обратно в 2015 г.!"
+
+msgid "What's new in {installed}"
+msgstr "Какво ново във {installed}"
+
+msgid "When"
+msgstr "Кога"
+
+msgid "When off, the overlay hides while you share a screen from Flaxative; on Wayland, during every share, since the system picker does not say whether you chose a screen or a window. When on, it stays, and viewers of a whole-screen share see it; window shares never include it. On Linux, other apps that record your whole screen will include the overlay."
+msgstr "Когато е изключено, оверлеят се скрива, докато споделяш екран от Flaxative; в Wayland — при всяко споделяне, тъй като системният инструмент за избор не съобщава дали си избрал екран или прозорец. Когато е включено, остава и зрителите на споделяне на целия екран го виждат; споделянията на прозорец никога не го включват. В Linux други приложения, които записват целия ти екран, ще включат оверлея."
+
+msgid "When off, the overlay hides while you share your screen from Flaxative. Other apps that record your screen will include it."
+msgstr "Когато е изключено, оверлеят се скрива, докато споделяш екрана си от Flaxative. Други приложения, които записват екрана ти, ще го включат."
+
+msgid "When off, the overlay is left out of screenshots, recordings and screen shares, Flaxative's and other apps'."
+msgstr "Когато е изключено, оверлеят не присъства в екранни снимки, записи и споделяния на екрана — както на Flaxative, така и на други приложения."
+
+msgid "When uploaded directly to Fluxer"
+msgstr "Когато е качено директно във Fluxer"
+
+msgid "Whenever I am in a call"
+msgstr "Винаги, когато съм в разговор"
+
+msgid "While push-to-talk is on, your shortcut controls your microphone, so the mute button is disabled."
+msgstr "Докато „Натисни и говори“ е включено, клавишната ти комбинация управлява микрофона, затова бутонът за заглушаване е деактивиран."
+
+msgid "While this is on, Flaxative reads the names of the programs running on this computer every 15 seconds to look for OBS or XSplit. It is off until you turn it on."
+msgstr "Докато това е включено, Flaxative чете имената на програмите, работещи на този компютър, на всеки 15 секунди, за да търси OBS или XSplit. Изключено е, докато не го включиш."
+
+msgid "Worn by {count}"
+msgstr "Носен от {count}"
+
+msgid "Ya like Jazz?"
+msgstr "Обичаш ли джаз?"
+
+msgid "Yesterday"
+msgstr "Вчера"
+
+msgid "You are about to transfer ownership of this community to {name}. This action is irreversible and you will lose all owner privileges."
+msgstr "На път си да прехвърлиш собствеността на тази общност на {name}. Това действие е необратимо и ще загубиш всички привилегии на собственик."
+
+msgid "You are not in any community yet."
+msgstr "Все още не си в никоя общност."
+
+msgid "You can change this once you're connected again."
+msgstr "Можеш да промениш това, след като се свържеш отново."
+
+msgid "You can pick a dark or light theme and change colors and quick CSS in "
+msgstr "Можеш да избереш тъмна или светла тема и да промениш цветовете и бързия CSS в "
+
+msgid "You can try again now."
+msgstr "Вече можеш да опиташ отново."
+
+msgid "You can't wear a community tag on this instance."
+msgstr "Не можеш да носиш етикет на общност в тази инстанция."
+
+msgid "You don't have the permissions required to perform this action."
+msgstr "Нямаш необходимите разрешения за това действие."
+
+msgid "You must enable 2FA on your account before requiring it for moderators."
+msgstr "Трябва да включиш 2FA в акаунта си, преди да го изискваш от модераторите."
+
+msgid "You need Manage Community to change its tag."
+msgstr "Нужно ти е разрешението „Управление на общността“, за да промениш етикета ѝ."
+
+msgid "You need the \"Manage channels\" permission to edit these permissions."
+msgstr "Нужно ти е разрешението „Управление на канали“, за да редактираш тези разрешения."
+
+msgid "You need the \"Manage roles\" permission to edit these permissions"
+msgstr "Нужно ти е разрешението „Управление на роли“, за да редактираш тези разрешения"
+
+msgid "You need the \"Manage roles\" permission to edit these permissions."
+msgstr "Нужно ти е разрешението „Управление на роли“, за да редактираш тези разрешения."
+
+msgid "You need two-factor authentication enabled to perform this action."
+msgstr "Трябва да имаш включено двуфакторно удостоверяване, за да извършиш това действие."
+
+msgid "You're doing that too often. Try again in a moment."
+msgstr "Правиш това твърде често. Опитай отново след малко."
+
+msgid "You're doing that too often. Try again {when}."
+msgstr "Правиш това твърде често. Опитай отново {when}."
+
+msgid "You're not a member of that community any more."
+msgstr "Вече не си член на тази общност."
+
+msgid "You're up to date"
+msgstr "Всичко е актуално"
+
+msgid "You're up to date — {current}"
+msgstr "Всичко е актуално — {current}"
+
+msgid "You've reached the end"
+msgstr "Стигна до края"
+
+msgid "You've reached the maximum number of communities you can join ({maxCount, plural, one {{max} community} other {{max} communities}}). Leave a community before joining another one."
+msgstr "Достигна максималния брой общности, към които можеш да се присъединиш ({maxCount, plural, one {{max} общност} other {{max} общности}}). Напусни някоя общност, преди да се присъединиш към друга."
+
+msgid "You've reached the maximum number of personal name banners."
+msgstr "Достигна максималния брой лични банери за имена."
+
+msgid "You've reached the maximum of {maxChannels} category channels."
+msgstr "Достигна максимума от {maxChannels} канала в категория."
+
+msgid "You've reached the maximum of {maxChannels} community channels."
+msgstr "Достигна максимума от {maxChannels} канала в общността."
+
+msgid "You've reached the maximum of {maxRoles} community roles."
+msgstr "Достигна максимума от {maxRoles} роли в общността."
+
+msgid "You've reached the maximum of {max} backgrounds. Remove one to add a new background."
+msgstr "Достигна максимума от {max} фона. Премахни един, за да добавиш нов фон."
+
+msgid "You've reached this voice channel's connection limit."
+msgstr "Достигна лимита за връзки на този гласов канал."
+
+msgid "Your banner"
+msgstr "Твоят банер"
+
+msgid "Your banner could not be loaded."
+msgstr "Банерът ти не можа да бъде зареден."
+
+msgid "Your banner, animated"
+msgstr "Твоят банер, анимиран"
+
+msgid "Your camera is being used by another app. Close it and try again."
+msgstr "Камерата ти се използва от друго приложение. Затвори го и опитай отново."
+
+msgid "Your camera was disconnected."
+msgstr "Камерата ти беше изключена."
+
+msgid "Your community profile couldn't be loaded."
+msgstr "Профилът ти в общността не можа да бъде зареден."
+
+msgid "Your desktop didn't set up system-wide shortcuts."
+msgstr "Работната ти среда не настрои общосистемни клавишни комбинации."
+
+msgid "Your desktop does not report a reduced motion preference, so use the switch below."
+msgstr "Работната ти среда не съобщава предпочитание за намалено движение, затова използвай превключвателя по-долу."
+
+msgid "Your desktop has no system tray. On GNOME, install the AppIndicator extension."
+msgstr "Работната ти среда няма системен трей. В GNOME инсталирай разширението AppIndicator."
+
+msgid "Your desktop runs these shortcuts even while {productName} is not focused."
+msgstr "Работната ти среда изпълнява тези клавишни комбинации, дори когато {productName} не е на фокус."
+
+msgid "Your flag shows where communities show flag banners."
+msgstr "Знамето ти се показва там, където общностите показват банери със знамена."
+
+msgid "Your instance doesn't allow personal banners on your account right now. It isn't shown anywhere."
+msgstr "Инстанцията ти в момента не позволява лични банери в акаунта ти. Той не се показва никъде."
+
+msgid "Your new banner replaces this one in every community where you wear it."
+msgstr "Новият ти банер заменя този във всяка общност, където го носиш."
+
+msgid "Your odds of landing on this particular loading quote were 1 in 40."
+msgstr "Шансът да попаднеш точно на този цитат за зареждане беше 1 към 40."
+
+msgid "Your old banner is still being removed. Try again in a moment."
+msgstr "Старият ти банер все още се премахва. Опитай отново след малко."
+
+msgid "Your password was changed. This account signs in with a security key, which this app cannot use yet: sign in with your new password in the web app, or on a device where your security key works."
+msgstr "Паролата ти беше сменена. Този акаунт влиза с ключ за сигурност, който това приложение все още не може да използва: влез с новата си парола в уеб приложението или на устройство, където ключът ти за сигурност работи."
+
+msgid "Your screen share stops and does not come back by itself: share again after the restart."
+msgstr "Споделянето на екрана ти спира и не се възобновява само: сподели отново след рестартирането."
+
+msgid "Your session has expired. Log in again."
+msgstr "Сесията ти изтече. Влез отново."
+
+msgid "Your settings could not be read or updated, so nothing you change now will be saved, and if you sign in again you will have to sign in at the next start too. Flaxative will try again the next time it starts."
+msgstr "Настройките ти не можаха да бъдат прочетени или актуализирани, затова нищо, което промениш сега, няма да бъде запазено, а ако влезеш отново, ще трябва да влезеш и при следващото стартиране. Flaxative ще опита отново при следващото стартиране."
+
+msgid "Your settings file could not be read, so changes to settings and to your list of accounts won't be saved this time, and an account you add won't be kept. Flaxative will try again the next time it starts."
+msgstr "Файлът с настройките ти не можа да бъде прочетен, затова промените в настройките и в списъка ти с акаунти няма да бъдат запазени този път, а добавен акаунт няма да бъде запазен. Flaxative ще опита отново при следващото стартиране."
+
+msgid "Yours"
+msgstr "Твои"
+
+msgid "[system message]"
+msgstr "[системно съобщение]"
+
+msgid "a hostname, e.g. example.com"
+msgstr "име на хост, напр. example.com"
+
+msgid "asc or desc"
+msgstr "asc или desc"
+
+msgid "community guidelines"
+msgstr "насоки на общността"
+
+msgid "decorations"
+msgstr "декорации"
+
+msgid "discrete"
+msgstr "дискретен"
+
+msgid "embed"
+msgstr "вграждане"
+
+msgid "exclude a hostname, e.g. example.com"
+msgstr "изключване на име на хост, напр. example.com"
+
+msgid "exclude image, video, link, file, embed, sound, poll, sticker, or forward"
+msgstr "изключване на image, video, link, file, embed, sound, poll, sticker или forward"
+
+msgid "from <0>{guildName}</0>"
+msgstr "от <0>{guildName}</0>"
+
+msgid "image, video, link, file, embed, sound, poll, sticker, or forward"
+msgstr "image, video, link, file, embed, sound, poll, sticker или forward"
+
+msgid "in a few seconds"
+msgstr "след няколко секунди"
+
+msgid "integrated"
+msgstr "интегриран"
+
+msgid "irreversible"
+msgstr "необратимо"
+
+msgid "native title bar"
+msgstr "системна заглавна лента"
+
+msgid "now"
+msgstr "сега"
+
+msgid "the call"
+msgstr "разговора"
+
+msgid "the instance advertises an unusable gateway URL: {0}"
+msgstr "инстанцията обявява неизползваем URL адрес на gateway: {0}"
+
+msgid "the instance's endpoints are not known"
+msgstr "крайните точки на инстанцията не са известни"
+
+msgid "timestamp or relevance"
+msgstr "timestamp или relevance"
+
+msgid "title bar"
+msgstr "заглавна лента"
+
+msgid "today"
+msgstr "днес"
+
+msgid "tomorrow"
+msgstr "утре"
+
+msgid "too many requests right now."
+msgstr "твърде много заявки в момента."
+
+msgid "true or false"
+msgstr "true или false"
+
+msgid "unknown type"
+msgstr "неизвестен тип"
+
+msgid "user, bot, or webhook"
+msgstr "user, bot или webhook"
+
+msgid "whole system"
+msgstr "цялата система"
+
+msgid "window buttons"
+msgstr "бутони на прозореца"
+
+msgid "{appName} - Unread messages"
+msgstr "{appName} - Непрочетени съобщения"
+
+msgid "{appName} - Unread messages: {count}"
+msgstr "{appName} - Непрочетени съобщения: {count}"
+
+msgid "{author} in #{name}"
+msgstr "{author} в #{name}"
+
+msgid "{author}: "
+msgstr "{author}: "
+
+msgid "{channel} {product} {version} ({commit})"
+msgstr "{channel} {product} {version} ({commit})"
+
+msgid "{codec} (software encoder)"
+msgstr "{codec} (софтуерен енкодер)"
+
+msgid "{community} doesn't show flag banners. Members here see the banner below instead."
+msgstr "{community} не показва банери със знамена. Членовете тук виждат вместо това банера по-долу."
+
+msgid "{community} doesn't show members' own banners. Members here see the banner below instead."
+msgstr "{community} не показва собствените банери на членовете. Членовете тук виждат вместо това банера по-долу."
+
+msgid "{count, plural, =0 {No one is in voice} one {# person is in voice} other {# people are in voice}}"
+msgstr "{count, plural, =0 {Никой не е в гласов канал} one {# човек е в гласов канал} other {# души са в гласов канал}}"
+
+msgid "{count, plural, =1 {[1 attachment]} other {[# attachments]}}"
+msgstr "{count, plural, =1 {[1 прикачен файл]} other {[# прикачени файла]}}"
+
+msgid "{count, plural, =1 {[embed]} other {[# embeds]}}"
+msgstr "{count, plural, =1 {[вграждане]} other {[# вграждания]}}"
+
+msgid "{count, plural, =1 {[sticker]} other {[# stickers]}}"
+msgstr "{count, plural, =1 {[стикер]} other {[# стикера]}}"
+
+msgid "{count, plural, one {# application} other {# applications}}"
+msgstr "{count, plural, one {# приложение} other {# приложения}}"
+
+msgid "{count, plural, one {# channel permission} other {# channel permissions}} for roles the template doesn't have"
+msgstr "{count, plural, one {# разрешение за канал} other {# разрешения за канали}} за роли, които шаблонът няма"
+
+msgid "{count, plural, one {# channel permission} other {# channel permissions}} for single members"
+msgstr "{count, plural, one {# разрешение за канал} other {# разрешения за канали}} за отделни членове"
+
+msgid "{count, plural, one {# channel permission} other {# channel permissions}} past the limit of one channel"
+msgstr "{count, plural, one {# разрешение за канал} other {# разрешения за канали}} над ограничението от един канал"
+
+msgid "{count, plural, one {# channel} other {# channels}} of a type Fluxer doesn't have: {listed}"
+msgstr "{count, plural, one {# канал} other {# канала}} от тип, който Fluxer няма: {listed}"
+
+msgid "{count, plural, one {# channel} other {# channels}} past Fluxer's limit of {limit}"
+msgstr "{count, plural, one {# канал} other {# канала}} над ограничението на Fluxer от {limit}"
+
+msgid "{count, plural, one {# channel} other {# channels}} placed outside any category"
+msgstr "{count, plural, one {# канал} other {# канала}} извън всяка категория"
+
+msgid "{count, plural, one {# community blocks this banner and was skipped.} other {# communities block this banner and were skipped.}}"
+msgstr "{count, plural, one {# общност блокира този банер и беше пропусната.} other {# общности блокират този банер и бяха пропуснати.}}"
+
+msgid "{count, plural, one {# day ago} other {# days ago}}"
+msgstr "{count, plural, one {преди # ден} other {преди # дни}}"
+
+msgid "{count, plural, one {# doesn't show banners from other communities.} other {# don't show banners from other communities.}}"
+msgstr "{count, plural, one {# не показва банери от други общности.} other {# не показват банери от други общности.}}"
+
+msgid "{count, plural, one {# doesn't show members' own banners; your banner below shows there.} other {# don't show members' own banners; your banner below shows there.}}"
+msgstr "{count, plural, one {# не показва собствените банери на членовете; там се показва банерът ти по-долу.} other {# не показват собствените банери на членовете; там се показва банерът ти по-долу.}}"
+
+msgid "{count, plural, one {# entry} other {# entries}} that couldn't be read"
+msgstr "{count, plural, one {# запис} other {# записа}}, които не можаха да бъдат прочетени"
+
+msgid "{count, plural, one {# month ago} other {# months ago}}"
+msgstr "{count, plural, one {преди # месец} other {преди # месеца}}"
+
+msgid "{count, plural, one {# name} other {# names}} shortened to 100 characters"
+msgstr "{count, plural, one {# име} other {# имена}}, съкратени до 100 знака"
+
+msgid "{count, plural, one {# permission value} other {# permission values}} that couldn't be read (read as none)"
+msgstr "{count, plural, one {# стойност на разрешение} other {# стойности на разрешения}}, които не можаха да бъдат прочетени (прочетени като никакви)"
+
+msgid "{count, plural, one {# role} other {# roles}} past Fluxer's limit of {limit}"
+msgstr "{count, plural, one {# роля} other {# роли}} над ограничението на Fluxer от {limit}"
+
+msgid "{count, plural, one {# second ago} other {# seconds ago}}"
+msgstr "{count, plural, one {преди # секунда} other {преди # секунди}}"
+
+msgid "{count, plural, one {# stage channel} other {# stage channels}} will be created as voice channels"
+msgstr "{count, plural, one {# сценичен канал ще бъде създаден като гласов канал} other {# сценични канала ще бъдат създадени като гласови канали}}"
+
+msgid "{count, plural, one {# topic} other {# topics}} shortened"
+msgstr "{count, plural, one {# тема е съкратена} other {# теми са съкратени}}"
+
+msgid "{count, plural, one {# unknown permission} other {# unknown permissions}}"
+msgstr "{count, plural, one {# неизвестно разрешение} other {# неизвестни разрешения}}"
+
+msgid "{count, plural, one {# week ago} other {# weeks ago}}"
+msgstr "{count, plural, one {преди # седмица} other {преди # седмици}}"
+
+msgid "{count, plural, one {# year ago} other {# years ago}}"
+msgstr "{count, plural, one {преди # година} other {преди # години}}"
+
+msgid "{count, plural, one {Applied in # community.} other {Applied in # communities.}}"
+msgstr "{count, plural, one {Приложено в # общност.} other {Приложено в # общности.}}"
+
+msgid "{count, plural, one {For # day} other {For # days}}"
+msgstr "{count, plural, one {За # ден} other {За # дни}}"
+
+msgid "{count, plural, one {For # hour} other {For # hours}}"
+msgstr "{count, plural, one {За # час} other {За # часа}}"
+
+msgid "{count, plural, one {For # minute} other {For # minutes}}"
+msgstr "{count, plural, one {За # минута} other {За # минути}}"
+
+msgid "{count, plural, one {Not applied: # community blocks this banner.} other {Not applied: # communities block this banner.}}"
+msgstr "{count, plural, one {Не е приложено: # общност блокира този банер.} other {Не е приложено: # общности блокират този банер.}}"
+
+msgid "{count, plural, one {in # day} other {in # days}}"
+msgstr "{count, plural, one {след # ден} other {след # дни}}"
+
+msgid "{count, plural, one {in # month} other {in # months}}"
+msgstr "{count, plural, one {след # месец} other {след # месеца}}"
+
+msgid "{count, plural, one {in # week} other {in # weeks}}"
+msgstr "{count, plural, one {след # седмица} other {след # седмици}}"
+
+msgid "{count, plural, one {in # year} other {in # years}}"
+msgstr "{count, plural, one {след # година} other {след # години}}"
+
+msgid "{count} simulcast: {sizes}"
+msgstr "{count} simulcast: {sizes}"
+
+msgid "{days, plural, one {Your invite link expires in {formatted} day.} other {Your invite link expires in {formatted} days.}}"
+msgstr "{days, plural, one {Линкът ти за покана изтича след {formatted} ден.} other {Линкът ти за покана изтича след {formatted} дни.}}"
+
+msgid "{formatted} {count, plural, one {character} other {characters}} pasted"
+msgstr "{formatted} {count, plural, one {поставен знак} other {поставени знака}}"
+
+msgid "{hours, plural, one {Your invite link expires in {formatted} hour.} other {Your invite link expires in {formatted} hours.}}"
+msgstr "{hours, plural, one {Линкът ти за покана изтича след {formatted} час.} other {Линкът ти за покана изтича след {formatted} часа.}}"
+
+msgid "{hours, plural, one {in # hour} other {in # hours}}"
+msgstr "{hours, plural, one {след # час} other {след # часа}}"
+
+msgid "{hours} hr"
+msgstr "{hours} ч"
+
+msgid "{hours} hr {minutes} min"
+msgstr "{hours} ч {minutes} мин"
+
+msgid "{minutes, plural, one {Your invite link expires in {formatted} minute.} other {Your invite link expires in {formatted} minutes.}}"
+msgstr "{minutes, plural, one {Линкът ти за покана изтича след {formatted} минута.} other {Линкът ти за покана изтича след {formatted} минути.}}"
+
+msgid "{minutes, plural, one {in # minute} other {in # minutes}}"
+msgstr "{minutes, plural, one {след # минута} other {след # минути}}"
+
+msgid "{minutes} min"
+msgstr "{minutes} мин"
+
+msgid "{minutes} min {rest} sec"
+msgstr "{minutes} мин {rest} сек"
+
+msgid "{names} and {remainingCount} more"
+msgstr "{names} и още {remainingCount}"
+
+msgid "{name} ({kind})"
+msgstr "{name} ({kind})"
+
+msgid "{name} ({kind}, display)"
+msgstr "{name} ({kind}, дисплей)"
+
+msgid "{name} joined"
+msgstr "{name} се присъедини"
+
+msgid "{name} left"
+msgstr "{name} напусна"
+
+msgid "{name}, hardware"
+msgstr "{name}, хардуерен"
+
+msgid "{name}, software"
+msgstr "{name}, софтуерен"
+
+msgid "{number} of {cap}"
+msgstr "{number} от {cap}"
+
+msgid "{productName} can ask your desktop to run its shortcuts while {productName} is not focused. Your desktop asks you to confirm and lets you pick the keys."
+msgstr "{productName} може да поиска от работната ти среда да изпълнява клавишните му комбинации, докато {productName} не е на фокус. Работната ти среда ще те помоли да потвърдиш и ще те остави да избереш клавишите."
+
+msgid "{productName} can no longer read your keyboard, so it listens for shortcuts through X11 instead."
+msgstr "{productName} вече не може да чете клавиатурата ти, затова слуша за клавишни комбинации чрез X11."
+
+msgid "{productName} can no longer read your keyboard, so your desktop's shortcuts are used instead."
+msgstr "{productName} вече не може да чете клавиатурата ти, затова се използват клавишните комбинации на работната ти среда."
+
+msgid "{productName} can no longer read your keyboard. Shortcuts only work while {productName} is focused."
+msgstr "{productName} вече не може да чете клавиатурата ти. Клавишните комбинации работят само докато {productName} е на фокус."
+
+msgid "{productName} can register its shortcuts with Hyprland so they run while {productName} is not focused. You then bind the keys in your Hyprland config."
+msgstr "{productName} може да регистрира клавишните си комбинации в Hyprland, за да работят, докато {productName} не е на фокус. След това задаваш клавишите в конфигурацията на Hyprland."
+
+msgid "{productName} can't replace itself where it is. Replace it with the downloaded file."
+msgstr "{productName} не може да замени себе си там, където е. Замени го с изтегления файл."
+
+msgid "{productName} could not install the update. Try again from the update button."
+msgstr "{productName} не можа да инсталира актуализацията. Опитай отново от бутона за актуализация."
+
+msgid "{productName} could not reach the update service. Check your connection and try again."
+msgstr "{productName} не можа да се свърже с услугата за актуализации. Провери връзката си и опитай отново."
+
+msgid "{productName} registered its shortcuts with Hyprland. Bind them in your Hyprland config to use them while {productName} is not focused."
+msgstr "{productName} регистрира клавишните си комбинации в Hyprland. Задай ги в конфигурацията на Hyprland, за да ги използваш, докато {productName} не е на фокус."
+
+msgid "{productName} restarts on {version} and puts you back in {channel}."
+msgstr "{productName} се рестартира на {version} и те връща в {channel}."
+
+msgid "{productName} spotted a possible raid here. Invites are paused — try again later."
+msgstr "{productName} забеляза възможна атака (raid) тук. Поканите са на пауза — опитай отново по-късно."
+
+msgid "{productName} {version} is downloaded"
+msgstr "{productName} {version} е изтеглен"
+
+msgid "{received} of {published}"
+msgstr "{received} от {published}"
+
+msgid "{remaining} characters left"
+msgstr "Остават {remaining} знака"
+
+msgid "{requestedLabel} could not start: {reason}. Using {effectiveLabel} instead."
+msgstr "{requestedLabel} не можа да започне: {reason}. Вместо това се използва {effectiveLabel}."
+
+msgid "{resolvedName}'s Group"
+msgstr "Групата на {resolvedName}"
+
+msgid "{seconds, plural, one {# second ago} other {# seconds ago}}"
+msgstr "{seconds, plural, one {преди # секунда} other {преди # секунди}}"
+
+msgid "{seconds, plural, one {Your invite link expires in {formatted} second.} other {Your invite link expires in {formatted} seconds.}}"
+msgstr "{seconds, plural, one {Линкът ти за покана изтича след {formatted} секунда.} other {Линкът ти за покана изтича след {formatted} секунди.}}"
+
+msgid "{seconds, plural, one {in # second} other {in # seconds}}"
+msgstr "{seconds, plural, one {след # секунда} other {след # секунди}}"
+
+msgid "{seconds, plural, other {Too many sign-in attempts. Try again in # seconds.}}"
+msgstr "{seconds, plural, one {Твърде много опити за вход. Опитай отново след # секунда.} other {Твърде много опити за вход. Опитай отново след # секунди.}}"
+
+msgid "{seconds, plural, other {You're doing that too often. Try again in # seconds.}}"
+msgstr "{seconds, plural, one {Правиш това твърде често. Опитай отново след # секунда.} other {Правиш това твърде често. Опитай отново след # секунди.}}"
+
+msgid "{seconds} sec"
+msgstr "{seconds} сек"
+
+msgid "{sent} of {total}"
+msgstr "{sent} от {total}"
+
+msgid "{size}, {decoded} decoded of {received} received"
+msgstr "{size}, {decoded} декодирани от {received} получени"
+
+msgid "{tooltip} — click to install {version} now"
+msgstr "{tooltip} — щракни, за да инсталираш {version} сега"
+
+msgid "∞ No limit"
+msgstr "∞ Без ограничение"

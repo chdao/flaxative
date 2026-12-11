@@ -5,6 +5,7 @@
 //! The sidebar's LIVE badge (its default tone) is Screen share 22's `widgets::live_badge`;
 //! the tile tone is drawn here until both exist on one branch.
 
+use flaxative_i18n::{msg, t, tf};
 use iced::widget::text::Wrapping;
 use iced::widget::{Row, container, text};
 use iced::{Color, Length, Padding, Pixels, Shadow, Vector, border};
@@ -16,9 +17,9 @@ use crate::theme::fonts::FONT_SANS_SEMIBOLD;
 use crate::theme::palette;
 
 /// `LIVE_DESCRIPTOR`, shown upper case (`text-transform: uppercase`).
-pub const LIVE: &str = "Live";
+pub const LIVE: &str = msg!("Live");
 /// `SCREEN_SHARING_DESCRIPTOR`: the badge's tooltip.
-pub const SCREEN_SHARING: &str = "Screen sharing";
+pub const SCREEN_SHARING: &str = msg!("Screen sharing");
 
 /// `.liveBadge { background-color: rgb(220 38 38) }`.
 pub const LIVE_RED: Color = palette::voice_call::LIVE_RED;
@@ -101,7 +102,11 @@ pub fn target_resolution(width: u32, height: u32) -> String {
 /// `RESOLUTION_WITH_FPS_DESCRIPTOR`: `{resolution} {fps} FPS`.
 #[must_use]
 pub fn with_fps(resolution: &str, fps: u32) -> String {
-    format!("{resolution} {fps} FPS")
+    tf!(
+        msg!("{resolution} {fps} FPS"),
+        resolution = resolution,
+        fps = fps
+    )
 }
 
 /// The HUD of a stream tile: the pill with `label` when there is one, then the LIVE badge.
@@ -123,7 +128,7 @@ pub fn pill<'a, M: 'a>(label: &str) -> Element<'a, M> {
 
 /// `LiveBadge` with `tone="voice_tile"`.
 pub fn live_badge<'a, M: 'a>() -> Element<'a, M> {
-    hud_chip(LIVE.to_uppercase(), LIVE_RED)
+    hud_chip(t(LIVE).to_uppercase(), LIVE_RED)
 }
 
 fn hud_chip<'a, M: 'a>(label: String, background: Color) -> Element<'a, M> {

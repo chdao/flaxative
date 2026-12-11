@@ -1,0 +1,52 @@
+1
+staff
+Lobby
+general
+1
+news
+Hangout
+ada
+(2)
+LIVE
+Charlie
+relay
+Forked
+In voice chat
+Hangout / Forked
+Charlie
+Online
+Hangout
+Search messages
+ada
+720p
+LIVE
+ada
+1
+ada
+Charlie
+relay
+Moderators — 1
+Charlie
+Online — 1
+ada
+heads down
+Offline — 1
+relay
+Stream details
+Copy
+Resolution
+1280 × 720, 30 fps
+Codec
+VP9
+Decoder
+libvpx, software
+Bitrate
+2.5 Mbit/s
+Packets lost
+0.3 %
+Jitter
+6 ms
+Frames dropped
+3
+Freezes
+0

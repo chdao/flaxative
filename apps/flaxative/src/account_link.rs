@@ -132,6 +132,8 @@ pub(crate) struct LinkShared {
     /// The voice message runtime (sub-project 15): one per process, as there is one recorder
     /// app-wide; each command answers the account that sent it.
     pub(crate) voice_notes: crate::voice_note_rt::VoiceNotes,
+    /// The system's locale, `IDENTIFY`'s `system_locale` (i18n spec §5.5).
+    pub(crate) system_locale: Arc<str>,
 }
 
 /// A link's write queues, each running its requests one after the other in the order they
@@ -763,6 +765,7 @@ impl AccountLink {
             url,
             token,
             e2ee_capable,
+            system_locale: Arc::clone(&self.shared.system_locale),
             generation: self.generation,
             io: self.shared.io.clone(),
             frames: frames_rx,
@@ -820,6 +823,7 @@ fn effect_name(effect: &Effect) -> &'static str {
         Effect::ForgetMedia(_) => "ForgetMedia",
         Effect::Speech(_) => "Speech",
         Effect::VoiceNote(_) => "VoiceNote",
+        Effect::ApplyLanguage(_) => "ApplyLanguage",
     }
 }
 
@@ -860,6 +864,7 @@ impl TestParts {
                 Arc::clone(voice.audio_engine()),
                 &std::env::temp_dir().join(format!("fluxer-link-test-{}", std::process::id())),
             ),
+            system_locale: Arc::from("en-US"),
         };
         Self {
             io_rx,

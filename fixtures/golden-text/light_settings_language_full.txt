@@ -1,0 +1,50 @@
+Search settings…
+YOUR ACCOUNT
+Profile
+Account
+Accounts
+Privacy
+Connections
+Authorized apps
+Blocked users
+Devices
+APP SETTINGS
+Appearance
+Themes
+Notifications
+Chat
+Voice & video
+Accessibility
+Language
+Shortcuts
+Desktop app
+Advanced
+DEVELOPER
+Applications
+Embed debugger
+Design system
+Language
+Interface language
+English (US)
+English (US)
+Regional format
+Same as language
+11/24/2026, 2:30 PM · 1,234.56
+Dates, times and numbers follow this format. Prices stay in the currency of your billing country.
+Time format
+Regional format: 2:30 PM
+2:30 PM
+14:30
+Date format
+Regional format: 11/24/2026, 2:30 PM
+2026-11-24 14:30
+24/11/2026 2:30 PM
+11/24/2026 2:30 PM
+Spellcheck
+Enable spellcheck
+Languages
+Detect while typing
+Personal dictionary
+Add a word…
+Add
+No personal words yet.

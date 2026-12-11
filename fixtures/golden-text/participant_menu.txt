@@ -1,0 +1,47 @@
+1
+staff
+Lobby
+general
+1
+news
+Hangout
+ada
+(2)
+Charlie
+relay
+Forked
+In voice chat
+Hangout / Forked
+Charlie
+Online
+Hangout
+Search messages
+ada
+ada
+Charlie
+relay
+Moderators — 1
+Charlie
+Online — 1
+ada
+heads down
+Offline — 1
+relay
+View profile
+Mention
+Message
+Add note
+User volume
+150%
+Mute
+Entrance sound
+Mute soundboard
+Change nickname
+Block
+Community mute
+Community deafen
+Disconnect device
+Timeout
+Kick member
+Ban member
+Copy user ID

@@ -1,0 +1,76 @@
+2
+Lobby
+general
+2
+Release checklist
+announcements
+releases
+ideas
+gallery
+Docs
+Hangout
+Small room
+02
+02
+Grace H.
+Linus
+Quiet corner
+off-topic
+Archive
+Forked
+Charlie
+Online
+general
+Say hello
+Search messages
+
+Message #general
+Moderators — 1
+Charlie
+Online — 1
+ada
+Offline — 4
+Grace H.
+Linus
+mallory
+relay
+Import a template
+TEMPLATE
+Open house
+5 text channels, 1 forum channel, 2 voice channels, 3 categories, 3 roles
+Everyone who joins will have: Administrator, Manage roles, Ban members
+Remove these from @everyone
+Roles with Administrator: Moderator
+CHANNELS
+off-topic
+INFORMATION
+welcome
+announcements
+STUDY ROOMS
+general
+homework-help
+Quiet room
+Lecture hall
+STAFF
+mod-log
+ROLES
+Moderator
+Tutor
+Member
+LEFT OUT
+•
+1 channel of a type Fluxer doesn't have: #campus-directory
+•
+1 stage channel will be created as voice channels
+•
+Permissions Fluxer doesn't have: Use application commands, Create events, Send voice messages, Create polls
+•
+1 channel permission for single members
+•
+Templates hold no messages, members, emoji, stickers or server icon.
+Oh
+Community name
+Open house
+Upload icon
+Back
+Create community

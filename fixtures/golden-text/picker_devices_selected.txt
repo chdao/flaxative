@@ -1,0 +1,42 @@
+1
+staff
+Lobby
+general
+1
+news
+Hangout
+ada
+(2)
+Charlie
+relay
+Forked
+In voice chat
+Hangout / Forked
+Charlie
+Online
+Hangout
+Search messages
+ada
+ada
+Charlie
+relay
+Moderators — 1
+Charlie
+Online — 1
+ada
+heads down
+Offline — 1
+relay
+Applications
+Entire screen
+Devices
+Game consoles: turn off HDCP in the console's settings, or the picture stays black.
+Select
+Game Capture HD60 X
+Select
+Integrated Camera
+Gaming
+Smoother video • 720p • 30 FPS • Device audio (Game Capture HD60 X Audio)
+Screen share previews are enabled.
+Disable
+Stream

@@ -38,6 +38,7 @@ use flaxative_core::voice::stream::{
     GoLive, RemoteStreamState, effective_quality, entitlement, own_capture_stalled, preset_size,
     preview_state,
 };
+use flaxative_i18n::{msg, t, tf};
 use flaxative_video::{FrameBus, VideoKey};
 use fluxer_proto::Snowflake;
 use fluxer_proto::stream::StreamKey;
@@ -65,45 +66,46 @@ use crate::widgets::video::{Fit, video};
 use flaxative_core::voice::details::DetailsTarget;
 
 /// `WATCH_STREAM_DESCRIPTOR`.
-pub const WATCH_STREAM: &str = "Watch stream";
+pub const WATCH_STREAM: &str = msg!("Watch stream");
 /// What a click on a watched stream drawn small does: it becomes the large one. The
 /// original has no words for it (its tile click pins the tile without a label), so these
 /// are the client's own.
-pub const SHOW_LARGE: &str = "Show large";
+pub const SHOW_LARGE: &str = msg!("Show large");
 /// `ADD_STREAM_DESCRIPTOR`.
-pub const ADD_STREAM: &str = "Add stream";
+pub const ADD_STREAM: &str = msg!("Add stream");
 /// `WATCH_DESCRIPTOR`: the hover preview's button.
-pub const WATCH: &str = "Watch";
-pub const STREAM_ENDED: &str = "Stream ended";
+pub const WATCH: &str = msg!("Watch");
+pub const STREAM_ENDED: &str = msg!("Stream ended");
 /// `VOICE_STOP_WATCHING_DESCRIPTOR`.
-pub const STOP_WATCHING: &str = "Stop watching";
+pub const STOP_WATCHING: &str = msg!("Stop watching");
 /// The buffering frame's label (read by screen readers in the original; its tooltip here).
-pub const STREAM_BUFFERING: &str = "Stream buffering";
-pub const WATCHING_FAILED: &str = "Watching failed :(";
-pub const STREAM_HIDDEN: &str = "Stream hidden";
-pub const PREVIEW_PAUSED: &str = "Preview paused to save resources";
-pub const STILL_LIVE: &str = "Your stream is still live";
+pub const STREAM_BUFFERING: &str = msg!("Stream buffering");
+pub const WATCHING_FAILED: &str = msg!("Watching failed :(");
+pub const STREAM_HIDDEN: &str = msg!("Stream hidden");
+pub const PREVIEW_PAUSED: &str = msg!("Preview paused to save resources");
+pub const STILL_LIVE: &str = msg!("Your stream is still live");
 /// `SHARE_NOT_UPDATING_DESCRIPTOR`.
-pub const NOT_UPDATING: &str = "What you're sharing isn't updating";
+pub const NOT_UPDATING: &str = msg!("What you're sharing isn't updating");
 /// `STREAM_VOLUME_DESCRIPTOR`.
-pub const STREAM_VOLUME: &str = "Stream volume";
+pub const STREAM_VOLUME: &str = msg!("Stream volume");
 /// The hover preview's placeholder (`StreamWatchHoverCard`).
-pub const NO_PREVIEW_YET: &str = "No preview yet";
+pub const NO_PREVIEW_YET: &str = msg!("No preview yet");
 
 /// `WATCHING_FAILED_ERROR_CODE_DESCRIPTOR`.
 #[must_use]
 pub fn failed_subtext(code: &str) -> String {
-    format!("error code {code}")
+    tf!(msg!("error code {code}"), code = code)
 }
 
 /// The "Add stream" tooltip (`addStreamTooltipText`), for the `count` streams watched now.
 #[must_use]
 pub fn add_stream_tooltip(count: usize) -> String {
-    if count == 1 {
-        "Keep watching 1 stream and add this one".to_owned()
-    } else {
-        format!("Keep watching {count} streams and add this one")
-    }
+    tf!(
+        msg!(
+            "{count, plural, one {Keep watching # stream and add this one} other {Keep watching # streams and add this one}}"
+        ),
+        count = count
+    )
 }
 
 /// `--radius-lg`, the tile's corners (as `.lkParticipantTile`).
@@ -414,7 +416,7 @@ fn own_label(resolution: ScreenshareResolution, params: &EncodeParams) -> String
     let label = if resolution == ScreenshareResolution::Source
         && (params.width, params.height) == source_box
     {
-        "Source".to_owned()
+        t(msg!("Source")).to_owned()
     } else {
         info_pill::target_resolution(params.width, params.height)
     };
@@ -550,7 +552,7 @@ pub fn small<'a>(tile_view: Element<'a, Message>, key: &StreamKey) -> Element<'a
         mouse_area(tile_view)
             .on_press(Message::FocusStream(key.clone()))
             .interaction(iced::mouse::Interaction::Pointer),
-        SHOW_LARGE,
+        t(SHOW_LARGE),
         Position::FollowCursor,
     )
     .into()
@@ -635,20 +637,19 @@ fn overlay<'a>(
             }
         }
         Overlay::Ended => {
-            let title = text(STREAM_ENDED)
+            let title = text(t(STREAM_ENDED))
                 .size(fluid(13.0, 0.06, height, 16.0))
                 .line_height(1.2)
                 .font(FONT_SANS_SEMIBOLD)
                 .style(|theme: &Theme| text::Style {
                     color: Some(theme.colors().text_primary),
                 });
-            let stop = button(
-                text(STOP_WATCHING)
+            let stop = button(crate::screens::login::centred(
+                text(t(STOP_WATCHING))
                     .size(13)
                     .font(FONT_SANS_SEMIBOLD)
-                    .center()
-                    .width(Fill),
-            )
+                    .align_y(Center),
+            ))
             .width(Length::Fixed(ENDED_BUTTON_MIN))
             .padding(Padding::from([6, 12]))
             .on_press(Message::StopWatching(tile.key.clone()))
@@ -666,23 +667,25 @@ fn overlay<'a>(
         }
         Overlay::Buffering => tooltip_for(
             spinner(width, height, radius),
-            STREAM_BUFFERING,
+            t(STREAM_BUFFERING),
             Position::FollowCursor,
         )
         .into(),
         Overlay::Failed { code } => {
-            let title = text(WATCHING_FAILED)
-                .size(fluid(14.0, 0.07, height, 18.0))
-                .line_height(1.2)
-                .font(FONT_SANS_BOLD)
-                .color(VOICE_TEXT_STRONG)
-                .center();
-            let subtext = text(failed_subtext(code))
-                .size(fluid(12.0, 0.05, height, 14.0))
-                .line_height(1.25)
-                .font(FONT_SANS_MEDIUM)
-                .color(palette::on_dark(0.7))
-                .center();
+            let title = super::text_center(
+                text(t(WATCHING_FAILED))
+                    .size(fluid(14.0, 0.07, height, 18.0))
+                    .line_height(1.2)
+                    .font(FONT_SANS_BOLD)
+                    .color(VOICE_TEXT_STRONG),
+            );
+            let subtext = super::text_center(
+                text(failed_subtext(code))
+                    .size(fluid(12.0, 0.05, height, 14.0))
+                    .line_height(1.25)
+                    .font(FONT_SANS_MEDIUM)
+                    .color(palette::on_dark(0.7)),
+            );
             layer(
                 Column::new()
                     .spacing(fluid(4.0, 0.03, height, 8.0))
@@ -696,16 +699,16 @@ fn overlay<'a>(
             )
         }
         Overlay::OwnHidden => feed_hidden(
-            STREAM_HIDDEN,
+            t(STREAM_HIDDEN),
             (IconName::Eye, 16.0),
-            WATCH_STREAM,
+            t(WATCH_STREAM),
             Message::ShowOwnStream,
             radius,
         ),
-        Overlay::OwnPaused => paused(PREVIEW_PAUSED, IconName::Pause, width, height, radius),
-        Overlay::OwnStalled => paused(NOT_UPDATING, IconName::Pause, width, height, radius),
+        Overlay::OwnPaused => paused(t(PREVIEW_PAUSED), IconName::Pause, width, height, radius),
+        Overlay::OwnStalled => paused(t(NOT_UPDATING), IconName::Pause, width, height, radius),
         Overlay::OwnNoPicture => paused(
-            NO_PICTURE,
+            t(NO_PICTURE),
             IconName::VideoCameraSlash,
             width,
             height,
@@ -723,12 +726,11 @@ pub(super) fn feed_hidden<'a>(
     on_press: Message,
     radius: f32,
 ) -> Element<'a, Message> {
-    let message = text(words)
-        .size(14)
-        .font(FONT_SANS_MEDIUM)
-        .center()
-        .style(|theme: &Theme| text::Style {
-            color: Some(theme.colors().text_secondary),
+    let message =
+        super::text_center(text(words).size(14).font(FONT_SANS_MEDIUM)).style(|theme: &Theme| {
+            text::Style {
+                color: Some(theme.colors().text_secondary),
+            }
         });
     let reveal = button(
         Row::new()
@@ -765,21 +767,23 @@ fn paused<'a>(
     radius: f32,
 ) -> Element<'a, Message> {
     let edge = fluid(28.0, 0.18, height, 56.0);
-    let title = text(words)
-        .size(fluid(13.0, 0.07, height, 20.0))
-        .line_height(1.2)
-        .font(FONT_SANS_SEMIBOLD)
-        .center()
-        .style(|theme: &Theme| text::Style {
-            color: Some(theme.colors().text_primary),
-        });
-    let subtext = text(STILL_LIVE)
-        .size(fluid(11.0, 0.045, height, 14.0))
-        .line_height(1.25)
-        .center()
-        .style(|theme: &Theme| text::Style {
-            color: Some(theme.colors().text_secondary),
-        });
+    let title = super::text_center(
+        text(words)
+            .size(fluid(13.0, 0.07, height, 20.0))
+            .line_height(1.2)
+            .font(FONT_SANS_SEMIBOLD),
+    )
+    .style(|theme: &Theme| text::Style {
+        color: Some(theme.colors().text_primary),
+    });
+    let subtext = super::text_center(
+        text(t(STILL_LIVE))
+            .size(fluid(11.0, 0.045, height, 14.0))
+            .line_height(1.25),
+    )
+    .style(|theme: &Theme| text::Style {
+        color: Some(theme.colors().text_secondary),
+    });
     let column = Column::new()
         .spacing(fluid(6.0, 0.05, height, 12.0))
         .padding(fluid(8.0, 0.08, height, 24.0))
@@ -923,7 +927,7 @@ fn watch_buttons<'a>(
     };
     let watch = make(
         IconName::MonitorPlay,
-        WATCH_STREAM,
+        t(WATCH_STREAM),
         layout.primary_label,
         Message::WatchStream(key.clone()),
         true,
@@ -932,7 +936,7 @@ fn watch_buttons<'a>(
         tooltip_for(
             make(
                 IconName::Plus,
-                ADD_STREAM,
+                t(ADD_STREAM),
                 layout.secondary_label,
                 Message::AddStream(key.clone()),
                 false,
@@ -989,7 +993,7 @@ fn control_pill<'a>(tile: &StreamTileModel) -> Element<'a, Message> {
         .center_y(Fill);
         tooltip_for(
             Row::new().height(Fill).push(speaker).push(volume),
-            STREAM_VOLUME,
+            t(STREAM_VOLUME),
             Position::Bottom,
         )
     });
@@ -1030,7 +1034,7 @@ fn preview_popover<'a>(bus: &'a FrameBus, key: Option<VideoKey>) -> Element<'a, 
     let picture: Element<'a, Message> = match key {
         Some(key) => video(bus, key, Fit::Contain).into(),
         None => container(
-            text(NO_PREVIEW_YET)
+            text(t(NO_PREVIEW_YET))
                 .size(12)
                 .style(|theme: &Theme| text::Style {
                     color: Some(theme.colors().text_secondary),
@@ -1040,7 +1044,7 @@ fn preview_popover<'a>(bus: &'a FrameBus, key: Option<VideoKey>) -> Element<'a, 
         .into(),
     };
     let watch = container(
-        text(WATCH)
+        text(t(WATCH))
             .size(12)
             .font(FONT_SANS_SEMIBOLD)
             .color(VOICE_TEXT_STRONG),

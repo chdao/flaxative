@@ -1,0 +1,2752 @@
+# Machine translated for Flaxative, not reviewed by a native speaker.
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: el\n"
+
+msgid " - Camera on"
+msgstr " - Κάμερα ενεργή"
+
+msgid "\"Themes\""
+msgstr "«Θέματα»"
+
+msgid "#000000, rgb(...), red"
+msgstr "#000000, rgb(...), red"
+
+msgid "+{count} more"
+msgstr "+{count} ακόμη"
+
+msgid "1 to 4 letters or digits."
+msgstr "1 έως 4 γράμματα ή ψηφία."
+
+msgid "3 Billion Devices Run Fluxer."
+msgstr "3 δισεκατομμύρια συσκευές τρέχουν το Fluxer."
+
+msgid "9/10 dentists recommend Fluxer."
+msgstr "9 στους 10 οδοντιάτρους προτείνουν το Fluxer."
+
+msgid "A hardware encoder was expected for this codec."
+msgstr "Αναμενόταν κωδικοποιητής υλικού για αυτόν τον codec."
+
+msgid "A small panel shows who is in your call and who is talking while another app is in front."
+msgstr "Ένα μικρό πλαίσιο δείχνει ποιοι είναι στην κλήση σας και ποιος μιλάει ενώ μια άλλη εφαρμογή βρίσκεται μπροστά."
+
+msgid "A tag has at most 4 characters."
+msgstr "Μια ετικέτα έχει το πολύ 4 χαρακτήρες."
+
+msgid "AV1 (turned off in settings)"
+msgstr "AV1 (απενεργοποιημένο στις ρυθμίσεις)"
+
+msgid "Add Reaction"
+msgstr "Προσθήκη αντίδρασης"
+
+msgid "Add a game"
+msgstr "Προσθήκη παιχνιδιού"
+
+msgid "Add a shortcut"
+msgstr "Προσθήκη συντόμευσης"
+
+msgid "Add passkeys in the web app."
+msgstr "Προσθέστε κλειδιά πρόσβασης στην εφαρμογή web."
+
+msgid "Add shortcut"
+msgstr "Προσθήκη συντόμευσης"
+
+msgid "Added"
+msgstr "Προστέθηκε"
+
+msgid "Adjust each setting yourself: noise suppression, echo cancellation, and gain."
+msgstr "Ρυθμίστε μόνοι σας κάθε ρύθμιση: καταστολή θορύβου, ακύρωση ηχούς και ενίσχυση."
+
+msgid "Adjust playback speed in"
+msgstr "Ρύθμιση ταχύτητας αναπαραγωγής στο"
+
+msgid "Admins paused invites — you can't join right now."
+msgstr "Οι διαχειριστές έχουν θέσει σε παύση τις προσκλήσεις — δεν μπορείτε να συμμετάσχετε αυτή τη στιγμή."
+
+msgid "After careful consideration, we have decided we did, in fact, need loading lines."
+msgstr "Μετά από προσεκτική εξέταση, αποφασίσαμε ότι, τελικά, χρειαζόμασταν μηνύματα φόρτωσης."
+
+msgid "Albanian (Albania)"
+msgstr "Αλβανικά (Αλβανία)"
+
+msgid "Always show spoiler content in channels where you have the \"Manage messages\" permission"
+msgstr "Να εμφανίζεται πάντα το περιεχόμενο σπόιλερ σε κανάλια όπου έχετε το δικαίωμα «Διαχείριση μηνυμάτων»"
+
+msgid "American English"
+msgstr "Αμερικανικά αγγλικά"
+
+msgid "Animated"
+msgstr "Κινούμενο"
+
+msgid "Animated avatars (GIF, APNG, WebP) are not available on this instance. Upload a static image instead."
+msgstr "Τα κινούμενα avatar (GIF, APNG, WebP) δεν είναι διαθέσιμα σε αυτήν την εγκατάσταση. Μεταφορτώστε μια στατική εικόνα."
+
+msgid "Another {productName} window is installing the update."
+msgstr "Ένα άλλο παράθυρο του {productName} εγκαθιστά την ενημέρωση."
+
+msgid "Any value from 60 to 63072000 seconds."
+msgstr "Οποιαδήποτε τιμή από 60 έως 63072000 δευτερόλεπτα."
+
+msgid "Approve only on {host}. If the page is on another address, cancel."
+msgstr "Εγκρίνετε μόνο στο {host}. Αν η σελίδα βρίσκεται σε άλλη διεύθυνση, ακυρώστε."
+
+msgctxt "calendar-month-short"
+msgid "Apr"
+msgstr "Απρ"
+
+msgctxt "calendar-month"
+msgid "April"
+msgstr "Απρίλιος"
+
+msgid "Arabic (Egypt)"
+msgstr "Αραβικά (Αίγυπτος)"
+
+msgid "Arabic (Saudi Arabia)"
+msgstr "Αραβικά (Σαουδική Αραβία)"
+
+msgid "Arabic (United Arab Emirates)"
+msgstr "Αραβικά (Ηνωμένα Αραβικά Εμιράτα)"
+
+msgid "Archived"
+msgstr "Αρχειοθετημένες"
+
+msgid "Archived posts are hidden. Start a new post, or show them below."
+msgstr "Οι αρχειοθετημένες δημοσιεύσεις είναι κρυφές. Ξεκινήστε μια νέα δημοσίευση ή εμφανίστε τις παρακάτω."
+
+msgid "Are you sure you want to revoke the ban for {username}? They will be able to rejoin the community."
+msgstr "Είστε βέβαιοι ότι θέλετε να άρετε τον αποκλεισμό του/της {username}; Θα μπορεί να συμμετάσχει ξανά στην κοινότητα."
+
+msgid "Aren't you supposed to be sleeping?"
+msgstr "Δεν θα έπρεπε να κοιμάστε;"
+
+msgid "Asking the instance for a code…"
+msgstr "Ζητείται κωδικός από την εγκατάσταση…"
+
+msgid "Asking {host} for a sign-in code…"
+msgstr "Ζητείται κωδικός σύνδεσης από το {host}…"
+
+msgctxt "calendar-month-short"
+msgid "Aug"
+msgstr "Αυγ"
+
+msgctxt "calendar-month"
+msgid "August"
+msgstr "Αύγουστος"
+
+msgid "Australian English"
+msgstr "Αγγλικά Αυστραλίας"
+
+msgid "Austrian German"
+msgstr "Γερμανικά Αυστρίας"
+
+msgid "Automatic uses the GPU your display is on, then another GPU (discrete before integrated), then the software encoder. A GPU picked here is tried alone, then the software encoder."
+msgstr "Η αυτόματη επιλογή χρησιμοποιεί την GPU στην οποία βρίσκεται η οθόνη σας, μετά άλλη GPU (πρώτα την αυτόνομη, μετά την ενσωματωμένη) και μετά τον κωδικοποιητή λογισμικού. Μια GPU που επιλέγεται εδώ δοκιμάζεται μόνη της και μετά ο κωδικοποιητής λογισμικού."
+
+msgid "Automatically play GIFs when Fluxer is focused"
+msgstr "Αυτόματη αναπαραγωγή GIF όταν το Fluxer έχει την εστίαση"
+
+msgid "Automatically screen messages for explicit content in channels not marked for mature content."
+msgstr "Αυτόματος έλεγχος μηνυμάτων για άσεμνο περιεχόμενο σε κανάλια που δεν έχουν επισημανθεί για περιεχόμενο ενηλίκων."
+
+msgid "Awning"
+msgstr "Τέντα"
+
+msgid "Background effects aren't available right now. Your camera is fully blurred until you choose \"No background\"."
+msgstr "Τα εφέ φόντου δεν είναι διαθέσιμα αυτή τη στιγμή. Η κάμερά σας θολώνεται πλήρως μέχρι να επιλέξετε «Χωρίς φόντο»."
+
+msgid "Background image is too large. Choose a file smaller than 10 MB."
+msgstr "Η εικόνα φόντου είναι πολύ μεγάλη. Επιλέξτε ένα αρχείο μικρότερο από 10 MB."
+
+msgid "Backgrounds"
+msgstr "Φόντα"
+
+msgid "Badge"
+msgstr "Σήμα"
+
+msgid "Bangla (Bangladesh)"
+msgstr "Μπενγκάλι (Μπαγκλαντές)"
+
+msgid "Bangla (India)"
+msgstr "Μπενγκάλι (Ινδία)"
+
+msgid "Banner and font reset."
+msgstr "Έγινε επαναφορά του banner και της γραμματοσειράς."
+
+msgid "Banner blocked in this community."
+msgstr "Το banner είναι μπλοκαρισμένο σε αυτήν την κοινότητα."
+
+msgid "Banner file is too large. Choose a file smaller than {0}."
+msgstr "Το αρχείο του banner είναι πολύ μεγάλο. Επιλέξτε ένα αρχείο μικρότερο από {0}."
+
+msgid "Banner name"
+msgstr "Όνομα banner"
+
+msgid "Banners"
+msgstr "Banner"
+
+msgid "Banners behind names and custom name fonts in the member list."
+msgstr "Banner πίσω από τα ονόματα και προσαρμοσμένες γραμματοσειρές ονομάτων στη λίστα μελών."
+
+msgid "Banners from other communities"
+msgstr "Banner από άλλες κοινότητες"
+
+msgid "Bans"
+msgstr "Αποκλεισμοί"
+
+msgid "Belarusian (Belarus)"
+msgstr "Λευκορωσικά (Λευκορωσία)"
+
+msgid "Block banner"
+msgstr "Μπλοκάρισμα banner"
+
+msgid "Block the banner “{banner}” in this community? Everyone wearing it here loses it, and unblocking it later does not give it back."
+msgstr "Να μπλοκαριστεί το banner «{banner}» σε αυτήν την κοινότητα; Όλοι όσοι το φορούν εδώ το χάνουν, και αν το ξεμπλοκάρετε αργότερα δεν θα τους επιστραφεί."
+
+msgid "Block this banner here"
+msgstr "Μπλοκάρισμα αυτού του banner εδώ"
+
+msgid "Block this banner in this community? Everyone wearing it here loses it, and unblocking it later does not give it back."
+msgstr "Να μπλοκαριστεί αυτό το banner σε αυτήν την κοινότητα; Όλοι όσοι το φορούν εδώ το χάνουν, και αν το ξεμπλοκάρετε αργότερα δεν θα τους επιστραφεί."
+
+msgid "Block this member's banner here"
+msgstr "Μπλοκάρισμα του banner αυτού του μέλους εδώ"
+
+msgid "Blueprint"
+msgstr "Σχεδιάγραμμα"
+
+msgid "Borealis"
+msgstr "Σέλας"
+
+msgid "Bottom left"
+msgstr "Κάτω αριστερά"
+
+msgid "Bottom right"
+msgstr "Κάτω δεξιά"
+
+msgid "Brazilian Portuguese"
+msgstr "Πορτογαλικά Βραζιλίας"
+
+msgid "British English"
+msgstr "Βρετανικά αγγλικά"
+
+msgid "Browse…"
+msgstr "Αναζήτηση…"
+
+msgid "Built-in banners"
+msgstr "Ενσωματωμένα banner"
+
+msgid "Built-in banners are not available on this connection right now."
+msgstr "Τα ενσωματωμένα banner δεν είναι διαθέσιμα σε αυτήν τη σύνδεση αυτή τη στιγμή."
+
+msgid "Built-in banners aren't available to you here."
+msgstr "Τα ενσωματωμένα banner δεν είναι διαθέσιμα για εσάς εδώ."
+
+msgid "Built-in banners aren't shown right now. Members see the banner below instead."
+msgstr "Τα ενσωματωμένα banner δεν εμφανίζονται αυτή τη στιγμή. Τα μέλη βλέπουν το παρακάτω banner."
+
+msgid "Built-in shortcuts"
+msgstr "Ενσωματωμένες συντομεύσεις"
+
+msgid "Bulgarian (Bulgaria)"
+msgstr "Βουλγαρικά (Βουλγαρία)"
+
+msgid "Camera capture isn't available on this system."
+msgstr "Η λήψη από κάμερα δεν είναι διαθέσιμη σε αυτό το σύστημα."
+
+msgid "Camera limit reached — up to {voiceChannelCameraUserLimit} people can share video in this channel."
+msgstr "Συμπληρώθηκε το όριο καμερών — έως {voiceChannelCameraUserLimit} άτομα μπορούν να μοιράζονται βίντεο σε αυτό το κανάλι."
+
+msgid "Can't reach the instance"
+msgstr "Δεν είναι δυνατή η σύνδεση με την εγκατάσταση"
+
+msgid "Canadian English"
+msgstr "Αγγλικά Καναδά"
+
+msgid "Canadian French"
+msgstr "Γαλλικά Καναδά"
+
+msgid "Cancelled: a browser sign-in was started on another account."
+msgstr "Ακυρώθηκε: ξεκίνησε σύνδεση μέσω προγράμματος περιήγησης σε άλλον λογαριασμό."
+
+msgid "Captured"
+msgstr "Καταγράφηκαν"
+
+msgid "Carbon"
+msgstr "Άνθρακας"
+
+msgid "Catalan (Spain)"
+msgstr "Καταλανικά (Ισπανία)"
+
+msgid "Change in Shortcuts"
+msgstr "Αλλαγή στις Συντομεύσεις"
+
+msgid "Change your password in the web app."
+msgstr "Αλλάξτε τον κωδικό πρόσβασής σας στην εφαρμογή web."
+
+msgid "Change…"
+msgstr "Αλλαγή…"
+
+msgid "Channels with threads can't be converted to announcement channels."
+msgstr "Τα κανάλια με νήματα δεν μπορούν να μετατραπούν σε κανάλια ανακοινώσεων."
+
+msgid "Chat shortcuts"
+msgstr "Συντομεύσεις συνομιλίας"
+
+msgid "Checking the code…"
+msgstr "Έλεγχος του κωδικού…"
+
+msgid "Chinese (China)"
+msgstr "Κινεζικά (Κίνα)"
+
+msgid "Chinese (Hong Kong SAR China)"
+msgstr "Κινεζικά (Χονγκ Κονγκ ΕΔΠ Κίνας)"
+
+msgid "Chinese (Taiwan)"
+msgstr "Κινεζικά (Ταϊβάν)"
+
+msgid "Choose a flag…"
+msgstr "Επιλέξτε σημαία…"
+
+msgid "Choose a sound file."
+msgstr "Επιλέξτε ένα αρχείο ήχου."
+
+msgid "Choose the time zone Fluxer uses to calculate your UTC offset for profile local time."
+msgstr "Επιλέξτε τη ζώνη ώρας που χρησιμοποιεί το Fluxer για να υπολογίσει τη διαφορά UTC σας για την τοπική ώρα του προφίλ."
+
+msgid "Cobalt"
+msgstr "Κοβάλτιο"
+
+msgid "Communities listed in Explore must scan messages from all members. You can't change this setting while your community is listed in Explore."
+msgstr "Οι κοινότητες που εμφανίζονται στην Εξερεύνηση πρέπει να ελέγχουν τα μηνύματα όλων των μελών. Δεν μπορείτε να αλλάξετε αυτήν τη ρύθμιση όσο η κοινότητά σας εμφανίζεται στην Εξερεύνηση."
+
+msgid "Community tag"
+msgstr "Ετικέτα κοινότητας"
+
+msgid "Community tags"
+msgstr "Ετικέτες κοινοτήτων"
+
+msgid "Community tags are not available on this connection right now."
+msgstr "Οι ετικέτες κοινοτήτων δεν είναι διαθέσιμες σε αυτήν τη σύνδεση αυτή τη στιγμή."
+
+msgid "Congratulations! This is the special rare loading screen message!"
+msgstr "Συγχαρητήρια! Αυτό είναι το ειδικό σπάνιο μήνυμα της οθόνης φόρτωσης!"
+
+msgid "Connecting"
+msgstr "Σύνδεση"
+
+msgid "Connecting to irc.fluxer.com:6667..."
+msgstr "Σύνδεση στο irc.fluxer.com:6667..."
+
+msgid "Connection issues with {host}?"
+msgstr "Προβλήματα σύνδεσης με το {host};"
+
+msgid "Contacting the instance…"
+msgstr "Επικοινωνία με την εγκατάσταση…"
+
+msgid "Contours"
+msgstr "Ισοϋψείς"
+
+msgid "Copies are cleared from the clipboard after 60 seconds."
+msgstr "Τα αντίγραφα διαγράφονται από το πρόχειρο μετά από 60 δευτερόλεπτα."
+
+msgid "Could not block the banner: {reason}"
+msgstr "Δεν ήταν δυνατό το μπλοκάρισμα του banner: {reason}"
+
+msgid "Could not open the stream's audio device."
+msgstr "Δεν ήταν δυνατό το άνοιγμα της συσκευής ήχου της μετάδοσης."
+
+msgid "Could not reach the instance: {detail}"
+msgstr "Δεν ήταν δυνατή η σύνδεση με την εγκατάσταση: {detail}"
+
+msgid "Could not reset the banner and font: {reason}"
+msgstr "Δεν ήταν δυνατή η επαναφορά του banner και της γραμματοσειράς: {reason}"
+
+msgid "Could not save:"
+msgstr "Δεν ήταν δυνατή η αποθήκευση:"
+
+msgid "Couldn't change nickname"
+msgstr "Δεν ήταν δυνατή η αλλαγή ψευδωνύμου"
+
+msgid "Couldn't download the update"
+msgstr "Δεν ήταν δυνατή η λήψη της ενημέρωσης"
+
+msgid "Couldn't download. Try again."
+msgstr "Δεν ήταν δυνατή η λήψη. Δοκιμάστε ξανά."
+
+msgid "Couldn't install the update"
+msgstr "Δεν ήταν δυνατή η εγκατάσταση της ενημέρωσης"
+
+msgid "Couldn't load this tag. Try again in a moment."
+msgstr "Δεν ήταν δυνατή η φόρτωση αυτής της ετικέτας. Δοκιμάστε ξανά σε λίγο."
+
+msgid "Couldn't start signing in with your browser: could not reach the instance ({detail})."
+msgstr "Δεν ήταν δυνατή η έναρξη σύνδεσης μέσω του προγράμματος περιήγησης: η εγκατάσταση δεν ήταν προσβάσιμη ({detail})."
+
+msgid "Couldn't start signing in with your browser: {detail}"
+msgstr "Δεν ήταν δυνατή η έναρξη σύνδεσης μέσω του προγράμματος περιήγησης: {detail}"
+
+msgid "Create an invite that never expires (Invites) to offer \"Join\" on the tag card."
+msgstr "Δημιουργήστε μια πρόσκληση που δεν λήγει ποτέ (Προσκλήσεις) για να εμφανίζεται «Συμμετοχή» στην κάρτα της ετικέτας."
+
+msgid "Create events"
+msgstr "Δημιουργία εκδηλώσεων"
+
+msgid "Create polls"
+msgstr "Δημιουργία δημοσκοπήσεων"
+
+msgid "Creating the account…"
+msgstr "Δημιουργία του λογαριασμού…"
+
+msgid "Creating the community and everything in it…"
+msgstr "Δημιουργία της κοινότητας και όλων όσων περιέχει…"
+
+msgid "Crimson"
+msgstr "Βυσσινί"
+
+msgid "Croatian (Croatia)"
+msgstr "Κροατικά (Κροατία)"
+
+msgid "Cropping animated {format} files isn't supported yet. The original image will be used."
+msgstr "Η περικοπή κινούμενων αρχείων {format} δεν υποστηρίζεται ακόμη. Θα χρησιμοποιηθεί η αρχική εικόνα."
+
+msgid "Current version {version} ({channel})"
+msgstr "Τρέχουσα έκδοση {version} ({channel})"
+
+msgid "Custom shortcuts"
+msgstr "Προσαρμοσμένες συντομεύσεις"
+
+msgid "Custom themes are not available in Flaxative yet."
+msgstr "Τα προσαρμοσμένα θέματα δεν είναι ακόμη διαθέσιμα στο Flaxative."
+
+msgid "Cut to 5:1 from the middle, as members will see it."
+msgstr "Περικομμένο σε 5:1 από το κέντρο, όπως θα το βλέπουν τα μέλη."
+
+msgid "Czech (Czechia)"
+msgstr "Τσεχικά (Τσεχία)"
+
+msgid "Danish (Denmark)"
+msgstr "Δανικά (Δανία)"
+
+msgid "Deafen shortcut"
+msgstr "Συντόμευση κώφωσης"
+
+msgctxt "calendar-month-short"
+msgid "Dec"
+msgstr "Δεκ"
+
+msgctxt "calendar-month"
+msgid "December"
+msgstr "Δεκέμβριος"
+
+msgid "Decoder"
+msgstr "Αποκωδικοποιητής"
+
+msgid "Default shortcuts"
+msgstr "Προεπιλεγμένες συντομεύσεις"
+
+msgid "Delete this banner? Everyone wearing it loses it."
+msgstr "Να διαγραφεί αυτό το banner; Όλοι όσοι το φορούν το χάνουν."
+
+msgid "Delete user"
+msgstr "Διαγραφή χρήστη"
+
+msgid "Delete your banner? It comes off in every community where you wear it."
+msgstr "Να διαγραφεί το banner σας; Αφαιρείται από κάθε κοινότητα όπου το φοράτε."
+
+msgid "Delete {name} from your library? It stops playing wherever it is selected."
+msgstr "Να διαγραφεί το {name} από τη βιβλιοθήκη σας; Θα σταματήσει να αναπαράγεται όπου είναι επιλεγμένο."
+
+msgid "Detect the games I run"
+msgstr "Εντοπισμός των παιχνιδιών που εκτελώ"
+
+msgid "Detection is not available on this system."
+msgstr "Ο εντοπισμός δεν είναι διαθέσιμος σε αυτό το σύστημα."
+
+msgid "Detection is turned off by the --no-games option."
+msgstr "Ο εντοπισμός είναι απενεργοποιημένος από την επιλογή --no-games."
+
+msgid "Detection is turned off for this run of Flaxative."
+msgstr "Ο εντοπισμός είναι απενεργοποιημένος για αυτήν την εκτέλεση του Flaxative."
+
+msgid "Detection stopped after an error. Turn it off and on again to retry."
+msgstr "Ο εντοπισμός σταμάτησε μετά από σφάλμα. Απενεργοποιήστε τον και ενεργοποιήστε τον ξανά για νέα προσπάθεια."
+
+msgid "Development {product} ({commit})"
+msgstr "{product} ανάπτυξης ({commit})"
+
+msgid "Did you know that Fluxer spelled backwards makes no sense? Why would you do that?"
+msgstr "Ξέρατε ότι το Fluxer γραμμένο ανάποδα δεν βγάζει νόημα; Γιατί να το κάνετε αυτό;"
+
+msgid "Direct Messages"
+msgstr "Απευθείας μηνύματα"
+
+msgid "Don't show {name}"
+msgstr "Να μην εμφανίζεται το {name}"
+
+msgid "Download manually"
+msgstr "Μη αυτόματη λήψη"
+
+msgid "Downloading {version}…"
+msgstr "Λήψη {version}…"
+
+msgid "Downloading {version}… {percent}%"
+msgstr "Λήψη {version}… {percent}%"
+
+msgid "Downloading… {percent}%"
+msgstr "Λήψη… {percent}%"
+
+msgid "Drag to reposition your avatar and use the scroll wheel or pinch to zoom. The recommended minimum size is 256×256 pixels."
+msgstr "Σύρετε για να αλλάξετε τη θέση της εικόνας προφίλ σας και χρησιμοποιήστε τη ροδέλα του ποντικιού ή τσίμπημα για ζουμ. Το προτεινόμενο ελάχιστο μέγεθος είναι 256×256 pixel."
+
+msgid "Drag to reposition your banner and use the scroll wheel or pinch to zoom. The recommended minimum size is 680×240 pixels (17:6)."
+msgstr "Σύρετε για να αλλάξετε τη θέση του banner σας και χρησιμοποιήστε τη ροδέλα του ποντικιού ή τσίμπημα για ζουμ. Το προτεινόμενο ελάχιστο μέγεθος είναι 680×240 pixel (17:6)."
+
+msgid "Drag to reposition your banner and use the scroll wheel or pinch to zoom. The recommended minimum size is 960×540 pixels (16:9)."
+msgstr "Σύρετε για να αλλάξετε τη θέση του banner σας και χρησιμοποιήστε τη ροδέλα του ποντικιού ή τσίμπημα για ζουμ. Το προτεινόμενο ελάχιστο μέγεθος είναι 960×540 pixel (16:9)."
+
+msgid "Drag to reposition your community icon and use the scroll wheel or pinch to zoom. The recommended minimum size is 256×256 pixels."
+msgstr "Σύρετε για να αλλάξετε τη θέση του εικονιδίου της κοινότητάς σας και χρησιμοποιήστε τη ροδέλα του ποντικιού ή τσίμπημα για ζουμ. Το προτεινόμενο ελάχιστο μέγεθος είναι 256×256 pixel."
+
+msgid "Drag to reposition your group icon and use the scroll wheel or pinch to zoom. The recommended minimum size is 256×256 pixels."
+msgstr "Σύρετε για να αλλάξετε τη θέση του εικονιδίου της ομάδας σας και χρησιμοποιήστε τη ροδέλα του ποντικιού ή τσίμπημα για ζουμ. Το προτεινόμενο ελάχιστο μέγεθος είναι 256×256 pixel."
+
+msgid "Draw the unread badge on the Flaxative taskbar button in dark gray instead of red."
+msgstr "Σχεδίαση του σήματος μη αναγνωσμένων στο κουμπί του Flaxative στη γραμμή εργασιών με σκούρο γκρι αντί για κόκκινο."
+
+msgid "Drawn by Flaxative. People on other apps see the banner below instead."
+msgstr "Σχεδιάζεται από το Flaxative. Όσοι χρησιμοποιούν άλλες εφαρμογές βλέπουν το παρακάτω banner."
+
+msgid "Dusk"
+msgstr "Σούρουπο"
+
+msgid "Dutch (Netherlands)"
+msgstr "Ολλανδικά (Ολλανδία)"
+
+msgid "Each key can run only one system-wide shortcut."
+msgstr "Κάθε πλήκτρο μπορεί να εκτελεί μόνο μία συντόμευση σε όλο το σύστημα."
+
+msgid "Edit in Profile settings"
+msgstr "Επεξεργασία στις ρυθμίσεις προφίλ"
+
+msgid "Edit shortcut"
+msgstr "Επεξεργασία συντόμευσης"
+
+msgid "Email or username"
+msgstr "Email ή όνομα χρήστη"
+
+msgid "Ember"
+msgstr "Θράκα"
+
+msgid "Emerald"
+msgstr "Σμαράγδι"
+
+msgid "Encoder"
+msgstr "Κωδικοποιητής"
+
+msgid "Encoder preference for new screen shares. Prefer hardware uses the GPU's encoder once it has passed a self-test (experimental); Automatic uses software for now."
+msgstr "Προτιμώμενος κωδικοποιητής για νέα κοινή χρήση οθόνης. Η «Προτίμηση υλικού» χρησιμοποιεί τον κωδικοποιητή της GPU αφού περάσει έναν αυτοέλεγχο (πειραματικό)· η «Αυτόματη» χρησιμοποιεί προς το παρόν λογισμικό."
+
+msgid "Encoding GPU"
+msgstr "GPU κωδικοποίησης"
+
+msgid "End-to-end encrypted voice"
+msgstr "Φωνή με κρυπτογράφηση από άκρο σε άκρο"
+
+msgid "English (India)"
+msgstr "Αγγλικά (Ινδία)"
+
+msgid "English (Ireland)"
+msgstr "Αγγλικά (Ιρλανδία)"
+
+msgid "English (New Zealand)"
+msgstr "Αγγλικά (Νέα Ζηλανδία)"
+
+msgid "English (Philippines)"
+msgstr "Αγγλικά (Φιλιππίνες)"
+
+msgid "English (Singapore)"
+msgstr "Αγγλικά (Σιγκαπούρη)"
+
+msgid "English (South Africa)"
+msgstr "Αγγλικά (Νότια Αφρική)"
+
+msgid "English (United Kingdom)"
+msgstr "Αγγλικά (Ηνωμένο Βασίλειο)"
+
+msgid "English (United States)"
+msgstr "Αγγλικά (Ηνωμένες Πολιτείες)"
+
+msgid "Enter 1 to 4 letters or digits."
+msgstr "Εισαγάγετε 1 έως 4 γράμματα ή ψηφία."
+
+msgid "Enter a date as YYYY-MM-DD HH:MM."
+msgstr "Εισαγάγετε ημερομηνία ως ΕΕΕΕ-ΜΜ-ΗΗ ΩΩ:ΛΛ."
+
+msgid "Enter a valid username (Username#0000)."
+msgstr "Εισαγάγετε ένα έγκυρο όνομα χρήστη (Username#0000)."
+
+msgid "Enter the 6-digit code from your authenticator app or a backup code."
+msgstr "Εισαγάγετε τον 6ψήφιο κωδικό από την εφαρμογή ελέγχου ταυτότητας ή έναν εφεδρικό κωδικό."
+
+msgid "Enter the 6-digit code from your authenticator app or one of your backup codes."
+msgstr "Εισαγάγετε τον 6ψήφιο κωδικό από την εφαρμογή ελέγχου ταυτότητας ή έναν από τους εφεδρικούς κωδικούς σας."
+
+msgid "Enter the 6-digit code from your authenticator app."
+msgstr "Εισαγάγετε τον 6ψήφιο κωδικό από την εφαρμογή ελέγχου ταυτότητας."
+
+msgid "Enter the address of a Fluxer instance, like https://your-instance.example."
+msgstr "Εισαγάγετε τη διεύθυνση μιας εγκατάστασης Fluxer, όπως https://your-instance.example."
+
+msgid "Estonian (Estonia)"
+msgstr "Εσθονικά (Εσθονία)"
+
+msgid "European Portuguese"
+msgstr "Πορτογαλικά Ευρώπης"
+
+msgid "European Spanish"
+msgstr "Ισπανικά Ευρώπης"
+
+msgid "Every build that passes CI. Changes often and may break."
+msgstr "Κάθε build που περνά το CI. Αλλάζει συχνά και μπορεί να χαλάσει."
+
+msgid "Every day I'm fluxin' it."
+msgstr "Κάθε μέρα το fluxάρω."
+
+msgid "Every sound except voices: streams, call and notification sounds, soundboard, videos."
+msgstr "Κάθε ήχος εκτός από φωνές: μεταδόσεις, ήχοι κλήσεων και ειδοποιήσεων, πίνακας ήχων, βίντεο."
+
+msgid "Everyone in the call"
+msgstr "Όλοι στην κλήση"
+
+msgid "Everyone who joins will have: {permissions}"
+msgstr "Όλοι όσοι συμμετέχουν θα έχουν: {permissions}"
+
+msgid "Everything is in flux."
+msgstr "Τα πάντα ρει."
+
+msgid "Experimental on GNOME"
+msgstr "Πειραματικό στο GNOME"
+
+msgid "Failed to send"
+msgstr "Αποτυχία αποστολής"
+
+msgid "Features of this client that are not finished. They may not work with other clients."
+msgstr "Λειτουργίες αυτού του προγράμματος-πελάτη που δεν έχουν ολοκληρωθεί. Ενδέχεται να μη λειτουργούν με άλλα προγράμματα-πελάτες."
+
+msgctxt "calendar-month-short"
+msgid "Feb"
+msgstr "Φεβ"
+
+msgctxt "calendar-month"
+msgid "February"
+msgstr "Φεβρουάριος"
+
+msgid "Feel that? That's Fluxer."
+msgstr "Το νιώθετε; Αυτό είναι το Fluxer."
+
+msgid "Filipino (Philippines)"
+msgstr "Φιλιππινέζικα (Φιλιππίνες)"
+
+msgid "Finnish (Finland)"
+msgstr "Φινλανδικά (Φινλανδία)"
+
+msgid "Flag"
+msgstr "Σημαία"
+
+msgid "Flag banners are not available on this connection right now."
+msgstr "Τα banner σημαίας δεν είναι διαθέσιμα σε αυτήν τη σύνδεση αυτή τη στιγμή."
+
+msgid "Flags aren't available on your account right now, so this wasn't saved."
+msgstr "Οι σημαίες δεν είναι διαθέσιμες στον λογαριασμό σας αυτή τη στιγμή, οπότε αυτό δεν αποθηκεύτηκε."
+
+msgid "Flaxative looks at the programs you are running on this computer to see whether one is a game. Nothing leaves this computer unless the next switch is on."
+msgstr "Το Flaxative εξετάζει τα προγράμματα που εκτελείτε σε αυτόν τον υπολογιστή για να δει αν κάποιο είναι παιχνίδι. Τίποτα δεν φεύγει από αυτόν τον υπολογιστή, εκτός αν ο επόμενος διακόπτης είναι ενεργός."
+
+msgid "Flaxative runs in a sandbox (Flatpak or Snap) and cannot see the programs you run."
+msgstr "Το Flaxative εκτελείται σε sandbox (Flatpak ή Snap) και δεν μπορεί να δει τα προγράμματα που εκτελείτε."
+
+msgid "Flemish"
+msgstr "Φλαμανδικά"
+
+msgid "Flux capacitors use 99.99% less water than your typical AI data center!"
+msgstr "Οι πυκνωτές ροής χρησιμοποιούν 99,99% λιγότερο νερό από ένα τυπικό κέντρο δεδομένων AI!"
+
+msgid "Fluxer Plutonium"
+msgstr "Fluxer Plutonium"
+
+msgid "Fluxer is 100% powered by flux capacitors. And furries. We don't forget about the furries."
+msgstr "Το Fluxer τροφοδοτείται 100% από πυκνωτές ροής. Και furries. Δεν ξεχνάμε τους furries."
+
+msgid "For this shortcut, use a single key without Ctrl, Alt or Shift. With a combination, let go of the main key first or the shortcut can stay active."
+msgstr "Για αυτήν τη συντόμευση, χρησιμοποιήστε ένα μόνο πλήκτρο χωρίς Ctrl, Alt ή Shift. Με συνδυασμό, αφήστε πρώτα το κύριο πλήκτρο, αλλιώς η συντόμευση μπορεί να παραμείνει ενεργή."
+
+msgid "Forest"
+msgstr "Δάσος"
+
+msgid "Forwarded from"
+msgstr "Προωθήθηκε από"
+
+msgctxt "calendar-weekday-short"
+msgid "Fr"
+msgstr "Πα"
+
+msgid "Frames dropped"
+msgstr "Απορριφθέντα καρέ"
+
+msgid "Freezes"
+msgstr "Παγώματα"
+
+msgid "French (Belgium)"
+msgstr "Γαλλικά (Βέλγιο)"
+
+msgid "French (France)"
+msgstr "Γαλλικά (Γαλλία)"
+
+msgid "Friends & direct messages"
+msgstr "Φίλοι και απευθείας μηνύματα"
+
+msgid "Game activity"
+msgstr "Δραστηριότητα παιχνιδιού"
+
+msgid "Game activity settings"
+msgstr "Ρυθμίσεις δραστηριότητας παιχνιδιού"
+
+msgid "Game consoles: turn off HDCP in the console's settings, or the picture stays black."
+msgstr "Κονσόλες παιχνιδιών: απενεργοποιήστε το HDCP στις ρυθμίσεις της κονσόλας, αλλιώς η εικόνα παραμένει μαύρη."
+
+msgid "Game detection is not available on this system."
+msgstr "Ο εντοπισμός παιχνιδιών δεν είναι διαθέσιμος σε αυτό το σύστημα."
+
+msgid "Game detection is turned off by the --no-games option."
+msgstr "Ο εντοπισμός παιχνιδιών είναι απενεργοποιημένος από την επιλογή --no-games."
+
+msgid "Game detection is turned off for this run of Flaxative."
+msgstr "Ο εντοπισμός παιχνιδιών είναι απενεργοποιημένος για αυτήν την εκτέλεση του Flaxative."
+
+msgid "Game detection stopped after an error. Turn it off and on again to retry."
+msgstr "Ο εντοπισμός παιχνιδιών σταμάτησε μετά από σφάλμα. Απενεργοποιήστε τον και ενεργοποιήστε τον ξανά για νέα προσπάθεια."
+
+msgid "Games"
+msgstr "Παιχνίδια"
+
+msgid "Games you play or add appear here."
+msgstr "Τα παιχνίδια που παίζετε ή προσθέτετε εμφανίζονται εδώ."
+
+msgid "Gaming preset"
+msgstr "Προεπιλογή για gaming"
+
+msgid "German (Germany)"
+msgstr "Γερμανικά (Γερμανία)"
+
+msgid "Get Plutonium to customize your tag or keep it when changing your username"
+msgstr "Αποκτήστε το Plutonium για να προσαρμόσετε την ετικέτα σας ή να τη διατηρήσετε όταν αλλάζετε όνομα χρήστη"
+
+msgid "Global shortcut"
+msgstr "Καθολική συντόμευση"
+
+msgid "Gold"
+msgstr "Χρυσό"
+
+msgid "Grape"
+msgstr "Σταφύλι"
+
+msgid "Graphite"
+msgstr "Γραφίτης"
+
+msgid "Greek (Greece)"
+msgstr "Ελληνικά (Ελλάδα)"
+
+msgid "Halftone"
+msgstr "Ράστερ"
+
+msgid "Happy new year 1999!"
+msgstr "Καλή χρονιά, 1999!"
+
+msgid "Hardware encoder unavailable"
+msgstr "Ο κωδικοποιητής υλικού δεν είναι διαθέσιμος"
+
+msgid "Have you considered touching grass while you wait?"
+msgstr "Σκεφτήκατε να αγγίξετε λίγο γρασίδι όσο περιμένετε;"
+
+msgid "Heating up the engine."
+msgstr "Ζεσταίνουμε τη μηχανή."
+
+msgid "Hebrew (Israel)"
+msgstr "Εβραϊκά (Ισραήλ)"
+
+msgid "Hi! I'm a loading screen!"
+msgstr "Γεια! Είμαι μια οθόνη φόρτωσης!"
+
+msgid "Hide when you got your Operator Pass"
+msgstr "Απόκρυψη του πότε αποκτήσατε το Operator Pass"
+
+msgid "Hindi (India)"
+msgstr "Χίντι (Ινδία)"
+
+msgid "Holding Shift, Ctrl or Alt blocks this shortcut. Add alternates in your system settings."
+msgstr "Αν κρατάτε πατημένο το Shift, το Ctrl ή το Alt, αυτή η συντόμευση μπλοκάρεται. Προσθέστε εναλλακτικές στις ρυθμίσεις του συστήματός σας."
+
+msgid "Horizontal offset"
+msgstr "Οριζόντια μετατόπιση"
+
+msgid "Hungarian (Hungary)"
+msgstr "Ουγγρικά (Ουγγαρία)"
+
+msgid "Hyprland has no shortcut dialog. Add the lines for your Hyprland version to your Hyprland config and replace KEY with the key you want."
+msgstr "Το Hyprland δεν έχει παράθυρο διαλόγου συντομεύσεων. Προσθέστε τις γραμμές για την έκδοση Hyprland σας στις ρυθμίσεις του Hyprland και αντικαταστήστε το KEY με το πλήκτρο που θέλετε."
+
+msgid "Hyprland has no shortcut dialog. Bind the keys in your Hyprland config."
+msgstr "Το Hyprland δεν έχει παράθυρο διαλόγου συντομεύσεων. Αντιστοιχίστε τα πλήκτρα στις ρυθμίσεις του Hyprland."
+
+msgid "I am the one who fluxes."
+msgstr "Είμαι αυτός που fluxάρει."
+
+msgid "I am the word"
+msgstr "Είμαι ο λόγος"
+
+msgid "I have a reset link"
+msgstr "Έχω σύνδεσμο επαναφοράς"
+
+msgid "I have a reset link from an admin"
+msgstr "Έχω σύνδεσμο επαναφοράς από διαχειριστή"
+
+msgid "Icelandic (Iceland)"
+msgstr "Ισλανδικά (Ισλανδία)"
+
+msgid "If it smells like chicken, you're holding the soldering iron wrong."
+msgstr "Αν μυρίζει κοτόπουλο, κρατάτε το κολλητήρι ανάποδα."
+
+msgid "If no browser opened, enter the code at:"
+msgstr "Αν δεν άνοιξε πρόγραμμα περιήγησης, εισαγάγετε τον κωδικό στη διεύθυνση:"
+
+msgid "If you already have a reset link, from the email or from an admin, paste it here."
+msgstr "Αν έχετε ήδη σύνδεσμο επαναφοράς, από το email ή από διαχειριστή, επικολλήστε τον εδώ."
+
+msgid "If you want to export your data or delete your messages first, please visit User settings > Privacy before proceeding."
+msgstr "Αν θέλετε να εξαγάγετε τα δεδομένα σας ή να διαγράψετε πρώτα τα μηνύματά σας, μεταβείτε στις Ρυθμίσεις χρήστη > Απόρρητο πριν συνεχίσετε."
+
+msgid "Import a template"
+msgstr "Εισαγωγή προτύπου"
+
+msgid "In use as your camera"
+msgstr "Χρησιμοποιείται ως κάμερά σας"
+
+msgid "Indonesian (Indonesia)"
+msgstr "Ινδονησιακά (Ινδονησία)"
+
+msgid "Install a font for this language to see it correctly."
+msgstr "Εγκαταστήστε μια γραμματοσειρά για αυτήν τη γλώσσα για να εμφανίζεται σωστά."
+
+msgid "Install it from the downloaded file to update {productName}."
+msgstr "Εγκαταστήστε το από το ληφθέν αρχείο για να ενημερώσετε το {productName}."
+
+msgid "Install location"
+msgstr "Τοποθεσία εγκατάστασης"
+
+msgid "Install updates automatically when quitting"
+msgstr "Αυτόματη εγκατάσταση ενημερώσεων κατά την έξοδο"
+
+msgid "Installed"
+msgstr "Εγκαταστάθηκε"
+
+msgid "Installing Fluxer on the nearest smart fridge..."
+msgstr "Εγκατάσταση του Fluxer στο πλησιέστερο έξυπνο ψυγείο..."
+
+msgid "Installing the update…"
+msgstr "Εγκατάσταση της ενημέρωσης…"
+
+msgid "Instance: {host}"
+msgstr "Εγκατάσταση: {host}"
+
+msgid "Invalid JSON. Paste the full response from the link above."
+msgstr "Μη έγκυρο JSON. Επικολλήστε ολόκληρη την απάντηση από τον παραπάνω σύνδεσμο."
+
+msgid "Invalid code."
+msgstr "Μη έγκυρος κωδικός."
+
+msgid "Invalid login or password."
+msgstr "Μη έγκυρα στοιχεία σύνδεσης ή κωδικός πρόσβασης."
+
+msgid "Invalid or expired code."
+msgstr "Μη έγκυρος ή ληγμένος κωδικός."
+
+msgid "Is Fluxer an instrument? No, Fluxer is a communication platform."
+msgstr "Είναι το Fluxer μουσικό όργανο; Όχι, το Fluxer είναι πλατφόρμα επικοινωνίας."
+
+msgid "Is Fluxer loading? Why are you asking me? I'm just a loading screen!"
+msgstr "Φορτώνει το Fluxer; Γιατί ρωτάτε εμένα; Εγώ είμαι απλώς μια οθόνη φόρτωσης!"
+
+msgid "Is this thing on?"
+msgstr "Είναι αναμμένο αυτό;"
+
+msgid "Italian (Italy)"
+msgstr "Ιταλικά (Ιταλία)"
+
+msgid "Italian (Switzerland)"
+msgstr "Ιταλικά (Ελβετία)"
+
+msgctxt "calendar-month-short"
+msgid "Jan"
+msgstr "Ιαν"
+
+msgctxt "calendar-month"
+msgid "January"
+msgstr "Ιανουάριος"
+
+msgid "Japanese (Japan)"
+msgstr "Ιαπωνικά (Ιαπωνία)"
+
+msgid "Join a voice channel to play sounds."
+msgstr "Συνδεθείτε σε ένα φωνητικό κανάλι για να αναπαράγετε ήχους."
+
+msgid "Join this voice channel and hear others. Denying it along with View channel for @everyone makes the channel private."
+msgstr "Συμμετοχή σε αυτό το φωνητικό κανάλι και ακρόαση των άλλων. Αν το απορρίψετε μαζί με την Προβολή καναλιού για το @everyone, το κανάλι γίνεται ιδιωτικό."
+
+msgid "Join voice channels that require end-to-end encryption. Whether others hear you has not been verified with the other Fluxer apps. Changing this reconnects to the server."
+msgstr "Συμμετοχή σε φωνητικά κανάλια που απαιτούν κρυπτογράφηση από άκρο σε άκρο. Δεν έχει επαληθευτεί αν σας ακούν οι άλλοι με τις υπόλοιπες εφαρμογές Fluxer. Η αλλαγή αυτής της ρύθμισης προκαλεί επανασύνδεση στον διακομιστή."
+
+msgid "Joined Fluxer"
+msgstr "Μέλος του Fluxer από"
+
+msgctxt "calendar-month-short"
+msgid "Jul"
+msgstr "Ιουλ"
+
+msgctxt "calendar-month"
+msgid "July"
+msgstr "Ιούλιος"
+
+msgctxt "calendar-month-short"
+msgid "Jun"
+msgstr "Ιουν"
+
+msgctxt "calendar-month"
+msgid "June"
+msgstr "Ιούνιος"
+
+msgid "Keyboard access couldn't start. Shortcuts only work while {productName} is focused."
+msgstr "Η πρόσβαση στο πληκτρολόγιο δεν μπόρεσε να ξεκινήσει. Οι συντομεύσεις λειτουργούν μόνο όταν το {productName} έχει την εστίαση."
+
+msgid "Korean (South Korea)"
+msgstr "Κορεατικά (Νότια Κορέα)"
+
+msgid "Latin American Spanish"
+msgstr "Ισπανικά Λατινικής Αμερικής"
+
+msgid "Latvian (Latvia)"
+msgstr "Λετονικά (Λετονία)"
+
+msgid "Launch Flaxative at login"
+msgstr "Εκκίνηση του Flaxative κατά τη σύνδεση"
+
+msgid "Layer received"
+msgstr "Ληφθέντα επίπεδα"
+
+msgid "Layers"
+msgstr "Επίπεδα"
+
+msgid "Left out"
+msgstr "Παραλείφθηκαν"
+
+msgid "Let companion apps control your voice"
+msgstr "Να επιτρέπεται σε συνοδευτικές εφαρμογές να ελέγχουν τη φωνή σας"
+
+msgid "Let members wear this community's banners elsewhere"
+msgstr "Να επιτρέπεται στα μέλη να φορούν τα banner αυτής της κοινότητας αλλού"
+
+msgid "Let the desktop draw the window's title bar and buttons instead of the app. On by default under tiling window managers."
+msgstr "Η επιφάνεια εργασίας σχεδιάζει τη γραμμή τίτλου και τα κουμπιά του παραθύρου αντί για την εφαρμογή. Ενεργό από προεπιλογή σε διαχειριστές παραθύρων πλακιδίων (tiling)."
+
+msgid "Lets {productName} read your keyboard directly. Turn this off to set up shortcuts through your desktop instead."
+msgstr "Επιτρέπει στο {productName} να διαβάζει απευθείας το πληκτρολόγιό σας. Απενεργοποιήστε το για να ρυθμίσετε τις συντομεύσεις μέσω της επιφάνειας εργασίας σας."
+
+msgid "Listen to this device"
+msgstr "Ακρόαση αυτής της συσκευής"
+
+msgid "Lithuanian (Lithuania)"
+msgstr "Λιθουανικά (Λιθουανία)"
+
+msgid "Loading invites…"
+msgstr "Φόρτωση προσκλήσεων…"
+
+msgid "Log in"
+msgstr "Σύνδεση"
+
+msgid "Logging in…"
+msgstr "Σύνδεση…"
+
+msgid "Login failed: {detail}"
+msgstr "Η σύνδεση απέτυχε: {detail}"
+
+msgid "Malay (Malaysia)"
+msgstr "Μαλαισιανά (Μαλαισία)"
+
+msgid "Manage events"
+msgstr "Διαχείριση εκδηλώσεων"
+
+msgctxt "calendar-month-short"
+msgid "Mar"
+msgstr "Μαρ"
+
+msgctxt "calendar-month"
+msgid "March"
+msgstr "Μάρτιος"
+
+msgctxt "calendar-month"
+msgid "May"
+msgstr "Μάιος"
+
+msgctxt "calendar-month-short"
+msgid "May"
+msgstr "Μαΐ"
+
+msgid "May cause compatibility issues for viewers. We’re working on improving this."
+msgstr "Μπορεί να προκαλέσει προβλήματα συμβατότητας στους θεατές. Εργαζόμαστε για να το βελτιώσουμε."
+
+msgid "Member wasn't found in this community."
+msgstr "Το μέλος δεν βρέθηκε σε αυτήν την κοινότητα."
+
+msgid "Members can upload a banner of their own and wear it in every community that shows them. Turn this off to show only instance and community banners here. Choices are kept."
+msgstr "Τα μέλη μπορούν να μεταφορτώσουν το δικό τους banner και να το φορούν σε κάθε κοινότητα που το εμφανίζει. Απενεργοποιήστε το για να εμφανίζονται εδώ μόνο banner της εγκατάστασης και της κοινότητας. Οι επιλογές διατηρούνται."
+
+msgid "Members can wear a banner from another community they belong to. Turn this off to show no banner from other communities here. Choices are kept."
+msgstr "Τα μέλη μπορούν να φορούν banner από άλλη κοινότητα στην οποία ανήκουν. Απενεργοποιήστε το για να μην εμφανίζεται εδώ κανένα banner από άλλες κοινότητες. Οι επιλογές διατηρούνται."
+
+msgid "Members can wear the flag of a country or region behind their name. Turn this off to show their banner instead here. Choices are kept."
+msgstr "Τα μέλη μπορούν να φορούν τη σημαία μιας χώρας ή περιοχής πίσω από το όνομά τους. Απενεργοποιήστε το για να εμφανίζεται εδώ το banner τους. Οι επιλογές διατηρούνται."
+
+msgid "Members can wear the tag of another community after their name. Turn this off to show only this community's tag here. Choices are kept."
+msgstr "Τα μέλη μπορούν να φορούν την ετικέτα άλλης κοινότητας μετά το όνομά τους. Απενεργοποιήστε το για να εμφανίζεται εδώ μόνο η ετικέτα αυτής της κοινότητας. Οι επιλογές διατηρούνται."
+
+msgid "Members can wear this community's banners behind their name in the member list, here and in the other communities they are in. Banners are cut to 5:1 from the middle."
+msgstr "Τα μέλη μπορούν να φορούν τα banner αυτής της κοινότητας πίσω από το όνομά τους στη λίστα μελών, εδώ και στις άλλες κοινότητες όπου ανήκουν. Τα banner περικόπτονται σε 5:1 από το κέντρο."
+
+msgid "Members can wear this community's banners in their other communities, where people outside it see the picture. Turning this off takes them off everywhere else."
+msgstr "Τα μέλη μπορούν να φορούν τα banner αυτής της κοινότητας στις άλλες κοινότητές τους, όπου η εικόνα είναι ορατή και σε άτομα εκτός αυτής. Αν το απενεργοποιήσετε, αφαιρούνται από παντού αλλού."
+
+msgid "Members can wear this community's tag after their name, in every community and in direct messages."
+msgstr "Τα μέλη μπορούν να φορούν την ετικέτα αυτής της κοινότητας μετά το όνομά τους, σε κάθε κοινότητα και στα απευθείας μηνύματα."
+
+msgid "Members can't wear these banners here, and anyone wearing one here loses it. To block a banner, right-click a member who wears it and choose \"Block this banner here\"."
+msgstr "Τα μέλη δεν μπορούν να φορούν αυτά τα banner εδώ, και όποιος φορά κάποιο εδώ το χάνει. Για να μπλοκάρετε ένα banner, κάντε δεξί κλικ σε ένα μέλος που το φορά και επιλέξτε «Μπλοκάρισμα αυτού του banner εδώ»."
+
+msgid "Members with \"Pin messages\" can pin messages for everyone."
+msgstr "Τα μέλη με το δικαίωμα «Καρφίτσωμα μηνυμάτων» μπορούν να καρφιτσώνουν μηνύματα για όλους."
+
+msgid "Mention @everyone?"
+msgstr "Αναφορά στο @everyone;"
+
+msgid "Mention @here?"
+msgstr "Αναφορά στο @here;"
+
+msgid "Message shortcuts"
+msgstr "Συντομεύσεις μηνυμάτων"
+
+msgid "Mexican Spanish"
+msgstr "Ισπανικά Μεξικού"
+
+msgid "Mic sensitivity"
+msgstr "Ευαισθησία μικροφώνου"
+
+msgctxt "calendar-weekday-short"
+msgid "Mo"
+msgstr "Δε"
+
+msgid "Muted while recording"
+msgstr "Σίγαση κατά την εγγραφή"
+
+msgid "Muted, {audio}"
+msgstr "Σίγαση, {audio}"
+
+msgid "My current stream settings"
+msgstr "Οι τρέχουσες ρυθμίσεις μετάδοσής μου"
+
+msgid "Name banner"
+msgstr "Banner ονόματος"
+
+msgid "Name banner — shown here when your own banner isn't"
+msgstr "Banner ονόματος — εμφανίζεται εδώ όταν δεν εμφανίζεται το δικό σας banner"
+
+msgid "Name banners"
+msgstr "Banner ονομάτων"
+
+msgid "Name font"
+msgstr "Γραμματοσειρά ονόματος"
+
+msgid "Name style"
+msgstr "Στυλ ονόματος"
+
+msgid "Name to show"
+msgstr "Όνομα προς εμφάνιση"
+
+msgid "Name your banner"
+msgstr "Ονομάστε το banner σας"
+
+msgid "Navigation shortcuts"
+msgstr "Συντομεύσεις πλοήγησης"
+
+msgid "Needs game detection (Privacy & safety → Game activity)"
+msgstr "Απαιτεί εντοπισμό παιχνιδιών (Απόρρητο και ασφάλεια → Δραστηριότητα παιχνιδιού)"
+
+msgid "New: show the game you're playing"
+msgstr "Νέο: εμφάνιση του παιχνιδιού που παίζετε"
+
+msgid "Next asks {theOtherPlatform} for this template's public outline once. {theOtherPlatform} sees your IP address, as any website does. No account data is sent. You'll see what will be created before anything is."
+msgstr "Το «Επόμενο» ζητά μία φορά από το {theOtherPlatform} τη δημόσια δομή αυτού του προτύπου. Το {theOtherPlatform} βλέπει τη διεύθυνση IP σας, όπως κάθε ιστότοπος. Δεν αποστέλλονται δεδομένα λογαριασμού. Θα δείτε τι θα δημιουργηθεί πριν δημιουργηθεί οτιδήποτε."
+
+msgid "Nickname, avatar, banner, bio, pronouns and accent color"
+msgstr "Ψευδώνυμο, εικόνα προφίλ, banner, βιογραφικό, αντωνυμίες και χρώμα έμφασης"
+
+msgid "Nightly"
+msgstr "Nightly"
+
+msgid "No Notifications"
+msgstr "Χωρίς ειδοποιήσεις"
+
+msgid "No badge"
+msgstr "Χωρίς σήμα"
+
+msgid "No banners are blocked."
+msgstr "Κανένα banner δεν είναι μπλοκαρισμένο."
+
+msgid "No country or region matches."
+msgstr "Καμία χώρα ή περιοχή δεν ταιριάζει."
+
+msgid "No data available"
+msgstr "Δεν υπάρχουν διαθέσιμα δεδομένα"
+
+msgid "No game detected"
+msgstr "Δεν εντοπίστηκε παιχνίδι"
+
+msgid "No invisible or formatting characters."
+msgstr "Χωρίς αόρατους χαρακτήρες ή χαρακτήρες μορφοποίησης."
+
+msgid "No invite"
+msgstr "Χωρίς πρόσκληση"
+
+msgid "No keycaps, circled letters or struck-through letters."
+msgstr "Χωρίς πλήκτρα-σύμβολα, κυκλωμένα γράμματα ή διαγραμμένα γράμματα."
+
+msgid "No picture from this device. Check that the source is on and that HDCP is off."
+msgstr "Δεν υπάρχει εικόνα από αυτήν τη συσκευή. Βεβαιωθείτε ότι η πηγή είναι ενεργή και ότι το HDCP είναι απενεργοποιημένο."
+
+msgid "No running program matches."
+msgstr "Κανένα πρόγραμμα σε εκτέλεση δεν ταιριάζει."
+
+msgid "No running programs to add."
+msgstr "Δεν υπάρχουν προγράμματα σε εκτέλεση για προσθήκη."
+
+msgid "No shortcut is set to work system-wide."
+msgstr "Καμία συντόμευση δεν έχει ρυθμιστεί να λειτουργεί σε όλο το σύστημα."
+
+msgid "No shortcut set"
+msgstr "Δεν έχει οριστεί συντόμευση"
+
+msgid "No soldering skills required!"
+msgstr "Δεν απαιτούνται δεξιότητες συγκόλλησης!"
+
+msgid "No stable release yet"
+msgstr "Δεν υπάρχει ακόμη σταθερή έκδοση"
+
+msgid "No thanks"
+msgstr "Όχι, ευχαριστώ"
+
+msgid "None of your communities has a tag yet."
+msgstr "Καμία από τις κοινότητές σας δεν έχει ακόμη ετικέτα."
+
+msgid "Norwegian Bokmål (Norway)"
+msgstr "Νορβηγικά Μποκμάλ (Νορβηγία)"
+
+msgid "Not available in Flaxative yet."
+msgstr "Δεν είναι ακόμη διαθέσιμο στο Flaxative."
+
+msgid "Not available in a development build."
+msgstr "Δεν είναι διαθέσιμο σε build ανάπτυξης."
+
+msgid "Not shown over games in exclusive fullscreen. Use borderless or windowed mode."
+msgstr "Δεν εμφανίζεται πάνω από παιχνίδια σε αποκλειστική πλήρη οθόνη. Χρησιμοποιήστε λειτουργία χωρίς περίγραμμα ή σε παράθυρο."
+
+msgid "Not shown while you are invisible"
+msgstr "Δεν εμφανίζεται όσο είστε αόρατοι"
+
+msgctxt "calendar-month-short"
+msgid "Nov"
+msgstr "Νοε"
+
+msgctxt "calendar-month"
+msgid "November"
+msgstr "Νοέμβριος"
+
+msgid "Now"
+msgstr "Τώρα"
+
+msgid "Now supports sending messages over the Internet!"
+msgstr "Τώρα υποστηρίζει αποστολή μηνυμάτων μέσω Διαδικτύου!"
+
+msgid "Nu är det dags för en fika."
+msgstr "Nu är det dags för en fika."
+
+msgid "Ocean"
+msgstr "Ωκεανός"
+
+msgctxt "calendar-month-short"
+msgid "Oct"
+msgstr "Οκτ"
+
+msgctxt "calendar-month"
+msgid "October"
+msgstr "Οκτώβριος"
+
+msgid "Offer 'Stream <game>' while I'm in a voice channel"
+msgstr "Να προτείνεται «Μετάδοση <game>» όταν είμαι σε φωνητικό κανάλι"
+
+msgid "On KDE Plasma, push-to-talk through your desktop can let go when you press another key. For dependable push-to-talk, turn on direct input device access."
+msgstr "Στο KDE Plasma, το πάτημα για ομιλία μέσω της επιφάνειας εργασίας μπορεί να απελευθερωθεί όταν πατάτε άλλο πλήκτρο. Για αξιόπιστο πάτημα για ομιλία, ενεργοποιήστε την άμεση πρόσβαση σε συσκευές εισόδου."
+
+msgid "On, {audio}"
+msgstr "Ενεργό, {audio}"
+
+msgid "On, {bitrate}, {audio}"
+msgstr "Ενεργό, {bitrate}, {audio}"
+
+msgid "One account's saved data could not be read, so its drafts and preferences won't be saved this time. Everything else is saved. Flaxative will try again the next time it starts."
+msgstr "Δεν ήταν δυνατή η ανάγνωση των αποθηκευμένων δεδομένων ενός λογαριασμού, οπότε τα πρόχειρα και οι προτιμήσεις του δεν θα αποθηκευτούν αυτήν τη φορά. Όλα τα υπόλοιπα αποθηκεύονται. Το Flaxative θα προσπαθήσει ξανά την επόμενη φορά που θα ξεκινήσει."
+
+msgid "One or more files you're trying to upload exceed the maximum size limit of {maxSizeFormatted} per file. This limit is configured by your instance administrator."
+msgstr "Ένα ή περισσότερα αρχεία που προσπαθείτε να μεταφορτώσετε υπερβαίνουν το μέγιστο όριο μεγέθους των {maxSizeFormatted} ανά αρχείο. Αυτό το όριο ορίζεται από τον διαχειριστή της εγκατάστασής σας."
+
+msgid "Only available for an installed build."
+msgstr "Διαθέσιμο μόνο σε εγκατεστημένο build."
+
+msgid "Only letters and digits (no spaces, punctuation or emoji)."
+msgstr "Μόνο γράμματα και ψηφία (χωρίς κενά, σημεία στίξης ή emoji)."
+
+msgid "Only people speaking"
+msgstr "Μόνο όσοι μιλούν"
+
+msgid "Only report what you honestly believe breaks the rules. Misusing reports goes against our"
+msgstr "Αναφέρετε μόνο ό,τι πιστεύετε ειλικρινά ότι παραβιάζει τους κανόνες. Η κατάχρηση των αναφορών αντίκειται στις"
+
+msgid "Only while Flaxative is not focused"
+msgstr "Μόνο όταν το Flaxative δεν έχει την εστίαση"
+
+msgid "Only while a game is running"
+msgstr "Μόνο όταν εκτελείται κάποιο παιχνίδι"
+
+msgid "Only you can see this"
+msgstr "Μόνο εσείς μπορείτε να το δείτε"
+
+msgid "Only you can see this — this server does not support game activity"
+msgstr "Μόνο εσείς μπορείτε να το δείτε — αυτός ο διακομιστής δεν υποστηρίζει δραστηριότητα παιχνιδιού"
+
+msgid "Open folder"
+msgstr "Άνοιγμα φακέλου"
+
+msgid "Open template document"
+msgstr "Άνοιγμα εγγράφου προτύπου"
+
+msgid "Open the set-up again: the secret is gone."
+msgstr "Ανοίξτε ξανά τη ρύθμιση: το μυστικό κλειδί δεν υπάρχει πια."
+
+msgid "Opens your system's screen sharing dialog"
+msgstr "Ανοίγει το παράθυρο διαλόγου κοινής χρήσης οθόνης του συστήματός σας"
+
+msgid "Other people can only see your current UTC offset when you choose to share profile local time. They do not see your exact time zone identifier, such as America/New_York. Fluxer stores that identifier only so the offset can update automatically when daylight saving time changes."
+msgstr "Οι άλλοι μπορούν να δουν μόνο την τρέχουσα διαφορά UTC σας όταν επιλέγετε να κοινοποιείτε την τοπική ώρα του προφίλ. Δεν βλέπουν το ακριβές αναγνωριστικό της ζώνης ώρας σας, όπως America/New_York. Το Fluxer αποθηκεύει αυτό το αναγνωριστικό μόνο ώστε η διαφορά να ενημερώνεται αυτόματα όταν αλλάζει η θερινή ώρα."
+
+msgid "Other settings"
+msgstr "Άλλες ρυθμίσεις"
+
+msgid "Others see 'Playing <game>' and since when. For Steam games, Flaxative also tells the server which Steam game it is, so its icon can be shown. Nothing else is sent."
+msgstr "Οι άλλοι βλέπουν «Παίζει <game>» και από πότε. Για παιχνίδια Steam, το Flaxative λέει επίσης στον διακομιστή ποιο παιχνίδι Steam είναι, ώστε να εμφανίζεται το εικονίδιό του. Δεν αποστέλλεται τίποτα άλλο."
+
+msgid "Others see 'Playing <game>' and since when. Nothing else is sent."
+msgstr "Οι άλλοι βλέπουν «Παίζει <game>» και από πότε. Δεν αποστέλλεται τίποτα άλλο."
+
+msgid "Overlay"
+msgstr "Επικάλυψη"
+
+msgid "Packets lost"
+msgstr "Χαμένα πακέτα"
+
+msgid "Paste a {theOtherPlatform} template link to import its structure into a new community."
+msgstr "Επικολλήστε έναν σύνδεσμο προτύπου {theOtherPlatform} για να εισαγάγετε τη δομή του σε μια νέα κοινότητα."
+
+msgid "Paste from clipboard"
+msgstr "Επικόλληση από το πρόχειρο"
+
+msgid "Paste the password reset link an admin of this instance gave you."
+msgstr "Επικολλήστε τον σύνδεσμο επαναφοράς κωδικού πρόσβασης που σας έδωσε ένας διαχειριστής αυτής της εγκατάστασης."
+
+msgid "Path to an MP3, OGG, M4A or WAV file, or drop one here"
+msgstr "Διαδρομή προς αρχείο MP3, OGG, M4A ή WAV, ή αφήστε ένα εδώ"
+
+msgid "Pause preview when Fluxer isn’t focused"
+msgstr "Παύση προεπισκόπησης όταν το Fluxer δεν έχει την εστίαση"
+
+msgid "Pearl"
+msgstr "Μαργαριτάρι"
+
+msgid "People using the web app don't see game activity yet."
+msgstr "Όσοι χρησιμοποιούν την εφαρμογή web δεν βλέπουν ακόμη τη δραστηριότητα παιχνιδιού."
+
+msgid "People who already loaded it may still have a copy."
+msgstr "Όσοι το έχουν ήδη φορτώσει μπορεί να έχουν ακόμη αντίγραφο."
+
+msgid "Permissions Fluxer doesn't have: {listed}"
+msgstr "Δικαιώματα που δεν έχει το Fluxer: {listed}"
+
+msgid "Personal Notes"
+msgstr "Προσωπικές σημειώσεις"
+
+msgid "Personal name banners are not available on this connection right now."
+msgstr "Τα προσωπικά banner ονόματος δεν είναι διαθέσιμα σε αυτήν τη σύνδεση αυτή τη στιγμή."
+
+msgid "Pick a date after the after date."
+msgstr "Επιλέξτε ημερομηνία μετά την ημερομηνία «μετά»."
+
+msgid "Pick a program that is running now. Flaxative shows it as a game whenever it runs."
+msgstr "Επιλέξτε ένα πρόγραμμα που εκτελείται τώρα. Το Flaxative το εμφανίζει ως παιχνίδι κάθε φορά που εκτελείται."
+
+msgid "Playing"
+msgstr "Παίζει"
+
+msgid "Playing {name}"
+msgstr "Παίζει {name}"
+
+msgid "Please do not the Fluxer."
+msgstr "Παρακαλούμε μην το Fluxer."
+
+msgid "Please enjoy this loading quote while you wait."
+msgstr "Απολαύστε αυτό το απόφθεγμα φόρτωσης όσο περιμένετε."
+
+msgid "Please enter a URL."
+msgstr "Εισαγάγετε ένα URL."
+
+msgid "Please fill out this field."
+msgstr "Συμπληρώστε αυτό το πεδίο."
+
+msgid "Polish (Poland)"
+msgstr "Πολωνικά (Πολωνία)"
+
+msgid "Pong!"
+msgstr "Pong!"
+
+msgid "Posts show up here once they are archived."
+msgstr "Οι δημοσιεύσεις εμφανίζονται εδώ μόλις αρχειοθετηθούν."
+
+msgid "Prefer hardware (experimental)"
+msgstr "Προτίμηση υλικού (πειραματικό)"
+
+msgid "Press a key or mouse button to bind. Escape cancels."
+msgstr "Πατήστε ένα πλήκτρο ή κουμπί ποντικιού για αντιστοίχιση. Το Escape ακυρώνει."
+
+msgid "Press a shortcut…"
+msgstr "Πατήστε μια συντόμευση…"
+
+msgid "Preview of your banner, cut to 5:1 from the middle"
+msgstr "Προεπισκόπηση του banner σας, περικομμένου σε 5:1 από το κέντρο"
+
+msgid "Push-to-talk only works while {productName} is focused because your desktop didn't set up system-wide shortcuts."
+msgstr "Το πάτημα για ομιλία λειτουργεί μόνο όταν το {productName} έχει την εστίαση, επειδή η επιφάνεια εργασίας σας δεν ρύθμισε συντομεύσεις σε όλο το σύστημα."
+
+msgid "Push-to-talk only works while {productName} is focused until you set up system-wide shortcuts."
+msgstr "Το πάτημα για ομιλία λειτουργεί μόνο όταν το {productName} έχει την εστίαση, μέχρι να ρυθμίσετε συντομεύσεις σε όλο το σύστημα."
+
+msgid "Quality limit"
+msgstr "Όριο ποιότητας"
+
+msgid "Read messages aloud with a lifelike voice that runs on this device. The voice model (92 MB) downloads the first time it is needed."
+msgstr "Ανάγνωση μηνυμάτων φωναχτά με ρεαλιστική φωνή που εκτελείται σε αυτήν τη συσκευή. Το μοντέλο φωνής (92 MB) λαμβάνεται την πρώτη φορά που χρειάζεται."
+
+msgid "Reading the picture…"
+msgstr "Ανάγνωση της εικόνας…"
+
+msgid "Reading the statistics…"
+msgstr "Ανάγνωση των στατιστικών…"
+
+msgid "Recipients will be taken to"
+msgstr "Οι παραλήπτες θα μεταφερθούν στο"
+
+msgid "Registration is currently closed. Use a registration link from an admin to create an account."
+msgstr "Οι εγγραφές είναι προς το παρόν κλειστές. Χρησιμοποιήστε έναν σύνδεσμο εγγραφής από διαχειριστή για να δημιουργήσετε λογαριασμό."
+
+msgid "Reject"
+msgstr "Απόρριψη"
+
+msgid "Releases marked stable by hand."
+msgstr "Εκδόσεις που επισημάνθηκαν ως σταθερές χειροκίνητα."
+
+msgid "Remember to hydrate! Or don't, I'm not the boss of you."
+msgstr "Μην ξεχνάτε να πίνετε νερό! Ή όχι, δεν είμαι το αφεντικό σας."
+
+msgid "Remove account"
+msgstr "Κατάργηση λογαριασμού"
+
+msgid "Remove built-in banner"
+msgstr "Κατάργηση ενσωματωμένου banner"
+
+msgid "Remove flag"
+msgstr "Κατάργηση σημαίας"
+
+msgid "Remove tag"
+msgstr "Κατάργηση ετικέτας"
+
+msgid "Remove the followed channels posting here before converting it to an announcement channel."
+msgstr "Καταργήστε τα κανάλια που ακολουθούνται και δημοσιεύουν εδώ πριν το μετατρέψετε σε κανάλι ανακοινώσεων."
+
+msgid "Remove these from @everyone"
+msgstr "Κατάργηση αυτών από το @everyone"
+
+msgid "Remove this account"
+msgstr "Κατάργηση αυτού του λογαριασμού"
+
+msgid "Remove when you first bought {product} from your badge"
+msgstr "Αφαίρεση από το σήμα σας του πότε αγοράσατε για πρώτη φορά το {product}"
+
+msgid "Remove {name}"
+msgstr "Κατάργηση {name}"
+
+msgid "Removed Herobrine."
+msgstr "Ο Herobrine αφαιρέθηκε."
+
+msgid "Replace…"
+msgstr "Αντικατάσταση…"
+
+msgid "Replacing…"
+msgstr "Γίνεται αντικατάσταση…"
+
+msgid "Requires Plutonium"
+msgstr "Απαιτεί Plutonium"
+
+msgid "Reset banner and font"
+msgstr "Επαναφορά banner και γραμματοσειράς"
+
+msgid "Reset banner, font and flag"
+msgstr "Επαναφορά banner, γραμματοσειράς και σημαίας"
+
+msgid "Resetting your password…"
+msgstr "Επαναφορά του κωδικού πρόσβασής σας…"
+
+msgid "Restart"
+msgstr "Επανεκκίνηση"
+
+msgid "Restart to update?"
+msgstr "Επανεκκίνηση για ενημέρωση;"
+
+msgid "Revoked ban for {username}"
+msgstr "Ο αποκλεισμός του/της {username} άρθηκε"
+
+msgid "Roles with Administrator: {roles}"
+msgstr "Ρόλοι με δικαίωμα Διαχειριστή: {roles}"
+
+msgid "Romanian (Romania)"
+msgstr "Ρουμανικά (Ρουμανία)"
+
+msgid "Round trip"
+msgstr "Χρόνος μετ’ επιστροφής"
+
+msgid "Run the installer once to install {productName}; after that it updates itself."
+msgstr "Εκτελέστε το πρόγραμμα εγκατάστασης μία φορά για να εγκαταστήσετε το {productName}· μετά ενημερώνεται μόνο του."
+
+msgid "Russian (Russia)"
+msgstr "Ρωσικά (Ρωσία)"
+
+msgctxt "calendar-weekday-short"
+msgid "Sa"
+msgstr "Σα"
+
+msgid "Same as output device"
+msgstr "Ίδια με τη συσκευή εξόδου"
+
+msgid "Save without it"
+msgstr "Αποθήκευση χωρίς αυτό"
+
+msgid "Save without the flag"
+msgstr "Αποθήκευση χωρίς τη σημαία"
+
+msgid "Saved to Downloads:"
+msgstr "Αποθηκεύτηκε στις Λήψεις:"
+
+msgid "Saved:"
+msgstr "Αποθηκεύτηκε:"
+
+msgid "Search countries and regions"
+msgstr "Αναζήτηση χωρών και περιοχών"
+
+msgid "Search emoji"
+msgstr "Αναζήτηση emoji"
+
+msgid "Search running programs"
+msgstr "Αναζήτηση προγραμμάτων σε εκτέλεση"
+
+msgid "See this channel. Denying it for @everyone makes the channel private."
+msgstr "Προβολή αυτού του καναλιού. Αν το απορρίψετε για το @everyone, το κανάλι γίνεται ιδιωτικό."
+
+msgid "Send voice messages"
+msgstr "Αποστολή φωνητικών μηνυμάτων"
+
+msgid "Sensitivity"
+msgstr "Ευαισθησία"
+
+msgctxt "calendar-month-short"
+msgid "Sep"
+msgstr "Σεπ"
+
+msgctxt "calendar-month"
+msgid "September"
+msgstr "Σεπτέμβριος"
+
+msgid "Serbian (Serbia)"
+msgstr "Σερβικά (Σερβία)"
+
+msgid "Set voice channel status"
+msgstr "Ορισμός κατάστασης φωνητικού καναλιού"
+
+msgid "Set your time zone once so Fluxer can keep your UTC offset current when daylight saving time changes. Other people can only see your UTC offset, not your exact time zone identifier."
+msgstr "Ορίστε τη ζώνη ώρας σας μία φορά, ώστε το Fluxer να διατηρεί ενημερωμένη τη διαφορά UTC σας όταν αλλάζει η θερινή ώρα. Οι άλλοι βλέπουν μόνο τη διαφορά UTC σας, όχι το ακριβές αναγνωριστικό της ζώνης ώρας σας."
+
+msgid "Share a capture device…"
+msgstr "Κοινή χρήση συσκευής λήψης…"
+
+msgid "Sharp text at 720p, up to 30 FPS"
+msgstr "Καθαρό κείμενο στα 720p, έως 30 FPS"
+
+msgid "Sharp text at up to 4K, up to 15 FPS"
+msgstr "Καθαρό κείμενο έως 4K, έως 15 FPS"
+
+msgid "Shortcut badges"
+msgstr "Σήματα συντομεύσεων"
+
+msgid "Shortcut conflicts"
+msgstr "Διενέξεις συντομεύσεων"
+
+msgid "Shortcuts are paused while recording."
+msgstr "Οι συντομεύσεις έχουν τεθεί σε παύση κατά την εγγραφή."
+
+msgid "Shortcuts don't reach a window running as administrator unless Flaxative runs as administrator too."
+msgstr "Οι συντομεύσεις δεν φτάνουν σε παράθυρο που εκτελείται ως διαχειριστής, εκτός αν και το Flaxative εκτελείται ως διαχειριστής."
+
+msgid "Show"
+msgstr "Εμφάνιση"
+
+msgid "Show a preview"
+msgstr "Εμφάνιση προεπισκόπησης"
+
+msgid "Show a voice overlay over games"
+msgstr "Εμφάνιση φωνητικής επικάλυψης πάνω από παιχνίδια"
+
+msgid "Show all ({count})"
+msgstr "Εμφάνιση όλων ({count})"
+
+msgid "Show all changes"
+msgstr "Εμφάνιση όλων των αλλαγών"
+
+msgid "Show archived posts"
+msgstr "Εμφάνιση αρχειοθετημένων δημοσιεύσεων"
+
+msgid "Show as activity"
+msgstr "Εμφάνιση ως δραστηριότητα"
+
+msgid "Show banners from other communities"
+msgstr "Εμφάνιση banner από άλλες κοινότητες"
+
+msgid "Show camera and stream marks"
+msgstr "Εμφάνιση ενδείξεων κάμερας και μετάδοσης"
+
+msgid "Show community tags"
+msgstr "Εμφάνιση ετικετών κοινοτήτων"
+
+msgid "Show fewer changes"
+msgstr "Εμφάνιση λιγότερων αλλαγών"
+
+msgid "Show flag banners"
+msgstr "Εμφάνιση banner σημαίας"
+
+msgid "Show how long I've been playing"
+msgstr "Εμφάνιση του πόση ώρα παίζω"
+
+msgid "Show in screen captures"
+msgstr "Εμφάνιση σε καταγραφές οθόνης"
+
+msgid "Show keyboard shortcuts list"
+msgstr "Εμφάνιση λίστας συντομεύσεων πληκτρολογίου"
+
+msgid "Show large"
+msgstr "Μεγάλη εμφάνιση"
+
+msgid "Show less"
+msgstr "Εμφάνιση λιγότερων"
+
+msgid "Show member name styles"
+msgstr "Εμφάνιση στυλ ονομάτων μελών"
+
+msgid "Show members' own banners"
+msgstr "Εμφάνιση των δικών banner των μελών"
+
+msgid "Show myself"
+msgstr "Εμφάνιση του εαυτού μου"
+
+msgid "Show other communities' tags"
+msgstr "Εμφάνιση ετικετών άλλων κοινοτήτων"
+
+msgid "Show the ID of each voice connection next to people in calls and in voice channels. With it off, each device is named by its type instead."
+msgstr "Εμφάνιση του ID κάθε φωνητικής σύνδεσης δίπλα στα άτομα σε κλήσεις και σε φωνητικά κανάλια. Όταν είναι απενεργοποιημένο, κάθε συσκευή ονομάζεται με βάση τον τύπο της."
+
+msgid "Show the full-color Flaxative icon instead of a monochrome one that matches your taskbar."
+msgstr "Εμφάνιση του έγχρωμου εικονιδίου του Flaxative αντί για ένα μονόχρωμο που ταιριάζει με τη γραμμή εργασιών σας."
+
+msgid "Show what I'm playing to others"
+msgstr "Εμφάνιση στους άλλους του τι παίζω"
+
+msgid "Show when someone joins or leaves"
+msgstr "Εμφάνιση όταν κάποιος συνδέεται ή αποχωρεί"
+
+msgid "Showing or sharing video"
+msgstr "Εμφάνιση ή κοινή χρήση βίντεο"
+
+msgid "Showing {displayed} of {totalCount, plural, one {{total} total member} other {{total} total members}}"
+msgstr "Εμφανίζονται {displayed} από {totalCount, plural, one {{total} μέλος συνολικά} other {{total} μέλη συνολικά}}"
+
+msgid "Sign in at {host} in your browser and approve this app. Check that the page shows this code:"
+msgstr "Συνδεθείτε στο {host} από το πρόγραμμα περιήγησής σας και εγκρίνετε αυτήν την εφαρμογή. Βεβαιωθείτε ότι η σελίδα εμφανίζει αυτόν τον κωδικό:"
+
+msgid "Skip the system leave notice — nobody gets pinged."
+msgstr "Παράλειψη της ειδοποίησης αποχώρησης του συστήματος — κανείς δεν λαμβάνει ειδοποίηση."
+
+msgid "Slovak (Slovakia)"
+msgstr "Σλοβακικά (Σλοβακία)"
+
+msgid "Slovenian (Slovenia)"
+msgstr "Σλοβενικά (Σλοβενία)"
+
+msgid "Slow down — wait a moment before trying again."
+msgstr "Πιο αργά — περιμένετε λίγο πριν δοκιμάσετε ξανά."
+
+msgid "Slow mode lowered to 6 hours in {count, plural, one {# channel} other {# channels}}"
+msgstr "Η αργή λειτουργία μειώθηκε σε 6 ώρες σε {count, plural, one {# κανάλι} other {# κανάλια}}"
+
+msgid "Smooth 30 FPS at up to 720p"
+msgstr "Ομαλά 30 FPS έως 720p"
+
+msgid "Smooth 60 FPS at up to 1440p"
+msgstr "Ομαλά 60 FPS έως 1440p"
+
+msgid "Some name fonts are off for now: Flaxative did not close properly the last two times it showed them."
+msgstr "Ορισμένες γραμματοσειρές ονομάτων είναι προς το παρόν απενεργοποιημένες: το Flaxative δεν έκλεισε σωστά τις δύο τελευταίες φορές που τις εμφάνισε."
+
+msgid "Sound file"
+msgstr "Αρχείο ήχου"
+
+msgid "Sound file must be {size} MB or smaller."
+msgstr "Το αρχείο ήχου πρέπει να είναι {size} MB ή μικρότερο."
+
+msgid "Sound must be an MP3, OGG, M4A or WAV file."
+msgstr "Ο ήχος πρέπει να είναι αρχείο MP3, OGG, M4A ή WAV."
+
+msgid "Sound name must be between {min} and {max} characters."
+msgstr "Το όνομα του ήχου πρέπει να έχει από {min} έως {max} χαρακτήρες."
+
+msgid "Sound uploaded."
+msgstr "Ο ήχος μεταφορτώθηκε."
+
+msgid "Sounds and streams output device"
+msgstr "Συσκευή εξόδου ήχων και μεταδόσεων"
+
+msgid "Space City"
+msgstr "Space City"
+
+msgid "Spanish (Argentina)"
+msgstr "Ισπανικά (Αργεντινή)"
+
+msgid "Spanish (Chile)"
+msgstr "Ισπανικά (Χιλή)"
+
+msgid "Spanish (Colombia)"
+msgstr "Ισπανικά (Κολομβία)"
+
+msgid "Spanish (United States)"
+msgstr "Ισπανικά (Ηνωμένες Πολιτείες)"
+
+msgid "Speak"
+msgstr "Ομιλία"
+
+msgid "Speak now. Press Stop when you are done — you can trim afterwards."
+msgstr "Μιλήστε τώρα. Πατήστε «Διακοπή» όταν τελειώσετε — μπορείτε να περικόψετε μετά."
+
+msgid "Stable"
+msgstr "Σταθερή"
+
+msgid "Stable ({0})"
+msgstr "Σταθερή ({0})"
+
+msgid "Starfield"
+msgstr "Αστρικό πεδίο"
+
+msgid "Steam app {id}"
+msgstr "Εφαρμογή Steam {id}"
+
+msgid "Stop showing games"
+msgstr "Διακοπή εμφάνισης παιχνιδιών"
+
+msgid "Stream button"
+msgstr "Κουμπί μετάδοσης"
+
+msgid "Stream details"
+msgstr "Λεπτομέρειες μετάδοσης"
+
+msgid "Stream hidden"
+msgstr "Η μετάδοση είναι κρυφή"
+
+msgid "Stream the game I'm playing"
+msgstr "Μετάδοση του παιχνιδιού που παίζω"
+
+msgid "Stream with"
+msgstr "Μετάδοση με"
+
+msgid "Stream {name}"
+msgstr "Μετάδοση {name}"
+
+msgid "Streaming privacy is on."
+msgstr "Το απόρρητο μετάδοσης είναι ενεργό."
+
+msgid "String length must be between 1 and 100 characters."
+msgstr "Το μήκος της συμβολοσειράς πρέπει να είναι από 1 έως 100 χαρακτήρες."
+
+msgid "String length must be between 8 and 256 characters."
+msgstr "Το μήκος της συμβολοσειράς πρέπει να είναι από 8 έως 256 χαρακτήρες."
+
+msgctxt "calendar-weekday-short"
+msgid "Su"
+msgstr "Κυ"
+
+msgid "Sunset"
+msgstr "Ηλιοβασίλεμα"
+
+msgid "Suppress @everyone and @here"
+msgstr "Απόκρυψη @everyone και @here"
+
+msgid "Swedish (Finland)"
+msgstr "Σουηδικά (Φινλανδία)"
+
+msgid "Swedish (Sweden)"
+msgstr "Σουηδικά (Σουηδία)"
+
+msgid "Swiss French"
+msgstr "Γαλλικά Ελβετίας"
+
+msgid "Swiss High German"
+msgstr "Γερμανικά Ελβετίας"
+
+msgid "Switch to"
+msgstr "Εναλλαγή σε"
+
+msgid "Sync shortcuts"
+msgstr "Συγχρονισμός συντομεύσεων"
+
+msgid "Synthwave"
+msgstr "Synthwave"
+
+msgid "System-wide shortcuts"
+msgstr "Συντομεύσεις σε όλο το σύστημα"
+
+msgid "System-wide shortcuts are on."
+msgstr "Οι συντομεύσεις σε όλο το σύστημα είναι ενεργές."
+
+msgid "System-wide shortcuts could not be set up."
+msgstr "Δεν ήταν δυνατή η ρύθμιση συντομεύσεων σε όλο το σύστημα."
+
+msgid "Tag text"
+msgstr "Κείμενο ετικέτας"
+
+msgid "Take this member's banner and name font off in this community? They can choose them again."
+msgstr "Να αφαιρεθούν το banner και η γραμματοσειρά ονόματος αυτού του μέλους σε αυτήν την κοινότητα; Μπορεί να τα επιλέξει ξανά."
+
+msgid "Take {member}'s banner and name font off in this community? They can choose them again."
+msgstr "Να αφαιρεθούν το banner και η γραμματοσειρά ονόματος του/της {member} σε αυτήν την κοινότητα; Μπορεί να τα επιλέξει ξανά."
+
+msgid "Template link"
+msgstr "Σύνδεσμος προτύπου"
+
+msgid "Templates hold no messages, members, emoji, stickers or server icon."
+msgstr "Τα πρότυπα δεν περιέχουν μηνύματα, μέλη, emoji, αυτοκόλλητα ή εικονίδιο διακομιστή."
+
+msgctxt "calendar-weekday-short"
+msgid "Th"
+msgstr "Πε"
+
+msgid "Thai (Thailand)"
+msgstr "Ταϊλανδικά (Ταϊλάνδη)"
+
+msgid "That badge isn't a single emoji. Pick another one."
+msgstr "Αυτό το σήμα δεν είναι ένα μόνο emoji. Επιλέξτε άλλο."
+
+msgid "That banner is no longer available."
+msgstr "Αυτό το banner δεν είναι πλέον διαθέσιμο."
+
+msgid "That banner or font is no longer available."
+msgstr "Αυτό το banner ή η γραμματοσειρά δεν είναι πλέον διαθέσιμο."
+
+msgid "That community has no tag any more."
+msgstr "Αυτή η κοινότητα δεν έχει πλέον ετικέτα."
+
+msgid "That emoji isn't one of this community's any more. Pick another badge."
+msgstr "Αυτό το emoji δεν ανήκει πλέον σε αυτήν την κοινότητα. Επιλέξτε άλλο σήμα."
+
+msgid "The URL includes your access token. Regenerating the token disconnects apps that use the current one."
+msgstr "Το URL περιέχει το διακριτικό πρόσβασής σας. Η δημιουργία νέου διακριτικού αποσυνδέει τις εφαρμογές που χρησιμοποιούν το τρέχον."
+
+msgid "The community was created, but Flaxative couldn't check that everything in the template is in it."
+msgstr "Η κοινότητα δημιουργήθηκε, αλλά το Flaxative δεν μπόρεσε να ελέγξει ότι περιέχει όλα όσα έχει το πρότυπο."
+
+msgid "The community was created, but not everything in the template is in it: {channels} of {expectedChannels} channels and {roles} of {expectedRoles} roles (@everyone included)."
+msgstr "Η κοινότητα δημιουργήθηκε, αλλά δεν περιέχει όλα όσα έχει το πρότυπο: {channels} από {expectedChannels} κανάλια και {roles} από {expectedRoles} ρόλους (μαζί με το @everyone)."
+
+msgid "The community wasn't created: {reason} Nothing was created, so you can try again."
+msgstr "Η κοινότητα δεν δημιουργήθηκε: {reason} Δεν δημιουργήθηκε τίποτα, οπότε μπορείτε να δοκιμάσετε ξανά."
+
+msgid "The download did not match the release and was deleted."
+msgstr "Το αρχείο που λήφθηκε δεν αντιστοιχούσε στην έκδοση και διαγράφηκε."
+
+msgid "The encoder of the GPU picked under Encoding GPU couldn't start for this screen share, so it uses the software encoder."
+msgstr "Ο κωδικοποιητής της GPU που επιλέχθηκε στο «GPU κωδικοποίησης» δεν μπόρεσε να ξεκινήσει για αυτήν την κοινή χρήση οθόνης, οπότε χρησιμοποιείται ο κωδικοποιητής λογισμικού."
+
+msgid "The game's name"
+msgstr "Το όνομα του παιχνιδιού"
+
+msgid "The hardware encoder couldn't start for this screen share, so it uses the software encoder. Prefer hardware works like Automatic for now."
+msgstr "Ο κωδικοποιητής υλικού δεν μπόρεσε να ξεκινήσει για αυτήν την κοινή χρήση οθόνης, οπότε χρησιμοποιείται ο κωδικοποιητής λογισμικού. Η «Προτίμηση υλικού» λειτουργεί προς το παρόν όπως η «Αυτόματη»."
+
+msgid "The hardware encoder failed its check or stopped working, so this screen share uses another encoder (the software encoder if no other works). To always use the software encoder, set Encoder path to Prefer software under Settings → Advanced → Media → Screen share encoder controls."
+msgstr "Ο κωδικοποιητής υλικού απέτυχε στον έλεγχό του ή σταμάτησε να λειτουργεί, οπότε αυτή η κοινή χρήση οθόνης χρησιμοποιεί άλλον κωδικοποιητή (τον κωδικοποιητή λογισμικού αν κανένας άλλος δεν λειτουργεί). Για να χρησιμοποιείται πάντα ο κωδικοποιητής λογισμικού, ορίστε τη Διαδρομή κωδικοποιητή σε Προτίμηση λογισμικού στις Ρυθμίσεις → Για προχωρημένους → Πολυμέσα → Έλεγχος κωδικοποιητή κοινής χρήσης οθόνης."
+
+msgid "The hardware encoder was given up: {reason}."
+msgstr "Ο κωδικοποιητής υλικού εγκαταλείφθηκε: {reason}."
+
+msgid "The instance's answer to the browser sign-in was not understood."
+msgstr "Η απάντηση της εγκατάστασης στη σύνδεση μέσω προγράμματος περιήγησης δεν ήταν κατανοητή."
+
+msgid "The language changed on this device, but your account could not be updated."
+msgstr "Η γλώσσα άλλαξε σε αυτήν τη συσκευή, αλλά δεν ήταν δυνατή η ενημέρωση του λογαριασμού σας."
+
+msgid "The name must be between 2 and 32 characters."
+msgstr "Το όνομα πρέπει να έχει από 2 έως 32 χαρακτήρες."
+
+msgid "The natural voice couldn't start on this device."
+msgstr "Η φυσική φωνή δεν μπόρεσε να ξεκινήσει σε αυτήν τη συσκευή."
+
+msgid "The overlay could not start."
+msgstr "Η επικάλυψη δεν μπόρεσε να ξεκινήσει."
+
+msgid "The overlay does not work in a gamescope session (Steam Deck Game Mode) yet."
+msgstr "Η επικάλυψη δεν λειτουργεί ακόμη σε περίοδο λειτουργίας gamescope (Steam Deck Game Mode)."
+
+msgid "The overlay is not available on GNOME."
+msgstr "Η επικάλυψη δεν είναι διαθέσιμη στο GNOME."
+
+msgid "The overlay is turned off by the --no-overlay option."
+msgstr "Η επικάλυψη είναι απενεργοποιημένη από την επιλογή --no-overlay."
+
+msgid "The overlay is turned off for this run of Flaxative."
+msgstr "Η επικάλυψη είναι απενεργοποιημένη για αυτήν την εκτέλεση του Flaxative."
+
+msgid "The overlay stopped after an error: {reason}. Turn it off and on again to retry."
+msgstr "Η επικάλυψη σταμάτησε μετά από σφάλμα: {reason}. Απενεργοποιήστε την και ενεργοποιήστε την ξανά για νέα προσπάθεια."
+
+msgid "The overlay stopped after an internal error."
+msgstr "Η επικάλυψη σταμάτησε μετά από εσωτερικό σφάλμα."
+
+msgid "The real Fluxer was the friends we made along the way."
+msgstr "Το αληθινό Fluxer ήταν οι φίλοι που κάναμε στην πορεία."
+
+msgid "The server didn't answer, so the community may or may not have been created. Check your community list before trying again."
+msgstr "Ο διακομιστής δεν απάντησε, οπότε η κοινότητα μπορεί να έχει δημιουργηθεί ή όχι. Ελέγξτε τη λίστα κοινοτήτων σας πριν δοκιμάσετε ξανά."
+
+msgid "The server refused this tag. Check the text, and pick an invite that never expires and has no use limit."
+msgstr "Ο διακομιστής απέρριψε αυτήν την ετικέτα. Ελέγξτε το κείμενο και επιλέξτε μια πρόσκληση που δεν λήγει ποτέ και δεν έχει όριο χρήσεων."
+
+msgid "The sign-in request expired before your browser approved it. Start again."
+msgstr "Το αίτημα σύνδεσης έληξε πριν το εγκρίνει το πρόγραμμα περιήγησής σας. Ξεκινήστε ξανά."
+
+msgid "The small community tag after members' names, everywhere they are shown."
+msgstr "Η μικρή ετικέτα κοινότητας μετά τα ονόματα των μελών, όπου κι αν εμφανίζονται."
+
+msgid "The stream's audio device was disconnected."
+msgstr "Η συσκευή ήχου της μετάδοσης αποσυνδέθηκε."
+
+msgid "The tag card shows \"Join\" with this invite."
+msgstr "Η κάρτα της ετικέτας εμφανίζει «Συμμετοχή» με αυτήν την πρόσκληση."
+
+msgid "The update could not be downloaded. Try again from the update button when your connection is stable."
+msgstr "Δεν ήταν δυνατή η λήψη της ενημέρωσης. Δοκιμάστε ξανά από το κουμπί ενημέρωσης όταν η σύνδεσή σας είναι σταθερή."
+
+msgid "The username {tag} is already taken. Continuing will reroll your tag automatically."
+msgstr "Το όνομα χρήστη {tag} χρησιμοποιείται ήδη. Αν συνεχίσετε, η ετικέτα σας θα αλλάξει αυτόματα."
+
+msgid "The window follows {label}."
+msgstr "Το παράθυρο ακολουθεί το {label}."
+
+msgid "The {channel} channel is at {latest}; you stay on {current} until it passes it."
+msgstr "Το κανάλι {channel} είναι στην έκδοση {latest}· παραμένετε στην {current} μέχρι να την ξεπεράσει."
+
+msgid "Their own banner is blocked here, and so is any picture they upload in its place."
+msgstr "Το δικό του banner είναι μπλοκαρισμένο εδώ, όπως και οποιαδήποτε εικόνα μεταφορτώσει στη θέση του."
+
+msgid "There are no active posts"
+msgstr "Δεν υπάρχουν ενεργές δημοσιεύσεις"
+
+msgid "There are no archived posts"
+msgstr "Δεν υπάρχουν αρχειοθετημένες δημοσιεύσεις"
+
+msgid "There is no cloud... only other people's computers."
+msgstr "Δεν υπάρχει cloud... μόνο υπολογιστές άλλων."
+
+msgid "There isn't enough free disk space to download the voice model, so your system voice is used for now."
+msgstr "Δεν υπάρχει αρκετός ελεύθερος χώρος στον δίσκο για τη λήψη του μοντέλου φωνής, οπότε προς το παρόν χρησιμοποιείται η φωνή του συστήματός σας."
+
+msgid "These banner settings are not available on this connection right now."
+msgstr "Αυτές οι ρυθμίσεις banner δεν είναι διαθέσιμες σε αυτήν τη σύνδεση αυτή τη στιγμή."
+
+msgid "This account's second factor ({methods}) is one this app cannot ask for here. Sign in with your browser instead: select “Sign in with your browser” below."
+msgstr "Ο δεύτερος παράγοντας αυτού του λογαριασμού ({methods}) δεν μπορεί να ζητηθεί από αυτήν την εφαρμογή εδώ. Συνδεθείτε μέσω του προγράμματος περιήγησης: επιλέξτε «Σύνδεση μέσω του προγράμματος περιήγησής σας» παρακάτω."
+
+msgid "This account's second factor is a passkey or security key, which this app cannot use here. Recover the account in the web app, in your browser; then sign in here with “Sign in with your browser”."
+msgstr "Ο δεύτερος παράγοντας αυτού του λογαριασμού είναι κλειδί πρόσβασης ή κλειδί ασφαλείας, το οποίο αυτή η εφαρμογή δεν μπορεί να χρησιμοποιήσει εδώ. Ανακτήστε τον λογαριασμό στην εφαρμογή web, στο πρόγραμμα περιήγησής σας· στη συνέχεια συνδεθείτε εδώ με «Σύνδεση μέσω του προγράμματος περιήγησής σας»."
+
+msgid "This account's second factor is a passkey or security key, which this app cannot use here. Sign in with your browser instead: select “Sign in with your browser” below, and your browser will ask for your passkey."
+msgstr "Ο δεύτερος παράγοντας αυτού του λογαριασμού είναι κλειδί πρόσβασης ή κλειδί ασφαλείας, το οποίο αυτή η εφαρμογή δεν μπορεί να χρησιμοποιήσει εδώ. Συνδεθείτε μέσω του προγράμματος περιήγησης: επιλέξτε «Σύνδεση μέσω του προγράμματος περιήγησής σας» παρακάτω και το πρόγραμμα περιήγησης θα σας ζητήσει το κλειδί πρόσβασης."
+
+msgid "This app stopped checking whether your browser approved the sign-in. Your code still works. {stalled}"
+msgstr "Αυτή η εφαρμογή σταμάτησε να ελέγχει αν το πρόγραμμα περιήγησής σας ενέκρινε τη σύνδεση. Ο κωδικός σας εξακολουθεί να ισχύει. {stalled}"
+
+msgid "This category already contains the maximum of 50 channels."
+msgstr "Αυτή η κατηγορία περιέχει ήδη το μέγιστο των 50 καναλιών."
+
+msgid "This channel requires end-to-end encryption, which is experimental in this client. Enable it in Advanced settings."
+msgstr "Αυτό το κανάλι απαιτεί κρυπτογράφηση από άκρο σε άκρο, η οποία είναι πειραματική σε αυτό το πρόγραμμα-πελάτη. Ενεργοποιήστε την στις ρυθμίσεις «Για προχωρημένους»."
+
+msgid "This community"
+msgstr "Αυτή η κοινότητα"
+
+msgid "This community already has {count, plural, one {# sound} other {# sounds}}."
+msgstr "Αυτή η κοινότητα έχει ήδη {count, plural, one {# ήχο} other {# ήχους}}."
+
+msgid "This community blocks that banner."
+msgstr "Αυτή η κοινότητα μπλοκάρει εκείνο το banner."
+
+msgid "This community blocks this banner."
+msgstr "Αυτή η κοινότητα μπλοκάρει αυτό το banner."
+
+msgid "This community blocks your banner."
+msgstr "Αυτή η κοινότητα μπλοκάρει το banner σας."
+
+msgid "This community has no banners yet."
+msgstr "Αυτή η κοινότητα δεν έχει ακόμη banner."
+
+msgid "This community has reached its maximum member limit and is not accepting new members at this time."
+msgstr "Αυτή η κοινότητα έχει φτάσει το μέγιστο όριο μελών και δεν δέχεται νέα μέλη αυτή τη στιγμή."
+
+msgid "This community is not available."
+msgstr "Αυτή η κοινότητα δεν είναι διαθέσιμη."
+
+msgid "This community no longer has a tag."
+msgstr "Αυτή η κοινότητα δεν έχει πλέον ετικέτα."
+
+msgid "This community's banners could not be loaded."
+msgstr "Δεν ήταν δυνατή η φόρτωση των banner αυτής της κοινότητας."
+
+msgid "This copy of {productName} was not started from an AppImage, so it can't update itself. Use the downloaded AppImage instead."
+msgstr "Αυτό το αντίγραφο του {productName} δεν ξεκίνησε από AppImage, οπότε δεν μπορεί να ενημερωθεί μόνο του. Χρησιμοποιήστε το AppImage που λήφθηκε."
+
+msgid "This desktop doesn't offer system-wide shortcuts. Push-to-talk only works while {productName} is focused."
+msgstr "Αυτή η επιφάνεια εργασίας δεν προσφέρει συντομεύσεις σε όλο το σύστημα. Το πάτημα για ομιλία λειτουργεί μόνο όταν το {productName} έχει την εστίαση."
+
+msgid "This desktop doesn't offer system-wide shortcuts. Shortcuts still work while {productName} is focused."
+msgstr "Αυτή η επιφάνεια εργασίας δεν προσφέρει συντομεύσεις σε όλο το σύστημα. Οι συντομεύσεις λειτουργούν ακόμη όταν το {productName} έχει την εστίαση."
+
+msgid "This desktop offers no way to show a window above a game."
+msgstr "Αυτή η επιφάνεια εργασίας δεν προσφέρει τρόπο εμφάνισης παραθύρου πάνω από παιχνίδι."
+
+msgid "This device has no video format Flaxative can read."
+msgstr "Αυτή η συσκευή δεν έχει μορφή βίντεο που μπορεί να διαβάσει το Flaxative."
+
+msgid "This device is being streamed. Stop the stream to use it as your camera."
+msgstr "Αυτή η συσκευή μεταδίδεται. Σταματήστε τη μετάδοση για να τη χρησιμοποιήσετε ως κάμερα."
+
+msgid "This feature cannot be toggled."
+msgstr "Αυτή η λειτουργία δεν μπορεί να ενεργοποιηθεί ή να απενεργοποιηθεί."
+
+msgid "This file is longer than 10 minutes. Only its first 10 minutes can be trimmed."
+msgstr "Αυτό το αρχείο είναι μεγαλύτερο από 10 λεπτά. Μόνο τα πρώτα 10 λεπτά του μπορούν να περικοπούν."
+
+msgid "This image could not be loaded."
+msgstr "Δεν ήταν δυνατή η φόρτωση αυτής της εικόνας."
+
+msgid "This instance asked for a captcha check that the client could not complete. Try again; if it keeps failing, the instance may use a captcha this client does not support."
+msgstr "Αυτή η εγκατάσταση ζήτησε έλεγχο captcha που το πρόγραμμα-πελάτης δεν μπόρεσε να ολοκληρώσει. Δοκιμάστε ξανά· αν συνεχίσει να αποτυγχάνει, η εγκατάσταση ίσως χρησιμοποιεί captcha που δεν υποστηρίζεται από αυτό το πρόγραμμα-πελάτη."
+
+msgid "This instance does not offer signing in with a browser."
+msgstr "Αυτή η εγκατάσταση δεν προσφέρει σύνδεση μέσω προγράμματος περιήγησης."
+
+msgid "This instance does not publish a web address this app can open, so sign-in cannot be handed to a browser."
+msgstr "Αυτή η εγκατάσταση δεν δημοσιεύει διεύθυνση web που μπορεί να ανοίξει αυτή η εφαρμογή, οπότε η σύνδεση δεν μπορεί να μεταβιβαστεί σε πρόγραμμα περιήγησης."
+
+msgid "This instance has no soundboard."
+msgstr "Αυτή η εγκατάσταση δεν έχει πίνακα ήχων."
+
+msgid "This instance says its API is at {api}, not at the address this app talks to, so sign-in cannot be handed to a browser safely. Instances that serve their API on a separate address are not supported for browser sign-in."
+msgstr "Αυτή η εγκατάσταση δηλώνει ότι το API της βρίσκεται στο {api}, όχι στη διεύθυνση με την οποία επικοινωνεί αυτή η εφαρμογή, οπότε η σύνδεση δεν μπορεί να μεταβιβαστεί με ασφάλεια σε πρόγραμμα περιήγησης. Οι εγκαταστάσεις που εξυπηρετούν το API τους σε ξεχωριστή διεύθυνση δεν υποστηρίζονται για σύνδεση μέσω προγράμματος περιήγησης."
+
+msgid "This instance's browser sign-in is too old to be used safely. Ask its administrator to update it."
+msgstr "Η σύνδεση μέσω προγράμματος περιήγησης αυτής της εγκατάστασης είναι πολύ παλιά για να χρησιμοποιηθεί με ασφάλεια. Ζητήστε από τον διαχειριστή της να την ενημερώσει."
+
+msgid "This instance's web app at {host} could not be confirmed as this instance's, so sign-in cannot be handed to a browser. For an administrator: {host} must serve the instance's discovery document (/api/.well-known/fluxer) naming this instance's API."
+msgstr "Δεν ήταν δυνατό να επιβεβαιωθεί ότι η εφαρμογή web στο {host} ανήκει σε αυτήν την εγκατάσταση, οπότε η σύνδεση δεν μπορεί να μεταβιβαστεί σε πρόγραμμα περιήγησης. Για διαχειριστές: το {host} πρέπει να εξυπηρετεί το έγγραφο εντοπισμού της εγκατάστασης (/api/.well-known/fluxer) που αναφέρει το API αυτής της εγκατάστασης."
+
+msgid "This is a development build. It does not update itself."
+msgstr "Αυτό είναι build ανάπτυξης. Δεν ενημερώνεται μόνο του."
+
+msgid "This is a new login location. The instance sent you an e-mail: open the link in it to authorize this IP address, then log in again."
+msgstr "Αυτή είναι μια νέα τοποθεσία σύνδεσης. Η εγκατάσταση σας έστειλε ένα email: ανοίξτε τον σύνδεσμο που περιέχει για να εξουσιοδοτήσετε αυτήν τη διεύθυνση IP και μετά συνδεθείτε ξανά."
+
+msgid "This isn't a password reset link. Paste the whole link."
+msgstr "Αυτός δεν είναι σύνδεσμος επαναφοράς κωδικού πρόσβασης. Επικολλήστε ολόκληρο τον σύνδεσμο."
+
+msgid "This picture has no preview. It can still be uploaded."
+msgstr "Αυτή η εικόνα δεν έχει προεπισκόπηση. Μπορεί ακόμη να μεταφορτωθεί."
+
+msgid "This reset link is for another instance ({host}). Open it on that instance's sign-in screen."
+msgstr "Αυτός ο σύνδεσμος επαναφοράς είναι για άλλη εγκατάσταση ({host}). Ανοίξτε τον στην οθόνη σύνδεσης εκείνης της εγκατάστασης."
+
+msgid "This server does not support game activity. Games are still detected for the stream button and the overlay."
+msgstr "Αυτός ο διακομιστής δεν υποστηρίζει δραστηριότητα παιχνιδιού. Τα παιχνίδια εξακολουθούν να εντοπίζονται για το κουμπί μετάδοσης και την επικάλυψη."
+
+msgid "This system does not let Flaxative see the programs you run."
+msgstr "Αυτό το σύστημα δεν επιτρέπει στο Flaxative να βλέπει τα προγράμματα που εκτελείτε."
+
+msgid "This version of {productName} is too old to update itself. Install the new version from the downloaded file."
+msgstr "Αυτή η έκδοση του {productName} είναι πολύ παλιά για να ενημερωθεί μόνη της. Εγκαταστήστε τη νέα έκδοση από το αρχείο που λήφθηκε."
+
+msgid "This voice channel has reached its user limit. Try again later or join a different channel."
+msgstr "Αυτό το φωνητικό κανάλι έχει φτάσει το όριο χρηστών του. Δοκιμάστε ξανά αργότερα ή συνδεθείτε σε άλλο κανάλι."
+
+msgid "This will remove the saved session for this account, and the drafts and other settings this computer keeps for it."
+msgstr "Αυτό θα καταργήσει την αποθηκευμένη περίοδο λειτουργίας αυτού του λογαριασμού, καθώς και τα πρόχειρα και τις άλλες ρυθμίσεις που διατηρεί αυτός ο υπολογιστής για αυτόν."
+
+msgid "This will revoke access for the selected {appCount, plural, one {application} other {applications}}. They will no longer be able to access your account."
+msgstr "Αυτό θα ανακαλέσει την πρόσβαση για {appCount, plural, one {την επιλεγμένη εφαρμογή} other {τις επιλεγμένες εφαρμογές}}. Δεν θα μπορούν πλέον να έχουν πρόσβαση στον λογαριασμό σας."
+
+msgid "This {theOtherPlatform} template is too large to import."
+msgstr "Αυτό το πρότυπο {theOtherPlatform} είναι πολύ μεγάλο για εισαγωγή."
+
+msgid "Timeout can't be longer than 365 days from now."
+msgstr "Ο προσωρινός περιορισμός δεν μπορεί να διαρκεί περισσότερο από 365 ημέρες από τώρα."
+
+msgid "To connect or not to connect, that is the question."
+msgstr "Να συνδεθείς ή να μη συνδεθείς, ιδού η απορία."
+
+msgid "To transfer ownership, go to Community settings > Overview and use the transfer ownership option."
+msgstr "Για να μεταβιβάσετε την ιδιοκτησία, μεταβείτε στις Ρυθμίσεις κοινότητας > Επισκόπηση και χρησιμοποιήστε την επιλογή μεταβίβασης ιδιοκτησίας."
+
+msgid "Today"
+msgstr "Σήμερα"
+
+msgid "Toggle voice overlay"
+msgstr "Εναλλαγή φωνητικής επικάλυψης"
+
+msgid "Toggle with {shortcut}"
+msgstr "Εναλλαγή με {shortcut}"
+
+msgid "Too many accents on one letter."
+msgstr "Πάρα πολλοί τόνοι σε ένα γράμμα."
+
+msgid "Too many sign-in attempts. Try again in a few minutes."
+msgstr "Πάρα πολλές απόπειρες σύνδεσης. Δοκιμάστε ξανά σε λίγα λεπτά."
+
+msgid "Tooltip shortcuts"
+msgstr "Συντομεύσεις στις επεξηγήσεις εργαλείων"
+
+msgid "Top left"
+msgstr "Πάνω αριστερά"
+
+msgid "Top right"
+msgstr "Πάνω δεξιά"
+
+msgctxt "calendar-weekday-short"
+msgid "Tu"
+msgstr "Τρ"
+
+msgid "Turkish (Türkiye)"
+msgstr "Τουρκικά (Τουρκία)"
+
+msgid "Turned off in Windows settings."
+msgstr "Απενεργοποιημένο στις ρυθμίσεις των Windows."
+
+msgid "Turned off in your desktop's autostart settings."
+msgstr "Απενεργοποιημένο στις ρυθμίσεις αυτόματης εκκίνησης της επιφάνειας εργασίας σας."
+
+msgid "Two-factor authentication is required."
+msgstr "Απαιτείται έλεγχος ταυτότητας δύο παραγόντων."
+
+msgid "Ukrainian (Ukraine)"
+msgstr "Ουκρανικά (Ουκρανία)"
+
+msgid "Unable to decrypt loading quote."
+msgstr "Δεν είναι δυνατή η αποκρυπτογράφηση του αποφθέγματος φόρτωσης."
+
+msgid "Unavailable"
+msgstr "Μη διαθέσιμο"
+
+msgid "Unfortunately, it doesn't run on regular unleaded gasoline. It requires something with a little more kick. Plutonium."
+msgstr "Δυστυχώς, δεν λειτουργεί με απλή αμόλυβδη βενζίνη. Χρειάζεται κάτι με λίγη περισσότερη δύναμη. Plutonium."
+
+msgid "Unknown User"
+msgstr "Άγνωστος χρήστης"
+
+msgid "Unknown banner"
+msgstr "Άγνωστο banner"
+
+msgid "Update channel"
+msgstr "Κανάλι ενημερώσεων"
+
+msgid "Update failed"
+msgstr "Η ενημέρωση απέτυχε"
+
+msgid "Update {appName} now"
+msgstr "Ενημέρωση του {appName} τώρα"
+
+msgid "Updates are not available on this platform."
+msgstr "Οι ενημερώσεις δεν είναι διαθέσιμες σε αυτήν την πλατφόρμα."
+
+msgid "Updates download in the background and install when you quit {productName}. Off: they download and install only when you click the update button."
+msgstr "Οι ενημερώσεις λαμβάνονται στο παρασκήνιο και εγκαθίστανται όταν κλείνετε το {productName}. Απενεργοποιημένο: λαμβάνονται και εγκαθίστανται μόνο όταν πατάτε το κουμπί ενημέρωσης."
+
+msgid "Updating… {percent}%"
+msgstr "Ενημέρωση… {percent}%"
+
+msgid "Upload banner…"
+msgstr "Μεταφόρτωση banner…"
+
+msgid "Uploading..."
+msgstr "Μεταφόρτωση..."
+
+msgid "Uploading…"
+msgstr "Μεταφόρτωση…"
+
+msgid "Use @everyone/@here and @roles"
+msgstr "Χρήση @everyone/@here και @ρόλων"
+
+msgid "Use activities"
+msgstr "Χρήση δραστηριοτήτων"
+
+msgid "Use application commands"
+msgstr "Χρήση εντολών εφαρμογών"
+
+msgid "Use external apps"
+msgstr "Χρήση εξωτερικών εφαρμογών"
+
+msgid "Use headphones, or your microphone will pick it up."
+msgstr "Χρησιμοποιήστε ακουστικά, αλλιώς το μικρόφωνό σας θα το καταγράψει."
+
+msgid "Use in all communities"
+msgstr "Χρήση σε όλες τις κοινότητες"
+
+msgid "Use in all my communities"
+msgstr "Χρήση σε όλες τις κοινότητές μου"
+
+msgid "Use the system title bar"
+msgstr "Χρήση της γραμμής τίτλου του συστήματος"
+
+msgid "Used when your GPU encodes AV1 and every viewer can play it."
+msgstr "Χρησιμοποιείται όταν η GPU σας κωδικοποιεί AV1 και κάθε θεατής μπορεί να το αναπαραγάγει."
+
+msgid "User Settings"
+msgstr "Ρυθμίσεις χρήστη"
+
+msgid "User starts streaming"
+msgstr "Ο χρήστης ξεκινά μετάδοση"
+
+msgid "User stops streaming"
+msgstr "Ο χρήστης σταματά τη μετάδοση"
+
+msgid "Username must be 32 characters or fewer"
+msgstr "Το όνομα χρήστη πρέπει να έχει έως 32 χαρακτήρες"
+
+msgid "Version {version} is available"
+msgstr "Η έκδοση {version} είναι διαθέσιμη"
+
+msgid "Version {version} is ready: restart to update"
+msgstr "Η έκδοση {version} είναι έτοιμη: κάντε επανεκκίνηση για ενημέρωση"
+
+msgid "Vertical offset"
+msgstr "Κατακόρυφη μετατόπιση"
+
+msgid "Vietnamese (Vietnam)"
+msgstr "Βιετναμικά (Βιετνάμ)"
+
+msgid "View monetization analytics"
+msgstr "Προβολή αναλυτικών στοιχείων δημιουργίας εσόδων"
+
+msgid "View server insights"
+msgstr "Προβολή στατιστικών διακομιστή"
+
+msgid "Virtual background"
+msgstr "Εικονικό φόντο"
+
+msgid "Voice and video shortcuts"
+msgstr "Συντομεύσεις φωνής και βίντεο"
+
+msgid "Voice detection"
+msgstr "Ανίχνευση φωνής"
+
+msgid "Wait between messages. Members with \"Bypass slowmode\" can bypass this."
+msgstr "Αναμονή μεταξύ μηνυμάτων. Τα μέλη με το δικαίωμα «Παράκαμψη αργής λειτουργίας» μπορούν να το παρακάμψουν."
+
+msgid "Wait, hold on, I'm not ready yet!"
+msgstr "Περιμένετε, μια στιγμή, δεν είμαι ακόμη έτοιμο!"
+
+msgid "Waiting for your browser…"
+msgstr "Αναμονή για το πρόγραμμα περιήγησής σας…"
+
+msgctxt "calendar-weekday-short"
+msgid "We"
+msgstr "Τε"
+
+msgid "Wear it here"
+msgstr "Φορέστε το εδώ"
+
+msgid "Wear the tag of one of your communities after your name, everywhere."
+msgstr "Φορέστε την ετικέτα μιας από τις κοινότητές σας μετά το όνομά σας, παντού."
+
+msgid "Welcome back to 2015!"
+msgstr "Καλώς ήρθατε ξανά στο 2015!"
+
+msgid "What's new in {installed}"
+msgstr "Τι νέο υπάρχει στην {installed}"
+
+msgid "When"
+msgstr "Πότε"
+
+msgid "When off, the overlay hides while you share a screen from Flaxative; on Wayland, during every share, since the system picker does not say whether you chose a screen or a window. When on, it stays, and viewers of a whole-screen share see it; window shares never include it. On Linux, other apps that record your whole screen will include the overlay."
+msgstr "Όταν είναι απενεργοποιημένο, η επικάλυψη κρύβεται όσο μοιράζεστε μια οθόνη από το Flaxative· στο Wayland, σε κάθε κοινή χρήση, επειδή το παράθυρο επιλογής του συστήματος δεν λέει αν επιλέξατε οθόνη ή παράθυρο. Όταν είναι ενεργό, παραμένει, και οι θεατές μιας κοινής χρήσης ολόκληρης οθόνης τη βλέπουν· η κοινή χρήση παραθύρου δεν την περιλαμβάνει ποτέ. Στο Linux, άλλες εφαρμογές που καταγράφουν ολόκληρη την οθόνη σας θα περιλαμβάνουν την επικάλυψη."
+
+msgid "When off, the overlay hides while you share your screen from Flaxative. Other apps that record your screen will include it."
+msgstr "Όταν είναι απενεργοποιημένο, η επικάλυψη κρύβεται όσο μοιράζεστε την οθόνη σας από το Flaxative. Άλλες εφαρμογές που καταγράφουν την οθόνη σας θα την περιλαμβάνουν."
+
+msgid "When off, the overlay is left out of screenshots, recordings and screen shares, Flaxative's and other apps'."
+msgstr "Όταν είναι απενεργοποιημένο, η επικάλυψη δεν περιλαμβάνεται σε στιγμιότυπα οθόνης, εγγραφές και κοινή χρήση οθόνης, τόσο του Flaxative όσο και άλλων εφαρμογών."
+
+msgid "When uploaded directly to Fluxer"
+msgstr "Όταν μεταφορτώνεται απευθείας στο Fluxer"
+
+msgid "Whenever I am in a call"
+msgstr "Όποτε είμαι σε κλήση"
+
+msgid "While push-to-talk is on, your shortcut controls your microphone, so the mute button is disabled."
+msgstr "Όσο το πάτημα για ομιλία είναι ενεργό, η συντόμευσή σας ελέγχει το μικρόφωνο, οπότε το κουμπί σίγασης είναι απενεργοποιημένο."
+
+msgid "While this is on, Flaxative reads the names of the programs running on this computer every 15 seconds to look for OBS or XSplit. It is off until you turn it on."
+msgstr "Όσο αυτό είναι ενεργό, το Flaxative διαβάζει τα ονόματα των προγραμμάτων που εκτελούνται σε αυτόν τον υπολογιστή κάθε 15 δευτερόλεπτα για να εντοπίσει το OBS ή το XSplit. Είναι απενεργοποιημένο μέχρι να το ενεργοποιήσετε."
+
+msgid "Worn by {count}"
+msgstr "Το φορούν {count}"
+
+msgid "Ya like Jazz?"
+msgstr "Σου αρέσει η τζαζ;"
+
+msgid "Yesterday"
+msgstr "Χθες"
+
+msgid "You are about to transfer ownership of this community to {name}. This action is irreversible and you will lose all owner privileges."
+msgstr "Πρόκειται να μεταβιβάσετε την ιδιοκτησία αυτής της κοινότητας στον/στην {name}. Αυτή η ενέργεια είναι μη αναστρέψιμη και θα χάσετε όλα τα προνόμια ιδιοκτήτη."
+
+msgid "You are not in any community yet."
+msgstr "Δεν είστε ακόμη σε καμία κοινότητα."
+
+msgid "You can change this once you're connected again."
+msgstr "Μπορείτε να το αλλάξετε μόλις συνδεθείτε ξανά."
+
+msgid "You can pick a dark or light theme and change colors and quick CSS in "
+msgstr "Μπορείτε να επιλέξετε σκούρο ή ανοιχτό θέμα και να αλλάξετε χρώματα και Γρήγορο CSS στο"
+
+msgid "You can try again now."
+msgstr "Μπορείτε να δοκιμάσετε ξανά τώρα."
+
+msgid "You can't wear a community tag on this instance."
+msgstr "Δεν μπορείτε να φορέσετε ετικέτα κοινότητας σε αυτήν την εγκατάσταση."
+
+msgid "You don't have the permissions required to perform this action."
+msgstr "Δεν έχετε τα απαιτούμενα δικαιώματα για να εκτελέσετε αυτήν την ενέργεια."
+
+msgid "You must enable 2FA on your account before requiring it for moderators."
+msgstr "Πρέπει να ενεργοποιήσετε τον 2FA στον λογαριασμό σας πριν τον απαιτήσετε για τους συντονιστές."
+
+msgid "You need Manage Community to change its tag."
+msgstr "Χρειάζεστε το δικαίωμα «Διαχείριση κοινότητας» για να αλλάξετε την ετικέτα της."
+
+msgid "You need the \"Manage channels\" permission to edit these permissions."
+msgstr "Χρειάζεστε το δικαίωμα «Διαχείριση καναλιών» για να επεξεργαστείτε αυτά τα δικαιώματα."
+
+msgid "You need the \"Manage roles\" permission to edit these permissions"
+msgstr "Χρειάζεστε το δικαίωμα «Διαχείριση ρόλων» για να επεξεργαστείτε αυτά τα δικαιώματα"
+
+msgid "You need the \"Manage roles\" permission to edit these permissions."
+msgstr "Χρειάζεστε το δικαίωμα «Διαχείριση ρόλων» για να επεξεργαστείτε αυτά τα δικαιώματα."
+
+msgid "You need two-factor authentication enabled to perform this action."
+msgstr "Πρέπει να έχετε ενεργοποιημένο τον έλεγχο ταυτότητας δύο παραγόντων για να εκτελέσετε αυτήν την ενέργεια."
+
+msgid "You're doing that too often. Try again in a moment."
+msgstr "Το κάνετε αυτό πολύ συχνά. Δοκιμάστε ξανά σε λίγο."
+
+msgid "You're doing that too often. Try again {when}."
+msgstr "Το κάνετε αυτό πολύ συχνά. Δοκιμάστε ξανά {when}."
+
+msgid "You're not a member of that community any more."
+msgstr "Δεν είστε πλέον μέλος αυτής της κοινότητας."
+
+msgid "You're up to date"
+msgstr "Είστε ενημερωμένοι"
+
+msgid "You're up to date — {current}"
+msgstr "Είστε ενημερωμένοι — {current}"
+
+msgid "You've reached the end"
+msgstr "Φτάσατε στο τέλος"
+
+msgid "You've reached the maximum number of communities you can join ({maxCount, plural, one {{max} community} other {{max} communities}}). Leave a community before joining another one."
+msgstr "Έχετε φτάσει τον μέγιστο αριθμό κοινοτήτων στις οποίες μπορείτε να συμμετέχετε ({maxCount, plural, one {{max} κοινότητα} other {{max} κοινότητες}}). Αποχωρήστε από μια κοινότητα πριν συμμετάσχετε σε άλλη."
+
+msgid "You've reached the maximum number of personal name banners."
+msgstr "Έχετε φτάσει τον μέγιστο αριθμό προσωπικών banner ονόματος."
+
+msgid "You've reached the maximum of {maxChannels} category channels."
+msgstr "Έχετε φτάσει το μέγιστο των {maxChannels} καναλιών κατηγορίας."
+
+msgid "You've reached the maximum of {maxChannels} community channels."
+msgstr "Έχετε φτάσει το μέγιστο των {maxChannels} καναλιών κοινότητας."
+
+msgid "You've reached the maximum of {maxRoles} community roles."
+msgstr "Έχετε φτάσει το μέγιστο των {maxRoles} ρόλων κοινότητας."
+
+msgid "You've reached the maximum of {max} backgrounds. Remove one to add a new background."
+msgstr "Έχετε φτάσει το μέγιστο των {max} φόντων. Καταργήστε ένα για να προσθέσετε νέο φόντο."
+
+msgid "You've reached this voice channel's connection limit."
+msgstr "Έχετε φτάσει το όριο συνδέσεων αυτού του φωνητικού καναλιού."
+
+msgid "Your banner"
+msgstr "Το banner σας"
+
+msgid "Your banner could not be loaded."
+msgstr "Δεν ήταν δυνατή η φόρτωση του banner σας."
+
+msgid "Your banner, animated"
+msgstr "Το banner σας, κινούμενο"
+
+msgid "Your camera is being used by another app. Close it and try again."
+msgstr "Η κάμερά σας χρησιμοποιείται από άλλη εφαρμογή. Κλείστε την και δοκιμάστε ξανά."
+
+msgid "Your camera was disconnected."
+msgstr "Η κάμερά σας αποσυνδέθηκε."
+
+msgid "Your community profile couldn't be loaded."
+msgstr "Δεν ήταν δυνατή η φόρτωση του προφίλ κοινότητάς σας."
+
+msgid "Your desktop didn't set up system-wide shortcuts."
+msgstr "Η επιφάνεια εργασίας σας δεν ρύθμισε συντομεύσεις σε όλο το σύστημα."
+
+msgid "Your desktop does not report a reduced motion preference, so use the switch below."
+msgstr "Η επιφάνεια εργασίας σας δεν αναφέρει προτίμηση μειωμένης κίνησης, οπότε χρησιμοποιήστε τον παρακάτω διακόπτη."
+
+msgid "Your desktop has no system tray. On GNOME, install the AppIndicator extension."
+msgstr "Η επιφάνεια εργασίας σας δεν έχει περιοχή ειδοποιήσεων. Στο GNOME, εγκαταστήστε την επέκταση AppIndicator."
+
+msgid "Your desktop runs these shortcuts even while {productName} is not focused."
+msgstr "Η επιφάνεια εργασίας σας εκτελεί αυτές τις συντομεύσεις ακόμη και όταν το {productName} δεν έχει την εστίαση."
+
+msgid "Your flag shows where communities show flag banners."
+msgstr "Η σημαία σας εμφανίζεται όπου οι κοινότητες εμφανίζουν banner σημαίας."
+
+msgid "Your instance doesn't allow personal banners on your account right now. It isn't shown anywhere."
+msgstr "Η εγκατάστασή σας δεν επιτρέπει προσωπικά banner στον λογαριασμό σας αυτή τη στιγμή. Δεν εμφανίζεται πουθενά."
+
+msgid "Your new banner replaces this one in every community where you wear it."
+msgstr "Το νέο σας banner αντικαθιστά αυτό σε κάθε κοινότητα όπου το φοράτε."
+
+msgid "Your odds of landing on this particular loading quote were 1 in 40."
+msgstr "Η πιθανότητα να πέσετε σε αυτό το συγκεκριμένο απόφθεγμα φόρτωσης ήταν 1 στις 40."
+
+msgid "Your old banner is still being removed. Try again in a moment."
+msgstr "Το παλιό σας banner αφαιρείται ακόμη. Δοκιμάστε ξανά σε λίγο."
+
+msgid "Your password was changed. This account signs in with a security key, which this app cannot use yet: sign in with your new password in the web app, or on a device where your security key works."
+msgstr "Ο κωδικός πρόσβασής σας άλλαξε. Αυτός ο λογαριασμός συνδέεται με κλειδί ασφαλείας, το οποίο αυτή η εφαρμογή δεν μπορεί να χρησιμοποιήσει ακόμη: συνδεθείτε με τον νέο κωδικό πρόσβασης στην εφαρμογή web ή σε συσκευή όπου λειτουργεί το κλειδί ασφαλείας σας."
+
+msgid "Your screen share stops and does not come back by itself: share again after the restart."
+msgstr "Η κοινή χρήση οθόνης σταματά και δεν επανέρχεται μόνη της: μοιραστείτε ξανά μετά την επανεκκίνηση."
+
+msgid "Your session has expired. Log in again."
+msgstr "Η περίοδος λειτουργίας σας έληξε. Συνδεθείτε ξανά."
+
+msgid "Your settings could not be read or updated, so nothing you change now will be saved, and if you sign in again you will have to sign in at the next start too. Flaxative will try again the next time it starts."
+msgstr "Δεν ήταν δυνατή η ανάγνωση ή η ενημέρωση των ρυθμίσεών σας, οπότε τίποτα από όσα αλλάζετε τώρα δεν θα αποθηκευτεί, και αν συνδεθείτε ξανά θα πρέπει να συνδεθείτε και στην επόμενη εκκίνηση. Το Flaxative θα προσπαθήσει ξανά την επόμενη φορά που θα ξεκινήσει."
+
+msgid "Your settings file could not be read, so changes to settings and to your list of accounts won't be saved this time, and an account you add won't be kept. Flaxative will try again the next time it starts."
+msgstr "Δεν ήταν δυνατή η ανάγνωση του αρχείου ρυθμίσεών σας, οπότε οι αλλαγές στις ρυθμίσεις και στη λίστα λογαριασμών σας δεν θα αποθηκευτούν αυτήν τη φορά, και ένας λογαριασμός που θα προσθέσετε δεν θα διατηρηθεί. Το Flaxative θα προσπαθήσει ξανά την επόμενη φορά που θα ξεκινήσει."
+
+msgid "Yours"
+msgstr "Δικά σας"
+
+msgid "[system message]"
+msgstr "[μήνυμα συστήματος]"
+
+msgid "a hostname, e.g. example.com"
+msgstr "ένα όνομα κεντρικού υπολογιστή, π.χ. example.com"
+
+msgid "asc or desc"
+msgstr "asc ή desc"
+
+msgid "community guidelines"
+msgstr "οδηγίες κοινότητας"
+
+msgid "decorations"
+msgstr "διακοσμήσεις"
+
+msgid "discrete"
+msgstr "αυτόνομη"
+
+msgid "embed"
+msgstr "ενσωμάτωση"
+
+msgid "exclude a hostname, e.g. example.com"
+msgstr "εξαίρεση ονόματος κεντρικού υπολογιστή, π.χ. example.com"
+
+msgid "exclude image, video, link, file, embed, sound, poll, sticker, or forward"
+msgstr "εξαίρεση image, video, link, file, embed, sound, poll, sticker ή forward"
+
+msgid "from <0>{guildName}</0>"
+msgstr "από <0>{guildName}</0>"
+
+msgid "image, video, link, file, embed, sound, poll, sticker, or forward"
+msgstr "image, video, link, file, embed, sound, poll, sticker ή forward"
+
+msgid "in a few seconds"
+msgstr "σε λίγα δευτερόλεπτα"
+
+msgid "integrated"
+msgstr "ενσωματωμένη"
+
+msgid "irreversible"
+msgstr "μη αναστρέψιμη"
+
+msgid "native title bar"
+msgstr "εγγενής γραμμή τίτλου"
+
+msgid "now"
+msgstr "τώρα"
+
+msgid "the call"
+msgstr "η κλήση"
+
+msgid "the instance advertises an unusable gateway URL: {0}"
+msgstr "η εγκατάσταση δηλώνει μη χρησιμοποιήσιμο URL πύλης: {0}"
+
+msgid "the instance's endpoints are not known"
+msgstr "τα endpoint της εγκατάστασης δεν είναι γνωστά"
+
+msgid "timestamp or relevance"
+msgstr "timestamp ή relevance"
+
+msgid "title bar"
+msgstr "γραμμή τίτλου"
+
+msgid "today"
+msgstr "σήμερα"
+
+msgid "tomorrow"
+msgstr "αύριο"
+
+msgid "too many requests right now."
+msgstr "πάρα πολλά αιτήματα αυτή τη στιγμή."
+
+msgid "true or false"
+msgstr "true ή false"
+
+msgid "unknown type"
+msgstr "άγνωστος τύπος"
+
+msgid "user, bot, or webhook"
+msgstr "user, bot ή webhook"
+
+msgid "whole system"
+msgstr "όλο το σύστημα"
+
+msgid "window buttons"
+msgstr "κουμπιά παραθύρου"
+
+msgid "{appName} - Unread messages"
+msgstr "{appName} - Μη αναγνωσμένα μηνύματα"
+
+msgid "{appName} - Unread messages: {count}"
+msgstr "{appName} - Μη αναγνωσμένα μηνύματα: {count}"
+
+msgid "{author} in #{name}"
+msgstr "{author} στο #{name}"
+
+msgid "{author}: "
+msgstr "{author}:"
+
+msgid "{channel} {product} {version} ({commit})"
+msgstr "{channel} {product} {version} ({commit})"
+
+msgid "{codec} (software encoder)"
+msgstr "{codec} (κωδικοποιητής λογισμικού)"
+
+msgid "{community} doesn't show flag banners. Members here see the banner below instead."
+msgstr "Η κοινότητα {community} δεν εμφανίζει banner σημαίας. Τα μέλη εδώ βλέπουν το παρακάτω banner."
+
+msgid "{community} doesn't show members' own banners. Members here see the banner below instead."
+msgstr "Η κοινότητα {community} δεν εμφανίζει τα δικά banner των μελών. Τα μέλη εδώ βλέπουν το παρακάτω banner."
+
+msgid "{count, plural, =0 {No one is in voice} one {# person is in voice} other {# people are in voice}}"
+msgstr "{count, plural, =0 {Κανείς δεν είναι σε φωνητικό κανάλι} one {# άτομο είναι σε φωνητικό κανάλι} other {# άτομα είναι σε φωνητικό κανάλι}}"
+
+msgid "{count, plural, =1 {[1 attachment]} other {[# attachments]}}"
+msgstr "{count, plural, =1 {[1 συνημμένο]} other {[# συνημμένα]}}"
+
+msgid "{count, plural, =1 {[embed]} other {[# embeds]}}"
+msgstr "{count, plural, =1 {[ενσωμάτωση]} other {[# ενσωματώσεις]}}"
+
+msgid "{count, plural, =1 {[sticker]} other {[# stickers]}}"
+msgstr "{count, plural, =1 {[αυτοκόλλητο]} other {[# αυτοκόλλητα]}}"
+
+msgid "{count, plural, one {# application} other {# applications}}"
+msgstr "{count, plural, one {# εφαρμογή} other {# εφαρμογές}}"
+
+msgid "{count, plural, one {# channel permission} other {# channel permissions}} for roles the template doesn't have"
+msgstr "{count, plural, one {# δικαίωμα καναλιού} other {# δικαιώματα καναλιών}} για ρόλους που δεν έχει το πρότυπο"
+
+msgid "{count, plural, one {# channel permission} other {# channel permissions}} for single members"
+msgstr "{count, plural, one {# δικαίωμα καναλιού} other {# δικαιώματα καναλιών}} για μεμονωμένα μέλη"
+
+msgid "{count, plural, one {# channel permission} other {# channel permissions}} past the limit of one channel"
+msgstr "{count, plural, one {# δικαίωμα καναλιού} other {# δικαιώματα καναλιών}} πέρα από το όριο του ενός καναλιού"
+
+msgid "{count, plural, one {# channel} other {# channels}} of a type Fluxer doesn't have: {listed}"
+msgstr "{count, plural, one {# κανάλι} other {# κανάλια}} τύπου που δεν έχει το Fluxer: {listed}"
+
+msgid "{count, plural, one {# channel} other {# channels}} past Fluxer's limit of {limit}"
+msgstr "{count, plural, one {# κανάλι} other {# κανάλια}} πέρα από το όριο των {limit} του Fluxer"
+
+msgid "{count, plural, one {# channel} other {# channels}} placed outside any category"
+msgstr "{count, plural, one {# κανάλι} other {# κανάλια}} εκτός κατηγορίας"
+
+msgid "{count, plural, one {# community blocks this banner and was skipped.} other {# communities block this banner and were skipped.}}"
+msgstr "{count, plural, one {# κοινότητα μπλοκάρει αυτό το banner και παραλείφθηκε.} other {# κοινότητες μπλοκάρουν αυτό το banner και παραλείφθηκαν.}}"
+
+msgid "{count, plural, one {# day ago} other {# days ago}}"
+msgstr "{count, plural, one {πριν από # ημέρα} other {πριν από # ημέρες}}"
+
+msgid "{count, plural, one {# doesn't show banners from other communities.} other {# don't show banners from other communities.}}"
+msgstr "{count, plural, one {# δεν εμφανίζει banner από άλλες κοινότητες.} other {# δεν εμφανίζουν banner από άλλες κοινότητες.}}"
+
+msgid "{count, plural, one {# doesn't show members' own banners; your banner below shows there.} other {# don't show members' own banners; your banner below shows there.}}"
+msgstr "{count, plural, one {# δεν εμφανίζει τα δικά banner των μελών· εκεί εμφανίζεται το παρακάτω banner σας.} other {# δεν εμφανίζουν τα δικά banner των μελών· εκεί εμφανίζεται το παρακάτω banner σας.}}"
+
+msgid "{count, plural, one {# entry} other {# entries}} that couldn't be read"
+msgstr "{count, plural, one {# καταχώριση} other {# καταχωρίσεις}} που δεν ήταν δυνατό να διαβαστούν"
+
+msgid "{count, plural, one {# month ago} other {# months ago}}"
+msgstr "{count, plural, one {πριν από # μήνα} other {πριν από # μήνες}}"
+
+msgid "{count, plural, one {# name} other {# names}} shortened to 100 characters"
+msgstr "{count, plural, one {# όνομα} other {# ονόματα}} συντομεύτηκαν σε 100 χαρακτήρες"
+
+msgid "{count, plural, one {# permission value} other {# permission values}} that couldn't be read (read as none)"
+msgstr "{count, plural, one {# τιμή δικαιώματος} other {# τιμές δικαιωμάτων}} που δεν ήταν δυνατό να διαβαστούν (θεωρήθηκαν κενές)"
+
+msgid "{count, plural, one {# role} other {# roles}} past Fluxer's limit of {limit}"
+msgstr "{count, plural, one {# ρόλος} other {# ρόλοι}} πέρα από το όριο των {limit} του Fluxer"
+
+msgid "{count, plural, one {# second ago} other {# seconds ago}}"
+msgstr "{count, plural, one {πριν από # δευτερόλεπτο} other {πριν από # δευτερόλεπτα}}"
+
+msgid "{count, plural, one {# stage channel} other {# stage channels}} will be created as voice channels"
+msgstr "{count, plural, one {# κανάλι σκηνής θα δημιουργηθεί ως φωνητικό κανάλι} other {# κανάλια σκηνής θα δημιουργηθούν ως φωνητικά κανάλια}}"
+
+msgid "{count, plural, one {# topic} other {# topics}} shortened"
+msgstr "{count, plural, one {# θέμα} other {# θέματα}} συντομεύτηκαν"
+
+msgid "{count, plural, one {# unknown permission} other {# unknown permissions}}"
+msgstr "{count, plural, one {# άγνωστο δικαίωμα} other {# άγνωστα δικαιώματα}}"
+
+msgid "{count, plural, one {# week ago} other {# weeks ago}}"
+msgstr "{count, plural, one {πριν από # εβδομάδα} other {πριν από # εβδομάδες}}"
+
+msgid "{count, plural, one {# year ago} other {# years ago}}"
+msgstr "{count, plural, one {πριν από # έτος} other {πριν από # έτη}}"
+
+msgid "{count, plural, one {Applied in # community.} other {Applied in # communities.}}"
+msgstr "{count, plural, one {Εφαρμόστηκε σε # κοινότητα.} other {Εφαρμόστηκε σε # κοινότητες.}}"
+
+msgid "{count, plural, one {For # day} other {For # days}}"
+msgstr "{count, plural, one {Για # ημέρα} other {Για # ημέρες}}"
+
+msgid "{count, plural, one {For # hour} other {For # hours}}"
+msgstr "{count, plural, one {Για # ώρα} other {Για # ώρες}}"
+
+msgid "{count, plural, one {For # minute} other {For # minutes}}"
+msgstr "{count, plural, one {Για # λεπτό} other {Για # λεπτά}}"
+
+msgid "{count, plural, one {Not applied: # community blocks this banner.} other {Not applied: # communities block this banner.}}"
+msgstr "{count, plural, one {Δεν εφαρμόστηκε: # κοινότητα μπλοκάρει αυτό το banner.} other {Δεν εφαρμόστηκε: # κοινότητες μπλοκάρουν αυτό το banner.}}"
+
+msgid "{count, plural, one {in # day} other {in # days}}"
+msgstr "{count, plural, one {σε # ημέρα} other {σε # ημέρες}}"
+
+msgid "{count, plural, one {in # month} other {in # months}}"
+msgstr "{count, plural, one {σε # μήνα} other {σε # μήνες}}"
+
+msgid "{count, plural, one {in # week} other {in # weeks}}"
+msgstr "{count, plural, one {σε # εβδομάδα} other {σε # εβδομάδες}}"
+
+msgid "{count, plural, one {in # year} other {in # years}}"
+msgstr "{count, plural, one {σε # έτος} other {σε # έτη}}"
+
+msgid "{count} simulcast: {sizes}"
+msgstr "{count} simulcast: {sizes}"
+
+msgid "{days, plural, one {Your invite link expires in {formatted} day.} other {Your invite link expires in {formatted} days.}}"
+msgstr "{days, plural, one {Ο σύνδεσμος πρόσκλησής σας λήγει σε {formatted} ημέρα.} other {Ο σύνδεσμος πρόσκλησής σας λήγει σε {formatted} ημέρες.}}"
+
+msgid "{formatted} {count, plural, one {character} other {characters}} pasted"
+msgstr "{formatted} {count, plural, one {χαρακτήρας επικολλήθηκε} other {χαρακτήρες επικολλήθηκαν}}"
+
+msgid "{hours, plural, one {Your invite link expires in {formatted} hour.} other {Your invite link expires in {formatted} hours.}}"
+msgstr "{hours, plural, one {Ο σύνδεσμος πρόσκλησής σας λήγει σε {formatted} ώρα.} other {Ο σύνδεσμος πρόσκλησής σας λήγει σε {formatted} ώρες.}}"
+
+msgid "{hours, plural, one {in # hour} other {in # hours}}"
+msgstr "{hours, plural, one {σε # ώρα} other {σε # ώρες}}"
+
+msgid "{hours} hr"
+msgstr "{hours} ώρ."
+
+msgid "{hours} hr {minutes} min"
+msgstr "{hours} ώρ. {minutes} λεπ."
+
+msgid "{minutes, plural, one {Your invite link expires in {formatted} minute.} other {Your invite link expires in {formatted} minutes.}}"
+msgstr "{minutes, plural, one {Ο σύνδεσμος πρόσκλησής σας λήγει σε {formatted} λεπτό.} other {Ο σύνδεσμος πρόσκλησής σας λήγει σε {formatted} λεπτά.}}"
+
+msgid "{minutes, plural, one {in # minute} other {in # minutes}}"
+msgstr "{minutes, plural, one {σε # λεπτό} other {σε # λεπτά}}"
+
+msgid "{minutes} min"
+msgstr "{minutes} λεπ."
+
+msgid "{minutes} min {rest} sec"
+msgstr "{minutes} λεπ. {rest} δευτ."
+
+msgid "{names} and {remainingCount} more"
+msgstr "{names} και {remainingCount} ακόμη"
+
+msgid "{name} ({kind})"
+msgstr "{name} ({kind})"
+
+msgid "{name} ({kind}, display)"
+msgstr "{name} ({kind}, οθόνη)"
+
+msgid "{name} joined"
+msgstr "Ο/Η {name} συνδέθηκε"
+
+msgid "{name} left"
+msgstr "Ο/Η {name} αποχώρησε"
+
+msgid "{name}, hardware"
+msgstr "{name}, υλικό"
+
+msgid "{name}, software"
+msgstr "{name}, λογισμικό"
+
+msgid "{number} of {cap}"
+msgstr "{number} από {cap}"
+
+msgid "{productName} can ask your desktop to run its shortcuts while {productName} is not focused. Your desktop asks you to confirm and lets you pick the keys."
+msgstr "Το {productName} μπορεί να ζητήσει από την επιφάνεια εργασίας σας να εκτελεί τις συντομεύσεις του όταν το {productName} δεν έχει την εστίαση. Η επιφάνεια εργασίας σας ζητά επιβεβαίωση και σας επιτρέπει να επιλέξετε τα πλήκτρα."
+
+msgid "{productName} can no longer read your keyboard, so it listens for shortcuts through X11 instead."
+msgstr "Το {productName} δεν μπορεί πλέον να διαβάσει το πληκτρολόγιό σας, οπότε ακούει για συντομεύσεις μέσω X11."
+
+msgid "{productName} can no longer read your keyboard, so your desktop's shortcuts are used instead."
+msgstr "Το {productName} δεν μπορεί πλέον να διαβάσει το πληκτρολόγιό σας, οπότε χρησιμοποιούνται οι συντομεύσεις της επιφάνειας εργασίας σας."
+
+msgid "{productName} can no longer read your keyboard. Shortcuts only work while {productName} is focused."
+msgstr "Το {productName} δεν μπορεί πλέον να διαβάσει το πληκτρολόγιό σας. Οι συντομεύσεις λειτουργούν μόνο όταν το {productName} έχει την εστίαση."
+
+msgid "{productName} can register its shortcuts with Hyprland so they run while {productName} is not focused. You then bind the keys in your Hyprland config."
+msgstr "Το {productName} μπορεί να καταχωρίσει τις συντομεύσεις του στο Hyprland ώστε να λειτουργούν όταν το {productName} δεν έχει την εστίαση. Στη συνέχεια αντιστοιχίζετε τα πλήκτρα στις ρυθμίσεις του Hyprland."
+
+msgid "{productName} can't replace itself where it is. Replace it with the downloaded file."
+msgstr "Το {productName} δεν μπορεί να αντικαταστήσει τον εαυτό του εκεί που βρίσκεται. Αντικαταστήστε το με το αρχείο που λήφθηκε."
+
+msgid "{productName} could not install the update. Try again from the update button."
+msgstr "Το {productName} δεν μπόρεσε να εγκαταστήσει την ενημέρωση. Δοκιμάστε ξανά από το κουμπί ενημέρωσης."
+
+msgid "{productName} could not reach the update service. Check your connection and try again."
+msgstr "Το {productName} δεν μπόρεσε να συνδεθεί με την υπηρεσία ενημερώσεων. Ελέγξτε τη σύνδεσή σας και δοκιμάστε ξανά."
+
+msgid "{productName} registered its shortcuts with Hyprland. Bind them in your Hyprland config to use them while {productName} is not focused."
+msgstr "Το {productName} καταχώρισε τις συντομεύσεις του στο Hyprland. Αντιστοιχίστε τες στις ρυθμίσεις του Hyprland για να τις χρησιμοποιείτε όταν το {productName} δεν έχει την εστίαση."
+
+msgid "{productName} restarts on {version} and puts you back in {channel}."
+msgstr "Το {productName} κάνει επανεκκίνηση στην έκδοση {version} και σας επαναφέρει στο {channel}."
+
+msgid "{productName} spotted a possible raid here. Invites are paused — try again later."
+msgstr "Το {productName} εντόπισε πιθανή επιδρομή εδώ. Οι προσκλήσεις έχουν τεθεί σε παύση — δοκιμάστε ξανά αργότερα."
+
+msgid "{productName} {version} is downloaded"
+msgstr "Η λήψη του {productName} {version} ολοκληρώθηκε"
+
+msgid "{received} of {published}"
+msgstr "{received} από {published}"
+
+msgid "{remaining} characters left"
+msgstr "Απομένουν {remaining} χαρακτήρες"
+
+msgid "{requestedLabel} could not start: {reason}. Using {effectiveLabel} instead."
+msgstr "Το {requestedLabel} δεν μπόρεσε να ξεκινήσει: {reason}. Χρησιμοποιείται το {effectiveLabel}."
+
+msgid "{resolvedName}'s Group"
+msgstr "Ομάδα του/της {resolvedName}"
+
+msgid "{seconds, plural, one {# second ago} other {# seconds ago}}"
+msgstr "{seconds, plural, one {πριν από # δευτερόλεπτο} other {πριν από # δευτερόλεπτα}}"
+
+msgid "{seconds, plural, one {Your invite link expires in {formatted} second.} other {Your invite link expires in {formatted} seconds.}}"
+msgstr "{seconds, plural, one {Ο σύνδεσμος πρόσκλησής σας λήγει σε {formatted} δευτερόλεπτο.} other {Ο σύνδεσμος πρόσκλησής σας λήγει σε {formatted} δευτερόλεπτα.}}"
+
+msgid "{seconds, plural, one {in # second} other {in # seconds}}"
+msgstr "{seconds, plural, one {σε # δευτερόλεπτο} other {σε # δευτερόλεπτα}}"
+
+msgid "{seconds, plural, other {Too many sign-in attempts. Try again in # seconds.}}"
+msgstr "{seconds, plural, one {Πάρα πολλές απόπειρες σύνδεσης. Δοκιμάστε ξανά σε # δευτερόλεπτο.} other {Πάρα πολλές απόπειρες σύνδεσης. Δοκιμάστε ξανά σε # δευτερόλεπτα.}}"
+
+msgid "{seconds, plural, other {You're doing that too often. Try again in # seconds.}}"
+msgstr "{seconds, plural, one {Το κάνετε αυτό πολύ συχνά. Δοκιμάστε ξανά σε # δευτερόλεπτο.} other {Το κάνετε αυτό πολύ συχνά. Δοκιμάστε ξανά σε # δευτερόλεπτα.}}"
+
+msgid "{seconds} sec"
+msgstr "{seconds} δευτ."
+
+msgid "{sent} of {total}"
+msgstr "{sent} από {total}"
+
+msgid "{size}, {decoded} decoded of {received} received"
+msgstr "{size}, {decoded} αποκωδικοποιήθηκαν από {received} που ελήφθησαν"
+
+msgid "{tooltip} — click to install {version} now"
+msgstr "{tooltip} — κάντε κλικ για να εγκαταστήσετε την έκδοση {version} τώρα"
+
+msgid "∞ No limit"
+msgstr "∞ Χωρίς όριο"

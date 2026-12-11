@@ -1,0 +1,46 @@
+Search settings…
+YOUR ACCOUNT
+Profile
+Account
+Accounts
+Privacy
+Connections
+Authorized apps
+Blocked users
+Devices
+APP SETTINGS
+Appearance
+Themes
+Notifications
+Chat
+Voice & video
+Accessibility
+Language
+Shortcuts
+Desktop app
+Advanced
+DEVELOPER
+Applications
+Entrance sound
+Applies to
+Used in this community. If you do not set one, Fluxer falls back to your community default, then your global default.
+All communities and DMs
+Used by default unless a community or DM sound overrides it.
+All communities
+Used in communities that do not have their own sound.
+Direct messages
+Used for all direct-message calls.
+Forked
+Used only in this community.
+Community overrides
+Second Guild
+Sound for this scope
+ta-da
+2.4s
+Set here
+Upload new
+Library: 2 of 8
+Door
+1.3s
+ta-da
+2.4s · Active here

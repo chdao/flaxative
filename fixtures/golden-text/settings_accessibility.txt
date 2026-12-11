@@ -1,0 +1,73 @@
+Search settings…
+YOUR ACCOUNT
+Profile
+Account
+Accounts
+Privacy
+Connections
+Authorized apps
+Blocked users
+Devices
+APP SETTINGS
+Appearance
+Themes
+Notifications
+Chat
+Voice & video
+Accessibility
+Language
+Shortcuts
+Desktop app
+Advanced
+DEVELOPER
+Applications
+Accessibility
+Visual
+Saturation
+0%
+10%
+20%
+30%
+40%
+50%
+60%
+70%
+80%
+90%
+100%
+Always underline links
+Dim strikethrough text
+Show member name styles
+Banners behind names and custom name fonts in the member list.
+DM message previews
+Show message previews for all DM conversations
+Only show message previews for DMs with unread messages
+Don't show message previews in the DM list
+Text-to-speech
+Speech playback speed
+Choose a speed for spoken text.
+Natural voice
+Read messages aloud with a lifelike voice that runs on this device. The voice model (92 MB) downloads the first time it is needed.
+Narrator voice
+Play sample
+Hear the sample line spoken at your chosen speed.
+Play sample
+Keyboard
+Show focus ring on chat text area
+Confirm before starting calls
+Animation
+Play animated emojis
+Automatically play GIFs when Fluxer is focused
+Play GIFs in the GIF picker
+When off, GIFs in the picker show a still frame until you hover over them.
+Sticker animations
+Stickers will always animate
+Stickers will animate when you hover or interact with them
+Stickers will never animate
+Motion
+Sync reduced motion setting with system
+Your desktop does not report a reduced motion preference, so use the switch below.
+Reduce motion
+Disable animations and transitions throughout the app.
+Stay fully interactive when unfocused
+Keep animations, GIF playback, hover effects, and tooltips running while the window is unfocused.

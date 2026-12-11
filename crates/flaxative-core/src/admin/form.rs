@@ -142,7 +142,9 @@ pub(crate) use rebase_fields;
 impl Rebase for ChannelDraft {
     fn rebase(&mut self, old: &Self, new: &Self) {
         rebase_fields!(self, old, new; name, topic, slowmode, url, bitrate, user_limit,
-            connection_limit, rtc_region, announcement);
+            connection_limit, rtc_region, announcement, require_tag, hide_media_download,
+            default_reaction, sort_order, layout, auto_archive, thread_slowmode, nsfw_override,
+            content_warning, content_warning_text);
     }
 }
 
@@ -243,6 +245,26 @@ pub enum FieldEdit {
     ConnectionLimit(u16),
     /// A voice channel's region; `None` is "Automatic".
     Region(Option<String>),
+    /// A forum's "Require people to select tags when posting".
+    RequireTag(bool),
+    /// A media channel's "Hide media download options".
+    HideMediaDownload(bool),
+    /// A forum's default reaction; `None` is "Remove".
+    DefaultReaction(Option<fluxer_proto::models::DefaultReaction>),
+    /// A forum's default sort order.
+    SortOrder(fluxer_proto::ForumSortOrder),
+    /// A forum's default layout (`List` or `Grid`; not a media channel's).
+    Layout(fluxer_proto::ForumLayout),
+    /// A thread parent's "Default hide after inactivity", in minutes.
+    AutoArchive(u32),
+    /// A thread parent's "Default thread slowmode", in seconds.
+    ThreadSlowmode(u32),
+    /// The 18+ choice: `None` is the same as the category, then the community.
+    AgeRestriction(Option<bool>),
+    /// The channel's own content warning on or off.
+    ContentWarning(bool),
+    /// Its text.
+    ContentWarningText(String),
     /// Moderation's "Show members' own banners" (personal name banners spec §8.3): bit 0 of
     /// the community's `nameplate_flags`, cleared when on. Only with `personal_nameplates`.
     ShowPersonalBanners(bool),

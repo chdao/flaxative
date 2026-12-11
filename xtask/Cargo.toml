@@ -1,6 +1,6 @@
 [package]
 name = "xtask"
-description = "Repo tasks for fluxer-native: ci, gen-theme, vendor-spec, spec-check, extract-parity, parity-check, package, ffmpeg, check-manifest"
+description = "Repo tasks for fluxer-native: ci, gen-theme, vendor-spec, spec-check, extract-parity, parity-check, package, ffmpeg, check-manifest, i18n"
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
@@ -15,6 +15,9 @@ path = "src/main.rs"
 [dependencies]
 anyhow.workspace = true
 clap.workspace = true
+# `i18n`: the PO reader, the locale list and the message validation the catalogues are built
+# with. A workspace crate.
+flaxative-i18n = { path = "../crates/flaxative-i18n" }
 # `check-manifest` reads an update manifest with the client's own parser (Text chat 75); the
 # release tests check `tools/release/` output with it too (Text chat 69, 70). A workspace crate.
 fluxer-proto = { path = "../crates/fluxer-proto" }

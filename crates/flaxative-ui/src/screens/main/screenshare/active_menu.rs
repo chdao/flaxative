@@ -6,6 +6,7 @@
 //! audio"; the original shows them on the desktop app only, which this client is).
 
 use flaxative_core::App;
+use flaxative_i18n::t;
 
 use super::{
     CHANGE_STREAM, Entry, Message, STOP_STREAMING, device_row, offers_device_row, settings_menu,
@@ -16,12 +17,12 @@ use super::{
 pub fn entries(app: &App) -> Vec<Entry> {
     let mut entries = vec![
         Entry::Action {
-            label: STOP_STREAMING,
+            label: t(STOP_STREAMING),
             danger: true,
             on_press: Message::Stop,
         },
         Entry::Action {
-            label: CHANGE_STREAM,
+            label: t(CHANGE_STREAM),
             danger: false,
             on_press: Message::ChangeStream,
         },

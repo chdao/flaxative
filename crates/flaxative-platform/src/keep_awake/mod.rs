@@ -42,8 +42,8 @@ use std::time::Duration;
 pub const TIMEOUT: Duration = Duration::from_secs(2);
 
 /// Why the display is kept awake, as the desktop shows it (the portal's and the screensaver's
-/// reason, `powercfg /requests` on Windows).
-pub const REASON: &str = "Showing or sharing video";
+/// reason, `powercfg /requests` on Windows); sent in the interface language (`t(REASON)`).
+pub const REASON: &str = flaxative_i18n::msg!("Showing or sharing video");
 
 /// How an inhibition keeps the display awake.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]

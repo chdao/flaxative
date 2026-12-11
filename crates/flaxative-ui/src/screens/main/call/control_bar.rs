@@ -18,6 +18,7 @@
 //! are not theme tokens.
 
 use flaxative_core::App;
+use flaxative_i18n::{msg, t};
 use fluxer_proto::stream::StreamKey;
 use iced::widget::tooltip::Position;
 use iced::widget::{Row, button, container, hover, mouse_area, stack, svg};
@@ -27,7 +28,7 @@ use super::camera_menu::{self, CAMERA_SETTINGS};
 use super::{DISCONNECT, Message, SOUNDBOARD};
 
 /// `STOP_WATCHING_STREAM_DESCRIPTOR`.
-pub const STOP_WATCHING_STREAM: &str = "Stop watching stream";
+pub const STOP_WATCHING_STREAM: &str = msg!("Stop watching stream");
 use crate::Element;
 use crate::screens::main::screenshare::{self, MenuOrigin, SCREEN_SHARE_SETTINGS, ShareButton};
 /// `MORE_OPTIONS_DESCRIPTOR`.
@@ -152,7 +153,7 @@ pub fn view<'a>(bar: &ControlBarModel) -> Element<'a, Message> {
                 IconName::MusicNotes,
                 Look::Neutral,
                 Some(Message::OpenSoundboard),
-                SOUNDBOARD,
+                t(SOUNDBOARD),
             )
         }))
         .push(switch(&bar.mute, Message::ToggleSelfMute))
@@ -164,14 +165,14 @@ pub fn view<'a>(bar: &ControlBarModel) -> Element<'a, Message> {
             IconName::PhoneX,
             Look::Solid,
             Some(Message::Disconnect),
-            DISCONNECT,
+            t(DISCONNECT),
         ))
         .push(bar.stop_watching.as_ref().map(|key| {
             control(
                 IconName::EyeSlash,
                 Look::Danger,
                 Some(Message::StopWatching(key.clone())),
-                STOP_WATCHING_STREAM,
+                t(STOP_WATCHING_STREAM),
             )
         }));
     container(buttons)
@@ -280,7 +281,7 @@ fn camera<'a>(camera: &CameraButton) -> Element<'a, Message> {
     });
     stack![
         button,
-        container(tooltip_for(caret, CAMERA_SETTINGS, Position::Top))
+        container(tooltip_for(caret, t(CAMERA_SETTINGS), Position::Top))
             .width(Fill)
             .height(Fill)
             .align_right(Fill)
@@ -314,7 +315,7 @@ fn more_options<'a>() -> Element<'a, Message> {
     let button = popout::trigger(hover(face(NEUTRAL_BG), face(NEUTRAL_BG_HOVER)), |bounds| {
         Message::OpenMoreOptions(iced::Point::new(bounds.x, bounds.y + bounds.height))
     });
-    tooltip_for(button, MORE_OPTIONS, Position::Top).into()
+    tooltip_for(button, t(MORE_OPTIONS), Position::Top).into()
 }
 
 /// The screen share button's caret in its top-right corner; the menu opens at its
@@ -326,7 +327,7 @@ fn caret<'a>(enabled: bool) -> Element<'a, Message> {
             anchor: iced::Point::new(bounds.x, bounds.y + bounds.height),
         })
     });
-    tooltip_for(face, SCREEN_SHARE_SETTINGS, Position::Top).into()
+    tooltip_for(face, t(SCREEN_SHARE_SETTINGS), Position::Top).into()
 }
 
 /// A caret (`.settingsButton`): enabled, a press sends `open` with its bounds.

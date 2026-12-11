@@ -24,6 +24,7 @@ use std::sync::{Arc, Mutex, PoisonError};
 use flaxative_core::admin::SudoAnswer;
 use flaxative_core::settings::SettingsCommand;
 use flaxative_core::{ApiRequest, ApiResult, CoreEvent, EffectId, GatewayState};
+use flaxative_i18n::{msg, t};
 use fluxer_api::{ApiClient, ApiError};
 use fluxer_proto::models::{
     BackupCodesRequest, LogoutSessionsRequest, PasskeyRenameRequest, PasswordChangeRequest,
@@ -295,7 +296,7 @@ pub async fn perform(
                 return Err(ApiError::Http {
                     status: 400,
                     code: None,
-                    message: "Open the set-up again: the secret is gone.".to_owned(),
+                    message: t(msg!("Open the set-up again: the secret is gone.")).to_owned(),
                 });
             };
             let request = TotpEnableRequest {

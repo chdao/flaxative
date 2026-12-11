@@ -5,8 +5,13 @@
 //! (`feat/channel/commands/ChannelCommands.ts`, `GuildCommands.ts` `moveChannel`).
 //!
 //! Deleting a guild channel is [`ApiClient::delete_channel`] (`DELETE /channels/{id}`).
+//!
+//! A forum or media channel's tags have their own routes (`api/channel/controllers/
+//! ForumController.ts`), as the original's tag editor sends them
+//! (`feat/forum/commands/ForumCommands.ts` `createForumTag`, `updateForumTag`,
+//! `deleteForumTag`): each answers with the forum as it is now.
 
-use fluxer_proto::models::{ChannelPosition, ChannelUpdateRequest, FollowerStats};
+use fluxer_proto::models::{ChannelPosition, ChannelUpdateRequest, FollowerStats, ForumTagRequest};
 use fluxer_proto::{Channel, Snowflake};
 use reqwest::Method;
 
@@ -54,5 +59,47 @@ impl ApiClient {
             self.api_url(&format!("/channels/{channel}/follower-stats")),
         );
         self.execute_json(request, Retry::Once).await
+    }
+
+    /// `POST /channels/{forum}/tags`: a new tag on a forum or media channel; the forum as it
+    /// is now.
+    pub async fn create_forum_tag(
+        &self,
+        forum: Snowflake,
+        tag: &ForumTagRequest,
+    ) -> Result<Channel> {
+        let request = self
+            .request(
+                Method::POST,
+                self.api_url(&format!("/channels/{forum}/tags")),
+            )
+            .json(tag);
+        self.execute_json(request, Retry::Never).await
+    }
+
+    /// `PUT /channels/{forum}/tags/{tag}`: the tag's name, emoji and moderated flag; the
+    /// forum as it is now.
+    pub async fn update_forum_tag(
+        &self,
+        forum: Snowflake,
+        tag_id: Snowflake,
+        tag: &ForumTagRequest,
+    ) -> Result<Channel> {
+        let request = self
+            .request(
+                Method::PUT,
+                self.api_url(&format!("/channels/{forum}/tags/{tag_id}")),
+            )
+            .json(tag);
+        self.execute_json(request, Retry::Never).await
+    }
+
+    /// `DELETE /channels/{forum}/tags/{tag}`: the forum as it is now, without the tag.
+    pub async fn delete_forum_tag(&self, forum: Snowflake, tag_id: Snowflake) -> Result<Channel> {
+        let request = self.request(
+            Method::DELETE,
+            self.api_url(&format!("/channels/{forum}/tags/{tag_id}")),
+        );
+        self.execute_json(request, Retry::Never).await
     }
 }

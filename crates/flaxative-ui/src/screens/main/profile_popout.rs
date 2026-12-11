@@ -31,6 +31,7 @@ use flaxative_core::selectors::profile::{
     LOCAL_TIME_TITLE, LocalTime, MemberSince, PRODUCT_NAME, ProfileAction, ProfileBadgeView,
     ProfileConnection, ProfileLoad, ProfilePopout, ProfileRole, VoiceActivity,
 };
+use flaxative_i18n::{msg, t, tf};
 use fluxer_proto::{Snowflake, UserStatus};
 use iced::widget::text::Wrapping;
 use iced::widget::{
@@ -315,7 +316,7 @@ const CARD_LINE_HEIGHT: f32 = 16.0;
 /// over the 64 px tile (the cover, else the icon enlarged, as loaded in `media`, else the
 /// glyph) beside the name and under it the time.
 pub fn activity_card_view<'a>(card: &ActivityCard, media: &media::State) -> Element<'a, Message> {
-    let title = text(card.title.to_uppercase())
+    let title = text(t(card.title).to_uppercase())
         .size(12.0)
         .font(FONT_SANS_SEMIBOLD)
         .style(|theme: &Theme| text::Style {
@@ -685,7 +686,7 @@ fn bio_section<'a>(
     ) {
         section = section.push(
             mouse_area(
-                text("View full profile")
+                text(t(msg!("View full profile")))
                     .size(12.0)
                     .line_height(Pixels(16.0))
                     .style(|theme: &Theme| text::Style {
@@ -725,18 +726,25 @@ pub(crate) fn voice_activity<'a>(
     let mut section = column![voice_card(first, streaming)].spacing(8);
     let more = activities.len() - 1;
     if more > 0 {
-        let label = if more == 1 {
-            "And 1 other call".to_owned()
-        } else {
-            format!("And {more} other calls")
-        };
-        section = section.push(text(label).size(12.0).font(FONT_SANS_SEMIBOLD).style(
-            |theme: &Theme| text::Style {
-                color: Some(theme.colors().text_primary_muted),
-            },
-        ));
+        section = section.push(
+            text(other_calls(more))
+                .size(12.0)
+                .font(FONT_SANS_SEMIBOLD)
+                .style(|theme: &Theme| text::Style {
+                    color: Some(theme.colors().text_primary_muted),
+                }),
+        );
     }
     section.into()
+}
+
+/// "And N other calls" under the first voice activity card: the original's plural message.
+#[must_use]
+pub fn other_calls(more: usize) -> String {
+    tf!(
+        "{additionalCount, plural, one {And # other call} other {And # other calls}}",
+        additionalCount = more
+    )
 }
 
 /// One voice activity card: "In voice", or "Streaming" in `--status-danger` with the LIVE
@@ -778,7 +786,8 @@ pub(crate) fn voice_card<'a>(activity: &VoiceActivity, streaming: bool) -> Eleme
         .interaction(iced::mouse::Interaction::Pointer);
     let label: Element<'a, Message> = if streaming {
         row![
-            text("STREAMING")
+            // `text-transform: uppercase` of the original's "Streaming" and "In voice".
+            text(t(msg!("Streaming")).to_uppercase())
                 .size(12.0)
                 .font(FONT_SANS_SEMIBOLD)
                 .style(|theme: &Theme| text::Style {
@@ -792,7 +801,7 @@ pub(crate) fn voice_card<'a>(activity: &VoiceActivity, streaming: bool) -> Eleme
         .align_y(Center)
         .into()
     } else {
-        text("IN VOICE")
+        text(t(msg!("In voice")).to_uppercase())
             .size(12.0)
             .font(FONT_SANS_SEMIBOLD)
             .style(|theme: &Theme| text::Style {
@@ -822,7 +831,7 @@ fn voice_card_style(theme: &Theme) -> container::Style {
 /// `UserProfileTimezoneInfo`: "Local time", the time, and how far it is from the viewer's.
 pub(crate) fn local_time<'a>(time: &LocalTime) -> Element<'a, Message> {
     column![
-        section_title(LOCAL_TIME_TITLE),
+        section_title(t(LOCAL_TIME_TITLE)),
         date_text(&time.text),
         text(time.relative.clone())
             .size(12.0)
@@ -944,7 +953,7 @@ pub(crate) fn connection_cards<'a>(connections: &[ProfileConnection]) -> Element
         }
         grid = grid.push(line);
     }
-    column![section_title("Connections"), grid]
+    column![section_title(t(msg!("Connections"))), grid]
         .spacing(4)
         .into()
 }
@@ -961,6 +970,13 @@ pub fn profile_chip(
     let chip = flaxative_core::guild_tags::tag_chip(app, user_id, None, guild_id)?;
     let images = super::status_popout::images(media, super::status_popout::endpoints(app));
     Some(tag_chip::art(&chip, ChipSize::Cozy, images.as_ref()))
+}
+
+/// The bot tag beside a bot's display name in the popout and the full profile: the original's
+/// "Bot" (`ChannelUserTag.tsx`) upper-cased, as its CSS does.
+#[must_use]
+pub fn bot_label() -> String {
+    t(msg!("Bot")).to_uppercase()
 }
 
 /// The chip of [`profile_chip`] as the profiles draw it, beside the display name.
@@ -992,28 +1008,26 @@ fn names<'a>(model: &ProfilePopout, chip: Option<tag_chip::ChipArt>) -> Element<
             .on_press(Message::ViewFullProfile)
             .interaction(iced::mouse::Interaction::Pointer)
     };
-    let bot = model.bot.then(|| {
-        container(
-            text("BOT")
-                .size(10.0)
-                .font(FONT_SANS_SEMIBOLD)
-                .style(|theme: &Theme| text::Style {
+    let bot =
+        model.bot.then(|| {
+            container(text(bot_label()).size(10.0).font(FONT_SANS_SEMIBOLD).style(
+                |theme: &Theme| text::Style {
                     color: Some(theme.colors().text_on_brand_primary),
-                }),
-        )
-        .padding([1, 4])
-        .style(|theme: &Theme| container::Style {
-            background: Some(theme.colors().brand_primary.into()),
-            border: border::rounded(3.0),
-            ..container::Style::default()
-        })
-    });
+                },
+            ))
+            .padding([1, 4])
+            .style(|theme: &Theme| container::Style {
+                background: Some(theme.colors().brand_primary.into()),
+                border: border::rounded(3.0),
+                ..container::Style::default()
+            })
+        });
     // The community tag (#1530): the name cut first, then the chip dropped
     // ([`tag_chip::fit`]), in what the BOT tag leaves.
     let name: Element<'a, Message> = match chip {
         Some(art) => {
             let bot_width = if model.bot {
-                measure_text("BOT", FONT_SANS_SEMIBOLD, 10.0).ceil() + 2.0 * 4.0 + 4.0
+                measure_text(&bot_label(), FONT_SANS_SEMIBOLD, 10.0).ceil() + 2.0 * 4.0 + 4.0
             } else {
                 0.0
             };
@@ -1145,7 +1159,10 @@ pub(crate) fn date_text<'a>(date: &str) -> Element<'a, Message> {
 pub(crate) fn member_since<'a>(since: &MemberSince, media: &media::State) -> Element<'a, Message> {
     match since {
         MemberSince::Account { date } => column![
-            section_title(&format!("{PRODUCT_NAME} member since")),
+            section_title(&tf!(
+                "{productName} member since",
+                productName = PRODUCT_NAME
+            )),
             date_text(date)
         ]
         .spacing(SECTION_GAP)
@@ -1197,7 +1214,7 @@ pub(crate) fn member_since<'a>(since: &MemberSince, media: &media::State) -> Ele
                 row![icon, date_text(value)].spacing(8).align_y(Center)
             };
             column![
-                section_title("Member since"),
+                section_title(t(msg!("Member since"))),
                 row![date(fluxer.into(), created), date(icon, joined)].spacing(16)
             ]
             .spacing(SECTION_GAP)
@@ -1216,6 +1233,11 @@ pub fn managed_by_viewer(model: &ProfilePopout) -> Option<(Snowflake, Snowflake)
         .map(|guild_id| (guild_id, model.user_id))
 }
 
+/// The roles section's title (`ROLES_DESCRIPTOR`).
+const ROLES: &str = msg!("Roles");
+/// `EDIT_PROFILE_DESCRIPTOR`: the footer's button for oneself.
+pub(crate) const EDIT_PROFILE: &str = msg!("Edit profile");
+
 /// `.assignRoleButtonIcon`: a 1 rem plus.
 const ADD_ROLE_ICON: f32 = 16.0;
 /// `.roleRemoveIconContainer`: 0.625 rem.
@@ -1231,7 +1253,7 @@ pub(crate) fn roles<'a>(
 ) -> Element<'a, Message> {
     // `.rolesEmpty`: 0.75rem, italic, light, `--text-tertiary` (#217).
     let body: Element<'a, Message> = if roles.is_empty() {
-        text(flaxative_core::selectors::profile::NO_ROLES)
+        text(t(flaxative_core::selectors::profile::NO_ROLES))
             .size(12.0)
             .line_height(Pixels(16.0))
             .font(iced::Font {
@@ -1267,13 +1289,13 @@ pub(crate) fn roles<'a>(
     // `.rolesHeader`: the title and the button at either end.
     let header: Element<'a, Message> = match manage {
         Some((guild_id, user_id)) => row![
-            section_title("Roles"),
+            section_title(t(ROLES)),
             space::horizontal(),
             add_role_button(guild_id, user_id)
         ]
         .align_y(Center)
         .into(),
-        None => section_title("Roles"),
+        None => section_title(t(ROLES)),
     };
     column![header, body].spacing(SECTION_GAP).into()
 }
@@ -1304,7 +1326,7 @@ fn add_role_button<'a>(guild_id: Snowflake, user_id: Snowflake) -> Element<'a, M
     );
     tooltip::tooltip_for(
         button,
-        flaxative_core::selectors::profile::ADD_ROLE,
+        t(flaxative_core::selectors::profile::ADD_ROLE),
         iced::widget::tooltip::Position::Top,
     )
     .into()
@@ -1451,13 +1473,15 @@ pub(crate) fn alert<'a>(notice: &str) -> Element<'a, Message> {
 fn footer<'a>(model: &ProfilePopout) -> Option<Element<'a, Message>> {
     let (label, glyph, message) = match model.action? {
         ProfileAction::Message => (
-            "Message",
+            t(msg!("Message")),
             IconName::ChatTeardrop,
             Message::Message(model.user_id),
         ),
-        ProfileAction::EditProfile => {
-            ("Edit profile", IconName::PencilSimple, Message::EditProfile)
-        }
+        ProfileAction::EditProfile => (
+            t(EDIT_PROFILE),
+            IconName::PencilSimple,
+            Message::EditProfile,
+        ),
     };
     let content = row![
         svg(icons::svg(glyph))

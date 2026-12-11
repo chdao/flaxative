@@ -11,6 +11,7 @@
 use flaxative_core::App;
 use flaxative_core::chat::thread_admin::ThreadNotice;
 use flaxative_core::selectors::thread_composer_notice;
+use flaxative_i18n::{msg, t};
 use fluxer_proto::Snowflake;
 use iced::widget::{container, row, svg, text};
 use iced::{Center, Fill, Padding, Pixels, border};
@@ -21,7 +22,7 @@ use crate::theme::icons::{self, IconName};
 use crate::widgets::button as buttons;
 
 /// `JOIN_THREAD_DESCRIPTOR`.
-pub const JOIN_THREAD: &str = "Join thread";
+pub const JOIN_THREAD: &str = msg!("Join thread");
 
 /// `.notice { margin: 0 1rem 0.5rem }`.
 const MARGIN: Padding = Padding {
@@ -77,7 +78,7 @@ pub fn view<'a>(notice: ThreadNotice, thread: Snowflake) -> Element<'a, Message>
             IconName::Chats,
             notice.text(),
             Some(
-                buttons::primary(JOIN_THREAD)
+                buttons::primary(t(JOIN_THREAD))
                     .width(iced::Shrink)
                     .on_press(Message::Join(thread))
                     .into(),

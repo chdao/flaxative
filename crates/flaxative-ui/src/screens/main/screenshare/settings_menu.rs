@@ -49,46 +49,44 @@ use flaxative_core::voice::{
     AudioNode, AudioSourceMatch, LinuxAudioCaptureChange, ScreenShareAudioSourceMode,
     StreamingMode, WindowShareAudioMode,
 };
+use flaxative_i18n::{msg, t, tf};
 
 use super::{Entry, Message, ShareContext, share_context};
 
 /// `STREAMING_MODE_DESCRIPTOR`.
-pub const STREAMING_MODE: &str = "Streaming mode";
+pub const STREAMING_MODE: &str = msg!("Streaming mode");
 /// `RESOLUTION_DESCRIPTOR`.
-pub const RESOLUTION: &str = "Resolution";
+pub const RESOLUTION: &str = msg!("Resolution");
 /// `FRAMERATE_DESCRIPTOR`.
-pub const FRAME_RATE: &str = "Frame rate";
+pub const FRAME_RATE: &str = msg!("Frame rate");
 /// The sound checkbox of the full menu, for a screen (or a share not started yet) and for
 /// a window.
-pub const CAPTURE_DESKTOP_AUDIO: &str = "Capture desktop audio";
-pub const CAPTURE_APP_AUDIO: &str = "Capture app audio";
+pub const CAPTURE_DESKTOP_AUDIO: &str = msg!("Capture desktop audio");
+pub const CAPTURE_APP_AUDIO: &str = msg!("Capture app audio");
 /// `SHARE_STREAM_AUDIO_DESCRIPTOR`: the compact variant's.
-pub const SHARE_STREAM_AUDIO: &str = "Share stream audio";
-pub const HIDE_PREVIEW_THUMBNAIL: &str = "Hide preview thumbnail";
-/// `AUDIO_SOURCES_DESCRIPTOR` ("Audio sources: {summaryLabel}"): the submenu's label
-/// before the summary.
-pub const AUDIO_SOURCES_PREFIX: &str = "Audio sources: ";
+pub const SHARE_STREAM_AUDIO: &str = msg!("Share stream audio");
+pub const HIDE_PREVIEW_THUMBNAIL: &str = msg!("Hide preview thumbnail");
 /// `CAPTURE_DESCRIPTOR`: the group of the two radios.
-pub const CAPTURE: &str = "Capture";
-pub const ENTIRE_SYSTEM_AUDIO: &str = "Entire system audio";
+pub const CAPTURE: &str = msg!("Capture");
+pub const ENTIRE_SYSTEM_AUDIO: &str = msg!("Entire system audio");
 /// `SHARED_WINDOW_AUDIO_DESCRIPTOR`: an application share's own sound.
-pub const SHARED_WINDOW_AUDIO: &str = "Shared window audio";
+pub const SHARED_WINDOW_AUDIO: &str = msg!("Shared window audio");
 /// The "None" radio.
-pub const NO_AUDIO: &str = "None";
+pub const NO_AUDIO: &str = msg!("None");
 /// `INCLUDE_APPS_DESCRIPTOR`.
-pub const INCLUDE_APPS: &str = "Include apps";
+pub const INCLUDE_APPS: &str = msg!("Include apps");
 /// `EXCLUDE_FROM_SYSTEM_DESCRIPTOR`.
-pub const EXCLUDE_FROM_SYSTEM: &str = "Exclude from system";
-pub const REFRESH_AUDIO_SOURCES: &str = "Refresh audio sources";
+pub const EXCLUDE_FROM_SYSTEM: &str = msg!("Exclude from system");
+pub const REFRESH_AUDIO_SOURCES: &str = msg!("Refresh audio sources");
 /// `AUDIO_SETTINGS_DESCRIPTOR`.
-pub const AUDIO_SETTINGS: &str = "Audio settings";
-pub const ONLY_SPEAKERS: &str = "Only speakers";
-pub const ONLY_DEFAULT_SPEAKERS: &str = "Only default speakers";
-pub const IGNORE_INPUT_MEDIA: &str = "Ignore input media";
-pub const IGNORE_VIRTUAL: &str = "Ignore virtual";
-pub const IGNORE_HARDWARE_DEVICES: &str = "Ignore hardware devices";
-pub const GRANULAR_SELECTION: &str = "Granular selection";
-pub const DEVICE_SELECTION: &str = "Device selection";
+pub const AUDIO_SETTINGS: &str = msg!("Audio settings");
+pub const ONLY_SPEAKERS: &str = msg!("Only speakers");
+pub const ONLY_DEFAULT_SPEAKERS: &str = msg!("Only default speakers");
+pub const IGNORE_INPUT_MEDIA: &str = msg!("Ignore input media");
+pub const IGNORE_VIRTUAL: &str = msg!("Ignore virtual");
+pub const IGNORE_HARDWARE_DEVICES: &str = msg!("Ignore hardware devices");
+pub const GRANULAR_SELECTION: &str = msg!("Granular selection");
+pub const DEVICE_SELECTION: &str = msg!("Device selection");
 
 /// The full menu.
 #[must_use]
@@ -102,7 +100,7 @@ pub fn full(app: &App) -> Vec<Entry> {
 pub fn full_in(app: &App, context: Option<ShareContext>) -> Vec<Entry> {
     let model = stream_settings_model(app);
     let mut entries = vec![Entry::Label {
-        text: STREAMING_MODE,
+        text: t(STREAMING_MODE),
         compact: false,
     }];
     // No mode is premium in the original (`isPremium: false` for all three). A device has
@@ -127,11 +125,11 @@ pub fn full_in(app: &App, context: Option<ShareContext>) -> Vec<Entry> {
     if model.mode == flaxative_core::voice::StreamingMode::Custom {
         entries.push(Entry::Separator);
         entries.push(Entry::Submenu {
-            label: RESOLUTION.to_owned(),
+            label: t(RESOLUTION).to_owned(),
             entries: radios(&model.resolutions),
         });
         entries.push(Entry::Submenu {
-            label: FRAME_RATE.to_owned(),
+            label: t(FRAME_RATE).to_owned(),
             entries: radios(&model.frame_rates),
         });
     }
@@ -140,7 +138,7 @@ pub fn full_in(app: &App, context: Option<ShareContext>) -> Vec<Entry> {
     entries.extend(linux_audio(app, context));
     entries.extend(device_audio(app, context));
     entries.push(Entry::Toggle {
-        label: HIDE_PREVIEW_THUMBNAIL.to_owned(),
+        label: t(HIDE_PREVIEW_THUMBNAIL).to_owned(),
         checked: app.machine.voice.settings.video.hide_stream_preview,
         on_toggle: Message::HidePreview(!app.machine.voice.settings.video.hide_stream_preview),
     });
@@ -152,19 +150,19 @@ pub fn full_in(app: &App, context: Option<ShareContext>) -> Vec<Entry> {
 pub fn compact_live(app: &App) -> Vec<Entry> {
     let model: StreamSettingsModel = stream_settings_model(app);
     let mut quality = vec![Entry::Label {
-        text: FRAME_RATE,
+        text: t(FRAME_RATE),
         compact: true,
     }];
     quality.extend(radios(&model.frame_rates));
     quality.push(Entry::Label {
-        text: RESOLUTION,
+        text: t(RESOLUTION),
         compact: true,
     });
     quality.extend(radios(&model.resolutions));
     let context = share_context(app);
     let mut entries = vec![
         Entry::Submenu {
-            label: super::STREAM_QUALITY.to_owned(),
+            label: t(super::STREAM_QUALITY).to_owned(),
             entries: quality,
         },
         audio_toggle(app, context, true),
@@ -198,7 +196,7 @@ fn audio_toggle(app: &App, context: Option<ShareContext>, compact: bool) -> Entr
         (false, _) => CAPTURE_DESKTOP_AUDIO,
     };
     Entry::Toggle {
-        label: label.to_owned(),
+        label: t(label).to_owned(),
         checked,
         on_toggle: Message::CaptureAudio(!checked),
     }
@@ -236,8 +234,8 @@ fn device_audio(app: &App, context: Option<ShareContext>) -> Vec<Entry> {
         .as_deref()
         .filter(|chosen| inputs.iter().any(|input| input.id.0 == *chosen));
     let mut entries = vec![Entry::HintedRadio {
-        label: DEVICE_AUDIO_ONLY,
-        hint: DEVICE_AUDIO_ONLY_HINT,
+        label: t(DEVICE_AUDIO_ONLY),
+        hint: t(DEVICE_AUDIO_ONLY_HINT),
         selected: chosen.is_none(),
         on_select: Message::DeviceAudioInput(None),
     }];
@@ -249,13 +247,13 @@ fn device_audio(app: &App, context: Option<ShareContext>) -> Vec<Entry> {
     }));
     entries.push(Entry::Separator);
     entries.push(Entry::HintedToggle {
-        label: LISTEN_TO_DEVICE,
-        hint: LISTEN_TO_DEVICE_HINT,
+        label: t(LISTEN_TO_DEVICE),
+        hint: t(LISTEN_TO_DEVICE_HINT),
         checked: video.device_audio_monitor,
         on_toggle: Message::DeviceAudioMonitor(!video.device_audio_monitor),
     });
     vec![Entry::Submenu {
-        label: AUDIO_DEVICE.to_owned(),
+        label: t(AUDIO_DEVICE).to_owned(),
         entries,
     }]
 }
@@ -294,17 +292,17 @@ fn audio_sources_submenu(app: &App, nodes: &[AudioNode]) -> Entry {
     let mode = video.audio_source_mode;
     let mut entries = vec![
         Entry::Label {
-            text: CAPTURE,
+            text: t(CAPTURE),
             compact: false,
         },
         Entry::Radio {
-            label: ENTIRE_SYSTEM_AUDIO.to_owned(),
+            label: t(ENTIRE_SYSTEM_AUDIO).to_owned(),
             selected: mode == ScreenShareAudioSourceMode::System,
             badge: false,
             on_select: Message::PickSystemAudio,
         },
         Entry::Radio {
-            label: NO_AUDIO.to_owned(),
+            label: t(NO_AUDIO).to_owned(),
             selected: mode == ScreenShareAudioSourceMode::None,
             badge: false,
             on_select: Message::PickNoAudio,
@@ -328,15 +326,12 @@ fn audio_sources_submenu(app: &App, nodes: &[AudioNode]) -> Entry {
     }
     entries.push(Entry::Separator);
     entries.push(Entry::Action {
-        label: REFRESH_AUDIO_SOURCES,
+        label: t(REFRESH_AUDIO_SOURCES),
         danger: false,
         on_press: Message::RefreshAudioSources,
     });
     Entry::Submenu {
-        label: format!(
-            "{AUDIO_SOURCES_PREFIX}{}",
-            audio_sources::audio_summary(video).label()
-        ),
+        label: audio_sources_label(&audio_sources::audio_summary(video).label()),
         entries,
     }
 }
@@ -351,18 +346,18 @@ fn window_audio_submenu(app: &App, nodes: &[AudioNode]) -> Entry {
     let mode = video.window_audio_mode;
     let mut entries = vec![
         Entry::Label {
-            text: CAPTURE,
+            text: t(CAPTURE),
             compact: false,
         },
         Entry::Radio {
-            label: SHARED_WINDOW_AUDIO.to_owned(),
+            label: t(SHARED_WINDOW_AUDIO).to_owned(),
             selected: audio_sources::window_audio_summary(video)
                 == audio_sources::AudioSummary::SharedWindow,
             badge: false,
             on_select: Message::PickWindowAudio,
         },
         Entry::Radio {
-            label: ENTIRE_SYSTEM_AUDIO.to_owned(),
+            label: t(ENTIRE_SYSTEM_AUDIO).to_owned(),
             selected: mode == WindowShareAudioMode::System,
             badge: false,
             on_select: Message::PickWindowSystemAudio,
@@ -381,18 +376,23 @@ fn window_audio_submenu(app: &App, nodes: &[AudioNode]) -> Entry {
     if !matches!(app.voice.streams.audio_targets, AudioTargets::Unavailable) {
         entries.push(Entry::Separator);
         entries.push(Entry::Action {
-            label: REFRESH_AUDIO_SOURCES,
+            label: t(REFRESH_AUDIO_SOURCES),
             danger: false,
             on_press: Message::RefreshAudioSources,
         });
     }
     Entry::Submenu {
-        label: format!(
-            "{AUDIO_SOURCES_PREFIX}{}",
-            audio_sources::window_audio_summary(video).label()
-        ),
+        label: audio_sources_label(&audio_sources::window_audio_summary(video).label()),
         entries,
     }
+}
+
+/// `AUDIO_SOURCES_DESCRIPTOR`: the submenu's label, "Audio sources: " and the summary.
+fn audio_sources_label(summary: &str) -> String {
+    tf!(
+        msg!("Audio sources: {summaryLabel}"),
+        summaryLabel = summary
+    )
 }
 
 /// A titled group of source checkboxes, nothing when there are no items.
@@ -408,7 +408,7 @@ fn source_group(
     let mut entries = vec![
         Entry::Separator,
         Entry::Label {
-            text: title,
+            text: t(title),
             compact: false,
         },
     ];
@@ -465,13 +465,13 @@ fn audio_settings_submenu(app: &App) -> Entry {
         .into_iter()
         .filter(|(label, ..)| !(*label == IGNORE_INPUT_MEDIA && capture.device_select))
         .map(|(label, checked, change)| Entry::Toggle {
-            label: label.to_owned(),
+            label: t(label).to_owned(),
             checked,
             on_toggle: Message::LinuxAudioCapture(change(!checked)),
         })
         .collect();
     Entry::Submenu {
-        label: AUDIO_SETTINGS.to_owned(),
+        label: t(AUDIO_SETTINGS).to_owned(),
         entries,
     }
 }

@@ -21,6 +21,7 @@
 //! removes it; on another, the view opens "Add to saved media" instead of telling the store
 //! (as the hover star does).
 
+use flaxative_i18n::{msg, t};
 use fluxer_proto::models::{AttachmentFlags, Embed, EmbedMedia};
 use fluxer_proto::{EmbedType, Message, Snowflake};
 use url::Url;
@@ -51,41 +52,41 @@ impl MediaKind {
 
     fn copy_label(self) -> &'static str {
         match self {
-            Self::Image => "Copy image",
-            Self::Gif | Self::Gifv => "Copy GIF",
-            Self::Video => "Copy video",
-            Self::Audio => "Copy audio",
-            Self::File => "Copy link",
+            Self::Image => t(msg!("Copy image")),
+            Self::Gif | Self::Gifv => t(msg!("Copy GIF")),
+            Self::Video => t(msg!("Copy video")),
+            Self::Audio => t(msg!("Copy audio")),
+            Self::File => t(msg!("Copy link")),
         }
     }
 
     fn download_label(self) -> &'static str {
         match self {
-            Self::Image => "Download image",
-            Self::Gif | Self::Gifv => "Download GIF",
-            Self::Video => "Download video",
-            Self::Audio => "Download audio",
-            Self::File => "Download file",
+            Self::Image => t(msg!("Download image")),
+            Self::Gif | Self::Gifv => t(msg!("Download GIF")),
+            Self::Video => t(msg!("Download video")),
+            Self::Audio => t(msg!("Download audio")),
+            Self::File => t(msg!("Download file")),
         }
     }
 
     fn copy_link_label(self) -> &'static str {
         match self {
-            Self::Image => "Copy image link",
-            Self::Gif | Self::Gifv => "Copy GIF link",
-            Self::Video => "Copy video link",
-            Self::Audio => "Copy audio link",
-            Self::File => "Copy file link",
+            Self::Image => t(msg!("Copy image link")),
+            Self::Gif | Self::Gifv => t(msg!("Copy GIF link")),
+            Self::Video => t(msg!("Copy video link")),
+            Self::Audio => t(msg!("Copy audio link")),
+            Self::File => t(msg!("Copy file link")),
         }
     }
 
     fn open_link_label(self) -> &'static str {
         match self {
-            Self::Image => "Open image link",
-            Self::Gif | Self::Gifv => "Open GIF link",
-            Self::Video => "Open video link",
-            Self::Audio => "Open audio link",
-            Self::File => "Open file link",
+            Self::Image => t(msg!("Open image link")),
+            Self::Gif | Self::Gifv => t(msg!("Open GIF link")),
+            Self::Video => t(msg!("Open video link")),
+            Self::Audio => t(msg!("Open audio link")),
+            Self::File => t(msg!("Open file link")),
         }
     }
 
@@ -102,11 +103,11 @@ impl MediaKind {
 }
 
 /// "Add to favorites" / "Remove from favorites" (`CommonMessageDescriptors.ts:331-338`).
-pub const ADD_TO_FAVORITES: &str = "Add to favorites";
-pub const REMOVE_FROM_FAVORITES: &str = "Remove from favorites";
+pub const ADD_TO_FAVORITES: &str = msg!("Add to favorites");
+pub const REMOVE_FROM_FAVORITES: &str = msg!("Remove from favorites");
 /// A GIF's saved-media row (`MediaMenuData.tsx:186-193`).
-pub const ADD_TO_SAVED_MEDIA: &str = "Add to saved media";
-pub const REMOVE_FROM_SAVED_MEDIA: &str = "Remove from saved media";
+pub const ADD_TO_SAVED_MEDIA: &str = msg!("Add to saved media");
+pub const REMOVE_FROM_SAVED_MEDIA: &str = msg!("Remove from saved media");
 
 /// One media item resolved: what it is, where it is, what it is called.
 #[derive(Clone, PartialEq, Eq)]
@@ -304,7 +305,7 @@ pub fn media(
         let id = if saved { "unfavorite" } else { "favorite" };
         favorite.push(MenuItem::action(
             id,
-            label,
+            t(label),
             UserAction::FavoriteAttachment {
                 channel_id,
                 message_id,
@@ -399,7 +400,7 @@ pub fn text_preview(
     if downloads && !url.is_empty() {
         rows.push(MenuItem::action(
             "download-text",
-            "Download",
+            t(msg!("Download")),
             UserAction::SaveAttachment {
                 url: url.clone(),
                 filename: attachment.filename.clone(),
@@ -409,7 +410,7 @@ pub fn text_preview(
     if !crate::chat::text_previews::is_csv(attachment) {
         rows.push(MenuItem {
             id: "wrap-text".into(),
-            label: "Wrap text".to_owned(),
+            label: t(msg!("Wrap text")).to_owned(),
             kind: MenuItemKind::Toggle {
                 checked: app.chat.text_previews.wrap,
                 action: UserAction::ToggleTextPreviewWrap,

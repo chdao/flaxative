@@ -179,8 +179,9 @@ fn local_tables_default_and_clamp() {
     assert_eq!(AccessibilityLocal::TABLE, "accessibility");
     assert_eq!(ChatLocal::TABLE, "chat");
     assert_eq!(StreamerLocal::TABLE, "streamer");
-    // The fourth, `system_title_bar` (#1500), is written only once chosen.
-    assert_eq!(AppearanceKey::ALL.len(), 4);
+    // The fourth, `system_title_bar` (#1500), is written only once chosen; so is the fifth,
+    // `language` (i18n Task 6).
+    assert_eq!(AppearanceKey::ALL.len(), 5);
     // The sixth, `show_member_name_styles` (member cosmetics plan Task 23), is written only
     // while it is off, so the defaults list the five above; so is the seventh,
     // `show_community_tags` (#1530).

@@ -1,0 +1,9 @@
+Continue in your browser
+Sign in at fluxer.forked.io in your browser and approve this app. Check that the page shows this code:
+Approve only on fluxer.forked.io. If the page is on another address, cancel.
+ABCDEF-GHJKMN
+If no browser opened, enter the code at:
+fluxer.forked.io/login?handoff=1
+Waiting for your browser…
+Open browser again
+Cancel

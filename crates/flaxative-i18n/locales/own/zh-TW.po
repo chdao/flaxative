@@ -1,0 +1,2752 @@
+# Machine translated for Flaxative, not reviewed by a native speaker.
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: zh-TW\n"
+
+msgid " - Camera on"
+msgstr " - 相機已開啟"
+
+msgid "\"Themes\""
+msgstr "「主題」"
+
+msgid "#000000, rgb(...), red"
+msgstr "#000000、rgb(...)、red"
+
+msgid "+{count} more"
+msgstr "+{count} 個"
+
+msgid "1 to 4 letters or digits."
+msgstr "1 到 4 個字母或數字。"
+
+msgid "3 Billion Devices Run Fluxer."
+msgstr "30 億台裝置都在跑 Fluxer。"
+
+msgid "9/10 dentists recommend Fluxer."
+msgstr "10 位牙醫有 9 位推薦 Fluxer。"
+
+msgid "A hardware encoder was expected for this codec."
+msgstr "此編解碼器預期應使用硬體編碼器。"
+
+msgid "A small panel shows who is in your call and who is talking while another app is in front."
+msgstr "當其他應用程式在前景時，會有一個小面板顯示誰在通話中以及誰正在說話。"
+
+msgid "A tag has at most 4 characters."
+msgstr "標籤最多 4 個字元。"
+
+msgid "AV1 (turned off in settings)"
+msgstr "AV1（已在設定中關閉）"
+
+msgid "Add Reaction"
+msgstr "新增反應"
+
+msgid "Add a game"
+msgstr "新增遊戲"
+
+msgid "Add a shortcut"
+msgstr "新增快速鍵"
+
+msgid "Add passkeys in the web app."
+msgstr "請在網頁版應用程式中新增通行金鑰。"
+
+msgid "Add shortcut"
+msgstr "新增快速鍵"
+
+msgid "Added"
+msgstr "已新增"
+
+msgid "Adjust each setting yourself: noise suppression, echo cancellation, and gain."
+msgstr "自行調整每項設定：雜訊抑制、回音消除和增益。"
+
+msgid "Adjust playback speed in"
+msgstr "在以下位置調整播放速度："
+
+msgid "Admins paused invites — you can't join right now."
+msgstr "管理員已暫停邀請 — 您目前無法加入。"
+
+msgid "After careful consideration, we have decided we did, in fact, need loading lines."
+msgstr "經過審慎考量，我們認為確實需要載入標語。"
+
+msgid "Albanian (Albania)"
+msgstr "阿爾巴尼亞文（阿爾巴尼亞）"
+
+msgid "Always show spoiler content in channels where you have the \"Manage messages\" permission"
+msgstr "在您擁有「管理訊息」權限的頻道中，一律顯示劇透內容"
+
+msgid "American English"
+msgstr "美式英文"
+
+msgid "Animated"
+msgstr "動態"
+
+msgid "Animated avatars (GIF, APNG, WebP) are not available on this instance. Upload a static image instead."
+msgstr "此實例不支援動態頭像（GIF、APNG、WebP）。請改為上傳靜態圖片。"
+
+msgid "Another {productName} window is installing the update."
+msgstr "另一個 {productName} 視窗正在安裝更新。"
+
+msgid "Any value from 60 to 63072000 seconds."
+msgstr "60 到 63072000 秒之間的任意值。"
+
+msgid "Approve only on {host}. If the page is on another address, cancel."
+msgstr "只在 {host} 上核准。如果頁面位於其他網址，請取消。"
+
+msgctxt "calendar-month-short"
+msgid "Apr"
+msgstr "4月"
+
+msgctxt "calendar-month"
+msgid "April"
+msgstr "四月"
+
+msgid "Arabic (Egypt)"
+msgstr "阿拉伯文（埃及）"
+
+msgid "Arabic (Saudi Arabia)"
+msgstr "阿拉伯文（沙烏地阿拉伯）"
+
+msgid "Arabic (United Arab Emirates)"
+msgstr "阿拉伯文（阿拉伯聯合大公國）"
+
+msgid "Archived"
+msgstr "已封存"
+
+msgid "Archived posts are hidden. Start a new post, or show them below."
+msgstr "已封存的發文會隱藏。請發表新文章，或在下方顯示已封存的發文。"
+
+msgid "Are you sure you want to revoke the ban for {username}? They will be able to rejoin the community."
+msgstr "確定要解除 {username} 的停權嗎？對方將可以重新加入社群。"
+
+msgid "Aren't you supposed to be sleeping?"
+msgstr "您不是應該在睡覺嗎？"
+
+msgid "Asking the instance for a code…"
+msgstr "正在向實例索取代碼…"
+
+msgid "Asking {host} for a sign-in code…"
+msgstr "正在向 {host} 索取登入代碼…"
+
+msgctxt "calendar-month-short"
+msgid "Aug"
+msgstr "8月"
+
+msgctxt "calendar-month"
+msgid "August"
+msgstr "八月"
+
+msgid "Australian English"
+msgstr "澳洲英文"
+
+msgid "Austrian German"
+msgstr "奧地利德文"
+
+msgid "Automatic uses the GPU your display is on, then another GPU (discrete before integrated), then the software encoder. A GPU picked here is tried alone, then the software encoder."
+msgstr "「自動」會先使用螢幕所在的 GPU，接著使用另一個 GPU（獨立顯示卡優先於內建顯示卡），最後使用軟體編碼器。在此選擇的 GPU 會單獨嘗試，失敗後改用軟體編碼器。"
+
+msgid "Automatically play GIFs when Fluxer is focused"
+msgstr "當 Fluxer 處於焦點時自動播放 GIF"
+
+msgid "Automatically screen messages for explicit content in channels not marked for mature content."
+msgstr "在未標示為成人內容的頻道中，自動篩檢訊息中的露骨內容。"
+
+msgid "Awning"
+msgstr "遮陽篷"
+
+msgid "Background effects aren't available right now. Your camera is fully blurred until you choose \"No background\"."
+msgstr "背景特效目前無法使用。在您選擇「無背景」之前，您的相機畫面會完全模糊。"
+
+msgid "Background image is too large. Choose a file smaller than 10 MB."
+msgstr "背景圖片太大。請選擇小於 10 MB 的檔案。"
+
+msgid "Backgrounds"
+msgstr "背景"
+
+msgid "Badge"
+msgstr "徽章"
+
+msgid "Bangla (Bangladesh)"
+msgstr "孟加拉文（孟加拉）"
+
+msgid "Bangla (India)"
+msgstr "孟加拉文（印度）"
+
+msgid "Banner and font reset."
+msgstr "已重設橫幅和字型。"
+
+msgid "Banner blocked in this community."
+msgstr "此社群已封鎖此橫幅。"
+
+msgid "Banner file is too large. Choose a file smaller than {0}."
+msgstr "橫幅檔案太大。請選擇小於 {0} 的檔案。"
+
+msgid "Banner name"
+msgstr "橫幅名稱"
+
+msgid "Banners"
+msgstr "橫幅"
+
+msgid "Banners behind names and custom name fonts in the member list."
+msgstr "成員清單中名稱後方的橫幅和自訂名稱字型。"
+
+msgid "Banners from other communities"
+msgstr "來自其他社群的橫幅"
+
+msgid "Bans"
+msgstr "停權"
+
+msgid "Belarusian (Belarus)"
+msgstr "白俄羅斯文（白俄羅斯）"
+
+msgid "Block banner"
+msgstr "封鎖橫幅"
+
+msgid "Block the banner “{banner}” in this community? Everyone wearing it here loses it, and unblocking it later does not give it back."
+msgstr "要在此社群封鎖橫幅「{banner}」嗎？在這裡配戴它的所有人都會失去它，之後解除封鎖也不會還給他們。"
+
+msgid "Block this banner here"
+msgstr "在此封鎖這個橫幅"
+
+msgid "Block this banner in this community? Everyone wearing it here loses it, and unblocking it later does not give it back."
+msgstr "要在此社群封鎖這個橫幅嗎？在這裡配戴它的所有人都會失去它，之後解除封鎖也不會還給他們。"
+
+msgid "Block this member's banner here"
+msgstr "在此封鎖這位成員的橫幅"
+
+msgid "Blueprint"
+msgstr "藍圖"
+
+msgid "Borealis"
+msgstr "極光"
+
+msgid "Bottom left"
+msgstr "左下"
+
+msgid "Bottom right"
+msgstr "右下"
+
+msgid "Brazilian Portuguese"
+msgstr "巴西葡萄牙文"
+
+msgid "British English"
+msgstr "英式英文"
+
+msgid "Browse…"
+msgstr "瀏覽…"
+
+msgid "Built-in banners"
+msgstr "內建橫幅"
+
+msgid "Built-in banners are not available on this connection right now."
+msgstr "此連線目前無法使用內建橫幅。"
+
+msgid "Built-in banners aren't available to you here."
+msgstr "您在這裡無法使用內建橫幅。"
+
+msgid "Built-in banners aren't shown right now. Members see the banner below instead."
+msgstr "目前不會顯示內建橫幅。成員會改為看到下方的橫幅。"
+
+msgid "Built-in shortcuts"
+msgstr "內建快速鍵"
+
+msgid "Bulgarian (Bulgaria)"
+msgstr "保加利亞文（保加利亞）"
+
+msgid "Camera capture isn't available on this system."
+msgstr "此系統無法擷取相機畫面。"
+
+msgid "Camera limit reached — up to {voiceChannelCameraUserLimit} people can share video in this channel."
+msgstr "已達相機上限 — 此頻道最多 {voiceChannelCameraUserLimit} 人可以分享視訊。"
+
+msgid "Can't reach the instance"
+msgstr "無法連線到實例"
+
+msgid "Canadian English"
+msgstr "加拿大英文"
+
+msgid "Canadian French"
+msgstr "加拿大法文"
+
+msgid "Cancelled: a browser sign-in was started on another account."
+msgstr "已取消：另一個帳號已開始以瀏覽器登入。"
+
+msgid "Captured"
+msgstr "已擷取"
+
+msgid "Carbon"
+msgstr "碳黑"
+
+msgid "Catalan (Spain)"
+msgstr "加泰隆尼亞文（西班牙）"
+
+msgid "Change in Shortcuts"
+msgstr "在「快速鍵」中變更"
+
+msgid "Change your password in the web app."
+msgstr "請在網頁版應用程式中變更您的密碼。"
+
+msgid "Change…"
+msgstr "變更…"
+
+msgid "Channels with threads can't be converted to announcement channels."
+msgstr "含有討論串的頻道無法轉換為公告頻道。"
+
+msgid "Chat shortcuts"
+msgstr "聊天快速鍵"
+
+msgid "Checking the code…"
+msgstr "正在檢查代碼…"
+
+msgid "Chinese (China)"
+msgstr "中文（中國）"
+
+msgid "Chinese (Hong Kong SAR China)"
+msgstr "中文（中國香港特別行政區）"
+
+msgid "Chinese (Taiwan)"
+msgstr "中文（台灣）"
+
+msgid "Choose a flag…"
+msgstr "選擇旗幟…"
+
+msgid "Choose a sound file."
+msgstr "請選擇音效檔案。"
+
+msgid "Choose the time zone Fluxer uses to calculate your UTC offset for profile local time."
+msgstr "選擇 Fluxer 用來計算個人檔案當地時間 UTC 時差的時區。"
+
+msgid "Cobalt"
+msgstr "鈷藍"
+
+msgid "Communities listed in Explore must scan messages from all members. You can't change this setting while your community is listed in Explore."
+msgstr "列在「探索」中的社群必須掃描所有成員的訊息。社群列在「探索」中時，您無法變更此設定。"
+
+msgid "Community tag"
+msgstr "社群標籤"
+
+msgid "Community tags"
+msgstr "社群標籤"
+
+msgid "Community tags are not available on this connection right now."
+msgstr "此連線目前無法使用社群標籤。"
+
+msgid "Congratulations! This is the special rare loading screen message!"
+msgstr "恭喜！這是特別稀有的載入畫面訊息！"
+
+msgid "Connecting"
+msgstr "正在連線"
+
+msgid "Connecting to irc.fluxer.com:6667..."
+msgstr "正在連線到 irc.fluxer.com:6667..."
+
+msgid "Connection issues with {host}?"
+msgstr "與 {host} 的連線有問題嗎？"
+
+msgid "Contacting the instance…"
+msgstr "正在聯絡實例…"
+
+msgid "Contours"
+msgstr "等高線"
+
+msgid "Copies are cleared from the clipboard after 60 seconds."
+msgstr "複製的內容會在 60 秒後從剪貼簿中清除。"
+
+msgid "Could not block the banner: {reason}"
+msgstr "無法封鎖橫幅：{reason}"
+
+msgid "Could not open the stream's audio device."
+msgstr "無法開啟直播的音訊裝置。"
+
+msgid "Could not reach the instance: {detail}"
+msgstr "無法連線到實例：{detail}"
+
+msgid "Could not reset the banner and font: {reason}"
+msgstr "無法重設橫幅和字型：{reason}"
+
+msgid "Could not save:"
+msgstr "無法儲存："
+
+msgid "Couldn't change nickname"
+msgstr "無法變更暱稱"
+
+msgid "Couldn't download the update"
+msgstr "無法下載更新"
+
+msgid "Couldn't download. Try again."
+msgstr "無法下載。請再試一次。"
+
+msgid "Couldn't install the update"
+msgstr "無法安裝更新"
+
+msgid "Couldn't load this tag. Try again in a moment."
+msgstr "無法載入此標籤。請稍後再試。"
+
+msgid "Couldn't start signing in with your browser: could not reach the instance ({detail})."
+msgstr "無法開始以瀏覽器登入：無法連線到實例（{detail}）。"
+
+msgid "Couldn't start signing in with your browser: {detail}"
+msgstr "無法開始以瀏覽器登入：{detail}"
+
+msgid "Create an invite that never expires (Invites) to offer \"Join\" on the tag card."
+msgstr "建立永不過期的邀請（邀請），即可在標籤卡片上提供「加入」。"
+
+msgid "Create events"
+msgstr "建立活動"
+
+msgid "Create polls"
+msgstr "建立投票"
+
+msgid "Creating the account…"
+msgstr "正在建立帳號…"
+
+msgid "Creating the community and everything in it…"
+msgstr "正在建立社群及其所有內容…"
+
+msgid "Crimson"
+msgstr "緋紅"
+
+msgid "Croatian (Croatia)"
+msgstr "克羅埃西亞文（克羅埃西亞）"
+
+msgid "Cropping animated {format} files isn't supported yet. The original image will be used."
+msgstr "尚不支援裁切動態 {format} 檔案。將使用原始圖片。"
+
+msgid "Current version {version} ({channel})"
+msgstr "目前版本 {version}（{channel}）"
+
+msgid "Custom shortcuts"
+msgstr "自訂快速鍵"
+
+msgid "Custom themes are not available in Flaxative yet."
+msgstr "Flaxative 尚不支援自訂主題。"
+
+msgid "Cut to 5:1 from the middle, as members will see it."
+msgstr "從中間裁切為 5:1，和成員看到的一樣。"
+
+msgid "Czech (Czechia)"
+msgstr "捷克文（捷克）"
+
+msgid "Danish (Denmark)"
+msgstr "丹麥文（丹麥）"
+
+msgid "Deafen shortcut"
+msgstr "耳機靜音快速鍵"
+
+msgctxt "calendar-month-short"
+msgid "Dec"
+msgstr "12月"
+
+msgctxt "calendar-month"
+msgid "December"
+msgstr "十二月"
+
+msgid "Decoder"
+msgstr "解碼器"
+
+msgid "Default shortcuts"
+msgstr "預設快速鍵"
+
+msgid "Delete this banner? Everyone wearing it loses it."
+msgstr "要刪除這個橫幅嗎？所有配戴它的人都會失去它。"
+
+msgid "Delete user"
+msgstr "刪除使用者"
+
+msgid "Delete your banner? It comes off in every community where you wear it."
+msgstr "要刪除您的橫幅嗎？您配戴它的所有社群中都會移除。"
+
+msgid "Delete {name} from your library? It stops playing wherever it is selected."
+msgstr "要從您的媒體庫刪除 {name} 嗎？所有選用它的地方都會停止播放。"
+
+msgid "Detect the games I run"
+msgstr "偵測我執行的遊戲"
+
+msgid "Detection is not available on this system."
+msgstr "此系統無法使用偵測功能。"
+
+msgid "Detection is turned off by the --no-games option."
+msgstr "偵測已由 --no-games 選項關閉。"
+
+msgid "Detection is turned off for this run of Flaxative."
+msgstr "本次執行的 Flaxative 已關閉偵測。"
+
+msgid "Detection stopped after an error. Turn it off and on again to retry."
+msgstr "偵測因錯誤而停止。請關閉後再重新開啟以重試。"
+
+msgid "Development {product} ({commit})"
+msgstr "開發版 {product}（{commit}）"
+
+msgid "Did you know that Fluxer spelled backwards makes no sense? Why would you do that?"
+msgstr "您知道 Fluxer 倒過來拼毫無意義嗎？您為什麼要這麼做？"
+
+msgid "Direct Messages"
+msgstr "私訊"
+
+msgid "Don't show {name}"
+msgstr "不要顯示 {name}"
+
+msgid "Download manually"
+msgstr "手動下載"
+
+msgid "Downloading {version}…"
+msgstr "正在下載 {version}…"
+
+msgid "Downloading {version}… {percent}%"
+msgstr "正在下載 {version}… {percent}%"
+
+msgid "Downloading… {percent}%"
+msgstr "正在下載… {percent}%"
+
+msgid "Drag to reposition your avatar and use the scroll wheel or pinch to zoom. The recommended minimum size is 256×256 pixels."
+msgstr "拖曳以調整頭像位置，並使用滾輪或雙指縮放。建議最小尺寸為 256×256 像素。"
+
+msgid "Drag to reposition your banner and use the scroll wheel or pinch to zoom. The recommended minimum size is 680×240 pixels (17:6)."
+msgstr "拖曳以調整橫幅位置，並使用滾輪或雙指縮放。建議最小尺寸為 680×240 像素（17:6）。"
+
+msgid "Drag to reposition your banner and use the scroll wheel or pinch to zoom. The recommended minimum size is 960×540 pixels (16:9)."
+msgstr "拖曳以調整橫幅位置，並使用滾輪或雙指縮放。建議最小尺寸為 960×540 像素（16:9）。"
+
+msgid "Drag to reposition your community icon and use the scroll wheel or pinch to zoom. The recommended minimum size is 256×256 pixels."
+msgstr "拖曳以調整社群圖示位置，並使用滾輪或雙指縮放。建議最小尺寸為 256×256 像素。"
+
+msgid "Drag to reposition your group icon and use the scroll wheel or pinch to zoom. The recommended minimum size is 256×256 pixels."
+msgstr "拖曳以調整群組圖示位置，並使用滾輪或雙指縮放。建議最小尺寸為 256×256 像素。"
+
+msgid "Draw the unread badge on the Flaxative taskbar button in dark gray instead of red."
+msgstr "在 Flaxative 工作列按鈕上以深灰色而非紅色顯示未讀標記。"
+
+msgid "Drawn by Flaxative. People on other apps see the banner below instead."
+msgstr "由 Flaxative 繪製。使用其他應用程式的人會改為看到下方的橫幅。"
+
+msgid "Dusk"
+msgstr "暮色"
+
+msgid "Dutch (Netherlands)"
+msgstr "荷蘭文（荷蘭）"
+
+msgid "Each key can run only one system-wide shortcut."
+msgstr "每個按鍵只能執行一個全系統快速鍵。"
+
+msgid "Edit in Profile settings"
+msgstr "在「個人檔案」設定中編輯"
+
+msgid "Edit shortcut"
+msgstr "編輯快速鍵"
+
+msgid "Email or username"
+msgstr "電子郵件或使用者名稱"
+
+msgid "Ember"
+msgstr "餘燼"
+
+msgid "Emerald"
+msgstr "翡翠"
+
+msgid "Encoder"
+msgstr "編碼器"
+
+msgid "Encoder preference for new screen shares. Prefer hardware uses the GPU's encoder once it has passed a self-test (experimental); Automatic uses software for now."
+msgstr "新螢幕分享的編碼器偏好設定。「偏好硬體」會在 GPU 編碼器通過自我測試後使用它（實驗性）；「自動」目前使用軟體編碼。"
+
+msgid "Encoding GPU"
+msgstr "編碼 GPU"
+
+msgid "End-to-end encrypted voice"
+msgstr "端對端加密語音"
+
+msgid "English (India)"
+msgstr "英文（印度）"
+
+msgid "English (Ireland)"
+msgstr "英文（愛爾蘭）"
+
+msgid "English (New Zealand)"
+msgstr "英文（紐西蘭）"
+
+msgid "English (Philippines)"
+msgstr "英文（菲律賓）"
+
+msgid "English (Singapore)"
+msgstr "英文（新加坡）"
+
+msgid "English (South Africa)"
+msgstr "英文（南非）"
+
+msgid "English (United Kingdom)"
+msgstr "英文（英國）"
+
+msgid "English (United States)"
+msgstr "英文（美國）"
+
+msgid "Enter 1 to 4 letters or digits."
+msgstr "請輸入 1 到 4 個字母或數字。"
+
+msgid "Enter a date as YYYY-MM-DD HH:MM."
+msgstr "請以 YYYY-MM-DD HH:MM 格式輸入日期。"
+
+msgid "Enter a valid username (Username#0000)."
+msgstr "請輸入有效的使用者名稱（Username#0000）。"
+
+msgid "Enter the 6-digit code from your authenticator app or a backup code."
+msgstr "請輸入驗證器應用程式中的 6 位數代碼或備用代碼。"
+
+msgid "Enter the 6-digit code from your authenticator app or one of your backup codes."
+msgstr "請輸入驗證器應用程式中的 6 位數代碼或您的其中一組備用代碼。"
+
+msgid "Enter the 6-digit code from your authenticator app."
+msgstr "請輸入驗證器應用程式中的 6 位數代碼。"
+
+msgid "Enter the address of a Fluxer instance, like https://your-instance.example."
+msgstr "請輸入 Fluxer 實例的網址，例如 https://your-instance.example。"
+
+msgid "Estonian (Estonia)"
+msgstr "愛沙尼亞文（愛沙尼亞）"
+
+msgid "European Portuguese"
+msgstr "歐洲葡萄牙文"
+
+msgid "European Spanish"
+msgstr "歐洲西班牙文"
+
+msgid "Every build that passes CI. Changes often and may break."
+msgstr "每個通過 CI 的版本。變動頻繁，可能會出錯。"
+
+msgid "Every day I'm fluxin' it."
+msgstr "我每天都在 flux。"
+
+msgid "Every sound except voices: streams, call and notification sounds, soundboard, videos."
+msgstr "除了語音以外的所有聲音：直播、通話和通知音效、音效板、影片。"
+
+msgid "Everyone in the call"
+msgstr "通話中的所有人"
+
+msgid "Everyone who joins will have: {permissions}"
+msgstr "所有加入的人都會擁有：{permissions}"
+
+msgid "Everything is in flux."
+msgstr "萬物皆在流動。"
+
+msgid "Experimental on GNOME"
+msgstr "在 GNOME 上為實驗性功能"
+
+msgid "Failed to send"
+msgstr "傳送失敗"
+
+msgid "Features of this client that are not finished. They may not work with other clients."
+msgstr "此用戶端尚未完成的功能。可能無法與其他用戶端搭配使用。"
+
+msgctxt "calendar-month-short"
+msgid "Feb"
+msgstr "2月"
+
+msgctxt "calendar-month"
+msgid "February"
+msgstr "二月"
+
+msgid "Feel that? That's Fluxer."
+msgstr "感覺到了嗎？那就是 Fluxer。"
+
+msgid "Filipino (Philippines)"
+msgstr "菲律賓文（菲律賓）"
+
+msgid "Finnish (Finland)"
+msgstr "芬蘭文（芬蘭）"
+
+msgid "Flag"
+msgstr "旗幟"
+
+msgid "Flag banners are not available on this connection right now."
+msgstr "此連線目前無法使用旗幟橫幅。"
+
+msgid "Flags aren't available on your account right now, so this wasn't saved."
+msgstr "您的帳號目前無法使用旗幟，因此未儲存。"
+
+msgid "Flaxative looks at the programs you are running on this computer to see whether one is a game. Nothing leaves this computer unless the next switch is on."
+msgstr "Flaxative 會查看您在這台電腦上執行的程式，判斷其中是否有遊戲。除非開啟下一個開關，否則不會有任何資料離開這台電腦。"
+
+msgid "Flaxative runs in a sandbox (Flatpak or Snap) and cannot see the programs you run."
+msgstr "Flaxative 在沙盒（Flatpak 或 Snap）中執行，無法看到您執行的程式。"
+
+msgid "Flemish"
+msgstr "法蘭德斯文"
+
+msgid "Flux capacitors use 99.99% less water than your typical AI data center!"
+msgstr "通量電容器的用水量比一般 AI 資料中心少 99.99%！"
+
+msgid "Fluxer Plutonium"
+msgstr "Fluxer Plutonium"
+
+msgid "Fluxer is 100% powered by flux capacitors. And furries. We don't forget about the furries."
+msgstr "Fluxer 100% 由通量電容器驅動。還有毛毛族。我們不會忘記毛毛族的。"
+
+msgid "For this shortcut, use a single key without Ctrl, Alt or Shift. With a combination, let go of the main key first or the shortcut can stay active."
+msgstr "此快速鍵請使用單一按鍵，不要搭配 Ctrl、Alt 或 Shift。若使用組合鍵，請先放開主要按鍵，否則快速鍵可能會持續作用。"
+
+msgid "Forest"
+msgstr "森林"
+
+msgid "Forwarded from"
+msgstr "轉寄自"
+
+msgctxt "calendar-weekday-short"
+msgid "Fr"
+msgstr "週五"
+
+msgid "Frames dropped"
+msgstr "掉格"
+
+msgid "Freezes"
+msgstr "凍結"
+
+msgid "French (Belgium)"
+msgstr "法文（比利時）"
+
+msgid "French (France)"
+msgstr "法文（法國）"
+
+msgid "Friends & direct messages"
+msgstr "好友和私訊"
+
+msgid "Game activity"
+msgstr "遊戲活動"
+
+msgid "Game activity settings"
+msgstr "遊戲活動設定"
+
+msgid "Game consoles: turn off HDCP in the console's settings, or the picture stays black."
+msgstr "遊戲主機：請在主機設定中關閉 HDCP，否則畫面會持續黑屏。"
+
+msgid "Game detection is not available on this system."
+msgstr "此系統無法使用遊戲偵測。"
+
+msgid "Game detection is turned off by the --no-games option."
+msgstr "遊戲偵測已由 --no-games 選項關閉。"
+
+msgid "Game detection is turned off for this run of Flaxative."
+msgstr "本次執行的 Flaxative 已關閉遊戲偵測。"
+
+msgid "Game detection stopped after an error. Turn it off and on again to retry."
+msgstr "遊戲偵測因錯誤而停止。請關閉後再重新開啟以重試。"
+
+msgid "Games"
+msgstr "遊戲"
+
+msgid "Games you play or add appear here."
+msgstr "您玩過或新增的遊戲會顯示在這裡。"
+
+msgid "Gaming preset"
+msgstr "遊戲預設集"
+
+msgid "German (Germany)"
+msgstr "德文（德國）"
+
+msgid "Get Plutonium to customize your tag or keep it when changing your username"
+msgstr "取得 Plutonium 即可自訂標籤，或在變更使用者名稱時保留標籤"
+
+msgid "Global shortcut"
+msgstr "全系統快速鍵"
+
+msgid "Gold"
+msgstr "金色"
+
+msgid "Grape"
+msgstr "葡萄紫"
+
+msgid "Graphite"
+msgstr "石墨"
+
+msgid "Greek (Greece)"
+msgstr "希臘文（希臘）"
+
+msgid "Halftone"
+msgstr "半色調"
+
+msgid "Happy new year 1999!"
+msgstr "1999 新年快樂！"
+
+msgid "Hardware encoder unavailable"
+msgstr "無法使用硬體編碼器"
+
+msgid "Have you considered touching grass while you wait?"
+msgstr "等待的時候，要不要考慮去摸摸草？"
+
+msgid "Heating up the engine."
+msgstr "引擎暖機中。"
+
+msgid "Hebrew (Israel)"
+msgstr "希伯來文（以色列）"
+
+msgid "Hi! I'm a loading screen!"
+msgstr "嗨！我是載入畫面！"
+
+msgid "Hide when you got your Operator Pass"
+msgstr "取得 Operator Pass 時隱藏"
+
+msgid "Hindi (India)"
+msgstr "印地文（印度）"
+
+msgid "Holding Shift, Ctrl or Alt blocks this shortcut. Add alternates in your system settings."
+msgstr "按住 Shift、Ctrl 或 Alt 會讓此快速鍵無法作用。請在系統設定中新增替代按鍵。"
+
+msgid "Horizontal offset"
+msgstr "水平位移"
+
+msgid "Hungarian (Hungary)"
+msgstr "匈牙利文（匈牙利）"
+
+msgid "Hyprland has no shortcut dialog. Add the lines for your Hyprland version to your Hyprland config and replace KEY with the key you want."
+msgstr "Hyprland 沒有快速鍵對話框。請將適用於您 Hyprland 版本的這幾行加入 Hyprland 設定檔，並將 KEY 換成您想要的按鍵。"
+
+msgid "Hyprland has no shortcut dialog. Bind the keys in your Hyprland config."
+msgstr "Hyprland 沒有快速鍵對話框。請在 Hyprland 設定檔中綁定按鍵。"
+
+msgid "I am the one who fluxes."
+msgstr "我就是那個 flux 的人。"
+
+msgid "I am the word"
+msgstr "我就是那個字"
+
+msgid "I have a reset link"
+msgstr "我有重設連結"
+
+msgid "I have a reset link from an admin"
+msgstr "我有管理員提供的重設連結"
+
+msgid "Icelandic (Iceland)"
+msgstr "冰島文（冰島）"
+
+msgid "If it smells like chicken, you're holding the soldering iron wrong."
+msgstr "如果聞起來像雞肉，那就是您拿錯烙鐵的那一頭了。"
+
+msgid "If no browser opened, enter the code at:"
+msgstr "如果沒有開啟瀏覽器，請在以下網址輸入代碼："
+
+msgid "If you already have a reset link, from the email or from an admin, paste it here."
+msgstr "如果您已有重設連結（來自電子郵件或管理員），請貼在這裡。"
+
+msgid "If you want to export your data or delete your messages first, please visit User settings > Privacy before proceeding."
+msgstr "如果您想先匯出資料或刪除訊息，請在繼續之前前往「使用者設定 > 隱私」。"
+
+msgid "Import a template"
+msgstr "匯入範本"
+
+msgid "In use as your camera"
+msgstr "正作為您的相機使用中"
+
+msgid "Indonesian (Indonesia)"
+msgstr "印尼文（印尼）"
+
+msgid "Install a font for this language to see it correctly."
+msgstr "請安裝此語言的字型以正確顯示。"
+
+msgid "Install it from the downloaded file to update {productName}."
+msgstr "請從下載的檔案安裝，以更新 {productName}。"
+
+msgid "Install location"
+msgstr "安裝位置"
+
+msgid "Install updates automatically when quitting"
+msgstr "結束時自動安裝更新"
+
+msgid "Installed"
+msgstr "已安裝"
+
+msgid "Installing Fluxer on the nearest smart fridge..."
+msgstr "正在把 Fluxer 安裝到最近的智慧冰箱上..."
+
+msgid "Installing the update…"
+msgstr "正在安裝更新…"
+
+msgid "Instance: {host}"
+msgstr "實例：{host}"
+
+msgid "Invalid JSON. Paste the full response from the link above."
+msgstr "JSON 無效。請貼上上方連結的完整回應。"
+
+msgid "Invalid code."
+msgstr "代碼無效。"
+
+msgid "Invalid login or password."
+msgstr "登入資訊或密碼無效。"
+
+msgid "Invalid or expired code."
+msgstr "代碼無效或已過期。"
+
+msgid "Is Fluxer an instrument? No, Fluxer is a communication platform."
+msgstr "Fluxer 是樂器嗎？不，Fluxer 是通訊平台。"
+
+msgid "Is Fluxer loading? Why are you asking me? I'm just a loading screen!"
+msgstr "Fluxer 在載入嗎？問我幹嘛？我只是個載入畫面！"
+
+msgid "Is this thing on?"
+msgstr "這東西有開嗎？"
+
+msgid "Italian (Italy)"
+msgstr "義大利文（義大利）"
+
+msgid "Italian (Switzerland)"
+msgstr "義大利文（瑞士）"
+
+msgctxt "calendar-month-short"
+msgid "Jan"
+msgstr "1月"
+
+msgctxt "calendar-month"
+msgid "January"
+msgstr "一月"
+
+msgid "Japanese (Japan)"
+msgstr "日文（日本）"
+
+msgid "Join a voice channel to play sounds."
+msgstr "加入語音頻道即可播放音效。"
+
+msgid "Join this voice channel and hear others. Denying it along with View channel for @everyone makes the channel private."
+msgstr "加入此語音頻道並聽到其他人。對 @everyone 同時拒絕此權限和「檢視頻道」會讓頻道變成私人頻道。"
+
+msgid "Join voice channels that require end-to-end encryption. Whether others hear you has not been verified with the other Fluxer apps. Changing this reconnects to the server."
+msgstr "加入需要端對端加密的語音頻道。尚未驗證其他 Fluxer 應用程式的使用者是否能聽到您。變更此設定會重新連線到伺服器。"
+
+msgid "Joined Fluxer"
+msgstr "加入 Fluxer 的時間"
+
+msgctxt "calendar-month-short"
+msgid "Jul"
+msgstr "7月"
+
+msgctxt "calendar-month"
+msgid "July"
+msgstr "七月"
+
+msgctxt "calendar-month-short"
+msgid "Jun"
+msgstr "6月"
+
+msgctxt "calendar-month"
+msgid "June"
+msgstr "六月"
+
+msgid "Keyboard access couldn't start. Shortcuts only work while {productName} is focused."
+msgstr "無法啟動鍵盤存取。快速鍵只會在 {productName} 處於焦點時作用。"
+
+msgid "Korean (South Korea)"
+msgstr "韓文（南韓）"
+
+msgid "Latin American Spanish"
+msgstr "拉丁美洲西班牙文"
+
+msgid "Latvian (Latvia)"
+msgstr "拉脫維亞文（拉脫維亞）"
+
+msgid "Launch Flaxative at login"
+msgstr "登入時啟動 Flaxative"
+
+msgid "Layer received"
+msgstr "已接收圖層"
+
+msgid "Layers"
+msgstr "圖層"
+
+msgid "Left out"
+msgstr "已排除"
+
+msgid "Let companion apps control your voice"
+msgstr "允許輔助應用程式控制您的語音"
+
+msgid "Let members wear this community's banners elsewhere"
+msgstr "允許成員在其他地方配戴此社群的橫幅"
+
+msgid "Let the desktop draw the window's title bar and buttons instead of the app. On by default under tiling window managers."
+msgstr "由桌面環境繪製視窗的標題列和按鈕，而不是由應用程式繪製。在平鋪式視窗管理器下預設開啟。"
+
+msgid "Lets {productName} read your keyboard directly. Turn this off to set up shortcuts through your desktop instead."
+msgstr "讓 {productName} 直接讀取您的鍵盤。關閉此選項即可改為透過桌面環境設定快速鍵。"
+
+msgid "Listen to this device"
+msgstr "聆聽此裝置"
+
+msgid "Lithuanian (Lithuania)"
+msgstr "立陶宛文（立陶宛）"
+
+msgid "Loading invites…"
+msgstr "正在載入邀請…"
+
+msgid "Log in"
+msgstr "登入"
+
+msgid "Logging in…"
+msgstr "正在登入…"
+
+msgid "Login failed: {detail}"
+msgstr "登入失敗：{detail}"
+
+msgid "Malay (Malaysia)"
+msgstr "馬來文（馬來西亞）"
+
+msgid "Manage events"
+msgstr "管理活動"
+
+msgctxt "calendar-month-short"
+msgid "Mar"
+msgstr "3月"
+
+msgctxt "calendar-month"
+msgid "March"
+msgstr "三月"
+
+msgctxt "calendar-month"
+msgid "May"
+msgstr "五月"
+
+msgctxt "calendar-month-short"
+msgid "May"
+msgstr "5月"
+
+msgid "May cause compatibility issues for viewers. We’re working on improving this."
+msgstr "可能會對觀看者造成相容性問題。我們正在努力改善。"
+
+msgid "Member wasn't found in this community."
+msgstr "在此社群中找不到該成員。"
+
+msgid "Members can upload a banner of their own and wear it in every community that shows them. Turn this off to show only instance and community banners here. Choices are kept."
+msgstr "成員可以上傳自己的橫幅，並在所有顯示這類橫幅的社群中配戴。關閉此選項後，這裡只會顯示實例和社群的橫幅。已做的選擇會保留。"
+
+msgid "Members can wear a banner from another community they belong to. Turn this off to show no banner from other communities here. Choices are kept."
+msgstr "成員可以配戴來自他們所屬其他社群的橫幅。關閉此選項後，這裡不會顯示來自其他社群的橫幅。已做的選擇會保留。"
+
+msgid "Members can wear the flag of a country or region behind their name. Turn this off to show their banner instead here. Choices are kept."
+msgstr "成員可以在名稱後方配戴國家或地區的旗幟。關閉此選項後，這裡會改為顯示他們的橫幅。已做的選擇會保留。"
+
+msgid "Members can wear the tag of another community after their name. Turn this off to show only this community's tag here. Choices are kept."
+msgstr "成員可以在名稱後方配戴其他社群的標籤。關閉此選項後，這裡只會顯示此社群的標籤。已做的選擇會保留。"
+
+msgid "Members can wear this community's banners behind their name in the member list, here and in the other communities they are in. Banners are cut to 5:1 from the middle."
+msgstr "成員可以在成員清單中，於名稱後方配戴此社群的橫幅，在這裡以及他們所在的其他社群皆可。橫幅會從中間裁切為 5:1。"
+
+msgid "Members can wear this community's banners in their other communities, where people outside it see the picture. Turning this off takes them off everywhere else."
+msgstr "成員可以在他們的其他社群中配戴此社群的橫幅，社群外的人也會看到該圖片。關閉此選項會將其他地方的橫幅全部移除。"
+
+msgid "Members can wear this community's tag after their name, in every community and in direct messages."
+msgstr "成員可以在名稱後方配戴此社群的標籤，適用於所有社群和私訊。"
+
+msgid "Members can't wear these banners here, and anyone wearing one here loses it. To block a banner, right-click a member who wears it and choose \"Block this banner here\"."
+msgstr "成員無法在這裡配戴這些橫幅，在這裡配戴的人也會失去它。若要封鎖橫幅，請在配戴它的成員上按右鍵，然後選擇「在此封鎖這個橫幅」。"
+
+msgid "Members with \"Pin messages\" can pin messages for everyone."
+msgstr "擁有「釘選訊息」權限的成員可以為所有人釘選訊息。"
+
+msgid "Mention @everyone?"
+msgstr "要提及 @everyone 嗎？"
+
+msgid "Mention @here?"
+msgstr "要提及 @here 嗎？"
+
+msgid "Message shortcuts"
+msgstr "訊息快速鍵"
+
+msgid "Mexican Spanish"
+msgstr "墨西哥西班牙文"
+
+msgid "Mic sensitivity"
+msgstr "麥克風靈敏度"
+
+msgctxt "calendar-weekday-short"
+msgid "Mo"
+msgstr "週一"
+
+msgid "Muted while recording"
+msgstr "錄製時已靜音"
+
+msgid "Muted, {audio}"
+msgstr "已靜音，{audio}"
+
+msgid "My current stream settings"
+msgstr "我目前的直播設定"
+
+msgid "Name banner"
+msgstr "名稱橫幅"
+
+msgid "Name banner — shown here when your own banner isn't"
+msgstr "名稱橫幅 — 在您自己的橫幅未顯示時會顯示在這裡"
+
+msgid "Name banners"
+msgstr "名稱橫幅"
+
+msgid "Name font"
+msgstr "名稱字型"
+
+msgid "Name style"
+msgstr "名稱樣式"
+
+msgid "Name to show"
+msgstr "顯示的名稱"
+
+msgid "Name your banner"
+msgstr "為您的橫幅命名"
+
+msgid "Navigation shortcuts"
+msgstr "導覽快速鍵"
+
+msgid "Needs game detection (Privacy & safety → Game activity)"
+msgstr "需要遊戲偵測（隱私與安全 → 遊戲活動）"
+
+msgid "New: show the game you're playing"
+msgstr "新功能：顯示您正在玩的遊戲"
+
+msgid "Next asks {theOtherPlatform} for this template's public outline once. {theOtherPlatform} sees your IP address, as any website does. No account data is sent. You'll see what will be created before anything is."
+msgstr "「下一步」會向 {theOtherPlatform} 索取此範本的公開大綱一次。{theOtherPlatform} 會看到您的 IP 位址，就像任何網站一樣。不會傳送任何帳號資料。在建立任何內容之前，您會先看到將建立的內容。"
+
+msgid "Nickname, avatar, banner, bio, pronouns and accent color"
+msgstr "暱稱、頭像、橫幅、個人簡介、代名詞和強調色"
+
+msgid "Nightly"
+msgstr "每夜版"
+
+msgid "No Notifications"
+msgstr "無通知"
+
+msgid "No badge"
+msgstr "無徽章"
+
+msgid "No banners are blocked."
+msgstr "沒有封鎖任何橫幅。"
+
+msgid "No country or region matches."
+msgstr "沒有符合的國家或地區。"
+
+msgid "No data available"
+msgstr "沒有可用的資料"
+
+msgid "No game detected"
+msgstr "未偵測到遊戲"
+
+msgid "No invisible or formatting characters."
+msgstr "不可包含隱形或格式字元。"
+
+msgid "No invite"
+msgstr "沒有邀請"
+
+msgid "No keycaps, circled letters or struck-through letters."
+msgstr "不可包含鍵帽、圓圈字母或刪除線字母。"
+
+msgid "No picture from this device. Check that the source is on and that HDCP is off."
+msgstr "此裝置沒有畫面。請確認來源已開啟且 HDCP 已關閉。"
+
+msgid "No running program matches."
+msgstr "沒有符合的執行中程式。"
+
+msgid "No running programs to add."
+msgstr "沒有可新增的執行中程式。"
+
+msgid "No shortcut is set to work system-wide."
+msgstr "沒有設定任何全系統快速鍵。"
+
+msgid "No shortcut set"
+msgstr "未設定快速鍵"
+
+msgid "No soldering skills required!"
+msgstr "不需要焊接技能！"
+
+msgid "No stable release yet"
+msgstr "尚無穩定版"
+
+msgid "No thanks"
+msgstr "不用了，謝謝"
+
+msgid "None of your communities has a tag yet."
+msgstr "您的社群都還沒有標籤。"
+
+msgid "Norwegian Bokmål (Norway)"
+msgstr "挪威文（巴克摩）（挪威）"
+
+msgid "Not available in Flaxative yet."
+msgstr "Flaxative 尚未提供此功能。"
+
+msgid "Not available in a development build."
+msgstr "開發版無法使用。"
+
+msgid "Not shown over games in exclusive fullscreen. Use borderless or windowed mode."
+msgstr "在獨佔全螢幕的遊戲上不會顯示。請使用無邊框或視窗模式。"
+
+msgid "Not shown while you are invisible"
+msgstr "隱形時不會顯示"
+
+msgctxt "calendar-month-short"
+msgid "Nov"
+msgstr "11月"
+
+msgctxt "calendar-month"
+msgid "November"
+msgstr "十一月"
+
+msgid "Now"
+msgstr "剛剛"
+
+msgid "Now supports sending messages over the Internet!"
+msgstr "現在支援透過網際網路傳送訊息！"
+
+msgid "Nu är det dags för en fika."
+msgstr "Nu är det dags för en fika."
+
+msgid "Ocean"
+msgstr "海洋"
+
+msgctxt "calendar-month-short"
+msgid "Oct"
+msgstr "10月"
+
+msgctxt "calendar-month"
+msgid "October"
+msgstr "十月"
+
+msgid "Offer 'Stream <game>' while I'm in a voice channel"
+msgstr "在語音頻道中時，提供「直播 <game>」"
+
+msgid "On KDE Plasma, push-to-talk through your desktop can let go when you press another key. For dependable push-to-talk, turn on direct input device access."
+msgstr "在 KDE Plasma 上，透過桌面環境的按住說話可能會在您按下其他按鍵時放開。若要穩定使用按住說話，請開啟直接存取輸入裝置。"
+
+msgid "On, {audio}"
+msgstr "開啟，{audio}"
+
+msgid "On, {bitrate}, {audio}"
+msgstr "開啟，{bitrate}，{audio}"
+
+msgid "One account's saved data could not be read, so its drafts and preferences won't be saved this time. Everything else is saved. Flaxative will try again the next time it starts."
+msgstr "無法讀取某個帳號已儲存的資料，因此這次不會儲存其草稿和偏好設定。其他所有內容都會儲存。Flaxative 會在下次啟動時再試一次。"
+
+msgid "One or more files you're trying to upload exceed the maximum size limit of {maxSizeFormatted} per file. This limit is configured by your instance administrator."
+msgstr "您嘗試上傳的一個或多個檔案超過每個檔案 {maxSizeFormatted} 的大小上限。此上限由您的實例管理員設定。"
+
+msgid "Only available for an installed build."
+msgstr "僅適用於已安裝的版本。"
+
+msgid "Only letters and digits (no spaces, punctuation or emoji)."
+msgstr "只能使用字母和數字（不可使用空格、標點符號或表情符號）。"
+
+msgid "Only people speaking"
+msgstr "只有正在說話的人"
+
+msgid "Only report what you honestly believe breaks the rules. Misusing reports goes against our"
+msgstr "請只檢舉您真心認為違反規則的內容。濫用檢舉違反我們的"
+
+msgid "Only while Flaxative is not focused"
+msgstr "僅在 Flaxative 不在焦點時"
+
+msgid "Only while a game is running"
+msgstr "僅在遊戲執行時"
+
+msgid "Only you can see this"
+msgstr "只有您能看到此內容"
+
+msgid "Only you can see this — this server does not support game activity"
+msgstr "只有您能看到此內容 — 此伺服器不支援遊戲活動"
+
+msgid "Open folder"
+msgstr "開啟資料夾"
+
+msgid "Open template document"
+msgstr "開啟範本文件"
+
+msgid "Open the set-up again: the secret is gone."
+msgstr "請重新開啟設定：密鑰已遺失。"
+
+msgid "Opens your system's screen sharing dialog"
+msgstr "開啟系統的螢幕分享對話框"
+
+msgid "Other people can only see your current UTC offset when you choose to share profile local time. They do not see your exact time zone identifier, such as America/New_York. Fluxer stores that identifier only so the offset can update automatically when daylight saving time changes."
+msgstr "只有在您選擇分享個人檔案當地時間時，其他人才能看到您目前的 UTC 時差。他們不會看到您確切的時區識別碼，例如 America/New_York。Fluxer 儲存該識別碼只是為了在日光節約時間變更時自動更新時差。"
+
+msgid "Other settings"
+msgstr "其他設定"
+
+msgid "Others see 'Playing <game>' and since when. For Steam games, Flaxative also tells the server which Steam game it is, so its icon can be shown. Nothing else is sent."
+msgstr "其他人會看到「正在玩 <game>」以及開始時間。若是 Steam 遊戲，Flaxative 也會告訴伺服器是哪一款 Steam 遊戲，以便顯示其圖示。不會傳送其他任何內容。"
+
+msgid "Others see 'Playing <game>' and since when. Nothing else is sent."
+msgstr "其他人會看到「正在玩 <game>」以及開始時間。不會傳送其他任何內容。"
+
+msgid "Overlay"
+msgstr "覆疊"
+
+msgid "Packets lost"
+msgstr "封包遺失"
+
+msgid "Paste a {theOtherPlatform} template link to import its structure into a new community."
+msgstr "貼上 {theOtherPlatform} 範本連結，即可將其結構匯入新社群。"
+
+msgid "Paste from clipboard"
+msgstr "從剪貼簿貼上"
+
+msgid "Paste the password reset link an admin of this instance gave you."
+msgstr "貼上此實例管理員提供給您的密碼重設連結。"
+
+msgid "Path to an MP3, OGG, M4A or WAV file, or drop one here"
+msgstr "MP3、OGG、M4A 或 WAV 檔案的路徑，或將檔案拖放到這裡"
+
+msgid "Pause preview when Fluxer isn’t focused"
+msgstr "Fluxer 不在焦點時暫停預覽"
+
+msgid "Pearl"
+msgstr "珍珠"
+
+msgid "People using the web app don't see game activity yet."
+msgstr "使用網頁版應用程式的人還看不到遊戲活動。"
+
+msgid "People who already loaded it may still have a copy."
+msgstr "已經載入的人可能仍保有副本。"
+
+msgid "Permissions Fluxer doesn't have: {listed}"
+msgstr "Fluxer 沒有的權限：{listed}"
+
+msgid "Personal Notes"
+msgstr "個人筆記"
+
+msgid "Personal name banners are not available on this connection right now."
+msgstr "此連線目前無法使用個人名稱橫幅。"
+
+msgid "Pick a date after the after date."
+msgstr "請選擇晚於「之後」日期的日期。"
+
+msgid "Pick a program that is running now. Flaxative shows it as a game whenever it runs."
+msgstr "選擇目前正在執行的程式。每當它執行時，Flaxative 都會將它顯示為遊戲。"
+
+msgid "Playing"
+msgstr "正在玩"
+
+msgid "Playing {name}"
+msgstr "正在玩 {name}"
+
+msgid "Please do not the Fluxer."
+msgstr "請不要 Fluxer。"
+
+msgid "Please enjoy this loading quote while you wait."
+msgstr "等待時，請欣賞這句載入語錄。"
+
+msgid "Please enter a URL."
+msgstr "請輸入網址。"
+
+msgid "Please fill out this field."
+msgstr "請填寫此欄位。"
+
+msgid "Polish (Poland)"
+msgstr "波蘭文（波蘭）"
+
+msgid "Pong!"
+msgstr "Pong！"
+
+msgid "Posts show up here once they are archived."
+msgstr "發文封存後會顯示在這裡。"
+
+msgid "Prefer hardware (experimental)"
+msgstr "偏好硬體（實驗性）"
+
+msgid "Press a key or mouse button to bind. Escape cancels."
+msgstr "按下按鍵或滑鼠按鈕以綁定。按 Esc 取消。"
+
+msgid "Press a shortcut…"
+msgstr "請按下快速鍵…"
+
+msgid "Preview of your banner, cut to 5:1 from the middle"
+msgstr "橫幅預覽，從中間裁切為 5:1"
+
+msgid "Push-to-talk only works while {productName} is focused because your desktop didn't set up system-wide shortcuts."
+msgstr "由於您的桌面環境未設定全系統快速鍵，按住說話只會在 {productName} 處於焦點時作用。"
+
+msgid "Push-to-talk only works while {productName} is focused until you set up system-wide shortcuts."
+msgstr "在您設定全系統快速鍵之前，按住說話只會在 {productName} 處於焦點時作用。"
+
+msgid "Quality limit"
+msgstr "畫質上限"
+
+msgid "Read messages aloud with a lifelike voice that runs on this device. The voice model (92 MB) downloads the first time it is needed."
+msgstr "使用在這台裝置上執行的逼真語音朗讀訊息。語音模型（92 MB）會在第一次需要時下載。"
+
+msgid "Reading the picture…"
+msgstr "正在讀取圖片…"
+
+msgid "Reading the statistics…"
+msgstr "正在讀取統計資料…"
+
+msgid "Recipients will be taken to"
+msgstr "收件者將被帶往"
+
+msgid "Registration is currently closed. Use a registration link from an admin to create an account."
+msgstr "目前不開放註冊。請使用管理員提供的註冊連結建立帳號。"
+
+msgid "Reject"
+msgstr "拒絕"
+
+msgid "Releases marked stable by hand."
+msgstr "手動標示為穩定的版本。"
+
+msgid "Remember to hydrate! Or don't, I'm not the boss of you."
+msgstr "記得補充水分！或者不要，我又不是你老闆。"
+
+msgid "Remove account"
+msgstr "移除帳號"
+
+msgid "Remove built-in banner"
+msgstr "移除內建橫幅"
+
+msgid "Remove flag"
+msgstr "移除旗幟"
+
+msgid "Remove tag"
+msgstr "移除標籤"
+
+msgid "Remove the followed channels posting here before converting it to an announcement channel."
+msgstr "轉換為公告頻道之前，請先移除在這裡發文的已追蹤頻道。"
+
+msgid "Remove these from @everyone"
+msgstr "從 @everyone 移除這些權限"
+
+msgid "Remove this account"
+msgstr "移除此帳號"
+
+msgid "Remove when you first bought {product} from your badge"
+msgstr "從徽章移除您首次購買 {product} 的時間"
+
+msgid "Remove {name}"
+msgstr "移除 {name}"
+
+msgid "Removed Herobrine."
+msgstr "已移除 Herobrine。"
+
+msgid "Replace…"
+msgstr "取代…"
+
+msgid "Replacing…"
+msgstr "正在取代…"
+
+msgid "Requires Plutonium"
+msgstr "需要 Plutonium"
+
+msgid "Reset banner and font"
+msgstr "重設橫幅和字型"
+
+msgid "Reset banner, font and flag"
+msgstr "重設橫幅、字型和旗幟"
+
+msgid "Resetting your password…"
+msgstr "正在重設您的密碼…"
+
+msgid "Restart"
+msgstr "重新啟動"
+
+msgid "Restart to update?"
+msgstr "要重新啟動以更新嗎？"
+
+msgid "Revoked ban for {username}"
+msgstr "已解除 {username} 的停權"
+
+msgid "Roles with Administrator: {roles}"
+msgstr "具有管理員權限的身分組：{roles}"
+
+msgid "Romanian (Romania)"
+msgstr "羅馬尼亞文（羅馬尼亞）"
+
+msgid "Round trip"
+msgstr "往返時間"
+
+msgid "Run the installer once to install {productName}; after that it updates itself."
+msgstr "請執行安裝程式一次以安裝 {productName}；之後它會自動更新。"
+
+msgid "Russian (Russia)"
+msgstr "俄文（俄羅斯）"
+
+msgctxt "calendar-weekday-short"
+msgid "Sa"
+msgstr "週六"
+
+msgid "Same as output device"
+msgstr "與輸出裝置相同"
+
+msgid "Save without it"
+msgstr "不含此項目並儲存"
+
+msgid "Save without the flag"
+msgstr "不含旗幟並儲存"
+
+msgid "Saved to Downloads:"
+msgstr "已儲存至「下載」："
+
+msgid "Saved:"
+msgstr "已儲存："
+
+msgid "Search countries and regions"
+msgstr "搜尋國家和地區"
+
+msgid "Search emoji"
+msgstr "搜尋表情符號"
+
+msgid "Search running programs"
+msgstr "搜尋執行中的程式"
+
+msgid "See this channel. Denying it for @everyone makes the channel private."
+msgstr "查看此頻道。對 @everyone 拒絕此權限會讓頻道變成私人頻道。"
+
+msgid "Send voice messages"
+msgstr "傳送語音訊息"
+
+msgid "Sensitivity"
+msgstr "靈敏度"
+
+msgctxt "calendar-month-short"
+msgid "Sep"
+msgstr "9月"
+
+msgctxt "calendar-month"
+msgid "September"
+msgstr "九月"
+
+msgid "Serbian (Serbia)"
+msgstr "塞爾維亞文（塞爾維亞）"
+
+msgid "Set voice channel status"
+msgstr "設定語音頻道狀態"
+
+msgid "Set your time zone once so Fluxer can keep your UTC offset current when daylight saving time changes. Other people can only see your UTC offset, not your exact time zone identifier."
+msgstr "設定一次時區，Fluxer 就能在日光節約時間變更時讓您的 UTC 時差保持最新。其他人只能看到您的 UTC 時差，看不到您確切的時區識別碼。"
+
+msgid "Share a capture device…"
+msgstr "分享擷取裝置…"
+
+msgid "Sharp text at 720p, up to 30 FPS"
+msgstr "720p 清晰文字，最高 30 FPS"
+
+msgid "Sharp text at up to 4K, up to 15 FPS"
+msgstr "最高 4K 清晰文字，最高 15 FPS"
+
+msgid "Shortcut badges"
+msgstr "快速鍵標記"
+
+msgid "Shortcut conflicts"
+msgstr "快速鍵衝突"
+
+msgid "Shortcuts are paused while recording."
+msgstr "錄製時會暫停快速鍵。"
+
+msgid "Shortcuts don't reach a window running as administrator unless Flaxative runs as administrator too."
+msgstr "除非 Flaxative 也以系統管理員身分執行，否則快速鍵無法傳到以系統管理員身分執行的視窗。"
+
+msgid "Show"
+msgstr "顯示"
+
+msgid "Show a preview"
+msgstr "顯示預覽"
+
+msgid "Show a voice overlay over games"
+msgstr "在遊戲上顯示語音覆疊"
+
+msgid "Show all ({count})"
+msgstr "顯示全部（{count}）"
+
+msgid "Show all changes"
+msgstr "顯示所有變更"
+
+msgid "Show archived posts"
+msgstr "顯示已封存的發文"
+
+msgid "Show as activity"
+msgstr "顯示為活動"
+
+msgid "Show banners from other communities"
+msgstr "顯示來自其他社群的橫幅"
+
+msgid "Show camera and stream marks"
+msgstr "顯示相機和直播標記"
+
+msgid "Show community tags"
+msgstr "顯示社群標籤"
+
+msgid "Show fewer changes"
+msgstr "顯示較少變更"
+
+msgid "Show flag banners"
+msgstr "顯示旗幟橫幅"
+
+msgid "Show how long I've been playing"
+msgstr "顯示我已經玩了多久"
+
+msgid "Show in screen captures"
+msgstr "在螢幕擷取中顯示"
+
+msgid "Show keyboard shortcuts list"
+msgstr "顯示鍵盤快速鍵清單"
+
+msgid "Show large"
+msgstr "放大顯示"
+
+msgid "Show less"
+msgstr "顯示較少"
+
+msgid "Show member name styles"
+msgstr "顯示成員名稱樣式"
+
+msgid "Show members' own banners"
+msgstr "顯示成員自己的橫幅"
+
+msgid "Show myself"
+msgstr "顯示我自己"
+
+msgid "Show other communities' tags"
+msgstr "顯示其他社群的標籤"
+
+msgid "Show the ID of each voice connection next to people in calls and in voice channels. With it off, each device is named by its type instead."
+msgstr "在通話和語音頻道中的使用者旁顯示每個語音連線的 ID。關閉時，每部裝置會以其類型命名。"
+
+msgid "Show the full-color Flaxative icon instead of a monochrome one that matches your taskbar."
+msgstr "顯示全彩的 Flaxative 圖示，而不是配合工作列的單色圖示。"
+
+msgid "Show what I'm playing to others"
+msgstr "向其他人顯示我正在玩什麼"
+
+msgid "Show when someone joins or leaves"
+msgstr "有人加入或離開時顯示"
+
+msgid "Showing or sharing video"
+msgstr "正在顯示或分享視訊"
+
+msgid "Showing {displayed} of {totalCount, plural, one {{total} total member} other {{total} total members}}"
+msgstr "正在顯示 {displayed} 位，{totalCount, plural, other {共 {total} 位成員}}"
+
+msgid "Sign in at {host} in your browser and approve this app. Check that the page shows this code:"
+msgstr "請在瀏覽器中登入 {host} 並核准此應用程式。請確認頁面顯示以下代碼："
+
+msgid "Skip the system leave notice — nobody gets pinged."
+msgstr "略過系統離開通知 — 不會提及任何人。"
+
+msgid "Slovak (Slovakia)"
+msgstr "斯洛伐克文（斯洛伐克）"
+
+msgid "Slovenian (Slovenia)"
+msgstr "斯洛維尼亞文（斯洛維尼亞）"
+
+msgid "Slow down — wait a moment before trying again."
+msgstr "慢一點 — 請稍候再試。"
+
+msgid "Slow mode lowered to 6 hours in {count, plural, one {# channel} other {# channels}}"
+msgstr "已將 {count, plural, other {# 個頻道}}的慢速模式降低為 6 小時"
+
+msgid "Smooth 30 FPS at up to 720p"
+msgstr "最高 720p，流暢 30 FPS"
+
+msgid "Smooth 60 FPS at up to 1440p"
+msgstr "最高 1440p，流暢 60 FPS"
+
+msgid "Some name fonts are off for now: Flaxative did not close properly the last two times it showed them."
+msgstr "部分名稱字型目前已關閉：Flaxative 最近兩次顯示它們時沒有正常關閉。"
+
+msgid "Sound file"
+msgstr "音效檔案"
+
+msgid "Sound file must be {size} MB or smaller."
+msgstr "音效檔案必須為 {size} MB 以下。"
+
+msgid "Sound must be an MP3, OGG, M4A or WAV file."
+msgstr "音效必須是 MP3、OGG、M4A 或 WAV 檔案。"
+
+msgid "Sound name must be between {min} and {max} characters."
+msgstr "音效名稱必須介於 {min} 到 {max} 個字元之間。"
+
+msgid "Sound uploaded."
+msgstr "音效已上傳。"
+
+msgid "Sounds and streams output device"
+msgstr "音效和直播的輸出裝置"
+
+msgid "Space City"
+msgstr "Space City"
+
+msgid "Spanish (Argentina)"
+msgstr "西班牙文（阿根廷）"
+
+msgid "Spanish (Chile)"
+msgstr "西班牙文（智利）"
+
+msgid "Spanish (Colombia)"
+msgstr "西班牙文（哥倫比亞）"
+
+msgid "Spanish (United States)"
+msgstr "西班牙文（美國）"
+
+msgid "Speak"
+msgstr "說話"
+
+msgid "Speak now. Press Stop when you are done — you can trim afterwards."
+msgstr "請開始說話。完成後按「停止」— 之後可以再修剪。"
+
+msgid "Stable"
+msgstr "穩定版"
+
+msgid "Stable ({0})"
+msgstr "穩定版（{0}）"
+
+msgid "Starfield"
+msgstr "星空"
+
+msgid "Steam app {id}"
+msgstr "Steam 應用程式 {id}"
+
+msgid "Stop showing games"
+msgstr "停止顯示遊戲"
+
+msgid "Stream button"
+msgstr "直播按鈕"
+
+msgid "Stream details"
+msgstr "直播詳細資料"
+
+msgid "Stream hidden"
+msgstr "直播已隱藏"
+
+msgid "Stream the game I'm playing"
+msgstr "直播我正在玩的遊戲"
+
+msgid "Stream with"
+msgstr "直播方式"
+
+msgid "Stream {name}"
+msgstr "直播 {name}"
+
+msgid "Streaming privacy is on."
+msgstr "直播隱私已開啟。"
+
+msgid "String length must be between 1 and 100 characters."
+msgstr "字串長度必須介於 1 到 100 個字元之間。"
+
+msgid "String length must be between 8 and 256 characters."
+msgstr "字串長度必須介於 8 到 256 個字元之間。"
+
+msgctxt "calendar-weekday-short"
+msgid "Su"
+msgstr "週日"
+
+msgid "Sunset"
+msgstr "夕陽"
+
+msgid "Suppress @everyone and @here"
+msgstr "抑制 @everyone 和 @here"
+
+msgid "Swedish (Finland)"
+msgstr "瑞典文（芬蘭）"
+
+msgid "Swedish (Sweden)"
+msgstr "瑞典文（瑞典）"
+
+msgid "Swiss French"
+msgstr "瑞士法文"
+
+msgid "Swiss High German"
+msgstr "瑞士高地德文"
+
+msgid "Switch to"
+msgstr "切換到"
+
+msgid "Sync shortcuts"
+msgstr "同步快速鍵"
+
+msgid "Synthwave"
+msgstr "合成波"
+
+msgid "System-wide shortcuts"
+msgstr "全系統快速鍵"
+
+msgid "System-wide shortcuts are on."
+msgstr "全系統快速鍵已開啟。"
+
+msgid "System-wide shortcuts could not be set up."
+msgstr "無法設定全系統快速鍵。"
+
+msgid "Tag text"
+msgstr "標籤文字"
+
+msgid "Take this member's banner and name font off in this community? They can choose them again."
+msgstr "要在此社群中移除這位成員的橫幅和名稱字型嗎？對方可以再次選擇。"
+
+msgid "Take {member}'s banner and name font off in this community? They can choose them again."
+msgstr "要在此社群中移除 {member} 的橫幅和名稱字型嗎？對方可以再次選擇。"
+
+msgid "Template link"
+msgstr "範本連結"
+
+msgid "Templates hold no messages, members, emoji, stickers or server icon."
+msgstr "範本不包含訊息、成員、表情符號、貼圖或伺服器圖示。"
+
+msgctxt "calendar-weekday-short"
+msgid "Th"
+msgstr "週四"
+
+msgid "Thai (Thailand)"
+msgstr "泰文（泰國）"
+
+msgid "That badge isn't a single emoji. Pick another one."
+msgstr "該徽章不是單一表情符號。請選擇其他徽章。"
+
+msgid "That banner is no longer available."
+msgstr "該橫幅已無法使用。"
+
+msgid "That banner or font is no longer available."
+msgstr "該橫幅或字型已無法使用。"
+
+msgid "That community has no tag any more."
+msgstr "該社群已經沒有標籤了。"
+
+msgid "That emoji isn't one of this community's any more. Pick another badge."
+msgstr "該表情符號已不屬於此社群。請選擇其他徽章。"
+
+msgid "The URL includes your access token. Regenerating the token disconnects apps that use the current one."
+msgstr "此網址包含您的存取權杖。重新產生權杖會中斷使用目前權杖的應用程式。"
+
+msgid "The community was created, but Flaxative couldn't check that everything in the template is in it."
+msgstr "社群已建立，但 Flaxative 無法確認範本中的所有內容都已包含在內。"
+
+msgid "The community was created, but not everything in the template is in it: {channels} of {expectedChannels} channels and {roles} of {expectedRoles} roles (@everyone included)."
+msgstr "社群已建立，但並未包含範本中的所有內容：{expectedChannels} 個頻道中的 {channels} 個，以及 {expectedRoles} 個身分組中的 {roles} 個（包含 @everyone）。"
+
+msgid "The community wasn't created: {reason} Nothing was created, so you can try again."
+msgstr "社群未建立：{reason} 未建立任何內容，您可以再試一次。"
+
+msgid "The download did not match the release and was deleted."
+msgstr "下載的內容與發行版本不符，已刪除。"
+
+msgid "The encoder of the GPU picked under Encoding GPU couldn't start for this screen share, so it uses the software encoder."
+msgstr "在「編碼 GPU」下選擇的 GPU 編碼器無法為此螢幕分享啟動，因此改用軟體編碼器。"
+
+msgid "The game's name"
+msgstr "遊戲名稱"
+
+msgid "The hardware encoder couldn't start for this screen share, so it uses the software encoder. Prefer hardware works like Automatic for now."
+msgstr "硬體編碼器無法為此螢幕分享啟動，因此改用軟體編碼器。「偏好硬體」目前的運作方式與「自動」相同。"
+
+msgid "The hardware encoder failed its check or stopped working, so this screen share uses another encoder (the software encoder if no other works). To always use the software encoder, set Encoder path to Prefer software under Settings → Advanced → Media → Screen share encoder controls."
+msgstr "硬體編碼器未通過檢查或停止運作，因此此螢幕分享改用其他編碼器（若其他都無法使用，則使用軟體編碼器）。若要一律使用軟體編碼器，請在「設定 → 進階 → 媒體 → 螢幕分享編碼器控制項」下，將「編碼器路徑」設為「偏好軟體」。"
+
+msgid "The hardware encoder was given up: {reason}."
+msgstr "已放棄硬體編碼器：{reason}。"
+
+msgid "The instance's answer to the browser sign-in was not understood."
+msgstr "無法理解實例對瀏覽器登入的回應。"
+
+msgid "The language changed on this device, but your account could not be updated."
+msgstr "此裝置上的語言已變更，但無法更新您的帳號。"
+
+msgid "The name must be between 2 and 32 characters."
+msgstr "名稱長度必須介於 2 到 32 個字元之間。"
+
+msgid "The natural voice couldn't start on this device."
+msgstr "自然語音無法在此裝置上啟動。"
+
+msgid "The overlay could not start."
+msgstr "無法啟動覆疊。"
+
+msgid "The overlay does not work in a gamescope session (Steam Deck Game Mode) yet."
+msgstr "覆疊目前還無法在 gamescope 工作階段（Steam Deck 遊戲模式）中運作。"
+
+msgid "The overlay is not available on GNOME."
+msgstr "GNOME 上無法使用覆疊。"
+
+msgid "The overlay is turned off by the --no-overlay option."
+msgstr "覆疊已由 --no-overlay 選項關閉。"
+
+msgid "The overlay is turned off for this run of Flaxative."
+msgstr "本次執行的 Flaxative 已關閉覆疊。"
+
+msgid "The overlay stopped after an error: {reason}. Turn it off and on again to retry."
+msgstr "覆疊因錯誤而停止：{reason}。請關閉後再重新開啟以重試。"
+
+msgid "The overlay stopped after an internal error."
+msgstr "覆疊因內部錯誤而停止。"
+
+msgid "The real Fluxer was the friends we made along the way."
+msgstr "真正的 Fluxer 是我們一路上交到的朋友。"
+
+msgid "The server didn't answer, so the community may or may not have been created. Check your community list before trying again."
+msgstr "伺服器沒有回應，因此社群可能已建立，也可能沒有。請先檢查您的社群清單，再重試。"
+
+msgid "The server refused this tag. Check the text, and pick an invite that never expires and has no use limit."
+msgstr "伺服器拒絕了此標籤。請檢查文字，並選擇永不過期且沒有使用次數限制的邀請。"
+
+msgid "The sign-in request expired before your browser approved it. Start again."
+msgstr "登入要求在瀏覽器核准之前已過期。請重新開始。"
+
+msgid "The small community tag after members' names, everywhere they are shown."
+msgstr "成員名稱後方的小型社群標籤，在所有顯示成員的地方都會出現。"
+
+msgid "The stream's audio device was disconnected."
+msgstr "直播的音訊裝置已中斷連線。"
+
+msgid "The tag card shows \"Join\" with this invite."
+msgstr "標籤卡片會以此邀請顯示「加入」。"
+
+msgid "The update could not be downloaded. Try again from the update button when your connection is stable."
+msgstr "無法下載更新。請在連線穩定時，從更新按鈕再試一次。"
+
+msgid "The username {tag} is already taken. Continuing will reroll your tag automatically."
+msgstr "使用者名稱 {tag} 已被使用。繼續將自動重新產生您的標籤。"
+
+msgid "The window follows {label}."
+msgstr "視窗會跟隨 {label}。"
+
+msgid "The {channel} channel is at {latest}; you stay on {current} until it passes it."
+msgstr "{channel} 頻道已到 {latest}；在超過之前，您會停留在 {current}。"
+
+msgid "Their own banner is blocked here, and so is any picture they upload in its place."
+msgstr "他們自己的橫幅在這裡已被封鎖，他們上傳來替代的任何圖片也一樣。"
+
+msgid "There are no active posts"
+msgstr "沒有進行中的發文"
+
+msgid "There are no archived posts"
+msgstr "沒有已封存的發文"
+
+msgid "There is no cloud... only other people's computers."
+msgstr "世上沒有雲端…只有別人的電腦。"
+
+msgid "There isn't enough free disk space to download the voice model, so your system voice is used for now."
+msgstr "磁碟可用空間不足，無法下載語音模型，因此目前先使用系統語音。"
+
+msgid "These banner settings are not available on this connection right now."
+msgstr "此連線目前無法使用這些橫幅設定。"
+
+msgid "This account's second factor ({methods}) is one this app cannot ask for here. Sign in with your browser instead: select “Sign in with your browser” below."
+msgstr "此帳號的第二重驗證（{methods}）無法在此應用程式中使用。請改用瀏覽器登入：選擇下方的「使用瀏覽器登入」。"
+
+msgid "This account's second factor is a passkey or security key, which this app cannot use here. Recover the account in the web app, in your browser; then sign in here with “Sign in with your browser”."
+msgstr "此帳號的第二重驗證是通行金鑰或安全金鑰，此應用程式無法在這裡使用。請在瀏覽器中透過網頁版應用程式復原帳號，然後在這裡使用「使用瀏覽器登入」。"
+
+msgid "This account's second factor is a passkey or security key, which this app cannot use here. Sign in with your browser instead: select “Sign in with your browser” below, and your browser will ask for your passkey."
+msgstr "此帳號的第二重驗證是通行金鑰或安全金鑰，此應用程式無法在這裡使用。請改用瀏覽器登入：選擇下方的「使用瀏覽器登入」，瀏覽器就會要求您的通行金鑰。"
+
+msgid "This app stopped checking whether your browser approved the sign-in. Your code still works. {stalled}"
+msgstr "此應用程式已停止檢查瀏覽器是否核准登入。您的代碼仍然有效。{stalled}"
+
+msgid "This category already contains the maximum of 50 channels."
+msgstr "此類別已達 50 個頻道的上限。"
+
+msgid "This channel requires end-to-end encryption, which is experimental in this client. Enable it in Advanced settings."
+msgstr "此頻道需要端對端加密，而此功能在此用戶端中仍為實驗性。請在進階設定中啟用。"
+
+msgid "This community"
+msgstr "此社群"
+
+msgid "This community already has {count, plural, one {# sound} other {# sounds}}."
+msgstr "此社群已有 {count, plural, other {# 個音效}}。"
+
+msgid "This community blocks that banner."
+msgstr "此社群封鎖了該橫幅。"
+
+msgid "This community blocks this banner."
+msgstr "此社群封鎖了這個橫幅。"
+
+msgid "This community blocks your banner."
+msgstr "此社群封鎖了您的橫幅。"
+
+msgid "This community has no banners yet."
+msgstr "此社群還沒有橫幅。"
+
+msgid "This community has reached its maximum member limit and is not accepting new members at this time."
+msgstr "此社群已達成員人數上限，目前不接受新成員。"
+
+msgid "This community is not available."
+msgstr "無法使用此社群。"
+
+msgid "This community no longer has a tag."
+msgstr "此社群已經沒有標籤了。"
+
+msgid "This community's banners could not be loaded."
+msgstr "無法載入此社群的橫幅。"
+
+msgid "This copy of {productName} was not started from an AppImage, so it can't update itself. Use the downloaded AppImage instead."
+msgstr "此 {productName} 副本不是從 AppImage 啟動的，因此無法自動更新。請改用下載的 AppImage。"
+
+msgid "This desktop doesn't offer system-wide shortcuts. Push-to-talk only works while {productName} is focused."
+msgstr "此桌面環境不提供全系統快速鍵。按住說話只會在 {productName} 處於焦點時作用。"
+
+msgid "This desktop doesn't offer system-wide shortcuts. Shortcuts still work while {productName} is focused."
+msgstr "此桌面環境不提供全系統快速鍵。快速鍵在 {productName} 處於焦點時仍可作用。"
+
+msgid "This desktop offers no way to show a window above a game."
+msgstr "此桌面環境無法在遊戲上方顯示視窗。"
+
+msgid "This device has no video format Flaxative can read."
+msgstr "此裝置沒有 Flaxative 可讀取的視訊格式。"
+
+msgid "This device is being streamed. Stop the stream to use it as your camera."
+msgstr "此裝置正在直播中。請停止直播，才能將它作為相機使用。"
+
+msgid "This feature cannot be toggled."
+msgstr "無法切換此功能。"
+
+msgid "This file is longer than 10 minutes. Only its first 10 minutes can be trimmed."
+msgstr "此檔案長度超過 10 分鐘。只能修剪前 10 分鐘。"
+
+msgid "This image could not be loaded."
+msgstr "無法載入此圖片。"
+
+msgid "This instance asked for a captcha check that the client could not complete. Try again; if it keeps failing, the instance may use a captcha this client does not support."
+msgstr "此實例要求進行用戶端無法完成的驗證碼檢查。請再試一次；如果持續失敗，該實例可能使用此用戶端不支援的驗證碼。"
+
+msgid "This instance does not offer signing in with a browser."
+msgstr "此實例不提供瀏覽器登入。"
+
+msgid "This instance does not publish a web address this app can open, so sign-in cannot be handed to a browser."
+msgstr "此實例未公布此應用程式可以開啟的網址，因此無法將登入交給瀏覽器。"
+
+msgid "This instance has no soundboard."
+msgstr "此實例沒有音效板。"
+
+msgid "This instance says its API is at {api}, not at the address this app talks to, so sign-in cannot be handed to a browser safely. Instances that serve their API on a separate address are not supported for browser sign-in."
+msgstr "此實例表示其 API 位於 {api}，而不是此應用程式所連線的網址，因此無法安全地將登入交給瀏覽器。在不同網址上提供 API 的實例不支援瀏覽器登入。"
+
+msgid "This instance's browser sign-in is too old to be used safely. Ask its administrator to update it."
+msgstr "此實例的瀏覽器登入版本太舊，無法安全使用。請要求其管理員更新。"
+
+msgid "This instance's web app at {host} could not be confirmed as this instance's, so sign-in cannot be handed to a browser. For an administrator: {host} must serve the instance's discovery document (/api/.well-known/fluxer) naming this instance's API."
+msgstr "無法確認位於 {host} 的網頁版應用程式屬於此實例，因此無法將登入交給瀏覽器。給管理員：{host} 必須提供指明此實例 API 的探索文件（/api/.well-known/fluxer）。"
+
+msgid "This is a development build. It does not update itself."
+msgstr "這是開發版，不會自動更新。"
+
+msgid "This is a new login location. The instance sent you an e-mail: open the link in it to authorize this IP address, then log in again."
+msgstr "這是新的登入位置。實例已寄給您一封電子郵件：請開啟其中的連結以授權此 IP 位址，然後重新登入。"
+
+msgid "This isn't a password reset link. Paste the whole link."
+msgstr "這不是密碼重設連結。請貼上完整的連結。"
+
+msgid "This picture has no preview. It can still be uploaded."
+msgstr "此圖片沒有預覽，但仍可上傳。"
+
+msgid "This reset link is for another instance ({host}). Open it on that instance's sign-in screen."
+msgstr "此重設連結屬於另一個實例（{host}）。請在該實例的登入畫面中開啟。"
+
+msgid "This server does not support game activity. Games are still detected for the stream button and the overlay."
+msgstr "此伺服器不支援遊戲活動。直播按鈕和覆疊仍會偵測遊戲。"
+
+msgid "This system does not let Flaxative see the programs you run."
+msgstr "此系統不允許 Flaxative 查看您執行的程式。"
+
+msgid "This version of {productName} is too old to update itself. Install the new version from the downloaded file."
+msgstr "此版本的 {productName} 太舊，無法自動更新。請從下載的檔案安裝新版本。"
+
+msgid "This voice channel has reached its user limit. Try again later or join a different channel."
+msgstr "此語音頻道已達使用者上限。請稍後再試，或加入其他頻道。"
+
+msgid "This will remove the saved session for this account, and the drafts and other settings this computer keeps for it."
+msgstr "這將移除此帳號已儲存的工作階段，以及這台電腦為它保留的草稿和其他設定。"
+
+msgid "This will revoke access for the selected {appCount, plural, one {application} other {applications}}. They will no longer be able to access your account."
+msgstr "這將撤銷所選{appCount, plural, other {應用程式}}的存取權。它們將無法再存取您的帳號。"
+
+msgid "This {theOtherPlatform} template is too large to import."
+msgstr "此 {theOtherPlatform} 範本太大，無法匯入。"
+
+msgid "Timeout can't be longer than 365 days from now."
+msgstr "禁言時間不可超過從現在起 365 天。"
+
+msgid "To connect or not to connect, that is the question."
+msgstr "連線，還是不連線，這是個問題。"
+
+msgid "To transfer ownership, go to Community settings > Overview and use the transfer ownership option."
+msgstr "若要轉移擁有權，請前往「社群設定 > 總覽」並使用轉移擁有權選項。"
+
+msgid "Today"
+msgstr "今天"
+
+msgid "Toggle voice overlay"
+msgstr "切換語音覆疊"
+
+msgid "Toggle with {shortcut}"
+msgstr "使用 {shortcut} 切換"
+
+msgid "Too many accents on one letter."
+msgstr "單一字母上的重音符號太多。"
+
+msgid "Too many sign-in attempts. Try again in a few minutes."
+msgstr "登入嘗試次數過多。請幾分鐘後再試。"
+
+msgid "Tooltip shortcuts"
+msgstr "工具提示快速鍵"
+
+msgid "Top left"
+msgstr "左上"
+
+msgid "Top right"
+msgstr "右上"
+
+msgctxt "calendar-weekday-short"
+msgid "Tu"
+msgstr "週二"
+
+msgid "Turkish (Türkiye)"
+msgstr "土耳其文（土耳其）"
+
+msgid "Turned off in Windows settings."
+msgstr "已在 Windows 設定中關閉。"
+
+msgid "Turned off in your desktop's autostart settings."
+msgstr "已在桌面環境的自動啟動設定中關閉。"
+
+msgid "Two-factor authentication is required."
+msgstr "需要雙重驗證。"
+
+msgid "Ukrainian (Ukraine)"
+msgstr "烏克蘭文（烏克蘭）"
+
+msgid "Unable to decrypt loading quote."
+msgstr "無法解密載入語錄。"
+
+msgid "Unavailable"
+msgstr "無法使用"
+
+msgid "Unfortunately, it doesn't run on regular unleaded gasoline. It requires something with a little more kick. Plutonium."
+msgstr "可惜它不能加普通無鉛汽油。它需要更帶勁的東西。鈽。"
+
+msgid "Unknown User"
+msgstr "不明使用者"
+
+msgid "Unknown banner"
+msgstr "不明橫幅"
+
+msgid "Update channel"
+msgstr "更新通道"
+
+msgid "Update failed"
+msgstr "更新失敗"
+
+msgid "Update {appName} now"
+msgstr "立即更新 {appName}"
+
+msgid "Updates are not available on this platform."
+msgstr "此平台無法使用更新。"
+
+msgid "Updates download in the background and install when you quit {productName}. Off: they download and install only when you click the update button."
+msgstr "更新會在背景下載，並在您結束 {productName} 時安裝。關閉時：只有在您按下更新按鈕時才會下載並安裝。"
+
+msgid "Updating… {percent}%"
+msgstr "正在更新… {percent}%"
+
+msgid "Upload banner…"
+msgstr "上傳橫幅…"
+
+msgid "Uploading..."
+msgstr "正在上傳..."
+
+msgid "Uploading…"
+msgstr "正在上傳…"
+
+msgid "Use @everyone/@here and @roles"
+msgstr "使用 @everyone/@here 和 @身分組"
+
+msgid "Use activities"
+msgstr "使用活動"
+
+msgid "Use application commands"
+msgstr "使用應用程式指令"
+
+msgid "Use external apps"
+msgstr "使用外部應用程式"
+
+msgid "Use headphones, or your microphone will pick it up."
+msgstr "請使用耳機，否則麥克風會收到聲音。"
+
+msgid "Use in all communities"
+msgstr "在所有社群中使用"
+
+msgid "Use in all my communities"
+msgstr "在我的所有社群中使用"
+
+msgid "Use the system title bar"
+msgstr "使用系統標題列"
+
+msgid "Used when your GPU encodes AV1 and every viewer can play it."
+msgstr "在您的 GPU 編碼 AV1 且所有觀看者都能播放時使用。"
+
+msgid "User Settings"
+msgstr "使用者設定"
+
+msgid "User starts streaming"
+msgstr "使用者開始直播"
+
+msgid "User stops streaming"
+msgstr "使用者停止直播"
+
+msgid "Username must be 32 characters or fewer"
+msgstr "使用者名稱不可超過 32 個字元"
+
+msgid "Version {version} is available"
+msgstr "已有版本 {version} 可用"
+
+msgid "Version {version} is ready: restart to update"
+msgstr "版本 {version} 已就緒：重新啟動即可更新"
+
+msgid "Vertical offset"
+msgstr "垂直位移"
+
+msgid "Vietnamese (Vietnam)"
+msgstr "越南文（越南）"
+
+msgid "View monetization analytics"
+msgstr "檢視營利分析"
+
+msgid "View server insights"
+msgstr "檢視伺服器洞察"
+
+msgid "Virtual background"
+msgstr "虛擬背景"
+
+msgid "Voice and video shortcuts"
+msgstr "語音和視訊快速鍵"
+
+msgid "Voice detection"
+msgstr "語音偵測"
+
+msgid "Wait between messages. Members with \"Bypass slowmode\" can bypass this."
+msgstr "訊息之間須等待。擁有「略過慢速模式」權限的成員可以略過此限制。"
+
+msgid "Wait, hold on, I'm not ready yet!"
+msgstr "等等，先別急，我還沒準備好！"
+
+msgid "Waiting for your browser…"
+msgstr "正在等待您的瀏覽器…"
+
+msgctxt "calendar-weekday-short"
+msgid "We"
+msgstr "週三"
+
+msgid "Wear it here"
+msgstr "在這裡配戴"
+
+msgid "Wear the tag of one of your communities after your name, everywhere."
+msgstr "在名稱後方配戴您其中一個社群的標籤，到處都會顯示。"
+
+msgid "Welcome back to 2015!"
+msgstr "歡迎回到 2015 年！"
+
+msgid "What's new in {installed}"
+msgstr "{installed} 的新功能"
+
+msgid "When"
+msgstr "時機"
+
+msgid "When off, the overlay hides while you share a screen from Flaxative; on Wayland, during every share, since the system picker does not say whether you chose a screen or a window. When on, it stays, and viewers of a whole-screen share see it; window shares never include it. On Linux, other apps that record your whole screen will include the overlay."
+msgstr "關閉時，從 Flaxative 分享螢幕期間會隱藏覆疊；在 Wayland 上，每次分享期間都會隱藏，因為系統選擇器不會告知您選擇的是螢幕還是視窗。開啟時，覆疊會保留，觀看整個螢幕分享的人會看到它；視窗分享一律不會包含它。在 Linux 上，其他錄製整個螢幕的應用程式會包含覆疊。"
+
+msgid "When off, the overlay hides while you share your screen from Flaxative. Other apps that record your screen will include it."
+msgstr "關閉時，從 Flaxative 分享螢幕期間會隱藏覆疊。其他錄製螢幕的應用程式會包含它。"
+
+msgid "When off, the overlay is left out of screenshots, recordings and screen shares, Flaxative's and other apps'."
+msgstr "關閉時，覆疊不會出現在螢幕截圖、錄影和螢幕分享中，無論是 Flaxative 的還是其他應用程式的。"
+
+msgid "When uploaded directly to Fluxer"
+msgstr "直接上傳到 Fluxer 時"
+
+msgid "Whenever I am in a call"
+msgstr "每當我在通話中時"
+
+msgid "While push-to-talk is on, your shortcut controls your microphone, so the mute button is disabled."
+msgstr "開啟按住說話時，快速鍵會控制您的麥克風，因此靜音按鈕會停用。"
+
+msgid "While this is on, Flaxative reads the names of the programs running on this computer every 15 seconds to look for OBS or XSplit. It is off until you turn it on."
+msgstr "開啟此選項時，Flaxative 每 15 秒會讀取這台電腦上執行中程式的名稱，以尋找 OBS 或 XSplit。在您開啟之前，此功能為關閉狀態。"
+
+msgid "Worn by {count}"
+msgstr "{count} 人配戴中"
+
+msgid "Ya like Jazz?"
+msgstr "你喜歡爵士樂嗎？"
+
+msgid "Yesterday"
+msgstr "昨天"
+
+msgid "You are about to transfer ownership of this community to {name}. This action is irreversible and you will lose all owner privileges."
+msgstr "您即將把此社群的擁有權轉移給 {name}。此動作無法復原，您將失去所有擁有者權限。"
+
+msgid "You are not in any community yet."
+msgstr "您還沒有加入任何社群。"
+
+msgid "You can change this once you're connected again."
+msgstr "重新連線後，您就可以變更此設定。"
+
+msgid "You can pick a dark or light theme and change colors and quick CSS in "
+msgstr "您可以在以下位置選擇深色或淺色主題，並變更顏色和快速 CSS："
+
+msgid "You can try again now."
+msgstr "您現在可以再試一次。"
+
+msgid "You can't wear a community tag on this instance."
+msgstr "您無法在此實例上配戴社群標籤。"
+
+msgid "You don't have the permissions required to perform this action."
+msgstr "您沒有執行此動作所需的權限。"
+
+msgid "You must enable 2FA on your account before requiring it for moderators."
+msgstr "您必須先在帳號上啟用雙重驗證，才能要求版主使用。"
+
+msgid "You need Manage Community to change its tag."
+msgstr "您需要「管理社群」權限才能變更其標籤。"
+
+msgid "You need the \"Manage channels\" permission to edit these permissions."
+msgstr "您需要「管理頻道」權限才能編輯這些權限。"
+
+msgid "You need the \"Manage roles\" permission to edit these permissions"
+msgstr "您需要「管理身分組」權限才能編輯這些權限"
+
+msgid "You need the \"Manage roles\" permission to edit these permissions."
+msgstr "您需要「管理身分組」權限才能編輯這些權限。"
+
+msgid "You need two-factor authentication enabled to perform this action."
+msgstr "您需要啟用雙重驗證才能執行此動作。"
+
+msgid "You're doing that too often. Try again in a moment."
+msgstr "您操作得太頻繁了。請稍後再試。"
+
+msgid "You're doing that too often. Try again {when}."
+msgstr "您操作得太頻繁了。請在 {when}再試。"
+
+msgid "You're not a member of that community any more."
+msgstr "您已經不是該社群的成員了。"
+
+msgid "You're up to date"
+msgstr "您已是最新版本"
+
+msgid "You're up to date — {current}"
+msgstr "您已是最新版本 — {current}"
+
+msgid "You've reached the end"
+msgstr "已經到底了"
+
+msgid "You've reached the maximum number of communities you can join ({maxCount, plural, one {{max} community} other {{max} communities}}). Leave a community before joining another one."
+msgstr "您加入的社群已達上限（{maxCount, plural, other {{max} 個社群}}）。請先離開一個社群，再加入其他社群。"
+
+msgid "You've reached the maximum number of personal name banners."
+msgstr "您的個人名稱橫幅已達上限。"
+
+msgid "You've reached the maximum of {maxChannels} category channels."
+msgstr "您已達 {maxChannels} 個類別頻道的上限。"
+
+msgid "You've reached the maximum of {maxChannels} community channels."
+msgstr "您已達 {maxChannels} 個社群頻道的上限。"
+
+msgid "You've reached the maximum of {maxRoles} community roles."
+msgstr "您已達 {maxRoles} 個社群身分組的上限。"
+
+msgid "You've reached the maximum of {max} backgrounds. Remove one to add a new background."
+msgstr "您已達 {max} 個背景的上限。請移除一個背景以新增背景。"
+
+msgid "You've reached this voice channel's connection limit."
+msgstr "您已達此語音頻道的連線上限。"
+
+msgid "Your banner"
+msgstr "您的橫幅"
+
+msgid "Your banner could not be loaded."
+msgstr "無法載入您的橫幅。"
+
+msgid "Your banner, animated"
+msgstr "您的橫幅（動態）"
+
+msgid "Your camera is being used by another app. Close it and try again."
+msgstr "您的相機正被其他應用程式使用。請關閉該應用程式後再試一次。"
+
+msgid "Your camera was disconnected."
+msgstr "您的相機已中斷連線。"
+
+msgid "Your community profile couldn't be loaded."
+msgstr "無法載入您的社群個人檔案。"
+
+msgid "Your desktop didn't set up system-wide shortcuts."
+msgstr "您的桌面環境未設定全系統快速鍵。"
+
+msgid "Your desktop does not report a reduced motion preference, so use the switch below."
+msgstr "您的桌面環境未回報減少動態效果偏好設定，請使用下方的開關。"
+
+msgid "Your desktop has no system tray. On GNOME, install the AppIndicator extension."
+msgstr "您的桌面環境沒有系統匣。在 GNOME 上，請安裝 AppIndicator 擴充功能。"
+
+msgid "Your desktop runs these shortcuts even while {productName} is not focused."
+msgstr "即使 {productName} 不在焦點，您的桌面環境也會執行這些快速鍵。"
+
+msgid "Your flag shows where communities show flag banners."
+msgstr "在顯示旗幟橫幅的社群中，會顯示您的旗幟。"
+
+msgid "Your instance doesn't allow personal banners on your account right now. It isn't shown anywhere."
+msgstr "您的實例目前不允許您的帳號使用個人橫幅。它不會在任何地方顯示。"
+
+msgid "Your new banner replaces this one in every community where you wear it."
+msgstr "您的新橫幅會在您配戴的所有社群中取代這一個。"
+
+msgid "Your odds of landing on this particular loading quote were 1 in 40."
+msgstr "您抽中這句載入語錄的機率是 40 分之 1。"
+
+msgid "Your old banner is still being removed. Try again in a moment."
+msgstr "您的舊橫幅仍在移除中。請稍後再試。"
+
+msgid "Your password was changed. This account signs in with a security key, which this app cannot use yet: sign in with your new password in the web app, or on a device where your security key works."
+msgstr "您的密碼已變更。此帳號使用安全金鑰登入，而此應用程式還無法使用安全金鑰：請在網頁版應用程式中，或在安全金鑰可運作的裝置上，使用新密碼登入。"
+
+msgid "Your screen share stops and does not come back by itself: share again after the restart."
+msgstr "您的螢幕分享會停止，且不會自動恢復：重新啟動後請再次分享。"
+
+msgid "Your session has expired. Log in again."
+msgstr "您的工作階段已過期。請重新登入。"
+
+msgid "Your settings could not be read or updated, so nothing you change now will be saved, and if you sign in again you will have to sign in at the next start too. Flaxative will try again the next time it starts."
+msgstr "無法讀取或更新您的設定，因此您現在所做的任何變更都不會儲存；如果您重新登入，下次啟動時也必須再登入一次。Flaxative 會在下次啟動時再試一次。"
+
+msgid "Your settings file could not be read, so changes to settings and to your list of accounts won't be saved this time, and an account you add won't be kept. Flaxative will try again the next time it starts."
+msgstr "無法讀取您的設定檔，因此這次不會儲存設定和帳號清單的變更，您新增的帳號也不會保留。Flaxative 會在下次啟動時再試一次。"
+
+msgid "Yours"
+msgstr "您的"
+
+msgid "[system message]"
+msgstr "[系統訊息]"
+
+msgid "a hostname, e.g. example.com"
+msgstr "主機名稱，例如 example.com"
+
+msgid "asc or desc"
+msgstr "asc 或 desc"
+
+msgid "community guidelines"
+msgstr "社群守則"
+
+msgid "decorations"
+msgstr "裝飾"
+
+msgid "discrete"
+msgstr "獨立顯示卡"
+
+msgid "embed"
+msgstr "內嵌"
+
+msgid "exclude a hostname, e.g. example.com"
+msgstr "排除主機名稱，例如 example.com"
+
+msgid "exclude image, video, link, file, embed, sound, poll, sticker, or forward"
+msgstr "排除 image、video、link、file、embed、sound、poll、sticker 或 forward"
+
+msgid "from <0>{guildName}</0>"
+msgstr "來自 <0>{guildName}</0>"
+
+msgid "image, video, link, file, embed, sound, poll, sticker, or forward"
+msgstr "image、video、link、file、embed、sound、poll、sticker 或 forward"
+
+msgid "in a few seconds"
+msgstr "幾秒後"
+
+msgid "integrated"
+msgstr "內建顯示卡"
+
+msgid "irreversible"
+msgstr "無法復原"
+
+msgid "native title bar"
+msgstr "原生標題列"
+
+msgid "now"
+msgstr "剛剛"
+
+msgid "the call"
+msgstr "通話"
+
+msgid "the instance advertises an unusable gateway URL: {0}"
+msgstr "實例公布的閘道網址無法使用：{0}"
+
+msgid "the instance's endpoints are not known"
+msgstr "不知道實例的端點"
+
+msgid "timestamp or relevance"
+msgstr "timestamp 或 relevance"
+
+msgid "title bar"
+msgstr "標題列"
+
+msgid "today"
+msgstr "今天"
+
+msgid "tomorrow"
+msgstr "明天"
+
+msgid "too many requests right now."
+msgstr "目前要求過多。"
+
+msgid "true or false"
+msgstr "true 或 false"
+
+msgid "unknown type"
+msgstr "不明類型"
+
+msgid "user, bot, or webhook"
+msgstr "user、bot 或 webhook"
+
+msgid "whole system"
+msgstr "整個系統"
+
+msgid "window buttons"
+msgstr "視窗按鈕"
+
+msgid "{appName} - Unread messages"
+msgstr "{appName} - 未讀訊息"
+
+msgid "{appName} - Unread messages: {count}"
+msgstr "{appName} - 未讀訊息：{count}"
+
+msgid "{author} in #{name}"
+msgstr "{author} 在 #{name}"
+
+msgid "{author}: "
+msgstr "{author}："
+
+msgid "{channel} {product} {version} ({commit})"
+msgstr "{channel} {product} {version}（{commit}）"
+
+msgid "{codec} (software encoder)"
+msgstr "{codec}（軟體編碼器）"
+
+msgid "{community} doesn't show flag banners. Members here see the banner below instead."
+msgstr "{community} 不顯示旗幟橫幅。這裡的成員會改為看到下方的橫幅。"
+
+msgid "{community} doesn't show members' own banners. Members here see the banner below instead."
+msgstr "{community} 不顯示成員自己的橫幅。這裡的成員會改為看到下方的橫幅。"
+
+msgid "{count, plural, =0 {No one is in voice} one {# person is in voice} other {# people are in voice}}"
+msgstr "{count, plural, =0 {沒有人在語音中} other {# 人在語音中}}"
+
+msgid "{count, plural, =1 {[1 attachment]} other {[# attachments]}}"
+msgstr "{count, plural, other {[# 個附件]}}"
+
+msgid "{count, plural, =1 {[embed]} other {[# embeds]}}"
+msgstr "{count, plural, other {[# 個內嵌]}}"
+
+msgid "{count, plural, =1 {[sticker]} other {[# stickers]}}"
+msgstr "{count, plural, other {[# 張貼圖]}}"
+
+msgid "{count, plural, one {# application} other {# applications}}"
+msgstr "{count, plural, other {# 個應用程式}}"
+
+msgid "{count, plural, one {# channel permission} other {# channel permissions}} for roles the template doesn't have"
+msgstr "範本中沒有的身分組有 {count, plural, other {# 項頻道權限}}"
+
+msgid "{count, plural, one {# channel permission} other {# channel permissions}} for single members"
+msgstr "針對個別成員的 {count, plural, other {# 項頻道權限}}"
+
+msgid "{count, plural, one {# channel permission} other {# channel permissions}} past the limit of one channel"
+msgstr "超過單一頻道上限的 {count, plural, other {# 項頻道權限}}"
+
+msgid "{count, plural, one {# channel} other {# channels}} of a type Fluxer doesn't have: {listed}"
+msgstr "{count, plural, other {# 個頻道}}的類型是 Fluxer 沒有的：{listed}"
+
+msgid "{count, plural, one {# channel} other {# channels}} past Fluxer's limit of {limit}"
+msgstr "{count, plural, other {# 個頻道}}超過 Fluxer 的上限 {limit}"
+
+msgid "{count, plural, one {# channel} other {# channels}} placed outside any category"
+msgstr "{count, plural, other {# 個頻道}}放在所有類別之外"
+
+msgid "{count, plural, one {# community blocks this banner and was skipped.} other {# communities block this banner and were skipped.}}"
+msgstr "{count, plural, other {# 個社群封鎖了這個橫幅，已略過。}}"
+
+msgid "{count, plural, one {# day ago} other {# days ago}}"
+msgstr "{count, plural, other {# 天前}}"
+
+msgid "{count, plural, one {# doesn't show banners from other communities.} other {# don't show banners from other communities.}}"
+msgstr "{count, plural, other {# 個社群不顯示來自其他社群的橫幅。}}"
+
+msgid "{count, plural, one {# doesn't show members' own banners; your banner below shows there.} other {# don't show members' own banners; your banner below shows there.}}"
+msgstr "{count, plural, other {# 個社群不顯示成員自己的橫幅；在那裡會顯示您下方的橫幅。}}"
+
+msgid "{count, plural, one {# entry} other {# entries}} that couldn't be read"
+msgstr "{count, plural, other {# 個項目}}無法讀取"
+
+msgid "{count, plural, one {# month ago} other {# months ago}}"
+msgstr "{count, plural, other {# 個月前}}"
+
+msgid "{count, plural, one {# name} other {# names}} shortened to 100 characters"
+msgstr "{count, plural, other {# 個名稱}}已縮短為 100 個字元"
+
+msgid "{count, plural, one {# permission value} other {# permission values}} that couldn't be read (read as none)"
+msgstr "{count, plural, other {# 個權限值}}無法讀取（視為無權限）"
+
+msgid "{count, plural, one {# role} other {# roles}} past Fluxer's limit of {limit}"
+msgstr "{count, plural, other {# 個身分組}}超過 Fluxer 的上限 {limit}"
+
+msgid "{count, plural, one {# second ago} other {# seconds ago}}"
+msgstr "{count, plural, other {# 秒前}}"
+
+msgid "{count, plural, one {# stage channel} other {# stage channels}} will be created as voice channels"
+msgstr "{count, plural, other {# 個舞台頻道}}將建立為語音頻道"
+
+msgid "{count, plural, one {# topic} other {# topics}} shortened"
+msgstr "{count, plural, other {# 個主題}}已縮短"
+
+msgid "{count, plural, one {# unknown permission} other {# unknown permissions}}"
+msgstr "{count, plural, other {# 個不明權限}}"
+
+msgid "{count, plural, one {# week ago} other {# weeks ago}}"
+msgstr "{count, plural, other {# 週前}}"
+
+msgid "{count, plural, one {# year ago} other {# years ago}}"
+msgstr "{count, plural, other {# 年前}}"
+
+msgid "{count, plural, one {Applied in # community.} other {Applied in # communities.}}"
+msgstr "{count, plural, other {已套用至 # 個社群。}}"
+
+msgid "{count, plural, one {For # day} other {For # days}}"
+msgstr "{count, plural, other {持續 # 天}}"
+
+msgid "{count, plural, one {For # hour} other {For # hours}}"
+msgstr "{count, plural, other {持續 # 小時}}"
+
+msgid "{count, plural, one {For # minute} other {For # minutes}}"
+msgstr "{count, plural, other {持續 # 分鐘}}"
+
+msgid "{count, plural, one {Not applied: # community blocks this banner.} other {Not applied: # communities block this banner.}}"
+msgstr "{count, plural, other {未套用：# 個社群封鎖了這個橫幅。}}"
+
+msgid "{count, plural, one {in # day} other {in # days}}"
+msgstr "{count, plural, other {# 天後}}"
+
+msgid "{count, plural, one {in # month} other {in # months}}"
+msgstr "{count, plural, other {# 個月後}}"
+
+msgid "{count, plural, one {in # week} other {in # weeks}}"
+msgstr "{count, plural, other {# 週後}}"
+
+msgid "{count, plural, one {in # year} other {in # years}}"
+msgstr "{count, plural, other {# 年後}}"
+
+msgid "{count} simulcast: {sizes}"
+msgstr "{count} 個 simulcast 層：{sizes}"
+
+msgid "{days, plural, one {Your invite link expires in {formatted} day.} other {Your invite link expires in {formatted} days.}}"
+msgstr "{days, plural, other {您的邀請連結將在 {formatted} 天後過期。}}"
+
+msgid "{formatted} {count, plural, one {character} other {characters}} pasted"
+msgstr "已貼上 {formatted} 個{count, plural, other {字元}}"
+
+msgid "{hours, plural, one {Your invite link expires in {formatted} hour.} other {Your invite link expires in {formatted} hours.}}"
+msgstr "{hours, plural, other {您的邀請連結將在 {formatted} 小時後過期。}}"
+
+msgid "{hours, plural, one {in # hour} other {in # hours}}"
+msgstr "{hours, plural, other {# 小時後}}"
+
+msgid "{hours} hr"
+msgstr "{hours} 小時"
+
+msgid "{hours} hr {minutes} min"
+msgstr "{hours} 小時 {minutes} 分鐘"
+
+msgid "{minutes, plural, one {Your invite link expires in {formatted} minute.} other {Your invite link expires in {formatted} minutes.}}"
+msgstr "{minutes, plural, other {您的邀請連結將在 {formatted} 分鐘後過期。}}"
+
+msgid "{minutes, plural, one {in # minute} other {in # minutes}}"
+msgstr "{minutes, plural, other {# 分鐘後}}"
+
+msgid "{minutes} min"
+msgstr "{minutes} 分鐘"
+
+msgid "{minutes} min {rest} sec"
+msgstr "{minutes} 分 {rest} 秒"
+
+msgid "{names} and {remainingCount} more"
+msgstr "{names} 和其他 {remainingCount} 人"
+
+msgid "{name} ({kind})"
+msgstr "{name}（{kind}）"
+
+msgid "{name} ({kind}, display)"
+msgstr "{name}（{kind}，顯示器）"
+
+msgid "{name} joined"
+msgstr "{name} 已加入"
+
+msgid "{name} left"
+msgstr "{name} 已離開"
+
+msgid "{name}, hardware"
+msgstr "{name}，硬體"
+
+msgid "{name}, software"
+msgstr "{name}，軟體"
+
+msgid "{number} of {cap}"
+msgstr "{number}／{cap}"
+
+msgid "{productName} can ask your desktop to run its shortcuts while {productName} is not focused. Your desktop asks you to confirm and lets you pick the keys."
+msgstr "{productName} 可以要求您的桌面環境在 {productName} 不在焦點時執行其快速鍵。桌面環境會請您確認，並讓您選擇按鍵。"
+
+msgid "{productName} can no longer read your keyboard, so it listens for shortcuts through X11 instead."
+msgstr "{productName} 無法再讀取您的鍵盤，因此改為透過 X11 監聽快速鍵。"
+
+msgid "{productName} can no longer read your keyboard, so your desktop's shortcuts are used instead."
+msgstr "{productName} 無法再讀取您的鍵盤，因此改用桌面環境的快速鍵。"
+
+msgid "{productName} can no longer read your keyboard. Shortcuts only work while {productName} is focused."
+msgstr "{productName} 無法再讀取您的鍵盤。快速鍵只會在 {productName} 處於焦點時作用。"
+
+msgid "{productName} can register its shortcuts with Hyprland so they run while {productName} is not focused. You then bind the keys in your Hyprland config."
+msgstr "{productName} 可以向 Hyprland 註冊其快速鍵，讓它們在 {productName} 不在焦點時也能執行。接著請在 Hyprland 設定檔中綁定按鍵。"
+
+msgid "{productName} can't replace itself where it is. Replace it with the downloaded file."
+msgstr "{productName} 無法在目前位置取代自己。請用下載的檔案取代它。"
+
+msgid "{productName} could not install the update. Try again from the update button."
+msgstr "{productName} 無法安裝更新。請從更新按鈕再試一次。"
+
+msgid "{productName} could not reach the update service. Check your connection and try again."
+msgstr "{productName} 無法連線到更新服務。請檢查您的連線，然後再試一次。"
+
+msgid "{productName} registered its shortcuts with Hyprland. Bind them in your Hyprland config to use them while {productName} is not focused."
+msgstr "{productName} 已向 Hyprland 註冊其快速鍵。請在 Hyprland 設定檔中綁定它們，以便在 {productName} 不在焦點時使用。"
+
+msgid "{productName} restarts on {version} and puts you back in {channel}."
+msgstr "{productName} 會以 {version} 重新啟動，並讓您回到 {channel}。"
+
+msgid "{productName} spotted a possible raid here. Invites are paused — try again later."
+msgstr "{productName} 偵測到這裡可能有突襲行為。邀請已暫停 — 請稍後再試。"
+
+msgid "{productName} {version} is downloaded"
+msgstr "{productName} {version} 已下載"
+
+msgid "{received} of {published}"
+msgstr "{received}／{published}"
+
+msgid "{remaining} characters left"
+msgstr "剩餘 {remaining} 個字元"
+
+msgid "{requestedLabel} could not start: {reason}. Using {effectiveLabel} instead."
+msgstr "{requestedLabel} 無法啟動：{reason}。改用 {effectiveLabel}。"
+
+msgid "{resolvedName}'s Group"
+msgstr "{resolvedName} 的群組"
+
+msgid "{seconds, plural, one {# second ago} other {# seconds ago}}"
+msgstr "{seconds, plural, other {# 秒前}}"
+
+msgid "{seconds, plural, one {Your invite link expires in {formatted} second.} other {Your invite link expires in {formatted} seconds.}}"
+msgstr "{seconds, plural, other {您的邀請連結將在 {formatted} 秒後過期。}}"
+
+msgid "{seconds, plural, one {in # second} other {in # seconds}}"
+msgstr "{seconds, plural, other {# 秒後}}"
+
+msgid "{seconds, plural, other {Too many sign-in attempts. Try again in # seconds.}}"
+msgstr "{seconds, plural, other {登入嘗試次數過多。請在 # 秒後再試。}}"
+
+msgid "{seconds, plural, other {You're doing that too often. Try again in # seconds.}}"
+msgstr "{seconds, plural, other {您操作得太頻繁了。請在 # 秒後再試。}}"
+
+msgid "{seconds} sec"
+msgstr "{seconds} 秒"
+
+msgid "{sent} of {total}"
+msgstr "{sent}／{total}"
+
+msgid "{size}, {decoded} decoded of {received} received"
+msgstr "{size}，已接收 {received}，已解碼 {decoded}"
+
+msgid "{tooltip} — click to install {version} now"
+msgstr "{tooltip} — 按一下即可立即安裝 {version}"
+
+msgid "∞ No limit"
+msgstr "∞ 無限制"

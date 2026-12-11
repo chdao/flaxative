@@ -37,6 +37,7 @@
 //! channel or event, and the newest use in the synced usage. It lags the wall clock while
 //! nothing happens, by an amount that hardly matters for scores that halve every week.
 
+use flaxative_i18n::{msg, t};
 use std::collections::{BTreeMap, BTreeSet, HashMap, HashSet};
 use std::time::Duration;
 
@@ -1691,7 +1692,7 @@ pub fn emoji_picker(app: &App, query: &str, filter: &PickerFilter) -> EmojiPicke
         });
         model.sections.push(EmojiSection {
             id: "search".to_owned(),
-            label: "Search results".to_owned(),
+            label: t(msg!("Search results")).to_owned(),
             icon: SectionIcon::Search,
             items: matches
                 .into_iter()
@@ -1716,7 +1717,7 @@ pub fn emoji_picker(app: &App, query: &str, filter: &PickerFilter) -> EmojiPicke
     if !favorite_cells.is_empty() {
         model.sections.push(EmojiSection {
             id: "favorites".to_owned(),
-            label: "Favorited".to_owned(),
+            label: t(msg!("Favorited")).to_owned(),
             icon: SectionIcon::Favorites,
             items: favorite_cells,
             collapsed: false,
@@ -1737,7 +1738,7 @@ pub fn emoji_picker(app: &App, query: &str, filter: &PickerFilter) -> EmojiPicke
     if !frequent.is_empty() {
         model.sections.push(EmojiSection {
             id: "frequently-used".to_owned(),
-            label: "Frequently used".to_owned(),
+            label: t(msg!("Frequently used")).to_owned(),
             icon: SectionIcon::FrequentlyUsed,
             items: frequent,
             collapsed: false,
@@ -1769,7 +1770,7 @@ pub fn emoji_picker(app: &App, query: &str, filter: &PickerFilter) -> EmojiPicke
         if !items.is_empty() {
             model.sections.push(EmojiSection {
                 id: category.key().to_owned(),
-                label: category.label().to_owned(),
+                label: category_label(category).to_owned(),
                 icon: SectionIcon::Category(category),
                 items,
                 collapsed: false,
@@ -1989,4 +1990,20 @@ fn meme_attachment(meme: &FavoriteMeme) -> Attachment {
         expired: false,
         content_hash: meme.content_hash.clone(),
     }
+}
+
+/// A Unicode category's section label in the interface language (`UnicodeEmojis.ts`, the
+/// `*_DESCRIPTOR`s; [`Category::label`] is the English one).
+#[must_use]
+pub fn category_label(category: Category) -> &'static str {
+    t(match category {
+        Category::People => msg!("People"),
+        Category::Nature => msg!("Nature"),
+        Category::Food => msg!("Food & drink"),
+        Category::Activity => msg!("Activities"),
+        Category::Travel => msg!("Travel & places"),
+        Category::Objects => msg!("Objects"),
+        Category::Symbols => msg!("Symbols"),
+        Category::Flags => msg!("Flags"),
+    })
 }

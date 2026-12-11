@@ -16,7 +16,7 @@ pub fn over<'a, M: 'a>(screen: Element<'a, M>, app: &App) -> Element<'a, M> {
     // A column either way, the screen second, so that the notice coming or going leaves
     // the screen's widget state alone (#552).
     let banner: Element<'a, M> = match flaxative_core::selectors::storage_notice(app) {
-        Some(notice) => banner(notice),
+        Some(notice) => banner(flaxative_i18n::t(notice)),
         None => iced::widget::space().height(0).into(),
     };
     column![banner, screen].into()

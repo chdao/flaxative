@@ -8,7 +8,8 @@ use super::{
 };
 use crate::lenient::{lenient_default, lenient_option, lenient_vec};
 use crate::{
-    ExplicitContentFilter, MfaLevel, Permissions, Snowflake, Timestamp, VerificationLevel,
+    ContentWarningLevel, ExplicitContentFilter, MfaLevel, Permissions, Snowflake, Timestamp,
+    VerificationLevel,
 };
 
 bitflags::bitflags! {
@@ -102,6 +103,20 @@ pub struct Guild {
     pub mfa_level: MfaLevel,
     #[serde(default, deserialize_with = "lenient_default")]
     pub explicit_content_filter: ExplicitContentFilter,
+    /// The community is 18+ (`nsfw`, `S/guild/GuildResponseSchemas.ts:188`): its channels
+    /// follow it unless they or their category say otherwise.
+    #[serde(default, deserialize_with = "lenient_default")]
+    pub nsfw: bool,
+    /// The community's content warning (`content_warning_level`, `:189-192`).
+    #[serde(default, deserialize_with = "lenient_default")]
+    pub content_warning_level: ContentWarningLevel,
+    /// Its text (`content_warning_text`, `:193-196`); `None` shows the default text.
+    #[serde(
+        default,
+        deserialize_with = "lenient_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub content_warning_text: Option<String>,
     /// Feature names, kept as the server sent them (unknown ones included); see
     /// [`guild_features`](super::guild_features) for the known ones.
     #[serde(default, deserialize_with = "null_to_default")]

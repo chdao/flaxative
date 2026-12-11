@@ -1,0 +1,16 @@
+Create an account
+Instance
+https://fluxer.forked.io/
+Email
+ada@example.com
+Display name (optional)
+Ada Lovelace
+Username (optional)
+Leave blank for a random username
+Password
+
+Confirm password
+
+Create account
+Already have an account?
+Sign in

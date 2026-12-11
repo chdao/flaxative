@@ -1,0 +1,38 @@
+Search settings…
+YOUR ACCOUNT
+Profile
+Account
+Accounts
+Privacy
+Connections
+Authorized apps
+Blocked users
+Devices
+APP SETTINGS
+Appearance
+Themes
+Notifications
+Chat
+Voice & video
+Accessibility
+Language
+Shortcuts
+Desktop app
+Advanced
+DEVELOPER
+Applications
+Chat
+Display
+Media display
+When posted as links in chat
+When uploaded directly to Fluxer
+Link previews
+Show embeds and preview website links
+Reactions
+Show emoji reactions on messages
+Spoiler content
+Show spoiler content when clicked
+Always show spoiler content in channels where you have the "Manage messages" permission
+Always show spoiler content
+Input
+Turn text smileys into emoji

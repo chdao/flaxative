@@ -35,6 +35,7 @@ pub mod overview;
 use flaxative_core::menus::RelationshipButtonKind;
 use flaxative_core::selectors::profile::{ProfileAction, ProfileModalModel, ProfilePopout};
 use flaxative_core::{App, ProfileTab, SettingsTab, UserAction};
+use flaxative_i18n::{msg, t};
 use fluxer_proto::{Snowflake, UserStatus};
 use iced::widget::text::Wrapping;
 use iced::widget::text_editor::{self, Content};
@@ -747,12 +748,16 @@ fn action_buttons<'a>(header: &ProfilePopout, app: &App) -> Element<'a, Message>
     });
     let main = match header.action {
         Some(ProfileAction::EditProfile) => Some(primary_button(
-            "Edit profile",
+            t(super::profile_popout::EDIT_PROFILE),
             IconName::PencilSimple,
             Message::EditProfile,
         )),
         Some(ProfileAction::Message) => Some(primary_button(
-            if blocked { "Open DM" } else { "Message" },
+            t(if blocked {
+                msg!("Open DM")
+            } else {
+                msg!("Message")
+            }),
             IconName::ChatTeardrop,
             Message::Message(user_id),
         )),
@@ -891,7 +896,7 @@ fn user_info<'a>(
     };
     let bot = header.bot.then(|| {
         container(
-            text("BOT")
+            text(profile_popout::bot_label())
                 .size(12.0)
                 .font(FONT_SANS_SEMIBOLD)
                 .style(|theme: &Theme| text::Style {
@@ -911,7 +916,9 @@ fn user_info<'a>(
         match profile_popout::profile_chip(app, header.user_id, header.guild_id, media) {
             Some(art) => {
                 let bot_width = if header.bot {
-                    measure_text("BOT", FONT_SANS_SEMIBOLD, 12.0).ceil() + 2.0 * 5.0 + 6.0
+                    measure_text(&profile_popout::bot_label(), FONT_SANS_SEMIBOLD, 12.0).ceil()
+                        + 2.0 * 5.0
+                        + 6.0
                 } else {
                     0.0
                 };

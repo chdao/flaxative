@@ -11,6 +11,7 @@
 use flaxative_core::UserAction;
 use flaxative_core::chat::{ArchivedFilter, ForumAction};
 use flaxative_core::selectors::ForumViewModel;
+use flaxative_i18n::{msg, t};
 use fluxer_proto::{ForumLayout, ForumSortOrder};
 use iced::widget::{Column, button, column, container, row, text};
 use iced::{Center, Fill, Padding, Pixels, border};
@@ -22,25 +23,25 @@ use crate::theme::fonts::{FONT_SANS_MEDIUM, FONT_SANS_SEMIBOLD};
 use crate::theme::palette;
 
 /// `SORT_BY_DESCRIPTOR`.
-pub const SORT_BY: &str = "Sort by";
+pub const SORT_BY: &str = msg!("Sort by");
 /// `SORT_RECENT_ACTIVITY_DESCRIPTOR` (`LATEST_ACTIVITY`).
-pub const RECENTLY_ACTIVE: &str = "Recently active";
+pub const RECENTLY_ACTIVE: &str = msg!("Recently active");
 /// `SORT_CREATION_DATE_DESCRIPTOR` (`CREATION_TIME`).
-pub const DATE_POSTED: &str = "Date posted";
+pub const DATE_POSTED: &str = msg!("Date posted");
 /// `VIEW_AS_DESCRIPTOR`.
-pub const VIEW_AS: &str = "View as";
+pub const VIEW_AS: &str = msg!("View as");
 /// `LAYOUT_LIST_DESCRIPTOR`.
-pub const LIST: &str = "List";
+pub const LIST: &str = msg!("List");
 /// `LAYOUT_GALLERY_DESCRIPTOR` (`GRID`).
-pub const GALLERY: &str = "Gallery";
+pub const GALLERY: &str = msg!("Gallery");
 /// The archived-post filter's group (#780).
-pub const SHOW: &str = "Show";
+pub const SHOW: &str = msg!("Show");
 /// The pinned and active posts.
-pub const ACTIVE: &str = "Active";
+pub const ACTIVE: &str = msg!("Active");
 /// Only the archived posts.
-pub const ARCHIVED: &str = "Archived";
+pub const ARCHIVED: &str = msg!("Archived");
 /// Every post, as the original lists them.
-pub const ALL: &str = "All";
+pub const ALL: &str = msg!("All");
 
 /// `.sortPanel { min-width: 14rem; padding: 0.75rem 1rem; gap: 1rem }`.
 pub const MIN_WIDTH: f32 = 224.0;
@@ -74,15 +75,15 @@ pub type Choice = (&'static str, bool, Message);
 #[must_use]
 pub fn sections(model: &ForumViewModel) -> Vec<(&'static str, Vec<Choice>)> {
     let mut sections = vec![(
-        SORT_BY,
+        t(SORT_BY),
         vec![
             (
-                RECENTLY_ACTIVE,
+                t(RECENTLY_ACTIVE),
                 model.sort == ForumSortOrder::LatestActivity,
                 Message::SetSort(ForumSortOrder::LatestActivity),
             ),
             (
-                DATE_POSTED,
+                t(DATE_POSTED),
                 model.sort == ForumSortOrder::CreationTime,
                 Message::SetSort(ForumSortOrder::CreationTime),
             ),
@@ -90,15 +91,15 @@ pub fn sections(model: &ForumViewModel) -> Vec<(&'static str, Vec<Choice>)> {
     )];
     if model.layout_choice_visible {
         sections.push((
-            VIEW_AS,
+            t(VIEW_AS),
             vec![
                 (
-                    LIST,
+                    t(LIST),
                     model.layout != ForumLayout::Grid,
                     Message::SetLayout(ForumLayout::List),
                 ),
                 (
-                    GALLERY,
+                    t(GALLERY),
                     model.layout == ForumLayout::Grid,
                     Message::SetLayout(ForumLayout::Grid),
                 ),
@@ -107,20 +108,20 @@ pub fn sections(model: &ForumViewModel) -> Vec<(&'static str, Vec<Choice>)> {
     }
     let filter = model.archived_filter;
     sections.push((
-        SHOW,
+        t(SHOW),
         vec![
             (
-                ACTIVE,
+                t(ACTIVE),
                 filter == ArchivedFilter::Active,
                 Message::SetArchivedFilter(ArchivedFilter::Active),
             ),
             (
-                ARCHIVED,
+                t(ARCHIVED),
                 filter == ArchivedFilter::Archived,
                 Message::SetArchivedFilter(ArchivedFilter::Archived),
             ),
             (
-                ALL,
+                t(ALL),
                 filter == ArchivedFilter::All,
                 Message::SetArchivedFilter(ArchivedFilter::All),
             ),
@@ -135,9 +136,9 @@ pub fn sections(model: &ForumViewModel) -> Vec<(&'static str, Vec<Choice>)> {
 pub fn pill_label(model: &ForumViewModel) -> String {
     let base = super::toolbar::SORT_AND_VIEW;
     match model.archived_filter {
-        ArchivedFilter::Active => base.to_owned(),
-        ArchivedFilter::Archived => format!("{base} ({ARCHIVED})"),
-        ArchivedFilter::All => format!("{base} ({ALL})"),
+        ArchivedFilter::Active => t(base).to_owned(),
+        ArchivedFilter::Archived => format!("{} ({})", t(base), t(ARCHIVED)),
+        ArchivedFilter::All => format!("{} ({})", t(base), t(ALL)),
     }
 }
 

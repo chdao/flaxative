@@ -17,6 +17,7 @@ use std::sync::LazyLock;
 use flaxative_core::chat::{SearchScope, SortBy, SortOrder};
 use flaxative_core::selectors::{SearchResultsState, search_results};
 use flaxative_core::{App, MessageRecord, messages::MessageState};
+use flaxative_i18n::{msg, t, tf};
 use fluxer_proto::{ChannelType, Message as ProtoMessage, Snowflake};
 use iced::widget::text::Wrapping;
 use iced::widget::{
@@ -90,13 +91,14 @@ impl SortMode {
         }
     }
 
+    /// Its name, in the interface language.
     #[must_use]
     pub fn label(self) -> &'static str {
-        match self {
-            Self::Newest => "Newest",
-            Self::Oldest => "Oldest",
-            Self::Relevant => "Most relevant",
-        }
+        t(match self {
+            Self::Newest => msg!("Newest"),
+            Self::Oldest => msg!("Oldest"),
+            Self::Relevant => msg!("Most relevant"),
+        })
     }
 
     /// `SORT_ICON_COMPONENTS`.
@@ -121,7 +123,7 @@ pub fn scope_icon(scope: SearchScope) -> IconName {
     }
 }
 
-/// The scope menu's options for the open channel, with their labels
+/// The scope menu's options for the open channel, with their labels in the interface language
 /// (`getScopeOptionsForChannel`, `SearchScopeOptions.ts`).
 #[must_use]
 pub fn scope_options(app: &App) -> Vec<(SearchScope, &'static str)> {
@@ -137,20 +139,26 @@ pub fn scope_options(app: &App) -> Vec<(SearchScope, &'static str)> {
         });
     if dm {
         vec![
-            (SearchScope::Current, "Current DM"),
-            (SearchScope::AllDms, "All DMs"),
-            (SearchScope::OpenDms, "Open DMs"),
-            (SearchScope::All, "All DMs + communities"),
-            (SearchScope::OpenDmsAndAllGuilds, "Open DMs + communities"),
+            (SearchScope::Current, t(msg!("Current DM"))),
+            (SearchScope::AllDms, t(msg!("All DMs"))),
+            (SearchScope::OpenDms, t(msg!("Open DMs"))),
+            (SearchScope::All, t(msg!("All DMs + communities"))),
+            (
+                SearchScope::OpenDmsAndAllGuilds,
+                t(msg!("Open DMs + communities")),
+            ),
         ]
     } else {
         vec![
-            (SearchScope::Current, "Current community"),
-            (SearchScope::AllGuilds, "All communities"),
-            (SearchScope::AllDms, "All DMs only"),
-            (SearchScope::OpenDms, "Open DMs only"),
-            (SearchScope::All, "All DMs + communities"),
-            (SearchScope::OpenDmsAndAllGuilds, "Open DMs + communities"),
+            (SearchScope::Current, t(msg!("Current community"))),
+            (SearchScope::AllGuilds, t(msg!("All communities"))),
+            (SearchScope::AllDms, t(msg!("All DMs only"))),
+            (SearchScope::OpenDms, t(msg!("Open DMs only"))),
+            (SearchScope::All, t(msg!("All DMs + communities"))),
+            (
+                SearchScope::OpenDmsAndAllGuilds,
+                t(msg!("Open DMs + communities")),
+            ),
         ]
     }
 }
@@ -260,35 +268,35 @@ pub fn model(app: &App) -> PanelModel {
     let search = &app.chat.search;
     let results = search_results(app);
     let title = match results.state {
-        SearchResultsState::Results | SearchResultsState::Empty => {
-            if results.total == 1 {
-                "1 result".to_owned()
-            } else {
-                format!("{} results", results.total)
-            }
+        SearchResultsState::Results | SearchResultsState::Empty => tf!(
+            msg!("{total, plural, one {# result} other {# results}}"),
+            total = results.total
+        ),
+        SearchResultsState::Indexing => t(msg!("Indexing")).to_owned(),
+        SearchResultsState::Loading => t(msg!("Searching")).to_owned(),
+        SearchResultsState::Idle | SearchResultsState::Error => {
+            t(msg!("Search results")).to_owned()
         }
-        SearchResultsState::Indexing => "Indexing".to_owned(),
-        SearchResultsState::Loading => "Searching".to_owned(),
-        SearchResultsState::Idle | SearchResultsState::Error => "Search results".to_owned(),
     };
     let body = match results.state {
         SearchResultsState::Idle | SearchResultsState::Loading => Body::Loading,
         SearchResultsState::Indexing => Body::Indexing {
-            heading: "Indexing channel",
-            text: "We're indexing this channel for the first time. This may take a moment. \
-                   Results will appear here when ready.",
+            heading: t(msg!("Indexing channel")),
+            text: t(msg!(
+                "We're indexing this channel for the first time. This may take a moment. Results will appear here when ready."
+            )),
         },
         SearchResultsState::Empty => Body::Empty {
-            heading: "No results",
-            text: "Try a different search query.",
+            heading: t(msg!("No results")),
+            text: t(msg!("Try a different search query.")),
         },
         SearchResultsState::Error => Body::Error {
-            heading: "Error",
+            heading: t(msg!("Error")),
             text: search
                 .error
                 .clone()
                 .filter(|error| !error.is_empty())
-                .unwrap_or_else(|| "An error occurred while searching.".to_owned()),
+                .unwrap_or_else(|| t(msg!("An error occurred while searching.")).to_owned()),
         },
         SearchResultsState::Results => {
             let guild_meta = matches!(
@@ -451,7 +459,7 @@ pub(crate) fn card<'a, M: 'a>(
 /// "Jump" (`.jumpButton`, `.actionButton`): small semibold text on `--background-primary`.
 pub(crate) fn jump_button<'a, M: Clone + 'a>(on_press: M) -> Element<'a, M> {
     button(
-        text("Jump")
+        text(t(msg!("Jump")))
             .size(JUMP_SIZE)
             .line_height(Pixels(20.0))
             .font(FONT_SANS_SEMIBOLD),
@@ -490,20 +498,34 @@ pub(crate) fn state_view<'a, M: 'a>(
             .width(icon_size)
             .height(icon_size)
             .style(palette::svg::icon_muted),
-        text(heading.to_owned())
-            .size(20.0)
-            .line_height(Pixels(28.0))
-            .font(FONT_SANS_SEMIBOLD)
-            .align_x(Center),
-        text(detail.to_owned())
-            .size(14.0)
-            .line_height(Pixels(20.0))
-            .align_x(Center)
-            .style(palette::text::muted),
+        centred_line(
+            text(heading.to_owned())
+                .size(20.0)
+                .line_height(Pixels(28.0))
+                .font(FONT_SANS_SEMIBOLD)
+        ),
+        centred_line(
+            text(detail.to_owned())
+                .size(14.0)
+                .line_height(Pixels(20.0))
+                .style(palette::text::muted)
+        ),
     ]
     .spacing(4.0)
     .align_x(Center)
     .into()
+}
+
+/// `label`, a text of the interface in a column that centres its children, with its lines
+/// centred: by the text's own alignment in a left-to-right language, as before; in a
+/// right-to-left one the text keeps iced's default alignment (the column centres its box),
+/// since `align_x(Center)` on a one-line right-to-left text draws nothing in iced 0.14 (i18n
+/// plan Task 9, [`fonts::align_start`](crate::theme::fonts::align_start)).
+fn centred_line<'a, M: 'a>(label: iced::widget::Text<'a, Theme>) -> Element<'a, M> {
+    match flaxative_i18n::direction() {
+        flaxative_i18n::Direction::Ltr => label.align_x(Center).into(),
+        flaxative_i18n::Direction::Rtl => label.into(),
+    }
 }
 
 /// The panel, with the open menu over it. `ctx` draws the result cards.
@@ -522,13 +544,13 @@ pub fn view<'a>(model: &PanelModel, state: &State, ctx: CardCtx<'_>) -> Element<
         header = header
             .push(header_button(
                 scope_icon(model.scope),
-                &format!("Search scope: {}", model.scope_label),
+                &super::bar::scope_tooltip(model.scope_label),
                 Message::OpenMenu(Menu::Scope),
                 state.menu == Some(Menu::Scope),
             ))
             .push(header_button(
                 model.sort.icon(),
-                &format!("Sort mode: {}", model.sort_label),
+                &tf!(msg!("Sort mode: {label}"), label = model.sort_label),
                 Message::OpenMenu(Menu::Sort),
                 state.menu == Some(Menu::Sort),
             ));
@@ -553,7 +575,7 @@ pub fn view<'a>(model: &PanelModel, state: &State, ctx: CardCtx<'_>) -> Element<
         Body::Error { heading, text } => centred(
             column![
                 state_view(IconName::WarningCircle, 64.0, heading, text),
-                crate::widgets::button::primary("Try again").on_press(Message::Submit),
+                crate::widgets::button::primary(t(msg!("Try again"))).on_press(Message::Submit),
             ]
             .spacing(16.0)
             .align_x(Center)

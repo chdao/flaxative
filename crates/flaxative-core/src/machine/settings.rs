@@ -95,6 +95,17 @@ pub struct AccountLocal {
     pub navigation: Box<NavigationStored>,
 }
 
+impl MachineSettings {
+    /// The interface language chosen on this machine (i18n spec §5.5), kept in the
+    /// `[appearance]` table ([`AppearanceLocal::language`]); `None` while nobody chose.
+    ///
+    /// [`AppearanceLocal::language`]: crate::settings::AppearanceLocal::language
+    #[must_use]
+    pub fn language(&self) -> Option<crate::language::ChosenLanguage> {
+        self.appearance.language
+    }
+}
+
 impl AccountLocal {
     /// A new account's half: nothing stored yet but the instance it signs in to.
     #[must_use]
@@ -806,7 +817,7 @@ mod tests {
         assert_eq!(machine.appearance.system_title_bar, Some(true));
         assert_eq!(account, fresh().split().1);
         assert_eq!(LocalSettings::join(machine, account), settings);
-        assert_eq!(AppearanceKey::ALL.len(), 4);
+        assert_eq!(AppearanceKey::ALL.len(), 5);
         assert_eq!(
             AppearanceKey::parse(SYSTEM_TITLE_BAR),
             Some(AppearanceKey::SystemTitleBar)

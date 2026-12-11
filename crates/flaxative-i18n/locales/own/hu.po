@@ -1,0 +1,2752 @@
+# Machine translated for Flaxative, not reviewed by a native speaker.
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: hu\n"
+
+msgid " - Camera on"
+msgstr " - kamera bekapcsolva"
+
+msgid "\"Themes\""
+msgstr "„Témák”"
+
+msgid "#000000, rgb(...), red"
+msgstr "#000000, rgb(...), red"
+
+msgid "+{count} more"
+msgstr "+{count} további"
+
+msgid "1 to 4 letters or digits."
+msgstr "1–4 betű vagy számjegy."
+
+msgid "3 Billion Devices Run Fluxer."
+msgstr "3 milliárd eszközön fut a Fluxer."
+
+msgid "9/10 dentists recommend Fluxer."
+msgstr "10-ből 9 fogorvos a Fluxert ajánlja."
+
+msgid "A hardware encoder was expected for this codec."
+msgstr "Ehhez a kodekhez hardveres kódolóra volt szükség."
+
+msgid "A small panel shows who is in your call and who is talking while another app is in front."
+msgstr "Egy kis panel mutatja, ki van a hívásodban és ki beszél, amíg egy másik alkalmazás van előtérben."
+
+msgid "A tag has at most 4 characters."
+msgstr "Egy címke legfeljebb 4 karakterből állhat."
+
+msgid "AV1 (turned off in settings)"
+msgstr "AV1 (kikapcsolva a beállításokban)"
+
+msgid "Add Reaction"
+msgstr "Reakció hozzáadása"
+
+msgid "Add a game"
+msgstr "Játék hozzáadása"
+
+msgid "Add a shortcut"
+msgstr "Billentyűparancs hozzáadása"
+
+msgid "Add passkeys in the web app."
+msgstr "Jelszókulcsokat a webes alkalmazásban adhatsz hozzá."
+
+msgid "Add shortcut"
+msgstr "Billentyűparancs hozzáadása"
+
+msgid "Added"
+msgstr "Hozzáadva"
+
+msgid "Adjust each setting yourself: noise suppression, echo cancellation, and gain."
+msgstr "Állíts be mindent magad: zajszűrés, visszhangszűrés és erősítés."
+
+msgid "Adjust playback speed in"
+msgstr "A lejátszási sebességet itt állíthatod be:"
+
+msgid "Admins paused invites — you can't join right now."
+msgstr "Az adminok szüneteltették a meghívókat – most nem tudsz csatlakozni."
+
+msgid "After careful consideration, we have decided we did, in fact, need loading lines."
+msgstr "Alapos megfontolás után úgy döntöttünk, hogy mégiscsak szükségünk van betöltési szövegekre."
+
+msgid "Albanian (Albania)"
+msgstr "Albán (Albánia)"
+
+msgid "Always show spoiler content in channels where you have the \"Manage messages\" permission"
+msgstr "A spoilertartalom mindig legyen látható azokban a csatornákban, ahol „Üzenetek kezelése” jogosultságod van"
+
+msgid "American English"
+msgstr "Amerikai angol"
+
+msgid "Animated"
+msgstr "Animált"
+
+msgid "Animated avatars (GIF, APNG, WebP) are not available on this instance. Upload a static image instead."
+msgstr "Animált profilképek (GIF, APNG, WebP) nem érhetők el ezen a példányon. Tölts fel inkább állóképet."
+
+msgid "Another {productName} window is installing the update."
+msgstr "A frissítést egy másik {productName} ablak telepíti."
+
+msgid "Any value from 60 to 63072000 seconds."
+msgstr "Bármely érték 60 és 63072000 másodperc között."
+
+msgid "Approve only on {host}. If the page is on another address, cancel."
+msgstr "Csak a(z) {host} oldalon hagyd jóvá. Ha az oldal más címen van, szakítsd meg."
+
+msgctxt "calendar-month-short"
+msgid "Apr"
+msgstr "ápr."
+
+msgctxt "calendar-month"
+msgid "April"
+msgstr "április"
+
+msgid "Arabic (Egypt)"
+msgstr "Arab (Egyiptom)"
+
+msgid "Arabic (Saudi Arabia)"
+msgstr "Arab (Szaúd-Arábia)"
+
+msgid "Arabic (United Arab Emirates)"
+msgstr "Arab (Egyesült Arab Emírségek)"
+
+msgid "Archived"
+msgstr "Archivált"
+
+msgid "Archived posts are hidden. Start a new post, or show them below."
+msgstr "Az archivált bejegyzések rejtve vannak. Kezdj új bejegyzést, vagy jelenítsd meg őket lent."
+
+msgid "Are you sure you want to revoke the ban for {username}? They will be able to rejoin the community."
+msgstr "Biztosan visszavonod {username} kitiltását? Újra csatlakozhat majd a közösséghez."
+
+msgid "Aren't you supposed to be sleeping?"
+msgstr "Nem kéne már aludnod?"
+
+msgid "Asking the instance for a code…"
+msgstr "Kód kérése a példánytól…"
+
+msgid "Asking {host} for a sign-in code…"
+msgstr "Bejelentkezési kód kérése innen: {host}…"
+
+msgctxt "calendar-month-short"
+msgid "Aug"
+msgstr "aug."
+
+msgctxt "calendar-month"
+msgid "August"
+msgstr "augusztus"
+
+msgid "Australian English"
+msgstr "Ausztrál angol"
+
+msgid "Austrian German"
+msgstr "Osztrák német"
+
+msgid "Automatic uses the GPU your display is on, then another GPU (discrete before integrated), then the software encoder. A GPU picked here is tried alone, then the software encoder."
+msgstr "Az Automatikus először a kijelződet meghajtó GPU-t használja, aztán egy másik GPU-t (a dedikáltat az integrált előtt), végül a szoftveres kódolót. Az itt kiválasztott GPU-t önmagában próbálja, utána a szoftveres kódolót."
+
+msgid "Automatically play GIFs when Fluxer is focused"
+msgstr "GIF-ek automatikus lejátszása, amikor a Fluxer fókuszban van"
+
+msgid "Automatically screen messages for explicit content in channels not marked for mature content."
+msgstr "Üzenetek automatikus szűrése explicit tartalomra a felnőtt tartalomként meg nem jelölt csatornákban."
+
+msgid "Awning"
+msgstr "Napellenző"
+
+msgid "Background effects aren't available right now. Your camera is fully blurred until you choose \"No background\"."
+msgstr "A háttéreffektusok most nem érhetők el. A kamerád teljesen el van mosva, amíg nem választod a „Nincs háttér” lehetőséget."
+
+msgid "Background image is too large. Choose a file smaller than 10 MB."
+msgstr "A háttérkép túl nagy. Válassz 10 MB-nál kisebb fájlt."
+
+msgid "Backgrounds"
+msgstr "Hátterek"
+
+msgid "Badge"
+msgstr "Jelvény"
+
+msgid "Bangla (Bangladesh)"
+msgstr "Bengáli (Banglades)"
+
+msgid "Bangla (India)"
+msgstr "Bengáli (India)"
+
+msgid "Banner and font reset."
+msgstr "Banner és betűtípus visszaállítva."
+
+msgid "Banner blocked in this community."
+msgstr "A banner le van tiltva ebben a közösségben."
+
+msgid "Banner file is too large. Choose a file smaller than {0}."
+msgstr "A bannerfájl túl nagy. Válassz {0} alatti fájlt."
+
+msgid "Banner name"
+msgstr "Banner neve"
+
+msgid "Banners"
+msgstr "Bannerek"
+
+msgid "Banners behind names and custom name fonts in the member list."
+msgstr "Bannerek a nevek mögött és egyéni névbetűtípusok a taglistában."
+
+msgid "Banners from other communities"
+msgstr "Más közösségek bannerei"
+
+msgid "Bans"
+msgstr "Kitiltások"
+
+msgid "Belarusian (Belarus)"
+msgstr "Belarusz (Belarusz)"
+
+msgid "Block banner"
+msgstr "Banner letiltása"
+
+msgid "Block the banner “{banner}” in this community? Everyone wearing it here loses it, and unblocking it later does not give it back."
+msgstr "Letiltod a(z) „{banner}” bannert ebben a közösségben? Mindenki, aki itt viseli, elveszíti, és a későbbi feloldás sem adja vissza."
+
+msgid "Block this banner here"
+msgstr "Banner letiltása itt"
+
+msgid "Block this banner in this community? Everyone wearing it here loses it, and unblocking it later does not give it back."
+msgstr "Letiltod ezt a bannert ebben a közösségben? Mindenki, aki itt viseli, elveszíti, és a későbbi feloldás sem adja vissza."
+
+msgid "Block this member's banner here"
+msgstr "A tag bannerének letiltása itt"
+
+msgid "Blueprint"
+msgstr "Tervrajz"
+
+msgid "Borealis"
+msgstr "Sarki fény"
+
+msgid "Bottom left"
+msgstr "Bal alul"
+
+msgid "Bottom right"
+msgstr "Jobb alul"
+
+msgid "Brazilian Portuguese"
+msgstr "Brazíliai portugál"
+
+msgid "British English"
+msgstr "Brit angol"
+
+msgid "Browse…"
+msgstr "Tallózás…"
+
+msgid "Built-in banners"
+msgstr "Beépített bannerek"
+
+msgid "Built-in banners are not available on this connection right now."
+msgstr "A beépített bannerek most nem érhetők el ezen a kapcsolaton."
+
+msgid "Built-in banners aren't available to you here."
+msgstr "A beépített bannerek itt nem érhetők el számodra."
+
+msgid "Built-in banners aren't shown right now. Members see the banner below instead."
+msgstr "A beépített bannerek most nem jelennek meg. A tagok helyettük az alábbi bannert látják."
+
+msgid "Built-in shortcuts"
+msgstr "Beépített billentyűparancsok"
+
+msgid "Bulgarian (Bulgaria)"
+msgstr "Bolgár (Bulgária)"
+
+msgid "Camera capture isn't available on this system."
+msgstr "Kamerarögzítés nem érhető el ezen a rendszeren."
+
+msgid "Camera limit reached — up to {voiceChannelCameraUserLimit} people can share video in this channel."
+msgstr "Kamerakorlát elérve – ebben a csatornában legfeljebb {voiceChannelCameraUserLimit} ember oszthat meg videót."
+
+msgid "Can't reach the instance"
+msgstr "A példány nem érhető el"
+
+msgid "Canadian English"
+msgstr "Kanadai angol"
+
+msgid "Canadian French"
+msgstr "Kanadai francia"
+
+msgid "Cancelled: a browser sign-in was started on another account."
+msgstr "Megszakítva: egy másik fiókkal böngészős bejelentkezés indult."
+
+msgid "Captured"
+msgstr "Rögzítve"
+
+msgid "Carbon"
+msgstr "Karbon"
+
+msgid "Catalan (Spain)"
+msgstr "Katalán (Spanyolország)"
+
+msgid "Change in Shortcuts"
+msgstr "Módosítás a Billentyűparancsoknál"
+
+msgid "Change your password in the web app."
+msgstr "A jelszavadat a webes alkalmazásban módosíthatod."
+
+msgid "Change…"
+msgstr "Módosítás…"
+
+msgid "Channels with threads can't be converted to announcement channels."
+msgstr "Szálakat tartalmazó csatornák nem alakíthatók közleménycsatornává."
+
+msgid "Chat shortcuts"
+msgstr "Csevegési billentyűparancsok"
+
+msgid "Checking the code…"
+msgstr "Kód ellenőrzése…"
+
+msgid "Chinese (China)"
+msgstr "Kínai (Kína)"
+
+msgid "Chinese (Hong Kong SAR China)"
+msgstr "Kínai (Hongkong KKT, Kína)"
+
+msgid "Chinese (Taiwan)"
+msgstr "Kínai (Tajvan)"
+
+msgid "Choose a flag…"
+msgstr "Válassz zászlót…"
+
+msgid "Choose a sound file."
+msgstr "Válassz egy hangfájlt."
+
+msgid "Choose the time zone Fluxer uses to calculate your UTC offset for profile local time."
+msgstr "Válaszd ki az időzónát, amely alapján a Fluxer kiszámítja az UTC-eltolásodat a profilodban megjelenő helyi időhöz."
+
+msgid "Cobalt"
+msgstr "Kobalt"
+
+msgid "Communities listed in Explore must scan messages from all members. You can't change this setting while your community is listed in Explore."
+msgstr "A Felfedezésben listázott közösségeknek minden tag üzeneteit szűrniük kell. Ezt a beállítást nem módosíthatod, amíg a közösséged szerepel a Felfedezésben."
+
+msgid "Community tag"
+msgstr "Közösségi címke"
+
+msgid "Community tags"
+msgstr "Közösségi címkék"
+
+msgid "Community tags are not available on this connection right now."
+msgstr "A közösségi címkék most nem érhetők el ezen a kapcsolaton."
+
+msgid "Congratulations! This is the special rare loading screen message!"
+msgstr "Gratulálunk! Ez a különleges, ritka betöltőképernyő-üzenet!"
+
+msgid "Connecting"
+msgstr "Csatlakozás"
+
+msgid "Connecting to irc.fluxer.com:6667..."
+msgstr "Csatlakozás: irc.fluxer.com:6667..."
+
+msgid "Connection issues with {host}?"
+msgstr "Kapcsolódási problémák ezzel: {host}?"
+
+msgid "Contacting the instance…"
+msgstr "Kapcsolódás a példányhoz…"
+
+msgid "Contours"
+msgstr "Kontúrok"
+
+msgid "Copies are cleared from the clipboard after 60 seconds."
+msgstr "A másolatok 60 másodperc után törlődnek a vágólapról."
+
+msgid "Could not block the banner: {reason}"
+msgstr "Nem sikerült letiltani a bannert: {reason}"
+
+msgid "Could not open the stream's audio device."
+msgstr "Nem sikerült megnyitni a stream hangeszközét."
+
+msgid "Could not reach the instance: {detail}"
+msgstr "A példány nem érhető el: {detail}"
+
+msgid "Could not reset the banner and font: {reason}"
+msgstr "Nem sikerült visszaállítani a bannert és a betűtípust: {reason}"
+
+msgid "Could not save:"
+msgstr "Nem sikerült menteni:"
+
+msgid "Couldn't change nickname"
+msgstr "Nem sikerült módosítani a becenevet"
+
+msgid "Couldn't download the update"
+msgstr "Nem sikerült letölteni a frissítést"
+
+msgid "Couldn't download. Try again."
+msgstr "Nem sikerült letölteni. Próbáld újra."
+
+msgid "Couldn't install the update"
+msgstr "Nem sikerült telepíteni a frissítést"
+
+msgid "Couldn't load this tag. Try again in a moment."
+msgstr "Nem sikerült betölteni ezt a címkét. Próbáld újra egy kicsit később."
+
+msgid "Couldn't start signing in with your browser: could not reach the instance ({detail})."
+msgstr "Nem sikerült elindítani a böngészős bejelentkezést: a példány nem érhető el ({detail})."
+
+msgid "Couldn't start signing in with your browser: {detail}"
+msgstr "Nem sikerült elindítani a böngészős bejelentkezést: {detail}"
+
+msgid "Create an invite that never expires (Invites) to offer \"Join\" on the tag card."
+msgstr "Hozz létre egy soha le nem járó meghívót (Meghívók), hogy a címkekártyán megjelenjen a „Csatlakozás” gomb."
+
+msgid "Create events"
+msgstr "Események létrehozása"
+
+msgid "Create polls"
+msgstr "Szavazások létrehozása"
+
+msgid "Creating the account…"
+msgstr "Fiók létrehozása…"
+
+msgid "Creating the community and everything in it…"
+msgstr "A közösség és minden tartalmának létrehozása…"
+
+msgid "Crimson"
+msgstr "Bíbor"
+
+msgid "Croatian (Croatia)"
+msgstr "Horvát (Horvátország)"
+
+msgid "Cropping animated {format} files isn't supported yet. The original image will be used."
+msgstr "Animált {format} fájlok körbevágása még nem támogatott. Az eredeti képet használjuk."
+
+msgid "Current version {version} ({channel})"
+msgstr "Jelenlegi verzió: {version} ({channel})"
+
+msgid "Custom shortcuts"
+msgstr "Egyéni billentyűparancsok"
+
+msgid "Custom themes are not available in Flaxative yet."
+msgstr "Az egyéni témák még nem érhetők el a Flaxative-ban."
+
+msgid "Cut to 5:1 from the middle, as members will see it."
+msgstr "Középről 5:1 arányra vágva, ahogy a tagok látni fogják."
+
+msgid "Czech (Czechia)"
+msgstr "Cseh (Csehország)"
+
+msgid "Danish (Denmark)"
+msgstr "Dán (Dánia)"
+
+msgid "Deafen shortcut"
+msgstr "Hang kikapcsolásának billentyűparancsa"
+
+msgctxt "calendar-month-short"
+msgid "Dec"
+msgstr "dec."
+
+msgctxt "calendar-month"
+msgid "December"
+msgstr "december"
+
+msgid "Decoder"
+msgstr "Dekódoló"
+
+msgid "Default shortcuts"
+msgstr "Alapértelmezett billentyűparancsok"
+
+msgid "Delete this banner? Everyone wearing it loses it."
+msgstr "Törlöd ezt a bannert? Mindenki elveszíti, aki viseli."
+
+msgid "Delete user"
+msgstr "Felhasználó törlése"
+
+msgid "Delete your banner? It comes off in every community where you wear it."
+msgstr "Törlöd a banneredet? Minden közösségben lekerül rólad, ahol viseled."
+
+msgid "Delete {name} from your library? It stops playing wherever it is selected."
+msgstr "Törlöd a(z) {name} elemet a könyvtáradból? Mindenhol leáll a lejátszása, ahol ki van választva."
+
+msgid "Detect the games I run"
+msgstr "Az általam futtatott játékok észlelése"
+
+msgid "Detection is not available on this system."
+msgstr "Az észlelés nem érhető el ezen a rendszeren."
+
+msgid "Detection is turned off by the --no-games option."
+msgstr "Az észlelést a --no-games kapcsoló kikapcsolta."
+
+msgid "Detection is turned off for this run of Flaxative."
+msgstr "Az észlelés ki van kapcsolva a Flaxative ezen futtatására."
+
+msgid "Detection stopped after an error. Turn it off and on again to retry."
+msgstr "Az észlelés hiba miatt leállt. Kapcsold ki, majd be az újrapróbáláshoz."
+
+msgid "Development {product} ({commit})"
+msgstr "Fejlesztői {product} ({commit})"
+
+msgid "Did you know that Fluxer spelled backwards makes no sense? Why would you do that?"
+msgstr "Tudtad, hogy a Fluxer visszafelé betűzve semmi értelmeset nem jelent? Miért csinálnál ilyet?"
+
+msgid "Direct Messages"
+msgstr "Közvetlen üzenetek"
+
+msgid "Don't show {name}"
+msgstr "{name} elrejtése"
+
+msgid "Download manually"
+msgstr "Letöltés kézzel"
+
+msgid "Downloading {version}…"
+msgstr "{version} letöltése…"
+
+msgid "Downloading {version}… {percent}%"
+msgstr "{version} letöltése… {percent}%"
+
+msgid "Downloading… {percent}%"
+msgstr "Letöltés… {percent}%"
+
+msgid "Drag to reposition your avatar and use the scroll wheel or pinch to zoom. The recommended minimum size is 256×256 pixels."
+msgstr "Húzd a profilképed áthelyezéséhez, és nagyíts a görgővel vagy csippentéssel. Az ajánlott minimális méret 256×256 képpont."
+
+msgid "Drag to reposition your banner and use the scroll wheel or pinch to zoom. The recommended minimum size is 680×240 pixels (17:6)."
+msgstr "Húzd a borítóképed áthelyezéséhez, és nagyíts a görgővel vagy csippentéssel. Az ajánlott minimális méret 680×240 képpont (17:6)."
+
+msgid "Drag to reposition your banner and use the scroll wheel or pinch to zoom. The recommended minimum size is 960×540 pixels (16:9)."
+msgstr "Húzd a borítóképed áthelyezéséhez, és nagyíts a görgővel vagy csippentéssel. Az ajánlott minimális méret 960×540 képpont (16:9)."
+
+msgid "Drag to reposition your community icon and use the scroll wheel or pinch to zoom. The recommended minimum size is 256×256 pixels."
+msgstr "Húzd a közösség ikonjának áthelyezéséhez, és nagyíts a görgővel vagy csippentéssel. Az ajánlott minimális méret 256×256 képpont."
+
+msgid "Drag to reposition your group icon and use the scroll wheel or pinch to zoom. The recommended minimum size is 256×256 pixels."
+msgstr "Húzd a csoportikon áthelyezéséhez, és nagyíts a görgővel vagy csippentéssel. Az ajánlott minimális méret 256×256 képpont."
+
+msgid "Draw the unread badge on the Flaxative taskbar button in dark gray instead of red."
+msgstr "Az olvasatlan jelvény sötétszürkén jelenjen meg piros helyett a Flaxative tálcagombján."
+
+msgid "Drawn by Flaxative. People on other apps see the banner below instead."
+msgstr "A Flaxative rajzolja. Más alkalmazások felhasználói helyette az alábbi bannert látják."
+
+msgid "Dusk"
+msgstr "Alkonyat"
+
+msgid "Dutch (Netherlands)"
+msgstr "Holland (Hollandia)"
+
+msgid "Each key can run only one system-wide shortcut."
+msgstr "Minden billentyű csak egy rendszerszintű billentyűparancsot futtathat."
+
+msgid "Edit in Profile settings"
+msgstr "Szerkesztés a Profilbeállításokban"
+
+msgid "Edit shortcut"
+msgstr "Billentyűparancs szerkesztése"
+
+msgid "Email or username"
+msgstr "E-mail-cím vagy felhasználónév"
+
+msgid "Ember"
+msgstr "Parázs"
+
+msgid "Emerald"
+msgstr "Smaragd"
+
+msgid "Encoder"
+msgstr "Kódoló"
+
+msgid "Encoder preference for new screen shares. Prefer hardware uses the GPU's encoder once it has passed a self-test (experimental); Automatic uses software for now."
+msgstr "Kódolási preferencia az új képernyőmegosztásokhoz. A Hardveres kódolás előnyben a GPU kódolóját használja, miután átment egy önteszten (kísérleti); az Automatikus egyelőre szoftveres kódolást használ."
+
+msgid "Encoding GPU"
+msgstr "Kódoló GPU"
+
+msgid "End-to-end encrypted voice"
+msgstr "Végpontok közötti titkosítású hang"
+
+msgid "English (India)"
+msgstr "Angol (India)"
+
+msgid "English (Ireland)"
+msgstr "Angol (Írország)"
+
+msgid "English (New Zealand)"
+msgstr "Angol (Új-Zéland)"
+
+msgid "English (Philippines)"
+msgstr "Angol (Fülöp-szigetek)"
+
+msgid "English (Singapore)"
+msgstr "Angol (Szingapúr)"
+
+msgid "English (South Africa)"
+msgstr "Angol (Dél-afrikai Köztársaság)"
+
+msgid "English (United Kingdom)"
+msgstr "Angol (Egyesült Királyság)"
+
+msgid "English (United States)"
+msgstr "Angol (Egyesült Államok)"
+
+msgid "Enter 1 to 4 letters or digits."
+msgstr "Adj meg 1–4 betűt vagy számjegyet."
+
+msgid "Enter a date as YYYY-MM-DD HH:MM."
+msgstr "Adj meg egy dátumot ÉÉÉÉ-HH-NN ÓÓ:PP formátumban."
+
+msgid "Enter a valid username (Username#0000)."
+msgstr "Adj meg egy érvényes felhasználónevet (Felhasználónév#0000)."
+
+msgid "Enter the 6-digit code from your authenticator app or a backup code."
+msgstr "Add meg a hitelesítő alkalmazásod 6 számjegyű kódját vagy egy tartalékkódot."
+
+msgid "Enter the 6-digit code from your authenticator app or one of your backup codes."
+msgstr "Add meg a hitelesítő alkalmazásod 6 számjegyű kódját vagy az egyik tartalékkódodat."
+
+msgid "Enter the 6-digit code from your authenticator app."
+msgstr "Add meg a hitelesítő alkalmazásod 6 számjegyű kódját."
+
+msgid "Enter the address of a Fluxer instance, like https://your-instance.example."
+msgstr "Add meg egy Fluxer-példány címét, például https://your-instance.example."
+
+msgid "Estonian (Estonia)"
+msgstr "Észt (Észtország)"
+
+msgid "European Portuguese"
+msgstr "Európai portugál"
+
+msgid "European Spanish"
+msgstr "Európai spanyol"
+
+msgid "Every build that passes CI. Changes often and may break."
+msgstr "Minden build, amely átmegy a CI-n. Gyakran változik, és elromolhat."
+
+msgid "Every day I'm fluxin' it."
+msgstr "Minden áldott nap fluxolok."
+
+msgid "Every sound except voices: streams, call and notification sounds, soundboard, videos."
+msgstr "Minden hang a beszéden kívül: streamek, hívás- és értesítési hangok, hangpanel, videók."
+
+msgid "Everyone in the call"
+msgstr "Mindenki a hívásban"
+
+msgid "Everyone who joins will have: {permissions}"
+msgstr "Mindenki, aki csatlakozik, ezeket kapja: {permissions}"
+
+msgid "Everything is in flux."
+msgstr "Minden fluxusban van."
+
+msgid "Experimental on GNOME"
+msgstr "Kísérleti GNOME alatt"
+
+msgid "Failed to send"
+msgstr "Nem sikerült elküldeni"
+
+msgid "Features of this client that are not finished. They may not work with other clients."
+msgstr "A kliens még nem kész funkciói. Előfordulhat, hogy nem működnek más kliensekkel."
+
+msgctxt "calendar-month-short"
+msgid "Feb"
+msgstr "febr."
+
+msgctxt "calendar-month"
+msgid "February"
+msgstr "február"
+
+msgid "Feel that? That's Fluxer."
+msgstr "Érzed? Ez a Fluxer."
+
+msgid "Filipino (Philippines)"
+msgstr "Filippínó (Fülöp-szigetek)"
+
+msgid "Finnish (Finland)"
+msgstr "Finn (Finnország)"
+
+msgid "Flag"
+msgstr "Zászló"
+
+msgid "Flag banners are not available on this connection right now."
+msgstr "A zászlós bannerek most nem érhetők el ezen a kapcsolaton."
+
+msgid "Flags aren't available on your account right now, so this wasn't saved."
+msgstr "A zászlók most nem érhetők el a fiókodon, ezért ez nem lett mentve."
+
+msgid "Flaxative looks at the programs you are running on this computer to see whether one is a game. Nothing leaves this computer unless the next switch is on."
+msgstr "A Flaxative megnézi, milyen programok futnak ezen a számítógépen, hogy kiderüljön, játék-e valamelyik. Semmi sem hagyja el ezt a számítógépet, hacsak a következő kapcsoló nincs bekapcsolva."
+
+msgid "Flaxative runs in a sandbox (Flatpak or Snap) and cannot see the programs you run."
+msgstr "A Flaxative homokozóban (Flatpak vagy Snap) fut, és nem látja az általad futtatott programokat."
+
+msgid "Flemish"
+msgstr "Flamand"
+
+msgid "Flux capacitors use 99.99% less water than your typical AI data center!"
+msgstr "A fluxuskondenzátorok 99,99%-kal kevesebb vizet fogyasztanak, mint egy átlagos MI-adatközpont!"
+
+msgid "Fluxer Plutonium"
+msgstr "Fluxer Plutonium"
+
+msgid "Fluxer is 100% powered by flux capacitors. And furries. We don't forget about the furries."
+msgstr "A Fluxert 100%-ban fluxuskondenzátorok hajtják. Meg furryk. A furrykről sosem feledkezünk meg."
+
+msgid "For this shortcut, use a single key without Ctrl, Alt or Shift. With a combination, let go of the main key first or the shortcut can stay active."
+msgstr "Ennél a billentyűparancsnál egyetlen billentyűt használj Ctrl, Alt vagy Shift nélkül. Kombinációnál előbb a fő billentyűt engedd fel, különben a billentyűparancs aktív maradhat."
+
+msgid "Forest"
+msgstr "Erdő"
+
+msgid "Forwarded from"
+msgstr "Továbbítva innen:"
+
+msgctxt "calendar-weekday-short"
+msgid "Fr"
+msgstr "P"
+
+msgid "Frames dropped"
+msgstr "Eldobott képkockák"
+
+msgid "Freezes"
+msgstr "Fagyások"
+
+msgid "French (Belgium)"
+msgstr "Francia (Belgium)"
+
+msgid "French (France)"
+msgstr "Francia (Franciaország)"
+
+msgid "Friends & direct messages"
+msgstr "Ismerősök és közvetlen üzenetek"
+
+msgid "Game activity"
+msgstr "Játéktevékenység"
+
+msgid "Game activity settings"
+msgstr "Játéktevékenység beállításai"
+
+msgid "Game consoles: turn off HDCP in the console's settings, or the picture stays black."
+msgstr "Játékkonzolok: kapcsold ki a HDCP-t a konzol beállításaiban, különben a kép fekete marad."
+
+msgid "Game detection is not available on this system."
+msgstr "A játékészlelés nem érhető el ezen a rendszeren."
+
+msgid "Game detection is turned off by the --no-games option."
+msgstr "A játékészlelést a --no-games kapcsoló kikapcsolta."
+
+msgid "Game detection is turned off for this run of Flaxative."
+msgstr "A játékészlelés ki van kapcsolva a Flaxative ezen futtatására."
+
+msgid "Game detection stopped after an error. Turn it off and on again to retry."
+msgstr "A játékészlelés hiba miatt leállt. Kapcsold ki, majd be az újrapróbáláshoz."
+
+msgid "Games"
+msgstr "Játékok"
+
+msgid "Games you play or add appear here."
+msgstr "Az általad játszott vagy hozzáadott játékok itt jelennek meg."
+
+msgid "Gaming preset"
+msgstr "Játék előbeállítás"
+
+msgid "German (Germany)"
+msgstr "Német (Németország)"
+
+msgid "Get Plutonium to customize your tag or keep it when changing your username"
+msgstr "Szerezd meg a Plutoniumot, hogy testreszabhasd a címkédet, vagy megtarthasd a felhasználóneved megváltoztatásakor"
+
+msgid "Global shortcut"
+msgstr "Globális billentyűparancs"
+
+msgid "Gold"
+msgstr "Arany"
+
+msgid "Grape"
+msgstr "Szőlő"
+
+msgid "Graphite"
+msgstr "Grafit"
+
+msgid "Greek (Greece)"
+msgstr "Görög (Görögország)"
+
+msgid "Halftone"
+msgstr "Féltónus"
+
+msgid "Happy new year 1999!"
+msgstr "Boldog új évet, 1999!"
+
+msgid "Hardware encoder unavailable"
+msgstr "A hardveres kódoló nem érhető el"
+
+msgid "Have you considered touching grass while you wait?"
+msgstr "Gondoltál már rá, hogy várakozás közben kimenj egy kicsit a friss levegőre?"
+
+msgid "Heating up the engine."
+msgstr "Bemelegítjük a motort."
+
+msgid "Hebrew (Israel)"
+msgstr "Héber (Izrael)"
+
+msgid "Hi! I'm a loading screen!"
+msgstr "Szia! Én egy betöltőképernyő vagyok!"
+
+msgid "Hide when you got your Operator Pass"
+msgstr "Annak elrejtése, mikor kaptad az Operator Passodat"
+
+msgid "Hindi (India)"
+msgstr "Hindi (India)"
+
+msgid "Holding Shift, Ctrl or Alt blocks this shortcut. Add alternates in your system settings."
+msgstr "A Shift, Ctrl vagy Alt lenyomva tartása blokkolja ezt a billentyűparancsot. Alternatívákat a rendszerbeállításokban adhatsz hozzá."
+
+msgid "Horizontal offset"
+msgstr "Vízszintes eltolás"
+
+msgid "Hungarian (Hungary)"
+msgstr "Magyar (Magyarország)"
+
+msgid "Hyprland has no shortcut dialog. Add the lines for your Hyprland version to your Hyprland config and replace KEY with the key you want."
+msgstr "A Hyprlandnek nincs billentyűparancs-párbeszédablaka. Add hozzá a Hyprland-verziódnak megfelelő sorokat a Hyprland-konfigurációdhoz, és cseréld le a KEY-t a kívánt billentyűre."
+
+msgid "Hyprland has no shortcut dialog. Bind the keys in your Hyprland config."
+msgstr "A Hyprlandnek nincs billentyűparancs-párbeszédablaka. Rendeld hozzá a billentyűket a Hyprland-konfigurációdban."
+
+msgid "I am the one who fluxes."
+msgstr "Én vagyok az, aki fluxol."
+
+msgid "I am the word"
+msgstr "Én vagyok a szó"
+
+msgid "I have a reset link"
+msgstr "Van visszaállítási linkem"
+
+msgid "I have a reset link from an admin"
+msgstr "Van visszaállítási linkem egy admintól"
+
+msgid "Icelandic (Iceland)"
+msgstr "Izlandi (Izland)"
+
+msgid "If it smells like chicken, you're holding the soldering iron wrong."
+msgstr "Ha csirkeszagot érzel, rossz végén fogod a forrasztópákát."
+
+msgid "If no browser opened, enter the code at:"
+msgstr "Ha nem nyílt meg böngésző, írd be a kódot itt:"
+
+msgid "If you already have a reset link, from the email or from an admin, paste it here."
+msgstr "Ha már van visszaállítási linked, az e-mailből vagy egy admintól, illeszd be ide."
+
+msgid "If you want to export your data or delete your messages first, please visit User settings > Privacy before proceeding."
+msgstr "Ha előbb exportálni szeretnéd az adataidat vagy törölni az üzeneteidet, a folytatás előtt látogass el a Felhasználói beállítások > Adatvédelem menübe."
+
+msgid "Import a template"
+msgstr "Sablon importálása"
+
+msgid "In use as your camera"
+msgstr "Kameraként használatban"
+
+msgid "Indonesian (Indonesia)"
+msgstr "Indonéz (Indonézia)"
+
+msgid "Install a font for this language to see it correctly."
+msgstr "A helyes megjelenítéshez telepíts egy betűtípust ehhez a nyelvhez."
+
+msgid "Install it from the downloaded file to update {productName}."
+msgstr "Telepítsd a letöltött fájlból a(z) {productName} frissítéséhez."
+
+msgid "Install location"
+msgstr "Telepítési hely"
+
+msgid "Install updates automatically when quitting"
+msgstr "Frissítések automatikus telepítése kilépéskor"
+
+msgid "Installed"
+msgstr "Telepítve"
+
+msgid "Installing Fluxer on the nearest smart fridge..."
+msgstr "A Fluxer telepítése a legközelebbi okoshűtőre..."
+
+msgid "Installing the update…"
+msgstr "Frissítés telepítése…"
+
+msgid "Instance: {host}"
+msgstr "Példány: {host}"
+
+msgid "Invalid JSON. Paste the full response from the link above."
+msgstr "Érvénytelen JSON. Illeszd be a fenti link teljes válaszát."
+
+msgid "Invalid code."
+msgstr "Érvénytelen kód."
+
+msgid "Invalid login or password."
+msgstr "Érvénytelen bejelentkezési név vagy jelszó."
+
+msgid "Invalid or expired code."
+msgstr "Érvénytelen vagy lejárt kód."
+
+msgid "Is Fluxer an instrument? No, Fluxer is a communication platform."
+msgstr "A Fluxer hangszer? Nem, a Fluxer egy kommunikációs platform."
+
+msgid "Is Fluxer loading? Why are you asking me? I'm just a loading screen!"
+msgstr "Betölt a Fluxer? Miért tőlem kérdezed? Én csak egy betöltőképernyő vagyok!"
+
+msgid "Is this thing on?"
+msgstr "Működik ez egyáltalán?"
+
+msgid "Italian (Italy)"
+msgstr "Olasz (Olaszország)"
+
+msgid "Italian (Switzerland)"
+msgstr "Olasz (Svájc)"
+
+msgctxt "calendar-month-short"
+msgid "Jan"
+msgstr "jan."
+
+msgctxt "calendar-month"
+msgid "January"
+msgstr "január"
+
+msgid "Japanese (Japan)"
+msgstr "Japán (Japán)"
+
+msgid "Join a voice channel to play sounds."
+msgstr "Csatlakozz egy hangcsatornához a hangok lejátszásához."
+
+msgid "Join this voice channel and hear others. Denying it along with View channel for @everyone makes the channel private."
+msgstr "Csatlakozás ehhez a hangcsatornához és a többiek hallása. Ha a @everyone számára a Csatorna megtekintésével együtt megtagadod, a csatorna privát lesz."
+
+msgid "Join voice channels that require end-to-end encryption. Whether others hear you has not been verified with the other Fluxer apps. Changing this reconnects to the server."
+msgstr "Csatlakozás végpontok közötti titkosítást igénylő hangcsatornákhoz. Nincs ellenőrizve, hogy a többi Fluxer-alkalmazással hallanak-e mások. A módosítás újracsatlakoztat a szerverhez."
+
+msgid "Joined Fluxer"
+msgstr "Csatlakozott a Fluxerhez"
+
+msgctxt "calendar-month-short"
+msgid "Jul"
+msgstr "júl."
+
+msgctxt "calendar-month"
+msgid "July"
+msgstr "július"
+
+msgctxt "calendar-month-short"
+msgid "Jun"
+msgstr "jún."
+
+msgctxt "calendar-month"
+msgid "June"
+msgstr "június"
+
+msgid "Keyboard access couldn't start. Shortcuts only work while {productName} is focused."
+msgstr "A billentyűzet-hozzáférést nem sikerült elindítani. A billentyűparancsok csak akkor működnek, ha a(z) {productName} fókuszban van."
+
+msgid "Korean (South Korea)"
+msgstr "Koreai (Dél-Korea)"
+
+msgid "Latin American Spanish"
+msgstr "Latin-amerikai spanyol"
+
+msgid "Latvian (Latvia)"
+msgstr "Lett (Lettország)"
+
+msgid "Launch Flaxative at login"
+msgstr "A Flaxative indítása bejelentkezéskor"
+
+msgid "Layer received"
+msgstr "Fogadott réteg"
+
+msgid "Layers"
+msgstr "Rétegek"
+
+msgid "Left out"
+msgstr "Kihagyva"
+
+msgid "Let companion apps control your voice"
+msgstr "Társalkalmazások vezérelhetik a hangkapcsolatodat"
+
+msgid "Let members wear this community's banners elsewhere"
+msgstr "A tagok máshol is viselhetik a közösség bannereit"
+
+msgid "Let the desktop draw the window's title bar and buttons instead of the app. On by default under tiling window managers."
+msgstr "Az asztali környezet rajzolja az ablak címsorát és gombjait az alkalmazás helyett. Csempéző ablakkezelők alatt alapértelmezetten bekapcsolva."
+
+msgid "Lets {productName} read your keyboard directly. Turn this off to set up shortcuts through your desktop instead."
+msgstr "Lehetővé teszi, hogy a(z) {productName} közvetlenül olvassa a billentyűzetedet. Kapcsold ki, ha inkább az asztali környezeteden keresztül állítanád be a billentyűparancsokat."
+
+msgid "Listen to this device"
+msgstr "Az eszköz hangjának hallgatása"
+
+msgid "Lithuanian (Lithuania)"
+msgstr "Litván (Litvánia)"
+
+msgid "Loading invites…"
+msgstr "Meghívók betöltése…"
+
+msgid "Log in"
+msgstr "Bejelentkezés"
+
+msgid "Logging in…"
+msgstr "Bejelentkezés…"
+
+msgid "Login failed: {detail}"
+msgstr "Sikertelen bejelentkezés: {detail}"
+
+msgid "Malay (Malaysia)"
+msgstr "Maláj (Malajzia)"
+
+msgid "Manage events"
+msgstr "Események kezelése"
+
+msgctxt "calendar-month-short"
+msgid "Mar"
+msgstr "márc."
+
+msgctxt "calendar-month"
+msgid "March"
+msgstr "március"
+
+msgctxt "calendar-month"
+msgid "May"
+msgstr "május"
+
+msgctxt "calendar-month-short"
+msgid "May"
+msgstr "máj."
+
+msgid "May cause compatibility issues for viewers. We’re working on improving this."
+msgstr "Kompatibilitási problémákat okozhat a nézőknél. Dolgozunk a javításán."
+
+msgid "Member wasn't found in this community."
+msgstr "A tag nem található ebben a közösségben."
+
+msgid "Members can upload a banner of their own and wear it in every community that shows them. Turn this off to show only instance and community banners here. Choices are kept."
+msgstr "A tagok feltölthetnek saját bannert, és viselhetik minden olyan közösségben, amely megjeleníti őket. Kapcsold ki, ha itt csak a példány és a közösség bannereit szeretnéd megjeleníteni. A választások megmaradnak."
+
+msgid "Members can wear a banner from another community they belong to. Turn this off to show no banner from other communities here. Choices are kept."
+msgstr "A tagok viselhetik egy olyan másik közösség bannerét, amelynek tagjai. Kapcsold ki, ha itt nem szeretnél más közösségekből származó bannert megjeleníteni. A választások megmaradnak."
+
+msgid "Members can wear the flag of a country or region behind their name. Turn this off to show their banner instead here. Choices are kept."
+msgstr "A tagok viselhetik egy ország vagy régió zászlaját a nevük mögött. Kapcsold ki, ha itt inkább a bannerüket szeretnéd megjeleníteni. A választások megmaradnak."
+
+msgid "Members can wear the tag of another community after their name. Turn this off to show only this community's tag here. Choices are kept."
+msgstr "A tagok viselhetik egy másik közösség címkéjét a nevük után. Kapcsold ki, ha itt csak ennek a közösségnek a címkéjét szeretnéd megjeleníteni. A választások megmaradnak."
+
+msgid "Members can wear this community's banners behind their name in the member list, here and in the other communities they are in. Banners are cut to 5:1 from the middle."
+msgstr "A tagok viselhetik ennek a közösségnek a bannereit a nevük mögött a taglistában, itt és a többi közösségükben is. A bannerek középről 5:1 arányra vannak vágva."
+
+msgid "Members can wear this community's banners in their other communities, where people outside it see the picture. Turning this off takes them off everywhere else."
+msgstr "A tagok viselhetik ennek a közösségnek a bannereit a többi közösségükben is, ahol a kívülállók is látják a képet. Ha kikapcsolod, mindenhol máshol lekerülnek."
+
+msgid "Members can wear this community's tag after their name, in every community and in direct messages."
+msgstr "A tagok viselhetik ennek a közösségnek a címkéjét a nevük után, minden közösségben és a közvetlen üzenetekben."
+
+msgid "Members can't wear these banners here, and anyone wearing one here loses it. To block a banner, right-click a member who wears it and choose \"Block this banner here\"."
+msgstr "A tagok itt nem viselhetik ezeket a bannereket, és aki itt visel egyet, elveszíti. Banner letiltásához kattints jobb gombbal egy tagra, aki viseli, és válaszd a „Banner letiltása itt” lehetőséget."
+
+msgid "Members with \"Pin messages\" can pin messages for everyone."
+msgstr "Az „Üzenetek kitűzése” jogosultsággal rendelkező tagok mindenki számára kitűzhetnek üzeneteket."
+
+msgid "Mention @everyone?"
+msgstr "@everyone megemlítése?"
+
+msgid "Mention @here?"
+msgstr "@here megemlítése?"
+
+msgid "Message shortcuts"
+msgstr "Üzenetek billentyűparancsai"
+
+msgid "Mexican Spanish"
+msgstr "Mexikói spanyol"
+
+msgid "Mic sensitivity"
+msgstr "Mikrofonérzékenység"
+
+msgctxt "calendar-weekday-short"
+msgid "Mo"
+msgstr "H"
+
+msgid "Muted while recording"
+msgstr "Felvétel közben némítva"
+
+msgid "Muted, {audio}"
+msgstr "Némítva, {audio}"
+
+msgid "My current stream settings"
+msgstr "Jelenlegi streambeállításaim"
+
+msgid "Name banner"
+msgstr "Névbanner"
+
+msgid "Name banner — shown here when your own banner isn't"
+msgstr "Névbanner – itt jelenik meg, ha a saját bannered nem"
+
+msgid "Name banners"
+msgstr "Névbannerek"
+
+msgid "Name font"
+msgstr "Névbetűtípus"
+
+msgid "Name style"
+msgstr "Névstílus"
+
+msgid "Name to show"
+msgstr "Megjelenítendő név"
+
+msgid "Name your banner"
+msgstr "Nevezd el a banneredet"
+
+msgid "Navigation shortcuts"
+msgstr "Navigációs billentyűparancsok"
+
+msgid "Needs game detection (Privacy & safety → Game activity)"
+msgstr "Játékészlelés szükséges (Adatvédelem és biztonság → Játéktevékenység)"
+
+msgid "New: show the game you're playing"
+msgstr "Újdonság: mutasd meg, mivel játszol"
+
+msgid "Next asks {theOtherPlatform} for this template's public outline once. {theOtherPlatform} sees your IP address, as any website does. No account data is sent. You'll see what will be created before anything is."
+msgstr "A Tovább gomb egyszer lekéri a sablon nyilvános vázlatát a(z) {theOtherPlatform} platformtól. A(z) {theOtherPlatform} látja az IP-címedet, mint bármely webhely. Fiókadatot nem küldünk. Mielőtt bármi létrejönne, látni fogod, mi jön létre."
+
+msgid "Nickname, avatar, banner, bio, pronouns and accent color"
+msgstr "Becenév, profilkép, borítókép, bemutatkozás, névmások és kiemelőszín"
+
+msgid "Nightly"
+msgstr "Éjszakai"
+
+msgid "No Notifications"
+msgstr "Nincsenek értesítések"
+
+msgid "No badge"
+msgstr "Nincs jelvény"
+
+msgid "No banners are blocked."
+msgstr "Nincs letiltott banner."
+
+msgid "No country or region matches."
+msgstr "Nincs egyező ország vagy régió."
+
+msgid "No data available"
+msgstr "Nincs elérhető adat"
+
+msgid "No game detected"
+msgstr "Nincs észlelt játék"
+
+msgid "No invisible or formatting characters."
+msgstr "Láthatatlan vagy formázó karakterek nélkül."
+
+msgid "No invite"
+msgstr "Nincs meghívó"
+
+msgid "No keycaps, circled letters or struck-through letters."
+msgstr "Billentyűsapkás, bekarikázott vagy áthúzott betűk nélkül."
+
+msgid "No picture from this device. Check that the source is on and that HDCP is off."
+msgstr "Nincs kép erről az eszközről. Ellenőrizd, hogy a forrás be van-e kapcsolva, és a HDCP ki van-e kapcsolva."
+
+msgid "No running program matches."
+msgstr "Nincs egyező futó program."
+
+msgid "No running programs to add."
+msgstr "Nincs hozzáadható futó program."
+
+msgid "No shortcut is set to work system-wide."
+msgstr "Egyetlen billentyűparancs sincs rendszerszintűre állítva."
+
+msgid "No shortcut set"
+msgstr "Nincs beállított billentyűparancs"
+
+msgid "No soldering skills required!"
+msgstr "Nem kell hozzá forrasztani tudni!"
+
+msgid "No stable release yet"
+msgstr "Még nincs stabil kiadás"
+
+msgid "No thanks"
+msgstr "Köszönöm, nem"
+
+msgid "None of your communities has a tag yet."
+msgstr "Egyik közösségednek sincs még címkéje."
+
+msgid "Norwegian Bokmål (Norway)"
+msgstr "Norvég bokmål (Norvégia)"
+
+msgid "Not available in Flaxative yet."
+msgstr "Még nem érhető el a Flaxative-ban."
+
+msgid "Not available in a development build."
+msgstr "Fejlesztői buildben nem érhető el."
+
+msgid "Not shown over games in exclusive fullscreen. Use borderless or windowed mode."
+msgstr "Kizárólagos teljes képernyős játékok felett nem jelenik meg. Használj keret nélküli vagy ablakos módot."
+
+msgid "Not shown while you are invisible"
+msgstr "Nem jelenik meg, amíg láthatatlan vagy"
+
+msgctxt "calendar-month-short"
+msgid "Nov"
+msgstr "nov."
+
+msgctxt "calendar-month"
+msgid "November"
+msgstr "november"
+
+msgid "Now"
+msgstr "Most"
+
+msgid "Now supports sending messages over the Internet!"
+msgstr "Mostantól interneten keresztül is küldhetsz üzeneteket!"
+
+msgid "Nu är det dags för en fika."
+msgstr "Nu är det dags för en fika."
+
+msgid "Ocean"
+msgstr "Óceán"
+
+msgctxt "calendar-month-short"
+msgid "Oct"
+msgstr "okt."
+
+msgctxt "calendar-month"
+msgid "October"
+msgstr "október"
+
+msgid "Offer 'Stream <game>' while I'm in a voice channel"
+msgstr "A „<game> streamelése” felajánlása, amikor hangcsatornában vagyok"
+
+msgid "On KDE Plasma, push-to-talk through your desktop can let go when you press another key. For dependable push-to-talk, turn on direct input device access."
+msgstr "KDE Plasmán az asztali környezeten keresztüli adásgomb elengedődhet, ha egy másik billentyűt nyomsz meg. A megbízható adásgombhoz kapcsold be a közvetlen bemeneti eszközhozzáférést."
+
+msgid "On, {audio}"
+msgstr "Be, {audio}"
+
+msgid "On, {bitrate}, {audio}"
+msgstr "Be, {bitrate}, {audio}"
+
+msgid "One account's saved data could not be read, so its drafts and preferences won't be saved this time. Everything else is saved. Flaxative will try again the next time it starts."
+msgstr "Egy fiók mentett adatait nem sikerült beolvasni, ezért a piszkozatai és beállításai ezúttal nem lesznek mentve. Minden más mentésre kerül. A Flaxative a következő indításkor újra megpróbálja."
+
+msgid "One or more files you're trying to upload exceed the maximum size limit of {maxSizeFormatted} per file. This limit is configured by your instance administrator."
+msgstr "Egy vagy több feltölteni kívánt fájl meghaladja a fájlonkénti {maxSizeFormatted} maximális méretet. Ezt a korlátot a példány adminisztrátora állítja be."
+
+msgid "Only available for an installed build."
+msgstr "Csak telepített buildben érhető el."
+
+msgid "Only letters and digits (no spaces, punctuation or emoji)."
+msgstr "Csak betűk és számjegyek (szóköz, írásjel és emoji nélkül)."
+
+msgid "Only people speaking"
+msgstr "Csak a beszélők"
+
+msgid "Only report what you honestly believe breaks the rules. Misusing reports goes against our"
+msgstr "Csak azt jelentsd, amiről őszintén úgy gondolod, hogy sérti a szabályokat. A jelentésekkel való visszaélés sérti a"
+
+msgid "Only while Flaxative is not focused"
+msgstr "Csak amikor a Flaxative nincs fókuszban"
+
+msgid "Only while a game is running"
+msgstr "Csak amikor fut egy játék"
+
+msgid "Only you can see this"
+msgstr "Csak te látod ezt"
+
+msgid "Only you can see this — this server does not support game activity"
+msgstr "Csak te látod ezt – ez a szerver nem támogatja a játéktevékenységet"
+
+msgid "Open folder"
+msgstr "Mappa megnyitása"
+
+msgid "Open template document"
+msgstr "Sablondokumentum megnyitása"
+
+msgid "Open the set-up again: the secret is gone."
+msgstr "Nyisd meg újra a beállítást: a titkos kulcs elveszett."
+
+msgid "Opens your system's screen sharing dialog"
+msgstr "Megnyitja a rendszer képernyőmegosztási párbeszédablakát"
+
+msgid "Other people can only see your current UTC offset when you choose to share profile local time. They do not see your exact time zone identifier, such as America/New_York. Fluxer stores that identifier only so the offset can update automatically when daylight saving time changes."
+msgstr "Mások csak a jelenlegi UTC-eltolásodat láthatják, ha a profilodban megosztod a helyi idődet. A pontos időzóna-azonosítódat (például America/New_York) nem látják. A Fluxer csak azért tárolja ezt az azonosítót, hogy az eltolás automatikusan frissüljön a nyári időszámítás változásakor."
+
+msgid "Other settings"
+msgstr "Egyéb beállítások"
+
+msgid "Others see 'Playing <game>' and since when. For Steam games, Flaxative also tells the server which Steam game it is, so its icon can be shown. Nothing else is sent."
+msgstr "Mások látják, hogy „Játszik: <game>”, és hogy mióta. Steames játékoknál a Flaxative azt is közli a szerverrel, melyik Steam-játékról van szó, hogy megjelenhessen az ikonja. Semmi mást nem küld."
+
+msgid "Others see 'Playing <game>' and since when. Nothing else is sent."
+msgstr "Mások látják, hogy „Játszik: <game>”, és hogy mióta. Semmi mást nem küld."
+
+msgid "Overlay"
+msgstr "Átfedés"
+
+msgid "Packets lost"
+msgstr "Elveszett csomagok"
+
+msgid "Paste a {theOtherPlatform} template link to import its structure into a new community."
+msgstr "Illessz be egy sablonlinket a(z) {theOtherPlatform} platformról, hogy a szerkezetét egy új közösségbe importáld."
+
+msgid "Paste from clipboard"
+msgstr "Beillesztés a vágólapról"
+
+msgid "Paste the password reset link an admin of this instance gave you."
+msgstr "Illeszd be a jelszó-visszaállító linket, amelyet a példány egyik adminja adott neked."
+
+msgid "Path to an MP3, OGG, M4A or WAV file, or drop one here"
+msgstr "Egy MP3, OGG, M4A vagy WAV fájl elérési útja, vagy húzz ide egyet"
+
+msgid "Pause preview when Fluxer isn’t focused"
+msgstr "Előnézet szüneteltetése, amikor a Fluxer nincs fókuszban"
+
+msgid "Pearl"
+msgstr "Gyöngyház"
+
+msgid "People using the web app don't see game activity yet."
+msgstr "A webes alkalmazás felhasználói még nem látják a játéktevékenységet."
+
+msgid "People who already loaded it may still have a copy."
+msgstr "Akik már betöltötték, még rendelkezhetnek másolattal."
+
+msgid "Permissions Fluxer doesn't have: {listed}"
+msgstr "Jogosultságok, amelyek a Fluxerben nincsenek: {listed}"
+
+msgid "Personal Notes"
+msgstr "Személyes jegyzetek"
+
+msgid "Personal name banners are not available on this connection right now."
+msgstr "A személyes névbannerek most nem érhetők el ezen a kapcsolaton."
+
+msgid "Pick a date after the after date."
+msgstr "Válassz az „után” dátumnál későbbi dátumot."
+
+msgid "Pick a program that is running now. Flaxative shows it as a game whenever it runs."
+msgstr "Válassz egy most futó programot. A Flaxative játékként jeleníti meg, valahányszor fut."
+
+msgid "Playing"
+msgstr "Játszik"
+
+msgid "Playing {name}"
+msgstr "Játszik: {name}"
+
+msgid "Please do not the Fluxer."
+msgstr "Kérlek, ne a Fluxer."
+
+msgid "Please enjoy this loading quote while you wait."
+msgstr "Kérjük, élvezd ezt a betöltési idézetet, amíg vársz."
+
+msgid "Please enter a URL."
+msgstr "Adj meg egy URL-t."
+
+msgid "Please fill out this field."
+msgstr "Töltsd ki ezt a mezőt."
+
+msgid "Polish (Poland)"
+msgstr "Lengyel (Lengyelország)"
+
+msgid "Pong!"
+msgstr "Pong!"
+
+msgid "Posts show up here once they are archived."
+msgstr "A bejegyzések az archiválásuk után jelennek meg itt."
+
+msgid "Prefer hardware (experimental)"
+msgstr "Hardveres kódolás előnyben (kísérleti)"
+
+msgid "Press a key or mouse button to bind. Escape cancels."
+msgstr "Nyomj meg egy billentyűt vagy egérgombot a hozzárendeléshez. Az Esc megszakítja."
+
+msgid "Press a shortcut…"
+msgstr "Nyomj meg egy billentyűkombinációt…"
+
+msgid "Preview of your banner, cut to 5:1 from the middle"
+msgstr "A bannered előnézete, középről 5:1 arányra vágva"
+
+msgid "Push-to-talk only works while {productName} is focused because your desktop didn't set up system-wide shortcuts."
+msgstr "Az adásgomb csak akkor működik, ha a(z) {productName} fókuszban van, mert az asztali környezeted nem állította be a rendszerszintű billentyűparancsokat."
+
+msgid "Push-to-talk only works while {productName} is focused until you set up system-wide shortcuts."
+msgstr "Az adásgomb csak akkor működik, ha a(z) {productName} fókuszban van, amíg be nem állítod a rendszerszintű billentyűparancsokat."
+
+msgid "Quality limit"
+msgstr "Minőségkorlát"
+
+msgid "Read messages aloud with a lifelike voice that runs on this device. The voice model (92 MB) downloads the first time it is needed."
+msgstr "Üzenetek felolvasása élethű hangon, amely ezen az eszközön fut. A hangmodell (92 MB) az első használatkor töltődik le."
+
+msgid "Reading the picture…"
+msgstr "Kép beolvasása…"
+
+msgid "Reading the statistics…"
+msgstr "Statisztikák beolvasása…"
+
+msgid "Recipients will be taken to"
+msgstr "A címzettek ide jutnak:"
+
+msgid "Registration is currently closed. Use a registration link from an admin to create an account."
+msgstr "A regisztráció jelenleg zárva van. Fiók létrehozásához használj egy admintól kapott regisztrációs linket."
+
+msgid "Reject"
+msgstr "Elutasítás"
+
+msgid "Releases marked stable by hand."
+msgstr "Kézzel stabilnak jelölt kiadások."
+
+msgid "Remember to hydrate! Or don't, I'm not the boss of you."
+msgstr "Ne felejts el inni! Vagy ne, nem én vagyok a főnököd."
+
+msgid "Remove account"
+msgstr "Fiók eltávolítása"
+
+msgid "Remove built-in banner"
+msgstr "Beépített banner eltávolítása"
+
+msgid "Remove flag"
+msgstr "Zászló eltávolítása"
+
+msgid "Remove tag"
+msgstr "Címke eltávolítása"
+
+msgid "Remove the followed channels posting here before converting it to an announcement channel."
+msgstr "Mielőtt közleménycsatornává alakítod, távolítsd el az ide közzétevő követett csatornákat."
+
+msgid "Remove these from @everyone"
+msgstr "Ezek eltávolítása a @everyone szerepkörből"
+
+msgid "Remove this account"
+msgstr "Ennek a fióknak az eltávolítása"
+
+msgid "Remove when you first bought {product} from your badge"
+msgstr "Annak eltávolítása a jelvényedről, mikor szerezted meg először ezt: {product}"
+
+msgid "Remove {name}"
+msgstr "{name} eltávolítása"
+
+msgid "Removed Herobrine."
+msgstr "Herobrine eltávolítva."
+
+msgid "Replace…"
+msgstr "Csere…"
+
+msgid "Replacing…"
+msgstr "Csere folyamatban…"
+
+msgid "Requires Plutonium"
+msgstr "Plutonium szükséges"
+
+msgid "Reset banner and font"
+msgstr "Banner és betűtípus visszaállítása"
+
+msgid "Reset banner, font and flag"
+msgstr "Banner, betűtípus és zászló visszaállítása"
+
+msgid "Resetting your password…"
+msgstr "Jelszó visszaállítása…"
+
+msgid "Restart"
+msgstr "Újraindítás"
+
+msgid "Restart to update?"
+msgstr "Újraindítod a frissítéshez?"
+
+msgid "Revoked ban for {username}"
+msgstr "{username} kitiltása visszavonva"
+
+msgid "Roles with Administrator: {roles}"
+msgstr "Adminisztrátor jogosultságú szerepkörök: {roles}"
+
+msgid "Romanian (Romania)"
+msgstr "Román (Románia)"
+
+msgid "Round trip"
+msgstr "Oda-vissza idő"
+
+msgid "Run the installer once to install {productName}; after that it updates itself."
+msgstr "Futtasd egyszer a telepítőt a(z) {productName} telepítéséhez; utána magától frissül."
+
+msgid "Russian (Russia)"
+msgstr "Orosz (Oroszország)"
+
+msgctxt "calendar-weekday-short"
+msgid "Sa"
+msgstr "Szo"
+
+msgid "Same as output device"
+msgstr "Ugyanaz, mint a kimeneti eszköz"
+
+msgid "Save without it"
+msgstr "Mentés nélküle"
+
+msgid "Save without the flag"
+msgstr "Mentés zászló nélkül"
+
+msgid "Saved to Downloads:"
+msgstr "Mentve a Letöltések mappába:"
+
+msgid "Saved:"
+msgstr "Mentve:"
+
+msgid "Search countries and regions"
+msgstr "Országok és régiók keresése"
+
+msgid "Search emoji"
+msgstr "Emojik keresése"
+
+msgid "Search running programs"
+msgstr "Futó programok keresése"
+
+msgid "See this channel. Denying it for @everyone makes the channel private."
+msgstr "A csatorna megtekintése. Ha a @everyone számára megtagadod, a csatorna privát lesz."
+
+msgid "Send voice messages"
+msgstr "Hangüzenetek küldése"
+
+msgid "Sensitivity"
+msgstr "Érzékenység"
+
+msgctxt "calendar-month-short"
+msgid "Sep"
+msgstr "szept."
+
+msgctxt "calendar-month"
+msgid "September"
+msgstr "szeptember"
+
+msgid "Serbian (Serbia)"
+msgstr "Szerb (Szerbia)"
+
+msgid "Set voice channel status"
+msgstr "Hangcsatorna állapotának beállítása"
+
+msgid "Set your time zone once so Fluxer can keep your UTC offset current when daylight saving time changes. Other people can only see your UTC offset, not your exact time zone identifier."
+msgstr "Állítsd be egyszer az időzónádat, hogy a Fluxer naprakészen tarthassa az UTC-eltolásodat a nyári időszámítás változásakor. Mások csak az UTC-eltolásodat látják, a pontos időzóna-azonosítódat nem."
+
+msgid "Share a capture device…"
+msgstr "Rögzítőeszköz megosztása…"
+
+msgid "Sharp text at 720p, up to 30 FPS"
+msgstr "Éles szöveg 720p-ben, legfeljebb 30 FPS"
+
+msgid "Sharp text at up to 4K, up to 15 FPS"
+msgstr "Éles szöveg legfeljebb 4K-ban, legfeljebb 15 FPS"
+
+msgid "Shortcut badges"
+msgstr "Billentyűparancs-jelvények"
+
+msgid "Shortcut conflicts"
+msgstr "Billentyűparancs-ütközések"
+
+msgid "Shortcuts are paused while recording."
+msgstr "A billentyűparancsok felvétel közben szünetelnek."
+
+msgid "Shortcuts don't reach a window running as administrator unless Flaxative runs as administrator too."
+msgstr "A billentyűparancsok nem jutnak el a rendszergazdaként futó ablakokhoz, hacsak a Flaxative is nem rendszergazdaként fut."
+
+msgid "Show"
+msgstr "Megjelenítés"
+
+msgid "Show a preview"
+msgstr "Előnézet megjelenítése"
+
+msgid "Show a voice overlay over games"
+msgstr "Hangátfedés megjelenítése játékok felett"
+
+msgid "Show all ({count})"
+msgstr "Összes megjelenítése ({count})"
+
+msgid "Show all changes"
+msgstr "Összes változás megjelenítése"
+
+msgid "Show archived posts"
+msgstr "Archivált bejegyzések megjelenítése"
+
+msgid "Show as activity"
+msgstr "Megjelenítés tevékenységként"
+
+msgid "Show banners from other communities"
+msgstr "Más közösségek bannereinek megjelenítése"
+
+msgid "Show camera and stream marks"
+msgstr "Kamera- és streamjelzések megjelenítése"
+
+msgid "Show community tags"
+msgstr "Közösségi címkék megjelenítése"
+
+msgid "Show fewer changes"
+msgstr "Kevesebb változás megjelenítése"
+
+msgid "Show flag banners"
+msgstr "Zászlós bannerek megjelenítése"
+
+msgid "Show how long I've been playing"
+msgstr "Annak megjelenítése, mióta játszom"
+
+msgid "Show in screen captures"
+msgstr "Megjelenítés képernyőfelvételeken"
+
+msgid "Show keyboard shortcuts list"
+msgstr "Billentyűparancsok listájának megjelenítése"
+
+msgid "Show large"
+msgstr "Nagy méretű megjelenítés"
+
+msgid "Show less"
+msgstr "Kevesebb megjelenítése"
+
+msgid "Show member name styles"
+msgstr "Tagok névstílusainak megjelenítése"
+
+msgid "Show members' own banners"
+msgstr "Tagok saját bannereinek megjelenítése"
+
+msgid "Show myself"
+msgstr "Saját magam megjelenítése"
+
+msgid "Show other communities' tags"
+msgstr "Más közösségek címkéinek megjelenítése"
+
+msgid "Show the ID of each voice connection next to people in calls and in voice channels. With it off, each device is named by its type instead."
+msgstr "Minden hangkapcsolat azonosítójának megjelenítése a hívásokban és hangcsatornákban lévők mellett. Kikapcsolva minden eszköz a típusa szerint kap nevet."
+
+msgid "Show the full-color Flaxative icon instead of a monochrome one that matches your taskbar."
+msgstr "A színes Flaxative-ikon megjelenítése a tálcádhoz illő egyszínű helyett."
+
+msgid "Show what I'm playing to others"
+msgstr "Annak megjelenítése másoknak, mivel játszom"
+
+msgid "Show when someone joins or leaves"
+msgstr "Megjelenítés, amikor valaki csatlakozik vagy kilép"
+
+msgid "Showing or sharing video"
+msgstr "Videó megjelenítése vagy megosztása"
+
+msgid "Showing {displayed} of {totalCount, plural, one {{total} total member} other {{total} total members}}"
+msgstr "{displayed} megjelenítve, összesen {totalCount, plural, one {{total} tag} other {{total} tag}}"
+
+msgid "Sign in at {host} in your browser and approve this app. Check that the page shows this code:"
+msgstr "Jelentkezz be a böngésződben itt: {host}, és hagyd jóvá ezt az alkalmazást. Ellenőrizd, hogy az oldalon ez a kód látható:"
+
+msgid "Skip the system leave notice — nobody gets pinged."
+msgstr "A rendszer kilépési értesítésének kihagyása – senki sem kap értesítést."
+
+msgid "Slovak (Slovakia)"
+msgstr "Szlovák (Szlovákia)"
+
+msgid "Slovenian (Slovenia)"
+msgstr "Szlovén (Szlovénia)"
+
+msgid "Slow down — wait a moment before trying again."
+msgstr "Lassíts – várj egy kicsit, mielőtt újra próbálkozol."
+
+msgid "Slow mode lowered to 6 hours in {count, plural, one {# channel} other {# channels}}"
+msgstr "A lassú mód 6 órára csökkentve {count, plural, one {# csatornában} other {# csatornában}}"
+
+msgid "Smooth 30 FPS at up to 720p"
+msgstr "Folyamatos 30 FPS legfeljebb 720p-ig"
+
+msgid "Smooth 60 FPS at up to 1440p"
+msgstr "Folyamatos 60 FPS legfeljebb 1440p-ig"
+
+msgid "Some name fonts are off for now: Flaxative did not close properly the last two times it showed them."
+msgstr "Néhány névbetűtípus egyelőre ki van kapcsolva: a Flaxative az utolsó két alkalommal nem zárult be megfelelően, amikor megjelenítette őket."
+
+msgid "Sound file"
+msgstr "Hangfájl"
+
+msgid "Sound file must be {size} MB or smaller."
+msgstr "A hangfájl legfeljebb {size} MB lehet."
+
+msgid "Sound must be an MP3, OGG, M4A or WAV file."
+msgstr "A hangnak MP3, OGG, M4A vagy WAV fájlnak kell lennie."
+
+msgid "Sound name must be between {min} and {max} characters."
+msgstr "A hang nevének {min} és {max} karakter közöttinek kell lennie."
+
+msgid "Sound uploaded."
+msgstr "Hang feltöltve."
+
+msgid "Sounds and streams output device"
+msgstr "Hangok és streamek kimeneti eszköze"
+
+msgid "Space City"
+msgstr "Space City"
+
+msgid "Spanish (Argentina)"
+msgstr "Spanyol (Argentína)"
+
+msgid "Spanish (Chile)"
+msgstr "Spanyol (Chile)"
+
+msgid "Spanish (Colombia)"
+msgstr "Spanyol (Kolumbia)"
+
+msgid "Spanish (United States)"
+msgstr "Spanyol (Egyesült Államok)"
+
+msgid "Speak"
+msgstr "Beszéd"
+
+msgid "Speak now. Press Stop when you are done — you can trim afterwards."
+msgstr "Beszélj most. Ha végeztél, nyomd meg a Leállítás gombot – utána megvághatod."
+
+msgid "Stable"
+msgstr "Stabil"
+
+msgid "Stable ({0})"
+msgstr "Stabil ({0})"
+
+msgid "Starfield"
+msgstr "Csillagmező"
+
+msgid "Steam app {id}"
+msgstr "Steam-alkalmazás: {id}"
+
+msgid "Stop showing games"
+msgstr "Játékok megjelenítésének leállítása"
+
+msgid "Stream button"
+msgstr "Stream gomb"
+
+msgid "Stream details"
+msgstr "Stream részletei"
+
+msgid "Stream hidden"
+msgstr "Stream elrejtve"
+
+msgid "Stream the game I'm playing"
+msgstr "Az éppen játszott játékom streamelése"
+
+msgid "Stream with"
+msgstr "Streamelés ezzel:"
+
+msgid "Stream {name}"
+msgstr "{name} streamelése"
+
+msgid "Streaming privacy is on."
+msgstr "Az adatvédelem streameléskor be van kapcsolva."
+
+msgid "String length must be between 1 and 100 characters."
+msgstr "A szöveg hossza 1 és 100 karakter között lehet."
+
+msgid "String length must be between 8 and 256 characters."
+msgstr "A szöveg hossza 8 és 256 karakter között lehet."
+
+msgctxt "calendar-weekday-short"
+msgid "Su"
+msgstr "V"
+
+msgid "Sunset"
+msgstr "Naplemente"
+
+msgid "Suppress @everyone and @here"
+msgstr "@everyone és @here mellőzése"
+
+msgid "Swedish (Finland)"
+msgstr "Svéd (Finnország)"
+
+msgid "Swedish (Sweden)"
+msgstr "Svéd (Svédország)"
+
+msgid "Swiss French"
+msgstr "Svájci francia"
+
+msgid "Swiss High German"
+msgstr "Svájci felnémet"
+
+msgid "Switch to"
+msgstr "Váltás erre:"
+
+msgid "Sync shortcuts"
+msgstr "Billentyűparancsok szinkronizálása"
+
+msgid "Synthwave"
+msgstr "Synthwave"
+
+msgid "System-wide shortcuts"
+msgstr "Rendszerszintű billentyűparancsok"
+
+msgid "System-wide shortcuts are on."
+msgstr "A rendszerszintű billentyűparancsok be vannak kapcsolva."
+
+msgid "System-wide shortcuts could not be set up."
+msgstr "Nem sikerült beállítani a rendszerszintű billentyűparancsokat."
+
+msgid "Tag text"
+msgstr "Címke szövege"
+
+msgid "Take this member's banner and name font off in this community? They can choose them again."
+msgstr "Leveszed ennek a tagnak a bannerét és névbetűtípusát ebben a közösségben? Később újra kiválaszthatja őket."
+
+msgid "Take {member}'s banner and name font off in this community? They can choose them again."
+msgstr "Leveszed {member} bannerét és névbetűtípusát ebben a közösségben? Később újra kiválaszthatja őket."
+
+msgid "Template link"
+msgstr "Sablonlink"
+
+msgid "Templates hold no messages, members, emoji, stickers or server icon."
+msgstr "A sablonok nem tartalmaznak üzeneteket, tagokat, emojikat, matricákat vagy szerverikont."
+
+msgctxt "calendar-weekday-short"
+msgid "Th"
+msgstr "Cs"
+
+msgid "Thai (Thailand)"
+msgstr "Thai (Thaiföld)"
+
+msgid "That badge isn't a single emoji. Pick another one."
+msgstr "Ez a jelvény nem egyetlen emoji. Válassz másikat."
+
+msgid "That banner is no longer available."
+msgstr "Ez a banner már nem érhető el."
+
+msgid "That banner or font is no longer available."
+msgstr "Ez a banner vagy betűtípus már nem érhető el."
+
+msgid "That community has no tag any more."
+msgstr "Annak a közösségnek már nincs címkéje."
+
+msgid "That emoji isn't one of this community's any more. Pick another badge."
+msgstr "Az az emoji már nem ennek a közösségnek az emojija. Válassz másik jelvényt."
+
+msgid "The URL includes your access token. Regenerating the token disconnects apps that use the current one."
+msgstr "Az URL tartalmazza a hozzáférési tokenedet. A token újragenerálása leválasztja a jelenlegit használó alkalmazásokat."
+
+msgid "The community was created, but Flaxative couldn't check that everything in the template is in it."
+msgstr "A közösség létrejött, de a Flaxative nem tudta ellenőrizni, hogy a sablon minden eleme benne van-e."
+
+msgid "The community was created, but not everything in the template is in it: {channels} of {expectedChannels} channels and {roles} of {expectedRoles} roles (@everyone included)."
+msgstr "A közösség létrejött, de a sablon nem minden eleme került bele: {channels}/{expectedChannels} csatorna és {roles}/{expectedRoles} szerepkör (a @everyone-t is beleértve)."
+
+msgid "The community wasn't created: {reason} Nothing was created, so you can try again."
+msgstr "A közösség nem jött létre: {reason} Semmi sem jött létre, így újra próbálkozhatsz."
+
+msgid "The download did not match the release and was deleted."
+msgstr "A letöltés nem egyezett a kiadással, ezért törölve lett."
+
+msgid "The encoder of the GPU picked under Encoding GPU couldn't start for this screen share, so it uses the software encoder."
+msgstr "A Kódoló GPU alatt kiválasztott GPU kódolója nem tudott elindulni ehhez a képernyőmegosztáshoz, ezért a szoftveres kódolót használja."
+
+msgid "The game's name"
+msgstr "A játék neve"
+
+msgid "The hardware encoder couldn't start for this screen share, so it uses the software encoder. Prefer hardware works like Automatic for now."
+msgstr "A hardveres kódoló nem tudott elindulni ehhez a képernyőmegosztáshoz, ezért a szoftveres kódolót használja. A Hardveres kódolás előnyben egyelőre úgy működik, mint az Automatikus."
+
+msgid "The hardware encoder failed its check or stopped working, so this screen share uses another encoder (the software encoder if no other works). To always use the software encoder, set Encoder path to Prefer software under Settings → Advanced → Media → Screen share encoder controls."
+msgstr "A hardveres kódoló nem ment át az ellenőrzésen vagy leállt, ezért ez a képernyőmegosztás másik kódolót használ (a szoftveres kódolót, ha más nem működik). Ha mindig a szoftveres kódolót szeretnéd használni, állítsd a Kódolóútvonalat Szoftveres kódolás előnyben értékre itt: Beállítások → Speciális → Média → Képernyőmegosztás kódolóvezérlői."
+
+msgid "The hardware encoder was given up: {reason}."
+msgstr "A hardveres kódolót feladtuk: {reason}."
+
+msgid "The instance's answer to the browser sign-in was not understood."
+msgstr "A példány válasza a böngészős bejelentkezésre nem volt értelmezhető."
+
+msgid "The language changed on this device, but your account could not be updated."
+msgstr "A nyelv megváltozott ezen az eszközön, de a fiókodat nem sikerült frissíteni."
+
+msgid "The name must be between 2 and 32 characters."
+msgstr "A névnek 2 és 32 karakter között kell lennie."
+
+msgid "The natural voice couldn't start on this device."
+msgstr "A természetes hang nem tudott elindulni ezen az eszközön."
+
+msgid "The overlay could not start."
+msgstr "Az átfedést nem sikerült elindítani."
+
+msgid "The overlay does not work in a gamescope session (Steam Deck Game Mode) yet."
+msgstr "Az átfedés még nem működik gamescope-munkamenetben (Steam Deck Game Mode)."
+
+msgid "The overlay is not available on GNOME."
+msgstr "Az átfedés nem érhető el GNOME alatt."
+
+msgid "The overlay is turned off by the --no-overlay option."
+msgstr "Az átfedést a --no-overlay kapcsoló kikapcsolta."
+
+msgid "The overlay is turned off for this run of Flaxative."
+msgstr "Az átfedés ki van kapcsolva a Flaxative ezen futtatására."
+
+msgid "The overlay stopped after an error: {reason}. Turn it off and on again to retry."
+msgstr "Az átfedés hiba miatt leállt: {reason}. Kapcsold ki, majd be az újrapróbáláshoz."
+
+msgid "The overlay stopped after an internal error."
+msgstr "Az átfedés belső hiba miatt leállt."
+
+msgid "The real Fluxer was the friends we made along the way."
+msgstr "Az igazi Fluxer a barátok voltak, akiket útközben szereztünk."
+
+msgid "The server didn't answer, so the community may or may not have been created. Check your community list before trying again."
+msgstr "A szerver nem válaszolt, így lehet, hogy a közösség létrejött, de az is lehet, hogy nem. Mielőtt újra próbálkozol, nézd meg a közösséglistádat."
+
+msgid "The server refused this tag. Check the text, and pick an invite that never expires and has no use limit."
+msgstr "A szerver elutasította ezt a címkét. Ellenőrizd a szöveget, és válassz egy soha le nem járó, használati korlát nélküli meghívót."
+
+msgid "The sign-in request expired before your browser approved it. Start again."
+msgstr "A bejelentkezési kérés lejárt, mielőtt a böngésződ jóváhagyta volna. Kezdd újra."
+
+msgid "The small community tag after members' names, everywhere they are shown."
+msgstr "A kis közösségi címke a tagok neve után, mindenhol, ahol megjelennek."
+
+msgid "The stream's audio device was disconnected."
+msgstr "A stream hangeszköze leválasztódott."
+
+msgid "The tag card shows \"Join\" with this invite."
+msgstr "A címkekártyán ezzel a meghívóval jelenik meg a „Csatlakozás” gomb."
+
+msgid "The update could not be downloaded. Try again from the update button when your connection is stable."
+msgstr "A frissítést nem sikerült letölteni. Próbáld újra a frissítés gombbal, amikor stabil a kapcsolatod."
+
+msgid "The username {tag} is already taken. Continuing will reroll your tag automatically."
+msgstr "A(z) {tag} felhasználónév már foglalt. Ha folytatod, a címkéd automatikusan újragenerálódik."
+
+msgid "The window follows {label}."
+msgstr "Az ablak ezt követi: {label}."
+
+msgid "The {channel} channel is at {latest}; you stay on {current} until it passes it."
+msgstr "A(z) {channel} csatorna jelenleg a(z) {latest} verziónál tart; a(z) {current} verziónál maradsz, amíg meg nem haladja azt."
+
+msgid "Their own banner is blocked here, and so is any picture they upload in its place."
+msgstr "A saját bannere itt le van tiltva, ahogy minden kép is, amelyet helyette feltölt."
+
+msgid "There are no active posts"
+msgstr "Nincsenek aktív bejegyzések"
+
+msgid "There are no archived posts"
+msgstr "Nincsenek archivált bejegyzések"
+
+msgid "There is no cloud... only other people's computers."
+msgstr "Nincs felhő... csak mások számítógépei."
+
+msgid "There isn't enough free disk space to download the voice model, so your system voice is used for now."
+msgstr "Nincs elég szabad lemezterület a hangmodell letöltéséhez, ezért egyelőre a rendszerhangodat használjuk."
+
+msgid "These banner settings are not available on this connection right now."
+msgstr "Ezek a bannerbeállítások most nem érhetők el ezen a kapcsolaton."
+
+msgid "This account's second factor ({methods}) is one this app cannot ask for here. Sign in with your browser instead: select “Sign in with your browser” below."
+msgstr "A fiók második faktora ({methods}) olyan, amelyet ez az alkalmazás itt nem tud bekérni. Jelentkezz be inkább a böngésződdel: válaszd lent a „Bejelentkezés böngészővel” lehetőséget."
+
+msgid "This account's second factor is a passkey or security key, which this app cannot use here. Recover the account in the web app, in your browser; then sign in here with “Sign in with your browser”."
+msgstr "A fiók második faktora jelszókulcs vagy biztonsági kulcs, amelyet ez az alkalmazás itt nem tud használni. Állítsd helyre a fiókot a webes alkalmazásban, a böngésződben; aztán jelentkezz be itt a „Bejelentkezés böngészővel” lehetőséggel."
+
+msgid "This account's second factor is a passkey or security key, which this app cannot use here. Sign in with your browser instead: select “Sign in with your browser” below, and your browser will ask for your passkey."
+msgstr "A fiók második faktora jelszókulcs vagy biztonsági kulcs, amelyet ez az alkalmazás itt nem tud használni. Jelentkezz be inkább a böngésződdel: válaszd lent a „Bejelentkezés böngészővel” lehetőséget, és a böngésződ kérni fogja a jelszókulcsodat."
+
+msgid "This app stopped checking whether your browser approved the sign-in. Your code still works. {stalled}"
+msgstr "Az alkalmazás abbahagyta annak ellenőrzését, hogy a böngésződ jóváhagyta-e a bejelentkezést. A kódod továbbra is érvényes. {stalled}"
+
+msgid "This category already contains the maximum of 50 channels."
+msgstr "Ez a kategória már elérte a maximális 50 csatornát."
+
+msgid "This channel requires end-to-end encryption, which is experimental in this client. Enable it in Advanced settings."
+msgstr "Ez a csatorna végpontok közötti titkosítást igényel, ami ebben a kliensben kísérleti. Engedélyezd a Speciális beállításokban."
+
+msgid "This community"
+msgstr "Ez a közösség"
+
+msgid "This community already has {count, plural, one {# sound} other {# sounds}}."
+msgstr "Ennek a közösségnek már {count, plural, one {# hangja} other {# hangja}} van."
+
+msgid "This community blocks that banner."
+msgstr "Ez a közösség letiltja azt a bannert."
+
+msgid "This community blocks this banner."
+msgstr "Ez a közösség letiltja ezt a bannert."
+
+msgid "This community blocks your banner."
+msgstr "Ez a közösség letiltja a banneredet."
+
+msgid "This community has no banners yet."
+msgstr "Ennek a közösségnek még nincsenek bannerei."
+
+msgid "This community has reached its maximum member limit and is not accepting new members at this time."
+msgstr "Ez a közösség elérte a maximális taglétszámot, és jelenleg nem fogad új tagokat."
+
+msgid "This community is not available."
+msgstr "Ez a közösség nem érhető el."
+
+msgid "This community no longer has a tag."
+msgstr "Ennek a közösségnek már nincs címkéje."
+
+msgid "This community's banners could not be loaded."
+msgstr "A közösség bannereit nem sikerült betölteni."
+
+msgid "This copy of {productName} was not started from an AppImage, so it can't update itself. Use the downloaded AppImage instead."
+msgstr "A(z) {productName} nem AppImage-ből lett elindítva, ezért nem tudja frissíteni magát. Használd inkább a letöltött AppImage-et."
+
+msgid "This desktop doesn't offer system-wide shortcuts. Push-to-talk only works while {productName} is focused."
+msgstr "Ez az asztali környezet nem kínál rendszerszintű billentyűparancsokat. Az adásgomb csak akkor működik, ha a(z) {productName} fókuszban van."
+
+msgid "This desktop doesn't offer system-wide shortcuts. Shortcuts still work while {productName} is focused."
+msgstr "Ez az asztali környezet nem kínál rendszerszintű billentyűparancsokat. A billentyűparancsok továbbra is működnek, amíg a(z) {productName} fókuszban van."
+
+msgid "This desktop offers no way to show a window above a game."
+msgstr "Ez az asztali környezet nem teszi lehetővé, hogy egy ablak játék felett jelenjen meg."
+
+msgid "This device has no video format Flaxative can read."
+msgstr "Ennek az eszköznek nincs olyan videoformátuma, amelyet a Flaxative olvasni tud."
+
+msgid "This device is being streamed. Stop the stream to use it as your camera."
+msgstr "Ez az eszköz éppen streamelve van. Állítsd le a streamet, hogy kameraként használhasd."
+
+msgid "This feature cannot be toggled."
+msgstr "Ez a funkció nem kapcsolható be vagy ki."
+
+msgid "This file is longer than 10 minutes. Only its first 10 minutes can be trimmed."
+msgstr "Ez a fájl 10 percnél hosszabb. Csak az első 10 perce vágható."
+
+msgid "This image could not be loaded."
+msgstr "Ezt a képet nem sikerült betölteni."
+
+msgid "This instance asked for a captcha check that the client could not complete. Try again; if it keeps failing, the instance may use a captcha this client does not support."
+msgstr "Ez a példány olyan captcha-ellenőrzést kért, amelyet a kliens nem tudott teljesíteni. Próbáld újra; ha továbbra is sikertelen, lehet, hogy a példány olyan captchát használ, amelyet ez a kliens nem támogat."
+
+msgid "This instance does not offer signing in with a browser."
+msgstr "Ez a példány nem kínál böngészős bejelentkezést."
+
+msgid "This instance does not publish a web address this app can open, so sign-in cannot be handed to a browser."
+msgstr "Ez a példány nem tesz közzé olyan webcímet, amelyet ez az alkalmazás meg tud nyitni, így a bejelentkezés nem adható át böngészőnek."
+
+msgid "This instance has no soundboard."
+msgstr "Ennek a példánynak nincs hangpanelje."
+
+msgid "This instance says its API is at {api}, not at the address this app talks to, so sign-in cannot be handed to a browser safely. Instances that serve their API on a separate address are not supported for browser sign-in."
+msgstr "Ez a példány azt jelzi, hogy az API-ja itt van: {api}, nem azon a címen, amellyel ez az alkalmazás kommunikál, így a bejelentkezés nem adható át biztonságosan böngészőnek. A külön címen API-t kiszolgáló példányok nem támogatottak a böngészős bejelentkezéshez."
+
+msgid "This instance's browser sign-in is too old to be used safely. Ask its administrator to update it."
+msgstr "Ennek a példánynak a böngészős bejelentkezése túl régi a biztonságos használathoz. Kérd meg az adminisztrátorát, hogy frissítse."
+
+msgid "This instance's web app at {host} could not be confirmed as this instance's, so sign-in cannot be handed to a browser. For an administrator: {host} must serve the instance's discovery document (/api/.well-known/fluxer) naming this instance's API."
+msgstr "A példány webes alkalmazásáról ({host}) nem sikerült megerősíteni, hogy ehhez a példányhoz tartozik, így a bejelentkezés nem adható át böngészőnek. Adminisztrátoroknak: a(z) {host} címnek ki kell szolgálnia a példány felderítési dokumentumát (/api/.well-known/fluxer), amely megnevezi a példány API-ját."
+
+msgid "This is a development build. It does not update itself."
+msgstr "Ez egy fejlesztői build. Nem frissíti magát."
+
+msgid "This is a new login location. The instance sent you an e-mail: open the link in it to authorize this IP address, then log in again."
+msgstr "Ez egy új bejelentkezési hely. A példány küldött neked egy e-mailt: nyisd meg a benne lévő linket az IP-cím engedélyezéséhez, majd jelentkezz be újra."
+
+msgid "This isn't a password reset link. Paste the whole link."
+msgstr "Ez nem jelszó-visszaállító link. Illeszd be a teljes linket."
+
+msgid "This picture has no preview. It can still be uploaded."
+msgstr "Ennek a képnek nincs előnézete. Ettől még feltölthető."
+
+msgid "This reset link is for another instance ({host}). Open it on that instance's sign-in screen."
+msgstr "Ez a visszaállító link egy másik példányhoz tartozik ({host}). Nyisd meg annak a példánynak a bejelentkezési képernyőjén."
+
+msgid "This server does not support game activity. Games are still detected for the stream button and the overlay."
+msgstr "Ez a szerver nem támogatja a játéktevékenységet. A játékok észlelése továbbra is működik a stream gombhoz és az átfedéshez."
+
+msgid "This system does not let Flaxative see the programs you run."
+msgstr "Ez a rendszer nem engedi, hogy a Flaxative lássa az általad futtatott programokat."
+
+msgid "This version of {productName} is too old to update itself. Install the new version from the downloaded file."
+msgstr "A(z) {productName} ezen verziója túl régi ahhoz, hogy frissítse magát. Telepítsd az új verziót a letöltött fájlból."
+
+msgid "This voice channel has reached its user limit. Try again later or join a different channel."
+msgstr "Ez a hangcsatorna elérte a felhasználói korlátját. Próbáld újra később, vagy csatlakozz egy másik csatornához."
+
+msgid "This will remove the saved session for this account, and the drafts and other settings this computer keeps for it."
+msgstr "Ez eltávolítja a fiókhoz mentett munkamenetet, valamint a piszkozatokat és egyéb beállításokat, amelyeket ez a számítógép tárol hozzá."
+
+msgid "This will revoke access for the selected {appCount, plural, one {application} other {applications}}. They will no longer be able to access your account."
+msgstr "Ez visszavonja a kiválasztott {appCount, plural, one {alkalmazás} other {alkalmazások}} hozzáférését. Többé nem férnek hozzá a fiókodhoz."
+
+msgid "This {theOtherPlatform} template is too large to import."
+msgstr "Ez a sablon a(z) {theOtherPlatform} platformról túl nagy az importáláshoz."
+
+msgid "Timeout can't be longer than 365 days from now."
+msgstr "Az időkorlát nem lehet hosszabb 365 napnál a mostani időponttól."
+
+msgid "To connect or not to connect, that is the question."
+msgstr "Kapcsolódni vagy nem kapcsolódni, ez itt a kérdés."
+
+msgid "To transfer ownership, go to Community settings > Overview and use the transfer ownership option."
+msgstr "A tulajdonjog átruházásához lépj a Közösség beállításai > Áttekintés részhez, és használd a tulajdonjog átruházása lehetőséget."
+
+msgid "Today"
+msgstr "Ma"
+
+msgid "Toggle voice overlay"
+msgstr "Hangátfedés be/ki"
+
+msgid "Toggle with {shortcut}"
+msgstr "Be/ki: {shortcut}"
+
+msgid "Too many accents on one letter."
+msgstr "Túl sok ékezet egy betűn."
+
+msgid "Too many sign-in attempts. Try again in a few minutes."
+msgstr "Túl sok bejelentkezési kísérlet. Próbáld újra néhány perc múlva."
+
+msgid "Tooltip shortcuts"
+msgstr "Billentyűparancsok a buboréksúgókban"
+
+msgid "Top left"
+msgstr "Bal felül"
+
+msgid "Top right"
+msgstr "Jobb felül"
+
+msgctxt "calendar-weekday-short"
+msgid "Tu"
+msgstr "K"
+
+msgid "Turkish (Türkiye)"
+msgstr "Török (Törökország)"
+
+msgid "Turned off in Windows settings."
+msgstr "Kikapcsolva a Windows beállításaiban."
+
+msgid "Turned off in your desktop's autostart settings."
+msgstr "Kikapcsolva az asztali környezet automatikus indítási beállításaiban."
+
+msgid "Two-factor authentication is required."
+msgstr "Kétlépcsős azonosítás szükséges."
+
+msgid "Ukrainian (Ukraine)"
+msgstr "Ukrán (Ukrajna)"
+
+msgid "Unable to decrypt loading quote."
+msgstr "A betöltési idézet visszafejtése nem sikerült."
+
+msgid "Unavailable"
+msgstr "Nem érhető el"
+
+msgid "Unfortunately, it doesn't run on regular unleaded gasoline. It requires something with a little more kick. Plutonium."
+msgstr "Sajnos nem megy sima ólommentes benzinnel. Valami ütősebb kell neki. Plutonium."
+
+msgid "Unknown User"
+msgstr "Ismeretlen felhasználó"
+
+msgid "Unknown banner"
+msgstr "Ismeretlen banner"
+
+msgid "Update channel"
+msgstr "Frissítési csatorna"
+
+msgid "Update failed"
+msgstr "Sikertelen frissítés"
+
+msgid "Update {appName} now"
+msgstr "{appName} frissítése most"
+
+msgid "Updates are not available on this platform."
+msgstr "A frissítések nem érhetők el ezen a platformon."
+
+msgid "Updates download in the background and install when you quit {productName}. Off: they download and install only when you click the update button."
+msgstr "A frissítések a háttérben töltődnek le, és a(z) {productName} bezárásakor települnek. Kikapcsolva: csak akkor töltődnek le és települnek, ha a frissítés gombra kattintasz."
+
+msgid "Updating… {percent}%"
+msgstr "Frissítés… {percent}%"
+
+msgid "Upload banner…"
+msgstr "Banner feltöltése…"
+
+msgid "Uploading..."
+msgstr "Feltöltés..."
+
+msgid "Uploading…"
+msgstr "Feltöltés…"
+
+msgid "Use @everyone/@here and @roles"
+msgstr "@everyone/@here és @szerepkörök használata"
+
+msgid "Use activities"
+msgstr "Tevékenységek használata"
+
+msgid "Use application commands"
+msgstr "Alkalmazásparancsok használata"
+
+msgid "Use external apps"
+msgstr "Külső alkalmazások használata"
+
+msgid "Use headphones, or your microphone will pick it up."
+msgstr "Használj fejhallgatót, különben a mikrofonod felveszi."
+
+msgid "Use in all communities"
+msgstr "Használat minden közösségben"
+
+msgid "Use in all my communities"
+msgstr "Használat az összes közösségemben"
+
+msgid "Use the system title bar"
+msgstr "A rendszer címsorának használata"
+
+msgid "Used when your GPU encodes AV1 and every viewer can play it."
+msgstr "Akkor használatos, ha a GPU-d AV1-ben kódol, és minden néző le tudja játszani."
+
+msgid "User Settings"
+msgstr "Felhasználói beállítások"
+
+msgid "User starts streaming"
+msgstr "Felhasználó elkezd streamelni"
+
+msgid "User stops streaming"
+msgstr "Felhasználó befejezi a streamelést"
+
+msgid "Username must be 32 characters or fewer"
+msgstr "A felhasználónév legfeljebb 32 karakter lehet"
+
+msgid "Version {version} is available"
+msgstr "Elérhető a(z) {version} verzió"
+
+msgid "Version {version} is ready: restart to update"
+msgstr "A(z) {version} verzió kész: indítsd újra a frissítéshez"
+
+msgid "Vertical offset"
+msgstr "Függőleges eltolás"
+
+msgid "Vietnamese (Vietnam)"
+msgstr "Vietnámi (Vietnám)"
+
+msgid "View monetization analytics"
+msgstr "Monetizációs elemzések megtekintése"
+
+msgid "View server insights"
+msgstr "Szerverstatisztikák megtekintése"
+
+msgid "Virtual background"
+msgstr "Virtuális háttér"
+
+msgid "Voice and video shortcuts"
+msgstr "Hang- és videó-billentyűparancsok"
+
+msgid "Voice detection"
+msgstr "Hangészlelés"
+
+msgid "Wait between messages. Members with \"Bypass slowmode\" can bypass this."
+msgstr "Várakozás az üzenetek között. A „Lassú mód megkerülése” jogosultsággal rendelkező tagok megkerülhetik ezt."
+
+msgid "Wait, hold on, I'm not ready yet!"
+msgstr "Várj, várj, még nem állok készen!"
+
+msgid "Waiting for your browser…"
+msgstr "Várakozás a böngésződre…"
+
+msgctxt "calendar-weekday-short"
+msgid "We"
+msgstr "Sze"
+
+msgid "Wear it here"
+msgstr "Viselés itt"
+
+msgid "Wear the tag of one of your communities after your name, everywhere."
+msgstr "Viseld valamelyik közösséged címkéjét a neved után, mindenhol."
+
+msgid "Welcome back to 2015!"
+msgstr "Üdv újra 2015-ben!"
+
+msgid "What's new in {installed}"
+msgstr "Újdonságok: {installed}"
+
+msgid "When"
+msgstr "Mikor"
+
+msgid "When off, the overlay hides while you share a screen from Flaxative; on Wayland, during every share, since the system picker does not say whether you chose a screen or a window. When on, it stays, and viewers of a whole-screen share see it; window shares never include it. On Linux, other apps that record your whole screen will include the overlay."
+msgstr "Kikapcsolva az átfedés elrejtőzik, amíg a Flaxative-ból osztod meg a képernyődet; Waylanden minden megosztás alatt, mivel a rendszer választója nem jelzi, hogy képernyőt vagy ablakot választottál. Bekapcsolva megmarad, és a teljes képernyős megosztás nézői látják; az ablakmegosztások sosem tartalmazzák. Linuxon a teljes képernyőt rögzítő más alkalmazások felvételein is megjelenik az átfedés."
+
+msgid "When off, the overlay hides while you share your screen from Flaxative. Other apps that record your screen will include it."
+msgstr "Kikapcsolva az átfedés elrejtőzik, amíg a Flaxative-ból osztod meg a képernyődet. A képernyődet rögzítő más alkalmazások felvételein megjelenik."
+
+msgid "When off, the overlay is left out of screenshots, recordings and screen shares, Flaxative's and other apps'."
+msgstr "Kikapcsolva az átfedés kimarad a képernyőképekből, felvételekből és képernyőmegosztásokból, a Flaxative-éiból és más alkalmazásokéiból is."
+
+msgid "When uploaded directly to Fluxer"
+msgstr "Ha közvetlenül a Fluxerre van feltöltve"
+
+msgid "Whenever I am in a call"
+msgstr "Amikor hívásban vagyok"
+
+msgid "While push-to-talk is on, your shortcut controls your microphone, so the mute button is disabled."
+msgstr "Amíg az adásgomb be van kapcsolva, a billentyűparancs vezérli a mikrofonodat, ezért a némítás gomb le van tiltva."
+
+msgid "While this is on, Flaxative reads the names of the programs running on this computer every 15 seconds to look for OBS or XSplit. It is off until you turn it on."
+msgstr "Amíg ez be van kapcsolva, a Flaxative 15 másodpercenként beolvassa a számítógépen futó programok nevét, hogy OBS-t vagy XSplitet keressen. Addig ki van kapcsolva, amíg be nem kapcsolod."
+
+msgid "Worn by {count}"
+msgstr "Viseli: {count}"
+
+msgid "Ya like Jazz?"
+msgstr "Szereted a jazzt?"
+
+msgid "Yesterday"
+msgstr "Tegnap"
+
+msgid "You are about to transfer ownership of this community to {name}. This action is irreversible and you will lose all owner privileges."
+msgstr "Hamarosan átruházod a közösség tulajdonjogát neki: {name}. Ez a művelet visszafordíthatatlan, és elveszíted az összes tulajdonosi jogosultságodat."
+
+msgid "You are not in any community yet."
+msgstr "Még nem vagy tagja egyetlen közösségnek sem."
+
+msgid "You can change this once you're connected again."
+msgstr "Ezt akkor módosíthatod, ha újra csatlakoztál."
+
+msgid "You can pick a dark or light theme and change colors and quick CSS in "
+msgstr "Sötét vagy világos témát választhatsz, és módosíthatod a színeket és a gyors CSS-t itt: "
+
+msgid "You can try again now."
+msgstr "Most már újra próbálkozhatsz."
+
+msgid "You can't wear a community tag on this instance."
+msgstr "Ezen a példányon nem viselhetsz közösségi címkét."
+
+msgid "You don't have the permissions required to perform this action."
+msgstr "Nincs meg a művelet végrehajtásához szükséges jogosultságod."
+
+msgid "You must enable 2FA on your account before requiring it for moderators."
+msgstr "Mielőtt a moderátorok számára kötelezővé tennéd, engedélyezned kell a kétlépcsős azonosítást a fiókodon."
+
+msgid "You need Manage Community to change its tag."
+msgstr "A címke módosításához Közösség kezelése jogosultság szükséges."
+
+msgid "You need the \"Manage channels\" permission to edit these permissions."
+msgstr "Ezeknek a jogosultságoknak a szerkesztéséhez „Csatornák kezelése” jogosultság szükséges."
+
+msgid "You need the \"Manage roles\" permission to edit these permissions"
+msgstr "Ezeknek a jogosultságoknak a szerkesztéséhez „Szerepkörök kezelése” jogosultság szükséges"
+
+msgid "You need the \"Manage roles\" permission to edit these permissions."
+msgstr "Ezeknek a jogosultságoknak a szerkesztéséhez „Szerepkörök kezelése” jogosultság szükséges."
+
+msgid "You need two-factor authentication enabled to perform this action."
+msgstr "A művelet végrehajtásához engedélyezett kétlépcsős azonosítás szükséges."
+
+msgid "You're doing that too often. Try again in a moment."
+msgstr "Túl gyakran próbálkozol. Próbáld újra egy kicsit később."
+
+msgid "You're doing that too often. Try again {when}."
+msgstr "Túl gyakran próbálkozol. Próbáld újra {when}."
+
+msgid "You're not a member of that community any more."
+msgstr "Már nem vagy tagja annak a közösségnek."
+
+msgid "You're up to date"
+msgstr "Minden naprakész"
+
+msgid "You're up to date — {current}"
+msgstr "Minden naprakész – {current}"
+
+msgid "You've reached the end"
+msgstr "Elérted a végét"
+
+msgid "You've reached the maximum number of communities you can join ({maxCount, plural, one {{max} community} other {{max} communities}}). Leave a community before joining another one."
+msgstr "Elérted a csatlakozható közösségek maximális számát ({maxCount, plural, one {{max} közösség} other {{max} közösség}}). Lépj ki egy közösségből, mielőtt egy újhoz csatlakozol."
+
+msgid "You've reached the maximum number of personal name banners."
+msgstr "Elérted a személyes névbannerek maximális számát."
+
+msgid "You've reached the maximum of {maxChannels} category channels."
+msgstr "Elérted a kategóriacsatornák maximális számát ({maxChannels})."
+
+msgid "You've reached the maximum of {maxChannels} community channels."
+msgstr "Elérted a közösségi csatornák maximális számát ({maxChannels})."
+
+msgid "You've reached the maximum of {maxRoles} community roles."
+msgstr "Elérted a közösségi szerepkörök maximális számát ({maxRoles})."
+
+msgid "You've reached the maximum of {max} backgrounds. Remove one to add a new background."
+msgstr "Elérted a hátterek maximális számát ({max}). Új háttér hozzáadásához távolíts el egyet."
+
+msgid "You've reached this voice channel's connection limit."
+msgstr "Elérted ennek a hangcsatornának a kapcsolódási korlátját."
+
+msgid "Your banner"
+msgstr "A bannered"
+
+msgid "Your banner could not be loaded."
+msgstr "A banneredet nem sikerült betölteni."
+
+msgid "Your banner, animated"
+msgstr "A bannered, animálva"
+
+msgid "Your camera is being used by another app. Close it and try again."
+msgstr "A kamerádat egy másik alkalmazás használja. Zárd be, és próbáld újra."
+
+msgid "Your camera was disconnected."
+msgstr "A kamerád leválasztódott."
+
+msgid "Your community profile couldn't be loaded."
+msgstr "A közösségi profilodat nem sikerült betölteni."
+
+msgid "Your desktop didn't set up system-wide shortcuts."
+msgstr "Az asztali környezeted nem állította be a rendszerszintű billentyűparancsokat."
+
+msgid "Your desktop does not report a reduced motion preference, so use the switch below."
+msgstr "Az asztali környezeted nem jelez csökkentett mozgásra vonatkozó beállítást, ezért használd az alábbi kapcsolót."
+
+msgid "Your desktop has no system tray. On GNOME, install the AppIndicator extension."
+msgstr "Az asztali környezetednek nincs értesítési területe. GNOME alatt telepítsd az AppIndicator bővítményt."
+
+msgid "Your desktop runs these shortcuts even while {productName} is not focused."
+msgstr "Az asztali környezeted akkor is futtatja ezeket a billentyűparancsokat, amikor a(z) {productName} nincs fókuszban."
+
+msgid "Your flag shows where communities show flag banners."
+msgstr "A zászlód ott jelenik meg, ahol a közösségek megjelenítik a zászlós bannereket."
+
+msgid "Your instance doesn't allow personal banners on your account right now. It isn't shown anywhere."
+msgstr "A példányod jelenleg nem engedélyez személyes bannert a fiókodon. Sehol sem jelenik meg."
+
+msgid "Your new banner replaces this one in every community where you wear it."
+msgstr "Az új bannered lecseréli ezt minden közösségben, ahol viseled."
+
+msgid "Your odds of landing on this particular loading quote were 1 in 40."
+msgstr "1 a 40-hez volt az esélye, hogy pont ezt a betöltési idézetet kapod."
+
+msgid "Your old banner is still being removed. Try again in a moment."
+msgstr "A régi bannered eltávolítása még folyamatban van. Próbáld újra egy kicsit később."
+
+msgid "Your password was changed. This account signs in with a security key, which this app cannot use yet: sign in with your new password in the web app, or on a device where your security key works."
+msgstr "A jelszavad megváltozott. Ez a fiók biztonsági kulccsal jelentkezik be, amelyet ez az alkalmazás még nem tud használni: jelentkezz be az új jelszavaddal a webes alkalmazásban, vagy egy olyan eszközön, ahol a biztonsági kulcsod működik."
+
+msgid "Your screen share stops and does not come back by itself: share again after the restart."
+msgstr "A képernyőmegosztásod leáll, és nem indul újra magától: az újraindítás után oszd meg újra."
+
+msgid "Your session has expired. Log in again."
+msgstr "A munkameneted lejárt. Jelentkezz be újra."
+
+msgid "Your settings could not be read or updated, so nothing you change now will be saved, and if you sign in again you will have to sign in at the next start too. Flaxative will try again the next time it starts."
+msgstr "A beállításaidat nem sikerült beolvasni vagy frissíteni, ezért semmi, amit most módosítasz, nem lesz mentve, és ha újra bejelentkezel, a következő indításkor is be kell majd jelentkezned. A Flaxative a következő indításkor újra megpróbálja."
+
+msgid "Your settings file could not be read, so changes to settings and to your list of accounts won't be saved this time, and an account you add won't be kept. Flaxative will try again the next time it starts."
+msgstr "A beállításfájlodat nem sikerült beolvasni, ezért a beállítások és a fióklistád módosításai ezúttal nem lesznek mentve, és egy hozzáadott fiók sem marad meg. A Flaxative a következő indításkor újra megpróbálja."
+
+msgid "Yours"
+msgstr "A tiéd"
+
+msgid "[system message]"
+msgstr "[rendszerüzenet]"
+
+msgid "a hostname, e.g. example.com"
+msgstr "egy hosztnév, pl. example.com"
+
+msgid "asc or desc"
+msgstr "asc vagy desc"
+
+msgid "community guidelines"
+msgstr "közösségi irányelveket"
+
+msgid "decorations"
+msgstr "díszítések"
+
+msgid "discrete"
+msgstr "dedikált"
+
+msgid "embed"
+msgstr "beágyazás"
+
+msgid "exclude a hostname, e.g. example.com"
+msgstr "hosztnév kizárása, pl. example.com"
+
+msgid "exclude image, video, link, file, embed, sound, poll, sticker, or forward"
+msgstr "image, video, link, file, embed, sound, poll, sticker vagy forward kizárása"
+
+msgid "from <0>{guildName}</0>"
+msgstr "innen: <0>{guildName}</0>"
+
+msgid "image, video, link, file, embed, sound, poll, sticker, or forward"
+msgstr "image, video, link, file, embed, sound, poll, sticker vagy forward"
+
+msgid "in a few seconds"
+msgstr "néhány másodperc múlva"
+
+msgid "integrated"
+msgstr "integrált"
+
+msgid "irreversible"
+msgstr "visszafordíthatatlan"
+
+msgid "native title bar"
+msgstr "natív címsor"
+
+msgid "now"
+msgstr "most"
+
+msgid "the call"
+msgstr "a hívás"
+
+msgid "the instance advertises an unusable gateway URL: {0}"
+msgstr "a példány használhatatlan gateway URL-t hirdet: {0}"
+
+msgid "the instance's endpoints are not known"
+msgstr "a példány végpontjai nem ismertek"
+
+msgid "timestamp or relevance"
+msgstr "timestamp vagy relevance"
+
+msgid "title bar"
+msgstr "címsor"
+
+msgid "today"
+msgstr "ma"
+
+msgid "tomorrow"
+msgstr "holnap"
+
+msgid "too many requests right now."
+msgstr "jelenleg túl sok a kérés."
+
+msgid "true or false"
+msgstr "true vagy false"
+
+msgid "unknown type"
+msgstr "ismeretlen típus"
+
+msgid "user, bot, or webhook"
+msgstr "user, bot vagy webhook"
+
+msgid "whole system"
+msgstr "teljes rendszer"
+
+msgid "window buttons"
+msgstr "ablakgombok"
+
+msgid "{appName} - Unread messages"
+msgstr "{appName} - Olvasatlan üzenetek"
+
+msgid "{appName} - Unread messages: {count}"
+msgstr "{appName} - Olvasatlan üzenetek: {count}"
+
+msgid "{author} in #{name}"
+msgstr "{author} itt: #{name}"
+
+msgid "{author}: "
+msgstr "{author}: "
+
+msgid "{channel} {product} {version} ({commit})"
+msgstr "{channel} {product} {version} ({commit})"
+
+msgid "{codec} (software encoder)"
+msgstr "{codec} (szoftveres kódoló)"
+
+msgid "{community} doesn't show flag banners. Members here see the banner below instead."
+msgstr "A(z) {community} közösség nem jeleníti meg a zászlós bannereket. Az itteni tagok helyette az alábbi bannert látják."
+
+msgid "{community} doesn't show members' own banners. Members here see the banner below instead."
+msgstr "A(z) {community} közösség nem jeleníti meg a tagok saját bannereit. Az itteni tagok helyette az alábbi bannert látják."
+
+msgid "{count, plural, =0 {No one is in voice} one {# person is in voice} other {# people are in voice}}"
+msgstr "{count, plural, =0 {Senki sincs hangcsatornában} one {# ember van hangcsatornában} other {# ember van hangcsatornában}}"
+
+msgid "{count, plural, =1 {[1 attachment]} other {[# attachments]}}"
+msgstr "{count, plural, =1 {[1 melléklet]} other {[# melléklet]}}"
+
+msgid "{count, plural, =1 {[embed]} other {[# embeds]}}"
+msgstr "{count, plural, =1 {[beágyazás]} other {[# beágyazás]}}"
+
+msgid "{count, plural, =1 {[sticker]} other {[# stickers]}}"
+msgstr "{count, plural, =1 {[matrica]} other {[# matrica]}}"
+
+msgid "{count, plural, one {# application} other {# applications}}"
+msgstr "{count, plural, one {# alkalmazás} other {# alkalmazás}}"
+
+msgid "{count, plural, one {# channel permission} other {# channel permissions}} for roles the template doesn't have"
+msgstr "{count, plural, one {# csatornajogosultság} other {# csatornajogosultság}} olyan szerepkörökhöz, amelyek nincsenek a sablonban"
+
+msgid "{count, plural, one {# channel permission} other {# channel permissions}} for single members"
+msgstr "{count, plural, one {# csatornajogosultság} other {# csatornajogosultság}} egyes tagokhoz"
+
+msgid "{count, plural, one {# channel permission} other {# channel permissions}} past the limit of one channel"
+msgstr "{count, plural, one {# csatornajogosultság} other {# csatornajogosultság}} az egy csatornára vonatkozó korláton felül"
+
+msgid "{count, plural, one {# channel} other {# channels}} of a type Fluxer doesn't have: {listed}"
+msgstr "{count, plural, one {# csatorna} other {# csatorna}} olyan típusú, amely a Fluxerben nincs: {listed}"
+
+msgid "{count, plural, one {# channel} other {# channels}} past Fluxer's limit of {limit}"
+msgstr "{count, plural, one {# csatorna} other {# csatorna}} a Fluxer {limit} darabos korlátján felül"
+
+msgid "{count, plural, one {# channel} other {# channels}} placed outside any category"
+msgstr "{count, plural, one {# csatorna} other {# csatorna}} kategórián kívül elhelyezve"
+
+msgid "{count, plural, one {# community blocks this banner and was skipped.} other {# communities block this banner and were skipped.}}"
+msgstr "{count, plural, one {# közösség letiltja ezt a bannert, ezért kihagytuk.} other {# közösség letiltja ezt a bannert, ezért kihagytuk őket.}}"
+
+msgid "{count, plural, one {# day ago} other {# days ago}}"
+msgstr "{count, plural, one {# nappal ezelőtt} other {# nappal ezelőtt}}"
+
+msgid "{count, plural, one {# doesn't show banners from other communities.} other {# don't show banners from other communities.}}"
+msgstr "{count, plural, one {# nem jeleníti meg más közösségek bannereit.} other {# nem jeleníti meg más közösségek bannereit.}}"
+
+msgid "{count, plural, one {# doesn't show members' own banners; your banner below shows there.} other {# don't show members' own banners; your banner below shows there.}}"
+msgstr "{count, plural, one {# nem jeleníti meg a tagok saját bannereit; ott az alábbi bannered látszik.} other {# nem jeleníti meg a tagok saját bannereit; ott az alábbi bannered látszik.}}"
+
+msgid "{count, plural, one {# entry} other {# entries}} that couldn't be read"
+msgstr "{count, plural, one {# elem} other {# elem}}, amelyet nem sikerült beolvasni"
+
+msgid "{count, plural, one {# month ago} other {# months ago}}"
+msgstr "{count, plural, one {# hónappal ezelőtt} other {# hónappal ezelőtt}}"
+
+msgid "{count, plural, one {# name} other {# names}} shortened to 100 characters"
+msgstr "{count, plural, one {# név} other {# név}} 100 karakterre rövidítve"
+
+msgid "{count, plural, one {# permission value} other {# permission values}} that couldn't be read (read as none)"
+msgstr "{count, plural, one {# jogosultságérték} other {# jogosultságérték}}, amelyet nem sikerült beolvasni (nincsként értelmezve)"
+
+msgid "{count, plural, one {# role} other {# roles}} past Fluxer's limit of {limit}"
+msgstr "{count, plural, one {# szerepkör} other {# szerepkör}} a Fluxer {limit} darabos korlátján felül"
+
+msgid "{count, plural, one {# second ago} other {# seconds ago}}"
+msgstr "{count, plural, one {# másodperccel ezelőtt} other {# másodperccel ezelőtt}}"
+
+msgid "{count, plural, one {# stage channel} other {# stage channels}} will be created as voice channels"
+msgstr "{count, plural, one {# színpadcsatorna} other {# színpadcsatorna}} hangcsatornaként jön létre"
+
+msgid "{count, plural, one {# topic} other {# topics}} shortened"
+msgstr "{count, plural, one {# csatornatéma} other {# csatornatéma}} lerövidítve"
+
+msgid "{count, plural, one {# unknown permission} other {# unknown permissions}}"
+msgstr "{count, plural, one {# ismeretlen jogosultság} other {# ismeretlen jogosultság}}"
+
+msgid "{count, plural, one {# week ago} other {# weeks ago}}"
+msgstr "{count, plural, one {# héttel ezelőtt} other {# héttel ezelőtt}}"
+
+msgid "{count, plural, one {# year ago} other {# years ago}}"
+msgstr "{count, plural, one {# évvel ezelőtt} other {# évvel ezelőtt}}"
+
+msgid "{count, plural, one {Applied in # community.} other {Applied in # communities.}}"
+msgstr "{count, plural, one {Alkalmazva # közösségben.} other {Alkalmazva # közösségben.}}"
+
+msgid "{count, plural, one {For # day} other {For # days}}"
+msgstr "{count, plural, one {# napig} other {# napig}}"
+
+msgid "{count, plural, one {For # hour} other {For # hours}}"
+msgstr "{count, plural, one {# óráig} other {# óráig}}"
+
+msgid "{count, plural, one {For # minute} other {For # minutes}}"
+msgstr "{count, plural, one {# percig} other {# percig}}"
+
+msgid "{count, plural, one {Not applied: # community blocks this banner.} other {Not applied: # communities block this banner.}}"
+msgstr "{count, plural, one {Nincs alkalmazva: # közösség letiltja ezt a bannert.} other {Nincs alkalmazva: # közösség letiltja ezt a bannert.}}"
+
+msgid "{count, plural, one {in # day} other {in # days}}"
+msgstr "{count, plural, one {# nap múlva} other {# nap múlva}}"
+
+msgid "{count, plural, one {in # month} other {in # months}}"
+msgstr "{count, plural, one {# hónap múlva} other {# hónap múlva}}"
+
+msgid "{count, plural, one {in # week} other {in # weeks}}"
+msgstr "{count, plural, one {# hét múlva} other {# hét múlva}}"
+
+msgid "{count, plural, one {in # year} other {in # years}}"
+msgstr "{count, plural, one {# év múlva} other {# év múlva}}"
+
+msgid "{count} simulcast: {sizes}"
+msgstr "{count} simulcast: {sizes}"
+
+msgid "{days, plural, one {Your invite link expires in {formatted} day.} other {Your invite link expires in {formatted} days.}}"
+msgstr "{days, plural, one {A meghívólinked {formatted} nap múlva lejár.} other {A meghívólinked {formatted} nap múlva lejár.}}"
+
+msgid "{formatted} {count, plural, one {character} other {characters}} pasted"
+msgstr "{formatted} {count, plural, one {karakter} other {karakter}} beillesztve"
+
+msgid "{hours, plural, one {Your invite link expires in {formatted} hour.} other {Your invite link expires in {formatted} hours.}}"
+msgstr "{hours, plural, one {A meghívólinked {formatted} óra múlva lejár.} other {A meghívólinked {formatted} óra múlva lejár.}}"
+
+msgid "{hours, plural, one {in # hour} other {in # hours}}"
+msgstr "{hours, plural, one {# óra múlva} other {# óra múlva}}"
+
+msgid "{hours} hr"
+msgstr "{hours} óra"
+
+msgid "{hours} hr {minutes} min"
+msgstr "{hours} óra {minutes} perc"
+
+msgid "{minutes, plural, one {Your invite link expires in {formatted} minute.} other {Your invite link expires in {formatted} minutes.}}"
+msgstr "{minutes, plural, one {A meghívólinked {formatted} perc múlva lejár.} other {A meghívólinked {formatted} perc múlva lejár.}}"
+
+msgid "{minutes, plural, one {in # minute} other {in # minutes}}"
+msgstr "{minutes, plural, one {# perc múlva} other {# perc múlva}}"
+
+msgid "{minutes} min"
+msgstr "{minutes} perc"
+
+msgid "{minutes} min {rest} sec"
+msgstr "{minutes} perc {rest} mp"
+
+msgid "{names} and {remainingCount} more"
+msgstr "{names} és még {remainingCount}"
+
+msgid "{name} ({kind})"
+msgstr "{name} ({kind})"
+
+msgid "{name} ({kind}, display)"
+msgstr "{name} ({kind}, kijelző)"
+
+msgid "{name} joined"
+msgstr "{name} csatlakozott"
+
+msgid "{name} left"
+msgstr "{name} kilépett"
+
+msgid "{name}, hardware"
+msgstr "{name}, hardveres"
+
+msgid "{name}, software"
+msgstr "{name}, szoftveres"
+
+msgid "{number} of {cap}"
+msgstr "{number} / {cap}"
+
+msgid "{productName} can ask your desktop to run its shortcuts while {productName} is not focused. Your desktop asks you to confirm and lets you pick the keys."
+msgstr "A(z) {productName} megkérheti az asztali környezetedet, hogy akkor is futtassa a billentyűparancsait, amikor a(z) {productName} nincs fókuszban. Az asztali környezeted megerősítést kér, és kiválaszthatod a billentyűket."
+
+msgid "{productName} can no longer read your keyboard, so it listens for shortcuts through X11 instead."
+msgstr "A(z) {productName} már nem tudja olvasni a billentyűzetedet, ezért helyette X11-en keresztül figyeli a billentyűparancsokat."
+
+msgid "{productName} can no longer read your keyboard, so your desktop's shortcuts are used instead."
+msgstr "A(z) {productName} már nem tudja olvasni a billentyűzetedet, ezért helyette az asztali környezeted billentyűparancsait használja."
+
+msgid "{productName} can no longer read your keyboard. Shortcuts only work while {productName} is focused."
+msgstr "A(z) {productName} már nem tudja olvasni a billentyűzetedet. A billentyűparancsok csak akkor működnek, ha a(z) {productName} fókuszban van."
+
+msgid "{productName} can register its shortcuts with Hyprland so they run while {productName} is not focused. You then bind the keys in your Hyprland config."
+msgstr "A(z) {productName} regisztrálhatja a billentyűparancsait a Hyprlandnél, hogy akkor is fussanak, amikor a(z) {productName} nincs fókuszban. Ezután a billentyűket a Hyprland-konfigurációdban rendelheted hozzá."
+
+msgid "{productName} can't replace itself where it is. Replace it with the downloaded file."
+msgstr "A(z) {productName} nem tudja lecserélni magát a jelenlegi helyén. Cseréld le a letöltött fájlra."
+
+msgid "{productName} could not install the update. Try again from the update button."
+msgstr "A(z) {productName} nem tudta telepíteni a frissítést. Próbáld újra a frissítés gombbal."
+
+msgid "{productName} could not reach the update service. Check your connection and try again."
+msgstr "A(z) {productName} nem érte el a frissítési szolgáltatást. Ellenőrizd a kapcsolatodat, és próbáld újra."
+
+msgid "{productName} registered its shortcuts with Hyprland. Bind them in your Hyprland config to use them while {productName} is not focused."
+msgstr "A(z) {productName} regisztrálta a billentyűparancsait a Hyprlandnél. Rendeld hozzá őket a Hyprland-konfigurációdban, hogy akkor is használhasd őket, amikor a(z) {productName} nincs fókuszban."
+
+msgid "{productName} restarts on {version} and puts you back in {channel}."
+msgstr "A(z) {productName} a(z) {version} verzióval indul újra, és visszavisz ide: {channel}."
+
+msgid "{productName} spotted a possible raid here. Invites are paused — try again later."
+msgstr "A(z) {productName} lehetséges raidet észlelt itt. A meghívók szünetelnek – próbáld újra később."
+
+msgid "{productName} {version} is downloaded"
+msgstr "A(z) {productName} {version} letöltve"
+
+msgid "{received} of {published}"
+msgstr "{received} / {published}"
+
+msgid "{remaining} characters left"
+msgstr "{remaining} karakter maradt"
+
+msgid "{requestedLabel} could not start: {reason}. Using {effectiveLabel} instead."
+msgstr "A(z) {requestedLabel} nem tudott elindulni: {reason}. Helyette ez van használatban: {effectiveLabel}."
+
+msgid "{resolvedName}'s Group"
+msgstr "{resolvedName} csoportja"
+
+msgid "{seconds, plural, one {# second ago} other {# seconds ago}}"
+msgstr "{seconds, plural, one {# másodperccel ezelőtt} other {# másodperccel ezelőtt}}"
+
+msgid "{seconds, plural, one {Your invite link expires in {formatted} second.} other {Your invite link expires in {formatted} seconds.}}"
+msgstr "{seconds, plural, one {A meghívólinked {formatted} másodperc múlva lejár.} other {A meghívólinked {formatted} másodperc múlva lejár.}}"
+
+msgid "{seconds, plural, one {in # second} other {in # seconds}}"
+msgstr "{seconds, plural, one {# másodperc múlva} other {# másodperc múlva}}"
+
+msgid "{seconds, plural, other {Too many sign-in attempts. Try again in # seconds.}}"
+msgstr "{seconds, plural, one {Túl sok bejelentkezési kísérlet. Próbáld újra # másodperc múlva.} other {Túl sok bejelentkezési kísérlet. Próbáld újra # másodperc múlva.}}"
+
+msgid "{seconds, plural, other {You're doing that too often. Try again in # seconds.}}"
+msgstr "{seconds, plural, one {Túl gyakran próbálkozol. Próbáld újra # másodperc múlva.} other {Túl gyakran próbálkozol. Próbáld újra # másodperc múlva.}}"
+
+msgid "{seconds} sec"
+msgstr "{seconds} mp"
+
+msgid "{sent} of {total}"
+msgstr "{sent} / {total}"
+
+msgid "{size}, {decoded} decoded of {received} received"
+msgstr "{size}, {received} fogadottból {decoded} dekódolva"
+
+msgid "{tooltip} — click to install {version} now"
+msgstr "{tooltip} – kattints a(z) {version} azonnali telepítéséhez"
+
+msgid "∞ No limit"
+msgstr "∞ Nincs korlát"

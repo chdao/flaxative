@@ -20,6 +20,7 @@
 
 use flaxative_core::selectors::thread_panel;
 use flaxative_core::{App, UserAction};
+use flaxative_i18n::{msg, t};
 use fluxer_proto::{Snowflake, Timestamp};
 use iced::widget::tooltip::Position;
 use iced::widget::{button, column, container, row, rule, svg};
@@ -46,13 +47,13 @@ pub const WIDTH_DEFAULT: u16 = 450;
 /// The widget id of the panel's text box (the channel's is `composer::EDITOR_ID`).
 pub const EDITOR_ID: &str = "thread-composer";
 /// `THREAD_MEMBERS_DESCRIPTOR`.
-pub const THREAD_MEMBERS: &str = "Thread members";
+pub const THREAD_MEMBERS: &str = msg!("Thread members");
 /// `OPEN_FULL_VIEW_DESCRIPTOR`.
-pub const OPEN_FULL_VIEW: &str = "Open in full view";
+pub const OPEN_FULL_VIEW: &str = msg!("Open in full view");
 /// `THREAD_SETTINGS_DESCRIPTOR`, the label of the "..." button.
-pub const THREAD_SETTINGS: &str = "Thread settings";
+pub const THREAD_SETTINGS: &str = msg!("Thread settings");
 /// `CLOSE_DESCRIPTOR`.
-pub const CLOSE: &str = "Close";
+pub const CLOSE: &str = msg!("Close");
 
 /// `--channel-header-icon-size`, the toolbar glyphs.
 const ICON_SIZE: f32 = 20.0;
@@ -218,12 +219,12 @@ fn header<'a, M: Clone + 'a>(
                 IconName::Users,
                 false,
                 move |bounds| on(Message::Members(bounds)),
-                THREAD_MEMBERS,
+                t(THREAD_MEMBERS),
             ))
             .push(tool_button(
                 IconName::ArrowsOutSimple,
                 on(Message::OpenFullView),
-                OPEN_FULL_VIEW,
+                t(OPEN_FULL_VIEW),
             ));
     }
     if kind.is_some() {
@@ -231,10 +232,10 @@ fn header<'a, M: Clone + 'a>(
             IconName::DotsThree,
             false,
             move |bounds| on(Message::More(bounds)),
-            THREAD_SETTINGS,
+            t(THREAD_SETTINGS),
         ));
     }
-    actions = actions.push(tool_button(IconName::X, on(Message::Close), CLOSE));
+    actions = actions.push(tool_button(IconName::X, on(Message::Close), t(CLOSE)));
     let bar = container(
         row![]
             .push(icon)
@@ -303,7 +304,7 @@ pub fn view<'a, M: Clone + 'a>(
     let content: Element<'a, M> =
         if let Some(pane) = state.create.as_ref().filter(|_| create_open(app, state)) {
             column![
-                header(create::NEW_THREAD, None, None, on),
+                header(t(create::NEW_THREAD), None, None, on),
                 create::view_with(app, pane, media.map(|media| &media.previews)).map(on_create),
             ]
             .into()

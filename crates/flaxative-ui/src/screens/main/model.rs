@@ -18,6 +18,7 @@ use flaxative_core::settings::accessibility::{
 use flaxative_core::{
     App, Auth, Avatar, MediaImage, MuteTarget, mention_count, notif_settings, unread,
 };
+use flaxative_i18n::{msg, t};
 use fluxer_proto::prefs::AccessibilityValues;
 use fluxer_proto::{Channel, ChannelType, Snowflake, UserStatus};
 
@@ -29,7 +30,7 @@ pub const ACRONYM_FALLBACK: &str = "?";
 /// The longest acronym drawn in a guild icon.
 pub const ACRONYM_MAX_CHARS: usize = 4;
 /// The sidebar's title while the DM list is open.
-pub const DM_LIST_TITLE: &str = "Direct Messages";
+pub const DM_LIST_TITLE: &str = msg!("Direct Messages");
 /// `getGroupDMAccentColor`'s colours (`fork:fluxer_app/src/features/channel/utils/GroupDMColorUtils.ts:3`).
 const GROUP_DM_COLORS: [u32; 8] = [
     0x0025_63eb,
@@ -473,7 +474,7 @@ impl MemberListModel {
                 groups.push((
                     group,
                     MemberGroupModel {
-                        label: header.map_or_else(|| "Online".to_owned(), |h| h.label.clone()),
+                        label: header.map_or_else(|| t(ONLINE).to_owned(), |h| h.label.clone()),
                         count: header
                             .map_or(self.counts.first().copied().unwrap_or(0), |h| h.count),
                         members: Vec::new(),
@@ -665,7 +666,7 @@ pub fn model_with(app: &App, list: &super::member_list::State) -> MainModel {
     let dm_rows = selected_guild.is_none().then(|| super::dms::rows(app));
     let title = selected_guild
         .and_then(|id| app.guilds.by_id.get(&id))
-        .map_or_else(|| DM_LIST_TITLE.to_owned(), |r| r.guild.name.clone());
+        .map_or_else(|| t(DM_LIST_TITLE).to_owned(), |r| r.guild.name.clone());
     let banner = selected_guild
         .and_then(|id| app.guilds.by_id.get(&id))
         .and_then(|record| {
@@ -830,7 +831,7 @@ fn channel_item(app: &App, channel: &Channel, muted: bool) -> ChannelItem {
 /// "Voice", …, `ChannelUtils.getName`, #479), a DM without one after the other users in it.
 pub(crate) fn channel_name(app: &App, channel: &Channel) -> String {
     if channel.r#type == ChannelType::DmPersonalNotes {
-        return super::dms::notes::PERSONAL_NOTES.to_owned();
+        return t(super::dms::notes::PERSONAL_NOTES).to_owned();
     }
     if let Some(name) = channel.name.as_deref().filter(|name| !name.is_empty()) {
         return name.to_owned();
@@ -1005,12 +1006,17 @@ fn header_model(app: &App, group: &WindowGroup) -> GroupHeaderModel {
     }
 }
 
-/// "Moderators", "Online" or "Offline".
+/// The member list's group of members online without a hoisted role.
+const ONLINE: &str = msg!("Online");
+/// The member list's group of members offline.
+const OFFLINE: &str = msg!("Offline");
+
+/// "Moderators" (the role's name, as it is), "Online" or "Offline" in the interface language.
 fn group_label(kind: MemberGroupKind, role: Option<&fluxer_proto::Role>) -> String {
     match (kind, role) {
         (MemberGroupKind::Role, Some(role)) => role.name.clone(),
-        (MemberGroupKind::Offline, _) => "Offline".to_owned(),
-        (MemberGroupKind::Online | MemberGroupKind::Role, _) => "Online".to_owned(),
+        (MemberGroupKind::Offline, _) => t(OFFLINE).to_owned(),
+        (MemberGroupKind::Online | MemberGroupKind::Role, _) => t(ONLINE).to_owned(),
     }
 }
 

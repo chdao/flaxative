@@ -16,6 +16,7 @@
   "nsfw_level": 0,
   "nsfw": false,
   "explicit_content_filter": 0,
+  "content_warning_level": 0,
   "default_message_notifications": 1,
   "member_count": 12,
   "online_count": 4,

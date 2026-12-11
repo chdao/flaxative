@@ -3,12 +3,15 @@
 //! a sub-project number means nothing to the person reading it (Settings spec §14).
 
 use flaxative_core::SettingsTab;
+use flaxative_i18n::{msg, t};
 
 use super::{Message, section};
 use crate::Element;
 
 /// New string (Settings spec §14): the placeholder's one line of text.
-pub const TEXT: &str = "Not available in Flaxative yet.";
+pub const TEXT: &str = msg!("Not available in Flaxative yet.");
+/// New string: the heading of what is not built under a tab's built sections.
+pub const OTHER_SETTINGS: &str = msg!("Other settings");
 
 /// Draws the placeholder for `section_label` of `tab`, or for the settings of `tab` outside
 /// its sections when there is none. `owner` is the sub-project that builds it; the model
@@ -19,10 +22,16 @@ pub fn view<'a>(
     _owner: u8,
 ) -> Element<'a, Message> {
     // A tab that is one page is named; under built sections, the rest is "Other settings".
-    let title = section_label.unwrap_or(if tab.sections().is_empty() {
-        tab.label()
-    } else {
-        "Other settings"
-    });
-    section(title, Some(TEXT), None)
+    // A section's label is source text; the tab's label comes translated.
+    let title = section_label.map_or_else(
+        || {
+            if tab.sections().is_empty() {
+                tab.label()
+            } else {
+                t(OTHER_SETTINGS)
+            }
+        },
+        t,
+    );
+    section(title, Some(t(TEXT)), None)
 }

@@ -1,0 +1,30 @@
+fluxer.forked.io
+Search settings…
+YOUR ACCOUNT
+Profile
+Account
+Accounts
+Privacy
+Connections
+Authorized apps
+Blocked users
+Devices
+APP SETTINGS
+Appearance
+Themes
+Notifications
+Chat
+Voice & video
+Accessibility
+Language
+Shortcuts
+Desktop app
+Advanced
+DEVELOPER
+Applications
+Themes
+This account
+Sync theme across devices
+Theme changes sync to all your devices. Off keeps this device on its own theme.
+Base theme
+Custom themes are not available in Flaxative yet.

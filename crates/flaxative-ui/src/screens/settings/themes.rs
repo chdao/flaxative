@@ -34,6 +34,7 @@ use flaxative_core::UserAction;
 use flaxative_core::selectors::settings_pages;
 use flaxative_core::settings::SettingsAction;
 use flaxative_core::settings::appearance::AppearanceAction;
+use flaxative_i18n::{msg, t, tf};
 use fluxer_proto::Theme as ThemeChoice;
 use iced::advanced::widget::{Operation, Tree, tree};
 use iced::advanced::{Clipboard, Layout, Shell, Widget, layout, overlay, renderer};
@@ -51,26 +52,26 @@ use crate::theme::{DARK, Theme};
 use crate::widgets::tooltip::tooltip_for;
 
 /// `BASE_THEME_SECTION_DESCRIPTOR` (`settings_utils/section_registry/ThemesSections.ts:18-21`).
-pub const BASE_THEME: &str = "Base theme";
+pub const BASE_THEME: &str = msg!("Base theme");
 /// `SYNC_THEME_ACROSS_DEVICES_DESCRIPTOR` (`BaseThemeSection.tsx:19-22`).
-pub const SYNC_THEME: &str = "Sync theme across devices";
+pub const SYNC_THEME: &str = msg!("Sync theme across devices");
 /// `WHEN_ENABLED_THEME_CHANGES_WILL_SYNC_TO_ALL_DESCRIPTOR` (`BaseThemeSection.tsx:23-26`).
 pub const SYNC_THEME_DESCRIPTION: &str =
-    "Theme changes sync to all your devices. Off keeps this device on its own theme.";
+    msg!("Theme changes sync to all your devices. Off keeps this device on its own theme.");
 /// What stands in for "Your themes" and the sections after it (new string, spec §6.3 and
 /// §18 Q2).
-pub const CUSTOM_THEMES: &str = "Custom themes are not available in Flaxative yet.";
+pub const CUSTOM_THEMES: &str = msg!("Custom themes are not available in Flaxative yet.");
 /// `THIS_ACCOUNT_SECTION_DESCRIPTOR` (`section_registry/ThemesSections.ts:13-16`).
-pub const THIS_ACCOUNT: &str = "This account";
+pub const THIS_ACCOUNT: &str = msg!("This account");
 /// `USE_DESKTOP_APP_THEME_DESCRIPTOR` (`ThemeSettingsMessageDescriptors.ts:20-21`).
-pub const USE_DESKTOP_APP_THEME: &str = "Use the desktop app theme for this account";
+pub const USE_DESKTOP_APP_THEME: &str = msg!("Use the desktop app theme for this account");
 
 /// The hint under [`USE_DESKTOP_APP_THEME`] for an account that is not the appearance
 /// account (new string, multi-instance plan decision 11): `label` is the appearance
 /// account's.
 #[must_use]
 pub fn follows_hint(label: &str) -> String {
-    format!("The window follows {label}.")
+    tf!(msg!("The window follows {label}."), label = label)
 }
 
 /// The "This account" section, shown only with several accounts.
@@ -148,36 +149,40 @@ pub fn swatches(system_dark: bool) -> [Swatch; 5] {
     [
         Swatch {
             theme: ThemeChoice::Dark,
-            label: "Dark theme",
-            tooltip: "Use dark theme",
+            label: msg!("Dark theme"),
+            tooltip: msg!("Use dark theme"),
             light: false,
         },
         Swatch {
             theme: ThemeChoice::DarkLegacy,
-            label: "Dark (legacy) theme",
-            tooltip: "Use legacy dark theme (original neutral gray palette)",
+            label: msg!("Dark (legacy) theme"),
+            tooltip: msg!("Use legacy dark theme (original neutral gray palette)"),
             light: false,
         },
         Swatch {
             theme: ThemeChoice::Coal,
-            label: "Coal theme",
-            tooltip: "Use coal theme (pitch-black surfaces)",
+            label: msg!("Coal theme"),
+            tooltip: msg!("Use coal theme (pitch-black surfaces)"),
             light: false,
         },
         Swatch {
             theme: ThemeChoice::Light,
-            label: "Light theme",
-            tooltip: "Use light theme",
+            label: msg!("Light theme"),
+            tooltip: msg!("Use light theme"),
             light: true,
         },
         Swatch {
             theme: ThemeChoice::System,
             // `SYSTEM_THEME_DESCRIPTOR` (`user/utils/UserMessageDescriptors.ts:510-511`).
-            label: "System theme",
+            label: msg!("System theme"),
             tooltip: if system_dark {
-                "System: dark theme (automatically sync with your system's dark/light preference)"
+                msg!(
+                    "System: dark theme (automatically sync with your system's dark/light preference)"
+                )
             } else {
-                "System: light theme (automatically sync with your system's dark/light preference)"
+                msg!(
+                    "System: light theme (automatically sync with your system's dark/light preference)"
+                )
             },
             light: !system_dark,
         },
@@ -268,8 +273,8 @@ pub fn view<'a>(model: &ThemesModel, app: &flaxative_core::App) -> Element<'a, M
         });
     let switch = || {
         form_row(
-            SYNC_THEME,
-            Some(SYNC_THEME_DESCRIPTION),
+            t(SYNC_THEME),
+            Some(t(SYNC_THEME_DESCRIPTION)),
             toggler(model.sync)
                 .size(20)
                 .on_toggle(Message::Sync)
@@ -286,20 +291,20 @@ pub fn view<'a>(model: &ThemesModel, app: &flaxative_core::App) -> Element<'a, M
     match this_account {
         None => content = content.push(switch()),
         Some(ThisAccount::Sync) => {
-            page = page.push(section(THIS_ACCOUNT, None, Some(switch())));
+            page = page.push(section(t(THIS_ACCOUNT), None, Some(switch())));
         }
         Some(ThisAccount::FollowsWindow { label }) => {
             // On and disabled: no `on_toggle`.
             let row = form_row(
-                USE_DESKTOP_APP_THEME,
+                t(USE_DESKTOP_APP_THEME),
                 Some(&follows_hint(&label)),
                 toggler(true).size(20).style(palette::toggler::form).into(),
             );
-            page = page.push(section(THIS_ACCOUNT, None, Some(row)));
+            page = page.push(section(t(THIS_ACCOUNT), None, Some(row)));
         }
     }
-    page.push(section(BASE_THEME, None, Some(content.into())))
-        .push(body_text(CUSTOM_THEMES))
+    page.push(section(t(BASE_THEME), None, Some(content.into())))
+        .push(body_text(t(CUSTOM_THEMES)))
         .into()
 }
 
@@ -382,7 +387,7 @@ fn swatch_view<'a>(
     ]
     .width(SWATCH + CHECK_OUTSET)
     .height(SWATCH + CHECK_OUTSET);
-    tooltip_for(cell, item.tooltip, Position::Top).into()
+    tooltip_for(cell, t(item.tooltip), Position::Top).into()
 }
 
 /// The swatch group's keyboard: once the pointer has pressed inside it, Left and Right pick

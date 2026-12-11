@@ -16,7 +16,17 @@ preview = []
 [dependencies]
 # Twemoji code points of `media_urls::twemoji` (Text chat 8); pure data, no I/O.
 flaxative-emoji = { path = "../flaxative-emoji" }
+# The interface language: marked messages, the locales, `t` (i18n Task 6). No I/O.
+flaxative-i18n = { path = "../flaxative-i18n" }
 fluxer-proto = { path = "../fluxer-proto" }
+# Formats by locale (i18n Task 7, spec §6): numbers, dates and times, lists, sorting. Pure data
+# and code (ICU4X's compiled data), no I/O.
+fixed_decimal.workspace = true
+icu_collator.workspace = true
+icu_datetime.workspace = true
+icu_decimal.workspace = true
+icu_list.workspace = true
+icu_locale_core.workspace = true
 regex.workspace = true
 secrecy.workspace = true
 # The single-instance channel's messages (Desktop shell Task 10).

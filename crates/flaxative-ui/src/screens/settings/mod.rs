@@ -65,6 +65,8 @@ pub mod recovery_kit_modal;
 // Settings plan Task 12.
 pub mod language;
 pub mod themes;
+// Settings → Language → Spellcheck (i18n plan Task 34).
+pub mod spellcheck;
 
 // Settings plan Task 16: Account → Security, Devices, Authorized apps and their modals.
 pub mod authorized_apps;
@@ -95,6 +97,7 @@ use flaxative_core::selectors::{UpdateSettingsModel, update_settings};
 use flaxative_core::settings_tabs::SettingsSection;
 use flaxative_core::update::UpdateAction;
 use flaxative_core::{App, ClientAction, ClientSnapshot, SettingsTab, UserAction};
+use flaxative_i18n::t;
 use iced::widget::{Column, button, column, container, row, rule, scrollable, space, svg, text};
 use iced::{Center, Fill, Padding};
 
@@ -211,6 +214,8 @@ pub enum Message {
     Appearance(appearance::Message),
     /// A control of Settings → Language (Settings plan, Task 12).
     Language(language::Message),
+    /// A control of Language → Spellcheck, or the speller's answer (i18n plan Task 34).
+    Spellcheck(spellcheck::Message),
     /// A switch of the Advanced rows' sections (Settings plan, Task 20).
     AdvancedRows(advanced::RowMessage),
     /// A control of Settings → Privacy or one of its modals (Settings plan, Task 18).
@@ -293,6 +298,9 @@ pub struct State {
     pub search: search::State,
     /// Settings → Accounts: the account whose "Remove account" asks for a confirm.
     pub removing_account: Option<flaxative_core::AccountKey>,
+    /// Language → Spellcheck: the word typed, where the dictionaries stand (i18n plan Task
+    /// 34). Its `Debug` shows no word.
+    pub spellcheck: spellcheck::State,
 }
 
 impl State {
@@ -321,6 +329,8 @@ impl State {
         self.blocked = blocked_users::State::default();
         self.chat_group = None;
         self.chat_confirm = None;
+        self.spellcheck.word.clear();
+        self.spellcheck.open = false;
         stop.into_iter().collect()
     }
 }
@@ -471,6 +481,9 @@ pub enum Outcome {
     BioPicker(iced::Rectangle),
     /// What Escape does in the window (Escape in "About me" with no popup open).
     Escape,
+    /// Language → Spellcheck: tell the store the fetch's action, then ask the speller
+    /// (i18n plan Task 34).
+    Spellcheck(spellcheck::Fetch),
 }
 
 impl fmt::Debug for Outcome {
@@ -517,6 +530,7 @@ impl fmt::Debug for Outcome {
             Self::AddAccount => f.write_str("AddAccount"),
             Self::BioPicker(bounds) => f.debug_tuple("BioPicker").field(bounds).finish(),
             Self::Escape => f.write_str("Escape"),
+            Self::Spellcheck(fetch) => fmt::Debug::fmt(fetch, f),
         }
     }
 }
@@ -535,6 +549,9 @@ pub fn update_with(state: &mut State, message: Message, app: &App) -> Outcome {
     let message = match message {
         Message::Security(message) => return security::update(&mut state.security, message, app),
         Message::Search(message) => return search::update(&mut state.search, message, app),
+        Message::Spellcheck(message) => {
+            return spellcheck::update(&mut state.spellcheck, message, app);
+        }
         Message::Privacy(message) => return privacy::update(&mut state.privacy, message, app),
         Message::Profile(message) => {
             return match profile::update(&mut state.profile, message, app) {
@@ -749,8 +766,9 @@ pub fn update(message: Message, app: &App) -> Outcome {
             return with_recorder_stopped(app, streamer::update(streamer::Message::OpenSettings));
         }
         Message::Streamer(message) => streamer::update(message),
-        // The search's state is the screen's (`update_with`).
-        Message::Search(_) => return Outcome::None,
+        // The search's state is the screen's (`update_with`), the word typed in
+        // Spellcheck's field too.
+        Message::Search(_) | Message::Spellcheck(_) => return Outcome::None,
         // About the accounts themselves, for the client (multi-instance plan Task 22).
         Message::Accounts(message) => return accounts::update(message),
     };
@@ -867,6 +885,11 @@ pub enum Panel {
     Themes(themes::ThemesModel),
     /// Language → "Time format" and "Date format" (Settings plan, Task 12).
     Language(Box<language::LanguageModel>),
+    /// Language → "Interface language" (developer mode) and "Regional format" (i18n plan
+    /// Task 10).
+    LanguagePickers(Box<language::PickersModel>),
+    /// Language → "Spellcheck" (i18n plan Task 34).
+    Spellcheck(Box<spellcheck::SpellcheckModel>),
     /// Advanced → Appearance or Developer: the Advanced rows (Settings plan, Task 20).
     AdvancedRows(advanced::RowsSection),
     /// A section of Settings → Privacy (Settings plan, Task 18).
@@ -902,7 +925,7 @@ pub fn model(app: &App) -> SettingsModel {
             app.user_settings.developer_mode(),
         ),
         tab,
-        title: tab.label(),
+        title: tab.source_label(),
         panels: panels(tab, app),
         header: flaxative_core::selectors::accounts::settings_header(&app.machine),
     }
@@ -990,6 +1013,7 @@ pub(crate) fn panels(tab: SettingsTab, app: &App) -> Vec<Panel> {
     // Devices is its one section (Settings plan Task 16). Account is whole once its
     // sign-in details, security section and danger zone are built (Tasks 15 and 16).
     // Accessibility is whole: its other sections are not shown (Settings plan Task 19).
+    // Language is whole with its Spellcheck section (i18n plan Task 34).
     // Profile is whole with its badges (#1095): the Operator Pass sections are not on this
     // instance.
     if all_built
@@ -999,6 +1023,7 @@ pub(crate) fn panels(tab: SettingsTab, app: &App) -> Vec<Panel> {
         && tab != SettingsTab::AccountSecurity
         && tab != SettingsTab::PrivacySafety
         && tab != SettingsTab::Accessibility
+        && tab != SettingsTab::Language
     {
         panels.push(Panel::Placeholder {
             section: None,
@@ -1066,8 +1091,14 @@ fn built(tab: SettingsTab, section: &SettingsSection, app: &App) -> Option<Panel
         (SettingsTab::AccountSecurity, "danger_zone") => {
             account::danger_zone(app).then_some(Panel::DangerZone)
         }
+        (SettingsTab::Language, "language-settings") => {
+            Some(Panel::LanguagePickers(Box::new(language::pickers(app))))
+        }
         (SettingsTab::Language, "time-format") => {
             Some(Panel::Language(Box::new(language::model(app))))
+        }
+        (SettingsTab::Language, "spellcheck") => {
+            Some(Panel::Spellcheck(Box::new(spellcheck::model(app))))
         }
         // Settings plan, Task 18: every section of Privacy but Game activity (above).
         (SettingsTab::PrivacySafety, id) => {
@@ -1369,6 +1400,12 @@ fn page<'a>(
             Panel::DangerZone => account::danger_zone_view(),
             Panel::Themes(themes) => themes::view(themes, app).map(Message::Themes),
             Panel::Language(language) => language::view(language).map(Message::Language),
+            Panel::LanguagePickers(pickers) => {
+                language::pickers_view(pickers).map(Message::Language)
+            }
+            Panel::Spellcheck(model) => {
+                spellcheck::view(model, &state.spellcheck).map(Message::Spellcheck)
+            }
             Panel::Privacy(panel) => privacy::view(panel).map(Message::Privacy),
             Panel::Accessibility(panel) => {
                 accessibility::view(panel, &state.accessibility).map(Message::Accessibility)
@@ -1450,7 +1487,7 @@ fn header<'a>(title: &'static str) -> Element<'a, Message> {
     .style(palette::button::ghost);
     container(
         row![
-            text(title)
+            text(t(title))
                 .size(TITLE_SIZE)
                 .font(FONT_SANS_SEMIBOLD)
                 .width(Fill),
@@ -1476,9 +1513,9 @@ fn unsaved_bar(bar: ProfileBar) -> crate::screens::entity_settings::bar::BarMode
     use crate::screens::entity_settings::bar::BarModel;
     use crate::screens::entity_settings::guild::{RESET, SAVE_CHANGES, UNSAVED_CHANGES};
     BarModel {
-        text: UNSAVED_CHANGES.to_owned(),
-        reset_label: RESET.to_owned(),
-        save_label: SAVE_CHANGES.to_owned(),
+        text: t(UNSAVED_CHANGES).to_owned(),
+        reset_label: t(RESET).to_owned(),
+        save_label: t(SAVE_CHANGES).to_owned(),
         saving: bar.saving,
         error: bar.error,
         flash: bar.flash,

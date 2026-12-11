@@ -5,6 +5,7 @@
 
 use flaxative_core::{App, Auth};
 use flaxative_emoji::SkinTone;
+use flaxative_i18n::{msg, t};
 use iced::widget::{Column, button as iced_button, container, space};
 use iced::{Fill, Padding};
 
@@ -31,15 +32,15 @@ pub fn options(current: SkinTone) -> Vec<SkinTone> {
 
 /// `SKIN_TONE_LABELS`: each choice's accessible name.
 #[must_use]
-pub const fn label(tone: SkinTone) -> &'static str {
-    match tone {
-        SkinTone::Default => "Default skin tone",
-        SkinTone::Light => "Light skin tone",
-        SkinTone::MediumLight => "Medium-light skin tone",
-        SkinTone::Medium => "Medium skin tone",
-        SkinTone::MediumDark => "Medium-dark skin tone",
-        SkinTone::Dark => "Dark skin tone",
-    }
+pub fn label(tone: SkinTone) -> &'static str {
+    t(match tone {
+        SkinTone::Default => msg!("Default skin tone"),
+        SkinTone::Light => msg!("Light skin tone"),
+        SkinTone::MediumLight => msg!("Medium-light skin tone"),
+        SkinTone::Medium => msg!("Medium skin tone"),
+        SkinTone::MediumDark => msg!("Medium-dark skin tone"),
+        SkinTone::Dark => msg!("Dark skin tone"),
+    })
 }
 
 fn picture<'a>(

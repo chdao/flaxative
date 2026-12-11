@@ -12,6 +12,7 @@
 use flaxative_core::chat::EmojiRef;
 use flaxative_core::chat::reactions::same_emoji;
 use flaxative_core::{App, Avatar, UserAction};
+use flaxative_i18n::{msg, t};
 use fluxer_proto::{Permissions, ReactionEmoji, Snowflake, UserPartial};
 use iced::widget::text::LineHeight;
 use iced::widget::{
@@ -33,9 +34,9 @@ pub const WIDTH: f32 = 580.0;
 /// `.modalRoot { height: 27.5rem }`.
 pub const HEIGHT: f32 = 440.0;
 /// `REMOVE_REACTION_DESCRIPTOR`.
-pub const REMOVE_REACTION: &str = "Remove reaction";
+pub const REMOVE_REACTION: &str = msg!("Remove reaction");
 /// `LOADING_REACTIONS_DESCRIPTOR`.
-pub const LOADING: &str = "Loading reactions";
+pub const LOADING: &str = msg!("Loading reactions");
 /// The list asks for its next page once scrolled past this share of its height.
 pub const LOAD_MORE_AT: f32 = 0.8;
 
@@ -285,9 +286,13 @@ pub fn view<'a>(
     }
     if model.loading && model.rows.is_empty() {
         list = list.push(
-            container(text(LOADING).size(13.6).style(|theme: &Theme| text::Style {
-                color: Some(theme.colors().text_primary_muted),
-            }))
+            container(
+                text(t(LOADING))
+                    .size(13.6)
+                    .style(|theme: &Theme| text::Style {
+                        color: Some(theme.colors().text_primary_muted),
+                    }),
+            )
             .center_x(Fill)
             .padding(16),
         );
@@ -464,7 +469,7 @@ fn reactor_row<'a>(
         line = line.push(
             container(tooltip::tooltip_for(
                 remove,
-                REMOVE_REACTION,
+                t(REMOVE_REACTION),
                 iced::widget::tooltip::Position::Top,
             ))
             .padding(Padding {

@@ -46,7 +46,7 @@ use crate::widgets::{popout, tooltip};
 /// the emoji picker).
 pub const EDITOR_ID: &str = "rich-field";
 /// `OPEN_EMOJI_PICKER_DESCRIPTOR` (`BioEditor.tsx:27`): the emoji button's name.
-pub const OPEN_EMOJI_PICKER: &str = "Open emoji picker";
+pub const OPEN_EMOJI_PICKER: &str = flaxative_i18n::msg!("Open emoji picker");
 
 /// The container ids of the field's parts, for the layout tests.
 pub const WRAPPER_ID: &str = "rich-field-wrapper";
@@ -488,6 +488,8 @@ fn editor<'a>(
     let editor = Element::from(editor).map(|message| match message {
         text_area::Message::Edit(action) => Message::Edit(action),
         text_area::Message::Key(key) => Message::Key(key),
+        // The bio's field has no context menu: nothing reports a right press here.
+        text_area::Message::Menu { .. } => Message::Edit(text_editor::Action::Scroll { lines: 0 }),
     });
     let images = media.and_then(|media| media::name_images(app, media));
     Metrics::FORM.with_placeholder_at(

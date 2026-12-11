@@ -13,6 +13,7 @@
 //! selected background, Allow in `--status-online`. A click sends the clicked state, also
 //! the active one, as the original's `onStateChange`.
 
+use flaxative_i18n::{msg, t};
 use iced::widget::tooltip::Position;
 use iced::widget::{button, container, row, space, svg};
 use iced::{Color, Fill, border};
@@ -24,11 +25,11 @@ use crate::theme::palette::mix;
 use crate::widgets::tooltip::tooltip_for;
 
 /// `DENY_DESCRIPTOR`.
-pub const DENY: &str = "Deny";
+pub const DENY: &str = msg!("Deny");
 /// `NEUTRAL_INHERIT_DESCRIPTOR`.
-pub const NEUTRAL: &str = "Neutral (inherit)";
+pub const NEUTRAL: &str = msg!("Neutral (inherit)");
 /// `ALLOW_DESCRIPTOR`.
-pub const ALLOW: &str = "Allow";
+pub const ALLOW: &str = msg!("Allow");
 
 /// `.stateButton { height: 2rem; width: 2rem }`.
 pub const BUTTON: f32 = 32.0;
@@ -63,14 +64,14 @@ impl TriState {
         }
     }
 
-    /// The button's accessible name.
+    /// The button's accessible name, in the interface language.
     #[must_use]
     pub fn label(self) -> &'static str {
-        match self {
+        t(match self {
             Self::Deny => DENY,
             Self::Neutral => NEUTRAL,
             Self::Allow => ALLOW,
-        }
+        })
     }
 
     fn icon(self) -> IconName {

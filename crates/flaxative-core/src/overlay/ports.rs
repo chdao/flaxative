@@ -7,6 +7,8 @@
 //! (`app.machine.overlay.availability`) and the settings page shows them; `flaxative-platform::overlay`
 //! uses these.
 
+use flaxative_i18n::{msg, t};
+
 use super::settings::OverlaySettingChange;
 
 /// What the user does with the overlay.
@@ -123,16 +125,16 @@ impl Unavailable {
 
     /// What the settings say (spec §6.4, §9).
     #[must_use]
-    pub const fn sentence(self) -> &'static str {
-        match self {
-            Self::Forbidden => "The overlay is turned off for this run of Flaxative.",
-            Self::Off => "The overlay is turned off by the --no-overlay option.",
+    pub fn sentence(self) -> &'static str {
+        t(match self {
+            Self::Forbidden => msg!("The overlay is turned off for this run of Flaxative."),
+            Self::Off => msg!("The overlay is turned off by the --no-overlay option."),
             Self::GamescopeSession => {
-                "The overlay does not work in a gamescope session (Steam Deck Game Mode) yet."
+                msg!("The overlay does not work in a gamescope session (Steam Deck Game Mode) yet.")
             }
-            Self::Gnome => "The overlay is not available on GNOME.",
-            Self::NoDisplay => "This desktop offers no way to show a window above a game.",
-        }
+            Self::Gnome => msg!("The overlay is not available on GNOME."),
+            Self::NoDisplay => msg!("This desktop offers no way to show a window above a game."),
+        })
     }
 }
 

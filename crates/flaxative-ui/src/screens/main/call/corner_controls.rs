@@ -9,6 +9,7 @@
 //! "Pop out call" is omitted (spec §1). The original's volume control opens a slider from
 //! its button; here the slider sits beside the speaker, in the same black material.
 
+use flaxative_i18n::{msg, t};
 use fluxer_proto::stream::StreamKey;
 use iced::widget::tooltip::Position;
 use iced::widget::{Row, button, container, svg};
@@ -24,8 +25,8 @@ use crate::widgets::slider;
 use crate::widgets::tooltip::tooltip_for;
 
 /// `ENTER_FULLSCREEN_DESCRIPTOR`, `EXIT_FULLSCREEN_DESCRIPTOR`.
-pub const ENTER_FULLSCREEN: &str = "Enter fullscreen";
-pub const EXIT_FULLSCREEN: &str = "Exit fullscreen";
+pub const ENTER_FULLSCREEN: &str = msg!("Enter fullscreen");
+pub const EXIT_FULLSCREEN: &str = msg!("Exit fullscreen");
 
 /// `.fullscreenButtonWrap button`: `2.625rem` square, `border-radius: 0.875rem`,
 /// `border: 0.0625rem solid rgba(255, 255, 255, 0.12)`, `#000`; `gap: var(--spacing-2)`.
@@ -61,11 +62,11 @@ pub fn width(volume: bool) -> f32 {
 /// The fullscreen button's label: what a click does.
 #[must_use]
 pub fn fullscreen_label(fullscreen: bool) -> &'static str {
-    if fullscreen {
+    t(if fullscreen {
         EXIT_FULLSCREEN
     } else {
         ENTER_FULLSCREEN
-    }
+    })
 }
 
 /// The corner controls: the volume of the focused stream when it has sound (never for a
@@ -107,7 +108,7 @@ pub fn view<'a>(fullscreen: bool, volume: Option<&Volume>) -> Element<'a, Messag
             container(Row::new().align_y(Center).push(speaker).push(slider))
                 .height(BUTTON)
                 .style(material),
-            STREAM_VOLUME,
+            t(STREAM_VOLUME),
             Position::Top,
         )
     });

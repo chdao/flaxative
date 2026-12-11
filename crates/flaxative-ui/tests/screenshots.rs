@@ -35,6 +35,13 @@ const PRESENCE_UPDATE: &str = include_str!("../../../fixtures/gateway/presence_u
 const VOICE_SERVER_UPDATE: &str =
     include_str!("../../../fixtures/gateway/voice_server_update.json");
 
+/// `source` in the process language, to find a label a scene clicks: itself in English, its
+/// pseudo form under `cargo xtask i18n coverage` (i18n Task 28).
+fn tr(source: &str) -> &str {
+    flaxative_ui::testing::ledger::enter();
+    flaxative_i18n::lookup(None, source).unwrap_or(source)
+}
+
 /// The size of the side-by-side screenshots in `docs/screenshots/`.
 const SIZE: (u32, u32) = (1280, 720);
 /// What the clock says in every screenshot: three minutes after the live message of the
@@ -1804,7 +1811,7 @@ fn stream_menu_with_audio(submenu: &str) -> (App, Local) {
         .entries
         .iter()
         .position(|entry| {
-            matches!(entry, screenshare::Entry::Submenu { label, .. } if label.starts_with(submenu))
+            matches!(entry, screenshare::Entry::Submenu { label, .. } if label.starts_with(tr(submenu).trim_end_matches('⟧')))
         })
         .expect("the submenu");
     if let Some(menu) = local.screenshare.menu.as_mut() {
@@ -2172,7 +2179,7 @@ fn stream_menu_audio_device_matches_golden() {
         .entries
         .iter()
         .position(|entry| {
-            matches!(entry, screenshare::Entry::Submenu { label, .. } if label == "Audio device")
+            matches!(entry, screenshare::Entry::Submenu { label, .. } if label == tr("Audio device"))
         })
         .expect("the submenu");
     if let Some(menu) = local.screenshare.menu.as_mut() {
@@ -4531,6 +4538,190 @@ fn composer_counter_matches_golden() {
     assert_matches_golden("composer_counter", &image, DEFAULT_TOLERANCE);
 }
 
+/// The misspelled words of i18n Task 31's scenes.
+const MISSPELLED: [&str; 4] = ["definately", "recieve", "pakage", "tomorow"];
+
+/// The composer's spellcheck answered, as the shell runs it with a speller that marks
+/// [`MISSPELLED`] wherever they are: the text box in use (the inline edit box while a message
+/// is edited) is checked at once, its text being new to it.
+fn mark_misspelled(local: &mut Local) {
+    use flaxative_ui::screens::main::composer::{SpellRequest, Spelling};
+    let state = &mut local.account.messages.composer;
+    for request in state.spell_requests(std::time::Instant::now(), true) {
+        let SpellRequest::Check {
+            target,
+            revision,
+            text,
+        } = request
+        else {
+            panic!("a new text is checked at once");
+        };
+        let mut ranges: Vec<std::ops::Range<usize>> = MISSPELLED
+            .iter()
+            .flat_map(|word| {
+                text.match_indices(word)
+                    .map(|(at, _)| at..at + word.len())
+                    .collect::<Vec<_>>()
+            })
+            .collect();
+        ranges.sort_by_key(|range| range.start);
+        assert!(!ranges.is_empty());
+        state.spelling(Spelling::Checked {
+            target,
+            revision,
+            ranges,
+        });
+    }
+}
+
+/// A draft with four misspelled words (i18n Task 31, spec §8.5): a wavy line in
+/// `--status-danger` under each, the second line's too.
+fn composer_misspelled_scene() -> (App, Local) {
+    let mut app = textchat_scenario();
+    type_into_composer(
+        &mut app,
+        "I will definately recieve the pakage tomorow, it says on the tracking page that the \
+         courier is on the way.",
+    );
+    let mut local = local_for(&app);
+    mark_misspelled(&mut local);
+    (app, local)
+}
+
+/// [`composer_misspelled_scene`].
+#[test]
+#[ignore = "needs a Vulkan adapter; run by `cargo xtask ci` when FLUXER_SCREENSHOT_TESTS=1"]
+fn composer_misspelled_matches_golden() {
+    let (app, local) = composer_misspelled_scene();
+    let image = render(view(&app, &local), SIZE);
+    assert_matches_golden("composer_misspelled", &image, DEFAULT_TOLERANCE);
+}
+
+/// [`composer_misspelled_scene`] in the Light theme.
+#[test]
+#[ignore = "needs a Vulkan adapter; run by `cargo xtask ci` when FLUXER_SCREENSHOT_TESTS=1"]
+fn light_composer_misspelled_matches_golden() {
+    let (app, local) = composer_misspelled_scene();
+    let image = render_light(&app, &local);
+    assert_matches_golden("light_composer_misspelled", &image, DEFAULT_TOLERANCE);
+}
+
+/// The user's own message edited inline with two misspelled words (i18n Task 31): the edit
+/// box is checked too, its words underlined as the composer's are.
+#[test]
+#[ignore = "needs a Vulkan adapter; run by `cargo xtask ci` when FLUXER_SCREENSHOT_TESTS=1"]
+fn edit_box_misspelled_matches_golden() {
+    let mut app = textchat_scenario();
+    user(
+        &mut app,
+        UserAction::StartEdit {
+            channel_id: TC_GENERAL,
+            message_id: Snowflake(TC_MINE),
+        },
+    );
+    type_into_composer(&mut app, "The pakage should arrive tomorow.");
+    let mut local = local_for(&app);
+    mark_misspelled(&mut local);
+    let image = render(view(&app, &local), SIZE);
+    assert_matches_golden("edit_box_misspelled", &image, DEFAULT_TOLERANCE);
+}
+
+/// The composer's context menu opened (i18n Task 33, spec §8.6) by a right-click at the start
+/// of its text, the pointer at `anchor` in the window, as the composer handles it.
+fn open_text_menu(app: &App, local: &mut Local, anchor: iced::Point) {
+    use flaxative_ui::screens::main::{self, composer, messages};
+    use flaxative_ui::widgets::composer::Message as TextArea;
+    let _ = main::update(
+        local,
+        main::Message::Messages(messages::Message::Composer(composer::Message::TextArea(
+            TextArea::Menu {
+                anchor,
+                at: iced::Point::ORIGIN,
+            },
+        ))),
+        app,
+    );
+}
+
+/// "definately" in the composer, marked, right-clicked: its corrections from a test speller,
+/// "Add to dictionary", then "Cut" and "Copy" disabled (nothing is selected), "Paste",
+/// "Select all" and the "Spellcheck" submenu (i18n Task 33, spec §8.6).
+#[test]
+#[ignore = "needs a Vulkan adapter; run by `cargo xtask ci` when FLUXER_SCREENSHOT_TESTS=1"]
+fn composer_context_menu_suggestions_matches_golden() {
+    use flaxative_ui::screens::main::composer::{SpellBox, Spelling};
+    let mut app = textchat_scenario();
+    type_into_composer(&mut app, "definately coming tomorow, see you there");
+    let mut local = local_for(&app);
+    mark_misspelled(&mut local);
+    open_text_menu(&app, &mut local, iced::Point::new(120.0, 690.0));
+    let state = &mut local.account.messages.composer;
+    let revision = state.text_menu().expect("the menu is open").revision;
+    state.spelling(Spelling::Suggested {
+        target: SpellBox::Main,
+        revision,
+        word: "definately".to_owned(),
+        suggestions: ["definitely", "defiantly", "definable", "definitively"]
+            .map(str::to_owned)
+            .to_vec(),
+    });
+    let image = render(view(&app, &local), SIZE);
+    assert_matches_golden(
+        "composer_context_menu_suggestions",
+        &image,
+        DEFAULT_TOLERANCE,
+    );
+}
+
+/// The composer's context menu with its "Spellcheck" submenu open: "Enabled", "Detect while
+/// typing" off, the languages picked (English, French) and one whose dictionary the system
+/// has (German) under "Languages", and "Fluxer spellcheck settings…" (i18n Task 33).
+#[test]
+#[ignore = "needs a Vulkan adapter; run by `cargo xtask ci` when FLUXER_SCREENSHOT_TESTS=1"]
+fn composer_context_menu_spellcheck_matches_golden() {
+    use flaxative_core::settings::SettingsAction;
+    use flaxative_core::settings::spellcheck::SpellcheckAction;
+    use flaxative_ui::screens::main::{self, composer, messages};
+    use flaxative_ui::spell::{DictionaryState, DictionaryStatus};
+    let mut app = textchat_scenario();
+    for action in [
+        SpellcheckAction::SetAutoDetect(false),
+        SpellcheckAction::ToggleLanguage("en-US".to_owned()),
+        SpellcheckAction::ToggleLanguage("fr".to_owned()),
+    ] {
+        user(
+            &mut app,
+            UserAction::Settings(SettingsAction::Spellcheck(action)),
+        );
+    }
+    type_into_composer(&mut app, "See you there tomorrow");
+    let mut local = local_for(&app);
+    open_text_menu(&app, &mut local, iced::Point::new(120.0, 690.0));
+    let _ = main::update(
+        &mut local,
+        main::Message::Messages(messages::Message::Composer(composer::Message::TextMenu(
+            composer::context_menu::Action::Submenu(true),
+        ))),
+        &app,
+    );
+    let status = |tag: &str, state| DictionaryStatus {
+        tag: tag.to_owned(),
+        state,
+    };
+    local.account.messages.composer.set_dictionaries(vec![
+        status("en-US", DictionaryState::Bundled),
+        status("de", DictionaryState::Installed),
+        status("fr", DictionaryState::Ready),
+        status("es", DictionaryState::Absent),
+    ]);
+    let image = render(view(&app, &local), SIZE);
+    assert_matches_golden(
+        "composer_context_menu_spellcheck",
+        &image,
+        DEFAULT_TOLERANCE,
+    );
+}
+
 /// Files for #general's tray (Text chat 26): a picture, a text file and an archive marked as
 /// a spoiler by its name.
 fn attach_three(app: &mut App) {
@@ -6286,7 +6477,7 @@ fn menu_screen(
             .flatten()
             .iter()
             .position(
-                |row| matches!(row, flaxative_core::menus::MenuRow::Item(item) if item.label == label),
+                |row| matches!(row, flaxative_core::menus::MenuRow::Item(item) if item.label == tr(label)),
             )
             .expect("the submenu's row");
         let _ = main::update(
@@ -6423,7 +6614,7 @@ fn notification_settings_modal_scene() -> (App, Local) {
         .flatten()
         .iter()
         .position(|row| {
-            matches!(row, flaxative_core::menus::MenuRow::Item(item) if item.label == "Notification settings")
+            matches!(row, flaxative_core::menus::MenuRow::Item(item) if item.label == tr("Notification settings"))
         })
         .expect("the row");
     let _ = main::update(
@@ -8773,16 +8964,65 @@ fn channel_settings_overview_link_matches_golden() {
     assert_matches_golden("channel_settings_overview_link", &image, DEFAULT_TOLERANCE);
 }
 
-/// The settings of the forum "ideas" (`ForumOverviewTab.tsx`): "Channel name", "Post
-/// guidelines" with its 4,096 counter, "Slowmode for creating posts"; Overview and
-/// Permissions in the sidebar, "Delete channel".
+/// The whole of a forum's Overview, as tall as the page.
+const FORUM_TALL: (u32, u32) = (1280, 1880);
+
+/// The settings of the forum "ideas" (`ForumOverviewTab.tsx`), the whole page: "Channel
+/// name", "Post guidelines" with its 4,096 counter; the tags (`ForumTagSettings.tsx`: Bug,
+/// Feature with its custom emoji, Design, Announcement with the moderated lock) with "Add
+/// tag" and "Require people to select tags when posting" on; "Default reaction" 👍 with
+/// "Remove", "Default sort order" on "Recently active", "Default layout" on "List";
+/// "Slowmode for creating posts", "Default hide after inactivity" on "3 days", "Default
+/// thread slowmode"; "Age restriction" on "Same as the community", "Content warning" off.
+/// Overview, Permissions and Invites in the sidebar, "Delete channel".
 #[test]
 #[ignore = "needs a Vulkan adapter; run by `cargo xtask ci` when FLUXER_SCREENSHOT_TESTS=1"]
 fn channel_settings_overview_forum_matches_golden() {
     let app = serveradmin_channel_settings(1_554_245_923_565_993_991);
-    let local = local_for(&app);
-    let image = render(view(&app, &local), SIZE);
+    let mut local = local_for(&app);
+    common::load_emoji_images(&app, &mut local);
+    let image = render(view(&app, &local), FORUM_TALL);
     assert_matches_golden("channel_settings_overview_forum", &image, DEFAULT_TOLERANCE);
+}
+
+/// The settings of the media channel "gallery", the whole page, in a community that shows a
+/// content warning: no layout, "Hide media download options" on, no default reaction (the
+/// smiley); "Content warning" quotes the community's ("This contains sensitive content.",
+/// its default text) with "Use different text in this channel".
+#[test]
+#[ignore = "needs a Vulkan adapter; run by `cargo xtask ci` when FLUXER_SCREENSHOT_TESTS=1"]
+fn channel_settings_overview_media_matches_golden() {
+    let mut app = serveradmin_channel_settings(1_554_245_923_565_993_992);
+    app.guilds
+        .by_id
+        .get_mut(&common::GUILD)
+        .expect("Forked")
+        .guild
+        .content_warning_level = fluxer_proto::ContentWarningLevel::ContentWarning;
+    let mut local = local_for(&app);
+    common::load_emoji_images(&app, &mut local);
+    let image = render(view(&app, &local), FORUM_TALL);
+    assert_matches_golden("channel_settings_overview_media", &image, DEFAULT_TOLERANCE);
+}
+
+/// The forum tag editor over the settings of "ideas" (`ForumTagEditModal.tsx`): the pencil
+/// of "Bug": "Edit tag", "Tag name" with "Bug", its 🐛 with "Remove", "Only moderators can
+/// use this tag" off; "Delete tag", Cancel, Save.
+#[test]
+#[ignore = "needs a Vulkan adapter; run by `cargo xtask ci` when FLUXER_SCREENSHOT_TESTS=1"]
+fn channel_settings_tag_editor_matches_golden() {
+    use flaxative_core::admin::{AdminAction, ChannelAdminAction};
+    let mut app = serveradmin_channel_settings(1_554_245_923_565_993_991);
+    user(
+        &mut app,
+        UserAction::Admin(AdminAction::Channel(ChannelAdminAction::OpenTagEditor {
+            tag_id: Some(Snowflake(1_554_245_923_565_994_001)),
+        })),
+    );
+    let mut local = local_for(&app);
+    common::load_emoji_images(&app, &mut local);
+    let image = render(view(&app, &local), SIZE);
+    assert_matches_golden("channel_settings_tag_editor", &image, DEFAULT_TOLERANCE);
 }
 
 /// The settings of the voice channel "Hangout" (Server administration 30;
@@ -9262,7 +9502,7 @@ fn serveradmin_menu_row(target: flaxative_ui::screens::main::menus::Target, labe
     flaxative_ui::screens::main::menus::model(&app, target)
         .flatten()
         .iter()
-        .position(|row| matches!(row, MenuRow::Item(item) if item.label == label))
+        .position(|row| matches!(row, MenuRow::Item(item) if item.label == tr(label)))
         .unwrap_or_else(|| panic!("no row {label:?}"))
 }
 
@@ -11911,7 +12151,7 @@ fn settings_profile_type_open_matches_golden() {
         let label = harness
             .placed(&mut frame)
             .into_iter()
-            .find(|(text, _)| text == flaxative_ui::screens::settings::profile::PROFILE_TYPE)
+            .find(|(text, _)| text == tr(flaxative_ui::screens::settings::profile::PROFILE_TYPE))
             .map(|(_, bounds)| bounds)
             .expect("Profile type is drawn");
         Point::new(label.x + 200.0, label.y + label.height + 8.0 + 20.0)
@@ -14984,6 +15224,333 @@ fn settings_language_matches_golden() {
     let local = local_for(&app);
     let image = render(view(&app, &local), SIZE);
     assert_matches_golden("settings_language", &image, DEFAULT_TOLERANCE);
+}
+
+// i18n plan Task 10: the Language page's pickers, in developer mode (Decision 3: "Interface
+// language" is drawn only there until Task 28).
+
+/// The whole Language page down to Spellcheck.
+const LANGUAGE_FULL: (u32, u32) = (1280, 1000);
+
+/// Settings → Language in developer mode: "Interface language" and "Regional format" over
+/// "Time format" and "Date format".
+fn settings_language_developer() -> App {
+    settings_page(
+        SettingsTab::Language,
+        vec![flaxative_core::settings::developer_mode_change(true)],
+    )
+}
+
+/// The Language page with both pickers: "Interface language" on English (US) with its flag
+/// and the Weblate notice, "Regional format" on "Same as language" with its sample and help
+/// line, then the time and date sections and Spellcheck (i18n plan Task 34).
+#[test]
+#[ignore = "needs a Vulkan adapter; run by `cargo xtask ci` when FLUXER_SCREENSHOT_TESTS=1"]
+fn settings_language_full_matches_golden() {
+    let app = settings_language_developer();
+    let local = local_for(&app);
+    let image = render(view(&app, &local), LANGUAGE_FULL);
+    assert_matches_golden("settings_language_full", &image, DEFAULT_TOLERANCE);
+}
+
+/// [`settings_language_full_matches_golden`] in the Light theme.
+#[test]
+#[ignore = "needs a Vulkan adapter; run by `cargo xtask ci` when FLUXER_SCREENSHOT_TESTS=1"]
+fn light_settings_language_full_matches_golden() {
+    let app = settings_page(
+        SettingsTab::Language,
+        vec![
+            flaxative_core::settings::developer_mode_change(true),
+            settings_write(fluxer_proto::models::UserSettingsPatch {
+                theme: Some(fluxer_proto::Theme::Light),
+                ..Default::default()
+            }),
+        ],
+    );
+    let local = local_for(&app);
+    let mut offscreen =
+        flaxative_ui::testing::Offscreen::wgpu().with_theme(flaxative_ui::theme::Theme::LIGHT);
+    let image = offscreen.render(view(&app, &local), LANGUAGE_FULL);
+    assert_matches_golden("light_settings_language_full", &image, DEFAULT_TOLERANCE);
+}
+
+// i18n plan Task 28, step 5: the interface in other languages. Each scene is built and
+// drawn under `with_language`, which holds for this thread only.
+
+/// `scene` built and drawn in the language `code`.
+fn localized(
+    code: &'static str,
+    size: (u32, u32),
+    scene: impl FnOnce() -> App,
+) -> image::RgbaImage {
+    flaxative_i18n::with_language(code, || {
+        let app = scene();
+        let local = local_for(&app);
+        render(view(&app, &local), size)
+    })
+}
+
+/// The basic scenario's #general in French: the channel list, the chat and the member list.
+#[test]
+#[ignore = "needs a Vulkan adapter; run by `cargo xtask ci` when FLUXER_SCREENSHOT_TESTS=1"]
+fn fr_chat_matches_golden() {
+    let image = localized("fr", SIZE, basic_scenario);
+    assert_matches_golden("fr_chat", &image, DEFAULT_TOLERANCE);
+}
+
+/// Settings → Language in French: "Interface language" on Français.
+#[test]
+#[ignore = "needs a Vulkan adapter; run by `cargo xtask ci` when FLUXER_SCREENSHOT_TESTS=1"]
+fn fr_settings_language_matches_golden() {
+    let image = localized("fr", LANGUAGE_FULL, || {
+        settings_page(SettingsTab::Language, Vec::new())
+    });
+    assert_matches_golden("fr_settings_language", &image, DEFAULT_TOLERANCE);
+}
+
+/// Settings → Notifications in German.
+#[test]
+#[ignore = "needs a Vulkan adapter; run by `cargo xtask ci` when FLUXER_SCREENSHOT_TESTS=1"]
+fn de_settings_notifications_matches_golden() {
+    let image = localized("de", SIZE, || {
+        notifications_settings([
+            flaxative_core::shell::NotificationPrefsAction::SetMasterVolume(150),
+        ])
+    });
+    assert_matches_golden("de_settings_notifications", &image, DEFAULT_TOLERANCE);
+}
+
+/// The basic scenario's #general in Arabic: the text right-to-left in its lines, the layout
+/// not mirrored (i18n spec §7.2, D8).
+#[test]
+#[ignore = "needs a Vulkan adapter; run by `cargo xtask ci` when FLUXER_SCREENSHOT_TESTS=1"]
+fn ar_chat_matches_golden() {
+    let image = localized("ar", SIZE, basic_scenario);
+    assert_matches_golden("ar_chat", &image, DEFAULT_TOLERANCE);
+}
+
+/// Settings → Language in Arabic: the notice lines at the right edge (`fonts::align_start`).
+#[test]
+#[ignore = "needs a Vulkan adapter; run by `cargo xtask ci` when FLUXER_SCREENSHOT_TESTS=1"]
+fn ar_settings_language_matches_golden() {
+    let image = localized("ar", LANGUAGE_FULL, || {
+        settings_page(SettingsTab::Language, Vec::new())
+    });
+    assert_matches_golden("ar_settings_language", &image, DEFAULT_TOLERANCE);
+}
+
+/// Settings → Language in Thai (the bundled Thai Looped font).
+#[test]
+#[ignore = "needs a Vulkan adapter; run by `cargo xtask ci` when FLUXER_SCREENSHOT_TESTS=1"]
+fn th_settings_language_matches_golden() {
+    let image = localized("th", LANGUAGE_FULL, || {
+        settings_page(SettingsTab::Language, Vec::new())
+    });
+    assert_matches_golden("th_settings_language", &image, DEFAULT_TOLERANCE);
+}
+
+/// The texts `scene` draws in `code`, with where they are, laid out by the headless harness.
+fn placed_in(
+    code: &'static str,
+    size: (u32, u32),
+    scene: impl FnOnce() -> App,
+) -> Vec<(String, iced::Rectangle)> {
+    flaxative_i18n::with_language(code, || {
+        let app = scene();
+        let local = local_for(&app);
+        let mut harness = headless::Harness::sized(iced::Size::new(size.0 as f32, size.1 as f32));
+        let mut frame = harness.frame(view(&app, &local));
+        harness.placed(&mut frame)
+    })
+}
+
+/// [`fr_chat_matches_golden`]'s screen has no label left in English: no text it draws is an
+/// English message that French translates (i18n plan Task 28).
+#[test]
+fn french_chat_has_no_english_label() {
+    let english: Vec<String> = placed_in("fr", SIZE, basic_scenario)
+        .into_iter()
+        .map(|(text, _)| text)
+        .filter(|text| {
+            flaxative_i18n::with_language("fr", || {
+                flaxative_i18n::lookup(None, text).is_some_and(|french| french != text)
+            })
+        })
+        .collect();
+    assert!(english.is_empty(), "drawn in English: {english:?}");
+}
+
+/// In Arabic, a line of the Language page placed at the start of its line (its help under
+/// "Regional format", `fonts::align_start`) sits at the right edge of the column, where the
+/// English one starts at its left (i18n spec §7.2).
+#[test]
+fn arabic_text_is_right_aligned() {
+    use flaxative_ui::screens::settings::language::{REGIONAL_FORMAT, REGIONAL_FORMAT_HELP};
+    let scene = || settings_page(SettingsTab::Language, Vec::new());
+    let find = |placed: &[(String, iced::Rectangle)], text: &str| {
+        placed
+            .iter()
+            .find(|(drawn, _)| drawn == text)
+            .map(|(_, bounds)| *bounds)
+            .unwrap_or_else(|| panic!("{text:?} is drawn: {placed:?}"))
+    };
+    let english = placed_in("en-US", LANGUAGE_FULL, scene);
+    let english_help = find(&english, REGIONAL_FORMAT_HELP);
+    let english_label = find(&english, REGIONAL_FORMAT);
+    assert!(
+        (english_help.x - english_label.x).abs() < 1.0,
+        "{english_help:?}"
+    );
+    let arabic = placed_in("ar", LANGUAGE_FULL, scene);
+    let help = flaxative_i18n::with_language("ar", || flaxative_i18n::t(REGIONAL_FORMAT_HELP));
+    assert_ne!(
+        help, REGIONAL_FORMAT_HELP,
+        "Arabic translates the help line"
+    );
+    let arabic_help = find(&arabic, help);
+    // The column's right edge: as far right as any line of the English column reaches.
+    let right = english
+        .iter()
+        .filter(|(_, bounds)| bounds.x >= english_label.x - 1.0)
+        .map(|(_, bounds)| bounds.x + bounds.width)
+        .fold(0.0_f32, f32::max);
+    let end = arabic_help.x + arabic_help.width;
+    assert!(
+        (end - right).abs() < 4.0 || arabic_help.x > english_help.x + 8.0,
+        "the Arabic help {arabic_help:?} is not at the right edge ({right})"
+    );
+}
+
+/// The Language page in developer mode with the picker whose closed field shows `field_text`
+/// clicked open.
+fn settings_language_open(field_text: &str) -> image::RgbaImage {
+    use iced::{Event, Point, mouse};
+    let app = settings_language_developer();
+    let local = local_for(&app);
+    let at = {
+        let mut harness = headless::Harness::sized(iced::Size::new(1280.0, 720.0));
+        let mut frame = harness.frame(view(&app, &local));
+        let placed = harness.placed(&mut frame);
+        // Under the pseudo-locale (`cargo xtask i18n coverage`) no language of the list is the
+        // interface's: the field shows no value, so it is found under its label (the field's
+        // middle is 58 px below the label's top, as "Regional format"'s).
+        if flaxative_i18n::language() == "x-pseudo" && field_text == "English (US)" {
+            let label = placed
+                .iter()
+                .find(|(text, _)| text == tr("Interface language"))
+                .map(|(_, bounds)| *bounds)
+                .expect("\"Interface language\" is drawn");
+            Point::new(label.x + 300.0, label.y + 58.0)
+        } else {
+            let field = placed
+                .iter()
+                .find(|(text, _)| text == field_text)
+                .map(|(_, bounds)| *bounds)
+                .unwrap_or_else(|| panic!("{field_text:?} is drawn in a field: {placed:?}"));
+            Point::new(field.x - 200.0, field.center_y())
+        }
+    };
+    let mut offscreen = flaxative_ui::testing::Offscreen::wgpu();
+    for event in [
+        mouse::Event::ButtonPressed(mouse::Button::Left),
+        mouse::Event::ButtonReleased(mouse::Button::Left),
+    ] {
+        offscreen.event(view(&app, &local), SIZE, at, &Event::Mouse(event));
+    }
+    offscreen.render(view(&app, &local), SIZE)
+}
+
+/// "Interface language" open: "Search languages…" in the field, the languages by code from
+/// العربية (the Arab League's flag), each native name with its English name and its flag or
+/// the translate icon.
+#[test]
+#[ignore = "needs a Vulkan adapter; run by `cargo xtask ci` when FLUXER_SCREENSHOT_TESTS=1"]
+fn settings_language_picker_open_matches_golden() {
+    let image = settings_language_open("English (US)");
+    assert_matches_golden("settings_language_picker_open", &image, DEFAULT_TOLERANCE);
+}
+
+/// "Regional format" open: "Search formats…" in the field, "Same as language" and "System
+/// format", then the regional formats by name, each with its sample.
+#[test]
+#[ignore = "needs a Vulkan adapter; run by `cargo xtask ci` when FLUXER_SCREENSHOT_TESTS=1"]
+fn settings_regional_format_open_matches_golden() {
+    let image = settings_language_open("11/24/2026, 2:30 PM · 1,234.56");
+    assert_matches_golden("settings_regional_format_open", &image, DEFAULT_TOLERANCE);
+}
+
+// i18n plan Task 34: Settings → Language → Spellcheck.
+
+/// The whole Language page down to the end of Spellcheck with the grid shown.
+const SPELLCHECK_MANUAL: (u32, u32) = (1280, 1900);
+
+/// Settings → Language with "Detect while typing" off: Deutsch, Français and Svenska picked,
+/// three personal words; with `theme` written when given.
+fn settings_spellcheck_manual(theme: Option<fluxer_proto::Theme>) -> (App, Local) {
+    use flaxative_core::settings::SettingsAction;
+    use flaxative_core::settings::spellcheck::SpellcheckAction;
+    let mut actions = vec![SettingsAction::Spellcheck(SpellcheckAction::SetAutoDetect(
+        false,
+    ))];
+    for tag in ["de", "fr", "sv"] {
+        actions.push(SettingsAction::Spellcheck(
+            SpellcheckAction::ToggleLanguage(tag.to_owned()),
+        ));
+    }
+    for word in ["Fluxer", "Flaxative", "Hampus"] {
+        actions.push(SettingsAction::Spellcheck(SpellcheckAction::AddWord(
+            word.to_owned(),
+        )));
+    }
+    if let Some(theme) = theme {
+        actions.push(settings_write(fluxer_proto::models::UserSettingsPatch {
+            theme: Some(theme),
+            ..Default::default()
+        }));
+    }
+    let app = settings_page(SettingsTab::Language, actions);
+    let mut local = local_for(&app);
+    use flaxative_ui::spell::{DictionaryState, DictionaryStatus};
+    local.settings.spellcheck.dictionaries = [
+        ("en-US", DictionaryState::Bundled),
+        ("de", DictionaryState::Downloading(42)),
+        ("fr", DictionaryState::Failed),
+        ("sv", DictionaryState::Installed),
+    ]
+    .into_iter()
+    .map(|(tag, state)| DictionaryStatus {
+        tag: tag.to_owned(),
+        state,
+    })
+    .collect();
+    (app, local)
+}
+
+/// Spellcheck on, "Detect while typing" off: the hint and the grid of the 43 tags by native
+/// name, Deutsch picked and "Downloading… 42%", Français picked and "Couldn't download. Try
+/// again.", Svenska picked and "Installed"; "Personal dictionary" with its field, "Add" and
+/// three words.
+#[test]
+#[ignore = "needs a Vulkan adapter; run by `cargo xtask ci` when FLUXER_SCREENSHOT_TESTS=1"]
+fn settings_spellcheck_manual_matches_golden() {
+    let (app, local) = settings_spellcheck_manual(None);
+    let image = render(view(&app, &local), SPELLCHECK_MANUAL);
+    assert_matches_golden("settings_spellcheck_manual", &image, DEFAULT_TOLERANCE);
+}
+
+/// [`settings_spellcheck_manual_matches_golden`] in the Light theme.
+#[test]
+#[ignore = "needs a Vulkan adapter; run by `cargo xtask ci` when FLUXER_SCREENSHOT_TESTS=1"]
+fn light_settings_spellcheck_manual_matches_golden() {
+    let (app, local) = settings_spellcheck_manual(Some(fluxer_proto::Theme::Light));
+    let mut offscreen =
+        flaxative_ui::testing::Offscreen::wgpu().with_theme(flaxative_ui::theme::Theme::LIGHT);
+    let image = offscreen.render(view(&app, &local), SPELLCHECK_MANUAL);
+    assert_matches_golden(
+        "light_settings_spellcheck_manual",
+        &image,
+        DEFAULT_TOLERANCE,
+    );
 }
 
 // Settings plan Task 16: Account → Security, Devices, Authorized apps and their modals, on a
@@ -18673,7 +19240,7 @@ fn community_profile_sheet_link_matches_golden() {
         harness
             .placed(&mut frame)
             .into_iter()
-            .find(|(text, _)| text == EDIT_IN_PROFILE_SETTINGS)
+            .find(|(text, _)| text == tr(EDIT_IN_PROFILE_SETTINGS))
             .map(|(_, bounds)| bounds.center())
             .expect("the button is drawn")
     };
@@ -21288,7 +21855,7 @@ fn preset_catalogue_view(
                 rows.push(common::presets::preset_row(
                     recipe,
                     "Charlie",
-                    recipe.name,
+                    tr(recipe.name),
                     theme,
                     around,
                 ))

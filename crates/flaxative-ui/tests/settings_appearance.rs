@@ -916,33 +916,26 @@ fn time_and_date_radios_show_a_sample() {
     ));
 }
 
+/// Outside developer mode the page has both pickers (since i18n Task 28; Decision 3 kept
+/// "Interface language" in developer mode until then; `tests/language_page.rs` has the pickers).
 #[test]
-fn language_page_has_no_locale_picker() {
+fn language_page_has_its_locale_picker() {
     let app = app_on(SettingsTab::Language);
     let panels = settings::model(&app).panels;
     assert_eq!(
         panels,
         [
-            // Interface language and spellcheck (17, Settings spec §4.2).
-            Panel::Placeholder {
-                section: Some("Interface language"),
-                owner: 17
-            },
+            Panel::LanguagePickers(Box::new(language::pickers(&app))),
             Panel::Language(Box::new(language::model(&app))),
-            Panel::Placeholder {
-                section: Some("Spellcheck"),
-                owner: 17
-            },
+            // Spellcheck: i18n plan Task 34.
+            Panel::Spellcheck(Box::new(
+                flaxative_ui::screens::settings::spellcheck::model(&app)
+            )),
         ]
     );
     let texts = screen_texts(&app, &State::default());
-    for absent in [
-        "Search languages…",
-        "Select interface language",
-        "Regional format",
-        "Same as language",
-        "English (US)",
-    ] {
-        assert!(!has(&texts, absent), "{absent}: {texts:?}");
+    // "Interface language" is everyone's since i18n Task 28 (developer mode only before).
+    for present in ["Interface language", "English (US)", "Regional format"] {
+        assert!(has(&texts, present), "{present}: {texts:?}");
     }
 }

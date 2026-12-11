@@ -21,6 +21,7 @@
 //! (comfy, one column): the dense and two-column toggle is left out (spec §13).
 
 use flaxative_core::admin::overwrites;
+use flaxative_i18n::{msg, t};
 use iced::widget::text::Wrapping;
 use iced::widget::tooltip::Position;
 use iced::widget::{
@@ -38,12 +39,12 @@ use crate::widgets::tri_state::{self, TriState};
 
 /// `SEARCH_PERMISSIONS_DESCRIPTOR` (`RoleEditor.tsx`): the role editor's search placeholder.
 /// The overrides editor's is [`overwrites::SEARCH_PERMISSIONS`].
-pub const SEARCH_PERMISSIONS: &str = "Search permissions";
+pub const SEARCH_PERMISSIONS: &str = msg!("Search permissions");
 /// `<Trans>Permissions</Trans>` (`RoleEditor.tsx`): the section subtitle above the search.
-pub const PERMISSIONS: &str = "Permissions";
+pub const PERMISSIONS: &str = msg!("Permissions");
 /// `<Trans>Use this button to quickly clear all permissions.</Trans>` (`RoleEditor.tsx`):
 /// beside "Clear permissions".
-pub const CLEAR_HELP: &str = "Use this button to quickly clear all permissions.";
+pub const CLEAR_HELP: &str = msg!("Use this button to quickly clear all permissions.");
 /// `<Trans>No permissions found</Trans>`: a search that matches nothing.
 pub const NO_PERMISSIONS_FOUND: &str = overwrites::NO_PERMISSIONS_FOUND;
 
@@ -335,7 +336,7 @@ fn tri_state_row<'a, M: Clone + 'a>(
 /// `.emptyState`: "No permissions found", centred.
 pub fn empty<'a, M: 'a>() -> Element<'a, M> {
     container(
-        text(NO_PERMISSIONS_FOUND)
+        text(t(NO_PERMISSIONS_FOUND))
             .size(EMPTY_SIZE)
             .wrapping(Wrapping::None)
             .style(|theme: &Theme| text::Style {

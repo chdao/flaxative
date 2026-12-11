@@ -16,6 +16,18 @@ pub const ENV_LOG: &str = "FLUXER_LOG";
 /// Environment variable pointing the updater at another feed base (`<base>/<channel>.json`),
 /// to try a release build against a local feed (update §4.6).
 pub const ENV_UPDATE_FEED_BASE: &str = "FLUXER_UPDATE_FEED_BASE";
+/// Environment variable forcing the interface language (i18n spec §5.5): a code of the list
+/// (`fr`, `pt-BR`, or a system tag such as `fr_CA.UTF-8`, resolved as the system's locale is)
+/// wins over the machine's language and the system's for this run, without changing a
+/// setting. For testing a language.
+pub const ENV_LANG: &str = "FLAXATIVE_LANG";
+/// Environment variable pointing the spellcheck's dictionary downloads at a loopback `http`
+/// server (`crate::spell_rt::BASE_URL_ENV`; i18n spec §8.3): for tests only, any other URL is
+/// refused.
+pub const ENV_SPELL_BASE_URL: &str = "FLAXATIVE_SPELL_BASE_URL";
+/// Environment variable turning the spellcheck's dictionary downloads off when `1`
+/// (`crate::spell_rt::FORBID_ENV`).
+pub const ENV_SPELL_FORBID: &str = "FLUXER_SPELL_FORBID";
 /// The scenario `--devserver` plays when none is named.
 pub const DEFAULT_SCENARIO: &str = "basic";
 
@@ -89,6 +101,15 @@ pub struct Config {
     /// `--no-games`: no game detection for this run (Game activity spec §6.5); the settings
     /// say so (`Reason::Off`).
     pub no_games: bool,
+    /// `FLAXATIVE_LANG`: the interface language of this run, whatever the machine's and the
+    /// system's (`None`: not forced). While it is set, the language does not change during the
+    /// run; a language chosen in Settings is still written to the machine and the account.
+    pub language: Option<String>,
+    /// `FLAXATIVE_SPELL_BASE_URL`: the loopback server dictionaries are downloaded from
+    /// instead of the original's host (tests).
+    pub spell_base_url: Option<Url>,
+    /// `FLUXER_SPELL_FORBID=1`: no dictionary is downloaded this run.
+    pub spell_forbid: bool,
 }
 
 /// The command line or the environment cannot be used.
@@ -111,6 +132,9 @@ pub enum ConfigError {
     UpdateFeedBase { value: String, reason: String },
     /// A bare argument that is not a `fluxer://` or `flaxative://` link. The argument is not
     /// repeated: it may be a link.
+    /// `FLAXATIVE_SPELL_BASE_URL` is not an `http` URL on the loopback interface.
+    #[error("{ENV_SPELL_BASE_URL}: `{value}` is not a loopback http URL")]
+    SpellBaseUrl { value: String },
     #[error("the only argument taken without an option is a fluxer:// or flaxative:// link")]
     NotALink,
     /// `--url` and a bare link both given.
@@ -205,8 +229,8 @@ struct Args {
 }
 
 impl Config {
-    /// The configuration of this process: its arguments, then `FLUXER_INSTANCE` and
-    /// `FLUXER_LOG`.
+    /// The configuration of this process: its arguments, then `FLUXER_INSTANCE`,
+    /// `FLUXER_LOG` and `FLAXATIVE_LANG`.
     ///
     /// # Errors
     ///
@@ -248,6 +272,13 @@ impl Config {
             ),
             None => None,
         };
+        let spell_base_url = match env(ENV_SPELL_BASE_URL) {
+            Some(value) => match Url::parse(value.trim()) {
+                Ok(url) if crate::spell_rt::is_test_base(&url) => Some(url),
+                _ => return Err(ConfigError::SpellBaseUrl { value }),
+            },
+            None => None,
+        };
         if args
             .link
             .as_deref()
@@ -286,6 +317,9 @@ impl Config {
                 .unwrap_or_default(),
             no_overlay: args.no_overlay,
             no_games: args.no_games,
+            language: env(ENV_LANG).map(|code| code.trim().to_owned()),
+            spell_base_url,
+            spell_forbid: env(ENV_SPELL_FORBID).is_some_and(|value| value.trim() == "1"),
         })
     }
 
@@ -641,5 +675,44 @@ mod tests {
             parse(&["--input-hook", "portal"]),
             Err(ConfigError::Usage(_))
         ));
+    }
+
+    #[test]
+    fn the_forced_language_is_read() {
+        assert_eq!(parse(&[]).expect("config").language, None);
+        let env = |name: &str| (name == ENV_LANG).then(|| " pt-BR ".to_owned());
+        let config = Config::parse(["flaxative"], env).expect("config");
+        assert_eq!(config.language.as_deref(), Some("pt-BR"));
+    }
+
+    #[test]
+    fn the_spellcheck_variables_are_read() {
+        let config = parse(&[]).expect("config");
+        assert_eq!((config.spell_base_url, config.spell_forbid), (None, false));
+        let env = |name: &str| match name {
+            ENV_SPELL_BASE_URL => Some("http://127.0.0.1:4321/dicts/".to_owned()),
+            ENV_SPELL_FORBID => Some("1".to_owned()),
+            _ => None,
+        };
+        let config = Config::parse(["flaxative"], env).expect("config");
+        assert_eq!(
+            config.spell_base_url.as_ref().map(Url::as_str),
+            Some("http://127.0.0.1:4321/dicts/")
+        );
+        assert!(config.spell_forbid);
+        for refused in [
+            "https://fluxerstatic.com/",
+            "http://example.org/",
+            "nonsense",
+        ] {
+            let env = |name: &str| (name == ENV_SPELL_BASE_URL).then(|| refused.to_owned());
+            assert!(
+                matches!(
+                    Config::parse(["flaxative"], env),
+                    Err(ConfigError::SpellBaseUrl { .. })
+                ),
+                "{refused}"
+            );
+        }
     }
 }

@@ -2523,6 +2523,7 @@ mod forum_routes {
     use serde_json::Value;
 
     use super::{authorize, error, known_channel, refused};
+    use crate::admin::ForumTagEdit;
     use crate::chat::Refused;
     use crate::scenario::World;
     use crate::search::ThreadSearch;
@@ -2566,6 +2567,66 @@ mod forum_routes {
             )
             .route("/api/v1/channels/{channel}/followers", post(follow))
             .route("/api/v1/channels/{channel}/messages/purge", post(purge))
+            .route("/api/v1/channels/{channel}/tags", post(create_tag))
+            .route(
+                "/api/v1/channels/{channel}/tags/{tag}",
+                axum::routing::put(update_tag).delete(delete_tag),
+            )
+    }
+
+    /// `POST /channels/{forum}/tags` (`ForumController.ts`, `create_forum_tag`).
+    async fn create_tag(
+        State(world): State<Arc<World>>,
+        Path(channel): Path<String>,
+        uri: axum::http::Uri,
+        headers: HeaderMap,
+        body: Bytes,
+    ) -> Response {
+        done((|| {
+            let channel = thread_route(&world, &headers, &channel)?;
+            let edit = json_body(&body);
+            let answer = ok(world.edit_forum_tags(channel, &ForumTagEdit::Create(&edit)));
+            Ok(super::record(&world, "POST", &uri, &headers, &body, answer))
+        })())
+    }
+
+    /// `PUT /channels/{forum}/tags/{tag}` (`update_forum_tag`).
+    async fn update_tag(
+        State(world): State<Arc<World>>,
+        Path((channel, tag)): Path<(String, String)>,
+        uri: axum::http::Uri,
+        headers: HeaderMap,
+        body: Bytes,
+    ) -> Response {
+        done((|| {
+            let channel = thread_route(&world, &headers, &channel)?;
+            let tag: Snowflake = tag.parse().map_err(|_| not_found())?;
+            let edit = json_body(&body);
+            let answer = ok(world.edit_forum_tags(channel, &ForumTagEdit::Update(tag, &edit)));
+            Ok(super::record(&world, "PUT", &uri, &headers, &body, answer))
+        })())
+    }
+
+    /// `DELETE /channels/{forum}/tags/{tag}` (`delete_forum_tag`).
+    async fn delete_tag(
+        State(world): State<Arc<World>>,
+        Path((channel, tag)): Path<(String, String)>,
+        uri: axum::http::Uri,
+        headers: HeaderMap,
+    ) -> Response {
+        done((|| {
+            let channel = thread_route(&world, &headers, &channel)?;
+            let tag: Snowflake = tag.parse().map_err(|_| not_found())?;
+            let answer = ok(world.edit_forum_tags(channel, &ForumTagEdit::Delete(tag)));
+            Ok(super::record(
+                &world,
+                "DELETE",
+                &uri,
+                &headers,
+                &Bytes::new(),
+                answer,
+            ))
+        })())
     }
 
     fn done(answer: Result<Response, Response>) -> Response {

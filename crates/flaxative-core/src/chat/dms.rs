@@ -35,6 +35,7 @@
 //! events and applied by [`App::apply`](crate::App::apply) after this one
 //! (`Dms::take_follow_ups`).
 
+use flaxative_i18n::{msg, t, tf};
 use std::collections::{BTreeSet, HashMap};
 
 use fluxer_proto::limits;
@@ -57,10 +58,10 @@ use crate::social::{self, ConfirmText, RelationshipError};
 pub const GROUP_NAME_MAX_CHARS: usize = 100;
 
 /// The toast after leaving a group (`useLeaveGroup.tsx`).
-pub const LEFT_GROUP: &str = "Left group";
+pub const LEFT_GROUP: &str = msg!("Left group");
 
 /// The toast after closing a DM from its confirm (`CloseDMConfirmation.tsx`).
-pub const DM_CLOSED: &str = "DM closed";
+pub const DM_CLOSED: &str = msg!("DM closed");
 
 /// The largest group icon: the avatar limit (`AVATAR_MAX_SIZE`, 10 MiB, of the fork's
 /// `packages/constants/src/AssetFormatPolicy.ts`).
@@ -159,11 +160,11 @@ impl IconRefusal {
     /// The title of the original's error modal (`EditGroupModal.tsx:45-64`).
     #[must_use]
     pub fn title(self) -> &'static str {
-        match self {
-            Self::Unsupported => "Unsupported icon format",
-            Self::TooLarge { .. } => "Icon file is too large",
-            Self::Animated => "Animated icons are not supported",
-        }
+        t(match self {
+            Self::Unsupported => msg!("Unsupported icon format"),
+            Self::TooLarge { .. } => msg!("Icon file is too large"),
+            Self::Animated => msg!("Animated icons are not supported"),
+        })
     }
 
     /// The message of the original's error modal (`EditGroupModal.tsx:20-27`,
@@ -171,23 +172,26 @@ impl IconRefusal {
     #[must_use]
     pub fn message(self) -> String {
         match self {
-            Self::Unsupported => "Unsupported file type.".to_owned(),
-            Self::TooLarge { max } => format!(
-                "Icon file is too large. Choose a file smaller than {}.",
-                file_size(max)
+            Self::Unsupported => t(msg!("Unsupported file type.")).to_owned(),
+            Self::TooLarge { max } => tf!(
+                msg!("Icon file is too large. Choose a file smaller than {imageMaxSizeLabel}."),
+                imageMaxSizeLabel = file_size(max)
             ),
-            Self::Animated => "Animated icons are not supported. Use a static image.".to_owned(),
+            Self::Animated => t(msg!(
+                "Animated icons are not supported. Use a static image."
+            ))
+            .to_owned(),
         }
     }
 }
 
 /// The title of the error modal when the runtime cannot decode the picked image
 /// (`EditGroupModal.tsx:62-64`); its message is [`INVALID_IMAGE_MESSAGE`].
-pub const INVALID_IMAGE: &str = "Invalid image";
+pub const INVALID_IMAGE: &str = msg!("Invalid image");
 /// `INVALID_IMAGE_TRY_ANOTHER_DESCRIPTOR`.
-pub const INVALID_IMAGE_MESSAGE: &str = "That image is invalid. Try another one.";
+pub const INVALID_IMAGE_MESSAGE: &str = msg!("That image is invalid. Try another one.");
 /// The toast once a group's name or icon is saved (`useEditGroupForm.tsx`).
-pub const GROUP_UPDATED: &str = "Group updated";
+pub const GROUP_UPDATED: &str = msg!("Group updated");
 
 /// `formatFileSize` in English: 1024-based units, at most one decimal, narrow unit names.
 pub(crate) fn file_size(bytes: u64) -> String {
@@ -721,7 +725,7 @@ impl Dms {
                 let edits = self.edits.len();
                 self.edits.retain(|_, edited| *edited != channel.id);
                 if self.edits.len() < edits {
-                    self.toast = Some(GROUP_UPDATED.to_owned());
+                    self.toast = Some(t(GROUP_UPDATED).to_owned());
                 }
                 self.error = None;
                 self.follow_ups
@@ -737,12 +741,12 @@ impl Dms {
                 }
                 let group = ctx.channels.by_id.get(channel_id).is_some_and(is_group);
                 self.toast = Some(
-                    match (group, *pinned) {
-                        (false, true) => "Pinned DM",
-                        (false, false) => "Unpinned DM",
-                        (true, true) => "Pinned group DM",
-                        (true, false) => "Unpinned group DM",
-                    }
+                    t(match (group, *pinned) {
+                        (false, true) => msg!("Pinned DM"),
+                        (false, false) => msg!("Unpinned DM"),
+                        (true, true) => msg!("Pinned group DM"),
+                        (true, false) => msg!("Unpinned group DM"),
+                    })
                     .to_owned(),
                 );
             }
@@ -752,12 +756,12 @@ impl Dms {
                 self.closing_confirmed
                     .retain(|closing| closing != channel_id);
                 if self.closing_confirmed.len() < confirmed {
-                    self.toast = Some(DM_CLOSED.to_owned());
+                    self.toast = Some(t(DM_CLOSED).to_owned());
                 }
                 let left = self.leaving.len();
                 self.leaving.retain(|_, leaving| leaving != channel_id);
                 if self.leaving.len() < left {
-                    self.toast = Some(LEFT_GROUP.to_owned());
+                    self.toast = Some(t(LEFT_GROUP).to_owned());
                 }
                 self.error = None;
                 if let Some(channel) = ctx.channels.by_id.get(channel_id) {
@@ -831,18 +835,21 @@ impl Dms {
         if let Some((channel_id, pin)) = self.pinning.remove(&id) {
             let group = ctx.channels.by_id.get(&channel_id).is_some_and(is_group);
             let message = match (group, pin) {
-                (false, true) => "Failed to pin DM",
-                (false, false) => "Failed to unpin DM",
-                (true, true) => "Failed to pin group DM",
-                (true, false) => "Failed to unpin group DM",
+                (false, true) => msg!("Failed to pin DM"),
+                (false, false) => msg!("Failed to unpin DM"),
+                (true, true) => msg!("Failed to pin group DM"),
+                (true, false) => msg!("Failed to unpin group DM"),
             };
-            self.pin_error = Some(RelationshipError::new("Something went wrong", message));
+            self.pin_error = Some(RelationshipError::new(
+                t(msg!("Something went wrong")),
+                t(message),
+            ));
             return;
         }
         if self.leaving.remove(&id).is_some() {
             self.leave_error = Some(RelationshipError::new(
-                "Couldn't leave group",
-                "Try again in a moment.",
+                t(msg!("Couldn't leave group")),
+                t(msg!("Try again in a moment.")),
             ));
             return;
         }
@@ -902,14 +909,15 @@ pub(crate) fn hold_blocked_dm(
 /// (`blockedDmConfirmModal`); `None` for the confirms of other tasks.
 #[must_use]
 pub fn confirm_text(app: &App, confirm: &Confirm) -> Option<ConfirmText> {
-    let text = |title: &str, body: String, confirm: &str, danger: bool| ConfirmText {
-        title: title.to_owned(),
-        body,
-        confirm: confirm.to_owned(),
-        cancel: "Cancel".to_owned(),
-        danger,
-        switch: None,
-    };
+    let text =
+        |title: &'static str, body: String, confirm: &'static str, danger: bool| ConfirmText {
+            title: t(title).to_owned(),
+            body,
+            confirm: t(confirm).to_owned(),
+            cancel: t(msg!("Cancel")).to_owned(),
+            danger,
+            switch: None,
+        };
     match confirm {
         Confirm::CloseDm { channel_id } => {
             // `getNickname(recipient, null)`.
@@ -928,19 +936,24 @@ pub fn confirm_text(app: &App, confirm: &Confirm) -> Option<ConfirmText> {
                 .map(|user| social::friend_name(app, user.id))
                 .unwrap_or_default();
             Some(text(
-                "Close DM",
-                format!("Close your DM with {name}? You can reopen it anytime."),
-                "Close DM",
+                msg!("Close DM"),
+                tf!(
+                    msg!("Close your DM with {displayName}? You can reopen it anytime."),
+                    displayName = name
+                ),
+                msg!("Close DM"),
                 true,
             ))
         }
         Confirm::OpenBlockedDm { user_id } => Some(text(
-            "Open DM",
-            format!(
-                "You blocked {}. You won't be able to send messages unless you unblock them.",
-                social::friend_name(app, *user_id)
+            msg!("Open DM"),
+            tf!(
+                msg!(
+                    "You blocked {userName}. You won't be able to send messages unless you unblock them."
+                ),
+                userName = social::friend_name(app, *user_id)
             ),
-            "Open DM",
+            msg!("Open DM"),
             false,
         )),
         _ => None,

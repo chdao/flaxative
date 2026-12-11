@@ -1,0 +1,56 @@
+Search settings…
+YOUR ACCOUNT
+Profile
+Account
+Accounts
+Privacy
+Connections
+Authorized apps
+Blocked users
+Devices
+APP SETTINGS
+Appearance
+Themes
+Notifications
+Chat
+Voice & video
+Accessibility
+Language
+Shortcuts
+Desktop app
+Advanced
+DEVELOPER
+Applications
+Profile
+Profile type
+SG
+Second Guild
+You are editing your per-community profile. This profile will only be visible in this community and will override your global profile.
+Profile customization for Second Guild
+Edit your profile appearance and see a live preview
+Community nickname
+Charlie of the Fork
+You can't change your nickname here
+Pronouns
+they/them
+Avatar
+Show your global profile avatar in this community
+Upload a custom avatar for this community
+Show default avatar, ignoring your global profile
+Banner
+Show your global profile banner in this community
+Upload a custom banner for this community
+Show accent color only, ignoring your global profile
+Accent color
+#4641D9
+Customizes the border and banner color on your profile
+About me
+300
+You can use links, emoji, and Markdown.
+Charlie of the Fork
+charlie#0001
+they/them
+Member since
+Sep 28, 2026
+SG
+Oct 2, 2026

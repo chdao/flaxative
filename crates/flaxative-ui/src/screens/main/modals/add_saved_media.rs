@@ -12,6 +12,7 @@
 
 use flaxative_core::chat::attachment_actions::{is_favorited, saved_media_draft};
 use flaxative_core::{App, MediaItem, UserAction};
+use flaxative_i18n::{msg, t, tf};
 use fluxer_proto::Snowflake;
 use iced::widget::text::LineHeight;
 use iced::widget::text_editor::{self, Content};
@@ -26,21 +27,21 @@ use crate::widgets::{button, modal, text_input};
 /// `ADD_TO_SAVED_MEDIA_DESCRIPTOR`.
 pub const TITLE: &str = flaxative_core::chat::attachment_actions::ADD_TO_SAVED_MEDIA;
 /// `NAME_DESCRIPTOR`, `MY_AWESOME_MEDIA_DESCRIPTOR`.
-pub const NAME: &str = "Name";
-pub const NAME_PLACEHOLDER: &str = "My awesome media";
+pub const NAME: &str = msg!("Name");
+pub const NAME_PLACEHOLDER: &str = msg!("My awesome media");
 /// `NAME_IS_REQUIRED_DESCRIPTOR`, `NAME_MUST_BE_100_CHARACTERS_OR_LESS_DESCRIPTOR`.
-pub const NAME_REQUIRED: &str = "Name is required";
-pub const NAME_TOO_LONG: &str = "Name must be 100 characters or fewer";
+pub const NAME_REQUIRED: &str = msg!("Name is required");
+pub const NAME_TOO_LONG: &str = msg!("Name must be 100 characters or fewer");
 /// `ALT_TEXT_DESCRIPTOR`, `DESCRIBE_THE_MEDIA_DESCRIPTOR`.
-pub const ALT_TEXT: &str = "Alt text";
-pub const ALT_TEXT_PLACEHOLDER: &str = "Describe the media";
+pub const ALT_TEXT: &str = msg!("Alt text");
+pub const ALT_TEXT_PLACEHOLDER: &str = msg!("Describe the media");
 /// `ALT_TEXT_MUST_BE_500_CHARACTERS_OR_LESS_DESCRIPTOR`.
-pub const ALT_TEXT_TOO_LONG: &str = "Alt text must be 500 characters or fewer";
+pub const ALT_TEXT_TOO_LONG: &str = msg!("Alt text must be 500 characters or fewer");
 /// `ADD_A_TAG_DESCRIPTOR`, `ADD_TAG_BUTTON_DESCRIPTOR`.
-pub const ADD_A_TAG: &str = "Add a tag";
-pub const ADD: &str = "Add";
-pub const CANCEL: &str = "Cancel";
-pub const SAVE: &str = "Save";
+pub const ADD_A_TAG: &str = msg!("Add a tag");
+pub const ADD: &str = msg!("Add");
+pub const CANCEL: &str = msg!("Cancel");
+pub const SAVE: &str = msg!("Save");
 /// `maxLength={100}`, `maxLength={500}`, the tag input's `maxLength={30}`.
 pub const MAX_NAME: usize = 100;
 pub const MAX_ALT_TEXT: usize = 500;
@@ -55,7 +56,11 @@ const GAP: f32 = 16.0;
 /// "Tags ({tagCount}/{tagLimit})" (`TAGS_COUNT_DESCRIPTOR`).
 #[must_use]
 pub fn tags_label(count: usize) -> String {
-    format!("Tags ({count}/{MAX_TAGS})")
+    tf!(
+        msg!("Tags ({tagCount}/{tagLimit})"),
+        tagCount = count,
+        tagLimit = MAX_TAGS
+    )
 }
 
 /// The open form.
@@ -257,12 +262,12 @@ pub fn over<'a, M: Clone + 'a>(
     let cancel = wrap(Message::Cancel);
     let body = view(state).map(wrap.clone());
     let card = modal::card(
-        TITLE,
+        t(TITLE),
         Some(cancel.clone()),
         body,
         vec![
-            button::secondary(CANCEL).on_press(cancel.clone()).into(),
-            button::primary(SAVE)
+            button::secondary(t(CANCEL)).on_press(cancel.clone()).into(),
+            button::primary(t(SAVE))
                 .on_press_maybe(state.can_save().then(|| wrap(Message::Save)))
                 .into(),
         ],
@@ -314,12 +319,12 @@ fn tag<'a>(tag: &str) -> Element<'a, Message> {
 /// The fields.
 fn view(state: &State) -> Element<'_, Message> {
     let name = text_input::field(
-        NAME,
-        text_input::input(NAME_PLACEHOLDER, &state.name).on_input(Message::Name),
-        state.name_error().map(str::to_owned),
+        t(NAME),
+        text_input::input(t(NAME_PLACEHOLDER), &state.name).on_input(Message::Name),
+        state.name_error().map(|error| t(error).to_owned()),
     );
     let area = editor(&state.alt_text)
-        .placeholder(ALT_TEXT_PLACEHOLDER)
+        .placeholder(t(ALT_TEXT_PLACEHOLDER))
         .on_action(Message::AltText)
         .size(text_input::TEXT_SIZE)
         .line_height(LineHeight::Absolute(Pixels(text_input::LINE_HEIGHT)))
@@ -327,16 +332,16 @@ fn view(state: &State) -> Element<'_, Message> {
         .min_height(ALT_MIN_HEIGHT)
         .max_height(ALT_MAX_HEIGHT)
         .style(palette::text_editor::default);
-    let mut alt = column![label(ALT_TEXT.to_owned()), area].spacing(6.0);
+    let mut alt = column![label(t(ALT_TEXT).to_owned()), area].spacing(6.0);
     if let Some(error) = state.alt_text_error() {
-        alt = alt.push(text_input::error_text(error.to_owned()));
+        alt = alt.push(text_input::error_text(t(error).to_owned()));
     }
     let full = state.tags.len() >= MAX_TAGS;
-    let mut input = text_input::input(ADD_A_TAG, &state.tag_input);
+    let mut input = text_input::input(t(ADD_A_TAG), &state.tag_input);
     if !full {
         input = input.on_input(Message::TagInput).on_submit(Message::AddTag);
     }
-    let add = button::primary(ADD)
+    let add = button::primary(t(ADD))
         .width(iced::Length::Shrink)
         .on_press_maybe(state.can_add_tag().then_some(Message::AddTag));
     let mut tags = column![

@@ -22,6 +22,7 @@
 
 use std::collections::BTreeMap;
 
+use flaxative_i18n::{msg, t, tf};
 use fluxer_proto::models::{
     GuildBan, GuildUpdateRequest, InviteMetadata, MessageNotifications, NameplateFlags,
     SystemChannelFlags, guild_features,
@@ -52,36 +53,38 @@ use crate::ids::EffectId;
 
 /// The toast after a save (`COMMUNITY_UPDATED_DESCRIPTOR`, `GuildOverviewTabUtils.tsx`,
 /// `GuildModerationTab.tsx`).
-pub const COMMUNITY_UPDATED: &str = "Community updated";
+pub const COMMUNITY_UPDATED: &str = msg!("Community updated");
 /// The title of the modal that refuses a picked image (`IMAGE_COULDN_T_BE_USED_DESCRIPTOR`,
 /// `useGuildImageAssetField.tsx`); its message is [`Admin::error`].
-pub const IMAGE_REFUSED: &str = "Image couldn't be used";
+pub const IMAGE_REFUSED: &str = msg!("Image couldn't be used");
 /// The community settings' root label (`GUILD_SETTINGS_LABEL_DESCRIPTOR`).
-pub const COMMUNITY_SETTINGS: &str = "Community settings";
+pub const COMMUNITY_SETTINGS: &str = msg!("Community settings");
 /// The sidebar's destructive row (`DELETE_COMMUNITY_DESCRIPTOR`,
 /// `DesktopGuildSettingsView.tsx`).
-pub const DELETE_COMMUNITY: &str = "Delete community";
+pub const DELETE_COMMUNITY: &str = msg!("Delete community");
 /// The heading of the Members, Invites and Bans rows (`PEOPLE_CATEGORY_DESCRIPTOR`).
-pub const PEOPLE: &str = "People";
+pub const PEOPLE: &str = msg!("People");
 /// The heading of the Banners row (`EXPRESSIONS_DESCRIPTOR`, the original's group of Emoji,
 /// Stickers and Soundboard).
-pub const EXPRESSIONS: &str = "Expressions";
+pub const EXPRESSIONS: &str = msg!("Expressions");
 /// The delete confirm's body (`GuildDeleteModal.tsx`); its title and danger button are
 /// [`DELETE_COMMUNITY`].
-pub const DELETE_COMMUNITY_BODY: &str = "Are you sure you want to delete this community? This action cannot be undone. All channels, messages, and settings will be permanently deleted.";
+pub const DELETE_COMMUNITY_BODY: &str = msg!(
+    "Are you sure you want to delete this community? This action cannot be undone. All channels, messages, and settings will be permanently deleted."
+);
 /// The delete confirm's secondary button (`GuildDeleteModal.tsx`).
-pub const I_CHANGED_MY_MIND: &str = "I changed my mind";
+pub const I_CHANGED_MY_MIND: &str = msg!("I changed my mind");
 /// The toast after the delete (`COMMUNITY_DELETED_DESCRIPTOR`).
-pub const COMMUNITY_DELETED: &str = "Community deleted";
+pub const COMMUNITY_DELETED: &str = msg!("Community deleted");
 /// The transfer modal's title (`TRANSFER_COMMUNITY_OWNERSHIP_DESCRIPTOR`).
-pub const TRANSFER_COMMUNITY_OWNERSHIP: &str = "Transfer community ownership";
+pub const TRANSFER_COMMUNITY_OWNERSHIP: &str = msg!("Transfer community ownership");
 /// The transfer modal's danger button (`TransferOwnershipModal.tsx`).
-pub const TRANSFER_OWNERSHIP: &str = "Transfer ownership";
+pub const TRANSFER_OWNERSHIP: &str = msg!("Transfer ownership");
 /// The transfer modal's secondary button.
-pub const CANCEL: &str = "Cancel";
+pub const CANCEL: &str = msg!("Cancel");
 /// The title of the alert after a refused transfer (`FAILED_TO_TRANSFER_OWNERSHIP_DESCRIPTOR`,
 /// `GroupOwnershipTransferFailedModal.tsx`); its message is [`Admin::error`].
-pub const FAILED_TO_TRANSFER_OWNERSHIP: &str = "Failed to transfer ownership";
+pub const FAILED_TO_TRANSFER_OWNERSHIP: &str = msg!("Failed to transfer ownership");
 /// The name field's `maxLength` (`BrandingSection.tsx`; the server takes 1–100).
 pub const NAME_MAX_CHARS: usize = 100;
 /// "Communities with over 250 people…" (`LARGE_GUILD_THRESHOLD`,
@@ -89,25 +92,27 @@ pub const NAME_MAX_CHARS: usize = 100;
 pub const LARGE_GUILD_THRESHOLD: u64 = 250;
 /// The idle timeouts offered, in seconds, with their labels (`afkTimeoutOptionsRaw`).
 pub const AFK_TIMEOUTS: [(u32, &str); 5] = [
-    (60, "1 minute"),
-    (300, "5 minutes"),
-    (900, "15 minutes"),
-    (1800, "30 minutes"),
-    (3600, "1 hour"),
+    (60, msg!("1 minute")),
+    (300, msg!("5 minutes")),
+    (900, msg!("15 minutes")),
+    (1800, msg!("30 minutes")),
+    (3600, msg!("1 hour")),
 ];
 /// The idle timeout a guild without one shows (`guild.afkTimeout || 300`).
 pub const DEFAULT_AFK_TIMEOUT: u32 = 300;
 /// The warning over a forced "Mentions only" (`DefaultNotificationsSection.tsx`).
-pub const LARGE_GUILD_NOTIFICATIONS: &str = "Communities with over 250 people are forced onto the \"mentions only\" setting. Your original setting is preserved and will be restored if the community drops below 250 members.";
+pub const LARGE_GUILD_NOTIFICATIONS: &str = msg!(
+    "Communities with over 250 people are forced onto the \"mentions only\" setting. Your original setting is preserved and will be restored if the community drops below 250 members."
+);
 /// The 2FA switch's tooltip for anyone but the owner
 /// (`ONLY_OWNER_CAN_CHANGE_TOOLTIP_DESCRIPTOR`); the switch shows to the owner only, so the
 /// UI never needs it, but it is the original's.
-pub const ONLY_OWNER_CAN_CHANGE: &str = "Only the community owner can change this setting";
+pub const ONLY_OWNER_CAN_CHANGE: &str = msg!("Only the community owner can change this setting");
 /// The 2FA switch's tooltip for an owner without 2FA
 /// (`ENABLE_2FA_TO_CHANGE_TOOLTIP_DESCRIPTOR`).
-pub const ENABLE_2FA_TO_CHANGE: &str = "Enable 2FA on your account to change this setting";
+pub const ENABLE_2FA_TO_CHANGE: &str = msg!("Enable 2FA on your account to change this setting");
 /// "Unnamed channel" (`UNNAMED_CHANNEL_DESCRIPTOR`, `IdleSettingsSection.tsx`).
-pub const UNNAMED_CHANNEL: &str = "Unnamed channel";
+pub const UNNAMED_CHANNEL: &str = msg!("Unnamed channel");
 
 /// The refusals the original names for a guild PATCH
 /// (`packages/errors/src/i18n/weblate/messages.json`), used when the server's answer
@@ -115,19 +120,19 @@ pub const UNNAMED_CHANNEL: &str = "Unnamed channel";
 const REFUSALS: [(&str, &str); 4] = [
     (
         "MISSING_PERMISSIONS",
-        "You don't have the permissions required to perform this action.",
+        msg!("You don't have the permissions required to perform this action."),
     ),
     (
         errors::validation::GUILD_FEATURE_NOT_TOGGLEABLE,
-        "This feature cannot be toggled.",
+        msg!("This feature cannot be toggled."),
     ),
     (
         errors::validation::MUST_ENABLE_2FA_BEFORE_REQUIRING_FOR_MODS,
-        "You must enable 2FA on your account before requiring it for moderators.",
+        msg!("You must enable 2FA on your account before requiring it for moderators."),
     ),
     (
         "TWO_FACTOR_REQUIRED",
-        "You need two-factor authentication enabled to perform this action.",
+        msg!("You need two-factor authentication enabled to perform this action."),
     ),
 ];
 
@@ -161,17 +166,17 @@ impl GuildTab {
     /// The tab's name in the sidebar and the header (`GuildSettingsConstants.ts`).
     #[must_use]
     pub fn label(self) -> &'static str {
-        match self {
-            Self::Overview => "Overview",
-            Self::Roles => "Roles",
-            Self::Moderation => "Moderation",
-            Self::Members => "Members",
-            Self::Invites => "Invites",
-            Self::Bans => "Bans",
-            Self::Banners => "Banners",
-            Self::Soundboard => "Soundboard",
-            Self::Tag => "Tag",
-        }
+        t(match self {
+            Self::Overview => msg!("Overview"),
+            Self::Roles => msg!("Roles"),
+            Self::Moderation => msg!("Moderation"),
+            Self::Members => msg!("Members"),
+            Self::Invites => msg!("Invites"),
+            Self::Bans => msg!("Bans"),
+            Self::Banners => msg!("Banners"),
+            Self::Soundboard => msg!("Soundboard"),
+            Self::Tag => msg!("Tag"),
+        })
     }
 
     /// The sidebar group: `None` for the first group, which has no heading
@@ -180,8 +185,8 @@ impl GuildTab {
     pub fn group(self) -> Option<&'static str> {
         match self {
             Self::Overview | Self::Tag | Self::Roles | Self::Moderation => None,
-            Self::Members | Self::Invites | Self::Bans => Some(PEOPLE),
-            Self::Banners | Self::Soundboard => Some(EXPRESSIONS),
+            Self::Members | Self::Invites | Self::Bans => Some(t(PEOPLE)),
+            Self::Banners | Self::Soundboard => Some(t(EXPRESSIONS)),
         }
     }
 }
@@ -661,7 +666,7 @@ pub fn settings_model(app: &App) -> Option<GuildSettingsModel> {
         title: settings.tab.label(),
         sidebar_title: record.guild.name.clone(),
         nav,
-        danger: perms::can_delete_guild(app, settings.guild_id).then_some(DELETE_COMMUNITY),
+        danger: perms::can_delete_guild(app, settings.guild_id).then_some(t(DELETE_COMMUNITY)),
         tab: settings.tab,
         bar,
         page,
@@ -698,7 +703,7 @@ fn channel_choices(app: &App, record: &GuildRecord, kinds: &[ChannelType]) -> Ve
                 .name
                 .clone()
                 .filter(|name| !name.is_empty())
-                .unwrap_or_else(|| UNNAMED_CHANNEL.to_owned()),
+                .unwrap_or_else(|| t(UNNAMED_CHANNEL).to_owned()),
         })
         .collect()
 }
@@ -787,7 +792,7 @@ fn moderation_model(app: &App, record: &GuildRecord, settings: &GuildSettings) -
         },
         two_factor: owner.then(|| TwoFactorSwitch {
             on: draft.mfa_level == MfaLevel::Elevated,
-            disabled: (!mfa).then_some(ENABLE_2FA_TO_CHANGE),
+            disabled: (!mfa).then(|| t(ENABLE_2FA_TO_CHANGE)),
         }),
         name_banners: personal_nameplates(&app.session).then(|| NameBannersSwitch {
             on: draft.show_personal_banners,
@@ -852,7 +857,7 @@ pub(crate) fn refusal_text(error: &CoreError) -> String {
         } => REFUSALS
             .iter()
             .find(|(known, _)| known == code)
-            .map_or(UNEXPECTED_ERROR, |(_, text)| text)
+            .map_or(t(UNEXPECTED_ERROR), |(_, text)| t(text))
             .to_owned(),
         // A 429 the runtime did not retry (its wait is longer than it waits, as the fork's
         // limit on flips of `nameplate_flags`): the wait, as the cosmetics surfaces say it.
@@ -862,8 +867,8 @@ pub(crate) fn refusal_text(error: &CoreError) -> String {
         }
         // A PATCH the personal gate dropped (it held only `nameplate_flags`, on a connection
         // that is not live): its own sentence, which names nothing of the request.
-        CoreError::Other(message) if message == crate::PERSONAL_NOT_AVAILABLE => message.clone(),
-        _ => UNEXPECTED_ERROR.to_owned(),
+        CoreError::Other(message) if message == t(crate::PERSONAL_NOT_AVAILABLE) => message.clone(),
+        _ => t(UNEXPECTED_ERROR).to_owned(),
     }
 }
 
@@ -1315,23 +1320,30 @@ enum ImageKind {
 }
 
 impl ImageKind {
-    fn label(self) -> &'static str {
+    /// `{label} file is too large…`, one message per kind.
+    fn too_large(self, max: &str) -> String {
         match self {
-            Self::Icon => "Icon",
-            Self::Banner => "Banner",
+            Self::Icon => tf!(
+                msg!("Icon file is too large. Choose a file smaller than {imageMaxSizeLabel}."),
+                imageMaxSizeLabel = max
+            ),
+            Self::Banner => tf!(
+                msg!("Banner file is too large. Choose a file smaller than {imageMaxSizeLabel}."),
+                imageMaxSizeLabel = max
+            ),
         }
     }
 
     /// `ANIMATED_ICONS_REQUIRE_THE_COMMUNITY_FEATURE_DESCRIPTOR` and its banner twin.
     fn animated_refusal(self) -> String {
         match self {
-            Self::Icon => format!(
-                "Animated icons require the {} community feature.",
-                guild_features::ANIMATED_ICON
+            Self::Icon => tf!(
+                msg!("Animated icons require the {animatedIconFeature} community feature."),
+                animatedIconFeature = guild_features::ANIMATED_ICON
             ),
-            Self::Banner => format!(
-                "Animated banners require the {} community feature.",
-                guild_features::ANIMATED_BANNER
+            Self::Banner => tf!(
+                msg!("Animated banners require the {animatedBannerFeature} community feature."),
+                animatedBannerFeature = guild_features::ANIMATED_BANNER
             ),
         }
     }
@@ -1351,11 +1363,7 @@ fn image_value(
         return Ok(ImageValue::Server(None));
     };
     if file.size > max {
-        return Err(format!(
-            "{} file is too large. Choose a file smaller than {}.",
-            kind.label(),
-            file_size(max)
-        ));
+        return Err(kind.too_large(&file_size(max)));
     }
     let content_type = file
         .content_type
@@ -1372,7 +1380,7 @@ fn image_value(
         };
     }
     if !GROUP_ICON_TYPES.contains(&content_type.as_str()) {
-        return Err(INVALID_IMAGE_MESSAGE.to_owned());
+        return Err(t(INVALID_IMAGE_MESSAGE).to_owned());
     }
     Ok(ImageValue::Picked(file.clone()))
 }
@@ -1623,7 +1631,7 @@ fn on_answer(admin: &mut Admin, guild: &Guild) {
             .resync(ModerationDraft::from_guild(guild));
     }
     if overview || moderation {
-        admin.toast = Some(COMMUNITY_UPDATED.to_owned());
+        admin.toast = Some(t(COMMUNITY_UPDATED).to_owned());
     }
 }
 
@@ -1692,9 +1700,9 @@ fn failed(admin: &mut Admin, write: GuildWrite, error: Option<&CoreError>, ctx: 
         // `GroupOwnershipTransferFailedModal`; a cancel (`isAbortError`) shows nothing.
         GuildWrite::Transfer { guild_id, user_id } => {
             if error.is_some() {
-                admin.error = Some(format!(
-                    "Ownership could not be transferred to {} at this time.",
-                    member_name(ctx, guild_id, user_id)
+                admin.error = Some(tf!(
+                    msg!("Ownership could not be transferred to <0>{username}</0> at this time."),
+                    username = member_name(ctx, guild_id, user_id)
                 ));
             }
         }
@@ -1806,7 +1814,7 @@ fn on_deleted(admin: &mut Admin, guild_id: Snowflake) {
         .map(|(id, _)| *id);
     if let Some(id) = done {
         admin.guild_writes.out.remove(&id);
-        admin.toast = Some(COMMUNITY_DELETED.to_owned());
+        admin.toast = Some(t(COMMUNITY_DELETED).to_owned());
     }
 }
 
@@ -1826,9 +1834,9 @@ fn on_transferred(admin: &mut Admin, guild: &Guild, ctx: &AdminCtx<'_>) {
         return;
     };
     admin.guild_writes.out.remove(&id);
-    admin.toast = Some(format!(
-        "Transferred ownership to {}",
-        member_name(ctx, guild.id, user_id)
+    admin.toast = Some(tf!(
+        msg!("Transferred ownership to {0}"),
+        0 = member_name(ctx, guild.id, user_id)
     ));
     if matches!(admin.moderation, Some(ModerationModal::Transfer { guild_id, .. }) if guild_id == guild.id)
     {
@@ -1883,7 +1891,7 @@ fn member_name(ctx: &AdminCtx<'_>, guild_id: Snowflake, user_id: Snowflake) -> S
     .into_iter()
     .flatten()
     .find(|name| !name.is_empty())
-    .unwrap_or(crate::selectors::members::UNKNOWN_USER_NAME)
+    .unwrap_or_else(|| t(crate::selectors::members::UNKNOWN_USER_NAME))
     .to_owned()
 }
 
@@ -1916,13 +1924,16 @@ pub fn transfer_model(app: &App) -> Option<TransferModel> {
     Some(TransferModel {
         guild_id,
         user_id,
-        title: TRANSFER_COMMUNITY_OWNERSHIP,
-        body: format!(
-            "You are about to transfer ownership of this community to {name}. This action is irreversible and you will lose all owner privileges."
+        title: t(TRANSFER_COMMUNITY_OWNERSHIP),
+        body: tf!(
+            msg!(
+                "You are about to transfer ownership of this community to {name}. This action is irreversible and you will lose all owner privileges."
+            ),
+            name = name
         ),
         name,
-        cancel: CANCEL,
-        confirm: TRANSFER_OWNERSHIP,
+        cancel: t(CANCEL),
+        confirm: t(TRANSFER_OWNERSHIP),
         transferring: app
             .admin
             .guild_writes

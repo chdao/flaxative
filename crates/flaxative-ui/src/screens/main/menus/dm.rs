@@ -7,12 +7,13 @@
 //! menu's toast ([`super::channel::toast`]).
 
 use flaxative_core::menus::MenuItem;
+use flaxative_i18n::msg;
 use fluxer_proto::Snowflake;
 
 use super::Target;
 
 /// `USER_ID_COPIED_DESCRIPTOR` (`AM/items/dm_menu_data/shared.ts`).
-pub const USER_ID_COPIED: &str = "User ID copied";
+pub const USER_ID_COPIED: &str = msg!("User ID copied");
 
 /// The toast after a click on `item` of the menu of `target`, when it is the DM menu's
 /// "Copy user ID". The user and member menus' "Copy user ID" has none

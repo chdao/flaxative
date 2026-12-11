@@ -32,6 +32,11 @@ chrono.workspace = true
 cosmic-text = "0.15"
 directories.workspace = true
 flaxative-core = { path = "../flaxative-core" }
+# The texts the platform shows itself (i18n Task 27): the notification's "Open" button, the
+# desktop entry's actions, the task bar badge's description, the keep-awake reason.
+flaxative-i18n = { path = "../flaxative-i18n" }
+# The dictionary table the store checks downloads against (`spell_store`, i18n Task 32).
+flaxative-spell = { path = "../flaxative-spell" }
 fluxer-proto = { path = "../fluxer-proto" }
 flaxative-ui = { path = "../flaxative-ui" }
 # `Stream`, for the upload file stream.
@@ -59,6 +64,9 @@ secrecy.workspace = true
 serde.workspace = true
 serde_json.workspace = true
 sha2.workspace = true
+# The system's locale (`locale`, i18n Task 8): what the interface starts in when the machine
+# never chose a language, and what `IDENTIFY` sends as `system_locale`.
+sys-locale.workspace = true
 thiserror.workspace = true
 # `fs` and `io-util`: the upload file stream reads on the runtime. `net`: the single-instance
 # socket and named pipe (Desktop shell 17).

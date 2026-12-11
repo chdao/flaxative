@@ -41,6 +41,7 @@ use flaxative_core::chat::PickTarget;
 use flaxative_core::selectors::{EmojiPickerModel, PickerFilter, emoji_picker, gif_picker};
 use flaxative_core::settings::{LocalChange, Popout, SettingsAction};
 use flaxative_core::{App, UserAction};
+use flaxative_i18n::{msg, t, tf};
 use fluxer_proto::Snowflake;
 use iced::keyboard::Modifiers;
 use iced::widget::{
@@ -110,13 +111,13 @@ impl Tab {
 
     /// `GIFS_DESCRIPTOR`, `MEDIA_DESCRIPTOR`, `STICKERS_DESCRIPTOR`, `EMOJIS_DESCRIPTOR`.
     #[must_use]
-    pub const fn label(self) -> &'static str {
-        match self {
-            Self::Gifs => "GIFs",
-            Self::Media => "Media",
-            Self::Stickers => "Stickers",
-            Self::Emojis => "Emojis",
-        }
+    pub fn label(self) -> &'static str {
+        t(match self {
+            Self::Gifs => msg!("GIFs"),
+            Self::Media => msg!("Media"),
+            Self::Stickers => msg!("Stickers"),
+            Self::Emojis => msg!("Emojis"),
+        })
     }
 
     /// The tab a composer button opens; `None` for Send.
@@ -256,6 +257,13 @@ pub enum PickOwner {
     /// ([`Open::channel_id`]) show; a pick closes the picker, and the picker closes with the
     /// field.
     ChannelName,
+    /// A forum's default reaction on its Overview (`ForumOverviewTab` `DefaultReactionField`):
+    /// the emoji usable in the forum show; a pick closes the picker, and the picker shows while
+    /// the Overview does.
+    ForumReaction,
+    /// The forum tag editor's emoji (`ForumTagEditModal`): as [`Self::ForumReaction`], while
+    /// the editor is open.
+    ForumTag,
 }
 
 /// An edge or corner the popout is resized from. It grows up and left, away from its
@@ -462,6 +470,19 @@ impl State {
         channel_id: Option<Snowflake>,
         app: &App,
     ) {
+        self.open_in_channel(PickOwner::ChannelName, anchor, channel_id, app);
+    }
+
+    /// Opens the emoji tab beside `anchor` to pick one emoji for `owner` (a channel name, a
+    /// forum's default reaction or tag), with the emoji usable in `channel_id` (`None`: every
+    /// emoji the user may use anywhere).
+    pub fn open_in_channel(
+        &mut self,
+        owner: PickOwner,
+        anchor: Rectangle,
+        channel_id: Option<Snowflake>,
+        app: &App,
+    ) {
         self.picked = None;
         self.adopt_stored_size(app);
         let channel_id = channel_id.unwrap_or(Snowflake(0));
@@ -469,7 +490,7 @@ impl State {
             channel_id,
             target: PickTarget::Composer { channel_id },
             anchor: Some(anchor),
-            pick_one: Some(PickOwner::ChannelName),
+            pick_one: Some(owner),
         });
     }
 
@@ -628,7 +649,9 @@ pub fn emoji_model(app: &App, state: &State) -> EmojiPickerModel {
                 .open
                 .filter(|open| match open.pick_one {
                     None => true,
-                    Some(PickOwner::ChannelName) => open.channel_id != Snowflake(0),
+                    Some(
+                        PickOwner::ChannelName | PickOwner::ForumReaction | PickOwner::ForumTag,
+                    ) => open.channel_id != Snowflake(0),
                     Some(_) => false,
                 })
                 .map(|open| open.channel_id),
@@ -647,23 +670,32 @@ pub struct Banner {
 }
 
 /// "Unlock {n} custom emoji(s) from {m} communit(y|ies) with Plutonium." (`EmojiPicker.tsx`,
-/// and the stickers' with `noun` "sticker").
+/// and the stickers' with `noun` "sticker"), as the original's plural messages.
 #[must_use]
 pub fn banner_text(locked: usize, communities: usize, noun: &str) -> String {
-    let noun = match (noun, locked) {
-        ("emoji", 1) => "custom emoji".to_owned(),
-        ("emoji", _) => "custom emojis".to_owned(),
-        (other, 1) => other.to_owned(),
-        (other, _) => format!("{other}s"),
-    };
-    let communities_word = if communities == 1 {
-        "community"
+    if noun == "emoji" {
+        tf!(
+            msg!(
+                "Unlock {lockedEmojiCount, plural, one {# custom emoji} other {# custom emojis}} \
+                 from {communityCount, plural, one {# community} other {# communities}} with \
+                 {PREMIUM_PRODUCT_NAME}."
+            ),
+            lockedEmojiCount = locked,
+            communityCount = communities,
+            PREMIUM_PRODUCT_NAME = PREMIUM_PRODUCT_NAME
+        )
     } else {
-        "communities"
-    };
-    format!(
-        "Unlock {locked} {noun} from {communities} {communities_word} with {PREMIUM_PRODUCT_NAME}."
-    )
+        tf!(
+            msg!(
+                "Unlock {lockedStickerCount, plural, one {# sticker} other {# stickers}} from \
+                 {stickerCommunityCount, plural, one {# community} other {# communities}} with \
+                 {PREMIUM_PRODUCT_NAME}."
+            ),
+            lockedStickerCount = locked,
+            stickerCommunityCount = communities,
+            PREMIUM_PRODUCT_NAME = PREMIUM_PRODUCT_NAME
+        )
+    }
 }
 
 /// The banner over the emoji grid: when the instance offers premium, nothing is searched
@@ -1119,6 +1151,19 @@ pub fn shown(app: &App, state: &State) -> bool {
         // A channel name's shows while its field does.
         _ if open.pick_one == Some(PickOwner::ChannelName) => {
             super::channel_name_field::open_field(app).is_some()
+        }
+        // A forum's default reaction's while its Overview shows (no tag editor over it), the
+        // tag editor's while the editor is open.
+        _ if open.pick_one == Some(PickOwner::ForumReaction) => {
+            app.admin.channel_settings.as_ref().is_some_and(|settings| {
+                settings.channel_id == open.channel_id
+                    && settings.tab == flaxative_core::admin::ChannelTab::Overview
+                    && settings.tag_editor.is_none()
+            })
+        }
+        _ if open.pick_one == Some(PickOwner::ForumTag) => {
+            flaxative_core::admin::channel::tag_editor_model(app)
+                .is_some_and(|editor| editor.channel_id == open.channel_id)
         }
         PickTarget::Reaction { .. } => true,
         PickTarget::Composer { channel_id } => {

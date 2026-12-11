@@ -74,6 +74,14 @@ pub struct AppearanceLocal {
     /// chosen, so a file with the default stays byte for byte what it was before the key
     /// existed.
     pub system_title_bar: Option<bool>,
+    /// The interface language chosen on this machine (i18n spec §5.5,
+    /// [`crate::language`]): one of the 44 codes, `None` while nobody chose (the system's
+    /// locale decides). Written only once chosen, as its code. It lives in this table
+    /// because the startup load (`PersistResult::Loaded`) carries [`LocalSettings`] inline
+    /// and has no room for another top-level field.
+    ///
+    /// [`LocalSettings`]: crate::LocalSettings
+    pub language: Option<crate::language::ChosenLanguage>,
 }
 
 impl Default for AppearanceLocal {
@@ -84,6 +92,7 @@ impl Default for AppearanceLocal {
             theme_sync: true,
             local_theme: Theme::Dark,
             system_title_bar: None,
+            language: None,
         }
     }
 }
@@ -96,13 +105,16 @@ pub enum AppearanceKey {
     LocalTheme,
     /// `system_title_bar` (#1500), written only once chosen.
     SystemTitleBar,
+    /// `language` (i18n Task 6), written only once chosen.
+    Language,
 }
 
-stored_keys!(AppearanceKey, 4, [
+stored_keys!(AppearanceKey, 5, [
     Zoom => "zoom",
     ThemeSync => "theme_sync",
     LocalTheme => "local_theme",
     SystemTitleBar => "system_title_bar",
+    Language => "language",
 ]);
 
 impl AppearanceLocal {
@@ -125,6 +137,12 @@ impl AppearanceLocal {
             AppearanceKey::SystemTitleBar => {
                 StoredValue::Bool(self.system_title_bar.unwrap_or(false))
             }
+            AppearanceKey::Language => StoredValue::Text(
+                self.language
+                    .map(crate::language::ChosenLanguage::code)
+                    .unwrap_or_default()
+                    .to_owned(),
+            ),
         }
     }
 
@@ -136,6 +154,7 @@ impl AppearanceLocal {
         AppearanceKey::ALL
             .into_iter()
             .filter(|key| *key != AppearanceKey::SystemTitleBar || self.system_title_bar.is_some())
+            .filter(|key| *key != AppearanceKey::Language || self.language.is_some())
             .map(|key| (key.as_str(), self.get(key)))
             .collect()
     }
@@ -160,6 +179,13 @@ impl AppearanceLocal {
                 (Some(AppearanceKey::SystemTitleBar), _) => {
                     if let Some(on) = switch(&value) {
                         self.system_title_bar = Some(on);
+                    }
+                }
+                // A code this version does not list leaves it as it was.
+                (Some(AppearanceKey::Language), StoredValue::Text(code)) => {
+                    if let Some(language) = crate::language::ChosenLanguage::from_code(code.trim())
+                    {
+                        self.language = Some(language);
                     }
                 }
                 _ => {}

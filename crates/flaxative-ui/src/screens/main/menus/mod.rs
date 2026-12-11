@@ -44,6 +44,7 @@ pub mod user;
 use flaxative_core::menus::{MenuItem, MenuItemKind, MenuModel, MenuRow, UserMenuContext};
 use flaxative_core::social::{self, ConfirmRule};
 use flaxative_core::{App, FriendAction, UserAction};
+use flaxative_i18n::{msg, t};
 use fluxer_proto::Snowflake;
 use iced::Point;
 use iced::widget::stack;
@@ -219,7 +220,10 @@ impl State {
 
     /// Puts up `text` as the toast, as a copy row does: its clock starts with the next
     /// snapshot (the status popout's "Copy user ID", #597).
+    /// `text` is source text (a marked constant of this crate or of the store, shown
+    /// translated) or text already in the interface language, shown as it is.
     pub fn show_toast(&mut self, text: &str) {
+        let text = flaxative_i18n::lookup(None, text).unwrap_or(text);
         self.toast = Some((text.to_owned(), None));
     }
 
@@ -352,11 +356,19 @@ pub fn open_model(app: &App, open: &Open) -> MenuModel {
     let (group, row) = match open.target {
         Target::Guild(id) => (
             0,
-            MenuItem::action("mark-read", "Mark as read", UserAction::MarkGuildRead(id)),
+            MenuItem::action(
+                "mark-read",
+                t(msg!("Mark as read")),
+                UserAction::MarkGuildRead(id),
+            ),
         ),
         Target::Channel(id) => (
             1,
-            MenuItem::action("mark-read", "Mark as read", UserAction::MarkRead(id)),
+            MenuItem::action(
+                "mark-read",
+                t(msg!("Mark as read")),
+                UserAction::MarkRead(id),
+            ),
         ),
         Target::Category(_)
         | Target::ChannelList(_)
@@ -533,7 +545,10 @@ fn icon(item: &MenuItem) -> Option<IconName> {
         "edit-community-profile" => IconName::UserCircle,
         // `CollapseCategoryIcon`: `CaretDownIcon` bold, turned while collapsed.
         "toggle-collapse" | "toggle-collapse-all" => {
-            if item.label.starts_with("Expand") {
+            // The store's labels, translated ("Expand category", "Expand all categories").
+            if item.label == t(msg!("Expand category"))
+                || item.label == t(msg!("Expand all categories"))
+            {
                 IconName::CaretRight
             } else {
                 IconName::CaretDown

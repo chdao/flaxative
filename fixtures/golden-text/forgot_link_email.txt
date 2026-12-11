@@ -1,0 +1,8 @@
+Reset password
+Instance: fluxer.forked.io
+If you already have a reset link, from the email or from an admin, paste it here.
+Reset link
+https://
+Continue
+Request a new reset link
+Back to sign-in

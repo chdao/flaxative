@@ -1,0 +1,33 @@
+Forked
+Overview
+Roles
+Moderation
+EXPRESSIONS
+Soundboard
+PEOPLE
+Members
+Invites
+Bans
+Delete community
+Moderation
+Member verification
+Choose what members must have before they can post or DM community members. Members with roles can bypass these checks. For public spaces, we recommend enabling verification.
+None
+No verification is required.
+Low
+Requires a verified email address.
+Medium
+Requires a verified email address and an account that's at least 5 minutes old.
+High
+Requires everything in medium, plus being a member of the community for at least 10 minutes.
+Content filtering
+Automatically screen messages for explicit content in channels not marked for mature content.
+Off
+Let the community self-moderate
+Filter members without roles
+Suggested for most communities
+Filter everyone
+Maximum protection for family-friendly spaces
+2FA requirement
+Require two-factor authentication for moderators before they can ban, kick, time out, or remove messages.
+Require 2FA for moderation actions

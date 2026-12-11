@@ -15,6 +15,7 @@
 
 use std::time::Duration;
 
+use flaxative_i18n::{msg, t};
 use fluxer_proto::gateway::{
     GatewayError, GatewayErrorCode, VoiceServerUpdate, VoiceState, VoiceStateUpdateParams,
 };
@@ -127,17 +128,19 @@ pub enum VoiceFailure {
 }
 
 /// What a join refused with `VOICE_E2EE_REQUIRED` says under "Connection failed".
-pub const E2EE_REQUIRED_MESSAGE: &str = "This channel requires end-to-end encryption, which is \
-     experimental in this client. Enable it in Advanced settings.";
+pub const E2EE_REQUIRED_MESSAGE: &str = msg!(
+    "This channel requires end-to-end encryption, which is \
+     experimental in this client. Enable it in Advanced settings."
+);
 
 impl VoiceFailure {
     /// The explanation shown with "Connection failed", for the failures that have one the
     /// user can act on; `None` for the others, which show only the status line as the
     /// original does.
     #[must_use]
-    pub const fn message(&self) -> Option<&'static str> {
+    pub fn message(&self) -> Option<&'static str> {
         match self {
-            Self::E2eeRequired => Some(E2EE_REQUIRED_MESSAGE),
+            Self::E2eeRequired => Some(t(E2EE_REQUIRED_MESSAGE)),
             Self::Timeout | Self::Gateway(_) | Self::Room(_) => None,
         }
     }

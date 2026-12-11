@@ -6,6 +6,7 @@ use std::borrow::Cow;
 use std::cmp::Reverse;
 use std::collections::{BTreeSet, HashSet};
 
+use flaxative_i18n::{msg, t, tf};
 use fluxer_proto::models::RelationshipType;
 use fluxer_proto::{Channel, ChannelType, Permissions, Snowflake, UserPartial, UserStatus};
 
@@ -338,10 +339,10 @@ fn is_sidebar_row(kind: ChannelType) -> bool {
 pub const DM_AVATAR_SIZE: u16 = 32;
 
 /// The DM list's "Personal notes" row (`PERSONAL_NOTES_DESCRIPTOR`).
-pub const PERSONAL_NOTES_NAME: &str = "Personal notes";
+pub const PERSONAL_NOTES_NAME: &str = msg!("Personal notes");
 
 /// A group DM without a name or anyone to name it after (`UNNAMED_GROUP_DESCRIPTOR`).
-pub const UNNAMED_GROUP_NAME: &str = "Unnamed group";
+pub const UNNAMED_GROUP_NAME: &str = msg!("Unnamed group");
 
 /// What a DM list row shows as its picture.
 #[derive(Clone, Debug, PartialEq, Eq, Hash)]
@@ -455,11 +456,10 @@ pub fn dm_row(app: &App, channel_id: Snowflake) -> Option<DmRowModel> {
     let (avatar, status, subtext) = match channel.r#type {
         ChannelType::GroupDm => {
             let members = channel.recipients.len() + 1;
-            let subtext = if members == 1 {
-                "1 member".to_owned()
-            } else {
-                format!("{members} members")
-            };
+            let subtext = tf!(
+                "{count, plural, one {# member} other {# members}}",
+                count = members
+            );
             (
                 group_avatar(app, channel),
                 group_status(app, channel),
@@ -598,7 +598,7 @@ pub fn friend_picker(app: &App, query: &str) -> FriendPickerModel {
 #[must_use]
 pub fn dm_name(app: &App, channel: &Channel) -> String {
     match channel.r#type {
-        ChannelType::DmPersonalNotes => PERSONAL_NOTES_NAME.to_owned(),
+        ChannelType::DmPersonalNotes => t(PERSONAL_NOTES_NAME).to_owned(),
         ChannelType::GroupDm => {
             if let Some(name) = channel
                 .name
@@ -612,7 +612,7 @@ pub fn dm_name(app: &App, channel: &Channel) -> String {
         }
         _ => {
             let Some(recipient) = channel.recipients.first() else {
-                return UNKNOWN_USER_NAME.to_owned();
+                return t(UNKNOWN_USER_NAME).to_owned();
             };
             let user = app.users.get(recipient.id).unwrap_or(recipient);
             if let Some(nick) = channel.nicks.get(&user.id).filter(|nick| !nick.is_empty()) {
@@ -648,22 +648,23 @@ fn group_name(app: &App, channel: &Channel) -> String {
         .collect();
     match others.len() {
         0 => me.and_then(&member_name).map_or_else(
-            || UNNAMED_GROUP_NAME.to_owned(),
-            |name| format!("{name}'s Group"),
+            || t(UNNAMED_GROUP_NAME).to_owned(),
+            // The original writes "{resolvedName}'s group"; today's capital stays.
+            |name| tf!("{resolvedName}'s Group", resolvedName = name),
         ),
-        1 => member_name(others[0]).unwrap_or_else(|| UNNAMED_GROUP_NAME.to_owned()),
+        1 => member_name(others[0]).unwrap_or_else(|| t(UNNAMED_GROUP_NAME).to_owned()),
         2..=4 => {
             // The original sorts the id strings in reverse; ids of one length sort as
             // numbers.
             others.sort_by_key(|id| Reverse(*id));
             let names: Vec<String> = others.into_iter().filter_map(member_name).collect();
             if names.is_empty() {
-                UNNAMED_GROUP_NAME.to_owned()
+                t(UNNAMED_GROUP_NAME).to_owned()
             } else {
                 names.join(", ")
             }
         }
-        _ => UNNAMED_GROUP_NAME.to_owned(),
+        _ => t(UNNAMED_GROUP_NAME).to_owned(),
     }
 }
 

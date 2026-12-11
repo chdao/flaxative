@@ -120,7 +120,8 @@ const IGNORED_FIELDS: &[(&str, &[&str])] = &[
     ),
     ("guild_stickers.json", &["*.nsfw", "*.user"]),
     (
-        // Content warnings are not shown yet (as for every channel fixture before these).
+        // The 18+ and content warning fields are written only when set (`null` and 0 are left
+        // out).
         "channel_forum.json",
         &[
             "nsfw_override",
@@ -168,14 +169,9 @@ const IGNORED_FIELDS: &[(&str, &[&str])] = &[
         &["user_limit"],
     ),
     (
-        // The vanity URL and mature content: sub-project 10.
+        // The vanity URL and the legacy NSFW level: sub-project 10.
         "guild.json",
-        &[
-            "vanity_url_code",
-            "nsfw_level",
-            "nsfw",
-            "channels.*.user_limit",
-        ],
+        &["vanity_url_code", "nsfw_level", "channels.*.user_limit"],
     ),
     (
         // Server administration: splash sizes and alignment, badges, the vanity URL, the
@@ -192,8 +188,6 @@ const IGNORED_FIELDS: &[(&str, &[&str])] = &[
             "vanity_url_code",
             "rules_channel_id",
             "nsfw_level",
-            "nsfw",
-            "content_warning_level",
             "content_warning_text",
             "disabled_operations",
             "message_history_cutoff",
@@ -242,8 +236,6 @@ const IGNORED_FIELDS: &[(&str, &[&str])] = &[
             "vanity_url_code",
             "rules_channel_id",
             "nsfw_level",
-            "nsfw",
-            "content_warning_level",
             "content_warning_text",
             "disabled_operations",
             "message_history_cutoff",
@@ -702,6 +694,14 @@ const FIXTURES: &[(&str, Check)] = &[
     ),
     ("channel_positions.json", roundtrip::<Vec<ChannelPosition>>),
     ("follower_stats.json", roundtrip::<FollowerStats>),
+    (
+        "channel_update_forum.json",
+        roundtrip::<ChannelUpdateRequest>,
+    ),
+    (
+        "forum_tag_request.json",
+        roundtrip::<fluxer_proto::models::ForumTagRequest>,
+    ),
     ("user_settings_full.json", roundtrip::<UserSettings>),
     (
         "user_settings_unknown_members.json",
@@ -1138,6 +1138,14 @@ const UNKNOWN_FIELD_CHECKS: &[(&str, Check)] = &[
     (
         "follower_stats.json",
         tolerates_unknown_fields::<FollowerStats>,
+    ),
+    (
+        "channel_update_forum.json",
+        tolerates_unknown_fields::<ChannelUpdateRequest>,
+    ),
+    (
+        "forum_tag_request.json",
+        tolerates_unknown_fields::<fluxer_proto::models::ForumTagRequest>,
     ),
     // Unknown members are kept, not ignored: the plain round trip is the check.
     ("user_settings_full.json", roundtrip::<UserSettings>),

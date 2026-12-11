@@ -15,6 +15,7 @@ use flaxative_core::App;
 use flaxative_core::selectors::{ChangeLine, UpdateSettingsModel, WhatsNew};
 use flaxative_core::update::UpdateAction;
 use flaxative_core::voice::VoiceSettingChange;
+use flaxative_i18n::{msg, t, tf};
 use fluxer_proto::update::Channel;
 use iced::widget::{button as iced_button, column, row, text};
 use iced::{Center, Fill, Pixels};
@@ -25,16 +26,18 @@ use crate::app::TITLE as PRODUCT;
 use crate::widgets::button;
 
 /// The section's heading.
-pub const EXPERIMENTAL: &str = "Experimental";
+pub const EXPERIMENTAL: &str = msg!("Experimental");
 /// What the section says about itself.
 pub const EXPERIMENTAL_DESCRIPTION: &str =
-    "Features of this client that are not finished. They may not work with other clients.";
+    msg!("Features of this client that are not finished. They may not work with other clients.");
 /// The end-to-end encryption switch.
-pub const E2EE_LABEL: &str = "End-to-end encrypted voice";
+pub const E2EE_LABEL: &str = msg!("End-to-end encrypted voice");
 /// What the switch does, under it.
-pub const E2EE_DESCRIPTION: &str = "Join voice channels that require end-to-end encryption. \
+pub const E2EE_DESCRIPTION: &str = msg!(
+    "Join voice channels that require end-to-end encryption. \
      Whether others hear you has not been verified with the other Fluxer apps. Changing this \
-     reconnects to the server.";
+     reconnects to the server."
+);
 
 /// What the Experimental section shows.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -60,42 +63,43 @@ pub fn e2ee_change(on: bool) -> VoiceSettingChange {
 /// Draws the Experimental section.
 pub fn view<'a>(model: &ExperimentalModel) -> Element<'a, Message> {
     let content = column![
-        switch(E2EE_LABEL, model.e2ee, Message::ExperimentalE2eeToggled),
-        super::body_text(E2EE_DESCRIPTION),
+        switch(t(E2EE_LABEL), model.e2ee, Message::ExperimentalE2eeToggled),
+        super::body_text(t(E2EE_DESCRIPTION)),
     ]
     .spacing(crate::theme::DARK.spacing.s2);
     section(
-        EXPERIMENTAL,
-        Some(EXPERIMENTAL_DESCRIPTION),
+        t(EXPERIMENTAL),
+        Some(t(EXPERIMENTAL_DESCRIPTION)),
         Some(content.into()),
     )
 }
 
 /// Advanced → "Updates" (Text chat 73, update §6.2), where the original keeps
 /// `AutomaticUpdatesControl`.
-pub const UPDATES: &str = "Updates";
+pub const UPDATES: &str = msg!("Updates");
 /// A development build's only text (the original's "Development build" modal, update §4.6).
-pub const DEV_BUILD_NOTICE: &str = "This is a development build. It does not update itself.";
+pub const DEV_BUILD_NOTICE: &str = msg!("This is a development build. It does not update itself.");
 /// The channel dropdown's label.
-pub const UPDATE_CHANNEL: &str = "Update channel";
+pub const UPDATE_CHANNEL: &str = msg!("Update channel");
 /// The switch; on is `UpdateSettings::automatic` (the original's "Disable automatic updates",
 /// inverted).
-pub const INSTALL_ON_QUIT: &str = "Install updates automatically when quitting";
+pub const INSTALL_ON_QUIT: &str = msg!("Install updates automatically when quitting");
 /// The manual check.
-pub const CHECK_FOR_UPDATES: &str = "Check for updates";
+pub const CHECK_FOR_UPDATES: &str = msg!("Check for updates");
 /// "Check for updates" on one line.
 const CHECK_BUTTON_WIDTH: f32 = 148.0;
 /// What the stable entry says while `stable.json` is not published.
-pub const NO_STABLE_YET: &str = "No stable release yet";
+pub const NO_STABLE_YET: &str = msg!("No stable release yet");
 /// The install location's label.
-pub const INSTALL_LOCATION: &str = "Install location";
+pub const INSTALL_LOCATION: &str = msg!("Install location");
 /// The button that opens the install location in the file manager.
-pub const OPEN_FOLDER: &str = "Open folder";
+pub const OPEN_FOLDER: &str = msg!("Open folder");
 /// "Open folder" on one line, as wide as "Check for updates".
 const OPEN_FOLDER_WIDTH: f32 = CHECK_BUTTON_WIDTH;
 /// What each channel is.
-pub const NIGHTLY_DESCRIPTION: &str = "Every build that passes CI. Changes often and may break.";
-pub const STABLE_DESCRIPTION: &str = "Releases marked stable by hand.";
+pub const NIGHTLY_DESCRIPTION: &str =
+    msg!("Every build that passes CI. Changes often and may break.");
+pub const STABLE_DESCRIPTION: &str = msg!("Releases marked stable by hand.");
 
 /// What the Updates section shows.
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -133,13 +137,13 @@ pub fn updates_content(model: &UpdateSettingsModel) -> UpdatesContent {
     }
     let stable_unpublished = model.stable_published == Some(false);
     let channels = vec![
-        Choice::new(Channel::Nightly, "Nightly"),
+        Choice::new(Channel::Nightly, t(msg!("Nightly"))),
         Choice::new(
             Channel::Stable,
             if stable_unpublished {
-                format!("Stable ({NO_STABLE_YET})")
+                tf!(msg!("Stable ({0})"), 0 = t(NO_STABLE_YET))
             } else {
-                "Stable".to_owned()
+                t(msg!("Stable")).to_owned()
             },
         )
         .disabled(stable_unpublished),
@@ -155,9 +159,11 @@ pub fn updates_content(model: &UpdateSettingsModel) -> UpdatesContent {
         status_line: model.status_line.clone(),
         check_enabled: model.check_enabled,
         automatic: model.automatic,
-        automatic_help: format!(
-            "Updates download in the background and install when you quit {PRODUCT}. Off: \
-             they download and install only when you click the update button."
+        automatic_help: tf!(
+            msg!(
+                "Updates download in the background and install when you quit {productName}. Off: they download and install only when you click the update button."
+            ),
+            productName = PRODUCT
         ),
         whats_new: model.whats_new.clone(),
     })
@@ -176,7 +182,7 @@ pub fn update_action(action: UpdateAction, app: &App) -> Option<UpdateAction> {
 fn install_location_view<'a>(location: &str) -> Element<'a, Message> {
     let spacing = crate::theme::DARK.spacing;
     let lines = column![
-        super::body_text(INSTALL_LOCATION),
+        super::body_text(t(INSTALL_LOCATION)),
         text(location.to_owned())
             .size(super::BODY_SIZE)
             .line_height(Pixels(super::BODY_LINE_HEIGHT)),
@@ -185,7 +191,7 @@ fn install_location_view<'a>(location: &str) -> Element<'a, Message> {
     .width(Fill);
     row![
         lines,
-        button::secondary(OPEN_FOLDER)
+        button::secondary(t(OPEN_FOLDER))
             .width(OPEN_FOLDER_WIDTH)
             .on_press(Message::Update(UpdateAction::OpenInstallLocation)),
     ]
@@ -278,24 +284,24 @@ pub fn updates_view<'a>(model: &UpdateSettingsModel) -> Element<'a, Message> {
     let spacing = crate::theme::DARK.spacing;
     let location = model.install_location.as_deref().map(install_location_view);
     let content: Element<'a, Message> = match updates_content(model) {
-        UpdatesContent::DevelopmentBuild(notice) => column![super::body_text(notice)]
+        UpdatesContent::DevelopmentBuild(notice) => column![super::body_text(t(notice))]
             .push(location)
             .spacing(spacing.s4)
             .into(),
         UpdatesContent::Controls(controls) => {
             let channel = column![
                 super::labelled_value(
-                    UPDATE_CHANNEL,
+                    t(UPDATE_CHANNEL),
                     super::dropdown(&controls.channels, &controls.channel, 240.0, |channel| {
                         Message::Update(UpdateAction::SetChannel(channel))
                     }),
                 ),
-                super::body_text(controls.channel_description),
+                super::body_text(t(controls.channel_description)),
             ]
             .spacing(spacing.s2);
             let check = row![
                 // Wide enough for its label on one line (the shared button is 96 px).
-                button::secondary(CHECK_FOR_UPDATES)
+                button::secondary(t(CHECK_FOR_UPDATES))
                     .width(CHECK_BUTTON_WIDTH)
                     .on_press_maybe(
                         controls
@@ -307,7 +313,7 @@ pub fn updates_view<'a>(model: &UpdateSettingsModel) -> Element<'a, Message> {
             .spacing(spacing.s3)
             .align_y(Center);
             let automatic = column![
-                super::switch(INSTALL_ON_QUIT, controls.automatic, |on| {
+                super::switch(t(INSTALL_ON_QUIT), controls.automatic, |on| {
                     Message::Update(UpdateAction::SetAutomatic(on))
                 }),
                 super::body_text(&controls.automatic_help),
@@ -323,36 +329,36 @@ pub fn updates_view<'a>(model: &UpdateSettingsModel) -> Element<'a, Message> {
                 .into()
         }
     };
-    section(UPDATES, None, Some(content))
+    section(t(UPDATES), None, Some(content))
 }
 
 // --- The Advanced rows of Settings spec §12 (Settings plan Task 20) -----------------------
 
 /// The Appearance section's heading (`LOOK_AND_FEEL_DESCRIPTOR`,
 /// `UserMessageDescriptors.ts:437-438`).
-pub const APPEARANCE: &str = "Appearance";
+pub const APPEARANCE: &str = msg!("Appearance");
 /// `KEYBOARD_HINTS_DESCRIPTOR` (`SharedDescriptors.ts:30-31`).
-pub const KEYBOARD_HINTS: &str = "Keyboard hints";
+pub const KEYBOARD_HINTS: &str = msg!("Keyboard hints");
 /// `CHOOSE_WHETHER_TOOLTIPS_SHOW_KEYBOARD_SHORTCUT_HINTS_DESCRIPTOR` (`AppearanceIndex.ts`).
-pub const KEYBOARD_HINTS_DESCRIPTION: &str = "Keybind hints in tooltips";
+pub const KEYBOARD_HINTS_DESCRIPTION: &str = msg!("Keybind hints in tooltips");
 /// `VOICE_CHANNEL_JOIN_BEHAVIOR_DESCRIPTOR` (`AppearanceIndex.ts:27-30`).
-pub const VOICE_JOIN_BEHAVIOR: &str = "Voice channel join behavior";
+pub const VOICE_JOIN_BEHAVIOR: &str = msg!("Voice channel join behavior");
 /// `CHOOSE_WHETHER_JOINING_A_COMMUNITY_VOICE_CHANNEL_ASKS_DESCRIPTOR` (`AppearanceIndex.ts:
 /// 36-39`).
 pub const VOICE_JOIN_BEHAVIOR_DESCRIPTION: &str =
-    "Confirmation or double-click for community voice joins";
+    msg!("Confirmation or double-click for community voice joins");
 /// `REQUIRE_DOUBLE_CLICK_TO_JOIN_VOICE_DESCRIPTOR` (`AdvancedAppearanceControls.tsx:25-26`).
-pub const REQUIRE_DOUBLE_CLICK: &str = "Require double-click to join voice channels";
+pub const REQUIRE_DOUBLE_CLICK: &str = msg!("Require double-click to join voice channels");
 /// `CONFIRM_BEFORE_JOINING_VOICE_CHANNELS_DESCRIPTOR` (`UserMessageDescriptors.ts:372-373`).
-pub const CONFIRM_BEFORE_JOINING: &str = "Confirm before joining voice channels";
+pub const CONFIRM_BEFORE_JOINING: &str = msg!("Confirm before joining voice channels");
 /// The Developer section's heading (`DEVELOPER_DESCRIPTOR`, `UserMessageDescriptors.ts:
 /// 457-458`).
-pub const DEVELOPER: &str = "Developer";
+pub const DEVELOPER: &str = msg!("Developer");
 /// `DEVELOPER_MODE_DESCRIPTOR` (`SharedDescriptors.ts:515-516`).
-pub const DEVELOPER_MODE: &str = "Developer mode";
+pub const DEVELOPER_MODE: &str = msg!("Developer mode");
 /// `ENABLE_DEVELOPER_MODE_DESCRIPTOR` (`UserMessageDescriptors.ts:417-418`), the row's
 /// description (`ClientDeveloperSettingsIndex.ts:23`).
-pub const DEVELOPER_MODE_DESCRIPTION: &str = "Enable developer mode";
+pub const DEVELOPER_MODE_DESCRIPTION: &str = msg!("Enable developer mode");
 
 /// One of the two sections the Advanced rows add: Appearance after Experimental, Developer
 /// after Chat (the original's category order, `AdvancedSettingsCategories.ts:24-35`).
@@ -435,14 +441,14 @@ pub fn rows_view<'a>(section_model: RowsSection) -> Element<'a, Message> {
         RowsSection::Appearance(rows) => {
             let group = column![
                 group_row(
-                    REQUIRE_DOUBLE_CLICK,
+                    t(REQUIRE_DOUBLE_CLICK),
                     compact_switch(rows.require_double_click, false, move |on| {
                         message(RowMessage::RequireDoubleClick(on))
                     }),
                     false,
                 ),
                 group_row(
-                    CONFIRM_BEFORE_JOINING,
+                    t(CONFIRM_BEFORE_JOINING),
                     compact_switch(rows.confirm_join, rows.confirm_join_disabled, move |on| {
                         message(RowMessage::ConfirmBeforeJoining(on))
                     }),
@@ -452,16 +458,16 @@ pub fn rows_view<'a>(section_model: RowsSection) -> Element<'a, Message> {
             .spacing(spacing.s3);
             let content = column![
                 control_row(
-                    KEYBOARD_HINTS,
-                    Some(KEYBOARD_HINTS_DESCRIPTION),
+                    t(KEYBOARD_HINTS),
+                    Some(t(KEYBOARD_HINTS_DESCRIPTION)),
                     compact_switch(rows.keyboard_hints, false, move |on| {
                         message(RowMessage::KeyboardHints(on))
                     }),
                 ),
                 column![
                     control_row(
-                        VOICE_JOIN_BEHAVIOR,
-                        Some(VOICE_JOIN_BEHAVIOR_DESCRIPTION),
+                        t(VOICE_JOIN_BEHAVIOR),
+                        Some(t(VOICE_JOIN_BEHAVIOR_DESCRIPTION)),
                         iced::widget::space().into(),
                     ),
                     group,
@@ -469,14 +475,14 @@ pub fn rows_view<'a>(section_model: RowsSection) -> Element<'a, Message> {
                 .spacing(spacing.s3),
             ]
             .spacing(spacing.s4);
-            section(APPEARANCE, None, Some(content.into()))
+            section(t(APPEARANCE), None, Some(content.into()))
         }
         RowsSection::Developer { developer_mode } => section(
-            DEVELOPER,
+            t(DEVELOPER),
             None,
             Some(control_row(
-                DEVELOPER_MODE,
-                Some(DEVELOPER_MODE_DESCRIPTION),
+                t(DEVELOPER_MODE),
+                Some(t(DEVELOPER_MODE_DESCRIPTION)),
                 compact_switch(developer_mode, false, move |on| {
                     message(RowMessage::DeveloperMode(on))
                 }),

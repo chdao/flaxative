@@ -19,6 +19,8 @@
 //! instance offers premium features, and the Developer group's "Embed debugger" and "Design
 //! system" only in developer mode (Settings spec §4.3, §12).
 
+use flaxative_i18n::{msg, t};
+
 use crate::App;
 use crate::event::SettingsTab;
 
@@ -72,14 +74,20 @@ pub enum SettingsGroup {
 }
 
 impl SettingsGroup {
-    /// The group's heading (`getCategoryLabel`).
+    /// The group's heading (`getCategoryLabel`), in the interface language.
     #[must_use]
-    pub const fn label(self) -> &'static str {
+    pub fn label(self) -> &'static str {
+        t(self.source_label())
+    }
+
+    /// The group's heading in source text (English), the key of its translation.
+    #[must_use]
+    pub const fn source_label(self) -> &'static str {
         match self {
-            Self::YourAccount => "Your account",
-            Self::Billing => "Billing",
-            Self::AppSettings => "App settings",
-            Self::Developer => "Developer",
+            Self::YourAccount => msg!("Your account"),
+            Self::Billing => msg!("Billing"),
+            Self::AppSettings => msg!("App settings"),
+            Self::Developer => msg!("Developer"),
         }
     }
 }
@@ -89,7 +97,7 @@ impl SettingsGroup {
 pub struct SettingsSection {
     /// The web app's section id (`sectionId` in the parity list).
     pub id: &'static str,
-    /// The section's heading.
+    /// The section's heading, in source text: shown through `t`.
     pub label: &'static str,
     /// The sub-project that builds the section. "overlay" (11) and "game-activity" (12) have
     /// no original: the web app has neither. A section User settings (7) built in part keeps
@@ -97,9 +105,17 @@ pub struct SettingsSection {
     pub owner: u8,
 }
 
+impl SettingsSection {
+    /// The section's heading in the interface language.
+    #[must_use]
+    pub fn title(&self) -> &'static str {
+        t(self.label)
+    }
+}
+
 /// A [`SettingsSection`] literal: `section!(id, label, owner)`.
 macro_rules! section {
-    ($id:literal, $label:literal, $owner:literal) => {
+    ($id:literal, $label:expr, $owner:literal) => {
         SettingsSection {
             id: $id,
             label: $label,
@@ -145,39 +161,46 @@ impl SettingsTab {
         TABS.into_iter().find(|tab| tab.id() == id)
     }
 
-    /// The tab's name in the navigation and as the title of its page.
+    /// The tab's name in the navigation and as the title of its page, in the interface
+    /// language.
     #[must_use]
-    pub const fn label(self) -> &'static str {
+    pub fn label(self) -> &'static str {
+        t(self.source_label())
+    }
+
+    /// The tab's name in source text (English), the key of its translation.
+    #[must_use]
+    pub const fn source_label(self) -> &'static str {
         match self {
-            Self::MyProfile => "Profile",
-            Self::AccountSecurity => "Account",
-            Self::PrivacySafety => "Privacy",
-            Self::LinkedAccounts => "Connections",
-            Self::AuthorizedApps => "Authorized apps",
-            Self::BlockedUsers => "Blocked users",
-            Self::Devices => "Devices",
+            Self::MyProfile => msg!("Profile"),
+            Self::AccountSecurity => msg!("Account"),
+            Self::PrivacySafety => msg!("Privacy"),
+            Self::LinkedAccounts => msg!("Connections"),
+            Self::AuthorizedApps => msg!("Authorized apps"),
+            Self::BlockedUsers => msg!("Blocked users"),
+            Self::Devices => msg!("Devices"),
             // `{product name} {premium product name}`, both from the instance's branding;
             // these are the defaults.
-            Self::Plutonium => "Fluxer Plutonium",
-            Self::GiftInventory => "Gifts",
-            Self::Appearance => "Appearance",
-            Self::Themes => "Themes",
-            Self::Notifications => "Notifications",
-            Self::ChatSettings => "Chat",
-            Self::VoiceVideo => "Voice & video",
-            Self::Accessibility => "Accessibility",
-            Self::Language => "Language",
-            Self::Keybinds => "Shortcuts",
+            Self::Plutonium => msg!("Fluxer Plutonium"),
+            Self::GiftInventory => msg!("Gifts"),
+            Self::Appearance => msg!("Appearance"),
+            Self::Themes => msg!("Themes"),
+            Self::Notifications => msg!("Notifications"),
+            Self::ChatSettings => msg!("Chat"),
+            Self::VoiceVideo => msg!("Voice & video"),
+            Self::Accessibility => msg!("Accessibility"),
+            Self::Language => msg!("Language"),
+            Self::Keybinds => msg!("Shortcuts"),
             // Deliberately not `getDesktopSettingsTabLabel` ("Windows app", "Linux app", ...,
             // named after the platform to tell the desktop app from the web one): this client
             // has no web version, so it is the original's fallback on every platform
             // (Charles, 2026-11-19; `docs/parity/shell.md`, Divergences).
-            Self::DesktopSettings => "Desktop app",
-            Self::AdvancedSettings => "Advanced",
-            Self::Applications => "Applications",
-            Self::EmbedDebugger => "Embed debugger",
-            Self::ComponentGallery => "Design system",
-            Self::Accounts => "Accounts",
+            Self::DesktopSettings => msg!("Desktop app"),
+            Self::AdvancedSettings => msg!("Advanced"),
+            Self::Applications => msg!("Applications"),
+            Self::EmbedDebugger => msg!("Embed debugger"),
+            Self::ComponentGallery => msg!("Design system"),
+            Self::Accounts => msg!("Accounts"),
         }
     }
 
@@ -271,103 +294,103 @@ impl SettingsTab {
     pub const fn sections(self) -> &'static [SettingsSection] {
         match self {
             Self::MyProfile => &[
-                section!("profile-customization", "Profile customization", 7),
+                section!("profile-customization", msg!("Profile customization"), 7),
                 // Badge visibility (#1095, `profile_edit::badges`).
-                section!("profile-badges", "Badges", 20),
+                section!("profile-badges", msg!("Badges"), 20),
             ],
             Self::AccountSecurity => &[
-                section!("account", "Sign-in details", 7),
-                section!("security", "Security", 7),
-                section!("blocked_users", "Blocked users", 8),
-                section!("danger_zone", "Danger zone", 7),
+                section!("account", msg!("Sign-in details"), 7),
+                section!("security", msg!("Security"), 7),
+                section!("blocked_users", msg!("Blocked users"), 8),
+                section!("danger_zone", msg!("Danger zone"), 7),
             ],
             Self::PrivacySafety => &[
-                section!("profile-privacy", "Profile privacy", 7),
+                section!("profile-privacy", msg!("Profile privacy"), 7),
                 // `getFriendsAndDirectMessagesSectionLabel` (`PrivacySafetySections.ts:334`),
                 // between the two as the original draws it (#1233).
-                section!("connections", "Friends & direct messages", 7),
-                section!("communication", "Communication", 7),
-                section!("active-now", "Activity sharing", 7),
+                section!("connections", msg!("Friends & direct messages"), 7),
+                section!("communication", msg!("Communication"), 7),
+                section!("active-now", msg!("Activity sharing"), 7),
                 // New: the original has no game activity (Game activity spec §9.2).
-                section!("game-activity", "Game activity", 12),
+                section!("game-activity", msg!("Game activity"), 12),
                 // With the mature-content gate (Settings spec row 49).
-                section!("sensitive-content", "Sensitive content", 20),
-                section!("data-export", "Data export", 7),
-                section!("data-deletion", "Data deletion", 7),
+                section!("sensitive-content", msg!("Sensitive content"), 20),
+                section!("data-export", msg!("Data export"), 7),
+                section!("data-deletion", msg!("Data deletion"), 7),
             ],
-            Self::LinkedAccounts => &[section!("connections", "Connections", 20)],
-            Self::BlockedUsers => &[section!("blocked-users", "Blocked users", 8)],
-            Self::Devices => &[section!("signed-in-devices", "Signed-in devices", 7)],
-            Self::GiftInventory => &[section!("redeem-gift", "Redeem a gift", 20)],
+            Self::LinkedAccounts => &[section!("connections", msg!("Connections"), 20)],
+            Self::BlockedUsers => &[section!("blocked-users", msg!("Blocked users"), 8)],
+            Self::Devices => &[section!("signed-in-devices", msg!("Signed-in devices"), 7)],
+            Self::GiftInventory => &[section!("redeem-gift", msg!("Redeem a gift"), 20)],
             Self::Appearance => &[
-                section!("theme", "Theme", 7),
-                section!("hdr", "High dynamic range", 7),
-                section!("app-zoom-level", "App zoom level", 7),
-                section!("messages", "Messages", 7),
-                section!("chat-font-scaling", "Chat font scaling", 7),
+                section!("theme", msg!("Theme"), 7),
+                section!("hdr", msg!("High dynamic range"), 7),
+                section!("app-zoom-level", msg!("App zoom level"), 7),
+                section!("messages", msg!("Messages"), 7),
+                section!("chat-font-scaling", msg!("Chat font scaling"), 7),
                 // Partly built (Advanced's rows); its typing indicators are 20's (row 15).
-                section!("interface", "Interface", 7),
-                section!("channel-list", "Channel list", 7),
+                section!("interface", msg!("Interface"), 7),
+                section!("channel-list", msg!("Channel list"), 7),
                 // With the Active now panel (row 17).
-                section!("active-now", "Active now", 20),
-                section!("streamer-mode", "Streaming privacy", 7),
+                section!("active-now", msg!("Active now"), 20),
+                section!("streamer-mode", msg!("Streaming privacy"), 7),
                 // New (#1500): "Use the system title bar", Flaxative's own window chrome.
-                section!("window", "Window", 7),
+                section!("window", msg!("Window"), 7),
             ],
             // "This account" means something with two accounts (14); the theme files are 18's
             // (Settings spec §4.2, rows 3–6).
             Self::Themes => &[
-                section!("this-account", "This account", 14),
-                section!("base-theme", "Base theme", 7),
-                section!("your-themes", "Your themes", 18),
-                section!("colors-and-fonts", "Colors and fonts", 18),
-                section!("assets", "Assets", 18),
-                section!("transparent-window", "Desktop window", 18),
-                section!("share-and-back-up", "Share and back up", 18),
-                section!("quick-css", "Quick CSS", 18),
+                section!("this-account", msg!("This account"), 14),
+                section!("base-theme", msg!("Base theme"), 7),
+                section!("your-themes", msg!("Your themes"), 18),
+                section!("colors-and-fonts", msg!("Colors and fonts"), 18),
+                section!("assets", msg!("Assets"), 18),
+                section!("transparent-window", msg!("Desktop window"), 18),
+                section!("share-and-back-up", msg!("Share and back up"), 18),
+                section!("quick-css", msg!("Quick CSS"), 18),
             ],
             Self::Notifications => &[
-                section!("notifications", "General", 6),
-                section!("mention-preference", "Mention preference", 6),
-                section!("sounds", "Sounds", 6),
+                section!("notifications", msg!("General"), 6),
+                section!("mention-preference", msg!("Mention preference"), 6),
+                section!("sounds", msg!("Sounds"), 6),
                 // Read aloud (16; #928).
-                section!("text-to-speech", "Text-to-speech notifications", 16),
+                section!("text-to-speech", msg!("Text-to-speech notifications"), 16),
             ],
             Self::ChatSettings => &[
-                section!("display", "Display", 4),
-                section!("input", "Input", 4),
+                section!("display", msg!("Display"), 4),
+                section!("input", msg!("Input"), 4),
             ],
             // Audio devices and processing come with voice, the stream settings with
             // screen share, the overlay's with the overlay (Overlay spec §9).
             Self::VoiceVideo => &[
-                section!("audio", "Audio", 2),
-                section!("video", "Video", 3),
-                section!("overlay", "Overlay", 11),
+                section!("audio", msg!("Audio"), 2),
+                section!("video", msg!("Video"), 3),
+                section!("overlay", msg!("Overlay"), 11),
             ],
             Self::Accessibility => &[
-                section!("visual", "Visual", 7),
+                section!("visual", msg!("Visual"), 7),
                 // Keyboard (19) and Read aloud (16), Settings spec rows 56, 57.
-                section!("screen-reader", "Screen reader", 19),
-                section!("tts", "Text-to-speech", 16),
-                section!("keyboard", "Keyboard", 7),
-                section!("animation", "Animation", 7),
-                section!("motion", "Motion", 7),
+                section!("screen-reader", msg!("Screen reader"), 19),
+                section!("tts", msg!("Text-to-speech"), 16),
+                section!("keyboard", msg!("Keyboard"), 7),
+                section!("animation", msg!("Animation"), 7),
+                section!("motion", msg!("Motion"), 7),
             ],
             Self::Language => &[
                 // Interface language and spellcheck (17), Settings spec rows 19, 20, 23.
-                section!("language-settings", "Interface language", 17),
-                section!("time-format", "Time format", 7),
-                section!("spellcheck", "Spellcheck", 17),
+                section!("language-settings", msg!("Interface language"), 17),
+                section!("time-format", msg!("Time format"), 7),
+                section!("spellcheck", msg!("Spellcheck"), 17),
             ],
             // `KeybindsTab.tsx`: the custom list and the defaults (Desktop shell 36).
             Self::Keybinds => &[
-                section!("custom-shortcuts", "Custom shortcuts", 6),
-                section!("default-shortcuts", "Default shortcuts", 6),
+                section!("custom-shortcuts", msg!("Custom shortcuts"), 6),
+                section!("default-shortcuts", msg!("Default shortcuts"), 6),
             ],
             // The fork's local status API; Foundation builds it.
-            Self::DesktopSettings => &[section!("companion-apps", "Companion apps", 1)],
-            Self::Applications => &[section!("applications-list", "Applications", 20)],
-            Self::EmbedDebugger => &[section!("unfurl-debugger", "Unfurl debugger", 20)],
+            Self::DesktopSettings => &[section!("companion-apps", msg!("Companion apps"), 1)],
+            Self::Applications => &[section!("applications-list", msg!("Applications"), 20)],
+            Self::EmbedDebugger => &[section!("unfurl-debugger", msg!("Unfurl debugger"), 20)],
             Self::AuthorizedApps
             | Self::Plutonium
             | Self::AdvancedSettings

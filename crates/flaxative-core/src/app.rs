@@ -367,6 +367,16 @@ impl App {
         }
     }
 
+    /// Whether this account is the one in view: the one being added, else the one in front,
+    /// or there is no front (a store on its own). The language follows only its `locale`
+    /// (i18n spec §5.5).
+    pub(crate) fn in_view(&self) -> bool {
+        self.machine
+            .adding
+            .or(self.machine.front)
+            .is_none_or(|shown| shown == self.key)
+    }
+
     /// Whether this account's connection is the client's call (spec §8): it owns the call,
     /// or no account does and its connection is on its way into one. Mute, deafen and the
     /// microphone test reach only this account's connection.
@@ -604,6 +614,9 @@ impl App {
         // Whether the DM list shows previews before the event: turning them on preloads
         // them (#1259).
         let previews_before = Self::dm_previews_shown(&self.user_settings);
+        // The account's `locale` as shown before the event: the language's rules adopt a
+        // change the server made (i18n Task 6).
+        let locale_before = crate::language::shown_locale(self);
         // A live message changes a channel's unread count by what it was before the message
         // (unread counts spec §7.2).
         let unread_before = crate::unread_counts::before(self, &event);
@@ -1603,6 +1616,9 @@ impl App {
             logged_in,
             &mut effects,
         );
+        // The interface language (i18n Task 6): after the settings queue, whose shown
+        // `locale` it follows, and after `persist`, so that its machine write is the last.
+        crate::language::reduce(self, &event, locale_before, &mut effects, &mut follow_ups);
         // A machine-local motion switch is in the settings only now: the GIFVs follow it in
         // the same event (#1228).
         if self.session.user().is_some()

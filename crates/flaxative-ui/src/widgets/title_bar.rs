@@ -53,6 +53,7 @@ use std::rc::Rc;
 use std::time::{Duration, Instant};
 
 use flaxative_core::selectors::UpdateButtonModel;
+use flaxative_i18n::{msg, t};
 use fluxer_proto::Snowflake;
 use iced::advanced::layout::{self, Layout};
 use iced::advanced::widget::{self, Widget};
@@ -125,19 +126,31 @@ pub const DOUBLE_CLICK: Duration = Duration::from_millis(400);
 pub const CLICK_SLOP: f32 = 4.0;
 
 /// `MINIMIZE_WINDOW_DESCRIPTOR` (`NativeWindowControls.tsx:14-17`): the button's tooltip.
-pub const MINIMIZE: &str = "Minimize window";
+pub const MINIMIZE: &str = msg!("Minimize window");
 /// `MAXIMIZE_WINDOW_DESCRIPTOR` (`:22-25`).
-pub const MAXIMIZE: &str = "Maximize window";
+pub const MAXIMIZE: &str = msg!("Maximize window");
 /// `RESTORE_WINDOW_DESCRIPTOR` (`:18-21`): the maximise button while maximised.
-pub const RESTORE: &str = "Restore window";
+pub const RESTORE: &str = msg!("Restore window");
 /// `CLOSE_WINDOW_DESCRIPTOR` (`:26-29`).
-pub const CLOSE: &str = "Close window";
+pub const CLOSE: &str = msg!("Close window");
 /// The arrows' tooltips: the labels of the keybinds they share
-/// ([`crate::keybinds::table`], `InputKeybind.ts` `navigate_history_back/forward`).
-pub const BACK: &str = "Move back through viewed channel history";
-pub const FORWARD: &str = "Move forward through viewed channel history";
-pub const BACK_KEYS: &[&str] = &["Alt", "\u{2190}"];
-pub const FORWARD_KEYS: &[&str] = &["Alt", "\u{2192}"];
+/// ([`crate::keybinds::table`], `InputKeybind.ts` `navigate_history_back/forward`). Their key
+/// caps are drawn in the interface language ([`key_caps`]).
+pub const BACK: &str = msg!("Move back through viewed channel history");
+pub const FORWARD: &str = msg!("Move forward through viewed channel history");
+pub const BACK_KEYS: &[&str] = &[ALT, "\u{2190}"];
+pub const FORWARD_KEYS: &[&str] = &[ALT, "\u{2192}"];
+/// The Alt key's cap (`ALT_DESCRIPTOR`).
+const ALT: &str = msg!("Alt");
+
+/// The key caps of `keys` (source text: key names that are messages, letters and arrows) in
+/// the interface language: only the key names are looked up, a letter or an arrow is drawn as
+/// it is (a one-letter msgid in a catalogue must not change it).
+fn key_caps(keys: &[&'static str]) -> Vec<&'static str> {
+    keys.iter()
+        .map(|key| if key.chars().count() > 1 { t(key) } else { key })
+        .collect()
+}
 
 thread_local! {
     static TILING_DESKTOP: std::cell::Cell<bool> = const { std::cell::Cell::new(false) };
@@ -769,7 +782,14 @@ fn history_button<'a>(arrow: HistoryArrow, enabled: bool, hints: bool) -> Elemen
             )),
         });
     let pressable = action_button(glyph.into(), false).on_press_maybe(enabled.then_some(message));
-    tooltip_with_keybind(pressable, label, shown_keys(keys, hints), Position::Bottom).into()
+    let caps = key_caps(keys);
+    tooltip_with_keybind(
+        pressable,
+        t(label),
+        shown_keys(&caps, hints),
+        Position::Bottom,
+    )
+    .into()
 }
 
 /// The update button in the bar: its glyph and tooltip as in the header
@@ -796,10 +816,11 @@ fn inbox_action<'a>(inbox: Inbox) -> Element<'a, Message> {
             )),
         });
     let pressable = action_button(glyph.into(), open).on_press(Message::Inbox);
+    let caps = key_caps(INBOX_KEYS);
     tooltip_with_keybind(
         pressable,
-        INBOX_LABEL,
-        shown_keys(INBOX_KEYS, inbox.hints),
+        t(INBOX_LABEL),
+        shown_keys(&caps, inbox.hints),
         Position::Bottom,
     )
     .into()
@@ -845,6 +866,7 @@ fn action_color(theme: &Theme, enabled: bool, hovered: bool, on: bool) -> Color 
 /// One window button, its glyph centred, its tooltip under it.
 fn window_button<'a>(which: Button, maximized: bool) -> Element<'a, Message> {
     let (icon, label) = which.glyph(maximized);
+    let label = t(label);
     let close = which == Button::Close;
     let glyph = svg(icons::svg(icon))
         .width(GLYPH_SIZE)

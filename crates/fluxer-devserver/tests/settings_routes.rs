@@ -17,7 +17,7 @@ use fluxer_proto::models::{
     LogoutSessionsRequest, MessageFilter, PasswordChangeRequest, Secret, SudoVerification,
     TotpDisableRequest, TotpEnableRequest, UserSettingsPatch, VoiceActivitySharingRequest,
 };
-use fluxer_proto::{GatewayEvent, LoginRequest, LoginResponse, Snowflake};
+use fluxer_proto::{GatewayEvent, LoginRequest, LoginResponse, RegionalFormat, Snowflake};
 use reqwest::header::AUTHORIZATION;
 use reqwest::{Method, StatusCode};
 use secrecy::{ExposeSecret, SecretString};
@@ -1262,4 +1262,93 @@ async fn flags_are_normalised_as_the_server_does() {
         )
         .await;
     assert_eq!(body["friend_source_flags"], 5);
+}
+
+/// i18n Task 5 (#1240): the interface language and the regional format are stored, answered
+/// and broadcast like every member, through the client's own patch.
+#[tokio::test]
+async fn settings_patch_echoes_locale_and_regional_format() {
+    let mut session = Session::start().await;
+    let before = session
+        .call(Method::GET, "/users/@me/settings", None)
+        .await
+        .1;
+    for (format, wire) in [
+        (RegionalFormat::Tag("fr-CA".to_owned()), json!("fr-CA")),
+        (RegionalFormat::System, json!("system")),
+        (RegionalFormat::SameAsLanguage, Value::Null),
+    ] {
+        let answer = session
+            .api
+            .patch_user_settings(&UserSettingsPatch {
+                locale: Some("fr".to_owned()),
+                regional_format: Some(format.clone()),
+                ..UserSettingsPatch::default()
+            })
+            .await
+            .unwrap();
+        assert_eq!(answer.locale(), Some("fr"));
+        assert_eq!(answer.regional_format(), format);
+        let answer = serde_json::to_value(&answer).unwrap();
+        assert_eq!(answer["regional_format"], wire);
+        // What was not sent is kept.
+        assert_eq!(answer["theme"], before["theme"]);
+        let update = session.settings_update().await;
+        assert_eq!(update["locale"], "fr");
+        assert_eq!(update["regional_format"], wire);
+        let stored = session
+            .call(Method::GET, "/users/@me/settings", None)
+            .await
+            .1;
+        assert_eq!(stored, answer);
+    }
+}
+
+/// A `regional_format` the server's pattern refuses is 400 `INVALID_FORMAT` on the member,
+/// and nothing is stored (`LocaleSchema.ts:61-63`; `UserSettingsValidation.test.ts:58-60`).
+#[tokio::test]
+async fn a_bad_regional_format_is_refused() {
+    let session = Session::start().await;
+    let before = session
+        .call(Method::GET, "/users/@me/settings", None)
+        .await
+        .1;
+    for bad in [
+        json!("de"),
+        json!("de-de"),
+        json!("System"),
+        json!("fr-CAN"),
+        json!(42),
+    ] {
+        let (status, body) = session
+            .call(
+                Method::PATCH,
+                "/users/@me/settings",
+                Some(json!({"regional_format": bad, "theme": "light"})),
+            )
+            .await;
+        assert_eq!(status, StatusCode::BAD_REQUEST, "{bad}: {body}");
+        assert_eq!(
+            field_error(&body),
+            ("regional_format".to_owned(), "INVALID_FORMAT".to_owned()),
+            "{bad}"
+        );
+    }
+    let after = session
+        .call(Method::GET, "/users/@me/settings", None)
+        .await
+        .1;
+    assert_eq!(after, before);
+    // The patterns it accepts go through.
+    for good in ["es-419", "de-DE", "system"] {
+        let (status, body) = session
+            .call(
+                Method::PATCH,
+                "/users/@me/settings",
+                Some(json!({ "regional_format": good })),
+            )
+            .await;
+        assert_eq!(status, StatusCode::OK, "{good}: {body}");
+        assert_eq!(body["regional_format"], good);
+    }
 }

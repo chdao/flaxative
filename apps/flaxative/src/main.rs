@@ -232,7 +232,21 @@ fn main() -> ExitCode {
     let (host, host_events) = window_host();
     let launch = config.launch();
     let (config_time_startup, config_debug_info) = (config.time_startup, config.debug_info);
-    let (events, applied, handle, appearance, files, dialogs, clipboard, images, local_files) = {
+    // The spellcheck's dictionaries are cached under the data directory (a scratch one with
+    // `--devserver`, which also fetches none; i18n spec §8.3).
+    let spell_dir = scratch.clone().unwrap_or_else(|| paths.data_dir.clone());
+    let (
+        events,
+        applied,
+        handle,
+        appearance,
+        files,
+        dialogs,
+        clipboard,
+        images,
+        local_files,
+        speller,
+    ) = {
         let _context = runtime.enter();
         // The system's open and save dialogs; picked files are described on the blocking pool.
         let dialogs: Arc<dyn flaxative_ui::files::Dialogs> = Arc::new(RfdDialogs::new());
@@ -277,7 +291,20 @@ fn main() -> ExitCode {
             flaxative::appearance_rt::source_for(&config),
         );
         let shortcuts = ShortcutsPlatform::for_config(&config);
+        // The system's locale (i18n spec §5.5): the language while the machine never chose
+        // one, and `IDENTIFY`'s `system_locale`. Tests leave it `en-US`.
+        let system_locale = flaxative_platform::locale::system_locale();
+        // Spellcheck (i18n spec §8.5): parses and checks on this runtime's blocking pool,
+        // whichever executor polls its futures.
+        let speller: Arc<dyn flaxative_ui::spell::Speller> =
+            Arc::new(flaxative::spell_rt::SpellRuntime::for_client(
+                &config,
+                &spell_dir,
+                tokio::runtime::Handle::current(),
+                &system_locale,
+            ));
         let mut runtime = Runtime::new(config, paths)
+            .with_system_locale(system_locale)
             .with_shell(shell)
             .with_shortcuts(shortcuts)
             .with_window_host(host_events);
@@ -306,6 +333,7 @@ fn main() -> ExitCode {
             clipboard,
             images,
             local_files,
+            speller,
         )
     };
     drop(applied);
@@ -349,6 +377,7 @@ fn main() -> ExitCode {
         move || images.end_run_cleanly()
     });
     services.images = Some(images);
+    services.speller = Some(speller);
     services.clipboard = Some(clipboard);
     services.local_files = Some(local_files);
     services.copied = Some(copied);

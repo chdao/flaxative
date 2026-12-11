@@ -15,6 +15,7 @@ use std::fmt::Write as _;
 use flaxative_core::App;
 use flaxative_core::selectors::voice_channel_user_count;
 use flaxative_core::voice::VoiceConnection;
+use flaxative_i18n::{msg, t};
 use iced::widget::text::Wrapping;
 use iced::widget::{
     Column, Stack, button, column, container, mouse_area, row, space, stack, svg, text,
@@ -29,9 +30,9 @@ use crate::theme::icons::{self, IconName};
 use crate::theme::{DARK, Theme};
 
 /// The popout's title.
-pub const TITLE: &str = "Voice connection";
+pub const TITLE: &str = msg!("Voice connection");
 /// The ping before the room measured one (`MEASURING_DESCRIPTOR`).
-pub const MEASURING: &str = "Measuring…";
+pub const MEASURING: &str = msg!("Measuring…");
 /// How many round trips the graph shows (`latencyHistory.slice(-30)`).
 pub const GRAPH_SAMPLES: usize = 30;
 
@@ -125,7 +126,7 @@ pub fn model(app: &App, now_unix_ms: Option<i64>) -> Option<DetailsModel> {
     Some(DetailsModel {
         connection_id: connection.connection_id().map(str::to_owned),
         is_mobile: app.voice.own_state().is_some_and(|state| state.is_mobile),
-        current_ping: current.map_or_else(|| MEASURING.to_owned(), format_millis),
+        current_ping: current.map_or_else(|| t(MEASURING).to_owned(), format_millis),
         average_ping: average.map(|ms| format!("{ms} ms")),
         duration,
         participants: voice_channel_user_count(app, target.channel_id),
@@ -259,7 +260,7 @@ pub fn graph_svg(samples: &[u32]) -> String {
 /// Draws the popout.
 pub fn view<'a>(model: &DetailsModel) -> Element<'a, Message> {
     let header = row![
-        text(TITLE)
+        text(t(TITLE))
             .size(TITLE_SIZE)
             .font(FONT_SANS_SEMIBOLD)
             .width(Fill),
@@ -304,19 +305,25 @@ pub fn view<'a>(model: &DetailsModel) -> Element<'a, Message> {
         ]
         .spacing(4)
         .align_y(Center);
-        rows = rows.push(stat("Device:", device.into()));
+        rows = rows.push(stat(msg!("Device:"), device.into()));
     }
-    rows = rows.push(stat("Current ping:", value(model.current_ping.clone())));
+    rows = rows.push(stat(
+        msg!("Current ping:"),
+        value(model.current_ping.clone()),
+    ));
     if let Some(average) = &model.average_ping {
-        rows = rows.push(stat("Average ping:", value(average.clone())));
+        rows = rows.push(stat(msg!("Average ping:"), value(average.clone())));
     }
     if let Some(duration) = &model.duration {
-        rows = rows.push(stat("Duration:", value(duration.clone())));
+        rows = rows.push(stat(msg!("Duration:"), value(duration.clone())));
     }
-    rows = rows.push(stat("Participants:", value(model.participants.to_string())));
-    rows = rows.push(stat("Endpoint:", endpoint_badge(&model.endpoint)));
+    rows = rows.push(stat(
+        msg!("Participants:"),
+        value(model.participants.to_string()),
+    ));
+    rows = rows.push(stat(msg!("Endpoint:"), endpoint_badge(&model.endpoint)));
     let session = column![
-        text("Session")
+        text(t(msg!("Session")))
             .size(SECTION_TITLE_SIZE)
             .line_height(Pixels(SECTION_TITLE_LINE_HEIGHT))
             .font(FONT_SANS_BOLD)
@@ -352,7 +359,7 @@ pub fn view<'a>(model: &DetailsModel) -> Element<'a, Message> {
 /// A stat row: the label on the left, the value pushed to the right.
 fn stat<'a>(label: &'static str, value: Element<'a, Message>) -> Element<'a, Message> {
     row![
-        text(label)
+        text(t(label))
             .size(STAT_SIZE)
             .line_height(Pixels(STAT_LINE_HEIGHT))
             .wrapping(Wrapping::None)

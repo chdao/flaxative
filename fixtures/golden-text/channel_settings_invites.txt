@@ -1,0 +1,31 @@
+general
+Overview
+Permissions
+Invites
+Delete channel
+Invites
+Invites
+Manage invite links for this channel.
+Create invite
+Pause invites
+Show creation date instead of expiration date
+INVITER
+CODE
+USES
+EXPIRES
+ada
+forked
+17
+Never
+ada
+forked
+17
+Never
+Grace H.
+Hq7mPz2K
+3 / 10
+03:20:00:00
+Grace H.
+Hq7mPz2K
+3 / 10
+03:20:00:00

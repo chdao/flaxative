@@ -27,6 +27,7 @@ use flaxative_core::admin::members::{
 };
 use flaxative_core::admin::{AdminAction, BanForm, MemberAction};
 use flaxative_core::{App, UserAction};
+use flaxative_i18n::{msg, t};
 use fluxer_proto::Snowflake;
 use fluxer_proto::models::BanCreateRequest;
 use iced::Shrink;
@@ -39,16 +40,16 @@ use crate::widgets::form::{self, Choice};
 use crate::widgets::{button, modal, text_input};
 
 /// `BAN_DURATION_DESCRIPTOR`, `HOW_LONG_THIS_USER_SHOULD_BE_BANNED_FOR_DESCRIPTOR`.
-pub const DURATION_LABEL: &str = "Ban duration";
-pub const DURATION_HELP: &str = "How long they stay banned.";
+pub const DURATION_LABEL: &str = msg!("Ban duration");
+pub const DURATION_HELP: &str = msg!("How long they stay banned.");
 /// The radio group's heading (`.sectionTitle`).
-pub const HISTORY_LABEL: &str = "Delete message history";
+pub const HISTORY_LABEL: &str = msg!("Delete message history");
 /// `REASON_OPTIONAL_DESCRIPTOR`, `ENTER_A_REASON_FOR_THE_BAN_DESCRIPTOR`.
-pub const REASON_LABEL: &str = "Reason (optional)";
-pub const REASON_PLACEHOLDER: &str = "Enter a reason for the ban";
+pub const REASON_LABEL: &str = msg!("Reason (optional)");
+pub const REASON_PLACEHOLDER: &str = msg!("Enter a reason for the ban");
 /// The footer's buttons.
-pub const CANCEL: &str = "Cancel";
-pub const SUBMIT: &str = "Ban member";
+pub const CANCEL: &str = msg!("Cancel");
+pub const SUBMIT: &str = msg!("Ban member");
 /// `maxLength={512}`.
 pub const REASON_MAX: usize = members::REASON_MAX;
 /// `.content { gap: 1rem }`.
@@ -259,36 +260,36 @@ pub fn over<'a, M: Clone + 'a>(
 pub fn view<'a>(model: &BanModel) -> Element<'a, Message> {
     let choices: Vec<Choice<BanDuration>> = BAN_DURATIONS
         .iter()
-        .map(|choice| Choice::new(choice.value, choice.label))
+        .map(|choice| Choice::new(choice.value, t(choice.label)))
         .collect();
     let mut duration = Column::new()
         .spacing(FIELD_GAP)
-        .push(label(DURATION_LABEL))
+        .push(label(t(DURATION_LABEL)))
         .push(form::dropdown(
             &choices,
             &model.duration,
             modal::SMALL - 32.0,
             Message::Duration,
         ));
-    duration = duration.push(help(DURATION_HELP));
+    duration = duration.push(help(t(DURATION_HELP)));
     if let Some(custom) = &model.custom {
         let input = text_input::input("", custom).on_input(Message::Custom);
         duration = duration
-            .push(text_input::field(CUSTOM_BAN_DURATION_LABEL, input, None))
-            .push(help(CUSTOM_BAN_DURATION_HELP));
+            .push(text_input::field(t(CUSTOM_BAN_DURATION_LABEL), input, None))
+            .push(help(t(CUSTOM_BAN_DURATION_HELP)));
     }
     let options: Vec<(u32, &str, Option<&str>)> = BAN_HISTORY
         .iter()
-        .map(|choice| (choice.seconds, choice.label, None))
+        .map(|choice| (choice.seconds, t(choice.label), None))
         .collect();
     let history = column![
-        label(HISTORY_LABEL),
+        label(t(HISTORY_LABEL)),
         form::radio_group(&options, Some(model.history), Message::History),
     ]
     .spacing(FIELD_GAP);
     let reason = text_input::field(
-        REASON_LABEL,
-        text_input::input(REASON_PLACEHOLDER, &model.reason).on_input(Message::Reason),
+        t(REASON_LABEL),
+        text_input::input(t(REASON_PLACEHOLDER), &model.reason).on_input(Message::Reason),
         None,
     );
     let mut content = Column::new()
@@ -299,8 +300,8 @@ pub fn view<'a>(model: &BanModel) -> Element<'a, Message> {
     if let Some(error) = &model.error {
         content = content.push(text_input::error_text(error.clone()));
     }
-    let cancel = button::secondary(CANCEL).width(Shrink);
-    let submit = button::secondary(SUBMIT)
+    let cancel = button::secondary(t(CANCEL)).width(Shrink);
+    let submit = button::secondary(t(SUBMIT))
         .style(palette::button::danger)
         .width(Shrink);
     let (cancel, submit) = if model.submitting {

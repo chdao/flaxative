@@ -1,0 +1,2752 @@
+# Machine translated for Flaxative, not reviewed by a native speaker.
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: vi\n"
+
+msgid " - Camera on"
+msgstr " - Đang bật camera"
+
+msgid "\"Themes\""
+msgstr "“Giao diện”"
+
+msgid "#000000, rgb(...), red"
+msgstr "#000000, rgb(...), red"
+
+msgid "+{count} more"
+msgstr "+{count} nữa"
+
+msgid "1 to 4 letters or digits."
+msgstr "1 đến 4 chữ cái hoặc chữ số."
+
+msgid "3 Billion Devices Run Fluxer."
+msgstr "3 tỷ thiết bị chạy Fluxer."
+
+msgid "9/10 dentists recommend Fluxer."
+msgstr "9/10 nha sĩ khuyên dùng Fluxer."
+
+msgid "A hardware encoder was expected for this codec."
+msgstr "Codec này lẽ ra phải có bộ mã hóa phần cứng."
+
+msgid "A small panel shows who is in your call and who is talking while another app is in front."
+msgstr "Một bảng nhỏ hiển thị ai đang trong cuộc gọi và ai đang nói khi một ứng dụng khác ở phía trước."
+
+msgid "A tag has at most 4 characters."
+msgstr "Thẻ có tối đa 4 ký tự."
+
+msgid "AV1 (turned off in settings)"
+msgstr "AV1 (đã tắt trong cài đặt)"
+
+msgid "Add Reaction"
+msgstr "Thêm cảm xúc"
+
+msgid "Add a game"
+msgstr "Thêm trò chơi"
+
+msgid "Add a shortcut"
+msgstr "Thêm phím tắt"
+
+msgid "Add passkeys in the web app."
+msgstr "Thêm khóa truy cập trong ứng dụng web."
+
+msgid "Add shortcut"
+msgstr "Thêm phím tắt"
+
+msgid "Added"
+msgstr "Đã thêm"
+
+msgid "Adjust each setting yourself: noise suppression, echo cancellation, and gain."
+msgstr "Tự điều chỉnh từng cài đặt: khử tiếng ồn, khử tiếng vọng và độ khuếch đại."
+
+msgid "Adjust playback speed in"
+msgstr "Điều chỉnh tốc độ phát trong"
+
+msgid "Admins paused invites — you can't join right now."
+msgstr "Quản trị viên đã tạm dừng lời mời — bạn không thể tham gia lúc này."
+
+msgid "After careful consideration, we have decided we did, in fact, need loading lines."
+msgstr "Sau khi cân nhắc kỹ lưỡng, chúng tôi quyết định rằng thực ra chúng tôi vẫn cần các dòng chữ khi tải."
+
+msgid "Albanian (Albania)"
+msgstr "Tiếng Albania (Albania)"
+
+msgid "Always show spoiler content in channels where you have the \"Manage messages\" permission"
+msgstr "Luôn hiển thị nội dung spoiler trong các kênh mà bạn có quyền “Quản lý tin nhắn”"
+
+msgid "American English"
+msgstr "Tiếng Anh (Mỹ)"
+
+msgid "Animated"
+msgstr "Ảnh động"
+
+msgid "Animated avatars (GIF, APNG, WebP) are not available on this instance. Upload a static image instead."
+msgstr "Ảnh đại diện động (GIF, APNG, WebP) không khả dụng trên máy chủ này. Hãy tải lên một ảnh tĩnh."
+
+msgid "Another {productName} window is installing the update."
+msgstr "Một cửa sổ {productName} khác đang cài đặt bản cập nhật."
+
+msgid "Any value from 60 to 63072000 seconds."
+msgstr "Bất kỳ giá trị nào từ 60 đến 63072000 giây."
+
+msgid "Approve only on {host}. If the page is on another address, cancel."
+msgstr "Chỉ phê duyệt trên {host}. Nếu trang ở một địa chỉ khác, hãy hủy."
+
+msgctxt "calendar-month-short"
+msgid "Apr"
+msgstr "Thg 4"
+
+msgctxt "calendar-month"
+msgid "April"
+msgstr "Tháng 4"
+
+msgid "Arabic (Egypt)"
+msgstr "Tiếng Ả Rập (Ai Cập)"
+
+msgid "Arabic (Saudi Arabia)"
+msgstr "Tiếng Ả Rập (Ả Rập Xê Út)"
+
+msgid "Arabic (United Arab Emirates)"
+msgstr "Tiếng Ả Rập (Các Tiểu vương quốc Ả Rập Thống nhất)"
+
+msgid "Archived"
+msgstr "Đã lưu trữ"
+
+msgid "Archived posts are hidden. Start a new post, or show them below."
+msgstr "Các bài viết đã lưu trữ bị ẩn. Hãy bắt đầu một bài viết mới hoặc hiển thị chúng bên dưới."
+
+msgid "Are you sure you want to revoke the ban for {username}? They will be able to rejoin the community."
+msgstr "Bạn có chắc muốn thu hồi lệnh cấm đối với {username} không? Họ sẽ có thể tham gia lại cộng đồng."
+
+msgid "Aren't you supposed to be sleeping?"
+msgstr "Chẳng phải giờ này bạn nên đi ngủ rồi sao?"
+
+msgid "Asking the instance for a code…"
+msgstr "Đang yêu cầu máy chủ cấp mã…"
+
+msgid "Asking {host} for a sign-in code…"
+msgstr "Đang yêu cầu {host} cấp mã đăng nhập…"
+
+msgctxt "calendar-month-short"
+msgid "Aug"
+msgstr "Thg 8"
+
+msgctxt "calendar-month"
+msgid "August"
+msgstr "Tháng 8"
+
+msgid "Australian English"
+msgstr "Tiếng Anh (Úc)"
+
+msgid "Austrian German"
+msgstr "Tiếng Đức (Áo)"
+
+msgid "Automatic uses the GPU your display is on, then another GPU (discrete before integrated), then the software encoder. A GPU picked here is tried alone, then the software encoder."
+msgstr "Chế độ Tự động dùng GPU đang kết nối với màn hình của bạn, sau đó đến GPU khác (GPU rời trước GPU tích hợp), rồi đến bộ mã hóa phần mềm. GPU được chọn ở đây sẽ được thử riêng, sau đó đến bộ mã hóa phần mềm."
+
+msgid "Automatically play GIFs when Fluxer is focused"
+msgstr "Tự động phát GIF khi Fluxer đang được chọn"
+
+msgid "Automatically screen messages for explicit content in channels not marked for mature content."
+msgstr "Tự động quét tin nhắn để tìm nội dung khiêu dâm trong các kênh không được đánh dấu là nội dung người lớn."
+
+msgid "Awning"
+msgstr "Mái hiên"
+
+msgid "Background effects aren't available right now. Your camera is fully blurred until you choose \"No background\"."
+msgstr "Hiệu ứng nền hiện không khả dụng. Camera của bạn sẽ bị làm mờ hoàn toàn cho đến khi bạn chọn “Không có nền”."
+
+msgid "Background image is too large. Choose a file smaller than 10 MB."
+msgstr "Ảnh nền quá lớn. Hãy chọn tệp nhỏ hơn 10 MB."
+
+msgid "Backgrounds"
+msgstr "Hình nền"
+
+msgid "Badge"
+msgstr "Huy hiệu"
+
+msgid "Bangla (Bangladesh)"
+msgstr "Tiếng Bengal (Bangladesh)"
+
+msgid "Bangla (India)"
+msgstr "Tiếng Bengal (Ấn Độ)"
+
+msgid "Banner and font reset."
+msgstr "Đã đặt lại ảnh bìa và phông chữ."
+
+msgid "Banner blocked in this community."
+msgstr "Ảnh bìa đã bị chặn trong cộng đồng này."
+
+msgid "Banner file is too large. Choose a file smaller than {0}."
+msgstr "Tệp ảnh bìa quá lớn. Hãy chọn tệp nhỏ hơn {0}."
+
+msgid "Banner name"
+msgstr "Tên ảnh bìa"
+
+msgid "Banners"
+msgstr "Ảnh bìa"
+
+msgid "Banners behind names and custom name fonts in the member list."
+msgstr "Ảnh bìa phía sau tên và phông chữ tên tùy chỉnh trong danh sách thành viên."
+
+msgid "Banners from other communities"
+msgstr "Ảnh bìa từ các cộng đồng khác"
+
+msgid "Bans"
+msgstr "Lệnh cấm"
+
+msgid "Belarusian (Belarus)"
+msgstr "Tiếng Belarus (Belarus)"
+
+msgid "Block banner"
+msgstr "Chặn ảnh bìa"
+
+msgid "Block the banner “{banner}” in this community? Everyone wearing it here loses it, and unblocking it later does not give it back."
+msgstr "Chặn ảnh bìa “{banner}” trong cộng đồng này? Mọi người đang dùng nó ở đây sẽ mất nó, và việc bỏ chặn sau này sẽ không trả lại cho họ."
+
+msgid "Block this banner here"
+msgstr "Chặn ảnh bìa này ở đây"
+
+msgid "Block this banner in this community? Everyone wearing it here loses it, and unblocking it later does not give it back."
+msgstr "Chặn ảnh bìa này trong cộng đồng này? Mọi người đang dùng nó ở đây sẽ mất nó, và việc bỏ chặn sau này sẽ không trả lại cho họ."
+
+msgid "Block this member's banner here"
+msgstr "Chặn ảnh bìa của thành viên này ở đây"
+
+msgid "Blueprint"
+msgstr "Bản thiết kế"
+
+msgid "Borealis"
+msgstr "Cực quang"
+
+msgid "Bottom left"
+msgstr "Dưới cùng bên trái"
+
+msgid "Bottom right"
+msgstr "Dưới cùng bên phải"
+
+msgid "Brazilian Portuguese"
+msgstr "Tiếng Bồ Đào Nha (Brazil)"
+
+msgid "British English"
+msgstr "Tiếng Anh (Anh)"
+
+msgid "Browse…"
+msgstr "Duyệt…"
+
+msgid "Built-in banners"
+msgstr "Ảnh bìa có sẵn"
+
+msgid "Built-in banners are not available on this connection right now."
+msgstr "Ảnh bìa có sẵn hiện không khả dụng trên kết nối này."
+
+msgid "Built-in banners aren't available to you here."
+msgstr "Bạn không thể dùng ảnh bìa có sẵn ở đây."
+
+msgid "Built-in banners aren't shown right now. Members see the banner below instead."
+msgstr "Ảnh bìa có sẵn hiện không được hiển thị. Các thành viên sẽ thấy ảnh bìa bên dưới."
+
+msgid "Built-in shortcuts"
+msgstr "Phím tắt có sẵn"
+
+msgid "Bulgarian (Bulgaria)"
+msgstr "Tiếng Bulgaria (Bulgaria)"
+
+msgid "Camera capture isn't available on this system."
+msgstr "Không thể quay camera trên hệ thống này."
+
+msgid "Camera limit reached — up to {voiceChannelCameraUserLimit} people can share video in this channel."
+msgstr "Đã đạt giới hạn camera — tối đa {voiceChannelCameraUserLimit} người có thể chia sẻ video trong kênh này."
+
+msgid "Can't reach the instance"
+msgstr "Không thể kết nối tới máy chủ"
+
+msgid "Canadian English"
+msgstr "Tiếng Anh (Canada)"
+
+msgid "Canadian French"
+msgstr "Tiếng Pháp (Canada)"
+
+msgid "Cancelled: a browser sign-in was started on another account."
+msgstr "Đã hủy: một phiên đăng nhập qua trình duyệt đã được bắt đầu trên tài khoản khác."
+
+msgid "Captured"
+msgstr "Đã ghi nhận"
+
+msgid "Carbon"
+msgstr "Than chì"
+
+msgid "Catalan (Spain)"
+msgstr "Tiếng Catalan (Tây Ban Nha)"
+
+msgid "Change in Shortcuts"
+msgstr "Thay đổi trong Phím tắt"
+
+msgid "Change your password in the web app."
+msgstr "Đổi mật khẩu trong ứng dụng web."
+
+msgid "Change…"
+msgstr "Thay đổi…"
+
+msgid "Channels with threads can't be converted to announcement channels."
+msgstr "Không thể chuyển các kênh có luồng thành kênh thông báo."
+
+msgid "Chat shortcuts"
+msgstr "Phím tắt trò chuyện"
+
+msgid "Checking the code…"
+msgstr "Đang kiểm tra mã…"
+
+msgid "Chinese (China)"
+msgstr "Tiếng Trung (Trung Quốc)"
+
+msgid "Chinese (Hong Kong SAR China)"
+msgstr "Tiếng Trung (Đặc khu hành chính Hồng Kông, Trung Quốc)"
+
+msgid "Chinese (Taiwan)"
+msgstr "Tiếng Trung (Đài Loan)"
+
+msgid "Choose a flag…"
+msgstr "Chọn một lá cờ…"
+
+msgid "Choose a sound file."
+msgstr "Chọn một tệp âm thanh."
+
+msgid "Choose the time zone Fluxer uses to calculate your UTC offset for profile local time."
+msgstr "Chọn múi giờ Fluxer dùng để tính độ lệch UTC cho giờ địa phương trên hồ sơ của bạn."
+
+msgid "Cobalt"
+msgstr "Xanh cobalt"
+
+msgid "Communities listed in Explore must scan messages from all members. You can't change this setting while your community is listed in Explore."
+msgstr "Các cộng đồng được liệt kê trong Khám phá phải quét tin nhắn từ tất cả thành viên. Bạn không thể thay đổi cài đặt này khi cộng đồng của bạn đang được liệt kê trong Khám phá."
+
+msgid "Community tag"
+msgstr "Thẻ cộng đồng"
+
+msgid "Community tags"
+msgstr "Thẻ cộng đồng"
+
+msgid "Community tags are not available on this connection right now."
+msgstr "Thẻ cộng đồng hiện không khả dụng trên kết nối này."
+
+msgid "Congratulations! This is the special rare loading screen message!"
+msgstr "Xin chúc mừng! Đây là thông điệp màn hình tải hiếm đặc biệt!"
+
+msgid "Connecting"
+msgstr "Đang kết nối"
+
+msgid "Connecting to irc.fluxer.com:6667..."
+msgstr "Đang kết nối tới irc.fluxer.com:6667..."
+
+msgid "Connection issues with {host}?"
+msgstr "Gặp sự cố kết nối với {host}?"
+
+msgid "Contacting the instance…"
+msgstr "Đang liên hệ máy chủ…"
+
+msgid "Contours"
+msgstr "Đường đồng mức"
+
+msgid "Copies are cleared from the clipboard after 60 seconds."
+msgstr "Bản sao sẽ bị xóa khỏi bộ nhớ tạm sau 60 giây."
+
+msgid "Could not block the banner: {reason}"
+msgstr "Không thể chặn ảnh bìa: {reason}"
+
+msgid "Could not open the stream's audio device."
+msgstr "Không thể mở thiết bị âm thanh của buổi phát."
+
+msgid "Could not reach the instance: {detail}"
+msgstr "Không thể kết nối tới máy chủ: {detail}"
+
+msgid "Could not reset the banner and font: {reason}"
+msgstr "Không thể đặt lại ảnh bìa và phông chữ: {reason}"
+
+msgid "Could not save:"
+msgstr "Không thể lưu:"
+
+msgid "Couldn't change nickname"
+msgstr "Không thể đổi biệt danh"
+
+msgid "Couldn't download the update"
+msgstr "Không thể tải xuống bản cập nhật"
+
+msgid "Couldn't download. Try again."
+msgstr "Không thể tải xuống. Hãy thử lại."
+
+msgid "Couldn't install the update"
+msgstr "Không thể cài đặt bản cập nhật"
+
+msgid "Couldn't load this tag. Try again in a moment."
+msgstr "Không thể tải thẻ này. Hãy thử lại sau giây lát."
+
+msgid "Couldn't start signing in with your browser: could not reach the instance ({detail})."
+msgstr "Không thể bắt đầu đăng nhập bằng trình duyệt: không thể kết nối tới máy chủ ({detail})."
+
+msgid "Couldn't start signing in with your browser: {detail}"
+msgstr "Không thể bắt đầu đăng nhập bằng trình duyệt: {detail}"
+
+msgid "Create an invite that never expires (Invites) to offer \"Join\" on the tag card."
+msgstr "Tạo một lời mời không bao giờ hết hạn (Lời mời) để hiển thị nút “Tham gia” trên bảng thông tin của thẻ."
+
+msgid "Create events"
+msgstr "Tạo sự kiện"
+
+msgid "Create polls"
+msgstr "Tạo cuộc thăm dò"
+
+msgid "Creating the account…"
+msgstr "Đang tạo tài khoản…"
+
+msgid "Creating the community and everything in it…"
+msgstr "Đang tạo cộng đồng và mọi thứ trong đó…"
+
+msgid "Crimson"
+msgstr "Đỏ thẫm"
+
+msgid "Croatian (Croatia)"
+msgstr "Tiếng Croatia (Croatia)"
+
+msgid "Cropping animated {format} files isn't supported yet. The original image will be used."
+msgstr "Chưa hỗ trợ cắt tệp {format} động. Ảnh gốc sẽ được sử dụng."
+
+msgid "Current version {version} ({channel})"
+msgstr "Phiên bản hiện tại {version} ({channel})"
+
+msgid "Custom shortcuts"
+msgstr "Phím tắt tùy chỉnh"
+
+msgid "Custom themes are not available in Flaxative yet."
+msgstr "Flaxative chưa hỗ trợ giao diện tùy chỉnh."
+
+msgid "Cut to 5:1 from the middle, as members will see it."
+msgstr "Cắt theo tỷ lệ 5:1 từ giữa, như các thành viên sẽ thấy."
+
+msgid "Czech (Czechia)"
+msgstr "Tiếng Séc (Séc)"
+
+msgid "Danish (Denmark)"
+msgstr "Tiếng Đan Mạch (Đan Mạch)"
+
+msgid "Deafen shortcut"
+msgstr "Phím tắt tắt tiếng nghe"
+
+msgctxt "calendar-month-short"
+msgid "Dec"
+msgstr "Thg 12"
+
+msgctxt "calendar-month"
+msgid "December"
+msgstr "Tháng 12"
+
+msgid "Decoder"
+msgstr "Bộ giải mã"
+
+msgid "Default shortcuts"
+msgstr "Phím tắt mặc định"
+
+msgid "Delete this banner? Everyone wearing it loses it."
+msgstr "Xóa ảnh bìa này? Mọi người đang dùng nó sẽ mất nó."
+
+msgid "Delete user"
+msgstr "Xóa người dùng"
+
+msgid "Delete your banner? It comes off in every community where you wear it."
+msgstr "Xóa ảnh bìa của bạn? Nó sẽ bị gỡ khỏi mọi cộng đồng mà bạn đang dùng nó."
+
+msgid "Delete {name} from your library? It stops playing wherever it is selected."
+msgstr "Xóa {name} khỏi thư viện của bạn? Nó sẽ ngừng phát ở mọi nơi đang chọn nó."
+
+msgid "Detect the games I run"
+msgstr "Phát hiện trò chơi tôi đang chạy"
+
+msgid "Detection is not available on this system."
+msgstr "Tính năng phát hiện không khả dụng trên hệ thống này."
+
+msgid "Detection is turned off by the --no-games option."
+msgstr "Tính năng phát hiện đã bị tắt bởi tùy chọn --no-games."
+
+msgid "Detection is turned off for this run of Flaxative."
+msgstr "Tính năng phát hiện đã bị tắt cho lần chạy Flaxative này."
+
+msgid "Detection stopped after an error. Turn it off and on again to retry."
+msgstr "Tính năng phát hiện đã dừng sau một lỗi. Hãy tắt rồi bật lại để thử lại."
+
+msgid "Development {product} ({commit})"
+msgstr "{product} bản phát triển ({commit})"
+
+msgid "Did you know that Fluxer spelled backwards makes no sense? Why would you do that?"
+msgstr "Bạn có biết Fluxer viết ngược lại thì chẳng có nghĩa gì không? Sao bạn lại làm thế?"
+
+msgid "Direct Messages"
+msgstr "Tin nhắn trực tiếp"
+
+msgid "Don't show {name}"
+msgstr "Không hiển thị {name}"
+
+msgid "Download manually"
+msgstr "Tải xuống thủ công"
+
+msgid "Downloading {version}…"
+msgstr "Đang tải xuống {version}…"
+
+msgid "Downloading {version}… {percent}%"
+msgstr "Đang tải xuống {version}… {percent}%"
+
+msgid "Downloading… {percent}%"
+msgstr "Đang tải xuống… {percent}%"
+
+msgid "Drag to reposition your avatar and use the scroll wheel or pinch to zoom. The recommended minimum size is 256×256 pixels."
+msgstr "Kéo để đặt lại vị trí ảnh đại diện và dùng con lăn chuột hoặc chụm ngón tay để thu phóng. Kích thước tối thiểu được khuyến nghị là 256×256 pixel."
+
+msgid "Drag to reposition your banner and use the scroll wheel or pinch to zoom. The recommended minimum size is 680×240 pixels (17:6)."
+msgstr "Kéo để đặt lại vị trí ảnh bìa và dùng con lăn chuột hoặc chụm ngón tay để thu phóng. Kích thước tối thiểu được khuyến nghị là 680×240 pixel (17:6)."
+
+msgid "Drag to reposition your banner and use the scroll wheel or pinch to zoom. The recommended minimum size is 960×540 pixels (16:9)."
+msgstr "Kéo để đặt lại vị trí ảnh bìa và dùng con lăn chuột hoặc chụm ngón tay để thu phóng. Kích thước tối thiểu được khuyến nghị là 960×540 pixel (16:9)."
+
+msgid "Drag to reposition your community icon and use the scroll wheel or pinch to zoom. The recommended minimum size is 256×256 pixels."
+msgstr "Kéo để đặt lại vị trí biểu tượng cộng đồng và dùng con lăn chuột hoặc chụm ngón tay để thu phóng. Kích thước tối thiểu được khuyến nghị là 256×256 pixel."
+
+msgid "Drag to reposition your group icon and use the scroll wheel or pinch to zoom. The recommended minimum size is 256×256 pixels."
+msgstr "Kéo để đặt lại vị trí biểu tượng nhóm và dùng con lăn chuột hoặc chụm ngón tay để thu phóng. Kích thước tối thiểu được khuyến nghị là 256×256 pixel."
+
+msgid "Draw the unread badge on the Flaxative taskbar button in dark gray instead of red."
+msgstr "Hiển thị huy hiệu chưa đọc trên nút Flaxative ở thanh tác vụ bằng màu xám đậm thay vì màu đỏ."
+
+msgid "Drawn by Flaxative. People on other apps see the banner below instead."
+msgstr "Do Flaxative vẽ. Người dùng ứng dụng khác sẽ thấy ảnh bìa bên dưới."
+
+msgid "Dusk"
+msgstr "Hoàng hôn tím"
+
+msgid "Dutch (Netherlands)"
+msgstr "Tiếng Hà Lan (Hà Lan)"
+
+msgid "Each key can run only one system-wide shortcut."
+msgstr "Mỗi phím chỉ có thể chạy một phím tắt toàn hệ thống."
+
+msgid "Edit in Profile settings"
+msgstr "Chỉnh sửa trong cài đặt Hồ sơ"
+
+msgid "Edit shortcut"
+msgstr "Chỉnh sửa phím tắt"
+
+msgid "Email or username"
+msgstr "Email hoặc tên người dùng"
+
+msgid "Ember"
+msgstr "Than hồng"
+
+msgid "Emerald"
+msgstr "Ngọc lục bảo"
+
+msgid "Encoder"
+msgstr "Bộ mã hóa"
+
+msgid "Encoder preference for new screen shares. Prefer hardware uses the GPU's encoder once it has passed a self-test (experimental); Automatic uses software for now."
+msgstr "Ưu tiên bộ mã hóa cho các lần chia sẻ màn hình mới. Ưu tiên phần cứng sẽ dùng bộ mã hóa của GPU sau khi nó vượt qua bài tự kiểm tra (thử nghiệm); Tự động hiện dùng phần mềm."
+
+msgid "Encoding GPU"
+msgstr "GPU mã hóa"
+
+msgid "End-to-end encrypted voice"
+msgstr "Thoại được mã hóa đầu cuối"
+
+msgid "English (India)"
+msgstr "Tiếng Anh (Ấn Độ)"
+
+msgid "English (Ireland)"
+msgstr "Tiếng Anh (Ireland)"
+
+msgid "English (New Zealand)"
+msgstr "Tiếng Anh (New Zealand)"
+
+msgid "English (Philippines)"
+msgstr "Tiếng Anh (Philippines)"
+
+msgid "English (Singapore)"
+msgstr "Tiếng Anh (Singapore)"
+
+msgid "English (South Africa)"
+msgstr "Tiếng Anh (Nam Phi)"
+
+msgid "English (United Kingdom)"
+msgstr "Tiếng Anh (Vương quốc Anh)"
+
+msgid "English (United States)"
+msgstr "Tiếng Anh (Hoa Kỳ)"
+
+msgid "Enter 1 to 4 letters or digits."
+msgstr "Nhập 1 đến 4 chữ cái hoặc chữ số."
+
+msgid "Enter a date as YYYY-MM-DD HH:MM."
+msgstr "Nhập ngày theo định dạng YYYY-MM-DD HH:MM."
+
+msgid "Enter a valid username (Username#0000)."
+msgstr "Nhập tên người dùng hợp lệ (Username#0000)."
+
+msgid "Enter the 6-digit code from your authenticator app or a backup code."
+msgstr "Nhập mã 6 chữ số từ ứng dụng xác thực hoặc một mã dự phòng."
+
+msgid "Enter the 6-digit code from your authenticator app or one of your backup codes."
+msgstr "Nhập mã 6 chữ số từ ứng dụng xác thực hoặc một trong các mã dự phòng của bạn."
+
+msgid "Enter the 6-digit code from your authenticator app."
+msgstr "Nhập mã 6 chữ số từ ứng dụng xác thực."
+
+msgid "Enter the address of a Fluxer instance, like https://your-instance.example."
+msgstr "Nhập địa chỉ của một máy chủ Fluxer, ví dụ https://your-instance.example."
+
+msgid "Estonian (Estonia)"
+msgstr "Tiếng Estonia (Estonia)"
+
+msgid "European Portuguese"
+msgstr "Tiếng Bồ Đào Nha (Châu Âu)"
+
+msgid "European Spanish"
+msgstr "Tiếng Tây Ban Nha (Châu Âu)"
+
+msgid "Every build that passes CI. Changes often and may break."
+msgstr "Mọi bản dựng vượt qua CI. Thay đổi thường xuyên và có thể bị lỗi."
+
+msgid "Every day I'm fluxin' it."
+msgstr "Ngày nào tôi cũng fluxin’."
+
+msgid "Every sound except voices: streams, call and notification sounds, soundboard, videos."
+msgstr "Mọi âm thanh trừ giọng nói: buổi phát, âm thanh cuộc gọi và thông báo, bảng âm thanh, video."
+
+msgid "Everyone in the call"
+msgstr "Mọi người trong cuộc gọi"
+
+msgid "Everyone who joins will have: {permissions}"
+msgstr "Mọi người tham gia sẽ có: {permissions}"
+
+msgid "Everything is in flux."
+msgstr "Mọi thứ đều đang biến chuyển."
+
+msgid "Experimental on GNOME"
+msgstr "Thử nghiệm trên GNOME"
+
+msgid "Failed to send"
+msgstr "Gửi thất bại"
+
+msgid "Features of this client that are not finished. They may not work with other clients."
+msgstr "Các tính năng chưa hoàn thiện của ứng dụng này. Chúng có thể không hoạt động với các ứng dụng khác."
+
+msgctxt "calendar-month-short"
+msgid "Feb"
+msgstr "Thg 2"
+
+msgctxt "calendar-month"
+msgid "February"
+msgstr "Tháng 2"
+
+msgid "Feel that? That's Fluxer."
+msgstr "Cảm nhận được không? Đó là Fluxer."
+
+msgid "Filipino (Philippines)"
+msgstr "Tiếng Filipino (Philippines)"
+
+msgid "Finnish (Finland)"
+msgstr "Tiếng Phần Lan (Phần Lan)"
+
+msgid "Flag"
+msgstr "Cờ"
+
+msgid "Flag banners are not available on this connection right now."
+msgstr "Ảnh bìa cờ hiện không khả dụng trên kết nối này."
+
+msgid "Flags aren't available on your account right now, so this wasn't saved."
+msgstr "Hiện tài khoản của bạn không dùng được cờ, nên thay đổi này chưa được lưu."
+
+msgid "Flaxative looks at the programs you are running on this computer to see whether one is a game. Nothing leaves this computer unless the next switch is on."
+msgstr "Flaxative xem các chương trình bạn đang chạy trên máy tính này để biết có chương trình nào là trò chơi không. Không có gì rời khỏi máy tính này trừ khi công tắc tiếp theo được bật."
+
+msgid "Flaxative runs in a sandbox (Flatpak or Snap) and cannot see the programs you run."
+msgstr "Flaxative chạy trong hộp cát (Flatpak hoặc Snap) và không thể thấy các chương trình bạn chạy."
+
+msgid "Flemish"
+msgstr "Tiếng Flemish"
+
+msgid "Flux capacitors use 99.99% less water than your typical AI data center!"
+msgstr "Tụ điện flux tiêu thụ ít nước hơn 99,99% so với một trung tâm dữ liệu AI thông thường!"
+
+msgid "Fluxer Plutonium"
+msgstr "Fluxer Plutonium"
+
+msgid "Fluxer is 100% powered by flux capacitors. And furries. We don't forget about the furries."
+msgstr "Fluxer chạy 100% bằng tụ điện flux. Và các furry. Chúng tôi không quên các furry đâu."
+
+msgid "For this shortcut, use a single key without Ctrl, Alt or Shift. With a combination, let go of the main key first or the shortcut can stay active."
+msgstr "Với phím tắt này, hãy dùng một phím duy nhất không kèm Ctrl, Alt hoặc Shift. Nếu dùng tổ hợp phím, hãy nhả phím chính trước, nếu không phím tắt có thể vẫn hoạt động."
+
+msgid "Forest"
+msgstr "Rừng xanh"
+
+msgid "Forwarded from"
+msgstr "Được chuyển tiếp từ"
+
+msgctxt "calendar-weekday-short"
+msgid "Fr"
+msgstr "T6"
+
+msgid "Frames dropped"
+msgstr "Khung hình bị bỏ"
+
+msgid "Freezes"
+msgstr "Lần bị đứng hình"
+
+msgid "French (Belgium)"
+msgstr "Tiếng Pháp (Bỉ)"
+
+msgid "French (France)"
+msgstr "Tiếng Pháp (Pháp)"
+
+msgid "Friends & direct messages"
+msgstr "Bạn bè & tin nhắn trực tiếp"
+
+msgid "Game activity"
+msgstr "Hoạt động trò chơi"
+
+msgid "Game activity settings"
+msgstr "Cài đặt hoạt động trò chơi"
+
+msgid "Game consoles: turn off HDCP in the console's settings, or the picture stays black."
+msgstr "Máy chơi game: hãy tắt HDCP trong cài đặt của máy, nếu không hình ảnh sẽ vẫn đen."
+
+msgid "Game detection is not available on this system."
+msgstr "Tính năng phát hiện trò chơi không khả dụng trên hệ thống này."
+
+msgid "Game detection is turned off by the --no-games option."
+msgstr "Tính năng phát hiện trò chơi đã bị tắt bởi tùy chọn --no-games."
+
+msgid "Game detection is turned off for this run of Flaxative."
+msgstr "Tính năng phát hiện trò chơi đã bị tắt cho lần chạy Flaxative này."
+
+msgid "Game detection stopped after an error. Turn it off and on again to retry."
+msgstr "Tính năng phát hiện trò chơi đã dừng sau một lỗi. Hãy tắt rồi bật lại để thử lại."
+
+msgid "Games"
+msgstr "Trò chơi"
+
+msgid "Games you play or add appear here."
+msgstr "Các trò chơi bạn chơi hoặc thêm vào sẽ xuất hiện ở đây."
+
+msgid "Gaming preset"
+msgstr "Cài đặt sẵn Chơi game"
+
+msgid "German (Germany)"
+msgstr "Tiếng Đức (Đức)"
+
+msgid "Get Plutonium to customize your tag or keep it when changing your username"
+msgstr "Nâng cấp Plutonium để tùy chỉnh thẻ của bạn hoặc giữ thẻ khi đổi tên người dùng"
+
+msgid "Global shortcut"
+msgstr "Phím tắt toàn cục"
+
+msgid "Gold"
+msgstr "Vàng"
+
+msgid "Grape"
+msgstr "Nho"
+
+msgid "Graphite"
+msgstr "Than chì xám"
+
+msgid "Greek (Greece)"
+msgstr "Tiếng Hy Lạp (Hy Lạp)"
+
+msgid "Halftone"
+msgstr "Bán sắc"
+
+msgid "Happy new year 1999!"
+msgstr "Chúc mừng năm mới 1999!"
+
+msgid "Hardware encoder unavailable"
+msgstr "Không có bộ mã hóa phần cứng"
+
+msgid "Have you considered touching grass while you wait?"
+msgstr "Bạn đã nghĩ đến việc ra ngoài chạm cỏ trong lúc chờ chưa?"
+
+msgid "Heating up the engine."
+msgstr "Đang làm nóng động cơ."
+
+msgid "Hebrew (Israel)"
+msgstr "Tiếng Do Thái (Israel)"
+
+msgid "Hi! I'm a loading screen!"
+msgstr "Xin chào! Tôi là màn hình tải!"
+
+msgid "Hide when you got your Operator Pass"
+msgstr "Ẩn khi bạn nhận được Operator Pass"
+
+msgid "Hindi (India)"
+msgstr "Tiếng Hindi (Ấn Độ)"
+
+msgid "Holding Shift, Ctrl or Alt blocks this shortcut. Add alternates in your system settings."
+msgstr "Giữ Shift, Ctrl hoặc Alt sẽ chặn phím tắt này. Hãy thêm phím tắt thay thế trong cài đặt hệ thống."
+
+msgid "Horizontal offset"
+msgstr "Độ lệch ngang"
+
+msgid "Hungarian (Hungary)"
+msgstr "Tiếng Hungary (Hungary)"
+
+msgid "Hyprland has no shortcut dialog. Add the lines for your Hyprland version to your Hyprland config and replace KEY with the key you want."
+msgstr "Hyprland không có hộp thoại phím tắt. Hãy thêm các dòng dành cho phiên bản Hyprland của bạn vào tệp cấu hình Hyprland và thay KEY bằng phím bạn muốn."
+
+msgid "Hyprland has no shortcut dialog. Bind the keys in your Hyprland config."
+msgstr "Hyprland không có hộp thoại phím tắt. Hãy gán phím trong tệp cấu hình Hyprland của bạn."
+
+msgid "I am the one who fluxes."
+msgstr "Tôi chính là người flux."
+
+msgid "I am the word"
+msgstr "Ta là ngôi lời"
+
+msgid "I have a reset link"
+msgstr "Tôi có liên kết đặt lại"
+
+msgid "I have a reset link from an admin"
+msgstr "Tôi có liên kết đặt lại từ quản trị viên"
+
+msgid "Icelandic (Iceland)"
+msgstr "Tiếng Iceland (Iceland)"
+
+msgid "If it smells like chicken, you're holding the soldering iron wrong."
+msgstr "Nếu ngửi thấy mùi gà, bạn đang cầm mỏ hàn sai cách rồi."
+
+msgid "If no browser opened, enter the code at:"
+msgstr "Nếu không có trình duyệt nào mở ra, hãy nhập mã tại:"
+
+msgid "If you already have a reset link, from the email or from an admin, paste it here."
+msgstr "Nếu bạn đã có liên kết đặt lại, từ email hoặc từ quản trị viên, hãy dán vào đây."
+
+msgid "If you want to export your data or delete your messages first, please visit User settings > Privacy before proceeding."
+msgstr "Nếu bạn muốn xuất dữ liệu hoặc xóa tin nhắn trước, vui lòng vào Cài đặt người dùng > Quyền riêng tư trước khi tiếp tục."
+
+msgid "Import a template"
+msgstr "Nhập một mẫu"
+
+msgid "In use as your camera"
+msgstr "Đang được dùng làm camera"
+
+msgid "Indonesian (Indonesia)"
+msgstr "Tiếng Indonesia (Indonesia)"
+
+msgid "Install a font for this language to see it correctly."
+msgstr "Hãy cài đặt phông chữ cho ngôn ngữ này để hiển thị đúng."
+
+msgid "Install it from the downloaded file to update {productName}."
+msgstr "Hãy cài đặt từ tệp đã tải xuống để cập nhật {productName}."
+
+msgid "Install location"
+msgstr "Vị trí cài đặt"
+
+msgid "Install updates automatically when quitting"
+msgstr "Tự động cài đặt bản cập nhật khi thoát"
+
+msgid "Installed"
+msgstr "Đã cài đặt"
+
+msgid "Installing Fluxer on the nearest smart fridge..."
+msgstr "Đang cài đặt Fluxer lên chiếc tủ lạnh thông minh gần nhất..."
+
+msgid "Installing the update…"
+msgstr "Đang cài đặt bản cập nhật…"
+
+msgid "Instance: {host}"
+msgstr "Máy chủ: {host}"
+
+msgid "Invalid JSON. Paste the full response from the link above."
+msgstr "JSON không hợp lệ. Hãy dán toàn bộ phản hồi từ liên kết ở trên."
+
+msgid "Invalid code."
+msgstr "Mã không hợp lệ."
+
+msgid "Invalid login or password."
+msgstr "Thông tin đăng nhập hoặc mật khẩu không hợp lệ."
+
+msgid "Invalid or expired code."
+msgstr "Mã không hợp lệ hoặc đã hết hạn."
+
+msgid "Is Fluxer an instrument? No, Fluxer is a communication platform."
+msgstr "Fluxer có phải là nhạc cụ không? Không, Fluxer là một nền tảng giao tiếp."
+
+msgid "Is Fluxer loading? Why are you asking me? I'm just a loading screen!"
+msgstr "Fluxer đang tải à? Sao lại hỏi tôi? Tôi chỉ là màn hình tải thôi!"
+
+msgid "Is this thing on?"
+msgstr "Cái này có bật không vậy?"
+
+msgid "Italian (Italy)"
+msgstr "Tiếng Ý (Ý)"
+
+msgid "Italian (Switzerland)"
+msgstr "Tiếng Ý (Thụy Sĩ)"
+
+msgctxt "calendar-month-short"
+msgid "Jan"
+msgstr "Thg 1"
+
+msgctxt "calendar-month"
+msgid "January"
+msgstr "Tháng 1"
+
+msgid "Japanese (Japan)"
+msgstr "Tiếng Nhật (Nhật Bản)"
+
+msgid "Join a voice channel to play sounds."
+msgstr "Hãy tham gia một kênh thoại để phát âm thanh."
+
+msgid "Join this voice channel and hear others. Denying it along with View channel for @everyone makes the channel private."
+msgstr "Tham gia kênh thoại này và nghe người khác. Từ chối quyền này cùng với Xem kênh cho @everyone sẽ khiến kênh trở thành riêng tư."
+
+msgid "Join voice channels that require end-to-end encryption. Whether others hear you has not been verified with the other Fluxer apps. Changing this reconnects to the server."
+msgstr "Tham gia các kênh thoại yêu cầu mã hóa đầu cuối. Việc người khác có nghe thấy bạn hay không chưa được kiểm chứng với các ứng dụng Fluxer khác. Thay đổi cài đặt này sẽ kết nối lại với máy chủ."
+
+msgid "Joined Fluxer"
+msgstr "Đã tham gia Fluxer"
+
+msgctxt "calendar-month-short"
+msgid "Jul"
+msgstr "Thg 7"
+
+msgctxt "calendar-month"
+msgid "July"
+msgstr "Tháng 7"
+
+msgctxt "calendar-month-short"
+msgid "Jun"
+msgstr "Thg 6"
+
+msgctxt "calendar-month"
+msgid "June"
+msgstr "Tháng 6"
+
+msgid "Keyboard access couldn't start. Shortcuts only work while {productName} is focused."
+msgstr "Không thể khởi động quyền truy cập bàn phím. Phím tắt chỉ hoạt động khi {productName} đang được chọn."
+
+msgid "Korean (South Korea)"
+msgstr "Tiếng Hàn (Hàn Quốc)"
+
+msgid "Latin American Spanish"
+msgstr "Tiếng Tây Ban Nha (Mỹ Latinh)"
+
+msgid "Latvian (Latvia)"
+msgstr "Tiếng Latvia (Latvia)"
+
+msgid "Launch Flaxative at login"
+msgstr "Khởi chạy Flaxative khi đăng nhập"
+
+msgid "Layer received"
+msgstr "Lớp đã nhận"
+
+msgid "Layers"
+msgstr "Lớp"
+
+msgid "Left out"
+msgstr "Bị bỏ qua"
+
+msgid "Let companion apps control your voice"
+msgstr "Cho phép ứng dụng đồng hành điều khiển thoại của bạn"
+
+msgid "Let members wear this community's banners elsewhere"
+msgstr "Cho phép thành viên dùng ảnh bìa của cộng đồng này ở nơi khác"
+
+msgid "Let the desktop draw the window's title bar and buttons instead of the app. On by default under tiling window managers."
+msgstr "Để môi trường máy tính vẽ thanh tiêu đề và các nút của cửa sổ thay cho ứng dụng. Bật theo mặc định trên các trình quản lý cửa sổ dạng lát gạch."
+
+msgid "Lets {productName} read your keyboard directly. Turn this off to set up shortcuts through your desktop instead."
+msgstr "Cho phép {productName} đọc trực tiếp bàn phím của bạn. Tắt tùy chọn này để thiết lập phím tắt thông qua môi trường máy tính."
+
+msgid "Listen to this device"
+msgstr "Nghe thiết bị này"
+
+msgid "Lithuanian (Lithuania)"
+msgstr "Tiếng Litva (Litva)"
+
+msgid "Loading invites…"
+msgstr "Đang tải lời mời…"
+
+msgid "Log in"
+msgstr "Đăng nhập"
+
+msgid "Logging in…"
+msgstr "Đang đăng nhập…"
+
+msgid "Login failed: {detail}"
+msgstr "Đăng nhập thất bại: {detail}"
+
+msgid "Malay (Malaysia)"
+msgstr "Tiếng Mã Lai (Malaysia)"
+
+msgid "Manage events"
+msgstr "Quản lý sự kiện"
+
+msgctxt "calendar-month-short"
+msgid "Mar"
+msgstr "Thg 3"
+
+msgctxt "calendar-month"
+msgid "March"
+msgstr "Tháng 3"
+
+msgctxt "calendar-month"
+msgid "May"
+msgstr "Tháng 5"
+
+msgctxt "calendar-month-short"
+msgid "May"
+msgstr "Thg 5"
+
+msgid "May cause compatibility issues for viewers. We’re working on improving this."
+msgstr "Có thể gây ra sự cố tương thích cho người xem. Chúng tôi đang cải thiện điều này."
+
+msgid "Member wasn't found in this community."
+msgstr "Không tìm thấy thành viên trong cộng đồng này."
+
+msgid "Members can upload a banner of their own and wear it in every community that shows them. Turn this off to show only instance and community banners here. Choices are kept."
+msgstr "Thành viên có thể tải lên ảnh bìa của riêng mình và dùng nó trong mọi cộng đồng hiển thị ảnh bìa đó. Tắt tùy chọn này để chỉ hiển thị ảnh bìa của máy chủ và cộng đồng ở đây. Các lựa chọn sẽ được giữ lại."
+
+msgid "Members can wear a banner from another community they belong to. Turn this off to show no banner from other communities here. Choices are kept."
+msgstr "Thành viên có thể dùng ảnh bìa từ một cộng đồng khác mà họ tham gia. Tắt tùy chọn này để không hiển thị ảnh bìa nào từ các cộng đồng khác ở đây. Các lựa chọn sẽ được giữ lại."
+
+msgid "Members can wear the flag of a country or region behind their name. Turn this off to show their banner instead here. Choices are kept."
+msgstr "Thành viên có thể dùng cờ của một quốc gia hoặc vùng lãnh thổ phía sau tên của họ. Tắt tùy chọn này để hiển thị ảnh bìa của họ ở đây. Các lựa chọn sẽ được giữ lại."
+
+msgid "Members can wear the tag of another community after their name. Turn this off to show only this community's tag here. Choices are kept."
+msgstr "Thành viên có thể dùng thẻ của một cộng đồng khác sau tên của họ. Tắt tùy chọn này để chỉ hiển thị thẻ của cộng đồng này ở đây. Các lựa chọn sẽ được giữ lại."
+
+msgid "Members can wear this community's banners behind their name in the member list, here and in the other communities they are in. Banners are cut to 5:1 from the middle."
+msgstr "Thành viên có thể dùng ảnh bìa của cộng đồng này phía sau tên trong danh sách thành viên, ở đây và trong các cộng đồng khác mà họ tham gia. Ảnh bìa được cắt theo tỷ lệ 5:1 từ giữa."
+
+msgid "Members can wear this community's banners in their other communities, where people outside it see the picture. Turning this off takes them off everywhere else."
+msgstr "Thành viên có thể dùng ảnh bìa của cộng đồng này trong các cộng đồng khác của họ, nơi những người bên ngoài cũng thấy hình ảnh. Tắt tùy chọn này sẽ gỡ chúng khỏi mọi nơi khác."
+
+msgid "Members can wear this community's tag after their name, in every community and in direct messages."
+msgstr "Thành viên có thể dùng thẻ của cộng đồng này sau tên của họ, trong mọi cộng đồng và trong tin nhắn trực tiếp."
+
+msgid "Members can't wear these banners here, and anyone wearing one here loses it. To block a banner, right-click a member who wears it and choose \"Block this banner here\"."
+msgstr "Thành viên không thể dùng các ảnh bìa này ở đây, và ai đang dùng sẽ mất nó. Để chặn một ảnh bìa, hãy nhấp chuột phải vào thành viên đang dùng nó và chọn “Chặn ảnh bìa này ở đây”."
+
+msgid "Members with \"Pin messages\" can pin messages for everyone."
+msgstr "Thành viên có quyền “Ghim tin nhắn” có thể ghim tin nhắn cho mọi người."
+
+msgid "Mention @everyone?"
+msgstr "Nhắc đến @everyone?"
+
+msgid "Mention @here?"
+msgstr "Nhắc đến @here?"
+
+msgid "Message shortcuts"
+msgstr "Phím tắt tin nhắn"
+
+msgid "Mexican Spanish"
+msgstr "Tiếng Tây Ban Nha (Mexico)"
+
+msgid "Mic sensitivity"
+msgstr "Độ nhạy micrô"
+
+msgctxt "calendar-weekday-short"
+msgid "Mo"
+msgstr "T2"
+
+msgid "Muted while recording"
+msgstr "Bị tắt micrô khi đang ghi"
+
+msgid "Muted, {audio}"
+msgstr "Đã tắt tiếng, {audio}"
+
+msgid "My current stream settings"
+msgstr "Cài đặt phát trực tiếp hiện tại của tôi"
+
+msgid "Name banner"
+msgstr "Ảnh bìa tên"
+
+msgid "Name banner — shown here when your own banner isn't"
+msgstr "Ảnh bìa tên — hiển thị ở đây khi ảnh bìa của riêng bạn không hiển thị"
+
+msgid "Name banners"
+msgstr "Ảnh bìa tên"
+
+msgid "Name font"
+msgstr "Phông chữ tên"
+
+msgid "Name style"
+msgstr "Kiểu tên"
+
+msgid "Name to show"
+msgstr "Tên hiển thị"
+
+msgid "Name your banner"
+msgstr "Đặt tên cho ảnh bìa"
+
+msgid "Navigation shortcuts"
+msgstr "Phím tắt điều hướng"
+
+msgid "Needs game detection (Privacy & safety → Game activity)"
+msgstr "Cần bật phát hiện trò chơi (Quyền riêng tư & an toàn → Hoạt động trò chơi)"
+
+msgid "New: show the game you're playing"
+msgstr "Mới: hiển thị trò chơi bạn đang chơi"
+
+msgid "Next asks {theOtherPlatform} for this template's public outline once. {theOtherPlatform} sees your IP address, as any website does. No account data is sent. You'll see what will be created before anything is."
+msgstr "Tiếp theo sẽ hỏi {theOtherPlatform} một lần về bố cục công khai của mẫu này. {theOtherPlatform} sẽ thấy địa chỉ IP của bạn, như bất kỳ trang web nào. Không có dữ liệu tài khoản nào được gửi. Bạn sẽ thấy những gì sẽ được tạo trước khi bất cứ thứ gì được tạo."
+
+msgid "Nickname, avatar, banner, bio, pronouns and accent color"
+msgstr "Biệt danh, ảnh đại diện, ảnh bìa, tiểu sử, đại từ nhân xưng và màu nhấn"
+
+msgid "Nightly"
+msgstr "Nightly"
+
+msgid "No Notifications"
+msgstr "Không có thông báo"
+
+msgid "No badge"
+msgstr "Không có huy hiệu"
+
+msgid "No banners are blocked."
+msgstr "Không có ảnh bìa nào bị chặn."
+
+msgid "No country or region matches."
+msgstr "Không có quốc gia hoặc vùng lãnh thổ nào khớp."
+
+msgid "No data available"
+msgstr "Không có dữ liệu"
+
+msgid "No game detected"
+msgstr "Không phát hiện trò chơi nào"
+
+msgid "No invisible or formatting characters."
+msgstr "Không có ký tự vô hình hoặc ký tự định dạng."
+
+msgid "No invite"
+msgstr "Không có lời mời"
+
+msgid "No keycaps, circled letters or struck-through letters."
+msgstr "Không dùng ký tự hình phím, chữ khoanh tròn hoặc chữ gạch ngang."
+
+msgid "No picture from this device. Check that the source is on and that HDCP is off."
+msgstr "Không có hình ảnh từ thiết bị này. Hãy kiểm tra nguồn đã bật và HDCP đã tắt."
+
+msgid "No running program matches."
+msgstr "Không có chương trình đang chạy nào khớp."
+
+msgid "No running programs to add."
+msgstr "Không có chương trình đang chạy nào để thêm."
+
+msgid "No shortcut is set to work system-wide."
+msgstr "Không có phím tắt nào được đặt để hoạt động toàn hệ thống."
+
+msgid "No shortcut set"
+msgstr "Chưa đặt phím tắt"
+
+msgid "No soldering skills required!"
+msgstr "Không cần kỹ năng hàn mạch!"
+
+msgid "No stable release yet"
+msgstr "Chưa có bản phát hành ổn định"
+
+msgid "No thanks"
+msgstr "Không, cảm ơn"
+
+msgid "None of your communities has a tag yet."
+msgstr "Chưa có cộng đồng nào của bạn có thẻ."
+
+msgid "Norwegian Bokmål (Norway)"
+msgstr "Tiếng Na Uy Bokmål (Na Uy)"
+
+msgid "Not available in Flaxative yet."
+msgstr "Chưa khả dụng trong Flaxative."
+
+msgid "Not available in a development build."
+msgstr "Không khả dụng trong bản dựng phát triển."
+
+msgid "Not shown over games in exclusive fullscreen. Use borderless or windowed mode."
+msgstr "Không hiển thị trên các trò chơi ở chế độ toàn màn hình độc quyền. Hãy dùng chế độ không viền hoặc chế độ cửa sổ."
+
+msgid "Not shown while you are invisible"
+msgstr "Không hiển thị khi bạn đang ẩn"
+
+msgctxt "calendar-month-short"
+msgid "Nov"
+msgstr "Thg 11"
+
+msgctxt "calendar-month"
+msgid "November"
+msgstr "Tháng 11"
+
+msgid "Now"
+msgstr "Bây giờ"
+
+msgid "Now supports sending messages over the Internet!"
+msgstr "Giờ đã hỗ trợ gửi tin nhắn qua Internet!"
+
+msgid "Nu är det dags för en fika."
+msgstr "Nu är det dags för en fika."
+
+msgid "Ocean"
+msgstr "Đại dương"
+
+msgctxt "calendar-month-short"
+msgid "Oct"
+msgstr "Thg 10"
+
+msgctxt "calendar-month"
+msgid "October"
+msgstr "Tháng 10"
+
+msgid "Offer 'Stream <game>' while I'm in a voice channel"
+msgstr "Đề xuất “Phát trực tiếp <game>” khi tôi ở trong kênh thoại"
+
+msgid "On KDE Plasma, push-to-talk through your desktop can let go when you press another key. For dependable push-to-talk, turn on direct input device access."
+msgstr "Trên KDE Plasma, nhấn để nói thông qua môi trường máy tính có thể bị nhả ra khi bạn nhấn phím khác. Để nhấn để nói hoạt động ổn định, hãy bật quyền truy cập trực tiếp thiết bị đầu vào."
+
+msgid "On, {audio}"
+msgstr "Bật, {audio}"
+
+msgid "On, {bitrate}, {audio}"
+msgstr "Bật, {bitrate}, {audio}"
+
+msgid "One account's saved data could not be read, so its drafts and preferences won't be saved this time. Everything else is saved. Flaxative will try again the next time it starts."
+msgstr "Không thể đọc dữ liệu đã lưu của một tài khoản, nên bản nháp và tùy chọn của tài khoản đó sẽ không được lưu lần này. Mọi thứ khác vẫn được lưu. Flaxative sẽ thử lại vào lần khởi động tiếp theo."
+
+msgid "One or more files you're trying to upload exceed the maximum size limit of {maxSizeFormatted} per file. This limit is configured by your instance administrator."
+msgstr "Một hoặc nhiều tệp bạn đang cố tải lên vượt quá giới hạn kích thước tối đa {maxSizeFormatted} mỗi tệp. Giới hạn này do quản trị viên máy chủ của bạn thiết lập."
+
+msgid "Only available for an installed build."
+msgstr "Chỉ khả dụng cho bản dựng đã cài đặt."
+
+msgid "Only letters and digits (no spaces, punctuation or emoji)."
+msgstr "Chỉ chữ cái và chữ số (không có dấu cách, dấu câu hoặc biểu tượng cảm xúc)."
+
+msgid "Only people speaking"
+msgstr "Chỉ những người đang nói"
+
+msgid "Only report what you honestly believe breaks the rules. Misusing reports goes against our"
+msgstr "Chỉ báo cáo những gì bạn thực sự tin là vi phạm quy tắc. Lạm dụng báo cáo là đi ngược lại"
+
+msgid "Only while Flaxative is not focused"
+msgstr "Chỉ khi Flaxative không được chọn"
+
+msgid "Only while a game is running"
+msgstr "Chỉ khi có trò chơi đang chạy"
+
+msgid "Only you can see this"
+msgstr "Chỉ bạn mới thấy được điều này"
+
+msgid "Only you can see this — this server does not support game activity"
+msgstr "Chỉ bạn mới thấy được điều này — máy chủ này không hỗ trợ hoạt động trò chơi"
+
+msgid "Open folder"
+msgstr "Mở thư mục"
+
+msgid "Open template document"
+msgstr "Mở tài liệu mẫu"
+
+msgid "Open the set-up again: the secret is gone."
+msgstr "Hãy mở lại phần thiết lập: mã bí mật đã mất."
+
+msgid "Opens your system's screen sharing dialog"
+msgstr "Mở hộp thoại chia sẻ màn hình của hệ thống"
+
+msgid "Other people can only see your current UTC offset when you choose to share profile local time. They do not see your exact time zone identifier, such as America/New_York. Fluxer stores that identifier only so the offset can update automatically when daylight saving time changes."
+msgstr "Người khác chỉ có thể thấy độ lệch UTC hiện tại của bạn khi bạn chọn chia sẻ giờ địa phương trên hồ sơ. Họ không thấy mã định danh múi giờ chính xác của bạn, chẳng hạn như America/New_York. Fluxer chỉ lưu mã định danh đó để độ lệch có thể tự động cập nhật khi giờ mùa hè thay đổi."
+
+msgid "Other settings"
+msgstr "Cài đặt khác"
+
+msgid "Others see 'Playing <game>' and since when. For Steam games, Flaxative also tells the server which Steam game it is, so its icon can be shown. Nothing else is sent."
+msgstr "Người khác sẽ thấy “Đang chơi <game>” và từ khi nào. Với trò chơi Steam, Flaxative cũng cho máy chủ biết đó là trò chơi Steam nào để có thể hiển thị biểu tượng của nó. Không có gì khác được gửi."
+
+msgid "Others see 'Playing <game>' and since when. Nothing else is sent."
+msgstr "Người khác sẽ thấy “Đang chơi <game>” và từ khi nào. Không có gì khác được gửi."
+
+msgid "Overlay"
+msgstr "Lớp phủ"
+
+msgid "Packets lost"
+msgstr "Gói tin bị mất"
+
+msgid "Paste a {theOtherPlatform} template link to import its structure into a new community."
+msgstr "Dán liên kết mẫu {theOtherPlatform} để nhập cấu trúc của nó vào một cộng đồng mới."
+
+msgid "Paste from clipboard"
+msgstr "Dán từ bộ nhớ tạm"
+
+msgid "Paste the password reset link an admin of this instance gave you."
+msgstr "Dán liên kết đặt lại mật khẩu mà quản trị viên máy chủ này đã đưa cho bạn."
+
+msgid "Path to an MP3, OGG, M4A or WAV file, or drop one here"
+msgstr "Đường dẫn tới tệp MP3, OGG, M4A hoặc WAV, hoặc thả tệp vào đây"
+
+msgid "Pause preview when Fluxer isn’t focused"
+msgstr "Tạm dừng xem trước khi Fluxer không được chọn"
+
+msgid "Pearl"
+msgstr "Ngọc trai"
+
+msgid "People using the web app don't see game activity yet."
+msgstr "Người dùng ứng dụng web chưa thấy được hoạt động trò chơi."
+
+msgid "People who already loaded it may still have a copy."
+msgstr "Những người đã tải nó có thể vẫn còn một bản sao."
+
+msgid "Permissions Fluxer doesn't have: {listed}"
+msgstr "Các quyền mà Fluxer không có: {listed}"
+
+msgid "Personal Notes"
+msgstr "Ghi chú cá nhân"
+
+msgid "Personal name banners are not available on this connection right now."
+msgstr "Ảnh bìa tên cá nhân hiện không khả dụng trên kết nối này."
+
+msgid "Pick a date after the after date."
+msgstr "Hãy chọn một ngày sau ngày bắt đầu."
+
+msgid "Pick a program that is running now. Flaxative shows it as a game whenever it runs."
+msgstr "Chọn một chương trình đang chạy. Flaxative sẽ hiển thị nó là trò chơi mỗi khi nó chạy."
+
+msgid "Playing"
+msgstr "Đang chơi"
+
+msgid "Playing {name}"
+msgstr "Đang chơi {name}"
+
+msgid "Please do not the Fluxer."
+msgstr "Xin đừng Fluxer."
+
+msgid "Please enjoy this loading quote while you wait."
+msgstr "Mời bạn thưởng thức câu trích dẫn màn hình tải này trong lúc chờ."
+
+msgid "Please enter a URL."
+msgstr "Vui lòng nhập URL."
+
+msgid "Please fill out this field."
+msgstr "Vui lòng điền vào trường này."
+
+msgid "Polish (Poland)"
+msgstr "Tiếng Ba Lan (Ba Lan)"
+
+msgid "Pong!"
+msgstr "Pong!"
+
+msgid "Posts show up here once they are archived."
+msgstr "Các bài viết sẽ xuất hiện ở đây khi được lưu trữ."
+
+msgid "Prefer hardware (experimental)"
+msgstr "Ưu tiên phần cứng (thử nghiệm)"
+
+msgid "Press a key or mouse button to bind. Escape cancels."
+msgstr "Nhấn một phím hoặc nút chuột để gán. Escape để hủy."
+
+msgid "Press a shortcut…"
+msgstr "Nhấn tổ hợp phím tắt…"
+
+msgid "Preview of your banner, cut to 5:1 from the middle"
+msgstr "Xem trước ảnh bìa của bạn, được cắt theo tỷ lệ 5:1 từ giữa"
+
+msgid "Push-to-talk only works while {productName} is focused because your desktop didn't set up system-wide shortcuts."
+msgstr "Nhấn để nói chỉ hoạt động khi {productName} đang được chọn vì môi trường máy tính của bạn chưa thiết lập phím tắt toàn hệ thống."
+
+msgid "Push-to-talk only works while {productName} is focused until you set up system-wide shortcuts."
+msgstr "Nhấn để nói chỉ hoạt động khi {productName} đang được chọn cho đến khi bạn thiết lập phím tắt toàn hệ thống."
+
+msgid "Quality limit"
+msgstr "Giới hạn chất lượng"
+
+msgid "Read messages aloud with a lifelike voice that runs on this device. The voice model (92 MB) downloads the first time it is needed."
+msgstr "Đọc to tin nhắn bằng giọng nói tự nhiên chạy trên thiết bị này. Mô hình giọng nói (92 MB) sẽ được tải xuống vào lần đầu cần dùng."
+
+msgid "Reading the picture…"
+msgstr "Đang đọc hình ảnh…"
+
+msgid "Reading the statistics…"
+msgstr "Đang đọc số liệu thống kê…"
+
+msgid "Recipients will be taken to"
+msgstr "Người nhận sẽ được đưa tới"
+
+msgid "Registration is currently closed. Use a registration link from an admin to create an account."
+msgstr "Hiện đang đóng đăng ký. Hãy dùng liên kết đăng ký từ quản trị viên để tạo tài khoản."
+
+msgid "Reject"
+msgstr "Từ chối"
+
+msgid "Releases marked stable by hand."
+msgstr "Các bản phát hành được đánh dấu ổn định thủ công."
+
+msgid "Remember to hydrate! Or don't, I'm not the boss of you."
+msgstr "Nhớ uống nước nhé! Hoặc không, tôi đâu phải sếp của bạn."
+
+msgid "Remove account"
+msgstr "Gỡ tài khoản"
+
+msgid "Remove built-in banner"
+msgstr "Gỡ ảnh bìa có sẵn"
+
+msgid "Remove flag"
+msgstr "Gỡ cờ"
+
+msgid "Remove tag"
+msgstr "Gỡ thẻ"
+
+msgid "Remove the followed channels posting here before converting it to an announcement channel."
+msgstr "Hãy gỡ các kênh được theo dõi đang đăng vào đây trước khi chuyển nó thành kênh thông báo."
+
+msgid "Remove these from @everyone"
+msgstr "Gỡ các quyền này khỏi @everyone"
+
+msgid "Remove this account"
+msgstr "Gỡ tài khoản này"
+
+msgid "Remove when you first bought {product} from your badge"
+msgstr "Gỡ thời điểm bạn mua {product} lần đầu khỏi huy hiệu"
+
+msgid "Remove {name}"
+msgstr "Gỡ {name}"
+
+msgid "Removed Herobrine."
+msgstr "Đã xóa Herobrine."
+
+msgid "Replace…"
+msgstr "Thay thế…"
+
+msgid "Replacing…"
+msgstr "Đang thay thế…"
+
+msgid "Requires Plutonium"
+msgstr "Yêu cầu Plutonium"
+
+msgid "Reset banner and font"
+msgstr "Đặt lại ảnh bìa và phông chữ"
+
+msgid "Reset banner, font and flag"
+msgstr "Đặt lại ảnh bìa, phông chữ và cờ"
+
+msgid "Resetting your password…"
+msgstr "Đang đặt lại mật khẩu của bạn…"
+
+msgid "Restart"
+msgstr "Khởi động lại"
+
+msgid "Restart to update?"
+msgstr "Khởi động lại để cập nhật?"
+
+msgid "Revoked ban for {username}"
+msgstr "Đã thu hồi lệnh cấm đối với {username}"
+
+msgid "Roles with Administrator: {roles}"
+msgstr "Các vai trò có quyền Quản trị viên: {roles}"
+
+msgid "Romanian (Romania)"
+msgstr "Tiếng Romania (Romania)"
+
+msgid "Round trip"
+msgstr "Độ trễ khứ hồi"
+
+msgid "Run the installer once to install {productName}; after that it updates itself."
+msgstr "Chạy trình cài đặt một lần để cài đặt {productName}; sau đó ứng dụng sẽ tự cập nhật."
+
+msgid "Russian (Russia)"
+msgstr "Tiếng Nga (Nga)"
+
+msgctxt "calendar-weekday-short"
+msgid "Sa"
+msgstr "T7"
+
+msgid "Same as output device"
+msgstr "Giống thiết bị đầu ra"
+
+msgid "Save without it"
+msgstr "Lưu mà không có nó"
+
+msgid "Save without the flag"
+msgstr "Lưu mà không có cờ"
+
+msgid "Saved to Downloads:"
+msgstr "Đã lưu vào Tải xuống:"
+
+msgid "Saved:"
+msgstr "Đã lưu:"
+
+msgid "Search countries and regions"
+msgstr "Tìm kiếm quốc gia và vùng lãnh thổ"
+
+msgid "Search emoji"
+msgstr "Tìm kiếm biểu tượng cảm xúc"
+
+msgid "Search running programs"
+msgstr "Tìm kiếm chương trình đang chạy"
+
+msgid "See this channel. Denying it for @everyone makes the channel private."
+msgstr "Xem kênh này. Từ chối quyền này cho @everyone sẽ khiến kênh trở thành riêng tư."
+
+msgid "Send voice messages"
+msgstr "Gửi tin nhắn thoại"
+
+msgid "Sensitivity"
+msgstr "Độ nhạy"
+
+msgctxt "calendar-month-short"
+msgid "Sep"
+msgstr "Thg 9"
+
+msgctxt "calendar-month"
+msgid "September"
+msgstr "Tháng 9"
+
+msgid "Serbian (Serbia)"
+msgstr "Tiếng Serbia (Serbia)"
+
+msgid "Set voice channel status"
+msgstr "Đặt trạng thái kênh thoại"
+
+msgid "Set your time zone once so Fluxer can keep your UTC offset current when daylight saving time changes. Other people can only see your UTC offset, not your exact time zone identifier."
+msgstr "Đặt múi giờ của bạn một lần để Fluxer có thể cập nhật độ lệch UTC khi giờ mùa hè thay đổi. Người khác chỉ có thể thấy độ lệch UTC của bạn, không thấy mã định danh múi giờ chính xác."
+
+msgid "Share a capture device…"
+msgstr "Chia sẻ thiết bị ghi hình…"
+
+msgid "Sharp text at 720p, up to 30 FPS"
+msgstr "Chữ sắc nét ở 720p, tối đa 30 FPS"
+
+msgid "Sharp text at up to 4K, up to 15 FPS"
+msgstr "Chữ sắc nét ở tối đa 4K, tối đa 15 FPS"
+
+msgid "Shortcut badges"
+msgstr "Huy hiệu phím tắt"
+
+msgid "Shortcut conflicts"
+msgstr "Xung đột phím tắt"
+
+msgid "Shortcuts are paused while recording."
+msgstr "Phím tắt bị tạm dừng trong khi ghi."
+
+msgid "Shortcuts don't reach a window running as administrator unless Flaxative runs as administrator too."
+msgstr "Phím tắt không đến được cửa sổ chạy với quyền quản trị viên trừ khi Flaxative cũng chạy với quyền quản trị viên."
+
+msgid "Show"
+msgstr "Hiển thị"
+
+msgid "Show a preview"
+msgstr "Hiển thị bản xem trước"
+
+msgid "Show a voice overlay over games"
+msgstr "Hiển thị lớp phủ thoại trên trò chơi"
+
+msgid "Show all ({count})"
+msgstr "Hiển thị tất cả ({count})"
+
+msgid "Show all changes"
+msgstr "Hiển thị tất cả thay đổi"
+
+msgid "Show archived posts"
+msgstr "Hiển thị bài viết đã lưu trữ"
+
+msgid "Show as activity"
+msgstr "Hiển thị dưới dạng hoạt động"
+
+msgid "Show banners from other communities"
+msgstr "Hiển thị ảnh bìa từ các cộng đồng khác"
+
+msgid "Show camera and stream marks"
+msgstr "Hiển thị dấu hiệu camera và phát trực tiếp"
+
+msgid "Show community tags"
+msgstr "Hiển thị thẻ cộng đồng"
+
+msgid "Show fewer changes"
+msgstr "Hiển thị ít thay đổi hơn"
+
+msgid "Show flag banners"
+msgstr "Hiển thị ảnh bìa cờ"
+
+msgid "Show how long I've been playing"
+msgstr "Hiển thị thời gian tôi đã chơi"
+
+msgid "Show in screen captures"
+msgstr "Hiển thị trong ảnh chụp màn hình"
+
+msgid "Show keyboard shortcuts list"
+msgstr "Hiển thị danh sách phím tắt"
+
+msgid "Show large"
+msgstr "Hiển thị lớn"
+
+msgid "Show less"
+msgstr "Thu gọn"
+
+msgid "Show member name styles"
+msgstr "Hiển thị kiểu tên thành viên"
+
+msgid "Show members' own banners"
+msgstr "Hiển thị ảnh bìa riêng của thành viên"
+
+msgid "Show myself"
+msgstr "Hiển thị bản thân"
+
+msgid "Show other communities' tags"
+msgstr "Hiển thị thẻ của các cộng đồng khác"
+
+msgid "Show the ID of each voice connection next to people in calls and in voice channels. With it off, each device is named by its type instead."
+msgstr "Hiển thị ID của từng kết nối thoại bên cạnh mọi người trong cuộc gọi và trong kênh thoại. Khi tắt, mỗi thiết bị sẽ được gọi theo loại thiết bị."
+
+msgid "Show the full-color Flaxative icon instead of a monochrome one that matches your taskbar."
+msgstr "Hiển thị biểu tượng Flaxative đủ màu thay vì biểu tượng đơn sắc phù hợp với thanh tác vụ."
+
+msgid "Show what I'm playing to others"
+msgstr "Hiển thị trò chơi tôi đang chơi cho người khác"
+
+msgid "Show when someone joins or leaves"
+msgstr "Hiển thị khi có người tham gia hoặc rời đi"
+
+msgid "Showing or sharing video"
+msgstr "Đang hiển thị hoặc chia sẻ video"
+
+msgid "Showing {displayed} of {totalCount, plural, one {{total} total member} other {{total} total members}}"
+msgstr "Đang hiển thị {displayed} trên {totalCount, plural, other {tổng số {total} thành viên}}"
+
+msgid "Sign in at {host} in your browser and approve this app. Check that the page shows this code:"
+msgstr "Đăng nhập tại {host} trong trình duyệt và phê duyệt ứng dụng này. Hãy kiểm tra trang có hiển thị mã này không:"
+
+msgid "Skip the system leave notice — nobody gets pinged."
+msgstr "Bỏ qua thông báo rời đi của hệ thống — không ai bị nhắc đến."
+
+msgid "Slovak (Slovakia)"
+msgstr "Tiếng Slovak (Slovakia)"
+
+msgid "Slovenian (Slovenia)"
+msgstr "Tiếng Slovenia (Slovenia)"
+
+msgid "Slow down — wait a moment before trying again."
+msgstr "Chậm lại — hãy đợi một lát trước khi thử lại."
+
+msgid "Slow mode lowered to 6 hours in {count, plural, one {# channel} other {# channels}}"
+msgstr "Đã giảm chế độ chậm xuống 6 giờ trong {count, plural, other {# kênh}}"
+
+msgid "Smooth 30 FPS at up to 720p"
+msgstr "Mượt mà 30 FPS ở tối đa 720p"
+
+msgid "Smooth 60 FPS at up to 1440p"
+msgstr "Mượt mà 60 FPS ở tối đa 1440p"
+
+msgid "Some name fonts are off for now: Flaxative did not close properly the last two times it showed them."
+msgstr "Một số phông chữ tên tạm thời bị tắt: Flaxative đã không đóng đúng cách hai lần gần nhất khi hiển thị chúng."
+
+msgid "Sound file"
+msgstr "Tệp âm thanh"
+
+msgid "Sound file must be {size} MB or smaller."
+msgstr "Tệp âm thanh phải có dung lượng {size} MB trở xuống."
+
+msgid "Sound must be an MP3, OGG, M4A or WAV file."
+msgstr "Âm thanh phải là tệp MP3, OGG, M4A hoặc WAV."
+
+msgid "Sound name must be between {min} and {max} characters."
+msgstr "Tên âm thanh phải có từ {min} đến {max} ký tự."
+
+msgid "Sound uploaded."
+msgstr "Đã tải lên âm thanh."
+
+msgid "Sounds and streams output device"
+msgstr "Thiết bị đầu ra cho âm thanh và buổi phát"
+
+msgid "Space City"
+msgstr "Space City"
+
+msgid "Spanish (Argentina)"
+msgstr "Tiếng Tây Ban Nha (Argentina)"
+
+msgid "Spanish (Chile)"
+msgstr "Tiếng Tây Ban Nha (Chile)"
+
+msgid "Spanish (Colombia)"
+msgstr "Tiếng Tây Ban Nha (Colombia)"
+
+msgid "Spanish (United States)"
+msgstr "Tiếng Tây Ban Nha (Hoa Kỳ)"
+
+msgid "Speak"
+msgstr "Nói"
+
+msgid "Speak now. Press Stop when you are done — you can trim afterwards."
+msgstr "Hãy nói ngay. Nhấn Dừng khi bạn xong — bạn có thể cắt sau."
+
+msgid "Stable"
+msgstr "Ổn định"
+
+msgid "Stable ({0})"
+msgstr "Ổn định ({0})"
+
+msgid "Starfield"
+msgstr "Trường sao"
+
+msgid "Steam app {id}"
+msgstr "Ứng dụng Steam {id}"
+
+msgid "Stop showing games"
+msgstr "Ngừng hiển thị trò chơi"
+
+msgid "Stream button"
+msgstr "Nút phát trực tiếp"
+
+msgid "Stream details"
+msgstr "Chi tiết buổi phát"
+
+msgid "Stream hidden"
+msgstr "Buổi phát đã bị ẩn"
+
+msgid "Stream the game I'm playing"
+msgstr "Phát trực tiếp trò chơi tôi đang chơi"
+
+msgid "Stream with"
+msgstr "Phát trực tiếp với"
+
+msgid "Stream {name}"
+msgstr "Phát trực tiếp {name}"
+
+msgid "Streaming privacy is on."
+msgstr "Chế độ riêng tư khi phát trực tiếp đang bật."
+
+msgid "String length must be between 1 and 100 characters."
+msgstr "Độ dài chuỗi phải từ 1 đến 100 ký tự."
+
+msgid "String length must be between 8 and 256 characters."
+msgstr "Độ dài chuỗi phải từ 8 đến 256 ký tự."
+
+msgctxt "calendar-weekday-short"
+msgid "Su"
+msgstr "CN"
+
+msgid "Sunset"
+msgstr "Hoàng hôn"
+
+msgid "Suppress @everyone and @here"
+msgstr "Chặn @everyone và @here"
+
+msgid "Swedish (Finland)"
+msgstr "Tiếng Thụy Điển (Phần Lan)"
+
+msgid "Swedish (Sweden)"
+msgstr "Tiếng Thụy Điển (Thụy Điển)"
+
+msgid "Swiss French"
+msgstr "Tiếng Pháp (Thụy Sĩ)"
+
+msgid "Swiss High German"
+msgstr "Tiếng Đức chuẩn (Thụy Sĩ)"
+
+msgid "Switch to"
+msgstr "Chuyển sang"
+
+msgid "Sync shortcuts"
+msgstr "Đồng bộ phím tắt"
+
+msgid "Synthwave"
+msgstr "Synthwave"
+
+msgid "System-wide shortcuts"
+msgstr "Phím tắt toàn hệ thống"
+
+msgid "System-wide shortcuts are on."
+msgstr "Phím tắt toàn hệ thống đang bật."
+
+msgid "System-wide shortcuts could not be set up."
+msgstr "Không thể thiết lập phím tắt toàn hệ thống."
+
+msgid "Tag text"
+msgstr "Nội dung thẻ"
+
+msgid "Take this member's banner and name font off in this community? They can choose them again."
+msgstr "Gỡ ảnh bìa và phông chữ tên của thành viên này trong cộng đồng này? Họ có thể chọn lại chúng."
+
+msgid "Take {member}'s banner and name font off in this community? They can choose them again."
+msgstr "Gỡ ảnh bìa và phông chữ tên của {member} trong cộng đồng này? Họ có thể chọn lại chúng."
+
+msgid "Template link"
+msgstr "Liên kết mẫu"
+
+msgid "Templates hold no messages, members, emoji, stickers or server icon."
+msgstr "Mẫu không chứa tin nhắn, thành viên, biểu tượng cảm xúc, nhãn dán hay biểu tượng máy chủ."
+
+msgctxt "calendar-weekday-short"
+msgid "Th"
+msgstr "T5"
+
+msgid "Thai (Thailand)"
+msgstr "Tiếng Thái (Thái Lan)"
+
+msgid "That badge isn't a single emoji. Pick another one."
+msgstr "Huy hiệu đó không phải là một biểu tượng cảm xúc duy nhất. Hãy chọn cái khác."
+
+msgid "That banner is no longer available."
+msgstr "Ảnh bìa đó không còn khả dụng."
+
+msgid "That banner or font is no longer available."
+msgstr "Ảnh bìa hoặc phông chữ đó không còn khả dụng."
+
+msgid "That community has no tag any more."
+msgstr "Cộng đồng đó không còn thẻ nữa."
+
+msgid "That emoji isn't one of this community's any more. Pick another badge."
+msgstr "Biểu tượng cảm xúc đó không còn thuộc cộng đồng này nữa. Hãy chọn huy hiệu khác."
+
+msgid "The URL includes your access token. Regenerating the token disconnects apps that use the current one."
+msgstr "URL này chứa mã truy cập của bạn. Tạo lại mã sẽ ngắt kết nối các ứng dụng đang dùng mã hiện tại."
+
+msgid "The community was created, but Flaxative couldn't check that everything in the template is in it."
+msgstr "Cộng đồng đã được tạo, nhưng Flaxative không thể kiểm tra xem mọi thứ trong mẫu đã có trong đó hay chưa."
+
+msgid "The community was created, but not everything in the template is in it: {channels} of {expectedChannels} channels and {roles} of {expectedRoles} roles (@everyone included)."
+msgstr "Cộng đồng đã được tạo, nhưng không phải mọi thứ trong mẫu đều có trong đó: {channels} trên {expectedChannels} kênh và {roles} trên {expectedRoles} vai trò (bao gồm @everyone)."
+
+msgid "The community wasn't created: {reason} Nothing was created, so you can try again."
+msgstr "Cộng đồng chưa được tạo: {reason} Không có gì được tạo, nên bạn có thể thử lại."
+
+msgid "The download did not match the release and was deleted."
+msgstr "Tệp tải xuống không khớp với bản phát hành và đã bị xóa."
+
+msgid "The encoder of the GPU picked under Encoding GPU couldn't start for this screen share, so it uses the software encoder."
+msgstr "Bộ mã hóa của GPU được chọn trong mục GPU mã hóa không thể khởi động cho lần chia sẻ màn hình này, nên bộ mã hóa phần mềm sẽ được dùng."
+
+msgid "The game's name"
+msgstr "Tên trò chơi"
+
+msgid "The hardware encoder couldn't start for this screen share, so it uses the software encoder. Prefer hardware works like Automatic for now."
+msgstr "Bộ mã hóa phần cứng không thể khởi động cho lần chia sẻ màn hình này, nên bộ mã hóa phần mềm sẽ được dùng. Hiện tại, Ưu tiên phần cứng hoạt động giống Tự động."
+
+msgid "The hardware encoder failed its check or stopped working, so this screen share uses another encoder (the software encoder if no other works). To always use the software encoder, set Encoder path to Prefer software under Settings → Advanced → Media → Screen share encoder controls."
+msgstr "Bộ mã hóa phần cứng không vượt qua bài kiểm tra hoặc đã ngừng hoạt động, nên lần chia sẻ màn hình này dùng bộ mã hóa khác (bộ mã hóa phần mềm nếu không có bộ nào khác hoạt động). Để luôn dùng bộ mã hóa phần mềm, hãy đặt Đường dẫn bộ mã hóa thành Ưu tiên phần mềm trong Cài đặt → Nâng cao → Ảnh & video → Điều khiển bộ mã hóa chia sẻ màn hình."
+
+msgid "The hardware encoder was given up: {reason}."
+msgstr "Đã từ bỏ bộ mã hóa phần cứng: {reason}."
+
+msgid "The instance's answer to the browser sign-in was not understood."
+msgstr "Không hiểu được phản hồi của máy chủ cho yêu cầu đăng nhập qua trình duyệt."
+
+msgid "The language changed on this device, but your account could not be updated."
+msgstr "Ngôn ngữ đã được thay đổi trên thiết bị này, nhưng không thể cập nhật tài khoản của bạn."
+
+msgid "The name must be between 2 and 32 characters."
+msgstr "Tên phải có từ 2 đến 32 ký tự."
+
+msgid "The natural voice couldn't start on this device."
+msgstr "Không thể khởi động giọng nói tự nhiên trên thiết bị này."
+
+msgid "The overlay could not start."
+msgstr "Không thể khởi động lớp phủ."
+
+msgid "The overlay does not work in a gamescope session (Steam Deck Game Mode) yet."
+msgstr "Lớp phủ chưa hoạt động trong phiên gamescope (Chế độ trò chơi của Steam Deck)."
+
+msgid "The overlay is not available on GNOME."
+msgstr "Lớp phủ không khả dụng trên GNOME."
+
+msgid "The overlay is turned off by the --no-overlay option."
+msgstr "Lớp phủ đã bị tắt bởi tùy chọn --no-overlay."
+
+msgid "The overlay is turned off for this run of Flaxative."
+msgstr "Lớp phủ đã bị tắt cho lần chạy Flaxative này."
+
+msgid "The overlay stopped after an error: {reason}. Turn it off and on again to retry."
+msgstr "Lớp phủ đã dừng sau một lỗi: {reason}. Hãy tắt rồi bật lại để thử lại."
+
+msgid "The overlay stopped after an internal error."
+msgstr "Lớp phủ đã dừng sau một lỗi nội bộ."
+
+msgid "The real Fluxer was the friends we made along the way."
+msgstr "Fluxer thực sự chính là những người bạn ta đã gặp trên đường đi."
+
+msgid "The server didn't answer, so the community may or may not have been created. Check your community list before trying again."
+msgstr "Máy chủ không phản hồi, nên cộng đồng có thể đã hoặc chưa được tạo. Hãy kiểm tra danh sách cộng đồng của bạn trước khi thử lại."
+
+msgid "The server refused this tag. Check the text, and pick an invite that never expires and has no use limit."
+msgstr "Máy chủ đã từ chối thẻ này. Hãy kiểm tra nội dung, và chọn một lời mời không bao giờ hết hạn và không giới hạn số lần dùng."
+
+msgid "The sign-in request expired before your browser approved it. Start again."
+msgstr "Yêu cầu đăng nhập đã hết hạn trước khi trình duyệt của bạn phê duyệt. Hãy bắt đầu lại."
+
+msgid "The small community tag after members' names, everywhere they are shown."
+msgstr "Thẻ cộng đồng nhỏ sau tên thành viên, ở mọi nơi tên được hiển thị."
+
+msgid "The stream's audio device was disconnected."
+msgstr "Thiết bị âm thanh của buổi phát đã bị ngắt kết nối."
+
+msgid "The tag card shows \"Join\" with this invite."
+msgstr "Bảng thông tin của thẻ hiển thị nút “Tham gia” với lời mời này."
+
+msgid "The update could not be downloaded. Try again from the update button when your connection is stable."
+msgstr "Không thể tải xuống bản cập nhật. Hãy thử lại từ nút cập nhật khi kết nối của bạn ổn định."
+
+msgid "The username {tag} is already taken. Continuing will reroll your tag automatically."
+msgstr "Tên người dùng {tag} đã có người dùng. Nếu tiếp tục, thẻ của bạn sẽ được tự động tạo lại ngẫu nhiên."
+
+msgid "The window follows {label}."
+msgstr "Cửa sổ đi theo {label}."
+
+msgid "The {channel} channel is at {latest}; you stay on {current} until it passes it."
+msgstr "Kênh {channel} đang ở {latest}; bạn sẽ ở lại {current} cho đến khi kênh vượt qua phiên bản đó."
+
+msgid "Their own banner is blocked here, and so is any picture they upload in its place."
+msgstr "Ảnh bìa riêng của họ bị chặn ở đây, và mọi hình ảnh họ tải lên thay thế cũng vậy."
+
+msgid "There are no active posts"
+msgstr "Không có bài viết nào đang hoạt động"
+
+msgid "There are no archived posts"
+msgstr "Không có bài viết nào đã lưu trữ"
+
+msgid "There is no cloud... only other people's computers."
+msgstr "Không có đám mây nào cả... chỉ có máy tính của người khác thôi."
+
+msgid "There isn't enough free disk space to download the voice model, so your system voice is used for now."
+msgstr "Không đủ dung lượng trống để tải xuống mô hình giọng nói, nên giọng nói của hệ thống sẽ được dùng tạm thời."
+
+msgid "These banner settings are not available on this connection right now."
+msgstr "Các cài đặt ảnh bìa này hiện không khả dụng trên kết nối này."
+
+msgid "This account's second factor ({methods}) is one this app cannot ask for here. Sign in with your browser instead: select “Sign in with your browser” below."
+msgstr "Yếu tố thứ hai của tài khoản này ({methods}) là loại mà ứng dụng này không thể yêu cầu ở đây. Hãy đăng nhập bằng trình duyệt: chọn “Đăng nhập bằng trình duyệt của bạn” bên dưới."
+
+msgid "This account's second factor is a passkey or security key, which this app cannot use here. Recover the account in the web app, in your browser; then sign in here with “Sign in with your browser”."
+msgstr "Yếu tố thứ hai của tài khoản này là khóa truy cập hoặc khóa bảo mật, mà ứng dụng này không thể dùng ở đây. Hãy khôi phục tài khoản trong ứng dụng web, trên trình duyệt của bạn; sau đó đăng nhập tại đây bằng “Đăng nhập bằng trình duyệt của bạn”."
+
+msgid "This account's second factor is a passkey or security key, which this app cannot use here. Sign in with your browser instead: select “Sign in with your browser” below, and your browser will ask for your passkey."
+msgstr "Yếu tố thứ hai của tài khoản này là khóa truy cập hoặc khóa bảo mật, mà ứng dụng này không thể dùng ở đây. Hãy đăng nhập bằng trình duyệt: chọn “Đăng nhập bằng trình duyệt của bạn” bên dưới, và trình duyệt sẽ yêu cầu khóa truy cập của bạn."
+
+msgid "This app stopped checking whether your browser approved the sign-in. Your code still works. {stalled}"
+msgstr "Ứng dụng này đã ngừng kiểm tra xem trình duyệt của bạn đã phê duyệt đăng nhập chưa. Mã của bạn vẫn còn hiệu lực. {stalled}"
+
+msgid "This category already contains the maximum of 50 channels."
+msgstr "Danh mục này đã chứa tối đa 50 kênh."
+
+msgid "This channel requires end-to-end encryption, which is experimental in this client. Enable it in Advanced settings."
+msgstr "Kênh này yêu cầu mã hóa đầu cuối, tính năng đang thử nghiệm trong ứng dụng này. Hãy bật nó trong Cài đặt nâng cao."
+
+msgid "This community"
+msgstr "Cộng đồng này"
+
+msgid "This community already has {count, plural, one {# sound} other {# sounds}}."
+msgstr "Cộng đồng này đã có {count, plural, other {# âm thanh}}."
+
+msgid "This community blocks that banner."
+msgstr "Cộng đồng này chặn ảnh bìa đó."
+
+msgid "This community blocks this banner."
+msgstr "Cộng đồng này chặn ảnh bìa này."
+
+msgid "This community blocks your banner."
+msgstr "Cộng đồng này chặn ảnh bìa của bạn."
+
+msgid "This community has no banners yet."
+msgstr "Cộng đồng này chưa có ảnh bìa nào."
+
+msgid "This community has reached its maximum member limit and is not accepting new members at this time."
+msgstr "Cộng đồng này đã đạt giới hạn thành viên tối đa và hiện không nhận thêm thành viên mới."
+
+msgid "This community is not available."
+msgstr "Cộng đồng này không khả dụng."
+
+msgid "This community no longer has a tag."
+msgstr "Cộng đồng này không còn thẻ nữa."
+
+msgid "This community's banners could not be loaded."
+msgstr "Không thể tải ảnh bìa của cộng đồng này."
+
+msgid "This copy of {productName} was not started from an AppImage, so it can't update itself. Use the downloaded AppImage instead."
+msgstr "Bản {productName} này không được khởi chạy từ AppImage, nên không thể tự cập nhật. Hãy dùng AppImage đã tải xuống."
+
+msgid "This desktop doesn't offer system-wide shortcuts. Push-to-talk only works while {productName} is focused."
+msgstr "Môi trường máy tính này không hỗ trợ phím tắt toàn hệ thống. Nhấn để nói chỉ hoạt động khi {productName} đang được chọn."
+
+msgid "This desktop doesn't offer system-wide shortcuts. Shortcuts still work while {productName} is focused."
+msgstr "Môi trường máy tính này không hỗ trợ phím tắt toàn hệ thống. Phím tắt vẫn hoạt động khi {productName} đang được chọn."
+
+msgid "This desktop offers no way to show a window above a game."
+msgstr "Môi trường máy tính này không có cách nào hiển thị cửa sổ phía trên trò chơi."
+
+msgid "This device has no video format Flaxative can read."
+msgstr "Thiết bị này không có định dạng video nào mà Flaxative đọc được."
+
+msgid "This device is being streamed. Stop the stream to use it as your camera."
+msgstr "Thiết bị này đang được phát trực tiếp. Hãy dừng buổi phát để dùng nó làm camera."
+
+msgid "This feature cannot be toggled."
+msgstr "Không thể bật/tắt tính năng này."
+
+msgid "This file is longer than 10 minutes. Only its first 10 minutes can be trimmed."
+msgstr "Tệp này dài hơn 10 phút. Chỉ có thể cắt 10 phút đầu tiên."
+
+msgid "This image could not be loaded."
+msgstr "Không thể tải hình ảnh này."
+
+msgid "This instance asked for a captcha check that the client could not complete. Try again; if it keeps failing, the instance may use a captcha this client does not support."
+msgstr "Máy chủ này yêu cầu kiểm tra captcha mà ứng dụng không thể hoàn tất. Hãy thử lại; nếu vẫn thất bại, có thể máy chủ đang dùng loại captcha mà ứng dụng này không hỗ trợ."
+
+msgid "This instance does not offer signing in with a browser."
+msgstr "Máy chủ này không hỗ trợ đăng nhập bằng trình duyệt."
+
+msgid "This instance does not publish a web address this app can open, so sign-in cannot be handed to a browser."
+msgstr "Máy chủ này không công bố địa chỉ web mà ứng dụng này có thể mở, nên không thể chuyển việc đăng nhập sang trình duyệt."
+
+msgid "This instance has no soundboard."
+msgstr "Máy chủ này không có bảng âm thanh."
+
+msgid "This instance says its API is at {api}, not at the address this app talks to, so sign-in cannot be handed to a browser safely. Instances that serve their API on a separate address are not supported for browser sign-in."
+msgstr "Máy chủ này cho biết API của nó ở {api}, không phải ở địa chỉ mà ứng dụng này đang kết nối, nên không thể chuyển việc đăng nhập sang trình duyệt một cách an toàn. Các máy chủ cung cấp API ở một địa chỉ riêng không được hỗ trợ đăng nhập bằng trình duyệt."
+
+msgid "This instance's browser sign-in is too old to be used safely. Ask its administrator to update it."
+msgstr "Tính năng đăng nhập bằng trình duyệt của máy chủ này quá cũ để dùng một cách an toàn. Hãy yêu cầu quản trị viên cập nhật nó."
+
+msgid "This instance's web app at {host} could not be confirmed as this instance's, so sign-in cannot be handed to a browser. For an administrator: {host} must serve the instance's discovery document (/api/.well-known/fluxer) naming this instance's API."
+msgstr "Không thể xác nhận ứng dụng web tại {host} thuộc về máy chủ này, nên không thể chuyển việc đăng nhập sang trình duyệt. Dành cho quản trị viên: {host} phải cung cấp tài liệu khám phá của máy chủ (/api/.well-known/fluxer) ghi rõ API của máy chủ này."
+
+msgid "This is a development build. It does not update itself."
+msgstr "Đây là bản dựng phát triển. Nó không tự cập nhật."
+
+msgid "This is a new login location. The instance sent you an e-mail: open the link in it to authorize this IP address, then log in again."
+msgstr "Đây là vị trí đăng nhập mới. Máy chủ đã gửi email cho bạn: hãy mở liên kết trong đó để cấp quyền cho địa chỉ IP này, rồi đăng nhập lại."
+
+msgid "This isn't a password reset link. Paste the whole link."
+msgstr "Đây không phải là liên kết đặt lại mật khẩu. Hãy dán toàn bộ liên kết."
+
+msgid "This picture has no preview. It can still be uploaded."
+msgstr "Hình ảnh này không có bản xem trước. Bạn vẫn có thể tải nó lên."
+
+msgid "This reset link is for another instance ({host}). Open it on that instance's sign-in screen."
+msgstr "Liên kết đặt lại này dành cho máy chủ khác ({host}). Hãy mở nó trên màn hình đăng nhập của máy chủ đó."
+
+msgid "This server does not support game activity. Games are still detected for the stream button and the overlay."
+msgstr "Máy chủ này không hỗ trợ hoạt động trò chơi. Trò chơi vẫn được phát hiện cho nút phát trực tiếp và lớp phủ."
+
+msgid "This system does not let Flaxative see the programs you run."
+msgstr "Hệ thống này không cho phép Flaxative xem các chương trình bạn chạy."
+
+msgid "This version of {productName} is too old to update itself. Install the new version from the downloaded file."
+msgstr "Phiên bản {productName} này quá cũ để tự cập nhật. Hãy cài đặt phiên bản mới từ tệp đã tải xuống."
+
+msgid "This voice channel has reached its user limit. Try again later or join a different channel."
+msgstr "Kênh thoại này đã đạt giới hạn người dùng. Hãy thử lại sau hoặc tham gia kênh khác."
+
+msgid "This will remove the saved session for this account, and the drafts and other settings this computer keeps for it."
+msgstr "Thao tác này sẽ xóa phiên đã lưu của tài khoản này, cùng với bản nháp và các cài đặt khác mà máy tính này lưu cho nó."
+
+msgid "This will revoke access for the selected {appCount, plural, one {application} other {applications}}. They will no longer be able to access your account."
+msgstr "Thao tác này sẽ thu hồi quyền truy cập của {appCount, plural, other {các ứng dụng}} đã chọn. Chúng sẽ không thể truy cập tài khoản của bạn nữa."
+
+msgid "This {theOtherPlatform} template is too large to import."
+msgstr "Mẫu {theOtherPlatform} này quá lớn để nhập."
+
+msgid "Timeout can't be longer than 365 days from now."
+msgstr "Thời gian tạm dừng không thể dài hơn 365 ngày kể từ bây giờ."
+
+msgid "To connect or not to connect, that is the question."
+msgstr "Kết nối hay không kết nối, đó là vấn đề."
+
+msgid "To transfer ownership, go to Community settings > Overview and use the transfer ownership option."
+msgstr "Để chuyển quyền sở hữu, hãy vào Cài đặt cộng đồng > Tổng quan và dùng tùy chọn chuyển quyền sở hữu."
+
+msgid "Today"
+msgstr "Hôm nay"
+
+msgid "Toggle voice overlay"
+msgstr "Bật/tắt lớp phủ thoại"
+
+msgid "Toggle with {shortcut}"
+msgstr "Bật/tắt bằng {shortcut}"
+
+msgid "Too many accents on one letter."
+msgstr "Quá nhiều dấu trên một chữ cái."
+
+msgid "Too many sign-in attempts. Try again in a few minutes."
+msgstr "Quá nhiều lần thử đăng nhập. Hãy thử lại sau vài phút."
+
+msgid "Tooltip shortcuts"
+msgstr "Phím tắt trong chú giải công cụ"
+
+msgid "Top left"
+msgstr "Trên cùng bên trái"
+
+msgid "Top right"
+msgstr "Trên cùng bên phải"
+
+msgctxt "calendar-weekday-short"
+msgid "Tu"
+msgstr "T3"
+
+msgid "Turkish (Türkiye)"
+msgstr "Tiếng Thổ Nhĩ Kỳ (Thổ Nhĩ Kỳ)"
+
+msgid "Turned off in Windows settings."
+msgstr "Đã tắt trong cài đặt Windows."
+
+msgid "Turned off in your desktop's autostart settings."
+msgstr "Đã tắt trong cài đặt tự khởi động của môi trường máy tính."
+
+msgid "Two-factor authentication is required."
+msgstr "Bắt buộc phải có xác thực hai yếu tố."
+
+msgid "Ukrainian (Ukraine)"
+msgstr "Tiếng Ukraina (Ukraina)"
+
+msgid "Unable to decrypt loading quote."
+msgstr "Không thể giải mã câu trích dẫn màn hình tải."
+
+msgid "Unavailable"
+msgstr "Không khả dụng"
+
+msgid "Unfortunately, it doesn't run on regular unleaded gasoline. It requires something with a little more kick. Plutonium."
+msgstr "Tiếc là nó không chạy bằng xăng không chì thông thường. Nó cần thứ gì đó mạnh hơn một chút. Plutonium."
+
+msgid "Unknown User"
+msgstr "Người dùng không xác định"
+
+msgid "Unknown banner"
+msgstr "Ảnh bìa không xác định"
+
+msgid "Update channel"
+msgstr "Kênh cập nhật"
+
+msgid "Update failed"
+msgstr "Cập nhật thất bại"
+
+msgid "Update {appName} now"
+msgstr "Cập nhật {appName} ngay"
+
+msgid "Updates are not available on this platform."
+msgstr "Bản cập nhật không khả dụng trên nền tảng này."
+
+msgid "Updates download in the background and install when you quit {productName}. Off: they download and install only when you click the update button."
+msgstr "Bản cập nhật được tải xuống trong nền và cài đặt khi bạn thoát {productName}. Tắt: chúng chỉ được tải xuống và cài đặt khi bạn nhấp vào nút cập nhật."
+
+msgid "Updating… {percent}%"
+msgstr "Đang cập nhật… {percent}%"
+
+msgid "Upload banner…"
+msgstr "Tải lên ảnh bìa…"
+
+msgid "Uploading..."
+msgstr "Đang tải lên..."
+
+msgid "Uploading…"
+msgstr "Đang tải lên…"
+
+msgid "Use @everyone/@here and @roles"
+msgstr "Dùng @everyone/@here và @vai trò"
+
+msgid "Use activities"
+msgstr "Dùng hoạt động"
+
+msgid "Use application commands"
+msgstr "Dùng lệnh ứng dụng"
+
+msgid "Use external apps"
+msgstr "Dùng ứng dụng bên ngoài"
+
+msgid "Use headphones, or your microphone will pick it up."
+msgstr "Hãy dùng tai nghe, nếu không micrô của bạn sẽ thu lại âm thanh."
+
+msgid "Use in all communities"
+msgstr "Dùng trong tất cả cộng đồng"
+
+msgid "Use in all my communities"
+msgstr "Dùng trong tất cả cộng đồng của tôi"
+
+msgid "Use the system title bar"
+msgstr "Dùng thanh tiêu đề của hệ thống"
+
+msgid "Used when your GPU encodes AV1 and every viewer can play it."
+msgstr "Được dùng khi GPU của bạn mã hóa AV1 và mọi người xem đều phát được."
+
+msgid "User Settings"
+msgstr "Cài đặt người dùng"
+
+msgid "User starts streaming"
+msgstr "Người dùng bắt đầu phát trực tiếp"
+
+msgid "User stops streaming"
+msgstr "Người dùng ngừng phát trực tiếp"
+
+msgid "Username must be 32 characters or fewer"
+msgstr "Tên người dùng phải có tối đa 32 ký tự"
+
+msgid "Version {version} is available"
+msgstr "Đã có phiên bản {version}"
+
+msgid "Version {version} is ready: restart to update"
+msgstr "Phiên bản {version} đã sẵn sàng: khởi động lại để cập nhật"
+
+msgid "Vertical offset"
+msgstr "Độ lệch dọc"
+
+msgid "Vietnamese (Vietnam)"
+msgstr "Tiếng Việt (Việt Nam)"
+
+msgid "View monetization analytics"
+msgstr "Xem phân tích kiếm tiền"
+
+msgid "View server insights"
+msgstr "Xem thông tin chi tiết máy chủ"
+
+msgid "Virtual background"
+msgstr "Nền ảo"
+
+msgid "Voice and video shortcuts"
+msgstr "Phím tắt thoại và video"
+
+msgid "Voice detection"
+msgstr "Phát hiện giọng nói"
+
+msgid "Wait between messages. Members with \"Bypass slowmode\" can bypass this."
+msgstr "Chờ giữa các tin nhắn. Thành viên có quyền “Bỏ qua chế độ chậm” có thể bỏ qua giới hạn này."
+
+msgid "Wait, hold on, I'm not ready yet!"
+msgstr "Khoan, đợi đã, tôi chưa sẵn sàng!"
+
+msgid "Waiting for your browser…"
+msgstr "Đang chờ trình duyệt của bạn…"
+
+msgctxt "calendar-weekday-short"
+msgid "We"
+msgstr "T4"
+
+msgid "Wear it here"
+msgstr "Dùng ở đây"
+
+msgid "Wear the tag of one of your communities after your name, everywhere."
+msgstr "Dùng thẻ của một trong các cộng đồng của bạn sau tên, ở mọi nơi."
+
+msgid "Welcome back to 2015!"
+msgstr "Chào mừng bạn quay lại năm 2015!"
+
+msgid "What's new in {installed}"
+msgstr "Có gì mới trong {installed}"
+
+msgid "When"
+msgstr "Khi nào"
+
+msgid "When off, the overlay hides while you share a screen from Flaxative; on Wayland, during every share, since the system picker does not say whether you chose a screen or a window. When on, it stays, and viewers of a whole-screen share see it; window shares never include it. On Linux, other apps that record your whole screen will include the overlay."
+msgstr "Khi tắt, lớp phủ sẽ ẩn khi bạn chia sẻ màn hình từ Flaxative; trên Wayland, lớp phủ ẩn trong mọi lần chia sẻ vì trình chọn của hệ thống không cho biết bạn đã chọn màn hình hay cửa sổ. Khi bật, lớp phủ vẫn hiển thị và người xem buổi chia sẻ toàn màn hình sẽ thấy nó; chia sẻ cửa sổ không bao giờ bao gồm lớp phủ. Trên Linux, các ứng dụng khác ghi lại toàn bộ màn hình của bạn sẽ bao gồm lớp phủ."
+
+msgid "When off, the overlay hides while you share your screen from Flaxative. Other apps that record your screen will include it."
+msgstr "Khi tắt, lớp phủ sẽ ẩn khi bạn chia sẻ màn hình từ Flaxative. Các ứng dụng khác ghi lại màn hình của bạn sẽ bao gồm lớp phủ."
+
+msgid "When off, the overlay is left out of screenshots, recordings and screen shares, Flaxative's and other apps'."
+msgstr "Khi tắt, lớp phủ sẽ không xuất hiện trong ảnh chụp màn hình, bản ghi và buổi chia sẻ màn hình, của cả Flaxative lẫn ứng dụng khác."
+
+msgid "When uploaded directly to Fluxer"
+msgstr "Khi được tải trực tiếp lên Fluxer"
+
+msgid "Whenever I am in a call"
+msgstr "Bất cứ khi nào tôi ở trong cuộc gọi"
+
+msgid "While push-to-talk is on, your shortcut controls your microphone, so the mute button is disabled."
+msgstr "Khi bật nhấn để nói, phím tắt của bạn sẽ điều khiển micrô, nên nút tắt micrô bị vô hiệu hóa."
+
+msgid "While this is on, Flaxative reads the names of the programs running on this computer every 15 seconds to look for OBS or XSplit. It is off until you turn it on."
+msgstr "Khi bật tùy chọn này, Flaxative sẽ đọc tên các chương trình đang chạy trên máy tính này mỗi 15 giây để tìm OBS hoặc XSplit. Tùy chọn này tắt cho đến khi bạn bật nó."
+
+msgid "Worn by {count}"
+msgstr "{count} người đang dùng"
+
+msgid "Ya like Jazz?"
+msgstr "Ya like Jazz?"
+
+msgid "Yesterday"
+msgstr "Hôm qua"
+
+msgid "You are about to transfer ownership of this community to {name}. This action is irreversible and you will lose all owner privileges."
+msgstr "Bạn sắp chuyển quyền sở hữu cộng đồng này cho {name}. Hành động này không thể hoàn tác và bạn sẽ mất mọi đặc quyền của chủ sở hữu."
+
+msgid "You are not in any community yet."
+msgstr "Bạn chưa tham gia cộng đồng nào."
+
+msgid "You can change this once you're connected again."
+msgstr "Bạn có thể thay đổi điều này khi đã kết nối lại."
+
+msgid "You can pick a dark or light theme and change colors and quick CSS in "
+msgstr "Bạn có thể chọn giao diện tối hoặc sáng và thay đổi màu sắc cũng như CSS nhanh trong "
+
+msgid "You can try again now."
+msgstr "Giờ bạn có thể thử lại."
+
+msgid "You can't wear a community tag on this instance."
+msgstr "Bạn không thể dùng thẻ cộng đồng trên máy chủ này."
+
+msgid "You don't have the permissions required to perform this action."
+msgstr "Bạn không có quyền cần thiết để thực hiện hành động này."
+
+msgid "You must enable 2FA on your account before requiring it for moderators."
+msgstr "Bạn phải bật 2FA cho tài khoản của mình trước khi yêu cầu nó đối với người kiểm duyệt."
+
+msgid "You need Manage Community to change its tag."
+msgstr "Bạn cần quyền Quản lý cộng đồng để thay đổi thẻ của cộng đồng."
+
+msgid "You need the \"Manage channels\" permission to edit these permissions."
+msgstr "Bạn cần quyền “Quản lý kênh” để chỉnh sửa các quyền này."
+
+msgid "You need the \"Manage roles\" permission to edit these permissions"
+msgstr "Bạn cần quyền “Quản lý vai trò” để chỉnh sửa các quyền này"
+
+msgid "You need the \"Manage roles\" permission to edit these permissions."
+msgstr "Bạn cần quyền “Quản lý vai trò” để chỉnh sửa các quyền này."
+
+msgid "You need two-factor authentication enabled to perform this action."
+msgstr "Bạn cần bật xác thực hai yếu tố để thực hiện hành động này."
+
+msgid "You're doing that too often. Try again in a moment."
+msgstr "Bạn đang thực hiện thao tác đó quá thường xuyên. Hãy thử lại sau giây lát."
+
+msgid "You're doing that too often. Try again {when}."
+msgstr "Bạn đang thực hiện thao tác đó quá thường xuyên. Hãy thử lại {when}."
+
+msgid "You're not a member of that community any more."
+msgstr "Bạn không còn là thành viên của cộng đồng đó nữa."
+
+msgid "You're up to date"
+msgstr "Bạn đang dùng phiên bản mới nhất"
+
+msgid "You're up to date — {current}"
+msgstr "Bạn đang dùng phiên bản mới nhất — {current}"
+
+msgid "You've reached the end"
+msgstr "Bạn đã xem đến cuối"
+
+msgid "You've reached the maximum number of communities you can join ({maxCount, plural, one {{max} community} other {{max} communities}}). Leave a community before joining another one."
+msgstr "Bạn đã đạt số lượng cộng đồng tối đa có thể tham gia ({maxCount, plural, other {{max} cộng đồng}}). Hãy rời một cộng đồng trước khi tham gia cộng đồng khác."
+
+msgid "You've reached the maximum number of personal name banners."
+msgstr "Bạn đã đạt số lượng ảnh bìa tên cá nhân tối đa."
+
+msgid "You've reached the maximum of {maxChannels} category channels."
+msgstr "Bạn đã đạt tối đa {maxChannels} kênh danh mục."
+
+msgid "You've reached the maximum of {maxChannels} community channels."
+msgstr "Bạn đã đạt tối đa {maxChannels} kênh cộng đồng."
+
+msgid "You've reached the maximum of {maxRoles} community roles."
+msgstr "Bạn đã đạt tối đa {maxRoles} vai trò cộng đồng."
+
+msgid "You've reached the maximum of {max} backgrounds. Remove one to add a new background."
+msgstr "Bạn đã đạt tối đa {max} hình nền. Hãy xóa một hình nền để thêm hình nền mới."
+
+msgid "You've reached this voice channel's connection limit."
+msgstr "Bạn đã đạt giới hạn kết nối của kênh thoại này."
+
+msgid "Your banner"
+msgstr "Ảnh bìa của bạn"
+
+msgid "Your banner could not be loaded."
+msgstr "Không thể tải ảnh bìa của bạn."
+
+msgid "Your banner, animated"
+msgstr "Ảnh bìa của bạn, dạng động"
+
+msgid "Your camera is being used by another app. Close it and try again."
+msgstr "Camera của bạn đang được ứng dụng khác sử dụng. Hãy đóng ứng dụng đó và thử lại."
+
+msgid "Your camera was disconnected."
+msgstr "Camera của bạn đã bị ngắt kết nối."
+
+msgid "Your community profile couldn't be loaded."
+msgstr "Không thể tải hồ sơ cộng đồng của bạn."
+
+msgid "Your desktop didn't set up system-wide shortcuts."
+msgstr "Môi trường máy tính của bạn chưa thiết lập phím tắt toàn hệ thống."
+
+msgid "Your desktop does not report a reduced motion preference, so use the switch below."
+msgstr "Môi trường máy tính của bạn không báo cáo tùy chọn giảm chuyển động, vì vậy hãy dùng công tắc bên dưới."
+
+msgid "Your desktop has no system tray. On GNOME, install the AppIndicator extension."
+msgstr "Môi trường máy tính của bạn không có khay hệ thống. Trên GNOME, hãy cài đặt tiện ích mở rộng AppIndicator."
+
+msgid "Your desktop runs these shortcuts even while {productName} is not focused."
+msgstr "Môi trường máy tính của bạn chạy các phím tắt này ngay cả khi {productName} không được chọn."
+
+msgid "Your flag shows where communities show flag banners."
+msgstr "Cờ của bạn hiển thị ở những nơi cộng đồng hiển thị ảnh bìa cờ."
+
+msgid "Your instance doesn't allow personal banners on your account right now. It isn't shown anywhere."
+msgstr "Máy chủ của bạn hiện không cho phép ảnh bìa cá nhân trên tài khoản của bạn. Nó không được hiển thị ở đâu cả."
+
+msgid "Your new banner replaces this one in every community where you wear it."
+msgstr "Ảnh bìa mới của bạn sẽ thay thế ảnh bìa này trong mọi cộng đồng mà bạn đang dùng nó."
+
+msgid "Your odds of landing on this particular loading quote were 1 in 40."
+msgstr "Khả năng bạn gặp được câu trích dẫn màn hình tải này là 1 trên 40."
+
+msgid "Your old banner is still being removed. Try again in a moment."
+msgstr "Ảnh bìa cũ của bạn vẫn đang được gỡ bỏ. Hãy thử lại sau giây lát."
+
+msgid "Your password was changed. This account signs in with a security key, which this app cannot use yet: sign in with your new password in the web app, or on a device where your security key works."
+msgstr "Mật khẩu của bạn đã được thay đổi. Tài khoản này đăng nhập bằng khóa bảo mật, mà ứng dụng này chưa dùng được: hãy đăng nhập bằng mật khẩu mới trong ứng dụng web, hoặc trên thiết bị mà khóa bảo mật của bạn hoạt động."
+
+msgid "Your screen share stops and does not come back by itself: share again after the restart."
+msgstr "Buổi chia sẻ màn hình của bạn sẽ dừng và không tự tiếp tục: hãy chia sẻ lại sau khi khởi động lại."
+
+msgid "Your session has expired. Log in again."
+msgstr "Phiên của bạn đã hết hạn. Hãy đăng nhập lại."
+
+msgid "Your settings could not be read or updated, so nothing you change now will be saved, and if you sign in again you will have to sign in at the next start too. Flaxative will try again the next time it starts."
+msgstr "Không thể đọc hoặc cập nhật cài đặt của bạn, nên mọi thay đổi bây giờ sẽ không được lưu, và nếu bạn đăng nhập lại thì cũng sẽ phải đăng nhập lại vào lần khởi động tiếp theo. Flaxative sẽ thử lại vào lần khởi động tiếp theo."
+
+msgid "Your settings file could not be read, so changes to settings and to your list of accounts won't be saved this time, and an account you add won't be kept. Flaxative will try again the next time it starts."
+msgstr "Không thể đọc tệp cài đặt của bạn, nên các thay đổi đối với cài đặt và danh sách tài khoản sẽ không được lưu lần này, và tài khoản bạn thêm vào sẽ không được giữ lại. Flaxative sẽ thử lại vào lần khởi động tiếp theo."
+
+msgid "Yours"
+msgstr "Của bạn"
+
+msgid "[system message]"
+msgstr "[tin nhắn hệ thống]"
+
+msgid "a hostname, e.g. example.com"
+msgstr "tên máy chủ, ví dụ: example.com"
+
+msgid "asc or desc"
+msgstr "asc hoặc desc"
+
+msgid "community guidelines"
+msgstr "nguyên tắc cộng đồng"
+
+msgid "decorations"
+msgstr "trang trí"
+
+msgid "discrete"
+msgstr "rời"
+
+msgid "embed"
+msgstr "nhúng"
+
+msgid "exclude a hostname, e.g. example.com"
+msgstr "loại trừ một tên máy chủ, ví dụ: example.com"
+
+msgid "exclude image, video, link, file, embed, sound, poll, sticker, or forward"
+msgstr "loại trừ image, video, link, file, embed, sound, poll, sticker hoặc forward"
+
+msgid "from <0>{guildName}</0>"
+msgstr "từ <0>{guildName}</0>"
+
+msgid "image, video, link, file, embed, sound, poll, sticker, or forward"
+msgstr "image, video, link, file, embed, sound, poll, sticker hoặc forward"
+
+msgid "in a few seconds"
+msgstr "trong vài giây"
+
+msgid "integrated"
+msgstr "tích hợp"
+
+msgid "irreversible"
+msgstr "không thể hoàn tác"
+
+msgid "native title bar"
+msgstr "thanh tiêu đề gốc"
+
+msgid "now"
+msgstr "bây giờ"
+
+msgid "the call"
+msgstr "cuộc gọi"
+
+msgid "the instance advertises an unusable gateway URL: {0}"
+msgstr "máy chủ quảng bá một URL gateway không dùng được: {0}"
+
+msgid "the instance's endpoints are not known"
+msgstr "không xác định được các điểm cuối của máy chủ"
+
+msgid "timestamp or relevance"
+msgstr "timestamp hoặc relevance"
+
+msgid "title bar"
+msgstr "thanh tiêu đề"
+
+msgid "today"
+msgstr "hôm nay"
+
+msgid "tomorrow"
+msgstr "ngày mai"
+
+msgid "too many requests right now."
+msgstr "hiện có quá nhiều yêu cầu."
+
+msgid "true or false"
+msgstr "true hoặc false"
+
+msgid "unknown type"
+msgstr "loại không xác định"
+
+msgid "user, bot, or webhook"
+msgstr "user, bot hoặc webhook"
+
+msgid "whole system"
+msgstr "toàn hệ thống"
+
+msgid "window buttons"
+msgstr "các nút cửa sổ"
+
+msgid "{appName} - Unread messages"
+msgstr "{appName} - Tin nhắn chưa đọc"
+
+msgid "{appName} - Unread messages: {count}"
+msgstr "{appName} - Tin nhắn chưa đọc: {count}"
+
+msgid "{author} in #{name}"
+msgstr "{author} trong #{name}"
+
+msgid "{author}: "
+msgstr "{author}: "
+
+msgid "{channel} {product} {version} ({commit})"
+msgstr "{channel} {product} {version} ({commit})"
+
+msgid "{codec} (software encoder)"
+msgstr "{codec} (bộ mã hóa phần mềm)"
+
+msgid "{community} doesn't show flag banners. Members here see the banner below instead."
+msgstr "{community} không hiển thị ảnh bìa cờ. Thành viên ở đây sẽ thấy ảnh bìa bên dưới."
+
+msgid "{community} doesn't show members' own banners. Members here see the banner below instead."
+msgstr "{community} không hiển thị ảnh bìa riêng của thành viên. Thành viên ở đây sẽ thấy ảnh bìa bên dưới."
+
+msgid "{count, plural, =0 {No one is in voice} one {# person is in voice} other {# people are in voice}}"
+msgstr "{count, plural, =0 {Không có ai trong kênh thoại} other {# người đang trong kênh thoại}}"
+
+msgid "{count, plural, =1 {[1 attachment]} other {[# attachments]}}"
+msgstr "{count, plural, =1 {[1 tệp đính kèm]} other {[# tệp đính kèm]}}"
+
+msgid "{count, plural, =1 {[embed]} other {[# embeds]}}"
+msgstr "{count, plural, =1 {[nội dung nhúng]} other {[# nội dung nhúng]}}"
+
+msgid "{count, plural, =1 {[sticker]} other {[# stickers]}}"
+msgstr "{count, plural, =1 {[nhãn dán]} other {[# nhãn dán]}}"
+
+msgid "{count, plural, one {# application} other {# applications}}"
+msgstr "{count, plural, other {# ứng dụng}}"
+
+msgid "{count, plural, one {# channel permission} other {# channel permissions}} for roles the template doesn't have"
+msgstr "{count, plural, other {# quyền kênh}} cho các vai trò không có trong mẫu"
+
+msgid "{count, plural, one {# channel permission} other {# channel permissions}} for single members"
+msgstr "{count, plural, other {# quyền kênh}} cho từng thành viên"
+
+msgid "{count, plural, one {# channel permission} other {# channel permissions}} past the limit of one channel"
+msgstr "{count, plural, other {# quyền kênh}} vượt quá giới hạn một kênh"
+
+msgid "{count, plural, one {# channel} other {# channels}} of a type Fluxer doesn't have: {listed}"
+msgstr "{count, plural, other {# kênh}} thuộc loại mà Fluxer không có: {listed}"
+
+msgid "{count, plural, one {# channel} other {# channels}} past Fluxer's limit of {limit}"
+msgstr "{count, plural, other {# kênh}} vượt quá giới hạn {limit} của Fluxer"
+
+msgid "{count, plural, one {# channel} other {# channels}} placed outside any category"
+msgstr "{count, plural, other {# kênh}} nằm ngoài mọi danh mục"
+
+msgid "{count, plural, one {# community blocks this banner and was skipped.} other {# communities block this banner and were skipped.}}"
+msgstr "{count, plural, other {# cộng đồng chặn ảnh bìa này và đã bị bỏ qua.}}"
+
+msgid "{count, plural, one {# day ago} other {# days ago}}"
+msgstr "{count, plural, other {# ngày trước}}"
+
+msgid "{count, plural, one {# doesn't show banners from other communities.} other {# don't show banners from other communities.}}"
+msgstr "{count, plural, other {# cộng đồng không hiển thị ảnh bìa từ các cộng đồng khác.}}"
+
+msgid "{count, plural, one {# doesn't show members' own banners; your banner below shows there.} other {# don't show members' own banners; your banner below shows there.}}"
+msgstr "{count, plural, other {# cộng đồng không hiển thị ảnh bìa riêng của thành viên; ảnh bìa bên dưới của bạn sẽ hiển thị ở đó.}}"
+
+msgid "{count, plural, one {# entry} other {# entries}} that couldn't be read"
+msgstr "{count, plural, other {# mục}} không thể đọc được"
+
+msgid "{count, plural, one {# month ago} other {# months ago}}"
+msgstr "{count, plural, other {# tháng trước}}"
+
+msgid "{count, plural, one {# name} other {# names}} shortened to 100 characters"
+msgstr "{count, plural, other {# tên}} được rút ngắn còn 100 ký tự"
+
+msgid "{count, plural, one {# permission value} other {# permission values}} that couldn't be read (read as none)"
+msgstr "{count, plural, other {# giá trị quyền}} không thể đọc được (được coi là không có)"
+
+msgid "{count, plural, one {# role} other {# roles}} past Fluxer's limit of {limit}"
+msgstr "{count, plural, other {# vai trò}} vượt quá giới hạn {limit} của Fluxer"
+
+msgid "{count, plural, one {# second ago} other {# seconds ago}}"
+msgstr "{count, plural, other {# giây trước}}"
+
+msgid "{count, plural, one {# stage channel} other {# stage channels}} will be created as voice channels"
+msgstr "{count, plural, other {# kênh sân khấu}} sẽ được tạo thành kênh thoại"
+
+msgid "{count, plural, one {# topic} other {# topics}} shortened"
+msgstr "{count, plural, other {# chủ đề}} đã được rút ngắn"
+
+msgid "{count, plural, one {# unknown permission} other {# unknown permissions}}"
+msgstr "{count, plural, other {# quyền không xác định}}"
+
+msgid "{count, plural, one {# week ago} other {# weeks ago}}"
+msgstr "{count, plural, other {# tuần trước}}"
+
+msgid "{count, plural, one {# year ago} other {# years ago}}"
+msgstr "{count, plural, other {# năm trước}}"
+
+msgid "{count, plural, one {Applied in # community.} other {Applied in # communities.}}"
+msgstr "{count, plural, other {Đã áp dụng trong # cộng đồng.}}"
+
+msgid "{count, plural, one {For # day} other {For # days}}"
+msgstr "{count, plural, other {Trong # ngày}}"
+
+msgid "{count, plural, one {For # hour} other {For # hours}}"
+msgstr "{count, plural, other {Trong # giờ}}"
+
+msgid "{count, plural, one {For # minute} other {For # minutes}}"
+msgstr "{count, plural, other {Trong # phút}}"
+
+msgid "{count, plural, one {Not applied: # community blocks this banner.} other {Not applied: # communities block this banner.}}"
+msgstr "{count, plural, other {Chưa áp dụng: # cộng đồng chặn ảnh bìa này.}}"
+
+msgid "{count, plural, one {in # day} other {in # days}}"
+msgstr "{count, plural, other {trong # ngày nữa}}"
+
+msgid "{count, plural, one {in # month} other {in # months}}"
+msgstr "{count, plural, other {trong # tháng nữa}}"
+
+msgid "{count, plural, one {in # week} other {in # weeks}}"
+msgstr "{count, plural, other {trong # tuần nữa}}"
+
+msgid "{count, plural, one {in # year} other {in # years}}"
+msgstr "{count, plural, other {trong # năm nữa}}"
+
+msgid "{count} simulcast: {sizes}"
+msgstr "{count} simulcast: {sizes}"
+
+msgid "{days, plural, one {Your invite link expires in {formatted} day.} other {Your invite link expires in {formatted} days.}}"
+msgstr "{days, plural, other {Liên kết mời của bạn sẽ hết hạn sau {formatted} ngày.}}"
+
+msgid "{formatted} {count, plural, one {character} other {characters}} pasted"
+msgstr "Đã dán {formatted} {count, plural, other {ký tự}}"
+
+msgid "{hours, plural, one {Your invite link expires in {formatted} hour.} other {Your invite link expires in {formatted} hours.}}"
+msgstr "{hours, plural, other {Liên kết mời của bạn sẽ hết hạn sau {formatted} giờ.}}"
+
+msgid "{hours, plural, one {in # hour} other {in # hours}}"
+msgstr "{hours, plural, other {trong # giờ nữa}}"
+
+msgid "{hours} hr"
+msgstr "{hours} giờ"
+
+msgid "{hours} hr {minutes} min"
+msgstr "{hours} giờ {minutes} phút"
+
+msgid "{minutes, plural, one {Your invite link expires in {formatted} minute.} other {Your invite link expires in {formatted} minutes.}}"
+msgstr "{minutes, plural, other {Liên kết mời của bạn sẽ hết hạn sau {formatted} phút.}}"
+
+msgid "{minutes, plural, one {in # minute} other {in # minutes}}"
+msgstr "{minutes, plural, other {trong # phút nữa}}"
+
+msgid "{minutes} min"
+msgstr "{minutes} phút"
+
+msgid "{minutes} min {rest} sec"
+msgstr "{minutes} phút {rest} giây"
+
+msgid "{names} and {remainingCount} more"
+msgstr "{names} và {remainingCount} người khác"
+
+msgid "{name} ({kind})"
+msgstr "{name} ({kind})"
+
+msgid "{name} ({kind}, display)"
+msgstr "{name} ({kind}, màn hình)"
+
+msgid "{name} joined"
+msgstr "{name} đã tham gia"
+
+msgid "{name} left"
+msgstr "{name} đã rời đi"
+
+msgid "{name}, hardware"
+msgstr "{name}, phần cứng"
+
+msgid "{name}, software"
+msgstr "{name}, phần mềm"
+
+msgid "{number} of {cap}"
+msgstr "{number} trên {cap}"
+
+msgid "{productName} can ask your desktop to run its shortcuts while {productName} is not focused. Your desktop asks you to confirm and lets you pick the keys."
+msgstr "{productName} có thể yêu cầu môi trường máy tính chạy các phím tắt của nó khi {productName} không được chọn. Môi trường máy tính sẽ yêu cầu bạn xác nhận và cho phép bạn chọn phím."
+
+msgid "{productName} can no longer read your keyboard, so it listens for shortcuts through X11 instead."
+msgstr "{productName} không còn đọc được bàn phím của bạn, nên sẽ nghe phím tắt thông qua X11."
+
+msgid "{productName} can no longer read your keyboard, so your desktop's shortcuts are used instead."
+msgstr "{productName} không còn đọc được bàn phím của bạn, nên phím tắt của môi trường máy tính sẽ được dùng."
+
+msgid "{productName} can no longer read your keyboard. Shortcuts only work while {productName} is focused."
+msgstr "{productName} không còn đọc được bàn phím của bạn. Phím tắt chỉ hoạt động khi {productName} đang được chọn."
+
+msgid "{productName} can register its shortcuts with Hyprland so they run while {productName} is not focused. You then bind the keys in your Hyprland config."
+msgstr "{productName} có thể đăng ký phím tắt với Hyprland để chúng chạy khi {productName} không được chọn. Sau đó bạn gán phím trong tệp cấu hình Hyprland."
+
+msgid "{productName} can't replace itself where it is. Replace it with the downloaded file."
+msgstr "{productName} không thể tự thay thế ở vị trí hiện tại. Hãy thay thế nó bằng tệp đã tải xuống."
+
+msgid "{productName} could not install the update. Try again from the update button."
+msgstr "{productName} không thể cài đặt bản cập nhật. Hãy thử lại từ nút cập nhật."
+
+msgid "{productName} could not reach the update service. Check your connection and try again."
+msgstr "{productName} không thể kết nối tới dịch vụ cập nhật. Hãy kiểm tra kết nối và thử lại."
+
+msgid "{productName} registered its shortcuts with Hyprland. Bind them in your Hyprland config to use them while {productName} is not focused."
+msgstr "{productName} đã đăng ký phím tắt với Hyprland. Hãy gán chúng trong tệp cấu hình Hyprland để dùng khi {productName} không được chọn."
+
+msgid "{productName} restarts on {version} and puts you back in {channel}."
+msgstr "{productName} sẽ khởi động lại với {version} và đưa bạn trở lại kênh {channel}."
+
+msgid "{productName} spotted a possible raid here. Invites are paused — try again later."
+msgstr "{productName} phát hiện một cuộc tấn công raid có thể xảy ra ở đây. Lời mời đã bị tạm dừng — hãy thử lại sau."
+
+msgid "{productName} {version} is downloaded"
+msgstr "Đã tải xuống {productName} {version}"
+
+msgid "{received} of {published}"
+msgstr "{received} trên {published}"
+
+msgid "{remaining} characters left"
+msgstr "Còn lại {remaining} ký tự"
+
+msgid "{requestedLabel} could not start: {reason}. Using {effectiveLabel} instead."
+msgstr "Không thể khởi động {requestedLabel}: {reason}. Đang dùng {effectiveLabel} thay thế."
+
+msgid "{resolvedName}'s Group"
+msgstr "Nhóm của {resolvedName}"
+
+msgid "{seconds, plural, one {# second ago} other {# seconds ago}}"
+msgstr "{seconds, plural, other {# giây trước}}"
+
+msgid "{seconds, plural, one {Your invite link expires in {formatted} second.} other {Your invite link expires in {formatted} seconds.}}"
+msgstr "{seconds, plural, other {Liên kết mời của bạn sẽ hết hạn sau {formatted} giây.}}"
+
+msgid "{seconds, plural, one {in # second} other {in # seconds}}"
+msgstr "{seconds, plural, other {trong # giây nữa}}"
+
+msgid "{seconds, plural, other {Too many sign-in attempts. Try again in # seconds.}}"
+msgstr "{seconds, plural, other {Quá nhiều lần thử đăng nhập. Hãy thử lại sau # giây.}}"
+
+msgid "{seconds, plural, other {You're doing that too often. Try again in # seconds.}}"
+msgstr "{seconds, plural, other {Bạn đang thực hiện thao tác đó quá thường xuyên. Hãy thử lại sau # giây.}}"
+
+msgid "{seconds} sec"
+msgstr "{seconds} giây"
+
+msgid "{sent} of {total}"
+msgstr "{sent} trên {total}"
+
+msgid "{size}, {decoded} decoded of {received} received"
+msgstr "{size}, đã giải mã {decoded} trên {received} đã nhận"
+
+msgid "{tooltip} — click to install {version} now"
+msgstr "{tooltip} — nhấp để cài đặt {version} ngay"
+
+msgid "∞ No limit"
+msgstr "∞ Không giới hạn"

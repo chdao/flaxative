@@ -23,6 +23,7 @@ pub mod offscreen;
 pub mod overlay;
 pub mod screens;
 pub mod shell;
+pub mod spell;
 pub mod testing;
 pub mod theme;
 pub mod widgets;

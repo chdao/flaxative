@@ -5,6 +5,7 @@
 //! The system's reduced-motion setting is an argument: the store has no I/O, and the UI
 //! reads it through a function that takes its source.
 
+use flaxative_i18n::{msg, t, tf};
 use fluxer_proto::models::UserSettingsPatch;
 use fluxer_proto::prefs::{AccessibilityPrefs, AccessibilityValues, DmPreview};
 
@@ -325,9 +326,9 @@ pub struct DmPreviewText {
 }
 
 /// "You", the prefix of the user's own message (`DMListItem.tsx:58`).
-const YOU: &str = "You";
+const YOU: &str = msg!("You");
 /// The preview of a message with attachments only (`DMListItem.tsx:62`).
-const SENT_AN_ATTACHMENT: &str = "Sent an attachment";
+const SENT_AN_ATTACHMENT: &str = msg!("Sent an attachment");
 
 /// The preview of a one-to-one DM row (`DMListItem.tsx:233-294`; group DMs show none):
 /// with "DM message previews" at all, always; at unread only, when the DM is unread;
@@ -344,9 +345,9 @@ pub fn dm_preview(mode: DmPreview, unread: bool, last: DmLastMessage<'_>) -> Opt
     }
     let prefix = |mine: bool, author: &str| {
         if mine {
-            format!("{YOU}: ")
+            tf!("{author}: ", author = t(YOU))
         } else {
-            format!("{author}: ")
+            tf!("{author}: ", author = author)
         }
     };
     match last {
@@ -363,7 +364,7 @@ pub fn dm_preview(mode: DmPreview, unread: bool, last: DmLastMessage<'_>) -> Opt
         DmLastMessage::Text { .. } | DmLastMessage::None => None,
         DmLastMessage::Attachments { mine, author } => Some(DmPreviewText {
             prefix: prefix(mine, author),
-            text: SENT_AN_ATTACHMENT.to_owned(),
+            text: t(SENT_AN_ATTACHMENT).to_owned(),
             italic: true,
             markdown: false,
         }),

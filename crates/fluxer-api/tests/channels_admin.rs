@@ -223,3 +223,106 @@ async fn update_channel_missing_permissions_typed() {
     assert_eq!(status, 403);
     assert_eq!(code.as_deref(), Some(errors::MISSING_PERMISSIONS));
 }
+
+const UPDATE_FORUM: &str = include_str!("../../../fixtures/rest/channel_update_forum.json");
+const TAG_REQUEST: &str = include_str!("../../../fixtures/rest/forum_tag_request.json");
+const CHANNEL_FORUM: &str = include_str!("../../../fixtures/rest/channel_forum.json");
+/// The forum of `channel_forum.json`.
+const IDEAS: Snowflake = Snowflake(1_569_950_000_000_000_001);
+/// Its "Bug" tag.
+const BUG_TAG: Snowflake = Snowflake(1_569_950_000_000_000_101);
+
+/// A forum's Overview (`ForumOverviewTab.onSubmit`): the forum fields, the thread defaults and
+/// the 18+ and content warning fields travel as the original names them, and read back.
+#[tokio::test]
+async fn update_forum_channel_patch_body() {
+    let server = MockServer::start().await;
+    Mock::given(method("PATCH"))
+        .and(path("/api/v1/channels/1569950000000000001"))
+        .and(body_json(fixture(UPDATE_FORUM)))
+        .respond_with(json_body(CHANNEL_FORUM))
+        .expect(1)
+        .mount(&server)
+        .await;
+
+    let req: ChannelUpdateRequest = serde_json::from_str(UPDATE_FORUM).expect("fixture parses");
+    assert_eq!(req.nsfw_override, Some(Some(true)));
+    assert_eq!(req.flags, Some(16));
+    let channel = client(&server)
+        .update_channel(IDEAS, &req)
+        .await
+        .expect("updated");
+    assert_eq!(channel.id, IDEAS);
+    assert_eq!(channel.available_tags.len(), 3);
+}
+
+/// `null` clears: the default reaction, the 18+ setting (same as the category) and the
+/// warning's text are written as `null`, not left out.
+#[test]
+fn forum_patch_writes_null_to_clear() {
+    let req = ChannelUpdateRequest {
+        default_reaction_emoji: Some(None),
+        nsfw_override: Some(None),
+        content_warning_text: Some(None),
+        ..ChannelUpdateRequest::default()
+    };
+    assert_eq!(
+        serde_json::to_value(&req).expect("serialises"),
+        json!({
+            "default_reaction_emoji": null,
+            "nsfw_override": null,
+            "content_warning_text": null,
+        })
+    );
+}
+
+/// The tag editor's three routes: create (POST), update (PUT) with every field, the emoji
+/// fields `null` when unset, and delete (DELETE, no body); each answers with the forum.
+#[tokio::test]
+async fn forum_tag_routes() {
+    let server = MockServer::start().await;
+    Mock::given(method("POST"))
+        .and(path("/api/v1/channels/1569950000000000001/tags"))
+        .and(body_json(fixture(TAG_REQUEST)))
+        .respond_with(json_body(CHANNEL_FORUM))
+        .expect(1)
+        .mount(&server)
+        .await;
+    Mock::given(method("PUT"))
+        .and(path(
+            "/api/v1/channels/1569950000000000001/tags/1569950000000000101",
+        ))
+        .and(body_json(json!({
+            "name": "Bugs",
+            "moderated": false,
+            "emoji_id": null,
+            "emoji_name": null,
+        })))
+        .respond_with(json_body(CHANNEL_FORUM))
+        .expect(1)
+        .mount(&server)
+        .await;
+    Mock::given(method("DELETE"))
+        .and(path(
+            "/api/v1/channels/1569950000000000001/tags/1569950000000000101",
+        ))
+        .and(no_body)
+        .respond_with(json_body(CHANNEL_FORUM))
+        .expect(1)
+        .mount(&server)
+        .await;
+
+    let api = client(&server);
+    let tag: fluxer_proto::models::ForumTagRequest =
+        serde_json::from_str(TAG_REQUEST).expect("fixture parses");
+    let created = api.create_forum_tag(IDEAS, &tag).await.expect("created");
+    assert_eq!(created.id, IDEAS);
+    let renamed = fluxer_proto::models::ForumTagRequest {
+        name: "Bugs".to_owned(),
+        ..fluxer_proto::models::ForumTagRequest::default()
+    };
+    api.update_forum_tag(IDEAS, BUG_TAG, &renamed)
+        .await
+        .expect("updated");
+    api.delete_forum_tag(IDEAS, BUG_TAG).await.expect("deleted");
+}

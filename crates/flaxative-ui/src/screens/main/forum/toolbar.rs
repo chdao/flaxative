@@ -15,6 +15,7 @@ use flaxative_core::UserAction;
 use flaxative_core::chat::ForumAction;
 use flaxative_core::chat::forums::SearchBoxState;
 use flaxative_core::selectors::ForumViewModel;
+use flaxative_i18n::{msg, t, tf};
 use fluxer_proto::Snowflake;
 use iced::widget::{Row, button, column, container, row, rule, space, text, text_input};
 use iced::{Center, Fill, Padding, Pixels, Rectangle, border};
@@ -28,23 +29,23 @@ use crate::theme::icons::IconName;
 use crate::widgets::popout;
 
 /// `SEARCH_FOR_POSTS_DESCRIPTOR`: the placeholder when the user may post.
-pub const SEARCH_OR_CREATE: &str = "Search or create a post...";
+pub const SEARCH_OR_CREATE: &str = msg!("Search or create a post...");
 /// `SEARCH_POSTS_DESCRIPTOR`: the placeholder otherwise.
-pub const SEARCH_POSTS: &str = "Search posts";
+pub const SEARCH_POSTS: &str = msg!("Search posts");
 /// `NEW_POST_DESCRIPTOR`.
-pub const NEW_POST: &str = "New post";
+pub const NEW_POST: &str = msg!("New post");
 /// `SEARCHING_POSTS_DESCRIPTOR`.
-pub const SEARCHING: &str = "Searching...";
+pub const SEARCHING: &str = msg!("Searching...");
 /// `NO_MATCHING_POSTS_SHORT_DESCRIPTOR`.
-pub const NO_MATCHING: &str = "No matching posts";
+pub const NO_MATCHING: &str = msg!("No matching posts");
 /// `CLEAR_TAGS_DESCRIPTOR`: the footer's link and the tag row's button.
-pub const CLEAR: &str = "Clear";
+pub const CLEAR: &str = msg!("Clear");
 /// `CREATE_POST_SHORTCUT_HINT_DESCRIPTOR`, after the Shift+Enter key caps.
-pub const SHORTCUT_HINT: &str = "to create a post";
+pub const SHORTCUT_HINT: &str = msg!("to create a post");
 /// `SORT_AND_VIEW_DESCRIPTOR`.
-pub const SORT_AND_VIEW: &str = "Sort & view";
+pub const SORT_AND_VIEW: &str = msg!("Sort & view");
 /// `CANCEL_POST_DESCRIPTOR`: the composer's X.
-pub const DISCARD_POST: &str = "Discard post";
+pub const DISCARD_POST: &str = msg!("Discard post");
 /// `THREAD_SEARCH_NAME_MAX_LENGTH`.
 pub const QUERY_MAX: usize = 100;
 /// The search box's widget id.
@@ -103,22 +104,24 @@ pub enum Message {
 pub fn status_text(model: &ForumViewModel) -> Option<String> {
     match model.search.state {
         SearchBoxState::Idle | SearchBoxState::Unavailable => None,
-        SearchBoxState::Searching => Some(SEARCHING.to_owned()),
-        SearchBoxState::Done if model.search.count == 0 => Some(NO_MATCHING.to_owned()),
+        SearchBoxState::Searching => Some(t(SEARCHING).to_owned()),
+        SearchBoxState::Done if model.search.count == 0 => Some(t(NO_MATCHING).to_owned()),
         // `SEARCH_RESULT_COUNT_DESCRIPTOR`.
-        SearchBoxState::Done if model.search.count == 1 => Some("1 matching post".to_owned()),
-        SearchBoxState::Done => Some(format!("{} matching posts", model.search.count)),
+        SearchBoxState::Done => Some(tf!(
+            msg!("{count, plural, one {# matching post} other {# matching posts}}"),
+            count = model.search.count
+        )),
     }
 }
 
 /// The search box's placeholder.
 #[must_use]
 pub fn placeholder(can_post: bool) -> &'static str {
-    if can_post {
+    t(if can_post {
         SEARCH_OR_CREATE
     } else {
         SEARCH_POSTS
-    }
+    })
 }
 
 /// Applies `message` and says what the store has to be told.
@@ -205,7 +208,7 @@ pub fn search_card<'a>(model: &ForumViewModel) -> Element<'a, Message> {
     if model.can_post {
         entry = entry.push(small_button(
             Some(IconName::Plus),
-            NEW_POST,
+            t(NEW_POST),
             None,
             Some(Message::NewPost),
             true,
@@ -235,7 +238,7 @@ fn footer<'a>(status: String, can_post: bool) -> Element<'a, Message> {
         color: Some(theme.colors().text_primary_muted),
     };
     let clear = button(
-        text(CLEAR)
+        text(t(CLEAR))
             .size(FOOTER_SIZE)
             .line_height(Pixels(FOOTER_LINE))
             .font(FONT_SANS_MEDIUM)
@@ -259,9 +262,9 @@ fn footer<'a>(status: String, can_post: bool) -> Element<'a, Message> {
     if can_post {
         bar = bar.push(
             row![
-                key_cap("Shift"),
-                key_cap("Enter"),
-                text(SHORTCUT_HINT)
+                key_cap(t(msg!("Shift"))),
+                key_cap(t(msg!("Enter"))),
+                text(t(SHORTCUT_HINT))
                     .size(FOOTER_SIZE)
                     .line_height(Pixels(FOOTER_LINE))
                     .style(muted),

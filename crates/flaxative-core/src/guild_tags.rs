@@ -25,6 +25,7 @@
 use std::collections::HashMap;
 use std::fmt;
 
+use flaxative_i18n::{msg, t, tf};
 use fluxer_proto::models::{
     GuildTagCard, GuildTagRequest, TAG_TEXT_MAX, TagBadge, UserTag, WearGuildTagRequest,
 };
@@ -285,21 +286,24 @@ impl GuildTags {
 }
 
 /// What a refused wear says (the fork's refusals, `fixtures/guild_tags/README.md`).
-pub const WEAR_NOT_MEMBER: &str = "You're not a member of that community any more.";
-pub const WEAR_NO_TAG: &str = "That community has no tag any more.";
-pub const WEAR_NOT_ALLOWED: &str = "You can't wear a community tag on this instance.";
+pub const WEAR_NOT_MEMBER: &str = msg!("You're not a member of that community any more.");
+pub const WEAR_NO_TAG: &str = msg!("That community has no tag any more.");
+pub const WEAR_NOT_ALLOWED: &str = msg!("You can't wear a community tag on this instance.");
 /// What a refused save of a community's tag says.
-pub const SAVE_NOT_ALLOWED: &str = "You need Manage Community to change its tag.";
+pub const SAVE_NOT_ALLOWED: &str = msg!("You need Manage Community to change its tag.");
 pub const SAVE_BADGE_NOT_HERE: &str =
-    "That emoji isn't one of this community's any more. Pick another badge.";
-pub const SAVE_BADGE_NOT_EMOJI: &str = "That badge isn't a single emoji. Pick another one.";
-pub const SAVE_REFUSED: &str = "The server refused this tag. Check the text, and pick an invite that never expires and has no use limit.";
-pub const SAVE_NO_COMMUNITY: &str = "This community is not available.";
+    msg!("That emoji isn't one of this community's any more. Pick another badge.");
+pub const SAVE_BADGE_NOT_EMOJI: &str = msg!("That badge isn't a single emoji. Pick another one.");
+pub const SAVE_REFUSED: &str = msg!(
+    "The server refused this tag. Check the text, and pick an invite that never expires and has no use limit."
+);
+pub const SAVE_NO_COMMUNITY: &str = msg!("This community is not available.");
 
 fn rate_limited(retry_after: std::time::Duration) -> String {
-    format!(
-        "You're doing that too often. Try again in {} seconds.",
-        retry_after.as_secs().max(1)
+    // Always "seconds", as before (the original's plural would say "1 second").
+    tf!(
+        msg!("{seconds, plural, other {You're doing that too often. Try again in # seconds.}}"),
+        seconds = retry_after.as_secs().max(1)
     )
 }
 
@@ -308,9 +312,9 @@ fn rate_limited(retry_after: std::time::Duration) -> String {
 fn wear_failure(error: &CoreError) -> String {
     match error {
         CoreError::RateLimited { retry_after } => rate_limited(*retry_after),
-        CoreError::Http { status: 404, .. } => WEAR_NOT_MEMBER.to_owned(),
-        CoreError::Http { status: 400, .. } => WEAR_NO_TAG.to_owned(),
-        CoreError::Http { status: 403, .. } => WEAR_NOT_ALLOWED.to_owned(),
+        CoreError::Http { status: 404, .. } => t(WEAR_NOT_MEMBER).to_owned(),
+        CoreError::Http { status: 400, .. } => t(WEAR_NO_TAG).to_owned(),
+        CoreError::Http { status: 403, .. } => t(WEAR_NOT_ALLOWED).to_owned(),
         other => generic_failure(other),
     }
 }
@@ -322,13 +326,13 @@ fn save_failure(error: &CoreError) -> String {
         CoreError::RateLimited { retry_after } => rate_limited(*retry_after),
         CoreError::Http {
             code: Some(code), ..
-        } if code == "CUSTOM_EMOJI_NOT_FOUND" => SAVE_BADGE_NOT_HERE.to_owned(),
+        } if code == "CUSTOM_EMOJI_NOT_FOUND" => t(SAVE_BADGE_NOT_HERE).to_owned(),
         CoreError::Http {
             code: Some(code), ..
-        } if code == "NOT_A_VALID_UNICODE_EMOJI" => SAVE_BADGE_NOT_EMOJI.to_owned(),
-        CoreError::Http { status: 400, .. } => SAVE_REFUSED.to_owned(),
-        CoreError::Http { status: 403, .. } => SAVE_NOT_ALLOWED.to_owned(),
-        CoreError::Http { status: 404, .. } => SAVE_NO_COMMUNITY.to_owned(),
+        } if code == "NOT_A_VALID_UNICODE_EMOJI" => t(SAVE_BADGE_NOT_EMOJI).to_owned(),
+        CoreError::Http { status: 400, .. } => t(SAVE_REFUSED).to_owned(),
+        CoreError::Http { status: 403, .. } => t(SAVE_NOT_ALLOWED).to_owned(),
+        CoreError::Http { status: 404, .. } => t(SAVE_NO_COMMUNITY).to_owned(),
         other => generic_failure(other),
     }
 }
@@ -339,7 +343,7 @@ fn generic_failure(error: &CoreError) -> String {
             message.chars().take(200).collect()
         }
         CoreError::Other(text) => text.clone(),
-        _ => "Something went wrong. Try again.".to_owned(),
+        _ => t(msg!("Something went wrong. Try again.")).to_owned(),
     }
 }
 

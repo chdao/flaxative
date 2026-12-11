@@ -25,6 +25,7 @@ pub mod add_override;
 pub mod invites;
 pub mod overview;
 pub mod permissions;
+pub mod tag_editor;
 pub mod voice;
 
 use flaxative_core::admin::channel::{
@@ -36,6 +37,7 @@ use flaxative_core::admin::invites::{InviteScope, list_model};
 use flaxative_core::admin::{AdminAction, ChannelAdminAction, FormAction, SettingsTabRef};
 use flaxative_core::chat::Confirm;
 use flaxative_core::{App, Avatar, UserAction};
+use flaxative_i18n::t;
 use fluxer_proto::Snowflake;
 use iced::widget::{column, space};
 
@@ -67,6 +69,8 @@ pub enum Message {
     Permissions(permissions::Message),
     /// The confirm drawn over the screen.
     Confirm(confirm::Message),
+    /// The forum tag editor drawn over the screen.
+    TagEditor(tag_editor::Message),
 }
 
 impl From<shell::Message> for Message {
@@ -113,9 +117,9 @@ pub fn tab_icon(tab: ChannelTab) -> IconName {
 /// The bar as the shell draws it.
 fn bar(state: &BarState) -> BarModel {
     BarModel {
-        text: UNSAVED_CHANGES.to_owned(),
-        reset_label: RESET.to_owned(),
-        save_label: SAVE_CHANGES.to_owned(),
+        text: t(UNSAVED_CHANGES).to_owned(),
+        reset_label: t(RESET).to_owned(),
+        save_label: t(SAVE_CHANGES).to_owned(),
         saving: state.saving,
         error: state.error.clone(),
         flash: state.flash,
@@ -248,8 +252,16 @@ pub fn view_with<'a>(
             crate::widgets::covered::alone(screen),
         ))
     };
-    match confirm(app) {
+    let screen = match confirm(app) {
         Some(shown) => confirm::over(screen, &shown, None, Message::Confirm),
+        None => crate::widgets::covered::alone(screen),
+    };
+    // The tag editor of a forum's Overview (`ForumTagEditModal`), a stack open or not.
+    match tag_editor::model(app) {
+        Some(editor) => {
+            let images = media::name_images(app, media);
+            tag_editor::over(screen, &editor, images.as_ref(), Message::TagEditor)
+        }
         None => crate::widgets::covered::alone(screen),
     }
 }
@@ -268,9 +280,9 @@ pub fn confirm(app: &App) -> Option<ConfirmModel> {
             channel_id,
             followers,
         } if *channel_id == open => (
-            STOP_BEING_ANNOUNCEMENT.to_owned(),
+            t(STOP_BEING_ANNOUNCEMENT).to_owned(),
             announcement_off_text(*followers),
-            CONVERT.to_owned(),
+            t(CONVERT).to_owned(),
         ),
         _ => return None,
     };
@@ -364,6 +376,7 @@ pub fn update_with(state: &mut State, message: Message, app: &App) -> Vec<UserAc
         Message::Invites(message) => invites::update(message, open),
         Message::Permissions(message) => permissions::update(&mut state.permissions, message, app),
         Message::Confirm(message) => on_confirm(message, app, open),
+        Message::TagEditor(message) => tag_editor::update(message),
     }
 }
 
@@ -389,6 +402,9 @@ pub fn escape(app: &App) -> Vec<UserAction> {
 pub fn escape_with(state: &mut State, app: &App) -> Vec<UserAction> {
     if confirm(app).is_some() {
         return vec![UserAction::CloseConfirm];
+    }
+    if tag_editor::model(app).is_some() {
+        return vec![UserAction::Admin(AdminAction::CloseModal)];
     }
     if let Some(actions) = permissions::escape(&mut state.permissions, app) {
         return actions;

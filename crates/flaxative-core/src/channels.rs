@@ -7,6 +7,7 @@
 
 use std::collections::HashMap;
 
+use flaxative_i18n::{msg, t};
 use fluxer_proto::{Channel, ChannelType, GatewayEvent, GuildReadyData, Snowflake};
 
 use crate::chat::Threads;
@@ -18,20 +19,20 @@ use crate::chat::threads::is_thread;
 pub fn type_label(channel: &Channel) -> &'static str {
     let nsfw = channel.nsfw;
     match channel.r#type {
-        ChannelType::GuildVoice if nsfw => "Voice (mature)",
-        ChannelType::GuildVoice => "Voice",
-        ChannelType::GuildCategory => "Category",
-        ChannelType::GuildLink if nsfw => "Link (mature)",
-        ChannelType::GuildLink => "Link",
-        ChannelType::GuildAnnouncement if nsfw => "Announcement (mature)",
-        ChannelType::GuildAnnouncement => "Announcement",
+        ChannelType::GuildVoice if nsfw => t(msg!("Voice (mature)")),
+        ChannelType::GuildVoice => t(msg!("Voice")),
+        ChannelType::GuildCategory => t(msg!("Category")),
+        ChannelType::GuildLink if nsfw => t(msg!("Link (mature)")),
+        ChannelType::GuildLink => t(msg!("Link")),
+        ChannelType::GuildAnnouncement if nsfw => t(msg!("Announcement (mature)")),
+        ChannelType::GuildAnnouncement => t(msg!("Announcement")),
         ChannelType::AnnouncementThread
         | ChannelType::PublicThread
-        | ChannelType::PrivateThread => "Thread",
-        ChannelType::GuildForum => "Forum",
-        ChannelType::GuildMedia => "Media",
-        _ if nsfw => "Text (mature)",
-        _ => "Text",
+        | ChannelType::PrivateThread => t(msg!("Thread")),
+        ChannelType::GuildForum => t(msg!("Forum")),
+        ChannelType::GuildMedia => t(msg!("Media")),
+        _ if nsfw => t(msg!("Text (mature)")),
+        _ => t(msg!("Text")),
     }
 }
 

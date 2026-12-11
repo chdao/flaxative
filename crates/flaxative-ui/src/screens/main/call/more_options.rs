@@ -18,6 +18,7 @@
 
 use flaxative_core::voice::VoiceSettingChange;
 use flaxative_core::{App, UserAction};
+use flaxative_i18n::{msg, t};
 use iced::Point;
 
 use super::{Message, State};
@@ -26,13 +27,13 @@ use crate::screens::main::modals::hide_own_camera;
 use crate::widgets::context_menu::{self, Item, Menu};
 
 /// The checkbox row (`<Trans>Grid view</Trans>`).
-pub const GRID_VIEW: &str = "Grid view";
+pub const GRID_VIEW: &str = msg!("Grid view");
 
 /// The checkbox row (`<Trans>Show my own camera</Trans>`).
-pub const SHOW_MY_OWN_CAMERA: &str = "Show my own camera";
+pub const SHOW_MY_OWN_CAMERA: &str = msg!("Show my own camera");
 
 /// The checkbox row (`<Trans>Show non-video participants</Trans>`).
-pub const SHOW_NON_VIDEO: &str = "Show non-video participants";
+pub const SHOW_NON_VIDEO: &str = msg!("Show non-video participants");
 
 /// What the menu shows.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -53,9 +54,9 @@ impl MoreOptions {
     pub fn labels(&self) -> Vec<&'static str> {
         let mut labels = Vec::with_capacity(3);
         if !self.dm {
-            labels.push(GRID_VIEW);
+            labels.push(t(GRID_VIEW));
         }
-        labels.extend([SHOW_MY_OWN_CAMERA, SHOW_NON_VIDEO]);
+        labels.extend([t(SHOW_MY_OWN_CAMERA), t(SHOW_NON_VIDEO)]);
         labels
     }
 }
@@ -121,18 +122,18 @@ pub fn over<'a, M: Clone + 'a>(
     let mut items = Vec::with_capacity(3);
     if !menu.dm {
         items.push(Item::Toggle {
-            label: GRID_VIEW.to_owned(),
+            label: t(GRID_VIEW).to_owned(),
             checked: menu.grid,
             on_toggle: map(Message::SetGridView(!menu.grid)),
         });
     }
     items.push(Item::Toggle {
-        label: SHOW_MY_OWN_CAMERA.to_owned(),
+        label: t(SHOW_MY_OWN_CAMERA).to_owned(),
         checked: menu.own_camera,
         on_toggle: map(Message::SetShowOwnCamera(!menu.own_camera)),
     });
     items.push(Item::Toggle {
-        label: SHOW_NON_VIDEO.to_owned(),
+        label: t(SHOW_NON_VIDEO).to_owned(),
         checked: menu.non_video,
         on_toggle: map(Message::SetShowNonVideo(!menu.non_video)),
     });

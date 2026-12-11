@@ -3,6 +3,7 @@
 //! autocomplete popup; what replaces or disables it ([`composer_barrier`]) and how it is set
 //! up ([`composer_context`]) (Daily use 22b, spec §3.9).
 
+use flaxative_i18n::{msg, t, tf};
 use fluxer_proto::{Channel, ChannelType, Permissions, Snowflake, Timestamp};
 
 use crate::app::App;
@@ -149,7 +150,7 @@ fn placeholder(app: &App, channel: &Channel) -> String {
                 .first()
                 .map(|user| user_name(user.id))
                 .unwrap_or_default();
-            format!("Message @{name}")
+            tf!("Message @{userName}", userName = name)
         }
         ChannelType::GroupDm => {
             let name = channel
@@ -164,11 +165,14 @@ fn placeholder(app: &App, channel: &Channel) -> String {
                         .collect::<Vec<_>>()
                         .join(", ")
                 });
-            format!("Message {name}")
+            tf!("Message {groupName}", groupName = name)
         }
         // `getDMDisplayName`: the notes are "Personal notes" (`PERSONAL_NOTES_DESCRIPTOR`).
         ChannelType::DmPersonalNotes => {
-            format!("Message {}", crate::selectors::sidebar::PERSONAL_NOTES_NAME)
+            tf!(
+                "Message {groupName}",
+                groupName = t(crate::selectors::sidebar::PERSONAL_NOTES_NAME)
+            )
         }
         // `ChannelTextarea.tsx:743-756`: a community channel without a name is "#channel"
         // (`CHANNEL_DESCRIPTOR`), any other one "Unknown channel".
@@ -176,15 +180,18 @@ fn placeholder(app: &App, channel: &Channel) -> String {
             let name = channel.name.clone().filter(|name| !name.is_empty());
             if channel.guild_id.is_some() {
                 // The placeholder is text: a custom emoji in the name is its `:name:`.
-                format!(
-                    "Message #{}",
-                    name.as_deref().map_or(
-                        std::borrow::Cow::Borrowed("channel"),
+                tf!(
+                    "Message #{channelName}",
+                    channelName = &*name.as_deref().map_or(
+                        std::borrow::Cow::Borrowed(t(msg!("channel"))),
                         crate::channel_name::plain
                     )
                 )
             } else {
-                format!("Message {}", name.as_deref().unwrap_or("Unknown channel"))
+                tf!(
+                    "Message {groupName}",
+                    groupName = name.as_deref().unwrap_or(t(msg!("Unknown channel")))
+                )
             }
         }
     }
@@ -245,7 +252,7 @@ fn autocomplete_model(app: &App, channel: Snowflake) -> Option<AutocompleteModel
 
 /// The placeholder of a disabled composer (`CANNOT_SEND_MESSAGES_IN_CHANNEL_DESCRIPTOR`,
 /// `feat/i18n/utils/CommonMessageDescriptors.ts:197`).
-pub const CANNOT_SEND_PLACEHOLDER: &str = "You can't send messages in this channel.";
+pub const CANNOT_SEND_PLACEHOLDER: &str = msg!("You can't send messages in this channel.");
 
 /// The system user, whose DM is read-only (`FLUXERBOT_ID`,
 /// `packages/constants/src/AppConstants.ts:5`).
@@ -289,19 +296,28 @@ impl Barrier {
     pub fn message(&self) -> String {
         match self {
             Self::BlockedUser { username, .. } => {
-                format!("You have blocked {username}. Unblock them to send messages.")
+                tf!(
+                    "You have blocked {username}. Unblock them to send messages.",
+                    username = username
+                )
             }
             Self::SystemDm => {
-                format!("System announcements from {PRODUCT_NAME} staff. You can't reply here.")
+                tf!(
+                    "System announcements from {productName} staff. You can't reply here.",
+                    productName = PRODUCT_NAME
+                )
             }
-            Self::TimedOut { .. } => "You're timed out. Messaging, reactions, and voice are \
-                                      paused until the timeout expires."
-                .to_owned(),
+            Self::TimedOut { .. } => t(msg!(
+                "You're timed out. Messaging, reactions, and voice are paused until the timeout \
+                 expires."
+            ))
+            .to_owned(),
             Self::ThreadLocked => ThreadNotice::Locked.text().to_owned(),
-            Self::AnnouncementFollow { .. } => {
-                "Follow to get these announcements in a channel you choose.".to_owned()
-            }
-            Self::NoPermission => CANNOT_SEND_PLACEHOLDER.to_owned(),
+            Self::AnnouncementFollow { .. } => t(msg!(
+                "Follow to get these announcements in a channel you choose."
+            ))
+            .to_owned(),
+            Self::NoPermission => t(CANNOT_SEND_PLACEHOLDER).to_owned(),
         }
     }
 
@@ -347,11 +363,11 @@ pub enum BarrierAction {
 impl BarrierAction {
     /// The button's label.
     #[must_use]
-    pub const fn label(self) -> &'static str {
-        match self {
-            Self::Unblock { .. } => "Unblock",
-            Self::Follow { .. } => "Follow",
-        }
+    pub fn label(self) -> &'static str {
+        t(match self {
+            Self::Unblock { .. } => msg!("Unblock"),
+            Self::Follow { .. } => msg!("Follow"),
+        })
     }
 
     /// What the button sends.
@@ -501,11 +517,11 @@ pub fn composer_context(app: &App, channel: Snowflake) -> ComposerContext {
         Some(Barrier::NoPermission | Barrier::TimedOut { .. })
     );
     let placeholder = match post {
-        Some(post) => Some(format!(
-            "Send a message in \"{}\"",
-            crate::channel_name::plain(post.name.as_deref().unwrap_or_default())
+        Some(post) => Some(tf!(
+            "Send a message in \"{name}\"",
+            name = &*crate::channel_name::plain(post.name.as_deref().unwrap_or_default())
         )),
-        None => disabled.then(|| CANNOT_SEND_PLACEHOLDER.to_owned()),
+        None => disabled.then(|| t(CANNOT_SEND_PLACEHOLDER).to_owned()),
     };
     ComposerContext {
         channel_id: channel,

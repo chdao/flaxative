@@ -14,6 +14,7 @@ use flaxative_core::chat::EmojiRef as CoreEmoji;
 use flaxative_core::selectors::{EmojiCell, EmojiPickerModel, SectionIcon};
 use flaxative_core::{App, Auth};
 use flaxative_emoji::{Category, SkinTone};
+use flaxative_i18n::{Arg, msg, t, t_rich};
 use fluxer_proto::{Endpoints, Snowflake};
 use iced::widget::scrollable::{Direction, Scrollbar};
 use iced::widget::text::Wrapping;
@@ -69,11 +70,11 @@ pub const INSPECTOR_EMOJI: f32 = 32.0;
 pub const SKIN_BUTTON: f32 = 24.0;
 
 /// `FIND_THE_EMOJI_OF_YOUR_DREAMS_DESCRIPTOR`.
-pub const PLACEHOLDER: &str = "Find the emoji of your dreams";
+pub const PLACEHOLDER: &str = msg!("Find the emoji of your dreams");
 /// `NO_EMOJIS_MATCH_YOUR_SEARCH_DESCRIPTOR`.
-pub const NO_MATCH: &str = "No emojis match that search";
+pub const NO_MATCH: &str = msg!("No emojis match that search");
 /// `FREQUENTLY_USED_DESCRIPTOR`, the rail's tooltip.
-pub const FREQUENTLY_USED: &str = "Frequently used";
+pub const FREQUENTLY_USED: &str = msg!("Frequently used");
 
 /// `getEmojiGridColumns`: as many 48 px cells as fit, at least 5; 9 before the width is
 /// known.
@@ -519,7 +520,7 @@ pub fn search_bar<'a>(
         let model = super::emoji_model(app, state);
         hovered(&model, &state.emoji).map(names_string)
     });
-    let placeholder = model_hover.unwrap_or_else(|| PLACEHOLDER.to_owned());
+    let placeholder = model_hover.unwrap_or_else(|| t(PLACEHOLDER).to_owned());
     let field = search_field_with(
         &placeholder,
         &state.emoji.query,
@@ -961,14 +962,22 @@ pub fn inspector_row<'a, M: 'a>(
     ]
     .spacing(2.0);
     if let Some(source) = source {
+        // The original's words are not in its catalogue; the client's own message.
+        let [before, guild, after] = crate::screens::main::modals::around_tag(t_rich(
+            msg!("from <0>{guildName}</0>"),
+            &[("guildName", Arg::Text(&source))],
+        ));
+        let muted = |content: String| {
+            text(content).size(12.0).style(|theme: &Theme| text::Style {
+                color: Some(theme.colors().text_primary_muted),
+            })
+        };
         lines = lines.push(
-            row![
-                text("from ").size(12.0).style(|theme: &Theme| text::Style {
-                    color: Some(theme.colors().text_primary_muted),
-                }),
-                text(source).size(12.0).font(FONT_SANS_SEMIBOLD),
-            ]
-            .align_y(Center),
+            row![]
+                .push((!before.is_empty()).then(|| muted(before)))
+                .push(text(guild).size(12.0).font(FONT_SANS_SEMIBOLD))
+                .push((!after.is_empty()).then(|| muted(after)))
+                .align_y(Center),
         );
     }
     row![picture, lines].spacing(8.0).align_y(Center).into()
@@ -1071,7 +1080,7 @@ pub fn view<'a>(
         .iter()
         .all(|section| section.items.is_empty());
     let scroller: Element<'a, PickerMessage> = if empty {
-        empty_state(NO_MATCH, None)
+        empty_state(t(NO_MATCH), None)
     } else {
         scrollable(container(list).padding([0.0, super::LIST_PADDING_X]))
             .id(grid_id(Tab::Emojis))
@@ -1096,7 +1105,7 @@ pub fn view<'a>(
         .into_iter()
         .map(|(index, icon)| {
             let label = match icon {
-                SectionIcon::FrequentlyUsed => FREQUENTLY_USED.to_owned(),
+                SectionIcon::FrequentlyUsed => t(FREQUENTLY_USED).to_owned(),
                 _ => model.sections[index].label.clone(),
             };
             (index, icon, label)

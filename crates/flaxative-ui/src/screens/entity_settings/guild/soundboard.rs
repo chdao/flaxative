@@ -50,6 +50,7 @@ use flaxative_core::admin::guild::GuildTab;
 use flaxative_core::selectors::{SoundboardTabModel, SoundboardTabRow, guild_soundboard_tab};
 use flaxative_core::voice::{MAX_SOUND_BYTES, SoundsStatus};
 use flaxative_core::{App, UserAction};
+use flaxative_i18n::{Direction, msg, t, tf};
 use fluxer_proto::Snowflake;
 use iced::widget::text::{LineHeight, Wrapping};
 use iced::widget::{
@@ -69,31 +70,33 @@ use crate::theme::{Theme, palette};
 use crate::widgets::text_input::synced;
 use crate::widgets::tooltip::tooltip_for;
 
-pub const SEARCH_SOUNDS: &str = "Search sounds";
-pub const SOUND_SLOTS: &str = "Sound slots";
-pub const UPLOAD_SOUND: &str = "Upload sound";
-pub const DROP_SOUND: &str = "Drag and drop an audio file here (one at a time)";
-pub const NO_SOUND_SLOTS: &str = "No sound slots available";
+pub const SEARCH_SOUNDS: &str = msg!("Search sounds");
+pub const SOUND_SLOTS: &str = msg!("Sound slots");
+pub const UPLOAD_SOUND: &str = msg!("Upload sound");
+pub const DROP_SOUND: &str = msg!("Drag and drop an audio file here (one at a time)");
+pub const NO_SOUND_SLOTS: &str = msg!("No sound slots available");
 pub const NO_SOUND_SLOTS_BODY: &str =
-    "You've reached the maximum number of sounds. Delete some existing sounds to make room.";
-pub const NO_SOUNDS: &str = "No sounds yet";
+    msg!("You've reached the maximum number of sounds. Delete some existing sounds to make room.");
+pub const NO_SOUNDS: &str = msg!("No sounds yet");
 pub const NO_SOUNDS_BODY: &str =
-    "Upload short clips that members can play for everyone in voice channels.";
-pub const NO_SOUNDS_FOUND: &str = "No sounds found";
-pub const NO_SOUNDS_FOUND_BODY: &str = "No sounds found matching your search.";
-pub const FAILED_TO_LOAD: &str = "Failed to load sounds";
-pub const FAILED_TO_LOAD_BODY: &str = "There was an error loading the sounds. Try again.";
-pub const TRY_AGAIN: &str = "Try again";
-pub const COULD_NOT_DELETE: &str = "Couldn't delete this sound";
+    msg!("Upload short clips that members can play for everyone in voice channels.");
+pub const NO_SOUNDS_FOUND: &str = msg!("No sounds found");
+pub const NO_SOUNDS_FOUND_BODY: &str = msg!("No sounds found matching your search.");
+pub const FAILED_TO_LOAD: &str = msg!("Failed to load sounds");
+pub const FAILED_TO_LOAD_BODY: &str = msg!("There was an error loading the sounds. Try again.");
+pub const TRY_AGAIN: &str = msg!("Try again");
+pub const COULD_NOT_DELETE: &str = msg!("Couldn't delete this sound");
 pub const TRY_AGAIN_IN_A_MOMENT: &str = flaxative_core::admin::bans::TRY_AGAIN_IN_A_MOMENT;
 
 /// "Sounds can be up to {maxSeconds} seconds long and must be {maxSize} or smaller. …".
 #[must_use]
 pub fn requirements() -> String {
-    format!(
-        "Sounds can be up to {} seconds long and must be {} or smaller. MP3, OGG, M4A, and WAV files work. You can trim longer files before uploading.",
-        trimmer::SOUNDBOARD.max.as_secs(),
-        trimmer::size_limit(MAX_SOUND_BYTES)
+    tf!(
+        msg!(
+            "Sounds can be up to {maxSeconds} seconds long and must be {maxSize} or smaller. MP3, OGG, M4A, and WAV files work. You can trim longer files before uploading."
+        ),
+        maxSeconds = trimmer::SOUNDBOARD.max.as_secs(),
+        maxSize = trimmer::size_limit(MAX_SOUND_BYTES)
     )
 }
 
@@ -116,9 +119,14 @@ pub fn details(duration_ms: u64, volume: f64, uploader: Option<&str>) -> String 
         format!("{seconds:.1}s")
     };
     let percent = (volume.clamp(0.0, 1.0) * 100.0).round();
-    let mut line = format!("{seconds} · {percent:.0}% volume");
+    let mut line = tf!(
+        msg!("{duration} · {volume} volume"),
+        duration = seconds,
+        volume = format!("{percent:.0}%")
+    );
     if let Some(name) = uploader {
-        line.push_str(&format!(" · Uploaded by {name}"));
+        line.push_str(" · ");
+        line.push_str(&tf!(msg!("Uploaded by {name}"), name = name));
     }
     line
 }
@@ -126,17 +134,17 @@ pub fn details(duration_ms: u64, volume: f64, uploader: Option<&str>) -> String 
 /// The tooltips of a row's buttons.
 #[must_use]
 pub fn preview_label(name: &str) -> String {
-    format!("Preview {name}")
+    tf!(msg!("Preview {name}"), name = name)
 }
 
 #[must_use]
 pub fn edit_label(name: &str) -> String {
-    format!("Edit {name}")
+    tf!(msg!("Edit {name}"), name = name)
 }
 
 #[must_use]
 pub fn delete_label(name: &str) -> String {
-    format!("Delete {name}")
+    tf!(msg!("Delete {name}"), name = name)
 }
 
 /// `.container { gap: 1rem }`.
@@ -406,9 +414,9 @@ pub fn alert(state: &State, app: &App) -> Option<confirm::ConfirmModel> {
     // Only on the tab, while it shows.
     open_guild(app)?;
     let (title, body) = if state.no_slots {
-        (NO_SOUND_SLOTS, NO_SOUND_SLOTS_BODY)
+        (t(NO_SOUND_SLOTS), t(NO_SOUND_SLOTS_BODY))
     } else if app.voice.soundboard.delete_failures != state.seen_delete_failures {
-        (COULD_NOT_DELETE, TRY_AGAIN_IN_A_MOMENT)
+        (t(COULD_NOT_DELETE), t(TRY_AGAIN_IN_A_MOMENT))
     } else {
         return None;
     };
@@ -417,7 +425,7 @@ pub fn alert(state: &State, app: &App) -> Option<confirm::ConfirmModel> {
         message: None,
         title: title.to_owned(),
         body: body.to_owned(),
-        primary: confirm::CLOSE.to_owned(),
+        primary: t(confirm::CLOSE).to_owned(),
         danger: false,
         shift_tip: false,
         preview: false,
@@ -506,18 +514,18 @@ pub fn view<'a>(
             page = page.push(invite_list::slate(
                 IconName::WarningCircle,
                 &flaxative_core::admin::bans::Notice {
-                    title: Some(FAILED_TO_LOAD),
-                    description: FAILED_TO_LOAD_BODY,
+                    title: Some(t(FAILED_TO_LOAD)),
+                    description: t(FAILED_TO_LOAD_BODY),
                 },
-                Some((TRY_AGAIN, Message::Retry)),
+                Some((t(TRY_AGAIN), Message::Retry)),
             ));
         }
         Some(SoundsStatus::Loaded) if model.count == 0 => {
             page = page.push(invite_list::slate(
                 IconName::MusicNotes,
                 &flaxative_core::admin::bans::Notice {
-                    title: Some(NO_SOUNDS),
-                    description: NO_SOUNDS_BODY,
+                    title: Some(t(NO_SOUNDS)),
+                    description: t(NO_SOUNDS_BODY),
                 },
                 None,
             ));
@@ -526,8 +534,8 @@ pub fn view<'a>(
             page = page.push(invite_list::slate(
                 IconName::MagnifyingGlass,
                 &flaxative_core::admin::bans::Notice {
-                    title: Some(NO_SOUNDS_FOUND),
-                    description: NO_SOUNDS_FOUND_BODY,
+                    title: Some(t(NO_SOUNDS_FOUND)),
+                    description: t(NO_SOUNDS_FOUND_BODY),
                 },
                 None,
             ));
@@ -546,7 +554,7 @@ pub fn view<'a>(
 
 /// The search field with its glass (`Input leftIcon`).
 fn search<'a>(query: &str) -> Element<'a, Message> {
-    let field = synced(SEARCH_SOUNDS, query)
+    let field = synced(t(SEARCH_SOUNDS), query)
         .on_input(Message::Search)
         .padding(Padding {
             top: 10.0,
@@ -591,7 +599,7 @@ fn slot_info<'a>(model: &SoundboardTabModel) -> Element<'a, Message> {
                 .style(|theme: &Theme, _| svg::Style {
                     color: Some(theme.colors().text_on_brand_primary),
                 }),
-            text(UPLOAD_SOUND)
+            text(t(UPLOAD_SOUND))
                 .size(14)
                 .line_height(Pixels(20.0))
                 .font(FONT_SANS_SEMIBOLD),
@@ -606,7 +614,7 @@ fn slot_info<'a>(model: &SoundboardTabModel) -> Element<'a, Message> {
     .style(palette::button::primary);
     let header = row![
         column![
-            text(SOUND_SLOTS)
+            text(t(SOUND_SLOTS))
                 .size(SLOTS_TITLE)
                 .line_height(Pixels(20.0))
                 .font(FONT_SANS_SEMIBOLD)
@@ -662,6 +670,16 @@ fn dashed_svg(width: f32, height: f32) -> String {
     )
 }
 
+/// `label` centred by its own alignment in a left-to-right language, exactly as before; in a
+/// right-to-left one by the column around it, since `align_x(Center)` on a one-line
+/// right-to-left text draws nothing in iced 0.14 (i18n plan Task 9).
+fn centred_text<'a>(label: iced::widget::Text<'a, Theme>) -> Element<'a, Message> {
+    match flaxative_i18n::direction() {
+        Direction::Ltr => label.align_x(Center).into(),
+        Direction::Rtl => label.into(),
+    }
+}
+
 /// `UploadDropZone`: the dashed box that says a file can be dropped, lit while one is
 /// dragged over the window.
 fn drop_zone<'a>(dragging: bool) -> Element<'a, Message> {
@@ -672,11 +690,12 @@ fn drop_zone<'a>(dragging: bool) -> Element<'a, Message> {
             .style(|theme: &Theme, _| svg::Style {
                 color: Some(theme.colors().text_primary_muted),
             }),
-        text(DROP_SOUND)
-            .size(14)
-            .line_height(Pixels(20.0))
-            .align_x(Center)
-            .style(muted),
+        centred_text(
+            text(t(DROP_SOUND))
+                .size(14)
+                .line_height(Pixels(20.0))
+                .style(muted)
+        ),
     ]
     .spacing(8)
     .align_x(Center);

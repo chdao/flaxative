@@ -1,0 +1,97 @@
+Search settings…
+YOUR ACCOUNT
+Profile
+Account
+Accounts
+Privacy
+Connections
+Authorized apps
+Blocked users
+Devices
+APP SETTINGS
+Appearance
+Themes
+Notifications
+Chat
+Voice & video
+Accessibility
+Language
+Shortcuts
+Desktop app
+Advanced
+DEVELOPER
+Applications
+Voice & video
+Input and output
+Input device
+Output device
+Sounds and streams output device
+Every sound except voices: streams, call and notification sounds, soundboard, videos.
+Volume
+Input volume
+100%
+Output volume
+100%
+Voice processing
+Recommended. Cleans up your mic for clear speech.
+Sends your audio untouched. Best if you're using external audio software.
+Adjust each setting yourself: noise suppression, echo cancellation, and gain.
+Push-to-talk
+While push-to-talk is on, your shortcut controls your microphone, so the mute button is disabled.
+Shortcut
+Release delay
+Keep transmitting briefly after release.
+Auto-set activity threshold
+Activity threshold
+50%
+Noise suppression
+Stereo microphone
+Sends both channels of a stereo microphone. Needs all processing off and a channel at 64 kbps or higher.
+Echo cancellation
+Automatic gain control
+Evens out your mic volume so you are not too quiet.
+Mic test
+Entrance sound
+Custom entrance sounds are not enabled on this instance.
+Soundboard
+Play soundboard sounds
+Hear sounds that people play from the soundboard in your voice channel.
+Soundboard volume
+100%
+Voice channels
+Show connection IDs
+Show the ID of each voice connection next to people in calls and in voice channels. With it off, each device is named by its type instead.
+Video
+No camera found
+Connect a camera and try again.
+Mirror camera
+Camera quality
+Screen share quality
+Frame rate
+This instance currently allows screen sharing up to 720p at 30 FPS.
+Set by the Screen share preset. Picking a value here switches to Custom.
+Advanced video settings
+Open advanced media settings
+Overlay
+Show a voice overlay over games
+A small panel shows who is in your call and who is talking while another app is in front.
+Position
+Size
+Opacity
+85%
+Horizontal offset
+0 px
+Vertical offset
+0 px
+Show
+When
+Show myself
+Show camera and stream marks
+Show when someone joins or leaves
+Show in screen captures
+When off, the overlay hides while you share a screen from Flaxative; on Wayland, during every share, since the system picker does not say whether you chose a screen or a window. When on, it stays, and viewers of a whole-screen share see it; window shares never include it. On Linux, other apps that record your whole screen will include the overlay.
+Show a preview
+Toggle with Ctrl+Shift+O
+Change in Shortcuts
+Other settings
+Not available in Flaxative yet.

@@ -63,6 +63,7 @@ use flaxative_core::invites::{
 use flaxative_core::menus::{MenuItem, MenuModel};
 use flaxative_core::template_import::{PlanChannel, PlanRole};
 use flaxative_core::{AddGuildAction, AddGuildStep, App, UserAction};
+use flaxative_i18n::{msg, t, tf};
 use iced::widget::image::Handle;
 use iced::widget::text::{LineHeight, Span};
 use iced::widget::{Space, button, column, container, image, row, scrollable, span, svg, text};
@@ -83,10 +84,10 @@ use crate::widgets::text_input::{field, synced};
 use crate::widgets::{button as buttons, modal};
 
 /// `CREATE_OR_JOIN_A_COMMUNITY_DESCRIPTOR`: the add button's label and tooltip.
-pub const TOOLTIP: &str = "Create or join a community";
+pub const TOOLTIP: &str = msg!("Create or join a community");
 /// The add button's menu rows (`CREATE_COMMUNITY_DESCRIPTOR`, `JOIN_COMMUNITY_DESCRIPTOR`).
-const CREATE_COMMUNITY: &str = "Create community";
-const JOIN_COMMUNITY: &str = "Join community";
+const CREATE_COMMUNITY: &str = msg!("Create community");
+const JOIN_COMMUNITY: &str = msg!("Join community");
 
 /// `.iconText { height: 1.25rem; width: 1.25rem }`: the add button's bold plus.
 const PLUS_ICON: f32 = 20.0;
@@ -311,12 +312,12 @@ pub fn menu() -> MenuModel {
         groups: vec![vec![
             MenuItem::action(
                 "create-community",
-                CREATE_COMMUNITY,
+                t(CREATE_COMMUNITY),
                 UserAction::AddGuild(AddGuildAction::Open(AddGuildStep::Create)),
             ),
             MenuItem::action(
                 "join-community",
-                JOIN_COMMUNITY,
+                t(JOIN_COMMUNITY),
                 UserAction::AddGuild(AddGuildAction::Open(AddGuildStep::Join)),
             ),
         ]],
@@ -627,8 +628,9 @@ pub fn over<'a, M: Clone + 'a>(
         // "Crop community icon" over the modal (#604).
         Some(open) => {
             let crop_wrap = wrap.clone();
-            let card = group_settings::crop_view_titled(&open.crop, CROP_TITLE, CROP_DESCRIPTION)
-                .map(move |message| crop_wrap(Message::Crop(message)));
+            let card =
+                group_settings::crop_view_titled(&open.crop, t(CROP_TITLE), t(CROP_DESCRIPTION))
+                    .map(move |message| crop_wrap(Message::Crop(message)));
             modal::over(
                 screen,
                 card,
@@ -866,10 +868,11 @@ fn tile<'a>(icon: IconName, label: &str, step: AddGuildStep) -> Element<'a, Mess
     });
     let content = column![
         disc,
-        text(label.to_owned())
-            .size(TILE_LABEL)
-            .font(FONT_SANS_SEMIBOLD)
-            .align_x(Center),
+        super::centre_lines(
+            text(label.to_owned())
+                .size(TILE_LABEL)
+                .font(FONT_SANS_SEMIBOLD)
+        ),
     ]
     .spacing(TILE_GAP)
     .align_x(Center);
@@ -961,9 +964,9 @@ fn import_preview<'a>(
         list = list.push(channel_row(channel));
     }
     if preview.channels.len() > LIST_ROWS_MAX {
-        list = list.push(small_text(format!(
-            "and {} more",
-            preview.channels.len() - LIST_ROWS_MAX
+        list = list.push(small_text(tf!(
+            msg!("and {remainingCount} more"),
+            remainingCount = preview.channels.len() - LIST_ROWS_MAX
         )));
     }
     if !preview.roles.is_empty() {
@@ -973,9 +976,9 @@ fn import_preview<'a>(
             list = list.push(role_row(role));
         }
         if preview.roles.len() > LIST_ROWS_MAX {
-            list = list.push(small_text(format!(
-                "and {} more",
-                preview.roles.len() - LIST_ROWS_MAX
+            list = list.push(small_text(tf!(
+                msg!("and {remainingCount} more"),
+                remainingCount = preview.roles.len() - LIST_ROWS_MAX
             )));
         }
     }

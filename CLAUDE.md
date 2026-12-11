@@ -50,9 +50,26 @@ lists the sub-projects and their order. The server is never changed from this re
   injects a host (`Services::window_host`), and the UI calls it only from the window lifecycle:
   `opened` with the window's raw handles (through `window::run`) when the window opens, `closed`
   before it closes, so `flaxative-platform` can put the badge on the window and activate it.
+  Spellcheck (i18n spec §8.5): `flaxative-ui` defines `spell::Speller`, `apps/flaxative`
+  implements it over `flaxative-spell` and the dictionary store and injects it
+  (`Services::speller`), and the UI calls it only through `iced::Task::perform`
+  (`Shell::follow_spelling`); its futures parse and suggest off the UI thread, never while
+  polled on the executor, and the draft's text it is given never leaves the machine.
   Images and frames are view data and stay out of `flaxative-core`. Do not add
   another I/O path to `flaxative-ui`.
 - `fluxer-api` / `fluxer-gateway`: transport only; they do not interpret data.
+- `flaxative-i18n`: the interface language (i18n spec §5). No I/O: `msg!`, `t`/`tc`, the
+  original's 44 locales and their rules, the catalogues compiled from `locales/*.po` by
+  `build.rs` and embedded. The language is process-wide and **only `apps/flaxative` sets it**
+  (`set_language`); `flaxative-core` and `flaxative-ui` only read it, so their output depends on
+  the store and the language. Tests use the thread-scoped `with_language`/`with_catalogue` and
+  never set the process value. Constants hold English source text; whoever displays one calls
+  `t`. Never store translated text in settings or drafts.
+- `flaxative-spell`: the spellcheck engine (i18n spec §8.2). No I/O: `Dictionary` (`spellbook`
+  over a Hunspell pair the caller has read and verified), `Checker`, `words`, `detect`, the
+  original's table of 39 dictionaries and the bundled English one. Parsing and suggesting take
+  up to a second: call them off the UI thread only (in `flaxative-ui`, through
+  `spell::Speller`). No word or text it is given ever leaves the machine.
 - Every crate has a `README.md` answering: what it does, how to use it, what it depends on.
   Update it when the answer changes.
 
@@ -69,6 +86,10 @@ lists the sub-projects and their order. The server is never changed from this re
   status current. `cargo xtask parity-check` fails CI on missing entries.
 - New dependencies only via a task that names them; `cargo deny` must stay green.
 - Server data must never panic the client.
+- Strings: a text shown to the user is marked with `msg!` and displayed through `t`;
+  `cargo xtask i18n check` fails on an unmarked one in a migrated file. A literal that is not
+  shown (a key, a protocol word, a font name) goes in `tools/i18n/not-text.toml` with a
+  one-word reason (`tools/i18n/README.md`).
 
 ## Issue tracking (Forgejo)
 

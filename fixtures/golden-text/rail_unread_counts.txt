@@ -1,0 +1,26 @@
+AR
+TN
+3
+FT
+42
+F
+99+
+P
+7
+2
+BR
+L
+H
+Lounge
+general
+Charlie
+Online
+general
+Search messages
+
+Message #general
+Online — 2
+ada
+Charlie
+Offline — 1
+relay

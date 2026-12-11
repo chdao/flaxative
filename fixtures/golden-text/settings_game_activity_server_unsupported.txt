@@ -1,0 +1,42 @@
+Search settings…
+YOUR ACCOUNT
+Profile
+Account
+Accounts
+Privacy
+Connections
+Authorized apps
+Blocked users
+Devices
+APP SETTINGS
+Appearance
+Themes
+Notifications
+Chat
+Voice & video
+Accessibility
+Language
+Shortcuts
+Desktop app
+Advanced
+DEVELOPER
+Applications
+Game activity
+Detect the games I run
+Flaxative looks at the programs you are running on this computer to see whether one is a game. Nothing leaves this computer unless the next switch is on.
+Show what I'm playing to others
+Others see 'Playing <game>' and since when. Nothing else is sent.
+This server does not support game activity. Games are still detected for the stream button and the overlay.
+Show how long I've been playing
+Now
+Example Quest
+25:07
+Games
+Example Quest
+Steam
+Show as activity
+Add a game
+Stream button
+Offer 'Stream <game>' while I'm in a voice channel
+Stream with
+People using the web app don't see game activity yet.

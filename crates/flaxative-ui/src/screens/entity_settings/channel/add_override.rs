@@ -25,6 +25,7 @@ use flaxative_core::admin::overwrites::{
     AddMemberRow, AddOverrideModel, AddRoleRow, MEMBERS, NO_MATCHES, ROLES, SEARCH_ROLES_OR_MEMBERS,
 };
 use flaxative_core::{App, user_avatar};
+use flaxative_i18n::{msg, t};
 use fluxer_proto::Snowflake;
 use iced::widget::text::Wrapping;
 use iced::widget::{Column, button, column, container, row, scrollable, space, svg, text};
@@ -42,7 +43,7 @@ use crate::widgets::avatar;
 
 /// `SEARCHING_DESCRIPTOR` of the fork (`Searching...`): the empty list while the server
 /// search is on its way.
-pub const SEARCHING: &str = "Searching...";
+pub const SEARCHING: &str = msg!("Searching...");
 /// The popout's search field, focused when it opens (`autoFocus`).
 pub const SEARCH_ID: &str = "add-override-search";
 
@@ -103,7 +104,7 @@ pub fn view<'a>(
     width: f32,
 ) -> Element<'a, Message> {
     let search = container(permission_list::search_with_id(
-        SEARCH_ROLES_OR_MEMBERS,
+        t(SEARCH_ROLES_OR_MEMBERS),
         &model.query,
         Some(SEARCH_ID),
         Message::Search,
@@ -114,11 +115,14 @@ pub fn view<'a>(
     });
     let mut sections = Column::new().spacing(LIST_GAP).width(Fill);
     if !model.roles.is_empty() {
-        sections = sections.push(section(ROLES, model.roles.iter().map(role_item).collect()));
+        sections = sections.push(section(
+            t(ROLES),
+            model.roles.iter().map(role_item).collect(),
+        ));
     }
     if !model.members.is_empty() {
         sections = sections.push(section(
-            MEMBERS,
+            t(MEMBERS),
             model
                 .members
                 .iter()
@@ -127,11 +131,11 @@ pub fn view<'a>(
         ));
     }
     let list: Element<'a, Message> = if model.roles.is_empty() && model.members.is_empty() {
-        empty(if model.searching {
+        empty(t(if model.searching {
             SEARCHING
         } else {
             NO_MATCHES
-        })
+        }))
     } else {
         scrollable(sections)
             .height(iced::Length::Shrink)

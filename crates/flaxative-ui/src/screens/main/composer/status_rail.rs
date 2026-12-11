@@ -7,6 +7,7 @@ use flaxative_core::media_urls::default_avatar_index;
 use flaxative_core::selectors::composer::Slowmode;
 use flaxative_core::selectors::members::display_name;
 use flaxative_core::{App, Avatar, typing_users};
+use flaxative_i18n::{msg, t, tf};
 use fluxer_proto::Snowflake;
 use iced::widget::tooltip::Position;
 use iced::widget::{container, row, space, svg, text};
@@ -48,7 +49,7 @@ const TYPING_AVATAR_GAP: f32 = 6.0;
 
 /// What the typing line says about more people than that
 /// (`fork:fluxer_app/src/features/typing/utils/TypingTierText.ts`).
-pub const SEVERAL_PEOPLE_ARE_TYPING: &str = "Several people are typing...";
+pub const SEVERAL_PEOPLE_ARE_TYPING: &str = msg!("Several people are typing...");
 
 /// The typing line for the people typing, by display name: "Ada is typing...", "Ada and Bob
 /// are typing...", "Ada, Bob and Cy are typing...", then [`SEVERAL_PEOPLE_ARE_TYPING`].
@@ -57,10 +58,15 @@ pub const SEVERAL_PEOPLE_ARE_TYPING: &str = "Several people are typing...";
 pub fn typing_summary(names: &[String]) -> Option<String> {
     match names {
         [] => None,
-        [a] => Some(format!("{a} is typing...")),
-        [a, b] => Some(format!("{a} and {b} are typing...")),
-        [a, b, c] => Some(format!("{a}, {b} and {c} are typing...")),
-        _ => Some(SEVERAL_PEOPLE_ARE_TYPING.to_owned()),
+        [a] => Some(tf!(msg!("{a} is typing..."), a = a)),
+        [a, b] => Some(tf!(msg!("{a} and {b} are typing..."), a = a, b = b)),
+        [a, b, c] => Some(tf!(
+            msg!("{a}, {b} and {c} are typing..."),
+            a = a,
+            b = b,
+            c = c
+        )),
+        _ => Some(t(SEVERAL_PEOPLE_ARE_TYPING).to_owned()),
     }
 }
 
@@ -133,34 +139,42 @@ pub fn format_time(seconds: u32) -> String {
 }
 
 /// `formatSlowmodeDuration` in English: "5s", "2m", "2m 30s", "1h", "1h 5m", "2d" as
-/// `Intl.NumberFormat` writes short units ("5 sec", "2 min", "1 hr", "2 days").
+/// `Intl.NumberFormat` writes short units ("5 sec", "2 min", "1 hr", "2 days"); the client's
+/// own messages, in the interface language.
 #[must_use]
 pub fn format_duration(seconds: u32) -> String {
     let seconds = seconds.max(1);
     if seconds < 60 {
-        format!("{seconds} sec")
+        tf!(msg!("{seconds} sec"), seconds = seconds)
     } else if seconds < 3600 {
         let (minutes, rest) = (seconds / 60, seconds % 60);
         if rest == 0 {
-            format!("{minutes} min")
+            tf!(msg!("{minutes} min"), minutes = minutes)
         } else {
-            format!("{minutes} min {rest} sec")
+            tf!(
+                msg!("{minutes} min {rest} sec"),
+                minutes = minutes,
+                rest = rest
+            )
         }
     } else if seconds < 86_400 {
         let hours = seconds / 3600;
         let minutes = (seconds % 3600 + 30) / 60;
         if minutes == 0 {
-            format!("{hours} hr")
+            tf!(msg!("{hours} hr"), hours = hours)
         } else {
-            format!("{hours} hr {minutes} min")
+            tf!(
+                msg!("{hours} hr {minutes} min"),
+                hours = hours,
+                minutes = minutes
+            )
         }
     } else {
         let days = (seconds + 43_200) / 86_400;
-        if days == 1 {
-            "1 day".to_owned()
-        } else {
-            format!("{days} days")
-        }
+        tf!(
+            msg!("{days, plural, one {# day} other {# days}}"),
+            days = days
+        )
     }
 }
 
@@ -168,18 +182,24 @@ pub fn format_duration(seconds: u32) -> String {
 #[must_use]
 pub fn slowmode(slowmode: Slowmode, rate: u32, immune: bool) -> SlowmodeView {
     let duration = format_duration(rate);
-    let tooltip = if immune {
-        format!("Slowmode is set to {duration}, but you are immune.")
-    } else if slowmode.active {
-        format!("Slowmode is set to {duration}. Wait before sending another message.")
-    } else {
-        format!("Slowmode is set to {duration} for this channel.")
-    };
+    let tooltip = tf!(
+        if immune {
+            msg!("Slowmode is set to {durationLabel}, but you are immune.")
+        } else if slowmode.active {
+            msg!("Slowmode is set to {durationLabel}. Wait before sending another message.")
+        } else {
+            msg!("Slowmode is set to {durationLabel} for this channel.")
+        },
+        durationLabel = duration
+    );
     SlowmodeView {
         label: if slowmode.active {
-            format!("Slowmode is active ({})", format_time(slowmode.remaining_s))
+            tf!(
+                msg!("Slowmode is active ({remaining})"),
+                remaining = format_time(slowmode.remaining_s)
+            )
         } else {
-            "Slowmode is enabled".to_owned()
+            t(msg!("Slowmode is enabled")).to_owned()
         },
         active: slowmode.active,
         tooltip,

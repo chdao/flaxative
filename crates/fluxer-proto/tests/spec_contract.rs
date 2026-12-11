@@ -105,14 +105,13 @@ const CONTRACTS: &[Contract] = &[
         not_modelled: &[], not_in_spec: &[]),
     contract!(Guild => "GuildResponse",
         fixture: ("guild.json", ""),
-        // Splash alignment, badges, mature content and disabled operations: sub-project 10
-        // or not shown (server administration spec §16).
+        // Splash alignment, badges, the legacy NSFW level and disabled operations:
+        // sub-project 10 or not shown (server administration spec §16). `nsfw` and the
+        // content warning are read for a channel's 18+ and content warning sections.
         not_modelled: &[
             "splash_card_alignment",
             "badge_ids",
             "nsfw_level",
-            "nsfw",
-            "content_warning_level",
             "disabled_operations",
         ],
         // Gateway state of the fork's `Guild` interface (READY / GUILD_CREATE).
@@ -482,6 +481,8 @@ fn spec_contract_new_request_types() {
         default_hide_muted_channels: Some(true),
         afk_timeout: Some(600),
         theme: Some(fluxer_proto::Theme::Coal),
+        locale: Some("fr".to_owned()),
+        regional_format: Some(fluxer_proto::RegionalFormat::Tag("fr-CA".to_owned())),
         time_format: Some(fluxer_proto::TimeFormat::TwelveHour),
         timestamp_format: Some(fluxer_proto::TimestampFormat::Iso8601),
         developer_mode: Some(true),
@@ -2121,6 +2122,31 @@ fn spec_contract_channel_admin_types() {
         voice_connection_limit: Some(5),
         rtc_region: Some(None),
         permission_overwrites: Some(vec![overwrite.clone()]),
+        ..ChannelUpdateRequest::default()
+    };
+    // A forum's Overview (`ForumOverviewTab.onSubmit`), and a media channel's (no layout).
+    let forum = ChannelUpdateRequest {
+        name: Some("a".to_owned()),
+        topic: Some(None),
+        rate_limit_per_user: Some(5),
+        nsfw_override: Some(None),
+        content_warning_level: Some(fluxer_proto::ContentWarningLevel::ContentWarning),
+        content_warning_text: Some(Some("w".to_owned())),
+        default_reaction_emoji: Some(Some(fluxer_proto::models::DefaultReaction {
+            emoji_id: None,
+            emoji_name: Some("👍".to_owned()),
+        })),
+        default_sort_order: Some(fluxer_proto::ForumSortOrder::CreationTime),
+        default_forum_layout: Some(fluxer_proto::ForumLayout::Grid),
+        flags: Some(16),
+        default_auto_archive_duration: Some(4320),
+        default_thread_rate_limit_per_user: Some(30),
+        ..ChannelUpdateRequest::default()
+    };
+    let media = ChannelUpdateRequest {
+        default_forum_layout: None,
+        flags: Some(16 | (1 << 15)),
+        ..forum.clone()
     };
     for (model, request) in [
         ("text", &text),
@@ -2128,6 +2154,8 @@ fn spec_contract_channel_admin_types() {
         ("link", &link),
         ("overrides", &overrides),
         ("everything", &everything),
+        ("forum", &forum),
+        ("media", &media),
     ] {
         let body = to(request);
         let keys: Vec<&str> = body
@@ -2137,6 +2165,11 @@ fn spec_contract_channel_admin_types() {
             .map(String::as_str)
             .collect();
         let fits = branches.iter().any(|branch| {
+            // A branch may be a reference (the forum and media bodies).
+            let branch = branch["$ref"]
+                .as_str()
+                .and_then(|name| name.strip_prefix("#/components/schemas/"))
+                .map_or(branch, |name| &schemas[name]);
             let properties = schema_properties(branch);
             keys.iter().all(|key| properties.contains(key))
         });
@@ -2146,6 +2179,16 @@ fn spec_contract_channel_admin_types() {
             ));
         }
     }
+    check(
+        "ForumTagRequest",
+        &schemas["ForumTagRequest"],
+        &to(&fluxer_proto::models::ForumTagRequest {
+            name: "Question".to_owned(),
+            moderated: true,
+            emoji_id: None,
+            emoji_name: Some("❓".to_owned()),
+        }),
+    );
     let with_overwrites = branches
         .iter()
         .find(|branch| !branch["properties"]["permission_overwrites"].is_null())

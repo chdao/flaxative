@@ -1,0 +1,27 @@
+[package]
+name = "flaxative-i18n"
+description = "Interface language: marked messages, the original's locales, embedded catalogues and the active language; no I/O"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[features]
+# The pseudo-locale `x-pseudo` (`PSEUDO`), which wraps every translated string in ⟦ ⟧. Only
+# test builds enable it (plan, Decision 4); a release build has no such language.
+pseudo = []
+
+[dependencies]
+fixed_decimal.workspace = true
+icu_locale_core.workspace = true
+icu_plurals.workspace = true
+zstd.workspace = true
+
+[build-dependencies]
+zstd.workspace = true
+
+[dev-dependencies]
+flaxative-i18n = { path = ".", features = ["pseudo"] }
+proptest.workspace = true

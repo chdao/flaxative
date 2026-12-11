@@ -36,6 +36,7 @@ use flaxative_core::chat::channel_kinds::{ChannelView, view_of};
 use flaxative_core::chat::{ArchivedFilter, ForumAction};
 use flaxative_core::selectors::{ForumViewModel, forum_view, post_card as card_model};
 use flaxative_core::{App, Auth, UserAction};
+use flaxative_i18n::{msg, t};
 use fluxer_proto::{ChannelType, ForumLayout, Permissions, ReactionEmoji, Snowflake};
 use iced::widget::{column, container, scrollable, text};
 
@@ -57,11 +58,11 @@ pub const CONTENT_PADDING: f32 = 16.0;
 pub const CONTENT_GAP: f32 = 12.0;
 
 /// `PIN_POST_DESCRIPTOR`.
-pub const PIN_POST: &str = "Pin post";
+pub const PIN_POST: &str = msg!("Pin post");
 /// `UNPIN_POST_DESCRIPTOR`.
-pub const UNPIN_POST: &str = "Unpin post";
+pub const UNPIN_POST: &str = msg!("Unpin post");
 /// `EDIT_TAGS_DESCRIPTOR`.
-pub const EDIT_TAGS: &str = "Edit tags";
+pub const EDIT_TAGS: &str = msg!("Edit tags");
 
 /// The post list's scrollable.
 pub const LIST_ID: &str = "forum-posts";
@@ -549,7 +550,7 @@ pub fn over<'a, M: Clone + 'a>(
             .into_iter()
             .map(|entry| match entry {
                 MenuEntry::Pin { pinned } => Item::Action {
-                    label: if pinned { UNPIN_POST } else { PIN_POST }.to_owned(),
+                    label: t(if pinned { UNPIN_POST } else { PIN_POST }).to_owned(),
                     on_press: on(Message::Pin(menu.post, !pinned)),
                     danger: false,
                     hint: None,
@@ -557,7 +558,7 @@ pub fn over<'a, M: Clone + 'a>(
                     icon: None,
                 },
                 MenuEntry::EditTags => Item::Action {
-                    label: EDIT_TAGS.to_owned(),
+                    label: t(EDIT_TAGS).to_owned(),
                     on_press: on(Message::EditTags(menu.post)),
                     danger: false,
                     hint: None,

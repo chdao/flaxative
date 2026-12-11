@@ -1,0 +1,10 @@
+Role color
+#3498DB
+Type a color (hex, rgb(), hsl(), or name) or use the picker.
+Role color
+#000000
+Type a color (hex, rgb(), hsl(), or name) or use the picker.
+Role color
+#E91E63
+Type a color (hex, rgb(), hsl(), or name) or use the picker.
+Reset

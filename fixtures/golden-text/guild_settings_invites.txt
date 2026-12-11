@@ -1,0 +1,57 @@
+Forked
+Overview
+Roles
+Moderation
+EXPRESSIONS
+Soundboard
+PEOPLE
+Members
+Invites
+Bans
+Delete community
+Invites
+Invites
+View all invites for this community. To create a new invite, go to a channel and use the invite button.
+Pause invites
+Show creation date instead of expiration date
+INVITER
+CHANNEL
+CODE
+USES
+EXPIRES
+ada
+general
+Lobby
+forked
+17
+Never
+ada
+general
+Lobby
+forked
+17
+Never
+Grace H.
+general
+Lobby
+Hq7mPz2K
+3 / 10
+03:20:00:00
+Grace H.
+general
+Lobby
+Hq7mPz2K
+3 / 10
+03:20:00:00
+Charlie
+off-topic
+Quiet corner
+tmpVisit
+0 / 1
+19:00:00
+Charlie
+off-topic
+Quiet corner
+tmpVisit
+0 / 1
+19:00:00

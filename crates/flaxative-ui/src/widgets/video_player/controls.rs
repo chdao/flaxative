@@ -10,6 +10,7 @@
 //! `useControlsVisibility.ts`.
 
 use flaxative_core::chat::video::{VideoPlayerModel, VideoState};
+use flaxative_i18n::{msg, t, tc};
 use iced::widget::text::LineHeight;
 use iced::widget::tooltip::Position;
 use iced::widget::{Column, Row, button, center, container, space, svg, text};
@@ -26,19 +27,21 @@ use crate::theme::icons::{self, IconName};
 use crate::widgets::tooltip::tooltip_for;
 
 /// `PLAY_DESCRIPTOR`.
-pub const PLAY: &str = "Play";
+pub const PLAY: &str = msg!("Play");
 /// `PAUSE_DESCRIPTOR`.
-pub const PAUSE: &str = "Pause";
-/// `MUTE_DESCRIPTOR`.
-pub const MUTE: &str = "Mute";
-/// `UNMUTE_DESCRIPTOR`.
-pub const UNMUTE: &str = "Unmute";
+pub const PAUSE: &str = msg!("Pause");
+/// `MUTE_DESCRIPTOR` (in the [`PLAYBACK_CONTEXT`], as the media player's).
+pub const MUTE: &str = msg!(ctx: "playback-control-action", "Mute");
+/// `UNMUTE_DESCRIPTOR` (in the [`PLAYBACK_CONTEXT`]).
+pub const UNMUTE: &str = msg!(ctx: "playback-control-action", "Unmute");
+/// The context of [`MUTE`] and [`UNMUTE`].
+const PLAYBACK_CONTEXT: &str = "playback-control-action";
 /// `PLAYBACK_SPEED_2_DESCRIPTOR`: the rate button's tooltip.
-pub const PLAYBACK_SPEED: &str = "Playback speed";
+pub const PLAYBACK_SPEED: &str = msg!("Playback speed");
 /// `ENTER_FULLSCREEN_DESCRIPTOR`.
-pub const ENTER_FULLSCREEN: &str = "Enter fullscreen";
+pub const ENTER_FULLSCREEN: &str = msg!("Enter fullscreen");
 /// `EXIT_FULLSCREEN_DESCRIPTOR`.
-pub const EXIT_FULLSCREEN: &str = "Exit fullscreen";
+pub const EXIT_FULLSCREEN: &str = msg!("Exit fullscreen");
 /// `VIDEO_BREAKPOINTS.SMALL`: narrower, no time and no rate.
 pub const SMALL_BREAKPOINT: f32 = 240.0;
 /// `.button.small` of the play and fullscreen buttons: 1.5 rem.
@@ -102,21 +105,21 @@ pub fn rate_text(rate: f32) -> String {
     format!("{rate}x")
 }
 
-/// What the bar of `model` shows at `width`, in order.
+/// What the bar of `model` shows at `width`, in order; its labels in the interface language.
 #[must_use]
 pub fn controls(model: &VideoPlayerModel, width: f32) -> Vec<Control> {
     let small = width < SMALL_BREAKPOINT;
     let mut parts = vec![
         Control::Progress,
         Control::PlayPause {
-            label: if transport_playing(model) {
+            label: t(if transport_playing(model) {
                 PAUSE
             } else {
                 PLAY
-            },
+            }),
         },
         Control::Volume {
-            label: if model.muted { UNMUTE } else { MUTE },
+            label: tc(PLAYBACK_CONTEXT, if model.muted { UNMUTE } else { MUTE }),
         },
     ];
     if !small {
@@ -125,15 +128,15 @@ pub fn controls(model: &VideoPlayerModel, width: f32) -> Vec<Control> {
         });
         parts.push(Control::Rate {
             text: rate_text(model.rate),
-            tooltip: PLAYBACK_SPEED,
+            tooltip: t(PLAYBACK_SPEED),
         });
     }
     parts.push(Control::Fullscreen {
-        label: if model.fullscreen {
+        label: t(if model.fullscreen {
             EXIT_FULLSCREEN
         } else {
             ENTER_FULLSCREEN
-        },
+        }),
     });
     parts
 }

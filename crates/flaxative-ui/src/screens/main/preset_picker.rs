@@ -43,22 +43,23 @@ use crate::widgets::button as buttons;
 use crate::widgets::inline_flow::measure_text;
 use crate::widgets::nameplate;
 use crate::widgets::preset_banner::{Lookup, Recipe, catalogue, texture_for_row};
+use flaxative_i18n::{msg, t};
 
 /// The section's title and its button (new strings, preset banners spec §7.2).
-pub const BUILT_IN_BANNERS: &str = "Built-in banners";
-pub const REMOVE_BUILT_IN_BANNER: &str = "Remove built-in banner";
+pub const BUILT_IN_BANNERS: &str = msg!("Built-in banners");
+pub const REMOVE_BUILT_IN_BANNER: &str = msg!("Remove built-in banner");
 /// The line under the title.
 pub const EXPLANATION: &str =
-    "Drawn by Flaxative. People on other apps see the banner below instead.";
+    msg!("Drawn by Flaxative. People on other apps see the banner below instead.");
 /// Under it while members do not see presets here (`preset_displayed: false`).
 pub const NOT_DISPLAYED: &str =
-    "Built-in banners aren't shown right now. Members see the banner below instead.";
+    msg!("Built-in banners aren't shown right now. Members see the banner below instead.");
 /// A save refused for its built-in banner (`MISSING_PERMISSIONS`), and the button that saves
 /// the rest.
-pub const PRESET_REFUSED: &str = "Built-in banners aren't available to you here.";
-pub const SAVE_WITHOUT_IT: &str = "Save without it";
+pub const PRESET_REFUSED: &str = msg!("Built-in banners aren't available to you here.");
+pub const SAVE_WITHOUT_IT: &str = msg!("Save without it");
 /// Over the user's personal built-in banners, before the shared ones.
-pub const YOURS: &str = "Yours";
+pub const YOURS: &str = msg!("Yours");
 
 /// How far the name sits from the tile's left edge.
 const NAME_INSET: f32 = 8.0;
@@ -75,7 +76,10 @@ pub fn tile_texture() -> (u32, u32) {
 /// The twenty names the tiles show, in the catalogue's order.
 #[must_use]
 pub fn names() -> Vec<&'static str> {
-    catalogue::all().iter().map(|recipe| recipe.name).collect()
+    catalogue::all()
+        .iter()
+        .map(|recipe| t(recipe.name))
+        .collect()
 }
 
 /// The personal recipes `section` offers, in the catalogue's order: those whose code the
@@ -121,7 +125,7 @@ fn tile<'a>(
             .into(),
     };
     let name = fitted(
-        recipe.name,
+        t(recipe.name),
         FONT_SANS_MEDIUM,
         TILE_NAME_SIZE,
         TILE_WIDTH - 2.0 * NAME_INSET,
@@ -178,27 +182,28 @@ pub fn section<'a>(cx: Context<'_>) -> Option<Element<'a, Message>> {
         return None;
     }
     let chosen = shown_preset(cx.app, cx.state, cx.guild);
-    let mut head = row![section_title(BUILT_IN_BANNERS), space().width(Fill)].align_y(Center);
+    let mut head = row![section_title(t(BUILT_IN_BANNERS)), space().width(Fill)].align_y(Center);
     if chosen.is_some() {
-        head = head.push(buttons::link(REMOVE_BUILT_IN_BANNER).on_press(Message::PickPreset(None)));
+        head =
+            head.push(buttons::link(t(REMOVE_BUILT_IN_BANNER)).on_press(Message::PickPreset(None)));
     }
     let mut column = Column::new()
         .spacing(ITEMS_GAP)
         .push(head)
-        .push(line(EXPLANATION, palette::text::muted));
+        .push(line(t(EXPLANATION), palette::text::muted));
     if !presets.displayed {
-        column = column.push(line(NOT_DISPLAYED, palette::text::muted));
+        column = column.push(line(t(NOT_DISPLAYED), palette::text::muted));
     }
     // A save refused for its built-in banner: say so, and offer to save the rest.
     if cx.app.cosmetics.picker.preset_refused && cx.state.sent.is_some() {
         column = column.push(
             row![
-                text(PRESET_REFUSED)
+                text(t(PRESET_REFUSED))
                     .size(SUBTITLE_SIZE)
                     .line_height(Pixels(SUBTITLE_LINE))
                     .style(palette::text::danger)
                     .width(Fill),
-                buttons::secondary(SAVE_WITHOUT_IT)
+                buttons::secondary(t(SAVE_WITHOUT_IT))
                     .width(iced::Length::Shrink)
                     .on_press(Message::SaveWithoutPreset),
             ]
@@ -214,7 +219,7 @@ pub fn section<'a>(cx: Context<'_>) -> Option<Element<'a, Message>> {
         })
         .collect();
     if !personal.is_empty() {
-        column = column.push(line(YOURS, palette::text::secondary)).push(
+        column = column.push(line(t(YOURS), palette::text::secondary)).push(
             Row::with_children(personal)
                 .spacing(TILE_GAP)
                 .wrap()

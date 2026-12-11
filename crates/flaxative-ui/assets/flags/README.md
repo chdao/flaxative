@@ -46,6 +46,14 @@ small (under 1 KB), use only paths, fills and `<use>`, and render correctly with
 | `CA-QC.svg` (Quebec, 3:2) | <https://commons.wikimedia.org/wiki/File:Flag_of_Quebec.svg>, original <https://upload.wikimedia.org/wikipedia/commons/5/5f/Flag_of_Quebec.svg> (revision of 2025-09-02T23:06:51Z) | Original design René Chaloult; vector by Krun; source "Government of Quebec" | `{{PD-Canada}}`: public domain in Canada (Crown copyright expired); Commons metadata `LicenseShortName: Public domain`, `AttributionRequired: false` | 2026-11-29 | `a7ac82df064bb3627cb26752b1397446fd39e04f` |
 | `US-MD.svg` (Maryland, 3:2) | <https://commons.wikimedia.org/wiki/File:Flag_of_Maryland.svg>, original <https://upload.wikimedia.org/wikipedia/commons/a/a0/Flag_of_Maryland.svg> (revision of 2023-06-02T22:18:19Z) | Michael Wheeler (via openclipart.org/detail/90175; design per sos.maryland.gov/Pages/Services/MdFlag.aspx) | `{{PD-1923}}` (design published before 1923) and `{{PD-OpenClipart}}` (openclipart.org dedicates its clip art to the public domain); `{{insignia}}` (an official insignia: its use may be restricted by law independently of copyright); Commons metadata `LicenseShortName: Public domain`, `AttributionRequired: false` | 2026-11-29 | `f2ae6e7fb45fa135a0a2914baff7f7458bce7f23` |
 
+## The Arab League flag (`arab-league.svg`): public domain
+
+The Language page's mark for Arabic (i18n plan Task 10), as the original draws it
+(`fork:fluxer_app/src/features/user/utils/LocaleUtils.ts:203`, `flagImageUrl`): the fork's
+`fluxer_app/src/media/images/arab-league-flag.svg` at `92fbde20e`, copied **unchanged** (its first
+line is `SPDX-License-Identifier: LicenseRef-PublicDomain`). Plain vector art: no script, image,
+style, text or link. `src/screens/settings/language.rs` includes it; no flag banner draws it.
+
 ## Country and region names (`names.tsv`)
 
 - The 249 ISO 3166-1 alpha-2 codes and their English names are tzdata's

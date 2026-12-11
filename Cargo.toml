@@ -102,6 +102,21 @@ nnnoiseless = { version = "0.5", default-features = false }
 deep_filter = { path = "third_party/deep_filter" }
 # No default features: only the codecs the media proxy serves (WebP) and the web app uploads.
 image = { version = "0.25", default-features = false, features = ["png", "jpeg", "gif", "webp"] }
+# Plural rules of `flaxative-i18n`'s messages (i18n Task 2, spec §5.3): the CLDR categories of
+# the interface language, with ICU4X's compiled data (no data files at run time).
+icu_plurals = { version = "2.4", default-features = false, features = ["compiled_data"] }
+# The locale type `icu_plurals` takes its rules by; already in the tree through it.
+icu_locale_core = { version = "2.4", default-features = false }
+# The decimal `icu_plurals` reads a fractional number's operands from; already in the tree
+# through it.
+fixed_decimal = { version = "0.7", default-features = false }
+# Formats by locale of `flaxative-core::format` and `time::format` (i18n Task 7, spec §6, D7):
+# numbers, dates and times, lists and sorting by the regional format, with ICU4X's compiled
+# data (no data files at run time). `en-US` keeps the client's own pinned code path.
+icu_decimal = { version = "2.4", default-features = false, features = ["compiled_data"] }
+icu_datetime = { version = "2.4", default-features = false, features = ["compiled_data"] }
+icu_list = { version = "2.4", default-features = false, features = ["compiled_data"] }
+icu_collator = { version = "2.4", default-features = false, features = ["compiled_data"] }
 # The Kokoro session of `flaxative-speech` (read aloud Task 6, spike verdict): ONNX Runtime loaded at
 # run time from the pinned library (tools/onnxruntime), never downloaded at build time.
 ort = { version = "=2.0.0-rc.10", default-features = false, features = ["load-dynamic"] }
@@ -170,6 +185,15 @@ serde_json = "1"
 symphonia = { version = "0.6", default-features = false, features = ["mp3", "ogg", "vorbis", "aac", "isomp4", "wav", "pcm"] }
 tempfile = "3"
 sha2 = "0.11"
+# The spellcheck engine of `flaxative-spell` (i18n Task 29, spec §8.2): `spellbook` reads Hunspell
+# `.aff`/`.dic` pairs in pure Rust (MPL-2.0, a port of Nuspell); `whatlang` detects the language
+# of a draft by trigrams (MIT), default features only (its `serde`, `enum-map` and `arbitrary`
+# stay off). Measured against the original's 39 dictionaries in `tools/spell/measure.md`.
+spellbook = "=0.4.2"
+whatlang = "=0.18.0"
+# The system's locale (i18n Task 8, spec §5.5): `flaxative-platform::locale`. Already in the
+# graph through cosmic-text; a direct dependency at the same version (MIT OR Apache-2.0).
+sys-locale = "=0.3.2"
 thiserror = "2"
 # Windows toasts of `flaxative-platform::notify` (Daily use 27): the AppUserModelID and the
 # author's avatar as the app logo. Already in the graph through `notify-rust`, same version.
@@ -249,7 +273,8 @@ wiremock = "0.6"
 # `org.freedesktop.ScreenSaver` on the session bus. The version `notify-rust` already brings;
 # only its own runtime (no tokio), as `notify-rust` uses it.
 zbus = { version = "6", default-features = false, features = ["default-rt"] }
-# Gateway `compress=zstd-stream`; only the streaming codec is used.
+# Gateway `compress=zstd-stream` (the streaming codec), and the embedded catalogues of
+# `flaxative-i18n` (compressed by its build script, decompressed on first use).
 zstd = { version = "0.14", default-features = false }
 # The XDG desktop portal's GlobalShortcuts interface on Wayland (Desktop shell 3, spec §8.3), over
 # the zbus 6 the client already has. `async-io` is zbus's own runtime, as for `zbus` above (not
@@ -265,6 +290,11 @@ ksni = { version = "0.3.7", default-features = false, features = ["async-io", "b
 # iced's `svg` feature already brings (same version, no new crate). No text, fonts or raster
 # images: the logo is paths only.
 resvg = { version = "0.45", default-features = false }
+# The script of a run of text (`flaxative-ui`'s `theme::fonts`, i18n Task 9): the type of
+# cosmic-text's `Fallback::script_fallback`, so the bundled Arabic, Hebrew, Thai, Devanagari and
+# Bengali fonts come first in the glyph fallback. The version cosmic-text already brings (same
+# version, already in the lock file; no new crate).
+unicode-script = "0.5.9"
 # The Windows tray (Desktop shell 22): `Shell_NotifyIcon` and the context menu (`muda`) on a
 # thread of the client's own with a message loop. Only on Windows (`flaxative-platform` names it
 # under `cfg(windows)`); without default features, which are the Linux GTK back end.

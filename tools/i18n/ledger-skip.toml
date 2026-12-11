@@ -1,0 +1,15 @@
+# The screenshot tests (`crates/flaxative-ui/tests/screenshots.rs`) that the text ledger does not
+# run (i18n plan Task 4, spec §10): `cargo xtask i18n ledger` and `coverage` pass `--skip <test>`
+# for each. A test is listed here only when it cannot run in text mode, which lays frames out
+# for their texts and returns blank images: it reads the frame's pixels or waits for the GPU.
+# Its scenes keep their golden images; they have no ledger file.
+#
+# <test function> = "<reason>"
+
+activity_member_block_icon_themes_matches_golden = "composes crops of frames drawn at several scales into one sheet"
+media_viewer_draws_transparent_pictures = "reads the pixels of the picture the lightbox draws"
+media_viewer_dark_transparent_picture_is_not_the_loading_box = "waits for the GPU's upload and reads the frame's pixels"
+media_viewer_large_picture_appears_without_input = "waits for the GPU's upload and reads the frame's pixels"
+window_corners_are_transparent_on_the_main_and_login_screens = "reads the alpha of the window's corners"
+window_corners_are_transparent_over_settings_and_a_modal = "reads the alpha of the window's corners"
+window_corners_are_transparent_over_the_lightbox_and_the_call = "reads the alpha of the window's corners"

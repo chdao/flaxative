@@ -36,6 +36,7 @@ use flaxative_core::cosmetics::CosmeticsError;
 use flaxative_core::selectors::cosmetics::{
     HiddenHere, PersonalCard, PersonalListState, WearToggle, personal_card,
 };
+use flaxative_i18n::{msg, t, tf};
 use fluxer_proto::Snowflake;
 use fluxer_proto::models::{Patch, SetCosmetics};
 use iced::widget::image::Handle;
@@ -55,34 +56,36 @@ use crate::widgets::button as buttons;
 use crate::widgets::key_press::{self, key_press};
 
 /// The card's title, and its tile's accessible names (spec §8.6, word for word).
-pub const YOUR_BANNER: &str = "Your banner";
-pub const YOUR_BANNER_ANIMATED: &str = "Your banner, animated";
+pub const YOUR_BANNER: &str = msg!("Your banner");
+pub const YOUR_BANNER_ANIMATED: &str = msg!("Your banner, animated");
 /// The buttons and the switch (spec §8, word for word).
-pub const UPLOAD_BANNER: &str = "Upload banner…";
-pub const REPLACE: &str = "Replace…";
-pub const DELETE: &str = "Delete";
-pub const WEAR_IT_HERE: &str = "Wear it here";
-pub const USE_IN_ALL_MY_COMMUNITIES: &str = "Use in all my communities";
+pub const UPLOAD_BANNER: &str = msg!("Upload banner…");
+pub const REPLACE: &str = msg!("Replace…");
+pub const DELETE: &str = msg!("Delete");
+pub const WEAR_IT_HERE: &str = msg!("Wear it here");
+pub const USE_IN_ALL_MY_COMMUNITIES: &str = msg!("Use in all my communities");
 /// The confirms (spec §8.1, word for word).
 pub const REPLACE_CONFIRM: &str =
-    "Your new banner replaces this one in every community where you wear it.";
+    msg!("Your new banner replaces this one in every community where you wear it.");
 pub const DELETE_CONFIRM: &str =
-    "Delete your banner? It comes off in every community where you wear it.";
-pub const DELETE_FINE_PRINT: &str = "People who already loaded it may still have a copy.";
+    msg!("Delete your banner? It comes off in every community where you wear it.");
+pub const DELETE_FINE_PRINT: &str = msg!("People who already loaded it may still have a copy.");
 /// The limit is 0 (or below the banner's slot), the banner kept from before (spec §8.1).
-pub const LIMIT_ZERO: &str = "Your instance doesn't allow personal banners on your account right now. It isn't shown anywhere.";
+pub const LIMIT_ZERO: &str = msg!(
+    "Your instance doesn't allow personal banners on your account right now. It isn't shown anywhere."
+);
 /// The community blocks it, or does not show it for another reason (spec §8.1).
-pub const BLOCKED: &str = "This community blocks your banner.";
+pub const BLOCKED: &str = msg!("This community blocks your banner.");
 /// The form's buttons; "Upload" and "Cancel" are the Banners tab's. New strings: "Replace"
 /// and "Replacing…" (the confirm's button), the list's loading and failure.
 pub const UPLOAD: &str = crate::screens::entity_settings::guild::banners::UPLOAD;
 pub const UPLOADING: &str = crate::screens::entity_settings::guild::banners::UPLOADING;
-pub const REPLACE_BUTTON: &str = "Replace";
-pub const REPLACING: &str = "Replacing…";
+pub const REPLACE_BUTTON: &str = msg!("Replace");
+pub const REPLACING: &str = msg!("Replacing…");
 pub const CANCEL: &str = crate::screens::entity_settings::guild::banners::CANCEL;
-pub const LOAD_FAILED: &str = "Your banner could not be loaded.";
+pub const LOAD_FAILED: &str = msg!("Your banner could not be loaded.");
 /// In the blank frame while the list loads.
-pub const LOADING: &str = "Loading…";
+pub const LOADING: &str = msg!("Loading…");
 pub const TRY_AGAIN: &str = crate::screens::entity_settings::guild::banners::TRY_AGAIN;
 /// A banner that is no longer available (the Banners tab's words).
 pub const UNKNOWN: &str = crate::screens::entity_settings::guild::banners::UNKNOWN_ERROR;
@@ -102,8 +105,9 @@ const BUTTON_RADIUS: f32 = 8.0;
 /// instead." (spec §8.1, word for word).
 #[must_use]
 pub fn hidden_text(community: &str) -> String {
-    format!(
-        "{community} doesn't show members' own banners. Members here see the banner below instead."
+    tf!(
+        "{community} doesn't show members' own banners. Members here see the banner below instead.",
+        community = community
     )
 }
 
@@ -113,7 +117,7 @@ pub fn hidden_text(community: &str) -> String {
 pub fn hidden_here_text(hidden: &HiddenHere) -> String {
     match hidden {
         HiddenHere::Hidden { community } => hidden_text(community),
-        HiddenHere::NotShown { .. } => BLOCKED.to_owned(),
+        HiddenHere::NotShown { .. } => t(BLOCKED).to_owned(),
     }
 }
 
@@ -132,9 +136,9 @@ pub fn count_text((held, max): (u8, u8)) -> String {
 #[must_use]
 pub fn accessible_name(card: &PersonalCard) -> &'static str {
     if card.banner.as_ref().is_some_and(|banner| banner.animated) {
-        YOUR_BANNER_ANIMATED
+        t(YOUR_BANNER_ANIMATED)
     } else {
-        YOUR_BANNER
+        t(YOUR_BANNER)
     }
 }
 
@@ -142,17 +146,19 @@ pub fn accessible_name(card: &PersonalCard) -> &'static str {
 #[must_use]
 pub fn error_text(error: &CosmeticsError, now: fluxer_proto::Timestamp) -> String {
     match error {
-        CosmeticsError::Blocked => BLOCKED.to_owned(),
-        CosmeticsError::Unknown => UNKNOWN.to_owned(),
+        CosmeticsError::Blocked => t(BLOCKED).to_owned(),
+        CosmeticsError::Unknown => t(UNKNOWN).to_owned(),
         CosmeticsError::RateLimited { .. } => {
             cosmetics_picker::rate_limited_text(error.retry_in(now))
         }
-        CosmeticsError::MaxPersonal => flaxative_core::cosmetics::personal::PERSONAL_MAX.to_owned(),
+        CosmeticsError::MaxPersonal => {
+            t(flaxative_core::cosmetics::personal::PERSONAL_MAX).to_owned()
+        }
         CosmeticsError::Busy { .. } => {
-            flaxative_core::cosmetics::personal::PERSONAL_BUSY.to_owned()
+            t(flaxative_core::cosmetics::personal::PERSONAL_BUSY).to_owned()
         }
         CosmeticsError::Other(message) if !message.trim().is_empty() => message.clone(),
-        CosmeticsError::Other(_) => flaxative_core::channel_create::UNEXPECTED_ERROR.to_owned(),
+        CosmeticsError::Other(_) => t(flaxative_core::channel_create::UNEXPECTED_ERROR).to_owned(),
     }
 }
 
@@ -640,7 +646,7 @@ fn card_button<'a>(
 fn upload_tile<'a>(enabled: bool, keys: bool) -> Element<'a, Message> {
     let tile = button(
         container(
-            text(UPLOAD_BANNER)
+            text(t(UPLOAD_BANNER))
                 .size(TITLE_SIZE)
                 .font(FONT_SANS_MEDIUM)
                 .style(palette::text::default),
@@ -693,7 +699,7 @@ pub fn view<'a>(
 ) -> Element<'a, Message> {
     let loaded = card.list == PersonalListState::Loaded;
     let mut title = row![
-        text(YOUR_BANNER)
+        text(t(YOUR_BANNER))
             .size(TITLE_SIZE)
             .line_height(Pixels(TITLE_LINE))
             .font(FONT_SANS_SEMIBOLD)
@@ -705,7 +711,7 @@ pub fn view<'a>(
     .align_y(Center);
     if card.banner.as_ref().is_some_and(|banner| banner.animated) {
         title = title.push(
-            text(ANIMATED)
+            text(t(ANIMATED))
                 .size(LINE_SIZE)
                 .font(FONT_SANS_MEDIUM)
                 .style(secondary),
@@ -735,7 +741,7 @@ pub fn view<'a>(
         // The list is on its way: the frame says so.
         iced::widget::stack![
             banner_upload::frame(None),
-            container(line(LOADING.to_owned(), secondary)).center(Fill),
+            container(line(t(LOADING).to_owned(), secondary)).center(Fill),
         ]
         .width(banner_upload::PREVIEW_WIDTH)
         .height(banner_upload::PREVIEW_HEIGHT)
@@ -749,14 +755,14 @@ pub fn view<'a>(
             let mut buttons = row![].spacing(GAP);
             if !card.limit_zero_with_banner {
                 buttons = buttons.push(card_button(
-                    REPLACE,
+                    t(REPLACE),
                     card.can_replace.then_some(Message::Replace),
                     FOCUS_REPLACE,
                     keys,
                 ));
             }
             buttons = buttons.push(card_button(
-                DELETE,
+                t(DELETE),
                 card.can_delete.then_some(Message::Delete),
                 FOCUS_DELETE,
                 keys,
@@ -774,8 +780,8 @@ pub fn view<'a>(
     if card.list == PersonalListState::Failed {
         column = column.push(
             row![
-                line(LOAD_FAILED.to_owned(), danger),
-                card_button(TRY_AGAIN, Some(Message::Retry), FOCUS_RETRY, keys),
+                line(t(LOAD_FAILED).to_owned(), danger),
+                card_button(t(TRY_AGAIN), Some(Message::Retry), FOCUS_RETRY, keys),
             ]
             .spacing(GAP)
             .align_y(Center),
@@ -800,7 +806,7 @@ pub fn view<'a>(
                             FOCUS_WEAR,
                             keys,
                         ),
-                        text(WEAR_IT_HERE)
+                        text(t(WEAR_IT_HERE))
                             .size(crate::widgets::form::BODY_SIZE)
                             .line_height(Pixels(crate::widgets::form::BODY_LINE_HEIGHT))
                             .font(FONT_SANS_MEDIUM)
@@ -812,7 +818,7 @@ pub fn view<'a>(
             }
             WearToggle::Everywhere => {
                 column = column.push(card_button(
-                    USE_IN_ALL_MY_COMMUNITIES,
+                    t(USE_IN_ALL_MY_COMMUNITIES),
                     // Off while a picker write is on its way, as the picker's buttons: a
                     // double click sends one request.
                     (wear_enabled(card) && guild.is_none() && !app.cosmetics.picker_saving())
@@ -838,7 +844,7 @@ pub fn view<'a>(
         column = column.push(line(hidden_here_text(hidden), secondary));
     }
     if card.limit_zero_with_banner {
-        column = column.push(line(LIMIT_ZERO.to_owned(), secondary));
+        column = column.push(line(t(LIMIT_ZERO).to_owned(), secondary));
     }
     if let Some(error) = &card.error {
         column = column.push(line(error_text(error, app.notif_settings.now()), danger));
@@ -862,12 +868,12 @@ fn upload_form<'a>(
     keys: bool,
 ) -> Element<'a, Message> {
     let sending = form.sending();
-    let label = match (replacing, sending) {
+    let label = t(match (replacing, sending) {
         (true, true) => REPLACING,
         (true, false) => REPLACE_BUTTON,
         (false, true) => UPLOADING,
         (false, false) => UPLOAD,
-    };
+    });
     let can = if replacing {
         card.can_replace
     } else {
@@ -877,7 +883,7 @@ fn upload_form<'a>(
     let submit = (form.can_submit() && can).then_some(Message::Submit);
     let buttons = row![
         reach(
-            buttons::secondary(CANCEL).on_press_maybe(cancel.clone()),
+            buttons::secondary(t(CANCEL)).on_press_maybe(cancel.clone()),
             cancel,
             FOCUS_CANCEL_UPLOAD,
             keys,
@@ -902,16 +908,21 @@ fn upload_form<'a>(
     // preview it wrapped to about five lines in the narrow sheet (#1522 item 2).
     let mut content = Column::new().spacing(GAP).width(Fill);
     if replacing {
-        content = content.push(line(REPLACE_CONFIRM.to_owned(), palette::text::default));
+        content = content.push(line(t(REPLACE_CONFIRM).to_owned(), palette::text::default));
     }
     boxed(content.push(form_row).into())
 }
 
-/// "1.2MB of 3.4MB": how much of the picked file an upload has sent (#1546).
+/// "1.2MB of 3.4MB": how much of the picked file an upload has sent (#1546), in the interface
+/// language.
 #[must_use]
 pub fn progress_text(sent: u64, size: u64) -> String {
     use crate::widgets::message_content::file_card::format_size;
-    format!("{} of {}", format_size(sent.min(size)), format_size(size))
+    tf!(
+        "{sent} of {total}",
+        sent = format_size(sent.min(size)),
+        total = format_size(size)
+    )
 }
 
 /// "Delete your banner? …" with its fine print, "Cancel" and "Delete".
@@ -919,17 +930,17 @@ fn delete_confirm<'a>(card: &PersonalCard, keys: bool) -> Element<'a, Message> {
     let confirm = card.can_delete.then_some(Message::ConfirmDelete);
     boxed(
         column![
-            line(DELETE_CONFIRM.to_owned(), palette::text::default),
-            line(DELETE_FINE_PRINT.to_owned(), secondary),
+            line(t(DELETE_CONFIRM).to_owned(), palette::text::default),
+            line(t(DELETE_FINE_PRINT).to_owned(), secondary),
             row![
                 reach(
-                    buttons::secondary(CANCEL).on_press(Message::CancelDelete),
+                    buttons::secondary(t(CANCEL)).on_press(Message::CancelDelete),
                     Some(Message::CancelDelete),
                     FOCUS_CANCEL_DELETE,
                     keys,
                 ),
                 reach(
-                    buttons::secondary(DELETE)
+                    buttons::secondary(t(DELETE))
                         .style(palette::button::danger)
                         .on_press_maybe(confirm.clone()),
                     confirm,

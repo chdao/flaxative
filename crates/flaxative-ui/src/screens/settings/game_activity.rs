@@ -34,6 +34,7 @@ use flaxative_core::games::{
     Reason, Source, detecting,
 };
 use flaxative_core::{App, UserAction};
+use flaxative_i18n::{msg, t, tf};
 use iced::widget::{Column, button, row, text, toggler};
 use iced::{Center, Pixels};
 
@@ -45,53 +46,55 @@ use crate::theme::fonts::FONT_SANS_MEDIUM;
 use crate::theme::{DARK, Theme, palette};
 
 /// The section's heading, as the settings skeleton names it.
-pub const TITLE: &str = "Game activity";
+pub const TITLE: &str = msg!("Game activity");
 /// The main switch.
-pub const DETECT_LABEL: &str = "Detect the games I run";
+pub const DETECT_LABEL: &str = msg!("Detect the games I run");
 /// Its description.
-pub const DETECT_DESCRIPTION: &str = "Flaxative looks at the programs you are running on this \
-     computer to see whether one is a game. Nothing leaves this computer unless the next \
-     switch is on.";
+pub const DETECT_DESCRIPTION: &str = msg!(
+    "Flaxative looks at the programs you are running on this computer to see whether one is a game. Nothing leaves this computer unless the next switch is on."
+);
 /// "Show what I'm playing to others".
-pub const SHARE_LABEL: &str = "Show what I'm playing to others";
+pub const SHARE_LABEL: &str = msg!("Show what I'm playing to others");
 /// Its help.
 pub const SHARE_DESCRIPTION: &str =
-    "Others see 'Playing <game>' and since when. Nothing else is sent.";
+    msg!("Others see 'Playing <game>' and since when. Nothing else is sent.");
 /// Its help on a server with game icons (game icons spec §7.6, §5.4): a Steam game also
 /// sends its app id there, so that its icon can be shown.
-pub const SHARE_DESCRIPTION_ICONS: &str = "Others see 'Playing <game>' and since when. For \
-     Steam games, Flaxative also tells the server which Steam game it is, so its icon can be \
-     shown. Nothing else is sent.";
+pub const SHARE_DESCRIPTION_ICONS: &str = msg!(
+    "Others see 'Playing <game>' and since when. For Steam games, Flaxative also tells the server which Steam game it is, so its icon can be shown. Nothing else is sent."
+);
 /// The note on a server without the capability (spec §5.3).
-pub const UNSUPPORTED_NOTE: &str = "This server does not support game activity. Games are \
-     still detected for the stream button and the overlay.";
+pub const UNSUPPORTED_NOTE: &str = msg!(
+    "This server does not support game activity. Games are still detected for the stream button and the overlay."
+);
 /// "Show how long I've been playing".
-pub const ELAPSED_LABEL: &str = "Show how long I've been playing";
+pub const ELAPSED_LABEL: &str = msg!("Show how long I've been playing");
 /// "Now".
-pub const NOW_LABEL: &str = "Now";
+pub const NOW_LABEL: &str = msg!("Now");
 /// "Now" without a game.
-pub const NO_GAME: &str = "No game detected";
+pub const NO_GAME: &str = msg!("No game detected");
 /// "Games".
-pub const GAMES_LABEL: &str = "Games";
+pub const GAMES_LABEL: &str = msg!("Games");
 /// "Games" while the list is empty.
-pub const NO_GAMES: &str = "Games you play or add appear here.";
+pub const NO_GAMES: &str = msg!("Games you play or add appear here.");
 /// The switch of a game's row.
-pub const SHOW_AS_ACTIVITY: &str = "Show as activity";
+pub const SHOW_AS_ACTIVITY: &str = msg!("Show as activity");
 /// The button of an added game's row.
-pub const REMOVE: &str = "Remove";
+pub const REMOVE: &str = msg!("Remove");
 /// "Add a game".
-pub const ADD_GAME: &str = "Add a game";
+pub const ADD_GAME: &str = msg!("Add a game");
 /// "Stream button".
-pub const STREAM_BUTTON_LABEL: &str = "Stream button";
+pub const STREAM_BUTTON_LABEL: &str = msg!("Stream button");
 /// Its description.
-pub const STREAM_BUTTON_DESCRIPTION: &str = "Offer 'Stream <game>' while I'm in a voice channel";
+pub const STREAM_BUTTON_DESCRIPTION: &str =
+    msg!("Offer 'Stream <game>' while I'm in a voice channel");
 /// "Stream with".
-pub const STREAM_WITH_LABEL: &str = "Stream with";
+pub const STREAM_WITH_LABEL: &str = msg!("Stream with");
 /// "Stream with"'s entries.
-pub const GAMING_PRESET: &str = "Gaming preset";
-pub const CURRENT_SETTINGS: &str = "My current stream settings";
+pub const GAMING_PRESET: &str = msg!("Gaming preset");
+pub const CURRENT_SETTINGS: &str = msg!("My current stream settings");
 /// The help text at the end of the section.
-pub const WEB_HELP: &str = "People using the web app don't see game activity yet.";
+pub const WEB_HELP: &str = msg!("People using the web app don't see game activity yet.");
 
 /// "Stream with"'s width: its longer entry fits.
 const DROPDOWN_WIDTH: f32 = 240.0;
@@ -195,7 +198,7 @@ pub struct GameActivityModel {
     pub profile_enabled: bool,
 }
 
-/// The label of a "Stream with" entry.
+/// The label of a "Stream with" entry, in English ([`model`] translates it).
 #[must_use]
 pub const fn profile_label(profile: QuickShareProfile) -> &'static str {
     match profile {
@@ -204,12 +207,12 @@ pub const fn profile_label(profile: QuickShareProfile) -> &'static str {
     }
 }
 
-/// The label of a game's source.
+/// The label of a game's source, in English (the view translates it).
 #[must_use]
 pub const fn source_label(source: Source) -> &'static str {
     match source {
         Source::Steam => "Steam",
-        Source::Added => "Added",
+        Source::Added => msg!("Added"),
     }
 }
 
@@ -255,7 +258,7 @@ pub fn model(app: &App) -> GameActivityModel {
         quick_share: settings.quick_share,
         profiles: QuickShareProfile::ALL
             .into_iter()
-            .map(|profile| Choice::new(profile, profile_label(profile)))
+            .map(|profile| Choice::new(profile, t(profile_label(profile))))
             .collect(),
         profile: settings.quick_share_profile,
         profile_enabled: detect && settings.quick_share,
@@ -317,7 +320,7 @@ fn rows(app: &App, settings: &GamesSettings) -> Vec<GameRow> {
         }
         // Only the key is stored for a hidden game: no history of names is kept.
         let (name, source) = match key {
-            GameKey::Steam(id) => (format!("Steam app {id}"), Source::Steam),
+            GameKey::Steam(id) => (tf!(msg!("Steam app {id}"), id = id), Source::Steam),
             GameKey::Exe(exe) => (exe.clone(), Source::Added),
         };
         rows.push(GameRow {
@@ -398,53 +401,57 @@ pub fn view<'a>(model: &GameActivityModel) -> Element<'a, Message> {
     let mut group = Column::new()
         .spacing(spacing.s3)
         .push(control_row(
-            DETECT_LABEL,
-            Some(DETECT_DESCRIPTION),
+            t(DETECT_LABEL),
+            Some(t(DETECT_DESCRIPTION)),
             main.into(),
         ))
         .push(model.notice.map(note))
         .push(switch(
-            SHARE_LABEL,
-            Some(model.share_description),
+            t(SHARE_LABEL),
+            Some(t(model.share_description)),
             model.share,
             model.share_enabled,
             set(GamesSettingChange::Share),
         ))
-        .push(model.unsupported_note.map(note))
+        .push(
+            model
+                .unsupported_note
+                .map(|unsupported| note(t(unsupported))),
+        )
         .push(switch(
-            ELAPSED_LABEL,
+            t(ELAPSED_LABEL),
             None,
             model.show_elapsed,
             model.elapsed_enabled,
             set(GamesSettingChange::ShowElapsed),
         ));
     if let Some(now) = &model.now {
-        group = group.push(control_row(NOW_LABEL, None, now_view(now)));
+        group = group.push(control_row(t(NOW_LABEL), None, now_view(now)));
     }
     group = group.push(games_view(model));
     group = group
         .push(
-            button(text(ADD_GAME).size(BODY_SIZE))
+            button(text(t(ADD_GAME)).size(BODY_SIZE))
                 .on_press_maybe(model.add_enabled.then_some(Message::AddGame))
                 .style(palette::button::secondary),
         )
         .push(switch(
-            STREAM_BUTTON_LABEL,
-            Some(STREAM_BUTTON_DESCRIPTION),
+            t(STREAM_BUTTON_LABEL),
+            Some(t(STREAM_BUTTON_DESCRIPTION)),
             model.quick_share,
             on,
             set(GamesSettingChange::QuickShare),
         ))
         .push(labelled_dropdown(
-            STREAM_WITH_LABEL,
+            t(STREAM_WITH_LABEL),
             &model.profiles,
             &model.profile,
             DROPDOWN_WIDTH,
             model.profile_enabled,
             |profile| Message::Set(GamesSettingChange::QuickShareProfile(profile)),
         ))
-        .push(body_text(WEB_HELP));
-    section(TITLE, None, Some(group.into()))
+        .push(body_text(t(WEB_HELP)));
+    section(t(TITLE), None, Some(group.into()))
 }
 
 /// "Now"'s value: the game's name and its time, or "No game detected".
@@ -464,7 +471,7 @@ fn now_view<'a>(now: &NowLine) -> Element<'a, Message> {
             .spacing(DARK.spacing.s2)
             .align_y(Center)
             .into(),
-        (None, _) => value(NO_GAME.to_owned())
+        (None, _) => value(t(NO_GAME).to_owned())
             .style(palette::text::secondary)
             .into(),
     }
@@ -475,13 +482,13 @@ fn now_view<'a>(now: &NowLine) -> Element<'a, Message> {
 fn games_view<'a>(model: &GameActivityModel) -> Element<'a, Message> {
     let spacing = DARK.spacing;
     let on = model.controls_enabled;
-    let label = text(GAMES_LABEL)
+    let label = text(t(GAMES_LABEL))
         .size(BODY_SIZE)
         .line_height(Pixels(BODY_LINE_HEIGHT))
         .font(FONT_SANS_MEDIUM);
     let mut list = Column::new().spacing(spacing.s2).push(label);
     if model.games.is_empty() {
-        return list.push(body_text(NO_GAMES)).into();
+        return list.push(body_text(t(NO_GAMES))).into();
     }
     for game in &model.games {
         let shown_key = game.key.clone();
@@ -490,12 +497,12 @@ fn games_view<'a>(model: &GameActivityModel) -> Element<'a, Message> {
             .on_toggle_maybe(on.then_some(move |value| Message::Show(shown_key.clone(), value)))
             .style(palette::toggler::form);
         let remove = game.removable.then(|| {
-            button(text(REMOVE).size(BODY_SIZE))
+            button(text(t(REMOVE)).size(BODY_SIZE))
                 .on_press_maybe(on.then(|| Message::Remove(game.key.clone())))
                 .style(palette::button::secondary)
         });
         let control = row![
-            text(SHOW_AS_ACTIVITY)
+            text(t(SHOW_AS_ACTIVITY))
                 .size(BODY_SIZE - 1.0)
                 .style(|theme: &Theme| text::Style {
                     color: Some(theme.colors().text_secondary),
@@ -505,7 +512,11 @@ fn games_view<'a>(model: &GameActivityModel) -> Element<'a, Message> {
         .push(remove)
         .spacing(spacing.s3)
         .align_y(Center);
-        list = list.push(control_row(&game.name, Some(game.source), control.into()));
+        list = list.push(control_row(
+            &game.name,
+            Some(t(game.source)),
+            control.into(),
+        ));
     }
     list.into()
 }

@@ -3,8 +3,16 @@
 //! Every function takes the instant, the zone offset to show it in and the
 //! [`TimeSettings`], and writes what the original's `DateFormatting.ts`
 //! (`fluxer_app/src/features/user/utils/DateFormatting.ts`) and `@fluxer/date_utils`
-//! (`DateFormatting.ts`, `DateFormatPresets.ts`, `DateTimestampStyle.ts`) write in `en-US`:
-//! the client has no other locale, so "Auto" is `en-US`'s form (spec §15 D5).
+//! (`DateFormatting.ts`, `DateFormatPresets.ts`, `DateTimestampStyle.ts`) write in `en-US`.
+//!
+//! **Locales** (i18n spec §6, plan Task 7): [`TimeSettings::locale`] is the formatting locale
+//! (the regional format, [`FormatLocale::of`]). `en-US` keeps the code path below, pinned, so
+//! every text it wrote before holds; any other locale takes its forms from ICU4X
+//! ([`crate::format`]): the date and the time inside a text, its own order, and the clock the
+//! locale prefers unless `time_format` says otherwise. The words around them ("Today at
+//! {timeString}") are messages of the interface language. The presets of `timestamp_format`
+//! write their numeric dates in every locale. A text ICU cannot write is written as `en-US`
+//! writes it.
 //!
 //! - `time_format`: Auto is twelve-hour, except with ISO 8601 dates (`resolveHour12`);
 //!   twelve-hour writes `2:30 PM`, twenty-four-hour `14:30` (`en-US`'s `HH:mm`).
@@ -21,8 +29,17 @@
 //! An instant that cannot be shown in the offset (server data near year 9999) is written in
 //! UTC: server data never panics the client.
 
+use flaxative_i18n::{msg, tf};
 use fluxer_proto::{TimeFormat, TimestampFormat, UserSettings};
+use icu_datetime::preferences::HourCycle;
 use time::{Month, OffsetDateTime, UtcOffset, Weekday};
+
+use crate::format::{self as by_locale, DateForm, FormatLocale};
+
+/// "Today at {timeString}" (`DateFormatting.ts`, `TODAY_AT_DESCRIPTOR`).
+pub const TODAY_AT: &str = msg!("Today at {timeString}");
+/// "Yesterday at {timeString}" (`DateFormatting.ts`, `YESTERDAY_AT_DESCRIPTOR`).
+pub const YESTERDAY_AT: &str = msg!("Yesterday at {timeString}");
 
 /// A twelve- or twenty-four-hour clock.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash)]
@@ -34,26 +51,37 @@ pub enum Clock {
     TwentyFourHour,
 }
 
-/// What the formatter follows: the account's two members, and what Auto means at the site.
+/// What the formatter follows: the account's two members, what Auto means at the site, and
+/// the formatting locale.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash)]
 pub struct TimeSettings {
     /// The account's `time_format`.
     pub time_format: TimeFormat,
     /// The account's `timestamp_format`.
     pub timestamp_format: TimestampFormat,
-    /// The clock of [`TimeFormat::Auto`] at this site (see the module docs).
+    /// The clock of [`TimeFormat::Auto`] at this site, in `en-US` (see the module docs).
     pub auto_clock: Clock,
+    /// The formatting locale (the regional format resolved); `en-US` by default.
+    pub locale: FormatLocale,
 }
 
 impl TimeSettings {
-    /// The account's choices; the defaults (Auto, Auto) without settings.
+    /// The account's choices; the defaults (Auto, Auto) without settings. The locale is
+    /// `en-US`: [`crate::selectors::settings_pages::time_settings`] gives the account's.
     #[must_use]
     pub fn of(settings: Option<&UserSettings>) -> Self {
         settings.map_or_else(Self::default, |settings| Self {
             time_format: settings.time_format(),
             timestamp_format: settings.timestamp_format(),
             auto_clock: Clock::default(),
+            locale: FormatLocale::EN_US,
         })
+    }
+
+    /// The same choices, written in `locale`.
+    #[must_use]
+    pub const fn with_locale(self, locale: FormatLocale) -> Self {
+        Self { locale, ..self }
     }
 
     /// The same choices, with Auto meaning `clock` at this site.
@@ -81,6 +109,31 @@ impl TimeSettings {
     /// The date preset, `None` for Auto (`toDateFormatPreset`).
     fn preset(self) -> Option<TimestampFormat> {
         (self.timestamp_format != TimestampFormat::Auto).then_some(self.timestamp_format)
+    }
+
+    /// The locale when it is not `en-US`: the texts ICU writes.
+    fn icu_locale(self) -> Option<FormatLocale> {
+        (!self.locale.is_en_us()).then_some(self.locale)
+    }
+
+    /// The clock ICU writes in a locale (`resolveHour12`): the one `time_format` names, else
+    /// twenty-four-hour with ISO 8601 dates, else the locale's own. `auto_clock` is `en-US`'s
+    /// alone: in another locale Auto is what the locale prefers, as in the original.
+    fn hour_cycle(self) -> Option<HourCycle> {
+        match self.time_format {
+            TimeFormat::TwelveHour => Some(HourCycle::Clock12),
+            TimeFormat::TwentyFourHour => Some(HourCycle::Clock24),
+            TimeFormat::Auto => {
+                (self.timestamp_format == TimestampFormat::Iso8601).then_some(HourCycle::Clock24)
+            }
+        }
+    }
+
+    /// `at` in `form`, by ICU in a locale other than `en-US`; `None` in `en-US` and when ICU
+    /// cannot write it.
+    fn by_locale(self, at: OffsetDateTime, form: DateForm) -> Option<String> {
+        let locale = self.icu_locale()?;
+        by_locale::date_time(at, form, self.hour_cycle(), locale)
     }
 }
 
@@ -123,7 +176,9 @@ pub fn short_date(at: OffsetDateTime, offset: UtcOffset, settings: TimeSettings)
     let at = local(at, offset);
     match settings.preset() {
         Some(preset) => preset_date(at, preset),
-        None => format!("{} {}, {}", month_short(at.month()), at.day(), at.year()),
+        None => settings
+            .by_locale(at, DateForm::MediumDate)
+            .unwrap_or_else(|| format!("{} {}, {}", month_short(at.month()), at.day(), at.year())),
     }
 }
 
@@ -133,7 +188,9 @@ pub fn date_time(at: OffsetDateTime, offset: UtcOffset, settings: TimeSettings) 
     let at = local(at, offset);
     match settings.preset() {
         Some(preset) => preset_date_time(at, preset, settings, false),
-        None => format!("{}, {}", numeric_date(at), clock(at, settings, false)),
+        None => settings
+            .by_locale(at, DateForm::NumericDateTime)
+            .unwrap_or_else(|| format!("{}, {}", numeric_date(at), clock(at, settings, false))),
     }
 }
 
@@ -143,18 +200,23 @@ pub fn compact_date_time(at: OffsetDateTime, offset: UtcOffset, settings: TimeSe
     let at = local(at, offset);
     match settings.preset() {
         Some(preset) => preset_date_time(at, preset, settings, false),
-        None => format!(
-            "{}/{}/{:02}, {}",
-            u8::from(at.month()),
-            at.day(),
-            at.year().rem_euclid(100),
-            clock(at, settings, false)
-        ),
+        None => settings
+            .by_locale(at, DateForm::CompactDateTime)
+            .unwrap_or_else(|| {
+                format!(
+                    "{}/{}/{:02}, {}",
+                    u8::from(at.month()),
+                    at.day(),
+                    at.year().rem_euclid(100),
+                    clock(at, settings, false)
+                )
+            }),
     }
 }
 
 /// `getRelativeDateString`: `Today at 2:30 PM`, `Yesterday at 2:30 PM` (days counted in
-/// `offset`), else [`date_time`].
+/// `offset`; the words are [`TODAY_AT`] and [`YESTERDAY_AT`] in the interface language),
+/// else [`date_time`].
 #[must_use]
 pub fn relative_date(
     at: OffsetDateTime,
@@ -164,9 +226,9 @@ pub fn relative_date(
 ) -> String {
     let (at_local, today) = (local(at, offset).date(), local(now, offset).date());
     if at_local == today {
-        format!("Today at {}", time(at, offset, settings))
+        tf!(TODAY_AT, timeString = time(at, offset, settings))
     } else if today.previous_day() == Some(at_local) {
-        format!("Yesterday at {}", time(at, offset, settings))
+        tf!(YESTERDAY_AT, timeString = time(at, offset, settings))
     } else {
         date_time(at, offset, settings)
     }
@@ -182,6 +244,9 @@ pub fn styled(
     settings: TimeSettings,
 ) -> String {
     let at = local(at, offset);
+    if let Some(text) = styled_by_locale(at, style, settings) {
+        return text;
+    }
     if let Some(preset) = settings.preset() {
         match style {
             Style::ShortTime => return clock(at, settings, false),
@@ -213,13 +278,52 @@ pub fn styled(
     }
 }
 
+/// [`styled`] in a locale other than `en-US`: the presets keep their numeric dates and take
+/// the locale's time; the rest is ICU's. `None` in `en-US` and when ICU cannot write it.
+fn styled_by_locale(at: OffsetDateTime, style: Style, settings: TimeSettings) -> Option<String> {
+    settings.icu_locale()?;
+    if let Some(preset) = settings.preset() {
+        match style {
+            Style::ShortDate => return Some(preset_date(at, preset)),
+            Style::ShortDateShortTime => {
+                return Some(preset_date_time(at, preset, settings, false));
+            }
+            Style::ShortDateMediumTime => {
+                return Some(preset_date_time(at, preset, settings, true));
+            }
+            _ => {}
+        }
+    }
+    let form = match style {
+        Style::ShortTime => DateForm::Time,
+        Style::LongTime => DateForm::TimeSeconds,
+        Style::ShortDate => DateForm::NumericDate,
+        Style::LongDate => DateForm::LongDate,
+        Style::ShortDateTime => DateForm::LongDateTime,
+        Style::LongDateTime => DateForm::WeekdayDateTime,
+        Style::ShortDateShortTime => DateForm::NumericDateTime,
+        Style::ShortDateMediumTime => DateForm::NumericDateTimeSeconds,
+    };
+    settings.by_locale(at, form)
+}
+
 /// The day separator's date, `14 November 2026`: this client's own form, which follows no
 /// setting (the original's divider writes `getFormattedFullDate`, `Saturday, November 14,
 /// 2026`, which follows none either; Settings plan Task 10's PR reports the difference).
+/// [`day_label_in`] writes it in a locale.
 #[must_use]
 pub fn day_label(at: OffsetDateTime, offset: UtcOffset) -> String {
     let at = local(at, offset);
     format!("{} {} {}", at.day(), month_long(at.month()), at.year())
+}
+
+/// [`day_label`] in the locale of `settings`: `en-US` writes [`day_label`]'s form, any other
+/// locale its long date (`24 novembre 2026`, `2026年11月24日`).
+#[must_use]
+pub fn day_label_in(at: OffsetDateTime, offset: UtcOffset, settings: TimeSettings) -> String {
+    settings
+        .by_locale(local(at, offset), DateForm::LongDate)
+        .unwrap_or_else(|| day_label(at, offset))
 }
 
 /// `M/D/YYYY`.
@@ -255,8 +359,16 @@ fn preset_date_time(
 
 /// The time of day as `Intl` writes it in `en-US`: `h:mm[:ss] AM` on a twelve-hour clock
 /// (`hh` under ISO 8601, which asks for a two-digit hour), `HH:mm[:ss]` on a twenty-four-hour
-/// one.
+/// one. In another locale, ICU's.
 fn clock(at: OffsetDateTime, settings: TimeSettings, seconds: bool) -> String {
+    let form = if seconds {
+        DateForm::TimeSeconds
+    } else {
+        DateForm::Time
+    };
+    if let Some(text) = settings.by_locale(at, form) {
+        return text;
+    }
     let (hour, minute, second) = (at.hour(), at.minute(), at.second());
     let rest = if seconds {
         format!("{minute:02}:{second:02}")

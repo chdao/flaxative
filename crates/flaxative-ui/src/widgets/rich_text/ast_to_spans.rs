@@ -6,6 +6,7 @@
 
 use flaxative_core::time::TimeSettings;
 use flaxative_core::time::format::{self, Style as TimeStyle};
+use flaxative_i18n::tf;
 use fluxer_markdown_parser::Node;
 use fluxer_markdown_parser::ast::{EmojiKind, MentionKind, TimestampStyle};
 use fluxer_markdown_parser::plaintext::{PlaintextOptions, render_ast_to_plaintext};
@@ -647,33 +648,104 @@ fn format_timestamp(
     }
 }
 
-/// "3 days ago" / "in 2 hours", with the web app's unit thresholds (`DateFormatter.ts`).
-fn format_relative(diff_seconds: i64) -> String {
+/// "3 days ago" / "in 2 hours", with the web app's unit thresholds (`DateFormatter.ts`), as
+/// plural messages: the past ones are the store's (`admin::members::recent_or_relative`), the
+/// future ones the client's own.
+#[must_use]
+pub fn format_relative(diff_seconds: i64) -> String {
     const MINUTE: u64 = 60;
     const HOUR: u64 = 60 * MINUTE;
     const DAY: u64 = 24 * HOUR;
 
     let magnitude = diff_seconds.unsigned_abs();
     let days = magnitude / DAY;
-    let (count, unit) = if days >= 365 {
-        (days / 365, "year")
+    let future = diff_seconds >= 0;
+    if days >= 365 {
+        let count = days / 365;
+        if future {
+            tf!(
+                "{count, plural, one {in # year} other {in # years}}",
+                count = count
+            )
+        } else {
+            tf!(
+                "{count, plural, one {# year ago} other {# years ago}}",
+                count = count
+            )
+        }
     } else if days >= 30 {
-        (days / 30, "month")
+        let count = days / 30;
+        if future {
+            tf!(
+                "{count, plural, one {in # month} other {in # months}}",
+                count = count
+            )
+        } else {
+            tf!(
+                "{count, plural, one {# month ago} other {# months ago}}",
+                count = count
+            )
+        }
     } else if days >= 7 {
-        (days / 7, "week")
+        let count = days / 7;
+        if future {
+            tf!(
+                "{count, plural, one {in # week} other {in # weeks}}",
+                count = count
+            )
+        } else {
+            tf!(
+                "{count, plural, one {# week ago} other {# weeks ago}}",
+                count = count
+            )
+        }
     } else if days > 0 {
-        (days, "day")
+        if future {
+            tf!(
+                "{count, plural, one {in # day} other {in # days}}",
+                count = days
+            )
+        } else {
+            tf!(
+                "{count, plural, one {# day ago} other {# days ago}}",
+                count = days
+            )
+        }
     } else if magnitude >= HOUR {
-        (magnitude / HOUR, "hour")
+        let hours = magnitude / HOUR;
+        if future {
+            tf!(
+                "{hours, plural, one {in # hour} other {in # hours}}",
+                hours = hours
+            )
+        } else {
+            tf!(
+                "{hours, plural, one {# hour ago} other {# hours ago}}",
+                hours = hours
+            )
+        }
     } else if magnitude >= MINUTE {
-        (magnitude / MINUTE, "minute")
+        let minutes = magnitude / MINUTE;
+        if future {
+            tf!(
+                "{minutes, plural, one {in # minute} other {in # minutes}}",
+                minutes = minutes
+            )
+        } else {
+            tf!(
+                "{minutes, plural, one {# minute ago} other {# minutes ago}}",
+                minutes = minutes
+            )
+        }
+    } else if future {
+        tf!(
+            "{seconds, plural, one {in # second} other {in # seconds}}",
+            seconds = magnitude
+        )
     } else {
-        (magnitude, "second")
-    };
-    let plural = if count == 1 { "" } else { "s" };
-    if diff_seconds >= 0 {
-        format!("in {count} {unit}{plural}")
-    } else {
-        format!("{count} {unit}{plural} ago")
+        tf!(
+            "{seconds, plural, one {# second ago} other {# seconds ago}}",
+            seconds = magnitude
+        )
     }
 }

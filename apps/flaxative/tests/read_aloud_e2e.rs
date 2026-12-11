@@ -111,9 +111,13 @@ impl Rig {
             seconds: 0.2,
             said: Mutex::new(Vec::new()),
         });
+        // English, whatever the account's locale (`read_aloud_fr` is French): the language is
+        // the process's, and narration speaks it since i18n Task 28. The voice still follows
+        // the account's locale.
         let config = Config {
             devserver: Some(scenario.to_owned()),
             audio_null: true,
+            language: Some(flaxative_i18n::SOURCE.to_owned()),
             ..Config::default()
         };
         let (events, _applied, handle) = Runtime::new(config, Paths::under(home.path()))

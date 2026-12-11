@@ -875,9 +875,9 @@ tab = "language"
 section = "language-settings"
 label = "Language"
 tags = []
-status = "planned"
+status = "done"
 owner = "17"
-note = "Interface language and spellcheck (17, Settings spec rows 19, 20, §4.2): English only, the client has no string catalogue."
+note = "Language → Interface language and Regional format (i18n Tasks 10, 28; #1240, `screens/settings/language.rs`): the 44 locales, the original's translations and the client's own machine translated for 33 locales. Screenshots `settings_language_full`, `settings_language_picker_open`, `settings_regional_format_open`, `fr_settings_language`, `ar_settings_language`, `th_settings_language`. Partial: right-to-left text is not mirrored (i18n spec §7.2)."
 
 [[setting]]
 id = "language-time-format"
@@ -895,9 +895,9 @@ tab = "language"
 section = "spellcheck"
 label = "Spellcheck"
 tags = []
-status = "planned"
+status = "done"
 owner = "17"
-note = "Interface language and spellcheck (17, Settings spec row 23, §4.2)."
+note = "Language → Spellcheck (i18n Task 34, #1240, `screens/settings/spellcheck.rs`): Enable, Detect while typing, 43 languages, the personal dictionary; one engine. Screenshots `settings_spellcheck_manual`, `composer_misspelled`, `composer_context_menu_suggestions`."
 
 [[setting]]
 id = "linked-accounts-connections"

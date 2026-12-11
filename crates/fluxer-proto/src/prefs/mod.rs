@@ -5,8 +5,9 @@
 //! The client reads and writes only the picker fields: emoji, sticker and saved-media frecency
 //! and favourites (20–22), the skin tone (23), favourite GIFs (25), soundboard favourites (26)
 //! and `sanitize_urls` (82); and, one level down, seventeen members of the `accessibility`
-//! block (1, [`accessibility`]) and the three of the `privacy` block (80, [`privacy`]), which
-//! are rewritten member by member the same way. Everything else in the snapshot belongs to other clients and must
+//! block (1, [`accessibility`]), the three of the `privacy` block (80, [`privacy`]) and four of
+//! the `spellcheck` block (101, [`spellcheck`]), which are rewritten member by member the same
+//! way. Everything else in the snapshot belongs to other clients and must
 //! never be clobbered, so [`SyncedPreferences`] keeps the bytes it was decoded from and
 //! [`encode`](SyncedPreferences::encode) rewrites only the top-level fields whose value changed,
 //! copying every other field, known or not, byte for byte and in place. `encode(decode(x)) == x`.
@@ -25,6 +26,7 @@
 pub mod accessibility;
 mod pickers;
 pub mod privacy;
+pub mod spellcheck;
 pub mod wire;
 
 use base64::Engine as _;
@@ -39,6 +41,8 @@ pub use pickers::{
 };
 use pickers::{EmojiState, Message, SoundboardPickerState};
 pub use privacy::PrivacyPrefs;
+use spellcheck::SpellcheckBlock;
+pub use spellcheck::SpellcheckPrefs;
 use wire::WireValue;
 
 /// Why a snapshot could not be read. The caller keeps what it had and does not write: writing
@@ -76,9 +80,11 @@ const SOUNDBOARD_PICKER: u32 = 26;
 const PRIVACY: u32 = 80;
 /// `SyncedPreferences.sanitize_urls`.
 const SANITIZE_URLS: u32 = 82;
+/// `SyncedPreferences.spellcheck` (`SpellcheckSettings`).
+const SPELLCHECK: u32 = 101;
 
 /// The top-level fields the client owns, in field-number order.
-const OWNED: [u32; 9] = [
+const OWNED: [u32; 10] = [
     ACCESSIBILITY,
     EMOJI_PICKER,
     STICKER_PICKER,
@@ -88,6 +94,7 @@ const OWNED: [u32; 9] = [
     SOUNDBOARD_PICKER,
     PRIVACY,
     SANITIZE_URLS,
+    SPELLCHECK,
 ];
 
 /// A decoded `SyncedPreferences` snapshot: the picker fields, parsed, plus the snapshot's
@@ -114,6 +121,9 @@ pub struct SyncedPreferences {
     pub sanitize_urls: bool,
     /// `privacy = 80`.
     pub privacy: PrivacyPrefs,
+    /// `spellcheck = 101`: read with [`spellcheck`](Self::spellcheck), written with
+    /// [`set_spellcheck`](Self::set_spellcheck).
+    spellcheck: SpellcheckBlock,
     /// Unknown fields inside `emoji` (23).
     emoji_unknown: UnknownFields,
     /// Unknown fields inside `soundboard_picker` (26).
@@ -122,7 +132,7 @@ pub struct SyncedPreferences {
     raw: Vec<u8>,
     /// The encoding of each [`OWNED`] field as decoded; a field whose encoding still matches
     /// is copied from `raw` instead of being rewritten.
-    decoded: [Vec<u8>; 9],
+    decoded: [Vec<u8>; 10],
 }
 
 impl SyncedPreferences {
@@ -151,6 +161,7 @@ impl SyncedPreferences {
         // Every occurrence of a block, concatenated: protobuf merges them.
         let (mut accessibility, mut accessibility_present) = (Vec::new(), false);
         let mut privacy = Vec::new();
+        let mut spellcheck = Vec::new();
         for field in wire::fields(&raw)? {
             match (field.number, field.value) {
                 (ACCESSIBILITY, WireValue::Len(bytes)) => {
@@ -158,6 +169,7 @@ impl SyncedPreferences {
                     accessibility_present = true;
                 }
                 (PRIVACY, WireValue::Len(bytes)) => privacy.extend_from_slice(bytes),
+                (SPELLCHECK, WireValue::Len(bytes)) => spellcheck.extend_from_slice(bytes),
                 (EMOJI_PICKER, WireValue::Len(bytes)) => prefs.emoji_picker.merge_from(bytes)?,
                 (STICKER_PICKER, WireValue::Len(bytes)) => {
                     prefs.sticker_picker.merge_from(bytes)?;
@@ -176,6 +188,7 @@ impl SyncedPreferences {
         }
         prefs.accessibility = AccessibilityPrefs::from_bytes(accessibility, accessibility_present)?;
         prefs.privacy = PrivacyPrefs::from_bytes(privacy)?;
+        prefs.spellcheck = SpellcheckBlock::from_bytes(spellcheck)?;
         prefs.skin_tone = emoji.skin_tone;
         prefs.emoji_unknown = emoji.unknown;
         prefs.soundboard_favorites = soundboard.favorite_sound_keys;
@@ -244,8 +257,22 @@ impl SyncedPreferences {
         out
     }
 
+    /// `spellcheck` (101): the account's spellcheck preferences, the original's defaults for
+    /// what is absent.
+    #[must_use]
+    pub fn spellcheck(&self) -> SpellcheckPrefs {
+        self.spellcheck.value()
+    }
+
+    /// Writes the spellcheck preferences: the members of `value` that differ from the
+    /// snapshot's are rewritten in place; `engine` and members this client does not know are
+    /// kept byte for byte, and setting the values just read changes nothing.
+    pub fn set_spellcheck(&mut self, value: &SpellcheckPrefs) {
+        self.spellcheck.set(value);
+    }
+
     /// Each [`OWNED`] field as this client writes it (tag included), empty when default.
-    fn owned_encodings(&self) -> [Vec<u8>; 9] {
+    fn owned_encodings(&self) -> [Vec<u8>; 10] {
         let message = |number: u32, encoded: Vec<u8>| {
             let mut out = Vec::new();
             wire::put_message_field(&mut out, number, &encoded);
@@ -271,6 +298,7 @@ impl SyncedPreferences {
             message(SOUNDBOARD_PICKER, soundboard.encode()),
             message(PRIVACY, self.privacy.to_bytes()),
             sanitize,
+            message(SPELLCHECK, self.spellcheck.to_bytes()),
         ]
     }
 }

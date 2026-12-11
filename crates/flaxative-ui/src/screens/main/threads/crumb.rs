@@ -13,6 +13,7 @@ use flaxative_core::App;
 use flaxative_core::chat::thread_admin::ThreadHeaderModel;
 use flaxative_core::chat::threads::is_thread;
 use flaxative_core::selectors::{ChannelIcon, thread_header};
+use flaxative_i18n::{msg, t};
 use fluxer_proto::Snowflake;
 use iced::widget::tooltip::Position;
 use iced::widget::{button, container, row, svg};
@@ -28,11 +29,11 @@ use crate::widgets::popout;
 use crate::widgets::tooltip::tooltip_for;
 
 /// `THREADS_DESCRIPTOR`.
-pub const THREADS: &str = "Threads";
+pub const THREADS: &str = msg!("Threads");
 /// `NOTIFICATION_SETTINGS_DESCRIPTOR`, the bell's label.
-pub const NOTIFICATION_SETTINGS: &str = "Notification settings";
+pub const NOTIFICATION_SETTINGS: &str = msg!("Notification settings");
 /// `THREAD_MEMBERS_DESCRIPTOR`.
-pub const THREAD_MEMBERS: &str = "Thread members";
+pub const THREAD_MEMBERS: &str = msg!("Thread members");
 
 /// The channel name: body size, semibold, as the header's.
 const NAME_SIZE: f32 = 16.0;
@@ -200,7 +201,7 @@ pub fn buttons<'a>(model: &CrumbModel) -> Vec<Element<'a, Message>> {
             icon,
             header.muted,
             Message::Notifications,
-            NOTIFICATION_SETTINGS,
+            t(NOTIFICATION_SETTINGS),
         ));
     }
     if header.browser {
@@ -208,7 +209,7 @@ pub fn buttons<'a>(model: &CrumbModel) -> Vec<Element<'a, Message>> {
             IconName::Chats,
             model.browser_open,
             Message::Browser,
-            THREADS,
+            t(THREADS),
         ));
     }
     if header.members {
@@ -216,7 +217,7 @@ pub fn buttons<'a>(model: &CrumbModel) -> Vec<Element<'a, Message>> {
             IconName::Users,
             model.members_open,
             Message::Members,
-            THREAD_MEMBERS,
+            t(THREAD_MEMBERS),
         ));
     }
     buttons

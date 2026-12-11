@@ -244,7 +244,7 @@ const DAILYUSE_SCREENS: [&str; 60] = [
 
 /// The screens of the Server administration plan: its UI primitives (Tasks 6 to 8) and its
 /// Phase 3 (Tasks 23 to 33), by golden name.
-const SERVERADMIN_SCREENS: [&str; 63] = [
+const SERVERADMIN_SCREENS: [&str; 65] = [
     // 6: the reorder widget.
     "reorder_dragging_gap",
     "reorder_dragging_onto",
@@ -300,6 +300,8 @@ const SERVERADMIN_SCREENS: [&str; 63] = [
     "channel_settings_overview_category",
     "channel_settings_overview_link",
     "channel_settings_overview_forum",
+    "channel_settings_overview_media",
+    "channel_settings_tag_editor",
     "duplicate_channel_modal",
     "announcement_off_confirm",
     // 30: voice channel Overview and the channel Invites tab.
@@ -1297,6 +1299,46 @@ fn accounts_tab_screens_are_in_the_suite_and_described() {
     assert!(missing.is_empty(), "no README row for: {missing:?}");
 }
 
+/// The screens of the i18n plan's Task 10 (Settings → Language's "Interface language" and
+/// "Regional format", spec §5.6, §11), by golden name.
+const LANGUAGE_PAGE_SCREENS: [&str; 4] = [
+    "settings_language_full",
+    "light_settings_language_full",
+    "settings_language_picker_open",
+    "settings_regional_format_open",
+];
+
+#[test]
+fn language_page_screens_are_in_the_suite_and_described() {
+    let missing = not_in_suite(&LANGUAGE_PAGE_SCREENS);
+    assert!(missing.is_empty(), "no screenshot test: {missing:?}");
+    let readme = read("docs/screenshots/README.md");
+    let missing: Vec<&str> = LANGUAGE_PAGE_SCREENS
+        .into_iter()
+        .filter(|screen| !readme.contains(&format!("`{screen}.png`")))
+        .collect();
+    assert!(missing.is_empty(), "no README row for: {missing:?}");
+}
+
+/// The screens of the i18n plan's Task 34 (Settings → Language → Spellcheck, spec §8.7,
+/// §11), by golden name.
+const SPELLCHECK_SETTINGS_SCREENS: [&str; 2] = [
+    "settings_spellcheck_manual",
+    "light_settings_spellcheck_manual",
+];
+
+#[test]
+fn spellcheck_settings_screens_are_in_the_suite_and_described() {
+    let missing = not_in_suite(&SPELLCHECK_SETTINGS_SCREENS);
+    assert!(missing.is_empty(), "no screenshot test: {missing:?}");
+    let readme = read("docs/screenshots/README.md");
+    let missing: Vec<&str> = SPELLCHECK_SETTINGS_SCREENS
+        .into_iter()
+        .filter(|screen| !readme.contains(&format!("`{screen}.png`")))
+        .collect();
+    assert!(missing.is_empty(), "no README row for: {missing:?}");
+}
+
 /// The goldens of the one-account screens that the multi-instance plan's Task 22 changes, and
 /// only these (spec §1, §3 A1: the Accounts tab in the settings sidebar, "Switch accounts" in
 /// the status popout): the user settings, whose navigation gains "Accounts"...
@@ -2099,6 +2141,27 @@ fn bio_editor_screens_are_in_the_suite_and_described() {
     assert!(missing.is_empty(), "no README row for: {missing:?}");
 }
 
+/// The text boxes' context menu (i18n Task 33; spec §8.6, §11), by golden name: on a
+/// misspelled word with its corrections, and with the Spellcheck submenu open.
+const TEXT_MENU_SCREENS: [&str; 2] = [
+    "composer_context_menu_suggestions",
+    "composer_context_menu_spellcheck",
+];
+
+#[test]
+fn text_menu_screens_are_in_the_suite_and_described() {
+    let missing = not_in_suite(&TEXT_MENU_SCREENS);
+    assert!(missing.is_empty(), "no screenshot test: {missing:?}");
+    let missing = missing_references(&TEXT_MENU_SCREENS);
+    assert!(missing.is_empty(), "no reference in docs: {missing:?}");
+    let readme = read("docs/screenshots/README.md");
+    let missing: Vec<&str> = TEXT_MENU_SCREENS
+        .into_iter()
+        .filter(|screen| !readme.contains(&format!("`{screen}.png`")))
+        .collect();
+    assert!(missing.is_empty(), "no README row for: {missing:?}");
+}
+
 /// The preset banners screens (preset banners plan), by golden name: Task 5's contact sheet of
 /// the twenty recipes and Task 9's member list, in Dark and Light. Every other screen runs
 /// without the capability, so no existing golden changed.
@@ -2136,6 +2199,28 @@ fn personal_preset_screens_are_in_the_suite_and_described() {
     assert!(missing.is_empty(), "no README row for: {missing:?}");
 }
 
+/// The spellcheck's squiggles (i18n Task 31; spec §8.5, §11), by golden name: a draft with
+/// misspelled words in the composer (Dark and Light) and in the inline edit box.
+const SQUIGGLE_SCREENS: [&str; 3] = [
+    "composer_misspelled",
+    "light_composer_misspelled",
+    "edit_box_misspelled",
+];
+
+#[test]
+fn squiggle_screens_are_in_the_suite_and_described() {
+    let missing = not_in_suite(&SQUIGGLE_SCREENS);
+    assert!(missing.is_empty(), "no screenshot test: {missing:?}");
+    let missing = missing_references(&SQUIGGLE_SCREENS);
+    assert!(missing.is_empty(), "no reference in docs: {missing:?}");
+    let readme = read("docs/screenshots/README.md");
+    let missing: Vec<&str> = SQUIGGLE_SCREENS
+        .into_iter()
+        .filter(|screen| !readme.contains(&format!("`{screen}.png`")))
+        .collect();
+    assert!(missing.is_empty(), "no README row for: {missing:?}");
+}
+
 #[test]
 fn preset_banner_screens_are_in_the_suite_and_described() {
     let missing = not_in_suite(&PRESET_BANNER_SCREENS);
@@ -2144,6 +2229,30 @@ fn preset_banner_screens_are_in_the_suite_and_described() {
     assert!(missing.is_empty(), "no reference in docs: {missing:?}");
     let readme = read("docs/screenshots/README.md");
     let missing: Vec<&str> = PRESET_BANNER_SCREENS
+        .into_iter()
+        .filter(|screen| !readme.contains(&format!("`{screen}.png`")))
+        .collect();
+    assert!(missing.is_empty(), "no README row for: {missing:?}");
+}
+
+/// The interface in other languages (i18n plan Task 28 step 5; spec §11), by golden name.
+const LOCALIZED_SCREENS: [&str; 6] = [
+    "fr_chat",
+    "fr_settings_language",
+    "de_settings_notifications",
+    "ar_chat",
+    "ar_settings_language",
+    "th_settings_language",
+];
+
+#[test]
+fn localized_screens_are_in_the_suite_and_described() {
+    let missing = not_in_suite(&LOCALIZED_SCREENS);
+    assert!(missing.is_empty(), "no screenshot test: {missing:?}");
+    let missing = missing_references(&LOCALIZED_SCREENS);
+    assert!(missing.is_empty(), "no reference in docs: {missing:?}");
+    let readme = read("docs/screenshots/README.md");
+    let missing: Vec<&str> = LOCALIZED_SCREENS
         .into_iter()
         .filter(|screen| !readme.contains(&format!("`{screen}.png`")))
         .collect();

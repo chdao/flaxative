@@ -1,0 +1,2752 @@
+# Machine translated for Flaxative, not reviewed by a native speaker.
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: th\n"
+
+msgid " - Camera on"
+msgstr " - เปิดกล้อง"
+
+msgid "\"Themes\""
+msgstr "\"ธีม\""
+
+msgid "#000000, rgb(...), red"
+msgstr "#000000, rgb(...), red"
+
+msgid "+{count} more"
+msgstr "+อีก {count}"
+
+msgid "1 to 4 letters or digits."
+msgstr "ตัวอักษรหรือตัวเลข 1 ถึง 4 ตัว"
+
+msgid "3 Billion Devices Run Fluxer."
+msgstr "อุปกรณ์ 3 พันล้านเครื่องใช้ Fluxer"
+
+msgid "9/10 dentists recommend Fluxer."
+msgstr "ทันตแพทย์ 9 ใน 10 แนะนำ Fluxer"
+
+msgid "A hardware encoder was expected for this codec."
+msgstr "ตัวแปลงสัญญาณนี้ควรใช้ตัวเข้ารหัสฮาร์ดแวร์"
+
+msgid "A small panel shows who is in your call and who is talking while another app is in front."
+msgstr "แผงขนาดเล็กแสดงว่าใครอยู่ในสายและใครกำลังพูด ขณะที่แอปอื่นอยู่ด้านหน้า"
+
+msgid "A tag has at most 4 characters."
+msgstr "แท็กมีได้ไม่เกิน 4 ตัวอักษร"
+
+msgid "AV1 (turned off in settings)"
+msgstr "AV1 (ปิดอยู่ในการตั้งค่า)"
+
+msgid "Add Reaction"
+msgstr "เพิ่มรีแอ็กชัน"
+
+msgid "Add a game"
+msgstr "เพิ่มเกม"
+
+msgid "Add a shortcut"
+msgstr "เพิ่มปุ่มลัด"
+
+msgid "Add passkeys in the web app."
+msgstr "เพิ่มพาสคีย์ในเว็บแอป"
+
+msgid "Add shortcut"
+msgstr "เพิ่มปุ่มลัด"
+
+msgid "Added"
+msgstr "เพิ่มแล้ว"
+
+msgid "Adjust each setting yourself: noise suppression, echo cancellation, and gain."
+msgstr "ปรับแต่ละการตั้งค่าด้วยตัวเอง: การลดเสียงรบกวน การตัดเสียงสะท้อน และอัตราขยายเสียง"
+
+msgid "Adjust playback speed in"
+msgstr "ปรับความเร็วการเล่นใน"
+
+msgid "Admins paused invites — you can't join right now."
+msgstr "ผู้ดูแลหยุดคำเชิญไว้ชั่วคราว — คุณยังเข้าร่วมไม่ได้ในขณะนี้"
+
+msgid "After careful consideration, we have decided we did, in fact, need loading lines."
+msgstr "หลังจากพิจารณาอย่างรอบคอบ เราได้ตัดสินใจว่า จริง ๆ แล้วเราต้องมีข้อความระหว่างโหลด"
+
+msgid "Albanian (Albania)"
+msgstr "แอลเบเนีย (แอลเบเนีย)"
+
+msgid "Always show spoiler content in channels where you have the \"Manage messages\" permission"
+msgstr "แสดงเนื้อหาสปอยล์เสมอในช่องที่คุณมีสิทธิ์ \"จัดการข้อความ\""
+
+msgid "American English"
+msgstr "อังกฤษแบบอเมริกัน"
+
+msgid "Animated"
+msgstr "เคลื่อนไหว"
+
+msgid "Animated avatars (GIF, APNG, WebP) are not available on this instance. Upload a static image instead."
+msgstr "รูปโปรไฟล์แบบเคลื่อนไหว (GIF, APNG, WebP) ไม่มีให้ใช้ในอินสแตนซ์นี้ โปรดอัปโหลดภาพนิ่งแทน"
+
+msgid "Another {productName} window is installing the update."
+msgstr "หน้าต่าง {productName} อีกหน้าต่างหนึ่งกำลังติดตั้งอัปเดตอยู่"
+
+msgid "Any value from 60 to 63072000 seconds."
+msgstr "ค่าใดก็ได้ตั้งแต่ 60 ถึง 63072000 วินาที"
+
+msgid "Approve only on {host}. If the page is on another address, cancel."
+msgstr "อนุมัติเฉพาะบน {host} เท่านั้น หากหน้าเว็บอยู่ที่ที่อยู่อื่น ให้ยกเลิก"
+
+msgctxt "calendar-month-short"
+msgid "Apr"
+msgstr "เม.ย."
+
+msgctxt "calendar-month"
+msgid "April"
+msgstr "เมษายน"
+
+msgid "Arabic (Egypt)"
+msgstr "อาหรับ (อียิปต์)"
+
+msgid "Arabic (Saudi Arabia)"
+msgstr "อาหรับ (ซาอุดีอาระเบีย)"
+
+msgid "Arabic (United Arab Emirates)"
+msgstr "อาหรับ (สหรัฐอาหรับเอมิเรตส์)"
+
+msgid "Archived"
+msgstr "เก็บถาวรแล้ว"
+
+msgid "Archived posts are hidden. Start a new post, or show them below."
+msgstr "โพสต์ที่เก็บถาวรถูกซ่อนไว้ เริ่มโพสต์ใหม่ หรือแสดงโพสต์เหล่านั้นด้านล่าง"
+
+msgid "Are you sure you want to revoke the ban for {username}? They will be able to rejoin the community."
+msgstr "คุณแน่ใจหรือไม่ว่าต้องการยกเลิกการแบน {username} ผู้ใช้รายนี้จะสามารถกลับเข้าร่วมคอมมูนิตี้ได้อีก"
+
+msgid "Aren't you supposed to be sleeping?"
+msgstr "ตอนนี้คุณไม่ควรนอนอยู่เหรอ?"
+
+msgid "Asking the instance for a code…"
+msgstr "กำลังขอรหัสจากอินสแตนซ์…"
+
+msgid "Asking {host} for a sign-in code…"
+msgstr "กำลังขอรหัสลงชื่อเข้าใช้จาก {host}…"
+
+msgctxt "calendar-month-short"
+msgid "Aug"
+msgstr "ส.ค."
+
+msgctxt "calendar-month"
+msgid "August"
+msgstr "สิงหาคม"
+
+msgid "Australian English"
+msgstr "อังกฤษแบบออสเตรเลีย"
+
+msgid "Austrian German"
+msgstr "เยอรมันแบบออสเตรีย"
+
+msgid "Automatic uses the GPU your display is on, then another GPU (discrete before integrated), then the software encoder. A GPU picked here is tried alone, then the software encoder."
+msgstr "โหมดอัตโนมัติจะใช้ GPU ที่จอแสดงผลของคุณต่ออยู่ก่อน จากนั้นใช้ GPU อื่น (การ์ดแยกก่อนการ์ดออนบอร์ด) แล้วจึงใช้ตัวเข้ารหัสซอฟต์แวร์ GPU ที่เลือกไว้ที่นี่จะถูกลองใช้เพียงตัวเดียว แล้วจึงใช้ตัวเข้ารหัสซอฟต์แวร์"
+
+msgid "Automatically play GIFs when Fluxer is focused"
+msgstr "เล่น GIF อัตโนมัติเมื่อ Fluxer อยู่ในโฟกัส"
+
+msgid "Automatically screen messages for explicit content in channels not marked for mature content."
+msgstr "คัดกรองข้อความที่มีเนื้อหาโจ่งแจ้งโดยอัตโนมัติในช่องที่ไม่ได้ทำเครื่องหมายว่าเป็นเนื้อหาสำหรับผู้ใหญ่"
+
+msgid "Awning"
+msgstr "กันสาด"
+
+msgid "Background effects aren't available right now. Your camera is fully blurred until you choose \"No background\"."
+msgstr "เอฟเฟกต์พื้นหลังใช้งานไม่ได้ในขณะนี้ กล้องของคุณจะถูกเบลอทั้งหมดจนกว่าคุณจะเลือก \"ไม่มีพื้นหลัง\""
+
+msgid "Background image is too large. Choose a file smaller than 10 MB."
+msgstr "ภาพพื้นหลังมีขนาดใหญ่เกินไป โปรดเลือกไฟล์ที่เล็กกว่า 10 MB"
+
+msgid "Backgrounds"
+msgstr "พื้นหลัง"
+
+msgid "Badge"
+msgstr "ป้าย"
+
+msgid "Bangla (Bangladesh)"
+msgstr "เบงกาลี (บังกลาเทศ)"
+
+msgid "Bangla (India)"
+msgstr "เบงกาลี (อินเดีย)"
+
+msgid "Banner and font reset."
+msgstr "รีเซ็ตแบนเนอร์และฟอนต์แล้ว"
+
+msgid "Banner blocked in this community."
+msgstr "แบนเนอร์ถูกบล็อกในคอมมูนิตี้นี้"
+
+msgid "Banner file is too large. Choose a file smaller than {0}."
+msgstr "ไฟล์แบนเนอร์มีขนาดใหญ่เกินไป โปรดเลือกไฟล์ที่เล็กกว่า {0}"
+
+msgid "Banner name"
+msgstr "ชื่อแบนเนอร์"
+
+msgid "Banners"
+msgstr "แบนเนอร์"
+
+msgid "Banners behind names and custom name fonts in the member list."
+msgstr "แบนเนอร์หลังชื่อและฟอนต์ชื่อแบบกำหนดเองในรายชื่อสมาชิก"
+
+msgid "Banners from other communities"
+msgstr "แบนเนอร์จากคอมมูนิตี้อื่น"
+
+msgid "Bans"
+msgstr "การแบน"
+
+msgid "Belarusian (Belarus)"
+msgstr "เบลารุส (เบลารุส)"
+
+msgid "Block banner"
+msgstr "บล็อกแบนเนอร์"
+
+msgid "Block the banner “{banner}” in this community? Everyone wearing it here loses it, and unblocking it later does not give it back."
+msgstr "บล็อกแบนเนอร์ “{banner}” ในคอมมูนิตี้นี้หรือไม่? ทุกคนที่ใช้แบนเนอร์นี้ที่นี่จะเสียแบนเนอร์ไป และการเลิกบล็อกภายหลังจะไม่คืนแบนเนอร์ให้"
+
+msgid "Block this banner here"
+msgstr "บล็อกแบนเนอร์นี้ที่นี่"
+
+msgid "Block this banner in this community? Everyone wearing it here loses it, and unblocking it later does not give it back."
+msgstr "บล็อกแบนเนอร์นี้ในคอมมูนิตี้นี้หรือไม่? ทุกคนที่ใช้แบนเนอร์นี้ที่นี่จะเสียแบนเนอร์ไป และการเลิกบล็อกภายหลังจะไม่คืนแบนเนอร์ให้"
+
+msgid "Block this member's banner here"
+msgstr "บล็อกแบนเนอร์ของสมาชิกรายนี้ที่นี่"
+
+msgid "Blueprint"
+msgstr "พิมพ์เขียว"
+
+msgid "Borealis"
+msgstr "แสงเหนือ"
+
+msgid "Bottom left"
+msgstr "ล่างซ้าย"
+
+msgid "Bottom right"
+msgstr "ล่างขวา"
+
+msgid "Brazilian Portuguese"
+msgstr "โปรตุเกสแบบบราซิล"
+
+msgid "British English"
+msgstr "อังกฤษแบบบริติช"
+
+msgid "Browse…"
+msgstr "เรียกดู…"
+
+msgid "Built-in banners"
+msgstr "แบนเนอร์ในตัว"
+
+msgid "Built-in banners are not available on this connection right now."
+msgstr "แบนเนอร์ในตัวใช้งานไม่ได้ในการเชื่อมต่อนี้ในขณะนี้"
+
+msgid "Built-in banners aren't available to you here."
+msgstr "คุณใช้แบนเนอร์ในตัวที่นี่ไม่ได้"
+
+msgid "Built-in banners aren't shown right now. Members see the banner below instead."
+msgstr "แบนเนอร์ในตัวไม่แสดงในขณะนี้ สมาชิกจะเห็นแบนเนอร์ด้านล่างแทน"
+
+msgid "Built-in shortcuts"
+msgstr "ปุ่มลัดในตัว"
+
+msgid "Bulgarian (Bulgaria)"
+msgstr "บัลแกเรีย (บัลแกเรีย)"
+
+msgid "Camera capture isn't available on this system."
+msgstr "การจับภาพจากกล้องใช้งานไม่ได้ในระบบนี้"
+
+msgid "Camera limit reached — up to {voiceChannelCameraUserLimit} people can share video in this channel."
+msgstr "ถึงขีดจำกัดกล้องแล้ว — แชร์วิดีโอในช่องนี้ได้สูงสุด {voiceChannelCameraUserLimit} คน"
+
+msgid "Can't reach the instance"
+msgstr "ติดต่ออินสแตนซ์ไม่ได้"
+
+msgid "Canadian English"
+msgstr "อังกฤษแบบแคนาดา"
+
+msgid "Canadian French"
+msgstr "ฝรั่งเศสแบบแคนาดา"
+
+msgid "Cancelled: a browser sign-in was started on another account."
+msgstr "ยกเลิกแล้ว: มีการเริ่มลงชื่อเข้าใช้ผ่านเบราว์เซอร์ด้วยบัญชีอื่น"
+
+msgid "Captured"
+msgstr "ที่จับภาพได้"
+
+msgid "Carbon"
+msgstr "คาร์บอน"
+
+msgid "Catalan (Spain)"
+msgstr "คาตาลัน (สเปน)"
+
+msgid "Change in Shortcuts"
+msgstr "เปลี่ยนในปุ่มลัด"
+
+msgid "Change your password in the web app."
+msgstr "เปลี่ยนรหัสผ่านของคุณในเว็บแอป"
+
+msgid "Change…"
+msgstr "เปลี่ยน…"
+
+msgid "Channels with threads can't be converted to announcement channels."
+msgstr "ช่องที่มีเธรดไม่สามารถแปลงเป็นช่องประกาศได้"
+
+msgid "Chat shortcuts"
+msgstr "ปุ่มลัดแชท"
+
+msgid "Checking the code…"
+msgstr "กำลังตรวจสอบรหัส…"
+
+msgid "Chinese (China)"
+msgstr "จีน (จีน)"
+
+msgid "Chinese (Hong Kong SAR China)"
+msgstr "จีน (เขตบริหารพิเศษฮ่องกงแห่งประเทศจีน)"
+
+msgid "Chinese (Taiwan)"
+msgstr "จีน (ไต้หวัน)"
+
+msgid "Choose a flag…"
+msgstr "เลือกธง…"
+
+msgid "Choose a sound file."
+msgstr "เลือกไฟล์เสียง"
+
+msgid "Choose the time zone Fluxer uses to calculate your UTC offset for profile local time."
+msgstr "เลือกเขตเวลาที่ Fluxer ใช้คำนวณค่าชดเชย UTC สำหรับเวลาท้องถิ่นบนโปรไฟล์"
+
+msgid "Cobalt"
+msgstr "โคบอลต์"
+
+msgid "Communities listed in Explore must scan messages from all members. You can't change this setting while your community is listed in Explore."
+msgstr "คอมมูนิตี้ที่อยู่ในหน้าสำรวจต้องสแกนข้อความจากสมาชิกทุกคน คุณไม่สามารถเปลี่ยนการตั้งค่านี้ได้ขณะที่คอมมูนิตี้ของคุณอยู่ในหน้าสำรวจ"
+
+msgid "Community tag"
+msgstr "แท็กคอมมูนิตี้"
+
+msgid "Community tags"
+msgstr "แท็กคอมมูนิตี้"
+
+msgid "Community tags are not available on this connection right now."
+msgstr "แท็กคอมมูนิตี้ใช้งานไม่ได้ในการเชื่อมต่อนี้ในขณะนี้"
+
+msgid "Congratulations! This is the special rare loading screen message!"
+msgstr "ยินดีด้วย! นี่คือข้อความหน้าจอโหลดสุดพิเศษที่หายาก!"
+
+msgid "Connecting"
+msgstr "กำลังเชื่อมต่อ"
+
+msgid "Connecting to irc.fluxer.com:6667..."
+msgstr "กำลังเชื่อมต่อกับ irc.fluxer.com:6667..."
+
+msgid "Connection issues with {host}?"
+msgstr "มีปัญหาในการเชื่อมต่อกับ {host} ใช่ไหม?"
+
+msgid "Contacting the instance…"
+msgstr "กำลังติดต่ออินสแตนซ์…"
+
+msgid "Contours"
+msgstr "เส้นชั้นความสูง"
+
+msgid "Copies are cleared from the clipboard after 60 seconds."
+msgstr "สำเนาจะถูกล้างออกจากคลิปบอร์ดหลังจาก 60 วินาที"
+
+msgid "Could not block the banner: {reason}"
+msgstr "บล็อกแบนเนอร์ไม่ได้: {reason}"
+
+msgid "Could not open the stream's audio device."
+msgstr "เปิดอุปกรณ์เสียงของสตรีมไม่ได้"
+
+msgid "Could not reach the instance: {detail}"
+msgstr "ติดต่ออินสแตนซ์ไม่ได้: {detail}"
+
+msgid "Could not reset the banner and font: {reason}"
+msgstr "รีเซ็ตแบนเนอร์และฟอนต์ไม่ได้: {reason}"
+
+msgid "Could not save:"
+msgstr "บันทึกไม่ได้:"
+
+msgid "Couldn't change nickname"
+msgstr "เปลี่ยนชื่อเล่นไม่ได้"
+
+msgid "Couldn't download the update"
+msgstr "ดาวน์โหลดอัปเดตไม่ได้"
+
+msgid "Couldn't download. Try again."
+msgstr "ดาวน์โหลดไม่ได้ โปรดลองอีกครั้ง"
+
+msgid "Couldn't install the update"
+msgstr "ติดตั้งอัปเดตไม่ได้"
+
+msgid "Couldn't load this tag. Try again in a moment."
+msgstr "โหลดแท็กนี้ไม่ได้ โปรดลองอีกครั้งในอีกสักครู่"
+
+msgid "Couldn't start signing in with your browser: could not reach the instance ({detail})."
+msgstr "เริ่มลงชื่อเข้าใช้ด้วยเบราว์เซอร์ไม่ได้: ติดต่ออินสแตนซ์ไม่ได้ ({detail})"
+
+msgid "Couldn't start signing in with your browser: {detail}"
+msgstr "เริ่มลงชื่อเข้าใช้ด้วยเบราว์เซอร์ไม่ได้: {detail}"
+
+msgid "Create an invite that never expires (Invites) to offer \"Join\" on the tag card."
+msgstr "สร้างคำเชิญที่ไม่มีวันหมดอายุ (คำเชิญ) เพื่อแสดงปุ่ม \"เข้าร่วม\" บนการ์ดแท็ก"
+
+msgid "Create events"
+msgstr "สร้างกิจกรรม"
+
+msgid "Create polls"
+msgstr "สร้างโพล"
+
+msgid "Creating the account…"
+msgstr "กำลังสร้างบัญชี…"
+
+msgid "Creating the community and everything in it…"
+msgstr "กำลังสร้างคอมมูนิตี้และทุกอย่างในนั้น…"
+
+msgid "Crimson"
+msgstr "แดงเข้ม"
+
+msgid "Croatian (Croatia)"
+msgstr "โครเอเชีย (โครเอเชีย)"
+
+msgid "Cropping animated {format} files isn't supported yet. The original image will be used."
+msgstr "ยังไม่รองรับการครอบตัดไฟล์ {format} แบบเคลื่อนไหว ระบบจะใช้ภาพต้นฉบับแทน"
+
+msgid "Current version {version} ({channel})"
+msgstr "เวอร์ชันปัจจุบัน {version} ({channel})"
+
+msgid "Custom shortcuts"
+msgstr "ปุ่มลัดที่กำหนดเอง"
+
+msgid "Custom themes are not available in Flaxative yet."
+msgstr "ธีมที่กำหนดเองยังไม่มีให้ใช้ใน Flaxative"
+
+msgid "Cut to 5:1 from the middle, as members will see it."
+msgstr "ครอบตัดเป็น 5:1 จากตรงกลาง ตามที่สมาชิกจะเห็น"
+
+msgid "Czech (Czechia)"
+msgstr "เช็ก (เช็กเกีย)"
+
+msgid "Danish (Denmark)"
+msgstr "เดนมาร์ก (เดนมาร์ก)"
+
+msgid "Deafen shortcut"
+msgstr "ปุ่มลัดปิดเสียงทั้งหมด"
+
+msgctxt "calendar-month-short"
+msgid "Dec"
+msgstr "ธ.ค."
+
+msgctxt "calendar-month"
+msgid "December"
+msgstr "ธันวาคม"
+
+msgid "Decoder"
+msgstr "ตัวถอดรหัส"
+
+msgid "Default shortcuts"
+msgstr "ปุ่มลัดเริ่มต้น"
+
+msgid "Delete this banner? Everyone wearing it loses it."
+msgstr "ลบแบนเนอร์นี้หรือไม่? ทุกคนที่ใช้แบนเนอร์นี้จะเสียแบนเนอร์ไป"
+
+msgid "Delete user"
+msgstr "ลบผู้ใช้"
+
+msgid "Delete your banner? It comes off in every community where you wear it."
+msgstr "ลบแบนเนอร์ของคุณหรือไม่? แบนเนอร์จะถูกนำออกจากทุกคอมมูนิตี้ที่คุณใช้อยู่"
+
+msgid "Delete {name} from your library? It stops playing wherever it is selected."
+msgstr "ลบ {name} ออกจากคลังของคุณหรือไม่? เสียงนี้จะหยุดเล่นในทุกที่ที่เลือกไว้"
+
+msgid "Detect the games I run"
+msgstr "ตรวจจับเกมที่ฉันเล่น"
+
+msgid "Detection is not available on this system."
+msgstr "การตรวจจับใช้งานไม่ได้ในระบบนี้"
+
+msgid "Detection is turned off by the --no-games option."
+msgstr "การตรวจจับถูกปิดโดยตัวเลือก --no-games"
+
+msgid "Detection is turned off for this run of Flaxative."
+msgstr "การตรวจจับถูกปิดสำหรับการเปิด Flaxative ครั้งนี้"
+
+msgid "Detection stopped after an error. Turn it off and on again to retry."
+msgstr "การตรวจจับหยุดทำงานหลังเกิดข้อผิดพลาด ปิดแล้วเปิดใหม่เพื่อลองอีกครั้ง"
+
+msgid "Development {product} ({commit})"
+msgstr "{product} รุ่นพัฒนา ({commit})"
+
+msgid "Did you know that Fluxer spelled backwards makes no sense? Why would you do that?"
+msgstr "คุณรู้ไหมว่าถ้าสะกด Fluxer กลับหลังจะไม่มีความหมายอะไรเลย? แล้วจะทำแบบนั้นไปทำไม?"
+
+msgid "Direct Messages"
+msgstr "ข้อความส่วนตัว"
+
+msgid "Don't show {name}"
+msgstr "ไม่ต้องแสดง {name}"
+
+msgid "Download manually"
+msgstr "ดาวน์โหลดด้วยตนเอง"
+
+msgid "Downloading {version}…"
+msgstr "กำลังดาวน์โหลด {version}…"
+
+msgid "Downloading {version}… {percent}%"
+msgstr "กำลังดาวน์โหลด {version}… {percent}%"
+
+msgid "Downloading… {percent}%"
+msgstr "กำลังดาวน์โหลด… {percent}%"
+
+msgid "Drag to reposition your avatar and use the scroll wheel or pinch to zoom. The recommended minimum size is 256×256 pixels."
+msgstr "ลากเพื่อจัดตำแหน่งรูปโปรไฟล์ และใช้ล้อเลื่อนเมาส์หรือจีบนิ้วเพื่อซูม ขนาดขั้นต่ำที่แนะนำคือ 256×256 พิกเซล"
+
+msgid "Drag to reposition your banner and use the scroll wheel or pinch to zoom. The recommended minimum size is 680×240 pixels (17:6)."
+msgstr "ลากเพื่อจัดตำแหน่งแบนเนอร์ และใช้ล้อเลื่อนเมาส์หรือจีบนิ้วเพื่อซูม ขนาดขั้นต่ำที่แนะนำคือ 680×240 พิกเซล (17:6)"
+
+msgid "Drag to reposition your banner and use the scroll wheel or pinch to zoom. The recommended minimum size is 960×540 pixels (16:9)."
+msgstr "ลากเพื่อจัดตำแหน่งแบนเนอร์ และใช้ล้อเลื่อนเมาส์หรือจีบนิ้วเพื่อซูม ขนาดขั้นต่ำที่แนะนำคือ 960×540 พิกเซล (16:9)"
+
+msgid "Drag to reposition your community icon and use the scroll wheel or pinch to zoom. The recommended minimum size is 256×256 pixels."
+msgstr "ลากเพื่อจัดตำแหน่งไอคอนคอมมูนิตี้ และใช้ล้อเลื่อนเมาส์หรือจีบนิ้วเพื่อซูม ขนาดขั้นต่ำที่แนะนำคือ 256×256 พิกเซล"
+
+msgid "Drag to reposition your group icon and use the scroll wheel or pinch to zoom. The recommended minimum size is 256×256 pixels."
+msgstr "ลากเพื่อจัดตำแหน่งไอคอนกลุ่ม และใช้ล้อเลื่อนเมาส์หรือจีบนิ้วเพื่อซูม ขนาดขั้นต่ำที่แนะนำคือ 256×256 พิกเซล"
+
+msgid "Draw the unread badge on the Flaxative taskbar button in dark gray instead of red."
+msgstr "แสดงป้ายข้อความที่ยังไม่ได้อ่านบนปุ่มทาสก์บาร์ของ Flaxative เป็นสีเทาเข้มแทนสีแดง"
+
+msgid "Drawn by Flaxative. People on other apps see the banner below instead."
+msgstr "วาดโดย Flaxative ผู้ที่ใช้แอปอื่นจะเห็นแบนเนอร์ด้านล่างแทน"
+
+msgid "Dusk"
+msgstr "สนธยา"
+
+msgid "Dutch (Netherlands)"
+msgstr "ดัตช์ (เนเธอร์แลนด์)"
+
+msgid "Each key can run only one system-wide shortcut."
+msgstr "แต่ละปุ่มใช้กับปุ่มลัดทั้งระบบได้เพียงหนึ่งรายการ"
+
+msgid "Edit in Profile settings"
+msgstr "แก้ไขในการตั้งค่าโปรไฟล์"
+
+msgid "Edit shortcut"
+msgstr "แก้ไขปุ่มลัด"
+
+msgid "Email or username"
+msgstr "อีเมลหรือชื่อผู้ใช้"
+
+msgid "Ember"
+msgstr "ถ่านไฟ"
+
+msgid "Emerald"
+msgstr "มรกต"
+
+msgid "Encoder"
+msgstr "ตัวเข้ารหัส"
+
+msgid "Encoder preference for new screen shares. Prefer hardware uses the GPU's encoder once it has passed a self-test (experimental); Automatic uses software for now."
+msgstr "การตั้งค่าตัวเข้ารหัสสำหรับแชร์หน้าจอใหม่ \"ใช้ฮาร์ดแวร์เป็นหลัก\" จะใช้ตัวเข้ารหัสของ GPU เมื่อผ่านการทดสอบตัวเองแล้ว (ทดลอง) ส่วน \"อัตโนมัติ\" จะใช้ซอฟต์แวร์ไปก่อนในตอนนี้"
+
+msgid "Encoding GPU"
+msgstr "GPU สำหรับเข้ารหัส"
+
+msgid "End-to-end encrypted voice"
+msgstr "เสียงที่เข้ารหัสแบบต้นทางถึงปลายทาง"
+
+msgid "English (India)"
+msgstr "อังกฤษ (อินเดีย)"
+
+msgid "English (Ireland)"
+msgstr "อังกฤษ (ไอร์แลนด์)"
+
+msgid "English (New Zealand)"
+msgstr "อังกฤษ (นิวซีแลนด์)"
+
+msgid "English (Philippines)"
+msgstr "อังกฤษ (ฟิลิปปินส์)"
+
+msgid "English (Singapore)"
+msgstr "อังกฤษ (สิงคโปร์)"
+
+msgid "English (South Africa)"
+msgstr "อังกฤษ (แอฟริกาใต้)"
+
+msgid "English (United Kingdom)"
+msgstr "อังกฤษ (สหราชอาณาจักร)"
+
+msgid "English (United States)"
+msgstr "อังกฤษ (สหรัฐอเมริกา)"
+
+msgid "Enter 1 to 4 letters or digits."
+msgstr "ป้อนตัวอักษรหรือตัวเลข 1 ถึง 4 ตัว"
+
+msgid "Enter a date as YYYY-MM-DD HH:MM."
+msgstr "ป้อนวันที่ในรูปแบบ YYYY-MM-DD HH:MM"
+
+msgid "Enter a valid username (Username#0000)."
+msgstr "ป้อนชื่อผู้ใช้ที่ถูกต้อง (Username#0000)"
+
+msgid "Enter the 6-digit code from your authenticator app or a backup code."
+msgstr "ป้อนรหัส 6 หลักจากแอปยืนยันตัวตนของคุณ หรือรหัสสำรอง"
+
+msgid "Enter the 6-digit code from your authenticator app or one of your backup codes."
+msgstr "ป้อนรหัส 6 หลักจากแอปยืนยันตัวตนของคุณ หรือรหัสสำรองรหัสใดรหัสหนึ่ง"
+
+msgid "Enter the 6-digit code from your authenticator app."
+msgstr "ป้อนรหัส 6 หลักจากแอปยืนยันตัวตนของคุณ"
+
+msgid "Enter the address of a Fluxer instance, like https://your-instance.example."
+msgstr "ป้อนที่อยู่ของอินสแตนซ์ Fluxer เช่น https://your-instance.example"
+
+msgid "Estonian (Estonia)"
+msgstr "เอสโตเนีย (เอสโตเนีย)"
+
+msgid "European Portuguese"
+msgstr "โปรตุเกสแบบยุโรป"
+
+msgid "European Spanish"
+msgstr "สเปนแบบยุโรป"
+
+msgid "Every build that passes CI. Changes often and may break."
+msgstr "ทุกบิลด์ที่ผ่าน CI เปลี่ยนแปลงบ่อยและอาจใช้งานไม่ได้"
+
+msgid "Every day I'm fluxin' it."
+msgstr "ทุกวันฉันฟลักซ์มันเลย"
+
+msgid "Every sound except voices: streams, call and notification sounds, soundboard, videos."
+msgstr "ทุกเสียงยกเว้นเสียงพูด: สตรีม เสียงสายและเสียงแจ้งเตือน ซาวด์บอร์ด วิดีโอ"
+
+msgid "Everyone in the call"
+msgstr "ทุกคนในสาย"
+
+msgid "Everyone who joins will have: {permissions}"
+msgstr "ทุกคนที่เข้าร่วมจะได้รับ: {permissions}"
+
+msgid "Everything is in flux."
+msgstr "ทุกสิ่งล้วนไหลเปลี่ยน"
+
+msgid "Experimental on GNOME"
+msgstr "ทดลองบน GNOME"
+
+msgid "Failed to send"
+msgstr "ส่งไม่สำเร็จ"
+
+msgid "Features of this client that are not finished. They may not work with other clients."
+msgstr "ฟีเจอร์ของไคลเอนต์นี้ที่ยังไม่เสร็จสมบูรณ์ อาจใช้งานร่วมกับไคลเอนต์อื่นไม่ได้"
+
+msgctxt "calendar-month-short"
+msgid "Feb"
+msgstr "ก.พ."
+
+msgctxt "calendar-month"
+msgid "February"
+msgstr "กุมภาพันธ์"
+
+msgid "Feel that? That's Fluxer."
+msgstr "รู้สึกไหม? นั่นแหละ Fluxer"
+
+msgid "Filipino (Philippines)"
+msgstr "ฟิลิปปินส์ (ฟิลิปปินส์)"
+
+msgid "Finnish (Finland)"
+msgstr "ฟินแลนด์ (ฟินแลนด์)"
+
+msgid "Flag"
+msgstr "ธง"
+
+msgid "Flag banners are not available on this connection right now."
+msgstr "แบนเนอร์ธงใช้งานไม่ได้ในการเชื่อมต่อนี้ในขณะนี้"
+
+msgid "Flags aren't available on your account right now, so this wasn't saved."
+msgstr "ธงใช้งานไม่ได้กับบัญชีของคุณในขณะนี้ จึงไม่ได้บันทึกไว้"
+
+msgid "Flaxative looks at the programs you are running on this computer to see whether one is a game. Nothing leaves this computer unless the next switch is on."
+msgstr "Flaxative ตรวจดูโปรแกรมที่คุณกำลังเรียกใช้บนคอมพิวเตอร์เครื่องนี้ว่ามีโปรแกรมใดเป็นเกมหรือไม่ ไม่มีข้อมูลใดออกจากคอมพิวเตอร์เครื่องนี้ เว้นแต่สวิตช์ถัดไปจะเปิดอยู่"
+
+msgid "Flaxative runs in a sandbox (Flatpak or Snap) and cannot see the programs you run."
+msgstr "Flaxative ทำงานในแซนด์บ็อกซ์ (Flatpak หรือ Snap) และมองไม่เห็นโปรแกรมที่คุณเรียกใช้"
+
+msgid "Flemish"
+msgstr "เฟลมิช"
+
+msgid "Flux capacitors use 99.99% less water than your typical AI data center!"
+msgstr "ตัวเก็บฟลักซ์ใช้น้ำน้อยกว่าศูนย์ข้อมูล AI ทั่วไปถึง 99.99%!"
+
+msgid "Fluxer Plutonium"
+msgstr "Fluxer Plutonium"
+
+msgid "Fluxer is 100% powered by flux capacitors. And furries. We don't forget about the furries."
+msgstr "Fluxer ใช้พลังงานจากตัวเก็บฟลักซ์ 100% และเหล่าเฟอร์รี่ เราไม่เคยลืมเหล่าเฟอร์รี่"
+
+msgid "For this shortcut, use a single key without Ctrl, Alt or Shift. With a combination, let go of the main key first or the shortcut can stay active."
+msgstr "สำหรับปุ่มลัดนี้ ให้ใช้ปุ่มเดียวโดยไม่มี Ctrl, Alt หรือ Shift หากใช้ปุ่มผสม ให้ปล่อยปุ่มหลักก่อน ไม่เช่นนั้นปุ่มลัดอาจค้างทำงานอยู่"
+
+msgid "Forest"
+msgstr "ป่าไม้"
+
+msgid "Forwarded from"
+msgstr "ส่งต่อจาก"
+
+msgctxt "calendar-weekday-short"
+msgid "Fr"
+msgstr "ศ."
+
+msgid "Frames dropped"
+msgstr "เฟรมที่หลุด"
+
+msgid "Freezes"
+msgstr "การค้าง"
+
+msgid "French (Belgium)"
+msgstr "ฝรั่งเศส (เบลเยียม)"
+
+msgid "French (France)"
+msgstr "ฝรั่งเศส (ฝรั่งเศส)"
+
+msgid "Friends & direct messages"
+msgstr "เพื่อนและข้อความส่วนตัว"
+
+msgid "Game activity"
+msgstr "กิจกรรมเกม"
+
+msgid "Game activity settings"
+msgstr "การตั้งค่ากิจกรรมเกม"
+
+msgid "Game consoles: turn off HDCP in the console's settings, or the picture stays black."
+msgstr "เครื่องเล่นเกมคอนโซล: ปิด HDCP ในการตั้งค่าของเครื่อง ไม่เช่นนั้นภาพจะเป็นสีดำ"
+
+msgid "Game detection is not available on this system."
+msgstr "การตรวจจับเกมใช้งานไม่ได้ในระบบนี้"
+
+msgid "Game detection is turned off by the --no-games option."
+msgstr "การตรวจจับเกมถูกปิดโดยตัวเลือก --no-games"
+
+msgid "Game detection is turned off for this run of Flaxative."
+msgstr "การตรวจจับเกมถูกปิดสำหรับการเปิด Flaxative ครั้งนี้"
+
+msgid "Game detection stopped after an error. Turn it off and on again to retry."
+msgstr "การตรวจจับเกมหยุดทำงานหลังเกิดข้อผิดพลาด ปิดแล้วเปิดใหม่เพื่อลองอีกครั้ง"
+
+msgid "Games"
+msgstr "เกม"
+
+msgid "Games you play or add appear here."
+msgstr "เกมที่คุณเล่นหรือเพิ่มไว้จะแสดงที่นี่"
+
+msgid "Gaming preset"
+msgstr "ค่าที่ตั้งไว้ล่วงหน้าสำหรับเล่นเกม"
+
+msgid "German (Germany)"
+msgstr "เยอรมัน (เยอรมนี)"
+
+msgid "Get Plutonium to customize your tag or keep it when changing your username"
+msgstr "รับ Plutonium เพื่อปรับแต่งแท็กของคุณหรือเก็บแท็กไว้เมื่อเปลี่ยนชื่อผู้ใช้"
+
+msgid "Global shortcut"
+msgstr "ปุ่มลัดทั้งระบบ"
+
+msgid "Gold"
+msgstr "ทอง"
+
+msgid "Grape"
+msgstr "องุ่น"
+
+msgid "Graphite"
+msgstr "กราไฟต์"
+
+msgid "Greek (Greece)"
+msgstr "กรีก (กรีซ)"
+
+msgid "Halftone"
+msgstr "ฮาล์ฟโทน"
+
+msgid "Happy new year 1999!"
+msgstr "สวัสดีปีใหม่ 1999!"
+
+msgid "Hardware encoder unavailable"
+msgstr "ตัวเข้ารหัสฮาร์ดแวร์ใช้งานไม่ได้"
+
+msgid "Have you considered touching grass while you wait?"
+msgstr "ระหว่างรอ เคยคิดจะออกไปสัมผัสหญ้าบ้างไหม?"
+
+msgid "Heating up the engine."
+msgstr "กำลังอุ่นเครื่องยนต์"
+
+msgid "Hebrew (Israel)"
+msgstr "ฮีบรู (อิสราเอล)"
+
+msgid "Hi! I'm a loading screen!"
+msgstr "สวัสดี! ฉันคือหน้าจอโหลด!"
+
+msgid "Hide when you got your Operator Pass"
+msgstr "ซ่อนวันที่คุณได้รับ Operator Pass"
+
+msgid "Hindi (India)"
+msgstr "ฮินดี (อินเดีย)"
+
+msgid "Holding Shift, Ctrl or Alt blocks this shortcut. Add alternates in your system settings."
+msgstr "การกด Shift, Ctrl หรือ Alt ค้างไว้จะทำให้ปุ่มลัดนี้ไม่ทำงาน เพิ่มปุ่มสำรองได้ในการตั้งค่าระบบของคุณ"
+
+msgid "Horizontal offset"
+msgstr "ระยะเลื่อนแนวนอน"
+
+msgid "Hungarian (Hungary)"
+msgstr "ฮังการี (ฮังการี)"
+
+msgid "Hyprland has no shortcut dialog. Add the lines for your Hyprland version to your Hyprland config and replace KEY with the key you want."
+msgstr "Hyprland ไม่มีหน้าต่างตั้งค่าปุ่มลัด เพิ่มบรรทัดสำหรับ Hyprland เวอร์ชันของคุณลงในไฟล์กำหนดค่า Hyprland แล้วแทนที่ KEY ด้วยปุ่มที่คุณต้องการ"
+
+msgid "Hyprland has no shortcut dialog. Bind the keys in your Hyprland config."
+msgstr "Hyprland ไม่มีหน้าต่างตั้งค่าปุ่มลัด กำหนดปุ่มในไฟล์กำหนดค่า Hyprland ของคุณ"
+
+msgid "I am the one who fluxes."
+msgstr "ฉันคือผู้ที่ฟลักซ์"
+
+msgid "I am the word"
+msgstr "ฉันคือถ้อยคำ"
+
+msgid "I have a reset link"
+msgstr "ฉันมีลิงก์รีเซ็ต"
+
+msgid "I have a reset link from an admin"
+msgstr "ฉันมีลิงก์รีเซ็ตจากผู้ดูแล"
+
+msgid "Icelandic (Iceland)"
+msgstr "ไอซ์แลนด์ (ไอซ์แลนด์)"
+
+msgid "If it smells like chicken, you're holding the soldering iron wrong."
+msgstr "ถ้าได้กลิ่นเหมือนไก่ แสดงว่าคุณจับหัวแร้งผิดด้าน"
+
+msgid "If no browser opened, enter the code at:"
+msgstr "หากเบราว์เซอร์ไม่เปิดขึ้น ให้ป้อนรหัสที่:"
+
+msgid "If you already have a reset link, from the email or from an admin, paste it here."
+msgstr "หากคุณมีลิงก์รีเซ็ตอยู่แล้ว จากอีเมลหรือจากผู้ดูแล ให้วางที่นี่"
+
+msgid "If you want to export your data or delete your messages first, please visit User settings > Privacy before proceeding."
+msgstr "หากคุณต้องการส่งออกข้อมูลหรือลบข้อความของคุณก่อน โปรดไปที่ การตั้งค่าผู้ใช้ > ความเป็นส่วนตัว ก่อนดำเนินการต่อ"
+
+msgid "Import a template"
+msgstr "นำเข้าเทมเพลต"
+
+msgid "In use as your camera"
+msgstr "ใช้เป็นกล้องของคุณอยู่"
+
+msgid "Indonesian (Indonesia)"
+msgstr "อินโดนีเซีย (อินโดนีเซีย)"
+
+msgid "Install a font for this language to see it correctly."
+msgstr "ติดตั้งฟอนต์สำหรับภาษานี้เพื่อให้แสดงผลได้ถูกต้อง"
+
+msgid "Install it from the downloaded file to update {productName}."
+msgstr "ติดตั้งจากไฟล์ที่ดาวน์โหลดมาเพื่ออัปเดต {productName}"
+
+msgid "Install location"
+msgstr "ตำแหน่งที่ติดตั้ง"
+
+msgid "Install updates automatically when quitting"
+msgstr "ติดตั้งอัปเดตโดยอัตโนมัติเมื่อออกจากแอป"
+
+msgid "Installed"
+msgstr "ติดตั้งแล้ว"
+
+msgid "Installing Fluxer on the nearest smart fridge..."
+msgstr "กำลังติดตั้ง Fluxer บนตู้เย็นอัจฉริยะที่ใกล้ที่สุด..."
+
+msgid "Installing the update…"
+msgstr "กำลังติดตั้งอัปเดต…"
+
+msgid "Instance: {host}"
+msgstr "อินสแตนซ์: {host}"
+
+msgid "Invalid JSON. Paste the full response from the link above."
+msgstr "JSON ไม่ถูกต้อง โปรดวางคำตอบทั้งหมดจากลิงก์ด้านบน"
+
+msgid "Invalid code."
+msgstr "รหัสไม่ถูกต้อง"
+
+msgid "Invalid login or password."
+msgstr "ข้อมูลเข้าสู่ระบบหรือรหัสผ่านไม่ถูกต้อง"
+
+msgid "Invalid or expired code."
+msgstr "รหัสไม่ถูกต้องหรือหมดอายุแล้ว"
+
+msgid "Is Fluxer an instrument? No, Fluxer is a communication platform."
+msgstr "Fluxer เป็นเครื่องดนตรีหรือเปล่า? ไม่ใช่ Fluxer เป็นแพลตฟอร์มสื่อสาร"
+
+msgid "Is Fluxer loading? Why are you asking me? I'm just a loading screen!"
+msgstr "Fluxer กำลังโหลดอยู่ไหม? ถามฉันทำไม? ฉันเป็นแค่หน้าจอโหลดนะ!"
+
+msgid "Is this thing on?"
+msgstr "เปิดอยู่หรือเปล่าเนี่ย?"
+
+msgid "Italian (Italy)"
+msgstr "อิตาลี (อิตาลี)"
+
+msgid "Italian (Switzerland)"
+msgstr "อิตาลี (สวิตเซอร์แลนด์)"
+
+msgctxt "calendar-month-short"
+msgid "Jan"
+msgstr "ม.ค."
+
+msgctxt "calendar-month"
+msgid "January"
+msgstr "มกราคม"
+
+msgid "Japanese (Japan)"
+msgstr "ญี่ปุ่น (ญี่ปุ่น)"
+
+msgid "Join a voice channel to play sounds."
+msgstr "เข้าร่วมช่องเสียงเพื่อเล่นเสียง"
+
+msgid "Join this voice channel and hear others. Denying it along with View channel for @everyone makes the channel private."
+msgstr "เข้าร่วมช่องเสียงนี้และได้ยินผู้อื่น การปฏิเสธสิทธิ์นี้พร้อมกับ \"ดูช่อง\" สำหรับ @everyone จะทำให้ช่องเป็นส่วนตัว"
+
+msgid "Join voice channels that require end-to-end encryption. Whether others hear you has not been verified with the other Fluxer apps. Changing this reconnects to the server."
+msgstr "เข้าร่วมช่องเสียงที่ต้องใช้การเข้ารหัสแบบต้นทางถึงปลายทาง ยังไม่ได้ตรวจสอบว่าผู้อื่นได้ยินคุณหรือไม่เมื่อใช้แอป Fluxer อื่น การเปลี่ยนค่านี้จะเชื่อมต่อกับเซิร์ฟเวอร์ใหม่"
+
+msgid "Joined Fluxer"
+msgstr "เข้าร่วม Fluxer เมื่อ"
+
+msgctxt "calendar-month-short"
+msgid "Jul"
+msgstr "ก.ค."
+
+msgctxt "calendar-month"
+msgid "July"
+msgstr "กรกฎาคม"
+
+msgctxt "calendar-month-short"
+msgid "Jun"
+msgstr "มิ.ย."
+
+msgctxt "calendar-month"
+msgid "June"
+msgstr "มิถุนายน"
+
+msgid "Keyboard access couldn't start. Shortcuts only work while {productName} is focused."
+msgstr "ไม่สามารถเริ่มการเข้าถึงแป้นพิมพ์ได้ ปุ่มลัดจะทำงานเฉพาะขณะที่ {productName} อยู่ในโฟกัสเท่านั้น"
+
+msgid "Korean (South Korea)"
+msgstr "เกาหลี (เกาหลีใต้)"
+
+msgid "Latin American Spanish"
+msgstr "สเปนแบบละตินอเมริกา"
+
+msgid "Latvian (Latvia)"
+msgstr "ลัตเวีย (ลัตเวีย)"
+
+msgid "Launch Flaxative at login"
+msgstr "เปิด Flaxative เมื่อเข้าสู่ระบบ"
+
+msgid "Layer received"
+msgstr "เลเยอร์ที่ได้รับ"
+
+msgid "Layers"
+msgstr "เลเยอร์"
+
+msgid "Left out"
+msgstr "สิ่งที่ไม่รวม"
+
+msgid "Let companion apps control your voice"
+msgstr "ให้แอปคู่หูควบคุมเสียงของคุณ"
+
+msgid "Let members wear this community's banners elsewhere"
+msgstr "ให้สมาชิกใช้แบนเนอร์ของคอมมูนิตี้นี้ในที่อื่นได้"
+
+msgid "Let the desktop draw the window's title bar and buttons instead of the app. On by default under tiling window managers."
+msgstr "ให้เดสก์ท็อปวาดแถบชื่อเรื่องและปุ่มของหน้าต่างแทนแอป เปิดเป็นค่าเริ่มต้นในตัวจัดการหน้าต่างแบบเรียงต่อกัน"
+
+msgid "Lets {productName} read your keyboard directly. Turn this off to set up shortcuts through your desktop instead."
+msgstr "ให้ {productName} อ่านแป้นพิมพ์ของคุณโดยตรง ปิดตัวเลือกนี้เพื่อตั้งค่าปุ่มลัดผ่านเดสก์ท็อปของคุณแทน"
+
+msgid "Listen to this device"
+msgstr "ฟังอุปกรณ์นี้"
+
+msgid "Lithuanian (Lithuania)"
+msgstr "ลิทัวเนีย (ลิทัวเนีย)"
+
+msgid "Loading invites…"
+msgstr "กำลังโหลดคำเชิญ…"
+
+msgid "Log in"
+msgstr "เข้าสู่ระบบ"
+
+msgid "Logging in…"
+msgstr "กำลังเข้าสู่ระบบ…"
+
+msgid "Login failed: {detail}"
+msgstr "เข้าสู่ระบบไม่สำเร็จ: {detail}"
+
+msgid "Malay (Malaysia)"
+msgstr "มาเลย์ (มาเลเซีย)"
+
+msgid "Manage events"
+msgstr "จัดการกิจกรรม"
+
+msgctxt "calendar-month-short"
+msgid "Mar"
+msgstr "มี.ค."
+
+msgctxt "calendar-month"
+msgid "March"
+msgstr "มีนาคม"
+
+msgctxt "calendar-month"
+msgid "May"
+msgstr "พฤษภาคม"
+
+msgctxt "calendar-month-short"
+msgid "May"
+msgstr "พ.ค."
+
+msgid "May cause compatibility issues for viewers. We’re working on improving this."
+msgstr "อาจทำให้เกิดปัญหาความเข้ากันได้สำหรับผู้ชม เรากำลังปรับปรุงเรื่องนี้อยู่"
+
+msgid "Member wasn't found in this community."
+msgstr "ไม่พบสมาชิกในคอมมูนิตี้นี้"
+
+msgid "Members can upload a banner of their own and wear it in every community that shows them. Turn this off to show only instance and community banners here. Choices are kept."
+msgstr "สมาชิกสามารถอัปโหลดแบนเนอร์ของตัวเองและใช้ในทุกคอมมูนิตี้ที่แสดงแบนเนอร์ได้ ปิดตัวเลือกนี้เพื่อแสดงเฉพาะแบนเนอร์ของอินสแตนซ์และคอมมูนิตี้ที่นี่ ตัวเลือกที่เลือกไว้จะยังคงอยู่"
+
+msgid "Members can wear a banner from another community they belong to. Turn this off to show no banner from other communities here. Choices are kept."
+msgstr "สมาชิกสามารถใช้แบนเนอร์จากคอมมูนิตี้อื่นที่ตนเป็นสมาชิกได้ ปิดตัวเลือกนี้เพื่อไม่แสดงแบนเนอร์จากคอมมูนิตี้อื่นที่นี่ ตัวเลือกที่เลือกไว้จะยังคงอยู่"
+
+msgid "Members can wear the flag of a country or region behind their name. Turn this off to show their banner instead here. Choices are kept."
+msgstr "สมาชิกสามารถใช้ธงของประเทศหรือภูมิภาคไว้หลังชื่อได้ ปิดตัวเลือกนี้เพื่อแสดงแบนเนอร์ของสมาชิกแทนที่นี่ ตัวเลือกที่เลือกไว้จะยังคงอยู่"
+
+msgid "Members can wear the tag of another community after their name. Turn this off to show only this community's tag here. Choices are kept."
+msgstr "สมาชิกสามารถใช้แท็กของคอมมูนิตี้อื่นต่อท้ายชื่อได้ ปิดตัวเลือกนี้เพื่อแสดงเฉพาะแท็กของคอมมูนิตี้นี้ที่นี่ ตัวเลือกที่เลือกไว้จะยังคงอยู่"
+
+msgid "Members can wear this community's banners behind their name in the member list, here and in the other communities they are in. Banners are cut to 5:1 from the middle."
+msgstr "สมาชิกสามารถใช้แบนเนอร์ของคอมมูนิตี้นี้ไว้หลังชื่อในรายชื่อสมาชิก ทั้งที่นี่และในคอมมูนิตี้อื่นที่ตนอยู่ แบนเนอร์จะถูกครอบตัดเป็น 5:1 จากตรงกลาง"
+
+msgid "Members can wear this community's banners in their other communities, where people outside it see the picture. Turning this off takes them off everywhere else."
+msgstr "สมาชิกสามารถใช้แบนเนอร์ของคอมมูนิตี้นี้ในคอมมูนิตี้อื่นของตน ซึ่งผู้ที่อยู่นอกคอมมูนิตี้นี้จะเห็นภาพนั้น การปิดตัวเลือกนี้จะนำแบนเนอร์ออกจากที่อื่นทั้งหมด"
+
+msgid "Members can wear this community's tag after their name, in every community and in direct messages."
+msgstr "สมาชิกสามารถใช้แท็กของคอมมูนิตี้นี้ต่อท้ายชื่อ ในทุกคอมมูนิตี้และในข้อความส่วนตัว"
+
+msgid "Members can't wear these banners here, and anyone wearing one here loses it. To block a banner, right-click a member who wears it and choose \"Block this banner here\"."
+msgstr "สมาชิกไม่สามารถใช้แบนเนอร์เหล่านี้ที่นี่ และใครก็ตามที่ใช้อยู่ที่นี่จะเสียแบนเนอร์ไป หากต้องการบล็อกแบนเนอร์ ให้คลิกขวาที่สมาชิกที่ใช้แบนเนอร์นั้นแล้วเลือก \"บล็อกแบนเนอร์นี้ที่นี่\""
+
+msgid "Members with \"Pin messages\" can pin messages for everyone."
+msgstr "สมาชิกที่มีสิทธิ์ \"ปักหมุดข้อความ\" สามารถปักหมุดข้อความให้ทุกคนเห็นได้"
+
+msgid "Mention @everyone?"
+msgstr "กล่าวถึง @everyone หรือไม่?"
+
+msgid "Mention @here?"
+msgstr "กล่าวถึง @here หรือไม่?"
+
+msgid "Message shortcuts"
+msgstr "ปุ่มลัดข้อความ"
+
+msgid "Mexican Spanish"
+msgstr "สเปนแบบเม็กซิโก"
+
+msgid "Mic sensitivity"
+msgstr "ความไวของไมค์"
+
+msgctxt "calendar-weekday-short"
+msgid "Mo"
+msgstr "จ."
+
+msgid "Muted while recording"
+msgstr "ปิดเสียงขณะบันทึก"
+
+msgid "Muted, {audio}"
+msgstr "ปิดเสียง, {audio}"
+
+msgid "My current stream settings"
+msgstr "การตั้งค่าสตรีมปัจจุบันของฉัน"
+
+msgid "Name banner"
+msgstr "แบนเนอร์ชื่อ"
+
+msgid "Name banner — shown here when your own banner isn't"
+msgstr "แบนเนอร์ชื่อ — แสดงที่นี่เมื่อแบนเนอร์ของคุณเองไม่แสดง"
+
+msgid "Name banners"
+msgstr "แบนเนอร์ชื่อ"
+
+msgid "Name font"
+msgstr "ฟอนต์ชื่อ"
+
+msgid "Name style"
+msgstr "สไตล์ชื่อ"
+
+msgid "Name to show"
+msgstr "ชื่อที่จะแสดง"
+
+msgid "Name your banner"
+msgstr "ตั้งชื่อแบนเนอร์ของคุณ"
+
+msgid "Navigation shortcuts"
+msgstr "ปุ่มลัดการนำทาง"
+
+msgid "Needs game detection (Privacy & safety → Game activity)"
+msgstr "ต้องใช้การตรวจจับเกม (ความเป็นส่วนตัวและความปลอดภัย → กิจกรรมเกม)"
+
+msgid "New: show the game you're playing"
+msgstr "ใหม่: แสดงเกมที่คุณกำลังเล่น"
+
+msgid "Next asks {theOtherPlatform} for this template's public outline once. {theOtherPlatform} sees your IP address, as any website does. No account data is sent. You'll see what will be created before anything is."
+msgstr "\"ถัดไป\" จะขอโครงร่างสาธารณะของเทมเพลตนี้จาก {theOtherPlatform} หนึ่งครั้ง {theOtherPlatform} จะเห็นที่อยู่ IP ของคุณ เหมือนเว็บไซต์ทั่วไป ไม่มีการส่งข้อมูลบัญชี คุณจะเห็นสิ่งที่จะถูกสร้างก่อนที่จะมีการสร้างใด ๆ"
+
+msgid "Nickname, avatar, banner, bio, pronouns and accent color"
+msgstr "ชื่อเล่น รูปโปรไฟล์ แบนเนอร์ ประวัติส่วนตัว คำสรรพนาม และสีเน้น"
+
+msgid "Nightly"
+msgstr "Nightly"
+
+msgid "No Notifications"
+msgstr "ไม่มีการแจ้งเตือน"
+
+msgid "No badge"
+msgstr "ไม่มีป้าย"
+
+msgid "No banners are blocked."
+msgstr "ไม่มีแบนเนอร์ที่ถูกบล็อก"
+
+msgid "No country or region matches."
+msgstr "ไม่มีประเทศหรือภูมิภาคที่ตรงกัน"
+
+msgid "No data available"
+msgstr "ไม่มีข้อมูล"
+
+msgid "No game detected"
+msgstr "ไม่พบเกม"
+
+msgid "No invisible or formatting characters."
+msgstr "ห้ามมีอักขระที่มองไม่เห็นหรืออักขระจัดรูปแบบ"
+
+msgid "No invite"
+msgstr "ไม่มีคำเชิญ"
+
+msgid "No keycaps, circled letters or struck-through letters."
+msgstr "ห้ามมีอักษรในกรอบปุ่ม ตัวอักษรในวงกลม หรือตัวอักษรขีดฆ่า"
+
+msgid "No picture from this device. Check that the source is on and that HDCP is off."
+msgstr "ไม่มีภาพจากอุปกรณ์นี้ ตรวจสอบว่าแหล่งสัญญาณเปิดอยู่และปิด HDCP แล้ว"
+
+msgid "No running program matches."
+msgstr "ไม่มีโปรแกรมที่กำลังทำงานที่ตรงกัน"
+
+msgid "No running programs to add."
+msgstr "ไม่มีโปรแกรมที่กำลังทำงานให้เพิ่ม"
+
+msgid "No shortcut is set to work system-wide."
+msgstr "ไม่มีปุ่มลัดที่ตั้งให้ทำงานทั้งระบบ"
+
+msgid "No shortcut set"
+msgstr "ไม่ได้ตั้งปุ่มลัด"
+
+msgid "No soldering skills required!"
+msgstr "ไม่ต้องมีทักษะการบัดกรี!"
+
+msgid "No stable release yet"
+msgstr "ยังไม่มีรุ่นเสถียร"
+
+msgid "No thanks"
+msgstr "ไม่ล่ะ ขอบคุณ"
+
+msgid "None of your communities has a tag yet."
+msgstr "ยังไม่มีคอมมูนิตี้ใดของคุณที่มีแท็ก"
+
+msgid "Norwegian Bokmål (Norway)"
+msgstr "นอร์เวย์บุคมอล (นอร์เวย์)"
+
+msgid "Not available in Flaxative yet."
+msgstr "ยังไม่มีให้ใช้ใน Flaxative"
+
+msgid "Not available in a development build."
+msgstr "ไม่มีให้ใช้ในบิลด์สำหรับพัฒนา"
+
+msgid "Not shown over games in exclusive fullscreen. Use borderless or windowed mode."
+msgstr "ไม่แสดงทับเกมที่อยู่ในโหมดเต็มหน้าจอแบบเอกสิทธิ์ ใช้โหมดไร้ขอบหรือโหมดหน้าต่าง"
+
+msgid "Not shown while you are invisible"
+msgstr "ไม่แสดงขณะที่คุณซ่อนตัว"
+
+msgctxt "calendar-month-short"
+msgid "Nov"
+msgstr "พ.ย."
+
+msgctxt "calendar-month"
+msgid "November"
+msgstr "พฤศจิกายน"
+
+msgid "Now"
+msgstr "ตอนนี้"
+
+msgid "Now supports sending messages over the Internet!"
+msgstr "ตอนนี้รองรับการส่งข้อความผ่านอินเทอร์เน็ตแล้ว!"
+
+msgid "Nu är det dags för en fika."
+msgstr "Nu är det dags för en fika."
+
+msgid "Ocean"
+msgstr "มหาสมุทร"
+
+msgctxt "calendar-month-short"
+msgid "Oct"
+msgstr "ต.ค."
+
+msgctxt "calendar-month"
+msgid "October"
+msgstr "ตุลาคม"
+
+msgid "Offer 'Stream <game>' while I'm in a voice channel"
+msgstr "เสนอ \"สตรีม <game>\" ขณะที่ฉันอยู่ในช่องเสียง"
+
+msgid "On KDE Plasma, push-to-talk through your desktop can let go when you press another key. For dependable push-to-talk, turn on direct input device access."
+msgstr "บน KDE Plasma การกดเพื่อพูดผ่านเดสก์ท็อปอาจหลุดเมื่อคุณกดปุ่มอื่น หากต้องการให้กดเพื่อพูดทำงานได้อย่างเชื่อถือได้ ให้เปิดการเข้าถึงอุปกรณ์อินพุตโดยตรง"
+
+msgid "On, {audio}"
+msgstr "เปิด, {audio}"
+
+msgid "On, {bitrate}, {audio}"
+msgstr "เปิด, {bitrate}, {audio}"
+
+msgid "One account's saved data could not be read, so its drafts and preferences won't be saved this time. Everything else is saved. Flaxative will try again the next time it starts."
+msgstr "ไม่สามารถอ่านข้อมูลที่บันทึกไว้ของบัญชีหนึ่งได้ ดังนั้นแบบร่างและค่ากำหนดของบัญชีนั้นจะไม่ถูกบันทึกในครั้งนี้ ส่วนอื่นทั้งหมดได้รับการบันทึกแล้ว Flaxative จะลองอีกครั้งเมื่อเริ่มทำงานครั้งถัดไป"
+
+msgid "One or more files you're trying to upload exceed the maximum size limit of {maxSizeFormatted} per file. This limit is configured by your instance administrator."
+msgstr "ไฟล์อย่างน้อยหนึ่งไฟล์ที่คุณพยายามอัปโหลดมีขนาดเกินขีดจำกัดสูงสุด {maxSizeFormatted} ต่อไฟล์ ขีดจำกัดนี้กำหนดโดยผู้ดูแลอินสแตนซ์ของคุณ"
+
+msgid "Only available for an installed build."
+msgstr "ใช้ได้เฉพาะบิลด์ที่ติดตั้งแล้วเท่านั้น"
+
+msgid "Only letters and digits (no spaces, punctuation or emoji)."
+msgstr "เฉพาะตัวอักษรและตัวเลขเท่านั้น (ห้ามมีเว้นวรรค เครื่องหมายวรรคตอน หรืออิโมจิ)"
+
+msgid "Only people speaking"
+msgstr "เฉพาะผู้ที่กำลังพูด"
+
+msgid "Only report what you honestly believe breaks the rules. Misusing reports goes against our"
+msgstr "โปรดรายงานเฉพาะสิ่งที่คุณเชื่ออย่างสุจริตใจว่าละเมิดกฎ การใช้การรายงานในทางที่ผิดถือเป็นการละเมิด"
+
+msgid "Only while Flaxative is not focused"
+msgstr "เฉพาะขณะที่ Flaxative ไม่ได้อยู่ในโฟกัส"
+
+msgid "Only while a game is running"
+msgstr "เฉพาะขณะที่มีเกมทำงานอยู่"
+
+msgid "Only you can see this"
+msgstr "มีเพียงคุณที่เห็นสิ่งนี้"
+
+msgid "Only you can see this — this server does not support game activity"
+msgstr "มีเพียงคุณที่เห็นสิ่งนี้ — เซิร์ฟเวอร์นี้ไม่รองรับกิจกรรมเกม"
+
+msgid "Open folder"
+msgstr "เปิดโฟลเดอร์"
+
+msgid "Open template document"
+msgstr "เปิดเอกสารเทมเพลต"
+
+msgid "Open the set-up again: the secret is gone."
+msgstr "เปิดการตั้งค่าอีกครั้ง: ข้อมูลลับหายไปแล้ว"
+
+msgid "Opens your system's screen sharing dialog"
+msgstr "เปิดหน้าต่างแชร์หน้าจอของระบบ"
+
+msgid "Other people can only see your current UTC offset when you choose to share profile local time. They do not see your exact time zone identifier, such as America/New_York. Fluxer stores that identifier only so the offset can update automatically when daylight saving time changes."
+msgstr "ผู้อื่นจะเห็นได้เฉพาะค่าชดเชย UTC ปัจจุบันของคุณเมื่อคุณเลือกแชร์เวลาท้องถิ่นบนโปรไฟล์เท่านั้น พวกเขาจะไม่เห็นตัวระบุเขตเวลาที่แน่นอนของคุณ เช่น America/New_York Fluxer จัดเก็บตัวระบุนั้นไว้เพื่อให้ค่าชดเชยอัปเดตโดยอัตโนมัติเมื่อมีการเปลี่ยนเวลาออมแสงเท่านั้น"
+
+msgid "Other settings"
+msgstr "การตั้งค่าอื่น ๆ"
+
+msgid "Others see 'Playing <game>' and since when. For Steam games, Flaxative also tells the server which Steam game it is, so its icon can be shown. Nothing else is sent."
+msgstr "ผู้อื่นจะเห็น \"กำลังเล่น <game>\" และเวลาที่เริ่มเล่น สำหรับเกม Steam Flaxative จะแจ้งเซิร์ฟเวอร์ด้วยว่าเป็นเกม Steam ใด เพื่อให้แสดงไอคอนได้ ไม่มีการส่งข้อมูลอื่นใด"
+
+msgid "Others see 'Playing <game>' and since when. Nothing else is sent."
+msgstr "ผู้อื่นจะเห็น \"กำลังเล่น <game>\" และเวลาที่เริ่มเล่น ไม่มีการส่งข้อมูลอื่นใด"
+
+msgid "Overlay"
+msgstr "โอเวอร์เลย์"
+
+msgid "Packets lost"
+msgstr "แพ็กเก็ตที่สูญหาย"
+
+msgid "Paste a {theOtherPlatform} template link to import its structure into a new community."
+msgstr "วางลิงก์เทมเพลต {theOtherPlatform} เพื่อนำเข้าโครงสร้างลงในคอมมูนิตี้ใหม่"
+
+msgid "Paste from clipboard"
+msgstr "วางจากคลิปบอร์ด"
+
+msgid "Paste the password reset link an admin of this instance gave you."
+msgstr "วางลิงก์รีเซ็ตรหัสผ่านที่ผู้ดูแลของอินสแตนซ์นี้ให้คุณมา"
+
+msgid "Path to an MP3, OGG, M4A or WAV file, or drop one here"
+msgstr "พาธไปยังไฟล์ MP3, OGG, M4A หรือ WAV หรือลากไฟล์มาวางที่นี่"
+
+msgid "Pause preview when Fluxer isn’t focused"
+msgstr "หยุดการแสดงตัวอย่างชั่วคราวเมื่อ Fluxer ไม่ได้อยู่ในโฟกัส"
+
+msgid "Pearl"
+msgstr "ไข่มุก"
+
+msgid "People using the web app don't see game activity yet."
+msgstr "ผู้ที่ใช้เว็บแอปยังไม่เห็นกิจกรรมเกม"
+
+msgid "People who already loaded it may still have a copy."
+msgstr "ผู้ที่โหลดไปแล้วอาจยังมีสำเนาอยู่"
+
+msgid "Permissions Fluxer doesn't have: {listed}"
+msgstr "สิทธิ์ที่ Fluxer ไม่มี: {listed}"
+
+msgid "Personal Notes"
+msgstr "บันทึกส่วนตัว"
+
+msgid "Personal name banners are not available on this connection right now."
+msgstr "แบนเนอร์ชื่อส่วนตัวใช้งานไม่ได้ในการเชื่อมต่อนี้ในขณะนี้"
+
+msgid "Pick a date after the after date."
+msgstr "เลือกวันที่หลังจากวันที่ \"หลังจาก\""
+
+msgid "Pick a program that is running now. Flaxative shows it as a game whenever it runs."
+msgstr "เลือกโปรแกรมที่กำลังทำงานอยู่ตอนนี้ Flaxative จะแสดงโปรแกรมนั้นเป็นเกมทุกครั้งที่ทำงาน"
+
+msgid "Playing"
+msgstr "กำลังเล่น"
+
+msgid "Playing {name}"
+msgstr "กำลังเล่น {name}"
+
+msgid "Please do not the Fluxer."
+msgstr "โปรดอย่า Fluxer"
+
+msgid "Please enjoy this loading quote while you wait."
+msgstr "โปรดเพลิดเพลินกับคำคมระหว่างโหลดนี้ขณะรอ"
+
+msgid "Please enter a URL."
+msgstr "โปรดป้อน URL"
+
+msgid "Please fill out this field."
+msgstr "โปรดกรอกช่องนี้"
+
+msgid "Polish (Poland)"
+msgstr "โปแลนด์ (โปแลนด์)"
+
+msgid "Pong!"
+msgstr "ป๊อง!"
+
+msgid "Posts show up here once they are archived."
+msgstr "โพสต์จะแสดงที่นี่เมื่อถูกเก็บถาวรแล้ว"
+
+msgid "Prefer hardware (experimental)"
+msgstr "ใช้ฮาร์ดแวร์เป็นหลัก (ทดลอง)"
+
+msgid "Press a key or mouse button to bind. Escape cancels."
+msgstr "กดปุ่มบนแป้นพิมพ์หรือปุ่มเมาส์เพื่อกำหนด กด Escape เพื่อยกเลิก"
+
+msgid "Press a shortcut…"
+msgstr "กดปุ่มลัด…"
+
+msgid "Preview of your banner, cut to 5:1 from the middle"
+msgstr "ตัวอย่างแบนเนอร์ของคุณ ครอบตัดเป็น 5:1 จากตรงกลาง"
+
+msgid "Push-to-talk only works while {productName} is focused because your desktop didn't set up system-wide shortcuts."
+msgstr "กดเพื่อพูดจะทำงานเฉพาะขณะที่ {productName} อยู่ในโฟกัส เนื่องจากเดสก์ท็อปของคุณไม่ได้ตั้งค่าปุ่มลัดทั้งระบบ"
+
+msgid "Push-to-talk only works while {productName} is focused until you set up system-wide shortcuts."
+msgstr "กดเพื่อพูดจะทำงานเฉพาะขณะที่ {productName} อยู่ในโฟกัส จนกว่าคุณจะตั้งค่าปุ่มลัดทั้งระบบ"
+
+msgid "Quality limit"
+msgstr "ขีดจำกัดคุณภาพ"
+
+msgid "Read messages aloud with a lifelike voice that runs on this device. The voice model (92 MB) downloads the first time it is needed."
+msgstr "อ่านข้อความออกเสียงด้วยเสียงที่เป็นธรรมชาติซึ่งทำงานบนอุปกรณ์นี้ โมเดลเสียง (92 MB) จะดาวน์โหลดในครั้งแรกที่จำเป็นต้องใช้"
+
+msgid "Reading the picture…"
+msgstr "กำลังอ่านภาพ…"
+
+msgid "Reading the statistics…"
+msgstr "กำลังอ่านสถิติ…"
+
+msgid "Recipients will be taken to"
+msgstr "ผู้รับจะถูกนำไปยัง"
+
+msgid "Registration is currently closed. Use a registration link from an admin to create an account."
+msgstr "ขณะนี้ปิดรับการลงทะเบียน ใช้ลิงก์ลงทะเบียนจากผู้ดูแลเพื่อสร้างบัญชี"
+
+msgid "Reject"
+msgstr "ปฏิเสธ"
+
+msgid "Releases marked stable by hand."
+msgstr "รุ่นที่ถูกทำเครื่องหมายว่าเสถียรด้วยมือ"
+
+msgid "Remember to hydrate! Or don't, I'm not the boss of you."
+msgstr "อย่าลืมดื่มน้ำ! หรือไม่ดื่มก็ได้ ฉันไม่ใช่เจ้านายคุณ"
+
+msgid "Remove account"
+msgstr "ลบบัญชี"
+
+msgid "Remove built-in banner"
+msgstr "นำแบนเนอร์ในตัวออก"
+
+msgid "Remove flag"
+msgstr "นำธงออก"
+
+msgid "Remove tag"
+msgstr "นำแท็กออก"
+
+msgid "Remove the followed channels posting here before converting it to an announcement channel."
+msgstr "นำช่องที่ติดตามซึ่งโพสต์มาที่นี่ออกก่อนแปลงเป็นช่องประกาศ"
+
+msgid "Remove these from @everyone"
+msgstr "นำสิทธิ์เหล่านี้ออกจาก @everyone"
+
+msgid "Remove this account"
+msgstr "ลบบัญชีนี้"
+
+msgid "Remove when you first bought {product} from your badge"
+msgstr "นำวันที่คุณซื้อ {product} ครั้งแรกออกจากป้ายของคุณ"
+
+msgid "Remove {name}"
+msgstr "นำ {name} ออก"
+
+msgid "Removed Herobrine."
+msgstr "นำ Herobrine ออกแล้ว"
+
+msgid "Replace…"
+msgstr "แทนที่…"
+
+msgid "Replacing…"
+msgstr "กำลังแทนที่…"
+
+msgid "Requires Plutonium"
+msgstr "ต้องมี Plutonium"
+
+msgid "Reset banner and font"
+msgstr "รีเซ็ตแบนเนอร์และฟอนต์"
+
+msgid "Reset banner, font and flag"
+msgstr "รีเซ็ตแบนเนอร์ ฟอนต์ และธง"
+
+msgid "Resetting your password…"
+msgstr "กำลังรีเซ็ตรหัสผ่านของคุณ…"
+
+msgid "Restart"
+msgstr "รีสตาร์ท"
+
+msgid "Restart to update?"
+msgstr "รีสตาร์ทเพื่ออัปเดตหรือไม่?"
+
+msgid "Revoked ban for {username}"
+msgstr "ยกเลิกการแบน {username} แล้ว"
+
+msgid "Roles with Administrator: {roles}"
+msgstr "บทบาทที่มีสิทธิ์ผู้ดูแลระบบ: {roles}"
+
+msgid "Romanian (Romania)"
+msgstr "โรมาเนีย (โรมาเนีย)"
+
+msgid "Round trip"
+msgstr "เวลาไป-กลับ"
+
+msgid "Run the installer once to install {productName}; after that it updates itself."
+msgstr "เรียกใช้ตัวติดตั้งหนึ่งครั้งเพื่อติดตั้ง {productName} หลังจากนั้นแอปจะอัปเดตตัวเอง"
+
+msgid "Russian (Russia)"
+msgstr "รัสเซีย (รัสเซีย)"
+
+msgctxt "calendar-weekday-short"
+msgid "Sa"
+msgstr "ส."
+
+msgid "Same as output device"
+msgstr "เหมือนกับอุปกรณ์เอาต์พุต"
+
+msgid "Save without it"
+msgstr "บันทึกโดยไม่ใช้"
+
+msgid "Save without the flag"
+msgstr "บันทึกโดยไม่มีธง"
+
+msgid "Saved to Downloads:"
+msgstr "บันทึกไปยัง Downloads แล้ว:"
+
+msgid "Saved:"
+msgstr "บันทึกแล้ว:"
+
+msgid "Search countries and regions"
+msgstr "ค้นหาประเทศและภูมิภาค"
+
+msgid "Search emoji"
+msgstr "ค้นหาอิโมจิ"
+
+msgid "Search running programs"
+msgstr "ค้นหาโปรแกรมที่กำลังทำงาน"
+
+msgid "See this channel. Denying it for @everyone makes the channel private."
+msgstr "ดูช่องนี้ การปฏิเสธสิทธิ์นี้สำหรับ @everyone จะทำให้ช่องเป็นส่วนตัว"
+
+msgid "Send voice messages"
+msgstr "ส่งข้อความเสียง"
+
+msgid "Sensitivity"
+msgstr "ความไว"
+
+msgctxt "calendar-month-short"
+msgid "Sep"
+msgstr "ก.ย."
+
+msgctxt "calendar-month"
+msgid "September"
+msgstr "กันยายน"
+
+msgid "Serbian (Serbia)"
+msgstr "เซอร์เบีย (เซอร์เบีย)"
+
+msgid "Set voice channel status"
+msgstr "ตั้งสถานะช่องเสียง"
+
+msgid "Set your time zone once so Fluxer can keep your UTC offset current when daylight saving time changes. Other people can only see your UTC offset, not your exact time zone identifier."
+msgstr "ตั้งเขตเวลาของคุณครั้งเดียว เพื่อให้ Fluxer อัปเดตค่าชดเชย UTC ของคุณให้ถูกต้องเมื่อมีการเปลี่ยนเวลาออมแสง ผู้อื่นจะเห็นได้เฉพาะค่าชดเชย UTC ของคุณ ไม่ใช่ตัวระบุเขตเวลาที่แน่นอน"
+
+msgid "Share a capture device…"
+msgstr "แชร์อุปกรณ์จับภาพ…"
+
+msgid "Sharp text at 720p, up to 30 FPS"
+msgstr "ข้อความคมชัดที่ 720p สูงสุด 30 FPS"
+
+msgid "Sharp text at up to 4K, up to 15 FPS"
+msgstr "ข้อความคมชัดสูงสุด 4K สูงสุด 15 FPS"
+
+msgid "Shortcut badges"
+msgstr "ป้ายปุ่มลัด"
+
+msgid "Shortcut conflicts"
+msgstr "ปุ่มลัดที่ขัดแย้งกัน"
+
+msgid "Shortcuts are paused while recording."
+msgstr "ปุ่มลัดถูกหยุดชั่วคราวขณะบันทึก"
+
+msgid "Shortcuts don't reach a window running as administrator unless Flaxative runs as administrator too."
+msgstr "ปุ่มลัดจะไม่ไปถึงหน้าต่างที่ทำงานในฐานะผู้ดูแลระบบ เว้นแต่ Flaxative จะทำงานในฐานะผู้ดูแลระบบด้วย"
+
+msgid "Show"
+msgstr "แสดง"
+
+msgid "Show a preview"
+msgstr "แสดงตัวอย่าง"
+
+msgid "Show a voice overlay over games"
+msgstr "แสดงโอเวอร์เลย์เสียงทับเกม"
+
+msgid "Show all ({count})"
+msgstr "แสดงทั้งหมด ({count})"
+
+msgid "Show all changes"
+msgstr "แสดงการเปลี่ยนแปลงทั้งหมด"
+
+msgid "Show archived posts"
+msgstr "แสดงโพสต์ที่เก็บถาวร"
+
+msgid "Show as activity"
+msgstr "แสดงเป็นกิจกรรม"
+
+msgid "Show banners from other communities"
+msgstr "แสดงแบนเนอร์จากคอมมูนิตี้อื่น"
+
+msgid "Show camera and stream marks"
+msgstr "แสดงเครื่องหมายกล้องและสตรีม"
+
+msgid "Show community tags"
+msgstr "แสดงแท็กคอมมูนิตี้"
+
+msgid "Show fewer changes"
+msgstr "แสดงการเปลี่ยนแปลงน้อยลง"
+
+msgid "Show flag banners"
+msgstr "แสดงแบนเนอร์ธง"
+
+msgid "Show how long I've been playing"
+msgstr "แสดงระยะเวลาที่ฉันเล่น"
+
+msgid "Show in screen captures"
+msgstr "แสดงในภาพหน้าจอที่จับ"
+
+msgid "Show keyboard shortcuts list"
+msgstr "แสดงรายการปุ่มลัดแป้นพิมพ์"
+
+msgid "Show large"
+msgstr "แสดงขนาดใหญ่"
+
+msgid "Show less"
+msgstr "แสดงน้อยลง"
+
+msgid "Show member name styles"
+msgstr "แสดงสไตล์ชื่อของสมาชิก"
+
+msgid "Show members' own banners"
+msgstr "แสดงแบนเนอร์ของสมาชิกเอง"
+
+msgid "Show myself"
+msgstr "แสดงตัวฉันเอง"
+
+msgid "Show other communities' tags"
+msgstr "แสดงแท็กของคอมมูนิตี้อื่น"
+
+msgid "Show the ID of each voice connection next to people in calls and in voice channels. With it off, each device is named by its type instead."
+msgstr "แสดง ID ของการเชื่อมต่อเสียงแต่ละรายการข้างชื่อผู้คนในสายและในช่องเสียง หากปิดไว้ อุปกรณ์แต่ละเครื่องจะแสดงชื่อตามประเภทแทน"
+
+msgid "Show the full-color Flaxative icon instead of a monochrome one that matches your taskbar."
+msgstr "แสดงไอคอน Flaxative แบบสีเต็มแทนไอคอนขาวดำที่เข้ากับทาสก์บาร์ของคุณ"
+
+msgid "Show what I'm playing to others"
+msgstr "แสดงเกมที่ฉันกำลังเล่นให้ผู้อื่นเห็น"
+
+msgid "Show when someone joins or leaves"
+msgstr "แสดงเมื่อมีคนเข้าร่วมหรือออก"
+
+msgid "Showing or sharing video"
+msgstr "กำลังแสดงหรือแชร์วิดีโอ"
+
+msgid "Showing {displayed} of {totalCount, plural, one {{total} total member} other {{total} total members}}"
+msgstr "กำลังแสดง {displayed} จาก {totalCount, plural, other {สมาชิกทั้งหมด {total} คน}}"
+
+msgid "Sign in at {host} in your browser and approve this app. Check that the page shows this code:"
+msgstr "ลงชื่อเข้าใช้ที่ {host} ในเบราว์เซอร์ของคุณและอนุมัติแอปนี้ ตรวจสอบว่าหน้าเว็บแสดงรหัสนี้:"
+
+msgid "Skip the system leave notice — nobody gets pinged."
+msgstr "ข้ามการแจ้งเตือนการออกของระบบ — จะไม่มีใครได้รับการแจ้งเตือน"
+
+msgid "Slovak (Slovakia)"
+msgstr "สโลวัก (สโลวาเกีย)"
+
+msgid "Slovenian (Slovenia)"
+msgstr "สโลวีเนีย (สโลวีเนีย)"
+
+msgid "Slow down — wait a moment before trying again."
+msgstr "ช้าลงหน่อย — โปรดรอสักครู่ก่อนลองอีกครั้ง"
+
+msgid "Slow mode lowered to 6 hours in {count, plural, one {# channel} other {# channels}}"
+msgstr "ลดโหมดจำกัดเวลาเหลือ 6 ชั่วโมงใน {count, plural, other {# ช่อง}}"
+
+msgid "Smooth 30 FPS at up to 720p"
+msgstr "ลื่นไหล 30 FPS สูงสุด 720p"
+
+msgid "Smooth 60 FPS at up to 1440p"
+msgstr "ลื่นไหล 60 FPS สูงสุด 1440p"
+
+msgid "Some name fonts are off for now: Flaxative did not close properly the last two times it showed them."
+msgstr "ฟอนต์ชื่อบางรายการถูกปิดไว้ชั่วคราว: Flaxative ไม่ได้ปิดอย่างถูกต้องในสองครั้งล่าสุดที่แสดงฟอนต์เหล่านั้น"
+
+msgid "Sound file"
+msgstr "ไฟล์เสียง"
+
+msgid "Sound file must be {size} MB or smaller."
+msgstr "ไฟล์เสียงต้องมีขนาดไม่เกิน {size} MB"
+
+msgid "Sound must be an MP3, OGG, M4A or WAV file."
+msgstr "เสียงต้องเป็นไฟล์ MP3, OGG, M4A หรือ WAV"
+
+msgid "Sound name must be between {min} and {max} characters."
+msgstr "ชื่อเสียงต้องมีความยาวระหว่าง {min} ถึง {max} ตัวอักษร"
+
+msgid "Sound uploaded."
+msgstr "อัปโหลดเสียงแล้ว"
+
+msgid "Sounds and streams output device"
+msgstr "อุปกรณ์เอาต์พุตสำหรับเสียงและสตรีม"
+
+msgid "Space City"
+msgstr "Space City"
+
+msgid "Spanish (Argentina)"
+msgstr "สเปน (อาร์เจนตินา)"
+
+msgid "Spanish (Chile)"
+msgstr "สเปน (ชิลี)"
+
+msgid "Spanish (Colombia)"
+msgstr "สเปน (โคลอมเบีย)"
+
+msgid "Spanish (United States)"
+msgstr "สเปน (สหรัฐอเมริกา)"
+
+msgid "Speak"
+msgstr "พูด"
+
+msgid "Speak now. Press Stop when you are done — you can trim afterwards."
+msgstr "พูดได้เลย กด \"หยุด\" เมื่อพูดเสร็จ — คุณตัดแต่งได้ในภายหลัง"
+
+msgid "Stable"
+msgstr "เสถียร"
+
+msgid "Stable ({0})"
+msgstr "เสถียร ({0})"
+
+msgid "Starfield"
+msgstr "ทุ่งดาว"
+
+msgid "Steam app {id}"
+msgstr "แอป Steam {id}"
+
+msgid "Stop showing games"
+msgstr "หยุดแสดงเกม"
+
+msgid "Stream button"
+msgstr "ปุ่มสตรีม"
+
+msgid "Stream details"
+msgstr "รายละเอียดสตรีม"
+
+msgid "Stream hidden"
+msgstr "ซ่อนสตรีมแล้ว"
+
+msgid "Stream the game I'm playing"
+msgstr "สตรีมเกมที่ฉันกำลังเล่น"
+
+msgid "Stream with"
+msgstr "สตรีมด้วย"
+
+msgid "Stream {name}"
+msgstr "สตรีม {name}"
+
+msgid "Streaming privacy is on."
+msgstr "ความเป็นส่วนตัวในการสตรีมเปิดอยู่"
+
+msgid "String length must be between 1 and 100 characters."
+msgstr "ความยาวข้อความต้องอยู่ระหว่าง 1 ถึง 100 ตัวอักษร"
+
+msgid "String length must be between 8 and 256 characters."
+msgstr "ความยาวข้อความต้องอยู่ระหว่าง 8 ถึง 256 ตัวอักษร"
+
+msgctxt "calendar-weekday-short"
+msgid "Su"
+msgstr "อา."
+
+msgid "Sunset"
+msgstr "พระอาทิตย์ตก"
+
+msgid "Suppress @everyone and @here"
+msgstr "ระงับ @everyone และ @here"
+
+msgid "Swedish (Finland)"
+msgstr "สวีเดน (ฟินแลนด์)"
+
+msgid "Swedish (Sweden)"
+msgstr "สวีเดน (สวีเดน)"
+
+msgid "Swiss French"
+msgstr "ฝรั่งเศสแบบสวิส"
+
+msgid "Swiss High German"
+msgstr "เยอรมันมาตรฐานแบบสวิส"
+
+msgid "Switch to"
+msgstr "เปลี่ยนเป็น"
+
+msgid "Sync shortcuts"
+msgstr "ซิงค์ปุ่มลัด"
+
+msgid "Synthwave"
+msgstr "ซินธ์เวฟ"
+
+msgid "System-wide shortcuts"
+msgstr "ปุ่มลัดทั้งระบบ"
+
+msgid "System-wide shortcuts are on."
+msgstr "ปุ่มลัดทั้งระบบเปิดอยู่"
+
+msgid "System-wide shortcuts could not be set up."
+msgstr "ไม่สามารถตั้งค่าปุ่มลัดทั้งระบบได้"
+
+msgid "Tag text"
+msgstr "ข้อความแท็ก"
+
+msgid "Take this member's banner and name font off in this community? They can choose them again."
+msgstr "นำแบนเนอร์และฟอนต์ชื่อของสมาชิกรายนี้ออกในคอมมูนิตี้นี้หรือไม่? สมาชิกสามารถเลือกใหม่ได้"
+
+msgid "Take {member}'s banner and name font off in this community? They can choose them again."
+msgstr "นำแบนเนอร์และฟอนต์ชื่อของ {member} ออกในคอมมูนิตี้นี้หรือไม่? สมาชิกสามารถเลือกใหม่ได้"
+
+msgid "Template link"
+msgstr "ลิงก์เทมเพลต"
+
+msgid "Templates hold no messages, members, emoji, stickers or server icon."
+msgstr "เทมเพลตไม่มีข้อความ สมาชิก อิโมจิ สติกเกอร์ หรือไอคอนเซิร์ฟเวอร์"
+
+msgctxt "calendar-weekday-short"
+msgid "Th"
+msgstr "พฤ."
+
+msgid "Thai (Thailand)"
+msgstr "ไทย (ไทย)"
+
+msgid "That badge isn't a single emoji. Pick another one."
+msgstr "ป้ายนั้นไม่ใช่อิโมจิเดี่ยว โปรดเลือกอันอื่น"
+
+msgid "That banner is no longer available."
+msgstr "แบนเนอร์นั้นไม่มีให้ใช้แล้ว"
+
+msgid "That banner or font is no longer available."
+msgstr "แบนเนอร์หรือฟอนต์นั้นไม่มีให้ใช้แล้ว"
+
+msgid "That community has no tag any more."
+msgstr "คอมมูนิตี้นั้นไม่มีแท็กแล้ว"
+
+msgid "That emoji isn't one of this community's any more. Pick another badge."
+msgstr "อิโมจินั้นไม่ได้เป็นของคอมมูนิตี้นี้แล้ว โปรดเลือกป้ายอื่น"
+
+msgid "The URL includes your access token. Regenerating the token disconnects apps that use the current one."
+msgstr "URL นี้มีโทเค็นการเข้าถึงของคุณ การสร้างโทเค็นใหม่จะตัดการเชื่อมต่อแอปที่ใช้โทเค็นปัจจุบัน"
+
+msgid "The community was created, but Flaxative couldn't check that everything in the template is in it."
+msgstr "สร้างคอมมูนิตี้แล้ว แต่ Flaxative ตรวจสอบไม่ได้ว่าทุกอย่างในเทมเพลตอยู่ในคอมมูนิตี้ครบหรือไม่"
+
+msgid "The community was created, but not everything in the template is in it: {channels} of {expectedChannels} channels and {roles} of {expectedRoles} roles (@everyone included)."
+msgstr "สร้างคอมมูนิตี้แล้ว แต่ไม่ใช่ทุกอย่างในเทมเพลตที่อยู่ในคอมมูนิตี้: ช่อง {channels} จาก {expectedChannels} ช่อง และบทบาท {roles} จาก {expectedRoles} บทบาท (รวม @everyone)"
+
+msgid "The community wasn't created: {reason} Nothing was created, so you can try again."
+msgstr "ไม่ได้สร้างคอมมูนิตี้: {reason} ไม่มีสิ่งใดถูกสร้างขึ้น คุณจึงลองอีกครั้งได้"
+
+msgid "The download did not match the release and was deleted."
+msgstr "ไฟล์ที่ดาวน์โหลดไม่ตรงกับรุ่นที่เผยแพร่และถูกลบแล้ว"
+
+msgid "The encoder of the GPU picked under Encoding GPU couldn't start for this screen share, so it uses the software encoder."
+msgstr "ตัวเข้ารหัสของ GPU ที่เลือกไว้ใน \"GPU สำหรับเข้ารหัส\" ไม่สามารถเริ่มทำงานสำหรับการแชร์หน้าจอนี้ จึงใช้ตัวเข้ารหัสซอฟต์แวร์แทน"
+
+msgid "The game's name"
+msgstr "ชื่อเกม"
+
+msgid "The hardware encoder couldn't start for this screen share, so it uses the software encoder. Prefer hardware works like Automatic for now."
+msgstr "ตัวเข้ารหัสฮาร์ดแวร์ไม่สามารถเริ่มทำงานสำหรับการแชร์หน้าจอนี้ จึงใช้ตัวเข้ารหัสซอฟต์แวร์แทน ตอนนี้ \"ใช้ฮาร์ดแวร์เป็นหลัก\" ทำงานเหมือน \"อัตโนมัติ\""
+
+msgid "The hardware encoder failed its check or stopped working, so this screen share uses another encoder (the software encoder if no other works). To always use the software encoder, set Encoder path to Prefer software under Settings → Advanced → Media → Screen share encoder controls."
+msgstr "ตัวเข้ารหัสฮาร์ดแวร์ไม่ผ่านการตรวจสอบหรือหยุดทำงาน การแชร์หน้าจอนี้จึงใช้ตัวเข้ารหัสอื่น (ตัวเข้ารหัสซอฟต์แวร์หากไม่มีตัวอื่นใช้งานได้) หากต้องการใช้ตัวเข้ารหัสซอฟต์แวร์เสมอ ให้ตั้ง \"เส้นทางตัวเข้ารหัส\" เป็น \"ใช้ซอฟต์แวร์เป็นหลัก\" ใน การตั้งค่า → ขั้นสูง → สื่อ → การควบคุมตัวเข้ารหัสสำหรับการแชร์หน้าจอ"
+
+msgid "The hardware encoder was given up: {reason}."
+msgstr "เลิกใช้ตัวเข้ารหัสฮาร์ดแวร์แล้ว: {reason}"
+
+msgid "The instance's answer to the browser sign-in was not understood."
+msgstr "ไม่เข้าใจคำตอบของอินสแตนซ์ต่อการลงชื่อเข้าใช้ผ่านเบราว์เซอร์"
+
+msgid "The language changed on this device, but your account could not be updated."
+msgstr "เปลี่ยนภาษาบนอุปกรณ์นี้แล้ว แต่ไม่สามารถอัปเดตบัญชีของคุณได้"
+
+msgid "The name must be between 2 and 32 characters."
+msgstr "ชื่อต้องมีความยาวระหว่าง 2 ถึง 32 ตัวอักษร"
+
+msgid "The natural voice couldn't start on this device."
+msgstr "เสียงธรรมชาติไม่สามารถเริ่มทำงานบนอุปกรณ์นี้ได้"
+
+msgid "The overlay could not start."
+msgstr "โอเวอร์เลย์ไม่สามารถเริ่มทำงานได้"
+
+msgid "The overlay does not work in a gamescope session (Steam Deck Game Mode) yet."
+msgstr "โอเวอร์เลย์ยังไม่ทำงานในเซสชัน gamescope (Game Mode ของ Steam Deck)"
+
+msgid "The overlay is not available on GNOME."
+msgstr "โอเวอร์เลย์ใช้งานไม่ได้บน GNOME"
+
+msgid "The overlay is turned off by the --no-overlay option."
+msgstr "โอเวอร์เลย์ถูกปิดโดยตัวเลือก --no-overlay"
+
+msgid "The overlay is turned off for this run of Flaxative."
+msgstr "โอเวอร์เลย์ถูกปิดสำหรับการเปิด Flaxative ครั้งนี้"
+
+msgid "The overlay stopped after an error: {reason}. Turn it off and on again to retry."
+msgstr "โอเวอร์เลย์หยุดทำงานหลังเกิดข้อผิดพลาด: {reason} ปิดแล้วเปิดใหม่เพื่อลองอีกครั้ง"
+
+msgid "The overlay stopped after an internal error."
+msgstr "โอเวอร์เลย์หยุดทำงานหลังเกิดข้อผิดพลาดภายใน"
+
+msgid "The real Fluxer was the friends we made along the way."
+msgstr "Fluxer ที่แท้จริงคือเพื่อนที่เราได้พบระหว่างทาง"
+
+msgid "The server didn't answer, so the community may or may not have been created. Check your community list before trying again."
+msgstr "เซิร์ฟเวอร์ไม่ตอบกลับ คอมมูนิตี้จึงอาจถูกสร้างหรือไม่ถูกสร้างก็ได้ ตรวจสอบรายการคอมมูนิตี้ของคุณก่อนลองอีกครั้ง"
+
+msgid "The server refused this tag. Check the text, and pick an invite that never expires and has no use limit."
+msgstr "เซิร์ฟเวอร์ปฏิเสธแท็กนี้ ตรวจสอบข้อความ และเลือกคำเชิญที่ไม่มีวันหมดอายุและไม่จำกัดจำนวนการใช้"
+
+msgid "The sign-in request expired before your browser approved it. Start again."
+msgstr "คำขอลงชื่อเข้าใช้หมดอายุก่อนที่เบราว์เซอร์ของคุณจะอนุมัติ โปรดเริ่มใหม่"
+
+msgid "The small community tag after members' names, everywhere they are shown."
+msgstr "แท็กคอมมูนิตี้ขนาดเล็กต่อท้ายชื่อสมาชิก ในทุกที่ที่แสดงชื่อ"
+
+msgid "The stream's audio device was disconnected."
+msgstr "อุปกรณ์เสียงของสตรีมถูกตัดการเชื่อมต่อ"
+
+msgid "The tag card shows \"Join\" with this invite."
+msgstr "การ์ดแท็กจะแสดงปุ่ม \"เข้าร่วม\" พร้อมคำเชิญนี้"
+
+msgid "The update could not be downloaded. Try again from the update button when your connection is stable."
+msgstr "ไม่สามารถดาวน์โหลดอัปเดตได้ ลองอีกครั้งจากปุ่มอัปเดตเมื่อการเชื่อมต่อของคุณเสถียร"
+
+msgid "The username {tag} is already taken. Continuing will reroll your tag automatically."
+msgstr "ชื่อผู้ใช้ {tag} มีผู้ใช้แล้ว หากดำเนินการต่อ แท็กของคุณจะถูกสุ่มใหม่โดยอัตโนมัติ"
+
+msgid "The window follows {label}."
+msgstr "หน้าต่างจะตาม {label}"
+
+msgid "The {channel} channel is at {latest}; you stay on {current} until it passes it."
+msgstr "ช่อง {channel} อยู่ที่ {latest} คุณจะยังอยู่ที่ {current} จนกว่าช่องนั้นจะผ่านเวอร์ชันนี้ไป"
+
+msgid "Their own banner is blocked here, and so is any picture they upload in its place."
+msgstr "แบนเนอร์ของสมาชิกรายนี้เองถูกบล็อกที่นี่ รวมถึงภาพใด ๆ ที่อัปโหลดแทน"
+
+msgid "There are no active posts"
+msgstr "ไม่มีโพสต์ที่ใช้งานอยู่"
+
+msgid "There are no archived posts"
+msgstr "ไม่มีโพสต์ที่เก็บถาวร"
+
+msgid "There is no cloud... only other people's computers."
+msgstr "ไม่มีคลาวด์หรอก... มีแต่คอมพิวเตอร์ของคนอื่น"
+
+msgid "There isn't enough free disk space to download the voice model, so your system voice is used for now."
+msgstr "พื้นที่ดิสก์ว่างไม่เพียงพอสำหรับดาวน์โหลดโมเดลเสียง จึงใช้เสียงของระบบไปก่อนในตอนนี้"
+
+msgid "These banner settings are not available on this connection right now."
+msgstr "การตั้งค่าแบนเนอร์เหล่านี้ใช้งานไม่ได้ในการเชื่อมต่อนี้ในขณะนี้"
+
+msgid "This account's second factor ({methods}) is one this app cannot ask for here. Sign in with your browser instead: select “Sign in with your browser” below."
+msgstr "ปัจจัยที่สองของบัญชีนี้ ({methods}) เป็นแบบที่แอปนี้ขอที่นี่ไม่ได้ โปรดลงชื่อเข้าใช้ด้วยเบราว์เซอร์แทน: เลือก “ลงชื่อเข้าใช้ด้วยเบราว์เซอร์ของคุณ” ด้านล่าง"
+
+msgid "This account's second factor is a passkey or security key, which this app cannot use here. Recover the account in the web app, in your browser; then sign in here with “Sign in with your browser”."
+msgstr "ปัจจัยที่สองของบัญชีนี้คือพาสคีย์หรือคีย์ความปลอดภัย ซึ่งแอปนี้ใช้ที่นี่ไม่ได้ กู้คืนบัญชีในเว็บแอปบนเบราว์เซอร์ของคุณ จากนั้นลงชื่อเข้าใช้ที่นี่ด้วย “ลงชื่อเข้าใช้ด้วยเบราว์เซอร์ของคุณ”"
+
+msgid "This account's second factor is a passkey or security key, which this app cannot use here. Sign in with your browser instead: select “Sign in with your browser” below, and your browser will ask for your passkey."
+msgstr "ปัจจัยที่สองของบัญชีนี้คือพาสคีย์หรือคีย์ความปลอดภัย ซึ่งแอปนี้ใช้ที่นี่ไม่ได้ โปรดลงชื่อเข้าใช้ด้วยเบราว์เซอร์แทน: เลือก “ลงชื่อเข้าใช้ด้วยเบราว์เซอร์ของคุณ” ด้านล่าง แล้วเบราว์เซอร์จะขอพาสคีย์ของคุณ"
+
+msgid "This app stopped checking whether your browser approved the sign-in. Your code still works. {stalled}"
+msgstr "แอปนี้หยุดตรวจสอบแล้วว่าเบราว์เซอร์ของคุณอนุมัติการลงชื่อเข้าใช้หรือไม่ รหัสของคุณยังใช้ได้ {stalled}"
+
+msgid "This category already contains the maximum of 50 channels."
+msgstr "หมวดหมู่นี้มีช่องครบสูงสุด 50 ช่องแล้ว"
+
+msgid "This channel requires end-to-end encryption, which is experimental in this client. Enable it in Advanced settings."
+msgstr "ช่องนี้ต้องใช้การเข้ารหัสแบบต้นทางถึงปลายทาง ซึ่งยังเป็นฟีเจอร์ทดลองในไคลเอนต์นี้ เปิดใช้งานได้ในการตั้งค่าขั้นสูง"
+
+msgid "This community"
+msgstr "คอมมูนิตี้นี้"
+
+msgid "This community already has {count, plural, one {# sound} other {# sounds}}."
+msgstr "คอมมูนิตี้นี้มีเสียงอยู่แล้ว {count, plural, other {# รายการ}}"
+
+msgid "This community blocks that banner."
+msgstr "คอมมูนิตี้นี้บล็อกแบนเนอร์นั้น"
+
+msgid "This community blocks this banner."
+msgstr "คอมมูนิตี้นี้บล็อกแบนเนอร์นี้"
+
+msgid "This community blocks your banner."
+msgstr "คอมมูนิตี้นี้บล็อกแบนเนอร์ของคุณ"
+
+msgid "This community has no banners yet."
+msgstr "คอมมูนิตี้นี้ยังไม่มีแบนเนอร์"
+
+msgid "This community has reached its maximum member limit and is not accepting new members at this time."
+msgstr "คอมมูนิตี้นี้มีสมาชิกถึงขีดจำกัดสูงสุดแล้ว และไม่รับสมาชิกใหม่ในขณะนี้"
+
+msgid "This community is not available."
+msgstr "คอมมูนิตี้นี้ไม่พร้อมใช้งาน"
+
+msgid "This community no longer has a tag."
+msgstr "คอมมูนิตี้นี้ไม่มีแท็กแล้ว"
+
+msgid "This community's banners could not be loaded."
+msgstr "ไม่สามารถโหลดแบนเนอร์ของคอมมูนิตี้นี้ได้"
+
+msgid "This copy of {productName} was not started from an AppImage, so it can't update itself. Use the downloaded AppImage instead."
+msgstr "{productName} สำเนานี้ไม่ได้เริ่มจาก AppImage จึงอัปเดตตัวเองไม่ได้ โปรดใช้ AppImage ที่ดาวน์โหลดมาแทน"
+
+msgid "This desktop doesn't offer system-wide shortcuts. Push-to-talk only works while {productName} is focused."
+msgstr "เดสก์ท็อปนี้ไม่มีปุ่มลัดทั้งระบบ กดเพื่อพูดจะทำงานเฉพาะขณะที่ {productName} อยู่ในโฟกัส"
+
+msgid "This desktop doesn't offer system-wide shortcuts. Shortcuts still work while {productName} is focused."
+msgstr "เดสก์ท็อปนี้ไม่มีปุ่มลัดทั้งระบบ ปุ่มลัดยังทำงานได้ขณะที่ {productName} อยู่ในโฟกัส"
+
+msgid "This desktop offers no way to show a window above a game."
+msgstr "เดสก์ท็อปนี้ไม่มีวิธีแสดงหน้าต่างทับเกม"
+
+msgid "This device has no video format Flaxative can read."
+msgstr "อุปกรณ์นี้ไม่มีรูปแบบวิดีโอที่ Flaxative อ่านได้"
+
+msgid "This device is being streamed. Stop the stream to use it as your camera."
+msgstr "อุปกรณ์นี้กำลังถูกสตรีมอยู่ หยุดสตรีมเพื่อใช้เป็นกล้องของคุณ"
+
+msgid "This feature cannot be toggled."
+msgstr "ไม่สามารถสลับเปิด/ปิดฟีเจอร์นี้ได้"
+
+msgid "This file is longer than 10 minutes. Only its first 10 minutes can be trimmed."
+msgstr "ไฟล์นี้ยาวกว่า 10 นาที ตัดแต่งได้เฉพาะ 10 นาทีแรกเท่านั้น"
+
+msgid "This image could not be loaded."
+msgstr "ไม่สามารถโหลดภาพนี้ได้"
+
+msgid "This instance asked for a captcha check that the client could not complete. Try again; if it keeps failing, the instance may use a captcha this client does not support."
+msgstr "อินสแตนซ์นี้ขอการตรวจสอบแคปช่าที่ไคลเอนต์ทำให้เสร็จไม่ได้ โปรดลองอีกครั้ง หากยังล้มเหลว อินสแตนซ์อาจใช้แคปช่าที่ไคลเอนต์นี้ไม่รองรับ"
+
+msgid "This instance does not offer signing in with a browser."
+msgstr "อินสแตนซ์นี้ไม่รองรับการลงชื่อเข้าใช้ผ่านเบราว์เซอร์"
+
+msgid "This instance does not publish a web address this app can open, so sign-in cannot be handed to a browser."
+msgstr "อินสแตนซ์นี้ไม่ได้เผยแพร่ที่อยู่เว็บที่แอปนี้เปิดได้ จึงไม่สามารถส่งต่อการลงชื่อเข้าใช้ไปยังเบราว์เซอร์ได้"
+
+msgid "This instance has no soundboard."
+msgstr "อินสแตนซ์นี้ไม่มีซาวด์บอร์ด"
+
+msgid "This instance says its API is at {api}, not at the address this app talks to, so sign-in cannot be handed to a browser safely. Instances that serve their API on a separate address are not supported for browser sign-in."
+msgstr "อินสแตนซ์นี้แจ้งว่า API อยู่ที่ {api} ไม่ใช่ที่อยู่ที่แอปนี้ติดต่ออยู่ จึงไม่สามารถส่งต่อการลงชื่อเข้าใช้ไปยังเบราว์เซอร์ได้อย่างปลอดภัย ไม่รองรับการลงชื่อเข้าใช้ผ่านเบราว์เซอร์สำหรับอินสแตนซ์ที่ให้บริการ API ที่ที่อยู่แยกต่างหาก"
+
+msgid "This instance's browser sign-in is too old to be used safely. Ask its administrator to update it."
+msgstr "ระบบลงชื่อเข้าใช้ผ่านเบราว์เซอร์ของอินสแตนซ์นี้เก่าเกินกว่าจะใช้งานได้อย่างปลอดภัย โปรดขอให้ผู้ดูแลอัปเดต"
+
+msgid "This instance's web app at {host} could not be confirmed as this instance's, so sign-in cannot be handed to a browser. For an administrator: {host} must serve the instance's discovery document (/api/.well-known/fluxer) naming this instance's API."
+msgstr "ไม่สามารถยืนยันได้ว่าเว็บแอปที่ {host} เป็นของอินสแตนซ์นี้ จึงไม่สามารถส่งต่อการลงชื่อเข้าใช้ไปยังเบราว์เซอร์ได้ สำหรับผู้ดูแล: {host} ต้องให้บริการเอกสารการค้นหาของอินสแตนซ์ (/api/.well-known/fluxer) ที่ระบุ API ของอินสแตนซ์นี้"
+
+msgid "This is a development build. It does not update itself."
+msgstr "นี่คือบิลด์สำหรับพัฒนา ซึ่งจะไม่อัปเดตตัวเอง"
+
+msgid "This is a new login location. The instance sent you an e-mail: open the link in it to authorize this IP address, then log in again."
+msgstr "นี่คือตำแหน่งการเข้าสู่ระบบใหม่ อินสแตนซ์ได้ส่งอีเมลถึงคุณแล้ว: เปิดลิงก์ในอีเมลเพื่ออนุญาตที่อยู่ IP นี้ แล้วเข้าสู่ระบบอีกครั้ง"
+
+msgid "This isn't a password reset link. Paste the whole link."
+msgstr "นี่ไม่ใช่ลิงก์รีเซ็ตรหัสผ่าน โปรดวางลิงก์ทั้งหมด"
+
+msgid "This picture has no preview. It can still be uploaded."
+msgstr "ภาพนี้ไม่มีตัวอย่าง แต่ยังอัปโหลดได้"
+
+msgid "This reset link is for another instance ({host}). Open it on that instance's sign-in screen."
+msgstr "ลิงก์รีเซ็ตนี้เป็นของอินสแตนซ์อื่น ({host}) โปรดเปิดในหน้าจอลงชื่อเข้าใช้ของอินสแตนซ์นั้น"
+
+msgid "This server does not support game activity. Games are still detected for the stream button and the overlay."
+msgstr "เซิร์ฟเวอร์นี้ไม่รองรับกิจกรรมเกม แต่ยังคงตรวจจับเกมสำหรับปุ่มสตรีมและโอเวอร์เลย์"
+
+msgid "This system does not let Flaxative see the programs you run."
+msgstr "ระบบนี้ไม่อนุญาตให้ Flaxative เห็นโปรแกรมที่คุณเรียกใช้"
+
+msgid "This version of {productName} is too old to update itself. Install the new version from the downloaded file."
+msgstr "{productName} เวอร์ชันนี้เก่าเกินกว่าจะอัปเดตตัวเองได้ โปรดติดตั้งเวอร์ชันใหม่จากไฟล์ที่ดาวน์โหลดมา"
+
+msgid "This voice channel has reached its user limit. Try again later or join a different channel."
+msgstr "ช่องเสียงนี้มีผู้ใช้ถึงขีดจำกัดแล้ว โปรดลองอีกครั้งภายหลังหรือเข้าร่วมช่องอื่น"
+
+msgid "This will remove the saved session for this account, and the drafts and other settings this computer keeps for it."
+msgstr "การดำเนินการนี้จะลบเซสชันที่บันทึกไว้ของบัญชีนี้ รวมถึงแบบร่างและการตั้งค่าอื่น ๆ ที่คอมพิวเตอร์เครื่องนี้เก็บไว้ให้บัญชีนี้"
+
+msgid "This will revoke access for the selected {appCount, plural, one {application} other {applications}}. They will no longer be able to access your account."
+msgstr "การดำเนินการนี้จะเพิกถอนการเข้าถึงของ{appCount, plural, other {แอปพลิเคชัน}}ที่เลือก แอปพลิเคชันเหล่านั้นจะไม่สามารถเข้าถึงบัญชีของคุณได้อีก"
+
+msgid "This {theOtherPlatform} template is too large to import."
+msgstr "เทมเพลต {theOtherPlatform} นี้มีขนาดใหญ่เกินกว่าจะนำเข้าได้"
+
+msgid "Timeout can't be longer than 365 days from now."
+msgstr "ระยะเวลาพักการใช้งานชั่วคราวต้องไม่เกิน 365 วันนับจากนี้"
+
+msgid "To connect or not to connect, that is the question."
+msgstr "จะเชื่อมต่อหรือไม่เชื่อมต่อ นั่นคือคำถาม"
+
+msgid "To transfer ownership, go to Community settings > Overview and use the transfer ownership option."
+msgstr "หากต้องการโอนความเป็นเจ้าของ ให้ไปที่ การตั้งค่าคอมมูนิตี้ > ภาพรวม แล้วใช้ตัวเลือกโอนความเป็นเจ้าของ"
+
+msgid "Today"
+msgstr "วันนี้"
+
+msgid "Toggle voice overlay"
+msgstr "สลับโอเวอร์เลย์เสียง"
+
+msgid "Toggle with {shortcut}"
+msgstr "สลับด้วย {shortcut}"
+
+msgid "Too many accents on one letter."
+msgstr "มีเครื่องหมายเน้นเสียงบนตัวอักษรเดียวมากเกินไป"
+
+msgid "Too many sign-in attempts. Try again in a few minutes."
+msgstr "พยายามลงชื่อเข้าใช้หลายครั้งเกินไป โปรดลองอีกครั้งในอีกไม่กี่นาที"
+
+msgid "Tooltip shortcuts"
+msgstr "ปุ่มลัดในคำแนะนำ"
+
+msgid "Top left"
+msgstr "บนซ้าย"
+
+msgid "Top right"
+msgstr "บนขวา"
+
+msgctxt "calendar-weekday-short"
+msgid "Tu"
+msgstr "อ."
+
+msgid "Turkish (Türkiye)"
+msgstr "ตุรกี (ตุรกี)"
+
+msgid "Turned off in Windows settings."
+msgstr "ปิดอยู่ในการตั้งค่า Windows"
+
+msgid "Turned off in your desktop's autostart settings."
+msgstr "ปิดอยู่ในการตั้งค่าการเริ่มอัตโนมัติของเดสก์ท็อปของคุณ"
+
+msgid "Two-factor authentication is required."
+msgstr "ต้องใช้การยืนยันตัวตนแบบสองชั้น"
+
+msgid "Ukrainian (Ukraine)"
+msgstr "ยูเครน (ยูเครน)"
+
+msgid "Unable to decrypt loading quote."
+msgstr "ไม่สามารถถอดรหัสคำคมระหว่างโหลดได้"
+
+msgid "Unavailable"
+msgstr "ไม่พร้อมใช้งาน"
+
+msgid "Unfortunately, it doesn't run on regular unleaded gasoline. It requires something with a little more kick. Plutonium."
+msgstr "น่าเสียดายที่มันไม่ได้ใช้น้ำมันไร้สารตะกั่วธรรมดา มันต้องการอะไรที่แรงกว่านั้นอีกหน่อย Plutonium"
+
+msgid "Unknown User"
+msgstr "ผู้ใช้ที่ไม่รู้จัก"
+
+msgid "Unknown banner"
+msgstr "แบนเนอร์ที่ไม่รู้จัก"
+
+msgid "Update channel"
+msgstr "ช่องทางอัปเดต"
+
+msgid "Update failed"
+msgstr "อัปเดตไม่สำเร็จ"
+
+msgid "Update {appName} now"
+msgstr "อัปเดต {appName} ตอนนี้"
+
+msgid "Updates are not available on this platform."
+msgstr "ไม่มีการอัปเดตสำหรับแพลตฟอร์มนี้"
+
+msgid "Updates download in the background and install when you quit {productName}. Off: they download and install only when you click the update button."
+msgstr "อัปเดตจะดาวน์โหลดในเบื้องหลังและติดตั้งเมื่อคุณออกจาก {productName} หากปิดไว้: อัปเดตจะดาวน์โหลดและติดตั้งเฉพาะเมื่อคุณคลิกปุ่มอัปเดต"
+
+msgid "Updating… {percent}%"
+msgstr "กำลังอัปเดต… {percent}%"
+
+msgid "Upload banner…"
+msgstr "อัปโหลดแบนเนอร์…"
+
+msgid "Uploading..."
+msgstr "กำลังอัปโหลด..."
+
+msgid "Uploading…"
+msgstr "กำลังอัปโหลด…"
+
+msgid "Use @everyone/@here and @roles"
+msgstr "ใช้ @everyone/@here และ @บทบาท"
+
+msgid "Use activities"
+msgstr "ใช้กิจกรรม"
+
+msgid "Use application commands"
+msgstr "ใช้คำสั่งแอปพลิเคชัน"
+
+msgid "Use external apps"
+msgstr "ใช้แอปภายนอก"
+
+msgid "Use headphones, or your microphone will pick it up."
+msgstr "ใช้หูฟัง ไม่เช่นนั้นไมโครโฟนของคุณจะรับเสียงนี้ไปด้วย"
+
+msgid "Use in all communities"
+msgstr "ใช้ในทุกคอมมูนิตี้"
+
+msgid "Use in all my communities"
+msgstr "ใช้ในทุกคอมมูนิตี้ของฉัน"
+
+msgid "Use the system title bar"
+msgstr "ใช้แถบชื่อเรื่องของระบบ"
+
+msgid "Used when your GPU encodes AV1 and every viewer can play it."
+msgstr "ใช้เมื่อ GPU ของคุณเข้ารหัส AV1 ได้และผู้ชมทุกคนเล่นได้"
+
+msgid "User Settings"
+msgstr "การตั้งค่าผู้ใช้"
+
+msgid "User starts streaming"
+msgstr "ผู้ใช้เริ่มสตรีม"
+
+msgid "User stops streaming"
+msgstr "ผู้ใช้หยุดสตรีม"
+
+msgid "Username must be 32 characters or fewer"
+msgstr "ชื่อผู้ใช้ต้องมีไม่เกิน 32 ตัวอักษร"
+
+msgid "Version {version} is available"
+msgstr "เวอร์ชัน {version} พร้อมให้ใช้งานแล้ว"
+
+msgid "Version {version} is ready: restart to update"
+msgstr "เวอร์ชัน {version} พร้อมแล้ว: รีสตาร์ทเพื่ออัปเดต"
+
+msgid "Vertical offset"
+msgstr "ระยะเลื่อนแนวตั้ง"
+
+msgid "Vietnamese (Vietnam)"
+msgstr "เวียดนาม (เวียดนาม)"
+
+msgid "View monetization analytics"
+msgstr "ดูการวิเคราะห์การสร้างรายได้"
+
+msgid "View server insights"
+msgstr "ดูข้อมูลเชิงลึกของเซิร์ฟเวอร์"
+
+msgid "Virtual background"
+msgstr "พื้นหลังเสมือน"
+
+msgid "Voice and video shortcuts"
+msgstr "ปุ่มลัดเสียงและวิดีโอ"
+
+msgid "Voice detection"
+msgstr "การตรวจจับเสียงพูด"
+
+msgid "Wait between messages. Members with \"Bypass slowmode\" can bypass this."
+msgstr "รอระหว่างการส่งข้อความ สมาชิกที่มีสิทธิ์ \"ข้ามโหมดจำกัดเวลา\" สามารถข้ามข้อจำกัดนี้ได้"
+
+msgid "Wait, hold on, I'm not ready yet!"
+msgstr "เดี๋ยว รอก่อน ฉันยังไม่พร้อม!"
+
+msgid "Waiting for your browser…"
+msgstr "กำลังรอเบราว์เซอร์ของคุณ…"
+
+msgctxt "calendar-weekday-short"
+msgid "We"
+msgstr "พ."
+
+msgid "Wear it here"
+msgstr "ใช้ที่นี่"
+
+msgid "Wear the tag of one of your communities after your name, everywhere."
+msgstr "ใช้แท็กของคอมมูนิตี้หนึ่งของคุณต่อท้ายชื่อ ในทุกที่"
+
+msgid "Welcome back to 2015!"
+msgstr "ยินดีต้อนรับกลับสู่ปี 2015!"
+
+msgid "What's new in {installed}"
+msgstr "มีอะไรใหม่ใน {installed}"
+
+msgid "When"
+msgstr "เมื่อ"
+
+msgid "When off, the overlay hides while you share a screen from Flaxative; on Wayland, during every share, since the system picker does not say whether you chose a screen or a window. When on, it stays, and viewers of a whole-screen share see it; window shares never include it. On Linux, other apps that record your whole screen will include the overlay."
+msgstr "เมื่อปิดไว้ โอเวอร์เลย์จะซ่อนขณะที่คุณแชร์หน้าจอจาก Flaxative บน Wayland จะซ่อนระหว่างการแชร์ทุกครั้ง เนื่องจากตัวเลือกของระบบไม่ได้บอกว่าคุณเลือกหน้าจอหรือหน้าต่าง เมื่อเปิดไว้ โอเวอร์เลย์จะยังคงอยู่ และผู้ชมการแชร์ทั้งหน้าจอจะเห็นโอเวอร์เลย์ การแชร์หน้าต่างจะไม่รวมโอเวอร์เลย์เลย บน Linux แอปอื่นที่บันทึกทั้งหน้าจอของคุณจะรวมโอเวอร์เลย์ไว้ด้วย"
+
+msgid "When off, the overlay hides while you share your screen from Flaxative. Other apps that record your screen will include it."
+msgstr "เมื่อปิดไว้ โอเวอร์เลย์จะซ่อนขณะที่คุณแชร์หน้าจอจาก Flaxative แอปอื่นที่บันทึกหน้าจอของคุณจะรวมโอเวอร์เลย์ไว้ด้วย"
+
+msgid "When off, the overlay is left out of screenshots, recordings and screen shares, Flaxative's and other apps'."
+msgstr "เมื่อปิดไว้ โอเวอร์เลย์จะไม่ปรากฏในภาพหน้าจอ การบันทึก และการแชร์หน้าจอ ทั้งของ Flaxative และของแอปอื่น"
+
+msgid "When uploaded directly to Fluxer"
+msgstr "เมื่ออัปโหลดไปยัง Fluxer โดยตรง"
+
+msgid "Whenever I am in a call"
+msgstr "ทุกครั้งที่ฉันอยู่ในสาย"
+
+msgid "While push-to-talk is on, your shortcut controls your microphone, so the mute button is disabled."
+msgstr "ขณะที่เปิดกดเพื่อพูดอยู่ ปุ่มลัดของคุณจะควบคุมไมโครโฟน ปุ่มปิดเสียงจึงถูกปิดใช้งาน"
+
+msgid "While this is on, Flaxative reads the names of the programs running on this computer every 15 seconds to look for OBS or XSplit. It is off until you turn it on."
+msgstr "ขณะที่เปิดตัวเลือกนี้อยู่ Flaxative จะอ่านชื่อโปรแกรมที่ทำงานอยู่บนคอมพิวเตอร์เครื่องนี้ทุก 15 วินาทีเพื่อค้นหา OBS หรือ XSplit ตัวเลือกนี้จะปิดอยู่จนกว่าคุณจะเปิด"
+
+msgid "Worn by {count}"
+msgstr "ใช้โดย {count} คน"
+
+msgid "Ya like Jazz?"
+msgstr "ชอบแจ๊สไหม?"
+
+msgid "Yesterday"
+msgstr "เมื่อวาน"
+
+msgid "You are about to transfer ownership of this community to {name}. This action is irreversible and you will lose all owner privileges."
+msgstr "คุณกำลังจะโอนความเป็นเจ้าของคอมมูนิตี้นี้ให้ {name} การดำเนินการนี้ย้อนกลับไม่ได้ และคุณจะเสียสิทธิ์เจ้าของทั้งหมด"
+
+msgid "You are not in any community yet."
+msgstr "คุณยังไม่ได้อยู่ในคอมมูนิตี้ใดเลย"
+
+msgid "You can change this once you're connected again."
+msgstr "คุณเปลี่ยนค่านี้ได้เมื่อเชื่อมต่อได้อีกครั้ง"
+
+msgid "You can pick a dark or light theme and change colors and quick CSS in "
+msgstr "คุณสามารถเลือกธีมมืดหรือสว่าง และเปลี่ยนสีและ CSS ด่วนได้ใน "
+
+msgid "You can try again now."
+msgstr "คุณลองอีกครั้งได้แล้วตอนนี้"
+
+msgid "You can't wear a community tag on this instance."
+msgstr "คุณไม่สามารถใช้แท็กคอมมูนิตี้ในอินสแตนซ์นี้ได้"
+
+msgid "You don't have the permissions required to perform this action."
+msgstr "คุณไม่มีสิทธิ์ที่จำเป็นในการดำเนินการนี้"
+
+msgid "You must enable 2FA on your account before requiring it for moderators."
+msgstr "คุณต้องเปิดใช้งาน 2FA ในบัญชีของคุณก่อนจึงจะกำหนดให้ผู้ดูแลต้องใช้ได้"
+
+msgid "You need Manage Community to change its tag."
+msgstr "คุณต้องมีสิทธิ์ \"จัดการคอมมูนิตี้\" เพื่อเปลี่ยนแท็ก"
+
+msgid "You need the \"Manage channels\" permission to edit these permissions."
+msgstr "คุณต้องมีสิทธิ์ \"จัดการช่อง\" เพื่อแก้ไขสิทธิ์เหล่านี้"
+
+msgid "You need the \"Manage roles\" permission to edit these permissions"
+msgstr "คุณต้องมีสิทธิ์ \"จัดการบทบาท\" เพื่อแก้ไขสิทธิ์เหล่านี้"
+
+msgid "You need the \"Manage roles\" permission to edit these permissions."
+msgstr "คุณต้องมีสิทธิ์ \"จัดการบทบาท\" เพื่อแก้ไขสิทธิ์เหล่านี้"
+
+msgid "You need two-factor authentication enabled to perform this action."
+msgstr "คุณต้องเปิดใช้งานการยืนยันตัวตนแบบสองชั้นเพื่อดำเนินการนี้"
+
+msgid "You're doing that too often. Try again in a moment."
+msgstr "คุณทำสิ่งนั้นบ่อยเกินไป โปรดลองอีกครั้งในอีกสักครู่"
+
+msgid "You're doing that too often. Try again {when}."
+msgstr "คุณทำสิ่งนั้นบ่อยเกินไป โปรดลองอีกครั้ง {when}"
+
+msgid "You're not a member of that community any more."
+msgstr "คุณไม่ได้เป็นสมาชิกของคอมมูนิตี้นั้นแล้ว"
+
+msgid "You're up to date"
+msgstr "คุณใช้เวอร์ชันล่าสุดแล้ว"
+
+msgid "You're up to date — {current}"
+msgstr "คุณใช้เวอร์ชันล่าสุดแล้ว — {current}"
+
+msgid "You've reached the end"
+msgstr "คุณมาถึงจุดสิ้นสุดแล้ว"
+
+msgid "You've reached the maximum number of communities you can join ({maxCount, plural, one {{max} community} other {{max} communities}}). Leave a community before joining another one."
+msgstr "คุณเข้าร่วมคอมมูนิตี้ถึงจำนวนสูงสุดแล้ว ({maxCount, plural, other {{max} คอมมูนิตี้}}) ออกจากคอมมูนิตี้หนึ่งก่อนเข้าร่วมคอมมูนิตี้อื่น"
+
+msgid "You've reached the maximum number of personal name banners."
+msgstr "คุณมีแบนเนอร์ชื่อส่วนตัวถึงจำนวนสูงสุดแล้ว"
+
+msgid "You've reached the maximum of {maxChannels} category channels."
+msgstr "คุณมีช่องหมวดหมู่ถึงจำนวนสูงสุด {maxChannels} ช่องแล้ว"
+
+msgid "You've reached the maximum of {maxChannels} community channels."
+msgstr "คุณมีช่องในคอมมูนิตี้ถึงจำนวนสูงสุด {maxChannels} ช่องแล้ว"
+
+msgid "You've reached the maximum of {maxRoles} community roles."
+msgstr "คุณมีบทบาทในคอมมูนิตี้ถึงจำนวนสูงสุด {maxRoles} บทบาทแล้ว"
+
+msgid "You've reached the maximum of {max} backgrounds. Remove one to add a new background."
+msgstr "คุณมีพื้นหลังถึงจำนวนสูงสุด {max} รายการแล้ว ลบหนึ่งรายการเพื่อเพิ่มพื้นหลังใหม่"
+
+msgid "You've reached this voice channel's connection limit."
+msgstr "ช่องเสียงนี้มีการเชื่อมต่อถึงขีดจำกัดแล้ว"
+
+msgid "Your banner"
+msgstr "แบนเนอร์ของคุณ"
+
+msgid "Your banner could not be loaded."
+msgstr "ไม่สามารถโหลดแบนเนอร์ของคุณได้"
+
+msgid "Your banner, animated"
+msgstr "แบนเนอร์ของคุณ แบบเคลื่อนไหว"
+
+msgid "Your camera is being used by another app. Close it and try again."
+msgstr "กล้องของคุณกำลังถูกใช้โดยแอปอื่น ปิดแอปนั้นแล้วลองอีกครั้ง"
+
+msgid "Your camera was disconnected."
+msgstr "กล้องของคุณถูกตัดการเชื่อมต่อ"
+
+msgid "Your community profile couldn't be loaded."
+msgstr "ไม่สามารถโหลดโปรไฟล์คอมมูนิตี้ของคุณได้"
+
+msgid "Your desktop didn't set up system-wide shortcuts."
+msgstr "เดสก์ท็อปของคุณไม่ได้ตั้งค่าปุ่มลัดทั้งระบบ"
+
+msgid "Your desktop does not report a reduced motion preference, so use the switch below."
+msgstr "เดสก์ท็อปของคุณไม่ได้รายงานค่ากำหนดลดการเคลื่อนไหว โปรดใช้สวิตช์ด้านล่าง"
+
+msgid "Your desktop has no system tray. On GNOME, install the AppIndicator extension."
+msgstr "เดสก์ท็อปของคุณไม่มีถาดระบบ บน GNOME ให้ติดตั้งส่วนขยาย AppIndicator"
+
+msgid "Your desktop runs these shortcuts even while {productName} is not focused."
+msgstr "เดสก์ท็อปของคุณจะเรียกใช้ปุ่มลัดเหล่านี้แม้ขณะที่ {productName} ไม่ได้อยู่ในโฟกัส"
+
+msgid "Your flag shows where communities show flag banners."
+msgstr "ธงของคุณจะแสดงในคอมมูนิตี้ที่แสดงแบนเนอร์ธง"
+
+msgid "Your instance doesn't allow personal banners on your account right now. It isn't shown anywhere."
+msgstr "ขณะนี้อินสแตนซ์ของคุณไม่อนุญาตให้ใช้แบนเนอร์ส่วนตัวในบัญชีของคุณ แบนเนอร์จึงไม่แสดงที่ใดเลย"
+
+msgid "Your new banner replaces this one in every community where you wear it."
+msgstr "แบนเนอร์ใหม่ของคุณจะแทนที่แบนเนอร์นี้ในทุกคอมมูนิตี้ที่คุณใช้อยู่"
+
+msgid "Your odds of landing on this particular loading quote were 1 in 40."
+msgstr "โอกาสที่คุณจะเจอคำคมระหว่างโหลดนี้คือ 1 ใน 40"
+
+msgid "Your old banner is still being removed. Try again in a moment."
+msgstr "แบนเนอร์เก่าของคุณยังอยู่ระหว่างการลบ โปรดลองอีกครั้งในอีกสักครู่"
+
+msgid "Your password was changed. This account signs in with a security key, which this app cannot use yet: sign in with your new password in the web app, or on a device where your security key works."
+msgstr "เปลี่ยนรหัสผ่านของคุณแล้ว บัญชีนี้ลงชื่อเข้าใช้ด้วยคีย์ความปลอดภัย ซึ่งแอปนี้ยังใช้ไม่ได้: ลงชื่อเข้าใช้ด้วยรหัสผ่านใหม่ในเว็บแอป หรือบนอุปกรณ์ที่คีย์ความปลอดภัยของคุณใช้งานได้"
+
+msgid "Your screen share stops and does not come back by itself: share again after the restart."
+msgstr "การแชร์หน้าจอของคุณจะหยุดและไม่กลับมาเอง: โปรดแชร์อีกครั้งหลังรีสตาร์ท"
+
+msgid "Your session has expired. Log in again."
+msgstr "เซสชันของคุณหมดอายุแล้ว โปรดเข้าสู่ระบบอีกครั้ง"
+
+msgid "Your settings could not be read or updated, so nothing you change now will be saved, and if you sign in again you will have to sign in at the next start too. Flaxative will try again the next time it starts."
+msgstr "ไม่สามารถอ่านหรืออัปเดตการตั้งค่าของคุณได้ สิ่งที่คุณเปลี่ยนตอนนี้จะไม่ถูกบันทึก และหากคุณลงชื่อเข้าใช้อีกครั้ง คุณจะต้องลงชื่อเข้าใช้อีกในการเริ่มครั้งถัดไปด้วย Flaxative จะลองอีกครั้งเมื่อเริ่มทำงานครั้งถัดไป"
+
+msgid "Your settings file could not be read, so changes to settings and to your list of accounts won't be saved this time, and an account you add won't be kept. Flaxative will try again the next time it starts."
+msgstr "ไม่สามารถอ่านไฟล์การตั้งค่าของคุณได้ การเปลี่ยนแปลงการตั้งค่าและรายการบัญชีของคุณจะไม่ถูกบันทึกในครั้งนี้ และบัญชีที่คุณเพิ่มจะไม่ถูกเก็บไว้ Flaxative จะลองอีกครั้งเมื่อเริ่มทำงานครั้งถัดไป"
+
+msgid "Yours"
+msgstr "ของคุณ"
+
+msgid "[system message]"
+msgstr "[ข้อความระบบ]"
+
+msgid "a hostname, e.g. example.com"
+msgstr "ชื่อโฮสต์ เช่น example.com"
+
+msgid "asc or desc"
+msgstr "asc หรือ desc"
+
+msgid "community guidelines"
+msgstr "หลักเกณฑ์ของคอมมูนิตี้"
+
+msgid "decorations"
+msgstr "การตกแต่งหน้าต่าง"
+
+msgid "discrete"
+msgstr "การ์ดแยก"
+
+msgid "embed"
+msgstr "เอ็มเบด"
+
+msgid "exclude a hostname, e.g. example.com"
+msgstr "ยกเว้นชื่อโฮสต์ เช่น example.com"
+
+msgid "exclude image, video, link, file, embed, sound, poll, sticker, or forward"
+msgstr "ยกเว้น image, video, link, file, embed, sound, poll, sticker หรือ forward"
+
+msgid "from <0>{guildName}</0>"
+msgstr "จาก <0>{guildName}</0>"
+
+msgid "image, video, link, file, embed, sound, poll, sticker, or forward"
+msgstr "image, video, link, file, embed, sound, poll, sticker หรือ forward"
+
+msgid "in a few seconds"
+msgstr "ในอีกไม่กี่วินาที"
+
+msgid "integrated"
+msgstr "ออนบอร์ด"
+
+msgid "irreversible"
+msgstr "ย้อนกลับไม่ได้"
+
+msgid "native title bar"
+msgstr "แถบชื่อเรื่องแบบเนทีฟ"
+
+msgid "now"
+msgstr "ตอนนี้"
+
+msgid "the call"
+msgstr "สาย"
+
+msgid "the instance advertises an unusable gateway URL: {0}"
+msgstr "อินสแตนซ์ประกาศ URL เกตเวย์ที่ใช้งานไม่ได้: {0}"
+
+msgid "the instance's endpoints are not known"
+msgstr "ไม่ทราบปลายทาง (endpoint) ของอินสแตนซ์"
+
+msgid "timestamp or relevance"
+msgstr "timestamp หรือ relevance"
+
+msgid "title bar"
+msgstr "แถบชื่อเรื่อง"
+
+msgid "today"
+msgstr "วันนี้"
+
+msgid "tomorrow"
+msgstr "พรุ่งนี้"
+
+msgid "too many requests right now."
+msgstr "มีคำขอมากเกินไปในขณะนี้"
+
+msgid "true or false"
+msgstr "true หรือ false"
+
+msgid "unknown type"
+msgstr "ประเภทที่ไม่รู้จัก"
+
+msgid "user, bot, or webhook"
+msgstr "user, bot หรือ webhook"
+
+msgid "whole system"
+msgstr "ทั้งระบบ"
+
+msgid "window buttons"
+msgstr "ปุ่มหน้าต่าง"
+
+msgid "{appName} - Unread messages"
+msgstr "{appName} - ข้อความที่ยังไม่ได้อ่าน"
+
+msgid "{appName} - Unread messages: {count}"
+msgstr "{appName} - ข้อความที่ยังไม่ได้อ่าน: {count}"
+
+msgid "{author} in #{name}"
+msgstr "{author} ใน #{name}"
+
+msgid "{author}: "
+msgstr "{author}: "
+
+msgid "{channel} {product} {version} ({commit})"
+msgstr "{channel} {product} {version} ({commit})"
+
+msgid "{codec} (software encoder)"
+msgstr "{codec} (ตัวเข้ารหัสซอฟต์แวร์)"
+
+msgid "{community} doesn't show flag banners. Members here see the banner below instead."
+msgstr "{community} ไม่แสดงแบนเนอร์ธง สมาชิกที่นี่จะเห็นแบนเนอร์ด้านล่างแทน"
+
+msgid "{community} doesn't show members' own banners. Members here see the banner below instead."
+msgstr "{community} ไม่แสดงแบนเนอร์ของสมาชิกเอง สมาชิกที่นี่จะเห็นแบนเนอร์ด้านล่างแทน"
+
+msgid "{count, plural, =0 {No one is in voice} one {# person is in voice} other {# people are in voice}}"
+msgstr "{count, plural, =0 {ไม่มีใครอยู่ในช่องเสียง} other {มี # คนอยู่ในช่องเสียง}}"
+
+msgid "{count, plural, =1 {[1 attachment]} other {[# attachments]}}"
+msgstr "{count, plural, =1 {[ไฟล์แนบ 1 ไฟล์]} other {[ไฟล์แนบ # ไฟล์]}}"
+
+msgid "{count, plural, =1 {[embed]} other {[# embeds]}}"
+msgstr "{count, plural, =1 {[เอ็มเบด]} other {[เอ็มเบด # รายการ]}}"
+
+msgid "{count, plural, =1 {[sticker]} other {[# stickers]}}"
+msgstr "{count, plural, =1 {[สติกเกอร์]} other {[สติกเกอร์ # รายการ]}}"
+
+msgid "{count, plural, one {# application} other {# applications}}"
+msgstr "{count, plural, other {# แอปพลิเคชัน}}"
+
+msgid "{count, plural, one {# channel permission} other {# channel permissions}} for roles the template doesn't have"
+msgstr "{count, plural, other {สิทธิ์ช่อง # รายการ}} สำหรับบทบาทที่ไม่มีในเทมเพลต"
+
+msgid "{count, plural, one {# channel permission} other {# channel permissions}} for single members"
+msgstr "{count, plural, other {สิทธิ์ช่อง # รายการ}} สำหรับสมาชิกรายบุคคล"
+
+msgid "{count, plural, one {# channel permission} other {# channel permissions}} past the limit of one channel"
+msgstr "{count, plural, other {สิทธิ์ช่อง # รายการ}} ที่เกินขีดจำกัดหนึ่งช่อง"
+
+msgid "{count, plural, one {# channel} other {# channels}} of a type Fluxer doesn't have: {listed}"
+msgstr "{count, plural, other {# ช่อง}} ที่เป็นประเภทที่ Fluxer ไม่มี: {listed}"
+
+msgid "{count, plural, one {# channel} other {# channels}} past Fluxer's limit of {limit}"
+msgstr "{count, plural, other {# ช่อง}} ที่เกินขีดจำกัดของ Fluxer ที่ {limit} ช่อง"
+
+msgid "{count, plural, one {# channel} other {# channels}} placed outside any category"
+msgstr "{count, plural, other {# ช่อง}} ที่อยู่นอกหมวดหมู่ใด ๆ"
+
+msgid "{count, plural, one {# community blocks this banner and was skipped.} other {# communities block this banner and were skipped.}}"
+msgstr "{count, plural, other {# คอมมูนิตี้บล็อกแบนเนอร์นี้และถูกข้ามไป}}"
+
+msgid "{count, plural, one {# day ago} other {# days ago}}"
+msgstr "{count, plural, other {# วันที่แล้ว}}"
+
+msgid "{count, plural, one {# doesn't show banners from other communities.} other {# don't show banners from other communities.}}"
+msgstr "{count, plural, other {# คอมมูนิตี้ไม่แสดงแบนเนอร์จากคอมมูนิตี้อื่น}}"
+
+msgid "{count, plural, one {# doesn't show members' own banners; your banner below shows there.} other {# don't show members' own banners; your banner below shows there.}}"
+msgstr "{count, plural, other {# คอมมูนิตี้ไม่แสดงแบนเนอร์ของสมาชิกเอง แบนเนอร์ด้านล่างของคุณจะแสดงที่นั่นแทน}}"
+
+msgid "{count, plural, one {# entry} other {# entries}} that couldn't be read"
+msgstr "{count, plural, other {# รายการ}} ที่อ่านไม่ได้"
+
+msgid "{count, plural, one {# month ago} other {# months ago}}"
+msgstr "{count, plural, other {# เดือนที่แล้ว}}"
+
+msgid "{count, plural, one {# name} other {# names}} shortened to 100 characters"
+msgstr "{count, plural, other {# ชื่อ}} ถูกย่อเหลือ 100 ตัวอักษร"
+
+msgid "{count, plural, one {# permission value} other {# permission values}} that couldn't be read (read as none)"
+msgstr "{count, plural, other {ค่าสิทธิ์ # รายการ}} ที่อ่านไม่ได้ (ถือว่าไม่มีสิทธิ์)"
+
+msgid "{count, plural, one {# role} other {# roles}} past Fluxer's limit of {limit}"
+msgstr "{count, plural, other {# บทบาท}} ที่เกินขีดจำกัดของ Fluxer ที่ {limit} บทบาท"
+
+msgid "{count, plural, one {# second ago} other {# seconds ago}}"
+msgstr "{count, plural, other {# วินาทีที่แล้ว}}"
+
+msgid "{count, plural, one {# stage channel} other {# stage channels}} will be created as voice channels"
+msgstr "{count, plural, other {ช่องเวที # ช่อง}} จะถูกสร้างเป็นช่องเสียง"
+
+msgid "{count, plural, one {# topic} other {# topics}} shortened"
+msgstr "{count, plural, other {หัวข้อ # รายการ}} ถูกย่อให้สั้นลง"
+
+msgid "{count, plural, one {# unknown permission} other {# unknown permissions}}"
+msgstr "{count, plural, other {สิทธิ์ที่ไม่รู้จัก # รายการ}}"
+
+msgid "{count, plural, one {# week ago} other {# weeks ago}}"
+msgstr "{count, plural, other {# สัปดาห์ที่แล้ว}}"
+
+msgid "{count, plural, one {# year ago} other {# years ago}}"
+msgstr "{count, plural, other {# ปีที่แล้ว}}"
+
+msgid "{count, plural, one {Applied in # community.} other {Applied in # communities.}}"
+msgstr "{count, plural, other {ใช้แล้วใน # คอมมูนิตี้}}"
+
+msgid "{count, plural, one {For # day} other {For # days}}"
+msgstr "{count, plural, other {เป็นเวลา # วัน}}"
+
+msgid "{count, plural, one {For # hour} other {For # hours}}"
+msgstr "{count, plural, other {เป็นเวลา # ชั่วโมง}}"
+
+msgid "{count, plural, one {For # minute} other {For # minutes}}"
+msgstr "{count, plural, other {เป็นเวลา # นาที}}"
+
+msgid "{count, plural, one {Not applied: # community blocks this banner.} other {Not applied: # communities block this banner.}}"
+msgstr "{count, plural, other {ไม่ได้ใช้: # คอมมูนิตี้บล็อกแบนเนอร์นี้}}"
+
+msgid "{count, plural, one {in # day} other {in # days}}"
+msgstr "{count, plural, other {ในอีก # วัน}}"
+
+msgid "{count, plural, one {in # month} other {in # months}}"
+msgstr "{count, plural, other {ในอีก # เดือน}}"
+
+msgid "{count, plural, one {in # week} other {in # weeks}}"
+msgstr "{count, plural, other {ในอีก # สัปดาห์}}"
+
+msgid "{count, plural, one {in # year} other {in # years}}"
+msgstr "{count, plural, other {ในอีก # ปี}}"
+
+msgid "{count} simulcast: {sizes}"
+msgstr "{count} ซิมัลคาสต์: {sizes}"
+
+msgid "{days, plural, one {Your invite link expires in {formatted} day.} other {Your invite link expires in {formatted} days.}}"
+msgstr "{days, plural, other {ลิงก์คำเชิญของคุณจะหมดอายุในอีก {formatted} วัน}}"
+
+msgid "{formatted} {count, plural, one {character} other {characters}} pasted"
+msgstr "วาง {formatted} {count, plural, other {ตัวอักษร}}แล้ว"
+
+msgid "{hours, plural, one {Your invite link expires in {formatted} hour.} other {Your invite link expires in {formatted} hours.}}"
+msgstr "{hours, plural, other {ลิงก์คำเชิญของคุณจะหมดอายุในอีก {formatted} ชั่วโมง}}"
+
+msgid "{hours, plural, one {in # hour} other {in # hours}}"
+msgstr "{hours, plural, other {ในอีก # ชั่วโมง}}"
+
+msgid "{hours} hr"
+msgstr "{hours} ชม."
+
+msgid "{hours} hr {minutes} min"
+msgstr "{hours} ชม. {minutes} นาที"
+
+msgid "{minutes, plural, one {Your invite link expires in {formatted} minute.} other {Your invite link expires in {formatted} minutes.}}"
+msgstr "{minutes, plural, other {ลิงก์คำเชิญของคุณจะหมดอายุในอีก {formatted} นาที}}"
+
+msgid "{minutes, plural, one {in # minute} other {in # minutes}}"
+msgstr "{minutes, plural, other {ในอีก # นาที}}"
+
+msgid "{minutes} min"
+msgstr "{minutes} นาที"
+
+msgid "{minutes} min {rest} sec"
+msgstr "{minutes} นาที {rest} วินาที"
+
+msgid "{names} and {remainingCount} more"
+msgstr "{names} และอีก {remainingCount} คน"
+
+msgid "{name} ({kind})"
+msgstr "{name} ({kind})"
+
+msgid "{name} ({kind}, display)"
+msgstr "{name} ({kind}, จอแสดงผล)"
+
+msgid "{name} joined"
+msgstr "{name} เข้าร่วมแล้ว"
+
+msgid "{name} left"
+msgstr "{name} ออกไปแล้ว"
+
+msgid "{name}, hardware"
+msgstr "{name}, ฮาร์ดแวร์"
+
+msgid "{name}, software"
+msgstr "{name}, ซอฟต์แวร์"
+
+msgid "{number} of {cap}"
+msgstr "{number} จาก {cap}"
+
+msgid "{productName} can ask your desktop to run its shortcuts while {productName} is not focused. Your desktop asks you to confirm and lets you pick the keys."
+msgstr "{productName} สามารถขอให้เดสก์ท็อปของคุณเรียกใช้ปุ่มลัดของ {productName} ขณะที่ {productName} ไม่ได้อยู่ในโฟกัส เดสก์ท็อปของคุณจะขอให้ยืนยันและให้คุณเลือกปุ่มเอง"
+
+msgid "{productName} can no longer read your keyboard, so it listens for shortcuts through X11 instead."
+msgstr "{productName} อ่านแป้นพิมพ์ของคุณไม่ได้อีกต่อไป จึงรับฟังปุ่มลัดผ่าน X11 แทน"
+
+msgid "{productName} can no longer read your keyboard, so your desktop's shortcuts are used instead."
+msgstr "{productName} อ่านแป้นพิมพ์ของคุณไม่ได้อีกต่อไป จึงใช้ปุ่มลัดของเดสก์ท็อปของคุณแทน"
+
+msgid "{productName} can no longer read your keyboard. Shortcuts only work while {productName} is focused."
+msgstr "{productName} อ่านแป้นพิมพ์ของคุณไม่ได้อีกต่อไป ปุ่มลัดจะทำงานเฉพาะขณะที่ {productName} อยู่ในโฟกัส"
+
+msgid "{productName} can register its shortcuts with Hyprland so they run while {productName} is not focused. You then bind the keys in your Hyprland config."
+msgstr "{productName} สามารถลงทะเบียนปุ่มลัดกับ Hyprland เพื่อให้ทำงานได้ขณะที่ {productName} ไม่ได้อยู่ในโฟกัส จากนั้นให้คุณกำหนดปุ่มในไฟล์กำหนดค่า Hyprland"
+
+msgid "{productName} can't replace itself where it is. Replace it with the downloaded file."
+msgstr "{productName} ไม่สามารถแทนที่ตัวเองในตำแหน่งปัจจุบันได้ โปรดแทนที่ด้วยไฟล์ที่ดาวน์โหลดมา"
+
+msgid "{productName} could not install the update. Try again from the update button."
+msgstr "{productName} ติดตั้งอัปเดตไม่ได้ ลองอีกครั้งจากปุ่มอัปเดต"
+
+msgid "{productName} could not reach the update service. Check your connection and try again."
+msgstr "{productName} ติดต่อบริการอัปเดตไม่ได้ ตรวจสอบการเชื่อมต่อของคุณแล้วลองอีกครั้ง"
+
+msgid "{productName} registered its shortcuts with Hyprland. Bind them in your Hyprland config to use them while {productName} is not focused."
+msgstr "{productName} ลงทะเบียนปุ่มลัดกับ Hyprland แล้ว กำหนดปุ่มในไฟล์กำหนดค่า Hyprland ของคุณเพื่อใช้งานขณะที่ {productName} ไม่ได้อยู่ในโฟกัส"
+
+msgid "{productName} restarts on {version} and puts you back in {channel}."
+msgstr "{productName} จะรีสตาร์ทเป็น {version} และพาคุณกลับไปที่ {channel}"
+
+msgid "{productName} spotted a possible raid here. Invites are paused — try again later."
+msgstr "{productName} ตรวจพบการโจมตีที่อาจเกิดขึ้นที่นี่ คำเชิญถูกหยุดชั่วคราว — โปรดลองอีกครั้งภายหลัง"
+
+msgid "{productName} {version} is downloaded"
+msgstr "ดาวน์โหลด {productName} {version} แล้ว"
+
+msgid "{received} of {published}"
+msgstr "{received} จาก {published}"
+
+msgid "{remaining} characters left"
+msgstr "เหลืออีก {remaining} ตัวอักษร"
+
+msgid "{requestedLabel} could not start: {reason}. Using {effectiveLabel} instead."
+msgstr "{requestedLabel} เริ่มทำงานไม่ได้: {reason} จึงใช้ {effectiveLabel} แทน"
+
+msgid "{resolvedName}'s Group"
+msgstr "กลุ่มของ {resolvedName}"
+
+msgid "{seconds, plural, one {# second ago} other {# seconds ago}}"
+msgstr "{seconds, plural, other {# วินาทีที่แล้ว}}"
+
+msgid "{seconds, plural, one {Your invite link expires in {formatted} second.} other {Your invite link expires in {formatted} seconds.}}"
+msgstr "{seconds, plural, other {ลิงก์คำเชิญของคุณจะหมดอายุในอีก {formatted} วินาที}}"
+
+msgid "{seconds, plural, one {in # second} other {in # seconds}}"
+msgstr "{seconds, plural, other {ในอีก # วินาที}}"
+
+msgid "{seconds, plural, other {Too many sign-in attempts. Try again in # seconds.}}"
+msgstr "{seconds, plural, other {พยายามลงชื่อเข้าใช้หลายครั้งเกินไป โปรดลองอีกครั้งในอีก # วินาที}}"
+
+msgid "{seconds, plural, other {You're doing that too often. Try again in # seconds.}}"
+msgstr "{seconds, plural, other {คุณทำสิ่งนั้นบ่อยเกินไป โปรดลองอีกครั้งในอีก # วินาที}}"
+
+msgid "{seconds} sec"
+msgstr "{seconds} วินาที"
+
+msgid "{sent} of {total}"
+msgstr "{sent} จาก {total}"
+
+msgid "{size}, {decoded} decoded of {received} received"
+msgstr "{size}, ถอดรหัสแล้ว {decoded} จากที่ได้รับ {received}"
+
+msgid "{tooltip} — click to install {version} now"
+msgstr "{tooltip} — คลิกเพื่อติดตั้ง {version} ตอนนี้"
+
+msgid "∞ No limit"
+msgstr "∞ ไม่จำกัด"

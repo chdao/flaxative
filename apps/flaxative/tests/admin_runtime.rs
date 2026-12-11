@@ -315,6 +315,121 @@ async fn channel_edit_and_overwrites_round_trip() {
     assert!(!regions.is_empty());
 }
 
+/// The forum "ideas" of the scenario.
+const IDEAS: Snowflake = Snowflake(1_554_245_923_565_993_991);
+
+/// A forum's Overview fields and its tag editor's three routes (forum settings parity):
+/// the PATCH stores the forum fields, the 18+ and content warning, and the tags are created,
+/// renamed and deleted one at a time, each answer the forum as it is now.
+#[tokio::test(flavor = "multi_thread")]
+async fn forum_settings_and_tags_round_trip() {
+    use fluxer_proto::models::{DefaultReaction, ForumTagRequest};
+    use fluxer_proto::{ContentWarningLevel, ForumLayout, ForumSortOrder};
+    let direct = Direct::start("serveradmin").await;
+    let update = ChannelUpdateRequest {
+        topic: Some(Some("g".repeat(2000))),
+        default_reaction_emoji: Some(Some(DefaultReaction {
+            emoji_id: None,
+            emoji_name: Some("🔥".to_owned()),
+        })),
+        default_sort_order: Some(ForumSortOrder::CreationTime),
+        default_forum_layout: Some(ForumLayout::Grid),
+        flags: Some(0),
+        default_auto_archive_duration: Some(10_080),
+        default_thread_rate_limit_per_user: Some(60),
+        nsfw_override: Some(Some(true)),
+        content_warning_level: Some(ContentWarningLevel::ContentWarning),
+        content_warning_text: Some(Some("Spoilers.".to_owned())),
+        ..ChannelUpdateRequest::default()
+    };
+    let ApiResult::ChannelUpdated(forum) = direct
+        .ok(ApiRequest::UpdateChannel {
+            channel_id: IDEAS,
+            request: Box::new(update.clone()),
+        })
+        .await
+    else {
+        panic!("not an updated channel");
+    };
+    assert_eq!(direct.last().body, serde_json::to_value(&update).unwrap());
+    assert_eq!(forum.topic.as_ref().map(String::len), Some(2000));
+    assert_eq!(
+        forum
+            .default_reaction_emoji
+            .as_ref()
+            .and_then(|emoji| emoji.emoji_name.as_deref()),
+        Some("🔥")
+    );
+    assert_eq!(forum.default_sort_order, Some(ForumSortOrder::CreationTime));
+    assert_eq!(forum.default_forum_layout, Some(ForumLayout::Grid));
+    assert_eq!(forum.flags, 0, "REQUIRE_TAG cleared");
+    assert_eq!(forum.default_auto_archive_duration, Some(10_080));
+    assert_eq!(forum.default_thread_rate_limit_per_user, Some(60));
+    assert_eq!(forum.nsfw_override, Some(true));
+    assert_eq!(
+        forum.content_warning_level,
+        ContentWarningLevel::ContentWarning
+    );
+    assert_eq!(forum.content_warning_text.as_deref(), Some("Spoilers."));
+    let tags_before = forum.available_tags.len();
+
+    let tag = ForumTagRequest {
+        name: "Question".to_owned(),
+        moderated: true,
+        emoji_id: None,
+        emoji_name: Some("❓".to_owned()),
+    };
+    let ApiResult::ForumTagsChanged(forum) = direct
+        .ok(ApiRequest::CreateForumTag {
+            channel_id: IDEAS,
+            tag: tag.clone(),
+        })
+        .await
+    else {
+        panic!("not the forum");
+    };
+    assert_eq!(direct.last().method, "POST");
+    assert_eq!(direct.last().body, serde_json::to_value(&tag).unwrap());
+    assert_eq!(forum.available_tags.len(), tags_before + 1);
+    let created = forum.available_tags.last().expect("the new tag").clone();
+    assert_eq!(created.name, "Question");
+    assert!(created.moderated);
+
+    let ApiResult::ForumTagsChanged(forum) = direct
+        .ok(ApiRequest::UpdateForumTag {
+            channel_id: IDEAS,
+            tag_id: created.id,
+            tag: ForumTagRequest {
+                name: "Questions".to_owned(),
+                ..ForumTagRequest::default()
+            },
+        })
+        .await
+    else {
+        panic!("not the forum");
+    };
+    assert_eq!(direct.last().method, "PUT");
+    let renamed = forum
+        .available_tags
+        .iter()
+        .find(|tag| tag.id == created.id)
+        .expect("still there");
+    assert_eq!(renamed.name, "Questions");
+    assert_eq!(renamed.emoji(), None);
+
+    let ApiResult::ForumTagsChanged(forum) = direct
+        .ok(ApiRequest::DeleteForumTag {
+            channel_id: IDEAS,
+            tag_id: created.id,
+        })
+        .await
+    else {
+        panic!("not the forum");
+    };
+    assert_eq!(direct.last().method, "DELETE");
+    assert_eq!(forum.available_tags.len(), tags_before);
+}
+
 #[tokio::test(flavor = "multi_thread")]
 async fn timeout_kick_ban_round_trip() {
     let direct = Direct::start("serveradmin").await;

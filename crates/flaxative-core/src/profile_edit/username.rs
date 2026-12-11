@@ -19,6 +19,7 @@
 //! reports back here (`Sudo::take_profile_outcomes`) when it went through, was refused or
 //! was given up. The password never passes through this module.
 
+use flaxative_i18n::{msg, t};
 use fluxer_proto::models::UserPatch;
 
 use super::{ProfileAction, ProfileEdit, UsernameAction, UsernameChange};
@@ -31,46 +32,52 @@ use crate::event::{CoreEvent, UserAction};
 use crate::session::Session;
 
 /// The modal's title (`CHANGE_YOUR_USERNAME_DESCRIPTOR`, `UserMessageDescriptors.ts:61-62`).
-pub const CHANGE_YOUR_USERNAME: &str = "Change your username";
+pub const CHANGE_YOUR_USERNAME: &str = msg!("Change your username");
 /// The modal's description (`FluxerTagChangeModal.tsx:379-382`).
-pub const DESCRIPTION: &str = "Usernames can only contain letters (a-z, A-Z), numbers (0-9), and underscores. Usernames are case-insensitive.";
+pub const DESCRIPTION: &str = msg!(
+    "Usernames can only contain letters (a-z, A-Z), numbers (0-9), and underscores. Usernames are case-insensitive."
+);
 /// The field's label (`FluxerTagChangeModal.tsx:386`).
-pub const USERNAME: &str = "Username";
+pub const USERNAME: &str = msg!("Username");
 /// The field's placeholder (`EXAMPLE_FLUXER_TAG`, `I18nDisplayConstants.ts:33`).
 pub const PLACEHOLDER: &str = "Marty_McFly";
 /// The secondary button (`FluxerTagChangeModal.tsx:429`).
-pub const CANCEL: &str = "Cancel";
+pub const CANCEL: &str = msg!("Cancel");
 /// The primary button (`FluxerTagChangeModal.tsx:432`).
-pub const CONTINUE: &str = "Continue";
+pub const CONTINUE: &str = msg!("Continue");
 /// The toast on success (`USERNAME_UPDATED_DESCRIPTOR`, `FluxerTagChangeModal.tsx:46-47`).
-pub const USERNAME_UPDATED: &str = "Username updated";
+pub const USERNAME_UPDATED: &str = msg!("Username updated");
 /// The page's button (`MyProfileTabUsernameSection.tsx:101`).
-pub const CHANGE_USERNAME: &str = "Change username";
+pub const CHANGE_USERNAME: &str = msg!("Change username");
 /// The tag field's label for screen readers (`TAG_DESCRIPTOR`).
-pub const TAG: &str = "Tag";
+pub const TAG: &str = msg!("Tag");
 /// The read-only tag's tooltip where the instance shows premium
 /// (`GET_TO_CUSTOMIZE_YOUR_TAG_OR_KEEP_IT_DESCRIPTOR`, Plutonium the premium product).
 pub const TAG_PREMIUM: &str =
-    "Get Plutonium to customize your tag or keep it when changing your username";
+    msg!("Get Plutonium to customize your tag or keep it when changing your username");
 /// The read-only tag's tooltip elsewhere
 /// (`CUSTOM_DISCRIMINATORS_ARE_NOT_AVAILABLE_ON_THIS_INSTANCE_DESCRIPTOR`).
-pub const TAG_UNAVAILABLE: &str = "Custom discriminators are not available on this instance";
+pub const TAG_UNAVAILABLE: &str = msg!("Custom discriminators are not available on this instance");
 /// The tag `0000` refused (`THE_0000_TAG_IS_RESERVED_FOR_VISIONARY_SUBSCRIBERS_DESCRIPTOR`).
-pub const TAG_RESERVED: &str = "The #0000 tag is reserved for Visionary subscribers. Visionary is no longer available for purchase.";
+pub const TAG_RESERVED: &str = msg!(
+    "The #0000 tag is reserved for Visionary subscribers. Visionary is no longer available for purchase."
+);
 /// The upsell under the field without custom tags, where the instance shows premium
 /// (`PlutoniumUpsell`).
-pub const TAG_UPSELL: &str = "Customize your tag or keep it when changing your username";
+pub const TAG_UPSELL: &str = msg!("Customize your tag or keep it when changing your username");
 /// The reroll's confirm (`USERNAME_ALREADY_TAKEN_DESCRIPTOR` and its two lines; `{tag}` is
 /// `username#tag`).
-pub const ALREADY_TAKEN: &str = "Username already taken";
+pub const ALREADY_TAKEN: &str = msg!("Username already taken");
 pub const REROLL_LINE: &str =
-    "The username {tag} is already taken. Continuing will reroll your tag automatically.";
-pub const REROLL_CANCEL_LINE: &str = "Cancel if you want to choose a different username instead.";
+    msg!("The username {tag} is already taken. Continuing will reroll your tag automatically.");
+pub const REROLL_CANCEL_LINE: &str =
+    msg!("Cancel if you want to choose a different username instead.");
 
 /// The first rule (`UsernameValidationRules.tsx:42`).
-pub const LENGTH_RULE: &str = "Between 1 and 32 characters";
+pub const LENGTH_RULE: &str = msg!("Between 1 and 32 characters");
 /// The second rule (`UsernameValidationRules.tsx:47`).
-pub const CHARACTERS_RULE: &str = "Letters (a-z, A-Z), numbers (0-9), and underscores (_) only";
+pub const CHARACTERS_RULE: &str =
+    msg!("Letters (a-z, A-Z), numbers (0-9), and underscores (_) only");
 
 /// One live rule of the modal and whether the draft meets it.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash)]
@@ -332,7 +339,7 @@ fn on_outcome(state: &mut ProfileEdit, admin: &mut Admin, outcome: ProfileOutcom
     match outcome {
         ProfileOutcome::Done => {
             state.username = None;
-            admin.toast = Some(USERNAME_UPDATED.to_owned());
+            admin.toast = Some(t(USERNAME_UPDATED).to_owned());
         }
         ProfileOutcome::Failed(error) => {
             change.saving = false;

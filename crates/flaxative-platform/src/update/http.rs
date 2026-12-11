@@ -151,6 +151,21 @@ impl UpdateHttp {
     /// If the TLS backend cannot be initialised, as `reqwest::Client::new` does.
     #[must_use]
     pub fn with_hosts(user_agent: &str, policy: HostPolicy) -> Self {
+        Self::with_hosts_and_read_timeout(user_agent, policy, READ_TIMEOUT)
+    }
+
+    /// [`UpdateHttp::with_hosts`] with another limit than [`READ_TIMEOUT`] on how long a read
+    /// may wait for the next bytes (the dictionary store's 15 s, i18n spec §8.3).
+    ///
+    /// # Panics
+    ///
+    /// If the TLS backend cannot be initialised, as `reqwest::Client::new` does.
+    #[must_use]
+    pub fn with_hosts_and_read_timeout(
+        user_agent: &str,
+        policy: HostPolicy,
+        read_timeout: Duration,
+    ) -> Self {
         let redirects = redirect::Policy::custom(move |attempt| {
             if policy.allows(attempt.url()) && attempt.previous().len() <= MAX_REDIRECTS {
                 attempt.follow()
@@ -166,8 +181,8 @@ impl UpdateHttp {
         });
         let client = reqwest::Client::builder()
             .user_agent(user_agent)
-            .connect_timeout(CONNECT_TIMEOUT)
-            .read_timeout(READ_TIMEOUT)
+            .connect_timeout(CONNECT_TIMEOUT.min(read_timeout))
+            .read_timeout(read_timeout)
             .redirect(redirects)
             .referer(false)
             .build()

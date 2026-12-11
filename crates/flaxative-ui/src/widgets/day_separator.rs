@@ -1,7 +1,7 @@
 //! The line with a date between the messages of two days
 //! (`fork:fluxer_app/src/features/channel/components/ChannelDivider.module.css`).
 
-use flaxative_core::time::format;
+use flaxative_core::time::format::{self, TimeSettings};
 use iced::widget::{container, row, text};
 use iced::{Center, Fill, Pixels};
 use time::{Date, UtcOffset};
@@ -33,8 +33,16 @@ pub fn label(day: Date) -> String {
     format::day_label(day.midnight().assume_utc(), UtcOffset::UTC)
 }
 
-/// Draws the separator before the first message of `day`.
-pub fn view<'a, Message: 'a>(day: Date) -> Element<'a, Message> {
+/// [`label`] in the locale of `settings` (`format::day_label_in`, i18n plan Task 7): in `en-US`
+/// [`label`]'s form, in any other locale its long date (`24 novembre 2026`).
+#[must_use]
+pub fn label_in(day: Date, settings: TimeSettings) -> String {
+    format::day_label_in(day.midnight().assume_utc(), UtcOffset::UTC, settings)
+}
+
+/// Draws the separator before the first message of `day`, written in the locale of
+/// `settings` ([`label_in`]).
+pub fn view<'a, Message: 'a>(day: Date, settings: TimeSettings) -> Element<'a, Message> {
     let rule = || {
         container(iced::widget::space())
             .width(Fill)
@@ -50,7 +58,7 @@ pub fn view<'a, Message: 'a>(day: Date) -> Element<'a, Message> {
                 ..container::Style::default()
             })
     };
-    let date = text(label(day))
+    let date = text(label_in(day, settings))
         .size(TEXT_SIZE)
         .line_height(Pixels(LINE_BOX))
         .font(FONT_SANS_MEDIUM)

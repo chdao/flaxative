@@ -30,6 +30,9 @@
 //!   drive them; their state is [`UserSettingsState::account`] and
 //!   [`UserSettingsState::security`].
 //!
+//! - [`spellcheck`] (i18n Task 30, spec §8.4): the synced spellcheck block (101);
+//!   [`SettingsAction::Spellcheck`] changes it through the queue.
+//!
 //! No personal data in `Debug`: what a page sends that names a person, a device or a secret
 //! travels in [`Private`] or in a type of `fluxer-proto` whose `Debug` is its name only.
 
@@ -48,6 +51,8 @@ pub mod streamer;
 pub(crate) mod echoes;
 // #1226.
 pub mod diagnostics;
+// i18n Task 30.
+pub mod spellcheck;
 
 use std::fmt;
 
@@ -174,6 +179,8 @@ pub enum SettingsAction {
     Streamer(streamer::StreamerAction),
     /// "Copy voice diagnostics" in the user-area popout, in developer mode (#1226).
     CopyVoiceDiagnostics,
+    /// The spellcheck preferences, synced block 101 (i18n Task 30).
+    Spellcheck(spellcheck::SpellcheckAction),
 }
 
 /// The write of the "Developer mode" switch (`AdvancedClientDeveloperControls.tsx:16`):
@@ -201,6 +208,7 @@ pub(crate) fn reduce(
         state.appearance_picks.push(*action);
     }
     state.queue.reduce(event, &mut admin.toast, effects);
+    spellcheck::reduce(state, event, effects);
     let developer_mode = state.developer_mode();
     diagnostics::reduce(
         &mut state.diagnostics,

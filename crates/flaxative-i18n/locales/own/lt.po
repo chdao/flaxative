@@ -1,0 +1,2752 @@
+# Machine translated for Flaxative, not reviewed by a native speaker.
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: lt\n"
+
+msgid " - Camera on"
+msgstr " – kamera įjungta"
+
+msgid "\"Themes\""
+msgstr "„Temos“"
+
+msgid "#000000, rgb(...), red"
+msgstr "#000000, rgb(...), red"
+
+msgid "+{count} more"
+msgstr "dar +{count}"
+
+msgid "1 to 4 letters or digits."
+msgstr "Nuo 1 iki 4 raidžių arba skaitmenų."
+
+msgid "3 Billion Devices Run Fluxer."
+msgstr "3 milijardai įrenginių naudoja Fluxer."
+
+msgid "9/10 dentists recommend Fluxer."
+msgstr "9 iš 10 odontologų rekomenduoja Fluxer."
+
+msgid "A hardware encoder was expected for this codec."
+msgstr "Šiam kodekui buvo tikėtasi aparatinio kodavimo įrenginio."
+
+msgid "A small panel shows who is in your call and who is talking while another app is in front."
+msgstr "Mažas skydelis rodo, kas yra jūsų pokalbyje ir kas kalba, kai priekyje yra kita programa."
+
+msgid "A tag has at most 4 characters."
+msgstr "Žymą sudaro ne daugiau kaip 4 simboliai."
+
+msgid "AV1 (turned off in settings)"
+msgstr "AV1 (išjungta nustatymuose)"
+
+msgid "Add Reaction"
+msgstr "Pridėti reakciją"
+
+msgid "Add a game"
+msgstr "Pridėti žaidimą"
+
+msgid "Add a shortcut"
+msgstr "Pridėti spartųjį klavišą"
+
+msgid "Add passkeys in the web app."
+msgstr "Prieigos raktus pridėkite žiniatinklio programėlėje."
+
+msgid "Add shortcut"
+msgstr "Pridėti spartųjį klavišą"
+
+msgid "Added"
+msgstr "Pridėta"
+
+msgid "Adjust each setting yourself: noise suppression, echo cancellation, and gain."
+msgstr "Kiekvieną nustatymą reguliuokite patys: triukšmo slopinimą, aido slopinimą ir stiprinimą."
+
+msgid "Adjust playback speed in"
+msgstr "Atkūrimo greitį reguliuokite skiltyje"
+
+msgid "Admins paused invites — you can't join right now."
+msgstr "Administratoriai pristabdė kvietimus – šiuo metu prisijungti negalite."
+
+msgid "After careful consideration, we have decided we did, in fact, need loading lines."
+msgstr "Kruopščiai apsvarstę nusprendėme, kad įkėlimo eilučių mums visgi reikia."
+
+msgid "Albanian (Albania)"
+msgstr "Albanų (Albanija)"
+
+msgid "Always show spoiler content in channels where you have the \"Manage messages\" permission"
+msgstr "Visada rodyti slepiamą turinį kanaluose, kuriuose turite leidimą „Tvarkyti žinutes“"
+
+msgid "American English"
+msgstr "Amerikos anglų"
+
+msgid "Animated"
+msgstr "Animuotas"
+
+msgid "Animated avatars (GIF, APNG, WebP) are not available on this instance. Upload a static image instead."
+msgstr "Animuoti avatarai (GIF, APNG, WebP) šiame serveryje nepasiekiami. Įkelkite statinį paveikslėlį."
+
+msgid "Another {productName} window is installing the update."
+msgstr "Kitas {productName} langas jau diegia naujinimą."
+
+msgid "Any value from 60 to 63072000 seconds."
+msgstr "Bet kokia reikšmė nuo 60 iki 63072000 sekundžių."
+
+msgid "Approve only on {host}. If the page is on another address, cancel."
+msgstr "Patvirtinkite tik svetainėje {host}. Jei puslapis yra kitu adresu, atšaukite."
+
+msgctxt "calendar-month-short"
+msgid "Apr"
+msgstr "bal."
+
+msgctxt "calendar-month"
+msgid "April"
+msgstr "Balandis"
+
+msgid "Arabic (Egypt)"
+msgstr "Arabų (Egiptas)"
+
+msgid "Arabic (Saudi Arabia)"
+msgstr "Arabų (Saudo Arabija)"
+
+msgid "Arabic (United Arab Emirates)"
+msgstr "Arabų (Jungtiniai Arabų Emyratai)"
+
+msgid "Archived"
+msgstr "Archyvuota"
+
+msgid "Archived posts are hidden. Start a new post, or show them below."
+msgstr "Archyvuoti įrašai paslėpti. Pradėkite naują įrašą arba parodykite juos žemiau."
+
+msgid "Are you sure you want to revoke the ban for {username}? They will be able to rejoin the community."
+msgstr "Ar tikrai norite atšaukti naudotojo {username} blokavimą? Jis galės vėl prisijungti prie bendruomenės."
+
+msgid "Aren't you supposed to be sleeping?"
+msgstr "Ar jums neturėtų būti metas miegoti?"
+
+msgid "Asking the instance for a code…"
+msgstr "Prašoma serverio kodo…"
+
+msgid "Asking {host} for a sign-in code…"
+msgstr "Prašoma {host} prisijungimo kodo…"
+
+msgctxt "calendar-month-short"
+msgid "Aug"
+msgstr "rugp."
+
+msgctxt "calendar-month"
+msgid "August"
+msgstr "Rugpjūtis"
+
+msgid "Australian English"
+msgstr "Australijos anglų"
+
+msgid "Austrian German"
+msgstr "Austrijos vokiečių"
+
+msgid "Automatic uses the GPU your display is on, then another GPU (discrete before integrated), then the software encoder. A GPU picked here is tried alone, then the software encoder."
+msgstr "Automatinis režimas naudoja GPU, prie kurio prijungtas ekranas, tada kitą GPU (pirmiausia diskretųjį, paskui integruotąjį), tada programinį kodavimo įrenginį. Čia pasirinktas GPU bandomas vienas, tada programinis kodavimo įrenginys."
+
+msgid "Automatically play GIFs when Fluxer is focused"
+msgstr "Automatiškai leisti GIF, kai Fluxer aktyvus"
+
+msgid "Automatically screen messages for explicit content in channels not marked for mature content."
+msgstr "Automatiškai tikrinti žinutes dėl atviro turinio kanaluose, nepažymėtuose kaip suaugusiesiems skirtas turinys."
+
+msgid "Awning"
+msgstr "Markizė"
+
+msgid "Background effects aren't available right now. Your camera is fully blurred until you choose \"No background\"."
+msgstr "Fono efektai šiuo metu nepasiekiami. Jūsų kamera visiškai sulieta, kol pasirinksite „Be fono“."
+
+msgid "Background image is too large. Choose a file smaller than 10 MB."
+msgstr "Fono paveikslėlis per didelis. Pasirinkite mažesnį nei 10 MB failą."
+
+msgid "Backgrounds"
+msgstr "Fonai"
+
+msgid "Badge"
+msgstr "Ženklelis"
+
+msgid "Bangla (Bangladesh)"
+msgstr "Bengalų (Bangladešas)"
+
+msgid "Bangla (India)"
+msgstr "Bengalų (Indija)"
+
+msgid "Banner and font reset."
+msgstr "Reklamjuostė ir šriftas atkurti."
+
+msgid "Banner blocked in this community."
+msgstr "Reklamjuostė šioje bendruomenėje užblokuota."
+
+msgid "Banner file is too large. Choose a file smaller than {0}."
+msgstr "Reklamjuostės failas per didelis. Pasirinkite mažesnį nei {0} failą."
+
+msgid "Banner name"
+msgstr "Reklamjuostės pavadinimas"
+
+msgid "Banners"
+msgstr "Reklamjuostės"
+
+msgid "Banners behind names and custom name fonts in the member list."
+msgstr "Reklamjuostės už vardų ir pasirinktiniai vardų šriftai narių sąraše."
+
+msgid "Banners from other communities"
+msgstr "Reklamjuostės iš kitų bendruomenių"
+
+msgid "Bans"
+msgstr "Blokavimai"
+
+msgid "Belarusian (Belarus)"
+msgstr "Baltarusių (Baltarusija)"
+
+msgid "Block banner"
+msgstr "Blokuoti reklamjuostę"
+
+msgid "Block the banner “{banner}” in this community? Everyone wearing it here loses it, and unblocking it later does not give it back."
+msgstr "Blokuoti reklamjuostę „{banner}“ šioje bendruomenėje? Visi ją čia naudojantys jos neteks, o vėliau atblokavus ji nebus grąžinta."
+
+msgid "Block this banner here"
+msgstr "Blokuoti šią reklamjuostę čia"
+
+msgid "Block this banner in this community? Everyone wearing it here loses it, and unblocking it later does not give it back."
+msgstr "Blokuoti šią reklamjuostę šioje bendruomenėje? Visi ją čia naudojantys jos neteks, o vėliau atblokavus ji nebus grąžinta."
+
+msgid "Block this member's banner here"
+msgstr "Blokuoti šio nario reklamjuostę čia"
+
+msgid "Blueprint"
+msgstr "Brėžinys"
+
+msgid "Borealis"
+msgstr "Šiaurės pašvaistė"
+
+msgid "Bottom left"
+msgstr "Apačioje kairėje"
+
+msgid "Bottom right"
+msgstr "Apačioje dešinėje"
+
+msgid "Brazilian Portuguese"
+msgstr "Brazilijos portugalų"
+
+msgid "British English"
+msgstr "Britų anglų"
+
+msgid "Browse…"
+msgstr "Naršyti…"
+
+msgid "Built-in banners"
+msgstr "Integruotos reklamjuostės"
+
+msgid "Built-in banners are not available on this connection right now."
+msgstr "Integruotos reklamjuostės šiuo ryšiu šiuo metu nepasiekiamos."
+
+msgid "Built-in banners aren't available to you here."
+msgstr "Integruotos reklamjuostės jums čia nepasiekiamos."
+
+msgid "Built-in banners aren't shown right now. Members see the banner below instead."
+msgstr "Integruotos reklamjuostės šiuo metu nerodomos. Nariai vietoj jų mato žemiau esančią reklamjuostę."
+
+msgid "Built-in shortcuts"
+msgstr "Integruoti spartieji klavišai"
+
+msgid "Bulgarian (Bulgaria)"
+msgstr "Bulgarų (Bulgarija)"
+
+msgid "Camera capture isn't available on this system."
+msgstr "Kameros vaizdo fiksavimas šioje sistemoje nepasiekiamas."
+
+msgid "Camera limit reached — up to {voiceChannelCameraUserLimit} people can share video in this channel."
+msgstr "Pasiektas kamerų limitas – šiame kanale vaizdą gali bendrinti iki {voiceChannelCameraUserLimit} žmonių."
+
+msgid "Can't reach the instance"
+msgstr "Nepavyksta pasiekti serverio"
+
+msgid "Canadian English"
+msgstr "Kanados anglų"
+
+msgid "Canadian French"
+msgstr "Kanados prancūzų"
+
+msgid "Cancelled: a browser sign-in was started on another account."
+msgstr "Atšaukta: prisijungimas naršyklėje buvo pradėtas kita paskyra."
+
+msgid "Captured"
+msgstr "Užfiksuota"
+
+msgid "Carbon"
+msgstr "Anglis"
+
+msgid "Catalan (Spain)"
+msgstr "Katalonų (Ispanija)"
+
+msgid "Change in Shortcuts"
+msgstr "Keisti skiltyje „Spartieji klavišai“"
+
+msgid "Change your password in the web app."
+msgstr "Slaptažodį pakeiskite žiniatinklio programėlėje."
+
+msgid "Change…"
+msgstr "Keisti…"
+
+msgid "Channels with threads can't be converted to announcement channels."
+msgstr "Kanalų su gijomis negalima paversti skelbimų kanalais."
+
+msgid "Chat shortcuts"
+msgstr "Pokalbių spartieji klavišai"
+
+msgid "Checking the code…"
+msgstr "Tikrinamas kodas…"
+
+msgid "Chinese (China)"
+msgstr "Kinų (Kinija)"
+
+msgid "Chinese (Hong Kong SAR China)"
+msgstr "Kinų (Honkongo SAR Kinija)"
+
+msgid "Chinese (Taiwan)"
+msgstr "Kinų (Taivanas)"
+
+msgid "Choose a flag…"
+msgstr "Pasirinkite vėliavą…"
+
+msgid "Choose a sound file."
+msgstr "Pasirinkite garso failą."
+
+msgid "Choose the time zone Fluxer uses to calculate your UTC offset for profile local time."
+msgstr "Pasirinkite laiko juostą, kurią Fluxer naudoja jūsų UTC poslinkiui apskaičiuoti profilio vietiniam laikui."
+
+msgid "Cobalt"
+msgstr "Kobaltas"
+
+msgid "Communities listed in Explore must scan messages from all members. You can't change this setting while your community is listed in Explore."
+msgstr "Į skiltį „Naršyti“ įtrauktos bendruomenės turi tikrinti visų narių žinutes. Kol jūsų bendruomenė įtraukta į skiltį „Naršyti“, šio nustatymo keisti negalite."
+
+msgid "Community tag"
+msgstr "Bendruomenės žyma"
+
+msgid "Community tags"
+msgstr "Bendruomenių žymos"
+
+msgid "Community tags are not available on this connection right now."
+msgstr "Bendruomenių žymos šiuo ryšiu šiuo metu nepasiekiamos."
+
+msgid "Congratulations! This is the special rare loading screen message!"
+msgstr "Sveikiname! Tai ypatinga, reta įkėlimo ekrano žinutė!"
+
+msgid "Connecting"
+msgstr "Jungiamasi"
+
+msgid "Connecting to irc.fluxer.com:6667..."
+msgstr "Jungiamasi prie irc.fluxer.com:6667..."
+
+msgid "Connection issues with {host}?"
+msgstr "Ryšio problemos su {host}?"
+
+msgid "Contacting the instance…"
+msgstr "Susisiekiama su serveriu…"
+
+msgid "Contours"
+msgstr "Kontūrai"
+
+msgid "Copies are cleared from the clipboard after 60 seconds."
+msgstr "Kopijos iš iškarpinės išvalomos po 60 sekundžių."
+
+msgid "Could not block the banner: {reason}"
+msgstr "Nepavyko užblokuoti reklamjuostės: {reason}"
+
+msgid "Could not open the stream's audio device."
+msgstr "Nepavyko atidaryti transliacijos garso įrenginio."
+
+msgid "Could not reach the instance: {detail}"
+msgstr "Nepavyko pasiekti serverio: {detail}"
+
+msgid "Could not reset the banner and font: {reason}"
+msgstr "Nepavyko atkurti reklamjuostės ir šrifto: {reason}"
+
+msgid "Could not save:"
+msgstr "Nepavyko išsaugoti:"
+
+msgid "Couldn't change nickname"
+msgstr "Nepavyko pakeisti slapyvardžio"
+
+msgid "Couldn't download the update"
+msgstr "Nepavyko atsisiųsti naujinimo"
+
+msgid "Couldn't download. Try again."
+msgstr "Nepavyko atsisiųsti. Bandykite dar kartą."
+
+msgid "Couldn't install the update"
+msgstr "Nepavyko įdiegti naujinimo"
+
+msgid "Couldn't load this tag. Try again in a moment."
+msgstr "Nepavyko įkelti šios žymos. Pabandykite po akimirkos."
+
+msgid "Couldn't start signing in with your browser: could not reach the instance ({detail})."
+msgstr "Nepavyko pradėti prisijungimo naršykle: nepavyko pasiekti serverio ({detail})."
+
+msgid "Couldn't start signing in with your browser: {detail}"
+msgstr "Nepavyko pradėti prisijungimo naršykle: {detail}"
+
+msgid "Create an invite that never expires (Invites) to offer \"Join\" on the tag card."
+msgstr "Sukurkite niekada nepasibaigiantį kvietimą (Kvietimai), kad žymos kortelėje būtų siūloma „Prisijungti“."
+
+msgid "Create events"
+msgstr "Kurti renginius"
+
+msgid "Create polls"
+msgstr "Kurti apklausas"
+
+msgid "Creating the account…"
+msgstr "Kuriama paskyra…"
+
+msgid "Creating the community and everything in it…"
+msgstr "Kuriama bendruomenė ir viskas, kas joje yra…"
+
+msgid "Crimson"
+msgstr "Raudonasis"
+
+msgid "Croatian (Croatia)"
+msgstr "Kroatų (Kroatija)"
+
+msgid "Cropping animated {format} files isn't supported yet. The original image will be used."
+msgstr "Animuotų {format} failų apkarpymas dar nepalaikomas. Bus naudojamas originalus paveikslėlis."
+
+msgid "Current version {version} ({channel})"
+msgstr "Dabartinė versija {version} ({channel})"
+
+msgid "Custom shortcuts"
+msgstr "Pasirinktiniai spartieji klavišai"
+
+msgid "Custom themes are not available in Flaxative yet."
+msgstr "Pasirinktinės temos Flaxative programoje dar nepasiekiamos."
+
+msgid "Cut to 5:1 from the middle, as members will see it."
+msgstr "Apkarpyta santykiu 5:1 nuo vidurio, kaip ją matys nariai."
+
+msgid "Czech (Czechia)"
+msgstr "Čekų (Čekija)"
+
+msgid "Danish (Denmark)"
+msgstr "Danų (Danija)"
+
+msgid "Deafen shortcut"
+msgstr "Garso išjungimo spartusis klavišas"
+
+msgctxt "calendar-month-short"
+msgid "Dec"
+msgstr "gruod."
+
+msgctxt "calendar-month"
+msgid "December"
+msgstr "Gruodis"
+
+msgid "Decoder"
+msgstr "Dekoderis"
+
+msgid "Default shortcuts"
+msgstr "Numatytieji spartieji klavišai"
+
+msgid "Delete this banner? Everyone wearing it loses it."
+msgstr "Ištrinti šią reklamjuostę? Visi ją naudojantys jos neteks."
+
+msgid "Delete user"
+msgstr "Ištrinti naudotoją"
+
+msgid "Delete your banner? It comes off in every community where you wear it."
+msgstr "Ištrinti savo reklamjuostę? Ji bus pašalinta visose bendruomenėse, kuriose ją naudojate."
+
+msgid "Delete {name} from your library? It stops playing wherever it is selected."
+msgstr "Ištrinti {name} iš savo bibliotekos? Garsas nustos groti visur, kur yra pasirinktas."
+
+msgid "Detect the games I run"
+msgstr "Aptikti mano paleidžiamus žaidimus"
+
+msgid "Detection is not available on this system."
+msgstr "Aptikimas šioje sistemoje nepasiekiamas."
+
+msgid "Detection is turned off by the --no-games option."
+msgstr "Aptikimas išjungtas parinktimi --no-games."
+
+msgid "Detection is turned off for this run of Flaxative."
+msgstr "Aptikimas išjungtas šiam Flaxative paleidimui."
+
+msgid "Detection stopped after an error. Turn it off and on again to retry."
+msgstr "Aptikimas sustabdytas dėl klaidos. Išjunkite ir vėl įjunkite, kad bandytumėte dar kartą."
+
+msgid "Development {product} ({commit})"
+msgstr "Kūrimo versija {product} ({commit})"
+
+msgid "Did you know that Fluxer spelled backwards makes no sense? Why would you do that?"
+msgstr "Ar žinojote, kad Fluxer, perskaitytas atbulai, neturi prasmės? Kam taip daryti?"
+
+msgid "Direct Messages"
+msgstr "Tiesioginės žinutės"
+
+msgid "Don't show {name}"
+msgstr "Nerodyti {name}"
+
+msgid "Download manually"
+msgstr "Atsisiųsti rankiniu būdu"
+
+msgid "Downloading {version}…"
+msgstr "Atsisiunčiama {version}…"
+
+msgid "Downloading {version}… {percent}%"
+msgstr "Atsisiunčiama {version}… {percent} %"
+
+msgid "Downloading… {percent}%"
+msgstr "Atsisiunčiama… {percent} %"
+
+msgid "Drag to reposition your avatar and use the scroll wheel or pinch to zoom. The recommended minimum size is 256×256 pixels."
+msgstr "Vilkite, kad perkeltumėte avatarą, ir naudokite pelės ratuką arba suėmimą pirštais mastelio keitimui. Rekomenduojamas mažiausias dydis – 256×256 pikselių."
+
+msgid "Drag to reposition your banner and use the scroll wheel or pinch to zoom. The recommended minimum size is 680×240 pixels (17:6)."
+msgstr "Vilkite, kad perkeltumėte reklamjuostę, ir naudokite pelės ratuką arba suėmimą pirštais mastelio keitimui. Rekomenduojamas mažiausias dydis – 680×240 pikselių (17:6)."
+
+msgid "Drag to reposition your banner and use the scroll wheel or pinch to zoom. The recommended minimum size is 960×540 pixels (16:9)."
+msgstr "Vilkite, kad perkeltumėte reklamjuostę, ir naudokite pelės ratuką arba suėmimą pirštais mastelio keitimui. Rekomenduojamas mažiausias dydis – 960×540 pikselių (16:9)."
+
+msgid "Drag to reposition your community icon and use the scroll wheel or pinch to zoom. The recommended minimum size is 256×256 pixels."
+msgstr "Vilkite, kad perkeltumėte bendruomenės piktogramą, ir naudokite pelės ratuką arba suėmimą pirštais mastelio keitimui. Rekomenduojamas mažiausias dydis – 256×256 pikselių."
+
+msgid "Drag to reposition your group icon and use the scroll wheel or pinch to zoom. The recommended minimum size is 256×256 pixels."
+msgstr "Vilkite, kad perkeltumėte grupės piktogramą, ir naudokite pelės ratuką arba suėmimą pirštais mastelio keitimui. Rekomenduojamas mažiausias dydis – 256×256 pikselių."
+
+msgid "Draw the unread badge on the Flaxative taskbar button in dark gray instead of red."
+msgstr "Rodyti neperskaitytų ženklelį ant Flaxative užduočių juostos mygtuko tamsiai pilka, o ne raudona spalva."
+
+msgid "Drawn by Flaxative. People on other apps see the banner below instead."
+msgstr "Piešia Flaxative. Kitų programų naudotojai vietoj jos mato žemiau esančią reklamjuostę."
+
+msgid "Dusk"
+msgstr "Prieblanda"
+
+msgid "Dutch (Netherlands)"
+msgstr "Olandų (Nyderlandai)"
+
+msgid "Each key can run only one system-wide shortcut."
+msgstr "Kiekvienas klavišas gali vykdyti tik vieną visos sistemos spartųjį klavišą."
+
+msgid "Edit in Profile settings"
+msgstr "Redaguoti profilio nustatymuose"
+
+msgid "Edit shortcut"
+msgstr "Redaguoti spartųjį klavišą"
+
+msgid "Email or username"
+msgstr "El. paštas arba naudotojo vardas"
+
+msgid "Ember"
+msgstr "Žarija"
+
+msgid "Emerald"
+msgstr "Smaragdas"
+
+msgid "Encoder"
+msgstr "Kodavimo įrenginys"
+
+msgid "Encoder preference for new screen shares. Prefer hardware uses the GPU's encoder once it has passed a self-test (experimental); Automatic uses software for now."
+msgstr "Pageidaujamas naujų ekrano bendrinimų kodavimo būdas. „Teikti pirmenybę aparatinei įrangai“ naudoja GPU kodavimo įrenginį, kai jis praeina savitikrą (eksperimentinė funkcija); „Automatinis“ kol kas naudoja programinį."
+
+msgid "Encoding GPU"
+msgstr "Kodavimo GPU"
+
+msgid "End-to-end encrypted voice"
+msgstr "Visapusiškai šifruojami balso pokalbiai"
+
+msgid "English (India)"
+msgstr "Anglų (Indija)"
+
+msgid "English (Ireland)"
+msgstr "Anglų (Airija)"
+
+msgid "English (New Zealand)"
+msgstr "Anglų (Naujoji Zelandija)"
+
+msgid "English (Philippines)"
+msgstr "Anglų (Filipinai)"
+
+msgid "English (Singapore)"
+msgstr "Anglų (Singapūras)"
+
+msgid "English (South Africa)"
+msgstr "Anglų (Pietų Afrika)"
+
+msgid "English (United Kingdom)"
+msgstr "Anglų (Jungtinė Karalystė)"
+
+msgid "English (United States)"
+msgstr "Anglų (Jungtinės Valstijos)"
+
+msgid "Enter 1 to 4 letters or digits."
+msgstr "Įveskite nuo 1 iki 4 raidžių arba skaitmenų."
+
+msgid "Enter a date as YYYY-MM-DD HH:MM."
+msgstr "Įveskite datą formatu YYYY-MM-DD HH:MM."
+
+msgid "Enter a valid username (Username#0000)."
+msgstr "Įveskite galiojantį naudotojo vardą (Username#0000)."
+
+msgid "Enter the 6-digit code from your authenticator app or a backup code."
+msgstr "Įveskite 6 skaitmenų kodą iš autentifikavimo programėlės arba atsarginį kodą."
+
+msgid "Enter the 6-digit code from your authenticator app or one of your backup codes."
+msgstr "Įveskite 6 skaitmenų kodą iš autentifikavimo programėlės arba vieną iš atsarginių kodų."
+
+msgid "Enter the 6-digit code from your authenticator app."
+msgstr "Įveskite 6 skaitmenų kodą iš autentifikavimo programėlės."
+
+msgid "Enter the address of a Fluxer instance, like https://your-instance.example."
+msgstr "Įveskite Fluxer serverio adresą, pvz., https://your-instance.example."
+
+msgid "Estonian (Estonia)"
+msgstr "Estų (Estija)"
+
+msgid "European Portuguese"
+msgstr "Europos portugalų"
+
+msgid "European Spanish"
+msgstr "Europos ispanų"
+
+msgid "Every build that passes CI. Changes often and may break."
+msgstr "Kiekvienas CI patikrą praėjęs leidimas. Dažnai keičiasi ir gali sugesti."
+
+msgid "Every day I'm fluxin' it."
+msgstr "Kasdien fliuksuoju."
+
+msgid "Every sound except voices: streams, call and notification sounds, soundboard, videos."
+msgstr "Visi garsai, išskyrus balsus: transliacijos, skambučių ir pranešimų garsai, garsų lenta, vaizdo įrašai."
+
+msgid "Everyone in the call"
+msgstr "Visi pokalbio dalyviai"
+
+msgid "Everyone who joins will have: {permissions}"
+msgstr "Visi prisijungusieji turės: {permissions}"
+
+msgid "Everything is in flux."
+msgstr "Viskas teka."
+
+msgid "Experimental on GNOME"
+msgstr "Eksperimentinė GNOME aplinkoje"
+
+msgid "Failed to send"
+msgstr "Nepavyko išsiųsti"
+
+msgid "Features of this client that are not finished. They may not work with other clients."
+msgstr "Nebaigtos šio kliento funkcijos. Jos gali neveikti su kitais klientais."
+
+msgctxt "calendar-month-short"
+msgid "Feb"
+msgstr "vas."
+
+msgctxt "calendar-month"
+msgid "February"
+msgstr "Vasaris"
+
+msgid "Feel that? That's Fluxer."
+msgstr "Jaučiate? Tai Fluxer."
+
+msgid "Filipino (Philippines)"
+msgstr "Filipiniečių (Filipinai)"
+
+msgid "Finnish (Finland)"
+msgstr "Suomių (Suomija)"
+
+msgid "Flag"
+msgstr "Vėliava"
+
+msgid "Flag banners are not available on this connection right now."
+msgstr "Vėliavų reklamjuostės šiuo ryšiu šiuo metu nepasiekiamos."
+
+msgid "Flags aren't available on your account right now, so this wasn't saved."
+msgstr "Vėliavos jūsų paskyrai šiuo metu nepasiekiamos, todėl tai nebuvo išsaugota."
+
+msgid "Flaxative looks at the programs you are running on this computer to see whether one is a game. Nothing leaves this computer unless the next switch is on."
+msgstr "Flaxative peržiūri šiame kompiuteryje veikiančias programas, kad nustatytų, ar kuri nors iš jų yra žaidimas. Niekas nepalieka šio kompiuterio, nebent įjungtas kitas jungiklis."
+
+msgid "Flaxative runs in a sandbox (Flatpak or Snap) and cannot see the programs you run."
+msgstr "Flaxative veikia smėlio dėžėje (Flatpak arba Snap) ir nemato jūsų paleidžiamų programų."
+
+msgid "Flemish"
+msgstr "Flamandų"
+
+msgid "Flux capacitors use 99.99% less water than your typical AI data center!"
+msgstr "Srauto kondensatoriai sunaudoja 99,99 % mažiau vandens nei įprastas DI duomenų centras!"
+
+msgid "Fluxer Plutonium"
+msgstr "Fluxer Plutonium"
+
+msgid "Fluxer is 100% powered by flux capacitors. And furries. We don't forget about the furries."
+msgstr "Fluxer 100 % maitinamas srauto kondensatoriais. Ir kailiniais. Mes nepamirštame kailinių."
+
+msgid "For this shortcut, use a single key without Ctrl, Alt or Shift. With a combination, let go of the main key first or the shortcut can stay active."
+msgstr "Šiam sparčiajam klavišui naudokite vieną klavišą be Ctrl, Alt ar Shift. Naudodami derinį, pirmiausia atleiskite pagrindinį klavišą, kitaip spartusis klavišas gali likti aktyvus."
+
+msgid "Forest"
+msgstr "Miškas"
+
+msgid "Forwarded from"
+msgstr "Persiųsta iš"
+
+msgctxt "calendar-weekday-short"
+msgid "Fr"
+msgstr "Pn"
+
+msgid "Frames dropped"
+msgstr "Prarasti kadrai"
+
+msgid "Freezes"
+msgstr "Užstrigimai"
+
+msgid "French (Belgium)"
+msgstr "Prancūzų (Belgija)"
+
+msgid "French (France)"
+msgstr "Prancūzų (Prancūzija)"
+
+msgid "Friends & direct messages"
+msgstr "Draugai ir tiesioginės žinutės"
+
+msgid "Game activity"
+msgstr "Žaidimų veikla"
+
+msgid "Game activity settings"
+msgstr "Žaidimų veiklos nustatymai"
+
+msgid "Game consoles: turn off HDCP in the console's settings, or the picture stays black."
+msgstr "Žaidimų konsolės: konsolės nustatymuose išjunkite HDCP, kitaip vaizdas liks juodas."
+
+msgid "Game detection is not available on this system."
+msgstr "Žaidimų aptikimas šioje sistemoje nepasiekiamas."
+
+msgid "Game detection is turned off by the --no-games option."
+msgstr "Žaidimų aptikimas išjungtas parinktimi --no-games."
+
+msgid "Game detection is turned off for this run of Flaxative."
+msgstr "Žaidimų aptikimas išjungtas šiam Flaxative paleidimui."
+
+msgid "Game detection stopped after an error. Turn it off and on again to retry."
+msgstr "Žaidimų aptikimas sustabdytas dėl klaidos. Išjunkite ir vėl įjunkite, kad bandytumėte dar kartą."
+
+msgid "Games"
+msgstr "Žaidimai"
+
+msgid "Games you play or add appear here."
+msgstr "Čia rodomi žaidimai, kuriuos žaidžiate arba pridedate."
+
+msgid "Gaming preset"
+msgstr "Žaidimų nustatymų rinkinys"
+
+msgid "German (Germany)"
+msgstr "Vokiečių (Vokietija)"
+
+msgid "Get Plutonium to customize your tag or keep it when changing your username"
+msgstr "Įsigykite Plutonium, kad galėtumėte tinkinti savo žymą arba ją išlaikyti keisdami naudotojo vardą"
+
+msgid "Global shortcut"
+msgstr "Visuotinis spartusis klavišas"
+
+msgid "Gold"
+msgstr "Auksas"
+
+msgid "Grape"
+msgstr "Vynuogė"
+
+msgid "Graphite"
+msgstr "Grafitas"
+
+msgid "Greek (Greece)"
+msgstr "Graikų (Graikija)"
+
+msgid "Halftone"
+msgstr "Rastras"
+
+msgid "Happy new year 1999!"
+msgstr "Laimingų 1999-ųjų!"
+
+msgid "Hardware encoder unavailable"
+msgstr "Aparatinis kodavimo įrenginys nepasiekiamas"
+
+msgid "Have you considered touching grass while you wait?"
+msgstr "Ar pagalvojote palaukdami paliesti žolę?"
+
+msgid "Heating up the engine."
+msgstr "Šildomas variklis."
+
+msgid "Hebrew (Israel)"
+msgstr "Hebrajų (Izraelis)"
+
+msgid "Hi! I'm a loading screen!"
+msgstr "Labas! Aš – įkėlimo ekranas!"
+
+msgid "Hide when you got your Operator Pass"
+msgstr "Paslėpti, kada gavote „Operator Pass“"
+
+msgid "Hindi (India)"
+msgstr "Hindi (Indija)"
+
+msgid "Holding Shift, Ctrl or Alt blocks this shortcut. Add alternates in your system settings."
+msgstr "Laikant nuspaustą Shift, Ctrl arba Alt, šis spartusis klavišas neveikia. Alternatyvas pridėkite sistemos nustatymuose."
+
+msgid "Horizontal offset"
+msgstr "Horizontalus poslinkis"
+
+msgid "Hungarian (Hungary)"
+msgstr "Vengrų (Vengrija)"
+
+msgid "Hyprland has no shortcut dialog. Add the lines for your Hyprland version to your Hyprland config and replace KEY with the key you want."
+msgstr "Hyprland neturi sparčiųjų klavišų dialogo. Pridėkite savo Hyprland versijai skirtas eilutes į Hyprland konfigūraciją ir pakeiskite KEY norimu klavišu."
+
+msgid "Hyprland has no shortcut dialog. Bind the keys in your Hyprland config."
+msgstr "Hyprland neturi sparčiųjų klavišų dialogo. Priskirkite klavišus Hyprland konfigūracijoje."
+
+msgid "I am the one who fluxes."
+msgstr "Aš esu tas, kuris fliuksuoja."
+
+msgid "I am the word"
+msgstr "Aš esu žodis"
+
+msgid "I have a reset link"
+msgstr "Turiu atkūrimo nuorodą"
+
+msgid "I have a reset link from an admin"
+msgstr "Turiu administratoriaus atsiųstą atkūrimo nuorodą"
+
+msgid "Icelandic (Iceland)"
+msgstr "Islandų (Islandija)"
+
+msgid "If it smells like chicken, you're holding the soldering iron wrong."
+msgstr "Jei kvepia vištiena, lituoklį laikote ne taip."
+
+msgid "If no browser opened, enter the code at:"
+msgstr "Jei naršyklė neatsidarė, įveskite kodą adresu:"
+
+msgid "If you already have a reset link, from the email or from an admin, paste it here."
+msgstr "Jei jau turite atkūrimo nuorodą iš el. laiško arba iš administratoriaus, įklijuokite ją čia."
+
+msgid "If you want to export your data or delete your messages first, please visit User settings > Privacy before proceeding."
+msgstr "Jei pirmiausia norite eksportuoti savo duomenis arba ištrinti žinutes, prieš tęsdami apsilankykite skiltyje Naudotojo nustatymai > Privatumas."
+
+msgid "Import a template"
+msgstr "Importuoti šabloną"
+
+msgid "In use as your camera"
+msgstr "Naudojama kaip jūsų kamera"
+
+msgid "Indonesian (Indonesia)"
+msgstr "Indoneziečių (Indonezija)"
+
+msgid "Install a font for this language to see it correctly."
+msgstr "Įdiekite šios kalbos šriftą, kad ji būtų rodoma teisingai."
+
+msgid "Install it from the downloaded file to update {productName}."
+msgstr "Įdiekite jį iš atsisiųsto failo, kad atnaujintumėte {productName}."
+
+msgid "Install location"
+msgstr "Diegimo vieta"
+
+msgid "Install updates automatically when quitting"
+msgstr "Automatiškai įdiegti naujinimus išeinant"
+
+msgid "Installed"
+msgstr "Įdiegta"
+
+msgid "Installing Fluxer on the nearest smart fridge..."
+msgstr "Fluxer diegiamas artimiausiame išmaniajame šaldytuve..."
+
+msgid "Installing the update…"
+msgstr "Diegiamas naujinimas…"
+
+msgid "Instance: {host}"
+msgstr "Serveris: {host}"
+
+msgid "Invalid JSON. Paste the full response from the link above."
+msgstr "Netinkamas JSON. Įklijuokite visą atsakymą iš aukščiau esančios nuorodos."
+
+msgid "Invalid code."
+msgstr "Netinkamas kodas."
+
+msgid "Invalid login or password."
+msgstr "Neteisingas prisijungimo vardas arba slaptažodis."
+
+msgid "Invalid or expired code."
+msgstr "Netinkamas arba nebegaliojantis kodas."
+
+msgid "Is Fluxer an instrument? No, Fluxer is a communication platform."
+msgstr "Ar Fluxer yra muzikos instrumentas? Ne, Fluxer yra bendravimo platforma."
+
+msgid "Is Fluxer loading? Why are you asking me? I'm just a loading screen!"
+msgstr "Ar Fluxer įsikelia? Kodėl manęs klausiate? Aš tik įkėlimo ekranas!"
+
+msgid "Is this thing on?"
+msgstr "Ar šitas daiktas įjungtas?"
+
+msgid "Italian (Italy)"
+msgstr "Italų (Italija)"
+
+msgid "Italian (Switzerland)"
+msgstr "Italų (Šveicarija)"
+
+msgctxt "calendar-month-short"
+msgid "Jan"
+msgstr "saus."
+
+msgctxt "calendar-month"
+msgid "January"
+msgstr "Sausis"
+
+msgid "Japanese (Japan)"
+msgstr "Japonų (Japonija)"
+
+msgid "Join a voice channel to play sounds."
+msgstr "Prisijunkite prie balso kanalo, kad galėtumėte leisti garsus."
+
+msgid "Join this voice channel and hear others. Denying it along with View channel for @everyone makes the channel private."
+msgstr "Prisijungti prie šio balso kanalo ir girdėti kitus. Uždraudus tai kartu su „Peržiūrėti kanalą“ rolei @everyone, kanalas tampa privatus."
+
+msgid "Join voice channels that require end-to-end encryption. Whether others hear you has not been verified with the other Fluxer apps. Changing this reconnects to the server."
+msgstr "Prisijungti prie balso kanalų, kuriems būtinas visapusiškas šifravimas. Ar kiti jus girdi, nebuvo patikrinta su kitomis Fluxer programėlėmis. Pakeitus šį nustatymą, prie serverio prisijungiama iš naujo."
+
+msgid "Joined Fluxer"
+msgstr "Prisijungė prie Fluxer"
+
+msgctxt "calendar-month-short"
+msgid "Jul"
+msgstr "liep."
+
+msgctxt "calendar-month"
+msgid "July"
+msgstr "Liepa"
+
+msgctxt "calendar-month-short"
+msgid "Jun"
+msgstr "birž."
+
+msgctxt "calendar-month"
+msgid "June"
+msgstr "Birželis"
+
+msgid "Keyboard access couldn't start. Shortcuts only work while {productName} is focused."
+msgstr "Nepavyko paleisti klaviatūros prieigos. Spartieji klavišai veikia tik tada, kai {productName} yra aktyvus."
+
+msgid "Korean (South Korea)"
+msgstr "Korėjiečių (Pietų Korėja)"
+
+msgid "Latin American Spanish"
+msgstr "Lotynų Amerikos ispanų"
+
+msgid "Latvian (Latvia)"
+msgstr "Latvių (Latvija)"
+
+msgid "Launch Flaxative at login"
+msgstr "Paleisti Flaxative prisijungus prie sistemos"
+
+msgid "Layer received"
+msgstr "Gautas sluoksnis"
+
+msgid "Layers"
+msgstr "Sluoksniai"
+
+msgid "Left out"
+msgstr "Neįtraukta"
+
+msgid "Let companion apps control your voice"
+msgstr "Leisti papildomoms programėlėms valdyti jūsų balso pokalbį"
+
+msgid "Let members wear this community's banners elsewhere"
+msgstr "Leisti nariams naudoti šios bendruomenės reklamjuostes kitur"
+
+msgid "Let the desktop draw the window's title bar and buttons instead of the app. On by default under tiling window managers."
+msgstr "Leisti darbalaukiui, o ne programėlei, piešti lango pavadinimo juostą ir mygtukus. Pagal numatytuosius nustatymus įjungta naudojant išklotinių langų tvarkykles."
+
+msgid "Lets {productName} read your keyboard directly. Turn this off to set up shortcuts through your desktop instead."
+msgstr "Leidžia {productName} tiesiogiai skaityti jūsų klaviatūrą. Išjunkite, jei sparčiuosius klavišus norite nustatyti per darbalaukį."
+
+msgid "Listen to this device"
+msgstr "Klausytis šio įrenginio"
+
+msgid "Lithuanian (Lithuania)"
+msgstr "Lietuvių (Lietuva)"
+
+msgid "Loading invites…"
+msgstr "Įkeliami kvietimai…"
+
+msgid "Log in"
+msgstr "Prisijungti"
+
+msgid "Logging in…"
+msgstr "Prisijungiama…"
+
+msgid "Login failed: {detail}"
+msgstr "Prisijungti nepavyko: {detail}"
+
+msgid "Malay (Malaysia)"
+msgstr "Malajų (Malaizija)"
+
+msgid "Manage events"
+msgstr "Tvarkyti renginius"
+
+msgctxt "calendar-month-short"
+msgid "Mar"
+msgstr "kov."
+
+msgctxt "calendar-month"
+msgid "March"
+msgstr "Kovas"
+
+msgctxt "calendar-month"
+msgid "May"
+msgstr "Gegužė"
+
+msgctxt "calendar-month-short"
+msgid "May"
+msgstr "geg."
+
+msgid "May cause compatibility issues for viewers. We’re working on improving this."
+msgstr "Žiūrovams gali kilti suderinamumo problemų. Stengiamės tai pagerinti."
+
+msgid "Member wasn't found in this community."
+msgstr "Narys šioje bendruomenėje nerastas."
+
+msgid "Members can upload a banner of their own and wear it in every community that shows them. Turn this off to show only instance and community banners here. Choices are kept."
+msgstr "Nariai gali įkelti savo reklamjuostę ir naudoti ją kiekvienoje bendruomenėje, kuri ją rodo. Išjunkite, kad čia būtų rodomos tik serverio ir bendruomenės reklamjuostės. Pasirinkimai išsaugomi."
+
+msgid "Members can wear a banner from another community they belong to. Turn this off to show no banner from other communities here. Choices are kept."
+msgstr "Nariai gali naudoti reklamjuostę iš kitos bendruomenės, kuriai priklauso. Išjunkite, kad čia nebūtų rodoma jokia kitų bendruomenių reklamjuostė. Pasirinkimai išsaugomi."
+
+msgid "Members can wear the flag of a country or region behind their name. Turn this off to show their banner instead here. Choices are kept."
+msgstr "Nariai gali už savo vardo rodyti šalies ar regiono vėliavą. Išjunkite, kad čia vietoj jos būtų rodoma jų reklamjuostė. Pasirinkimai išsaugomi."
+
+msgid "Members can wear the tag of another community after their name. Turn this off to show only this community's tag here. Choices are kept."
+msgstr "Nariai gali po savo vardo rodyti kitos bendruomenės žymą. Išjunkite, kad čia būtų rodoma tik šios bendruomenės žyma. Pasirinkimai išsaugomi."
+
+msgid "Members can wear this community's banners behind their name in the member list, here and in the other communities they are in. Banners are cut to 5:1 from the middle."
+msgstr "Nariai gali rodyti šios bendruomenės reklamjuostes už savo vardo narių sąraše – čia ir kitose bendruomenėse, kuriose jie yra. Reklamjuostės apkarpomos santykiu 5:1 nuo vidurio."
+
+msgid "Members can wear this community's banners in their other communities, where people outside it see the picture. Turning this off takes them off everywhere else."
+msgstr "Nariai gali naudoti šios bendruomenės reklamjuostes kitose savo bendruomenėse, kur paveikslėlį mato ir šiai bendruomenei nepriklausantys žmonės. Išjungus jos pašalinamos visur kitur."
+
+msgid "Members can wear this community's tag after their name, in every community and in direct messages."
+msgstr "Nariai gali rodyti šios bendruomenės žymą po savo vardo – kiekvienoje bendruomenėje ir tiesioginėse žinutėse."
+
+msgid "Members can't wear these banners here, and anyone wearing one here loses it. To block a banner, right-click a member who wears it and choose \"Block this banner here\"."
+msgstr "Nariai negali naudoti šių reklamjuosčių čia, o visi jas čia naudojantys jų netenka. Norėdami užblokuoti reklamjuostę, dešiniuoju pelės mygtuku spustelėkite ją naudojantį narį ir pasirinkite „Blokuoti šią reklamjuostę čia“."
+
+msgid "Members with \"Pin messages\" can pin messages for everyone."
+msgstr "Nariai, turintys leidimą „Prisegti žinutes“, gali prisegti žinutes visiems."
+
+msgid "Mention @everyone?"
+msgstr "Paminėti @everyone?"
+
+msgid "Mention @here?"
+msgstr "Paminėti @here?"
+
+msgid "Message shortcuts"
+msgstr "Žinučių spartieji klavišai"
+
+msgid "Mexican Spanish"
+msgstr "Meksikos ispanų"
+
+msgid "Mic sensitivity"
+msgstr "Mikrofono jautrumas"
+
+msgctxt "calendar-weekday-short"
+msgid "Mo"
+msgstr "Pr"
+
+msgid "Muted while recording"
+msgstr "Nutildyta įrašant"
+
+msgid "Muted, {audio}"
+msgstr "Nutildyta, {audio}"
+
+msgid "My current stream settings"
+msgstr "Mano dabartiniai transliacijos nustatymai"
+
+msgid "Name banner"
+msgstr "Vardo reklamjuostė"
+
+msgid "Name banner — shown here when your own banner isn't"
+msgstr "Vardo reklamjuostė – rodoma čia, kai nerodoma jūsų pačių reklamjuostė"
+
+msgid "Name banners"
+msgstr "Vardų reklamjuostės"
+
+msgid "Name font"
+msgstr "Vardo šriftas"
+
+msgid "Name style"
+msgstr "Vardo stilius"
+
+msgid "Name to show"
+msgstr "Rodomas vardas"
+
+msgid "Name your banner"
+msgstr "Pavadinkite savo reklamjuostę"
+
+msgid "Navigation shortcuts"
+msgstr "Naršymo spartieji klavišai"
+
+msgid "Needs game detection (Privacy & safety → Game activity)"
+msgstr "Reikia žaidimų aptikimo (Privatumas ir sauga → Žaidimų veikla)"
+
+msgid "New: show the game you're playing"
+msgstr "Nauja: rodykite, kokį žaidimą žaidžiate"
+
+msgid "Next asks {theOtherPlatform} for this template's public outline once. {theOtherPlatform} sees your IP address, as any website does. No account data is sent. You'll see what will be created before anything is."
+msgstr "Paspaudus „Toliau“, iš {theOtherPlatform} vieną kartą bus užklaustas šio šablono viešas planas. {theOtherPlatform} matys jūsų IP adresą, kaip ir bet kuri svetainė. Jokie paskyros duomenys nesiunčiami. Prieš ką nors sukuriant pamatysite, kas bus sukurta."
+
+msgid "Nickname, avatar, banner, bio, pronouns and accent color"
+msgstr "Slapyvardis, avataras, reklamjuostė, biografija, įvardžiai ir akcento spalva"
+
+msgid "Nightly"
+msgstr "Naktinis"
+
+msgid "No Notifications"
+msgstr "Jokių pranešimų"
+
+msgid "No badge"
+msgstr "Be ženklelio"
+
+msgid "No banners are blocked."
+msgstr "Jokios reklamjuostės neužblokuotos."
+
+msgid "No country or region matches."
+msgstr "Nėra atitinkančios šalies ar regiono."
+
+msgid "No data available"
+msgstr "Duomenų nėra"
+
+msgid "No game detected"
+msgstr "Žaidimas neaptiktas"
+
+msgid "No invisible or formatting characters."
+msgstr "Jokių nematomų ar formatavimo simbolių."
+
+msgid "No invite"
+msgstr "Nėra kvietimo"
+
+msgid "No keycaps, circled letters or struck-through letters."
+msgstr "Jokių klavišų simbolių, apskritimuose esančių ar perbrauktų raidžių."
+
+msgid "No picture from this device. Check that the source is on and that HDCP is off."
+msgstr "Iš šio įrenginio nėra vaizdo. Patikrinkite, ar šaltinis įjungtas ir ar HDCP išjungtas."
+
+msgid "No running program matches."
+msgstr "Nėra atitinkančios veikiančios programos."
+
+msgid "No running programs to add."
+msgstr "Nėra veikiančių programų, kurias būtų galima pridėti."
+
+msgid "No shortcut is set to work system-wide."
+msgstr "Nėra sparčiųjų klavišų, nustatytų veikti visoje sistemoje."
+
+msgid "No shortcut set"
+msgstr "Spartusis klavišas nenustatytas"
+
+msgid "No soldering skills required!"
+msgstr "Litavimo įgūdžių nereikia!"
+
+msgid "No stable release yet"
+msgstr "Stabilios versijos dar nėra"
+
+msgid "No thanks"
+msgstr "Ne, ačiū"
+
+msgid "None of your communities has a tag yet."
+msgstr "Nė viena iš jūsų bendruomenių dar neturi žymos."
+
+msgid "Norwegian Bokmål (Norway)"
+msgstr "Norvegų bukmolas (Norvegija)"
+
+msgid "Not available in Flaxative yet."
+msgstr "Flaxative programoje dar nepasiekiama."
+
+msgid "Not available in a development build."
+msgstr "Kūrimo versijoje nepasiekiama."
+
+msgid "Not shown over games in exclusive fullscreen. Use borderless or windowed mode."
+msgstr "Nerodoma virš žaidimų išskirtiniame viso ekrano režime. Naudokite langą be rėmelio arba lango režimą."
+
+msgid "Not shown while you are invisible"
+msgstr "Nerodoma, kol esate nematomas"
+
+msgctxt "calendar-month-short"
+msgid "Nov"
+msgstr "lapkr."
+
+msgctxt "calendar-month"
+msgid "November"
+msgstr "Lapkritis"
+
+msgid "Now"
+msgstr "Dabar"
+
+msgid "Now supports sending messages over the Internet!"
+msgstr "Dabar palaiko žinučių siuntimą internetu!"
+
+msgid "Nu är det dags för en fika."
+msgstr "Nu är det dags för en fika."
+
+msgid "Ocean"
+msgstr "Vandenynas"
+
+msgctxt "calendar-month-short"
+msgid "Oct"
+msgstr "spal."
+
+msgctxt "calendar-month"
+msgid "October"
+msgstr "Spalis"
+
+msgid "Offer 'Stream <game>' while I'm in a voice channel"
+msgstr "Siūlyti „Transliuoti <game>“, kai esu balso kanale"
+
+msgid "On KDE Plasma, push-to-talk through your desktop can let go when you press another key. For dependable push-to-talk, turn on direct input device access."
+msgstr "KDE Plasma aplinkoje kalbėjimas paspaudus per darbalaukį gali atsileisti paspaudus kitą klavišą. Norėdami patikimo kalbėjimo paspaudus, įjunkite tiesioginę prieigą prie įvesties įrenginių."
+
+msgid "On, {audio}"
+msgstr "Įjungta, {audio}"
+
+msgid "On, {bitrate}, {audio}"
+msgstr "Įjungta, {bitrate}, {audio}"
+
+msgid "One account's saved data could not be read, so its drafts and preferences won't be saved this time. Everything else is saved. Flaxative will try again the next time it starts."
+msgstr "Nepavyko perskaityti vienos paskyros išsaugotų duomenų, todėl šį kartą jos juodraščiai ir nuostatos nebus išsaugoti. Visa kita išsaugoma. Flaxative bandys dar kartą kitą kartą paleidus."
+
+msgid "One or more files you're trying to upload exceed the maximum size limit of {maxSizeFormatted} per file. This limit is configured by your instance administrator."
+msgstr "Vienas ar daugiau failų, kuriuos bandote įkelti, viršija didžiausią leistiną {maxSizeFormatted} failo dydį. Šį limitą nustato jūsų serverio administratorius."
+
+msgid "Only available for an installed build."
+msgstr "Pasiekiama tik įdiegtoje versijoje."
+
+msgid "Only letters and digits (no spaces, punctuation or emoji)."
+msgstr "Tik raidės ir skaitmenys (be tarpų, skyrybos ženklų ar jaustukų)."
+
+msgid "Only people speaking"
+msgstr "Tik kalbantys žmonės"
+
+msgid "Only report what you honestly believe breaks the rules. Misusing reports goes against our"
+msgstr "Praneškite tik apie tai, ką nuoširdžiai laikote taisyklių pažeidimu. Piktnaudžiavimas pranešimais prieštarauja mūsų"
+
+msgid "Only while Flaxative is not focused"
+msgstr "Tik kai Flaxative neaktyvus"
+
+msgid "Only while a game is running"
+msgstr "Tik kai veikia žaidimas"
+
+msgid "Only you can see this"
+msgstr "Tai matote tik jūs"
+
+msgid "Only you can see this — this server does not support game activity"
+msgstr "Tai matote tik jūs – šis serveris nepalaiko žaidimų veiklos"
+
+msgid "Open folder"
+msgstr "Atidaryti aplanką"
+
+msgid "Open template document"
+msgstr "Atidaryti šablono dokumentą"
+
+msgid "Open the set-up again: the secret is gone."
+msgstr "Atidarykite sąranką iš naujo: slaptasis raktas dingo."
+
+msgid "Opens your system's screen sharing dialog"
+msgstr "Atidaro sistemos ekrano bendrinimo dialogą"
+
+msgid "Other people can only see your current UTC offset when you choose to share profile local time. They do not see your exact time zone identifier, such as America/New_York. Fluxer stores that identifier only so the offset can update automatically when daylight saving time changes."
+msgstr "Kiti žmonės gali matyti tik jūsų dabartinį UTC poslinkį, kai pasirenkate bendrinti profilio vietinį laiką. Jie nemato tikslaus jūsų laiko juostos identifikatoriaus, pvz., America/New_York. Fluxer saugo šį identifikatorių tik tam, kad poslinkis būtų automatiškai atnaujinamas pasikeitus vasaros laikui."
+
+msgid "Other settings"
+msgstr "Kiti nustatymai"
+
+msgid "Others see 'Playing <game>' and since when. For Steam games, Flaxative also tells the server which Steam game it is, so its icon can be shown. Nothing else is sent."
+msgstr "Kiti mato „Žaidžia <game>“ ir nuo kada. Steam žaidimų atveju Flaxative taip pat praneša serveriui, koks tai Steam žaidimas, kad būtų galima parodyti jo piktogramą. Niekas kita nesiunčiama."
+
+msgid "Others see 'Playing <game>' and since when. Nothing else is sent."
+msgstr "Kiti mato „Žaidžia <game>“ ir nuo kada. Niekas kita nesiunčiama."
+
+msgid "Overlay"
+msgstr "Perdanga"
+
+msgid "Packets lost"
+msgstr "Prarasti paketai"
+
+msgid "Paste a {theOtherPlatform} template link to import its structure into a new community."
+msgstr "Įklijuokite {theOtherPlatform} šablono nuorodą, kad importuotumėte jo struktūrą į naują bendruomenę."
+
+msgid "Paste from clipboard"
+msgstr "Įklijuoti iš iškarpinės"
+
+msgid "Paste the password reset link an admin of this instance gave you."
+msgstr "Įklijuokite slaptažodžio atkūrimo nuorodą, kurią jums davė šio serverio administratorius."
+
+msgid "Path to an MP3, OGG, M4A or WAV file, or drop one here"
+msgstr "Kelias iki MP3, OGG, M4A arba WAV failo, arba nutempkite jį čia"
+
+msgid "Pause preview when Fluxer isn’t focused"
+msgstr "Pristabdyti peržiūrą, kai Fluxer neaktyvus"
+
+msgid "Pearl"
+msgstr "Perlas"
+
+msgid "People using the web app don't see game activity yet."
+msgstr "Žiniatinklio programėlės naudotojai žaidimų veiklos dar nemato."
+
+msgid "People who already loaded it may still have a copy."
+msgstr "Jau ją įkėlę žmonės vis dar gali turėti kopiją."
+
+msgid "Permissions Fluxer doesn't have: {listed}"
+msgstr "Leidimai, kurių Fluxer neturi: {listed}"
+
+msgid "Personal Notes"
+msgstr "Asmeniniai užrašai"
+
+msgid "Personal name banners are not available on this connection right now."
+msgstr "Asmeninės vardo reklamjuostės šiuo ryšiu šiuo metu nepasiekiamos."
+
+msgid "Pick a date after the after date."
+msgstr "Pasirinkite datą, vėlesnę nei „Po“ data."
+
+msgid "Pick a program that is running now. Flaxative shows it as a game whenever it runs."
+msgstr "Pasirinkite dabar veikiančią programą. Flaxative ją rodys kaip žaidimą kaskart, kai ji veiks."
+
+msgid "Playing"
+msgstr "Žaidžia"
+
+msgid "Playing {name}"
+msgstr "Žaidžia {name}"
+
+msgid "Please do not the Fluxer."
+msgstr "Prašome ne Fluxer."
+
+msgid "Please enjoy this loading quote while you wait."
+msgstr "Kol laukiate, mėgaukitės šia įkėlimo citata."
+
+msgid "Please enter a URL."
+msgstr "Įveskite URL."
+
+msgid "Please fill out this field."
+msgstr "Užpildykite šį lauką."
+
+msgid "Polish (Poland)"
+msgstr "Lenkų (Lenkija)"
+
+msgid "Pong!"
+msgstr "Pong!"
+
+msgid "Posts show up here once they are archived."
+msgstr "Įrašai čia rodomi, kai jie suarchyvuojami."
+
+msgid "Prefer hardware (experimental)"
+msgstr "Teikti pirmenybę aparatinei įrangai (eksperimentinis)"
+
+msgid "Press a key or mouse button to bind. Escape cancels."
+msgstr "Paspauskite klavišą arba pelės mygtuką, kad priskirtumėte. Esc atšaukia."
+
+msgid "Press a shortcut…"
+msgstr "Paspauskite spartųjį klavišą…"
+
+msgid "Preview of your banner, cut to 5:1 from the middle"
+msgstr "Jūsų reklamjuostės peržiūra, apkarpyta santykiu 5:1 nuo vidurio"
+
+msgid "Push-to-talk only works while {productName} is focused because your desktop didn't set up system-wide shortcuts."
+msgstr "Kalbėjimas paspaudus veikia tik tada, kai {productName} yra aktyvus, nes jūsų darbalaukis nenustatė visos sistemos sparčiųjų klavišų."
+
+msgid "Push-to-talk only works while {productName} is focused until you set up system-wide shortcuts."
+msgstr "Kalbėjimas paspaudus veikia tik tada, kai {productName} yra aktyvus, kol nenustatysite visos sistemos sparčiųjų klavišų."
+
+msgid "Quality limit"
+msgstr "Kokybės riba"
+
+msgid "Read messages aloud with a lifelike voice that runs on this device. The voice model (92 MB) downloads the first time it is needed."
+msgstr "Skaityti žinutes garsiai natūraliu balsu, veikiančiu šiame įrenginyje. Balso modelis (92 MB) atsisiunčiamas pirmą kartą, kai jo prireikia."
+
+msgid "Reading the picture…"
+msgstr "Nuskaitomas vaizdas…"
+
+msgid "Reading the statistics…"
+msgstr "Nuskaitoma statistika…"
+
+msgid "Recipients will be taken to"
+msgstr "Gavėjai bus nukreipti į"
+
+msgid "Registration is currently closed. Use a registration link from an admin to create an account."
+msgstr "Registracija šiuo metu uždaryta. Paskyrai sukurti naudokite administratoriaus registracijos nuorodą."
+
+msgid "Reject"
+msgstr "Atmesti"
+
+msgid "Releases marked stable by hand."
+msgstr "Rankiniu būdu stabiliomis pažymėtos versijos."
+
+msgid "Remember to hydrate! Or don't, I'm not the boss of you."
+msgstr "Nepamirškite gerti vandens! Arba ne – aš jums ne viršininkas."
+
+msgid "Remove account"
+msgstr "Pašalinti paskyrą"
+
+msgid "Remove built-in banner"
+msgstr "Pašalinti integruotą reklamjuostę"
+
+msgid "Remove flag"
+msgstr "Pašalinti vėliavą"
+
+msgid "Remove tag"
+msgstr "Pašalinti žymą"
+
+msgid "Remove the followed channels posting here before converting it to an announcement channel."
+msgstr "Prieš paversdami kanalą skelbimų kanalu, pašalinkite čia skelbiančius sekamus kanalus."
+
+msgid "Remove these from @everyone"
+msgstr "Pašalinti juos iš @everyone"
+
+msgid "Remove this account"
+msgstr "Pašalinti šią paskyrą"
+
+msgid "Remove when you first bought {product} from your badge"
+msgstr "Pašalinti iš ženklelio, kada pirmą kartą įsigijote {product}"
+
+msgid "Remove {name}"
+msgstr "Pašalinti {name}"
+
+msgid "Removed Herobrine."
+msgstr "Herobrine pašalintas."
+
+msgid "Replace…"
+msgstr "Pakeisti…"
+
+msgid "Replacing…"
+msgstr "Keičiama…"
+
+msgid "Requires Plutonium"
+msgstr "Reikia Plutonium"
+
+msgid "Reset banner and font"
+msgstr "Atkurti reklamjuostę ir šriftą"
+
+msgid "Reset banner, font and flag"
+msgstr "Atkurti reklamjuostę, šriftą ir vėliavą"
+
+msgid "Resetting your password…"
+msgstr "Atkuriamas slaptažodis…"
+
+msgid "Restart"
+msgstr "Paleisti iš naujo"
+
+msgid "Restart to update?"
+msgstr "Paleisti iš naujo ir atnaujinti?"
+
+msgid "Revoked ban for {username}"
+msgstr "Atšauktas naudotojo {username} blokavimas"
+
+msgid "Roles with Administrator: {roles}"
+msgstr "Vaidmenys su administratoriaus teisėmis: {roles}"
+
+msgid "Romanian (Romania)"
+msgstr "Rumunų (Rumunija)"
+
+msgid "Round trip"
+msgstr "Apvalus kelias"
+
+msgid "Run the installer once to install {productName}; after that it updates itself."
+msgstr "Vieną kartą paleiskite diegimo programą, kad įdiegtumėte {productName}; vėliau programa atsinaujins pati."
+
+msgid "Russian (Russia)"
+msgstr "Rusų (Rusija)"
+
+msgctxt "calendar-weekday-short"
+msgid "Sa"
+msgstr "Š"
+
+msgid "Same as output device"
+msgstr "Toks pat kaip išvesties įrenginys"
+
+msgid "Save without it"
+msgstr "Išsaugoti be jo"
+
+msgid "Save without the flag"
+msgstr "Išsaugoti be vėliavos"
+
+msgid "Saved to Downloads:"
+msgstr "Išsaugota aplanke „Atsisiuntimai“:"
+
+msgid "Saved:"
+msgstr "Išsaugota:"
+
+msgid "Search countries and regions"
+msgstr "Ieškoti šalių ir regionų"
+
+msgid "Search emoji"
+msgstr "Ieškoti jaustukų"
+
+msgid "Search running programs"
+msgstr "Ieškoti veikiančių programų"
+
+msgid "See this channel. Denying it for @everyone makes the channel private."
+msgstr "Matyti šį kanalą. Uždraudus tai rolei @everyone, kanalas tampa privatus."
+
+msgid "Send voice messages"
+msgstr "Siųsti balso žinutes"
+
+msgid "Sensitivity"
+msgstr "Jautrumas"
+
+msgctxt "calendar-month-short"
+msgid "Sep"
+msgstr "rugs."
+
+msgctxt "calendar-month"
+msgid "September"
+msgstr "Rugsėjis"
+
+msgid "Serbian (Serbia)"
+msgstr "Serbų (Serbija)"
+
+msgid "Set voice channel status"
+msgstr "Nustatyti balso kanalo būseną"
+
+msgid "Set your time zone once so Fluxer can keep your UTC offset current when daylight saving time changes. Other people can only see your UTC offset, not your exact time zone identifier."
+msgstr "Nustatykite laiko juostą vieną kartą, kad Fluxer galėtų atnaujinti jūsų UTC poslinkį pasikeitus vasaros laikui. Kiti žmonės mato tik jūsų UTC poslinkį, o ne tikslų laiko juostos identifikatorių."
+
+msgid "Share a capture device…"
+msgstr "Bendrinti vaizdo fiksavimo įrenginį…"
+
+msgid "Sharp text at 720p, up to 30 FPS"
+msgstr "Ryškus tekstas 720p raiška, iki 30 FPS"
+
+msgid "Sharp text at up to 4K, up to 15 FPS"
+msgstr "Ryškus tekstas iki 4K raiškos, iki 15 FPS"
+
+msgid "Shortcut badges"
+msgstr "Sparčiųjų klavišų ženkleliai"
+
+msgid "Shortcut conflicts"
+msgstr "Sparčiųjų klavišų konfliktai"
+
+msgid "Shortcuts are paused while recording."
+msgstr "Įrašant spartieji klavišai pristabdyti."
+
+msgid "Shortcuts don't reach a window running as administrator unless Flaxative runs as administrator too."
+msgstr "Spartieji klavišai nepasiekia lango, veikiančio administratoriaus teisėmis, nebent Flaxative taip pat veikia administratoriaus teisėmis."
+
+msgid "Show"
+msgstr "Rodyti"
+
+msgid "Show a preview"
+msgstr "Rodyti peržiūrą"
+
+msgid "Show a voice overlay over games"
+msgstr "Rodyti balso perdangą virš žaidimų"
+
+msgid "Show all ({count})"
+msgstr "Rodyti visus ({count})"
+
+msgid "Show all changes"
+msgstr "Rodyti visus pakeitimus"
+
+msgid "Show archived posts"
+msgstr "Rodyti archyvuotus įrašus"
+
+msgid "Show as activity"
+msgstr "Rodyti kaip veiklą"
+
+msgid "Show banners from other communities"
+msgstr "Rodyti kitų bendruomenių reklamjuostes"
+
+msgid "Show camera and stream marks"
+msgstr "Rodyti kameros ir transliacijos žymes"
+
+msgid "Show community tags"
+msgstr "Rodyti bendruomenių žymas"
+
+msgid "Show fewer changes"
+msgstr "Rodyti mažiau pakeitimų"
+
+msgid "Show flag banners"
+msgstr "Rodyti vėliavų reklamjuostes"
+
+msgid "Show how long I've been playing"
+msgstr "Rodyti, kiek laiko žaidžiu"
+
+msgid "Show in screen captures"
+msgstr "Rodyti ekrano nuotraukose ir įrašuose"
+
+msgid "Show keyboard shortcuts list"
+msgstr "Rodyti sparčiųjų klavišų sąrašą"
+
+msgid "Show large"
+msgstr "Rodyti dideliu"
+
+msgid "Show less"
+msgstr "Rodyti mažiau"
+
+msgid "Show member name styles"
+msgstr "Rodyti narių vardų stilius"
+
+msgid "Show members' own banners"
+msgstr "Rodyti narių nuosavas reklamjuostes"
+
+msgid "Show myself"
+msgstr "Rodyti mane"
+
+msgid "Show other communities' tags"
+msgstr "Rodyti kitų bendruomenių žymas"
+
+msgid "Show the ID of each voice connection next to people in calls and in voice channels. With it off, each device is named by its type instead."
+msgstr "Rodyti kiekvieno balso ryšio ID šalia žmonių skambučiuose ir balso kanaluose. Išjungus kiekvienas įrenginys vadinamas pagal jo tipą."
+
+msgid "Show the full-color Flaxative icon instead of a monochrome one that matches your taskbar."
+msgstr "Rodyti spalvotą Flaxative piktogramą vietoj vienspalvės, atitinkančios jūsų užduočių juostą."
+
+msgid "Show what I'm playing to others"
+msgstr "Rodyti kitiems, ką žaidžiu"
+
+msgid "Show when someone joins or leaves"
+msgstr "Rodyti, kai kas nors prisijungia arba išeina"
+
+msgid "Showing or sharing video"
+msgstr "Rodomas arba bendrinamas vaizdas"
+
+msgid "Showing {displayed} of {totalCount, plural, one {{total} total member} other {{total} total members}}"
+msgstr "Rodoma {displayed} iš {totalCount, plural, one {{total} nario} few {{total} narių} many {{total} nario} other {{total} narių}}"
+
+msgid "Sign in at {host} in your browser and approve this app. Check that the page shows this code:"
+msgstr "Prisijunkite svetainėje {host} naršyklėje ir patvirtinkite šią programėlę. Patikrinkite, ar puslapyje rodomas šis kodas:"
+
+msgid "Skip the system leave notice — nobody gets pinged."
+msgstr "Praleisti sistemos išėjimo pranešimą – niekas negaus pranešimo."
+
+msgid "Slovak (Slovakia)"
+msgstr "Slovakų (Slovakija)"
+
+msgid "Slovenian (Slovenia)"
+msgstr "Slovėnų (Slovėnija)"
+
+msgid "Slow down — wait a moment before trying again."
+msgstr "Neskubėkite – palaukite akimirką prieš bandydami dar kartą."
+
+msgid "Slow mode lowered to 6 hours in {count, plural, one {# channel} other {# channels}}"
+msgstr "Lėtasis režimas sumažintas iki 6 valandų: {count, plural, one {# kanalas} few {# kanalai} many {# kanalo} other {# kanalų}}"
+
+msgid "Smooth 30 FPS at up to 720p"
+msgstr "Sklandūs 30 FPS iki 720p raiškos"
+
+msgid "Smooth 60 FPS at up to 1440p"
+msgstr "Sklandūs 60 FPS iki 1440p raiškos"
+
+msgid "Some name fonts are off for now: Flaxative did not close properly the last two times it showed them."
+msgstr "Kai kurie vardų šriftai kol kas išjungti: paskutinius du kartus, kai jie buvo rodomi, Flaxative tinkamai neužsidarė."
+
+msgid "Sound file"
+msgstr "Garso failas"
+
+msgid "Sound file must be {size} MB or smaller."
+msgstr "Garso failas turi būti ne didesnis nei {size} MB."
+
+msgid "Sound must be an MP3, OGG, M4A or WAV file."
+msgstr "Garsas turi būti MP3, OGG, M4A arba WAV failas."
+
+msgid "Sound name must be between {min} and {max} characters."
+msgstr "Garso pavadinimas turi būti nuo {min} iki {max} simbolių."
+
+msgid "Sound uploaded."
+msgstr "Garsas įkeltas."
+
+msgid "Sounds and streams output device"
+msgstr "Garsų ir transliacijų išvesties įrenginys"
+
+msgid "Space City"
+msgstr "Space City"
+
+msgid "Spanish (Argentina)"
+msgstr "Ispanų (Argentina)"
+
+msgid "Spanish (Chile)"
+msgstr "Ispanų (Čilė)"
+
+msgid "Spanish (Colombia)"
+msgstr "Ispanų (Kolumbija)"
+
+msgid "Spanish (United States)"
+msgstr "Ispanų (Jungtinės Valstijos)"
+
+msgid "Speak"
+msgstr "Kalbėti"
+
+msgid "Speak now. Press Stop when you are done — you can trim afterwards."
+msgstr "Kalbėkite dabar. Baigę paspauskite „Stabdyti“ – vėliau galėsite apkarpyti."
+
+msgid "Stable"
+msgstr "Stabilus"
+
+msgid "Stable ({0})"
+msgstr "Stabilus ({0})"
+
+msgid "Starfield"
+msgstr "Žvaigždėtas laukas"
+
+msgid "Steam app {id}"
+msgstr "Steam programa {id}"
+
+msgid "Stop showing games"
+msgstr "Nebelaikyti žaidimų"
+
+msgid "Stream button"
+msgstr "Transliacijos mygtukas"
+
+msgid "Stream details"
+msgstr "Transliacijos informacija"
+
+msgid "Stream hidden"
+msgstr "Transliacija paslėpta"
+
+msgid "Stream the game I'm playing"
+msgstr "Transliuoti žaidžiamą žaidimą"
+
+msgid "Stream with"
+msgstr "Transliuoti su"
+
+msgid "Stream {name}"
+msgstr "Transliuoti {name}"
+
+msgid "Streaming privacy is on."
+msgstr "Transliavimo privatumas įjungtas."
+
+msgid "String length must be between 1 and 100 characters."
+msgstr "Eilutės ilgis turi būti nuo 1 iki 100 simbolių."
+
+msgid "String length must be between 8 and 256 characters."
+msgstr "Eilutės ilgis turi būti nuo 8 iki 256 simbolių."
+
+msgctxt "calendar-weekday-short"
+msgid "Su"
+msgstr "S"
+
+msgid "Sunset"
+msgstr "Saulėlydis"
+
+msgid "Suppress @everyone and @here"
+msgstr "Slopinti @everyone ir @here"
+
+msgid "Swedish (Finland)"
+msgstr "Švedų (Suomija)"
+
+msgid "Swedish (Sweden)"
+msgstr "Švedų (Švedija)"
+
+msgid "Swiss French"
+msgstr "Šveicarijos prancūzų"
+
+msgid "Swiss High German"
+msgstr "Šveicarijos aukštaičių vokiečių"
+
+msgid "Switch to"
+msgstr "Perjungti į"
+
+msgid "Sync shortcuts"
+msgstr "Sinchronizuoti sparčiuosius klavišus"
+
+msgid "Synthwave"
+msgstr "Sintbanga"
+
+msgid "System-wide shortcuts"
+msgstr "Visos sistemos spartieji klavišai"
+
+msgid "System-wide shortcuts are on."
+msgstr "Visos sistemos spartieji klavišai įjungti."
+
+msgid "System-wide shortcuts could not be set up."
+msgstr "Nepavyko nustatyti visos sistemos sparčiųjų klavišų."
+
+msgid "Tag text"
+msgstr "Žymos tekstas"
+
+msgid "Take this member's banner and name font off in this community? They can choose them again."
+msgstr "Pašalinti šio nario reklamjuostę ir vardo šriftą šioje bendruomenėje? Jis galės juos vėl pasirinkti."
+
+msgid "Take {member}'s banner and name font off in this community? They can choose them again."
+msgstr "Pašalinti {member} reklamjuostę ir vardo šriftą šioje bendruomenėje? Jis galės juos vėl pasirinkti."
+
+msgid "Template link"
+msgstr "Šablono nuoroda"
+
+msgid "Templates hold no messages, members, emoji, stickers or server icon."
+msgstr "Šablonuose nėra žinučių, narių, jaustukų, lipdukų ar serverio piktogramos."
+
+msgctxt "calendar-weekday-short"
+msgid "Th"
+msgstr "K"
+
+msgid "Thai (Thailand)"
+msgstr "Tajų (Tailandas)"
+
+msgid "That badge isn't a single emoji. Pick another one."
+msgstr "Šis ženklelis nėra vienas jaustukas. Pasirinkite kitą."
+
+msgid "That banner is no longer available."
+msgstr "Ši reklamjuostė nebepasiekiama."
+
+msgid "That banner or font is no longer available."
+msgstr "Ši reklamjuostė arba šriftas nebepasiekiami."
+
+msgid "That community has no tag any more."
+msgstr "Ta bendruomenė nebeturi žymos."
+
+msgid "That emoji isn't one of this community's any more. Pick another badge."
+msgstr "Šis jaustukas nebepriklauso šiai bendruomenei. Pasirinkite kitą ženklelį."
+
+msgid "The URL includes your access token. Regenerating the token disconnects apps that use the current one."
+msgstr "URL yra jūsų prieigos raktas. Sugeneravus raktą iš naujo, atjungiamos dabartinį raktą naudojančios programėlės."
+
+msgid "The community was created, but Flaxative couldn't check that everything in the template is in it."
+msgstr "Bendruomenė sukurta, tačiau Flaxative nepavyko patikrinti, ar joje yra viskas iš šablono."
+
+msgid "The community was created, but not everything in the template is in it: {channels} of {expectedChannels} channels and {roles} of {expectedRoles} roles (@everyone included)."
+msgstr "Bendruomenė sukurta, tačiau joje yra ne viskas iš šablono: {channels} iš {expectedChannels} kanalų ir {roles} iš {expectedRoles} vaidmenų (įskaitant @everyone)."
+
+msgid "The community wasn't created: {reason} Nothing was created, so you can try again."
+msgstr "Bendruomenė nesukurta: {reason} Niekas nebuvo sukurta, todėl galite bandyti dar kartą."
+
+msgid "The download did not match the release and was deleted."
+msgstr "Atsisiųstas failas neatitiko leidimo ir buvo ištrintas."
+
+msgid "The encoder of the GPU picked under Encoding GPU couldn't start for this screen share, so it uses the software encoder."
+msgstr "Skiltyje „Kodavimo GPU“ pasirinkto GPU kodavimo įrenginio nepavyko paleisti šiam ekrano bendrinimui, todėl naudojamas programinis kodavimo įrenginys."
+
+msgid "The game's name"
+msgstr "Žaidimo pavadinimas"
+
+msgid "The hardware encoder couldn't start for this screen share, so it uses the software encoder. Prefer hardware works like Automatic for now."
+msgstr "Aparatinio kodavimo įrenginio nepavyko paleisti šiam ekrano bendrinimui, todėl naudojamas programinis kodavimo įrenginys. „Teikti pirmenybę aparatinei įrangai“ kol kas veikia kaip „Automatinis“."
+
+msgid "The hardware encoder failed its check or stopped working, so this screen share uses another encoder (the software encoder if no other works). To always use the software encoder, set Encoder path to Prefer software under Settings → Advanced → Media → Screen share encoder controls."
+msgstr "Aparatinis kodavimo įrenginys neišlaikė patikros arba nustojo veikti, todėl šis ekrano bendrinimas naudoja kitą kodavimo įrenginį (programinį, jei neveikia joks kitas). Norėdami visada naudoti programinį kodavimo įrenginį, nustatykite „Kodavimo būdas“ į „Teikti pirmenybę programinei įrangai“ skiltyje Nustatymai → Išplėstiniai → Medija → Ekrano bendrinimo kodavimo valdikliai."
+
+msgid "The hardware encoder was given up: {reason}."
+msgstr "Atsisakyta aparatinio kodavimo įrenginio: {reason}."
+
+msgid "The instance's answer to the browser sign-in was not understood."
+msgstr "Nepavyko suprasti serverio atsakymo į prisijungimą naršykle."
+
+msgid "The language changed on this device, but your account could not be updated."
+msgstr "Kalba šiame įrenginyje pakeista, tačiau jūsų paskyros atnaujinti nepavyko."
+
+msgid "The name must be between 2 and 32 characters."
+msgstr "Pavadinimas turi būti nuo 2 iki 32 simbolių."
+
+msgid "The natural voice couldn't start on this device."
+msgstr "Šiame įrenginyje nepavyko paleisti natūralaus balso."
+
+msgid "The overlay could not start."
+msgstr "Nepavyko paleisti perdangos."
+
+msgid "The overlay does not work in a gamescope session (Steam Deck Game Mode) yet."
+msgstr "Perdanga dar neveikia gamescope sesijoje (Steam Deck žaidimų režime)."
+
+msgid "The overlay is not available on GNOME."
+msgstr "Perdanga GNOME aplinkoje nepasiekiama."
+
+msgid "The overlay is turned off by the --no-overlay option."
+msgstr "Perdanga išjungta parinktimi --no-overlay."
+
+msgid "The overlay is turned off for this run of Flaxative."
+msgstr "Perdanga išjungta šiam Flaxative paleidimui."
+
+msgid "The overlay stopped after an error: {reason}. Turn it off and on again to retry."
+msgstr "Perdanga sustojo dėl klaidos: {reason}. Išjunkite ir vėl įjunkite, kad bandytumėte dar kartą."
+
+msgid "The overlay stopped after an internal error."
+msgstr "Perdanga sustojo dėl vidinės klaidos."
+
+msgid "The real Fluxer was the friends we made along the way."
+msgstr "Tikrasis Fluxer buvo draugai, kuriuos susiradome pakeliui."
+
+msgid "The server didn't answer, so the community may or may not have been created. Check your community list before trying again."
+msgstr "Serveris neatsakė, todėl bendruomenė galėjo būti sukurta, o galėjo ir ne. Prieš bandydami dar kartą, patikrinkite savo bendruomenių sąrašą."
+
+msgid "The server refused this tag. Check the text, and pick an invite that never expires and has no use limit."
+msgstr "Serveris atmetė šią žymą. Patikrinkite tekstą ir pasirinkite kvietimą, kuris niekada nepasibaigia ir neturi naudojimų limito."
+
+msgid "The sign-in request expired before your browser approved it. Start again."
+msgstr "Prisijungimo užklausa nebegalioja, nes naršyklė jos laiku nepatvirtino. Pradėkite iš naujo."
+
+msgid "The small community tag after members' names, everywhere they are shown."
+msgstr "Maža bendruomenės žyma po narių vardų visur, kur jie rodomi."
+
+msgid "The stream's audio device was disconnected."
+msgstr "Transliacijos garso įrenginys buvo atjungtas."
+
+msgid "The tag card shows \"Join\" with this invite."
+msgstr "Žymos kortelėje su šiuo kvietimu rodoma „Prisijungti“."
+
+msgid "The update could not be downloaded. Try again from the update button when your connection is stable."
+msgstr "Nepavyko atsisiųsti naujinimo. Bandykite dar kartą naujinimo mygtuku, kai ryšys bus stabilus."
+
+msgid "The username {tag} is already taken. Continuing will reroll your tag automatically."
+msgstr "Naudotojo vardas {tag} jau užimtas. Tęsiant jūsų žyma bus automatiškai sugeneruota iš naujo."
+
+msgid "The window follows {label}."
+msgstr "Langas seka {label}."
+
+msgid "The {channel} channel is at {latest}; you stay on {current} until it passes it."
+msgstr "Kanalas {channel} yra versijos {latest}; liksite versijoje {current}, kol jis ją aplenks."
+
+msgid "Their own banner is blocked here, and so is any picture they upload in its place."
+msgstr "Jo nuosava reklamjuostė čia užblokuota, kaip ir bet koks vietoj jos įkeltas paveikslėlis."
+
+msgid "There are no active posts"
+msgstr "Aktyvių įrašų nėra"
+
+msgid "There are no archived posts"
+msgstr "Archyvuotų įrašų nėra"
+
+msgid "There is no cloud... only other people's computers."
+msgstr "Debesies nėra... yra tik kitų žmonių kompiuteriai."
+
+msgid "There isn't enough free disk space to download the voice model, so your system voice is used for now."
+msgstr "Nepakanka laisvos vietos diske balso modeliui atsisiųsti, todėl kol kas naudojamas sistemos balsas."
+
+msgid "These banner settings are not available on this connection right now."
+msgstr "Šie reklamjuosčių nustatymai šiuo ryšiu šiuo metu nepasiekiami."
+
+msgid "This account's second factor ({methods}) is one this app cannot ask for here. Sign in with your browser instead: select “Sign in with your browser” below."
+msgstr "Šios paskyros antrasis veiksnys ({methods}) yra toks, kurio ši programėlė čia negali paprašyti. Verčiau prisijunkite per naršyklę: žemiau pasirinkite „Prisijunkite per naršyklę“."
+
+msgid "This account's second factor is a passkey or security key, which this app cannot use here. Recover the account in the web app, in your browser; then sign in here with “Sign in with your browser”."
+msgstr "Šios paskyros antrasis veiksnys yra prieigos raktas arba saugos raktas, kurio ši programėlė čia negali naudoti. Atkurkite paskyrą žiniatinklio programėlėje naršyklėje, tada prisijunkite čia pasirinkę „Prisijunkite per naršyklę“."
+
+msgid "This account's second factor is a passkey or security key, which this app cannot use here. Sign in with your browser instead: select “Sign in with your browser” below, and your browser will ask for your passkey."
+msgstr "Šios paskyros antrasis veiksnys yra prieigos raktas arba saugos raktas, kurio ši programėlė čia negali naudoti. Verčiau prisijunkite per naršyklę: žemiau pasirinkite „Prisijunkite per naršyklę“, ir naršyklė paprašys jūsų prieigos rakto."
+
+msgid "This app stopped checking whether your browser approved the sign-in. Your code still works. {stalled}"
+msgstr "Ši programėlė nustojo tikrinti, ar naršyklė patvirtino prisijungimą. Jūsų kodas vis dar galioja. {stalled}"
+
+msgid "This category already contains the maximum of 50 channels."
+msgstr "Šioje kategorijoje jau yra didžiausias leistinas 50 kanalų skaičius."
+
+msgid "This channel requires end-to-end encryption, which is experimental in this client. Enable it in Advanced settings."
+msgstr "Šiam kanalui būtinas visapusiškas šifravimas, kuris šiame kliente yra eksperimentinis. Įjunkite jį išplėstiniuose nustatymuose."
+
+msgid "This community"
+msgstr "Ši bendruomenė"
+
+msgid "This community already has {count, plural, one {# sound} other {# sounds}}."
+msgstr "Šioje bendruomenėje jau yra {count, plural, one {# garsas} few {# garsai} many {# garso} other {# garsų}}."
+
+msgid "This community blocks that banner."
+msgstr "Ši bendruomenė blokuoja tą reklamjuostę."
+
+msgid "This community blocks this banner."
+msgstr "Ši bendruomenė blokuoja šią reklamjuostę."
+
+msgid "This community blocks your banner."
+msgstr "Ši bendruomenė blokuoja jūsų reklamjuostę."
+
+msgid "This community has no banners yet."
+msgstr "Ši bendruomenė dar neturi reklamjuosčių."
+
+msgid "This community has reached its maximum member limit and is not accepting new members at this time."
+msgstr "Ši bendruomenė pasiekė didžiausią narių skaičių ir šiuo metu nepriima naujų narių."
+
+msgid "This community is not available."
+msgstr "Ši bendruomenė nepasiekiama."
+
+msgid "This community no longer has a tag."
+msgstr "Ši bendruomenė nebeturi žymos."
+
+msgid "This community's banners could not be loaded."
+msgstr "Nepavyko įkelti šios bendruomenės reklamjuosčių."
+
+msgid "This copy of {productName} was not started from an AppImage, so it can't update itself. Use the downloaded AppImage instead."
+msgstr "Ši {productName} kopija nebuvo paleista iš AppImage, todėl negali atsinaujinti pati. Naudokite atsisiųstą AppImage."
+
+msgid "This desktop doesn't offer system-wide shortcuts. Push-to-talk only works while {productName} is focused."
+msgstr "Šis darbalaukis nesiūlo visos sistemos sparčiųjų klavišų. Kalbėjimas paspaudus veikia tik tada, kai {productName} yra aktyvus."
+
+msgid "This desktop doesn't offer system-wide shortcuts. Shortcuts still work while {productName} is focused."
+msgstr "Šis darbalaukis nesiūlo visos sistemos sparčiųjų klavišų. Spartieji klavišai vis tiek veikia, kai {productName} yra aktyvus."
+
+msgid "This desktop offers no way to show a window above a game."
+msgstr "Šis darbalaukis neturi būdo rodyti langą virš žaidimo."
+
+msgid "This device has no video format Flaxative can read."
+msgstr "Šis įrenginys neturi vaizdo formato, kurį Flaxative galėtų nuskaityti."
+
+msgid "This device is being streamed. Stop the stream to use it as your camera."
+msgstr "Šis įrenginys transliuojamas. Sustabdykite transliaciją, kad galėtumėte jį naudoti kaip kamerą."
+
+msgid "This feature cannot be toggled."
+msgstr "Šios funkcijos negalima įjungti ar išjungti."
+
+msgid "This file is longer than 10 minutes. Only its first 10 minutes can be trimmed."
+msgstr "Šis failas ilgesnis nei 10 minučių. Apkarpyti galima tik pirmąsias 10 minučių."
+
+msgid "This image could not be loaded."
+msgstr "Nepavyko įkelti šio paveikslėlio."
+
+msgid "This instance asked for a captcha check that the client could not complete. Try again; if it keeps failing, the instance may use a captcha this client does not support."
+msgstr "Šis serveris paprašė CAPTCHA patikros, kurios klientas negalėjo atlikti. Bandykite dar kartą; jei vis nepavyksta, serveris gali naudoti CAPTCHA, kurios šis klientas nepalaiko."
+
+msgid "This instance does not offer signing in with a browser."
+msgstr "Šis serveris nesiūlo prisijungimo per naršyklę."
+
+msgid "This instance does not publish a web address this app can open, so sign-in cannot be handed to a browser."
+msgstr "Šis serveris neskelbia žiniatinklio adreso, kurį ši programėlė galėtų atidaryti, todėl prisijungimo negalima perduoti naršyklei."
+
+msgid "This instance has no soundboard."
+msgstr "Šis serveris neturi garsų lentos."
+
+msgid "This instance says its API is at {api}, not at the address this app talks to, so sign-in cannot be handed to a browser safely. Instances that serve their API on a separate address are not supported for browser sign-in."
+msgstr "Šis serveris teigia, kad jo API yra adresu {api}, o ne tuo adresu, su kuriuo bendrauja ši programėlė, todėl prisijungimo negalima saugiai perduoti naršyklei. Serveriai, kurių API veikia atskiru adresu, prisijungimui per naršyklę nepalaikomi."
+
+msgid "This instance's browser sign-in is too old to be used safely. Ask its administrator to update it."
+msgstr "Šio serverio prisijungimas per naršyklę per senas, kad būtų saugu jį naudoti. Paprašykite administratoriaus jį atnaujinti."
+
+msgid "This instance's web app at {host} could not be confirmed as this instance's, so sign-in cannot be handed to a browser. For an administrator: {host} must serve the instance's discovery document (/api/.well-known/fluxer) naming this instance's API."
+msgstr "Nepavyko patvirtinti, kad žiniatinklio programėlė adresu {host} priklauso šiam serveriui, todėl prisijungimo negalima perduoti naršyklei. Administratoriui: {host} turi pateikti serverio aptikimo dokumentą (/api/.well-known/fluxer), nurodantį šio serverio API."
+
+msgid "This is a development build. It does not update itself."
+msgstr "Tai kūrimo versija. Ji neatsinaujina pati."
+
+msgid "This is a new login location. The instance sent you an e-mail: open the link in it to authorize this IP address, then log in again."
+msgstr "Tai nauja prisijungimo vieta. Serveris jums išsiuntė el. laišką: atidarykite jame esančią nuorodą, kad patvirtintumėte šį IP adresą, tada prisijunkite dar kartą."
+
+msgid "This isn't a password reset link. Paste the whole link."
+msgstr "Tai ne slaptažodžio atkūrimo nuoroda. Įklijuokite visą nuorodą."
+
+msgid "This picture has no preview. It can still be uploaded."
+msgstr "Šis paveikslėlis neturi peržiūros. Jį vis tiek galima įkelti."
+
+msgid "This reset link is for another instance ({host}). Open it on that instance's sign-in screen."
+msgstr "Ši atkūrimo nuoroda skirta kitam serveriui ({host}). Atidarykite ją to serverio prisijungimo ekrane."
+
+msgid "This server does not support game activity. Games are still detected for the stream button and the overlay."
+msgstr "Šis serveris nepalaiko žaidimų veiklos. Žaidimai vis tiek aptinkami transliacijos mygtukui ir perdangai."
+
+msgid "This system does not let Flaxative see the programs you run."
+msgstr "Ši sistema neleidžia Flaxative matyti jūsų paleidžiamų programų."
+
+msgid "This version of {productName} is too old to update itself. Install the new version from the downloaded file."
+msgstr "Ši {productName} versija per sena, kad atsinaujintų pati. Įdiekite naują versiją iš atsisiųsto failo."
+
+msgid "This voice channel has reached its user limit. Try again later or join a different channel."
+msgstr "Šis balso kanalas pasiekė naudotojų limitą. Bandykite vėliau arba prisijunkite prie kito kanalo."
+
+msgid "This will remove the saved session for this account, and the drafts and other settings this computer keeps for it."
+msgstr "Bus pašalinta išsaugota šios paskyros sesija, taip pat juodraščiai ir kiti nustatymai, kuriuos šis kompiuteris jai saugo."
+
+msgid "This will revoke access for the selected {appCount, plural, one {application} other {applications}}. They will no longer be able to access your account."
+msgstr "Bus atšaukta prieiga {appCount, plural, one {pasirinktai programai} few {pasirinktoms programoms} many {pasirinktai programai} other {pasirinktoms programoms}}. Jos nebegalės pasiekti jūsų paskyros."
+
+msgid "This {theOtherPlatform} template is too large to import."
+msgstr "Šis {theOtherPlatform} šablonas per didelis, kad būtų importuotas."
+
+msgid "Timeout can't be longer than 365 days from now."
+msgstr "Laikinas apribojimas negali būti ilgesnis nei 365 dienos nuo dabar."
+
+msgid "To connect or not to connect, that is the question."
+msgstr "Jungtis ar nesijungti – štai klausimas."
+
+msgid "To transfer ownership, go to Community settings > Overview and use the transfer ownership option."
+msgstr "Norėdami perduoti nuosavybę, eikite į Bendruomenės nustatymai > Apžvalga ir naudokite nuosavybės perdavimo parinktį."
+
+msgid "Today"
+msgstr "Šiandien"
+
+msgid "Toggle voice overlay"
+msgstr "Įjungti / išjungti balso perdangą"
+
+msgid "Toggle with {shortcut}"
+msgstr "Įjungti / išjungti naudojant {shortcut}"
+
+msgid "Too many accents on one letter."
+msgstr "Per daug diakritinių ženklų ant vienos raidės."
+
+msgid "Too many sign-in attempts. Try again in a few minutes."
+msgstr "Per daug bandymų prisijungti. Bandykite dar kartą po kelių minučių."
+
+msgid "Tooltip shortcuts"
+msgstr "Patarimų spartieji klavišai"
+
+msgid "Top left"
+msgstr "Viršuje kairėje"
+
+msgid "Top right"
+msgstr "Viršuje dešinėje"
+
+msgctxt "calendar-weekday-short"
+msgid "Tu"
+msgstr "A"
+
+msgid "Turkish (Türkiye)"
+msgstr "Turkų (Turkija)"
+
+msgid "Turned off in Windows settings."
+msgstr "Išjungta Windows nustatymuose."
+
+msgid "Turned off in your desktop's autostart settings."
+msgstr "Išjungta darbalaukio automatinio paleidimo nustatymuose."
+
+msgid "Two-factor authentication is required."
+msgstr "Būtinas dviejų veiksnių autentifikavimas."
+
+msgid "Ukrainian (Ukraine)"
+msgstr "Ukrainiečių (Ukraina)"
+
+msgid "Unable to decrypt loading quote."
+msgstr "Nepavyko iššifruoti įkėlimo citatos."
+
+msgid "Unavailable"
+msgstr "Nepasiekiama"
+
+msgid "Unfortunately, it doesn't run on regular unleaded gasoline. It requires something with a little more kick. Plutonium."
+msgstr "Deja, jis neveikia su įprastu bešviniu benzinu. Jam reikia kažko stipresnio. Plutonio."
+
+msgid "Unknown User"
+msgstr "Nežinomas naudotojas"
+
+msgid "Unknown banner"
+msgstr "Nežinoma reklamjuostė"
+
+msgid "Update channel"
+msgstr "Naujinimų kanalas"
+
+msgid "Update failed"
+msgstr "Atnaujinti nepavyko"
+
+msgid "Update {appName} now"
+msgstr "Atnaujinti {appName} dabar"
+
+msgid "Updates are not available on this platform."
+msgstr "Šioje platformoje naujinimai nepasiekiami."
+
+msgid "Updates download in the background and install when you quit {productName}. Off: they download and install only when you click the update button."
+msgstr "Naujinimai atsisiunčiami fone ir įdiegiami išėjus iš {productName}. Išjungus jie atsisiunčiami ir įdiegiami tik paspaudus naujinimo mygtuką."
+
+msgid "Updating… {percent}%"
+msgstr "Atnaujinama… {percent} %"
+
+msgid "Upload banner…"
+msgstr "Įkelti reklamjuostę…"
+
+msgid "Uploading..."
+msgstr "Įkeliama..."
+
+msgid "Uploading…"
+msgstr "Įkeliama…"
+
+msgid "Use @everyone/@here and @roles"
+msgstr "Naudoti @everyone/@here ir @vaidmenis"
+
+msgid "Use activities"
+msgstr "Naudoti veiklas"
+
+msgid "Use application commands"
+msgstr "Naudoti programų komandas"
+
+msgid "Use external apps"
+msgstr "Naudoti išorines programėles"
+
+msgid "Use headphones, or your microphone will pick it up."
+msgstr "Naudokite ausines, kitaip mikrofonas tai užfiksuos."
+
+msgid "Use in all communities"
+msgstr "Naudoti visose bendruomenėse"
+
+msgid "Use in all my communities"
+msgstr "Naudoti visose mano bendruomenėse"
+
+msgid "Use the system title bar"
+msgstr "Naudoti sistemos pavadinimo juostą"
+
+msgid "Used when your GPU encodes AV1 and every viewer can play it."
+msgstr "Naudojama, kai jūsų GPU koduoja AV1 ir visi žiūrovai gali jį atkurti."
+
+msgid "User Settings"
+msgstr "Naudotojo nustatymai"
+
+msgid "User starts streaming"
+msgstr "Naudotojas pradeda transliuoti"
+
+msgid "User stops streaming"
+msgstr "Naudotojas baigia transliuoti"
+
+msgid "Username must be 32 characters or fewer"
+msgstr "Naudotojo vardas turi būti ne ilgesnis nei 32 simboliai"
+
+msgid "Version {version} is available"
+msgstr "Yra versija {version}"
+
+msgid "Version {version} is ready: restart to update"
+msgstr "Versija {version} paruošta: paleiskite iš naujo, kad atnaujintumėte"
+
+msgid "Vertical offset"
+msgstr "Vertikalus poslinkis"
+
+msgid "Vietnamese (Vietnam)"
+msgstr "Vietnamiečių (Vietnamas)"
+
+msgid "View monetization analytics"
+msgstr "Peržiūrėti monetizavimo analizę"
+
+msgid "View server insights"
+msgstr "Peržiūrėti serverio įžvalgas"
+
+msgid "Virtual background"
+msgstr "Virtualus fonas"
+
+msgid "Voice and video shortcuts"
+msgstr "Balso ir vaizdo spartieji klavišai"
+
+msgid "Voice detection"
+msgstr "Balso aptikimas"
+
+msgid "Wait between messages. Members with \"Bypass slowmode\" can bypass this."
+msgstr "Laukti tarp žinučių. Nariai, turintys leidimą „Nepaisyti lėtojo režimo“, gali to nepaisyti."
+
+msgid "Wait, hold on, I'm not ready yet!"
+msgstr "Palaukite, aš dar nepasiruošęs!"
+
+msgid "Waiting for your browser…"
+msgstr "Laukiama jūsų naršyklės…"
+
+msgctxt "calendar-weekday-short"
+msgid "We"
+msgstr "T"
+
+msgid "Wear it here"
+msgstr "Naudoti čia"
+
+msgid "Wear the tag of one of your communities after your name, everywhere."
+msgstr "Visur rodykite vienos iš savo bendruomenių žymą po savo vardo."
+
+msgid "Welcome back to 2015!"
+msgstr "Sveiki sugrįžę į 2015-uosius!"
+
+msgid "What's new in {installed}"
+msgstr "Kas naujo versijoje {installed}"
+
+msgid "When"
+msgstr "Kada"
+
+msgid "When off, the overlay hides while you share a screen from Flaxative; on Wayland, during every share, since the system picker does not say whether you chose a screen or a window. When on, it stays, and viewers of a whole-screen share see it; window shares never include it. On Linux, other apps that record your whole screen will include the overlay."
+msgstr "Išjungus perdanga paslepiama, kai bendrinate ekraną iš Flaxative; Wayland aplinkoje – kiekvieno bendrinimo metu, nes sistemos parinkiklis nepraneša, ar pasirinkote ekraną, ar langą. Įjungus ji lieka, ir viso ekrano bendrinimo žiūrovai ją mato; lango bendrinimuose jos niekada nebūna. Linux sistemoje kitos visą ekraną įrašančios programos įtrauks perdangą."
+
+msgid "When off, the overlay hides while you share your screen from Flaxative. Other apps that record your screen will include it."
+msgstr "Išjungus perdanga paslepiama, kai bendrinate ekraną iš Flaxative. Kitos ekraną įrašančios programos ją įtrauks."
+
+msgid "When off, the overlay is left out of screenshots, recordings and screen shares, Flaxative's and other apps'."
+msgstr "Išjungus perdanga neįtraukiama į ekrano nuotraukas, įrašus ir ekrano bendrinimus – tiek Flaxative, tiek kitų programų."
+
+msgid "When uploaded directly to Fluxer"
+msgstr "Kai įkelta tiesiogiai į Fluxer"
+
+msgid "Whenever I am in a call"
+msgstr "Kai tik esu pokalbyje"
+
+msgid "While push-to-talk is on, your shortcut controls your microphone, so the mute button is disabled."
+msgstr "Kai įjungtas kalbėjimas paspaudus, mikrofoną valdo jūsų spartusis klavišas, todėl nutildymo mygtukas išjungtas."
+
+msgid "While this is on, Flaxative reads the names of the programs running on this computer every 15 seconds to look for OBS or XSplit. It is off until you turn it on."
+msgstr "Kai tai įjungta, Flaxative kas 15 sekundžių nuskaito šiame kompiuteryje veikiančių programų pavadinimus, ieškodama OBS arba XSplit. Tai išjungta, kol neįjungsite."
+
+msgid "Worn by {count}"
+msgstr "Naudoja: {count}"
+
+msgid "Ya like Jazz?"
+msgstr "Mėgsti džiazą?"
+
+msgid "Yesterday"
+msgstr "Vakar"
+
+msgid "You are about to transfer ownership of this community to {name}. This action is irreversible and you will lose all owner privileges."
+msgstr "Ketinate perduoti šios bendruomenės nuosavybę naudotojui {name}. Šis veiksmas negrįžtamas, ir prarasite visas savininko teises."
+
+msgid "You are not in any community yet."
+msgstr "Dar nesate jokioje bendruomenėje."
+
+msgid "You can change this once you're connected again."
+msgstr "Tai galėsite pakeisti, kai vėl prisijungsite."
+
+msgid "You can pick a dark or light theme and change colors and quick CSS in "
+msgstr "Tamsią ar šviesią temą pasirinkti ir spalvas bei greitąjį CSS keisti galite skiltyje "
+
+msgid "You can try again now."
+msgstr "Dabar galite bandyti dar kartą."
+
+msgid "You can't wear a community tag on this instance."
+msgstr "Šiame serveryje negalite naudoti bendruomenės žymos."
+
+msgid "You don't have the permissions required to perform this action."
+msgstr "Neturite leidimų, reikalingų šiam veiksmui atlikti."
+
+msgid "You must enable 2FA on your account before requiring it for moderators."
+msgstr "Prieš reikalaudami 2FA iš moderatorių, turite įjungti 2FA savo paskyroje."
+
+msgid "You need Manage Community to change its tag."
+msgstr "Norėdami pakeisti bendruomenės žymą, turite turėti leidimą „Tvarkyti bendruomenę“."
+
+msgid "You need the \"Manage channels\" permission to edit these permissions."
+msgstr "Norėdami redaguoti šiuos leidimus, turite turėti leidimą „Tvarkyti kanalus“."
+
+msgid "You need the \"Manage roles\" permission to edit these permissions"
+msgstr "Norėdami redaguoti šiuos leidimus, turite turėti leidimą „Tvarkyti vaidmenis“"
+
+msgid "You need the \"Manage roles\" permission to edit these permissions."
+msgstr "Norėdami redaguoti šiuos leidimus, turite turėti leidimą „Tvarkyti vaidmenis“."
+
+msgid "You need two-factor authentication enabled to perform this action."
+msgstr "Norėdami atlikti šį veiksmą, turite įjungti dviejų veiksnių autentifikavimą."
+
+msgid "You're doing that too often. Try again in a moment."
+msgstr "Tai darote per dažnai. Bandykite dar kartą po akimirkos."
+
+msgid "You're doing that too often. Try again {when}."
+msgstr "Tai darote per dažnai. Bandykite dar kartą {when}."
+
+msgid "You're not a member of that community any more."
+msgstr "Jūs nebe tos bendruomenės narys."
+
+msgid "You're up to date"
+msgstr "Naudojate naujausią versiją"
+
+msgid "You're up to date — {current}"
+msgstr "Naudojate naujausią versiją – {current}"
+
+msgid "You've reached the end"
+msgstr "Pasiekėte pabaigą"
+
+msgid "You've reached the maximum number of communities you can join ({maxCount, plural, one {{max} community} other {{max} communities}}). Leave a community before joining another one."
+msgstr "Pasiekėte didžiausią bendruomenių, prie kurių galite prisijungti, skaičių ({maxCount, plural, one {{max} bendruomenė} few {{max} bendruomenės} many {{max} bendruomenės} other {{max} bendruomenių}}). Prieš prisijungdami prie kitos, išeikite iš kurios nors bendruomenės."
+
+msgid "You've reached the maximum number of personal name banners."
+msgstr "Pasiekėte didžiausią asmeninių vardo reklamjuosčių skaičių."
+
+msgid "You've reached the maximum of {maxChannels} category channels."
+msgstr "Pasiekėte didžiausią kategorijų kanalų skaičių: {maxChannels}."
+
+msgid "You've reached the maximum of {maxChannels} community channels."
+msgstr "Pasiekėte didžiausią bendruomenės kanalų skaičių: {maxChannels}."
+
+msgid "You've reached the maximum of {maxRoles} community roles."
+msgstr "Pasiekėte didžiausią bendruomenės vaidmenų skaičių: {maxRoles}."
+
+msgid "You've reached the maximum of {max} backgrounds. Remove one to add a new background."
+msgstr "Pasiekėte didžiausią fonų skaičių: {max}. Pašalinkite vieną, kad pridėtumėte naują foną."
+
+msgid "You've reached this voice channel's connection limit."
+msgstr "Pasiekėte šio balso kanalo prisijungimų limitą."
+
+msgid "Your banner"
+msgstr "Jūsų reklamjuostė"
+
+msgid "Your banner could not be loaded."
+msgstr "Nepavyko įkelti jūsų reklamjuostės."
+
+msgid "Your banner, animated"
+msgstr "Jūsų reklamjuostė, animuota"
+
+msgid "Your camera is being used by another app. Close it and try again."
+msgstr "Jūsų kamerą naudoja kita programa. Uždarykite ją ir bandykite dar kartą."
+
+msgid "Your camera was disconnected."
+msgstr "Jūsų kamera buvo atjungta."
+
+msgid "Your community profile couldn't be loaded."
+msgstr "Nepavyko įkelti jūsų bendruomenės profilio."
+
+msgid "Your desktop didn't set up system-wide shortcuts."
+msgstr "Jūsų darbalaukis nenustatė visos sistemos sparčiųjų klavišų."
+
+msgid "Your desktop does not report a reduced motion preference, so use the switch below."
+msgstr "Jūsų darbalaukis nepraneša apie sumažinto judesio nuostatą, todėl naudokite žemiau esantį jungiklį."
+
+msgid "Your desktop has no system tray. On GNOME, install the AppIndicator extension."
+msgstr "Jūsų darbalaukis neturi sistemos dėklo. GNOME aplinkoje įdiekite AppIndicator plėtinį."
+
+msgid "Your desktop runs these shortcuts even while {productName} is not focused."
+msgstr "Jūsų darbalaukis vykdo šiuos sparčiuosius klavišus net tada, kai {productName} neaktyvus."
+
+msgid "Your flag shows where communities show flag banners."
+msgstr "Jūsų vėliava rodoma ten, kur bendruomenės rodo vėliavų reklamjuostes."
+
+msgid "Your instance doesn't allow personal banners on your account right now. It isn't shown anywhere."
+msgstr "Jūsų serveris šiuo metu neleidžia asmeninių reklamjuosčių jūsų paskyroje. Ji niekur nerodoma."
+
+msgid "Your new banner replaces this one in every community where you wear it."
+msgstr "Jūsų nauja reklamjuostė pakeis šią kiekvienoje bendruomenėje, kurioje ją naudojate."
+
+msgid "Your odds of landing on this particular loading quote were 1 in 40."
+msgstr "Tikimybė pamatyti būtent šią įkėlimo citatą buvo 1 iš 40."
+
+msgid "Your old banner is still being removed. Try again in a moment."
+msgstr "Jūsų senoji reklamjuostė vis dar šalinama. Bandykite dar kartą po akimirkos."
+
+msgid "Your password was changed. This account signs in with a security key, which this app cannot use yet: sign in with your new password in the web app, or on a device where your security key works."
+msgstr "Jūsų slaptažodis pakeistas. Ši paskyra prisijungia saugos raktu, kurio ši programėlė dar negali naudoti: prisijunkite nauju slaptažodžiu žiniatinklio programėlėje arba įrenginyje, kuriame jūsų saugos raktas veikia."
+
+msgid "Your screen share stops and does not come back by itself: share again after the restart."
+msgstr "Jūsų ekrano bendrinimas sustos ir savaime neatsinaujins: po paleidimo iš naujo bendrinkite dar kartą."
+
+msgid "Your session has expired. Log in again."
+msgstr "Jūsų sesija baigėsi. Prisijunkite dar kartą."
+
+msgid "Your settings could not be read or updated, so nothing you change now will be saved, and if you sign in again you will have to sign in at the next start too. Flaxative will try again the next time it starts."
+msgstr "Nepavyko perskaityti ar atnaujinti jūsų nustatymų, todėl niekas, ką dabar pakeisite, nebus išsaugota, o jei prisijungsite dar kartą, turėsite prisijungti ir kito paleidimo metu. Flaxative bandys dar kartą kitą kartą paleidus."
+
+msgid "Your settings file could not be read, so changes to settings and to your list of accounts won't be saved this time, and an account you add won't be kept. Flaxative will try again the next time it starts."
+msgstr "Nepavyko perskaityti jūsų nustatymų failo, todėl šį kartą nustatymų ir paskyrų sąrašo pakeitimai nebus išsaugoti, o pridėta paskyra nebus išlaikyta. Flaxative bandys dar kartą kitą kartą paleidus."
+
+msgid "Yours"
+msgstr "Jūsų"
+
+msgid "[system message]"
+msgstr "[sistemos žinutė]"
+
+msgid "a hostname, e.g. example.com"
+msgstr "serverio pavadinimas, pvz., example.com"
+
+msgid "asc or desc"
+msgstr "asc arba desc"
+
+msgid "community guidelines"
+msgstr "bendruomenės gairėms"
+
+msgid "decorations"
+msgstr "dekoracijos"
+
+msgid "discrete"
+msgstr "diskretusis"
+
+msgid "embed"
+msgstr "įterptas turinys"
+
+msgid "exclude a hostname, e.g. example.com"
+msgstr "išskirti serverio pavadinimą, pvz., example.com"
+
+msgid "exclude image, video, link, file, embed, sound, poll, sticker, or forward"
+msgstr "išskirti image, video, link, file, embed, sound, poll, sticker arba forward"
+
+msgid "from <0>{guildName}</0>"
+msgstr "iš <0>{guildName}</0>"
+
+msgid "image, video, link, file, embed, sound, poll, sticker, or forward"
+msgstr "image, video, link, file, embed, sound, poll, sticker arba forward"
+
+msgid "in a few seconds"
+msgstr "po kelių sekundžių"
+
+msgid "integrated"
+msgstr "integruotasis"
+
+msgid "irreversible"
+msgstr "negrįžtamas"
+
+msgid "native title bar"
+msgstr "sistemos pavadinimo juosta"
+
+msgid "now"
+msgstr "dabar"
+
+msgid "the call"
+msgstr "pokalbį"
+
+msgid "the instance advertises an unusable gateway URL: {0}"
+msgstr "serveris skelbia netinkamą šliuzo URL: {0}"
+
+msgid "the instance's endpoints are not known"
+msgstr "serverio galiniai taškai nežinomi"
+
+msgid "timestamp or relevance"
+msgstr "timestamp arba relevance"
+
+msgid "title bar"
+msgstr "pavadinimo juosta"
+
+msgid "today"
+msgstr "šiandien"
+
+msgid "tomorrow"
+msgstr "rytoj"
+
+msgid "too many requests right now."
+msgstr "šiuo metu per daug užklausų."
+
+msgid "true or false"
+msgstr "true arba false"
+
+msgid "unknown type"
+msgstr "nežinomas tipas"
+
+msgid "user, bot, or webhook"
+msgstr "user, bot arba webhook"
+
+msgid "whole system"
+msgstr "visa sistema"
+
+msgid "window buttons"
+msgstr "lango mygtukai"
+
+msgid "{appName} - Unread messages"
+msgstr "{appName} – neperskaitytos žinutės"
+
+msgid "{appName} - Unread messages: {count}"
+msgstr "{appName} – neperskaitytos žinutės: {count}"
+
+msgid "{author} in #{name}"
+msgstr "{author} kanale #{name}"
+
+msgid "{author}: "
+msgstr "{author}: "
+
+msgid "{channel} {product} {version} ({commit})"
+msgstr "{channel} {product} {version} ({commit})"
+
+msgid "{codec} (software encoder)"
+msgstr "{codec} (programinis kodavimo įrenginys)"
+
+msgid "{community} doesn't show flag banners. Members here see the banner below instead."
+msgstr "{community} nerodo vėliavų reklamjuosčių. Nariai čia vietoj jų mato žemiau esančią reklamjuostę."
+
+msgid "{community} doesn't show members' own banners. Members here see the banner below instead."
+msgstr "{community} nerodo narių nuosavų reklamjuosčių. Nariai čia vietoj jų mato žemiau esančią reklamjuostę."
+
+msgid "{count, plural, =0 {No one is in voice} one {# person is in voice} other {# people are in voice}}"
+msgstr "{count, plural, =0 {Balso kanale nieko nėra} one {Balso kanale yra # žmogus} few {Balso kanale yra # žmonės} many {Balso kanale yra # žmogaus} other {Balso kanale yra # žmonių}}"
+
+msgid "{count, plural, =1 {[1 attachment]} other {[# attachments]}}"
+msgstr "{count, plural, =1 {[1 priedas]} one {[# priedas]} few {[# priedai]} many {[# priedo]} other {[# priedų]}}"
+
+msgid "{count, plural, =1 {[embed]} other {[# embeds]}}"
+msgstr "{count, plural, =1 {[įterptas turinys]} one {[# įterptas turinys]} few {[# įterpti turiniai]} many {[# įterpto turinio]} other {[# įterptų turinių]}}"
+
+msgid "{count, plural, =1 {[sticker]} other {[# stickers]}}"
+msgstr "{count, plural, =1 {[lipdukas]} one {[# lipdukas]} few {[# lipdukai]} many {[# lipduko]} other {[# lipdukų]}}"
+
+msgid "{count, plural, one {# application} other {# applications}}"
+msgstr "{count, plural, one {# programa} few {# programos} many {# programos} other {# programų}}"
+
+msgid "{count, plural, one {# channel permission} other {# channel permissions}} for roles the template doesn't have"
+msgstr "{count, plural, one {# kanalo leidimas} few {# kanalo leidimai} many {# kanalo leidimo} other {# kanalo leidimų}} vaidmenims, kurių šablone nėra"
+
+msgid "{count, plural, one {# channel permission} other {# channel permissions}} for single members"
+msgstr "{count, plural, one {# kanalo leidimas} few {# kanalo leidimai} many {# kanalo leidimo} other {# kanalo leidimų}} atskiriems nariams"
+
+msgid "{count, plural, one {# channel permission} other {# channel permissions}} past the limit of one channel"
+msgstr "{count, plural, one {# kanalo leidimas} few {# kanalo leidimai} many {# kanalo leidimo} other {# kanalo leidimų}} viršija vieno kanalo limitą"
+
+msgid "{count, plural, one {# channel} other {# channels}} of a type Fluxer doesn't have: {listed}"
+msgstr "{count, plural, one {# kanalas} few {# kanalai} many {# kanalo} other {# kanalų}}, kurių tipo Fluxer neturi: {listed}"
+
+msgid "{count, plural, one {# channel} other {# channels}} past Fluxer's limit of {limit}"
+msgstr "{count, plural, one {# kanalas} few {# kanalai} many {# kanalo} other {# kanalų}} viršija Fluxer limitą ({limit})"
+
+msgid "{count, plural, one {# channel} other {# channels}} placed outside any category"
+msgstr "{count, plural, one {# kanalas} few {# kanalai} many {# kanalo} other {# kanalų}} už bet kurios kategorijos ribų"
+
+msgid "{count, plural, one {# community blocks this banner and was skipped.} other {# communities block this banner and were skipped.}}"
+msgstr "{count, plural, one {# bendruomenė blokuoja šią reklamjuostę ir buvo praleista.} few {# bendruomenės blokuoja šią reklamjuostę ir buvo praleistos.} many {# bendruomenės blokuoja šią reklamjuostę ir buvo praleista.} other {# bendruomenių blokuoja šią reklamjuostę ir buvo praleista.}}"
+
+msgid "{count, plural, one {# day ago} other {# days ago}}"
+msgstr "{count, plural, one {prieš # dieną} few {prieš # dienas} many {prieš # dienos} other {prieš # dienų}}"
+
+msgid "{count, plural, one {# doesn't show banners from other communities.} other {# don't show banners from other communities.}}"
+msgstr "{count, plural, one {# bendruomenė nerodo reklamjuosčių iš kitų bendruomenių.} few {# bendruomenės nerodo reklamjuosčių iš kitų bendruomenių.} many {# bendruomenės nerodo reklamjuosčių iš kitų bendruomenių.} other {# bendruomenių nerodo reklamjuosčių iš kitų bendruomenių.}}"
+
+msgid "{count, plural, one {# doesn't show members' own banners; your banner below shows there.} other {# don't show members' own banners; your banner below shows there.}}"
+msgstr "{count, plural, one {# bendruomenė nerodo narių nuosavų reklamjuosčių; ten rodoma žemiau esanti jūsų reklamjuostė.} few {# bendruomenės nerodo narių nuosavų reklamjuosčių; ten rodoma žemiau esanti jūsų reklamjuostė.} many {# bendruomenės nerodo narių nuosavų reklamjuosčių; ten rodoma žemiau esanti jūsų reklamjuostė.} other {# bendruomenių nerodo narių nuosavų reklamjuosčių; ten rodoma žemiau esanti jūsų reklamjuostė.}}"
+
+msgid "{count, plural, one {# entry} other {# entries}} that couldn't be read"
+msgstr "{count, plural, one {# įrašas, kurio} few {# įrašai, kurių} many {# įrašo, kurių} other {# įrašų, kurių}} nepavyko perskaityti"
+
+msgid "{count, plural, one {# month ago} other {# months ago}}"
+msgstr "{count, plural, one {prieš # mėnesį} few {prieš # mėnesius} many {prieš # mėnesio} other {prieš # mėnesių}}"
+
+msgid "{count, plural, one {# name} other {# names}} shortened to 100 characters"
+msgstr "{count, plural, one {# pavadinimas sutrumpintas} few {# pavadinimai sutrumpinti} many {# pavadinimo sutrumpinta} other {# pavadinimų sutrumpinta}} iki 100 simbolių"
+
+msgid "{count, plural, one {# permission value} other {# permission values}} that couldn't be read (read as none)"
+msgstr "{count, plural, one {# leidimo reikšmė, kurios} few {# leidimo reikšmės, kurių} many {# leidimo reikšmės, kurių} other {# leidimo reikšmių, kurių}} nepavyko perskaityti (laikoma, kad leidimų nėra)"
+
+msgid "{count, plural, one {# role} other {# roles}} past Fluxer's limit of {limit}"
+msgstr "{count, plural, one {# vaidmuo} few {# vaidmenys} many {# vaidmens} other {# vaidmenų}} viršija Fluxer limitą ({limit})"
+
+msgid "{count, plural, one {# second ago} other {# seconds ago}}"
+msgstr "{count, plural, one {prieš # sekundę} few {prieš # sekundes} many {prieš # sekundės} other {prieš # sekundžių}}"
+
+msgid "{count, plural, one {# stage channel} other {# stage channels}} will be created as voice channels"
+msgstr "{count, plural, one {# scenos kanalas bus sukurtas kaip balso kanalas} few {# scenos kanalai bus sukurti kaip balso kanalai} many {# scenos kanalo bus sukurta kaip balso kanalai} other {# scenos kanalų bus sukurta kaip balso kanalai}}"
+
+msgid "{count, plural, one {# topic} other {# topics}} shortened"
+msgstr "{count, plural, one {# tema sutrumpinta} few {# temos sutrumpintos} many {# temos sutrumpinta} other {# temų sutrumpinta}}"
+
+msgid "{count, plural, one {# unknown permission} other {# unknown permissions}}"
+msgstr "{count, plural, one {# nežinomas leidimas} few {# nežinomi leidimai} many {# nežinomo leidimo} other {# nežinomų leidimų}}"
+
+msgid "{count, plural, one {# week ago} other {# weeks ago}}"
+msgstr "{count, plural, one {prieš # savaitę} few {prieš # savaites} many {prieš # savaitės} other {prieš # savaičių}}"
+
+msgid "{count, plural, one {# year ago} other {# years ago}}"
+msgstr "{count, plural, one {prieš # metus} few {prieš # metus} many {prieš # metų} other {prieš # metų}}"
+
+msgid "{count, plural, one {Applied in # community.} other {Applied in # communities.}}"
+msgstr "{count, plural, one {Pritaikyta # bendruomenėje.} few {Pritaikyta # bendruomenėse.} many {Pritaikyta # bendruomenės.} other {Pritaikyta # bendruomenių.}}"
+
+msgid "{count, plural, one {For # day} other {For # days}}"
+msgstr "{count, plural, one {# dienai} few {# dienoms} many {# dienos} other {# dienų}}"
+
+msgid "{count, plural, one {For # hour} other {For # hours}}"
+msgstr "{count, plural, one {# valandai} few {# valandoms} many {# valandos} other {# valandų}}"
+
+msgid "{count, plural, one {For # minute} other {For # minutes}}"
+msgstr "{count, plural, one {# minutei} few {# minutėms} many {# minutės} other {# minučių}}"
+
+msgid "{count, plural, one {Not applied: # community blocks this banner.} other {Not applied: # communities block this banner.}}"
+msgstr "{count, plural, one {Nepritaikyta: # bendruomenė blokuoja šią reklamjuostę.} few {Nepritaikyta: # bendruomenės blokuoja šią reklamjuostę.} many {Nepritaikyta: # bendruomenės blokuoja šią reklamjuostę.} other {Nepritaikyta: # bendruomenių blokuoja šią reklamjuostę.}}"
+
+msgid "{count, plural, one {in # day} other {in # days}}"
+msgstr "{count, plural, one {po # dienos} few {po # dienų} many {po # dienos} other {po # dienų}}"
+
+msgid "{count, plural, one {in # month} other {in # months}}"
+msgstr "{count, plural, one {po # mėnesio} few {po # mėnesių} many {po # mėnesio} other {po # mėnesių}}"
+
+msgid "{count, plural, one {in # week} other {in # weeks}}"
+msgstr "{count, plural, one {po # savaitės} few {po # savaičių} many {po # savaitės} other {po # savaičių}}"
+
+msgid "{count, plural, one {in # year} other {in # years}}"
+msgstr "{count, plural, one {po # metų} few {po # metų} many {po # metų} other {po # metų}}"
+
+msgid "{count} simulcast: {sizes}"
+msgstr "simulcast ({count}): {sizes}"
+
+msgid "{days, plural, one {Your invite link expires in {formatted} day.} other {Your invite link expires in {formatted} days.}}"
+msgstr "{days, plural, one {Jūsų kvietimo nuoroda nustos galioti po {formatted} dienos.} few {Jūsų kvietimo nuoroda nustos galioti po {formatted} dienų.} many {Jūsų kvietimo nuoroda nustos galioti po {formatted} dienos.} other {Jūsų kvietimo nuoroda nustos galioti po {formatted} dienų.}}"
+
+msgid "{formatted} {count, plural, one {character} other {characters}} pasted"
+msgstr "{formatted} {count, plural, one {simbolis įklijuotas} few {simboliai įklijuoti} many {simbolio įklijuota} other {simbolių įklijuota}}"
+
+msgid "{hours, plural, one {Your invite link expires in {formatted} hour.} other {Your invite link expires in {formatted} hours.}}"
+msgstr "{hours, plural, one {Jūsų kvietimo nuoroda nustos galioti po {formatted} valandos.} few {Jūsų kvietimo nuoroda nustos galioti po {formatted} valandų.} many {Jūsų kvietimo nuoroda nustos galioti po {formatted} valandos.} other {Jūsų kvietimo nuoroda nustos galioti po {formatted} valandų.}}"
+
+msgid "{hours, plural, one {in # hour} other {in # hours}}"
+msgstr "{hours, plural, one {po # valandos} few {po # valandų} many {po # valandos} other {po # valandų}}"
+
+msgid "{hours} hr"
+msgstr "{hours} val."
+
+msgid "{hours} hr {minutes} min"
+msgstr "{hours} val. {minutes} min."
+
+msgid "{minutes, plural, one {Your invite link expires in {formatted} minute.} other {Your invite link expires in {formatted} minutes.}}"
+msgstr "{minutes, plural, one {Jūsų kvietimo nuoroda nustos galioti po {formatted} minutės.} few {Jūsų kvietimo nuoroda nustos galioti po {formatted} minučių.} many {Jūsų kvietimo nuoroda nustos galioti po {formatted} minutės.} other {Jūsų kvietimo nuoroda nustos galioti po {formatted} minučių.}}"
+
+msgid "{minutes, plural, one {in # minute} other {in # minutes}}"
+msgstr "{minutes, plural, one {po # minutės} few {po # minučių} many {po # minutės} other {po # minučių}}"
+
+msgid "{minutes} min"
+msgstr "{minutes} min."
+
+msgid "{minutes} min {rest} sec"
+msgstr "{minutes} min. {rest} sek."
+
+msgid "{names} and {remainingCount} more"
+msgstr "{names} ir dar {remainingCount}"
+
+msgid "{name} ({kind})"
+msgstr "{name} ({kind})"
+
+msgid "{name} ({kind}, display)"
+msgstr "{name} ({kind}, ekranas)"
+
+msgid "{name} joined"
+msgstr "{name} prisijungė"
+
+msgid "{name} left"
+msgstr "{name} išėjo"
+
+msgid "{name}, hardware"
+msgstr "{name}, aparatinis"
+
+msgid "{name}, software"
+msgstr "{name}, programinis"
+
+msgid "{number} of {cap}"
+msgstr "{number} iš {cap}"
+
+msgid "{productName} can ask your desktop to run its shortcuts while {productName} is not focused. Your desktop asks you to confirm and lets you pick the keys."
+msgstr "{productName} gali paprašyti darbalaukio vykdyti savo sparčiuosius klavišus, kai {productName} neaktyvus. Darbalaukis paprašys patvirtinti ir leis pasirinkti klavišus."
+
+msgid "{productName} can no longer read your keyboard, so it listens for shortcuts through X11 instead."
+msgstr "{productName} nebegali skaityti jūsų klaviatūros, todėl sparčiųjų klavišų klausosi per X11."
+
+msgid "{productName} can no longer read your keyboard, so your desktop's shortcuts are used instead."
+msgstr "{productName} nebegali skaityti jūsų klaviatūros, todėl vietoj to naudojami darbalaukio spartieji klavišai."
+
+msgid "{productName} can no longer read your keyboard. Shortcuts only work while {productName} is focused."
+msgstr "{productName} nebegali skaityti jūsų klaviatūros. Spartieji klavišai veikia tik tada, kai {productName} yra aktyvus."
+
+msgid "{productName} can register its shortcuts with Hyprland so they run while {productName} is not focused. You then bind the keys in your Hyprland config."
+msgstr "{productName} gali užregistruoti savo sparčiuosius klavišus Hyprland, kad jie veiktų, kai {productName} neaktyvus. Tada klavišus priskirkite Hyprland konfigūracijoje."
+
+msgid "{productName} can't replace itself where it is. Replace it with the downloaded file."
+msgstr "{productName} negali pakeisti savęs ten, kur yra. Pakeiskite jį atsisiųstu failu."
+
+msgid "{productName} could not install the update. Try again from the update button."
+msgstr "{productName} nepavyko įdiegti naujinimo. Bandykite dar kartą naujinimo mygtuku."
+
+msgid "{productName} could not reach the update service. Check your connection and try again."
+msgstr "{productName} nepavyko pasiekti naujinimų tarnybos. Patikrinkite ryšį ir bandykite dar kartą."
+
+msgid "{productName} registered its shortcuts with Hyprland. Bind them in your Hyprland config to use them while {productName} is not focused."
+msgstr "{productName} užregistravo savo sparčiuosius klavišus Hyprland. Priskirkite juos Hyprland konfigūracijoje, kad galėtumėte naudoti, kai {productName} neaktyvus."
+
+msgid "{productName} restarts on {version} and puts you back in {channel}."
+msgstr "{productName} pasileis iš naujo su versija {version} ir grąžins jus į {channel}."
+
+msgid "{productName} spotted a possible raid here. Invites are paused — try again later."
+msgstr "{productName} čia pastebėjo galimą reidą. Kvietimai pristabdyti – bandykite vėliau."
+
+msgid "{productName} {version} is downloaded"
+msgstr "{productName} {version} atsisiųsta"
+
+msgid "{received} of {published}"
+msgstr "{received} iš {published}"
+
+msgid "{remaining} characters left"
+msgstr "Liko simbolių: {remaining}"
+
+msgid "{requestedLabel} could not start: {reason}. Using {effectiveLabel} instead."
+msgstr "Nepavyko paleisti {requestedLabel}: {reason}. Vietoj to naudojama {effectiveLabel}."
+
+msgid "{resolvedName}'s Group"
+msgstr "{resolvedName} grupė"
+
+msgid "{seconds, plural, one {# second ago} other {# seconds ago}}"
+msgstr "{seconds, plural, one {prieš # sekundę} few {prieš # sekundes} many {prieš # sekundės} other {prieš # sekundžių}}"
+
+msgid "{seconds, plural, one {Your invite link expires in {formatted} second.} other {Your invite link expires in {formatted} seconds.}}"
+msgstr "{seconds, plural, one {Jūsų kvietimo nuoroda nustos galioti po {formatted} sekundės.} few {Jūsų kvietimo nuoroda nustos galioti po {formatted} sekundžių.} many {Jūsų kvietimo nuoroda nustos galioti po {formatted} sekundės.} other {Jūsų kvietimo nuoroda nustos galioti po {formatted} sekundžių.}}"
+
+msgid "{seconds, plural, one {in # second} other {in # seconds}}"
+msgstr "{seconds, plural, one {po # sekundės} few {po # sekundžių} many {po # sekundės} other {po # sekundžių}}"
+
+msgid "{seconds, plural, other {Too many sign-in attempts. Try again in # seconds.}}"
+msgstr "{seconds, plural, one {Per daug bandymų prisijungti. Bandykite dar kartą po # sekundės.} few {Per daug bandymų prisijungti. Bandykite dar kartą po # sekundžių.} many {Per daug bandymų prisijungti. Bandykite dar kartą po # sekundės.} other {Per daug bandymų prisijungti. Bandykite dar kartą po # sekundžių.}}"
+
+msgid "{seconds, plural, other {You're doing that too often. Try again in # seconds.}}"
+msgstr "{seconds, plural, one {Tai darote per dažnai. Bandykite dar kartą po # sekundės.} few {Tai darote per dažnai. Bandykite dar kartą po # sekundžių.} many {Tai darote per dažnai. Bandykite dar kartą po # sekundės.} other {Tai darote per dažnai. Bandykite dar kartą po # sekundžių.}}"
+
+msgid "{seconds} sec"
+msgstr "{seconds} sek."
+
+msgid "{sent} of {total}"
+msgstr "{sent} iš {total}"
+
+msgid "{size}, {decoded} decoded of {received} received"
+msgstr "{size}, iškoduota {decoded} iš {received} gautų"
+
+msgid "{tooltip} — click to install {version} now"
+msgstr "{tooltip} – spustelėkite, kad įdiegtumėte {version} dabar"
+
+msgid "∞ No limit"
+msgstr "∞ Be limito"

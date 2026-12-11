@@ -1,0 +1,8 @@
+Reset password
+Instance: fluxer.forked.io
+Paste the password reset link an admin of this instance gave you.
+Reset link
+https://
+Continue
+Use your recovery kit
+Back to sign-in

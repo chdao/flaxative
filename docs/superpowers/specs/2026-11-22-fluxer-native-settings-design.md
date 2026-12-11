@@ -351,7 +351,9 @@ string is a literal copied from the original's English source. Translating means
 extracting several thousand strings, loading the original's catalogues (44 locales),
 plural and number rules, regional formats, right-to-left layout for `ar` and `he`, and
 fonts that cover the scripts. Spellcheck goes with it because it needs the same per-locale
-data (Hunspell dictionaries) and a text input that can draw squiggles.
+data (Hunspell dictionaries) and a text input that can draw squiggles. Built: spec
+`2026-12-06-flaxative-i18n-design.md`, plan `2026-12-06-flaxative-i18n.md`, acceptance
+`docs/acceptance/i18n.md` (#1240).
 
 **18 — Theme files and sharing.** What replaces custom CSS. The web client's themes are
 CSS strings applied to a DOM; an iced application has no selectors, no cascade and no

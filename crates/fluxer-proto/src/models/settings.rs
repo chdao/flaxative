@@ -46,8 +46,6 @@ impl UserSettings {
     pub const NOT_READ: &'static [&'static str] = &[
         // Bitfield of settings flags; nothing in the original's settings reads it.
         "flags",
-        // The interface language and regional format are out of scope (spec §4.2).
-        "regional_format",
         // Guild folders are the guild rail's, not a setting of this sub-project.
         "guild_folders",
         // Sensitive media filters: out of scope (spec §4.2).
@@ -103,6 +101,18 @@ impl UserSettings {
     #[must_use]
     pub fn locale(&self) -> Option<&str> {
         self.0.get("locale")?.as_str()
+    }
+
+    /// `regional_format`: how dates, times and numbers are written. `null`, missing, not a
+    /// string or not of the server's pattern ([`RegionalFormat::PATTERN`]) reads as
+    /// [`RegionalFormat::SameAsLanguage`], the server's default (`UserSettings.ts:244`).
+    #[must_use]
+    pub fn regional_format(&self) -> RegionalFormat {
+        self.0
+            .get("regional_format")
+            .and_then(Value::as_str)
+            .and_then(RegionalFormat::from_wire)
+            .unwrap_or_default()
     }
 
     /// `time_format`. [`TimeFormat::Auto`] when missing or out of range.
@@ -405,6 +415,86 @@ impl UserSettings {
     }
 }
 
+/// `regional_format`: the locale dates, times and numbers are written in
+/// (`fork:packages/schema/src/primitives/LocaleSchema.ts:61-67`,
+/// `fork:packages/constants/src/Locales.ts:77-78`). On the wire `null`, `"system"` or a tag
+/// such as `"fr-CA"`.
+#[derive(Clone, Debug, Default, PartialEq, Eq, Hash)]
+pub enum RegionalFormat {
+    /// `null`: "Same as language", the interface language's format.
+    #[default]
+    SameAsLanguage,
+    /// `"system"`: "System format", the device's locale.
+    System,
+    /// A tag of the server's pattern (`"fr-CA"`, `"es-419"`).
+    Tag(String),
+}
+
+impl RegionalFormat {
+    /// `REGIONAL_FORMAT_PATTERN`, as the server checks it: `"system"`, or two or three
+    /// lowercase ASCII letters, `-`, then two uppercase ASCII letters or three digits.
+    pub const PATTERN: &'static str = r"^(?:system|[a-z]{2,3}-(?:[A-Z]{2}|\d{3}))$";
+
+    /// `REGIONAL_FORMAT_SYSTEM`.
+    pub const SYSTEM: &'static str = "system";
+
+    /// The format a non-null wire value names; `None` when it does not match
+    /// [`PATTERN`](Self::PATTERN) (the server refuses it).
+    #[must_use]
+    pub fn from_wire(value: &str) -> Option<Self> {
+        if value == Self::SYSTEM {
+            return Some(Self::System);
+        }
+        Self::is_tag(value).then(|| Self::Tag(value.to_owned()))
+    }
+
+    /// The wire value: `None` for `null`.
+    #[must_use]
+    pub fn to_wire(&self) -> Option<&str> {
+        match self {
+            Self::SameAsLanguage => None,
+            Self::System => Some(Self::SYSTEM),
+            Self::Tag(tag) => Some(tag.as_str()),
+        }
+    }
+
+    /// Whether `value` is the tag part of [`PATTERN`](Self::PATTERN).
+    fn is_tag(value: &str) -> bool {
+        let Some((language, region)) = value.split_once('-') else {
+            return false;
+        };
+        (2..=3).contains(&language.len())
+            && language.bytes().all(|byte| byte.is_ascii_lowercase())
+            && match region.len() {
+                2 => region.bytes().all(|byte| byte.is_ascii_uppercase()),
+                3 => region.bytes().all(|byte| byte.is_ascii_digit()),
+                _ => false,
+            }
+    }
+}
+
+impl Serialize for RegionalFormat {
+    fn serialize<S: Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        self.to_wire().serialize(serializer)
+    }
+}
+
+/// `null` is [`RegionalFormat::SameAsLanguage`]; a string that does not match the pattern is
+/// an error (as the server's schema refuses it).
+impl<'de> Deserialize<'de> for RegionalFormat {
+    fn deserialize<D: Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        match Option::<String>::deserialize(deserializer)? {
+            None => Ok(Self::SameAsLanguage),
+            Some(value) => Self::from_wire(&value).ok_or_else(|| {
+                serde::de::Error::invalid_value(
+                    serde::de::Unexpected::Str(&value),
+                    &"null, \"system\" or a tag such as \"fr-CA\"",
+                )
+            }),
+        }
+    }
+}
+
 /// When spoilers are revealed (`render_spoilers`, `RenderSpoilers` in
 /// `fork:packages/constants/src/UserConstants.ts:258-262`).
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash)]
@@ -454,6 +544,13 @@ impl<'de> Deserialize<'de> for RenderSpoilers {
             serde::de::Error::invalid_value(serde::de::Unexpected::Unsigned(value), &"0, 1 or 2")
         })
     }
+}
+
+/// A present `regional_format` member, `null` included, is `Some`.
+fn regional_format_member<'de, D: Deserializer<'de>>(
+    deserializer: D,
+) -> Result<Option<RegionalFormat>, D::Error> {
+    RegionalFormat::deserialize(deserializer).map(Some)
 }
 
 /// Body of `PATCH /users/@me/settings` (`UserSettingsUpdateRequest`,
@@ -528,6 +625,17 @@ pub struct UserSettingsPatch {
     pub afk_timeout: Option<u32>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub theme: Option<Theme>,
+    /// The interface language, one of the original's 44 codes (`"fr"`, `"en-US"`; the
+    /// server refuses others, `LocaleSchema`).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub locale: Option<String>,
+    /// `Some(RegionalFormat::SameAsLanguage)` sends `null`.
+    #[serde(
+        default,
+        deserialize_with = "regional_format_member",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub regional_format: Option<RegionalFormat>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub time_format: Option<TimeFormat>,
     #[serde(default, skip_serializing_if = "Option::is_none")]

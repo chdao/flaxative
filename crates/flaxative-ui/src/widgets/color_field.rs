@@ -23,6 +23,7 @@
 //! saturation/brightness area, a hue slider and "Reset" (to 0), 8 px under the field. The
 //! original has no preset swatches; neither has this one.
 
+use flaxative_i18n::{msg, t};
 use iced::advanced::widget::{Tree, tree};
 use iced::advanced::{Clipboard, Layout, Shell, Widget, layout, renderer};
 use iced::widget::{
@@ -34,6 +35,7 @@ use iced::{
 };
 
 use crate::Element;
+use crate::screens::login::centred;
 use crate::theme::Theme;
 use crate::theme::fonts::{FONT_MONO, FONT_SANS_MEDIUM};
 use crate::theme::icons::{self, IconName};
@@ -42,16 +44,16 @@ use crate::theme::palette::mix;
 use crate::widgets::stateful::Stateful;
 
 /// `TYPE_A_COLOR_HEX_RGB_HSL_OR_NAME_DESCRIPTOR`, the default description.
-pub const DESCRIPTION: &str = "Type a color (hex, rgb(), hsl(), or name) or use the picker.";
+pub const DESCRIPTION: &str = msg!("Type a color (hex, rgb(), hsl(), or name) or use the picker.");
 /// The error under an invalid entry.
 pub const INVALID: &str =
-    "That doesn't look like a valid color. Try hex, rgb(), hsl(), or a CSS color name.";
+    msg!("That doesn't look like a valid color. Try hex, rgb(), hsl(), or a CSS color name.");
 /// The input's placeholder.
-pub const PLACEHOLDER: &str = "#000000, rgb(...), red";
+pub const PLACEHOLDER: &str = msg!("#000000, rgb(...), red");
 /// The picker's reset button.
-pub const RESET: &str = "Reset";
+pub const RESET: &str = msg!("Reset");
 /// `ROLE_COLOR_DESCRIPTOR`, the role editor's label.
-pub const ROLE_COLOR: &str = "Role color";
+pub const ROLE_COLOR: &str = msg!("Role color");
 /// `maxLength={64}`.
 pub const MAX_LENGTH: usize = 64;
 
@@ -393,7 +395,7 @@ pub fn view<'a, M: 'a>(value: u32, on_change: impl Fn(u32) -> M + 'a) -> ColorFi
         value,
         on_change: Box::new(on_change),
         label: None,
-        description: DESCRIPTION.to_owned(),
+        description: t(DESCRIPTION).to_owned(),
         disabled: false,
         reset: None,
     }
@@ -561,7 +563,7 @@ fn field_view<'x>(
     disabled: bool,
 ) -> Element<'x, Inner> {
     let error = state.error;
-    let mut input = iced_input(PLACEHOLDER, &state.draft)
+    let mut input = iced_input(t(PLACEHOLDER), &state.draft)
         .font(FONT_MONO)
         .size(TEXT_SIZE)
         .line_height(Pixels(LINE_HEIGHT))
@@ -652,7 +654,7 @@ fn field_view<'x>(
     .spacing(INPUT_GAP);
     if error {
         below = below.push(
-            text(INVALID)
+            text(t(INVALID))
                 .size(SMALL_SIZE)
                 .line_height(Pixels(SMALL_LINE_HEIGHT))
                 .style(|theme: &Theme| text::Style {
@@ -808,28 +810,22 @@ pub fn picker<'a, I: Clone + 'a>(
             })
         },
     );
-    let mut reset_button = button(
-        text(RESET)
-            .size(TEXT_SIZE)
-            .line_height(1.5)
-            .width(Fill)
-            .align_x(Center),
-    )
-    .width(Fill)
-    .height(RESET_HEIGHT)
-    .padding(0)
-    .style(|theme: &Theme, status| button::Style {
-        background: None,
-        text_color: if matches!(status, button::Status::Disabled) {
-            Color {
-                a: 0.6,
-                ..theme.colors().text_primary
-            }
-        } else {
-            theme.colors().text_primary
-        },
-        ..button::Style::default()
-    });
+    let mut reset_button = button(centred(text(t(RESET)).size(TEXT_SIZE).line_height(1.5)))
+        .width(Fill)
+        .height(RESET_HEIGHT)
+        .padding(0)
+        .style(|theme: &Theme, status| button::Style {
+            background: None,
+            text_color: if matches!(status, button::Status::Disabled) {
+                Color {
+                    a: 0.6,
+                    ..theme.colors().text_primary
+                }
+            } else {
+                theme.colors().text_primary
+            },
+            ..button::Style::default()
+        });
     let custom = value != PICKER_DEFAULT;
     if custom {
         reset_button = reset_button.on_press(reset);

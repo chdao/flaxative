@@ -1,0 +1,51 @@
+1
+staff
+Lobby
+general
+1
+news
+Hangout
+ada
+(2)
+Charlie
+relay
+Forked
+In voice chat
+Hangout / Forked
+Charlie
+Online
+Hangout
+Search messages
+ada
+ada
+Charlie
+relay
+Moderators — 1
+Charlie
+Online — 1
+ada
+heads down
+Offline — 1
+relay
+STREAMING MODE
+Gaming
+Smooth 30 FPS at up to 720p
+Screen share
+Sharp text at 720p, up to 30 FPS
+Custom
+Dial in your own numbers
+Capture desktop audio
+Audio sources: Entire system
+Audio settings
+Hide preview thumbnail
+Screen share settings
+CAPTURE
+Entire system audio
+None
+INCLUDE APPS
+Firefox
+mpv
+EXCLUDE FROM SYSTEM
+Firefox
+mpv
+Refresh audio sources
