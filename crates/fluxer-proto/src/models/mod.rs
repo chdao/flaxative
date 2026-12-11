@@ -91,7 +91,8 @@ pub use channel::{
 };
 pub use channel_admin::{
     AUTO_ARCHIVE_DURATIONS, CONTENT_WARNING_TEXT_MAX, ChannelPosition, ChannelUpdateRequest,
-    DEFAULT_AUTO_ARCHIVE_DURATION, FollowerStats, ForumTagRequest, OverwriteType,
+    DEFAULT_AUTO_ARCHIVE_DURATION, FollowerStats, ForumTagRequest, MESSAGE_RETENTION_CHOICES,
+    OverwriteType, is_message_retention,
 };
 pub use cosmetics::{
     AssetHash, CatalogueLimits, CosmeticFont, CosmeticsCatalogue, EverywhereAccepted,
@@ -133,7 +134,8 @@ pub use guild_tag::{
     is_enclosing_or_overlay, is_format_or_ignorable, is_mark, is_plausible_emoji,
 };
 pub use instance::{
-    CommunityGuidelines, Endpoints, RegistrationMode, RegistrationPolicy, SignUpParts, WellKnown,
+    CommunityGuidelines, Endpoints, FEATURE_MESSAGE_RETENTION, RegistrationMode,
+    RegistrationPolicy, SignUpParts, WellKnown,
 };
 pub use invite::{
     ChannelInviteCreate, InviteChannel, InviteGuild, InviteMetadata, InviteRecipient,

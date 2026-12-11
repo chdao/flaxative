@@ -22,6 +22,7 @@ pub mod overwrites;
 pub mod perm_spec;
 pub mod perms;
 pub mod reorder;
+pub mod retention;
 pub mod roles;
 pub mod sudo;
 
@@ -137,6 +138,9 @@ pub enum AdminAction {
     CloseSettings,
     /// The open tab's form and the unsaved-changes bar.
     Form(FormAction),
+    /// "Delete old messages" of [`Confirm::MessageRetention`]: the open Overview's save, which
+    /// turned message retention on or shortened it (#1589), sent as it is.
+    ConfirmRetention,
     /// The Roles tab.
     Role(RoleAction),
     /// The member menu rows and the moderation modals.

@@ -115,12 +115,16 @@ const CONTRACTS: &[Contract] = &[
             "disabled_operations",
         ],
         // Gateway state of the fork's `Guild` interface (READY / GUILD_CREATE).
-        not_in_spec: &["joined_at", "unavailable"]),
+        // `message_retention_seconds`: message retention (#1589), the fork's server half not
+        // in this spec snapshot yet.
+        not_in_spec: &["joined_at", "unavailable", "message_retention_seconds"]),
     contract!(Channel => "ChannelResponse",
         fixture: ("channel_text.json", ""),
         // `THREAD_CREATE` only (`ThreadDispatch.ts:26-39`); never written. `rich_name`: the
-        // fork's name with its custom emoji tokens, not in this spec snapshot yet.
-        not_modelled: &[], not_in_spec: &["newly_created", "rich_name"]),
+        // fork's name with its custom emoji tokens, and `message_retention_seconds` (#1589),
+        // not in this spec snapshot yet.
+        not_modelled: &[],
+        not_in_spec: &["newly_created", "rich_name", "message_retention_seconds"]),
     contract!(Message => "MessageResponseSchema",
         fixture: ("message_default.json", ""),
         not_modelled: &[], not_in_spec: &[]),
@@ -175,10 +179,12 @@ const CONTRACTS: &[Contract] = &[
     // Channel types (spec §18.3).
     contract!(Channel => "ChannelResponse",
         fixture: ("channel_forum.json", ""),
-        not_modelled: &[], not_in_spec: &["newly_created", "rich_name"]),
+        not_modelled: &[],
+        not_in_spec: &["newly_created", "rich_name", "message_retention_seconds"]),
     contract!(Channel => "ThreadChannelResponse",
         fixture: ("thread_private.json", ""),
-        not_modelled: &[], not_in_spec: &["newly_created", "rich_name"]),
+        not_modelled: &[],
+        not_in_spec: &["newly_created", "rich_name", "message_retention_seconds"]),
     contract!(ForumTag => "ForumTagResponse",
         fixture: ("channel_forum.json", "/available_tags/0"),
         not_modelled: &[], not_in_spec: &[]),
@@ -1541,6 +1547,7 @@ fn spec_contract_guild_admin_types() {
             sudo: totp.clone(),
             nameplate_flags: None,
             nameplate_flags_mask: None,
+            message_retention_seconds: None,
         }),
     );
     check(

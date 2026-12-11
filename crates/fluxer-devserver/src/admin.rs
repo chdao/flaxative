@@ -771,6 +771,9 @@ struct GuildPatch {
     nameplate_flags: Option<Value>,
     /// `nameplate_flags_mask` as sent (flag banners): which bits apply.
     nameplate_flags_mask: Option<Value>,
+    /// `message_retention_seconds` as sent, checked only on a server with message retention
+    /// (#1589; any other ignores the key).
+    message_retention_seconds: Option<Value>,
 }
 
 impl GuildPatch {
@@ -780,6 +783,7 @@ impl GuildPatch {
         let present = |key: &str| fields.get(key);
         patch.nameplate_flags = present("nameplate_flags").cloned();
         patch.nameplate_flags_mask = present("nameplate_flags_mask").cloned();
+        patch.message_retention_seconds = present(crate::message_retention::FIELD).cloned();
         if let Some(value) = present("name") {
             patch.set.push(("name", json!(name("name", value, 100)?)));
         }
@@ -1054,6 +1058,12 @@ impl World {
             Some(desired) => updated_features(&features, desired)?,
             None => features.clone(),
         };
+        let retention = match &patch.message_retention_seconds {
+            Some(value) if self.message_retention => {
+                Some(crate::message_retention::guild_value(value)?)
+            }
+            _ => None,
+        };
         // Members' own banners (`PersonalDisplaySwitch.prepare`): bit 0 only; the stored
         // value's other bits stay.
         let personal = self.cosmetics.personal_advertised();
@@ -1189,6 +1199,16 @@ impl World {
             }
         }
         properties["features"] = json!(features);
+        if let Some(retention) = retention {
+            properties[crate::message_retention::FIELD] = retention;
+        } else if self.message_retention
+            && let Some(properties) = properties.as_object_mut()
+        {
+            // Always present on a server with it, `null` included.
+            properties
+                .entry(crate::message_retention::FIELD)
+                .or_insert(Value::Null);
+        }
         if let Some((_, next)) = nameplate_flags {
             properties["nameplate_flags"] = json!(next);
         }
@@ -2393,6 +2413,25 @@ impl World {
         }
 
         safety_fields(fields, &mut channel)?;
+        if self.message_retention
+            && matches!(
+                kind,
+                GUILD_TEXT | GUILD_ANNOUNCEMENT | GUILD_VOICE | GUILD_FORUM | GUILD_MEDIA
+            )
+            && let Some(value) = fields.get(crate::message_retention::FIELD)
+        {
+            // #1589: `null` the community's, 0 off, else one of the choices.
+            channel[crate::message_retention::FIELD] =
+                crate::message_retention::channel_value(value)?;
+        }
+        if self.message_retention
+            && crate::message_retention::has_messages(kind)
+            && let Some(fields) = channel.as_object_mut()
+        {
+            fields
+                .entry(crate::message_retention::FIELD)
+                .or_insert(Value::Null);
+        }
         if matches!(
             kind,
             GUILD_TEXT | GUILD_ANNOUNCEMENT | GUILD_FORUM | GUILD_MEDIA

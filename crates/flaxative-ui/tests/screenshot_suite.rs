@@ -1798,6 +1798,33 @@ fn flag_banner_screens_are_in_the_suite_and_described() {
     assert!(missing.is_empty(), "no README row for: {missing:?}");
 }
 
+/// Message retention (#1589): community settings → Overview and #general's Overview with
+/// "Message retention", and the "Delete old messages?" confirm, Dark and Light. They run on an instance whose discovery document has
+/// `features.message_retention`; every other screen runs without it, so no existing golden
+/// changed.
+const RETENTION_SCREENS: [&str; 6] = [
+    "guild_settings_overview_retention",
+    "light_guild_settings_overview_retention",
+    "channel_settings_overview_retention",
+    "light_channel_settings_overview_retention",
+    "guild_settings_retention_confirm",
+    "light_guild_settings_retention_confirm",
+];
+
+#[test]
+fn retention_screens_are_in_the_suite_and_described() {
+    let missing = not_in_suite(&RETENTION_SCREENS);
+    assert!(missing.is_empty(), "no screenshot test: {missing:?}");
+    let missing = missing_references(&RETENTION_SCREENS);
+    assert!(missing.is_empty(), "no reference in docs: {missing:?}");
+    let readme = read("docs/screenshots/README.md");
+    let missing: Vec<&str> = RETENTION_SCREENS
+        .into_iter()
+        .filter(|screen| !readme.contains(&format!("`{screen}.png`")))
+        .collect();
+    assert!(missing.is_empty(), "no README row for: {missing:?}");
+}
+
 /// The community banner switches (#1541): community settings → Moderation with "Show banners
 /// from other communities" and "Let members wear this community's banners elsewhere". They run
 /// on a server whose live READY listed `nameplate_switches_external`; every other screen runs

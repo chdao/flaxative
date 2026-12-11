@@ -226,6 +226,8 @@ pub struct ChannelDraft {
     pub content_warning: bool,
     /// Its text; empty shows the default text.
     pub content_warning_text: String,
+    /// "Message retention" (#1589), in seconds: `None` is the community's, `Some(0)` off.
+    pub message_retention: Option<u32>,
 }
 
 impl ChannelDraft {
@@ -256,6 +258,7 @@ impl ChannelDraft {
             nsfw_override: channel.nsfw_override,
             content_warning: channel.content_warning_level == ContentWarningLevel::ContentWarning,
             content_warning_text: channel.content_warning_text.clone().unwrap_or_default(),
+            message_retention: channel.message_retention_seconds,
             ..Self::default()
         };
         if thread_only(channel.r#type) {
@@ -459,6 +462,10 @@ pub struct ChannelOverviewModel {
     pub age_restriction: Option<AgeRestrictionModel>,
     /// A forum or media channel, with MANAGE_CHANNELS: the content warning section.
     pub content_warning: Option<ContentWarningModel>,
+    /// A channel with messages (text, announcement, voice, forum, media), with
+    /// MANAGE_CHANNELS, on an instance whose discovery document has `features.message_retention`: "Delete
+    /// old messages" (#1589), its first choice the community's setting.
+    pub message_retention: Option<super::retention::RetentionModel>,
 }
 
 /// The name field: its label and placeholder depend on the type.
@@ -584,6 +591,13 @@ fn forum_fields(ctx: &AdminCtx<'_>, channel: &Channel) -> bool {
 /// The channels whose Overview has the topic (a forum's post guidelines) and slowmode.
 fn has_topic(kind: ChannelType) -> bool {
     text_based(kind) || thread_only(kind)
+}
+
+/// The channels with messages, whose Overview has "Message retention" (#1589): text,
+/// announcement, voice, forum and media channels (a forum's and a media channel's posts are
+/// threads, which follow their channel).
+fn has_messages(kind: ChannelType) -> bool {
+    has_topic(kind)
 }
 
 /// The characters the topic of a `kind` channel takes: a forum's guidelines take
@@ -723,6 +737,16 @@ fn overview_model(
                 channel_of,
             )
         }),
+        message_retention: (manage && has_messages(kind) && app.session.message_retention).then(
+            || {
+                super::retention::channel_model(
+                    draft.message_retention,
+                    guild.and_then(|guild| {
+                        super::retention::community_value(guild.message_retention_seconds)
+                    }),
+                )
+            },
+        ),
     }
 }
 
@@ -905,7 +929,15 @@ fn on_action(
                 admin.channel_settings = None;
             }
         }
-        AdminAction::Form(form) => on_form(admin, form, ctx, effects),
+        AdminAction::Form(form) => on_form(admin, form, ctx, confirm, effects),
+        AdminAction::ConfirmRetention => {
+            if matches!(confirm, Some(Confirm::MessageRetention { .. }))
+                && retention_asks(admin, ctx).is_some()
+            {
+                *confirm = None;
+                save(admin, ctx, confirm, effects, true);
+            }
+        }
         AdminAction::Channel(action) => match action {
             ChannelAdminAction::Delete {
                 channel_id,
@@ -1028,7 +1060,13 @@ fn keep_open(admin: &mut Admin, ctx: &AdminCtx<'_>) {
     }
 }
 
-fn on_form(admin: &mut Admin, action: &FormAction, ctx: &AdminCtx<'_>, effects: &mut Effects<'_>) {
+fn on_form(
+    admin: &mut Admin,
+    action: &FormAction,
+    ctx: &AdminCtx<'_>,
+    confirm: &mut Option<Confirm>,
+    effects: &mut Effects<'_>,
+) {
     let Some(settings) = admin.channel_settings.as_mut() else {
         return;
     };
@@ -1048,7 +1086,7 @@ fn on_form(admin: &mut Admin, action: &FormAction, ctx: &AdminCtx<'_>, effects: 
             }
         }
         FormAction::Reset => settings.overview.reset(),
-        FormAction::Save => save(admin, ctx, effects),
+        FormAction::Save => save(admin, ctx, confirm, effects, false),
     }
 }
 
@@ -1127,6 +1165,15 @@ fn edit_overview(
         FieldEdit::ContentWarningText(text) if has_safety(kind) => {
             draft.content_warning_text = text.chars().take(CONTENT_WARNING_TEXT_MAX).collect();
         }
+        FieldEdit::MessageRetention(pick)
+            if has_messages(kind) && ctx.session.message_retention =>
+        {
+            if let Some(value) =
+                super::retention::channel_pick(*pick, channel.message_retention_seconds)
+            {
+                draft.message_retention = value;
+            }
+        }
         _ => {}
     }
 }
@@ -1191,6 +1238,11 @@ fn overview_request(
                     Some((!trimmed.is_empty()).then(|| trimmed.to_owned()));
             }
         }
+        if has_messages(kind) && draft.message_retention != server.message_retention {
+            // `null` is the community's, `0` off (#1589); only an instance with
+            // `features.message_retention` gets it (`effect::gate_retention`).
+            request.message_retention_seconds = Some(draft.message_retention);
+        }
         if convertible(kind) && draft.announcement != server.announcement {
             request.r#type = Some(if draft.announcement {
                 ChannelType::GuildAnnouncement
@@ -1250,7 +1302,48 @@ fn forum_request(
 
 /// "Save changes": the browser's checks, then the PATCH, or first the follower count when
 /// the announcement switch was turned off.
-fn save(admin: &mut Admin, ctx: &AdminCtx<'_>, effects: &mut Effects<'_>) {
+/// Whether the open Overview's draft turns the channel's effective message retention on or
+/// shortens it (#1589): "Use community setting" counts as the community's, "Off" as off. The
+/// new retention when it does.
+fn retention_asks(admin: &Admin, ctx: &AdminCtx<'_>) -> Option<u32> {
+    let settings = admin
+        .channel_settings
+        .as_ref()
+        .filter(|settings| settings.tab == ChannelTab::Overview)?;
+    let channel = ctx.channels.by_id.get(&settings.channel_id)?;
+    let form = &settings.overview;
+    if !has_messages(channel.r#type)
+        || form.draft.message_retention == form.server.message_retention
+    {
+        return None;
+    }
+    let community =
+        features_guild(ctx.guilds, channel).and_then(|guild| guild.message_retention_seconds);
+    super::retention::deletes_more(
+        super::retention::effective(form.server.message_retention, community),
+        super::retention::effective(form.draft.message_retention, community),
+    )
+}
+
+/// The guild of a guild channel.
+fn features_guild<'a>(guilds: &'a Guilds, channel: &Channel) -> Option<&'a fluxer_proto::Guild> {
+    channel
+        .guild_id
+        .and_then(|id| guilds.by_id.get(&id))
+        .map(|record| &record.guild)
+}
+
+/// "Save changes". A change that turns the channel's message retention on or shortens it asks
+/// first unless `confirmed` (#1589, as the web app); "Cancel" sends nothing, the form keeps its
+/// edits.
+fn save(
+    admin: &mut Admin,
+    ctx: &AdminCtx<'_>,
+    confirm: &mut Option<Confirm>,
+    effects: &mut Effects<'_>,
+    confirmed: bool,
+) {
+    let asks = retention_asks(admin, ctx);
     let Some(settings) = admin.channel_settings.as_mut() else {
         return;
     };
@@ -1277,6 +1370,13 @@ fn save(admin: &mut Admin, ctx: &AdminCtx<'_>, effects: &mut Effects<'_>) {
         .is_some_and(|url| !url.is_empty() && Url::parse(url).is_err())
     {
         form.error = Some(t(ENTER_A_URL).to_owned());
+        return;
+    }
+    if !confirmed
+        && ctx.session.message_retention
+        && let Some(seconds) = asks
+    {
+        *confirm = Some(Confirm::MessageRetention { seconds });
         return;
     }
     form.begin_save();

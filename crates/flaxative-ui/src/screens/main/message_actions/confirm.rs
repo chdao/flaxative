@@ -41,6 +41,7 @@
 //! on a dimmed backdrop, the title, the question, the preview, the tip, then Cancel and the
 //! primary button. Cancel, Escape and a click on the backdrop close it.
 
+use flaxative_core::admin::retention;
 use flaxative_core::admin::roles::{DELETE_ROLE, delete_confirm_text};
 use flaxative_core::admin::{
     AdminAction, BanListAction, ChannelAdminAction, InviteListAction, MemberAction, RoleAction,
@@ -144,6 +145,9 @@ pub enum Kind {
     DeleteChannel,
     /// Turning the announcement switch off.
     AnnouncementOff,
+    /// "Delete old messages?" before a save that turns message retention on or shortens it
+    /// (#1589).
+    MessageRetention,
     /// A refused administration request (`admin.error`): an alert.
     AdminError,
     /// "Delete community" (Server administration 33).
@@ -242,7 +246,8 @@ pub fn model(app: &App, state: &State) -> Option<ConfirmModel> {
             Confirm::DeleteChannel { .. }
             | Confirm::KickMember { .. }
             | Confirm::RemoveTimeout { .. }
-            | Confirm::AnnouncementOff { .. } => return admin(app, confirm),
+            | Confirm::AnnouncementOff { .. }
+            | Confirm::MessageRetention { .. } => return admin(app, confirm),
             // Server administration 33's.
             Confirm::DeleteGuild { .. } | Confirm::TransferOwnership { .. } => {
                 return admin(app, confirm);
@@ -315,6 +320,7 @@ pub fn model(app: &App, state: &State) -> Option<ConfirmModel> {
         | Kind::RemoveTimeout
         | Kind::DeleteChannel
         | Kind::AnnouncementOff
+        | Kind::MessageRetention
         | Kind::AdminError
         | Kind::DeleteGuild
         | Kind::TransferOwnership
@@ -410,6 +416,13 @@ fn admin(app: &App, confirm: &Confirm) -> Option<ConfirmModel> {
             t(admin_channel::CONVERT).to_owned(),
             false,
         ),
+        Confirm::MessageRetention { seconds } => plain(
+            Kind::MessageRetention,
+            t(retention::CONFIRM_TITLE).to_owned(),
+            retention::confirm_body(*seconds),
+            t(retention::CONFIRM_BUTTON).to_owned(),
+            false,
+        ),
         // `GuildDeleteModal.tsx`: "I changed my mind" and the red "Delete community" (the
         // secondary label is drawn by `view` for this kind).
         Confirm::DeleteGuild { .. } => plain(
@@ -458,6 +471,7 @@ fn admin_accept(confirm: &Confirm) -> Option<UserAction> {
                 confirmed: true,
             },
         ))),
+        Confirm::MessageRetention { .. } => Some(UserAction::Admin(AdminAction::ConfirmRetention)),
         Confirm::DeleteGuild { guild_id } => Some(UserAction::Admin(AdminAction::DeleteGuild {
             guild_id: *guild_id,
             confirmed: true,
@@ -821,6 +835,7 @@ pub fn update(state: &mut State, message: Message, app: &App) -> Vec<UserAction>
             | Kind::RemoveTimeout
             | Kind::DeleteChannel
             | Kind::AnnouncementOff
+            | Kind::MessageRetention
             | Kind::AdminError
             | Kind::DeleteGuild
             | Kind::TransferOwnership

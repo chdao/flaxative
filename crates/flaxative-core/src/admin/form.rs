@@ -144,7 +144,7 @@ impl Rebase for ChannelDraft {
         rebase_fields!(self, old, new; name, topic, slowmode, url, bitrate, user_limit,
             connection_limit, rtc_region, announcement, require_tag, hide_media_download,
             default_reaction, sort_order, layout, auto_archive, thread_slowmode, nsfw_override,
-            content_warning, content_warning_text);
+            content_warning, content_warning_text, message_retention);
     }
 }
 
@@ -281,6 +281,11 @@ pub enum FieldEdit {
     /// bit 4 of the community's `nameplate_flags`, cleared when on. Only with
     /// `nameplate_switches_external`.
     ShareBanners(bool),
+    /// "Message retention" (#1589), in seconds. On a community `None` (or 0) is off; on a
+    /// channel `None` is the community's setting and `Some(0)` off. Only on a server with
+    /// `message_retention`, and only one of the durations offered (or the value the server
+    /// holds).
+    MessageRetention(Option<u32>),
 }
 
 /// An image field's value: the server's (an image hash, or none), or a file just picked.

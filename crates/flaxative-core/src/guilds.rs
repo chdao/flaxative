@@ -170,6 +170,7 @@ impl GuildRecord {
                 stickers: Vec::new(),
                 nameplate_flags: NameplateFlags::default(),
                 tag: None,
+                message_retention_seconds: None,
             },
             roles: BTreeMap::new(),
             channels: BTreeSet::new(),

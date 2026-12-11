@@ -16,6 +16,10 @@
 //! Announcement channel                  (o)    text and announcement channels
 //! Lets other communities follow …
 //! ─────────────────────────────────────────────
+//! Message retention                             channels with messages, on a server with
+//! Messages older than this are deleted …        message retention (#1589)
+//! [ Use community setting (Off)          v ]
+//! ─────────────────────────────────────────────
 //! (the voice settings: voice::group)            a voice channel
 //! ─────────────────────────────────────────────
 //! Advanced                               >      (voice::advanced)
@@ -49,6 +53,7 @@ use flaxative_core::admin::channel::{
 use flaxative_core::admin::forum_settings::{
     self as forum, AgeRestrictionModel, ContentWarningModel, ForumModel,
 };
+use flaxative_core::admin::retention::{self, RetentionModel};
 use flaxative_core::admin::{AdminAction, ChannelAdminAction, FieldEdit, FormAction};
 use flaxative_core::chat::EmojiRef;
 use flaxative_core::format::{self, FormatLocale, ListKind};
@@ -64,7 +69,7 @@ use crate::theme::fonts::{FONT_SANS_MEDIUM, FONT_SANS_SEMIBOLD};
 use crate::theme::icons::{self, IconName};
 use crate::theme::{Theme, palette};
 use crate::widgets::emoji::EmojiImages;
-use crate::widgets::form::radio_group;
+use crate::widgets::form::{self, Choice, radio_group};
 use crate::widgets::text_input::{self, field, synced};
 use crate::widgets::{popout, slider};
 
@@ -106,6 +111,8 @@ const TEXT_GAP: f32 = 4.0;
 const STACKED_GAP: f32 = 12.0;
 const ROW_GAP: f32 = 16.0;
 const ROW_PADDING: f32 = 4.0;
+/// The retention dropdown: wide enough for "Use community setting (3 months)".
+const RETENTION_WIDTH: f32 = 288.0;
 
 /// What the user did on the Overview.
 #[derive(Clone, Debug, PartialEq)]
@@ -154,6 +161,8 @@ pub enum Message {
     /// "Show a content warning" / "Use different text in this channel".
     ContentWarning(bool),
     ContentWarningText(String),
+    /// "Message retention" (#1589): `None` is the community's setting, `Some(0)` off.
+    MessageRetention(Option<u32>),
 }
 
 /// What the store is told. The emoji button is the shell's (it opens the picker); a
@@ -206,6 +215,7 @@ pub fn update(message: Message, app: &App) -> Vec<UserAction> {
             value,
             CONTENT_WARNING_TEXT_MAX,
         ))),
+        Message::MessageRetention(seconds) => edit(FieldEdit::MessageRetention(seconds)),
     };
     vec![UserAction::Admin(action)]
 }
@@ -359,6 +369,9 @@ pub fn view<'a>(
     if any {
         groups.push(messaging.into());
     }
+    if let Some(retention_model) = &model.message_retention {
+        groups.push(retention_group(retention_model));
+    }
     if let Some(voice) = voice {
         groups.push(voice);
     }
@@ -411,6 +424,30 @@ fn settings_group<'a>(content: Element<'a, Message>, first: bool) -> Element<'a,
             ..container::Style::default()
         });
     column![line, body].into()
+}
+
+/// "Message retention" (#1589): the label and its help line over the dropdown, whose first
+/// choice is the community's setting.
+fn retention_group<'a>(model: &RetentionModel) -> Element<'a, Message> {
+    let choices: Vec<Choice<Option<u32>>> = model
+        .choices
+        .iter()
+        .map(|choice| Choice::new(choice.value, choice.label.clone()))
+        .collect();
+    stacked(
+        control_text(
+            t(retention::MESSAGE_RETENTION),
+            t(retention::RETENTION_HELP),
+        ),
+        container(form::dropdown(
+            &choices,
+            &model.value,
+            RETENTION_WIDTH,
+            Message::MessageRetention,
+        ))
+        .width(RETENTION_WIDTH)
+        .into(),
+    )
 }
 
 /// `SlowmodeControl` in a stacked `SettingsControlRow`: the label and description over the

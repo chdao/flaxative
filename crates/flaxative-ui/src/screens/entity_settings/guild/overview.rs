@@ -59,7 +59,7 @@ use flaxative_core::admin::guild::{
     AFK_TIMEOUTS, ChannelChoice, IMAGE_REFUSED, ImageField, LARGE_GUILD_NOTIFICATIONS,
     NAME_MAX_CHARS, OverviewModel,
 };
-use flaxative_core::admin::{AdminAction, FieldEdit, FormAction, ImageValue};
+use flaxative_core::admin::{AdminAction, FieldEdit, FormAction, ImageValue, retention};
 use flaxative_core::chat::GifView;
 use flaxative_core::chat::port::{FileRef, FileSource};
 use flaxative_core::{App, UserAction};
@@ -397,6 +397,8 @@ pub enum Message {
     DefaultNotifications(MessageNotifications),
     FlexibleChannelNames(bool),
     HideOwnerCrown(bool),
+    /// "Message retention" (#1589): `None` is off.
+    MessageRetention(Option<u32>),
     /// The "Advanced" header.
     ToggleAdvanced,
     /// "Close" on the refusal of a picked image.
@@ -557,6 +559,7 @@ fn apply(state: &mut State, message: Message, app: &App) -> Vec<UserAction> {
         Message::DefaultNotifications(level) => edit(FieldEdit::DefaultNotifications(level)),
         Message::FlexibleChannelNames(on) => edit(FieldEdit::FlexibleChannelNames(on)),
         Message::HideOwnerCrown(on) => edit(FieldEdit::HideOwnerCrown(on)),
+        Message::MessageRetention(seconds) => edit(FieldEdit::MessageRetention(seconds)),
         Message::ToggleAdvanced => {
             state.advanced = !state.advanced;
             Vec::new()
@@ -1175,10 +1178,33 @@ pub fn view<'a>(
         form::section(t(IDLE_SETTINGS), None, Some(idle.into())),
         form::section(t(SYSTEM_WELCOME), None, Some(system.into())),
         form::section(t(DEFAULT_NOTIFICATIONS), None, Some(notifications.into())),
-        advanced_header(state.advanced),
     ]
     .spacing(SECTIONS_GAP)
     .width(Fill);
+    if let Some(retention_model) = &model.message_retention {
+        // An instance with message retention (#1589): the section's title is the dropdown's
+        // label (the web app's "Message retention"), the help line under it.
+        let choices: Vec<Choice<Option<u32>>> = retention_model
+            .choices
+            .iter()
+            .map(|choice| Choice::new(choice.value, choice.label.clone()))
+            .collect();
+        page = page.push(form::section(
+            t(retention::MESSAGE_RETENTION),
+            Some(t(retention::RETENTION_HELP)),
+            Some(
+                container(form::dropdown(
+                    &choices,
+                    &retention_model.value,
+                    MEDIUM,
+                    Message::MessageRetention,
+                ))
+                .width(MEDIUM)
+                .into(),
+            ),
+        ));
+    }
+    page = page.push(advanced_header(state.advanced));
     if state.advanced {
         page = page.push(
             column![

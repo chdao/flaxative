@@ -1,0 +1,9 @@
+# Message retention (#1589): `serveradmin.toml` (the user owns "Forked", whose channels cover every
+# kind: text, announcement, forum, media, link, voice, categories) on a server that deletes old
+# messages and says so: `features.message_retention` in discovery (READY says nothing), and `message_retention_seconds` taken by `PATCH /guilds/{g}` (`null` off)
+# and `PATCH /channels/{c}` (`null` the community's, `0` off), each one of 86400, 604800, 2592000,
+# 7776000, 15552000, 31536000, anything else refused (`crates/fluxer-devserver/src/message_retention.rs`).
+# Nothing is deleted by the devserver. `flaxative --devserver message_retention`.
+
+extends = "serveradmin"
+message_retention = true

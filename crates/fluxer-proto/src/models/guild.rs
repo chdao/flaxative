@@ -173,6 +173,16 @@ pub struct Guild {
         skip_serializing_if = "Option::is_none"
     )]
     pub tag: Option<super::GuildTag>,
+    /// How long the community keeps its messages (#1589, the fork's message retention), in
+    /// seconds: one of [`MESSAGE_RETENTION_CHOICES`](super::MESSAGE_RETENTION_CHOICES) on a
+    /// server that has it. `None` (absent, `null` or unreadable) is off. Written back only when
+    /// set.
+    #[serde(
+        default,
+        deserialize_with = "lenient_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub message_retention_seconds: Option<u32>,
 }
 
 impl Guild {

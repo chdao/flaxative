@@ -18,6 +18,10 @@
 //! - Each change of the selection goes out as op 14 with a new `media_session_id`, and a
 //!   published share is republished with the new codec (`RepublishScreenShare`,
 //!   break-before-make). The codec is kept when the last participant leaves.
+//! - A share the room says is sent in another codec than the one it was published in
+//!   ([`VoiceEvent::ScreenShareCodecRefused`], #842: `livekit-server` 1.12 does not take an
+//!   H.265 offer and WebRTC then sends VP8 in software) leaves that codec out of the ranking
+//!   until the room is left, and moves to the next codec at once.
 //!
 //! The store has no clock (issue #109): the grace of each participant and the suppression
 //! window are timers ([`Effect::Schedule`]), and [`select_codec`] takes what they say
@@ -298,6 +302,9 @@ pub struct CodecNegotiation {
     deferred: Option<NegotiationReason>,
     /// The share's video publication last seen.
     publication: Option<String>,
+    /// Codecs a share of this room was published in but sent in another (#842): the server
+    /// did not take them. Left out of the ranking until the room is left.
+    refused: Vec<VideoCodec>,
 }
 
 impl CodecNegotiation {
@@ -317,6 +324,12 @@ impl CodecNegotiation {
     #[must_use]
     pub fn suppression_timer(&self) -> Option<TimerId> {
         self.suppression
+    }
+
+    /// The codecs the server did not take for a share in this room (#842).
+    #[must_use]
+    pub fn refused(&self) -> &[VideoCodec] {
+        &self.refused
     }
 
     /// What a participant last said it decodes; `None` before it advertised.
@@ -339,6 +352,7 @@ impl CodecNegotiation {
         self.end_share();
         self.adverts.clear();
         self.grace.clear();
+        self.refused.clear();
     }
 
     fn forget(&mut self, identity: &str) {
@@ -425,6 +439,30 @@ impl Voice {
                 }
                 return;
             }
+            // #842: the share goes out in another codec than the one it was published in (the
+            // server's answer did not take it). That codec is left out for this room, and a
+            // running share in it moves to the next one at once: a fact, not a preference,
+            // so the suppression window does not hold it back.
+            CoreEvent::Voice(VoiceEvent::ScreenShareCodecRefused { asked, sent }) => {
+                tracing::warn!(
+                    ?asked,
+                    ?sent,
+                    "the screen share was not sent in its codec; that codec is left out in this \
+                     room"
+                );
+                let running = self.running_codec().map(|(codec, _)| codec);
+                let negotiation = &mut self.streams.negotiation;
+                if !negotiation.refused.contains(asked) {
+                    negotiation.refused.push(*asked);
+                }
+                // A late word on an earlier publication changes nothing more.
+                if running != Some(*asked) {
+                    return;
+                }
+                negotiation.suppression = None;
+                negotiation.deferred = None;
+                NegotiationReason::Manual
+            }
             // What this build encodes, or what the settings allow of it, may have changed.
             CoreEvent::Voice(VoiceEvent::CodecCapabilities { .. })
             | CoreEvent::User(UserAction::SetVoiceSetting(_)) => NegotiationReason::Manual,
@@ -482,14 +520,23 @@ impl Voice {
         }
     }
 
-    /// The codecs this build may share in, best first.
+    /// The codecs this build may share in, best first, without those the server did not
+    /// take in this room (#842). Never empty: VP8 when nothing is left.
     fn local_ranking(&self, machine: &MachineVoice) -> Vec<VideoCodec> {
         let caps = self
             .streams
             .codecs
             .as_ref()
             .map_or(&[][..], |codecs| codecs.encode.as_slice());
-        rank_codecs(caps, &machine.settings.video)
+        let refused = &self.streams.negotiation.refused;
+        let mut ranked: Vec<VideoCodec> = rank_codecs(caps, &machine.settings.video)
+            .into_iter()
+            .filter(|codec| !refused.contains(codec))
+            .collect();
+        if ranked.is_empty() {
+            ranked.push(LAST_RESORT);
+        }
+        ranked
     }
 
     /// The viewers of the share: with `published`, the participants whose voice state lists

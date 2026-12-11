@@ -27,6 +27,7 @@ pub mod images;
 mod invites;
 mod member_list;
 mod member_profile;
+mod message_retention;
 mod moderation;
 mod permissions;
 mod personal_nameplates;

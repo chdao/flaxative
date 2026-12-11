@@ -230,6 +230,13 @@ pub struct Session {
     pub unread_counts_advertised: bool,
     /// The gateway session whose READY granted [`unread_counts`](Self::unread_counts).
     unread_session: Option<String>,
+    /// The server deletes old messages and takes the retention settings (#1589): the discovery
+    /// document's `features.message_retention` (missing or not `true` meaning no), set by each
+    /// discovery answer and cleared when the instance changes, as
+    /// [`emails_enabled`](Self::emails_enabled). Without it neither Overview shows "Message
+    /// retention" and no PATCH carries `message_retention_seconds`
+    /// ([`strip_retention_fields`](crate::strip_retention_fields)).
+    pub message_retention: bool,
     /// Whether the instance has the soundboard, the fork server's feature (#1407). At each
     /// `READY`: the discovery document's `features.soundboard` decides when it has the key.
     /// Otherwise the session starts from the last answer for the instance in this app run
@@ -378,6 +385,7 @@ impl Session {
             switches_session: None,
             unread_counts: false,
             unread_counts_advertised: false,
+            message_retention: false,
             unread_session: None,
             soundboard: SoundboardSupport::Unknown,
             soundboard_advertised: None,
@@ -765,6 +773,7 @@ impl Session {
         self.soundboard_advertised = None;
         self.username_sign_in = false;
         self.emails_enabled = false;
+        self.message_retention = false;
         self.interaction_tier_enforced = false;
         self.guidelines = None;
         self.stock_community = None;
@@ -944,6 +953,7 @@ impl Session {
                 self.guild_tags_advertised = well_known.guild_tags();
                 self.nameplate_switches_advertised = well_known.nameplate_switches();
                 self.unread_counts_advertised = well_known.unread_counts();
+                self.message_retention = well_known.message_retention();
                 self.soundboard_advertised = well_known.soundboard();
                 self.registration.policy = Some(well_known.registration());
                 self.guidelines = well_known.community_guidelines();

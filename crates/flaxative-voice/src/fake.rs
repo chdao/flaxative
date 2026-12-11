@@ -1000,6 +1000,11 @@ impl FakeRoomControl {
         });
     }
 
+    /// The screen share published in `asked` turns out to be sent in `sent` (#842).
+    pub fn refuse_screen_codec(&self, asked: VideoCodec, sent: VideoCodec) {
+        lock(&self.shared).emit(RoomEvent::ScreenCodecRefused { asked, sent });
+    }
+
     /// What a reading of `target`'s statistics answers from now on, while the room has that
     /// video (#1166).
     pub fn set_stream_stats(&self, target: DetailsTarget, stats: TrackStats) {

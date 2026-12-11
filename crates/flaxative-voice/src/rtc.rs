@@ -66,7 +66,8 @@
 //!   dropped) and handed on as I420 [`flaxative_video::VideoFrame`]s.
 //! - [`RoomEvent::EncoderStats`] every [`ENCODER_STATS_INTERVAL`] from the sender's
 //!   statistics: codec, `encoderImplementation`, `powerEfficientEncoder` as the hardware
-//!   flag, frame rate and bitrate.
+//!   flag, frame rate and bitrate; [`RoomEvent::ScreenCodecRefused`] once when they name
+//!   another codec than the one published (#842, [`refused_codec`]).
 //! - [`Room::codec_capabilities`] probes the WebRTC factory once (spikes §1.6): encodable =
 //!   what the software and automatic backends list, hardware = what the hardware backend
 //!   lists; decodable = the codecs of the receiver's RTP capabilities, which the SDK only
@@ -2396,6 +2397,15 @@ fn encoder_stats(
     }
 }
 
+/// The codec a screen share published in `asked` is really sent in, when its statistics name
+/// another (#842): the SDK keeps a codec some encoder of the host makes and offers it alone,
+/// but the server's answer can still name others (`livekit-server` 1.12 answers an H.265
+/// offer with VP8, VP9, H.264 and AV1), and WebRTC then sends the first of those. `None`
+/// while the statistics name no codec, or the one asked for.
+fn refused_codec(asked: VideoCodec, sample: &EncoderSample) -> Option<VideoCodec> {
+    sample.codec.filter(|sent| *sent != asked)
+}
+
 /// Reports the encoder of `track` every [`ENCODER_STATS_INTERVAL`], until aborted or nobody
 /// listens. `upstream` names the share's own hardware encoder when WebRTC only forwards
 /// what it encoded (the pre-encoded path, whose statistics name the pass-through).
@@ -2412,6 +2422,7 @@ async fn report_encoder(
     clock.set_missed_tick_behavior(MissedTickBehavior::Delay);
     let mut before: Option<(EncoderSample, Instant)> = None;
     let mut first = true;
+    let mut refusal_told = false;
     loop {
         clock.tick().await;
         let Ok(Ok(stats)) = tokio::time::timeout(STATS_TIMEOUT, track.get_stats()).await else {
@@ -2420,6 +2431,24 @@ async fn report_encoder(
         let Some(mut sample) = encoder_sample(&stats) else {
             continue;
         };
+        if !refusal_told && let Some(sent) = refused_codec(codec, &sample) {
+            // #842: asked for H.265 on an NVENC host, the share went out in VP8 (libvpx).
+            refusal_told = true;
+            tracing::warn!(
+                asked = ?codec,
+                ?sent,
+                implementation = %sample.implementation,
+                "voice: the screen share is not sent in the codec it was published in; the \
+                 negotiation with the server ended on another"
+            );
+            if events
+                .send(RoomEvent::ScreenCodecRefused { asked: codec, sent })
+                .await
+                .is_err()
+            {
+                return;
+            }
+        }
         if let Some(name) = &upstream {
             sample.implementation.clone_from(
                 &name
@@ -4910,6 +4939,30 @@ mod screen_tests {
         assert!(to_rtc_buffer(&bgra).is_some());
         let broken = flaxative_video::VideoFrame::i420(64, 36, 0, vec![0; 10], vec![], vec![]);
         assert!(to_rtc_buffer(&broken).is_none());
+    }
+
+    /// #842: a share published in H.265 whose statistics say VP8 was not taken by the
+    /// server; statistics that name the codec asked for, or none yet, say nothing.
+    #[test]
+    fn a_share_sent_in_another_codec_is_refused() {
+        let sample = |codec: Option<VideoCodec>| EncoderSample {
+            bytes_sent: 0,
+            frames_encoded: 0,
+            fps: 0.0,
+            implementation: "libvpx".to_owned(),
+            hardware: false,
+            codec,
+            limitation: QualityLimitationReason::None,
+        };
+        assert_eq!(
+            refused_codec(VideoCodec::H265, &sample(Some(VideoCodec::Vp8))),
+            Some(VideoCodec::Vp8)
+        );
+        assert_eq!(
+            refused_codec(VideoCodec::H265, &sample(Some(VideoCodec::H265))),
+            None
+        );
+        assert_eq!(refused_codec(VideoCodec::H265, &sample(None)), None);
     }
 
     #[test]

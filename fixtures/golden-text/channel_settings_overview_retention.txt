@@ -1,0 +1,17 @@
+general
+Overview
+Permissions
+Invites
+Delete channel
+Overview
+Channel name
+general
+Topic
+9/1,024
+Slowmode
+Wait between messages. Members with "Bypass slowmode" can bypass this.
+Off
+Announcement channel
+Lets other communities follow this channel and get copies of what you publish.
+Message retention
+Messages older than this are deleted automatically. Pinned messages are kept.

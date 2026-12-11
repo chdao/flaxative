@@ -746,6 +746,12 @@ it is sized to its rows; the `theme_swatch_*` goldens are 720x480, one per theme
 | `light_guild_settings_moderation_flag_banners_matches_golden` | `light_guild_settings_moderation_flag_banners.png` | `guild_settings_moderation_flag_banners.png` in the Light theme |
 | `guild_settings_moderation_banner_switches_matches_golden` | `guild_settings_moderation_banner_switches.png` | community banner switches (#1541): community settings → Moderation on a server whose live READY listed `nameplate_switches_external`, scrolled to its end: "Name banners" with "Show members' own banners" and "Show flag banners" on, "Show banners from other communities" off (bit 1 set) and "Let members wear this community's banners elsewhere" on, each with its description as text |
 | `light_guild_settings_moderation_banner_switches_matches_golden` | `light_guild_settings_moderation_banner_switches.png` | `guild_settings_moderation_banner_switches.png` in the Light theme |
+| `guild_settings_overview_retention_matches_golden` | `guild_settings_overview_retention.png` | message retention (#1589): community settings → Overview of "Forked" on an instance whose discovery document has `features.message_retention`, scrolled to its end: after "Default notifications", "Message retention" with its help line ("Messages older than this are deleted automatically. Pinned messages are kept.") and its dropdown on "1 month", then "Advanced" |
+| `light_guild_settings_overview_retention_matches_golden` | `light_guild_settings_overview_retention.png` | `guild_settings_overview_retention.png` in the Light theme |
+| `channel_settings_overview_retention_matches_golden` | `channel_settings_overview_retention.png` | message retention: #general's Overview on the same server, the community at 1 month: after the topic, slowmode and the announcement switch, "Message retention" with its help line over the dropdown on "Use community setting (1 month)" |
+| `light_channel_settings_overview_retention_matches_golden` | `light_channel_settings_overview_retention.png` | `channel_settings_overview_retention.png` in the Light theme |
+| `guild_settings_retention_confirm_matches_golden` | `guild_settings_retention_confirm.png` | message retention: the community's 1 month set to 1 week and "Save changes" pressed: "Delete old messages?" over the Overview, "Messages older than 1 week will start being deleted within a few minutes. This cannot be undone. Pinned messages are kept.", "Cancel" and the red "Delete old messages" (a save that turns retention on or shortens it asks first, as the web app) |
+| `light_guild_settings_retention_confirm_matches_golden` | `light_guild_settings_retention_confirm.png` | `guild_settings_retention_confirm.png` in the Light theme |
 | `guild_tags_channel_matches_golden` | `guild_tags_channel.png` | community tags (#1530): the `dailyuse` scenario's #general of Forked on a server whose live READY listed `guild_tags`, Forked's tag FRKD (badge 🍴) worn by Charlie, ada and Linus, mallory wearing Cube Club's CUBE (its custom emoji), Grace Summer Club's ÉTÉ (no badge), relay none: the 18 px chip after the name in the cozy headers, the 16 px chip in the member list rows (at the offline rows' opacity), the voice rows of "Small room" and the user panel |
 | `light_guild_tags_channel_matches_golden` | `light_guild_tags_channel.png` | `guild_tags_channel.png` in the Light theme |
 | `guild_tags_compact_matches_golden` | `guild_tags_compact.png` | community tags: the same in the compact message display, the 16 px chip between the name and the text |
@@ -862,6 +868,12 @@ The community banner switches screens (#1541) are `guild_settings_moderation_ban
 and its Light twin, listed in `BANNER_SWITCH_SCREENS` of `tests/screenshot_suite.rs` (the same
 three checks). They run on a server whose live READY listed `nameplate_switches_external`; every
 other screen runs without it, so no existing golden changed.
+
+The message retention screens (#1589) are `guild_settings_overview_retention`,
+`channel_settings_overview_retention`, `guild_settings_retention_confirm` and their Light twins, listed in `RETENTION_SCREENS` of
+`tests/screenshot_suite.rs` (the same three checks). They run on an instance whose discovery
+document has `features.message_retention`; every other screen runs without it, so no existing
+golden changed.
 
 The community tags screens (#1530) are the rows from `guild_tags_channel` to
 `settings_profile_community_tag`, listed in `GUILD_TAG_SCREENS` of `tests/screenshot_suite.rs`

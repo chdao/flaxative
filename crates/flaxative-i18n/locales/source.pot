@@ -29,6 +29,7 @@ msgid "... turn dense mode on. Nice!"
 msgstr ""
 
 #: crates/flaxative-core/src/admin/members.rs
+#: crates/flaxative-core/src/admin/retention.rs
 #: crates/flaxative-core/src/chat/system_text.rs
 #: crates/flaxative-core/src/invites.rs
 msgid "1 day"
@@ -48,6 +49,7 @@ msgid "1 minute"
 msgstr ""
 
 #: crates/flaxative-core/src/admin/members.rs
+#: crates/flaxative-core/src/admin/retention.rs
 #: crates/flaxative-core/src/chat/system_text.rs
 msgid "1 month"
 msgstr ""
@@ -62,11 +64,13 @@ msgstr ""
 
 #: crates/flaxative-core/src/admin/forum_settings.rs
 #: crates/flaxative-core/src/admin/members.rs
+#: crates/flaxative-core/src/admin/retention.rs
 #: crates/flaxative-core/src/chat/system_text.rs
 #: crates/flaxative-ui/src/screens/main/threads/settings.rs
 msgid "1 week"
 msgstr ""
 
+#: crates/flaxative-core/src/admin/retention.rs
 #: crates/flaxative-core/src/chat/system_text.rs
 msgid "1 year"
 msgstr ""
@@ -139,6 +143,10 @@ msgstr ""
 msgid "3 days"
 msgstr ""
 
+#: crates/flaxative-core/src/admin/retention.rs
+msgid "3 months"
+msgstr ""
+
 #: crates/flaxative-core/src/admin/guild.rs
 #: crates/flaxative-core/src/invites.rs
 msgid "30 minutes"
@@ -163,6 +171,10 @@ msgstr ""
 
 #: crates/flaxative-core/src/invites.rs
 msgid "6 hours"
+msgstr ""
+
+#: crates/flaxative-core/src/admin/retention.rs
+msgid "6 months"
 msgstr ""
 
 #: crates/flaxative-core/src/admin/sudo.rs
@@ -3919,6 +3931,14 @@ msgstr ""
 #: crates/flaxative-ui/src/screens/settings/data_request.rs
 #: crates/flaxative-ui/src/screens/settings/privacy.rs
 msgid "Delete my messages"
+msgstr ""
+
+#: crates/flaxative-core/src/admin/retention.rs
+msgid "Delete old messages"
+msgstr ""
+
+#: crates/flaxative-core/src/admin/retention.rs
+msgid "Delete old messages?"
 msgstr ""
 
 #: crates/flaxative-core/src/admin/perm_spec.rs
@@ -7795,6 +7815,14 @@ msgstr ""
 msgid "Message published"
 msgstr ""
 
+#: crates/flaxative-core/src/admin/retention.rs
+msgid "Message retention"
+msgstr ""
+
+#: crates/flaxative-core/src/effect.rs
+msgid "Message retention is not available on this server."
+msgstr ""
+
 #: crates/flaxative-ui/src/screens/settings/search_keywords.rs
 msgid "Message shortcuts"
 msgstr ""
@@ -7819,6 +7847,14 @@ msgstr ""
 
 #: crates/flaxative-ui/src/screens/settings/advanced_chat.rs
 msgid "Messages from people you've blocked don't show up in channels at all"
+msgstr ""
+
+#: crates/flaxative-core/src/admin/retention.rs
+msgid "Messages older than this are deleted automatically. Pinned messages are kept."
+msgstr ""
+
+#: crates/flaxative-core/src/admin/retention.rs
+msgid "Messages older than {duration} will start being deleted within a few minutes. This cannot be undone. Pinned messages are kept."
 msgstr ""
 
 #: crates/flaxative-core/src/selectors/profile_edit.rs
@@ -8908,6 +8944,7 @@ msgctxt "calendar-month"
 msgid "October"
 msgstr ""
 
+#: crates/flaxative-core/src/admin/retention.rs
 #: crates/flaxative-core/src/voice/details.rs
 #: crates/flaxative-ui/src/screens/entity_settings/channel/overview.rs
 #: crates/flaxative-ui/src/screens/entity_settings/guild/moderation.rs
@@ -14660,6 +14697,10 @@ msgstr ""
 msgid "Use colored tray icon"
 msgstr ""
 
+#: crates/flaxative-core/src/admin/retention.rs
+msgid "Use community setting ({value})"
+msgstr ""
+
 #: crates/flaxative-ui/src/screens/settings/profile.rs
 msgid "Use custom image"
 msgstr ""
@@ -16895,6 +16936,7 @@ msgstr ""
 msgid "{dayLabel} at {timeString}"
 msgstr ""
 
+#: crates/flaxative-core/src/admin/retention.rs
 #: crates/flaxative-core/src/presence.rs
 #: crates/flaxative-ui/src/screens/main/composer/status_rail.rs
 msgid "{days, plural, one {# day} other {# days}}"
@@ -17199,6 +17241,7 @@ msgstr ""
 msgid "{seconds, plural, one {# second ago} other {# seconds ago}}"
 msgstr ""
 
+#: crates/flaxative-core/src/admin/retention.rs
 #: crates/flaxative-core/src/profile_edit/form.rs
 #: crates/flaxative-ui/src/screens/entity_settings/channel/overview.rs
 #: crates/flaxative-ui/src/screens/entity_settings/guild/overview.rs

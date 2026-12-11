@@ -119,6 +119,11 @@ pub(crate) struct Scenario {
     /// counts, the route's failures, refused channels (`[unread_counts]`, `unread_counts.rs`).
     #[serde(default)]
     pub(crate) unread_counts: Option<crate::unread_counts::UnreadCountsConfig>,
+    /// Message retention (#1589): the server deletes old messages, says so and takes
+    /// `message_retention_seconds` on guilds and channels (`message_retention.rs`). Off by
+    /// default: the key is ignored, as on the fork before it.
+    #[serde(default)]
+    pub(crate) message_retention: bool,
     /// "Forgot your password?": how people sign in, whether email is sent, the reset link
     /// (`[recovery]`, `recovery.rs`).
     #[serde(default)]
@@ -345,6 +350,9 @@ pub(crate) struct World {
     /// Unread counts (`[unread_counts]`, `unread_counts.rs`); `None` on a scenario without the
     /// table (no capability, the store's timeline changes as before).
     pub(crate) unread_counts: Option<std::sync::Arc<crate::unread_counts::UnreadCounts>>,
+    /// Whether the server has message retention and says so (the scenario's
+    /// `message_retention`, `message_retention.rs`).
+    pub(crate) message_retention: bool,
     /// Whether the server has game icons, their files and the race's clock
     /// (`[activity] game_icons`, `game_icons.rs`).
     pub(crate) game_icons: crate::game_icons::GameIcons,
@@ -721,6 +729,9 @@ impl World {
             crate::guild_tags::announce(&mut well_known, &mut ready);
             tags.decorate(&mut ready);
         }
+        if scenario.message_retention {
+            crate::message_retention::announce(&mut well_known);
+        }
         let unread_counts =
             crate::unread_counts::load(&scenario_path, scenario.unread_counts.as_ref(), &ready)?;
         if let Some(counts) = &unread_counts {
@@ -909,6 +920,7 @@ impl World {
             cosmetics: cosmetics.cosmetics,
             guild_tags,
             unread_counts,
+            message_retention: scenario.message_retention,
             game_icons,
             default_sounds_failures: AtomicU64::new(default_sounds_failures),
             login_ok,
@@ -1038,6 +1050,9 @@ impl World {
         if let Some(counts) = &self.unread_counts {
             crate::unread_counts::announce_in_ready(counts, &mut ready);
         }
+        if self.message_retention {
+            crate::message_retention::fill(&mut ready);
+        }
         ready
     }
 
@@ -1116,6 +1131,10 @@ impl World {
         }
         let read_states = mutable.social.ready_read_states(&ready);
         ready["read_states"] = read_states;
+        drop(mutable);
+        if self.message_retention {
+            crate::message_retention::fill(&mut ready);
+        }
         ready
     }
 

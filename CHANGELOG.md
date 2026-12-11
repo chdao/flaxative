@@ -44,6 +44,11 @@ How lines get their version (nothing to do per release):
 - Flaxative now speaks your language: choose it in Settings → Language. (#1240)
 - Spellcheck in the message box, in the languages you choose, with your personal dictionary. (#1240)
 - Forum and media channel settings now have everything the web app has: tags (with emoji, moderators only), required tags, default reaction, sort order and layout, hiding media downloads, thread defaults, age restriction, content warning and the Invites tab
+- Communities and channels can delete old messages automatically after 1 day, 1 week, 1 month, 3, 6 or 12 months (pinned messages are kept): "Message retention" in the Overview of community and channel settings, on servers that support it. (#1589)
+
+### Fixes
+
+- A screen share in H.265 that the voice server does not accept now switches to the next codec (H.264 on your GPU when it has one) right away, instead of quietly going out as VP8 encoded on the processor. (#842)
 
 ### Other
 

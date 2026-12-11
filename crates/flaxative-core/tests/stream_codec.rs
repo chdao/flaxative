@@ -1123,6 +1123,90 @@ fn republish_command_on_codec_change() {
     assert_eq!(app.voice.streams.negotiation.selected(), None);
 }
 
+/// #842: a share published in H.265 (NVENC lists it, so the SDK keeps it) that the room says
+/// goes out in VP8 (`livekit-server` 1.12 does not take H.265; WebRTC then sends libvpx) moves
+/// at once to the next codec, hardware H.264, within the suppression window, and no share of
+/// this room picks H.265 again. A share sent in the codec asked for changes nothing.
+#[test]
+fn a_codec_the_server_did_not_take_is_left_out_for_the_room() {
+    let (mut app, _) = connected_app();
+    user(
+        &mut app,
+        UserAction::SetVoiceSetting(VoiceSettingChange::ScreenShareHevcOptIn(true)),
+    );
+    room(
+        &mut app,
+        VoiceEvent::CodecCapabilities {
+            encode: vec![hw(H265), hw(H264), sw(Vp9), sw(Vp8)],
+            decode: vec![H264, Vp9, Vp8],
+        },
+    );
+    let effects = start_share(&mut app);
+    assert_eq!(published_codec(&effects), Some(H265));
+    video_published(&mut app, MY_VIDEO);
+
+    // NVENC runs H.265 as asked: nothing to do.
+    let effects = room(
+        &mut app,
+        VoiceEvent::EncoderStats {
+            codec: H265,
+            implementation: "NVIDIA H265 Encoder".to_owned(),
+            hardware: true,
+            fps: 60.0,
+            bitrate: 6_000_000,
+        },
+    );
+    assert!(republishes(&effects).is_empty(), "{effects:#?}");
+    assert!(app.voice.streams.negotiation.refused().is_empty());
+
+    // The room says the share goes out in VP8: H.264 at once, though the window of the
+    // publication still runs, announced (op 14) before the republish.
+    assert!(app.voice.streams.negotiation.suppression_timer().is_some());
+    let effects = room(
+        &mut app,
+        VoiceEvent::ScreenShareCodecRefused {
+            asked: H265,
+            sent: Vp8,
+        },
+    );
+    assert_eq!(republishes(&effects), vec![H264], "{effects:#?}");
+    let updates = session_updates(&effects);
+    assert_eq!(updates.len(), 1, "{effects:#?}");
+    assert_eq!(updates[0].video_codec, CodecName::H264);
+    assert_eq!(live_codec(&app), Some(H264));
+    assert_eq!(app.voice.streams.negotiation.refused(), &[H265]);
+
+    // A late word on the first publication changes nothing more.
+    let effects = room(
+        &mut app,
+        VoiceEvent::ScreenShareCodecRefused {
+            asked: H265,
+            sent: Vp8,
+        },
+    );
+    assert!(republishes(&effects).is_empty(), "{effects:#?}");
+    assert!(session_updates(&effects).is_empty(), "{effects:#?}");
+    assert_eq!(live_codec(&app), Some(H264));
+
+    // The next share of this room starts in H.264.
+    room(
+        &mut app,
+        VoiceEvent::LocalTrackUnpublished {
+            sid: MY_VIDEO.to_owned(),
+        },
+    );
+    video_published(&mut app, "TR_my_video_2");
+    user(&mut app, UserAction::StopScreenShare);
+    room(
+        &mut app,
+        VoiceEvent::LocalTrackUnpublished {
+            sid: "TR_my_video_2".to_owned(),
+        },
+    );
+    let effects = start_share(&mut app);
+    assert_eq!(published_codec(&effects), Some(H264), "{effects:#?}");
+}
+
 #[test]
 fn viewers_are_those_watching_or_unknown() {
     let (mut app, _) = connected_app();

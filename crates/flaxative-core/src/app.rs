@@ -1771,6 +1771,9 @@ impl App {
         // Nor either community banner switch (#1541).
         let live = self.session.nameplate_switches_live();
         follow_ups.extend(crate::effect::gate_switches(&mut effects, live));
+        // Nor any message retention setting to an instance without it (#1589).
+        let supported = self.session.message_retention;
+        follow_ups.extend(crate::effect::gate_retention(&mut effects, supported));
         // Nor any preset (preset banners spec §7.1).
         let live = self.preset_banners_live();
         follow_ups.extend(crate::effect::gate_presets(&mut effects, live));

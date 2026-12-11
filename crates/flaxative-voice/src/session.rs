@@ -1590,6 +1590,9 @@ impl<R: Room> Task<R> {
                 fps,
                 bitrate,
             },
+            RoomEvent::ScreenCodecRefused { asked, sent } => {
+                VoiceEvent::ScreenShareCodecRefused { asked, sent }
+            }
             RoomEvent::EncoderFallback {
                 codec,
                 from,

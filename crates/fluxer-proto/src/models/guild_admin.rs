@@ -270,6 +270,17 @@ pub struct GuildUpdateRequest {
     /// those features; absent means bit 0 alone (the legacy rule).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub nameplate_flags_mask: Option<u32>,
+    /// The community's message retention (#1589). `None`: unchanged. `Some(None)`: off
+    /// (`null`). `Some(Some(seconds))`: one of
+    /// [`MESSAGE_RETENTION_CHOICES`](super::MESSAGE_RETENTION_CHOICES); the server refuses
+    /// any other value. Sent only to a server whose discovery document has
+    /// [`FEATURE_MESSAGE_RETENTION`](super::FEATURE_MESSAGE_RETENTION).
+    #[serde(
+        default,
+        deserialize_with = "present",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub message_retention_seconds: Option<Option<u32>>,
     /// The identity check's answer, when the server asked for it.
     #[serde(flatten)]
     pub sudo: SudoVerification,

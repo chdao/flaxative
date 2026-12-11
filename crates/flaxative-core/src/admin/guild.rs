@@ -291,6 +291,8 @@ pub struct OverviewDraft {
     pub default_notifications: Option<MessageNotifications>,
     pub flexible_channel_names: bool,
     pub hide_owner_crown: bool,
+    /// "Message retention" (#1589), in seconds; `None` is off.
+    pub message_retention: Option<u32>,
 }
 
 impl OverviewDraft {
@@ -315,6 +317,7 @@ impl OverviewDraft {
             default_notifications: Some(guild.default_message_notifications),
             flexible_channel_names: has_feature(guild, guild_features::TEXT_CHANNEL_FLEXIBLE_NAMES),
             hide_owner_crown: has_feature(guild, guild_features::HIDE_OWNER_CROWN),
+            message_retention: super::retention::community_value(guild.message_retention_seconds),
         }
     }
 }
@@ -323,7 +326,7 @@ impl Rebase for OverviewDraft {
     fn rebase(&mut self, old: &Self, new: &Self) {
         rebase_fields!(self, old, new; name, icon, banner, detached_banner, afk_channel_id,
             afk_timeout, system_channel_id, hide_join_messages, default_notifications,
-            flexible_channel_names, hide_owner_crown);
+            flexible_channel_names, hide_owner_crown, message_retention);
     }
 }
 
@@ -584,6 +587,9 @@ pub struct OverviewModel {
     pub notifications_forced: bool,
     pub flexible_channel_names: bool,
     pub hide_owner_crown: bool,
+    /// "Message retention" (#1589): only on an instance whose discovery document has
+    /// `features.message_retention` ([`Session::message_retention`](crate::Session::message_retention)).
+    pub message_retention: Option<super::retention::RetentionModel>,
 }
 
 /// The Moderation tab (spec §3.3).
@@ -748,6 +754,10 @@ fn overview_model(app: &App, record: &GuildRecord, settings: &GuildSettings) -> 
         notifications_forced: forced,
         flexible_channel_names: draft.flexible_channel_names,
         hide_owner_crown: draft.hide_owner_crown,
+        message_retention: app
+            .session
+            .message_retention
+            .then(|| super::retention::community_model(draft.message_retention)),
     }
 }
 
@@ -949,7 +959,17 @@ fn on_action(
                 admin.moderation = None;
             }
         }
-        AdminAction::Form(form) => on_form(admin, form, ctx, effects),
+        AdminAction::Form(form) => on_form(admin, form, ctx, confirm, effects),
+        AdminAction::ConfirmRetention => {
+            if matches!(confirm, Some(Confirm::MessageRetention { .. }))
+                && admin.guild_settings.as_ref().is_some_and(|settings| {
+                    settings.tab == GuildTab::Overview && overview_retention_asks(settings)
+                })
+            {
+                *confirm = None;
+                save_overview(admin, ctx, confirm, effects, true);
+            }
+        }
         AdminAction::Invites(InviteListAction::SetPaused {
             guild_id,
             paused,
@@ -1090,7 +1110,13 @@ fn keep_open(admin: &mut Admin, ctx: &AdminCtx<'_>) {
     }
 }
 
-fn on_form(admin: &mut Admin, action: &FormAction, ctx: &AdminCtx<'_>, effects: &mut Effects<'_>) {
+fn on_form(
+    admin: &mut Admin,
+    action: &FormAction,
+    ctx: &AdminCtx<'_>,
+    confirm: &mut Option<Confirm>,
+    effects: &mut Effects<'_>,
+) {
     let Some(settings) = admin.guild_settings.as_mut() else {
         return;
     };
@@ -1122,33 +1148,7 @@ fn on_form(admin: &mut Admin, action: &FormAction, ctx: &AdminCtx<'_>, effects: 
         }
         (GuildTab::Moderation, FormAction::Reset) => settings.moderation.reset(),
         (GuildTab::Overview, FormAction::Save) => {
-            let form = &mut settings.overview;
-            if !form.dirty() || form.saving {
-                return;
-            }
-            settings.overview_errors = OverviewErrors::default();
-            let (request, icon, banner) =
-                overview_request(&form.draft, &form.server, &record.guild);
-            if request == GuildUpdateRequest::default() && icon.is_none() && banner.is_none() {
-                form.reset();
-                return;
-            }
-            form.begin_save();
-            let id = sudo::send(
-                &mut admin.sudo,
-                effects,
-                ApiRequest::UpdateGuild {
-                    guild_id,
-                    request: Box::new(request),
-                    icon,
-                    banner,
-                    sudo: None,
-                },
-            );
-            admin
-                .guild_writes
-                .out
-                .insert(id, GuildWrite::Overview(guild_id));
+            save_overview(admin, ctx, confirm, effects, false);
         }
         (GuildTab::Moderation, FormAction::Save) => {
             let form = &mut settings.moderation;
@@ -1187,6 +1187,76 @@ fn on_form(admin: &mut Admin, action: &FormAction, ctx: &AdminCtx<'_>, effects: 
         }
         _ => {}
     }
+}
+
+/// Whether the Overview's draft turns message retention on or shortens it (#1589), so that its
+/// save asks first ([`Confirm::MessageRetention`]); the new retention when it does.
+fn overview_deletes_more(settings: &GuildSettings) -> Option<u32> {
+    let form = &settings.overview;
+    if form.draft.message_retention == form.server.message_retention {
+        return None;
+    }
+    super::retention::deletes_more(form.server.message_retention, form.draft.message_retention)
+}
+
+fn overview_retention_asks(settings: &GuildSettings) -> bool {
+    overview_deletes_more(settings).is_some()
+}
+
+/// The Overview's "Save changes": the changed fields in one PATCH. A change that turns message
+/// retention on or shortens it asks first unless `confirmed` (#1589, as the web app); "Cancel"
+/// sends nothing, the form keeps its edits.
+fn save_overview(
+    admin: &mut Admin,
+    ctx: &AdminCtx<'_>,
+    confirm: &mut Option<Confirm>,
+    effects: &mut Effects<'_>,
+    confirmed: bool,
+) {
+    let Some(settings) = admin.guild_settings.as_mut() else {
+        return;
+    };
+    let guild_id = settings.guild_id;
+    let Some(record) = ctx.guilds.by_id.get(&guild_id) else {
+        return;
+    };
+    if !can_manage_guild(ctx, guild_id) || settings.tab != GuildTab::Overview {
+        return;
+    }
+    if !settings.overview.dirty() || settings.overview.saving {
+        return;
+    }
+    let asks = overview_deletes_more(settings);
+    let form = &mut settings.overview;
+    settings.overview_errors = OverviewErrors::default();
+    let (request, icon, banner) = overview_request(&form.draft, &form.server, &record.guild);
+    if request == GuildUpdateRequest::default() && icon.is_none() && banner.is_none() {
+        form.reset();
+        return;
+    }
+    if !confirmed
+        && ctx.session.message_retention
+        && let Some(seconds) = asks
+    {
+        *confirm = Some(Confirm::MessageRetention { seconds });
+        return;
+    }
+    form.begin_save();
+    let id = sudo::send(
+        &mut admin.sudo,
+        effects,
+        ApiRequest::UpdateGuild {
+            guild_id,
+            request: Box::new(request),
+            icon,
+            banner,
+            sudo: None,
+        },
+    );
+    admin
+        .guild_writes
+        .out
+        .insert(id, GuildWrite::Overview(guild_id));
 }
 
 /// Applies one Overview field; a refused image answers the original's message.
@@ -1254,6 +1324,12 @@ fn edit_overview(
         }
         FieldEdit::FlexibleChannelNames(on) => draft.flexible_channel_names = *on,
         FieldEdit::HideOwnerCrown(on) => draft.hide_owner_crown = *on,
+        FieldEdit::MessageRetention(pick) if ctx.session.message_retention => {
+            let server = super::retention::community_value(guild.message_retention_seconds);
+            if let Some(value) = super::retention::community_pick(*pick, server) {
+                draft.message_retention = value;
+            }
+        }
         _ => {}
     }
     Ok(())
@@ -1433,6 +1509,12 @@ fn overview_request(
     }
     if changed {
         request.features = Some(features);
+    }
+    if draft.message_retention != server.message_retention {
+        // `null` is off (#1589); only an instance with
+        // `features.message_retention` gets it
+        // (`effect::gate_retention`).
+        request.message_retention_seconds = Some(draft.message_retention);
     }
     (request, icon, banner)
 }

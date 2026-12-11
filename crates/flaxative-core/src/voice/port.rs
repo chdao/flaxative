@@ -210,6 +210,14 @@ pub enum VoiceEvent {
         /// Bits per second.
         bitrate: u32,
     },
+    /// This client's screen share, published in `asked`, goes out in `sent` (#842): the
+    /// negotiation with the server ended on another codec. `livekit-server` 1.12 answers an
+    /// offer of H.265 alone with VP8, VP9, H.264 and AV1, and WebRTC then sends VP8 in
+    /// software. Said once per publication.
+    ScreenShareCodecRefused {
+        asked: VideoCodec,
+        sent: VideoCodec,
+    },
     /// A hardware encoder of this client's screen share was given up (#229, Windows): it
     /// failed its self-test, errored, stalled or produced a stream that would not decode.
     /// `to` names the encoder that takes over, `None` the software encoder.

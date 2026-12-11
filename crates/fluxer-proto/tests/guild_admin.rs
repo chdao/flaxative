@@ -232,6 +232,7 @@ fn guild_update_serialises_only_set_fields() {
         sudo: SudoVerification::totp(Secret::new("000000")),
         nameplate_flags: None,
         nameplate_flags_mask: None,
+        message_retention_seconds: None,
     };
     assert_eq!(
         serde_json::to_value(&full).unwrap(),

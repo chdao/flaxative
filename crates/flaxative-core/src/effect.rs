@@ -2122,6 +2122,69 @@ pub(crate) fn gate_switches(effects: &mut Vec<Effect>, live: bool) -> Vec<CoreEv
     failed
 }
 
+/// The text of the failure a request dropped by the message retention gate is answered with
+/// (#1589).
+pub const RETENTION_NOT_AVAILABLE: &str =
+    msg!("Message retention is not available on this server.");
+
+/// Takes `message_retention_seconds` out of a guild or channel PATCH unless the instance has
+/// message retention (`supported`: its discovery document's `features.message_retention`,
+/// #1589). Returns whether anything is left to send; a request that never carried the field is
+/// left as it is, so a server without the feature sees exactly today's traffic.
+pub fn strip_retention_fields(req: &mut ApiRequest, supported: bool) -> bool {
+    if supported {
+        return true;
+    }
+    match req {
+        ApiRequest::UpdateGuild {
+            request,
+            icon,
+            banner,
+            ..
+        } => {
+            if request.message_retention_seconds.take().is_none() {
+                return true;
+            }
+            let empty = GuildUpdateRequest {
+                sudo: request.sudo.clone(),
+                ..GuildUpdateRequest::default()
+            };
+            **request != empty || icon.is_some() || banner.is_some()
+        }
+        ApiRequest::UpdateChannel { request, .. } => {
+            if request.message_retention_seconds.take().is_none() {
+                return true;
+            }
+            **request != ChannelUpdateRequest::default()
+        }
+        _ => true,
+    }
+}
+
+/// As [`gate_tags`], for message retention ([`strip_retention_fields`],
+/// [`RETENTION_NOT_AVAILABLE`]).
+pub(crate) fn gate_retention(effects: &mut Vec<Effect>, supported: bool) -> Vec<CoreEvent> {
+    if supported {
+        return Vec::new();
+    }
+    let mut failed = Vec::new();
+    effects.retain_mut(|effect| {
+        let Effect::Api { id, req } = effect else {
+            return true;
+        };
+        let keep = strip_retention_fields(req, false);
+        if !keep {
+            tracing::debug!("a message retention request was held back: not supported");
+            failed.push(CoreEvent::EffectFailed {
+                id: *id,
+                error: CoreError::Other(t(RETENTION_NOT_AVAILABLE).to_owned()),
+            });
+        }
+        keep
+    });
+    failed
+}
+
 /// Every effect leaving the store passes here (`App::run`): unless `live`, the personal parts
 /// of each request go ([`strip_personal_fields`]) and a request with nothing left is dropped;
 /// `GET …/members/@me/cosmetics` is kept while flag or preset banners are live

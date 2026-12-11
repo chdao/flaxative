@@ -1075,6 +1075,7 @@ fn channel_of(thread: &MessageThread) -> Channel {
         content_warning_level: fluxer_proto::ContentWarningLevel::Inherit,
         content_warning_text: None,
         rate_limit_per_user: thread.rate_limit_per_user,
+        message_retention_seconds: None,
         owner_id: thread.owner_id,
         icon: None,
         bitrate: None,

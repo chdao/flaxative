@@ -111,6 +111,31 @@ pub struct ChannelUpdateRequest {
     /// (`default_thread_rate_limit_per_user`).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub default_thread_rate_limit_per_user: Option<u32>,
+    /// Channels with messages (text, announcement, voice, forum, media): the channel's own
+    /// message retention (#1589). `None`: unchanged. `Some(None)`: the community's (`null`).
+    /// `Some(Some(0))`: off, whatever the community says. `Some(Some(seconds))`: one of
+    /// [`MESSAGE_RETENTION_CHOICES`]. Sent only to a server whose discovery document has
+    /// [`FEATURE_MESSAGE_RETENTION`](super::FEATURE_MESSAGE_RETENTION).
+    #[serde(
+        default,
+        deserialize_with = "super::present",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub message_retention_seconds: Option<Option<u32>>,
+}
+
+/// The message retentions a community or channel may have (#1589), in seconds: 1 day,
+/// 1 week, 1 month (30 days), 3 months (90 days), 6 months (180 days), 1 year (365 days).
+/// Off is `null` on a community and `0` on a channel; the server refuses any other value.
+pub const MESSAGE_RETENTION_CHOICES: [u32; 6] = [
+    86_400, 604_800, 2_592_000, 7_776_000, 15_552_000, 31_536_000,
+];
+
+/// Whether `seconds` is a retention the server takes ([`MESSAGE_RETENTION_CHOICES`]; off is
+/// not one, it travels as `null` or `0`).
+#[must_use]
+pub fn is_message_retention(seconds: u32) -> bool {
+    MESSAGE_RETENTION_CHOICES.contains(&seconds)
 }
 
 /// Characters in a content warning's text (`CONTENT_WARNING_TEXT_MAX_LENGTH`,

@@ -126,6 +126,9 @@ pub enum Confirm {
         channel_id: Snowflake,
         followers: u32,
     },
+    /// "Delete old messages?" before an Overview save that turns message retention on or
+    /// shortens it (#1589): messages older than `seconds` start being deleted.
+    MessageRetention { seconds: u32 },
     /// "Delete community" (`GuildDeleteModal.tsx`; Server administration 19).
     DeleteGuild { guild_id: Snowflake },
     /// "Transfer ownership" (`TransferOwnershipModal.tsx`; Server administration 19).
@@ -198,6 +201,7 @@ impl Confirm {
             | Self::RevokeInvite { .. }
             | Self::PauseInvites { .. }
             | Self::AnnouncementOff { .. }
+            | Self::MessageRetention { .. }
             | Self::DeleteGuild { .. }
             | Self::TransferOwnership { .. } => None,
         }
@@ -229,6 +233,7 @@ impl Confirm {
                 | Self::RevokeInvite { .. }
                 | Self::PauseInvites { .. }
                 | Self::AnnouncementOff { .. }
+                | Self::MessageRetention { .. }
                 | Self::DeleteGuild { .. }
                 | Self::TransferOwnership { .. }
         )

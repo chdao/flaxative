@@ -8335,6 +8335,11 @@ fn entity_settings_bar_error_matches_golden() {
 /// or its moderator variant), logged in with "Forked" selected and its community settings
 /// open on the Overview (Server administration 23).
 fn serveradmin_guild_settings(ready: &str, manage_guild: bool) -> App {
+    serveradmin_guild_settings_on(common::WELL_KNOWN, ready, manage_guild)
+}
+
+/// [`serveradmin_guild_settings`] on an instance whose discovery document is `well_known`.
+fn serveradmin_guild_settings_on(well_known: &str, ready: &str, manage_guild: bool) -> App {
     use flaxative_core::admin::AdminAction;
     use flaxative_core::admin::guild::GuildTab;
     let mut app = App::new(CoreConfig::new(
@@ -8348,7 +8353,7 @@ fn serveradmin_guild_settings(ready: &str, manage_guild: bool) -> App {
         },
     );
     app.apply(CoreEvent::Api(ApiResult::Discover(
-        serde_json::from_str(common::WELL_KNOWN).expect("well_known fixture"),
+        serde_json::from_str(well_known).expect("well_known fixture"),
     )));
     app.apply(CoreEvent::Api(ApiResult::Login(
         serde_json::from_str(common::LOGIN_OK).expect("login_ok fixture"),
@@ -8911,6 +8916,152 @@ fn ban_details_modal_matches_golden() {
     assert_matches_golden("ban_details_modal", &image, DEFAULT_TOLERANCE);
 }
 
+// Message retention (#1589). The scenes run on an instance whose discovery document has
+// `features.message_retention`; every other screen runs without it, so no existing golden
+// changed.
+
+/// The fixture discovery document with `features.message_retention: true`.
+fn retention_well_known() -> String {
+    let mut document: Value = serde_json::from_str(common::WELL_KNOWN).expect("well_known");
+    document["features"]["message_retention"] = json!(true);
+    document.to_string()
+}
+
+/// `serveradmin_ready.json` with "Forked" deleting messages after 1 month.
+fn retention_ready() -> String {
+    let mut frame: Value = serde_json::from_str(SERVERADMIN_READY).expect("READY");
+    frame["d"]["guilds"][0]["properties"]["message_retention_seconds"] = json!(2_592_000);
+    frame.to_string()
+}
+
+/// Community settings → Overview of "Forked" on a server with message retention.
+fn retention_guild_overview() -> App {
+    let app = serveradmin_guild_settings_on(&retention_well_known(), &retention_ready(), false);
+    assert!(app.session.message_retention);
+    app
+}
+
+/// Community settings → Overview on a server with message retention (#1589), scrolled to its
+/// end: after "Default notifications", "Message retention" with "Messages older than this are
+/// deleted automatically. Pinned messages are kept." and the dropdown on "1 month", then
+/// "Advanced".
+#[test]
+#[ignore = "needs a Vulkan adapter; run by `cargo xtask ci` when FLUXER_SCREENSHOT_TESTS=1"]
+fn guild_settings_overview_retention_matches_golden() {
+    let image = render_scrolled_to_end(&retention_guild_overview(), false);
+    assert_matches_golden(
+        "guild_settings_overview_retention",
+        &image,
+        DEFAULT_TOLERANCE,
+    );
+}
+
+/// [`guild_settings_overview_retention_matches_golden`] in the Light theme.
+#[test]
+#[ignore = "needs a Vulkan adapter; run by `cargo xtask ci` when FLUXER_SCREENSHOT_TESTS=1"]
+fn light_guild_settings_overview_retention_matches_golden() {
+    let image = render_scrolled_to_end(&retention_guild_overview(), true);
+    assert_matches_golden(
+        "light_guild_settings_overview_retention",
+        &image,
+        DEFAULT_TOLERANCE,
+    );
+}
+
+/// [`retention_guild_overview`] with the retention set to 1 week (from 1 month) and "Save
+/// changes" pressed: the store asks first (#1589, as the web app).
+fn retention_guild_confirm() -> App {
+    use flaxative_core::admin::{AdminAction, FieldEdit, FormAction};
+    let mut app = retention_guild_overview();
+    user(
+        &mut app,
+        UserAction::Admin(AdminAction::Form(FormAction::Edit(
+            FieldEdit::MessageRetention(Some(604_800)),
+        ))),
+    );
+    user(
+        &mut app,
+        UserAction::Admin(AdminAction::Form(FormAction::Save)),
+    );
+    assert!(matches!(
+        app.chat.confirm,
+        Some(flaxative_core::chat::Confirm::MessageRetention { seconds: 604_800 })
+    ));
+    app
+}
+
+/// "Delete old messages?" over community settings → Overview (#1589): "Messages older than 1
+/// week will start being deleted within a few minutes. This cannot be undone. Pinned messages
+/// are kept.", "Cancel" and the red "Delete old messages".
+#[test]
+#[ignore = "needs a Vulkan adapter; run by `cargo xtask ci` when FLUXER_SCREENSHOT_TESTS=1"]
+fn guild_settings_retention_confirm_matches_golden() {
+    let app = retention_guild_confirm();
+    let local = local_for(&app);
+    let image = render(view(&app, &local), SIZE);
+    assert_matches_golden(
+        "guild_settings_retention_confirm",
+        &image,
+        DEFAULT_TOLERANCE,
+    );
+}
+
+/// [`guild_settings_retention_confirm_matches_golden`] in the Light theme.
+#[test]
+#[ignore = "needs a Vulkan adapter; run by `cargo xtask ci` when FLUXER_SCREENSHOT_TESTS=1"]
+fn light_guild_settings_retention_confirm_matches_golden() {
+    let app = retention_guild_confirm();
+    let local = local_for(&app);
+    let image = render_light(&app, &local);
+    assert_matches_golden(
+        "light_guild_settings_retention_confirm",
+        &image,
+        DEFAULT_TOLERANCE,
+    );
+}
+
+/// Channel settings → Overview of #general on a server with message retention.
+fn retention_channel_overview() -> App {
+    use flaxative_core::admin::AdminAction;
+    use flaxative_core::admin::channel::ChannelTab;
+    let mut app = serveradmin_scenario_with(&retention_well_known(), &retention_ready());
+    assert!(app.session.message_retention);
+    user(
+        &mut app,
+        UserAction::Admin(AdminAction::OpenChannelSettings {
+            channel_id: GENERAL,
+            tab: Some(ChannelTab::Overview),
+        }),
+    );
+    app
+}
+
+/// Channel settings → Overview of #general on a server with message retention (#1589): under
+/// the topic, slowmode and announcement switch, "Message retention" with its help line over
+/// the dropdown on "Use community setting (1 month)".
+#[test]
+#[ignore = "needs a Vulkan adapter; run by `cargo xtask ci` when FLUXER_SCREENSHOT_TESTS=1"]
+fn channel_settings_overview_retention_matches_golden() {
+    let image = render_scrolled_to_end(&retention_channel_overview(), false);
+    assert_matches_golden(
+        "channel_settings_overview_retention",
+        &image,
+        DEFAULT_TOLERANCE,
+    );
+}
+
+/// [`channel_settings_overview_retention_matches_golden`] in the Light theme.
+#[test]
+#[ignore = "needs a Vulkan adapter; run by `cargo xtask ci` when FLUXER_SCREENSHOT_TESTS=1"]
+fn light_channel_settings_overview_retention_matches_golden() {
+    let image = render_scrolled_to_end(&retention_channel_overview(), true);
+    assert_matches_golden(
+        "light_channel_settings_overview_retention",
+        &image,
+        DEFAULT_TOLERANCE,
+    );
+}
+
 /// The devserver `serveradmin` scenario's READY as the owner of "Forked", with the settings of
 /// `channel_id` open on the Overview (Server administration 29).
 fn serveradmin_channel_settings(channel_id: u64) -> App {
@@ -9380,7 +9531,15 @@ fn duplicate_channel_modal_matches_golden() {
 /// The devserver `serveradmin` scenario (`fixtures/gateway/serveradmin_ready.json`): the user
 /// owns "Forked" (Lobby, Quiet corner, Archive), #general open.
 fn serveradmin_scenario() -> App {
-    const READY: &str = include_str!("../../../fixtures/gateway/serveradmin_ready.json");
+    serveradmin_scenario_with(
+        common::WELL_KNOWN,
+        include_str!("../../../fixtures/gateway/serveradmin_ready.json"),
+    )
+}
+
+/// [`serveradmin_scenario`] on an instance whose discovery document is `well_known`, with
+/// another `READY` frame.
+fn serveradmin_scenario_with(well_known: &str, ready: &str) -> App {
     let mut app = App::new(CoreConfig::new(
         Url::parse("https://fluxer.example/").expect("instance URL"),
     ));
@@ -9392,12 +9551,12 @@ fn serveradmin_scenario() -> App {
         },
     );
     app.apply(CoreEvent::Api(ApiResult::Discover(
-        serde_json::from_str(common::WELL_KNOWN).expect("well_known fixture"),
+        serde_json::from_str(well_known).expect("well_known fixture"),
     )));
     app.apply(CoreEvent::Api(ApiResult::Login(
         serde_json::from_str(common::LOGIN_OK).expect("login_ok fixture"),
     )));
-    app.apply(CoreEvent::Gateway(dispatch(READY)));
+    app.apply(CoreEvent::Gateway(dispatch(ready)));
     user(&mut app, UserAction::SelectGuild(Some(common::GUILD)));
     user(&mut app, UserAction::SelectChannel(GENERAL));
     app

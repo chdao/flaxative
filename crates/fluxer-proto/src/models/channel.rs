@@ -104,6 +104,18 @@ pub struct Channel {
     /// Slowmode interval in seconds.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub rate_limit_per_user: Option<u32>,
+    /// A guild channel's own message retention (#1589), in seconds: `None` (absent, `null` or
+    /// unreadable) follows the community's
+    /// ([`Guild::message_retention_seconds`](super::Guild::message_retention_seconds)),
+    /// `Some(0)` is off whatever the community says, else one of
+    /// [`MESSAGE_RETENTION_CHOICES`](super::MESSAGE_RETENTION_CHOICES). Threads follow their
+    /// parent channel.
+    #[serde(
+        default,
+        deserialize_with = "lenient_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub message_retention_seconds: Option<u32>,
     /// Group DM owner, or who started a thread.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub owner_id: Option<Snowflake>,

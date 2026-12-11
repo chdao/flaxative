@@ -623,6 +623,23 @@ async fn encoder_stats_are_reported() {
     );
 }
 
+/// #842: a share the room says goes out in another codec than the one it was published in is
+/// passed on to the store, which leaves that codec out.
+#[tokio::test(start_paused = true)]
+async fn a_refused_screen_codec_is_reported() {
+    let mut rig = Rig::connected().await;
+    rig.published(false).await;
+    rig.control
+        .refuse_screen_codec(VideoCodec::H265, VideoCodec::Vp8);
+    assert_eq!(
+        rig.next().await,
+        VoiceEvent::ScreenShareCodecRefused {
+            asked: VideoCodec::H265,
+            sent: VideoCodec::Vp8,
+        }
+    );
+}
+
 /// The stream details panel's reading (#1166): the room's answer for the share comes back as
 /// one event; a video the room does not have answers `None`.
 #[tokio::test(start_paused = true)]

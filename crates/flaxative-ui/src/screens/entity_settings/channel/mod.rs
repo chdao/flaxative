@@ -34,6 +34,7 @@ use flaxative_core::admin::channel::{
 };
 use flaxative_core::admin::guild::BarState;
 use flaxative_core::admin::invites::{InviteScope, list_model};
+use flaxative_core::admin::retention;
 use flaxative_core::admin::{AdminAction, ChannelAdminAction, FormAction, SettingsTabRef};
 use flaxative_core::chat::Confirm;
 use flaxative_core::{App, Avatar, UserAction};
@@ -266,8 +267,8 @@ pub fn view_with<'a>(
     }
 }
 
-/// The store's confirm when it is about the open channel: its delete confirm, or "Stop
-/// being an announcement channel?" with the follower count.
+/// The store's confirm when it is about the open channel: its delete confirm, "Stop being an
+/// announcement channel?" with the follower count, or "Delete old messages?" (#1589).
 #[must_use]
 pub fn confirm(app: &App) -> Option<ConfirmModel> {
     let open = app.admin.channel_settings.as_ref()?.channel_id;
@@ -283,6 +284,12 @@ pub fn confirm(app: &App) -> Option<ConfirmModel> {
             t(STOP_BEING_ANNOUNCEMENT).to_owned(),
             announcement_off_text(*followers),
             t(CONVERT).to_owned(),
+        ),
+        // "Delete old messages?" before a save of this Overview (#1589).
+        Confirm::MessageRetention { seconds } => (
+            t(retention::CONFIRM_TITLE).to_owned(),
+            retention::confirm_body(*seconds),
+            t(retention::CONFIRM_BUTTON).to_owned(),
         ),
         _ => return None,
     };
@@ -323,6 +330,9 @@ fn on_confirm(message: confirm::Message, app: &App, open: Snowflake) -> Vec<User
                         confirmed: true,
                     },
                 ))]
+            }
+            Some(Confirm::MessageRetention { .. }) => {
+                vec![UserAction::Admin(AdminAction::ConfirmRetention)]
             }
             _ => Vec::new(),
         },

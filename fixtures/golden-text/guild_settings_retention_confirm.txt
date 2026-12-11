@@ -1,0 +1,42 @@
+Forked
+Overview
+Roles
+Moderation
+EXPRESSIONS
+Soundboard
+PEOPLE
+Members
+Invites
+Bans
+Delete community
+You have unsaved changes.
+Reset
+Save changes
+Branding
+Icon
+Upload icon
+Remove
+Name
+Forked
+Detached banner
+Shows the banner in its own section below the community header.
+Banner
+Upload banner
+Remove
+Idle settings
+AFK / idle channel
+Hangout
+AFK timeout
+System & welcome
+Destination channel
+general
+Hide join messages
+Default notifications
+Default notification settings
+Message retention
+Messages older than this are deleted automatically. Pinned messages are kept.
+Advanced
+Delete old messages?
+Messages older than 1 week will start being deleted within a few minutes. This cannot be undone. Pinned messages are kept.
+Cancel
+Delete old messages

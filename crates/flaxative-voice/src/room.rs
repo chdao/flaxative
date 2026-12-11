@@ -198,6 +198,13 @@ pub enum RoomEvent {
         /// Bits per second.
         bitrate: u32,
     },
+    /// The screen share published in `asked` is sent in `sent` (#842): the statistics name
+    /// another codec than the one asked for (the server's answer did not take it). Once per
+    /// publication.
+    ScreenCodecRefused {
+        asked: VideoCodec,
+        sent: VideoCodec,
+    },
     /// A hardware encoder of the screen share was given up (#229): it failed its
     /// self-test, errored, stalled or produced a stream the checks reject. `to` is the
     /// encoder that takes over, `None` for the software encoder.

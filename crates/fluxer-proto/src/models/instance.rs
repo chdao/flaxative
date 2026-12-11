@@ -50,6 +50,11 @@ pub struct WellKnown {
     pub sign_up: Box<SignUpParts>,
 }
 
+/// The discovery document's `features` key that says the server deletes old messages (#1589):
+/// communities and channels carry and take `message_retention_seconds`. The one place the
+/// capability's name is written.
+pub const FEATURE_MESSAGE_RETENTION: &str = "message_retention";
+
 /// The parts of the discovery document the registration form reads, raw.
 #[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
 pub struct SignUpParts {
@@ -230,6 +235,17 @@ impl WellKnown {
     pub fn nameplate_switches(&self) -> bool {
         self.features
             .get("nameplate_switches_external")
+            .and_then(Value::as_bool)
+            .unwrap_or(false)
+    }
+
+    /// `features.message_retention` ([`FEATURE_MESSAGE_RETENTION`]): the server deletes old
+    /// messages and takes the retention settings (#1589). Missing or not `true` is no. This is
+    /// the capability: the client shows and sends the settings only with it.
+    #[must_use]
+    pub fn message_retention(&self) -> bool {
+        self.features
+            .get(FEATURE_MESSAGE_RETENTION)
             .and_then(Value::as_bool)
             .unwrap_or(false)
     }
