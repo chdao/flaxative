@@ -14,6 +14,13 @@
 //! clip under the key of the request, the runtime answers at once without fetching (see
 //! [`MediaPurpose`]).
 //!
+//! A first play used to wait for the whole file, on every client at once (the files are
+//! uncompressed WAV of up to a few MB). So the files are fetched ahead
+//! ([`ApiRequest::PrefetchSounds`], kept by the runtime on disk): on joining a voice channel,
+//! the sounds of its guild (its list is asked for then), and the favourites and defaults
+//! whose lists are loaded; a sound added or changed while
+//! in the channel; and the sound the user presses, while its send is on its way.
+//!
 //! A port of the fork's `GuildSoundboard.ts`, `SoundboardFavorites.ts`,
 //! `SoundboardListenerPrefs.ts`, `SoundboardEffects.ts`, `SoundboardCommands.ts`,
 //! `SoundboardPlaybackEngine.ts`, `VoiceSoundEffectPlayback.ts` and the decisions of
@@ -153,6 +160,31 @@ pub struct Soundboard {
     heard: SoundRateLimit,
     /// The sounds this client sent, for [`SOUND_RATE_LIMIT`].
     sent: SoundRateLimit,
+    /// The guild of [`channel`](Self::channel), when it is a guild's.
+    voice_guild: Option<Snowflake>,
+    /// The keys of the files asked for with [`ApiRequest::PrefetchSounds`] since this client
+    /// joined `prefetched_for`.
+    prefetched: HashSet<String>,
+    prefetched_for: Option<Snowflake>,
+}
+
+/// A sound file to download ahead ([`ApiRequest::PrefetchSounds`]): its clip key, as the
+/// [`MediaPurpose::Clip`] that plays it has, and its URL.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct SoundFile {
+    pub key: String,
+    pub url: String,
+}
+
+impl SoundFile {
+    /// The file of `sound`, if it has one.
+    fn of(sound: &SoundboardSound) -> Option<Self> {
+        let url = sound.url.as_deref().filter(|url| !url.is_empty())?;
+        Some(Self {
+            key: sound_clip_key(sound.guild_id, sound.sound_id, url),
+            url: url.to_owned(),
+        })
+    }
 }
 
 /// When each user's last soundboard sounds were played, on the store's clock, to hold
@@ -845,6 +877,57 @@ impl Soundboard {
         }
         self.sends.push_back((id, at));
     }
+
+    /// Asks for the files of `sounds` not asked for yet since the channel was joined.
+    fn prefetch<'a>(
+        &mut self,
+        sounds: impl IntoIterator<Item = &'a SoundboardSound>,
+        effects: &mut Effects<'_>,
+    ) {
+        let mut files: Vec<SoundFile> = Vec::new();
+        for file in sounds.into_iter().filter_map(SoundFile::of) {
+            if self.prefetched.insert(file.key.clone()) {
+                files.push(file);
+            }
+        }
+        if !files.is_empty() {
+            effects.api(ApiRequest::PrefetchSounds { files });
+        }
+    }
+
+    /// While in a voice channel: the files of the sounds likely to be played there that
+    /// are not asked for yet (the channel's guild's, the defaults that have one, the
+    /// favourites whose lists are loaded).
+    fn prefetch_likely(&mut self, effects: &mut Effects<'_>) {
+        if self.channel.is_none() {
+            return;
+        }
+        let mut sounds: Vec<SoundboardSound> = Vec::new();
+        if let Some(list) = self.voice_guild.and_then(|guild| self.by_guild.get(&guild)) {
+            sounds.extend(list.sounds.iter().cloned());
+        }
+        sounds.extend(self.defaults.iter().cloned());
+        for key in &self.favourites {
+            if let Some((guild_id, sound_id)) = parse_favourite_key(key)
+                && let Some(sound) = self.sound(guild_id, sound_id)
+            {
+                sounds.push(sound.clone());
+            }
+        }
+        self.prefetch(&sounds, effects);
+    }
+
+    /// On joining a guild's voice channel: the guild's list is asked for unless it is there,
+    /// so that its files can be fetched ahead. (The default sounds have no file on the
+    /// server: nothing to fetch ahead.)
+    fn load_likely(&mut self, effects: &mut Effects<'_>) {
+        if let Some(guild_id) = self.voice_guild {
+            let status = self.by_guild.get(&guild_id).map(|list| list.status);
+            if Self::wants_fetch(status) {
+                self.reload_guild(guild_id, effects);
+            }
+        }
+    }
 }
 
 /// Why the soundboard cannot be used right now, in the order the original's picker checks.
@@ -954,6 +1037,17 @@ impl Voice {
                 }
             }
             self.soundboard.channel = channel;
+            self.soundboard.voice_guild = self.live_target().and_then(|(guild_id, _)| guild_id);
+            // Asked once per channel: the room reconnecting, or leaving and joining it
+            // again, asks for nothing more (the runtime keeps the files).
+            if channel.is_some() && self.soundboard.prefetched_for != channel {
+                self.soundboard.prefetched.clear();
+                self.soundboard.prefetched_for = channel;
+            }
+            if channel.is_some() && soundboard {
+                self.soundboard.load_likely(effects);
+                self.soundboard.prefetch_likely(effects);
+            }
             self.soundboard.player.clear();
             self.soundboard.shown.clear();
             // Leaving a room stops every clip; whatever ends is not waited for.
@@ -1003,6 +1097,9 @@ impl Voice {
             }
             _ => {}
         }
+        if soundboard && may_add_likely_sounds(event) {
+            self.soundboard.prefetch_likely(effects);
+        }
         self.announce_entrance(effects);
     }
 
@@ -1049,6 +1146,11 @@ impl Voice {
                     source_guild_id: *source_guild_id,
                 });
                 self.soundboard.remember_send(id, now);
+                // Its file comes down while the send goes up, unless it already did: the
+                // server's echo then finds it here.
+                if let Some(sound) = self.soundboard.sound(*source_guild_id, *sound_id).cloned() {
+                    self.soundboard.prefetch([&sound], effects);
+                }
             }
             UserAction::ToggleFavouriteSound(key) => self.soundboard.toggle_favourite(key),
             UserAction::SetSoundboardMute { user_id, muted } => {
@@ -1674,6 +1776,23 @@ impl Voice {
 /// Whether `action` talks to the server's soundboard (lists, sends, uploads, edits, the file
 /// of a sound to preview); those are dropped on an instance without it. The favourites, the
 /// listener mutes and the preview of a local file stay on this machine.
+/// Whether `event` can make a sound likely to be played in the channel known, or change
+/// its file: a list, an upload or an edit arriving, a new favourite.
+fn may_add_likely_sounds(event: &CoreEvent) -> bool {
+    matches!(
+        event,
+        CoreEvent::Api(
+            ApiResult::GuildSounds { .. }
+                | ApiResult::DefaultSounds(_)
+                | ApiResult::SoundCreated(_)
+                | ApiResult::SoundUpdated(_)
+        ) | CoreEvent::Gateway(
+            GatewayEvent::GuildSoundboardSoundCreate(_)
+                | GatewayEvent::GuildSoundboardSoundUpdate(_)
+        ) | CoreEvent::User(UserAction::ToggleFavouriteSound(_))
+    )
+}
+
 fn needs_soundboard(action: &UserAction) -> bool {
     matches!(
         action,
@@ -1692,11 +1811,12 @@ fn needs_soundboard(action: &UserAction) -> bool {
 const VOLUME_EPSILON: f64 = 1e-6;
 
 /// The key the file of a sound is fetched and cached under, for playing and previewing
-/// alike.
+/// alike. It names the URL, whose path names the file's content: the runtime keeps files
+/// on disk by this key, across runs and instances.
 fn sound_clip_key(guild_id: Option<Snowflake>, sound_id: Snowflake, url: &str) -> String {
     match guild_id {
         Some(guild_id) => format!("soundboard:{}:{}:{url}", guild_id.0, sound_id.0),
-        None => format!("soundboard:default:{}", sound_id.0),
+        None => format!("soundboard:default:{}:{url}", sound_id.0),
     }
 }
 

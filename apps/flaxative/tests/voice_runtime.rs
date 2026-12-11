@@ -370,6 +370,63 @@ async fn soundboard_event_plays_clip() {
     rig.handle.shutdown().await;
 }
 
+/// A sound's first play does not wait for its file. On a server that takes 1.5 s over each
+/// sound file (`soundboard_slow_files`), the files of the channel's guild are fetched ahead
+/// on joining: a first sound of someone else (ada's airhorn) and a first sound the user
+/// presses (the fanfare) are ready within a fraction of that once the server says they
+/// were played. Before, each waited for its whole download, on every client at once.
+#[tokio::test(flavor = "multi_thread")]
+async fn a_sounds_first_play_does_not_wait_for_its_file() {
+    const FILE_DELAY: Duration = Duration::from_millis(1500);
+    let mut rig = start_scenario("soundboard_slow_files", None);
+    join_hangout(&mut rig).await;
+    // Long enough for the guild's two files, fetched two at a time, and the user's own
+    // entrance sound.
+    tokio::time::sleep(FILE_DELAY * 3).await;
+    while rig.applied.try_recv().is_ok() {}
+
+    // Someone else's sound: from its VOICE_CHANNEL_EFFECT_SEND to its file.
+    rig.handle
+        .voice_script()
+        .expect("the devserver runs")
+        .trigger("airhorn")
+        .expect("the scenario has the airhorn");
+    applied(&mut rig, "ada's airhorn", |event| {
+        matches!(event, CoreEvent::Gateway(GatewayEvent::VoiceChannelEffectSend(effect)) if effect.sound_id == AIRHORN)
+    })
+    .await;
+    let heard = tokio::time::Instant::now();
+    applied(&mut rig, "the airhorn's file", is_media).await;
+    let waited = heard.elapsed();
+    assert!(
+        waited < FILE_DELAY / 3,
+        "the airhorn waited {waited:?} for its file"
+    );
+    applied(&mut rig, "the end of the airhorn", |event| {
+        matches!(event, CoreEvent::Audio(AudioEvent::ClipFinished { .. }))
+    })
+    .await;
+    assert!(peak(&rig.audio.take_output()) > 100.0, "the airhorn played");
+
+    // The user's own: from the press to its file, the server's echo between.
+    let pressed = tokio::time::Instant::now();
+    send(
+        &rig,
+        UserAction::PlaySound {
+            sound_id: FANFARE,
+            source_guild_id: Some(GUILD),
+        },
+    )
+    .await;
+    applied(&mut rig, "the fanfare's file", is_media).await;
+    let waited = pressed.elapsed();
+    assert!(
+        waited < FILE_DELAY / 3,
+        "the fanfare waited {waited:?} after the press"
+    );
+    rig.handle.shutdown().await;
+}
+
 #[tokio::test(flavor = "multi_thread")]
 async fn status_api_reports_connected_channel() {
     let mut rig = start(None);

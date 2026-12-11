@@ -223,13 +223,45 @@ fn connect(app: &mut App) -> Vec<Effect> {
     );
     state_update(app, state_json(Some(HANGOUT), CHARLIE, MINE));
     dispatch(app, "VOICE_SERVER_UPDATE", payload(VOICE_SERVER_UPDATE));
-    let effects = room(app, VoiceEvent::Connected);
+    let mut effects = room(app, VoiceEvent::Connected);
     assert!(
         matches!(&app.voice.connection, VoiceConnection::Connected { target, .. } if *target == HANGOUT_TARGET),
         "{:?}",
         app.voice.connection
     );
+    // Joining asks for the guild's sounds, to fetch their files ahead: answered here as
+    // the server would, and left out of what is returned.
+    let asked_list = effects.iter().any(|effect| {
+        matches!(effect, Effect::Api { req: ApiRequest::FetchGuildSounds { guild_id }, .. } if *guild_id == FORKED)
+    });
+    effects.retain(|effect| {
+        !matches!(
+            effect,
+            Effect::Api {
+                req: ApiRequest::FetchGuildSounds { .. },
+                ..
+            }
+        )
+    });
+    if asked_list {
+        load_forked_sounds(app);
+    }
     effects
+}
+
+/// [`connect`] without answering the list the join asks for: the effects of the room
+/// reporting that it is joined, that request included.
+fn connect_unanswered(app: &mut App) -> Vec<Effect> {
+    user(
+        app,
+        UserAction::JoinVoice {
+            guild_id: HANGOUT_TARGET.guild_id,
+            channel_id: HANGOUT_TARGET.channel_id,
+        },
+    );
+    state_update(app, state_json(Some(HANGOUT), CHARLIE, MINE));
+    dispatch(app, "VOICE_SERVER_UPDATE", payload(VOICE_SERVER_UPDATE));
+    room(app, VoiceEvent::Connected)
 }
 
 /// A logged-in app whose settings were loaded (so that changes are saved), not in voice.
@@ -572,8 +604,9 @@ fn sender_marked_speaking_for_duration_plus_80ms() {
     assert_eq!(shown[0].channel_id, HANGOUT);
     assert_eq!(shown[0].emoji_name.as_deref(), Some("📯"));
     assert_eq!(shown[0].emoji_id, None);
-    // The list was never opened, so the sound has no name yet.
-    assert_eq!(shown[0].sound_name, None);
+    // The guild's list was asked for on joining (to fetch its files ahead): the sound
+    // has its name.
+    assert_eq!(shown[0].sound_name.as_deref(), Some("airhorn"));
     // Fetching alone marks nobody.
     assert!(!is_speaking(&app, ADA));
 
@@ -986,7 +1019,7 @@ fn picker_order_and_external_sound_permission() {
     // Charlie owns "Forked": every permission, the one for other guilds' sounds included.
     let mut app = logged_in_app();
     dispatch(&mut app, "GUILD_CREATE", payload(GUILD_CREATE));
-    connect(&mut app);
+    connect_unanswered(&mut app);
     assert!(can_use_soundboard(&app));
     for key in [
         favourite_key(Some(SECOND), Snowflake(900)),
@@ -999,17 +1032,14 @@ fn picker_order_and_external_sound_permission() {
         user(&mut app, UserAction::ToggleFavouriteSound(key));
     }
 
-    // Opening fetches the defaults, the current guild and the other guilds, once each.
+    // Opening fetches the defaults and the other guilds, once each; the current guild's
+    // list is on its way since the join (which asks for it, to fetch its files ahead).
     let effects = user(&mut app, UserAction::OpenSoundboard);
     let asked = requests(&effects);
-    assert_eq!(asked.len(), 3, "{asked:?}");
+    assert_eq!(asked.len(), 2, "{asked:?}");
     assert!(matches!(asked[0].1, ApiRequest::FetchDefaultSounds));
     assert!(matches!(
         asked[1].1,
-        ApiRequest::FetchGuildSounds { guild_id: FORKED }
-    ));
-    assert!(matches!(
-        asked[2].1,
         ApiRequest::FetchGuildSounds { guild_id: SECOND }
     ));
     assert_eq!(
@@ -1099,7 +1129,7 @@ fn picker_order_and_external_sound_permission() {
     load(&mut app, fresh_settings());
     log_in_with(&mut app, ready_as_plain_member(voice_permissions()));
     dispatch(&mut app, "GUILD_CREATE", payload(GUILD_CREATE));
-    connect(&mut app);
+    connect_unanswered(&mut app);
     assert!(can_use_soundboard(&app));
     user(
         &mut app,
@@ -1109,14 +1139,11 @@ fn picker_order_and_external_sound_permission() {
         &mut app,
         UserAction::ToggleFavouriteSound(favourite_key(Some(FORKED), AIRHORN)),
     );
+    // The current guild's list was asked for on joining.
     let effects = user(&mut app, UserAction::OpenSoundboard);
     let asked = requests(&effects);
-    assert_eq!(asked.len(), 2, "{asked:?}");
+    assert_eq!(asked.len(), 1, "{asked:?}");
     assert!(matches!(asked[0].1, ApiRequest::FetchDefaultSounds));
-    assert!(matches!(
-        asked[1].1,
-        ApiRequest::FetchGuildSounds { guild_id: FORKED }
-    ));
     api(
         &mut app,
         ApiResult::GuildSounds {
@@ -1197,7 +1224,7 @@ fn sound_ids_of(section: &flaxative_core::selectors::PickerSection) -> Vec<Snowf
 
 #[test]
 fn gateway_events_update_guild_list() {
-    let mut app = connected_app();
+    let mut app = logged_in_app();
 
     // The lists are fetched lazily: an event for a guild that was never loaded is picked
     // up by the fetch.
@@ -1207,6 +1234,7 @@ fn gateway_events_update_guild_list() {
         payload(SOUND_CREATE),
     );
     assert!(!app.voice.soundboard.by_guild.contains_key(&FORKED));
+    connect(&mut app);
 
     open_and_load(&mut app, &[]);
     let list = |app: &App| sound_ids(&app.voice.soundboard.by_guild[&FORKED].sounds);
@@ -1275,8 +1303,8 @@ fn gateway_events_update_guild_list() {
     assert!(app.voice.soundboard.by_guild.is_empty());
 
     // A list that could not be fetched is asked for again the next time.
-    let mut app = connected_app();
-    let effects = user(&mut app, UserAction::OpenSoundboard);
+    let mut app = logged_in_app();
+    let effects = connect_unanswered(&mut app);
     let (id, _) = requests(&effects)
         .into_iter()
         .find(|(_, req)| matches!(req, ApiRequest::FetchGuildSounds { guild_id: FORKED }))
@@ -3322,4 +3350,144 @@ fn a_list_on_its_way_does_not_undo_what_changed_meanwhile() {
         sound_ids(&app.voice.soundboard.by_guild[&FORKED].sounds),
         [AIRHORN, TROMBONE]
     );
+}
+
+// ---------------------------------------------------------------------------------------
+// Sound files fetched ahead: a first play no longer waits for the download.
+// ---------------------------------------------------------------------------------------
+
+/// `(key, url)` of every file among the effects' `PrefetchSounds`, in order.
+fn prefetched(effects: &[Effect]) -> Vec<(String, String)> {
+    requests(effects)
+        .into_iter()
+        .filter_map(|(_, req)| match req {
+            ApiRequest::PrefetchSounds { files } => Some(files.clone()),
+            _ => None,
+        })
+        .flatten()
+        .map(|file| (file.key, file.url))
+        .collect()
+}
+
+#[test]
+fn joining_fetches_the_guilds_sound_files_ahead_under_the_keys_they_play_with() {
+    let mut app = logged_in_app();
+    let effects = connect_unanswered(&mut app);
+    let asked: Vec<Snowflake> = requests(&effects)
+        .into_iter()
+        .filter_map(|(_, req)| match req {
+            ApiRequest::FetchGuildSounds { guild_id } => Some(*guild_id),
+            _ => None,
+        })
+        .collect();
+    assert_eq!(
+        asked,
+        [FORKED],
+        "the channel's guild's list is asked for on joining"
+    );
+
+    let effects = load_forked_sounds_effects(&mut app);
+    let files = prefetched(&effects);
+    let keys: Vec<&str> = files.iter().map(|(key, _)| key.as_str()).collect();
+    assert_eq!(keys, [airhorn_key(), trombone_key()]);
+    assert_eq!(files[0].1, AIRHORN_URL);
+
+    // The play asks for the file under the same key, which the runtime then has.
+    let effects = airhorn(&mut app);
+    let fetched = fetches(&effects);
+    assert_eq!(fetched.len(), 1);
+    assert_eq!(fetched[0].2, airhorn_key());
+
+    // Asked once per stay in the channel: the list arriving again asks for nothing.
+    assert!(prefetched(&load_forked_sounds_effects(&mut app)).is_empty());
+}
+
+#[test]
+fn a_list_already_loaded_is_fetched_ahead_at_once_and_once_per_channel() {
+    let mut app = logged_in_app();
+    load_forked_sounds(&mut app);
+    let effects = connect_unanswered(&mut app);
+    assert_eq!(prefetched(&effects).len(), 2, "{effects:?}");
+    assert!(
+        !requests(&effects)
+            .iter()
+            .any(|(_, req)| matches!(req, ApiRequest::FetchGuildSounds { .. })),
+        "a loaded list is not asked for again"
+    );
+
+    // The room reconnecting, or leaving and joining the same channel again, asks for
+    // nothing more: the runtime keeps the files.
+    room(&mut app, VoiceEvent::Reconnecting);
+    assert!(prefetched(&room(&mut app, VoiceEvent::Reconnected)).is_empty());
+    user(&mut app, UserAction::LeaveVoice);
+    let effects = connect_unanswered(&mut app);
+    assert!(prefetched(&effects).is_empty(), "{effects:?}");
+}
+
+#[test]
+fn not_in_voice_nothing_is_fetched_ahead() {
+    let mut app = logged_in_app();
+    assert!(prefetched(&load_forked_sounds_effects(&mut app)).is_empty());
+}
+
+#[test]
+fn a_sound_added_while_in_the_channel_is_fetched_ahead() {
+    let mut app = connected_app();
+    let new = sound(FORKED, 1_554_260_000_000_000_903, "kazoo");
+    let effects = dispatch(
+        &mut app,
+        "GUILD_SOUNDBOARD_SOUND_CREATE",
+        serde_json::to_value(&new).expect("a sound"),
+    );
+    let files = prefetched(&effects);
+    assert_eq!(files.len(), 1, "{effects:?}");
+    assert_eq!(Some(files[0].1.clone()), new.url);
+}
+
+#[test]
+fn a_pressed_sound_of_another_guild_is_fetched_while_its_send_goes_up() {
+    let mut app = connected_app();
+    let other = sound(SECOND, 1_554_260_000_000_000_901, "boing");
+    api(
+        &mut app,
+        ApiResult::GuildSounds {
+            guild_id: SECOND,
+            sounds: vec![other.clone()],
+        },
+    );
+    let effects = user(
+        &mut app,
+        UserAction::PlaySound {
+            sound_id: other.sound_id,
+            source_guild_id: Some(SECOND),
+        },
+    );
+    assert!(
+        requests(&effects)
+            .iter()
+            .any(|(_, req)| matches!(req, ApiRequest::SendSound { .. }))
+    );
+    let files = prefetched(&effects);
+    assert_eq!(files.len(), 1, "{effects:?}");
+    assert_eq!(Some(files[0].1.clone()), other.url);
+
+    // A sound already fetched ahead is not asked for again.
+    let effects = user(
+        &mut app,
+        UserAction::PlaySound {
+            sound_id: AIRHORN,
+            source_guild_id: Some(FORKED),
+        },
+    );
+    assert!(prefetched(&effects).is_empty(), "{effects:?}");
+}
+
+fn load_forked_sounds_effects(app: &mut App) -> Vec<Effect> {
+    api(
+        app,
+        ApiResult::GuildSounds {
+            guild_id: FORKED,
+            sounds: fixture_sounds(),
+        },
+    )
 }

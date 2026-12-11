@@ -39,7 +39,7 @@ use crate::voice::camera::CameraCommand;
 use crate::voice::camera::backgrounds::CameraFxCommand;
 use crate::voice::moderation::MemberVoiceChange;
 use crate::voice::port::{AudioCommand, CaptureCommand, VoiceCommand};
-use crate::voice::soundboard::{MediaPurpose, SoundBytes};
+use crate::voice::soundboard::{MediaPurpose, SoundBytes, SoundFile};
 
 /// One instruction for the runtime, returned by [`App::apply`](crate::App::apply). The
 /// runtime executes effects in the order they were returned.
@@ -378,6 +378,15 @@ pub enum ApiRequest {
     FetchMedia {
         url: String,
         purpose: MediaPurpose,
+    },
+    /// Download sound files before anyone plays them, so that their first play does not
+    /// wait for the download: the runtime keeps each file under its key (on disk, across
+    /// restarts) for the [`FetchMedia`](Self::FetchMedia) of [`MediaPurpose::Clip`] with
+    /// the same key. A few at a time; a file already kept is not downloaded again, and one
+    /// that cannot be downloaded is left for its play to fetch. Always answered with
+    /// [`ApiResult::SoundsPrefetched`](crate::ApiResult::SoundsPrefetched).
+    PrefetchSounds {
+        files: Vec<SoundFile>,
     },
     /// `GET /users/{id}/profile` with `guild_id` (when `Some`), `with_mutual_friends=true`
     /// and `with_mutual_guilds=true`, as the web app asks. Answered with
@@ -1438,6 +1447,7 @@ impl ApiRequest {
             | Self::DeleteEntranceSound { .. }
             | Self::PutEntranceSoundSelection { .. }
             | Self::FetchMedia { .. }
+            | Self::PrefetchSounds { .. }
             | Self::FetchProfile { .. }
             | Self::OpenDm { .. }
             | Self::UpdateMemberVoice { .. }
@@ -1657,6 +1667,7 @@ impl ApiRequest {
             | Self::DeleteEntranceSound { .. }
             | Self::PutEntranceSoundSelection { .. }
             | Self::FetchMedia { .. }
+            | Self::PrefetchSounds { .. }
             | Self::FetchProfile { .. }
             | Self::OpenDm { .. }
             | Self::UpdateMemberVoice { .. }

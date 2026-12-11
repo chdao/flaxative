@@ -346,8 +346,13 @@ fn failed_load_can_be_retried() {
 fn join_fetch_fills_the_library() {
     let mut app = logged_in_app();
     let effects = connect(&mut app);
+    // Besides the guild's soundboard sounds, whose files are fetched ahead.
+    let asked: Vec<_> = requests(&effects)
+        .into_iter()
+        .filter(|(_, req)| !matches!(req, ApiRequest::FetchGuildSounds { .. }))
+        .collect();
     assert!(matches!(
-        requests(&effects).as_slice(),
+        asked.as_slice(),
         [(_, ApiRequest::FetchEntranceSounds)]
     ));
     assert_eq!(app.voice.entrance_library.status, LibraryStatus::Loading);

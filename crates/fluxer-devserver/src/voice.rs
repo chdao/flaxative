@@ -113,6 +113,10 @@ pub(crate) struct VoiceConfig {
     /// as the edge proxy does while the API restarts (#1407).
     #[serde(default)]
     default_sounds_failures: u64,
+    /// How long `/media/<clip>` waits before it answers, in milliseconds: a server, or a
+    /// connection, that takes its time over a sound file.
+    #[serde(default)]
+    clip_delay_ms: u64,
     /// `[[voice.step]]`: scripted steps.
     #[serde(default, rename = "step")]
     steps: Vec<StepConfig>,
@@ -137,6 +141,7 @@ impl Default for VoiceConfig {
             entrance_sounds_enabled: false,
             soundboard: SoundboardServer::default(),
             default_sounds_failures: 0,
+            clip_delay_ms: 0,
             steps: Vec::new(),
             previews: Vec::new(),
             video_devices: Vec::new(),
@@ -852,6 +857,8 @@ pub(crate) struct Voice {
     roles: HashMap<Snowflake, HashMap<Snowflake, Permissions>>,
     default_sounds: Vec<SoundboardSound>,
     clips: HashMap<String, Clip>,
+    /// `clip_delay_ms`.
+    clip_delay: Duration,
     steps: Vec<StepConfig>,
     /// The client machine's devices the scenario declares.
     local_devices: LocalDevices,
@@ -1097,6 +1104,7 @@ impl Voice {
             roles: directory.roles,
             default_sounds,
             clips,
+            clip_delay: Duration::from_millis(config.clip_delay_ms),
             steps: config.steps,
             local_devices,
             dispatches,
@@ -2205,6 +2213,11 @@ impl Voice {
             .get(name)
             .cloned()
             .or_else(|| self.lock().uploads.get(name).cloned())
+    }
+
+    /// How long a clip's download waits before it answers (`clip_delay_ms`).
+    pub(crate) fn clip_delay(&self) -> Duration {
+        self.clip_delay
     }
 
     /// `GET /soundboard-default-sounds`.

@@ -1377,6 +1377,9 @@ async fn run(setup: Setup) {
     let exclusive = instance_listener.is_some() || token_store.is_some();
     // Voice messages record into the cache directory (sub-project 15).
     let voice_notes_cache = paths.cache_dir.clone();
+    // Sound files are kept there too, so that a sound is downloaded once, not on its first
+    // play of every run.
+    let sounds_cache = paths.cache_dir.join("sounds");
     let persistence = if token_store.is_some() {
         PersistenceKind::Disk(paths, token_store, exclusive)
     } else if devserver.is_some() && devserver_session {
@@ -1612,6 +1615,11 @@ async fn run(setup: Setup) {
         .chain(config.task.map(InstanceMessage::Task))
         .collect();
     let voice = VoiceRuntime::start(voice, Arc::clone(&sink), bus.clone());
+    voice
+        .media()
+        .keep_sounds_in(flaxative_platform::sound_cache::SoundCache::new(
+            sounds_cache,
+        ));
     // The fake cameras, shared by the camera and the share's capture devices, so that a
     // device open as one is busy to the other as a real one is.
     let fake_cameras = fake_cameras();
@@ -3421,6 +3429,17 @@ pub(crate) async fn perform(
             client.delete_soundboard_sound(guild_id, sound_id).await?;
             ApiResult::SoundDeleted { guild_id, sound_id }
         }
+        ApiRequest::PrefetchSounds { files } => {
+            let downloads = files.into_iter().map(|file| {
+                let media = media.clone();
+                async move {
+                    let url = file.url;
+                    media.prefetch(&file.key, || client.fetch_media(&url)).await;
+                }
+            });
+            futures_util::future::join_all(downloads).await;
+            ApiResult::SoundsPrefetched
+        }
         ApiRequest::FetchEntranceSounds => {
             ApiResult::EntranceSounds(retry_get(GET_BACKOFF, || client.entrance_sounds()).await?)
         }
@@ -3459,13 +3478,11 @@ pub(crate) async fn perform(
             ApiResult::EntranceSelectionSet { scope_id, sound_id }
         }
         // The bytes wait for the `PlayClip` that follows. A clip the engine still holds
-        // decoded is not downloaded again.
+        // decoded, or whose file is kept, is not downloaded again; one being prefetched is
+        // waited for.
         ApiRequest::FetchMedia { url, purpose } => match &purpose {
             MediaPurpose::Clip { key } => {
-                if !media.has_clip(key) {
-                    let bytes = client.fetch_media(&url).await?;
-                    media.keep(key.clone(), bytes);
-                }
+                media.fetch_clip(key, || client.fetch_media(&url)).await?;
                 ApiResult::Media { purpose }
             }
             // A text attachment's preview (#377): its text, or `None` past the size cap.
@@ -4122,6 +4139,7 @@ pub async fn perform_chat(client: &ApiClient, req: ApiRequest) -> Result<ApiResu
         | ApiRequest::FetchEntranceSounds
         | ApiRequest::FetchGuildSounds { .. }
         | ApiRequest::FetchMedia { .. }
+        | ApiRequest::PrefetchSounds { .. }
         | ApiRequest::FetchMessages { .. }
         | ApiRequest::FetchProfile { .. }
         | ApiRequest::FetchStreamPreview { .. }

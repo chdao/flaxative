@@ -26,6 +26,7 @@ use flaxative_core::voice::{
     AudioCommand, AudioDevice, AudioDevices, AudioEvent, CaptureConfig, Chime, ClipTag, Denoise,
     DenoiseStatus, DeviceId, GateThreshold, PlaybackSource,
 };
+use flaxative_platform::sound_cache::SoundCache;
 use flaxative_voice::VoiceHandle;
 use flaxative_voice::apm::{Apm, ApmConfig};
 
@@ -107,6 +108,9 @@ impl AudioRuntime {
             media: Media {
                 engine: Arc::clone(&engine),
                 bytes: Arc::default(),
+                sounds: Arc::new(Mutex::new(SoundCache::in_memory())),
+                downloads: Arc::default(),
+                prefetches: Arc::new(tokio::sync::Semaphore::new(PREFETCHES_AT_ONCE)),
             },
             engine,
             line,
@@ -351,22 +355,127 @@ fn log_line_input(event: &LineInputEvent) {
     }
 }
 
-/// Sound files downloaded for `PlayClip`, by clip key, until the engine takes them.
+/// How many sound files `ApiRequest::PrefetchSounds` downloads at once: the prefetch is for
+/// later, and the pictures and the sounds played now should not wait behind it.
+const PREFETCHES_AT_ONCE: usize = 2;
+
+/// Sound files downloaded for `PlayClip`, by clip key, until the engine takes them; and the
+/// files downloaded before (`SoundCache`, on disk across runs), which a first play then
+/// does not wait for.
 #[derive(Clone)]
 pub(crate) struct Media {
     engine: Arc<AudioEngine>,
     bytes: Arc<Mutex<HashMap<String, Bytes>>>,
+    sounds: Arc<Mutex<SoundCache>>,
+    /// One download per key at a time: a play whose file is being prefetched waits for it
+    /// instead of downloading it again.
+    downloads: Arc<Mutex<HashMap<String, Arc<tokio::sync::Mutex<()>>>>>,
+    prefetches: Arc<tokio::sync::Semaphore>,
 }
 
 impl Media {
-    /// Whether the engine still has the decoded clip, so nothing needs downloading.
-    pub(crate) fn has_clip(&self, key: &str) -> bool {
-        self.engine.has_clip(key)
+    /// Keeps the downloaded files in `cache` from now on (memory only until called).
+    pub(crate) fn keep_sounds_in(&self, cache: SoundCache) {
+        *self.sounds.lock().unwrap_or_else(PoisonError::into_inner) = cache;
     }
 
-    /// Keeps the file of `key`, replacing one that was not taken.
-    pub(crate) fn keep(&self, key: String, bytes: Bytes) {
-        self.lock().insert(key, bytes);
+    fn sounds(&self) -> SoundCache {
+        self.sounds
+            .lock()
+            .unwrap_or_else(PoisonError::into_inner)
+            .clone()
+    }
+
+    /// Makes the clip of `key` ready for the `PlayClip` that follows: the engine still has
+    /// it decoded, or its file is kept (downloaded before, or by `download` now) and waits
+    /// for the engine.
+    pub(crate) async fn fetch_clip<F, Fut, E>(&self, key: &str, download: F) -> Result<(), E>
+    where
+        F: FnOnce() -> Fut,
+        Fut: std::future::Future<Output = Result<Bytes, E>>,
+    {
+        if self.engine.has_clip(key) {
+            return Ok(());
+        }
+        let started = Instant::now();
+        let (bytes, downloaded) = self.file(key, download).await?;
+        tracing::debug!(
+            downloaded,
+            bytes = bytes.len(),
+            took_ms = started.elapsed().as_millis(),
+            "soundboard: a sound's file is ready"
+        );
+        self.lock().insert(key.to_owned(), bytes);
+        Ok(())
+    }
+
+    /// Downloads the file of `key` into the cache unless it is kept, a few at a time. A
+    /// failure is left for the play to try again.
+    pub(crate) async fn prefetch<F, Fut, E>(&self, key: &str, download: F)
+    where
+        F: FnOnce() -> Fut,
+        Fut: std::future::Future<Output = Result<Bytes, E>>,
+        E: std::fmt::Display,
+    {
+        let Ok(_permit) = self.prefetches.acquire().await else {
+            return;
+        };
+        if self.engine.has_clip(key) {
+            return;
+        }
+        if let Err(error) = self.file(key, download).await {
+            tracing::debug!(%error, "soundboard: a sound could not be fetched ahead");
+        }
+    }
+
+    /// The file of `key`: the kept one, or downloaded and kept; and whether it was
+    /// downloaded. One download per key at a time.
+    async fn file<F, Fut, E>(&self, key: &str, download: F) -> Result<(Bytes, bool), E>
+    where
+        F: FnOnce() -> Fut,
+        Fut: std::future::Future<Output = Result<Bytes, E>>,
+    {
+        let gate = Arc::clone(
+            self.downloads
+                .lock()
+                .unwrap_or_else(PoisonError::into_inner)
+                .entry(key.to_owned())
+                .or_default(),
+        );
+        let result = {
+            let _turn = gate.lock().await;
+            let cache = self.sounds();
+            let kept = {
+                let cache = cache.clone();
+                let key = key.to_owned();
+                tokio::task::spawn_blocking(move || cache.get(&key))
+                    .await
+                    .ok()
+                    .flatten()
+            };
+            match kept {
+                Some(bytes) => Ok((bytes, false)),
+                None => match download().await {
+                    Ok(bytes) => {
+                        let kept = bytes.clone();
+                        let key = key.to_owned();
+                        // Written before the next in line looks.
+                        let _ = tokio::task::spawn_blocking(move || cache.put(&key, &kept)).await;
+                        Ok((bytes, true))
+                    }
+                    Err(error) => Err(error),
+                },
+            }
+        };
+        let mut downloads = self
+            .downloads
+            .lock()
+            .unwrap_or_else(PoisonError::into_inner);
+        // Nobody else waits for this key: its gate goes.
+        if Arc::strong_count(&gate) <= 2 {
+            downloads.remove(key);
+        }
+        result
     }
 
     fn take(&self, key: &str) -> Option<Bytes> {

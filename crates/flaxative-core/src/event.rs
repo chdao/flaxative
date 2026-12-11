@@ -309,6 +309,9 @@ pub enum ApiResult {
     Media {
         purpose: MediaPurpose,
     },
+    /// [`ApiRequest::PrefetchSounds`](crate::ApiRequest::PrefetchSounds) is done, whatever
+    /// it could download.
+    SoundsPrefetched,
     /// The text of the attachment asked for with `FetchMedia` and
     /// [`MediaPurpose::Text`]: `None` when the file is larger than
     /// [`TEXT_PREVIEW_MAX_BYTES`](crate::chat::text_previews::TEXT_PREVIEW_MAX_BYTES).

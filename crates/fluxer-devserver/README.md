@@ -91,6 +91,7 @@ endpoint = "fake://room"             # VOICE_SERVER_UPDATE (these are the defaul
 token = "dev"
 soundboard = "unadvertised"          # see "Soundboard or not" below
 default_sounds_failures = 0          # the first N default-sound lists answer 502
+clip_delay_ms = 0                    # how long /media/<clip> waits before it answers
 
 [[voice.sound]]                      # a soundboard sound; without guild_id a default sound
 sound_id = "1554260000000000101"
@@ -144,6 +145,8 @@ Each world of a `DevWorlds` reads `[voice] soundboard` from its own scenario, so
 `soundboard.toml` extends the voice scenario and replaces its steps with repeated sounds (`every_ms`): ada's airhorn (📯) from 3 s on and grace's fanfare (Forked's custom emoji, sent by id with `emoji_name: null` as the server does) from 4.5 s on, every 5 s; hedy's default quack (🦆) from 6 s on, every 10 s, and her party (Forked's animated emoji `partyhorn`, a four-frame animated WebP with `animated=true`; #1525) from 11 s on, every 10 s. It lists the voice scenario's sounds and event again (an array replaces the one it extends), with a `GUILD_EMOJIS_UPDATE` at 200 ms that gives Forked the party's emoji, so READY stays the voice scenario's: an `[[event]]` `GUILD_EMOJIS_UPDATE` makes its emoji the guild's for the server too (served, and animated when they are). Joining Hangout at any time shows the emoji of a played sound over the tiles and after the names in the sidebar. `cargo run -p flaxative -- --devserver soundboard` plays it.
 
 `soundboard_long.toml` extends the voice scenario with a 10 s airhorn and a 10 s entrance sound (`media/ten_seconds.ogg`, a 330 Hz Vorbis tone made by `tools/ffmpeg/make-fixtures.sh`), charlie without an entrance sound of his own and three steps on request only (`airhorn`, `relay-joins`, `relay-entrance`): the clips are long enough for a test to hear leaving the call cut them short (#1161).
+
+`clip_delay_ms = N`: every `/media/<clip>` answer waits N ms first, as a large sound file over a slow uplink does. `soundboard_slow_files.toml` extends the voice scenario with 1.5 s: a sound's first play must not wait for its file (the client fetches the files of the channel's guild ahead on joining).
 
 `screenshare.toml` (`fixtures/gateway/screenshare_ready.json`) is the example: the voice scenario's guild owned by relay, so the signed-in user (a Moderator) is bound by the overwrites; `@everyone` has SPEAK and STREAM except in Gaming, whose overwrite denies STREAM; in Hangout ada streams (`self_stream`, her own key in her list) and grace and hedy watch her; Gaming has linus on two devices; ada's key has a bundled preview (`fixtures/media/stream_preview.jpg`). Its named steps: `ada-stops-stream`, `ada-starts-stream`, `relay-joins`, `relay-watches-ada`, `relay-stops-watching`, `linus-starts-stream` (refused: no STREAM in Gaming) and `hangout-loses-stream`. `cargo run -p flaxative -- --devserver screenshare` plays it.
 

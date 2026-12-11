@@ -305,7 +305,7 @@ fn a_200_means_supported_and_its_answer_is_the_pickers_default_list() {
     assert!(probes(&effects).is_empty(), "{effects:?}");
 
     // Opening the picker does not fetch the default sounds a second time.
-    connect(&mut app);
+    let joined = connect(&mut app);
     let effects = app.apply(CoreEvent::User(UserAction::OpenSoundboard));
     assert!(probes(&effects).is_empty(), "{effects:?}");
     assert!(
@@ -319,11 +319,12 @@ fn a_200_means_supported_and_its_answer_is_the_pickers_default_list() {
         default_sounds(),
         "the probe's answer"
     );
+    // On joining, to fetch its files ahead.
     assert!(
-        requests(&effects)
+        requests(&joined)
             .iter()
             .any(|(_, request)| matches!(request, ApiRequest::FetchGuildSounds { .. })),
-        "the guild's list is fetched: {effects:?}"
+        "the guild's list is fetched: {joined:?}"
     );
     assert!(can_use_soundboard(&app));
 }
@@ -633,8 +634,11 @@ fn an_unsupported_server_gets_no_soundboard_request() {
 
 #[test]
 fn a_supported_server_still_gets_them() {
-    let mut app = probed_app(Ok(()));
-    let effects = app.apply(CoreEvent::User(UserAction::OpenSoundboard));
+    let mut app = new_app();
+    let effects = log_in(&mut app, Advertised::Absent);
+    answer(&mut app, one_probe(&effects));
+    // Joining asks for the guild's list, to fetch its files ahead.
+    let effects = connect(&mut app);
     assert!(
         requests(&effects)
             .iter()

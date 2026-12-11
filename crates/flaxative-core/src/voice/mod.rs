@@ -82,7 +82,7 @@ pub use soundboard::{
     MAX_SOUND_GAIN, MediaPurpose, PREVIEW_CLIP_TAG, PickerModel, PickerSection, PickerSectionKind,
     PickerSound, SEND_COOLDOWN_FALLBACK, SOUND_NAME_MAX_CHARS, SOUND_NAME_MIN_CHARS,
     SOUND_RATE_LIMIT, SOUND_RATE_WINDOW, SOUND_SPEAKING_PADDING, SendCooldown, SoundBytes,
-    SoundEmoji, Soundboard, SoundboardBlock, SoundboardPrefs, SoundsStatus, UploadError,
+    SoundEmoji, SoundFile, Soundboard, SoundboardBlock, SoundboardPrefs, SoundsStatus, UploadError,
     UploadState, favourite_key, parse_favourite_key, soundboard_gain,
 };
 pub use speaking::{

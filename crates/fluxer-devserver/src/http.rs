@@ -1310,6 +1310,7 @@ async fn media(
     if !path.contains('/')
         && let Some(clip) = world.voice.clip(&path)
     {
+        tokio::time::sleep(world.voice.clip_delay()).await;
         return media_range::respond(&clip.content_type, clip.bytes.to_vec(), range);
     }
     if path.starts_with("attachments/")

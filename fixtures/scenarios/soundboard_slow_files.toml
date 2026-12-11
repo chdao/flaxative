@@ -1,0 +1,15 @@
+# The voice scenario on a server whose sound files take 1.5 s to download (a large WAV over
+# a slow uplink): a sound's first play must not wait for its file (fetched ahead on joining).
+
+extends = "voice"
+
+[voice]
+clip_delay_ms = 1500
+
+# Nothing plays but on request (an array replaces the one it extends): no sound of the
+# timeline is played, and so cached, before the test plays it.
+[[voice.step]]
+name = "airhorn"
+kind = "effect_send"
+user_id = "1554240000000000002"
+sound_id = "1554260000000000101"

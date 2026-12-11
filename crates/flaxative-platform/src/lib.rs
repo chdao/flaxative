@@ -61,6 +61,7 @@ pub mod settings;
 pub mod shortcuts;
 pub mod single_instance;
 // i18n Task 32.
+pub mod sound_cache;
 pub mod spell_store;
 pub mod svg_guard;
 pub mod template;
