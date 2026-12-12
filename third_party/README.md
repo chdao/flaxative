@@ -17,6 +17,7 @@ is added or removed, so `cargo deny` sees the same graph as with the registry cr
 | `image-webp/` | [`image-webp`](https://crates.io/crates/image-webp) 0.2.4 ([image-rs/image-webp](https://github.com/image-rs/image-webp) at `08b57d47`) | The WebP decoder `image` uses, made safe for hostile files (cosmetics re-check 2): it allocated the VP8 planes from a bitstream's own header before comparing it with the frame, read chunks past the RIFF size, stepped from frame to frame without the pad byte, and allocated up to 65,536 Huffman groups from one 16-bit field. Each bitstream must now be its frame's size before anything is allocated, the container is walked as `flaxative-platform`'s `webp_shape` walks it, groups are capped as libwebp caps them, and one decode allocates at most a budget derived from the canvas, its prefix codes and transforms within a smaller one of their own, a freed buffer refunded (cosmetics re-check 3; see its `PATCHES.md`). `flaxative-platform` now depends on it directly, to set its memory limit, which `image`'s wrapper never does. | MIT or Apache-2.0 (`image-webp/LICENSE-MIT`, `image-webp/LICENSE-APACHE`) |
 | `livekit/` | [`livekit`](https://crates.io/crates/livekit) 0.10.1 ([livekit/rust-sdks](https://github.com/livekit/rust-sdks) at `88705b15`) | Publish an audio track as stereo: `TrackPublishOptions::stereo`, used for the screen share's sound (Text chat 54, #223, #354). 0.10.1 has no way to ask for it, so the Opus encoder downmixes. Track signals in order (#573): each subscription and track-settings update was sent from a task of its own, so a subscribe could overtake the unsubscribe asked just before it and leave a watched stream loading for good; they now go through one ordered queue per participant, dropped once the participant is gone or its session ended. Stereo received in dual peer connection mode too (#359). A published video track's RTP sender parameters changed in place (#224: `LocalVideoTrack::update_sender_parameters`), so a screen share's new bitrate needs no new publish. The same for a published audio track (#1561: `LocalAudioTrack::update_sender_parameters`), so the microphone follows a voice channel's new bitrate during a call. Peer connections closed before they are freed (#1572): a transport closes its connection when dropped, and a room's connections can be closed at once, so a join or a leave cancelled halfway no longer frees a connection libwebrtc still runs (a crash). | Apache-2.0 (`livekit/LICENSE`) |
 | `rusty_ffmpeg/` | [`rusty_ffmpeg`](https://crates.io/crates/rusty_ffmpeg) 0.16.7+ffmpeg.8 | The FFmpeg bindings under `rsmpeg` 0.18.0 (Text chat 64, #404): generated with the workspace's bindgen 0.72 (0.71 makes FFmpeg's structs opaque with libclang ≥ 22), rebuilt when the committed Windows binding changes, and on Windows calling avutil, avcodec and avformat through the bundled DLLs by name, since LiveKit's `webrtc.lib` carries Chromium's own FFmpeg under the same names (#1577). The newer 0.17 binds FFmpeg 8.1, which `rsmpeg` 0.18 does not use. | MIT (`rusty_ffmpeg/LICENSE`) |
+| `smithay-clipboard/` | [`smithay-clipboard`](https://crates.io/crates/smithay-clipboard) 0.7.3 ([Smithay/smithay-clipboard](https://github.com/smithay/smithay-clipboard) at `26c2f53f`) | Files dropped on the window under Wayland (#1588). iced's Wayland clipboard (`window_clipboard` → `clipboard_wayland` → this crate) creates the client's `wl_data_device` for each seat, and Mutter keeps one data device per client (a second one unlinks the first, and a drag goes to one device only), so a drop listener of our own beside it would break paste or miss drops on GNOME. Its empty drag and drop handlers now hand drags offering `text/uri-list` to the one drop target the process sets (`dnd::set_drop_target`, set by `flaxative-platform`'s `file_drop`); without a target it behaves as published, and the clipboard is unchanged (see its `PATCHES.md`). | MIT (`smithay-clipboard/LICENSE`) |
 | `webrtc-sys/` | [`webrtc-sys`](https://crates.io/crates/webrtc-sys) 0.3.53 ([livekit/rust-sdks](https://github.com/livekit/rust-sdks), path `webrtc-sys/`) | Hardware H.264 above 720p30 (#764): its NVENC encoder took the H.264 level from the SDP offer (3.1, so NVENC refused 1080p60 and the share ran on OpenH264) and never set the profile; a "Prefer hardware" sender whose hardware encoder broke asked for it again and sent nothing. VAAPI on AMD and Intel (#857): a fixed level 4.1, garbage every 5 s (picture order count), CABAC under Constrained Baseline, the frame rate never given; render nodes tried with the default VA driver only; and the order in which a sender tries the hardware encoders, software last. Remote audio (#931): after the factory's last peer connection closed, its audio device was never initialised again, so no remote voice was heard until a restart. | Apache-2.0 (`webrtc-sys/LICENSE`) |
 
 ## What a vendored crate is made of
@@ -34,7 +35,7 @@ is added or removed, so `cargo deny` sees the same graph as with the registry cr
 - Its licence file (`LICENSE`). The `livekit` and `webrtc-sys` packages do not ship one; the
   file is the Apache License 2.0 text, the licence their manifests declare and the upstream
   repository carries. `image-webp` ships its two (`LICENSE-MIT`, `LICENSE-APACHE`), kept as
-  published.
+  published; `smithay-clipboard` ships its `LICENSE` (MIT), kept as published.
 
 `rusty_ffmpeg` is a plain dependency (through `rsmpeg`) of `flaxative-media-playback` with no TLS
 or optional features to lock, but follows the same layout. It ships no `rustfmt.toml`;
@@ -49,7 +50,7 @@ webpki-roots (CDLA-Permissive-2.0, which `deny.toml` does not allow) to `Cargo.l
 `[patch.crates-io]` only the features the workspace enables are locked. `cargo xtask ci` runs
 its unit tests, the patch's among them, on both runners as their own step (`vendored-tests`):
 `cargo test --lib --manifest-path third_party/<crate>/Cargo.toml` for `cosmic-text`, `cpal`
-(with `--features pipewire`), `image-webp`, `livekit` and `webrtc-sys` (`VENDORED_CRATES`), with the workspace's `Cargo.lock`
+(with `--features pipewire`), `image-webp`, `livekit`, `smithay-clipboard` and `webrtc-sys` (`VENDORED_CRATES`), with the workspace's `Cargo.lock`
 copied over the package's published one for the run (same versions as the client; the
 published file is put back afterwards). Clippy (`--workspace`) does not lint it.
 
@@ -83,3 +84,10 @@ published file is put back afterwards). Clippy (`--workspace`) does not lint it.
    For `cosmic-text` (a dependency of iced, not of the workspace: keep the version iced
    asks for), its `src/fluxer_tests.rs` and `flaxative-ui`'s `bidi_paragraph_text.rs` say it;
    a release that no longer asserts in `ShapeLine::build` makes the patch unnecessary.
+   For `smithay-clipboard` (a dependency of `clipboard_wayland`, under iced's `window_clipboard`,
+   not of the workspace: keep the version it asks for, and `flaxative-platform`'s direct
+   dependency with it), its `src/dnd.rs` tests and `flaxative-platform`'s `file_drop` tests say
+   it, and the opt-in `tests/wayland_file_drop.rs` in a private headless sway (crate README,
+   "File drop") drives a real drop. A release that hands drops to the application on the
+   clipboard's own device (or an iced whose winit takes Wayland drops on the same device) makes
+   the patch unnecessary.

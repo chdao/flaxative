@@ -8,7 +8,8 @@
 //! [`Secrets`], [`Cache`], [`ImageCache`], [`SoundFiles`]; the per-account layout
 //! ([`accounts`]) and the upgrade to it ([`upgrade`]). [`notify`] shows the desktop notifications the
 //! store asks for. For text chat: [`RfdDialogs`] (open and save dialogs), [`ArboardClipboard`]
-//! (clipboard images), [`upload_files::open`] (a file to upload as a stream of chunks) and
+//! (clipboard images), [`file_drop`] (files dropped on the window under Wayland, #1588),
+//! [`upload_files::open`] (a file to upload as a stream of chunks) and
 //! [`thumbhash::decode`] (media placeholders). For presence: [`idle::system_idle`] (how long the
 //! session has been idle). For calls: [`keep_awake`] (keeping the display awake while video is
 //! shared or shown). For updates: [`update`] (the feed client, the
@@ -44,6 +45,7 @@ pub mod dialogs;
 pub mod disk;
 pub mod display_check;
 pub mod displays;
+pub mod file_drop;
 pub mod files;
 pub mod games;
 pub mod idle;

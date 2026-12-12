@@ -46,7 +46,9 @@ use crate::keybinds;
 use crate::message::{UiMessage, WindowEvent};
 use crate::screens::main::rail_model::{RailModel, rail_model};
 use crate::screens::{entity_settings, login, main, settings, startup, storage_notice};
-use crate::shell::{Host, Lifecycle, LifecycleEvent, WindowHost, WindowOp, WindowSystem, announce};
+use crate::shell::{
+    FileDrop, Host, Lifecycle, LifecycleEvent, WindowHost, WindowOp, WindowSystem, announce,
+};
 use crate::spell::{SpellLanguages, Speller};
 use crate::theme::fonts::{self, FONT_SANS};
 use crate::theme::{Theme, set_main_window_theme, set_view_theme};
@@ -227,6 +229,10 @@ pub struct Services {
     /// `desktop_rt::window_commands`), carried out by the window lifecycle
     /// ([`crate::shell::Lifecycle::command`]).
     pub window_commands: Option<mpsc::UnboundedReceiver<WindowCommand>>,
+    /// Files dragged onto the window, from the platform where iced reports none (Wayland:
+    /// `flaxative_platform::file_drop`, #1588). With it, iced's own file events on a Wayland
+    /// window are ignored, so a later winit that reports them too does not drop twice.
+    pub file_drops: Option<mpsc::UnboundedReceiver<FileDrop>>,
     /// Told when the window opens (with its raw handles) and before it closes
     /// ([`crate::shell::WindowHost`]).
     pub window_host: Option<Arc<dyn WindowHost>>,
@@ -284,6 +290,7 @@ impl Services {
             local_files: None,
             copied: None,
             window_commands: None,
+            file_drops: None,
             window_host: None,
             frames,
             launch: Launch::default(),
@@ -326,6 +333,7 @@ pub fn run(
         local_files,
         copied,
         window_commands,
+        file_drops,
         window_host,
         frames,
         launch,
@@ -340,6 +348,7 @@ pub fn run(
     let named = version.clone();
     let copied = Copied(Arc::new(std::sync::Mutex::new(copied)));
     let commands = Commands(Arc::new(std::sync::Mutex::new(window_commands)));
+    let drops = FileDrops::new(file_drops);
     // Starting counts as the user being there.
     mark_input();
     // Whether the desktop is a tiling window manager, which keeps the system's title bar
@@ -362,6 +371,7 @@ pub fn run(
                     local_files: local_files.clone(),
                     copied: copied.clone(),
                     commands: commands.clone(),
+                    drops: drops.clone(),
                     host: window_host.clone(),
                     frames: frames.clone(),
                     launch,
@@ -1121,6 +1131,8 @@ struct Handed {
     local_files: Option<Arc<dyn LocalFiles>>,
     copied: Copied,
     commands: Commands,
+    /// The platform's file drops ([`Services::file_drops`]).
+    drops: FileDrops,
     host: Host,
     /// The runtime's frame bus: the screen shares, their previews, the local capture, the
     /// capture thumbnails and the video players' pictures.
@@ -1287,6 +1299,44 @@ fn window_commands(source: &Commands) -> impl Stream<Item = UiMessage> + use<> {
         let mut receiver = receiver?;
         let command = receiver.recv().await?;
         Some((UiMessage::WindowCommand(command), Some(receiver)))
+    })
+}
+
+/// The platform's file drops ([`Services::file_drops`]), as the identity of their
+/// subscription (one per application, as [`Copied`]); and whether there is a source, kept
+/// after the stream takes the receiver.
+#[derive(Clone)]
+struct FileDrops {
+    source: Arc<std::sync::Mutex<Option<mpsc::UnboundedReceiver<FileDrop>>>>,
+    present: bool,
+}
+
+impl FileDrops {
+    fn new(receiver: Option<mpsc::UnboundedReceiver<FileDrop>>) -> Self {
+        Self {
+            present: receiver.is_some(),
+            source: Arc::new(std::sync::Mutex::new(receiver)),
+        }
+    }
+}
+
+impl Hash for FileDrops {
+    fn hash<H: Hasher>(&self, state: &mut H) {
+        "flaxative_ui::app::FileDrops".hash(state);
+    }
+}
+
+/// Every file drop the platform reports.
+fn file_drops(source: &FileDrops) -> impl Stream<Item = UiMessage> + use<> {
+    let receiver = source
+        .source
+        .lock()
+        .unwrap_or_else(std::sync::PoisonError::into_inner)
+        .take();
+    iced::futures::stream::unfold(receiver, |receiver| async {
+        let mut receiver = receiver?;
+        let drop = receiver.recv().await?;
+        Some((UiMessage::FileDrop(drop), Some(receiver)))
     })
 }
 
@@ -1710,6 +1760,10 @@ struct Shell {
     local_files: Option<Arc<dyn LocalFiles>>,
     copied: Copied,
     commands: Commands,
+    /// The platform's file drops ([`Services::file_drops`]).
+    drops: FileDrops,
+    /// Inside the relay of a platform drop: iced's file events are taken, not ignored.
+    relaying_drop: bool,
     /// When the shell started: the origin of the animation clock.
     started: Instant,
     /// Since when the start-up screen is up, while it is (its connection-issues timer).
@@ -1778,6 +1832,7 @@ impl Shell {
             local_files,
             copied,
             commands,
+            drops,
             host,
             frames,
             launch,
@@ -1841,6 +1896,8 @@ impl Shell {
             local_files,
             copied,
             commands,
+            drops,
+            relaying_drop: false,
             started: Instant::now(),
             startup_since: None,
             escape_guild: false,
@@ -2473,6 +2530,31 @@ impl Shell {
                 Task::none()
             }
             UiMessage::Copy(text) => iced::clipboard::write(text),
+            // The platform's drops are iced's file events (#1588); the files of one drop go
+            // in order before the `DropsEnded` the first of them schedules.
+            UiMessage::FileDrop(drop) => {
+                let events = match drop {
+                    FileDrop::Hovered => vec![WindowEvent::FileHovered],
+                    FileDrop::Left => vec![WindowEvent::FilesHoveredLeft],
+                    FileDrop::Dropped(paths) => {
+                        paths.into_iter().map(WindowEvent::FileDropped).collect()
+                    }
+                };
+                self.relaying_drop = true;
+                let tasks: Vec<_> = events
+                    .into_iter()
+                    .map(|event| self.update(UiMessage::Window(event)))
+                    .collect();
+                self.relaying_drop = false;
+                Task::batch(tasks)
+            }
+            // iced's own file events on a Wayland window where the platform reports drops: a
+            // winit that reports them too would otherwise drop every file twice.
+            UiMessage::Window(
+                WindowEvent::FileHovered
+                | WindowEvent::FileDropped(_)
+                | WindowEvent::FilesHoveredLeft,
+            ) if self.ignores_iced_drops() => Task::none(),
             UiMessage::WindowCommand(command) => {
                 let ops = self.lifecycle.command(&command);
                 self.perform(ops)
@@ -3968,6 +4050,14 @@ impl Shell {
         self.perform(vec![op])
     }
 
+    /// Whether iced's own file events are ignored: on a Wayland window when the platform
+    /// reports drops (#1588), except those the relay of a platform drop sends.
+    fn ignores_iced_drops(&self) -> bool {
+        self.drops.present
+            && !self.relaying_drop
+            && self.lifecycle.system() == WindowSystem::Wayland
+    }
+
     /// Whether the animation clock (`window::frames()`) runs: only while a window is shown
     /// (a hidden X11 window keeps redrawing, a closed one has no frames), and an animation
     /// that is shown has loaded, a video needs it, or the update button spins.
@@ -4101,6 +4191,7 @@ impl Shell {
             Subscription::run_with(self.snapshots.clone(), snapshots),
             Subscription::run_with(self.copied.clone(), copied),
             Subscription::run_with(self.commands.clone(), window_commands),
+            Subscription::run_with(self.drops.clone(), file_drops),
             match &self.schemes {
                 Some(source) => Subscription::run_with(source.clone(), scheme_messages),
                 None if ICED_REPORTS_SCHEME => {
@@ -5337,6 +5428,7 @@ impl TestDaemon {
             local_files: services.local_files,
             copied: Copied(Arc::new(std::sync::Mutex::new(services.copied))),
             commands: Commands(Arc::new(std::sync::Mutex::new(services.window_commands))),
+            drops: FileDrops::new(services.file_drops),
             host: services.window_host,
             frames: services.frames,
             launch: services.launch,
@@ -5590,6 +5682,7 @@ mod tests {
             local_files: None,
             copied: Copied(Arc::new(std::sync::Mutex::new(None))),
             commands: Commands(Arc::new(std::sync::Mutex::new(None))),
+            drops: FileDrops::new(None),
             host: None,
             frames,
             launch: Launch::default(),
@@ -5869,6 +5962,7 @@ mod tests {
             local_files: Some(Arc::clone(&previewing) as Arc<dyn LocalFiles>),
             copied: Copied(Arc::new(std::sync::Mutex::new(None))),
             commands: Commands(Arc::new(std::sync::Mutex::new(None))),
+            drops: FileDrops::new(None),
             host: None,
             frames: FrameBus::new(),
             launch: Launch::default(),

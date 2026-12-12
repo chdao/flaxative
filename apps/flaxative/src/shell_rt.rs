@@ -339,15 +339,32 @@ impl ActiveWindow {
 pub struct ShellWindowHost {
     events: mpsc::UnboundedSender<Option<WindowRef>>,
     window: ActiveWindow,
+    /// The window that takes files dropped under Wayland (#1588), when they are installed.
+    drops: Option<flaxative_platform::file_drop::DropWindow>,
+}
+
+impl ShellWindowHost {
+    /// Tells `drops` which window is open, so drags on it are taken (#1588).
+    #[must_use]
+    pub fn with_drop_window(mut self, drops: flaxative_platform::file_drop::DropWindow) -> Self {
+        self.drops = Some(drops);
+        self
+    }
 }
 
 impl WindowHost for ShellWindowHost {
     fn opened(&self, window: WindowRef) {
+        if let Some(drops) = &self.drops {
+            drops.set(Some(&window));
+        }
         self.window.set(Some(window));
         let _ = self.events.send(Some(window));
     }
 
     fn closed(&self) {
+        if let Some(drops) = &self.drops {
+            drops.set(None);
+        }
         // Waits for an activation under way: the window closes after this returns.
         self.window.set(None);
         let _ = self.events.send(None);
@@ -371,6 +388,7 @@ pub fn window_host() -> (ShellWindowHost, WindowHostEvents) {
         ShellWindowHost {
             events: sender,
             window: window.clone(),
+            drops: None,
         },
         WindowHostEvents {
             events: receiver,

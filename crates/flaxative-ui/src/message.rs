@@ -94,6 +94,9 @@ pub enum UiMessage {
     /// The runtime asks for this text on the clipboard (`Effect::Clipboard`; "Copy Text",
     /// "Copy Message Link", "Copy ID").
     Copy(String),
+    /// Files dragged onto the window, as the platform reports them where iced does not
+    /// ([`Services::file_drops`](crate::app::Services::file_drops), #1588).
+    FileDrop(crate::shell::FileDrop),
     /// The runtime asks something of the window (`Effect::Window`; a notification click
     /// raises it).
     WindowCommand(flaxative_core::WindowCommand),

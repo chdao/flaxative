@@ -72,11 +72,12 @@ const LIVEKIT_ENV: &str = "FLUXER_LIVEKIT_TESTS";
 /// Crates vendored under `third_party/`, outside the workspace (`exclude`), whose unit tests
 /// `ci` runs on their own (`run_vendored_tests`), and the features to test them with (the
 /// workspace's, where the patch is behind one: `cpal`'s PipeWire host).
-const VENDORED_CRATES: [(&str, &str); 5] = [
+const VENDORED_CRATES: [(&str, &str); 6] = [
     ("third_party/cosmic-text", ""),
     ("third_party/cpal", "pipewire"),
     ("third_party/image-webp", ""),
     ("third_party/livekit", ""),
+    ("third_party/smithay-clipboard", ""),
     ("third_party/webrtc-sys", ""),
 ];
 /// Crates `flaxative-core` must never depend on (Foundation spec §2).

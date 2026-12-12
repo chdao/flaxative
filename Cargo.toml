@@ -11,6 +11,7 @@ exclude = [
   "third_party/image-webp",
   "third_party/livekit",
   "third_party/rusty_ffmpeg",
+  "third_party/smithay-clipboard",
   "third_party/webrtc-sys",
 ]
 
@@ -360,6 +361,12 @@ livekit = { path = "third_party/livekit" }
 # makes FFmpeg's structs opaque with libclang >= 22 (Text chat 64, #404; #458). See
 # third_party/rusty_ffmpeg/PATCHES.md.
 rusty_ffmpeg = { path = "third_party/rusty_ffmpeg" }
+# `smithay-clipboard` 0.7.3 (iced's Wayland clipboard, through `window_clipboard`) that also
+# takes files dropped on the window (#1588): its `wl_data_device` is the client's only one, and
+# Mutter sends drag and drop to one data device per client, so a second device would take the
+# clipboard's place there. Drops go to the target `flaxative-platform::file_drop` sets; the
+# clipboard is unchanged. See third_party/smithay-clipboard/PATCHES.md.
+smithay-clipboard = { path = "third_party/smithay-clipboard" }
 # `webrtc-sys` 0.3.53 with its NVENC H.264 encoder fixed (#764): the level is chosen from the
 # resolution, frame rate and bitrate instead of copied from the SDP offer (3.1 refuses 1080p60),
 # and the profile is the negotiated one; and its audio device initialised again after libwebrtc

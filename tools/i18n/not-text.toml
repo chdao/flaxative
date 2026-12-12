@@ -1351,3 +1351,9 @@
 "the download has ended" = "log"
 "the sound file is larger than {MAX_FILE_BYTES} bytes" = "log"
 "the download stopped" = "log"
+
+# The `Debug` lines of the platform's file drops (#1588): counts, never paths.
+["crates/flaxative-ui/src/shell.rs"]
+"Hovered" = "debug"
+"Left" = "debug"
+"Dropped" = "debug"

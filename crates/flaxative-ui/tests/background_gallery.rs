@@ -479,16 +479,41 @@ fn daemon(
     flaxative_ui::app::TestDaemon,
     tokio::sync::mpsc::Receiver<flaxative_core::ClientEvent>,
 ) {
+    daemon_on(
+        app,
+        dialogs,
+        files,
+        flaxative_ui::shell::WindowSystem::X11,
+        false,
+    )
+}
+
+/// [`daemon`] on `system`, with a platform source of file drops when `platform_drops`
+/// (`Services::file_drops`, as `apps/flaxative` sets on Linux, #1588).
+fn daemon_on(
+    app: App,
+    dialogs: Arc<FilterRecorder>,
+    files: Arc<DescribeRecorder>,
+    system: flaxative_ui::shell::WindowSystem,
+    platform_drops: bool,
+) -> (
+    flaxative_ui::app::TestDaemon,
+    tokio::sync::mpsc::Receiver<flaxative_core::ClientEvent>,
+) {
     use flaxative_ui::app::{Services, TestDaemon};
-    use flaxative_ui::shell::WindowSystem;
     let (snapshots_tx, snapshots) = tokio::sync::watch::channel(flaxative_ui::testing::solo(app));
     std::mem::forget(snapshots_tx);
     let (events, received) = tokio::sync::mpsc::channel(256);
     let mut services = Services::new(Arc::new(NoFiles), FrameBus::new());
     services.dialogs = Some(dialogs);
     services.local_files = Some(files);
+    if platform_drops {
+        let (sender, drops) = tokio::sync::mpsc::unbounded_channel();
+        std::mem::forget(sender);
+        services.file_drops = Some(drops);
+    }
     (
-        TestDaemon::boot(snapshots, events, services, WindowSystem::X11),
+        TestDaemon::boot(snapshots, events, services, system),
         received,
     )
 }
@@ -570,6 +595,63 @@ fn a_drop_adds_only_the_first_file() {
         &texts(&drawn, &bus),
         background_gallery::DROP_TO_UPLOAD
     ));
+}
+
+#[test]
+fn a_platform_drop_is_handled_as_iced_s_file_events() {
+    use flaxative_ui::shell::{FileDrop, WindowSystem};
+    let files = Arc::new(DescribeRecorder::default());
+    let (mut daemon, _received) = daemon_on(
+        gallery(15, &[]),
+        Arc::new(FilterRecorder::default()),
+        files.clone(),
+        WindowSystem::Wayland,
+        true,
+    );
+    daemon.update(UiMessage::FileDrop(FileDrop::Hovered));
+    assert!(daemon.local().gallery.dragging, "the drop target shows");
+    daemon.update(UiMessage::FileDrop(FileDrop::Left));
+    assert!(!daemon.local().gallery.dragging, "a cancel hides it");
+
+    // One drop of two files: both reach the window, in order, before the end of the drop.
+    daemon.update(UiMessage::FileDrop(FileDrop::Hovered));
+    daemon.update(UiMessage::FileDrop(FileDrop::Dropped(vec![
+        PathBuf::from("first.png"),
+        PathBuf::from("second.png"),
+    ])));
+    daemon.update(UiMessage::Window(WindowEvent::DropsEnded));
+    assert_eq!(
+        *files.asked.lock().expect("asked"),
+        vec![vec![PathBuf::from("first.png")]]
+    );
+    assert!(!daemon.local().gallery.dragging);
+}
+
+#[test]
+fn iced_s_own_drops_are_ignored_only_on_wayland_with_platform_drops() {
+    use flaxative_ui::shell::WindowSystem;
+    for (system, platform_drops, taken) in [
+        // A winit that reports Wayland drops too would drop every file twice.
+        (WindowSystem::Wayland, true, false),
+        // X11 (XWayland too) and Windows keep winit's drops.
+        (WindowSystem::X11, true, true),
+        (WindowSystem::Windows, true, true),
+        (WindowSystem::Wayland, false, true),
+    ] {
+        let (mut daemon, _received) = daemon_on(
+            gallery(15, &[]),
+            Arc::new(FilterRecorder::default()),
+            Arc::new(DescribeRecorder::default()),
+            system,
+            platform_drops,
+        );
+        daemon.update(UiMessage::Window(WindowEvent::FileHovered));
+        assert_eq!(
+            daemon.local().gallery.dragging,
+            taken,
+            "{system:?}, platform drops: {platform_drops}"
+        );
+    }
 }
 
 #[test]

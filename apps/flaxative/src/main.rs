@@ -230,6 +230,12 @@ fn main() -> ExitCode {
     let (raise, raised) = window_commands();
     // The window's handles reach the runtime, which puts the badge on it.
     let (host, host_events) = window_host();
+    // Files dropped on the window under Wayland, which winit does not report: taken on iced's
+    // clipboard device (#1588); `None` off Linux.
+    let (host, file_drops) = match flaxative_platform::file_drop::install() {
+        Some((window, drops)) => (host.with_drop_window(window), Some(drops)),
+        None => (host, None),
+    };
     let launch = config.launch();
     let (config_time_startup, config_debug_info) = (config.time_startup, config.debug_info);
     // The spellcheck's dictionaries are cached under the data directory (a scratch one with
@@ -382,6 +388,7 @@ fn main() -> ExitCode {
     services.local_files = Some(local_files);
     services.copied = Some(copied);
     services.window_commands = Some(raised);
+    services.file_drops = file_drops;
     services.window_host = Some(Arc::new(host));
     services.launch = launch;
     services.version = debug_info::release_label(debug_info::RELEASE, debug_info::GIT_SHA);

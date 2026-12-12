@@ -117,6 +117,31 @@ impl WindowRef {
     }
 }
 
+/// Files dragged onto the window, reported by the platform instead of iced: on Wayland, where
+/// winit 0.30 reports no drag and drop, `flaxative_platform::file_drop` hears them on the
+/// clipboard's data device (#1588). The UI handles them as iced's `FileHovered`,
+/// `FilesHoveredLeft` and `FileDropped`.
+#[derive(Clone, PartialEq, Eq)]
+pub enum FileDrop {
+    /// Files are dragged over the window: as iced's `FileHovered`.
+    Hovered,
+    /// They left without being dropped, or the drop brought no file: as `FilesHoveredLeft`.
+    Left,
+    /// They were dropped: one `FileDropped` per path, in order.
+    Dropped(Vec<std::path::PathBuf>),
+}
+
+/// Counts the files: paths are the user's, never logged.
+impl fmt::Debug for FileDrop {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        match self {
+            Self::Hovered => f.write_str("Hovered"),
+            Self::Left => f.write_str("Left"),
+            Self::Dropped(paths) => f.debug_tuple("Dropped").field(&paths.len()).finish(),
+        }
+    }
+}
+
 /// Names the system only: handles are addresses and ids, never logged.
 impl fmt::Debug for WindowRef {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {

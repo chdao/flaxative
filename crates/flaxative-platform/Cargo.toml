@@ -130,6 +130,10 @@ wayland-protocols = { version = "0.32", features = ["client", "staging", "unstab
 # winit's smithay-client-toolkit already brings (no new crate). The surface's own connection
 # uses `wayland-client` above; the shared-memory buffer is a memfd through `nix`'s `fs`.
 wayland-protocols-wlr = { version = "0.3", features = ["client"] }
+# Files dropped on the window under Wayland (`file_drop`, #1588): the drop target of iced's
+# Wayland clipboard, smithay-clipboard 0.7.3 as patched in `third_party/smithay-clipboard`
+# (`[patch.crates-io]`); already in the graph through `window_clipboard` (no new crate).
+smithay-clipboard = { version = "0.7.3", default-features = false }
 
 [dev-dependencies]
 # The tests drive the fake overlay surface (Overlay 5).
@@ -161,6 +165,10 @@ tiny-skia = "0.11"
 # objects with zbus's `interface` macro (Desktop shell 3).
 [target.'cfg(target_os = "linux")'.dev-dependencies]
 zbus = { workspace = true, features = ["service"] }
+# `tests/wayland_file_drop.rs` (#1588): a virtual keyboard gives the private compositor's seat
+# a keyboard, on which the clipboard creates its data device. The version smithay-client-toolkit
+# already brings (no new crate).
+wayland-protocols-misc = { version = "0.3", features = ["client"] }
 
 # Game activity Task 2: `cargo test` runs the probe's tests of its pure parts (fixture writer,
 # forbid switch, readers over `fixtures/games/`); the probe itself is never run by a test.
