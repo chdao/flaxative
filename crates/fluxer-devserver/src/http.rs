@@ -1290,6 +1290,33 @@ struct MediaQuery {
     ex: Option<String>,
 }
 
+/// How often a throttled clip (`clip_rate_bytes_per_s`) sends its next chunk.
+const THROTTLE_TICK: std::time::Duration = std::time::Duration::from_millis(50);
+
+/// A clip's whole body at `rate` bytes a second: its length announced, then a chunk every
+/// [`THROTTLE_TICK`], the first at once (a large sound file over a slow connection).
+fn throttled(content_type: &str, bytes: Bytes, rate: u64) -> Response {
+    let per_tick = usize::try_from(rate * THROTTLE_TICK.as_millis() as u64 / 1000)
+        .unwrap_or(usize::MAX)
+        .max(1);
+    let length = bytes.len();
+    let chunks = futures_util::stream::unfold((bytes, true), move |(mut rest, first)| async move {
+        if rest.is_empty() {
+            return None;
+        }
+        if !first {
+            tokio::time::sleep(THROTTLE_TICK).await;
+        }
+        let chunk = rest.split_to(per_tick.min(rest.len()));
+        Some((Ok::<_, std::convert::Infallible>(chunk), (rest, false)))
+    });
+    Response::builder()
+        .header(CONTENT_TYPE, content_type)
+        .header(axum::http::header::CONTENT_LENGTH, length)
+        .body(axum::body::Body::from_stream(chunks))
+        .unwrap_or_else(|_| StatusCode::INTERNAL_SERVER_ERROR.into_response())
+}
+
 /// `GET /media/{path}`, without authentication like a CDN: a clip of the scenario
 /// (`/media/{file}`), the text chat media (`chat_routes::chat_media`: attachments, proxied
 /// embed media, custom emoji, stickers, Twemoji), or an image at the media proxy's paths
@@ -1311,6 +1338,13 @@ async fn media(
         && let Some(clip) = world.voice.clip(&path)
     {
         tokio::time::sleep(world.voice.clip_delay()).await;
+        if let (Some(rate), None) = (world.voice.clip_rate(), range) {
+            return throttled(
+                &clip.content_type,
+                Bytes::copy_from_slice(&clip.bytes),
+                rate,
+            );
+        }
         return media_range::respond(&clip.content_type, clip.bytes.to_vec(), range);
     }
     if path.starts_with("attachments/")

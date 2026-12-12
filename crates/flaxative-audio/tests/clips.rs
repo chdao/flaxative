@@ -924,3 +924,216 @@ fn a_reserved_clip_plays_and_finishes() {
     rig.run(400);
     assert_eq!(rig.finished(), vec![5]);
 }
+
+// ---------------------------------------------------------------------------
+// Sounds that arrive while they play
+// ---------------------------------------------------------------------------
+
+/// A 2 s 440 Hz tone in Ogg Opus (`tools/ffmpeg/make-fixtures.sh`), as the server may store
+/// soundboard sounds.
+const OPUS: &[u8] = include_bytes!("../../../fixtures/media/two_seconds_opus.ogg");
+
+#[test]
+fn ogg_opus_is_told_by_its_bytes() {
+    assert!(clip::is_ogg_opus(OPUS));
+    assert!(clip::is_ogg_opus(&OPUS[..clip::SNIFF_BYTES]));
+    // Ogg Vorbis is Ogg too, but symphonia decodes it.
+    let vorbis = std::fs::read("tests/fixtures/tone-48k-stereo.ogg").expect("fixture");
+    assert!(!clip::is_ogg_opus(&vorbis));
+    assert!(!clip::is_ogg_opus(&wav_sine(48_000, 1, 0.1, 440.0, 0.5)));
+    // Too short to tell, or the magic elsewhere.
+    assert!(!clip::is_ogg_opus(&OPUS[..30]));
+    assert!(!clip::is_ogg_opus(b"OggS"));
+    assert!(!clip::is_ogg_opus(&OPUS[1..]));
+    // Symphonia has no Opus decoder: such a file is not `decode`'s.
+    assert!(clip::decode(OPUS, Some("audio/ogg")).is_err());
+}
+
+/// Bytes that arrive a chunk at a time, as a download's; `fail_after` chunks, the download
+/// fails instead of going on.
+struct Arriving {
+    chunks: std::vec::IntoIter<Vec<u8>>,
+    current: Vec<u8>,
+    fail_after: Option<usize>,
+    served: usize,
+}
+
+impl Arriving {
+    fn new(bytes: &[u8], chunk: usize, fail_after: Option<usize>) -> Self {
+        Self {
+            chunks: bytes
+                .chunks(chunk)
+                .map(<[u8]>::to_vec)
+                .collect::<Vec<_>>()
+                .into_iter(),
+            current: Vec::new(),
+            fail_after,
+            served: 0,
+        }
+    }
+}
+
+impl std::io::Read for Arriving {
+    fn read(&mut self, buf: &mut [u8]) -> std::io::Result<usize> {
+        if self.current.is_empty() {
+            if self.fail_after == Some(self.served) {
+                return Err(std::io::ErrorKind::ConnectionAborted.into());
+            }
+            match self.chunks.next() {
+                Some(chunk) => {
+                    self.current = chunk;
+                    self.served += 1;
+                }
+                None => return Ok(0),
+            }
+        }
+        let n = buf.len().min(self.current.len());
+        buf[..n].copy_from_slice(&self.current[..n]);
+        self.current.drain(..n);
+        Ok(n)
+    }
+}
+
+fn decode_arriving(bytes: &[u8], fail_after: Option<usize>) -> (Result<(), ClipError>, Vec<i16>) {
+    let mut samples = Vec::new();
+    let result = clip::decode_stream(Arriving::new(bytes, 1_000, fail_after), &mut |part| {
+        samples.extend_from_slice(part);
+    });
+    (result, samples)
+}
+
+#[test]
+fn a_file_decoded_while_it_arrives_is_the_file_decoded_whole() {
+    for file in [
+        wav_sine(48_000, 1, 0.5, 440.0, 0.5),
+        wav_sine(48_000, 2, 0.5, 440.0, 0.5),
+        std::fs::read("tests/fixtures/tone-22k-mono.wav").expect("fixture"),
+        std::fs::read("tests/fixtures/tone-48k-stereo.ogg").expect("fixture"),
+        std::fs::read("tests/fixtures/tone-44k-mono.mp3").expect("fixture"),
+    ] {
+        let whole = clip::decode(&file, None).expect("decodes whole");
+        let (result, streamed) = decode_arriving(&file, None);
+        result.expect("decodes while arriving");
+        assert_eq!(streamed.len(), whole.samples().len());
+        assert_eq!(streamed, whole.samples());
+    }
+}
+
+#[test]
+fn a_file_that_stops_arriving_is_an_error_after_what_arrived() {
+    let file = wav_sine(48_000, 1, 1.0, 440.0, 0.5);
+    let (result, samples) = decode_arriving(&file, Some(20));
+    assert!(result.is_err(), "a cut-short file is not whole");
+    assert!(!samples.is_empty(), "what arrived was decoded");
+    // Nothing arrived but the header: no audio, an error.
+    let (result, samples) = decode_arriving(&file, Some(0));
+    assert!(result.is_err());
+    assert!(samples.is_empty());
+}
+
+#[test]
+fn a_sound_arriving_past_30_seconds_is_refused_after_them() {
+    let file = wav_silence(31);
+    let (result, samples) = decode_arriving(&file, None);
+    assert_eq!(result, Err(ClipError::TooLong));
+    assert_eq!(samples.len(), 30 * 48_000 * 2);
+}
+
+/// `ms` of a half-scale 440 Hz tone, 48 kHz stereo, from sample `from`.
+fn tone(from: usize, ms: usize) -> Vec<i16> {
+    (from..from + ms * 48)
+        .flat_map(|n| {
+            let sample = (0.5 * 32_767.0 * (TAU * 440.0 * n as f32 / 48_000.0).sin()) as i16;
+            [sample, sample]
+        })
+        .collect()
+}
+
+#[test]
+fn a_streamed_clip_starts_before_its_end_and_is_kept_once_whole() {
+    let rig = rig();
+    let ticket = rig.engine.reserve_clip(11);
+    let mut stream = rig.engine.stream_reserved(ticket, "arriving", 1.0);
+    // Less than the start: nothing plays yet.
+    stream.push(&tone(0, 50));
+    rig.run(50);
+    assert!(level::rms(&rig.control.take_output()) < 0.001);
+    // The start is there: it plays while the rest arrives, 30 ms every 20 ms.
+    stream.push(&tone(50 * 48, 70));
+    let mut heard = Vec::new();
+    for part in 0..10 {
+        rig.run(20);
+        heard.extend(rig.control.take_output());
+        stream.push(&tone((120 + part * 30) * 48, 30));
+    }
+    assert!(
+        audible_ms(&heard, 0.1) >= 150,
+        "it played while it arrived ({} ms)",
+        audible_ms(&heard, 0.1)
+    );
+    assert!(rig.finished().is_empty(), "not over while it arrives");
+    assert!(
+        !rig.engine.has_clip("arriving"),
+        "not kept before it is whole"
+    );
+    stream.finish();
+    assert!(rig.engine.has_clip("arriving"), "kept once whole");
+    rig.run(600);
+    heard.extend(rig.control.take_output());
+    assert_eq!(rig.finished(), vec![11]);
+    // All 420 ms of it, whole frames of the tone with nothing lost or doubled.
+    let played = audible_ms(&heard, 0.1);
+    assert!((400..=440).contains(&played), "{played} ms of 420 played");
+}
+
+#[test]
+fn a_streamed_clip_that_catches_up_waits_for_the_rest() {
+    let rig = rig();
+    let ticket = rig.engine.reserve_clip(12);
+    let mut stream = rig.engine.stream_reserved(ticket, "slow", 1.0);
+    stream.push(&tone(0, 100));
+    rig.run(300);
+    let first = rig.control.take_output();
+    assert!(audible_ms(&first, 0.1) >= 90);
+    // Played out, and the rest has not come: it waits, silent, without ending.
+    assert!(rig.finished().is_empty());
+    stream.push(&tone(100 * 48, 100));
+    stream.finish();
+    rig.run(300);
+    assert!(
+        audible_ms(&rig.control.take_output(), 0.1) >= 90,
+        "the rest plays"
+    );
+    assert_eq!(rig.finished(), vec![12]);
+}
+
+#[test]
+fn a_streamed_clip_cut_short_ends_after_what_it_got_and_is_not_kept() {
+    let rig = rig();
+    let ticket = rig.engine.reserve_clip(13);
+    let mut stream = rig.engine.stream_reserved(ticket, "cut", 1.0);
+    stream.push(&tone(0, 150));
+    stream.end();
+    rig.run(400);
+    assert!(audible_ms(&rig.control.take_output(), 0.1) >= 140);
+    assert_eq!(rig.finished(), vec![13]);
+    assert!(!rig.engine.has_clip("cut"));
+
+    // A stream that never got any audio reports its end at once; so does one dropped.
+    let ticket = rig.engine.reserve_clip(14);
+    rig.engine.stream_reserved(ticket, "nothing", 1.0).end();
+    let ticket = rig.engine.reserve_clip(15);
+    drop(rig.engine.stream_reserved(ticket, "dropped", 1.0));
+    rig.run(20);
+    assert_eq!(rig.finished(), vec![14, 15]);
+
+    // Stopped before it started: its end is reported at the stop, once.
+    let ticket = rig.engine.reserve_clip(16);
+    let mut stream = rig.engine.stream_reserved(ticket, "stopped", 1.0);
+    rig.engine.stop_clip(16);
+    stream.push(&tone(0, 200));
+    stream.finish();
+    rig.run(300);
+    assert_eq!(rig.finished(), vec![16]);
+    assert!(level::rms(&rig.control.take_output()) < 0.001);
+}

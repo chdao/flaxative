@@ -61,4 +61,17 @@ ffmpeg -hide_banner -loglevel error -y -fflags +bitexact -flags:a +bitexact \
   -c:a libvorbis -q:a 0 -ac 1 \
   "$media/ten_seconds.ogg"
 
+# Soundboard sounds that arrive while they play (the devserver's `soundboard_stream`
+# scenario): a 2 s 523 Hz tone as uncompressed WAV (8 kHz mono, about 32 KB; the server's sounds
+# are WAV) and a 2 s 440 Hz tone in Ogg Opus (16 kbit/s mono, a few KB), which
+# `flaxative-media-playback`'s clip decoder tests also read.
+ffmpeg -hide_banner -loglevel error -y -fflags +bitexact -flags:a +bitexact \
+  -f lavfi -i sine=frequency=523:sample_rate=8000:duration=2 \
+  -c:a pcm_s16le -ac 1 -map_metadata -1 \
+  "$media/two_seconds.wav"
+ffmpeg -hide_banner -loglevel error -y -fflags +bitexact -flags:a +bitexact \
+  -f lavfi -i sine=frequency=440:sample_rate=48000:duration=2 \
+  -c:a libopus -b:a 16k -ac 1 -application audio \
+  "$media/two_seconds_opus.ogg"
+
 ls -l "$media"

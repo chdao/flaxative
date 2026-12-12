@@ -1345,3 +1345,9 @@
 "fluxer preset banner" = "debug"
 "fluxer preset banner texture" = "debug"
 "fluxer preset banner motion" = "debug"
+
+# Why a sound file's download failed (soundboard streaming): debug logs only, never shown.
+["crates/flaxative-platform/src/sound_cache.rs"]
+"the download has ended" = "log"
+"the sound file is larger than {MAX_FILE_BYTES} bytes" = "log"
+"the download stopped" = "log"

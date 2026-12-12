@@ -1,7 +1,7 @@
 //! The audio engine as the runtime drives it: [`AudioCommand`]s become `flaxative_audio` calls,
 //! [`EngineEvent`]s become [`AudioEvent`]s (levels at most 20 times a second each), the
 //! processed microphone goes to the voice session, and downloaded sound files wait here for
-//! the `PlayClip` that plays them.
+//! the `PlayClip` that plays them; a file still arriving plays as it arrives.
 //!
 //! The line input of a device share (Capture card spec §5.2) is the engine's second capture
 //! stream: opened, closed and monitored on a thread of its own, in the order the store asks
@@ -10,12 +10,14 @@
 //! `push_microphone`.
 
 use std::collections::HashMap;
+use std::future::Future;
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::{Arc, Mutex, PoisonError, mpsc};
 use std::thread::JoinHandle;
 use std::time::{Duration, Instant};
 
 use bytes::Bytes;
+use flaxative_audio::clip;
 use flaxative_audio::{
     AudioEngine, AudioHost, CaptureChain, CaptureProcessor, ChainConfig, Chime as EngineChime,
     DenoiseStatus as EngineDenoise, Denoiser, DeviceInfo, Devices, EngineEvent, FRAME_LEN, Frame,
@@ -26,9 +28,10 @@ use flaxative_core::voice::{
     AudioCommand, AudioDevice, AudioDevices, AudioEvent, CaptureConfig, Chime, ClipTag, Denoise,
     DenoiseStatus, DeviceId, GateThreshold, PlaybackSource,
 };
-use flaxative_platform::sound_cache::SoundCache;
+use flaxative_platform::sound_cache::{DownloadWriter, SoundCache, SoundDownload};
 use flaxative_voice::VoiceHandle;
 use flaxative_voice::apm::{Apm, ApmConfig};
+use fluxer_api::ApiClient;
 
 /// Where the runtime's events go: the store's queue.
 pub(crate) type Sink = Arc<dyn Fn(CoreEvent) + Send + Sync>;
@@ -107,7 +110,7 @@ impl AudioRuntime {
         Self {
             media: Media {
                 engine: Arc::clone(&engine),
-                bytes: Arc::default(),
+                ready: Arc::default(),
                 sounds: Arc::new(Mutex::new(SoundCache::in_memory())),
                 downloads: Arc::default(),
                 prefetches: Arc::new(tokio::sync::Semaphore::new(PREFETCHES_AT_ONCE)),
@@ -189,16 +192,32 @@ impl AudioRuntime {
             }
             AudioCommand::SetGain { source, gain } => self.engine.set_gain(source_id(source), gain),
             AudioCommand::PlayClip { clip, gain, tag } => {
-                let bytes = self.media.take(&clip.key);
+                let file = self.media.take(&clip.key);
                 let engine = Arc::clone(&self.engine);
                 // Reserved here, in order with the stops the store sends after it: a clip
                 // stopped while it is still being decoded never starts (#1161).
                 let ticket = engine.reserve_clip(tag.0);
-                // Decoding takes a while (a long sound on a slow machine, seconds): not on
-                // the runtime's task. A clip that cannot be played reports its end from the
-                // engine, which the store waits for.
+                // Decoding takes a while (a long sound on a slow machine, seconds; a file
+                // that is still arriving, as long as it takes): not on the runtime's task. A
+                // clip that cannot be played reports its end from the engine, which the store
+                // waits for.
                 tokio::task::spawn_blocking(move || {
-                    if let Err(error) = engine.play_reserved(ticket, &clip.key, bytes, gain) {
+                    // A whole file the engine decodes itself goes to it as before; one still
+                    // arriving, or in Ogg Opus, is decoded here as it comes.
+                    let whole = file
+                        .as_ref()
+                        .and_then(|file| file.outcome()?.ok())
+                        .filter(|bytes| !clip::is_ogg_opus(bytes));
+                    let played = match file {
+                        Some(file) if whole.is_none() && !engine.has_clip(&clip.key) => {
+                            play_arriving(&engine, ticket, &clip.key, &file, gain);
+                            Ok(())
+                        }
+                        _ => engine
+                            .play_reserved(ticket, &clip.key, whole, gain)
+                            .map(|_| ()),
+                    };
+                    if let Err(error) = played {
                         tracing::warn!(%error, "a sound could not be played");
                     }
                 });
@@ -359,17 +378,19 @@ fn log_line_input(event: &LineInputEvent) {
 /// later, and the pictures and the sounds played now should not wait behind it.
 const PREFETCHES_AT_ONCE: usize = 2;
 
-/// Sound files downloaded for `PlayClip`, by clip key, until the engine takes them; and the
-/// files downloaded before (`SoundCache`, on disk across runs), which a first play then
-/// does not wait for.
+/// Sound files made ready for `PlayClip`, by clip key, until the engine takes them; the
+/// files downloaded before (`SoundCache`, on disk across runs), which a first play then does
+/// not wait for; and the downloads under way, one per file, which a play joins and starts
+/// playing while the rest arrives (the bytes go to the cache as they come, kept once whole).
 #[derive(Clone)]
 pub(crate) struct Media {
     engine: Arc<AudioEngine>,
-    bytes: Arc<Mutex<HashMap<String, Bytes>>>,
+    /// Whole (kept) or arriving.
+    ready: Arc<Mutex<HashMap<String, Arc<SoundDownload>>>>,
     sounds: Arc<Mutex<SoundCache>>,
-    /// One download per key at a time: a play whose file is being prefetched waits for it
-    /// instead of downloading it again.
-    downloads: Arc<Mutex<HashMap<String, Arc<tokio::sync::Mutex<()>>>>>,
+    /// The downloads under way: a play whose file is being prefetched joins its download
+    /// instead of starting another.
+    downloads: Arc<Mutex<HashMap<String, Arc<SoundDownload>>>>,
     prefetches: Arc<tokio::sync::Semaphore>,
 }
 
@@ -387,35 +408,37 @@ impl Media {
     }
 
     /// Makes the clip of `key` ready for the `PlayClip` that follows: the engine still has
-    /// it decoded, or its file is kept (downloaded before, or by `download` now) and waits
-    /// for the engine.
-    pub(crate) async fn fetch_clip<F, Fut, E>(&self, key: &str, download: F) -> Result<(), E>
+    /// it decoded, or its file is kept, or its download (one under way, or started now with
+    /// `download`) has begun to arrive; the play then starts while the rest arrives. `Err`
+    /// with why the download failed before any of the file arrived.
+    pub(crate) async fn fetch_clip<F, Fut>(&self, key: &str, download: F) -> Result<(), String>
     where
-        F: FnOnce() -> Fut,
-        Fut: std::future::Future<Output = Result<Bytes, E>>,
+        F: FnOnce(DownloadWriter) -> Fut,
+        Fut: Future<Output = ()> + Send + 'static,
     {
         if self.engine.has_clip(key) {
             return Ok(());
         }
         let started = Instant::now();
-        let (bytes, downloaded) = self.file(key, download).await?;
+        let (file, downloading) = self.file(key, download).await;
+        let arrived = file.arrived(1).await?;
         tracing::debug!(
-            downloaded,
-            bytes = bytes.len(),
+            downloading,
+            arrived,
             took_ms = started.elapsed().as_millis(),
-            "soundboard: a sound's file is ready"
+            "soundboard: a sound's file is {}",
+            if downloading { "arriving" } else { "ready" }
         );
-        self.lock().insert(key.to_owned(), bytes);
+        self.lock().insert(key.to_owned(), file);
         Ok(())
     }
 
     /// Downloads the file of `key` into the cache unless it is kept, a few at a time. A
     /// failure is left for the play to try again.
-    pub(crate) async fn prefetch<F, Fut, E>(&self, key: &str, download: F)
+    pub(crate) async fn prefetch<F, Fut>(&self, key: &str, download: F)
     where
-        F: FnOnce() -> Fut,
-        Fut: std::future::Future<Output = Result<Bytes, E>>,
-        E: std::fmt::Display,
+        F: FnOnce(DownloadWriter) -> Fut,
+        Fut: Future<Output = ()> + Send + 'static,
     {
         let Ok(_permit) = self.prefetches.acquire().await else {
             return;
@@ -423,62 +446,63 @@ impl Media {
         if self.engine.has_clip(key) {
             return;
         }
-        if let Err(error) = self.file(key, download).await {
+        let (file, _) = self.file(key, download).await;
+        if let Err(error) = file.finished().await {
             tracing::debug!(%error, "soundboard: a sound could not be fetched ahead");
         }
     }
 
-    /// The file of `key`: the kept one, or downloaded and kept; and whether it was
-    /// downloaded. One download per key at a time.
-    async fn file<F, Fut, E>(&self, key: &str, download: F) -> Result<(Bytes, bool), E>
+    /// The file of `key`: its download under way, the kept file, or a new download that
+    /// `download` carries out on a task of its own (it goes on whoever stops waiting for
+    /// it); and whether it is a download.
+    async fn file<F, Fut>(&self, key: &str, download: F) -> (Arc<SoundDownload>, bool)
     where
-        F: FnOnce() -> Fut,
-        Fut: std::future::Future<Output = Result<Bytes, E>>,
+        F: FnOnce(DownloadWriter) -> Fut,
+        Fut: Future<Output = ()> + Send + 'static,
     {
-        let gate = Arc::clone(
-            self.downloads
-                .lock()
-                .unwrap_or_else(PoisonError::into_inner)
-                .entry(key.to_owned())
-                .or_default(),
-        );
-        let result = {
-            let _turn = gate.lock().await;
-            let cache = self.sounds();
-            let kept = {
-                let cache = cache.clone();
-                let key = key.to_owned();
-                tokio::task::spawn_blocking(move || cache.get(&key))
-                    .await
-                    .ok()
-                    .flatten()
-            };
-            match kept {
-                Some(bytes) => Ok((bytes, false)),
-                None => match download().await {
-                    Ok(bytes) => {
-                        let kept = bytes.clone();
-                        let key = key.to_owned();
-                        // Written before the next in line looks.
-                        let _ = tokio::task::spawn_blocking(move || cache.put(&key, &kept)).await;
-                        Ok((bytes, true))
-                    }
-                    Err(error) => Err(error),
-                },
-            }
-        };
-        let mut downloads = self
-            .downloads
-            .lock()
-            .unwrap_or_else(PoisonError::into_inner);
-        // Nobody else waits for this key: its gate goes.
-        if Arc::strong_count(&gate) <= 2 {
-            downloads.remove(key);
+        if let Some(running) = self.lock_downloads().get(key) {
+            return (Arc::clone(running), true);
         }
-        result
+        let cache = self.sounds();
+        let kept = {
+            let cache = cache.clone();
+            let key = key.to_owned();
+            tokio::task::spawn_blocking(move || cache.get(&key))
+                .await
+                .ok()
+                .flatten()
+        };
+        if let Some(bytes) = kept {
+            return (SoundDownload::whole(bytes), false);
+        }
+        let mut downloads = self.lock_downloads();
+        if let Some(running) = downloads.get(key) {
+            return (Arc::clone(running), true);
+        }
+        // A download that ended between the look above and now kept its file in memory.
+        if let Some(bytes) = cache.get_in_memory(key) {
+            return (SoundDownload::whole(bytes), false);
+        }
+        let (file, writer) = cache.download(key);
+        downloads.insert(key.to_owned(), Arc::clone(&file));
+        drop(downloads);
+        let running = download(writer);
+        let downloads = Arc::clone(&self.downloads);
+        let (key, done) = (key.to_owned(), Arc::clone(&file));
+        tokio::spawn(async move {
+            running.await;
+            let mut downloads = downloads.lock().unwrap_or_else(PoisonError::into_inner);
+            if downloads
+                .get(&key)
+                .is_some_and(|running| Arc::ptr_eq(running, &done))
+            {
+                downloads.remove(&key);
+            }
+        });
+        (file, true)
     }
 
-    fn take(&self, key: &str) -> Option<Bytes> {
+    fn take(&self, key: &str) -> Option<Arc<SoundDownload>> {
         self.lock().remove(key)
     }
 
@@ -486,8 +510,119 @@ impl Media {
         self.lock().clear();
     }
 
-    fn lock(&self) -> std::sync::MutexGuard<'_, HashMap<String, Bytes>> {
-        self.bytes.lock().unwrap_or_else(PoisonError::into_inner)
+    fn lock(&self) -> std::sync::MutexGuard<'_, HashMap<String, Arc<SoundDownload>>> {
+        self.ready.lock().unwrap_or_else(PoisonError::into_inner)
+    }
+
+    fn lock_downloads(&self) -> std::sync::MutexGuard<'_, HashMap<String, Arc<SoundDownload>>> {
+        self.downloads
+            .lock()
+            .unwrap_or_else(PoisonError::into_inner)
+    }
+}
+
+/// Downloads the sound file at `url` into `writer`, a chunk at a time as it arrives (each
+/// written to the cache's temporary file off the executor). A failure, or a body cut short,
+/// fails the download: nothing is kept.
+pub(crate) async fn download_sound(client: ApiClient, url: String, mut writer: DownloadWriter) {
+    let mut body = match client.open_media(&url).await {
+        Ok(body) => body,
+        Err(error) => return writer.fail(error.to_string()),
+    };
+    loop {
+        match body.chunk().await {
+            Ok(Some(chunk)) => {
+                let pushed = tokio::task::spawn_blocking(move || {
+                    let pushed = writer.push(&chunk);
+                    (writer, pushed)
+                })
+                .await;
+                writer = match pushed {
+                    Ok((writer, Ok(()))) => writer,
+                    // Failed already (too large), or the runtime is stopping: the writer
+                    // is gone either way.
+                    Ok((_, Err(_))) | Err(_) => return,
+                };
+            }
+            Ok(None) => {
+                let _ = tokio::task::spawn_blocking(move || writer.finish()).await;
+                return;
+            }
+            Err(error) => return writer.fail(error.to_string()),
+        }
+    }
+}
+
+/// A sound file as FFmpeg reads it (`flaxative_media_playback::decode_clip`): its length
+/// unknown while it arrives, so that the demuxer reads it in order.
+struct ArrivingSource(Arc<SoundDownload>);
+
+impl flaxative_media_playback::ByteSource for ArrivingSource {
+    fn len(&self) -> Option<u64> {
+        self.0.whole_len()
+    }
+
+    fn read_at(&self, offset: u64, buf: &mut [u8]) -> std::io::Result<usize> {
+        self.0.read_at(offset, buf)
+    }
+}
+
+/// Plays the sound of `file` under `ticket`, decoding it while it arrives (or a kept Ogg
+/// Opus file, which only FFmpeg decodes): it starts once [`flaxative_audio::STREAM_START`] of
+/// it is decoded, and is kept decoded under `key` once the whole file was. The format is told
+/// by the file's first bytes: Ogg Opus goes to FFmpeg, anything else to the engine's own
+/// decoder. Blocking: on a thread of its own.
+fn play_arriving(
+    engine: &AudioEngine,
+    ticket: flaxative_audio::ClipTicket,
+    key: &str,
+    file: &Arc<SoundDownload>,
+    gain: f32,
+) {
+    let started = Instant::now();
+    let mut head = vec![0u8; clip::SNIFF_BYTES];
+    let mut sniffed = 0;
+    while sniffed < head.len() {
+        match file.read_at(sniffed as u64, &mut head[sniffed..]) {
+            Ok(0) | Err(_) => break,
+            Ok(n) => sniffed += n,
+        }
+    }
+    let opus = clip::is_ogg_opus(&head[..sniffed]);
+    let mut stream = engine.stream_reserved(ticket, key, gain);
+    let mut first_audio = None;
+    let decoded = {
+        let mut out = |samples: &[i16]| {
+            first_audio.get_or_insert_with(|| started.elapsed());
+            stream.push(samples);
+        };
+        if opus {
+            flaxative_media_playback::decode_clip(
+                Arc::new(ArrivingSource(Arc::clone(file))),
+                clip::MAX_CLIP_DURATION,
+                &mut out,
+            )
+            .map_err(|error| error.to_string())
+        } else {
+            clip::decode_stream(file.reader(), &mut out).map_err(|error| error.to_string())
+        }
+    };
+    let arrived_whole = matches!(file.outcome(), Some(Ok(_)));
+    tracing::debug!(
+        opus,
+        bytes = file.received(),
+        first_audio_ms = first_audio.map(|took| took.as_millis()),
+        decoded_ms = stream.decoded().as_millis(),
+        took_ms = started.elapsed().as_millis(),
+        "soundboard: a sound was decoded as its file arrived"
+    );
+    match decoded {
+        Ok(()) if arrived_whole => stream.finish(),
+        Ok(()) => stream.end(),
+        Err(error) => {
+            tracing::warn!(%error, "a sound could not be played to its end");
+            stream.end();
+        }
     }
 }
 

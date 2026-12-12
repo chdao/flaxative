@@ -21,6 +21,10 @@ pub const MAX_MEDIA_BYTES: usize = 32 * 1024 * 1024;
 /// [`MAX_MEDIA_BYTES`]. It is made by this client, not sent by a server.
 const CODE_MEDIA_TOO_LARGE: &str = "MEDIA_TOO_LARGE";
 
+/// `code` of the [`ApiError::Http`] that [`MediaBody::chunk`] returns for a body that ends
+/// before the length the server announced. Made by this client too.
+const CODE_MEDIA_CUT_SHORT: &str = "MEDIA_CUT_SHORT";
+
 /// A sound file to upload with [`ApiClient::create_soundboard_sound`].
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub struct SoundUpload<'a> {
@@ -165,32 +169,98 @@ impl ApiClient {
     }
 
     async fn fetch_capped(&self, url: &str, limit: usize) -> Result<Bytes> {
-        let mut response = self.http().get(url).send().await?;
+        let mut media = self.open_media_within(url, limit).await?;
+        let mut body = BytesMut::new();
+        while let Some(chunk) = media.chunk().await? {
+            body.extend_from_slice(&chunk);
+        }
+        Ok(body.freeze())
+    }
+
+    /// [`fetch_media`](Self::fetch_media) a chunk at a time, as the body arrives (a sound
+    /// that plays while it downloads): answers once the server has answered, with the body
+    /// still to read through [`MediaBody::chunk`]. Its limit and errors are
+    /// [`fetch_media`](Self::fetch_media)'s.
+    pub async fn open_media(&self, url: &str) -> Result<MediaBody> {
+        self.open_media_within(url, MAX_MEDIA_BYTES).await
+    }
+
+    async fn open_media_within(&self, url: &str, limit: usize) -> Result<MediaBody> {
+        let response = self.http().get(url).send().await?;
         let status = response.status();
         if !status.is_success() {
             tracing::debug!(%status, "media download failed");
             // The body is an error page of unknown size; the status says enough.
             return Err(ApiError::from_response(status, response.headers(), &[]));
         }
-        let too_large = || ApiError::Http {
-            status: status.as_u16(),
-            code: Some(CODE_MEDIA_TOO_LARGE.to_owned()),
-            message: format!("the media file is larger than {limit} bytes"),
+        let media = MediaBody {
+            announced: response.content_length(),
+            response,
+            received: 0,
+            limit,
         };
-        let announced = response.content_length();
-        if announced.is_some_and(|length| usize::try_from(length).map_or(true, |n| n > limit)) {
-            return Err(too_large());
+        if media
+            .announced
+            .is_some_and(|length| usize::try_from(length).map_or(true, |n| n > limit))
+        {
+            return Err(media.too_large());
         }
+        Ok(media)
+    }
+}
+
+/// The body of a media file on its way in ([`ApiClient::open_media`]).
+#[derive(Debug)]
+pub struct MediaBody {
+    response: reqwest::Response,
+    /// The length the server announced, if it did (not for a chunked body).
+    announced: Option<u64>,
+    received: usize,
+    limit: usize,
+}
+
+impl MediaBody {
+    /// The length the server announced, if it did.
+    #[must_use]
+    pub fn announced(&self) -> Option<u64> {
+        self.announced
+    }
+
+    /// The next part of the body; `None` at its end. A body that grows past the limit is
+    /// refused as [`ApiClient::fetch_media`] refuses it; one that ends before the length the
+    /// server announced is [`ApiError::Http`] with the code `MEDIA_CUT_SHORT`, never a
+    /// whole file.
+    pub async fn chunk(&mut self) -> Result<Option<Bytes>> {
         // The announced length is only a hint (and absent for a chunked body): count what
         // actually arrives.
-        let mut body = BytesMut::new();
-        while let Some(chunk) = response.chunk().await? {
-            if chunk.len() > limit - body.len() {
-                return Err(too_large());
+        match self.response.chunk().await? {
+            Some(chunk) => {
+                if chunk.len() > self.limit - self.received {
+                    return Err(self.too_large());
+                }
+                self.received += chunk.len();
+                Ok(Some(chunk))
             }
-            body.extend_from_slice(&chunk);
+            None => match self.announced {
+                Some(announced) if announced != self.received as u64 => Err(ApiError::Http {
+                    status: self.response.status().as_u16(),
+                    code: Some(CODE_MEDIA_CUT_SHORT.to_owned()),
+                    message: format!(
+                        "the media file ended after {} of {announced} bytes",
+                        self.received
+                    ),
+                }),
+                _ => Ok(None),
+            },
         }
-        Ok(body.freeze())
+    }
+
+    fn too_large(&self) -> ApiError {
+        ApiError::Http {
+            status: self.response.status().as_u16(),
+            code: Some(CODE_MEDIA_TOO_LARGE.to_owned()),
+            message: format!("the media file is larger than {} bytes", self.limit),
+        }
     }
 }
 
@@ -237,5 +307,13 @@ mod tests {
                 .map(|bytes| bytes.len()),
             Some(4097)
         );
+        // A chunk at a time: the same bytes, the length known first.
+        let mut media = api.open_media(&url).await.expect("answered");
+        assert_eq!(media.announced(), Some(4097));
+        let mut received = 0;
+        while let Some(chunk) = media.chunk().await.expect("a chunk") {
+            received += chunk.len();
+        }
+        assert_eq!(received, 4097);
     }
 }

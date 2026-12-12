@@ -92,6 +92,7 @@ token = "dev"
 soundboard = "unadvertised"          # see "Soundboard or not" below
 default_sounds_failures = 0          # the first N default-sound lists answer 502
 clip_delay_ms = 0                    # how long /media/<clip> waits before it answers
+clip_rate_bytes_per_s = 0            # how fast /media/<clip> sends (0: all at once)
 
 [[voice.sound]]                      # a soundboard sound; without guild_id a default sound
 sound_id = "1554260000000000101"
@@ -147,6 +148,8 @@ Each world of a `DevWorlds` reads `[voice] soundboard` from its own scenario, so
 `soundboard_long.toml` extends the voice scenario with a 10 s airhorn and a 10 s entrance sound (`media/ten_seconds.ogg`, a 330 Hz Vorbis tone made by `tools/ffmpeg/make-fixtures.sh`), charlie without an entrance sound of his own and three steps on request only (`airhorn`, `relay-joins`, `relay-entrance`): the clips are long enough for a test to hear leaving the call cut them short (#1161).
 
 `clip_delay_ms = N`: every `/media/<clip>` answer waits N ms first, as a large sound file over a slow uplink does. `soundboard_slow_files.toml` extends the voice scenario with 1.5 s: a sound's first play must not wait for its file (the client fetches the files of the channel's guild ahead on joining).
+
+`clip_rate_bytes_per_s = N`: every `/media/<clip>` answer without a `Range` announces its length and sends N bytes a second, in a chunk every 50 ms, as a large sound file over a slow connection arrives. `soundboard_stream.toml` extends the voice scenario with 24 KB/s and gives the guild's airhorn a 2 s WAV (`media/two_seconds.wav`, 32 KB) and its fanfare a 2 s Ogg Opus file (`media/two_seconds_opus.ogg`, 4.5 KB), both made by `tools/ffmpeg/make-fixtures.sh`: a sound that is not kept yet starts playing while its file is still arriving. The signed-in user has no entrance sound; its one step, `airhorn` (ada plays it), runs on request only.
 
 `screenshare.toml` (`fixtures/gateway/screenshare_ready.json`) is the example: the voice scenario's guild owned by relay, so the signed-in user (a Moderator) is bound by the overwrites; `@everyone` has SPEAK and STREAM except in Gaming, whose overwrite denies STREAM; in Hangout ada streams (`self_stream`, her own key in her list) and grace and hedy watch her; Gaming has linus on two devices; ada's key has a bundled preview (`fixtures/media/stream_preview.jpg`). Its named steps: `ada-stops-stream`, `ada-starts-stream`, `relay-joins`, `relay-watches-ada`, `relay-stops-watching`, `linus-starts-stream` (refused: no STREAM in Gaming) and `hangout-loses-stream`. `cargo run -p flaxative -- --devserver screenshare` plays it.
 

@@ -427,6 +427,130 @@ async fn a_sounds_first_play_does_not_wait_for_its_file() {
     rig.handle.shutdown().await;
 }
 
+/// How long after `since` the loudspeaker first plays something louder than silence (polled
+/// every 5 ms).
+async fn first_audio(audio: &NullControl, since: tokio::time::Instant) -> Duration {
+    let deadline = tokio::time::Instant::now() + STEP;
+    loop {
+        if peak(&audio.take_output()) > 100.0 {
+            return since.elapsed();
+        }
+        assert!(
+            tokio::time::Instant::now() < deadline,
+            "timed out waiting for: the first audio"
+        );
+        tokio::time::sleep(Duration::from_millis(5)).await;
+    }
+}
+
+/// Counts the stereo samples louder than silence that the loudspeaker plays until the clip
+/// it is playing reports its end.
+async fn loud_until_finished(rig: &mut Rig) -> usize {
+    let mut loud = 0;
+    let finished = tokio::time::Instant::now() + STEP;
+    loop {
+        loud += rig
+            .audio
+            .take_output()
+            .iter()
+            .filter(|sample| sample.unsigned_abs() > 100)
+            .count();
+        match rig.applied.try_recv() {
+            Ok(CoreEvent::Audio(AudioEvent::ClipFinished { .. })) => break,
+            Ok(_) => continue,
+            Err(_) => {}
+        }
+        assert!(
+            tokio::time::Instant::now() < finished,
+            "timed out waiting for: the end of the clip"
+        );
+        tokio::time::sleep(Duration::from_millis(10)).await;
+    }
+    tokio::time::sleep(Duration::from_millis(200)).await;
+    loud + rig
+        .audio
+        .take_output()
+        .iter()
+        .filter(|sample| sample.unsigned_abs() > 100)
+        .count()
+}
+
+/// A sound that is not kept yet starts playing while its file still arrives. On a server
+/// that sends sound files at 24 KB/s (`soundboard_stream`), ada's airhorn (a 2 s WAV of
+/// 32 KB, 1.3 s on the wire) is played right after joining, while its file is being fetched
+/// ahead: the loudspeaker plays it well before the whole file could have arrived, all of
+/// it, and the file is kept. The fanfare, a 2 s Ogg Opus file, plays too when pressed.
+#[tokio::test(flavor = "multi_thread")]
+async fn a_cold_sound_plays_while_its_file_arrives() {
+    /// `two_seconds.wav` at the scenario's 24 KB/s.
+    const WIRE_TIME: Duration = Duration::from_millis(32_078 * 1000 / 24_000);
+    let mut rig = start_scenario("soundboard_stream", None);
+    join_hangout_without_chimes(&mut rig).await;
+    // The files are fetched ahead from now on: none can have arrived whole before this.
+    let joined = tokio::time::Instant::now();
+    let _ = rig.audio.take_output();
+    while rig.applied.try_recv().is_ok() {}
+
+    rig.handle
+        .voice_script()
+        .expect("the devserver runs")
+        .trigger("airhorn")
+        .expect("the scenario has the airhorn");
+    applied(&mut rig, "ada's airhorn", |event| {
+        matches!(event, CoreEvent::Gateway(GatewayEvent::VoiceChannelEffectSend(effect)) if effect.sound_id == AIRHORN)
+    })
+    .await;
+    let heard = tokio::time::Instant::now();
+    let first = first_audio(&rig.audio, heard).await;
+    let since_join = joined.elapsed();
+    eprintln!(
+        "soundboard_stream: the airhorn (WAV) was heard {first:?} after its effect, \
+         {since_join:?} after joining (its file takes {WIRE_TIME:?} to arrive)"
+    );
+    assert!(
+        since_join < WIRE_TIME,
+        "the airhorn was heard {since_join:?} after joining: after its whole file"
+    );
+    let loud = loud_until_finished(&mut rig).await;
+    // 2 s of a tone in stereo at 48 kHz, its zero crossings aside: nothing was lost while
+    // the file arrived.
+    assert!(
+        loud > 2 * 48_000 * 2 * 8 / 10,
+        "only {loud} loud samples of the airhorn were played"
+    );
+    let kept = std::fs::read_dir(rig._dir.path().join("home/cache/sounds"))
+        .map(|entries| {
+            entries
+                .flatten()
+                .filter(|entry| !entry.file_name().to_string_lossy().ends_with(".part"))
+                .count()
+        })
+        .unwrap_or(0);
+    assert!(kept >= 1, "the airhorn's file is kept");
+
+    // The fanfare, in Ogg Opus: from the press to the loudspeaker.
+    tokio::time::sleep(Duration::from_millis(500)).await;
+    let _ = rig.audio.take_output();
+    while rig.applied.try_recv().is_ok() {}
+    let pressed = tokio::time::Instant::now();
+    send(
+        &rig,
+        UserAction::PlaySound {
+            sound_id: FANFARE,
+            source_guild_id: Some(GUILD),
+        },
+    )
+    .await;
+    let first = first_audio(&rig.audio, pressed).await;
+    eprintln!("soundboard_stream: the fanfare (Ogg Opus) was heard {first:?} after the press");
+    let loud = loud_until_finished(&mut rig).await;
+    assert!(
+        loud > 2 * 48_000 * 2 * 7 / 10,
+        "only {loud} loud samples of the fanfare were played"
+    );
+    rig.handle.shutdown().await;
+}
+
 #[tokio::test(flavor = "multi_thread")]
 async fn status_api_reports_connected_channel() {
     let mut rig = start(None);

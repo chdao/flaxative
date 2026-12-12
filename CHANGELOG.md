@@ -49,6 +49,7 @@ How lines get their version (nothing to do per release):
 ### Fixes
 
 - The first time a soundboard sound was played, everyone in the channel heard it late, after its file had downloaded: the sounds of the channel's community are now downloaded when you join, and kept between restarts, so they play right away.
+- A soundboard or entrance sound that has not been downloaded yet now starts playing while it downloads, instead of after the whole file has arrived; sounds stored as Ogg Opus play too.
 - A screen share in H.265 that the voice server does not accept now switches to the next codec (H.264 on your GPU when it has one) right away, instead of quietly going out as VP8 encoded on the processor. (#842)
 
 ### Other

@@ -55,5 +55,5 @@ pub use fluxer_proto::models::RefreshedUrl;
 pub use guild_settings::GuildKey;
 pub use instance::{DISCOVERY_MAX_BYTES, WEB_APP_DISCOVERY_MAX_BYTES, web_app_api};
 pub use ratelimit::MAX_RETRY_WAIT;
-pub use soundboard::{MAX_MEDIA_BYTES, SoundUpload};
+pub use soundboard::{MAX_MEDIA_BYTES, MediaBody, SoundUpload};
 pub use uploads::{Progress, UploadBody, UploadFile};

@@ -3432,9 +3432,14 @@ pub(crate) async fn perform(
         ApiRequest::PrefetchSounds { files } => {
             let downloads = files.into_iter().map(|file| {
                 let media = media.clone();
+                let client = client.clone();
                 async move {
                     let url = file.url;
-                    media.prefetch(&file.key, || client.fetch_media(&url)).await;
+                    media
+                        .prefetch(&file.key, move |writer| {
+                            crate::audio_rt::download_sound(client, url, writer)
+                        })
+                        .await;
                 }
             });
             futures_util::future::join_all(downloads).await;
@@ -3477,12 +3482,23 @@ pub(crate) async fn perform(
                 .await?;
             ApiResult::EntranceSelectionSet { scope_id, sound_id }
         }
-        // The bytes wait for the `PlayClip` that follows. A clip the engine still holds
+        // The file waits for the `PlayClip` that follows. A clip the engine still holds
         // decoded, or whose file is kept, is not downloaded again; one being prefetched is
-        // waited for.
+        // joined. A file still arriving is ready once it begins to arrive: it plays while the
+        // rest comes.
         ApiRequest::FetchMedia { url, purpose } => match &purpose {
             MediaPurpose::Clip { key } => {
-                media.fetch_clip(key, || client.fetch_media(&url)).await?;
+                let downloader = client.clone();
+                media
+                    .fetch_clip(key, move |writer| {
+                        crate::audio_rt::download_sound(downloader, url, writer)
+                    })
+                    .await
+                    .map_err(|message| ApiError::Http {
+                        status: 502,
+                        code: Some("SOUND_DOWNLOAD_FAILED".to_owned()),
+                        message,
+                    })?;
                 ApiResult::Media { purpose }
             }
             // A text attachment's preview (#377): its text, or `None` past the size cap.

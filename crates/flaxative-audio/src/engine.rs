@@ -5,6 +5,7 @@
 //! microphone ─callback─▶ ring ─▶ worker: channels → 48 kHz → 10 ms frames → CaptureChain ─▶ Receiver<Frame>
 //! push_remote ─────────────────▶ worker: Mixer → device rate → channels ─▶ ring ─callback─▶ loudspeaker
 //! play_clip / play_chime ──────▶ worker: 10 ms at a time ─▲
+//! ClipStream::push ────────────▶ shared samples ─▶ worker: 10 ms at a time, as they arrive ─▲
 //! MediaAudio::push ────────────▶ shared queue ─▶ worker: one frame per mix ─▲
 //! push_stream ─────────────────▶ worker: the mixer above, or with a sounds output device
 //!                                 (#933, #1000) a second Mixer → its rate → ring ─callback─▶ second loudspeaker
@@ -221,8 +222,13 @@ pub enum EngineEvent {
     LineInput(LineInputEvent),
 }
 
+/// How much of a sound that arrives while it plays ([`ClipStream`]) is decoded before it
+/// starts: little enough to be heard at once, enough that the next part of a download that
+/// keeps up usually arrives before this has played.
+pub const STREAM_START: Duration = Duration::from_millis(100);
+
 /// A clip announced with [`AudioEngine::reserve_clip`], to be played with
-/// [`AudioEngine::play_reserved`].
+/// [`AudioEngine::play_reserved`] or [`AudioEngine::stream_reserved`].
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct ClipTicket {
     id: u64,
@@ -259,7 +265,7 @@ pub(crate) enum Command {
     MicTest(bool),
     /// A clip or chime joins the mix; a chime carries which one it is, for `StopChime`; a
     /// clip played with [`AudioEngine::play_reserved`] its ticket.
-    PlayClip(SourceId, Clip, f32, Option<Chime>, Option<u64>),
+    PlayClip(SourceId, ClipAudio, f32, Option<Chime>, Option<u64>),
     /// A clip is on its way under this ticket and tag ([`AudioEngine::reserve_clip`]).
     ReserveClip(u64, u64),
     /// The clip of this ticket will not come: it could not be decoded.
@@ -296,9 +302,10 @@ pub struct AudioEngine {
     host: Arc<dyn AudioHost>,
     commands: mpsc::Sender<Command>,
     worker: Option<JoinHandle<()>>,
-    /// Decoded clips by the caller's key. Locked only by `play_clip` and `has_clip`, on
-    /// their callers' threads; never by the worker or a device callback.
-    clips: Mutex<ClipCache>,
+    /// Decoded clips by the caller's key. Locked only by `play_clip`, `has_clip` and a
+    /// [`ClipStream`]'s end, on their callers' threads; never by the worker or a device
+    /// callback.
+    clips: Arc<Mutex<ClipCache>>,
     /// Numbers the chimes, which have no caller tag.
     chimes: AtomicU64,
     /// Numbers the reservations of [`reserve_clip`](Self::reserve_clip).
@@ -338,10 +345,10 @@ impl AudioEngine {
             host,
             commands,
             worker,
-            clips: Mutex::new(ClipCache::with_budget(
+            clips: Arc::new(Mutex::new(ClipCache::with_budget(
                 CLIP_CACHE_CAPACITY,
                 CLIP_CACHE_BYTES,
-            )),
+            ))),
             chimes: AtomicU64::new(0),
             tickets: AtomicU64::new(0),
             latency_us,
@@ -507,7 +514,7 @@ impl AudioEngine {
         let duration = clip.duration();
         self.send(Command::PlayClip(
             SourceId::Clip(tag),
-            clip,
+            ClipAudio::Whole(clip),
             gain,
             None,
             None,
@@ -522,7 +529,7 @@ impl AudioEngine {
         let duration = clip.duration();
         self.send(Command::PlayClip(
             SourceId::Clip(tag),
-            clip,
+            ClipAudio::Whole(clip),
             gain,
             None,
             None,
@@ -563,12 +570,35 @@ impl AudioEngine {
         let duration = clip.duration();
         self.send(Command::PlayClip(
             SourceId::Clip(ticket.tag),
-            clip,
+            ClipAudio::Whole(clip),
             gain,
             None,
             Some(ticket.id),
         ));
         Ok(duration)
+    }
+
+    /// [`play_reserved`](Self::play_reserved) for a sound that is decoded while its file
+    /// arrives: the returned [`ClipStream`] takes the decoded audio as it comes, the clip
+    /// starts under the ticket's tag once [`STREAM_START`] of it is there (or it is whole), and
+    /// plays on as the rest arrives. Playback that catches up with the decoding waits for
+    /// the mixer's prefill before it goes on (a short pause, never half a frame).
+    ///
+    /// [`ClipStream::finish`] keeps the whole clip under `key`, as a decoded file is kept;
+    /// [`ClipStream::end`] (a download that failed, a file cut short) ends the clip after what
+    /// it got and keeps nothing. A stream with no audio at all reports the clip's
+    /// [`EngineEvent::ClipFinished`] then, as a clip that cannot be played does.
+    pub fn stream_reserved(&self, ticket: ClipTicket, key: &str, gain: f32) -> ClipStream {
+        ClipStream {
+            commands: self.commands.clone(),
+            clips: Arc::clone(&self.clips),
+            key: key.to_owned(),
+            gain,
+            ticket,
+            shared: SharedGrowing::default(),
+            started: false,
+            ended: false,
+        }
     }
 
     /// The decoded clip of `key`: cached, or decoded from `bytes` and cached.
@@ -607,7 +637,7 @@ impl AudioEngine {
         let number = self.chimes.fetch_add(1, Ordering::Relaxed);
         self.send(Command::PlayClip(
             SourceId::Chime(number),
-            clip,
+            ClipAudio::Whole(clip),
             gain,
             Some(chime),
             None,
@@ -858,13 +888,133 @@ struct MediaFeed {
     fed: Option<u64>,
 }
 
+/// The audio of a playing clip: decoded whole, or arriving ([`ClipStream`]).
+pub(crate) enum ClipAudio {
+    Whole(Clip),
+    Growing(SharedGrowing),
+}
+
+/// What a [`ClipStream`] decoded so far, shared with the worker that plays it.
+#[derive(Debug, Default)]
+pub(crate) struct Growing {
+    /// 48 kHz interleaved stereo.
+    samples: Vec<i16>,
+    /// No more is coming.
+    done: bool,
+}
+
+pub(crate) type SharedGrowing = Arc<Mutex<Growing>>;
+
+fn lock_growing(shared: &SharedGrowing) -> std::sync::MutexGuard<'_, Growing> {
+    shared.lock().unwrap_or_else(PoisonError::into_inner)
+}
+
+/// A sound decoded while its file arrives, playing as it goes
+/// ([`AudioEngine::stream_reserved`]). Dropped without [`finish`](Self::finish), it
+/// [`end`](Self::end)s.
+pub struct ClipStream {
+    commands: mpsc::Sender<Command>,
+    clips: Arc<Mutex<ClipCache>>,
+    key: String,
+    gain: f32,
+    ticket: ClipTicket,
+    shared: SharedGrowing,
+    /// The clip went to the worker.
+    started: bool,
+    ended: bool,
+}
+
+impl ClipStream {
+    /// Adds the next part of the sound: 48 kHz interleaved stereo. Starts the clip once
+    /// [`STREAM_START`] is there.
+    pub fn push(&mut self, samples: &[i16]) {
+        if self.ended || samples.is_empty() {
+            return;
+        }
+        let buffered = {
+            let mut growing = lock_growing(&self.shared);
+            growing.samples.extend_from_slice(samples);
+            growing.samples.len()
+        };
+        let start = STREAM_START.as_millis() as usize * SAMPLE_RATE as usize / 1000 * 2;
+        if !self.started && buffered >= start {
+            self.start();
+        }
+    }
+
+    /// The sound is whole: it plays to its end and is kept under its key.
+    pub fn finish(mut self) {
+        let whole = {
+            let mut growing = lock_growing(&self.shared);
+            growing.done = true;
+            Clip::from_stereo(growing.samples.clone())
+        };
+        if !whole.is_empty() {
+            self.clips
+                .lock()
+                .unwrap_or_else(PoisonError::into_inner)
+                .insert(self.key.clone(), whole);
+        }
+        self.close();
+    }
+
+    /// No more is coming (the file stopped arriving, or could not be decoded further): the
+    /// clip ends after what it got, and nothing is kept.
+    pub fn end(mut self) {
+        self.close();
+    }
+
+    /// How much of the sound has been decoded so far.
+    pub fn decoded(&self) -> Duration {
+        let samples = lock_growing(&self.shared).samples.len();
+        Duration::from_micros(samples as u64 / 2 * 1_000_000 / u64::from(SAMPLE_RATE))
+    }
+
+    fn close(&mut self) {
+        if self.ended {
+            return;
+        }
+        self.ended = true;
+        let empty = {
+            let mut growing = lock_growing(&self.shared);
+            growing.done = true;
+            growing.samples.is_empty()
+        };
+        if self.started {
+            return;
+        }
+        if empty {
+            let _ = self.commands.send(Command::DropReservation(self.ticket.id));
+        } else {
+            self.start();
+        }
+    }
+
+    fn start(&mut self) {
+        self.started = true;
+        let _ = self.commands.send(Command::PlayClip(
+            SourceId::Clip(self.ticket.tag),
+            ClipAudio::Growing(Arc::clone(&self.shared)),
+            self.gain,
+            None,
+            Some(self.ticket.id),
+        ));
+    }
+}
+
+impl Drop for ClipStream {
+    fn drop(&mut self) {
+        self.close();
+    }
+}
+
 /// A clip or chime on its way through the mixer.
 struct PlayingClip {
     /// Its mixer source: [`SourceId::Clip`] or [`SourceId::Chime`].
     source: SourceId,
     /// Which chime it is, for a [`SourceId::Chime`].
     chime: Option<Chime>,
-    clip: Clip,
+    clip: ClipAudio,
     /// The next sample of `clip` to queue.
     position: usize,
     /// What the mixer still held after the previous mix, once the whole clip was queued: a
@@ -1507,13 +1657,26 @@ impl Worker {
             } else {
                 &mut self.mixer
             };
-            let samples = playing.clip.samples();
-            let mono = playing.clip.is_mono();
+            let growing;
+            let (samples, mono, done) = match &playing.clip {
+                ClipAudio::Whole(clip) => (clip.samples(), clip.is_mono(), true),
+                ClipAudio::Growing(shared) => {
+                    growing = lock_growing(shared);
+                    (growing.samples.as_slice(), false, growing.done)
+                }
+            };
             let step = if mono { FRAME_LEN } else { FRAME_LEN * 2 };
-            while playing.position < samples.len()
+            // While the sound arrives, whole frames only: the end of one is padded with
+            // silence, which in the middle of a sound would be a click.
+            let available = if done {
+                samples.len()
+            } else {
+                samples.len() / step * step
+            };
+            while playing.position < available
                 && mixer.queued_ms(&playing.source) + FRAME_MS <= MAX_QUEUE_MS
             {
-                let end = (playing.position + step).min(samples.len());
+                let end = (playing.position + step).min(available);
                 let part = &samples[playing.position..end];
                 let mut frame = if mono {
                     part.iter().flat_map(|&s| [s, s]).collect()
@@ -1539,7 +1702,16 @@ impl Worker {
             }
             let queued = self.mixer_of(&source).queued_ms(&source);
             let playing = &mut self.clips[index];
-            if playing.position < playing.clip.samples().len() {
+            let length = match &playing.clip {
+                ClipAudio::Whole(clip) => Some(clip.samples().len()),
+                ClipAudio::Growing(shared) => {
+                    let growing = lock_growing(shared);
+                    growing.done.then_some(growing.samples.len())
+                }
+            };
+            // A clip still arriving is not over, even with nothing queued: it waits for the
+            // rest (the mixer starts it again once its prefill is there).
+            if length.is_none_or(|length| playing.position < length) {
                 index += 1;
                 continue;
             }

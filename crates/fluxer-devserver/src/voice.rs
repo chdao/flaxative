@@ -117,6 +117,10 @@ pub(crate) struct VoiceConfig {
     /// connection, that takes its time over a sound file.
     #[serde(default)]
     clip_delay_ms: u64,
+    /// How fast `/media/<clip>` sends a clip, in bytes per second (0: all at once): a large
+    /// file over a slow connection, which arrives in chunks while the client plays it.
+    #[serde(default)]
+    clip_rate_bytes_per_s: u64,
     /// `[[voice.step]]`: scripted steps.
     #[serde(default, rename = "step")]
     steps: Vec<StepConfig>,
@@ -142,6 +146,7 @@ impl Default for VoiceConfig {
             soundboard: SoundboardServer::default(),
             default_sounds_failures: 0,
             clip_delay_ms: 0,
+            clip_rate_bytes_per_s: 0,
             steps: Vec::new(),
             previews: Vec::new(),
             video_devices: Vec::new(),
@@ -859,6 +864,8 @@ pub(crate) struct Voice {
     clips: HashMap<String, Clip>,
     /// `clip_delay_ms`.
     clip_delay: Duration,
+    /// `clip_rate_bytes_per_s`; 0 for no limit.
+    clip_rate: u64,
     steps: Vec<StepConfig>,
     /// The client machine's devices the scenario declares.
     local_devices: LocalDevices,
@@ -1105,6 +1112,7 @@ impl Voice {
             default_sounds,
             clips,
             clip_delay: Duration::from_millis(config.clip_delay_ms),
+            clip_rate: config.clip_rate_bytes_per_s,
             steps: config.steps,
             local_devices,
             dispatches,
@@ -2218,6 +2226,12 @@ impl Voice {
     /// How long a clip's download waits before it answers (`clip_delay_ms`).
     pub(crate) fn clip_delay(&self) -> Duration {
         self.clip_delay
+    }
+
+    /// How many bytes a second a clip's download sends (`clip_rate_bytes_per_s`); `None`
+    /// for all at once.
+    pub(crate) fn clip_rate(&self) -> Option<u64> {
+        (self.clip_rate > 0).then_some(self.clip_rate)
     }
 
     /// `GET /soundboard-default-sounds`.

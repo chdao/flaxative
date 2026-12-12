@@ -4,10 +4,15 @@
 //! [`decode`] turns an audio file (mp3, ogg/vorbis, m4a/aac or wav: the formats the server
 //! accepts for sounds) into a [`Clip`]: 48 kHz interleaved stereo, ready for the mixer.
 //! [`ClipCache`] keeps the most recently used decoded clips, so a sound that is played again
-//! is neither fetched nor decoded again.
+//! is neither fetched nor decoded again. [`decode_stream`] decodes a file while it arrives,
+//! handing its audio out as it goes, so that a sound plays while it downloads.
+//!
+//! Ogg Opus (which the server may store sounds as) is not decoded here: [`is_ogg_opus`] tells
+//! such a file by its first bytes, and the application decodes it with the bundled FFmpeg
+//! (`flaxative_media_playback::decode_clip`).
 
 use std::collections::VecDeque;
-use std::io::Cursor;
+use std::io::{Cursor, Read};
 use std::panic::{AssertUnwindSafe, catch_unwind};
 use std::sync::Arc;
 use std::time::Duration;
@@ -16,7 +21,7 @@ use symphonia::core::codecs::audio::AudioDecoderOptions;
 use symphonia::core::errors::Error as SymphoniaError;
 use symphonia::core::formats::probe::Hint;
 use symphonia::core::formats::{FormatOptions, TrackType};
-use symphonia::core::io::MediaSourceStream;
+use symphonia::core::io::{MediaSourceStream, ReadOnlySource};
 use symphonia::core::meta::MetadataOptions;
 
 use crate::frame::SAMPLE_RATE;
@@ -158,6 +163,181 @@ pub fn decode(bytes: &[u8], content_type: Option<&str>) -> Result<Clip, ClipErro
         false,
     )
     .map(|decoded| decoded.clip)
+}
+
+/// How many bytes of a file's start [`is_ogg_opus`] needs to answer for any Ogg file: the
+/// first page's header, its largest segment table and the first packet's 8-byte magic.
+pub const SNIFF_BYTES: usize = 27 + 255 + 8;
+
+/// Whether `head`, the start of a file, is Ogg Opus: an Ogg stream (`OggS`) whose first
+/// packet is Opus's identification header (`OpusHead`). Told by the bytes, never by the URL's
+/// extension or the content type. `false` for anything shorter than the first page's header
+/// and magic (see [`SNIFF_BYTES`]), and for Ogg Vorbis, which [`decode`] decodes.
+pub fn is_ogg_opus(head: &[u8]) -> bool {
+    if head.len() < 27 || &head[..4] != b"OggS" {
+        return false;
+    }
+    let first_packet = 27 + usize::from(head[26]);
+    head.get(first_packet..first_packet + 8) == Some(&b"OpusHead"[..])
+}
+
+/// Decode a file that may still be arriving: `reader` blocks until the bytes it is asked for
+/// are there (a download), and each part of the sound goes to `out` as soon as it is decoded,
+/// as 48 kHz interleaved stereo (as [`Clip`] holds it). Returns once the file is decoded.
+///
+/// The formats, channels, rates and limits are [`decode`]'s, except that the file's size is
+/// not known first: a sound longer than [`MAX_CLIP_DURATION`] is [`ClipError::TooLong`] once
+/// its first 30 s have gone out. Damaged packets are skipped as [`decode`] skips them; but a
+/// read that fails once audio has gone out (a download cut short) is an error, so that the
+/// caller does not keep the sound as if it were whole. Nothing here reads from the end of
+/// the file or seeks.
+pub fn decode_stream<R>(reader: R, out: &mut dyn FnMut(&[i16])) -> Result<(), ClipError>
+where
+    R: Read + Send + Sync + 'static,
+{
+    // As in `decode_capped`: a sound must never take the client down.
+    catch_unwind(AssertUnwindSafe(|| decode_stream_inner(reader, out)))
+        .unwrap_or_else(|_| Err(ClipError::Malformed("the decoder gave up".to_owned())))
+}
+
+fn decode_stream_inner<R>(reader: R, out: &mut dyn FnMut(&[i16])) -> Result<(), ClipError>
+where
+    R: Read + Send + Sync + 'static,
+{
+    let source = MediaSourceStream::new(Box::new(ReadOnlySource::new(reader)), Default::default());
+    let mut format = symphonia::default::get_probe()
+        .probe(
+            &Hint::new(),
+            source,
+            FormatOptions::default(),
+            MetadataOptions::default(),
+        )
+        .map_err(open_error)?;
+    let track = format
+        .default_track(TrackType::Audio)
+        .ok_or_else(|| ClipError::Unsupported("no audio track".to_owned()))?;
+    let track_id = track.id;
+    let parameters = track
+        .codec_params
+        .as_ref()
+        .and_then(|parameters| parameters.audio())
+        .ok_or_else(|| ClipError::Unsupported("no audio codec".to_owned()))?;
+    let mut decoder = symphonia::default::get_codecs()
+        .make_audio_decoder(parameters, &AudioDecoderOptions::default())
+        .map_err(open_error)?;
+
+    let mut packet_samples: Vec<i16> = Vec::new();
+    // One packet as interleaved stereo at the file's rate, then at 48 kHz.
+    let mut stereo: Vec<i16> = Vec::new();
+    let mut converted: Vec<i16> = Vec::new();
+    let mut layout: Option<(u32, usize)> = None;
+    let mut resampler: Option<Resampler> = None;
+    let mut max_frames = 0usize;
+    let mut frames = 0usize;
+    // A cut-off read is an error only once something went out.
+    let started = |frames: usize| frames > 0;
+
+    loop {
+        let packet = match format.next_packet() {
+            Ok(Some(packet)) => packet,
+            Ok(None) => break,
+            Err(error) if !started(frames) => return Err(read_error(error)),
+            Err(SymphoniaError::IoError(error))
+                if error.kind() != std::io::ErrorKind::UnexpectedEof =>
+            {
+                return Err(ClipError::Malformed(format!(
+                    "the file stopped arriving: {error}"
+                )));
+            }
+            Err(_) => break,
+        };
+        if packet.track_id != track_id {
+            continue;
+        }
+        let decoded = match decoder.decode(&packet) {
+            Ok(decoded) => decoded,
+            Err(SymphoniaError::DecodeError(_)) => continue,
+            Err(error) if !started(frames) => return Err(read_error(error)),
+            Err(_) => break,
+        };
+        let rate = decoded.spec().rate();
+        let channels = decoded.spec().channels().count();
+        if rate == 0 || channels == 0 {
+            return Err(ClipError::Malformed(
+                "no sample rate or channels".to_owned(),
+            ));
+        }
+        match layout {
+            None => {
+                if !(MIN_CLIP_RATE..=MAX_CLIP_RATE).contains(&rate) {
+                    return Err(ClipError::Unsupported(format!(
+                        "a sample rate of {rate} Hz (supported: {MIN_CLIP_RATE} to \
+                         {MAX_CLIP_RATE} Hz)"
+                    )));
+                }
+                layout = Some((rate, channels));
+                let limit = u128::from(rate) * MAX_CLIP_DURATION.as_nanos() / 1_000_000_000;
+                max_frames = usize::try_from(limit).unwrap_or(usize::MAX);
+                if rate != SAMPLE_RATE {
+                    resampler = Some(
+                        Resampler::new(rate, SAMPLE_RATE, 2)
+                            .map_err(|error| ClipError::Unsupported(error.to_string()))?,
+                    );
+                }
+            }
+            Some(first) if first != (rate, channels) => {
+                return Err(ClipError::Unsupported(
+                    "the sample rate or channel count changes mid-file".to_owned(),
+                ));
+            }
+            Some(_) => {}
+        }
+
+        packet_samples.clear();
+        decoded.copy_to_vec_interleaved(&mut packet_samples);
+        stereo.clear();
+        if channels == 1 {
+            stereo.extend(packet_samples.iter().flat_map(|&sample| [sample, sample]));
+        } else {
+            stereo.extend(
+                packet_samples
+                    .chunks_exact(channels)
+                    .flat_map(|frame| [frame[0], frame[1]]),
+            );
+        }
+        let too_long = frames + stereo.len() / 2 > max_frames;
+        stereo.truncate(max_frames.saturating_sub(frames) * 2);
+        frames += stereo.len() / 2;
+        match resampler.as_mut() {
+            Some(resampler) => {
+                converted.clear();
+                resampler.process(&stereo, &mut converted);
+                if too_long {
+                    resampler.flush(&mut converted);
+                }
+                if !converted.is_empty() {
+                    out(&converted);
+                }
+            }
+            None if !stereo.is_empty() => out(&stereo),
+            None => {}
+        }
+        if too_long {
+            return Err(ClipError::TooLong);
+        }
+    }
+
+    if layout.is_none() || frames == 0 {
+        return Err(ClipError::Empty);
+    }
+    if let Some(resampler) = resampler.as_mut() {
+        converted.clear();
+        resampler.flush(&mut converted);
+        if !converted.is_empty() {
+            out(&converted);
+        }
+    }
+    Ok(())
 }
 
 /// What [`decode_capped`] does with a sound longer than its cap.

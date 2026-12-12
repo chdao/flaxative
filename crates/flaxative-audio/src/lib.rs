@@ -47,8 +47,8 @@ pub use deep_filter::{DeepFilter, DeepFilterError};
 pub use denoise::{DenoiseStatus, Denoiser};
 pub use edit::SoundOutline;
 pub use engine::{
-    AudioEngine, ClipTicket, Devices, EngineEvent, OutputRoute, StreamOutput, StreamOutputChange,
-    output_route,
+    AudioEngine, ClipStream, ClipTicket, Devices, EngineEvent, OutputRoute, STREAM_START,
+    StreamOutput, StreamOutputChange, output_route,
 };
 pub use frame::{FRAME_LEN, FRAME_MS, Frame, SAMPLE_RATE};
 pub use gate::{Gate, GateConfig, GateLevel, GateMode, GateStatus};

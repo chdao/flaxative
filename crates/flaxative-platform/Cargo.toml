@@ -70,6 +70,7 @@ sys-locale.workspace = true
 thiserror.workspace = true
 # `fs` and `io-util`: the upload file stream reads on the runtime. `net`: the single-instance
 # socket and named pipe (Desktop shell 17).
+# `sync`: the waiters of `sound_cache::SoundDownload` (workspace default).
 tokio = { workspace = true, features = ["fs", "io-util", "net"] }
 toml.workspace = true
 tracing.workspace = true

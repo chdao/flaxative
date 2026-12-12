@@ -9,12 +9,14 @@ FFmpeg (`flaxative-voice` uses its `h264::decode_annex_b` for the Windows hardwa
 self-test, #229). It does no network I/O, never sees a URL, and knows nothing of the mixer, the
 `FrameBus` or the store: bytes come in through `ByteSource`, pictures leave through
 `VideoOut`, sound through `AudioOut`, and what happens is reported as `PlayerEvent`s. It
-also encodes voice messages (`encode`, sub-project 15).
+also encodes voice messages (`encode`, sub-project 15), and decodes the soundboard's Ogg Opus
+sounds for `flaxative-audio`, which cannot (`decode_clip`).
 
 | Module | What |
 |---|---|
 | `source` | `trait ByteSource: Send + Sync { len() -> Option<u64>; read_at(offset, &mut buf) -> io::Result<usize> }` (blocking, called only from the demux thread) and `MemorySource(Arc<[u8]>)`. |
 | `avio` | A custom `AVIOContext` over a `ByteSource` (read + seek, `AVSEEK_SIZE` from `len`, 64 KiB buffer). A read that blocks for 250 ms reports `Buffering(true)`, `Buffering(false)` when it returns. I/O errors keep only their kind. |
+| `clip` | `decode_clip(source, max, out)`: a whole sound file (any format the build demuxes and decodes; the application sends Ogg Opus) as 48 kHz stereo `i16`, each part handed to `out` as it is decoded, so a file that is still downloading (a `ByteSource` whose `len` is `None` until it is whole) plays while it arrives; nothing is read from its end. Over `max`: an error after the first `max`. A source that fails midway is an error after what was decoded. Tested on `fixtures/media/two_seconds_opus.ogg`, whole and arriving. |
 | `demux` | Opens the container, picks the best video and audio streams (cover art is not video), reads packets, seeks backward to the keyframe. Media time is relative to the container's start. |
 | `video` | The decoder: the first hardware kind whose device and codec configuration work, else software with `min(4, cores)` threads; AV1 decodes with dav1d in software. A hardware error mid-stream reopens the decoder in software at the current position, once. Frames (hardware ones copied to system memory) are converted to 8-bit I420 within `max_size`, keeping the aspect ratio, in BT.601 limited range (what `widgets::video`'s shader assumes): BT.601 input directly with `swscale`, other matrices (BT.709 for HD, BT.2020) through BGRA with the stream's matrix and range and then `flaxative_video::convert::bgra_to_i420`. The video thread holds at most two decoded frames, shows a frame when its time is ≤ clock + 10 ms and drops it when < clock − 40 ms. |
 | `audio` | The decoder, `swresample` to 48 kHz stereo `i16`, and an `atempo` filter when the rate is not 1 (pitch kept; an `aformat` after it pins the output to interleaved stereo `i16`). After a seek, samples before the target are dropped. |

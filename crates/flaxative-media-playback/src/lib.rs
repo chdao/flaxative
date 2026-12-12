@@ -8,12 +8,14 @@
 //! protocol is compiled in), pictures go out as `flaxative_video::VideoFrame`s (8-bit I420,
 //! BT.601 limited range) through a [`VideoOut`], sound as 48 kHz stereo `i16` through an
 //! [`AudioOut`]. Each [`Player`] runs a demux thread and a video thread; at most
-//! [`MAX_PLAYERS`] are open at once.
+//! [`MAX_PLAYERS`] are open at once. [`decode_clip`] decodes a sound file whole for
+//! `flaxative-audio`'s clips (the soundboard's Ogg Opus sounds), while it downloads.
 //!
 //! See `README.md` in this crate for what it does, how to use it and what it depends on.
 
 mod audio;
 mod avio;
+mod clip;
 pub mod clock;
 mod demux;
 pub mod encode;
@@ -30,6 +32,7 @@ use std::sync::OnceLock;
 
 use rsmpeg::ffi;
 
+pub use clip::decode_clip;
 pub use error::PlaybackError;
 pub use hw::{HwKind, HwPreference, hardware_decoders};
 pub use player::{
